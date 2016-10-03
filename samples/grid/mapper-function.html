@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<script src="http://modernizr.com/downloads/modernizr-latest.js"></script>
+	<script src="http://code.jquery.com/jquery-1.11.1.min.js"></script>
+	<script src="http://code.jquery.com/ui/1.11.1/jquery-ui.min.js"></script>
+	<!-- <link type="text/css" href="../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />		-->
+	<link type="text/css" href="../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" />
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.validator.css" rel="stylesheet" />
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.tree.css" rel="stylesheet" />
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.combo.css" rel="stylesheet" />
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/i18n/infragistics.dataSource-en.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.editors-en.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.validator-en.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.combo-en.js"></script>
+
+	<script src="../../../Source/ClientUI/js/modules/infragistics.util.js" type="text/javascript"></script>
+	<script src="../../../Source/ClientUI/js/modules/i18n/regional/infragistics.ui.regional-ja.js" type="text/javascript"></script>
+	<script src="../../../Source/ClientUI/js/modules/infragistics.datasource.js" type="text/javascript"></script>
+	<script src="../../../Source/ClientUI/js/modules/infragistics.templating.js" type="text/javascript"></script>
+	<script src="../../../Source/ClientUI/js/modules/infragistics.ui.shared.js" type="text/javascript"></script>
+	<script src="../../../Source/ClientUI/js/modules/infragistics.ui.scroll.js" type="text/javascript"></script>
+	<script src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.framework.js" type="text/javascript"></script>
+	<script src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.shared.js" type="text/javascript"></script>
+	<script src="../../../Source/ClientUI/js/modules/infragistics.ui.popover.js" type="text/javascript"></script>
+	<script src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.featurechooser.js" type="text/javascript"></script>
+	<script src="../../../Source/ClientUI/js/modules/infragistics.ui.notifier.js" type="text/javascript"></script>
+	<script src="../../../Source/ClientUI/js/modules/infragistics.ui.validator.js" type="text/javascript"></script>
+	<script src="../../../Source/ClientUI/js/modules/infragistics.ui.editors.js" type="text/javascript"></script>
+	<script src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.filtering.js" type="text/javascript"></script>
+	<script src="../../../Source/ClientUI/js/modules/infragistics.ui.tree.js" type="text/javascript"></script>
+	<script src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.groupby.js" type="text/javascript"></script>
+	<script src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.hiding.js" type="text/javascript"></script>
+	<script src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.cellmerging.js" type="text/javascript"></script>
+	<script src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.paging.js" type="text/javascript"></script>
+	<script src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.resizing.js" type="text/javascript"></script>
+	<script src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.rowselectors.js" type="text/javascript"></script>
+	<script src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.selection.js" type="text/javascript"></script>
+	<script src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.sorting.js" type="text/javascript"></script>
+	<script src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.summaries.js" type="text/javascript"></script>
+	<script src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.tooltips.js" type="text/javascript"></script>
+	<script src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.columnfixing.js" type="text/javascript"></script>
+	<script src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.multicolumnheaders.js" type="text/javascript"></script>
+	<script src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.columnmoving.js" type="text/javascript"></script>
+	<script src="../../../Source/ClientUI/js/modules/infragistics.ui.combo.js" type="text/javascript"></script>
+	<script src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.updating.js" type="text/javascript"></script>
+	<script src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.responsive.js" type="text/javascript"></script>
+	<script src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.appendrowsondemand.js" type="text/javascript"></script>
+</head>
+	<body>
+		<table id="grid"></table>
+		<script>
+			$(function () {
+				var northwindProductsJSON = [
+				{ "ID": 0, "Name": "Bread", "Description": "Whole grain bread", "ReleaseDate": "\/Date(694224000000)\/", "DiscontinuedDate": null, "Rating": 4, "Price": "2.5", "Category": { "ID": 0, "Name": "Food", "Active": true } },
+				{ "ID": 1, "Name": "Milk", "Description": "Low fat milk", "ReleaseDate": "\/Date(812505600000)\/", "DiscontinuedDate": null, "Rating": 3, "Price": "3.5", "Category": { "ID": 1, "Name": "Beverages", "Active": true } },
+				{ "ID": 2, "Name": "Vint Soda", "Description": "Americana Variety - Mix of 6 flavors", "ReleaseDate": "\/Date(970358400000)\/", "DiscontinuedDate": null, "Rating": 3, "Price": "20.9", "Category": { "ID": 1, "Name": "Beverages", "Active": true } },
+				{ "ID": 3, "Name": "Havina Cola", "Description": "The Original Key Lime Cola", "ReleaseDate": "\/Date(1128124800000)\/", "DiscontinuedDate": "\/Date(1159660800000)\/", "Rating": 3, "Price": "19.9", "Category": { "ID": 1, "Name": "Beverages", "Active": true } },
+				{ "ID": 4, "Name": "Fruit Punch", "Description": "Mango flavor, 8.3 Ounce Cans (Pack of 24)", "ReleaseDate": "\/Date(1041724800000)\/", "DiscontinuedDate": null, "Rating": 3, "Price": "22.99", "Category": { "ID": 1, "Name": "Beverages", "Active": false } },
+				{ "ID": 5, "Name": "Cranberry Juice", "Description": "16-Ounce Plastic Bottles (Pack of 12)", "ReleaseDate": "\/Date(1154649600000)\/", "DiscontinuedDate": null, "Rating": 3, "Price": "22.8", "Category": { "ID": 1, "Name": "Beverages", "Active": false }, },
+				{ "ID": 6, "Name": "Pink Lemonade", "Description": "36 Ounce Cans (Pack of 3)", "ReleaseDate": "\/Date(1162684800000)\/", "DiscontinuedDate": null, "Rating": 3, "Price": "18.8", "Category": { "ID": 1, "Name": "Beverages", "Active": false }, },
+				{ "ID": 7, "Name": "DVD Player", "Description": "1080P Upconversion DVD Player", "ReleaseDate": "\/Date(1163548800000)\/", "DiscontinuedDate": null, "Rating": 3, "Price": "35.88", "Category": { "ID": 2, "Name": "Electronics" }, "Active": false },
+				{ "ID": 8, "Name": "LCD HDTV", "Description": "42 inch 1080p LCD with Built-in Blu-ray Disc Player", "ReleaseDate": "\/Date(1210204800000)\/", "DiscontinuedDate": null, "Rating": 3, "Price": "1088.8", "Category": { "ID": 2, "Name": "Electronics", "Active": false } }
+				];
+
+				var northWindCategoriesJSON = [
+				   { "ID": 0, "Name": "Food" },
+				   { "ID": 1, "Name": "Beverages" },
+				   { "ID": 2, "Name": "Electronics" }
+				];
+
+
+
+				// ds.dataBind();
+
+				$("#grid").igGrid({
+					autoCommit: false,
+					height: "800px",
+					localSchemaTransform: true,
+					primaryKey: "ID",
+					width: '800px',
+					height: 400,
+					columns: [
+						 { headerText: "", key: "ID", dataType: "number", width: "200px" },
+						 { headerText: "Name", key: "Name", dataType: "string", width: "200px" },
+						 { headerText: "Description", key: "Description", dataType: "string", width: "200px" },
+						 {
+							headerText: "Category", key: "Category", dataType: "object", width: "200px", mapper: function (record) {
+								return record.Category.Name;
+							}
+
+						}
+					],
+					autoGenerateColumns: false,
+					dataSource: northwindProductsJSON,
+					features: [
+						{
+							name: "Filtering"
+						},
+						{
+							//GroupBy+ColumnFixing is not supported. So enable only one of them.
+							name: "ColumnFixing"
+						},
+						 {
+						 	name: "Sorting",
+						 	type: "local"
+						 },
+						 {
+						 	// name: "GroupBy"
+						 },
+						{
+							name: "Tooltips",
+							visibility: "always"
+						},
+						{
+							name: "Summaries"
+						},
+						{
+							name: "Updating",
+							editMode: "cell",
+							columnSettings: [
+								{
+									columnKey: "Category",
+									editorType: "combo",
+									editorOptions: {
+										dataSource: northWindCategoriesJSON,
+										textKey: "Name",
+										valueKey: "ID",
+										mode: "dropdown"
+									}
+								}
+							]
+						}
+					]
+				});
+			});
+		</script>
+	</body>
+</html>

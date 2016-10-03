@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.WorksheetProtectedRange" version="">
+  <overview>
+    <description>エンド ユーザーによって編集可能なワークシートのセルの範囲を表します。</description>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.WorksheetProtectedRange" isConstructor="true">
+      <description><![CDATA[新しい <a href="ig.excel.WorksheetProtectedRange.html">WorksheetProtectedRange</a> を初期化します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="title" type="string" optional="false">範囲の名前。</param>
+    </method>
+    <method name="hasPassword">
+      <description>範囲に関連付けられたパスワードがある場合、True を返します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="isProtected">
+      <description>範囲が現在にロックされたかどうかを示すブール値を返します。</description>
+      <remarks><![CDATA[<p class="body">関連付けられた Worksheet が保護される場合、パスワードを持つ範囲は、保護解除されたまでに保護として設定されます。</p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="ranges">
+      <description>ワークシートが保護される場合、編集可能な範囲のコレクションを返します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="title" overloadId="0">
+      <description>範囲の名前を返します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="title" overloadId="1">
+      <description>範囲の名前を設定します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+      </param>
+    </method>
+    <method name="worksheet">
+      <description>編集範囲が関連付けられているワークシートを返します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+  </methods>
+</class>

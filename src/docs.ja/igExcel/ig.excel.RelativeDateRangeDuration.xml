@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.RelativeDateRangeDuration" version="" isEnum="true">
+  <overview>
+    <description><![CDATA[<a href="ig.excel.RelativeDateRangeFilter.html">RelativeDateRangeFilter</a> によって絞り込める各種期間を表します。]]></description>
+    <seealsos>
+      <seealso type="ig.excel.RelativeDateRangeFilter" method="duration" overloadId="0" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="day" type="ig.excel.RelativeDateRangeDuration" isStatic="true" defValue="0">
+      <description>許容値の期間は 1 日です。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="month" type="ig.excel.RelativeDateRangeDuration" isStatic="true" defValue="2">
+      <description>許容値の期間は 1 か月です。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="quarter" type="ig.excel.RelativeDateRangeDuration" isStatic="true" defValue="3">
+      <description>許容値の期間は 1 四半期です。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="week" type="ig.excel.RelativeDateRangeDuration" isStatic="true" defValue="1">
+      <description>許容値の期間は 1 週間です。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="year" type="ig.excel.RelativeDateRangeDuration" isStatic="true" defValue="4">
+      <description>許容値の期間は 1 年です。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

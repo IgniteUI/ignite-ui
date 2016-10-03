@@ -1,0 +1,135 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Sample</title>
+	<script type="text/javascript" src="http://code.jquery.com/jquery-1.7.2.min.js"></script>
+    <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.18/jquery-ui.min.js"></script>
+	<script type="text/javascript" src="http://localhost/modernizr.custom.js"></script>
+	
+	<!--CSS Debug-->
+    <link type="text/css" href="http://localhost/ig_ui12.2/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link type="text/css" href="http://localhost/ig_ui12.2/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" /> 
+    <link type="text/css" href="http://localhost/ig_ui12.2/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" /> 
+    <link type="text/css" href="http://localhost/ig_ui12.2/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+	<link type="text/css" href="http://localhost/ig_ui12.2/css/structure/modules/infragistics.ui.validator.css" rel="stylesheet" />
+    <link type="text/css" href="http://localhost/ig_ui12.2/css/structure/jquery.ui.datepicker.css" rel="stylesheet" />
+    
+ 	
+	<!--EN Localization-->
+	
+	<script type="text/javascript" src="http://localhost/ig_ui12.2/js/modules/i18n/infragistics.dataSource-en.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui12.2/js/modules/i18n/infragistics.ui.grid-en.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui12.2/js/modules/i18n/infragistics.ui.editors-en.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui12.2/js/modules/i18n/infragistics.ui.validator-en.js"></script>
+
+	<!--/EN Localization-->
+	
+	<!--JS Debug-->
+    <script type="text/javascript" src="http://localhost/ig_ui12.2/js/modules/infragistics.util.js"></script>
+    <script type="text/javascript" src="http://localhost/ig_ui12.2/js/modules/infragistics.dataSource.js"></script>
+    <script type="text/javascript" src="http://localhost/ig_ui12.2/js/modules/infragistics.ui.shared.js"></script>
+    <script type="text/javascript" src="http://localhost/ig_ui12.2/js/modules/infragistics.ui.grid.framework.js"></script>
+    <script type="text/javascript" src="http://localhost/ig_ui12.2/js/modules/infragistics.ui.editors.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui12.2/js/modules/infragistics.ui.validator.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui12.2/js/modules/infragistics.ui.grid.updating.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui12.2/js/modules/infragistics.ui.grid.tooltips.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui12.2/js/modules/infragistics.ui.grid.summaries.js"></script>
+    <script type="text/javascript" src="http://localhost/ig_ui12.2/js/modules/infragistics.ui.grid.sorting.js"></script>
+    <script type="text/javascript" src="http://localhost/ig_ui12.2/js/modules/infragistics.ui.grid.selection.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui12.2/js/modules/infragistics.ui.grid.rowselectors.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui12.2/js/modules/infragistics.ui.grid.resizing.js"></script>
+    <script type="text/javascript" src="http://localhost/ig_ui12.2/js/modules/infragistics.ui.grid.paging.js"></script>
+    <script type="text/javascript" src="http://localhost/ig_ui12.2/js/modules/infragistics.ui.grid.hiding.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui12.2/js/modules/infragistics.ui.grid.featurechooser.js"></script>
+    <script type="text/javascript" src="http://localhost/ig_ui12.2/js/modules/infragistics.ui.grid.filtering.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui12.2/js/modules/infragistics.ui.grid.groupby.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui12.2/js/modules/infragistics.ui.grid.multicolumnheaders.js"></script>	
+	<script type="text/javascript" src="http://localhost/ig_ui12.2/js/modules/infragistics.templating.js"></script>
+	
+    <script type="text/javascript">
+		
+		function generateColumns(isMCH) {
+			var number=0, i, column={}, columns=[];
+			if(isMCH) {
+				for(k=0;k<10;k++){
+					column = {headerText: "Root"+number,group:[]};
+					for(j=0;j<10;j++){
+						column.group.push({headerText: "Group"+number,group:[]});
+						for(i=0;i<10;i++){
+							column.group[j].group.push({ headerText: "Col "+number, key:"col"+number, width: "70px", dataType: "string"});
+							number++;
+						}					
+					}
+					columns.push(column);
+				}
+			}else{
+				for(i=0;i<1000;i++){
+					columns.push({ headerText: "Col "+number, key:"col"+number, width: "70px", dataType: "string"});
+					number++;
+				}	
+			}
+			return columns;
+		}
+		
+		function generateRecord() {
+			var i,dataSource=[], data=[];
+			for(i=0;i<1000;i++){
+				data["col"+i]=i;
+				if(i%50 == 0) {
+					dataSource.push(data);
+				}
+			}
+			return dataSource;
+		}
+		
+        $(function () {
+			
+			var dataSource = generateRecord();
+			var columns = generateColumns(true);			
+			
+			$('#grid1').igGrid({				
+				autoGenerateColumns: false,
+				showHeader: true,
+				height: "400px",
+				rendering: function(evt, ui) {
+					startTime = +new Date();
+				},
+				rendered: function(evt, ui) {
+					endTime = +new Date();
+					diff = endTime - startTime;
+					$("#a").append("Grid renders for " + diff);
+				},
+				headerRendering: function(evt, ui) {
+					startTime = +new Date();
+				},
+				headerRendered: function(evt, ui) {
+					endTime = +new Date();
+					diff = endTime - startTime;
+					$("#b").append("Headers render for " + diff);
+				},					
+				features: [
+					{
+						name: "MultiColumnHeaders"
+					}
+				],
+				columns: columns,
+				defaultColumnWidth: 100,
+				dataSourceType: 'json',
+				dataSource: dataSource,
+				tabIndex: 1
+            });
+        });
+    </script>
+	<style type="text/css">
+		body
+		{
+			font-size:12px;
+		}
+	</style>
+</head>
+<body>
+    <table id="grid1"></table>
+	<br /><a id="a"></a>
+	<br /><a id="b"></a>
+</body>
+</html>

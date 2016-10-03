@@ -1,0 +1,148 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.NamedReference" version="">
+  <overview>
+    <description>Represents a named reference defined in the workbook.</description>
+    <remarks><![CDATA[<p class="body">
+    Named references allow for names to be used in formulas instead of complex formulas or cell references.
+    For example, instead of using the formula =SUM(E1:E20), a named reference with a name of 'Sales' can be 
+    defined to point to the range of E1:E20 (the named reference's formula would be defined like this: 
+    =Sheet1!$E$1:$E$20). Then the original formula could be expressed as =SUM(Sales).
+    </p>
+    <p class="body">
+    Each named reference has an associated scope, which can either be the <a href="ig.excel.NamedReference.html#methods:workbook">NamedReference.workbook</a> 
+    to which the named reference belongs or one of the <a href="ig.excel.Worksheet.html">Worksheet</a> instances in the Workbook. The scope 
+    determines how the name must be referenced in formulas for different cells. A scope of the workbook means
+    the named reference must be accessed by a formula in any cell of the workbook by specifying only the name.
+    A scope of the worksheet means formulas used in other worksheets must reference the name by first 
+    specifying the worksheet scope, such as =SUM( Sheet2!Sales ). If the formula is in the same worksheet as 
+    the scope of the named reference, the formula can reference the name with or without the worksheet name.
+    </p>
+    <p class="body">
+    Named references from external workbooks must always be referenced with the scope first. If the named 
+    reference's scope is the external workbook, the name is accessed by specifying the workbook file name
+    followed by the name, such as in the following formula: ='C:\ExternalWorkbook.xls'!SalesTax. If the named
+    reference has a scope of a worksheet in the workbook, it is referenced by specifying the file name, 
+    worksheet, and name: ='C:\[ExternalWorkbook.xls]Sheet1'!SalesTax.
+    </p>
+    <p class="body">
+    Named references with different scopes can have the same names, but if two named references have the same
+    scope, they must have case-insensitively unique names.
+    </p>]]></remarks>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="formula">
+      <description>Gets the formula which defines the named reference.</description>
+      <seealsos>
+        <seealso type="ig.excel.NamedReference" method="setFormula" overloadId="1" />
+        <seealso type="ig.excel.NamedReference" method="setFormula" overloadId="2" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">The formula which defines the named reference.</returns>
+    </method>
+    <method name="isSimpleReferenceFormula">
+      <description><![CDATA[Gets the value indicating whether the <a href="ig.excel.NamedReference.html#methods:formula">NamedReference.formula</a> is a simple formula referring to a single cell, a single region, 
+    or multiple regions in the same workbook as the named reference.]]></description>
+      <remarks><![CDATA[<p class="body">
+    If the reference is surrounded by parentheses or whitespace or the named reference has some other complex formula this will 
+    return false.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="referencedCell">
+      <description><![CDATA[Gets the <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> referenced by the <a href="ig.excel.NamedReference.html#methods:formula">NamedReference.formula</a>.]]></description>
+      <remarks><![CDATA[<p class="body">
+    If named reference is a reference to one or more regions, this will return null.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.NamedReference" method="isSimpleReferenceFormula" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="referencedRegion">
+      <description><![CDATA[Gets the <a href="ig.excel.WorksheetRegion.html">WorksheetRegion</a> referenced by the <a href="ig.excel.NamedReference.html#methods:formula">NamedReference.formula</a>.]]></description>
+      <remarks><![CDATA[<p class="body">
+    If the named reference is a reference to a single cell or multiple regions, this will return null.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.NamedReference" method="isSimpleReferenceFormula" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="referencedRegions">
+      <description><![CDATA[Gets the array of <a href="ig.excel.WorksheetRegion.html">WorksheetRegion</a> instances referenced by the <a href="ig.excel.NamedReference.html#methods:formula">NamedReference.formula</a>.]]></description>
+      <remarks><![CDATA[<p class="body">
+    If the named reference is a reference to a single cell or region, this will return null.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.NamedReference" method="isSimpleReferenceFormula" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="setFormula" overloadId="1">
+      <description>Sets the formula for a named reference.</description>
+      <remarks><![CDATA[<p class="body">
+    The formula will be parsed using the <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> of the <a href="ig.excel.NamedReference.html#methods:workbook">NamedReference.workbook</a> 
+    to which the NamedReference is applied. If the NamedReference has been removed from its collection, the A1 reference mode 
+    will be used to parse the formula.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.NamedReference" method="formula" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">formula is null or empty.</exception>
+        <exception name="ig.ArgumentException"><![CDATA[formula is not a valid formula. The inner exception will contain the <a href="ig.excel.FormulaParseException.html">FormulaParseException</a>
+    describing the reason the formula was not valid.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="formula" type="string" optional="false">The string containing the formula value.</param>
+    </method>
+    <method name="setFormula" overloadId="2">
+      <description>Sets the formula for a named reference.</description>
+      <seealsos>
+        <seealso type="ig.excel.NamedReference" method="formula" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">formula is null or empty.</exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[cellReferenceMode is not defined in the <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> enumeration.]]></exception>
+        <exception name="ig.ArgumentException"><![CDATA[formula is not a valid formula. The inner exception will contain the <a href="ig.excel.FormulaParseException.html">FormulaParseException</a>
+    describing the reason the formula was not valid.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="formula" type="string" optional="false">The string containing the formula value.</param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">The mode used to interpret cell references in the formula.</param>
+    </method>
+    <method name="setFormula" overloadId="3">
+      <description>Sets the formula for a named reference.</description>
+      <seealsos>
+        <seealso type="ig.excel.NamedReference" method="formula" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">formula is null or empty.</exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[cellReferenceMode is not defined in the <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> enumeration.]]></exception>
+        <exception name="ig.ArgumentException"><![CDATA[formula is not a valid formula. The inner exception will contain the <a href="ig.excel.FormulaParseException.html">FormulaParseException</a>
+    describing the reason the formula was not valid.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="formula" type="string" optional="false">The string containing the formula value.</param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">The mode used to interpret cell references in the formula.</param>
+      <param name="culture" type="string" optional="false">The culture used to parse the formula.</param>
+    </method>
+    <method name="toString" overloadId="0">
+      <description>Gets the string representation of the named reference.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">The string representation of the named reference.</returns>
+    </method>
+  </methods>
+</class>

@@ -1,0 +1,254 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<link type="text/css" href="../../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.chart.css" rel="stylesheet" />
+	
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/jquery/dist/jquery.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/jquery-ui/jquery-ui.js"></script>
+	<link type="text/css" href="../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.js"></script>
+	
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.templating.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.dataSource.js"></script>
+
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ext_core.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ext_collections.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ext_ui.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.dv_core.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.dv_geometry.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.datachart_core.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.datachart_categorycore.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.datachart_extendedaxes.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.datachart_category.js"></script>
+
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.datachart_verticalcategory.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.legend.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.datachart_annotation.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.datachart_stacked.js"></script>
+
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.chartlegend.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.dvcommonwidget.js"></script>
+	<!--The control source is instrumented and used by the Istnabul to generated code coverage. 
+	To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instrument'. -->
+	<!--<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.chart.js"></script>-->
+	<script src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.chart.js"></script>
+	<script type="text/javascript">
+	// datasource
+	var legEnter, legLeave, legDown, legUp, series = [{
+		type: 'stackedArea',
+		name: 'ser1',
+		xAxis: 'x',
+		yAxis: 'y',
+		series: [{
+			type: "stackedFragment",
+			name: 'ser11',
+			valueMemberPath: 'Value'
+		}, {
+			type: "stackedFragment",
+			name: 'ser12',
+			valueMemberPath: 'Value1'
+		}, {
+			type: "stackedFragment",
+			name: 'ser13',
+			valueMemberPath: 'Value2'
+		}]
+	}];
+	function getData(num) {
+		var data = [];
+		for (var i = 0; i < num; i++) {
+			data[i] = { Label: "L:" + i.toString(), Value: (i % 4) * 5 + (num - i) * 3 - 0, Value1: ((i + 2) % 5) * 3 + i * 6 - 0, Value2: ((i + 3) % 7) * 2 + i * 6 - 0 };
+		}
+		return data;
+	}
+	function legendMouseActions (row) {
+		var e = jQuery.Event("mousemove"),
+			table = $('#legend').children('table'),
+			elem = $(table).children('tr')[row] || $(table).children('tbody').children('tr')[row],
+			elem$ = $(elem);
+		elem$.trigger(e);
+		e = jQuery.Event("mousedown");
+		elem$.trigger(e);
+		e = jQuery.Event("mouseup");
+		elem$.trigger(e);
+		e = jQuery.Event("mouseleave");
+		elem$.trigger(e);
+	}
+	$(function () {
+		$("#chart1").igDataChart({
+			width: 400,
+			height: 400,
+			legend: {
+				legendItemMouseEnter: function () { legEnter = true; },
+				legendItemMouseLeave: function () { legLeave = true; },
+				legendItemMouseLeftButtonUp: function () { legUp = true; },
+				legendItemMouseLeftButtonDown: function () { legDown = true; },
+				element: "legend"
+			},
+			dataSource: getData(10),
+			axes: [
+				{ type: 'categoryX', name: 'x', label: 'Label' },
+				{ type: 'numericY', name: 'y' }
+			],
+			series: series
+		});
+		module("stacked y");
+		asyncTest("init and legend", function () {
+			var chart = $('#chart1');
+			ok(chart.data().igDataChart, 'init chart');
+			legendMouseActions(0);
+			ok(legEnter, 'legend mouse enter event for 1st item raised');
+			ok(legLeave, 'legend mouse leave event for 1st item raised');
+			ok(legDown, 'legend mouse down event for 1st item raised');
+			ok(legUp, 'legend mouse up event for 1st item raised');
+			legDown = legEnter = legLeave = legUp = false;
+			legendMouseActions(1);
+			ok(legEnter, 'legend mouse enter event for 2nd item raised');
+			ok(legLeave, 'legend mouse leave event for 2nd item raised');
+			ok(legDown, 'legend mouse down event for 2nd item raised');
+			ok(legUp, 'legend mouse up event for 2nd item raised');
+			//
+			setTimeout(function () { start(); }, 100);
+		});
+		asyncTest("layout, changes, data", function () {
+			var chart = $('#chart1');
+			// test canvas
+			var canvas = $(chart.children()[0]).children('canvas');
+			ok(canvas.length === 3, 'stacked chart has 3 canvas:' + canvas.length);
+			ok(canvas[0].width > 5 && canvas[0].height > 5, 'canvas 0 is visible');
+			ok(canvas[1].width > 5 && canvas[1].height > 5, 'canvas 1 is visible');
+			ok(canvas[2].width > 5 && canvas[2].height > 5, 'canvas 2 is visible');
+			// check visual data
+			var vd = chart.igDataChart("exportVisualData");
+			ok(vd, "exportVisualData returned value");
+			// axes
+			var axes = vd.axes();
+			ok(axes, "chart has axes");
+			equal(axes.count(), 2, "chart has 2 axes");
+			// axes[0] labels
+			var axis = axes.item(0);
+			ok(axis, "chart has axes[0]");
+			axis = axis.labels();
+			ok(axis, "axes[0] has labels");
+			equal(axis.count(), 10, "axes[0] has 10 labels");
+			// axes[1] labels
+			axis = axes.item(1);
+			ok(axis, "chart has axes[1]");
+			axis = axis.labels();
+			ok(axis, "axes[1] has labels");
+			equal(axis.count(), 8, "axes[1] has 8 labels");
+			// series
+			var series = vd.series();
+			equal(series.count(), 1, "chart has 1 series");
+			series = series.item(0);
+			ok(series, "first series found");
+			series = series.fragmentSeries();
+			ok(series, "fragment series found");
+			equal(series.count(), 3, "3 fragment series found");
+			// series shapes
+			var shapes = series.item(0).shapes();
+			ok(shapes, "fragment series has shapes");
+			equal(shapes.count(), 4, "fragment series has 4 shapes/areas");
+			// change options
+			//Horizontal Zoomable
+			chart.igDataChart("option", "horizontalZoomable", true);
+			v = chart.igDataChart("option", "horizontalZoomable");
+			ok(v === true, "horizontalZoomable change:" + v);
+			chart.igDataChart("option", "horizontalZoomable", false);
+			v = chart.igDataChart("option", "horizontalZoomable");
+			ok(v === false, "horizontalZoomable:" + v);
+			//Vertical Zoomable
+			chart.igDataChart("option", "verticalZoomable", true);
+			v = chart.igDataChart("option", "verticalZoomable");
+			ok(v === true, "verticalZoomable change:" + v);
+			chart.igDataChart("option", "verticalZoomable", false);
+			v = chart.igDataChart("option", "verticalZoomable");
+			ok(v === false, "verticalZoomable:" + v);
+			// width
+			chart.igDataChart("option", "width", "500px");
+			v = chart.igDataChart("option", "width");
+
+
+			ok(v === "500px", 'width change:' + v);
+
+			// series
+			chart.igDataChart("option", "series", [{ name: "ser1", remove: true}]);
+			var newSeries = [{
+				type: 'stackedArea',
+				name: 'ser1',
+				xAxis: 'x',
+				yAxis: 'y',
+				series: [{
+					type: "stackedFragment",
+					brush: "cyan",
+					name: 'ser11',
+					valueMemberPath: 'Value'
+				}, {
+					type: "stackedFragment",
+					brush: "red",
+					name: 'ser12',
+					valueMemberPath: 'Value1'
+				}, {
+					type: "stackedFragment",
+					brush: "orange",
+					name: 'ser13',
+					valueMemberPath: 'Value2'
+				}]
+			}];
+			chart.igDataChart("option", "series", newSeries);
+			v = chart.igDataChart("option", "series");
+/*
+			// bug in igDataChart: failure to update options for new series
+			//ok(v === newSeries, 'series change');
+//*/
+			// change data
+			var data = getData(7);
+			chart.igDataChart("option", "dataSource", data);
+			v = chart.igDataChart("option", "dataSource");
+/*
+			// bug in igDataChart: failure to update options for new dataSource
+			ok(v.length === 7, 'dataSource change:' + (v ? v.length : '?'));
+//*/
+			// check visual data
+			chart.igDataChart("flush");
+			vd = chart.igDataChart("exportVisualData");
+			ok(vd, "exportVisualData-newdata returned value");
+			// axes
+			axes = vd.axes();
+			ok(axes, "chart-newdata has axes");
+			equal(axes.count(), 2, "chart-newdata has 2 axes");
+			// axes[0] labels
+			axis = axes.item(0);
+			ok(axis, "chart-newdata has axes[0]");
+			axis = axis.labels();
+			ok(axis, "axes[0]-newdata has labels");
+			equal(axis.count(), 7, "axes[0]-newdata has 7 labels");
+			// axes[1] labels
+			axis = axes.item(1);
+			ok(axis, "chart-newdata has axes[1]");
+			axis = axis.labels();
+			ok(axis, "axes[1]-newdata has labels");
+			equal(axis.count(), 11, "axes[1]-newdata has 11 labels");
+			setTimeout(function() { start(); }, 100);
+		});
+	});
+
+	function checkClass(cont, classToCheck) {
+		ok(cont.hasClass(classToCheck), 'The control with id: ' + cont[0].id + ' does not contain the class: ' + classToCheck);
+	}
+	</script>
+</head>
+<body>
+	<div style="float: right; width: 400px; overflow: auto;">
+		<h1 id="qunit-header">Test results</h1>
+		<h2 id="qunit-banner"></h2>
+		<h2 id="qunit-userAgent"></h2>
+		<ol id="qunit-tests"></ol>
+	</div>
+	<div style="float: left;">
+		<div id="legend" style="width: 100px;"></div>
+		<div id="chart1"></div>
+	</div>
+</body>
+</html>

@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.FormattedStringFont" version="">
+  <overview>
+    <description><![CDATA[<a href="ig.excel.FormattedStringFont.html#methods:formattedString">FormattedStringFont.formattedString</a> の文字の範囲の書式を制御します。]]></description>
+    <remarks><![CDATA[<p class="body">
+    文字列の書式は、Microsoft Excel と同様の方式で制御されます。Excel では、ユーザーはテキストの一部分を選択し、選択したテキストのさまざまな書式プロパティを設定します。 
+    </p>
+    <p class="body">
+    <a href="ig.excel.FormattedStringFont.html#methods:formattedString">FormattedStringFont.formattedString</a> では、文字列の一部分は <a href="ig.excel.FormattedString.html#methods:getFont.0">GetFont(int)</a> または <a href="ig.excel.FormattedString.html#methods:getFont.1">GetFont(int,int)</a> で呼び出すことによって選択されます。書式プロパティは、返される FormattedStringFont で設定され、フォントの選択範囲のすべての文字がこれらのプロパティで指定されます。
+    </p>
+    <p class="body">
+    FormattedStringFont の書式プロパティを取得すると、フォントの選択範囲で最初の文字の書式を返します。これは Excel と似ており、セルのテキストが選択されると、選択範囲の最初の文字の書式を反映するために書式インタフェースを更新します。
+    </p>]]></remarks>
+    <seealsos />
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="formattedString">
+      <description>このフォントで制御される書式化された文字列を取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.FormattedString">このフォントで制御される書式化された文字列。</returns>
+    </method>
+  </methods>
+</class>

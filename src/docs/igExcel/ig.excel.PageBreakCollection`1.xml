@@ -1,0 +1,101 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.PageBreakCollection`1" version="">
+  <overview>
+    <description><![CDATA[Base class for the collections of horizontal and vertical page breaks on a <a href="ig.excel.PageBreakCollection`1.html#methods:worksheet">PageBreakCollection`1.worksheet</a>.]]></description>
+    <seealsos>
+      <seealso type="ig.excel.PrintOptions" method="horizontalPageBreaks" overloadId="0" />
+      <seealso type="ig.excel.PrintOptions" method="verticalPageBreaks" overloadId="0" />
+      <seealso type="ig.excel.HorizontalPageBreakCollection" />
+      <seealso type="ig.excel.VerticalPageBreakCollection" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="add">
+      <description><![CDATA[Adds a page break to the <a href="ig.excel.PageBreakCollection`1.html#methods:worksheet">PageBreakCollection`1.worksheet</a>.]]></description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="insertPageBreak" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="insertPageBreak" overloadId="1" />
+        <seealso type="ig.excel.PrintOptions" method="insertPageBreak" overloadId="2" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">Occurs when pageBreak is null.</exception>
+        <exception name="ig.ArgumentException">Occurs when pageBreak overlaps with another page break already in the collection.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="pageBreak" type="ig.excel.T" optional="false">The page break to add to the Worksheet.</param>
+    </method>
+    <method name="clear">
+      <description>Clears the collection of page breaks.</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="clearPageBreaks" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="contains">
+      <description><![CDATA[Determines whether the specified page break exists on the <a href="ig.excel.PageBreakCollection`1.html#methods:worksheet">PageBreakCollection`1.worksheet</a>.]]></description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">Occurs when pageBreak is null.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="pageBreak" type="ig.excel.T" optional="false">The page break to test.</param>
+      <returns returnType="boolean">True if the page break is on the Worksheet; False otherwise.</returns>
+    </method>
+    <method name="count">
+      <description>Gets the number of page breaks in this collection.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="indexOf">
+      <description>Gets the 0-based index of the specified page break.</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">Occurs when pageBreak is null.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="pageBreak" type="ig.excel.T" optional="false">The page break for which the index should be obtained.</param>
+      <returns returnType="number">The 0-based index of the page break or -1 if the page break is no tin the collection.</returns>
+    </method>
+    <method name="item">
+      <description>Gets the page break at the specified index.</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[Occurs when index is less than 0 or greater than of equal to <a href="ig.excel.PageBreakCollection`1.html#methods:count">PageBreakCollection`1.count</a>.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">The index of the page break to get.</param>
+      <returns returnType="ig.excel.T"><![CDATA[A <a href="ig.excel.PageBreak.html">PageBreak</a>-derived instance.]]></returns>
+    </method>
+    <method name="remove">
+      <description><![CDATA[Removes the specified page break from the <a href="ig.excel.PageBreakCollection`1.html#methods:worksheet">PageBreakCollection`1.worksheet</a>.]]></description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="clearPageBreaks" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">Occurs when pageBreak is null.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="pageBreak" type="ig.excel.T" optional="false">The page break which should be removed.</param>
+      <returns returnType="boolean">True if the page break was contained on the Worksheet before removal; False otherwise.</returns>
+    </method>
+    <method name="removeAt">
+      <description>Removes the page break at the specified index.</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="clearPageBreaks" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">Occurs when index is less than zero or greater than or equal to the number of page breaks in the collection.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">The 0-based index of the page break to remove.</param>
+    </method>
+  </methods>
+</class>

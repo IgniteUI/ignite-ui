@@ -1,0 +1,186 @@
+<!DOCTYPE html PUBLIC "//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<title>Test GroupBy + RowSelectors</title>
+	<link type="text/css" href="../../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
+
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery/dist/jquery.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery-tmpl/jquery.tmpl.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery-ui/jquery-ui.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.js"></script>
+
+
+	<link type="text/css" href="../../../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.tree.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
+
+	<!--<script type="text/javascript" src="../../qunit/jquery.js"></script>
+	<script type="text/javascript" src="../../qunit/jquery.tmpl.js"></script>
+	<script type="text/javascript" src="../../qunit/jquery-ui.js"></script>-->
+
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.dataSource-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.editors-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.validator-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.tree-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.popover-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.notifier-en.js"></script>
+
+
+	<!--JS Debug-->
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.dataSource.js"></script>
+	<!--<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.dataSource.js"></script>-->
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.shared.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.popover.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.notifier.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.framework.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.shared.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.editors.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.validator.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.hierarchical.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.updating.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.tooltips.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.summaries.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.sorting.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.selection.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.rowselectors.js"></script>
+	<!--<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.selection.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.rowselectors.js"></script>-->
+
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.resizing.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.paging.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.hiding.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.featurechooser.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.filtering.js"></script>
+	<!--<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.filtering.js"></script>-->
+	<!--The control source is instrumented and used by the Istnabul to generated code coverage.
+	To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instrument'. -->
+	<!--<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.groupby.js"></script>-->
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.groupby.js"></script>
+
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.tree.js"></script>
+	<script type="text/javascript" src="../common.js"></script>
+	<script type="text/javascript">
+		
+		$(function () {
+			function getSelectAllBtn(gridId) {
+				gridId = gridId || "grid";
+				return $("#" + gridId + "_container")
+					.find("[name=hchk]");
+			}
+			function toggleSelectAllBtn(gridId) {
+				getSelectAllBtn(gridId).click()
+			}
+			function isCheckedSelectAllBtn(gridId) {
+				// returns true if header checkbox (which selects all rows) is checked
+				return getSelectAllBtn(gridId)
+						.attr("data-chk") === "on";
+			}
+
+			module("GroupBy + RowSelectors", {
+				setup: function () {
+					var opts = {
+						features: [
+							{
+								name: "GroupBy"
+							},
+							{
+								name: "Selection",
+								mode: "row",
+								multipleSelection: true
+							},
+							{
+								name: "RowSelectors",
+								enableCheckBoxes: true,
+								enableRowNumbering: false
+							}
+						]
+					};
+					//pause testing until grids are initialized
+					createGrid(opts, "grid", 20);
+				},
+				teardown: function () {
+				}
+			});
+			test("Test multipleSelection: true, rowVirtualization: false", function () {
+				var $grid = $("#grid");
+				// select all rows
+				toggleSelectAllBtn();
+				$grid.igGridGroupBy("groupByColumn", "ProductID");
+				ok($grid.find("tr[aria-selected=true]").length === 20 &&
+					$grid.find("tr[data-grouprow][aria-selected=true]").length === 0 &&
+					isCheckedSelectAllBtn(),
+					"Only data recrods should be selected");
+			});
+			module("GroupBy + RowSelectors + rowVirtualization", {
+				setup: function () {
+					var opts = {
+						rowVirtualization: true,
+						virtualizationMode: "continuous",
+						features: [
+							{
+								name: "GroupBy"
+							},
+							{
+								name: "Selection",
+								mode: "row",
+								multipleSelection: true
+							},
+							{
+								name: "RowSelectors",
+								enableCheckBoxes: true,
+								enableRowNumbering: false
+							}
+						]
+					};
+					//pause testing until grids are initialized
+					createGrid(opts, "grid", 100);
+				},
+				teardown: function () {
+				}
+			});
+			test("Test rowselectors + rowVirtualization", function () {
+				var $trs, $grid = $("#grid");
+				// select all rows
+				toggleSelectAllBtn();
+				$grid.igGridGroupBy("groupByColumn", "ProductID");
+				ok($grid.find("tr[aria-selected=true][data-grouprow]").length === 0 &&
+					$grid.find("tr[aria-selected=true]:not([data-grouprow])").length > 1 &&
+					isCheckedSelectAllBtn(),
+					"Test selected rows");
+				// scroll to bottom 
+				$("#grid_scrollContainer").scrollTop(2000000);
+				$("#grid_scrollContainer").scrollTop(0);
+				stop();
+				setTimeout(function () {
+					start();
+					$trs = getRows();
+					ok(isSelectedElement($trs.eq(0)) === false &&
+						$grid.find("tr[aria-selected=true][data-grouprow]").length === 0 &&
+						isSelectedElement($trs.eq(1)) === true &&
+						isCheckedSelectAllBtn(),
+						"Second row should be selected");
+					toggleSelectAllBtn(); // deselect all rows
+					ok($grid.find("tr[aria-selected=true]").length === 0 &&
+						!isCheckedSelectAllBtn(),
+					"");
+				}, 1000);
+			});
+		});
+	</script>
+</head>
+<body>
+	<div id="testbed" style="float: left;"></div>
+	<div style="float:right;width:400px;overflow:auto;">
+		<h1 id="qunit-header">Test results</h1>
+		<h2 id="qunit-banner"></h2>
+		<h2 id="qunit-userAgent"></h2>
+		<ol id="qunit-tests"></ol>
+	</div>
+</body>
+</html>

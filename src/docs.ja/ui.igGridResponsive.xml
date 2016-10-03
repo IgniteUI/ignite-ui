@@ -1,0 +1,693 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<widget name="ui.igGridResponsive" version="16.1.20161.156">
+  <overview>
+    <description><![CDATA[ 
+<p>igGrid のレスポンシブ Web デザイン (RWD) モード機能は、さまざまなデバイスでのユーザー エクスペリエンスを向上するためにレスポンシブ Web デザインの概念を採用します。レスポンシブ Web デザイン モードは、複数の画面サイズとフォーム ファクターを単一のコード ベースとデザインでサポートします。 
+RWD モードでは、グリッドをデバイスの画面サイズに合わせるには以下の構成のどちらかを設定します：</p>
+<ul>
+<li>列の自動非表示（RWD モードの列非表示機能で構成できます。）</li>
+<li>グリッドのテンプレートで実装できる構造変更及び書式変更</li>
+</ul>
+<p>このため、RWD モードが有効になる際、 RWD モード機能でサポートされる定義済みのグリッド テンプレートは igGrid のテンプレートを置き換えます。テンプレートの使用は、行の非表示、異なるフォント及びフォントサイズの使用、複数の行/列の結合など、広範な機能を提供します。
+RWD モードは、グリッドを異なる画面サイズに対応させる色々な調整をサポートします。一意の名前を持つ一連の定義済みの調整を「RWD モード プロファイル」と呼びます。各プロファイルは特定の画面サイズの範囲に対して有効になります。異なる画面サイズは異なるデバイス タイプに関連付けられているため、実際に、RWD モード プロファイルはデバイス タイプに関連付けられています。</p>
+<p>igGrid コントロールはデバイスの画面の幅に基づいた 3つの定義済みの RWD モードを持っています。これらのプロファイルは CSS3 メディア クエリでアクティブになります：</p>
+<ul>
+<li>Phone - 画面の幅が 767 ピクセル以下の場合。使用可能な規定 CSS クラスは： ui-visible-phone と ui-hidden-phone です。プロフィールの名前は "phone" です。</li>
+<li>Tablet - 画面の幅が 768 ピクセル以上 979 ピクセル以下の場合。使用可能な規定 CSS クラスは： ui-visible-tablet と ui-hidden-tablet です。プロフィールの名前は "tablet" です。</li>
+<li>Desktop - 画面の幅が 980 ピクセル以上の場合。使用可能な規定 CSS クラスは： ui-visible-desktop と ui-hidden-desktop です。プロフィールの名前は "desktop" です。</li></li>
+</ul>
+<p>この API のクラス、オプション、イベント、メソッド、およびテーマに関するさらに詳しい情報は上の関連するタブの下で入手可能です。</p>
+<p>次のコード スニペットは、igGrid コントロールを複数列ヘッダーの機能と初期化する方法を示します。</p>
+<p>この API を使用した作業方法の詳細については<a href="http://jp.igniteui.com/help/iggrid-multicolumnheaders-multicolumnheaders" target="_blank">ここ</a>をクリックしてください。igGrid コントロールの必要なスクリプトおよびテーマを参照する方法については、
+      <a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources">「Ignite UI で JavaScript リソースを使用する」</a>および <a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming">Ignite UI のスタイル設定とテーマ</a>を参照してください。</p>
+        ]]></description>
+    <screenshot src="images/igGridResponsive.jpg" />
+    <codeSamples><![CDATA[ 
+<!doctype html>
+<html>
+<head>
+    <!-- Infragistics Combined CSS -->
+    <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+    <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Combined Scripts -->
+    <script src="js/infragistics.core.js" type="text/javascript"></script>
+    <script src="js/infragistics.lob.js" type="text/javascript"></script>
+    <script type="text/javascript">
+        var products = [
+            { "ProductID": 1, "Name": "Adjustable Race", "ProductNumber": "AR-5381" },
+            { "ProductID": 2, "Name": "Bearing Ball", "ProductNumber": "BA-8327" },
+            { "ProductID": 3, "Name": "BB Ball Bearing", "ProductNumber": "BE-2349" },
+            { "ProductID": 4, "Name": "Headset Ball Bearings", "ProductNumber": "BE-2908" },
+            { "ProductID": 316, "Name": "Blade", "ProductNumber": "BL-2036" },
+            { "ProductID": 317, "Name": "LL Crankarm", "ProductNumber": "CA-5965" },
+            { "ProductID": 318, "Name": "ML Crankarm", "ProductNumber": "CA-6738" },
+            { "ProductID": 319, "Name": "HL Crankarm", "ProductNumber": "CA-7457" },
+            { "ProductID": 320, "Name": "Chainring Bolts", "ProductNumber": "CB-2903" }
+        ];
+ 
+        $(function () {
+            $("#gridResponsive").igGrid({
+                columns: [
+                    { headerText: "Product ID", key: "ProductID", dataType: "number" },
+                    { headerText: "Product Name", key: "Name", dataType: "string" },
+                    { headerText: "Product Number", key: "ProductNumber", dataType: "string" }
+                ],
+                features:[
+                    {
+                        name: "Responsive",
+                        columnSettings: [
+                            {
+                                columnKey: "ProductID",
+                                classes: "ui-hidden-phone"
+                            }
+                        ]
+                    }
+                ],
+                width: "100%",
+                dataSource: products
+            });
+        });
+    </script>
+</head>
+<body>
+    <div id="gridColumnMoving"></div>
+</body>
+</html>
+    ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      <link title="レスポンス Web デザイン (RWD) モード (igGrid)" src="http://jp.igniteui.com/grid/responsive-web-design-mode" />
+      <link title="レスポンシブ垂直レンダリング (igGrid)" src="http://jp.igniteui.com/grid/responsive-vertical-rendering" />
+      <link title="レスポンシブ単一列テンプレート (igGrid)" src="http://jp.igniteui.com/grid/responsive-single-column-template" />
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      <link title="レスポンシブな Web デザイン (RWD) モードの概要 (igGrid)" src="http://jp.igniteui.com/help/iggrid-responsive-web-design-mode-overview" />
+      <link title="レスポンシブな Web デザイン (RWD) モードの有効化 (igGrid)" src="http://jp.igniteui.com/help/iggrid-enabling-responsive-web-design-mode" />
+      <link title="ブートストラップ サポートの構成 (igGrid、RWD モード)" src="http://jp.igniteui.com/help/iggrid-responsive-web-design-mode-configuring-bootstrap-support" />
+      <link title="列非表示の構成 (igGrid、RWD モード)" src="http://jp.igniteui.com/help/iggrid-responsive-web-design-mode-configuring-column-hiding" />
+      <link title="行と列のテンプレートの構成 (igGrid、RWD モード)" src="http://jp.igniteui.com/help/iggrid-responsive-web-design-mode-configuring-row-and-column-templates" />
+      <link title="レスポンシブな Web デザイン (RWD) モードのプロファイルを作成 (igGrid、RWD モード)" src="http://jp.igniteui.com/help/iggrid-responsive-web-design-mode-creating-custom-profile" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.ui.grid.framework.js</dependency>
+    <dependency>infragistics.ui.tree.js</dependency>
+    <dependency>infragistics.ui.shared.js</dependency>
+    <dependency>infragistics.datasource.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="allowedColumnWidthPerType" type="object" defValue="{}">
+      <description>windowWidthToRenderVertically が null 値の場合、グリッドの垂直レンダリングに切り替えるまで<![CDATA[<br/>]]>				の列の最小幅を決定します。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Responsive",
+                    allowedColumnWidthPerType : {
+                        string: 120,
+                        number: 50,
+                        bool: 50,
+                        date: 80,
+                        object: 150
+                    }
+                }
+            ]
+        });
+
+        //Get
+        var allowedColumnWidthPerType = $(".selector").igGridResponsive("option", "allowedColumnWidthPerType");
+            ]]></codeSamples>
+      <children>
+        <option name="bool" type="number" defValue="50">
+          <description>ブール値列が垂直方向のレンダリングに切り替える前のピクセルでの最小幅。</description>
+          <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Responsive",
+                    allowedColumnWidthPerType : {
+                        bool: 50
+                    }
+                }
+            ]
+        });
+
+        //Get
+        var allowedBoolColumnWidth = $(".selector").igGridResponsive("option", "allowedColumnWidthPerType").bool;
+                    ]]></codeSamples>
+        </option>
+        <option name="date" type="number" defValue="80">
+          <description>日付列が垂直方向のレンダリングに切り替える前のピクセルでの最小幅。</description>
+          <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Responsive",
+                    allowedColumnWidthPerType : {
+                        date: 50
+                    }
+                }
+            ]
+        });
+
+        //Get
+        var allowedDateColumnWidth = $(".selector").igGridResponsive("option", "allowedColumnWidthPerType").date;
+                    ]]></codeSamples>
+        </option>
+        <option name="number" type="number" defValue="50">
+          <description>数値列が垂直方向のレンダリングに切り替える前のピクセルでの最小幅。</description>
+          <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Responsive",
+                    allowedColumnWidthPerType : {
+                        number: 50
+                    }
+                }
+            ]
+        });
+
+        //Get
+        var allowedNumberColumnWidth = $(".selector").igGridResponsive("option", "allowedColumnWidthPerType").number;
+                    ]]></codeSamples>
+        </option>
+        <option name="object" type="number" defValue="150">
+          <description>オブジェクト列が垂直方向のレンダリングに切り替える前のピクセルでの最小幅。</description>
+          <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Responsive",
+                    allowedColumnWidthPerType : {
+                        object: 50
+                    }
+                }
+            ]
+        });
+
+        //Get
+        var allowedObjectColumnWidth = $(".selector").igGridResponsive("option", "allowedColumnWidthPerType").object;
+                    ]]></codeSamples>
+        </option>
+        <option name="string" type="number" defValue="120">
+          <description>文字列の列が垂直方向のレンダリングに切り替える前のピクセルでの最小幅。</description>
+          <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Responsive",
+                    allowedColumnWidthPerType : {
+                        string: 50
+                    }
+                }
+            ]
+        });
+
+        //Get
+        var allowedStringColumnWidth = $(".selector").igGridResponsive("option", "allowedColumnWidthPerType").string;
+                    ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="columnSettings" type="array" elementType="object" defValue="[]">
+      <description>グリッドの実行環境に基づいて列が反応する方法を指定する列設定値のリスト。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Responsive",
+                    columnSettings : [
+				        {
+                            columnIndex: 0, 
+                            classes: "ui-hidden-phone"
+                        }
+			        ]
+                }
+            ]
+        });
+
+        //Get
+        var colSettings = $(".selector").igGridResponsive("option", "columnSettings");
+      ]]></codeSamples>
+      <children>
+        <option name="classes" type="string" defValue="">
+          <description>要素の表示/非表示を決定する定義済みクラスのリスト。</description>
+          <codeSamples><![CDATA[  
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Responsive",
+                    columnSettings : [
+                        {
+                            columnIndex: 0, 
+                            classes: "ui-hidden-tablet"
+                        }
+                    ]
+                }
+            ]
+        });
+          ]]></codeSamples>
+        </option>
+        <option name="columnIndex" type="number" defValue="null">
+          <description>列インデックス。列キーの代わりに使用できます。列設定の生成には列を常に識別子として使用することを推奨します。</description>
+          <codeSamples><![CDATA[  
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Responsive",
+                    columnSettings : [
+                        {
+                            columnIndex: 0, 
+                            classes: "ui-hidden-tablet"
+                        }
+                    ]
+                }
+            ]
+        });
+          ]]></codeSamples>
+        </option>
+        <option name="columnKey" type="string" defValue="null">
+          <description>列キー。これは、columnIndex が設定されていない場合に各列設定で必要なプロパティです。</description>
+          <codeSamples><![CDATA[  
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Responsive",
+                    columnSettings : [
+                        {
+                            columnKey: "ProductId",
+                            classes: "ui-hidden-tablet"
+                        }
+                    ]
+                }
+            ]
+        });
+          ]]></codeSamples>
+        </option>
+        <option name="configuration" type="object" defValue="null">
+          <description>レスポンシブな機能で使用する構成オブジェクト。ウィジェットの responsiveModes オブジェクトで定義されたキーを使用します。このプロパティが設定されている場合、クラスのプロパティを使用しません。</description>
+          <codeSamples><![CDATA[  
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Responsive",
+                    columnSettings : [
+                        {
+                            columnKey: "ProductDescription", 
+                            configuration: {
+								phone: {
+									hidden: true
+								},
+								tablet: {
+									template: "<span style='color:green;'>${ProductDescription}</span>"
+								}
+							}
+                        }
+                    ]
+                }
+            ]
+        });
+          ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="enableVerticalRendering" type="bool" defValue="true">
+      <description>グリッドのレスポンシブ垂直レンダリングを有効または無効にします。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Responsive",
+                    enableVerticalRendering : false
+                }
+            ]
+        });
+		
+        //Get
+        var enableVerticalRendering = $(".selector").igGridResponsive("option", "enableVerticalRendering");
+            ]]></codeSamples>
+    </option>
+    <option name="forceResponsiveGridWidth" type="bool" defValue="true">
+      <description>このオプションが true に設定されている場合、ウィジェットはグリッドの幅が常に 100% になるようにします。</description>
+      <codeSamples><![CDATA[     
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Responsive",
+                    forceResponsiveGridWidth : true
+                }
+            ]
+        });
+		
+        //Get
+        var text = $(".selector").igGridResponsive("option", "forceResponsiveGridWidth");
+        ]]></codeSamples>
+    </option>
+    <option name="inherit" type="bool" defValue="false">
+      <description>子レイアウトで機能継承を有効または無効にします。注: igHierarchicalGrid のみに適用します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="propertiesColumnWidth" type="enumeration" defValue="50%">
+      <choices>
+        <type name="string">
+          <description>(%) 文字列としての幅。</description>
+        </type>
+        <type name="number">
+          <description>パーセンテージで数としての幅。</description>
+        </type>
+      </choices>
+      <description>垂直レンダリングが有効な場合のプロパティ列の幅。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Responsive",
+                    propertiesColumnWidth : "30%"
+                }
+            ]
+        });
+		
+        //Get
+        var propertiesColumnWidth = $(".selector").igGridResponsive("option", "propertiesColumnWidth");
+            ]]></codeSamples>
+    </option>
+    <option name="reactOnContainerWidthChanges" type="bool" defValue="true">
+      <description>このオプションが true に設定されている場合、igGrid コントロールに igResponsiveContainer ウィジェットが追加され、コンテナーの幅が変更されると機能が通知を受けることになります。</description>
+      <codeSamples><![CDATA[     
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Responsive",
+                    reactOnContainerWidthChanges : true
+                }
+            ]
+        });
+		
+        //Get
+        var text = $(".selector").igGridResponsive("option", "reactOnContainerWidthChanges");
+		
+		//Set
+        $(".selector").igGridResponsive("option", "reactOnContainerWidthChanges", true); 
+        ]]></codeSamples>
+    </option>
+    <option name="responsiveModes" type="object" defValue="null">
+      <description>認識された環境のタイプと構成。</description>
+      <codeSamples><![CDATA[     
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Responsive",
+                    responsiveModes : {
+						phone: "infragistics",
+						tablet: "infragistics",
+						desktop: "infragistics"
+					}
+                }
+            ]
+        });
+		
+        //Get
+        var text = $(".selector").igGridResponsive("option", "responsiveModes");
+		
+		//Set
+		var responsiveModes = {
+			phone: "infragistics",
+			tablet: "infragistics",
+			desktop: "infragistics"
+		};
+            
+        $(".selector").igGridResponsive("option", "responsiveModes", responsiveModes); 
+        ]]></codeSamples>
+    </option>
+    <option name="responsiveSensitivity" type="number" defValue="20">
+      <description>グリッドが応答できるようにウィンドウのサイズを変更するために必要なピクセル数。</description>
+      <codeSamples><![CDATA[     
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Responsive",
+                    responsiveSensitivity : 20
+                }
+            ]
+        });
+		
+        //Get
+        var text = $(".selector").igGridResponsive("option", "responsiveSensitivity");
+        ]]></codeSamples>
+    </option>
+    <option name="singleColumnTemplate" type="object" defValue="null">
+      <description>モードによって list-view スタイルのレイアウトでレコードを描画するためのテンプレートを指定します。</description>
+      <codeSamples>
+        <![CDATA[ 
+         //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Responsive",
+                    	singleColumnTemplate: {
+                      phone:
+                      "<div class='right' style='float: left; font-size: 1.1em;'>" +
+                      "<span>Name:&nbsp;</span><span>${Name}</span><br/>" + 
+                      "<span>Phone:&nbsp;</span><span><a href='${PhoneUrl}'>${Phone}</a></span><br/>" + 
+                      "<span>HireDate:&nbsp;</span><span>${HireDate}</span><br/>" +
+                      "</div>"
+                      ,
+                      
+                      tablet:
+                        "<div class='right' style='float: left; font-size: 1.1em;'>" +
+                      	"<span>Name:&nbsp;</span><span>${Name}</span><br/>" +
+                        "<span>Phone:&nbsp;</span><span><a href='${PhoneUrl}'>${Phone}</a></span><br/>" + 
+                        "<span>HireDate:&nbsp;</span><span>${HireDate}</span><br/>" +
+                        "</div>"
+                      }
+                }
+            ]
+        });
+        
+        //Get
+      $(".selector").igGridResponsive("option", "singleColumnTemplate")
+      
+      ]]>
+      </codeSamples>
+    </option>
+    <option name="valuesColumnWidth" type="enumeration" defValue="50%">
+      <choices>
+        <type name="string">
+          <description>(%) 文字列としての幅。</description>
+        </type>
+        <type name="number">
+          <description>パーセンテージで数としての幅。</description>
+        </type>
+      </choices>
+      <description>垂直レンダリングが有効な場合の値列の幅。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Responsive",
+                    valuesColumnWidth: "60%"
+                }
+            ]
+        });
+
+        //Get
+        var valuesColumnWidth = $(".selector").igGridResponsive("option", "valuesColumnWidth");
+            ]]></codeSamples>
+    </option>
+    <option name="windowWidthToRenderVertically" type="enumeration" defValue="null">
+      <choices>
+        <type name="string">
+          <description>(px) 文字列としての幅。</description>
+        </type>
+        <type name="number">
+          <description>数としての幅。</description>
+        </type>
+        <choice name="null" type="object">
+          <description>グリッドは、このモードを自動的に描画するかどうかを決定します。</description>
+        </choice>
+      </choices>
+      <description>グリッドが垂直方向にコンテンツを描画することを実行するウィンドウの幅。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Responsive",
+                    windowWidthToRenderVertically: "60%"
+                }
+            ]
+        });
+
+        //Get
+        var windowWidthToRenderVertically = $(".selector").igGridResponsive("option", "windowWidthToRenderVertically");
+            ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="responsiveColumnHidden" cancel="false">
+      <description>列のコレクションに対して実行される非表示操作の後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridResponsive ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して非表示の列インデックスを取得します。列のキーは数字の場合のみに値があります。<![CDATA[<br/>]]>			ui.columnKey を使用して非表示の列キーを取得します。列のキーは文字列の場合のみに値があります。</description>
+      <codeSamples><![CDATA[ 
+			//Delegate
+			$(document).delegate(".selector", "iggridresponsiveresponsivecolumnhidden", function (evt, ui) {
+				//return reference to igGridResponsive object
+				ui.owner;
+				//return reference igGrid object
+				ui.owner.grid;
+				//return column key
+				ui.columnKey;
+				//return column index
+				ui.columnIndex;
+			});
+
+			//Initialize
+            $(".selector").igGrid({
+				features: [{
+					name: "Responsive",
+					responsiveColumnHidden: function (evt, ui) {...}
+				}]
+			});
+      ]]></codeSamples>
+    </event>
+    <event name="responsiveColumnHiding" cancel="true">
+      <description>列のコレクションに対して実行される非表示操作の前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridResponsive ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して非表示の列インデックスを取得します。列のキーは数字の場合のみに値があります。<![CDATA[<br/>]]>			ui.columnKey を使用して非表示の列キーを取得します。列のキーは文字列の場合のみに値があります。</description>
+      <codeSamples><![CDATA[ 
+			//Delegate
+			$(document).delegate(".selector", "iggridresponsiveresponsivecolumnhiding", function (evt, ui) {
+				//return reference to igGridResponsive object
+				ui.owner;
+				//return reference igGrid object
+				ui.owner.grid;
+				//return column key
+				ui.columnKey;
+				//return column index
+				ui.columnIndex;
+			});
+
+			//Initialize
+            $(".selector").igGrid({
+				features: [{
+					name: "Responsive",
+					responsiveColumnHiding: function (evt, ui) {...}
+				}]
+			});
+      ]]></codeSamples>
+    </event>
+    <event name="responsiveColumnShowing" cancel="true">
+      <description>列のコレクションに対して実行される表示操作の前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridResponsive ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して表示されている列インデックスを取得します。列のキーは数字の場合のみに値があります。<![CDATA[<br/>]]>			ui.columnKey を使用して表示されている列キーを取得します。列のキーは文字列の場合のみに値があります。</description>
+      <codeSamples><![CDATA[ 
+			//Delegate
+			$(document).delegate(".selector", "iggridresponsiveresponsivecolumnshowing", function (evt, ui) {
+				//return reference to igGridResponsive object
+				ui.owner;
+				//return reference igGrid object
+				ui.owner.grid;
+				//return column key
+				ui.columnKey;
+				//return column index
+				ui.columnIndex;
+			});
+
+			//Initialize
+            $(".selector").igGrid({
+				features: [{
+					name: "Responsive",
+					responsiveColumnShowing: function (evt, ui) {...}
+				}]
+			});
+      ]]></codeSamples>
+    </event>
+    <event name="responsiveColumnShown" cancel="false">
+      <description>列のコレクションに対して実行される表示操作の後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridResponsive ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して表示されている列インデックスを取得します。列のキーは数字の場合のみに値があります。<![CDATA[<br/>]]>			ui.columnKey を使用して表示されている列キーを取得します。列のキーは文字列の場合のみに値があります。</description>
+      <codeSamples><![CDATA[ 
+			//Delegate
+			$(document).delegate(".selector", "iggridresponsiveresponsivecolumnshown", function (evt, ui) {
+				//return reference to igGridResponsive object
+				ui.owner;
+				//return reference igGrid object
+				ui.owner.grid;
+				//return column key
+				ui.columnKey;
+				//return column index
+				ui.columnIndex;
+			});
+
+			//Initialize
+            $(".selector").igGrid({
+				features: [{
+					name: "Responsive",
+					responsiveColumnShown: function (evt, ui) {...}
+				}]
+			});
+      ]]></codeSamples>
+    </event>
+    <event name="responsiveModeChanged" cancel="false">
+      <description>ウィジェットが環境の変化を検出するときに発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridResponsive ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.previousMode を使用して、過去に採用されたモードを取得します。<![CDATA[<br/>]]>			ui.mode を使用して、新しく採用されたモードを取得します。</description>
+      <codeSamples><![CDATA[ 
+			//Delegate
+			$(document).delegate(".selector", "iggridresponsiveresponsivemodechanged", function (evt, ui) {
+				//return reference to igGridResponsive object
+				ui.owner;
+				//return reference igGrid object
+				ui.owner.grid;
+				//return the previous responsive mode
+				ui.previousMode;
+				//return the current responsive mode
+				ui.mode;
+			});
+
+			//Initialize
+            $(".selector").igGrid({
+				features: [{
+					name: "Responsive",
+					responsiveModeChanged: function (evt, ui) {...}
+				}]
+			});
+      ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="verticalContainerCssClass" value="ui-iggrid-responsive-vertical">垂直描画が有効な場合、グリッド テーブルに適用されるクラス。</class>
+  </classes>
+  <methods>
+    <method name="destroy">
+      <description>レスポンシブ ウィジェットを破棄します。</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igGridResponsive("destroy");
+      ]]></codeSamples>
+    </method>
+    <method name="getCurrentResponsiveMode">
+      <description>現在アクティブなレスポンシブ モードを返します。</description>
+      <codeSamples><![CDATA[ 
+      var mode = $(".selector").igGridResponsive("getCurrentResponsiveMode");
+      ]]></codeSamples>
+    </method>
+  </methods>
+</widget>

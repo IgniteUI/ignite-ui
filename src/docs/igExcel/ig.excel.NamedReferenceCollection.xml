@@ -1,0 +1,218 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.NamedReferenceCollection" version="">
+  <overview>
+    <description><![CDATA[A collection of <a href="ig.excel.NamedReference.html">NamedReference</a> instances in a workbook.]]></description>
+    <seealsos>
+      <seealso type="ig.excel.NamedReference" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="add" overloadId="0">
+      <description><![CDATA[Adds a named reference with a scope of the collection's associated <a href="ig.excel.NamedReferenceCollection.html#methods:workbook">NamedReferenceCollection.workbook</a> to the collection.]]></description>
+      <remarks><![CDATA[<p class="body">
+    The <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> of the owning <a href="ig.excel.NamedReferenceCollection.html#methods:workbook">NamedReferenceCollection.workbook</a> will be used to parse the formula.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.NamedReferenceBase" method="scope" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">name is null or empty.</exception>
+        <exception name="ig.ArgumentNullException">formula is null or empty.</exception>
+        <exception name="ig.ArgumentException">name is longer than 255 characters.</exception>
+        <exception name="ig.ArgumentException">name is invalid. The name must begin with a letter, underscore (_), or a backslash (\).
+    All other characters in the name must be letters, numbers, periods, underscores (_), or backslashes (\).
+    The name cannot be a an A1 cell reference (1 to 3 letters followed by 1 to 6 numbers). In addition, the name
+    cannot be 'r', 'R', 'c', or 'C' or start with a row or column reference in R1C1 cell reference mode 
+    ('R' followed by 1 to 6 numbers or 'C' followed by 1 to 6 numbers).</exception>
+        <exception name="ig.ArgumentException"><![CDATA[formula is not a valid formula. The inner exception will contain the <a href="ig.excel.FormulaParseException.html">FormulaParseException</a>
+    describing the reason the formula was not valid.]]></exception>
+        <exception name="ig.InvalidOperationException">name is used by another named reference which also has a scope of the workbook. 
+    Named reference names are compared case-insensitively.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">The name to give the named reference.</param>
+      <param name="formula" type="string" optional="false">The formula to give the named reference.</param>
+      <returns returnType="ig.excel.NamedReference">The named reference which was added to the collection.</returns>
+    </method>
+    <method name="add" overloadId="1">
+      <description><![CDATA[Adds a named reference with a scope of the collection's associated <a href="ig.excel.NamedReferenceCollection.html#methods:workbook">NamedReferenceCollection.workbook</a> to the collection.]]></description>
+      <seealsos>
+        <seealso type="ig.excel.NamedReferenceBase" method="scope" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">name is null or empty.</exception>
+        <exception name="ig.ArgumentNullException">formula is null or empty.</exception>
+        <exception name="ig.ArgumentException">name is longer than 255 characters.</exception>
+        <exception name="ig.ArgumentException">name is invalid. The name must begin with a letter, underscore (_), or a backslash (\).
+    All other characters in the name must be letters, numbers, periods, underscores (_), or backslashes (\).
+    The name cannot be a an A1 cell reference (1 to 3 letters followed by 1 to 6 numbers). In addition, the name
+    cannot be 'r', 'R', 'c', or 'C' or start with a row or column reference in R1C1 cell reference mode 
+    ('R' followed by 1 to 6 numbers or 'C' followed by 1 to 6 numbers).</exception>
+        <exception name="ig.ArgumentException"><![CDATA[formula is not a valid formula. The inner exception will contain the <a href="ig.excel.FormulaParseException.html">FormulaParseException</a>
+    describing the reason the formula was not valid.]]></exception>
+        <exception name="ig.InvalidOperationException">name is used by another named reference which also has a scope of the workbook. 
+    Named reference names are compared case-insensitively.</exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[cellReferenceMode is not defined in the <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">The name to give the named reference.</param>
+      <param name="formula" type="string" optional="false">The formula to give the named reference.</param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">The mode used to interpret cell references in the formula.</param>
+      <returns returnType="ig.excel.NamedReference">The named reference which was added to the collection.</returns>
+    </method>
+    <method name="add" overloadId="2">
+      <description>Adds a named reference with a scope of a worksheet to the collection.</description>
+      <seealsos>
+        <seealso type="ig.excel.NamedReferenceBase" method="scope" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">name is null or empty.</exception>
+        <exception name="ig.ArgumentNullException">formula is null or empty.</exception>
+        <exception name="ig.ArgumentNullException">worksheet is null.</exception>
+        <exception name="ig.ArgumentException">name is longer than 255 characters.</exception>
+        <exception name="ig.ArgumentException">name is invalid. The name must begin with a letter, underscore (_), or a backslash (\).
+    All other characters in the name must be letters, numbers, periods, underscores (_), or backslashes (\).
+    The name cannot be a an A1 cell reference (1 to 3 letters followed by 1 to 6 numbers). In addition, the name
+    cannot be 'r', 'R', 'c', or 'C' or start with a row or column reference in R1C1 cell reference mode 
+    ('R' followed by 1 to 6 numbers or 'C' followed by 1 to 6 numbers).</exception>
+        <exception name="ig.ArgumentException"><![CDATA[formula is not a valid formula. The inner exception will contain the <a href="ig.excel.FormulaParseException.html">FormulaParseException</a>
+    describing the reason the formula was not valid.]]></exception>
+        <exception name="ig.ArgumentException">worksheet does not belong to the workbook owning this collection.</exception>
+        <exception name="ig.InvalidOperationException">name is used by another named reference which also has a scope of 
+    the specified worksheet. Named reference names are compared case-insensitively.</exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[cellReferenceMode is not defined in the <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">The name to give the named reference.</param>
+      <param name="formula" type="string" optional="false">The formula to give the named reference.</param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">The mode used to interpret cell references in the formula.</param>
+      <param name="worksheet" type="ig.excel.Worksheet" optional="false">The scope of the named reference.</param>
+      <returns returnType="ig.excel.NamedReference">The named reference which was added to the collection.</returns>
+    </method>
+    <method name="add" overloadId="3">
+      <description>Adds a named reference with a scope of a worksheet to the collection.</description>
+      <remarks><![CDATA[<p class="body">
+    The <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> of the owning <a href="ig.excel.NamedReferenceCollection.html#methods:workbook">NamedReferenceCollection.workbook</a> will be used to parse the formula.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.NamedReferenceBase" method="scope" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">name is null or empty.</exception>
+        <exception name="ig.ArgumentNullException">formula is null or empty.</exception>
+        <exception name="ig.ArgumentNullException">worksheet is null.</exception>
+        <exception name="ig.ArgumentException">name is longer than 255 characters.</exception>
+        <exception name="ig.ArgumentException">name is invalid. The name must begin with a letter, underscore (_), or a backslash (\).
+    All other characters in the name must be letters, numbers, periods, underscores (_), or backslashes (\).
+    The name cannot be a an A1 cell reference (1 to 3 letters followed by 1 to 6 numbers). In addition, the name
+    cannot be 'r', 'R', 'c', or 'C' or start with a row or column reference in R1C1 cell reference mode 
+    ('R' followed by 1 to 6 numbers or 'C' followed by 1 to 6 numbers).</exception>
+        <exception name="ig.ArgumentException"><![CDATA[formula is not a valid formula. The inner exception will contain the <a href="ig.excel.FormulaParseException.html">FormulaParseException</a>
+    describing the reason the formula was not valid.]]></exception>
+        <exception name="ig.ArgumentException">worksheet does not belong to the workbook owning this collection.</exception>
+        <exception name="ig.InvalidOperationException">name is used by another named reference which also has a scope of 
+    the specified worksheet. Named reference names are compared case-insensitively.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">The name to give the named reference.</param>
+      <param name="formula" type="string" optional="false">The formula to give the named reference.</param>
+      <param name="worksheet" type="ig.excel.Worksheet" optional="false">The scope of the named reference.</param>
+      <returns returnType="ig.excel.NamedReference">The named reference which was added to the collection.</returns>
+    </method>
+    <method name="clear">
+      <description>Clears all named references from the collection.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="contains">
+      <description>Determines whether a named reference is in the collection.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="namedReference" type="ig.excel.NamedReference" optional="false">The named reference to locate in the collection.</param>
+      <returns returnType="boolean">True if the named reference is found; False otherwise.</returns>
+    </method>
+    <method name="count">
+      <description>Gets the number of named references in the collection.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The number of named references in the collection.</returns>
+    </method>
+    <method name="find" overloadId="0">
+      <description><![CDATA[Finds a named reference in the collection with a scope of the collection's associated <a href="ig.excel.Workbook.html">Workbook</a>.]]></description>
+      <remarks><![CDATA[<p class="body">
+    Named reference names are compared case-insensitively.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">name is null or empty.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">The name of the named reference to find.</param>
+      <returns returnType="ig.excel.NamedReference">The named reference with the specified name or null if the named reference was not found.</returns>
+    </method>
+    <method name="find" overloadId="1">
+      <description>Finds a named reference in the collection with a scope of the specified worksheet.</description>
+      <remarks><![CDATA[<p class="body">
+    Named reference names are compared case-insensitively.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">name is null or empty.</exception>
+        <exception name="ig.ArgumentNullException">worksheetScope is null.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">The name of the named reference to find.</param>
+      <param name="worksheetScope" type="ig.excel.Worksheet" optional="false">The worksheet that the named reference found must have a scope of.</param>
+      <returns returnType="ig.excel.NamedReference">The named reference with the specified name or null if the named reference was not found.</returns>
+    </method>
+    <method name="findAll">
+      <description>Finds all named references in the collection with the specified name.</description>
+      <remarks><![CDATA[<p class="body">
+    Named reference names are compared case-insensitively.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">name is null or empty.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">The name of the named references to find.</param>
+      <returns returnType="ig.excel.NamedReference[]"><![CDATA[An array of <a href="ig.excel.NamedReference.html">NamedReference</a> instances with the specified name.]]></returns>
+    </method>
+    <method name="item">
+      <description>Gets the named reference at the specified index.</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[index is less than zero or index is greater than or 
+    equal to <a href="ig.excel.NamedReferenceCollection.html#methods:count">NamedReferenceCollection.count</a>.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">The zero-based index of the named reference to get.</param>
+      <returns returnType="ig.excel.NamedReference">The named reference at the specified index.</returns>
+    </method>
+    <method name="remove">
+      <description>Removes the specified named reference from the collection.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="namedReference" type="ig.excel.NamedReference" optional="false">The named reference to remove fro the collection.</param>
+      <returns returnType="boolean">True if the named reference existed in the collection and was removed; False otherwise.</returns>
+    </method>
+    <method name="removeAt">
+      <description>Removes the named reference at the specified index in the collection.</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[index is less than zero or index is greater than or 
+    equal to <a href="ig.excel.NamedReferenceCollection.html#methods:count">NamedReferenceCollection.count</a>.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">The zero-based index of the named reference in the collection.</param>
+    </method>
+    <method name="workbook">
+      <description>Gets the workbook associated with this collection.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.Workbook">The workbook associated with this collection.</returns>
+    </method>
+  </methods>
+</class>

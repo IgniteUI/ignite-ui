@@ -1,0 +1,124 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.FormattedString" version="">
+  <overview>
+    <description>セルまたはセル コメント内の書式設定が混在する文字列を表します。</description>
+    <remarks><![CDATA[<p class="body">
+    文字列の書式は、Microsoft Excel と同様の方式で制御されます。Excel では、ユーザーはテキストの一部分を選択し、選択したテキストのさまざまな書式プロパティを設定します。 
+    </p>
+    <p class="body">
+    FormattedString では、文字列の一部分は <a href="ig.excel.FormattedString.html#methods:getFont.0">GetFont(int)</a> または <a href="ig.excel.FormattedString.html#methods:getFont.1">GetFont(int,int)</a> で呼び出すことによって選択されます。書式プロパティは、返される <a href="ig.excel.FormattedStringFont.html">FormattedStringFont</a> で設定され、フォントの選択範囲のすべての文字がこれらのプロパティで指定されます。
+    </p>
+    <p class="body">
+    <a href="ig.excel.FormattedStringFont.html">FormattedStringFont</a> の書式プロパティを取得すると、フォントの選択範囲で最初の文字の書式を返します。これは Excel と似ており、セルのテキストが選択されると、選択範囲の最初の文字の書式を反映するために書式インタフェースを更新します。
+    </p>]]></remarks>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.FormattedString" isConstructor="true" overloadId="2">
+      <description><![CDATA[<a href="ig.excel.FormattedString.html">FormattedString</a> クラスの新しいインスタンスを作成します。]]></description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">unformattedString は null です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="unformattedString" type="string" optional="false">書式を持つセルに表示される文字列。</param>
+    </method>
+    <method name="clone">
+      <description><![CDATA[このコピーである新しい <a href="ig.excel.FormattedString.html">FormattedString</a> を作成します。]]></description>
+      <remarks><![CDATA[<p class="body">
+    これは同じ書式化された文字列を複数のセルで使用する必要がある場合に使用されます。
+    FormattedString クラスは、一度にひとつのセルの <a href="ig.excel.WorksheetCell.html#methods:value.0">WorksheetCell.value</a> としてのみ存在できます。FormattedString がすでにセルの値であり、他のセルの値として設定する必要がある場合、FormattedString のクローンを作成し、セルの値として返されたクローンを設定します。
+    </p>
+    <p class="body">
+    クローンされた FormattedString は、このインスタンスのオリジナル構成のみをとります。
+    このインスタンスがクローンされて変更されると、クローンは変更されず、これがクローンされた時の状態のままになります。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.FormattedString">このコピーである新しい FormattedString。</returns>
+    </method>
+    <method name="equals">
+      <description><![CDATA[指定した Object がこの <a href="ig.excel.FormattedString.html">FormattedString</a> と等しいかどうかを決定します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="obj" type="object" optional="false">この FormattedString と等しいことをテストするための値。</param>
+      <returns returnType="boolean">obj が FormattedString インスタンスの場合は True で、FormattedString と同じ書式化されていない文字列と書式を含み、そうでなければ False。</returns>
+    </method>
+    <method name="getFont" overloadId="0">
+      <description>指定した開始インデックスから文字列の終わりまでの文字列の書式プロパティを制御するフォントを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    開始インデックスが書式化されていない文字列の長さ以上の場合、例外はスローされません。返された <a href="ig.excel.FormattedStringFont.html">FormattedStringFont</a> の書式プロパティのひとつが設定されると後で例外がスローされます。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">startIndex はゼロ未満です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="startIndex" type="number" optional="false">返されるフォント制御の最初の文字のインデックス。</param>
+      <returns returnType="ig.excel.FormattedStringFont">文字列の終わりの部分の書式を制御する FormattedStringFont インスタンス。</returns>
+    </method>
+    <method name="getFont" overloadId="1">
+      <description>指定した文字数の指定した開始インデックスから文字列の書式プロパティを制御するフォントを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    開始インデックスが書式化されていない文字列の長さ以上の場合、例外はスローされません。返された <a href="ig.excel.FormattedStringFont.html">FormattedStringFont</a> の書式プロパティのひとつが設定されると後で例外がスローされます。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">startIndex はゼロ未満です。</exception>
+        <exception name="ig.ArgumentOutOfRangeException">length は 1 より小さいです。ゼロの長さの文字列は書式化されたフォントによって制御できません。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="startIndex" type="number" optional="false">返されるフォント制御の最初の文字のインデックス。</param>
+      <param name="length" type="number" optional="false">返されるフォントによって制御される開始インデックスの後の文字数。</param>
+      <returns returnType="ig.excel.FormattedStringFont">文字列の部分の書式を制御する FormattedStringFont インスタンス。</returns>
+    </method>
+    <method name="getFormattingRuns">
+      <description>文字列の最初文字に開始する同様な書式設定の接続ブロックを表す書式設定ランのコレクションを取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="getHashCode">
+      <description><![CDATA[この <a href="ig.excel.FormattedString.html">FormattedString</a> のハッシュ コードを計算します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">ハッシュ関数で使用できる数。</returns>
+    </method>
+    <method name="toString">
+      <description><![CDATA[この <a href="ig.excel.FormattedString.html">FormattedString</a> を表す文字列を返します。
+    これは書式化されていない文字列です。]]></description>
+      <remarks><![CDATA[<p class="body">
+    これは <a href="ig.excel.FormattedString.html#methods:unformattedString.0">FormattedString.unformattedString</a> と同じ値を返します。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">この FormattedString を表す文字列。</returns>
+    </method>
+    <method name="unformattedString" overloadId="0">
+      <description>書式化されていない文字列を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    指定された新しい書式化されていない文字列が古い書式化されていない文字列よりも短い場合、新しい値の範囲外のすべての書式は失われます。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">指定された値は null 文字列です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">書式化されていない文字列。</returns>
+    </method>
+    <method name="unformattedString" overloadId="1">
+      <description>書式化されていない文字列を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    指定された新しい書式化されていない文字列が古い書式化されていない文字列よりも短い場合、新しい値の範囲外のすべての書式は失われます。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">指定された値は null 文字列です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+      </param>
+      <returns returnType="string">書式化されていない文字列。</returns>
+    </method>
+  </methods>
+</class>

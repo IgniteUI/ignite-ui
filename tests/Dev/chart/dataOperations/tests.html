@@ -1,0 +1,288 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<link type="text/css" href="../../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+<!--
+	<link type="text/css" href="../../../../Source/ClientUI/themes/ig/jquery.ui.custom.css" rel="stylesheet" />	
+-->
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.chart.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
+	
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/jquery/dist/jquery.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/jquery-ui/jquery-ui.js"></script>
+	<link type="text/css" href="../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.js"></script>
+	
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.dataSource.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.shared.js"></script>
+	
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ext_core.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ext_collections.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ext_ui.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.dv_core.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.dv_geometry.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.datachart_core.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.datachart_categorycore.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.datachart_extendedaxes.js"></script>
+
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.datachart_category.js"></script>
+
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.datachart_financial.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.piechart.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.datachart_polar.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.datachart_radial.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.datachart_rangecategory.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.datachart_scatter.js"></script>
+	
+	
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.dvcommonwidget.js"></script>
+	<!--The control source is instrumented and used by the Istnabul to generated code coverage. 
+	To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instrument'. -->
+	<!--<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.chart.js"></script>-->
+	<script src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.chart.js"></script>
+	<script type="text/javascript">
+	// datasource
+	var sData='';
+	var	chartOptions = {
+		red : 255,
+		gap: 5, //deltaDevour 
+		searchArea: 10, //vertical searchArea that we serach for point
+		blue : 0,
+		green : 0,
+		minVal : 0,
+		maxVal : 100,
+		width : 500,
+		height : 500,
+		newItem : { Label: "InsertedItem", Value: 10 }
+	};
+	
+	chartOptions.seriesBrush = 'rgb(' + chartOptions.red  + ', ' + chartOptions.green + ', ' + chartOptions.blue + ')';
+	chartOptions.currData = generateData(10);
+	chartOptions.vScale = chartOptions.height / chartOptions.maxVal;
+	chartOptions.hScale = chartOptions.width / (chartOptions.currData.length - 1);
+	chartOptions.newTop = chartOptions.height - chartOptions.newItem.Value*chartOptions.vScale;
+	chartOptions.points = getPoints();
+
+	function getPoints(){
+		var points = [];
+		for(var i = 0; i < chartOptions.currData.length; i++){
+			points[i] = {
+				x: chartOptions.hScale*i,
+				y: chartOptions.currData[i].Value*chartOptions.vScale,
+				top: chartOptions.height - chartOptions.currData[i].Value*chartOptions.vScale
+			};
+			if(i === chartOptions.currData.length -1){
+				points[i].x = chartOptions.hScale*i - 1;
+			}
+			if(i === 0){
+				points[i].x = 1;
+			}
+		}
+		return points;
+	}
+	
+	$(function () {
+		var opt = 	{width: chartOptions.width,
+					height: chartOptions.height,
+					dataSource: chartOptions.currData,
+					axes: [{
+						
+						name: "xAxis",
+						type: "categoryX",
+						label: "Label",
+						majorStroke: 'rgba(0,0,0,0)',
+						labelVisibility: "collapsed"
+						
+					},
+					{
+						name: "yAxis",
+						type: "numericY",
+						majorStroke: 'rgba(0,0,0,0)',
+						minimumValue: chartOptions.minVal,
+						maximumValue: chartOptions.maxVal,
+						labelVisibility: "collapsed"
+					}],
+					series: [{
+						name: "series1",
+
+						title: "Test Series",
+						type: "line",
+						xAxis: "xAxis",
+						yAxis: "yAxis",
+						valueMemberPath: "Value",
+						brush: chartOptions.seriesBrush,
+						thickness: 1
+					}],
+					horizontalZoomable: true,
+					verticalZoomable: true,
+					windowResponse: "immediate",
+					overviewPlusDetailVisibility: "visible"
+					};
+				$("#chart1").igDataChart(opt);
+		
+		var chartCanvas = $('#chart1 canvas')[1].getContext('2d');
+			asyncTest("initialize chart", function () {
+				ok($('#chart1').data().igDataChart, 'init chart');
+				setTimeout(function () { start();}, 500);
+			});
+		
+			module("chart graphics");
+			test("points", function () {
+
+					for(var i = 0; i < chartOptions.points.length; i++){
+						var imgd = chartCanvas.getImageData(chartOptions.points[i].x ,chartOptions.points[i].top - chartOptions.gap, 1,chartOptions.searchArea);	
+						var itsOk = false;
+							for(var j = 0; j < imgd.data.length; j++){
+								if(imgd.data[j] !== 0)
+								{
+									itsOk = true;
+								} 
+							}
+							ok(itsOk, "searching for " + i + " point");	
+					}
+					
+				//setTimeout(function() { start();}, 500);
+				
+			});
+			
+			module("data source operations");
+			
+			asyncTest("remove item",2, function () {
+				$('#addremoveChart').igDataChart(opt);
+				var ds = $('#addremoveChart').data().igDataChart.dataSources['addremoveChart'].dataView();
+				var dsLength = ds.length;
+				
+				$('#addremoveChart').igDataChart('removeItem', 0);
+				var addremoveChartCanvas = $('#addremoveChart canvas')[1].getContext('2d');
+				setTimeout(function() { 
+					
+					equal(ds.length, dsLength - 1, 'removing item from datasource');
+	
+				
+					var imgd = addremoveChartCanvas.getImageData(
+					chartOptions.points[0].x, 
+					chartOptions.points[1].top - chartOptions.gap, 1, 
+					chartOptions.searchArea);	
+					var itsOk = false;
+					for(var j = 0; j < imgd.data.length; j++){
+						if(imgd.data[j] !== 0){
+							itsOk = true;
+						} 
+					}
+					ok(itsOk, 'searching for removed point');
+					start();
+				}, 1000);
+				//setTimeout(function () { start(); }, 500);
+			});
+						
+			asyncTest("add item",2 , function () {
+
+				var dsLength = $('#addremoveChart').data().igDataChart.dataSources['addremoveChart'].dataView().length;
+				var addremoveChartCanvas = $('#addremoveChart canvas')[1].getContext('2d');
+				$('#addremoveChart').igDataChart('addItem', chartOptions.newItem);
+				setTimeout(function() { 
+					equal($('#addremoveChart').data().igDataChart.dataSources['addremoveChart'].dataView().length, dsLength + 1, 'adding item to datasource');
+
+					var imgd = addremoveChartCanvas.getImageData(chartOptions.points[dsLength].x, chartOptions.newTop - chartOptions.gap, 1, chartOptions.searchArea);	
+					var itsOk = false;
+					for(var j = 0; j < imgd.data.length; j++){
+						if(imgd.data[j] !== 0){
+							itsOk = true;
+						} 
+					}
+					ok(itsOk, 'searching new point');
+					start();
+					$('#addremoveChart').igDataChart("destroy");
+				}, 500);	
+				
+			});
+			
+			
+			asyncTest("set item", 1, function () {
+
+				var dsLength = $('#chart1').data().igDataChart.dataSources['chart1'].dataView().length;
+				$('#chart1').igDataChart('setItem', 1, chartOptions.newItem);
+				setTimeout(function() { 
+				
+					var imgd = chartCanvas.getImageData(chartOptions.points[1].x, chartOptions.newTop - chartOptions.gap, 1, chartOptions.searchArea);	
+					var itsOk = false;
+					for(var j = 0; j < imgd.data.length; j++){
+						if(imgd.data[j] !== 0){
+							itsOk = true;
+						} 
+					}
+					ok(itsOk, 'searching setted item value point');
+					start();
+					$('#chart1').igDataChart("destroy");
+				}, 500);
+			});
+			
+			asyncTest("new data source", function () {
+				
+				
+				chartOptions.currData = generateData(15);
+				chartOptions.vScale = chartOptions.height / chartOptions.maxVal;
+				chartOptions.hScale = chartOptions.width / (chartOptions.currData.length - 1);
+				chartOptions.newTop = chartOptions.height - chartOptions.newItem.Value*chartOptions.vScale;
+				chartOptions.points = getPoints();
+				$(document).delegate("#newDSChart", "igdatachartrefreshcompleted", function (evt, ui) {
+
+						
+				});				
+				$("#newDSChart").igDataChart(opt);
+				$('#newDSChart').igDataChart({dataSource: chartOptions.currData});
+					setTimeout(function() { 
+						var dsLength = $('#newDSChart').data().igDataChart.dataSources['newDSChart'].dataView().length;
+						for(var i = 0; i < chartOptions.points.length; i++){
+							var imgd = $('#newDSChart canvas')[1].getContext('2d').getImageData(chartOptions.points[i].x ,chartOptions.points[i].top - chartOptions.gap, 1, chartOptions.searchArea);	
+							var itsOk = false;
+							for(var j = 0; j < imgd.data.length; j++){
+								if(imgd.data[j] !== 0){
+									itsOk = true;
+								} 
+							}
+							if (i === 0) {
+									stop();
+									setTimeout(function () {
+									start();
+							ok(itsOk, "searching for " + i + " point");
+								}, 200);
+							} else {
+								ok(itsOk, "searching for " + i + " point");
+							}
+						}
+						start();
+						$("#newDSChart").igDataChart("destroy");
+					}, 1500);
+			});
+		
+	});
+		function generateData(num){
+			var data = [], curVal;
+
+            for (var i = 0; i < num; i++) {
+				curVal = Math.round(Math.random() * 100.0);
+				data[i] = { Label: "Label " + i.toString(), Value: curVal };
+				sData += data[i].toString();
+            }
+			return data;	
+		}
+		
+    </script>
+</head>
+<body>
+	<div style="float: right; width: 400px; overflow: auto;">
+		<h1 id="qunit-header">Test results</h1>
+		<h2 id="qunit-banner"></h2>
+		<h2 id="qunit-userAgent"></h2>
+		<ol id="qunit-tests"></ol>
+	</div>
+	<div style="float: left;">
+		<div id="addremoveChart"></div>
+		<div id="chart1"></div>
+		<div id="newDSChart"></div>
+		<div id="chart2"></div>
+	</div>
+</body>
+</html>

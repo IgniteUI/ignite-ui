@@ -1,0 +1,53 @@
+.ui-igtoolbar
+{
+	overflow:hidden;
+	display: inline-block;
+	padding: 0.3em;
+	margin-right: 0.3em;
+}
+.ui-igtoolbar-wrap 
+{
+	margin-bottom: 5px;
+}
+.ui-igtoolbar ul
+{
+	list-style: none outside none;
+	margin: 0;
+	padding: 3px;
+}
+
+.ui-igtoolbar ul li
+{
+	margin-left: 0.3em;
+}
+
+.ui-igtoolbar .ig-toolbar-separator
+{
+    overflow-x: hidden;
+    overflow-y: hidden;
+    width: 0;
+	border-width: 0 1px 0 0;
+	background:transparent;
+	margin:0 0.3em 0 0.2em;
+    display: inline-block;
+    height: 14px;
+	position: relative;
+    text-indent: -1000px;
+    top: 1px;
+}
+
+.ui-igtoolbar-collapse-btn
+{
+	width:12px; 
+	height:24px; 
+	float:left; 
+	cursor:pointer;
+}
+
+.ui-igtoolbar .ui-button{
+	height: 100%;
+}
+
+.ui-igtoolbar .ui-igcombo {
+	margin-right: 0.3em;
+}

@@ -1,0 +1,635 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<widget name="ui.igZoombar" version="">
+  <overview>
+    <description><![CDATA[ 
+        <p>igZoombar コントロールは、範囲有効なコントロールにズーム機能を提供します。igZoombar は水平スクロールバー、範囲全体を表示する構成可能なウィジェット、およびサイズ変更可能なズーム範囲ウィンドウがあります。</p>
+        <p>igZoombar コントロールは、igDataChart™ などの範囲コントロールの機能拡張として使用できます。igZoombar はスタンドアロン コントロールではありません。</p>
+        <p>この API のクラス、オプション、イベント、メソッドおよびテーマに関する詳細は、上記の関連するタブを参照してください。</p>
+        <p>以下のコード スニペットは、igZoombar コントロールを初期化し、igDataChart に接続する方法を示します。 
+        <a href="http://jp.igniteui.com/help/igzoombar-overview" target="_blank">この API を使用して作業を開始するための情報はここをクリックしてください。</a> 
+        igZoombar コントロールの必要なスクリプトおよびテーマを参照する方法については、
+      <a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources">「Ignite UI で JavaScript リソースを使用する」</a>および <a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming">Ignite UI のスタイル設定とテーマ</a>を参照してください。</p>
+    ]]></description>
+    <screenshot src="images/igZoombar.jpg" />
+    <codeSamples><![CDATA[ 
+<!doctype html>
+<html>
+<head>
+    <title>Ignite UI igDataChart</title>
+    <!-- Infragistics Combined CSS -->
+    <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+    <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Combined Scripts -->
+    <script src="js/infragistics.core.js" type="text/javascript"></script>
+    <script src="js/infragistics.dv.js" type="text/javascript"></script>
+
+    <script type="text/javascript">
+        $(function () {
+             var data = [
+                {"Index":1,"Date":"6/20/2013","Open":45.28,"High":45.29,"Low":44.45,"Close":44.9,"Volume":5488904},
+                {"Index":2,"Date":"6/21/2013","Open":44.92,"High":45,"Low":44.23,"Close":44.77,"Volume":6294691},
+                {"Index":3,"Date":"6/24/2013","Open":44.34,"High":44.6,"Low":43.37,"Close":43.6,"Volume":4492827},
+                {"Index":4,"Date":"6/25/2013","Open":44.04,"High":44.44,"Low":43.46,"Close":44.37,"Volume":3368384},
+                {"Index":5,"Date":"6/26/2013","Open":44.95,"High":45.92,"Low":44.9,"Close":45.68,"Volume":5356322},
+                {"Index":6,"Date":"6/27/2013","Open":45.9,"High":46.26,"Low":45.59,"Close":45.93,"Volume":2916446},
+                {"Index":7,"Date":"6/28/2013","Open":45.99,"High":45.99,"Low":45.39,"Close":45.56,"Volume":4052512},
+                {"Index":8,"Date":"7/1/2013","Open":45.23,"High":47.19,"Low":44.88,"Close":46.24,"Volume":6341593},
+                {"Index":9,"Date":"7/2/2013","Open":46,"High":46.48,"Low":45.72,"Close":46.03,"Volume":3025049},
+                {"Index":10,"Date":"7/3/2013","Open":45.71,"High":46.82,"Low":45.66,"Close":46.42,"Volume":1601483},
+                {"Index":11,"Date":"7/5/2013","Open":46.69,"High":47.1,"Low":46.55,"Close":47,"Volume":1614563},
+                {"Index":12,"Date":"7/8/2013","Open":47.03,"High":47.49,"Low":46.44,"Close":46.62,"Volume":2813076},
+                {"Index":13,"Date":"7/9/2013","Open":46.76,"High":47.31,"Low":46.73,"Close":47.26,"Volume":2578815},
+                {"Index":14,"Date":"7/10/2013","Open":47.09,"High":47.33,"Low":46.64,"Close":47.25,"Volume":2683537},
+                {"Index":15,"Date":"7/11/2013","Open":47.62,"High":48,"Low":47.5,"Close":47.99,"Volume":3293492},
+                {"Index":16,"Date":"7/12/2013","Open":48.35,"High":48.63,"Low":48.08,"Close":48.39,"Volume":4135697},
+                {"Index":17,"Date":"7/15/2013","Open":48.25,"High":48.46,"Low":48.1,"Close":48.12,"Volume":2122706},
+                {"Index":18,"Date":"7/16/2013","Open":48.05,"High":48.13,"Low":47.36,"Close":47.48,"Volume":2473018},
+                {"Index":19,"Date":"7/17/2013","Open":48.17,"High":48.4,"Low":47.78,"Close":48.04,"Volume":3135777},
+                {"Index":20,"Date":"7/18/2013","Open":48.04,"High":48.52,"Low":48,"Close":48.19,"Volume":2641582}
+            ];
+            $("#chart").igDataChart({
+                width: "500px",
+                height: "300px",
+                axes: [{
+                    name: "xAxis",
+                    type: "categoryX",
+                    dataSource: data,
+                    label: "Date",
+                    interval: 1,
+                    title: "Date"
+                }, {
+                    name: "yAxis",
+                    type: "numericY",
+                    title: "Price"
+                }],
+                series: [{
+                    name: "series",
+                    dataSource: data,
+                    title: "Price Series",
+                    type: "financial",
+                    isTransitionInEnabled: true,
+                    displayType: "ohlc",
+                    xAxis: "xAxis",
+                    yAxis: "yAxis",
+                    openMemberPath: "Open",
+                    highMemberPath: "High",
+                    lowMemberPath: "Low",
+                    closeMemberPath: "Close",
+                    showTooltip: true,
+                    thickness: 2,
+                    trendLineBrush: "rgba(68, 172, 214, .8)",
+                    trendLineThickness: 5,
+                    trendLineType: "exponentialAverage",
+                    negativeBrush: "rgba(198, 45, 54, .8)"
+                }],
+                horizontalZoomable: true,
+                verticalZoomable: true,
+                windowResponse: "immediate"
+            });
+            $("#zoombar").igZoombar({
+                target: "#chart"
+            });
+        });
+    </script>
+</head>
+<body>
+    <div id="chart"></div>
+    <br/>
+    <div id="zoombar"></div>
+</body>
+</html>
+    ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      <link title="ズームバー財務チャート" src="http://jp.igniteui.com/zoombar/financial-chart" />
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      <link title="igZoombar の概要" src="http://jp.igniteui.com/help/igzoombar-overview" />
+      <link title="igZoombar の追加" src="http://jp.igniteui.com/help/adding-igzoombar" />
+      <link title="igZoombar の構成" src="http://jp.igniteui.com/help/configuring-igzoombar" />
+      <link title="アクセシビリティ準拠 (igZoombar)" src="http://jp.igniteui.com/help/igzoombar-accessibility-compliance" />
+      <link title="既知の問題点および制限事項 (igZoombar)" src="http://jp.igniteui.com/help/igzoombar-known-issues-and-limitations" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.ui.shared.js</dependency>
+  </dependencies>
+  <options>
+    <option name="clone" type="enumeration" defValue="auto">
+      <choices>
+        <choice name="auto" type="string">
+          <description>クローンの初期化オプションがターゲット ウィジェットから取得されます。Zoombar での使用のため、クローンの特定のプロパティが変更されます。</description>
+        </choice>
+        <choice name="none" type="string">
+          <description>ターゲット ウィジェットのクローンはズームバー内で初期化されません。</description>
+        </choice>
+        <type name="object">
+          <description>クローンを初期化するプロパティの有効なセット。</description>
+        </type>
+      </choices>
+      <description>ターゲット ウィジェットのクローンが Zoombar 内に描画される方法を指定します。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igZoombar({
+            target: "#chart",
+            clone: {
+                axes: [{
+                    name: "xAxis",
+                    type: "categoryX",
+                    dataSource: data
+                }, {
+                    name: "yAxis",
+                    type: "numericY"
+                }],
+                series: [{
+                    name: "series",
+                    dataSource: data,
+                    type: "financial",
+                    isTransitionInEnabled: true,
+                    displayType: "ohlc",
+                    xAxis: "xAxis",
+                    yAxis: "yAxis",
+                    openMemberPath: "Open",
+                    highMemberPath: "High",
+                    lowMemberPath: "Low",
+                    closeMemberPath: "Close",
+                    thickness: 1,
+                    negativeBrush: "rgba(198, 45, 54, .8)"
+                }],
+                windowResponse: "immediate",
+                gridMode: "none"
+            }
+        });
+
+        //Get
+        var clone = $(".selector").igZoombar("option", "clone");
+            ]]></codeSamples>
+    </option>
+    <option name="defaultZoomWindow" type="object" defValue="{}">
+      <description>パーセンテージでデフォルトのズームを指定します。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igZoombar({
+            target: "#chart",
+            defaultZoomWindow: {
+                left: 50,
+                width: 50
+            }
+        });
+
+        //Get
+        var defaultZoomWindow = $(".selector").igZoombar("option", "defaultZoomWindow");
+            ]]></codeSamples>
+      <children>
+        <option name="left" type="number" defValue="35">
+          <description>ズーム ウィンドウのパーセンテージ単位の左コンポーネント。</description>
+          <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igZoombar({
+            target: "#chart",
+            defaultZoomWindow: {
+                left: 50,
+                width: 50
+            }
+        });
+
+        //Get
+        var defaultZoomWindow = $(".selector").igZoombar("option", "defaultZoomWindow");
+                    ]]></codeSamples>
+        </option>
+        <option name="width" type="string" defValue="30">
+          <description>ズーム ウィンドウのパーセンテージ単位の幅。</description>
+          <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igZoombar({
+            target: "#chart",
+            defaultZoomWindow: {
+                left: 50,
+                width: 50
+            }
+        });
+
+        //Get
+        var defaultZoomWindow = $(".selector").igZoombar("option", "defaultZoomWindow");
+                    ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="height" type="enumeration" defValue="70px">
+      <choices>
+        <type name="number">
+          <description>ピクセル単位 (px) でウィジェットの高さ。</description>
+        </type>
+        <type name="string">
+          <description>ウィジェットの高さはピクセル (px) およびパーセント (%) で設定できます (%)。</description>
+        </type>
+        <choice name="null" type="object">
+          <description>高さが設定された場合、コンテナーに合わせるために垂直方向に引き伸ばします。それ以外の場合、70 px に設定されます。</description>
+        </choice>
+      </choices>
+      <description>ズームバーの高さを指定します。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igZoombar({
+            target: "#chart",
+            height: "100px"
+        });
+
+        //Get
+        var height = $(".selector").igZoombar("option", "height");
+            ]]></codeSamples>
+    </option>
+    <option name="hoverStyleAnimationDuration" type="number" defValue="500">
+      <description>ホバー スタイルが要素に適用されるか、削除されたときのアニメーション期間をミリ秒で指定します。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igZoombar({
+            target: "#chart",
+            hoverStyleAnimationDuration: 1000
+        });
+
+        //Get
+        var hoverStyleAnimationDuration = $(".selector").igZoombar("option", "hoverStyleAnimationDuration");
+            ]]></codeSamples>
+    </option>
+    <option name="provider" type="object" defValue="">
+      <description>ズームされているウィジェットと操作するプロバイダー クラスを指定します。<![CDATA[<br/>]]>				object 使用するプロバイダー クラス。プロバイダーが $.ig.ZoombarProviderDefault クラスのすべてのメソッドを実装し、そのクラスから拡張することが推薦されます。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="tabIndex" type="number" defValue="0">
+      <description>Zoombar コンテナー要素の最初の tabIndex。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igZoombar({
+            target: "#chart",
+            tabIndex: 5
+        });
+
+        //Get
+        var tabIndex = $(".selector").igZoombar("option", "tabIndex");
+            ]]></codeSamples>
+    </option>
+    <option name="target" type="enumeration" defValue="null">
+      <choices>
+        <type name="string">
+          <description>要素を検索するためにズームバーが使用する有効な jQuery セレクター。</description>
+        </type>
+        <type name="object">
+          <description>最初の要素がその要素である有効な jQuery オブジェクト。</description>
+        </type>
+      </choices>
+      <description>ズームバーにアタッチするウィジェットが初期化された要素を指定します。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igZoombar({
+            target: "#chart"
+        });
+
+        //Get
+        var target = $(".selector").igZoombar("option", "target");
+            ]]></codeSamples>
+    </option>
+    <option name="width" type="enumeration" defValue="auto">
+      <choices>
+        <choice name="auto" type="string">
+          <description>ズームバーの幅がアタッチされたウィジェットと同じです。</description>
+        </choice>
+        <type name="number">
+          <description>ピクセル単位 (px) でウィジェットの幅。</description>
+        </type>
+        <type name="string">
+          <description>ウィジェットの幅はピクセル (px) およびパーセント (%) で設定できます (%)。</description>
+        </type>
+        <choice name="null" type="object">
+          <description>幅が設定された場合、コンテナーに合わせるために水平方向に引き伸ばします。それ以外の場合、auto に設定されます。</description>
+        </choice>
+      </choices>
+      <description>ズームバーの幅を指定します。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igZoombar({
+            target: "#chart",
+            width: "500px"
+        });
+
+        //Get
+        var width = $(".selector").igZoombar("option", "width");
+            ]]></codeSamples>
+    </option>
+    <option name="windowPanDuration" type="number" defValue="500">
+      <description>ウィンドウの位置が変更されたときにパンニング期間をミリ秒で指定します。0 に設定すると、ウィンドウをスナップします。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igZoombar({
+            target: "#chart",
+            windowPanDuration: 1000
+        });
+
+        //Get
+        var windowPanDuration = $(".selector").igZoombar("option", "windowPanDuration");
+            ]]></codeSamples>
+    </option>
+    <option name="zoomAction" type="enumeration" defValue="immediate">
+      <choices>
+        <choice name="immediate" type="string">
+          <description>エンド ユーザーがズーム ウィンドウと操作するときに、ズーム操作は適用されます。</description>
+        </choice>
+        <choice name="deferred" type="string">
+          <description>ズーム ウィンドウとの操作が完了するときに、ズーム操作は適用されます。</description>
+        </choice>
+      </choices>
+      <description>ズーム結果が適用される場合を指定します。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igZoombar({
+            target: "#chart",
+            zoomAction: "deferred"
+        });
+
+        //Get
+        var zoomAction = $(".selector").igZoombar("option", "zoomAction");
+            ]]></codeSamples>
+    </option>
+    <option name="zoomWindowMinWidth" type="number" defValue="5">
+      <description>ズーム ウィンドウの最小幅 (パーセンテージ単位)。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igZoombar({
+            target: "#chart",
+            zoomWindowMinWidth: 10
+        });
+
+        //Get
+        var zoomWindowMinWidth = $(".selector").igZoombar("option", "zoomWindowMinWidth");
+            ]]></codeSamples>
+    </option>
+    <option name="zoomWindowMoveDistance" type="number" defValue="10">
+      <description>左または右のスクロールバー ボタンがクリックしたときに、ズーム ウィンドウが移動する距離をパーセンテージで指定します。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igZoombar({
+            target: "#chart",
+            zoomWindowMoveDistance: 20
+        });
+
+        //Get
+        var zoomWindowMoveDistance = $(".selector").igZoombar("option", "zoomWindowMoveDistance");
+            ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="providerCreated" cancel="false">
+      <description>プロバイダーが options.provider 値に基づいて作成された後に発生するイベント。インスタンスがオプションの値として渡される場合、イベントは発生されません。<![CDATA[<br/>]]>			igZoombar が描画を初期化するときにプロバイダーの API が利用可能のために、ズームされたウィジェットのインスタンスなどのオプションを割り当てるためにカスタム プロバイダーを使用する場合、イベントを使用します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			作成されたプロバイダーへの参照を取得するには ui.provider を使用します。<![CDATA[<br/>]]>			ui.owner を使用して、igZoombar への参照を取得します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="windowDragEnded" cancel="false">
+      <description>ユーザーがズーム ウィンドウのドラッグを中止するときに発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.zoomWindow.left を使用して、ターゲットの絶対幅の分数として現在のズーム ウィンドウの左位置を取得します。<![CDATA[<br/>]]>			ui.zoomWindow.width を使用して、ターゲットの絶対幅の分数として現在のズーム ウィンドウの幅を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igZoombar への参照を取得します。</description>
+      <codeSamples><![CDATA[ 
+        //Bind after initialization
+        $(document).delegate(".selector", "igzoombarwindowdragended", function (evt, ui) {
+            //Get the current zoom window left position as a fraction of the absolute width of the target
+            ui.zoomWindow.left
+            //Get the current zoom window width as a fraction of the absolute width of the target
+            ui.zoomWindow.width
+            //Get reference to igZoombar
+            ui.owner
+        });
+        
+        //Initialize
+        $(".selector").igZoombar({
+            windowDragEnded: function (evt, ui) { ... }
+        });
+            ]]></codeSamples>
+    </event>
+    <event name="windowDragEnding" cancel="true">
+      <description>ユーザーがズーム ウィンドウのドラッグを中止されようとするときに発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.zoomWindow.left を使用して、ターゲットの絶対幅の分数として現在のズーム ウィンドウの左位置を取得します。<![CDATA[<br/>]]>			ui.zoomWindow.width を使用して、ターゲットの絶対幅の分数として現在のズーム ウィンドウの幅を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igZoombar への参照を取得します。</description>
+      <codeSamples><![CDATA[ 
+        //Bind after initialization
+        $(document).delegate(".selector", "igzoombarwindowdragending", function (evt, ui) {
+            //Get the current zoom window left position as a fraction of the absolute width of the target
+            ui.zoomWindow.left
+            //Get the current zoom window width as a fraction of the absolute width of the target
+            ui.zoomWindow.width
+            //Get reference to igZoombar
+            ui.owner
+        });
+        
+        //Initialize
+        $(".selector").igZoombar({
+            windowDragEnding: function (evt, ui) { ... }
+        });
+            ]]></codeSamples>
+    </event>
+    <event name="windowDragging" cancel="true">
+      <description>ユーザーがズーム ウィンドウをドラッグしているときに発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.zoomWindow.left を使用して、ターゲットの絶対幅の分数として現在のズーム ウィンドウの左位置を取得します。<![CDATA[<br/>]]>			ui.zoomWindow.width を使用して、ターゲットの絶対幅の分数として現在のズーム ウィンドウの幅を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igZoombar への参照を取得します。</description>
+      <codeSamples><![CDATA[ 
+        //Bind after initialization
+        $(document).delegate(".selector", "igzoombarwindowdragging", function (evt, ui) {
+            //Get the current zoom window left position as a fraction of the absolute width of the target
+            ui.zoomWindow.left
+            //Get the current zoom window width as a fraction of the absolute width of the target
+            ui.zoomWindow.width
+            //Get reference to igZoombar
+            ui.owner
+        });
+        
+        //Initialize
+        $(".selector").igZoombar({
+            windowDragging: function (evt, ui) { ... }
+        });
+            ]]></codeSamples>
+    </event>
+    <event name="windowDragStarted" cancel="false">
+      <description>ユーザーがズーム ウィンドウのドラッグを開始するときに発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.zoomWindow.left を使用して、ターゲットの絶対幅の分数として現在のズーム ウィンドウの左位置を取得します。<![CDATA[<br/>]]>			ui.zoomWindow.width を使用して、ターゲットの絶対幅の分数として現在のズーム ウィンドウの幅を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igZoombar への参照を取得します。</description>
+      <codeSamples><![CDATA[ 
+        //Bind after initialization
+        $(document).delegate(".selector", "igzoombarwindowdragstarted", function (evt, ui) {
+            //Get the current zoom window left position as a fraction of the absolute width of the target
+            ui.zoomWindow.left
+            //Get the current zoom window width as a fraction of the absolute width of the target
+            ui.zoomWindow.width
+            //Get reference to igZoombar
+            ui.owner
+        });
+        
+        //Initialize
+        $(".selector").igZoombar({
+            windowDragStarted: function (evt, ui) { ... }
+        });
+            ]]></codeSamples>
+    </event>
+    <event name="windowDragStarting" cancel="true">
+      <description>ユーザーがズーム ウィンドウをドラッグされようとするときに発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.zoomWindow.left を使用して、ターゲットの絶対幅の分数として現在のズーム ウィンドウの左位置を取得します。<![CDATA[<br/>]]>			ui.zoomWindow.width を使用して、ターゲットの絶対幅の分数として現在のズーム ウィンドウの幅を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igZoombar への参照を取得します。</description>
+      <codeSamples><![CDATA[ 
+        //Bind after initialization
+        $(document).delegate(".selector", "igzoombarwindowdragstarting", function (evt, ui) {
+            //Get the current zoom window left position as a fraction of the absolute width of the target
+            ui.zoomWindow.left
+            //Get the current zoom window width as a fraction of the absolute width of the target
+            ui.zoomWindow.width
+            //Get reference to igZoombar
+            ui.owner
+        });
+        
+        //Initialize
+        $(".selector").igZoombar({
+            windowDragStarting: function (evt, ui) { ... }
+        });
+            ]]></codeSamples>
+    </event>
+    <event name="windowResized" cancel="false">
+      <description>ユーザーがウィンドウ ハンドルを使用してズーム ウィンドウをサイズ変更した後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.zoomWindow.left を使用して、ターゲットの絶対幅の分数として現在のズーム ウィンドウの左位置を取得します。<![CDATA[<br/>]]>			ui.zoomWindow.width を使用して、ターゲットの絶対幅の分数として現在のズーム ウィンドウの幅を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igZoombar への参照を取得します。</description>
+      <codeSamples><![CDATA[ 
+        //Bind after initialization
+        $(document).delegate(".selector", "igzoombarwindowresized", function (evt, ui) {
+            //Get the current zoom window left position as a fraction of the absolute width of the target
+            ui.zoomWindow.left
+            //Get the current zoom window width as a fraction of the absolute width of the target
+            ui.zoomWindow.width
+            //Get reference to igZoombar
+            ui.owner
+        });
+        
+        //Initialize
+        $(".selector").igZoombar({
+            windowResized: function (evt, ui) { ... }
+        });
+            ]]></codeSamples>
+    </event>
+    <event name="windowResizing" cancel="true">
+      <description>ユーザーがウィンドウ ハンドルを使用してズーム ウィンドウをサイズ変更するときに発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.zoomWindow.left を使用して、ターゲットの絶対幅の分数として現在のズーム ウィンドウの左位置を取得します。<![CDATA[<br/>]]>			ui.zoomWindow.width を使用して、ターゲットの絶対幅の分数として現在のズーム ウィンドウの幅を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igZoombar への参照を取得します。</description>
+      <codeSamples><![CDATA[ 
+        //Bind after initialization
+        $(document).delegate(".selector", "igzoombarwindowresizing", function (evt, ui) {
+            //Get the current zoom window left position as a fraction of the absolute width of the target
+            ui.zoomWindow.left
+            //Get the current zoom window width as a fraction of the absolute width of the target
+            ui.zoomWindow.width
+            //Get reference to igZoombar
+            ui.owner
+        });
+        
+        //Initialize
+        $(".selector").igZoombar({
+            windowResizing: function (evt, ui) { ... }
+        });
+            ]]></codeSamples>
+    </event>
+    <event name="zoomChanged" cancel="false">
+      <description>ズーム操作が適用された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.previousZoom.left を使用して、ターゲットの絶対幅の分数として以前のズーム ウィンドウの左位置を取得します。<![CDATA[<br/>]]>			ui.previousZoom.width を使用して、ターゲットの絶対幅の分数として以前のズーム ウィンドウの幅を取得します。<![CDATA[<br/>]]>			ui.newZoom.left を使用して、ターゲットの絶対幅の分数として新しいズーム ウィンドウの左位置を取得します。<![CDATA[<br/>]]>			ui.newZoom.width を使用して、ターゲットの絶対幅の分数として新しいズーム ウィンドウの幅を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igZoombar への参照を取得します。</description>
+      <codeSamples><![CDATA[ 
+        //Bind after initialization
+        $(document).delegate(".selector", "igzoombarzoomchanged", function (evt, ui) {
+            //Get the previous zoom window left position as a fraction of the absolute width of the target
+            ui.previousZoom.left
+            //Get the previous zoom window width as a fraction of the absolute width of the target
+            ui.previousZoom.width
+            //Get the new zoom window left position as a fraction of the absolute width of the target
+            ui.newZoom.left
+            //Get the new zoom window width as a fraction of the absolute width of the target
+            ui.newZoom.width
+            //Get reference to igZoombar
+            ui.owner
+        });
+        
+        //Initialize
+        $(".selector").igZoombar({
+            zoomChanged: function (evt, ui) { ... }
+        });
+            ]]></codeSamples>
+    </event>
+    <event name="zoomChanging" cancel="true">
+      <description>ズーム操作が適用される前に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.previousZoom.left を使用して、ターゲットの絶対幅の分数として以前のズーム ウィンドウの左位置を取得します。<![CDATA[<br/>]]>			ui.previousZoom.width を使用して、ターゲットの絶対幅の分数として以前のズーム ウィンドウの幅を取得します。<![CDATA[<br/>]]>			ui.newZoom.left を使用して、ターゲットの絶対幅の分数として新しいズーム ウィンドウの左位置を取得します。<![CDATA[<br/>]]>			ui.newZoom.width を使用して、ターゲットの絶対幅の分数として新しいズーム ウィンドウの幅を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igZoombar への参照を取得します。</description>
+      <codeSamples><![CDATA[ 
+        //Bind after initialization
+        $(document).delegate(".selector", "igzoombarzoomchanging", function (evt, ui) {
+            //Get the previous zoom window left position as a fraction of the absolute width of the target
+            ui.previousZoom.left
+            //Get the previous zoom window width as a fraction of the absolute width of the target
+            ui.previousZoom.width
+            //Get the new zoom window left position as a fraction of the absolute width of the target
+            ui.newZoom.left
+            //Get the new zoom window width as a fraction of the absolute width of the target
+            ui.newZoom.width
+            //Get reference to igZoombar
+            ui.owner
+        });
+        
+        //Initialize
+        $(".selector").igZoombar({
+            zoomChanging: function (evt, ui) { ... }
+        });
+            ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="baseClass" value="ui-widget ui-helper-clearfix ui-corner-all ui-igzoombar-container">メイン コンテナー要素に適用されるクラス。</class>
+    <class name="hoverState" value="ui-state-hover">mouseover で操作可能な要素に適用されるクラス。</class>
+    <class name="maskLayerClass" value="ui-igzoombar-mask">ズームバーのマスク要素に適用されるクラス。</class>
+    <class name="maskLayerLeftAppendixFadeClass" value="ui-igzoombar-fade ui-igzoombar-fade-left-appendix">ズームバーのマスク要素の左アペンディックスに適用されるクラス。</class>
+    <class name="maskLayerLeftFadeClass" value="ui-igzoombar-fade ui-igzoombar-fade-left">ズームバーの左マスク要素に適用されるクラス。</class>
+    <class name="maskLayerRightAppendixFadeClass" value="ui-igzoombar-fade ui-igzoombar-fade-right-appendix">ズームバーのマスク要素の右アペンディックスに適用されるクラス。</class>
+    <class name="maskLayerRightFadeClass" value="ui-igzoombar-fade ui-igzoombar-fade-right">ズームバーの右マスク要素に適用されるクラス。</class>
+    <class name="scrollBarButtonClass" value="ui-igzoombar-scrollbar-button">スクロールバー ボタンに適用されるクラス。</class>
+    <class name="scrollBarClass" value="ui-igzoombar-scrollbar">スクロールバー要素に適用されるクラス。</class>
+    <class name="scrollBarLeftButtonIconClass" value="ui-icon-triangle-1-w">スクロールバーの左ボタンに適用されるクラス。</class>
+    <class name="scrollBarRightButtonIconClass" value="ui-icon-triangle-1-e">スクロールバーの右ボタンに適用されるクラス。</class>
+    <class name="scrollBarThumbClass" value="ui-state-default ui-igzoombar-scrollbar-thumb">スクロールバーのつまみ要素に適用されるクラス。</class>
+    <class name="windowGrabbingClass" value="ui-igzoombar-window-grabbing">グラブされているときにズームバーに適用されるクラス。</class>
+    <class name="windowResizeHandleLeftClass" value="ui-state-default ui-igzoombar-window-handle ui-igzoombar-window-handle-left">ズームバーの左ウィンドウ ハンドルに適用されるクラス。</class>
+    <class name="windowResizeHandleRightClass" value="ui-state-default ui-igzoombar-window-handle ui-igzoombar-window-handle-right">ズームバーの右ウィンドウ ハンドルに適用されるクラス。</class>
+  </classes>
+  <methods>
+    <method name="clone">
+      <description>クローン ウィジェットに初期化された要素を返します。</description>
+      <codeSamples><![CDATA[ 
+            var clone = $(".selector").igZoombar("clone");
+            ]]></codeSamples>
+      <returns returnType="domelement">				.</returns>
+    </method>
+    <method name="container">
+      <description>ズームバー ウィジェットの最上位のコンテナーである DIV を返します。</description>
+      <codeSamples><![CDATA[ 
+            var container = $(".selector").igZoombar("container");
+            ]]></codeSamples>
+      <returns returnType="domelement">				.</returns>
+    </method>
+    <method name="destroy">
+      <description>Zoombar ウィジェットを破棄します。</description>
+      <codeSamples><![CDATA[ 
+            $(".selector").igZoombar("destroy");
+            ]]></codeSamples>
+    </method>
+    <method name="id">
+      <description>ズームバーに初期化された要素の ID を返します。</description>
+      <codeSamples><![CDATA[ 
+            var id = $(".selector").igZoombar("id");
+            ]]></codeSamples>
+      <returns returnType="string">				.</returns>
+    </method>
+    <method name="widget">
+      <description>メイン ズームバー要素を返します。</description>
+      <codeSamples><![CDATA[ 
+            var widget = $(".selector").igZoombar("widget");
+            ]]></codeSamples>
+    </method>
+    <method name="zoom">
+      <description>現在のズーム ウィンドウを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+            $("#zoombar").igZoombar("zoom", 0, 10);
+            ]]></codeSamples>
+      <param name="left" type="number" optional="true">				新しいズーム ウィンドウのパーセンテージ単位の左パラメーター。</param>
+      <param name="width" type="number" optional="true">				新しいズーム ウィンドウのパーセンテージ単位の幅パラメーター。</param>
+      <returns returnType="object">				.</returns>
+    </method>
+  </methods>
+</widget>

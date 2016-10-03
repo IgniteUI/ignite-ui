@@ -1,0 +1,369 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.WorksheetHyperlink" version="">
+  <overview>
+    <description>セルまたは領域のハイパーリンクを表します。</description>
+    <seealsos>
+      <seealso type="ig.excel.Worksheet" method="hyperlinks" overloadId="0" />
+      <seealso type="ig.excel.WorksheetCell" method="getHyperlink" />
+      <seealso type="ig.excel.WorksheetRow" method="getCellHyperlink" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.WorksheetHyperlink" isConstructor="true" overloadId="0">
+      <description><![CDATA[新しい <a href="ig.excel.WorksheetHyperlink.html">WorksheetHyperlink</a> インスタンスを作成します。]]></description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">sourceAddress が null の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">target が文字列、WorksheetCell、WorksheetRegion、または NamedReference のインスタンスではない場合に発生します。</exception>
+        <exception name="ig.ArgumentException">target が 256 文字よりも長い場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="sourceAddress" type="string" optional="false">ハイパーリンクに設定されるセルまたは領域のアドレス。</param>
+      <param name="target" type="object" optional="false"><![CDATA[ハイパーリンクのターゲット。文字列、<a href="ig.excel.WorksheetCell.html">WorksheetCell</a>、<a href="ig.excel.WorksheetRegion.html">WorksheetRegion</a>、または <a href="ig.excel.NamedReference.html">NamedReference</a> インスタンスに設定できます。外部ドキュメントのブックマークの場合、サブアドレスを「#」で分割します。たとえば、"File.xlsx#Sheet1!C3"。メール アドレスの場合、"mailto:joe@company.com" または "mailto:joe@company.com?subject=Email%20Subject" の書式を持つターゲット文字列を使用します。]]></param>
+      <param name="displayText" type="string" optional="true">ハイパーリンクがワークシートに追加したときにセルで表示するテキスト。null の場合、ターゲット テキストを使用します。</param>
+      <param name="toolTip" type="string" optional="true">ソース セルまたは領域の上にホバーするときに使用するツールチップのテキスト。null を設定する場合、デフォルト ツールチップを使用します。</param>
+    </method>
+    <method name="ig.excel.WorksheetHyperlink" isConstructor="true" overloadId="1">
+      <description><![CDATA[新しい <a href="ig.excel.WorksheetHyperlink.html">WorksheetHyperlink</a> インスタンスを作成します。]]></description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">sourceCell が null の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">target が文字列、WorksheetCell、WorksheetRegion、または NamedReference のインスタンスではない場合に発生します。</exception>
+        <exception name="ig.ArgumentException">target が 256 文字よりも長い場合に発生します。</exception>
+        <exception name="ig.ArgumentException">target が sourceCell と異なるワークバークからのセル、領域、または名前付き参照の場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="sourceCell" type="ig.excel.WorksheetCell" optional="false">ハイパーリンクに設定されるセル。</param>
+      <param name="target" type="object" optional="false"><![CDATA[ハイパーリンクのターゲット。文字列、<a href="ig.excel.WorksheetCell.html">WorksheetCell</a>、<a href="ig.excel.WorksheetRegion.html">WorksheetRegion</a>、または <a href="ig.excel.NamedReference.html">NamedReference</a> インスタンスに設定できます。外部ドキュメントのブックマークの場合、サブアドレスを「#」で分割します。たとえば、"File.xlsx#Sheet1!C3"。メール アドレスの場合、"mailto:joe@company.com" または "mailto:joe@company.com?subject=Email%20Subject" の書式を持つターゲット文字列を使用します。]]></param>
+      <param name="displayText" type="string" optional="true">ハイパーリンクがワークシートに追加したときにセルで表示するテキスト。null の場合、ターゲット テキストを使用します。</param>
+      <param name="toolTip" type="string" optional="true">ソース セルまたは領域の上にホバーするときに使用するツールチップのテキスト。null を設定する場合、デフォルト ツールチップを使用します。</param>
+    </method>
+    <method name="ig.excel.WorksheetHyperlink" isConstructor="true" overloadId="2">
+      <description><![CDATA[新しい <a href="ig.excel.WorksheetHyperlink.html">WorksheetHyperlink</a> インスタンスを作成します。]]></description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">sourceRegion が null の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">target が文字列、WorksheetCell、WorksheetRegion、または NamedReference のインスタンスではない場合に発生します。</exception>
+        <exception name="ig.ArgumentException">target が 256 文字よりも長い場合に発生します。</exception>
+        <exception name="ig.ArgumentException">target が sourceRegion と異なるワークバークからのセル、領域、または名前付き参照の場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="sourceRegion" type="ig.excel.WorksheetRegion" optional="false">ハイパーリンクに設定される領域。</param>
+      <param name="target" type="object" optional="false"><![CDATA[ハイパーリンクのターゲット。文字列、<a href="ig.excel.WorksheetCell.html">WorksheetCell</a>、<a href="ig.excel.WorksheetRegion.html">WorksheetRegion</a>、または <a href="ig.excel.NamedReference.html">NamedReference</a> インスタンスに設定できます。外部ドキュメントのブックマークの場合、サブアドレスを「#」で分割します。たとえば、"File.xlsx#Sheet1!C3"。メール アドレスの場合、"mailto:joe@company.com" または "mailto:joe@company.com?subject=Email%20Subject" の書式を持つターゲット文字列を使用します。]]></param>
+      <param name="displayText" type="string" optional="true">ハイパーリンクがワークシートに追加したときにセルで表示するテキスト。null の場合、ターゲット テキストを使用します。</param>
+      <param name="toolTip" type="string" optional="true">ソース セルまたは領域の上にホバーするときに使用するツールチップのテキスト。null を設定する場合、デフォルト ツールチップを使用します。</param>
+    </method>
+    <method name="displayText" overloadId="0">
+      <description>ハイパーリンクがワークシートに追加したときにセルで表示するテキストを取得します。null の場合、ターゲット テキストを使用します。</description>
+      <remarks><![CDATA[<p class="note">
+    <b>注: ターゲット セルが値または文字列値がない場合のみに表示テキストは適用されます。</b>
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[<a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> が True の場合に発生します。]]></exception>
+        <exception name="ig.ArgumentException">指定した値が 2084 文字よりも長い場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="displayText" overloadId="1">
+      <description>ハイパーリンクがワークシートに追加したときにセルで表示するテキストを設定します。null の場合、ターゲット テキストを使用します。</description>
+      <remarks><![CDATA[<p class="note">
+    <b>注: ターゲット セルが値または文字列値がない場合のみに表示テキストは適用されます。</b>
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[<a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> が True の場合に発生します。]]></exception>
+        <exception name="ig.ArgumentException">指定した値が 2084 文字よりも長い場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+      </param>
+    </method>
+    <method name="isSealed">
+      <description>ハイパーリンクがシールドで変更できないかどうかを示す値を取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="sourceAddress" overloadId="0">
+      <description>ハイパーリンクに設定されるセルまたは領域のアドレスを取得します。</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetHyperlink" method="sourceCell" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="sourceRegion" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[<a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> が True の場合に発生します。]]></exception>
+        <exception name="ig.ArgumentNullException">割り当てられた値が null の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">割り当てられた値が所有するワークブックの現在のセル参照モードでセルまたは領域のアドレスとして解析できない場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="sourceAddress" overloadId="1">
+      <description>ハイパーリンクに設定されるセルまたは領域のアドレスを設定します。</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetHyperlink" method="sourceCell" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="sourceRegion" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[<a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> が True の場合に発生します。]]></exception>
+        <exception name="ig.ArgumentNullException">割り当てられた値が null の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">割り当てられた値が所有するワークブックの現在のセル参照モードでセルまたは領域のアドレスとして解析できない場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+      </param>
+    </method>
+    <method name="sourceCell" overloadId="0">
+      <description>ハイパーリンクに設定されるセルを取得します。</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetHyperlink" method="sourceAddress" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="sourceRegion" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[<a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> が True の場合に発生します。]]></exception>
+        <exception name="ig.ArgumentNullException">割り当てられた値が null の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">割り当てられた値がハイパーリンクと同じワークシートにない場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="sourceCell" overloadId="1">
+      <description>ハイパーリンクに設定されるセルを設定します。</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetHyperlink" method="sourceAddress" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="sourceRegion" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[<a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> が True の場合に発生します。]]></exception>
+        <exception name="ig.ArgumentNullException">割り当てられた値が null の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">割り当てられた値がハイパーリンクと同じワークシートにない場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.WorksheetCell" optional="false">
+      </param>
+    </method>
+    <method name="sourceRegion" overloadId="0">
+      <description>ハイパーリンクに設定される領域を取得します。</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetHyperlink" method="sourceCell" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="sourceRegion" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[<a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> が True の場合に発生します。]]></exception>
+        <exception name="ig.ArgumentNullException">割り当てられた値が null の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">割り当てられた値がハイパーリンクと同じワークシートにない場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="sourceRegion" overloadId="1">
+      <description>ハイパーリンクに設定される領域を設定します。</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetHyperlink" method="sourceCell" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="sourceRegion" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[<a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> が True の場合に発生します。]]></exception>
+        <exception name="ig.ArgumentNullException">割り当てられた値が null の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">割り当てられた値がハイパーリンクと同じワークシートにない場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.WorksheetRegion" optional="false">
+      </param>
+    </method>
+    <method name="target" overloadId="0">
+      <description><![CDATA[ハイパーリンクのターゲットを取得します。文字列、<a href="ig.excel.WorksheetCell.html">WorksheetCell</a>、<a href="ig.excel.WorksheetRegion.html">WorksheetRegion</a>、または <a href="ig.excel.NamedReference.html">NamedReference</a> インスタンスに設定できます。外部ドキュメントのブックマークの場合、サブアドレスを「#」で分割します。たとえば、"File.xlsx#Sheet1!C3"。メール アドレスの場合、"mailto:joe@company.com" または "mailto:joe@company.com?subject=Email%20Subject" の書式を持つターゲット文字列を使用します。]]></description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetAddress" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetCell" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetRegion" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetNamedReference" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[<a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> が True の場合に発生します。]]></exception>
+        <exception name="ig.ArgumentNullException">割り当てられた値が null の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">割り当てられた値が文字列、WorksheetCell、WorksheetRegion、または NamedReference のインスタンスではない場合に発生します。</exception>
+        <exception name="ig.ArgumentException">指定した値が 256 文字よりも長い文字列の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">割り当てられた値がハイパーリンクの所有するワークブックと同じワークブックからのセルまたは領域ではない場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="target" overloadId="1">
+      <description><![CDATA[ハイパーリンクのターゲットを設定します。文字列、<a href="ig.excel.WorksheetCell.html">WorksheetCell</a>、<a href="ig.excel.WorksheetRegion.html">WorksheetRegion</a>、または <a href="ig.excel.NamedReference.html">NamedReference</a> インスタンスに設定できます。外部ドキュメントのブックマークの場合、サブアドレスを「#」で分割します。たとえば、"File.xlsx#Sheet1!C3"。メール アドレスの場合、"mailto:joe@company.com" または "mailto:joe@company.com?subject=Email%20Subject" の書式を持つターゲット文字列を使用します。]]></description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetAddress" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetCell" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetRegion" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetNamedReference" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[<a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> が True の場合に発生します。]]></exception>
+        <exception name="ig.ArgumentNullException">割り当てられた値が null の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">割り当てられた値が文字列、WorksheetCell、WorksheetRegion、または NamedReference のインスタンスではない場合に発生します。</exception>
+        <exception name="ig.ArgumentException">指定した値が 256 文字よりも長い文字列の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">割り当てられた値がハイパーリンクの所有するワークブックと同じワークブックからのセルまたは領域ではない場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+      </param>
+    </method>
+    <method name="targetAddress" overloadId="0">
+      <description>ハイパーリンクのターゲット アドレスを取得します。外部ドキュメントのブックマークの場合、サブアドレスを「#」で分割します。たとえば、"File.xlsx#Sheet1!C3"。メール アドレスの場合、"mailto:joe@company.com" または "mailto:joe@company.com?subject=Email%20Subject" の書式を持つターゲット文字列を使用します。</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetHyperlink" method="target" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetCell" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetRegion" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetNamedReference" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[<a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> が True の場合に発生します。]]></exception>
+        <exception name="ig.ArgumentNullException">割り当てられた値が null の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">指定した値が 256 文字よりも長い場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="targetAddress" overloadId="1">
+      <description>ハイパーリンクのターゲット アドレスを設定します。外部ドキュメントのブックマークの場合、サブアドレスを「#」で分割します。たとえば、"File.xlsx#Sheet1!C3"。メール アドレスの場合、"mailto:joe@company.com" または "mailto:joe@company.com?subject=Email%20Subject" の書式を持つターゲット文字列を使用します。</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetHyperlink" method="target" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetCell" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetRegion" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetNamedReference" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[<a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> が True の場合に発生します。]]></exception>
+        <exception name="ig.ArgumentNullException">割り当てられた値が null の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">指定した値が 256 文字よりも長い場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+      </param>
+    </method>
+    <method name="targetCell" overloadId="0">
+      <description>ハイパーリンクのターゲット セルを取得します。</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetHyperlink" method="target" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetAddress" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetRegion" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetNamedReference" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[<a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> が True の場合に発生します。]]></exception>
+        <exception name="ig.ArgumentNullException">割り当てられた値が null の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">割り当てられた値がハイパーリンクの所有するワークブックと同じワークブックからのセルではない場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="targetCell" overloadId="1">
+      <description>ハイパーリンクのターゲット セルを設定します。</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetHyperlink" method="target" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetAddress" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetRegion" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetNamedReference" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[<a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> が True の場合に発生します。]]></exception>
+        <exception name="ig.ArgumentNullException">割り当てられた値が null の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">割り当てられた値がハイパーリンクの所有するワークブックと同じワークブックからのセルではない場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.WorksheetCell" optional="false">
+      </param>
+    </method>
+    <method name="targetNamedReference" overloadId="0">
+      <description>ハイパーリンクのターゲット名前付き参照を取得します。</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetHyperlink" method="target" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetAddress" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetCell" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetRegion" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[<a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> が True の場合に発生します。]]></exception>
+        <exception name="ig.ArgumentNullException">割り当てられた値が null の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">割り当てられた値がハイパーリンクの所有するワークブックと同じワークブックからの名前付き参照ではない場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="targetNamedReference" overloadId="1">
+      <description>ハイパーリンクのターゲット名前付き参照を設定します。</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetHyperlink" method="target" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetAddress" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetCell" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetRegion" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[<a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> が True の場合に発生します。]]></exception>
+        <exception name="ig.ArgumentNullException">割り当てられた値が null の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">割り当てられた値がハイパーリンクの所有するワークブックと同じワークブックからの名前付き参照ではない場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.NamedReference" optional="false">
+      </param>
+    </method>
+    <method name="targetRegion" overloadId="0">
+      <description>ハイパーリンクのターゲット領域を取得します。</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetHyperlink" method="target" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetAddress" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetCell" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetNamedReference" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[<a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> が True の場合に発生します。]]></exception>
+        <exception name="ig.ArgumentNullException">割り当てられた値が null の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">割り当てられた値がハイパーリンクの所有するワークブックと同じワークブックからの領域ではない場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="targetRegion" overloadId="1">
+      <description>ハイパーリンクのターゲット領域を設定します。</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetHyperlink" method="target" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetAddress" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetCell" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetNamedReference" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[<a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> が True の場合に発生します。]]></exception>
+        <exception name="ig.ArgumentNullException">割り当てられた値が null の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">割り当てられた値がハイパーリンクの所有するワークブックと同じワークブックからの領域ではない場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.WorksheetRegion" optional="false">
+      </param>
+    </method>
+    <method name="toolTip" overloadId="0">
+      <description>ソース セルまたは領域の上にホバーするときに使用するツールチップのテキストを取得します。null を設定する場合、デフォルト ツールチップを使用します。</description>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[<a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> が True の場合に発生します。]]></exception>
+        <exception name="ig.ArgumentException">指定した値が 256 文字よりも長い場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="toolTip" overloadId="1">
+      <description>ソース セルまたは領域の上にホバーするときに使用するツールチップのテキストを設定します。null を設定する場合、デフォルト ツールチップを使用します。</description>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[<a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> が True の場合に発生します。]]></exception>
+        <exception name="ig.ArgumentException">指定した値が 256 文字よりも長い場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+      </param>
+    </method>
+    <method name="toString">
+      <description>ハイパーリンクの文字列表現を取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">ハイパーリンクの文字列表現。</returns>
+    </method>
+    <method name="worksheet">
+      <description>ハイパーリンクが属するワークシートを取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+  </methods>
+</class>

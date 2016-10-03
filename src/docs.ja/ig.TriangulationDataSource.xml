@@ -1,0 +1,77 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.TriangulationDataSource" version="">
+  <overview>
+    <description>
+    </description>
+    <screenshot src="" />
+    <codeSamples><![CDATA[  ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.dv.core.js</dependency>
+    <dependency>infragistics.geographicmap_core.js</dependency>
+    <dependency>infragistics.datasource.js</dependency>
+    <dependency>infragistics.dvcommonwidget.js</dependency>
+  </dependencies>
+  <options>
+    <option name="settings" type="object" defValue="{}">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <children>
+        <option name="callback" type="function" defValue="null">
+          <description>データ バインドの完了時に呼び出すコールバック関数。</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="callee" type="object" defValue="null">
+          <description>コールバック関数を呼び出す対象となるオブジェクト。</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="id" type="string" defValue="null">
+          <description>一意の識別子。</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="source" type="string" defValue="null">
+          <description>Itf ファイルの場所を指定する Uri。</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="triangulationSource" type="string" defValue="null">
+          <description>通常は Source Uri から Itf をインポートした後に作成される TriangulationSource。</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+  </options>
+  <methods>
+    <method name="ig.TriangulationDataSource" isConstructor="true">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="options" type="object" optional="false">
+      </param>
+    </method>
+    <method name="converter">
+      <description>現在のコンバーター インスタンスを返します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="object">			.</returns>
+    </method>
+    <method name="dataBind">
+      <description>現在のデータ ソースを読み込みます。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="isBound">
+      <description>データが読み込んでいる場合は True を返します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="bool">			.</returns>
+    </method>
+  </methods>
+</class>

@@ -1,0 +1,71 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+    <title>Toolbar Button Demos</title>
+
+    <script type="text/javascript" src="http://code.jquery.com/jquery-1.9.1.js"></script>
+    <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.10.1/jquery-ui.js"></script>
+    <script type="text/javascript" src="../../../Source/ClientUI/js/infragistics.loader.js"></script>
+
+    
+
+    <script type="text/javascript">
+        $.ig.loader({
+            scriptPath: '../../../Source/ClientUI/js/',
+            cssPath: '../../../Source/ClientUI/css/',
+            theme: 'metro',
+            resources: 'igToolbarButton',
+            ready: function () {
+                $("#toolbar-button-bold").igToolbarButton({
+                    icons: {
+                        primary: "ui-igbutton-bold",
+                        secondary: null
+                    }
+                });
+
+                $("#toolbar-button-justifyleft").igToolbarButton({
+                    icons: {
+                        primary: "ui-igbutton-justifyleft",
+                        secondary: null
+                    }
+                });
+
+                $("#toolbar-button-justifycenter").igToolbarButton({
+                    icons: {
+                        primary: "ui-igbutton-justifycenter",
+                        secondary: null
+                    }
+                });
+
+                $("#toolbar-button-justifyright").igToolbarButton({
+                    icons: {
+                        primary: "ui-igbutton-justifyright",
+                        secondary: null
+                    }
+                });
+
+                $("#toolbar-button-justifyfull").igToolbarButton({
+                    icons: {
+                        primary: "ui-igbutton-justifyfull",
+                        secondary: null
+                    }
+                });
+            }
+        });
+    </script>
+</head>
+<body>
+    <div id="toolbar-button-bold"></div>
+
+    <div id="toolbar-button-justifyleft"></div>
+
+    <div id="toolbar-button-justifycenter"></div>
+
+    <div id="toolbar-button-justifyright"></div>
+
+    <div id="toolbar-button-justifyfull"></div>
+</body>
+</html>
+
+
+

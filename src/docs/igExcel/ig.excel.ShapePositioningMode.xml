@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.ShapePositioningMode" version="" isEnum="true">
+  <overview>
+    <description>Represents the ways shapes will be repositioned when rows and columns are resized.</description>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="dontMoveOrSizeWithCells" type="ig.excel.ShapePositioningMode" isStatic="true" defValue="3">
+      <description>Shapes will not move or size with the cells. The shape will remain in its absolute pixel position of
+    the worksheet, regardless the rows and columns resized before or inside it.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="moveAndSizeWithCells" type="ig.excel.ShapePositioningMode" isStatic="true" defValue="0">
+      <description>Shapes will move and size with the cells. If columns before (or rows above) the shape are expanded,
+    the shape will shift left. If columns within a shape are expanded, the shape will be widened.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="moveWithCells" type="ig.excel.ShapePositioningMode" isStatic="true" defValue="2">
+      <description>Shapes will move but not size with the cells. If columns before (or rows above) the shape are
+    expanded, the shape will shift left. If columns within a shape are expanded, the shape will not
+    be widened.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

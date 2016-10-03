@@ -1,0 +1,331 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.FormattedFontBase" version="">
+  <overview>
+    <description><![CDATA[<a href="ig.excel.FormattedString.html">FormattedString</a> または <a href="ig.excel.FormattedText.html">FormattedText</a> の文字の範囲の書式設定を制御する抽象基本クラス。]]></description>
+    <seealsos>
+      <seealso type="ig.excel.FormattedStringFont" />
+      <seealso type="ig.excel.FormattedTextFont" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="bold" overloadId="0">
+      <description>フォントがボールドであるかどうかを示す値を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    このフォントの選択範囲のすべての文字は、このプロパティを設定することで影響を受けます。
+    このプロパティを取得すると、このフォントの範囲の最初の文字の書式を示す値を返します。
+    </p>
+    <p class="note">
+    <b>注:</b> デフォルト値はセルに適用される <a href="ig.excel.FormattedString.html">FormattedString</a> 値で使用できません。このフォントがセルの値である FormattedString に属し、デフォルト値が割り当てられた場合、無視されます。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">指定された値は、ExcelDefaultableBoolean 列挙体で定義されません。</exception>
+        <exception name="ig.InvalidOperationException">フォントに関連付けられた書式設定済みの文字列またはテキストは、セル、コメント、または形状に割り当てられません。</exception>
+        <exception name="ig.InvalidOperationException">フォントの選択範囲は、関連する書式設定済み文字列またはテキストの有効な文字範囲の外です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">フォントがボールドであるかどうかを示す値。</returns>
+    </method>
+    <method name="bold" overloadId="1">
+      <description>フォントがボールドであるかどうかを示す値を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    このフォントの選択範囲のすべての文字は、このプロパティを設定することで影響を受けます。
+    このプロパティを取得すると、このフォントの範囲の最初の文字の書式を示す値を返します。
+    </p>
+    <p class="note">
+    <b>注:</b> デフォルト値はセルに適用される <a href="ig.excel.FormattedString.html">FormattedString</a> 値で使用できません。このフォントがセルの値である FormattedString に属し、デフォルト値が割り当てられた場合、無視されます。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">指定された値は、ExcelDefaultableBoolean 列挙体で定義されません。</exception>
+        <exception name="ig.InvalidOperationException">フォントに関連付けられた書式設定済みの文字列またはテキストは、セル、コメント、または形状に割り当てられません。</exception>
+        <exception name="ig.InvalidOperationException">フォントの選択範囲は、関連する書式設定済み文字列またはテキストの有効な文字範囲の外です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+      <returns returnType="boolean">フォントがボールドであるかどうかを示す値。</returns>
+    </method>
+    <method name="colorInfo" overloadId="0">
+      <description>フォントの前景色を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    このフォントの選択範囲のすべての文字は、このプロパティを設定することで影響を受けます。
+    このプロパティを取得すると、このフォントの範囲の最初の文字の書式を示す値を返します。
+    </p>
+    <p class="note">
+    <b>注:</b> デフォルト値はセルに適用される <a href="ig.excel.FormattedString.html">FormattedString</a> 値で使用できません。このフォントがセルの値である FormattedString に属し、デフォルト値が割り当てられた場合、無視されます。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">フォントに関連付けられた書式設定済みの文字列またはテキストは、セル、コメント、または形状に割り当てられません。</exception>
+        <exception name="ig.InvalidOperationException">フォントの選択範囲は、関連する書式設定済み文字列またはテキストの有効な文字範囲の外です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorkbookColorInfo">フォントの前景色。</returns>
+    </method>
+    <method name="colorInfo" overloadId="1">
+      <description>フォントの前景色を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    このフォントの選択範囲のすべての文字は、このプロパティを設定することで影響を受けます。
+    このプロパティを取得すると、このフォントの範囲の最初の文字の書式を示す値を返します。
+    </p>
+    <p class="note">
+    <b>注:</b> デフォルト値はセルに適用される <a href="ig.excel.FormattedString.html">FormattedString</a> 値で使用できません。このフォントがセルの値である FormattedString に属し、デフォルト値が割り当てられた場合、無視されます。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">フォントに関連付けられた書式設定済みの文字列またはテキストは、セル、コメント、または形状に割り当てられません。</exception>
+        <exception name="ig.InvalidOperationException">フォントの選択範囲は、関連する書式設定済み文字列またはテキストの有効な文字範囲の外です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.WorkbookColorInfo" optional="false">
+      </param>
+      <returns returnType="ig.excel.WorkbookColorInfo">フォントの前景色。</returns>
+    </method>
+    <method name="height" overloadId="0">
+      <description>フォントの高さを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    このフォントの選択範囲のすべての文字は、このプロパティを設定することで影響を受けます。
+    このプロパティを取得すると、このフォントの範囲の最初の文字の書式を示す値を返します。
+    </p>
+    <p class="note">
+    <b>注:</b> デフォルト値はセルに適用される <a href="ig.excel.FormattedString.html">FormattedString</a> 値で使用できません。このフォントがセルの値である FormattedString に属し、デフォルト値が割り当てられた場合、無視されます。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">指定された値は正の数で、20 から 8180 の有効なフォントの高さ範囲の外です。</exception>
+        <exception name="ig.InvalidOperationException">フォントに関連付けられた書式設定済みの文字列またはテキストは、セル、コメント、または形状に割り当てられません。</exception>
+        <exception name="ig.InvalidOperationException">フォントの選択範囲は、関連する書式設定済み文字列またはテキストの有効な文字範囲の外です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">フォントの高さです。</returns>
+    </method>
+    <method name="height" overloadId="1">
+      <description>フォントの高さを設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    このフォントの選択範囲のすべての文字は、このプロパティを設定することで影響を受けます。
+    このプロパティを取得すると、このフォントの範囲の最初の文字の書式を示す値を返します。
+    </p>
+    <p class="note">
+    <b>注:</b> デフォルト値はセルに適用される <a href="ig.excel.FormattedString.html">FormattedString</a> 値で使用できません。このフォントがセルの値である FormattedString に属し、デフォルト値が割り当てられた場合、無視されます。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">指定された値は正の数で、20 から 8180 の有効なフォントの高さ範囲の外です。</exception>
+        <exception name="ig.InvalidOperationException">フォントに関連付けられた書式設定済みの文字列またはテキストは、セル、コメント、または形状に割り当てられません。</exception>
+        <exception name="ig.InvalidOperationException">フォントの選択範囲は、関連する書式設定済み文字列またはテキストの有効な文字範囲の外です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">フォントの高さです。</returns>
+    </method>
+    <method name="italic" overloadId="0">
+      <description>フォントが斜体であるかどうかを示す値を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    このフォントの選択範囲のすべての文字は、このプロパティを設定することで影響を受けます。
+    このプロパティを取得すると、このフォントの範囲の最初の文字の書式を示す値を返します。
+    </p>
+    <p class="note">
+    <b>注:</b> デフォルト値はセルに適用される <a href="ig.excel.FormattedString.html">FormattedString</a> 値で使用できません。このフォントがセルの値である FormattedString に属し、デフォルト値が割り当てられた場合、無視されます。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">指定された値は、ExcelDefaultableBoolean 列挙体で定義されません。</exception>
+        <exception name="ig.InvalidOperationException">フォントに関連付けられた書式設定済みの文字列またはテキストは、セル、コメント、または形状に割り当てられません。</exception>
+        <exception name="ig.InvalidOperationException">フォントの選択範囲は、関連する書式設定済み文字列またはテキストの有効な文字範囲の外です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">フォントがイタリックであるかどうかを示す値。</returns>
+    </method>
+    <method name="italic" overloadId="1">
+      <description>フォントが斜体であるかどうかを示す値を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    このフォントの選択範囲のすべての文字は、このプロパティを設定することで影響を受けます。
+    このプロパティを取得すると、このフォントの範囲の最初の文字の書式を示す値を返します。
+    </p>
+    <p class="note">
+    <b>注:</b> デフォルト値はセルに適用される <a href="ig.excel.FormattedString.html">FormattedString</a> 値で使用できません。このフォントがセルの値である FormattedString に属し、デフォルト値が割り当てられた場合、無視されます。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">指定された値は、ExcelDefaultableBoolean 列挙体で定義されません。</exception>
+        <exception name="ig.InvalidOperationException">フォントに関連付けられた書式設定済みの文字列またはテキストは、セル、コメント、または形状に割り当てられません。</exception>
+        <exception name="ig.InvalidOperationException">フォントの選択範囲は、関連する書式設定済み文字列またはテキストの有効な文字範囲の外です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+      <returns returnType="boolean">フォントがイタリックであるかどうかを示す値。</returns>
+    </method>
+    <method name="length">
+      <description><![CDATA[このフォントでカバーされる文字数を取得します。ゼロは、<a href="ig.excel.FormattedFontBase.html#methods:startIndex">FormattedFontBase.startIndex</a> から文字列の終わりまでのフォント制御を示します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">このフォントでカバーされる文字数。ゼロは、StartIndex から文字列の終わりまでのフォント制御を示します。</returns>
+    </method>
+    <method name="name" overloadId="0">
+      <description>フォントの名前を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    このフォントの選択範囲のすべての文字は、このプロパティを設定することで影響を受けます。
+    このプロパティを取得すると、このフォントの範囲の最初の文字の書式を示す値を返します。
+    </p>
+    <p class="note">
+    <b>注:</b> デフォルト値はセルに適用される <a href="ig.excel.FormattedString.html">FormattedString</a> 値で使用できません。このフォントがセルの値である FormattedString に属し、デフォルト値が割り当てられた場合、無視されます。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">フォントに関連付けられた書式設定済みの文字列またはテキストは、セル、コメント、または形状に割り当てられません。</exception>
+        <exception name="ig.InvalidOperationException">フォントの選択範囲は、関連する書式設定済み文字列またはテキストの有効な文字範囲の外です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">フォントの名前。</returns>
+    </method>
+    <method name="name" overloadId="1">
+      <description>フォントの名前を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    このフォントの選択範囲のすべての文字は、このプロパティを設定することで影響を受けます。
+    このプロパティを取得すると、このフォントの範囲の最初の文字の書式を示す値を返します。
+    </p>
+    <p class="note">
+    <b>注:</b> デフォルト値はセルに適用される <a href="ig.excel.FormattedString.html">FormattedString</a> 値で使用できません。このフォントがセルの値である FormattedString に属し、デフォルト値が割り当てられた場合、無視されます。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">フォントに関連付けられた書式設定済みの文字列またはテキストは、セル、コメント、または形状に割り当てられません。</exception>
+        <exception name="ig.InvalidOperationException">フォントの選択範囲は、関連する書式設定済み文字列またはテキストの有効な文字範囲の外です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+      </param>
+      <returns returnType="string">フォントの名前。</returns>
+    </method>
+    <method name="setFontFormatting">
+      <description>このフォントのすべてのプロパティを指定されたフォントのプロパティに設定します。</description>
+      <remarks><![CDATA[<p class="note">
+    <b>注:</b> デフォルト値はセルに適用される <a href="ig.excel.FormattedString.html">FormattedString</a> 値で使用できません。このフォントがセルの値である FormattedString に属する場合、指定されたフォントのデフォルト値は無視されます。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">source は null です。</exception>
+        <exception name="ig.InvalidOperationException">フォントに関連付けられた書式設定済みの文字列またはテキストは、セル、コメント、または形状に割り当てられません。</exception>
+        <exception name="ig.InvalidOperationException">フォントの選択範囲は、関連する書式設定済み文字列またはテキストの有効な文字範囲の外です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="source" type="ig.excel.IWorkbookFont" optional="false">プロパティがこのフォントにコピーされるべきフォント。</param>
+    </method>
+    <method name="startIndex">
+      <description>このフォントでカバーされる最初の文字のインデックスを取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">このフォントでカバーされる最初の文字のインデックス。</returns>
+    </method>
+    <method name="strikeout" overloadId="0">
+      <description>フォントが打ち消しであるかどうかを示す値を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    このフォントの選択範囲のすべての文字は、このプロパティを設定することで影響を受けます。
+    このプロパティを取得すると、このフォントの範囲の最初の文字の書式を示す値を返します。
+    </p>
+    <p class="note">
+    <b>注:</b> デフォルト値はセルに適用される <a href="ig.excel.FormattedString.html">FormattedString</a> 値で使用できません。このフォントがセルの値である FormattedString に属し、デフォルト値が割り当てられた場合、無視されます。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">指定された値は、ExcelDefaultableBoolean 列挙体で定義されません。</exception>
+        <exception name="ig.InvalidOperationException">フォントに関連付けられた書式設定済みの文字列またはテキストは、セル、コメント、または形状に割り当てられません。</exception>
+        <exception name="ig.InvalidOperationException">フォントの選択範囲は、関連する書式設定済み文字列またはテキストの有効な文字範囲の外です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">フォントが打ち消しであるかどうかを示す値。</returns>
+    </method>
+    <method name="strikeout" overloadId="1">
+      <description>フォントが打ち消しであるかどうかを示す値を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    このフォントの選択範囲のすべての文字は、このプロパティを設定することで影響を受けます。
+    このプロパティを取得すると、このフォントの範囲の最初の文字の書式を示す値を返します。
+    </p>
+    <p class="note">
+    <b>注:</b> デフォルト値はセルに適用される <a href="ig.excel.FormattedString.html">FormattedString</a> 値で使用できません。このフォントがセルの値である FormattedString に属し、デフォルト値が割り当てられた場合、無視されます。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">指定された値は、ExcelDefaultableBoolean 列挙体で定義されません。</exception>
+        <exception name="ig.InvalidOperationException">フォントに関連付けられた書式設定済みの文字列またはテキストは、セル、コメント、または形状に割り当てられません。</exception>
+        <exception name="ig.InvalidOperationException">フォントの選択範囲は、関連する書式設定済み文字列またはテキストの有効な文字範囲の外です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+      <returns returnType="boolean">フォントが打ち消しであるかどうかを示す値。</returns>
+    </method>
+    <method name="superscriptSubscriptStyle" overloadId="0">
+      <description>フォントが上付または下付であるかどうかを示す値を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    このフォントの選択範囲のすべての文字は、このプロパティを設定することで影響を受けます。
+    このプロパティを取得すると、このフォントの範囲の最初の文字の書式を示す値を返します。
+    </p>
+    <p class="note">
+    <b>注:</b> デフォルト値はセルに適用される <a href="ig.excel.FormattedString.html">FormattedString</a> 値で使用できません。このフォントがセルの値である FormattedString に属し、デフォルト値が割り当てられた場合、無視されます。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[指定された値は、<a href="ig.excel.FontSuperscriptSubscriptStyle.html">FontSuperscriptSubscriptStyle</a> 列挙体で定義されません。]]></exception>
+        <exception name="ig.InvalidOperationException">フォントに関連付けられた書式設定済みの文字列またはテキストは、セル、コメント、または形状に割り当てられません。</exception>
+        <exception name="ig.InvalidOperationException">フォントの選択範囲は、関連する書式設定済み文字列またはテキストの有効な文字範囲の外です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.FontSuperscriptSubscriptStyle">フォントが上付または下付であるかどうかを示す値。</returns>
+    </method>
+    <method name="superscriptSubscriptStyle" overloadId="1">
+      <description>フォントが上付または下付であるかどうかを示す値を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    このフォントの選択範囲のすべての文字は、このプロパティを設定することで影響を受けます。
+    このプロパティを取得すると、このフォントの範囲の最初の文字の書式を示す値を返します。
+    </p>
+    <p class="note">
+    <b>注:</b> デフォルト値はセルに適用される <a href="ig.excel.FormattedString.html">FormattedString</a> 値で使用できません。このフォントがセルの値である FormattedString に属し、デフォルト値が割り当てられた場合、無視されます。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[指定された値は、<a href="ig.excel.FontSuperscriptSubscriptStyle.html">FontSuperscriptSubscriptStyle</a> 列挙体で定義されません。]]></exception>
+        <exception name="ig.InvalidOperationException">フォントに関連付けられた書式設定済みの文字列またはテキストは、セル、コメント、または形状に割り当てられません。</exception>
+        <exception name="ig.InvalidOperationException">フォントの選択範囲は、関連する書式設定済み文字列またはテキストの有効な文字範囲の外です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.FontSuperscriptSubscriptStyle" optional="false">
+      </param>
+      <returns returnType="ig.excel.FontSuperscriptSubscriptStyle">フォントが上付または下付であるかどうかを示す値。</returns>
+    </method>
+    <method name="underlineStyle" overloadId="0">
+      <description>フォントの下線スタイルを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    このフォントの選択範囲のすべての文字は、このプロパティを設定することで影響を受けます。
+    このプロパティを取得すると、このフォントの範囲の最初の文字の書式を示す値を返します。
+    </p>
+    <p class="note">
+    <b>注:</b> デフォルト値はセルに適用される <a href="ig.excel.FormattedString.html">FormattedString</a> 値で使用できません。このフォントがセルの値である FormattedString に属し、デフォルト値が割り当てられた場合、無視されます。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[指定された値は、<a href="ig.excel.FontUnderlineStyle.html">FontUnderlineStyle</a> 列挙体で定義されません。]]></exception>
+        <exception name="ig.InvalidOperationException">フォントに関連付けられた書式設定済みの文字列またはテキストは、セル、コメント、または形状に割り当てられません。</exception>
+        <exception name="ig.InvalidOperationException">フォントの選択範囲は、関連する書式設定済み文字列またはテキストの有効な文字範囲の外です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.FontUnderlineStyle">フォントの下線スタイル。</returns>
+    </method>
+    <method name="underlineStyle" overloadId="1">
+      <description>フォントの下線スタイルを設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    このフォントの選択範囲のすべての文字は、このプロパティを設定することで影響を受けます。
+    このプロパティを取得すると、このフォントの範囲の最初の文字の書式を示す値を返します。
+    </p>
+    <p class="note">
+    <b>注:</b> デフォルト値はセルに適用される <a href="ig.excel.FormattedString.html">FormattedString</a> 値で使用できません。このフォントがセルの値である FormattedString に属し、デフォルト値が割り当てられた場合、無視されます。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[指定された値は、<a href="ig.excel.FontUnderlineStyle.html">FontUnderlineStyle</a> 列挙体で定義されません。]]></exception>
+        <exception name="ig.InvalidOperationException">フォントに関連付けられた書式設定済みの文字列またはテキストは、セル、コメント、または形状に割り当てられません。</exception>
+        <exception name="ig.InvalidOperationException">フォントの選択範囲は、関連する書式設定済み文字列またはテキストの有効な文字範囲の外です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.FontUnderlineStyle" optional="false">
+      </param>
+      <returns returnType="ig.excel.FontUnderlineStyle">フォントの下線スタイル。</returns>
+    </method>
+  </methods>
+</class>

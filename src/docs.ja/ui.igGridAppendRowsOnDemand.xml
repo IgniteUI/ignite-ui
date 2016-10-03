@@ -1,0 +1,318 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<widget name="ui.igGridAppendRowsOnDemand" version="16.1.20161.156">
+  <overview>
+    <description><![CDATA[ 
+        <p>igGrid AppendRowsOnDemand 機能は、グリッドにデータを追加する機能を提供します。Automatic と Button の 2 つのモードがあります。</p>
+        <p>Automatic モードでは、ユーザーがグリッドの下へスクロールすると、データが追加されます。</p>
+        <p>Button モードでは、ユーザーがグリッドの下へスクロールし、「その他のデータを読み込む」ボタンを押すと、データが追加されます。</p>
+        <p>この API のクラス、オプション、イベント、メソッドおよびテーマに関する詳細は、上記の関連するタブを参照してください。</p>
+        <p>以下のコード スニペットは、igGrid コントロールをロードオンデマンド機能と初期化する方法を示します。</p>
+        <p>igGrid コントロールに必要なスクリプト及びテーマを参照する方法については、 
+        <a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">「Ignite UI で JavaScript リソースを使用する」</a> および <a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">「Ignite UI のスタイル設定とテーマ設定」</a>のトピックをご覧ください。</p>
+    ]]></description>
+    <screenshot src="images/igGridAppendRowsOnDemand.jpg" />
+    <codeSamples><![CDATA[ 
+<!doctype html>
+<html>
+<head>
+	<!-- Infragistics Combined CSS -->
+	<link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+	<link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+	<!-- jQuery Core -->
+	<script src="js/jquery.js" type="text/javascript"></script>
+	<!-- jQuery UI -->
+	<script src="js/jquery-ui.js" type="text/javascript"></script>
+	<!-- Infragistics Combined Scripts -->
+	<script src="js/infragistics.core.js" type="text/javascript"></script>
+	<script src="js/infragistics.lob.js" type="text/javascript"></script>
+	<script type="text/javascript">
+		var infragisticsTweets = [
+			{user: "infragistics", userName: "@infragistics", tweet: "Bitcoin Network Speed Breaks 1 Petahash per Second - The Genesis Block http://buff.ly/1f0nNHz", date: "8:35 AM - 23 Sep 13"},
+			{user: "infragistics", userName: "@infragistics", tweet: "@BrentSchooley is visiting the Springfield MO .NET UG. Stop by on 9/24 to hear his Designing for Windows 8.1 talk! http://ow.ly/i/3bWHF", date: "7:15 AM - 23 Sep 13"},
+			{user: "infragistics", userName: "@infragistics", tweet: "Doing Away With Bad Design Ideas http://buff.ly/1f0o910 ", date: "5:30 AM - 23 Sep 13"},
+			{user: "infragistics", userName: "@infragistics", tweet: "Technical Evangelist Mihail Mateev will be at SQL Saturday. Will you? http://bit.ly/1dmvg1K  http://ow.ly/i/3b08W ", date: "3:10 AM - 23 Sep 13"},
+			{user: "infragistics", userName: "@infragistics", tweet: "Indigo Studio v2.0 by @wireframesmag http://bit.ly/16IQVzv  http://ow.ly/i/3c8U7 ", date: "1:45 AM - 23 Sep 13"}
+		];
+		$(function () {
+			$('#grid').igGrid({
+			dataSource: infragisticsTweets,
+			width: "400px",
+			autoGenerateColumns: false,
+			localSchemaTransform: false,
+			columns: [{
+				key: 'Tweets',
+				dataType: 'string',
+				headerText: 'Infragistics tweets',
+				unbound: true,
+				template: "<div style='float:left'><img src='infragistics.png' ></img></div><div class='tweet'><p style='height:20px'><span class='tweet-user'>${user}</span><span class='tweet-user-name'>${userName}</span><span class='tweet-date'>${date}</span></p><p class='tweet-text'>${tweet}</p></div>"
+			}],
+			features: [{
+				name: 'AppendRowsOnDemand',
+				chunkSize: 5,
+				loadTrigger: "button"
+			}]
+			});
+		});
+	</script>
+</head>
+<body>
+    <div id="grid"></div>
+</body>
+</html>
+    ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      <link title="オンデマンドで行を追加 (igGrid)" src="http://jp.igniteui.com/grid/append-rows-on-demand" />
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.ui.grid.framework.js</dependency>
+    <dependency>infragistics.ui.shared.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="chunkIndexUrlKey" type="string" defValue="null">
+      <description>現在要求されている部分的なインデックスが何であるかを示すエンコードされた URL パラメータの名前を示します。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igGrid({
+            features: [
+                {
+                    name : "AppendRowsOnDemand",
+                    chunkIndexUrlKey: "chunk"
+                }
+            ]
+        });
+
+        //Get
+        var chunkIndexUrlKey = $(".selector").igGridAppendRowsOnDemand("option", "chunkIndexUrlKey");
+      ]]></codeSamples>
+    </option>
+    <option name="chunkSize" type="number" defValue="25">
+      <description>部分毎のレコードのデフォルト数。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igGrid({
+            features: [
+                {
+                    name : "AppendRowsOnDemand",
+                    chunkSize: 25
+                }
+            ]
+        });
+
+        //Get
+        var chunkSize = $(".selector").igGridAppendRowsOnDemand("option", "chunkSize");
+      ]]></codeSamples>
+    </option>
+    <option name="chunkSizeUrlKey" type="string" defValue="null">
+      <description>現在要求されている部分サイズが何であるかを示すエンコードされた URL パラメータの名前を示します。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igGrid({
+            features: [
+                {
+                    name : "AppendRowsOnDemand",
+                    chunkSizeUrlKey: "chunkSize"
+                }
+            ]
+        });
+
+        //Get
+        var chunkSizeUrlKey = $(".selector").igGridAppendRowsOnDemand("option", "chunkSizeUrlKey");
+      ]]></codeSamples>
+    </option>
+    <option name="currentChunkIndex" type="number" defValue="0">
+      <description>現在の部分インデックスの位置。</description>
+      <codeSamples><![CDATA[ 
+        //Get
+        var currentChunkIndex = $(".selector").igGridAppendRowsOnDemand("option", "currentChunkIndex");
+      ]]></codeSamples>
+    </option>
+    <option name="defaultChunkIndex" type="number" defValue="0">
+      <description>最初の部分インデックスの位置。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igGrid({
+            features: [
+                {
+                    name : "AppendRowsOnDemand",
+                    defaultChunkIndex: 2
+                }
+            ]
+        });
+
+        //Get
+        var defaultChunkIndex = $(".selector").igGridAppendRowsOnDemand("option", "defaultChunkIndex");
+      ]]></codeSamples>
+    </option>
+    <option name="loadMoreDataButtonText" type="string" defValue="">
+      <description>[その他のデータを読み込む] ボタンのキャプションのテキストを指定します。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igGrid({
+            features: [
+                {
+                    name : "AppendRowsOnDemand",
+                    loadMoreDataButtonText: "Load next chunk"
+                }
+            ]
+        });
+
+        //Get
+        var loadMoreDataButtonText = $(".selector").igGridAppendRowsOnDemand("option", "loadMoreDataButtonText");
+      ]]></codeSamples>
+    </option>
+    <option name="loadTrigger" type="enumeration" defValue="auto">
+      <choices>
+        <choice name="auto" type="string">
+          <description>ユーザーがスクロールバーを使用するときに新しいレコードをグリッドに追加します。</description>
+        </choice>
+        <choice name="button" type="string">
+          <description>ボタンはグリッドの下側に描画されます。その他の行を読み込むためにユーザーがボタンを押す必要があります。</description>
+        </choice>
+      </choices>
+      <description>オン デマンドで行の追加の要求メソッドを示します。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igGrid({
+            features: [
+                {
+                    name : "AppendRowsOnDemand",
+                    loadTrigger: "button"
+                }
+            ]
+        });
+
+        //Get
+        var loadTrigger = $(".selector").igGridAppendRowsOnDemand("option", "loadTrigger");
+      ]]></codeSamples>
+    </option>
+    <option name="recordCountKey" type="string" defValue="null">
+      <description>データ ソース内のレコードの総数を保持する応答内のプロパティ。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igGrid({
+            features: [
+                {
+                    name : "AppendRowsOnDemand",
+                    recordCountKey: "totalRecords"
+                }
+            ]
+        });
+
+        //Get
+        var recordCountKey = $(".selector").igGridAppendRowsOnDemand("option", "recordCountKey");
+      ]]></codeSamples>
+    </option>
+    <option name="type" type="enumeration" defValue="null">
+      <choices>
+        <choice name="remote" type="string">
+          <description>リモート エンドポイントからデータを要求します。</description>
+        </choice>
+        <choice name="local" type="string">
+          <description>クライアント側でデータを読み込みます。</description>
+        </choice>
+      </choices>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igGrid({
+            features: [
+                {
+                    name : "AppendRowsOnDemand",
+                    type: "remote"
+                }
+            ]
+        });
+
+        //Get
+        var type = $(".selector").igGridAppendRowsOnDemand("option", "type");
+      ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="rowsRequested" cancel="false">
+      <description>要求された行がリモート エンドポイントから返された後で、グリッドがデータ バインドする前に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridAppendRowsOnDemand への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.chunkIndex を使用して、現在の部分のインデックスを取得します。<![CDATA[<br/>]]>			ui.chunkSize を使用して、部分サイズを取得します。<![CDATA[<br/>]]>			ui.rows を使用して、要求された行を取得します。</description>
+      <codeSamples><![CDATA[ 
+        //Bind after initialization
+        $(document).delegate(".selector", "iggridappendrowsondemandrowsrequested", function (evt, ui) {
+            //return browser event
+            evt.originalEvent;
+
+            //	Get a reference to the igGridAppendRowsOnDemand widget that fired the event
+            ui.owner;
+
+            //	Get a reference to the igGrid widget to which the idGridAppendRowsOnDemand is bound
+            ui.owner.grid;
+
+            //	Get the current chunk index
+            ui.chunkIndex;
+
+            //	Get the chunk size
+            ui.chunkSize;
+            
+            //	Get the requested rows
+            ui.rows;
+        });
+        
+        //Initialize
+        $(".selector").igGrid({
+            features: [{
+                name: "AppendRowsOnDemand",
+                rowsRequested: function (evt, ui) { ... }
+            }]
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="rowsRequesting" cancel="true">
+      <description>行がリモート エンドポイントから要求される前に発生するイベント。<![CDATA[<br/>]]>			行の要求をキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridAppendRowsOnDemand への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.chunkIndex を使用して、次の部分のインデックスを取得します。<![CDATA[<br/>]]>			ui.chunkSize を使用して、部分サイズを取得します。</description>
+      <codeSamples><![CDATA[ 
+        //Bind after initialization
+        $(document).delegate(".selector", "iggridappendrowsondemandrowsrequesting", function (evt, ui) {
+            //return browser event
+            evt.originalEvent;
+
+            //	Get a reference to the igGridAppendRowsOnDemand widget that fired the event
+            ui.owner;
+
+            //	Get a reference to the igGrid widget to which the idGridAppendRowsOnDemand is bound
+            ui.owner.grid;
+
+            //	Get the next chunk index
+            ui.chunkIndex;
+
+            //	Get the next chunk size
+            ui.chunkSize;
+        });
+        
+        //Initialize
+        $(".selector").igGrid({
+            features: [{
+                name: "AppendRowsOnDemand",
+                rowsRequesting: function (evt, ui) { ... }
+            }]
+        });
+      ]]></codeSamples>
+    </event>
+  </events>
+  <methods>
+    <method name="destroy">
+      <description>オン デマンドで行の追加ウィジェットを破棄します。</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igGridAppendRowsOnDemand("destroy");
+      ]]></codeSamples>
+    </method>
+    <method name="nextChunk">
+      <description>データの次の部分を読み込みます。</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igGridAppendRowsOnDemand("nextChunk");
+      ]]></codeSamples>
+    </method>
+  </methods>
+</widget>

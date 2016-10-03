@@ -1,0 +1,71 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorksheetColumnCollection" version="">
+  <overview>
+    <description>A collection of columns in a worksheet.</description>
+    <remarks><![CDATA[<p class="body">
+    Columns in this collection are lazily created (they are only created and added to the collection when they are accessed).
+    Therefore, if this collection is enumerated, it only enumerates the columns which were already accessed.
+    </p>]]></remarks>
+    <seealsos>
+      <seealso type="ig.excel.WorksheetColumn" />
+      <seealso type="ig.excel.Worksheet" method="columns" overloadId="0" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="insert">
+      <description>Inserts one or more columns into the collection</description>
+      <remarks><![CDATA[<para class="note"><b>Note:</b> An equal number of columns will be removed (i.e. bumped) off the end of the collection.</para>]]></remarks>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">If the operation is not allowed, e.g. if it would cause data to be shifted off the worksheet.</exception>
+        <exception name="ig.IndexOutOfRangeException">If index is negative.</exception>
+        <exception name="ig.ArgumentOutOfRangeException">If count is less than 1.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">the insertion point</param>
+      <param name="count" type="number" optional="true">The number of columns to insert</param>
+    </method>
+    <method name="item">
+      <description>Gets the column at the specified index.</description>
+      <remarks><![CDATA[<p class="note">
+    <b>Note:</b> Iterating the collection will not create all columns. It will only iterate the columns which have already 
+    been used.  To create and iterate all columns in the worksheet use a For loop, iterating from 0 to one less than 
+    the maximum column count, and pass in each index to the collection's indexer.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">index is less than zero.</exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[index is greater than or equal to <a href="ig.excel.Workbook.html#options:maxExcelColumnCount">Workbook.maxExcelColumnCount</a>
+    or <a href="ig.excel.Workbook.html#options:maxExcel2007ColumnCount">Workbook.maxExcel2007ColumnCount</a>, depending on the <a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a>.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">The zero-based index of the column to get.</param>
+      <returns returnType="ig.excel.WorksheetColumn">The column at the specified index.</returns>
+    </method>
+    <method name="maxCount">
+      <description>Gets the maximum number of items allowed in this collection.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="remove">
+      <description>Removes one or more columns from the collection</description>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">If the operation is not allowed, e.g. if it the range intersects with a protected region.</exception>
+        <exception name="ig.IndexOutOfRangeException">If index is negative.</exception>
+        <exception name="ig.ArgumentOutOfRangeException">If count is less than 1.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">the index of the first column to remove point</param>
+      <param name="count" type="number" optional="true">The number of columns to remove</param>
+    </method>
+  </methods>
+</class>

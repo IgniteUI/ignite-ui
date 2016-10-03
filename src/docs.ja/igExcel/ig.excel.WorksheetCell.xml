@@ -1,0 +1,557 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.WorksheetCell" version="">
+  <overview>
+    <description>Microsoft Excel ワークシート内のセルを表します。</description>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="applyFormula">
+      <description>数式をセルに適用します。</description>
+      <remarks><![CDATA[<p class="body">
+    値は、セルが属する <a href="ig.excel.Workbook.html">Workbook</a> の <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> に基づいて解析されます。セルの <a href="ig.excel.WorksheetCell.html#methods:worksheet">WorksheetCell.worksheet</a> が親コレクションから削除された場合、A1 CellReferenceMode は数式を解析するために使用されます。
+    </p>
+    <p class="note">
+    <a href="ig.excel.WorksheetRow.html#methods:applyCellFormula">注:</a> <a href="ig.excel.WorksheetRow.html#methods:applyCellFormula">WorksheetRow.applyCellFormula</a> メソッドを使用するより多少速くなります。<a href="ig.excel.WorksheetCell.html">WorksheetCell</a> インスタンスを内部に作成しません。ただし、WorksheetCell インスタンスへの参照がすでに存在する場合、このメソッドを使用するのは、 WorksheetRow.ApplyCellFormula メソッドを使用するのと同じです。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="formula" />
+        <seealso type="ig.excel.WorksheetRow" method="applyCellFormula" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">値は null または空です。</exception>
+        <exception name="ig.excel.FormulaParseException">値は有効な数式ではありません。</exception>
+        <exception name="ig.InvalidOperationException">セルは配列数式の一部またはセルに制限されないデータ テーブルです。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">解析およびセルに適用するための数式。</param>
+    </method>
+    <method name="associatedDataTable">
+      <description>セルが属するデータ テーブルを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    一番左の列と一番上の行のセルは、関連するデータ テーブルに null  を返します。
+    </p>
+    <p class="body">
+    データ テーブルがセルに関連付けられている場合、<a href="ig.excel.WorksheetCell.html#methods:value.0">WorksheetCell.value</a> は、セルの計算された値を返します。
+    </p>
+    <p class="note">
+    <B>注:</B> <a href="ig.excel.WorksheetRow.html#methods:getCellAssociatedDataTable">WorksheetRow.getCellAssociatedDataTable</a> メソッドを使用するより多少速くなります。<a href="ig.excel.WorksheetCell.html">WorksheetCell</a> インスタンスを内部に作成しません。ただし、WorksheetCell インスタンスへの参照がすでに存在する場合、このプロパティを使用するのは WorksheetRow.GetBoundsInTwips メソッドを使用するのと同じです。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Worksheet" method="dataTables" overloadId="0" />
+        <seealso type="ig.excel.WorksheetDataTableCollection" method="add" />
+        <seealso type="ig.excel.WorksheetRow" method="getCellAssociatedDataTable" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorksheetDataTable">セルが属するデータ テーブル、またはセルがデータ テーブルに属さない場合は null。</returns>
+    </method>
+    <method name="associatedMergedCellsRegion">
+      <description>セルを含む結合されたセル領域を取得するか、セルが結合されない場合は null。</description>
+      <remarks><![CDATA[<p class="note">
+    注: <a href="ig.excel.WorksheetRow.html#methods:getCellAssociatedMergedCellsRegion">WorksheetRow.getCellAssociatedMergedCellsRegion</a> メソッドを使用するより多少速くなります。<a href="ig.excel.WorksheetCell.html">WorksheetCell</a> インスタンスを内部に作成しません。ただし、WorksheetCell インスタンスへの参照がすでに存在する場合、このプロパティを使用するのは WorksheetRow.GetCellAssociatedMergedCellsRegion メソッドを使用するのと同じです。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetRow" method="getCellAssociatedMergedCellsRegion" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorksheetMergedCellsRegion">セルを含む結合されたセル領域、またはセルが結合されない場合は null。</returns>
+    </method>
+    <method name="associatedTable">
+      <description><![CDATA[このセルが属する <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> を取得します。]]></description>
+      <remarks><![CDATA[<p class="body">
+    テーブル内のいずれかの領域に存在するセルをそのテーブルに所属するセルといいます。これは、ヘッダー セル、集計セル、またはデータ領域内のセルである場合もあります。
+    </p>
+    <p class="note">
+    <B>注:</B> <a href="ig.excel.WorksheetRow.html#methods:getCellAssociatedTable">WorksheetRow.getCellAssociatedDataTable</a> メソッドを使用するより多少速くなります。<a href="ig.excel.WorksheetCell.html">WorksheetCell</a> インスタンスを内部に作成しません。ただし、WorksheetCell インスタンスへの参照がすでに存在する場合には、このプロパティを使用しても WorksheetRow.GetCellAssociatedTable メソッドを使用しても同じ結果が得られます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" />
+        <seealso type="ig.excel.Worksheet" method="tables" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="cellFormat">
+      <description>このセルのセル書式を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    このプロパティは、セルに固有のセル書式設定を設定するために使用します。多くのセルに書式を適用する場合、パフォーマンスの考慮点については <a href="ig.excel.Workbook.html#methods:createNewWorksheetCellFormat">Workbook.createNewWorksheetCellFormat</a> メソッドを参照してください。
+    </p>
+    <p class="body">
+    このセルが結合したセル領域に属する場合、CellFormat の取得は関連する結合したセル領域の CellFormat を取得します。
+    </p>
+    <p class="note">
+    <B>注:</B> <a href="ig.excel.WorksheetRow.html#methods:getCellFormat">WorksheetRow.getCellFormat</a> メソッドを使用することにより多少速くなります。<a href="ig.excel.WorksheetCell.html">WorksheetCell</a> インスタンスを内部に作成しません。ただし、WorksheetCell インスタンスへの参照がすでに存在する場合、このプロパティを使用するのは WorksheetRow.GetCellFormat メソッドを使用するのと同じです。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="getResolvedCellFormat" />
+        <seealso type="ig.excel.WorksheetRow" method="getCellFormat" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.IWorksheetCellFormat">このセルのセル書式。</returns>
+    </method>
+    <method name="clearComment">
+      <description>セルに関連付けられたコメントを削除します。</description>
+      <remarks><![CDATA[<p class="note">
+    <a href="ig.excel.WorksheetRow.html#methods:setCellComment">注:</a> <a href="ig.excel.WorksheetRow.html#methods:setCellComment">WorksheetRow.setCellComment</a> メソッドを使用するより多少速くなります。<a href="ig.excel.WorksheetCell.html">WorksheetCell</a> インスタンスを内部に作成しません。ただし、WorksheetCell インスタンスへの参照がすでに存在する場合、このメソッドを使用するのは WorksheetRow.SetCellComment メソッドを使用するのと同じです。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="comment" overloadId="0" />
+        <seealso type="ig.excel.WorksheetCell" method="hasComment" />
+        <seealso type="ig.excel.WorksheetRow" method="setCellComment" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="columnIndex">
+      <description>セルの列インデックスを取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">セルの列インデックス。</returns>
+    </method>
+    <method name="comment" overloadId="0">
+      <description>セルに適用されるコメントを取得します。</description>
+      <remarks><![CDATA[<p class="note">
+    <B>注:</B> <a href="ig.excel.WorksheetRow.html#methods:getCellComment">WorksheetRow.getCellComment</a> メソッドを使用することにより多少速くなります。<a href="ig.excel.WorksheetRow.html#methods:setCellComment">WorksheetRow.setCellComment</a> インスタンスを内部に作成しません。ただし、WorksheetCell インスタンスへの参照がすでに存在する場合、このプロパティの使用は WorksheetRow.GetCellComment または WorksheetRow.SetCellComment メソッドを使用するのと同じです。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetRow" method="getCellComment" />
+        <seealso type="ig.excel.WorksheetRow" method="setCellComment" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">適用された値には、アンカー セル セットが 1 つだけあります。アンカー セル セットを両方持つ、またはどちらもないか持たないかのどちらかです。</exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[この値は、 <a href="ig.excel.WorksheetShape.html#methods:topLeftCornerCell.0">WorksheetShape.topLeftCornerCell</a> および <a href="ig.excel.WorksheetShape.html#methods:bottomRightCornerCell.0">WorksheetShape.bottomRightCornerCell</a>  アンカー セットを持ちますが、それぞれ異なるワークシートからのものです。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorksheetCellComment">スタイルをセルに適用します。</returns>
+    </method>
+    <method name="comment" overloadId="1">
+      <description>セルに適用されるコメントを設定します。</description>
+      <remarks><![CDATA[<p class="note">
+    <B>注:</B> <a href="ig.excel.WorksheetRow.html#methods:getCellComment">WorksheetRow.getCellComment</a> メソッドを使用することにより多少速くなります。<a href="ig.excel.WorksheetRow.html#methods:setCellComment">WorksheetRow.setCellComment</a> インスタンスを内部に作成しません。ただし、WorksheetCell インスタンスへの参照がすでに存在する場合、このプロパティの使用は WorksheetRow.GetCellComment または WorksheetRow.SetCellComment メソッドを使用するのと同じです。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetRow" method="getCellComment" />
+        <seealso type="ig.excel.WorksheetRow" method="setCellComment" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">適用された値には、アンカー セル セットが 1 つだけあります。アンカー セル セットを両方持つ、またはどちらもないか持たないかのどちらかです。</exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[この値は、 <a href="ig.excel.WorksheetShape.html#methods:topLeftCornerCell.0">WorksheetShape.topLeftCornerCell</a> および <a href="ig.excel.WorksheetShape.html#methods:bottomRightCornerCell.0">WorksheetShape.bottomRightCornerCell</a>  アンカー セットを持ちますが、それぞれ異なるワークシートからのものです。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.WorksheetCellComment" optional="false">
+      </param>
+      <returns returnType="ig.excel.WorksheetCellComment">スタイルをセルに適用します。</returns>
+    </method>
+    <method name="dataValidationRule" overloadId="0">
+      <description><![CDATA[<a href="ig.excel.WorksheetCell.html">WorksheetCell</a> のデータの入力規則ルールを取得または設定します。]]></description>
+      <seealsos>
+        <seealso type="ig.excel.Worksheet" method="dataValidationRules" overloadId="0" />
+        <seealso type="ig.excel.AnyValueDataValidationRule" />
+        <seealso type="ig.excel.ListDataValidationRule" />
+        <seealso type="ig.excel.CustomDataValidationRule" />
+        <seealso type="ig.excel.OneConstraintDataValidationRule" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">指定した値が別のワークシートのセルにすでに適用されている場合に発生します。</exception>
+        <exception name="ig.ArgumentException">ルール タイプの要件に基づいて、指定した値が無効な場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="dataValidationRule" overloadId="1">
+      <description><![CDATA[<a href="ig.excel.WorksheetCell.html">WorksheetCell</a> のデータの入力規則ルールを設定します。]]></description>
+      <seealsos>
+        <seealso type="ig.excel.Worksheet" method="dataValidationRules" overloadId="0" />
+        <seealso type="ig.excel.AnyValueDataValidationRule" />
+        <seealso type="ig.excel.ListDataValidationRule" />
+        <seealso type="ig.excel.CustomDataValidationRule" />
+        <seealso type="ig.excel.OneConstraintDataValidationRule" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">指定した値が別のワークシートのセルにすでに適用されている場合に発生します。</exception>
+        <exception name="ig.ArgumentException">ルール タイプの要件に基づいて、指定した値が無効な場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.DataValidationRule" optional="false">
+      </param>
+    </method>
+    <method name="equals">
+      <description><![CDATA[指定したオブジェクトが、このセルの同じワークシートの同じ場所を参照する他の <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> インスタンスかどうかを決定します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="obj" type="object" optional="false">等価をチェックするためのインスタンス。</param>
+      <returns returnType="boolean">セルが同じワークシートの同じ場所を参照する場合 True。そうでない場合は False を返します。</returns>
+    </method>
+    <method name="formula">
+      <description>セルに適用されているする式を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    数式がセルに関連付けられている場合、<a href="ig.excel.WorksheetCell.html#methods:value.0">WorksheetCell.value</a> を取得すると数式の計算された値を返します。
+    </p>
+    <p class="note">
+    <B>注:</B> <a href="ig.excel.WorksheetRow.html#methods:getCellFormula">WorksheetRow.getCellFormat</a> メソッドを使用することにより多少速くなります。<a href="ig.excel.WorksheetCell.html">WorksheetCell</a> インスタンスを内部に作成しません。ただし、WorksheetCell インスタンスへの参照がすでに存在する場合、このメソッドの使用は WorksheetRow.GetCellFormula メソッドを使用するのと同じです。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Formula" method="applyTo" overloadId="2" />
+        <seealso type="ig.excel.Formula" method="applyTo" overloadId="3" />
+        <seealso type="ig.excel.Formula" method="applyTo" overloadId="0" />
+        <seealso type="ig.excel.WorksheetCell" method="applyFormula" />
+        <seealso type="ig.excel.WorksheetRegion" method="applyFormula" />
+        <seealso type="ig.excel.WorksheetRegion" method="applyArrayFormula" />
+        <seealso type="ig.excel.WorksheetRow" method="getCellFormula" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.Formula">セルに適用されている数式、または適用されている数式がない場合は null。</returns>
+    </method>
+    <method name="getBoundsInTwips" overloadId="0">
+      <description>セルの境界をトゥイップで取得します（ポイントの 1/20）。</description>
+      <remarks><![CDATA[<p class="body">
+    このメソッドによって返される境界は、ワークシートの現在の構成に限って有効です。
+    セルの前の行または列のサイズが変更されると、これらの境界はセルの位置を反映しません。
+    </p>
+    <p class="note">
+    <B>注:</B> <a href="ig.excel.WorksheetRow.html#methods:getCellBoundsInTwips.0">WorksheetRow.getCellBoundsInTwips</a> メソッドを使用することにより多少速くなります。<a href="ig.excel.WorksheetCell.html">WorksheetCell</a> インスタンスを内部に作成しません。ただし、WorksheetCell インスタンスへの参照がすでに存在する場合、このメソッドを使用するのは WorksheetRow.GetBoundsInTwips メソッドを使用するのと同じです。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetRow" method="getCellBoundsInTwips" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="object">ワークシートのセルの境界。 数値を持つ 'x'、'y'、'width'、'height'、'left'、'top'、'right'、および 'bottom' プロパティがあるオブジェクトです。</returns>
+    </method>
+    <method name="getBoundsInTwips" overloadId="1">
+      <description>セルの境界をトゥイップで取得します（ポイントの 1/20）。</description>
+      <remarks><![CDATA[<p class="body">
+    このメソッドによって返される境界は、ワークシートの現在の構成に限って有効です。
+    セルの前の行または列のサイズが変更されると、これらの境界はセルの位置を反映しません。
+    </p>
+    <p class="note">
+    <B>注:</B> <a href="ig.excel.WorksheetRow.html#methods:getCellBoundsInTwips.1">WorksheetRow.getCellBoundsInTwips</a> メソッドを使用することにより多少速くなります。<a href="ig.excel.WorksheetCell.html">WorksheetCell</a> インスタンスを内部に作成しません。ただし、WorksheetCell インスタンスへの参照がすでに存在する場合、このメソッドを使用するのは WorksheetRow.GetBoundsInTwips メソッドを使用するのと同じです。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetRow" method="getCellBoundsInTwips" overloadId="1" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="options" type="ig.excel.PositioningOptions" optional="false">セルの境界線を取得するときに使用するオプション。</param>
+      <returns returnType="object">ワークシートのセルの境界。 数値を持つ 'x'、'y'、'width'、'height'、'left'、'top'、'right'、および 'bottom' プロパティがあるオブジェクトです。</returns>
+    </method>
+    <method name="getCellAddressString" isStatic="true" overloadId="0">
+      <description>セルのアドレスの文字列表現を取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="worksheetRow" type="ig.excel.WorksheetRow" optional="false">セルの WorksheetRow。</param>
+      <param name="columnIndex" type="number" optional="false">セルの列のインデックス。</param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">セル参照を生成するために使用されるモード。</param>
+      <param name="includeWorksheetName" type="boolean" optional="false">セル アドレスにワークシート名を含むかどうかを示す値。</param>
+      <returns returnType="string">セルのアドレスの文字列表現。</returns>
+    </method>
+    <method name="getCellAddressString" isStatic="true" overloadId="1">
+      <description>セルのアドレスの文字列表現を取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="worksheetRow" type="ig.excel.WorksheetRow" optional="false">セルの WorksheetRow。</param>
+      <param name="columnIndex" type="number" optional="false">セルの列のインデックス。</param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">セル参照を生成するために使用されるモード。</param>
+      <param name="includeWorksheetName" type="boolean" optional="false">セル アドレスにワークシート名を含むかどうかを示す値。</param>
+      <param name="useRelativeColumn" type="boolean" optional="false">列アドレスを使用するかどうかを示す値。</param>
+      <param name="useRelativeRow" type="boolean" optional="false">行アドレスを使用するかどうかを示す値。</param>
+      <returns returnType="string">セルのアドレスの文字列表現。</returns>
+    </method>
+    <method name="getHashCode">
+      <description><![CDATA[<a href="ig.excel.WorksheetCell.html">WorksheetCell</a> のハッシュ コードを取得します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number"><![CDATA[<a href="ig.excel.WorksheetCell.html">WorksheetCell</a> のハッシュ コード。]]></returns>
+    </method>
+    <method name="getHyperlink">
+      <description>セルのハイパーリンクを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    複数のハイパーリンクがセルに適用される場合、<a href="ig.excel.Worksheet.html#methods:hyperlinks.0">Worksheet.hyperlinks</a> コレクションの最後のハイパーリンクが使用されます。
+    </p>
+    <p class="body">
+    セルに 1 つ以上のハイパーリンクが <a href="ig.excel.Worksheet.html#methods:hyperlinks.0">Worksheet.hyperlinks</a> コレクションにあり、HYPERLINK 関数を含む数式がある場合、コレクションの最後のハイパーリンクが使用されます。
+    </p>
+    <p class="body">
+    数式で HYPERLINK 関数があるためセルがハイパーリンクを含む場合、返された値はシールドです。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Worksheet" method="hyperlinks" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="isSealed" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="getResolvedCellFormat">
+      <description>このセルの解決済みのセル書式を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    セルでデフォルト値であるセル書式プロパティがある場合、所有する行のセル書式の値が使用されます。
+    デフォルトの場合、所有する列のセル書式の値が使用されます。そうでない場合、ワークブックのデフォルト値が使用されます。
+    </p>
+    <p class="note">
+    <B>注:</B> <a href="ig.excel.WorksheetRow.html#methods:getResolvedCellFormat.1">WorksheetRow.getResolvedCellFormat</a> メソッドを使用することにより多少速くなります。<a href="ig.excel.WorksheetCell.html">WorksheetCell</a> インスタンスを内部に作成しません。ただし、WorksheetCell インスタンスへの参照がすでに存在する場合、このメソッドを使用するのは WorksheetRow.GetBoundsInTwips メソッドを使用するのと同じです。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="cellFormat" />
+        <seealso type="ig.excel.RowColumnBase" method="cellFormat" />
+        <seealso type="ig.excel.WorksheetRow" method="getResolvedCellFormat" overloadId="1" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.IWorksheetCellFormat">書式オブジェクトは、このセルが Microsoft Excel で表示されるときに使用される実際の書式を説明します。</returns>
+    </method>
+    <method name="getText" overloadId="0">
+      <description>このセルに表示されるテキストを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    表示テキストは、このセルの値と、このセルに適用される書式文字列によって異なったものになります。
+    </p>
+    <p class="note">
+    <B>注:</B> <a href="ig.excel.WorksheetRow.html#methods:getCellText.0">WorksheetRow.getCellText</a> メソッドを使用することにより多少速くなります。<a href="ig.excel.WorksheetCell.html">WorksheetCell</a> インスタンスを内部に作成しません。ただし、WorksheetCell インスタンスへの参照がすでに存在する場合には、このプロパティを使用しても WorksheetRow.GetText メソッドを使用しても同じ結果が得られます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="value" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="formatString" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="getText" overloadId="1">
+      <description>セルのテキストを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    テキストは、このセルの値と、このセルに適用される書式文字列によって異なったものになります。
+    </p>
+    <p class="note">
+    <B>注:</B> <a href="ig.excel.WorksheetRow.html#methods:getCellText.1">WorksheetRow.getCellText</a> メソッドを使用することにより多少速くなります。<a href="ig.excel.WorksheetCell.html">WorksheetCell</a> インスタンスを内部に作成しません。ただし、WorksheetCell インスタンスへの参照がすでに存在する場合には、このプロパティを使用しても WorksheetRow.GetText メソッドを使用しても同じ結果が得られます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="value" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="formatString" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[textFormatMode が <a href="ig.excel.TextFormatMode.html">TextFormatMode</a> 列挙体で定義されていません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="textFormatMode" type="ig.excel.TextFormatMode" optional="false">セルのテキストを取得するときに使用するフォーマット モード。</param>
+    </method>
+    <method name="hasCellFormat">
+      <description>セルの形式が初期化されたかどうかを示す値を取得します。</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="cellFormat" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="hasComment">
+      <description>セルが関連するコメントを持つかどうかを示す値を取得します。</description>
+      <remarks><![CDATA[<p class="note">
+    <a href="ig.excel.WorksheetRow.html#methods:getCellComment">注:</a> <a href="ig.excel.WorksheetRow.html#methods:getCellComment">WorksheetRow.getCellComment</a> メソッドを使用するより多少速くなり、null 以外の戻り値をチェックします。<a href="ig.excel.WorksheetCell.html">WorksheetCell</a> インスタンスを内部に作成しません。ただし、WorksheetCell インスタンスへの参照がすでに存在する場合、このプロパティを使用するのは WorksheetRow.GetCellComment メソッドを使用するのと同じです。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="comment" overloadId="0" />
+        <seealso type="ig.excel.WorksheetRow" method="getCellComment" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">セルが関連するコメントを持つ場合は True、そうでなければ False。</returns>
+    </method>
+    <method name="isCellTypeSupported" isStatic="true">
+      <description>特定の値型を Excel にエクスポートできる場合は True を返します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">cellType は null です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="cellType" type="ig.Type" optional="false">テストする型。</param>
+      <returns returnType="boolean">型がセル値としてサポートされている場合はTrue、それ以外の場合はFalse。</returns>
+    </method>
+    <method name="l_op_Equality" isStatic="true">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="a" type="ig.excel.WorksheetCell" optional="false">
+      </param>
+      <param name="b" type="ig.excel.WorksheetCell" optional="false">
+      </param>
+    </method>
+    <method name="l_op_Inequality" isStatic="true">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="a" type="ig.excel.WorksheetCell" optional="false">
+      </param>
+      <param name="b" type="ig.excel.WorksheetCell" optional="false">
+      </param>
+    </method>
+    <method name="op_Equality" isStatic="true">
+      <description>２ つのセル インスタンスが等しいかどうかを比較します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="a" type="ig.excel.WorksheetCell" optional="false">
+      </param>
+      <param name="b" type="ig.excel.WorksheetCell" optional="false">
+      </param>
+      <returns returnType="boolean">セルが同じワークシートの同じ場所を参照する場合 True。そうでない場合は False を返します。</returns>
+    </method>
+    <method name="op_Inequality" isStatic="true">
+      <description>２ つのセル インスタンスが等しいかどうかを決定します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="a" type="ig.excel.WorksheetCell" optional="false">
+      </param>
+      <param name="b" type="ig.excel.WorksheetCell" optional="false">
+      </param>
+      <returns returnType="boolean">セルが同じワークシートの同じ場所を参照する場合 False。そうでない場合は True を返します。</returns>
+    </method>
+    <method name="rowIndex">
+      <description>セルの行インデックスを取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">セルの行インデックス。</returns>
+    </method>
+    <method name="toString" overloadId="0">
+      <description>セルのアドレスの文字列表現を取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">セルのアドレスの文字列表現。</returns>
+    </method>
+    <method name="toString" overloadId="1">
+      <description>セルのアドレスの文字列表現を取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">セル参照を生成するために使用されるモード。</param>
+      <param name="includeWorksheetName" type="boolean" optional="false">セル アドレスにワークシート名を含むかどうかを示す値。</param>
+      <returns returnType="string">セルのアドレスの文字列表現。</returns>
+    </method>
+    <method name="toString" overloadId="2">
+      <description>セルのアドレスの文字列表現を取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">セル参照を生成するために使用されるモード。</param>
+      <param name="includeWorksheetName" type="boolean" optional="false">セル アドレスにワークシート名を含むかどうかを示す値。</param>
+      <param name="useRelativeColumn" type="boolean" optional="false">列アドレスを使用するかどうかを示す値。</param>
+      <param name="useRelativeRow" type="boolean" optional="false">行アドレスを使用するかどうかを示す値。</param>
+      <returns returnType="string">セルのアドレスの文字列表現。</returns>
+    </method>
+    <method name="validateValue">
+      <description><![CDATA[関連付けられた <a href="ig.excel.WorksheetCell.html#methods:dataValidationRule.0">WorksheetCell.dataValidationRule</a> に基づいてセルの値が有効かどうかを示すブール値を返します。]]></description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="value" overloadId="0" />
+        <seealso type="ig.excel.WorksheetCell" method="dataValidationRule" overloadId="0" />
+        <seealso type="ig.excel.Worksheet" method="dataValidationRules" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean"><![CDATA[セルに関連付けられた <a href="ig.excel.WorksheetCell.html#methods:dataValidationRule.0">WorksheetCell.dataValidationRule</a> があり、現在の <a href="ig.excel.WorksheetCell.html#methods:value.0">WorksheetCell.value</a> がそのルールに定義された検証をパスしない場合、False を返します。それ以外の場合、True を返します。]]></returns>
+    </method>
+    <method name="value" overloadId="0">
+      <description>セルの値を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    このセルが結合したセル領域に属す領域の左上のセルで、値を取得または設定する場合は、関連付けられた結合セルの領域の値を取得または設定します。結合したセル領域の他のセルの値を取得すると常に null を返します。結合したセル領域での他のセルの値を設定すると、効果がなくなります。
+    </p>
+    <p class="body">
+    数式がセルに適用されている場合、またはセルかデータテーブルにセルが関連付けられている場合に Value を取得するとセルの計算された値を返します。
+    </p>
+    <p class="body">
+    値でサポートされるタイプ:
+    <BR/>
+    <ul>
+    <li class="taskitem"><span class="taskitemtext">System.Byte</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.SByte</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int16</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int64</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt16</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt64</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt32</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int32</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Single</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Double</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Boolean</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Char</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Enum</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Decimal</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.DateTime</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.String</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Text.StringBuilder</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.DBNull</span></li>
+    <li class="taskitem"><span class="taskitemtext"><a href="ig.excel.ErrorValue.html">ErrorValue</a></span></li>
+    <li class="taskitem"><span class="taskitemtext"><a href="ig.excel.FormattedString.html">FormattedString</a></span></li>
+    </ul>
+    </p>
+    <p class="note">
+    <B>Note:</B> it is slightly faster to use the <a href="ig.excel.WorksheetRow.html#methods:getCellValue.1">WorksheetRow.getCellValue</a> or <a href="ig.excel.WorksheetRow.html#methods:setCellValue">WorksheetRow.setCellValue</a> 
+    methods, which do not create <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> instances internally.ただし、WorksheetCell インスタンスへの参照がすでに存在する場合、このプロパティの使用は WorksheetRow.GetCellComment または WorksheetRow.SetCellComment メソッドを使用するのと同じです。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="associatedMergedCellsRegion" />
+        <seealso type="ig.excel.WorksheetCell" method="isCellTypeSupported" />
+        <seealso type="ig.excel.WorksheetMergedCellsRegion" method="value" overloadId="0" />
+        <seealso type="ig.excel.WorksheetCell" method="formula" />
+        <seealso type="ig.excel.WorksheetCell" method="associatedDataTable" />
+        <seealso type="ig.excel.WorksheetRow" method="getCellValue" overloadId="1" />
+        <seealso type="ig.excel.WorksheetRow" method="setCellValue" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.NotSupportedException">指定した値の型がサポートされておらず、Excel にエクスポートできません。</exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[割り当てた値は <a href="ig.excel.WorksheetCell.html#methods:formula">WorksheetCell.formula</a> です。その代わりに、<a href="ig.excel.Formula.html#methods:applyTo.3">Formula.applyTo</a> はセルで渡され数式で呼び出される必要があります。]]></exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[割り当てた値が <a href="ig.excel.WorksheetDataTable.html">WorksheetDataTable</a> です。その代わりに、<a href="ig.excel.WorksheetDataTable.html#methods:cellsInTable.0">WorksheetDataTable.cellsInTable</a> はセルを含む領域に設定する必要があります。]]></exception>
+        <exception name="ig.InvalidOperationException">指定される値は、他のセルまたは結合されたセル領域の値である FormattedString です。</exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[値が指定され、このセルは <a href="ig.excel.ArrayFormula.html">ArrayFormula</a> または WorksheetDataTable の一部です。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="object">セルの値。</returns>
+    </method>
+    <method name="value" overloadId="1">
+      <description>セルの値を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    このセルが結合したセル領域に属す領域の左上のセルで、値を取得または設定する場合は、関連付けられた結合セルの領域の値を取得または設定します。結合したセル領域の他のセルの値を取得すると常に null を返します。結合したセル領域での他のセルの値を設定すると、効果がなくなります。
+    </p>
+    <p class="body">
+    数式がセルに適用されている場合、またはセルかデータテーブルにセルが関連付けられている場合に Value を取得するとセルの計算された値を返します。
+    </p>
+    <p class="body">
+    値でサポートされるタイプ:
+    <BR/>
+    <ul>
+    <li class="taskitem"><span class="taskitemtext">System.Byte</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.SByte</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int16</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int64</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt16</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt64</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt32</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int32</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Single</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Double</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Boolean</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Char</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Enum</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Decimal</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.DateTime</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.String</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Text.StringBuilder</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.DBNull</span></li>
+    <li class="taskitem"><span class="taskitemtext"><a href="ig.excel.ErrorValue.html">ErrorValue</a></span></li>
+    <li class="taskitem"><span class="taskitemtext"><a href="ig.excel.FormattedString.html">FormattedString</a></span></li>
+    </ul>
+    </p>
+    <p class="note">
+    <B>注:</B> <a href="ig.excel.WorksheetRow.html#methods:getCellValue.1">WorksheetRow.getCellValue</a> または <a href="ig.excel.WorksheetRow.html#methods:setCellValue">WorksheetRow.setCellValue</a> 
+    メソッドを使用すると多少速くなり、<a href="ig.excel.WorksheetCell.html">WorksheetCell</a> インスタンスを内部的に作成しません。ただし、WorksheetCell インスタンスへの参照がすでに存在する場合、このプロパティの使用は WorksheetRow.GetCellComment または WorksheetRow.SetCellComment メソッドを使用するのと同じです。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="associatedMergedCellsRegion" />
+        <seealso type="ig.excel.WorksheetCell" method="isCellTypeSupported" />
+        <seealso type="ig.excel.WorksheetMergedCellsRegion" method="value" overloadId="0" />
+        <seealso type="ig.excel.WorksheetCell" method="formula" />
+        <seealso type="ig.excel.WorksheetCell" method="associatedDataTable" />
+        <seealso type="ig.excel.WorksheetRow" method="getCellValue" overloadId="1" />
+        <seealso type="ig.excel.WorksheetRow" method="setCellValue" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.NotSupportedException">指定した値の型がサポートされておらず、Excel にエクスポートできません。</exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[割り当てた値は <a href="ig.excel.WorksheetCell.html#methods:formula">WorksheetCell.formula</a> です。その代わりに、<a href="ig.excel.Formula.html#methods:applyTo.3">Formula.applyTo</a> はセルで渡され数式で呼び出される必要があります。]]></exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[割り当てた値が <a href="ig.excel.WorksheetDataTable.html">WorksheetDataTable</a> です。その代わりに、<a href="ig.excel.WorksheetDataTable.html#methods:cellsInTable.0">WorksheetDataTable.cellsInTable</a> はセルを含む領域に設定する必要があります。]]></exception>
+        <exception name="ig.InvalidOperationException">指定される値は、他のセルまたは結合されたセル領域の値である FormattedString です。</exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[値が指定され、このセルは <a href="ig.excel.ArrayFormula.html">ArrayFormula</a> または WorksheetDataTable の一部です。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+      </param>
+      <returns returnType="object">セルの値。</returns>
+    </method>
+    <method name="worksheet">
+      <description>セルが属するワークシートを取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.Worksheet">セルが属するワークシート。</returns>
+    </method>
+  </methods>
+</class>

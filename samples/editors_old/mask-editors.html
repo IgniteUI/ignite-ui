@@ -1,0 +1,208 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/jquery.ui.all.css" rel="stylesheet" />
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+
+	<style type="text/css">
+	td { vertical-align:top; border:1px solid #d0d0d0; }
+	.title { font-family:Verdana; font-size:1.5em; font-weight:bold; }
+	.fonts { font-family:Verdana; font-size: 0.8em; }
+	.options { border:1px solid #808080; background:#f0f0f0; }
+	</style>
+
+	<script type="text/javascript" src="http://code.jquery.com/jquery-1.4.2.js"></script>
+	<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.2/jquery-ui.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.editors.js"></script>
+
+	<script type="text/javascript">
+	$(function ()
+	{
+		// create editors
+		$('#mask1').igMaskEditor(
+		{
+			width: 300,
+			dataMode: 'rawtext',
+			spinRollOver: true,
+			inputMask: '(000) 000-0000',
+			button: 'dropdown',
+			listItems: ['1234567890', '1122335566', '9876543210', '9988776655', '1919191919', '5656565656']
+		});
+		$('#mask2').igMaskEditor(
+		{
+			dataMode: 'rawtext',
+			inputMask: 'N\\ame:>L<L????, Tel:(999)999-9999',
+			width: 300
+		});
+		$('#type_mask').igEditor(
+		{
+			type: 'mask',
+			dataMode: 'rawtext',
+			width: 300,
+			button: 'spin,clear',
+			listItems: ['red', 'purple', 'brown', 'orange', 'pink', 'yellow', 'cyan', 'blue', 'green', 'gray', 'white', 'black']
+		});
+		// change options:
+		$('#dataMode').change(function ()
+		{
+			var mode = $(this).attr('selectedIndex');
+			$('#mask1').igMaskEditor('option', 'dataMode', mode);
+			$('#mask2').igMaskEditor('option', 'dataMode', mode);
+			$('#type_mask').igEditor('option', 'dataMode', mode);
+		});
+		$('#promptChar').change(function ()
+		{
+			var ch = $(this).val();
+			if (ch.length < 1)
+			{
+				return;
+			}
+			ch = ch.substring(0, 1);
+			$('#mask1').igMaskEditor('option', 'promptChar', ch);
+			$('#mask2').igMaskEditor('option', 'promptChar', ch);
+			$('#type_mask').igEditor('option', 'promptChar', ch);
+		});
+		$('#padChar').change(function ()
+		{
+			var ch = $(this).val();
+			if (ch.length < 1)
+			{
+				return;
+			}
+			ch = ch.substring(0, 1);
+			$('#mask1').igMaskEditor('option', 'padChar', ch);
+			$('#mask2').igMaskEditor('option', 'padChar', ch);
+			$('#type_mask').igEditor('option', 'padChar', ch);
+		});
+		$('#emptyChar').change(function ()
+		{
+			var ch = $(this).val();
+			if (ch.length < 1)
+			{
+				return;
+			}
+			ch = ch.substring(0, 1);
+			$('#mask1').igMaskEditor('option', 'emptyChar', ch);
+			$('#mask2').igMaskEditor('option', 'emptyChar', ch);
+			$('#type_mask').igEditor('option', 'emptyChar', ch);
+		});
+		$('#hideMaskOnFocus').click(function ()
+		{
+			var hide = $(this).attr('checked');
+			$('#mask1').igMaskEditor('option', 'hideMaskOnFocus', hide);
+			$('#mask2').igMaskEditor('option', 'hideMaskOnFocus', hide);
+			$('#type_mask').igEditor('option', 'hideMaskOnFocus', hide);
+		});
+		$('#inputMask').change(function ()
+		{
+			var mask = $(this).val();
+			$('#type_mask').igEditor('option', 'inputMask', mask);
+		});
+		// get/set value
+		$('#getValues').click(function ()
+		{
+			var str = 'Mask1:\nvalue="' + $('#mask1').igMaskEditor('value') + '"\ntext="' + $('#mask1').igMaskEditor('text') + '"';
+			str += '\n\nMask2:\nvalue="' + $('#mask2').igMaskEditor('value') + '"\ntext="' + $('#mask2').igMaskEditor('text') + '"';
+			str += '\n\nMask3:\nvalue="' + $('#type_mask').igEditor('value') + '"\ntext="' + $('#type_mask').igEditor('text') + '"';
+			alert(str);
+		});
+		$('#setValues').click(function ()
+		{
+			var value = '0a1b2c3d4e5f6g';
+			$('#mask1').igMaskEditor('value', value);
+			$('#mask2').igMaskEditor('value', value);
+			$('#type_mask').igEditor('value', value);
+		});
+	});
+	</script>
+<script type="text/javascript">
+var _once, _bugE;
+function _bug(v) {
+	if (!_bugE) {
+		_bugE = document.createElement('DIV');
+		document.body.insertBefore(_bugE, document.body.firstChild);
+		var s = _bugE.style;
+		s.position = 'absolute'; s.background = 'yellow'; s.zIndex = 10000;
+		s.left = s.top = '0px'; s.border = '1px dotted red'; s.fontSize = '12px'; s.fontFamily = 'courier';
+		s.left = '500px';
+		s.top = '0px';
+	}
+	_bugE.innerHTML += v + '<br />';
+}
+</script>
+</head>
+<body>
+	<div class="title">The igMaskEditor and 'mask' type of igEditor</div>
+	<table cellpadding="10" cellspacing="0" style="border-collapse:collapse;margin-top:20px;">
+		<tr>
+			<td>
+				<span class="fonts">Mask: (000) 000-0000</span>
+				<br />
+				<input id="mask1" type="text" value="1234567890" />
+				<br /><br />
+				<span class="fonts">Mask: N\ame:&gt;L&lt;L????, Tel:(999)999-9999</span>
+				<br />
+				<input id="mask2" type="text" value="john  1234567890" />
+				<br /><br />
+				<span class="fonts">Mask: CCCCCCCCCC</span>
+				<br />
+				<input id="type_mask" type="text" value="Any char" />
+				<br /><br />
+				<button id="getValues">Get values</button>
+				<button id="setValues" style="margin-left:5px;">Set value &quot;0a1b2c3d4e5f6g&quot;</button>
+			</td>
+			<td class="fonts">
+				Options for all editors:
+				<table class="options" style="margin-top:5px;border-collapse:collapse;" cellspacing="0" cellpadding="4">
+					<tr>
+						<td>DataMode (used by get/set value)</td>
+						<td>
+							<select id="dataMode">
+								<option selected="selected">Raw-text</option>
+								<option>Raw-text &amp; required-prompts</option>
+								<option>Raw-text &amp; all-prompts</option>
+								<option>Raw-text &amp; literals</option>
+								<option>Raw-text &amp; required-prompts &amp; literals</option>
+								<option>All-text</option>
+							</select>
+						</td>
+					</tr>
+					<tr>
+						<td><label for="hideMaskOnFocus">Hide input mask on focus</label></td>
+						<td><input id="hideMaskOnFocus" type="checkbox" /></td>
+					</tr>
+					<tr>
+						<td>Prompt char (edit mode)</td>
+						<td><input id="promptChar" value="_" style="width:15px;" /></td>
+					</tr>
+					<tr>
+						<td>Pad char (display mode)</td>
+						<td><input id="padChar" value=" " style="width:15px;" /></td>
+					</tr>
+					<tr>
+						<td>Empty char (used by get value)</td>
+						<td><input id="emptyChar" value=" " style="width:15px;" /></td>
+					</tr>
+					<tr>
+						<td>Input mask for last editor</td>
+						<td>
+							<select id="inputMask">
+								<option selected="selected">CCCCCCCCCC</option>
+								<option>000-00-0000</option>
+								<option>LL</option>
+								<option>Tel: (000) 000-0000, Ext: 9999</option>
+								<option>CC-&amp;&amp;-aa-AA-??-LL-99-00-##</option>
+								<option>&gt;LL&gt;LLLL&gt;CC&lt;CCCC</option>
+							</select>
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+	</table>
+
+</body>
+</html>

@@ -1,0 +1,86 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.PaneSettingsBase" version="">
+  <overview>
+    <description>ペイン設定を制御するクラスの抽象基本クラス。</description>
+    <seealsos>
+      <seealso type="ig.excel.FrozenPaneSettings" />
+      <seealso type="ig.excel.UnfrozenPaneSettings" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="firstColumnInRightPane" overloadId="0">
+      <description>ワークシートの右ペインの最初の表示可能な列を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    これはワークシートの右ペインのスクロール位置に影響を及ぼし、ワークシートが垂直方向に分割される場合に限って使用されます。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[指定した値は有効な列範囲の外です (ワークブックの <a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a> によって 0 から <a href="ig.excel.Workbook.html#options:maxExcelColumnCount">Workbook.maxExcelColumnCount</a> または <a href="ig.excel.Workbook.html#options:maxExcel2007ColumnCount">Workbook.maxExcel2007ColumnCount</a> よりも 1 つ小さい)。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">右ペインの最初の表示可能な列の 0 で始まるインデックス。</returns>
+    </method>
+    <method name="firstColumnInRightPane" overloadId="1">
+      <description>ワークシートの右ペインの最初の表示可能な列を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    これはワークシートの右ペインのスクロール位置に影響を及ぼし、ワークシートが垂直方向に分割される場合に限って使用されます。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[指定した値は有効な列範囲の外です (ワークブックの <a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a> によって 0 から <a href="ig.excel.Workbook.html#options:maxExcelColumnCount">Workbook.maxExcelColumnCount</a> または <a href="ig.excel.Workbook.html#options:maxExcel2007ColumnCount">Workbook.maxExcel2007ColumnCount</a> よりも 1 つ小さい)。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">右ペインの最初の表示可能な列の 0 で始まるインデックス。</returns>
+    </method>
+    <method name="firstRowInBottomPane" overloadId="0">
+      <description>ワークシートの下ペインの最初の表示可能な行を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    これはワークシートの下ペインのスクロール位置に影響を及ぼし、ワークシートが水平方向に分割される場合に限って使用されます。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[指定した値は有効な行範囲の外です (ワークブックの <a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a> によって 0 から <a href="ig.excel.Workbook.html#options:maxExcelRowCount">Workbook.maxExcelRowCount</a> または <a href="ig.excel.Workbook.html#options:maxExcel2007RowCount">Workbook.maxExcel2007RowCount</a> よりも 1 つ小さい)。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">下ペインの最初の表示可能な行の 0 で始まるインデックス。</returns>
+    </method>
+    <method name="firstRowInBottomPane" overloadId="1">
+      <description>ワークシートの下ペインの最初の表示可能な行を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    これはワークシートの下ペインのスクロール位置に影響を及ぼし、ワークシートが水平方向に分割される場合に限って使用されます。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[指定した値は有効な行範囲の外です (ワークブックの <a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a> によって 0 から <a href="ig.excel.Workbook.html#options:maxExcelRowCount">Workbook.maxExcelRowCount</a> または <a href="ig.excel.Workbook.html#options:maxExcel2007RowCount">Workbook.maxExcel2007RowCount</a> よりも 1 つ小さい)。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">下ペインの最初の表示可能な行の 0 で始まるインデックス。</returns>
+    </method>
+    <method name="reset">
+      <description>ペイン設定をデフォルトにリセットします。</description>
+      <remarks><![CDATA[<p class="body">
+    各設定で使用されるデフォルトは、Microsoft Excel が空のワークブックを作成するデフォルトと同じです。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="resetCore">
+      <description>ペイン設定をデフォルトにリセットします。</description>
+      <remarks><![CDATA[<p class="body">
+    各設定で使用されるデフォルトは、Microsoft Excel が空のワークブックを作成するデフォルトと同じです。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+  </methods>
+</class>

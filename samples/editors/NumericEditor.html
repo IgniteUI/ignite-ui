@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<link type="text/css" href="https://code.jquery.com/ui/1.11.0/themes/smoothness/jquery-ui.css" rel="stylesheet" />
+	<link type="text/css" href="http://localhost/ig_ui16.2/css/structure/modules/infragistics.ui.editors_new.css" rel="stylesheet" />
+	<link type="text/css" href="http://localhost/ig_ui16.2/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
+	<script type="text/javascript" src="https://code.jquery.com/jquery-1.9.1.min.js"></script>
+	<script type="text/javascript" src="https://code.jquery.com/ui/1.9.1/jquery-ui.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui16.2/js/modules/infragistics.util.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui16.2/js/modules/infragistics.ui.editors_new.js"></script>
+	
+	<script type="text/javascript" src="http://localhost/ig_ui16.2/js/modules/i18n/regional/infragistics.ui.regional-i18n.js"></script>
+	
+	
+	<style>
+	.a {
+		float:right;
+		width: 50px;
+		background-color:#ff3030;
+		height: 50px;
+		}
+	.b {
+		height: 50px;
+		width: auto;
+		background-color: #3030ff;
+	} 
+	</style>
+	
+	<script type="text/javascript">
+			window.onerror = function (errorMsg, url, lineNumber, column, errorObj) {
+				alert('Error: ' + errorMsg + ' Script: ' + url + ' Line: ' + lineNumber
+				+ ' Column: ' + column + ' StackTrace: ' +  errorObj);
+			}
+		$(document).ready(function () {
+			var listData = []
+			for (var i = 1; i < 20; i ++ ) {
+				listData.push(i);
+			}
+			$('#divEditor').igNumericEditor({
+				width: "500",
+				dataMode: "long",
+				buttonType: "spin,clear",
+				value: "33",
+				maxLength: 10,
+				//includeKeys: "asdf0123456789",
+				//listItemHoverDuration: 100,
+				keydown: function (evt, ui) {
+					console.log("key down");
+					//return false;
+
+				},
+				keypress: function (evt, ui) {
+					console.log("key press");
+					//return false;
+				},
+				blur: function () {
+					console.log("Editor Blur");
+				},
+				rendered: function(evt, ui) {
+					console.log("rendered");
+				}
+			});
+
+			$('#numEditor').igNumericEditor({
+				width: "300",
+				value: "3",
+				dataMode: "int"
+			});
+			
+			$("#numericData").igNumericEditor({
+				value: "143.23e10", 
+				dataMode: "gosho",
+				
+			});
+			//$('#divEditor').keydown(function () {
+			//	return false;
+			//});
+			//$('#divBaseEditor').igBaseEditor({
+			//	disabled: true
+				
+			//});
+			//$('#divEditor').on("igtexteditorfocus", function(evt, ui) {
+			//	$('#divEditor').igTextEditor( "option", "disabled", true );
+			//});
+			
+			//$('#divBaseEditor').on("igbaseeditorrendering", function(ui) {
+			//	console.log("Rendering Texteditor");
+			//});
+
+			
+			//dataModes
+			$("#doubleEditor").igNumericEditor({
+				value: "123.6548", 
+				numericMaxDecimals: 18,
+				numericMinDecimals: 3,
+				width: 400,
+				//spinDelta: 0.0001,
+				dataMode: "double",
+				buttonType: "spin,clear",
+				numericGroups: [3,2,1]
+			});
+			$("#floatEditor").igNumericEditor({
+				value: "123.6548", 
+				numericMaxDecimals: 18,
+				width: 520,
+				buttonType: "clear",
+				dataMode: "float",
+			});			
+			$("#longEditor").igNumericEditor({
+				value: "123.6548", 
+				numericMaxDecimals: 18,
+				numericMinDecimals: 0,
+				dataMode: "long",
+				width: 520,
+			});
+			$("#ulongEditor").igNumericEditor({
+				value: "123.6548", 				
+				dataMode: "ulong",
+				width: 520,
+				buttonType: "spin,clear",
+				placeHolder: "ULong Editor"
+			});
+			$("#intEditor").igNumericEditor({
+				value: "123.6548", 
+				dataMode: "int",
+				buttonType: "spin",
+				width: 520,
+			});
+			$("#uintEditor").igNumericEditor({
+				value: "123.6548", 
+				dataMode: "uint",
+			});
+			$("#shortEditor").igNumericEditor({
+				value: "123.6548", 
+				dataMode: "short",
+			});
+			$("#ushortEditor").igNumericEditor({
+				value: "123.6548", 
+				dataMode: "ushort",
+			});
+			$("#sbyteEditor").igNumericEditor({
+				value: "123.6548", 
+				dataMode: "sbyte",
+			});
+			$("#byteEditor").igNumericEditor({
+				value: "123.6548", 
+				dataMode: "byte",
+			});
+			
+			
+			//POsitive Negative
+			$("#positiveEditor").igNumericEditor({
+				value: "123.6548",
+				numericNegativePattern: "(n)"
+			});
+			$("#negativeEditor").igNumericEditor({
+				value: "123.6548", 
+				numericNegativePattern: "--  (n)"
+			});
+			$('#change').on('click', function () {
+				$('#divEditor').igNumericEditor("option", "value", 225.6);
+			});
+			$("#scientificEditor1").igNumericEditor({
+				value: "123.6548",
+				numericMaxDecimals: 16,
+				scientificFormat: "E"
+			});
+			$("#scientificEditor2").igNumericEditor({
+				value: "123.6548",
+				numericMaxDecimals: 16,
+				scientificFormat: "e"
+			});
+			$("#scientificEditor3").igNumericEditor({
+				value: "123.6548",
+				numericMaxDecimals: 16,
+				scientificFormat: "E+"
+			});
+			$("#maxLengthEditor").igNumericEditor({
+				placeHolder: "Orientation Top",
+				width: "300",
+				maxLength: 6,
+				dropDownOrientation: "top",
+				listItems: listData
+			});
+			
+			$("#pagerEditor").igNumericEditor({
+				placeHolder: "Orientation Top",
+				width: "300",
+				dropDownOrientation: "top",
+				listItems: listData,
+				isLimitedToListValues: true
+			});
+			$("#feedback1").igNumericEditor({
+				placeHolder: "Orientation Top",
+				width: "300",
+				
+				listItems: [1,2,3],
+				//isLimitedToListValues: true
+			});
+			$("#feedback2").igNumericEditor({
+				placeHolder: "Orientation Top",
+				width: "300",
+				//scientificFormat: 's'
+				
+				//isLimitedToListValues: true
+			});
+			$("#feedback3").igNumericEditor({
+				placeHolder: "Orientation Top",
+				width: "300",
+				buttonType: "spin",
+				spinDelta: 2
+				//scientificFormat: 's'
+				
+				//isLimitedToListValues: true
+			});
+			$("#feedback4").igNumericEditor({
+				
+				width: "300",
+				buttonType: "spin",
+				dataMode: "int"
+				//scientificFormat: 's'
+				
+				//isLimitedToListValues: true
+			});
+			$("#feedback5").igNumericEditor({
+				
+				width: "300",
+				buttonType: "spin",
+				
+				scientificFormat: 'e'
+				
+				//isLimitedToListValues: true
+			});
+		});
+		
+	</script>
+</head>
+<body>
+	<span>long Editor</span>
+	<br />
+	<div id="divEditor">
+	</div>	
+	<br />
+	
+	
+	<input type="button" value="Change" id="change" />
+
+	<br />
+	<br />
+	<br />
+	<h3>dataModes</h3>
+	<span>dataMode: double (15) </span>
+	<br />
+	<div id="doubleEditor">
+	</div>	
+	<br />
+	<span>dataMode: float (7)-> 3.40282347e38 </span>
+	<br />
+	<div id="floatEditor">
+	</div>	
+	<br />
+	<span>dataMode: long (+/- 9223372036854776000)</span>
+	<br />
+	<div id="longEditor">
+	</div>	
+	<br />
+	<span>dataMode: ulong (18446744073709552000)</span>
+	<br />
+	<div id="ulongEditor">
+	</div>	
+	<br />	
+	<span>dataMode: int (+/- 2147483647)</span>
+	<br />
+	<div id="intEditor">
+	</div>	
+	<br />
+	<span>dataMode: uint (4294967295)</span>
+	<br />
+	<div id="uintEditor">
+	</div>	
+	<br />
+	<span>dataMode: short (-/+ 32768)</span>
+	<br />
+	<div id="shortEditor">
+	</div>	
+	<br />
+	<span>dataMode: ushort (65535)</span>
+	<br />
+	<div id="ushortEditor">
+	</div>	
+	<br />
+	
+	<span>dataMode: sbyte (+/- 126(7))</span>
+	<br />
+	<div id="sbyteEditor">
+	</div>	
+	<br />
+	<span>dataMode: byte (256)</span>
+	<br />
+	<div id="byteEditor">
+	</div>	
+	<br />
+	<h3>Native Input</h3>
+	<input type="number" />
+	
+	<h3>Negative/Positive patterns</h3>
+	
+	<span>negative pattern --(n)</span>
+	<br />
+	<div id="negativeEditor">
+	</div>	
+	<br />
+	
+	<span>positive Pattern  "(n)"</span>
+	<br />
+	<div id="positiveEditor">
+	</div>	
+	<br />
+	
+	
+	<h3>Scientific Format</h3>
+
+	<span>E</span>
+	<br />
+	<div id="scientificEditor1">
+	</div>
+	<br />
+
+	<span>e</span>
+	<br />
+	<div id="scientificEditor2">
+	</div>
+	<br />
+	<span>E+</span>
+	<br />
+	<div id="scientificEditor3">
+	</div>
+	<br />
+	
+	
+	<form  id="registerSubmit" method="post">
+		<br />
+			<br />
+			<span>isLimitedToListValues-> false </span>
+			<br />
+			<br /><br />
+			<input type="text" id="maxLengthEditor" name="pager1"/>
+			<br />
+			<br />
+			<span>isLimitedToListValues-> true</span>
+			<br />
+			<br />
+			<input type="text" id="pagerEditor" name="pager2"/>
+			<br />
+			<br />
+			<br />
+
+			
+			<div id="readonlyNumeric" name="readonlyNumericVal"></div>
+		<input type='submit' value="Submit" /> 
+	</form>
+	
+	<br />
+	<br />
+	<br />
+	<br />
+	<br />
+	<h3>Feedback Alex</h3>
+	<p>buttonType: "dropdown",
+nullValue: 3333,
+listItems: [1, 2, 3]
+1. Open the dropdown list
+2. Close it
+3. 'nan' is shown</p>
+<div id="feedback1"></div>
+	
+	<br/>
+		<p>scientificFormat: 's'
+1. Enter '11'
+2. Blur the editor
+3. '11null+1' is shown</p>
+<div id="feedback2"></div>
+	<br/>
+		<p>buttonType: "spin",
+spinDelta: "2"
+1. Press Up spin button twice
+2. '22' is shown. '4' should be shown.</p>
+<div id="feedback3"></div>
+	<br/>
+		<p>buttonType: "spin",
+dataMode: "int"
+1. At runtime -> $("#editorName").igNumericEditor("option", "spinDelta", 2.1)
+2. No exception is thrown. </p>
+<div id="feedback4"></div>
+
+	<br/>
+		<p>buttonType: "spin",
+scientificFormat: "e"
+1. Press Up spin button
+2. $("#editorName").igNumericEditor("option", "value")
+3. '1' is returned. '1e+0' should be returned (?) </p>
+<div id="feedback5"></div>
+</body>
+</html>

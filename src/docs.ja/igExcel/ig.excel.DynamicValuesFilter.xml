@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.DynamicValuesFilter" version="">
+  <overview>
+    <description>特定のデータ範囲に含まれるデータや、フィルターの適用日/評価実施日といった動的な条件に基づいてデータの絞り込みを行う各種フィルターを表す抽象基本クラス。</description>
+    <seealsos>
+      <seealso type="ig.excel.WorksheetTableColumn" method="filter" />
+      <seealso type="ig.excel.AverageFilter" />
+      <seealso type="ig.excel.RelativeDateRangeFilter" />
+      <seealso type="ig.excel.DatePeriodFilter" />
+      <seealso type="ig.excel.YearToDateFilter" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods />
+</class>

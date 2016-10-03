@@ -1,0 +1,229 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.WorksheetReferenceCollection" version="">
+  <overview>
+    <description><![CDATA[すべてが同じ <a href="ig.excel.WorksheetReferenceCollection.html#methods:worksheet">WorksheetReferenceCollection.worksheet</a> 上にあるセルまたは領域のコレクション。]]></description>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.WorksheetReferenceCollection" isConstructor="true" overloadId="0">
+      <description><![CDATA[新しい <a href="ig.excel.WorksheetReferenceCollection.html">WorksheetReferenceCollection</a> インスタンスを作成します。]]></description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">worksheet が null の場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="worksheet" type="ig.excel.Worksheet" optional="false">コレクション内の参照が属するワークシート。</param>
+    </method>
+    <method name="ig.excel.WorksheetReferenceCollection" isConstructor="true" overloadId="1">
+      <description><![CDATA[新しい <a href="ig.excel.WorksheetReferenceCollection.html">WorksheetReferenceCollection</a> インスタンスを作成します。]]></description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">worksheet が null の場合に発生します。</exception>
+        <exception name="ig.ArgumentNullException">references が null 値の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">参照のリストの形式が正しくない場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="worksheet" type="ig.excel.Worksheet" optional="false">コレクション内の参照が属するワークシート。</param>
+      <param name="references" type="string" optional="false">コレクションに追加する参照のスペース区切りのリスト。</param>
+    </method>
+    <method name="ig.excel.WorksheetReferenceCollection" isConstructor="true" overloadId="2">
+      <description><![CDATA[新しい <a href="ig.excel.WorksheetReferenceCollection.html">WorksheetReferenceCollection</a> インスタンスを作成し、セルで初期化します。]]></description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">セルが null の場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="cell" type="ig.excel.WorksheetCell" optional="false">コレクションを初期化するセル。</param>
+    </method>
+    <method name="ig.excel.WorksheetReferenceCollection" isConstructor="true" overloadId="3">
+      <description><![CDATA[新しい <a href="ig.excel.WorksheetReferenceCollection.html">WorksheetReferenceCollection</a> インスタンスを作成し、セルで初期化します。]]></description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">領域が null の場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="region" type="ig.excel.WorksheetRegion" optional="false">コレクションを初期化するセル。</param>
+    </method>
+    <method name="add" overloadId="0">
+      <description>領域を参照のコレクションに追加します。</description>
+      <remarks><![CDATA[<p class="body">
+    コレクションに追加される領域は、コレクションと同じ <a href="ig.excel.WorksheetReferenceCollection.html#methods:worksheet">WorksheetReferenceCollection.worksheet</a> である必要があります。
+    </p>
+    <p class="body">
+    領域がコレクションにすでに含まれているか、指定した領域を完全に含む領域がコレクションに含まれている場合、この呼び出しによるコレクションへの影響はありません。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">region が null 値の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">region が、参照コレクション以外のワークシートである場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="region" type="ig.excel.WorksheetRegion" optional="false">コレクションに追加する領域。</param>
+    </method>
+    <method name="add" overloadId="1">
+      <description>セルを参照のコレクションに追加します。</description>
+      <remarks><![CDATA[<p class="body">
+    コレクションに追加されるセルは、コレクションと同じ <a href="ig.excel.WorksheetReferenceCollection.html#methods:worksheet">WorksheetReferenceCollection.worksheet</a> である必要があります。
+    </p>
+    <p class="body">
+    セルがコレクションにすでに含まれているか、セルを含む領域がコレクションに含まれている場合、この呼び出しによるコレクションへの影響はありません。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">cell が null 値の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">cell が、参照コレクション以外のワークシートである場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="cell" type="ig.excel.WorksheetCell" optional="false">コレクションに追加するセル。</param>
+    </method>
+    <method name="add" overloadId="3">
+      <description>参照のリストを参照のコレクションに追加します。</description>
+      <remarks><![CDATA[<p class="body">
+    参照は 1 つ以上のスペース (' ') 文字で区切られている必要があります。
+    </p>
+    <p class="body">
+    リスト中の参照にはワークシート名が含まれていてはなりません。すべての参照は、このコレクションのワークシートのものであると仮定されます。
+    </p>
+    <p class="body">
+    すべての参照がすでにコレクションに含まれている場合、この呼び出しによるコレクションへの影響はありません。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">references が null 値の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">参照のリストの形式が正しくない場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="references" type="string" optional="false">コレクションに追加する参照のスペース区切りのリスト。</param>
+    </method>
+    <method name="add" overloadId="4">
+      <description>参照のリストを参照のコレクションに追加します。</description>
+      <remarks><![CDATA[<p class="body">
+    参照は 1 つ以上のスペース (' ') 文字で区切られている必要があります。
+    </p>
+    <p class="body">
+    リスト中の参照にはワークシート名が含まれていてはなりません。すべての参照は、このコレクションのワークシートのものであると仮定されます。
+    </p>
+    <p class="body">
+    すべての参照がすでにコレクションに含まれている場合、この呼び出しによるコレクションへの影響はありません。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">references が null 値の場合に発生します。</exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[cellReferenceMode が <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> 列挙体で定義されていない場合に発生します。]]></exception>
+        <exception name="ig.ArgumentException">参照のリストの形式が正しくない場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="references" type="string" optional="false">コレクションに追加する参照のスペース区切りのリスト。</param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">参照を解析するセル参照モード。</param>
+    </method>
+    <method name="cellsCount">
+      <description>このコレクションのすべての参照に含まれるセルの数を取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="clear">
+      <description>このコレクションからすべての参照をクリアします。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="contains" overloadId="0">
+      <description>コレクションに指定した領域が含まれるかどうかを判定します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">region が null 値の場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="region" type="ig.excel.WorksheetRegion" optional="false">コレクション内で検索する領域。</param>
+      <returns returnType="boolean">領域がコレクションに含まれているか、指定した領域を完全に含む領域がコレクションに含まれている場合は True、そうでない場合は False。</returns>
+    </method>
+    <method name="contains" overloadId="1">
+      <description>コレクションに指定したセルが含まれるかどうかを判定します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">cell が null 値の場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="cell" type="ig.excel.WorksheetCell" optional="false">コレクション内で検索するセル。</param>
+      <returns returnType="boolean">セルがコレクションに含まれているか、セルを含む領域がコレクションに含まれている場合は True、そうでない場合は False。</returns>
+    </method>
+    <method name="remove" overloadId="0">
+      <description>領域を参照のコレクションから削除します。</description>
+      <remarks><![CDATA[<p class="body">
+    領域がコレクションに含まれていない場合、この呼び出しによるコレクションへの影響はありません。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">region が null 値の場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="region" type="ig.excel.WorksheetRegion" optional="false">コレクションから削除する領域。</param>
+      <returns returnType="boolean">領域内のセルが見つかり削除された場合は True。それ以外の場合は False。</returns>
+    </method>
+    <method name="remove" overloadId="1">
+      <description>セルを参照のコレクションから削除します。</description>
+      <remarks><![CDATA[<p class="body">
+    セルがコレクションに含まれていない場合、この呼び出しによるコレクションへの影響はありません。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">cell が null 値の場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="cell" type="ig.excel.WorksheetCell" optional="false">コレクションから削除するセル。</param>
+      <returns returnType="boolean">セルが見つかって削除された場合は True。それ以外の場合は False。</returns>
+    </method>
+    <method name="remove" overloadId="3">
+      <description>参照のリストを参照のコレクションから削除します。</description>
+      <remarks><![CDATA[<p class="body">
+    参照は 1 つ以上のスペース (' ') 文字で区切られている必要があります。
+    </p>
+    <p class="body">
+    リスト中の参照にはワークシート名が含まれていてはなりません。すべての参照は、このコレクションのワークシートのものであると仮定されます。
+    </p>
+    <p class="body">
+    参照がコレクションに含まれていない場合、この呼び出しによるコレクションへの影響はありません。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">references が null 値の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">参照のリストの形式が正しくない場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="references" type="string" optional="false">コレクションから削除する参照のスペース区切りのリスト。</param>
+      <returns returnType="boolean">参照内のセルが見つかり削除された場合は True。それ以外の場合は False。</returns>
+    </method>
+    <method name="remove" overloadId="4">
+      <description>参照のリストを参照のコレクションから削除します。</description>
+      <remarks><![CDATA[<p class="body">
+    参照は 1 つ以上のスペース (' ') 文字で区切られている必要があります。
+    </p>
+    <p class="body">
+    リスト中の参照にはワークシート名が含まれていてはなりません。すべての参照は、このコレクションのワークシートのものであると仮定されます。
+    </p>
+    <p class="body">
+    参照がコレクションに含まれていない場合、この呼び出しによるコレクションへの影響はありません。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">references が null 値の場合に発生します。</exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[cellReferenceMode が <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> 列挙体で定義されていない場合に発生します。]]></exception>
+        <exception name="ig.ArgumentException">参照のリストの形式が正しくない場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="references" type="string" optional="false">コレクションから削除する参照のスペース区切りのリスト。</param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">参照を解析するセル参照モード。</param>
+      <returns returnType="boolean">参照内のセルが見つかり削除された場合は True。それ以外の場合は False。</returns>
+    </method>
+    <method name="toString" overloadId="0">
+      <description>コレクション中のセルと領域のアドレスを表す文字列値を返します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="toString" overloadId="1">
+      <description>コレクション中のセルと領域のアドレスを表す文字列値を返します。</description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[cellReferenceMode が <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> 列挙体で定義されていない場合に発生します。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">領域文字列を取得するセル参照モード。</param>
+    </method>
+    <method name="worksheet">
+      <description>このコレクションに含まれている参照のワークシートを取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+  </methods>
+</class>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Area Series</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=9" >
+    <link href="http://code.jquery.com/ui/1.10.3/themes/smoothness/jquery-ui.css" rel="stylesheet" type="text/css" />
+
+	<script type="text/javascript" src="http://code.jquery.com/jquery-1.9.1.js"></script>
+	<script type="text/javascript" src="http://code.jquery.com/ui/1.10.3/jquery-ui.js"></script>
+<!--	<script type="text/javascript" src="http://localhost/ig_ui13.2/infragistics.IgniteUI.debug/js/infragistics.core.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui13.2/infragistics.IgniteUI.debug/js/infragistics.dv.js"></script>-->
+	<script type="text/javascript" src="http://localhost/ig_ui13.2/infragistics.IgniteUI.debug/js/modules/infragistics.util.js"></script>
+    <script type="text/javascript" src="http://localhost/ig_ui13.2/infragistics.IgniteUI.debug/js/modules/infragistics.ui.chart.js"></script>
+    <script type="text/javascript" src="http://localhost/ig_ui13.2/infragistics.IgniteUI.debug/js/modules/infragistics.dv.core.js"></script>
+    <script type="text/javascript" src="http://localhost/ig_ui13.2/infragistics.IgniteUI.debug/js/modules/infragistics.chart_piechart.js"></script>
+    <script type="text/javascript" src="http://localhost/ig_ui13.2/infragistics.IgniteUI.debug/js/modules/infragistics.chart_categorychart.js"></script>
+    <script type="text/javascript" src="http://localhost/ig_ui13.2/infragistics.IgniteUI.debug/js/modules/infragistics.chart_financialchart.js"></script>
+    <script type="text/javascript" src="http://localhost/ig_ui13.2/infragistics.IgniteUI.debug/js/modules/infragistics.chart_polarchart.js"></script>
+    <script type="text/javascript" src="http://localhost/ig_ui13.2/infragistics.IgniteUI.debug/js/modules/infragistics.chart_radialchart.js"></script>
+     <script type="text/javascript" src="http://localhost/ig_ui13.2/infragistics.IgniteUI.debug/js/modules/infragistics.chart_rangecategorychart.js"></script>
+     <script type="text/javascript" src="http://localhost/ig_ui13.2/infragistics.IgniteUI.debug/js/modules/infragistics.chart_scatterchart.js"></script>
+     <script type="text/javascript" src="http://localhost/ig_ui13.2/infragistics.IgniteUI.debug/js/modules/infragistics.datasource.js"></script>
+    <script type="text/javascript" src="http://localhost/ig_ui13.2/infragistics.IgniteUI.debug/js/modules/infragistics.dvcommonwidget.js"></script>
+
+
+
+	
+	<script type='text/javascript' src='external/knockout-latest.debug.js'></script>
+	<script type="text/javascript" src="external/knockout.mapping-latest.debug.js"></script> 
+	
+	
+	<script type="text/javascript" src="http://localhost/ig_ui13.2/js/extensions/infragistics.ui.datachart.knockout-extensions.js"></script>
+	
+    <script type="text/javascript">
+	var vm;
+	$(document).ready(function () {
+	   //var data = [
+	   // 			  { "DateString": "1/1/2010", "Open": 1000, "High": 1019.75, "Low": 967.75, "Close": 995 },
+	   // 			  { "DateString": "1/2/2010", "Open": 995, "High": 1016.75, "Low": 975, "Close": 1004 },
+	   // 			  { "DateString": "1/3/2010", "Open": 925.5, "High": 1000.25, "Low": 912.75, "Close": 999.25 },
+	   // 			  { "DateString": "1/4/2010", "Open": 940.25, "High": 1040.25, "Low": 920.75, "Close": 975.25 },
+	   // 			  { "DateString": "1/5/2010", "Open": 1020.5, "High": 1060.25, "Low": 999.75, "Close": 1050.25 }
+	   // 		  ];
+			 
+	   // 	$("#chart").igDataChart({
+	   // 		width: "700px",
+	   // 		height: "400px",
+	   // 		axes: [{
+	   // 			name: "xAxis",
+	   // 			type: "categoryX",
+	   // 			dataSource: data,
+	   // 			label: "Label",
+	   // 			labelVisibility: "visble"
+	   // 		}, {
+	   // 			name: "yAxis",
+	   // 			type: "numericY",
+	   // 			labelVisibility: "visible"
+	   // 		}],
+	   // 		series: [{
+	   // 			name: "series",
+	   // 			dataSource: data,
+	   // 			title: "Price Series",
+	   // 			type: "financial",
+	   // 			xAxis: "xAxis",
+	   // 			yAxis: "yAxis",
+	   // 			openMemberPath: "Open",
+	   // 			highMemberPath: "High",
+	   // 			lowMemberPath: "Low",
+	   // 			closeMemberPath: "Close",
+	   // 			trendLineBrush: "rgba(68, 172, 214, .8)",
+	   // 			trendLineType: "exponentialAverage"
+	   // 		}]
+	   // 	});
+	   // 	$("#btn1").click(function (e) {
+	   // 	    var series = $("#chart").igDataChart("option", "series"),
+	   // 	    ds = series[0].dataSource;
+	   // 	    $("#chart").igDataChart("setItem", 2, { "DateString": "1/1/2010", "Open": 1020, "High": 1039.75, "Low": 947.75, "Close": 965 }, "series");
+	   // 	});
+	   // 	$("#btn2").click(function (e) {
+	   // 	    var series = $("#chart").igDataChart("option", "series"),
+	   // 	    ds = series[0].dataSource;
+	   // 	    //$("#chart").igDataChart("addItem", { "DateString": "1/1/2010", "Open": 1030, "High": 1019.75, "Low": 967.75, "Close": 995 }, "series");
+	   // 	    var idx = ds.length;
+
+	   // 	    var response = $("#chart").igDataChart("notifyInsertItem", ds, idx, { "DateString": "1/1/2010", "Open": 1040, "High": 1019.75, "Low": 967.75, "Close": 995 });
+	    // 	});
+	    var getEditValue = function (owner) {
+	        return ko.computed({
+	            read: function () {
+	                return owner.value();
+	            },
+	            write: function (newValue) {
+	                owner.value(parseInt(newValue));
+	            },
+	            owner: owner
+	        });
+	    };
+
+	    function DataItem(label, value, value2) {
+	        this.label = ko.observable(label);
+	        this.value = ko.observable(value);
+			this.value2 = ko.observable(value2);
+	        //this.editValue = getEditValue(this);
+	        return this;
+	    }
+
+	    data = ko.observableArray([
+            new DataItem("A", 3, 5),
+            new DataItem("B", 12, 8),
+            new DataItem("C", 3, 24),
+            new DataItem("D", 4, 34),
+            new DataItem("X", 8, 56),
+            new DataItem("Y", 6, 67),
+            new DataItem("Z", 3, 32)
+            
+	    ]);
+	    //for (var i = 1; i < 200; i += 2) {
+	    //    data.push(new DataItem("A" + i, i));
+	    //}
+
+		function Items () {
+			this.data = data;
+		}
+		vm = new Items();
+	    ko.applyBindings(vm);
+
+	    $("#addItem").click(function () {
+	        data.push(new DataItem("F", 7));
+	    });
+	    $("#addFirstItem").click(function () {
+	        data.unshift(new DataItem("Q", 13, 32));
+	    });
+	    
+
+	    $("#removeItem").click(function () {
+	        var p = data.pop();
+	    });
+	    $("#removeFirstItem").click(function () {
+	        var p = data.shift();
+	    });
+	    
+
+	    $("#moveItem").click(function () {
+	        var old = data.shift();
+	        data.push(old);
+	    });
+	    
+	    $("#removeAt").click(function () {
+	        data.splice(3, 1);
+	    });
+	    $("#propertyChange").click(function () {
+	        var old = data();
+	        data.splice(3, 0, new DataItem("N", 23, 45));
+	    });
+	    $("#internalChange").click(function () {
+	        var item = new DataItem("H", 6);
+	        $("#chart").igDataChart("setItem", 3, item, "series1");
+
+	    });
+	});
+    </script>
+    <style>
+        .floating {
+            float: left;
+            display: inline;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <div id="chart" class="floating" data-bind='igDataChart: {	        
+            dataSource: data,
+	        axes: [{
+	            name: "xAxis",
+	            type: "categoryX",
+	            label: "label",
+            
+	        }, {
+	            name: "yAxis",
+	            type: "numericY",
+	            minimumValue: 0,
+	            maximumValue: 100
+	            
+	        }],
+	        series: [{
+	            name: "series1",
+	            type: "line",
+	            thickness: 5,
+	            markerType: "automatic",
+	            xAxis: "xAxis",
+	            yAxis: "yAxis",
+	            valueMemberPath: "value",
+	            transitionDuration: 500,
+
+	        }]}'>
+	</div>
+
+    <div id="barColumnChart" class="floating" data-bind='igDataChart: {
+            dataSource: data,
+            axes: [{
+                name: "xAxis",
+                type: "categoryX",
+                label: "label"
+
+            }, {
+                name: "yAxis",
+                type: "numericY",
+                minimumValue: 0,
+                maximumValue: 100
+
+            }],
+            series: [{
+                name: "series1",
+                type: "column",
+                thickness: 1,
+                markerType: "automatic",
+                xAxis: "xAxis",
+                yAxis: "yAxis",
+                valueMemberPath: "value",
+                transitionDuration: 500,
+
+            }]
+        }'></div>
+        <div style="clear: both"></div>
+        </div>
+    <br />
+
+    
+    <input type="button" id="addFirstItem" value="addFirstItem"/>
+     <input type="button" id="propertyChange" value="Insert Middle Item"/>
+    <input type="button" id="addItem" value="addItem"/>
+    <input type="button" id="removeFirstItem" value="removeFirstItem"/>
+    <input type="button" id="removeItem" value="removeItem"/>
+    <input type="button" id="removeAt" value="removeMiddle"/>
+    <input type="button" id="moveItem" value="moveItem"/>
+   
+<!--    <input type="text" data-bind="value: data()[0].value"/>
+    <input type="text" data-bind="value: data()[2].value"/>
+    <input type="text" data-bind="value: data()[4].value"/>-->
+    <br />
+	<ul data-bind="foreach: data">
+        <li>label: <input type="text" data-bind="value: label" />
+		 value:
+            <input type="text" data-bind="value: value"/>
+			value 2:
+            <input type="text" data-bind="value: value2"/>
+        </li>
+    </ul>
+</body>
+</html>

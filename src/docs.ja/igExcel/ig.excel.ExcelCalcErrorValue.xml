@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.ExcelCalcErrorValue" version="">
+  <overview>
+    <description>計算エラー値の定義/管理に使用する各種メソッドやプロパティを提供します。</description>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.ExcelCalcErrorValue" isConstructor="true" overloadId="0">
+      <description><![CDATA[エラー コードを指定して <a href="ig.excel.ExcelCalcErrorValue.html">ExcelCalcErrorValue</a> を新規作成します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="code" type="ig.excel.ExcelCalcErrorCode" optional="false"><![CDATA[このインスタンスに割り当てる <a href="ig.excel.ExcelCalcErrorCode.html">ExcelCalcErrorCode</a> 値。]]></param>
+    </method>
+    <method name="ig.excel.ExcelCalcErrorValue" isConstructor="true" overloadId="1">
+      <description><![CDATA[エラー コードとエラー メッセージを指定して <a href="ig.excel.ExcelCalcErrorValue.html">ExcelCalcErrorValue</a> を新規作成します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="code" type="ig.excel.ExcelCalcErrorCode" optional="false"><![CDATA[<a href="ig.excel.ExcelCalcErrorCode.html">ExcelCalcErrorCode</a> 値]]></param>
+      <param name="message" type="string" optional="false">エラーの原因を示すローカライズ済みメッセージ。</param>
+    </method>
+    <method name="ig.excel.ExcelCalcErrorValue" isConstructor="true" overloadId="2">
+      <description><![CDATA[エラー メッセージとエラー値を指定して <a href="ig.excel.ExcelCalcErrorValue.html">ExcelCalcErrorValue</a> を新規作成します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="code" type="ig.excel.ExcelCalcErrorCode" optional="false"><![CDATA[<a href="ig.excel.ExcelCalcErrorCode.html">ExcelCalcErrorCode</a> 値]]></param>
+      <param name="message" type="string" optional="false">エラーの原因を示すローカライズ済みメッセージ。</param>
+      <param name="value" type="object" optional="false">エラーと関連付けられた値。</param>
+    </method>
+    <method name="code">
+      <description>このクラス インスタンスのエラーコードを取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="errorValue">
+      <description>このクラス インスタンスのエラー オブジェクトを取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="message">
+      <description>このクラス インスタンスのエラーメッセージを取得します。このプロパティを設定するとき、メッセージはローカライズされているものと想定されます。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="toString">
+      <description>エラーの原因を示す文字列メッセージを返します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">エラーメッセージを含む文字列。</returns>
+    </method>
+  </methods>
+</class>

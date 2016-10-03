@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.DataValidationErrorStyle" version="" isEnum="true">
+  <overview>
+    <description>Represents the various styles in which invalid values are handled by Microsoft Excel. When error messages are not 
+    shown for invalid values, the error style is ignored and all invalid values are allowed to be set on cells.</description>
+    <seealsos>
+      <seealso type="ig.excel.DataValidationRule" method="errorStyle" overloadId="0" />
+      <seealso type="ig.excel.DataValidationRule" method="showErrorMessageForInvalidValue" overloadId="0" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="information" type="ig.excel.DataValidationErrorStyle" isStatic="true" defValue="2">
+      <description>Invalid values are allowed. The error dialog shown in Microsoft Excel displays an information icon and ok and cancel 
+    buttons. The ok button commits the value to the cell. The cancel button will cancel the edit and revert the cell back 
+    to the previous value it contained before the edit operation.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="stop" type="ig.excel.DataValidationErrorStyle" isStatic="true" defValue="0">
+      <description>Invalid values are not allowed. The error dialog shown in Microsoft Excel displays an error icon and retry and cancel 
+    buttons. The retry button will put focus back in the cell and allow the user to try to enter a new value. The cancel 
+    button will cancel the edit and revert the cell back to the previous value it contained before the edit operation.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="warning" type="ig.excel.DataValidationErrorStyle" isStatic="true" defValue="1">
+      <description>Invalid values are allowed. The error dialog shown in Microsoft Excel displays a warning icon, asks the user if they 
+    want to continue, and has yes, no and cancel buttons. The yes button commits the value to the cell. The no button will
+    put focus back in the cell and allow the user to try to enter a new value. And the cancel button will cancel the edit 
+    and revert the cell back to the previous value it contained before the edit operation.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

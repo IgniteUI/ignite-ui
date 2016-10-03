@@ -1,0 +1,68 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta charset="UTF-8" />
+	<title>Infragistics jQuery Client Grid - Basic example </title>
+	<script type="text/javascript" src="http://code.jquery.com/jquery-1.4.3.js"></script>
+	<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.2/jquery-ui.js"></script>
+
+	<script type="text/javascript" src="../../../Source/ClientUI/js/infragistics.loader.js"></script>
+
+	<link type="text/css" href="../demos.css" rel="stylesheet" />
+	<script type="text/javascript">
+
+		$.ig.loader({
+			scriptPath: '../../../Source/ClientUI/js/',
+			cssPath: '../../../Source/ClientUI/css/',
+			resources: 'igGrid',
+			ready: function () {
+
+				$("#grid1").igGrid({
+					virtualization: false,
+					autoGenerateColumns: false,
+					columns: [
+					{ headerText: "Country Code", dataKey: "Code", width: "100px", dataType: "string" },
+					{ headerText: "Country Name", dataKey: "Name", width: "80px", dataType: "number" },
+					{ headerText: "Continent", dataKey: "Continent", width: "150px", dataType: "string" },
+					{ headerText: "Region", dataKey: "Region", width: "100px", dataType: "integer" },
+					{ headerText: "Head of State", dataKey: "HeadOfState", width: "100px", dataType: "integer" },
+					{ headerText: "GNP", dataKey: "GNP", width: "100px", dataType: "integer" },
+					{ headerText: "Population", dataKey: "Population", width: "100px", dataType: "integer" },
+					{ headerText: "LifeExpectancy", dataKey: "LifeExpectancy", width: "100px", dataType: "integer" },
+				],
+					dataSource: '/Samples/demos.dev/server/server.php',
+					responseDataKey: 'records',
+					scroll: 'auto',
+					width: '400px',
+					height: '400px'
+				});
+
+				$("#grid2").igGrid({
+					virtualization: false,
+					autoGenerateColumns: false,
+					columns: [
+					{ headerText: "Country Code", dataKey: "Code", width: "100px", dataType: "string" },
+					{ headerText: "Country Name", dataKey: "Name", width: "80px", dataType: "number" },
+					{ headerText: "Continent", dataKey: "Continent", width: "150px", dataType: "string" },
+					{ headerText: "Region", dataKey: "Region", width: "100px", dataType: "integer" },
+					{ headerText: "Head of State", dataKey: "HeadOfState", width: "100px", dataType: "integer" },
+					{ headerText: "GNP", dataKey: "GNP", width: "100px", dataType: "integer" },
+					{ headerText: "Population", dataKey: "Population", width: "100px", dataType: "integer" },
+					{ headerText: "LifeExpectancy", dataKey: "LifeExpectancy", width: "100px", dataType: "integer" },
+				],
+					dataSource: '/Samples/demos.dev/server/server.php',
+					responseDataKey: 'records',
+					scroll: 'auto',
+					height: '300px'
+				});
+			}
+		});
+	</script>
+</head>
+<body>
+<table id="grid1"></table>
+<table id="grid2"></table>
+
+</body>
+</html>
+

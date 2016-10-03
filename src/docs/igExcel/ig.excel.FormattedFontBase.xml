@@ -1,0 +1,366 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.FormattedFontBase" version="">
+  <overview>
+    <description><![CDATA[Abstract base class which controls the formatting of a range of characters in a <a href="ig.excel.FormattedString.html">FormattedString</a> or <a href="ig.excel.FormattedText.html">FormattedText</a>.]]></description>
+    <seealsos>
+      <seealso type="ig.excel.FormattedStringFont" />
+      <seealso type="ig.excel.FormattedTextFont" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="bold" overloadId="0">
+      <description>Gets the value indicating whether the font is bold.</description>
+      <remarks><![CDATA[<p class="body">
+    All characters in the selection range of this font will be affected by setting this property.
+    Getting this property will return a value which indicates the formatting of the first character
+    in this font's range.
+    </p>
+    <p class="note">
+    <b>Note:</b> default values cannot be used in <a href="ig.excel.FormattedString.html">FormattedString</a> values applied to cells. If this font belongs to a FormattedString 
+    which is the value of a cell, and a default value is assigned, it will be ignored.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">The value assigned is not defined in the ExcelDefaultableBoolean enumeration.</exception>
+        <exception name="ig.InvalidOperationException">The formatted string or text associated with the font is not assigned to a cell, comment, or shape.</exception>
+        <exception name="ig.InvalidOperationException">The font's selection range is outside the valid character range of the associated formatted string or text.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">The value indicating whether the font is bold.</returns>
+    </method>
+    <method name="bold" overloadId="1">
+      <description>Sets the value indicating whether the font is bold.</description>
+      <remarks><![CDATA[<p class="body">
+    All characters in the selection range of this font will be affected by setting this property.
+    Getting this property will return a value which indicates the formatting of the first character
+    in this font's range.
+    </p>
+    <p class="note">
+    <b>Note:</b> default values cannot be used in <a href="ig.excel.FormattedString.html">FormattedString</a> values applied to cells. If this font belongs to a FormattedString 
+    which is the value of a cell, and a default value is assigned, it will be ignored.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">The value assigned is not defined in the ExcelDefaultableBoolean enumeration.</exception>
+        <exception name="ig.InvalidOperationException">The formatted string or text associated with the font is not assigned to a cell, comment, or shape.</exception>
+        <exception name="ig.InvalidOperationException">The font's selection range is outside the valid character range of the associated formatted string or text.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+      <returns returnType="boolean">The value indicating whether the font is bold.</returns>
+    </method>
+    <method name="colorInfo" overloadId="0">
+      <description>Gets the fore color of the font.</description>
+      <remarks><![CDATA[<p class="body">
+    All characters in the selection range of this font will be affected by setting this property.
+    Getting this property will return a value which indicates the formatting of the first character
+    in this font's range.
+    </p>
+    <p class="note">
+    <b>Note:</b> default values cannot be used in <a href="ig.excel.FormattedString.html">FormattedString</a> values applied to cells. If this font belongs to a FormattedString 
+    which is the value of a cell, and a default value is assigned, it will be ignored.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">The formatted string or text associated with the font is not assigned to a cell, comment, or shape.</exception>
+        <exception name="ig.InvalidOperationException">The font's selection range is outside the valid character range of the associated formatted string or text.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorkbookColorInfo">The fore color of the font.</returns>
+    </method>
+    <method name="colorInfo" overloadId="1">
+      <description>Sets the fore color of the font.</description>
+      <remarks><![CDATA[<p class="body">
+    All characters in the selection range of this font will be affected by setting this property.
+    Getting this property will return a value which indicates the formatting of the first character
+    in this font's range.
+    </p>
+    <p class="note">
+    <b>Note:</b> default values cannot be used in <a href="ig.excel.FormattedString.html">FormattedString</a> values applied to cells. If this font belongs to a FormattedString 
+    which is the value of a cell, and a default value is assigned, it will be ignored.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">The formatted string or text associated with the font is not assigned to a cell, comment, or shape.</exception>
+        <exception name="ig.InvalidOperationException">The font's selection range is outside the valid character range of the associated formatted string or text.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.WorkbookColorInfo" optional="false">
+      </param>
+      <returns returnType="ig.excel.WorkbookColorInfo">The fore color of the font.</returns>
+    </method>
+    <method name="height" overloadId="0">
+      <description>Gets the height of the font.</description>
+      <remarks><![CDATA[<p class="body">
+    All characters in the selection range of this font will be affected by setting this property.
+    Getting this property will return a value which indicates the formatting of the first character
+    in this font's range.
+    </p>
+    <p class="note">
+    <b>Note:</b> default values cannot be used in <a href="ig.excel.FormattedString.html">FormattedString</a> values applied to cells. If this font belongs to a FormattedString 
+    which is the value of a cell, and a default value is assigned, it will be ignored.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">The value assigned is positive and outside the valid font height range of 20 and 8180.</exception>
+        <exception name="ig.InvalidOperationException">The formatted string or text associated with the font is not assigned to a cell, comment, or shape.</exception>
+        <exception name="ig.InvalidOperationException">The font's selection range is outside the valid character range of the associated formatted string or text.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The height of the font.</returns>
+    </method>
+    <method name="height" overloadId="1">
+      <description>Sets the height of the font.</description>
+      <remarks><![CDATA[<p class="body">
+    All characters in the selection range of this font will be affected by setting this property.
+    Getting this property will return a value which indicates the formatting of the first character
+    in this font's range.
+    </p>
+    <p class="note">
+    <b>Note:</b> default values cannot be used in <a href="ig.excel.FormattedString.html">FormattedString</a> values applied to cells. If this font belongs to a FormattedString 
+    which is the value of a cell, and a default value is assigned, it will be ignored.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">The value assigned is positive and outside the valid font height range of 20 and 8180.</exception>
+        <exception name="ig.InvalidOperationException">The formatted string or text associated with the font is not assigned to a cell, comment, or shape.</exception>
+        <exception name="ig.InvalidOperationException">The font's selection range is outside the valid character range of the associated formatted string or text.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">The height of the font.</returns>
+    </method>
+    <method name="italic" overloadId="0">
+      <description>Gets the value indicating whether the font is italic.</description>
+      <remarks><![CDATA[<p class="body">
+    All characters in the selection range of this font will be affected by setting this property.
+    Getting this property will return a value which indicates the formatting of the first character
+    in this font's range.
+    </p>
+    <p class="note">
+    <b>Note:</b> default values cannot be used in <a href="ig.excel.FormattedString.html">FormattedString</a> values applied to cells. If this font belongs to a FormattedString 
+    which is the value of a cell, and a default value is assigned, it will be ignored.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">The value assigned is not defined in the ExcelDefaultableBoolean enumeration.</exception>
+        <exception name="ig.InvalidOperationException">The formatted string or text associated with the font is not assigned to a cell, comment, or shape.</exception>
+        <exception name="ig.InvalidOperationException">The font's selection range is outside the valid character range of the associated formatted string or text.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">The value indicating whether the font is italic.</returns>
+    </method>
+    <method name="italic" overloadId="1">
+      <description>Sets the value indicating whether the font is italic.</description>
+      <remarks><![CDATA[<p class="body">
+    All characters in the selection range of this font will be affected by setting this property.
+    Getting this property will return a value which indicates the formatting of the first character
+    in this font's range.
+    </p>
+    <p class="note">
+    <b>Note:</b> default values cannot be used in <a href="ig.excel.FormattedString.html">FormattedString</a> values applied to cells. If this font belongs to a FormattedString 
+    which is the value of a cell, and a default value is assigned, it will be ignored.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">The value assigned is not defined in the ExcelDefaultableBoolean enumeration.</exception>
+        <exception name="ig.InvalidOperationException">The formatted string or text associated with the font is not assigned to a cell, comment, or shape.</exception>
+        <exception name="ig.InvalidOperationException">The font's selection range is outside the valid character range of the associated formatted string or text.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+      <returns returnType="boolean">The value indicating whether the font is italic.</returns>
+    </method>
+    <method name="length">
+      <description><![CDATA[Gets the number of characters covered by this font. Zero indicates the font controls from 
+    the <a href="ig.excel.FormattedFontBase.html#methods:startIndex">FormattedFontBase.startIndex</a> to the end of the string.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The number of characters covered by this font. Zero indicates the font controls from the 
+    StartIndex to the end of the string.</returns>
+    </method>
+    <method name="name" overloadId="0">
+      <description>Gets the name of the font.</description>
+      <remarks><![CDATA[<p class="body">
+    All characters in the selection range of this font will be affected by setting this property.
+    Getting this property will return a value which indicates the formatting of the first character
+    in this font's range.
+    </p>
+    <p class="note">
+    <b>Note:</b> default values cannot be used in <a href="ig.excel.FormattedString.html">FormattedString</a> values applied to cells. If this font belongs to a FormattedString 
+    which is the value of a cell, and a default value is assigned, it will be ignored.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">The formatted string or text associated with the font is not assigned to a cell, comment, or shape.</exception>
+        <exception name="ig.InvalidOperationException">The font's selection range is outside the valid character range of the associated formatted string or text.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">The name of the font.</returns>
+    </method>
+    <method name="name" overloadId="1">
+      <description>Sets the name of the font.</description>
+      <remarks><![CDATA[<p class="body">
+    All characters in the selection range of this font will be affected by setting this property.
+    Getting this property will return a value which indicates the formatting of the first character
+    in this font's range.
+    </p>
+    <p class="note">
+    <b>Note:</b> default values cannot be used in <a href="ig.excel.FormattedString.html">FormattedString</a> values applied to cells. If this font belongs to a FormattedString 
+    which is the value of a cell, and a default value is assigned, it will be ignored.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">The formatted string or text associated with the font is not assigned to a cell, comment, or shape.</exception>
+        <exception name="ig.InvalidOperationException">The font's selection range is outside the valid character range of the associated formatted string or text.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+      </param>
+      <returns returnType="string">The name of the font.</returns>
+    </method>
+    <method name="setFontFormatting">
+      <description>Sets all properties of this font to the properties of the specified font.</description>
+      <remarks><![CDATA[<p class="note">
+    <b>Note:</b> default values cannot be used in <a href="ig.excel.FormattedString.html">FormattedString</a> values applied to cells. If this font belongs to a FormattedString 
+    which is the value of a cell, any default values on the specified font will be ignored.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">source is null.</exception>
+        <exception name="ig.InvalidOperationException">The formatted string or text associated with the font is not assigned to a cell, comment, or shape.</exception>
+        <exception name="ig.InvalidOperationException">The font's selection range is outside the valid character range of the associated formatted string or text.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="source" type="ig.excel.IWorkbookFont" optional="false">The font whose properties should be copied over to this font.</param>
+    </method>
+    <method name="startIndex">
+      <description>Gets the index of the first character covered by this font.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The index of the first character covered by this font.</returns>
+    </method>
+    <method name="strikeout" overloadId="0">
+      <description>Gets the value indicating whether the font is struck out.</description>
+      <remarks><![CDATA[<p class="body">
+    All characters in the selection range of this font will be affected by setting this property.
+    Getting this property will return a value which indicates the formatting of the first character
+    in this font's range.
+    </p>
+    <p class="note">
+    <b>Note:</b> default values cannot be used in <a href="ig.excel.FormattedString.html">FormattedString</a> values applied to cells. If this font belongs to a FormattedString 
+    which is the value of a cell, and a default value is assigned, it will be ignored.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">The value assigned is not defined in the ExcelDefaultableBoolean enumeration.</exception>
+        <exception name="ig.InvalidOperationException">The formatted string or text associated with the font is not assigned to a cell, comment, or shape.</exception>
+        <exception name="ig.InvalidOperationException">The font's selection range is outside the valid character range of the associated formatted string or text.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">The value indicating whether the font is struck out.</returns>
+    </method>
+    <method name="strikeout" overloadId="1">
+      <description>Sets the value indicating whether the font is struck out.</description>
+      <remarks><![CDATA[<p class="body">
+    All characters in the selection range of this font will be affected by setting this property.
+    Getting this property will return a value which indicates the formatting of the first character
+    in this font's range.
+    </p>
+    <p class="note">
+    <b>Note:</b> default values cannot be used in <a href="ig.excel.FormattedString.html">FormattedString</a> values applied to cells. If this font belongs to a FormattedString 
+    which is the value of a cell, and a default value is assigned, it will be ignored.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">The value assigned is not defined in the ExcelDefaultableBoolean enumeration.</exception>
+        <exception name="ig.InvalidOperationException">The formatted string or text associated with the font is not assigned to a cell, comment, or shape.</exception>
+        <exception name="ig.InvalidOperationException">The font's selection range is outside the valid character range of the associated formatted string or text.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+      <returns returnType="boolean">The value indicating whether the font is struck out.</returns>
+    </method>
+    <method name="superscriptSubscriptStyle" overloadId="0">
+      <description>Gets the value indicating whether the font is superscript or subscript.</description>
+      <remarks><![CDATA[<p class="body">
+    All characters in the selection range of this font will be affected by setting this property.
+    Getting this property will return a value which indicates the formatting of the first character
+    in this font's range.
+    </p>
+    <p class="note">
+    <b>Note:</b> default values cannot be used in <a href="ig.excel.FormattedString.html">FormattedString</a> values applied to cells. If this font belongs to a FormattedString 
+    which is the value of a cell, and a default value is assigned, it will be ignored.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[The value assigned is not defined in the <a href="ig.excel.FontSuperscriptSubscriptStyle.html">FontSuperscriptSubscriptStyle</a> enumeration.]]></exception>
+        <exception name="ig.InvalidOperationException">The formatted string or text associated with the font is not assigned to a cell, comment, or shape.</exception>
+        <exception name="ig.InvalidOperationException">The font's selection range is outside the valid character range of the associated formatted string or text.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.FontSuperscriptSubscriptStyle">The value indicating whether the font is superscript or subscript.</returns>
+    </method>
+    <method name="superscriptSubscriptStyle" overloadId="1">
+      <description>Sets the value indicating whether the font is superscript or subscript.</description>
+      <remarks><![CDATA[<p class="body">
+    All characters in the selection range of this font will be affected by setting this property.
+    Getting this property will return a value which indicates the formatting of the first character
+    in this font's range.
+    </p>
+    <p class="note">
+    <b>Note:</b> default values cannot be used in <a href="ig.excel.FormattedString.html">FormattedString</a> values applied to cells. If this font belongs to a FormattedString 
+    which is the value of a cell, and a default value is assigned, it will be ignored.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[The value assigned is not defined in the <a href="ig.excel.FontSuperscriptSubscriptStyle.html">FontSuperscriptSubscriptStyle</a> enumeration.]]></exception>
+        <exception name="ig.InvalidOperationException">The formatted string or text associated with the font is not assigned to a cell, comment, or shape.</exception>
+        <exception name="ig.InvalidOperationException">The font's selection range is outside the valid character range of the associated formatted string or text.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.FontSuperscriptSubscriptStyle" optional="false">
+      </param>
+      <returns returnType="ig.excel.FontSuperscriptSubscriptStyle">The value indicating whether the font is superscript or subscript.</returns>
+    </method>
+    <method name="underlineStyle" overloadId="0">
+      <description>Gets the underline style of the font.</description>
+      <remarks><![CDATA[<p class="body">
+    All characters in the selection range of this font will be affected by setting this property.
+    Getting this property will return a value which indicates the formatting of the first character
+    in this font's range.
+    </p>
+    <p class="note">
+    <b>Note:</b> default values cannot be used in <a href="ig.excel.FormattedString.html">FormattedString</a> values applied to cells. If this font belongs to a FormattedString 
+    which is the value of a cell, and a default value is assigned, it will be ignored.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[The value assigned is not defined in the <a href="ig.excel.FontUnderlineStyle.html">FontUnderlineStyle</a> enumeration.]]></exception>
+        <exception name="ig.InvalidOperationException">The formatted string or text associated with the font is not assigned to a cell, comment, or shape.</exception>
+        <exception name="ig.InvalidOperationException">The font's selection range is outside the valid character range of the associated formatted string or text.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.FontUnderlineStyle">The underline style of the font.</returns>
+    </method>
+    <method name="underlineStyle" overloadId="1">
+      <description>Sets the underline style of the font.</description>
+      <remarks><![CDATA[<p class="body">
+    All characters in the selection range of this font will be affected by setting this property.
+    Getting this property will return a value which indicates the formatting of the first character
+    in this font's range.
+    </p>
+    <p class="note">
+    <b>Note:</b> default values cannot be used in <a href="ig.excel.FormattedString.html">FormattedString</a> values applied to cells. If this font belongs to a FormattedString 
+    which is the value of a cell, and a default value is assigned, it will be ignored.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[The value assigned is not defined in the <a href="ig.excel.FontUnderlineStyle.html">FontUnderlineStyle</a> enumeration.]]></exception>
+        <exception name="ig.InvalidOperationException">The formatted string or text associated with the font is not assigned to a cell, comment, or shape.</exception>
+        <exception name="ig.InvalidOperationException">The font's selection range is outside the valid character range of the associated formatted string or text.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.FontUnderlineStyle" optional="false">
+      </param>
+      <returns returnType="ig.excel.FontUnderlineStyle">The underline style of the font.</returns>
+    </method>
+  </methods>
+</class>

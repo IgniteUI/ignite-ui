@@ -1,0 +1,1011 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta charset="UTF-8" />
+	<title>Infragistics jQueryMobile Client ListView - Framework QUnit tests  </title>
+    
+    <link type="text/css" href="http://code.jquery.com/mobile/1.4.3/jquery.mobile-1.4.3.css" rel="Stylesheet" />
+	<link type="text/css" href="../../../../../Source/MobileUI/css/structure/modules/infragistics.mobile.list.css" rel="stylesheet" />
+	
+	    <link href="../../../../../Source/MobileUI/css/themes/ios/infragistics.mobile.theme.css"  rel="stylesheet"/>
+	
+	<link type="text/css" href="../../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
+
+	<!--<script type="text/javascript" src="../../../qunit/jquery.js"></script>-->
+
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery/dist/jquery.js"></script>
+	<!--<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery-ui/jquery-ui.js"></script>-->
+	<script type="text/javascript" src="http://code.jquery.com/mobile/1.4.3/jquery.mobile-1.4.3.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.js"></script>
+
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+	<!--<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.shared.js"></script>	-->
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.dataSource-en.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.dataSource.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.templating.js"></script>
+		
+	<script type="text/javascript" src="../../../../../Source/MobileUI/js/modules/i18n/infragistics.mobileui.list-en.js"></script> 
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.mobileui.list.js"></script>	
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.mobileui.list.loadondemand.js"></script>	
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.mobileui.list.filtering.js"></script>	
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.mobileui.list.sorting.js"></script>
+	
+        <style type="text/css">
+        body
+        {
+            font-size: 0.75em;
+        }
+    </style>
+	<script type="text/javascript">
+		var names = [ "Bob", "Charlie", "Dude"];
+        var jsonData = [];
+        for (var x = 0; x < 25; ++x)
+        {
+            jsonData[x] = new Object();
+            jsonData[x].id = x;
+            jsonData[x].name = names[x % names.length];
+            jsonData[x].nameNum = names[x % names.length] + x;
+            jsonData[x].altNum = x % 7;
+            jsonData[x].bool = x % 2 === 1;
+        }
+		
+		 var jsonData2 = [];
+        for (var x = 0; x < 25; ++x)
+        {
+            jsonData2[x] = new Object();
+            jsonData2[x].id = x;
+            jsonData2[x].name = names[x % names.length];
+            jsonData2[x].nameNum = names[x % names.length] + x;
+            jsonData2[x].altNum = x % 7;
+			if(x % 2===0)
+			{
+				jsonData2[x].bool = true;
+			}
+			else
+			{
+				jsonData2[x].bool = false;
+			}
+					
+        }
+		
+		function byFirstLetter(val1, val2) {
+			if (val1 === null && val2 === null)
+				return true;
+			if (val1 === null || val2 === null)
+				return false;
+			return typeof val1 === "string" && typeof val2 === "string" && val1.toUpperCase().charCodeAt(0) === val2.toUpperCase().charCodeAt(0);
+		}
+		function returnFirstLetter(val) {
+			if (!val || val.length === 0)
+				return "Empty";
+			return val.toUpperCase()[0];
+		}
+	</script>
+	<script type="text/javascript">
+		
+		var rendered1 = false;
+		
+		var presetChanging = false, presetChanged = false, lastShouldGroup = null, lastGroupFx = null, lastNameFx = null, lastGroupField = null;
+		
+		var testId_1 = "igListView test 1: test html instantiation";
+		var testId_2 = "igListView test 2: test autogenerating presets";
+		var testId_3 = "igListView test 3: test autogeneration of presets for json defined bindings";
+		var testId_4 = "igListView test 4: test that the search tray footer text is empty";
+		var testId_5 = "igListView test 5: test presets changing/changed events fire";
+		var testId_6 = "igListView test 6: test custom comparer and name functions";
+		var testId_7 = "igListView test 7: test that the search tray footer text is set to preset text";
+		var testId_8 = "igListView test 8: test divider template";
+		var testId_9 = "igListView test 9: test default sort fields";
+		var testId_10 = "igListView test 10: test inset list with grouping";
+		var testId_11 = "igListView test 11: non-default sort state";
+		var testId_12 = "igListView test 12: loading more data with load on demand";
+		var testId_13 = "igListView test 13: test loading more data with load on demand with no divider template";
+		
+		var testId_14 = "igListView test 14: test filtering out the dividers with filtering";
+		var testId_15 = "igListView test 15: test clearing sort state with filtering cancel button";
+		var testId_16 = "igListView test 16: test filtering out the dividers without filtering";
+		var testId_17 = "igListView test 17: test destroying the sorting feature";
+		// 13.1
+		var testId_18 = "igListView test 18: test rendering collapsible dividers with inset, numbered list";
+		var testId_19 = "igListView test 19: load more items and filer with collapsible dividers";
+		var testId_20 = "igListView test 20: destroy sorting with collapsible dividers";
+		var testId_21 = "igListView test 21: test rendering collapsible dividers with non-inset, unordered list and templates";
+		
+		
+		
+			var url = "http://odata.netflix.com/Catalog/Titles?$format=json&$callback=?";
+			var jsonp = new $.ig.JSONPDataSource({dataSource: url, responseDataKey: "d.results"});
+			
+			var nurl = "http://services.odata.org/Northwind/Northwind.svc/Products?$format=json&$callback=?";
+			var njsonp = new $.ig.JSONPDataSource({dataSource: nurl, responseDataKey: "d.results"});
+			var njsonp2 = new $.ig.JSONPDataSource({dataSource: nurl, responseDataKey: "d.results"});
+			var njsonp3 = new $.ig.JSONPDataSource({dataSource: nurl, responseDataKey: "d.results"});
+
+		
+       // startTesting();
+	   module("htmlList sorting", {
+	  setup: function() {
+	  stop();
+	   	setTimeout(function () { 
+					start();
+				},300);
+		}
+	   
+	   });
+		
+				// test html instantiation
+				test(testId_1, function() {
+					var list = $("#htmlList");
+					var listObj = list.data('igFlatList');
+					var	options = listObj.options;
+					var	dataSource = listObj.dataSource;
+					var good, i;
+					good = options.features !== null && options.features !== undefined && options.features.length === 1;
+					ok(good, "Features should be an array on options.  ");
+					equal(options.features[0].name, "Sorting", "First feature should be sorting.  ");
+					ok(options.features[0].showGrouping, "Show grouping should be true.  ");
+					ok(!options.features[0].autoGenerateSortPresets, "Show grouping should be false.  ");
+					equal(options.features[0].sortUrlKeyAscValue, "Up", "Sorting has wrong sortUrlKeyAscValue.  ");
+					ok(dataSource.settings.sorting.enabled, "Sorting should be enabled in the dataSource.  ");
+					equal(dataSource.settings.sorting.sortUrlAscValueKey, "Up", "Sorting in the dataSource has wrong url ascending key.  ");
+					good = options.features[0].fakeProp === undefined || options.features[0].fakeProp === null;
+					ok(good, "The fake property should not be read from html.  ");
+					good = options.features[0].dividerTemplate.indexOf("<span>${Name}:${Count}</span>Grouping") > -1;
+					equal(options.features[0].dividerTemplate, "<span>${Name}:${Count}</span>Grouping", "Divider template was not read from html.  ");
+					equal("filterThat", options.features[0].filterExprUrlKey, "The filter url key should be read when in html.  ");
+					good = options.features[0].groupingSettings !== null && options.features[0].groupingSettings !== undefined;
+					ok(good, "Should read in grouping settings object.  ");
+					ok(options.features[0].groupingSettings.enableCollapsibleDividers, "enableCollapsibleDividers should be true.  ");
+					//ok(options.features[0].groupingSettings.showCountBubble, "showCountBubble should be true.  ");
+					equal("grid", options.features[0].groupingSettings.expandedIcon, "expandedIcon should be 'grid'.  ");
+					//ok(good, "The divider template should contain the expected value (plus some spaces maybe.  ")
+					equal(dataSource.dataView().length, 1, "Should only have read one item into the data view.  ");
+					equal(list.children().length, 1, "Should only have one item in the list.  ");
+				});
+				
+				// test autogeneration of presets for html
+				test(testId_2, function() {
+					var list = $("#htmlList2"), listObj = list.data('igFlatList'), options = listObj.options, dataSource = listObj.dataSource, good, i;
+					good = options.features !== null && options.features !== undefined && options.features.length === 1;
+					ok(good, "Features should be an array on options.  ");
+					equal(options.features[0].name, "Sorting", "First feature should be sorting.  ");
+					var sorting = list.data('igListViewSorting');
+					good = options.features[0].presets === null || options.features[0].presets === undefined;
+					ok(good, "The presets on the feature should be empty.  ");
+					good = sorting.options.presets !== null && sorting.options.presets !== undefined && sorting.options.presets.length > 0;
+					ok(good, "Presets should have been autogenerated for the html list.  ");
+					var allFields = [
+						'Text',
+						'NavigateUrl',
+						'ImageUrl',
+						'Count',
+						'Description',
+						'Header',
+						'IsDivider',
+						'DetailsTitle'
+					];
+					var presets = sorting.options.presets;
+					for (var x = 0; x < allFields.length; ++x) {
+						good = false;
+						for (var y = 0; y < presets.length; ++y) {
+								if (presets[y].text === allFields[x] && presets[y].sortedFields && presets[y].sortedFields[0].fieldName === allFields[x])
+									good = true;
+						}
+						ok(good, "Preset with name=" + allFields[x] + " was not found.  ");
+					}
+				});
+				
+		module("jsonList sorting", {
+			setup: function() {
+				stop();
+				$("#jsonList").igListView({
+					bindings: {
+						textKey: "name",
+						countKey: "altNum",
+						//primaryKey: "id",
+						customBindings: [{"fieldName": "id", "dataType": "number"}, {"fieldName": "nameNum", "dataType": "string"}, {"fieldName": "bool", "dataType": "boolean"}]
+					},
+					itemTemplate: "Name: ${name}, Id: ${id}, Num: ${altNum}, Bool: ${bool}, NameNum: ${nameNum}",
+					dataSource: jsonData,
+					features: [
+						{
+							name: 'Sorting',
+							autoGenerateSortPresets: true,
+							showGrouping: true
+							
+						}
+					]
+				});
+				$("#jsonList2").igListView({
+					bindings: {
+						textKey: "name",
+						countKey: "altNum",
+						//primaryKey: "id",
+						customBindings: [{"fieldName": "id", "dataType": "number"}, {"fieldName": "nameNum", "dataType": "string"}, {"fieldName": "bool", "dataType": "boolean"}]
+					},
+					itemTemplate: "Name: ${name}, Id: ${id}, Num: ${altNum}, Bool: ${bool}",
+					dataSource: jsonData,
+					_itemRendered: function () { 
+						var sorting = $("#jsonList2").data('igListViewSorting');
+						lastShouldGroup = sorting._shouldGroup;
+						lastGroupFx = sorting._grpFx;
+						lastNameFx = sorting._nameFx;
+						lastGroupField = sorting._grpField;
+						},
+					features: [
+						{
+							name: 'Sorting',
+							autoGenerateSortPresets: false,
+							presetChanging: function () { presetChanging = true; },
+							presetChanged: function () { presetChanged = true; },
+							presets: [
+								{
+									text: "Id",
+									showGrouping: false,
+									sortedFields: [
+										{
+											fieldName: "id",
+											direction: "ascending"
+										}
+									]
+								},
+								{
+									text: "Name and Num",
+									showGrouping: true,
+									sortedFields: [
+										{
+											fieldName: "nameNum",
+											direction: "descending"
+										}
+									],
+									groupComparerFunction: byFirstLetter,
+									groupNameFunction: returnFirstLetter
+								},
+								{
+									text: "Name",
+									showGrouping: true,
+									sortedFields: [
+										{
+											fieldName: "name",
+											direction: "ascending"
+										},
+										{
+											fieldName: "altNum",
+											direction: "descending"
+										}
+									]
+								},
+								{
+									text: "Other Num",
+									showGrouping: true,
+									sortedFields: [
+										{
+											fieldName: "altNum",
+											direction: "descending"
+										}
+									]
+								}
+							]
+							
+						}
+					]
+				});
+				$("#jsonList3").igListView({
+					bindings: {
+						textKey: "name",
+						countKey: "altNum",
+						customBindings: [{"fieldName": "id", "dataType": "number"}, {"fieldName": "nameNum", "dataType": "string"}, {"fieldName": "bool", "dataType": "boolean"}]
+					},
+					inset: true,
+					//itemTemplate: "Name: ${name}, Id: ${id}, Num: ${altNum}, Bool: ${bool}, NameNum: ${nameNum}",
+					dataSource: jsonData,
+					features: [
+						{
+							name: 'Sorting',
+							autoGenerateSortPresets: false,
+							showGrouping: true,
+							dividerTemplate: "<span>${Name}:${Count}</span>",
+							sortedFields: [
+								{
+									fieldName: "id",
+									direction: "descending"
+								}
+							],
+							presets: [
+								{
+									text: "Other Num",
+									showGrouping: true,
+									sortedFields: [
+										{
+											fieldName: "altNum",
+											direction: "descending"
+										}
+									]
+								}
+							]
+							
+						}
+					]
+				});
+				$("#jsonList4").igListView({
+					bindings: {
+						textKey: "name",
+						countKey: "altNum",
+						customBindings: [{"fieldName": "id", "dataType": "number"}, {"fieldName": "nameNum", "dataType": "string"}, {"fieldName": "bool", "dataType": "boolean"}]
+					},
+					inset: true,
+					//itemTemplate: "Name: ${name}, Id: ${id}, Num: ${altNum}, Bool: ${bool}, NameNum: ${nameNum}",
+					dataSource: jsonData,
+					features: [
+						{
+							name: 'Sorting',
+							autoGenerateSortPresets: false,
+							showGrouping: true,
+							dividerTemplate: "<span>${Name}:${Count}</span>",
+							sortedFields: [
+								{
+									fieldName: "id",
+									direction: "descending"
+								}
+							],
+							presets: [
+								{
+									text: "Other Num",
+									showGrouping: true,
+									sortedFields: [
+										{
+											fieldName: "altNum",
+											direction: "ascending"
+										}
+									]
+								}
+							],
+							sortState: "0"
+							
+						},
+						{
+							name: "LoadOnDemand",
+							pageSize: 3,
+							mode: "button"
+						}
+					]
+				});
+				$("#jsonList5").igListView({
+					bindings: {
+						textKey: "name",
+						countKey: "altNum",
+						customBindings: [{"fieldName": "id", "dataType": "number"}, {"fieldName": "nameNum", "dataType": "string"}, {"fieldName": "bool", "dataType": "boolean"}]
+					},
+					inset: true,
+					dataSource: jsonData,
+					features: [
+						{
+							name: 'Sorting',
+							autoGenerateSortPresets: false,
+							showGrouping: true,
+							sortedFields: [
+								{
+									fieldName: "id",
+									direction: "descending"
+								}
+							],
+							presets: [
+								{
+									text: "Other Num",
+									showGrouping: true,
+									sortedFields: [
+										{
+											fieldName: "altNum",
+											direction: "ascending"
+										}
+									]
+								}
+							],
+							sortState: "0"
+							
+						},
+						{
+							name: "LoadOnDemand",
+							pageSize: 3,
+							mode: "button"
+						}
+					]
+				});
+				
+				
+				
+				$("#jsonList_filtering").igListView({
+					bindings: {
+						textKey: "name",
+						countKey: "altNum",
+						isDividerKey: "bool",
+						customBindings: [{"fieldName": "id", "dataType": "number"}, {"fieldName": "nameNum", "dataType": "string"}]
+					},
+					inset: true,
+					dataSource: jsonData2,
+					features: [
+						{
+							name: 'Sorting',						
+							presets: [
+								{
+									text: "Other Num",
+									showGrouping: true,
+									sortedFields: [
+										{
+											fieldName: "altNum",
+											direction: "ascending"
+										}
+									]
+								}
+							]
+							
+						},
+						{
+							name: "Filtering"
+						}
+					]
+				});
+				$("#jsonList6").igListView({
+					bindings: {
+						textKey: "name",
+						countKey: "altNum",
+						isDividerKey: "bool",
+						customBindings: [{"fieldName": "id", "dataType": "number"}, {"fieldName": "nameNum", "dataType": "string"}]
+					},
+					inset: true,
+					dataSource: jsonData,
+					features: [
+						{
+							name: 'Sorting',
+							autoGenerateSortPresets: false,
+							presets: [
+								{
+									text: "Other Num",
+									showGrouping: false,
+									sortedFields: [
+										{
+											fieldName: "altNum",
+											direction: "ascending"
+										}
+									]
+								}
+							]
+							
+						},
+						{
+							name: "Filtering"
+						}
+					]
+				});
+				
+				// 13.1
+				$("#jsonList7").igListView({
+					bindings: {
+						textKey: "name",
+						countKey: "altNum",
+						isDividerKey: "bool",
+						customBindings: [{"fieldName": "id", "dataType": "number"}, {"fieldName": "nameNum", "dataType": "string"}]
+					},
+					inset: true,
+					numberedList: true,
+					dataSource: jsonData,
+					features: [
+						{
+							name: 'Sorting',
+							autoGenerateSortPresets: false,
+							sortState: 0,
+							presets: [
+								{
+									text: "Other Num",
+									showGrouping: true,
+									sortedFields: [
+										{
+											fieldName: "altNum",
+											direction: "ascending"
+										}
+									]
+								}
+								,
+								{
+									text: "The bool",
+									showGrouping: true,
+									sortedFields: [
+										{
+											fieldName: "bool",
+											direction: "descending"
+										}
+									]
+								}
+							],
+							groupingSettings: {
+								enableCollapsibleDividers: true,
+								showCountBubble: false,
+								initialExpandedState: "collapsed",
+								
+							}
+							
+						},
+						{
+							name: "Filtering"
+						},
+						{
+							name: "LoadOnDemand",
+							type: "local",
+							pageSize: 5
+						}
+					]
+				});
+				$("#jsonList8").igListView({
+					bindings: {
+						textKey: "name",
+						countKey: "altNum",
+						isDividerKey: "bool",
+						customBindings: [{"fieldName": "id", "dataType": "number"}, {"fieldName": "nameNum", "dataType": "string"}]
+					},
+					inset: false,
+					numberedList: false,
+					dataSource: jsonData,
+					features: [
+						{
+							name: 'Sorting',
+							autoGenerateSortPresets: false,
+							sortState: 0,
+							presets: [
+								{
+									text: "Other Num",
+									showGrouping: true,
+									sortedFields: [
+										{
+											fieldName: "altNum",
+											direction: "ascending"
+										}
+									]
+								}
+								,
+								{
+									text: "The bool",
+									showGrouping: true,
+									sortedFields: [
+										{
+											fieldName: "bool",
+											direction: "descending"
+										}
+									]
+								}
+							],
+							groupingSettings: {
+								enableCollapsibleDividers: true,
+								showCountBubble: true,
+								expandedIcon: "grid"
+								
+							},
+							dividerTemplate: "Hey!: ${Name}"
+							
+						},
+						{
+							name: "Filtering"
+						},
+						{
+							name: "LoadOnDemand",
+							type: "local",
+							pageSize: 5
+						}
+					]
+				});
+				
+				setTimeout(function () { 
+					start();
+				},300);
+				
+				
+			},
+			teardown: function(){	
+					
+					//$("#jsonList6").igListView("destroy");
+
+			
+			}
+		
+		});
+			// test autogeneration of presets for json defined bindings
+				test(testId_3, function() {
+					var list = $("#jsonList"), listObj = list.data('igFlatList'), options = listObj.options, dataSource = listObj.dataSource, good, i;
+					good = options.features !== null && options.features !== undefined && options.features.length === 1;
+					ok(good, "Features should be an array on options.  ");
+					equal(options.features[0].name, "Sorting", "First feature should be sorting.  ");
+					var sorting = list.data('igListViewSorting');
+					good = options.features[0].presets === null || options.features[0].presets === undefined;
+					ok(good, "The presets on the feature should be empty.  ");
+					good = sorting.options.presets !== null && sorting.options.presets !== undefined && sorting.options.presets.length > 0;
+					ok(good, "Presets should have been autogenerated for the html list.  ");
+					var allFields = [
+						'id',
+						'name',
+						'nameNum',
+						'bool',
+						'altNum'
+					];
+					var presets = sorting.options.presets;
+					for (var x = 0; x < allFields.length; ++x) {
+						good = false;
+						for (var y = 0; y < presets.length; ++y) {
+								if (presets[y].text === allFields[x] && presets[y].sortedFields && presets[y].sortedFields[0].fieldName === allFields[x])
+									good = true;
+						}
+						ok(good, "Preset with name=" + allFields[x] + " was not found.  ");
+					}
+				});
+				
+				// test that the search tray footer text is empty
+				test(testId_4, function() {
+					var list = $("#jsonList2").parent();
+					equal(list.find("[data-trayRole='keyword']").text(), "", "Keyword span should be empty.  ");
+					equal(list.find('.ui-iglist-tray-footer-sep').length, 2, "Should be two separator spans.  ");
+					equal(list.find('.ui-iglist-tray-footer-sep:visible').length, 0, "Should be zero separator spans visible.  ");
+				});
+				
+				// test presets changing/changed events fire
+				test(testId_5, function() {
+					presetChanging = false;
+					presetChanged = false;
+					var list = $("#jsonList2"), sorting = list.data('igListViewSorting');
+					list.parent().find(".ui-iglist-sort-presets").find("[idx='1']").click();
+					ok(presetChanging, "Preset changing event should have fired.  ");
+					ok(presetChanged, "Preset changed event should have fired.  ");
+					equal(sorting.options.sortState, "1", "Sort state should now be one.  ");
+				});
+				
+				// test custom comparer and name functions
+				test(testId_6, function() {
+					// list 2 is already in sorted state
+					var list = $("#jsonList2"), sorting = list.data('igListViewSorting'), preset = sorting.options.presets[1], good = true, ds = list.data('igFlatList').dataSource.dataView();
+					ok(lastShouldGroup, "Sorting should group.  ");
+					equal($.type(lastGroupFx), "function", "Custom group function should be of type function.  ");
+					equal($.type(lastNameFx), "function", "Custom name function should be of type function.  ");
+					equal(lastGroupField, "nameNum", "Group field should be nameName.  ");
+					var seps = list.find(".ui-li-divider"), children = list.children(":not('.ui-li-divider')");
+					equal(seps.length, 3, "Should be only 3 group separators.  ");
+					equal($(seps[0]).text(), "D8", "First group name should be 'D', with count of '8'.  ");
+					equal($(seps[1]).text(), "C8", "Second group name should be 'C', with count of '8'.  ");
+					equal($(seps[2]).text(), "B9", "Third group name should be 'B', with count of '9'.  ");
+					ok($(seps[0]).hasClass(sorting.css.listDivider), "Separator 1 has wrong class.  ");
+					ok($(seps[1]).hasClass(sorting.css.listDivider), "Separator 2 has wrong class.  ");
+					ok($(seps[2]).hasClass(sorting.css.listDivider), "Separator 3 has wrong class.  ");
+					child = ds[0];//$(children[0]);
+					for (var x = 1; x < ds/*children*/.length; ++x) {
+						good = good && child.nameNume !== ds[x].nameNum;
+						child = ds[x];
+					}
+					ok(good, "No nameNum should be equal.  ");
+				});
+				
+				// test that the search tray footer text is set to preset text
+				test(testId_7, function() {
+					var list = $("#jsonList2").parent();
+					equal(list.find("[data-trayRole='keyword']").text(), "Name and Num", "Keyword span should be empty.  ");
+					var seps = list.find('.ui-iglist-tray-footer-sep');
+					equal(list.find('.ui-iglist-tray-footer-sep').length, 2, "Should be two separator spans.  ");
+					equal(list.find('.ui-iglist-tray-footer-sep:visible').length, 1, "Should be one separator span visible.  ");
+					equal(list.find('.ui-iglist-tray-footer-sep:visible').text(), " Sort by  ", "Sort by separator should be visible.  ");
+				});
+				
+				// test divider template
+				test(testId_8, function() {
+					var list = $("#jsonList3"), sorting = list.data('igListViewSorting'), seps = list.find(".ui-li-divider");
+					for (var x = 0, i = 24; x < seps.length; ++x, --i) {
+						var sep = $(seps[x]);
+						equal(sep.html(), "<span>" + i + ":1</span>", "Divider has wrong template.  ");
+					}
+					
+				});
+				
+				// test default sort fields
+				test(testId_9, function() {
+					var list = $("#jsonList3"), sorting = list.data('igListViewSorting'), seps = list.find(".ui-li-divider"), data = list.data('igFlatList').dataSource.dataView();
+					equal(sorting.options.sortState, "default", "Should still be default sort state.  ");
+					for (var x = 0; x < data.length; ++x) {
+						equal(data[x].id, data.length - x - 1, "Id of item " + x + " is wrong.  ");
+					}
+				});
+				
+				// test inset list with dividers
+				test(testId_10, function() {
+					var list = $("#jsonList3"), sorting = list.data('igListViewSorting'), seps = list.find(".ui-li-divider"), children = list.children(":not('.ui-li-divider')");
+					// groups of one
+					for (var x = 0; x < seps.length; ++x) {
+						var sep = $(seps[x]);
+						ok(sep.hasClass(sorting.css.insetDivider), "Separator " + x + " doesn't have inset divider css.  ");
+					}
+					for (var x = 0; x < children.length; ++x) {
+						var child = $(children[x]);
+						ok(child.hasClass(sorting.css.insetTopItem), "Child " + x + " doesn't have top inset group css.  ");
+						ok(child.hasClass(sorting.css.insetBottomItem), "Child " + x + " doesn't have bottom inset group css.  ");
+					}
+					
+					// change to actual groups.
+					list.parent().find(".ui-iglist-sort-presets").find("[idx='0']").click();
+					seps = list.find(".ui-li-divider");
+					children = list.children(":not('.ui-li-divider')");
+					for (var x = 0; x < seps.length; ++x) {
+						var sep = $(seps[x]);
+						ok(sep.hasClass(sorting.css.insetDivider), "Separator " + x + " doesn't have inset divider css.  ");
+						var lastChild = sep.prev();
+						var firstChild = sep.next();
+						if (lastChild.length > 0) {
+							ok(!lastChild.hasClass(sorting.css.insetTopItem), "Child " + x + " shouldn't have top inset group css.  ");
+							ok(lastChild.hasClass(sorting.css.insetBottomItem), "Child " + x + " doesn't have bottom inset group css.  ");
+						}
+						if (firstChild.length > 0) {
+							ok(firstChild.hasClass(sorting.css.insetTopItem), "Child " + x + " doesn't have top inset group css.  ");
+							ok(!firstChild.hasClass(sorting.css.insetBottomItem), "Child " + x + " shouldn't have bottom inset group css.  ");
+						}
+					}
+					ok(!children.last().hasClass(sorting.css.insetTopItem), "Last Child " + x + " shouldn't have top inset group css.  ");
+					ok(children.last().hasClass(sorting.css.insetBottomItem), "Last Child " + x + " doesn't have bottom inset group css.  ");
+				});
+				
+				// test non-default sort state
+				test(testId_11, function() {
+					var list = $("#jsonList4"), sorting = list.data('igListViewSorting'), seps = list.find(".ui-li-divider");
+					list = list.parent();
+					equal(sorting.options.sortState, "0", "Should still be default sort state.  ");
+					equal(list.find("[data-trayRole='keyword']").text(), "Other Num", "Keyword span should be empty.  ");
+					equal(list.find('.ui-iglist-tray-footer-sep').length, 2, "Should be two separator spans.  ");
+					equal(list.find('.ui-iglist-tray-footer-sep:visible').length, 1, "Should be one separator span visible.  ");
+					equal(list.find('.ui-iglist-tray-footer-sep:visible').text(), " Sort by  ", "Sort by separator should be visible.  ");
+					equal(seps.first().html(), "<span>0:3</span>", "Group divider text is wrong at start.  ");
+				});
+				
+				// test loading more data with load on demand
+				test(testId_12, function() {
+					var list = $("#jsonList4"), sorting = list.data('igListViewSorting'), seps = list.find(".ui-li-divider"), lastItem = list.children().last(), ds = list.data('igFlatList').dataSource;
+					equal(ds.dataView().length, 3, "Should be three items at the start.  ");
+					ok(lastItem.hasClass(sorting.css.insetBottomItem), "Last item should have bottom inset class.  ");
+					list.parent().find(".ui-iglist-load-more").click();
+					seps = list.find(".ui-li-divider");
+					equal(ds.dataView().length, 6, "Should be six items after fetching a page.  ");
+					ok(!lastItem.hasClass(sorting.css.insetBottomItem), "Previous last item should no longer have bottom inset class.  ");
+					equal(seps.first().html(), "<span>0:4</span>", "First roup divider text is wrong at start.  ");
+					equal(seps.last().html(), "<span>1:2</span>", "Second group divider text is wrong at start.  ");
+				});
+				
+				// test loading more data with load on demand with no divider template
+				test(testId_13, function() {
+					var list = $("#jsonList5"), sorting = list.data('igListViewSorting'), seps = list.find(".ui-li-divider"), lastItem = list.children().last(), ds = list.data('igFlatList').dataSource;
+					equal(ds.dataView().length, 3, "Should be three items at the start.  ");
+					equal(seps.first().text(), "03", "Group divider text is wrong at start.  ");
+					ok(lastItem.hasClass(sorting.css.insetBottomItem), "Last item should have bottom inset class.  ");
+					list.parent().find(".ui-iglist-load-more").click();
+					seps = list.find(".ui-li-divider");
+					equal(ds.dataView().length, 6, "Should be six items after fetching a page.  ");
+					ok(!lastItem.hasClass(sorting.css.insetBottomItem), "Previous last item should no longer have bottom inset class.  ");
+					equal(seps.first().text(), "04", "First group divider text is wrong at start.  ");
+					equal(seps.last().text(), "12", "Second group divider text is wrong at start.  ");
+				});
+				
+				
+				// test filtering out the dividers with filtering
+				test(testId_14, function() {
+					var list = $("#jsonList6"), listObj = list.data('igFlatList'), dataSource = listObj.dataSource;
+					equal(list.children('.ui-li-divider').length, 12, "Should be 12 dividers at the start.  ");
+					equal(dataSource.dataView().length, 25, "Should be 25 items in data view at the start.  ");
+					list.parent().find(".ui-iglist-sort-presets").find("[idx='0']").click();
+					equal(list.children('.ui-li-divider').length, 0, "Should be 0 dividers after sorting.  ");
+					equal(dataSource.dataView().length, 13, "Should be 25 items in data view after sorting.  ");
+				});
+				
+				
+				// test clearing sort state with filtering cancel button
+				test(testId_15, function() {
+					var list = $("#jsonList6"), sorting = list.data('igListViewSorting'), filtering = list.data('igListViewFiltering'), cancelBtn = filtering._filterInput.parent().parent().next().children(), preset = list.parent().find(".ui-iglist-sort-presets").find("[idx='0']");
+					// click cancel button
+					cancelBtn.mousedown();
+					cancelBtn.mouseup();
+					cancelBtn.click();
+					equal(sorting.options.sortState, "default", "Sort state should be default after cancel clicked.  ");
+					ok(!preset.hasClass('ui-iglist-preset-selected'), "Actual preset should not be selected.  ");
+					preset = list.parent().find(".ui-iglist-sort-presets").find("[idx='default']")
+					ok(preset.hasClass('ui-iglist-preset-selected'), "Default preset should be selected.  ");
+				});
+				
+				// test filtering out the dividers without filtering
+				test(testId_16, function() {
+					var list = $("#jsonList_filtering"), preset = list.parent().find(".ui-iglist-sort-presets").find("[idx='1']"), listObj = list.data('igFlatList'), dataSource = listObj.dataSource;
+					list.igListViewFiltering('destroy');
+					equal(list.children('.ui-li-divider').length, 12, "Should be 12 dividers at the start.  ");
+					equal(dataSource.dataView().length, 25, "Should be 25 items in data view at the start.  ");
+					// sort by preset
+					preset.click();
+					equal(list.children('.ui-li-divider').length, 0, "Should be 0 dividers after sorting.  ");
+					equal(dataSource.dataView().length, 12, "Should be 12 items in data view after sorting.  ");
+					preset = list.parent().find(".ui-iglist-sort-presets").find("[idx='default']");
+					preset.click();					
+					equal(list.children('.ui-li-divider').length, 12, "Should be 12 dividers after going back to default.  ");
+					equal(dataSource.dataView().length, 25, "Should be 25 items in data view after going back to default.  ");
+					
+				
+				});
+				
+				// test destroying the sorting feature
+				test(testId_17, function() {
+					var list = $("#jsonList6"), listObj = list.data('igFlatList'), dataSource = listObj.dataSource, preset = list.parent().find(".ui-iglist-sort-presets").find("[idx='0']");
+					preset.click();
+					equal(list.children('.ui-li-divider').length, 0, "Should be 0 dividers after sorting.  ");
+					equal(dataSource.dataView().length, 13, "Should be 25 items in data view after sorting.  ");
+					list.igListViewSorting('destroy');
+					//equal(list.children('.ui-li-divider').length, 12, "Should be 12 dividers after destroying sorting.  ");
+					//equal(dataSource.dataView().length, 25, "Should be 25 items in data view after destroying sorting.  ");
+					var sorting = list.data('igListViewSorting');
+					good = sorting === undefined || sorting === null;
+					ok(good, "Sorting object should be destroyed.  ");
+					equal(list.parent().find('.ui-iglist-sort-presets').length, 0, "Shouldn't find sort presets.  ");
+					equal(list.parent().find('ig-tray-sort-preset').length, 0, "Shouldn't find sort preset tray footer label.  ");
+				});
+				
+				
+				
+				// test rendering collapsible dividers with inset, numbered list
+				test(testId_18, function() {
+					var list = $("#jsonList7"), listObj = list.data('igFlatList'), dataSource = listObj.dataSource, preset = list.parent().find(".ui-iglist-sort-presets").find("[idx='0']"), container = listObj.container(), allLi = container.find('li.ui-li-static'), cs, cols;
+					equal(5, allLi.length, "Should load five li at the start.  ");
+					equal(4, container.find('ol').length, "Should be four ol.  ");
+					cols = container.find('.ui-collapsible');
+					equal(3, cols.length, "Should be three collapsible.  ");
+					equal(3, container.find('.ui-collapsible-inset').length, "Should be three inset collapsible.  ");
+					//cs = container.find('.ui-collapsible-set');
+					//equal(1, cs.length, "Should be one collapsible set.  ");
+					//ok(cs.hasClass('ui-listview-inset'), "Collapsible set should have inset css.  ");
+					equal(3, container.find('.ui-collapsible-content-collapsed').length, "Should be three collapsed bodies.  ");
+					equal(3, container.find('.ui-collapsible-heading-collapsed').length, "Should be three collapsed dividers.  ");
+					for (var x = 0; x < cols.length; ++x) {
+						var heading = cols.eq(x).find('h2');
+						var cueText = heading.find('.ui-collapsible-heading-status').text();
+						var btnText = heading.find('.ui-btn').text().replace(cueText, "");
+						equal(x, btnText, "Divider text is wrong.  ");
+						equal("Click to expand " + x, cueText, "Divider cue text is wrong.  ");
+						equal(0, heading.find('ui-li-count').length, "Shouldn't find count bubble in divider header.  ");
+					}
+					// expand a divider
+					cols.eq(2).find('.ui-collapsible-heading-collapsed').click();
+					equal(2, container.find('.ui-collapsible-content-collapsed').length, "Should be two collapsed bodies.  ");
+					equal(2, container.find('.ui-collapsible-heading-collapsed').length, "Should be two collapsed dividers.  ");
+					var heading = cols.eq(2).find('h2');
+					var cueText = heading.find('.ui-collapsible-heading-status').text();
+					var btnText = heading.find('.ui-btn').text().replace(cueText, "");
+					equal("2", btnText, "Divider text is wrong.  ");
+					equal("Click to collapse " + 2, cueText, "Divider cue text is wrong.  ");
+					equal(0, heading.find('ui-li-count').length, "Shouldn't find count bubble in divider header.  ");
+				});
+				
+				// load more items and filer with collapsible dividers
+				test(testId_19, function() {
+					var list = $("#jsonList7"), listObj = list.data('igFlatList'), dataSource = listObj.dataSource, preset = list.parent().find(".ui-iglist-sort-presets").find("[idx='0']"), container = listObj.container(), allLi = container.find('li.ui-li-static'), cs, cols, filtering = list.data('igListViewFiltering');
+					container.find('.ui-iglist-load-more').click();
+					allLi = container.find('li.ui-li-static');
+					equal(10, allLi.length, "Should load ten li after loading more items.  ");
+					equal(6, container.find('ol').length, "Should be six ol.  ");
+					cols = container.find('.ui-collapsible');
+					equal(5, cols.length, "Should be five collapsible.  ");
+					equal(5, container.find('.ui-collapsible-inset').length, "Should be five inset collapsible.  ");
+					//cs = container.find('.ui-collapsible-set');
+					//equal(1, cs.length, "Should be one collapsible set.  ");
+					//ok(cs.hasClass('ui-listview-inset'), "Collapsible set should have inset css.  ");
+					equal(4, container.find('.ui-collapsible-content-collapsed').length, "Should be four collapsed bodies.  ");
+					equal(4, container.find('.ui-collapsible-heading-collapsed').length, "Should be four collapsed dividers.  ");
+					stop();
+					filtering._filterInput.val('b').change();				
+					//wait for the filtering to be applied
+					setTimeout(function () { 
+					start();
+						allLi = container.find('li.ui-li-static');
+						equal(5, allLi.length, "Should load five li after filtering.  ");
+						equal(6, container.find('ol').length, "Should be six ol.  ");
+						cols = container.find('.ui-collapsible');
+						equal(5, cols.length, "Should be five collapsible.  ");
+						//cs = container.find('.ui-collapsible-set');
+						//equal(1, cs.length, "Should be one collapsible set.  ");
+						//ok(cs.hasClass('ui-listview-inset'), "Collapsible set should have inset css.  ");
+						equal(5, container.find('.ui-collapsible-content-collapsed').length, "Should be five collapsed bodies.  ");
+						equal(5, container.find('.ui-collapsible-heading-collapsed').length, "Should be five collapsed dividers.  ");
+						var exp = [0, 3, 4, 5, 6];
+						for (var x = 0; x < cols.length; ++x) {
+							var heading = cols.eq(x).find('h2');
+							var cueText = heading.find('.ui-collapsible-heading-status').text();
+							var btnText = heading.find('.ui-btn').text().replace(cueText, "");
+							equal(exp[x], btnText, "Divider text is wrong.  ");
+							equal("Click to expand " + exp[x], cueText, "Divider cue text is wrong.  ");
+							equal(0, heading.find('ui-li-count').length, "Shouldn't find count bubble in divider header.  ");
+						}
+					}, 100);
+				
+				});
+				
+				// destroy sorting with collapsible dividers
+				test(testId_20, function() {
+					var list = $("#jsonList7"), listObj = list.data('igFlatList'), dataSource = listObj.dataSource, preset = list.parent().find(".ui-iglist-sort-presets").find("[idx='0']"), container = listObj.container(), allLi = container.find('li.ui-li-static'), cs, cols;
+					stop();
+					setTimeout(function () { 
+						start();
+						list.igListViewSorting('destroy');
+						equal(container.find('ol').length, 1, "Should have one ol.  ");
+						cols = container.find('.ui-collapsible');
+						equal(0, cols.length, "Should be five collapsible.  ");
+						cs = container.find('.ui-collapsible-set');
+						equal(0, cs.length, "Should be one collapsible set.  ");
+						equal(0, container.find('.ui-collapsible-content-collapsed').length, "Should be five collapsed bodies.  ");
+						equal(0, container.find('.ui-collapsible-heading-collapsed').length, "Should be five collapsed dividers.  ");
+						},300);
+					
+				});
+				
+				// test rendering collapsible dividers with non-inset, unordered list and templates
+				test(testId_21, function() {
+					var list = $("#jsonList8"), listObj = list.data('igFlatList'), dataSource = listObj.dataSource, preset = list.parent().find(".ui-iglist-sort-presets").find("[idx='0']"), container = listObj.container(), allLi = container.find('li.ui-li-static'), cs, cols;
+					equal(allLi.length, 5, "Should load five li at the start.  ");					
+					equal(container.find('ul.ui-listview').length, 4, "Should be four ul.  ");
+					cols = container.find('.ui-collapsible');
+					equal(3, cols.length, "Should be three collapsible.  ");
+					equal(0, container.find('.ui-collapsible-inset').length, "Should be zero inset collapsible.  ");
+					cs = container.find('.ui-collapsible-set');
+					equal(0, cs.length, "Should be zero collapsible set.  ");
+					equal(0, container.find('.ui-collapsible-content-collapsed').length, "Should be zero collapsed bodies.  ");
+					equal(0, container.find('.ui-collapsible-heading-collapsed').length, "Should be zero collapsed dividers.  ");
+					ok(cols.first().hasClass('ui-iglist-collapsible'), "First collapsible should have extra class for margin.  ")
+					for (var x = 0; x < cols.length; ++x) {
+						var heading = cols.eq(x).find('h2');
+						var cueText = heading.find('.ui-collapsible-heading-status').text();
+						var btnText = heading.find('.ui-btn').text().replace(cueText, "");
+						equal("Hey!: " + x, btnText, "Divider text is wrong.  ");
+						equal("Click to collapse " + x, cueText, "Divider cue text is wrong.  ");
+						equal(0, heading.find('ui-li-count').length, "Shouldn't find count bubble in divider header.  ");
+					}
+				});
+				
+				
+	</script>
+    <script type="text/javascript" src="../../../testswarm/inject.js"></script>
+</head>
+<body>
+<table>
+<tbody>
+<tr><td>
+<div>
+<ul id="netflixList"></ul>
+<ul id="jsonList"></ul>
+<ul id="jsonList2"></ul>
+<ul id="jsonList3"></ul>
+<ul id="jsonList4"></ul>
+<ul id="jsonList5"></ul>
+<div>
+<ul id="jsonList6"></ul>
+</div>
+<div>
+<ol id="jsonList7"></ol>
+</div>
+<div id="jsonList8">
+</div>
+</div>
+<div>
+<ul id="htmlList" data-role="iglistview" data-sorting="true" data-sorting-show-grouping="true" data-load-on-demand-page-size="2" data-sorting-auto-generate-sort-presets="false" data-sorting-sort-url-key-asc-value="Up" data-sorting-fake-prop="5" data-sorting-filter-expr-url-key="filterThat" data-sorting-grouping-settings='{"enableCollapsibleDividers": true, "expandedIcon":"grid"}'>
+	<li>Item 1</li>
+	<li data-role="dividerTemplate"><span>${Name}:${Count}</span>Grouping</li>
+</ul>
+<ul id="htmlList2" data-role="iglistview" data-sorting="true">
+	<li>Item 1</li>
+</ul>
+</div>
+<div>
+<ul id="jsonList_filtering"></ul>
+</div>
+</td>
+<td>
+<div style="width:400px;overflow:auto;">
+     <h1 id="qunit-header">Test results</h1>
+     <h2 id="qunit-banner"></h2>
+     <h2 id="qunit-userAgent"></h2>
+     <ol id="qunit-tests"></ol>
+</div>
+</td></tr></tbody></table>
+</body>
+</html>
+

@@ -1,0 +1,104 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta charset="UTF-8" />
+	<title>Infragistics jQuery HTML5 Video Player </title>
+    <script type="text/javascript" src="http://code.jquery.com/jquery-1.4.4.js"></script>
+    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.8.2/jquery-ui.js"></script>
+	<link type="text/css" href="../demos.css" rel="stylesheet" />
+	<script type="text/javascript" src="../../../Source/ClientUI/js/infragistics.loader.js"></script>
+	<script type="text/javascript" src="data.js"></script>
+	<script type="text/javascript" src="ArrayOfObjects.100.CS.js"></script>
+	<script type="text/javascript">
+
+		$.ig.loader({
+			scriptPath: '../../../Source/ClientUI/js/',
+			cssPath: '../../../Source/ClientUI/css/',
+			resources: 'igGrid.Paging.Filtering',
+			ready: function () {
+
+			// Loading igVideoPlayer
+				var localColumns = [
+						{headerText:"Contact ID", key:"contactID", width: "100px" , dataType:"number"},
+						{headerText:"First Name", key:"firstName", width: "80px" , dataType:"string"},
+						{headerText:"Middle Name", key:"middleName", width: "150px", dataType:"string" },
+						{headerText:"Last Name", key:"lastName", width: "100px", dataType:"string" },
+						{headerText:"Email Address", key:"emailAddress", width: "100px", dataType:"string" },
+						{headerText:"Has Email Promotion", key:"hasEmailPromotion", width: "100px", dataType:"bool" },
+						{headerText:"Modified Date", key:"modifiedDate", width: "100px", dataType:"date" },
+						{headerText:"Fictional Float", key:"fictionalFloat", width: "100px", dataType:"number" }
+					];
+					
+				var remoteColumns = [
+						{headerText:"Movie Name", key:"Name", width: "150px"},
+						{headerText:"Image", key:"BoxArt", width: "300px"},
+						{headerText:"Movie Synopsis", key:"Synopsis", width: "400px"}
+					];
+					
+				var localDS = new $.ig.DataSource({ dataSource: arrayOfObjects });
+				
+				$("#igGrid2").igGrid({
+					virtualization: false,
+					autoGenerateColumns: false,
+					columns: localColumns,
+					dataSource: localDS,
+					caption: "Local Paging - should be at page #5",
+					tabIndex: 1,
+					features: [
+						{
+							name : 'Paging',
+							enabled : true,
+							type: 'local',
+							pageSize : 2,
+							currentPageIndex: 4,
+							pageSizeDropDownLocation: 'inpager'
+						}
+					]
+				});
+			
+				$("#igGrid1").igGrid({
+					virtualization: false,
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "EmployeeID", key: "EmployeeID", width: "90px", dataType: "number" },
+						{ headerText: "NationalIDNumber", key: "NationalIDNumber", width: "120px", dataType: "number" },
+						{ headerText: "Title", key: "Title", width: "220px", dataType: "string" },
+						{ headerText: "BirthDate", key: "BirthDate", width: "150px", dataType: "date" },
+						{ headerText: "SalariedFlag", key: "SalariedFlag", width: "100px", dataType: "bool" },
+						{ headerText: "MaxRate", key: "MaxRate", width: "100px", dataType: "number" }               
+					],
+					tabIndex: 1,
+					height: '400px',
+					features:
+					[
+						{
+							name: 'Filtering',						  
+							caseSensitive : true,
+							mode: "advanced",						
+							type: "local",					
+							advancedModeEditorsVisible: true,
+							columnSettings:
+							[
+							{ columnIndex: 0, allowFiltering : true, condition: "Less than"}
+							]
+						}
+					],
+					dataSource: arrayOfArrays
+				});  
+			}
+		});
+    </script>
+</head>
+<body>
+	<div id="igGrid1"></div>
+	<br/>
+	<br/>
+	<br/>
+	<br/>
+	<div id="igGrid2"></div>
+	<br/>
+	<br/>
+	<br/>
+</body>
+</html>
+

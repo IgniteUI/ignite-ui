@@ -1,0 +1,232 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorksheetReferenceCollection" version="">
+  <overview>
+    <description><![CDATA[A collection of cells or regions which are all on the same <a href="ig.excel.WorksheetReferenceCollection.html#methods:worksheet">WorksheetReferenceCollection.worksheet</a>.]]></description>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.WorksheetReferenceCollection" isConstructor="true" overloadId="0">
+      <description><![CDATA[Creates a new <a href="ig.excel.WorksheetReferenceCollection.html">WorksheetReferenceCollection</a> instance.]]></description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">Occurs when worksheet is null.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="worksheet" type="ig.excel.Worksheet" optional="false">The worksheet to which the references in the collection will belong.</param>
+    </method>
+    <method name="ig.excel.WorksheetReferenceCollection" isConstructor="true" overloadId="1">
+      <description><![CDATA[Creates a new <a href="ig.excel.WorksheetReferenceCollection.html">WorksheetReferenceCollection</a> instance.]]></description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">Occurs when worksheet is null.</exception>
+        <exception name="ig.ArgumentNullException">Occurs when the references is null.</exception>
+        <exception name="ig.ArgumentException">Occurs when the list of reference is not well formed.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="worksheet" type="ig.excel.Worksheet" optional="false">The worksheet to which the references in the collection will belong.</param>
+      <param name="references" type="string" optional="false">The space delimited list of references to add to the collection.</param>
+    </method>
+    <method name="ig.excel.WorksheetReferenceCollection" isConstructor="true" overloadId="2">
+      <description><![CDATA[Creates a new <a href="ig.excel.WorksheetReferenceCollection.html">WorksheetReferenceCollection</a> instance and initializes it with a cell.]]></description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">Occurs when cell is null.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="cell" type="ig.excel.WorksheetCell" optional="false">The cell with which the collection should be initialized.</param>
+    </method>
+    <method name="ig.excel.WorksheetReferenceCollection" isConstructor="true" overloadId="3">
+      <description><![CDATA[Creates a new <a href="ig.excel.WorksheetReferenceCollection.html">WorksheetReferenceCollection</a> instance and initializes it with a cell.]]></description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">Occurs when region is null.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="region" type="ig.excel.WorksheetRegion" optional="false">The cell with which the collection should be initialized.</param>
+    </method>
+    <method name="add" overloadId="0">
+      <description>Adds a region to the collection of references.</description>
+      <remarks><![CDATA[<p class="body">
+    The region added to the collection must be from the same <a href="ig.excel.WorksheetReferenceCollection.html#methods:worksheet">WorksheetReferenceCollection.worksheet</a> as the collection.
+    </p>
+    <p class="body">
+    If the region is already contained in the collection, or there is a region in the collection which fully contains the specified region, 
+    this call will have no effect on the collection.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">Occurs when the region is null.</exception>
+        <exception name="ig.ArgumentException">Occurs when the region is from a Worksheet other than the references collection.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="region" type="ig.excel.WorksheetRegion" optional="false">The region to add to the collection.</param>
+    </method>
+    <method name="add" overloadId="1">
+      <description>Adds a cell to the collection of references.</description>
+      <remarks><![CDATA[<p class="body">
+    The cell added to the collection must be from the same <a href="ig.excel.WorksheetReferenceCollection.html#methods:worksheet">WorksheetReferenceCollection.worksheet</a> as the collection.
+    </p>
+    <p class="body">
+    If the cell is already contained in the collection, or there is a region in the collection which contains the cell, this call
+    will have no effect on the collection.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">Occurs when the cell is null.</exception>
+        <exception name="ig.ArgumentException">Occurs when the cell is from a Worksheet other than the references collection.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="cell" type="ig.excel.WorksheetCell" optional="false">The cell to add to the collection.</param>
+    </method>
+    <method name="add" overloadId="3">
+      <description>Adds a list of references to the collection of references.</description>
+      <remarks><![CDATA[<p class="body">
+    The references must be separated by one or more space (' ') characters.
+    </p>
+    <p class="body">
+    The references in the list cannot contain the worksheet name. They are all assumed to be from the worksheet of this collection.
+    </p>
+    <p class="body">
+    If all references are already contained in the collection this call will have no effect on the collection.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">Occurs when the references is null.</exception>
+        <exception name="ig.ArgumentException">Occurs when the list of reference is not well formed.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="references" type="string" optional="false">The space delimited list of references to add to the collection.</param>
+    </method>
+    <method name="add" overloadId="4">
+      <description>Adds a list of references to the collection of references.</description>
+      <remarks><![CDATA[<p class="body">
+    The references must be separated by one or more space (' ') characters.
+    </p>
+    <p class="body">
+    The references in the list cannot contain the worksheet name. They are all assumed to be from the worksheet of this collection.
+    </p>
+    <p class="body">
+    If all references are already contained in the collection this call will have no effect on the collection.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">Occurs when the references is null.</exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[Occurs when cellReferenceMode is not defined in the <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> enumeration.]]></exception>
+        <exception name="ig.ArgumentException">Occurs when the list of reference is not well formed.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="references" type="string" optional="false">The space delimited list of references to add to the collection.</param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">The cell reference mode with which to parse the references.</param>
+    </method>
+    <method name="cellsCount">
+      <description>Gets the number of cells contains in all references in this collection.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="clear">
+      <description>Clears all references from the collection.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="contains" overloadId="0">
+      <description>Determines whether the collection contains the specified region.</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">Occurs when the region is null.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="region" type="ig.excel.WorksheetRegion" optional="false">The region to search for in the collection.</param>
+      <returns returnType="boolean">True if the region is contained in the collection or a region which fully contains the specified region is contained in the collection; 
+    False otherwise.</returns>
+    </method>
+    <method name="contains" overloadId="1">
+      <description>Determines whether the collection contains the specified cell.</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">Occurs when the cell is null.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="cell" type="ig.excel.WorksheetCell" optional="false">The cell to search for in the collection.</param>
+      <returns returnType="boolean">True if the cell is contained in the collection or a region which contains the cell is contained in the collection; False otherwise.</returns>
+    </method>
+    <method name="remove" overloadId="0">
+      <description>Removes a region from the collection of references.</description>
+      <remarks><![CDATA[<p class="body">
+    If the region is not contained in the collection, this call will have no effect on the collection.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">Occurs when the region is null.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="region" type="ig.excel.WorksheetRegion" optional="false">The region to remove from the collection.</param>
+      <returns returnType="boolean">True if any cells in the region were found and removed. False otherwise.</returns>
+    </method>
+    <method name="remove" overloadId="1">
+      <description>Removes a cell from the collection of references.</description>
+      <remarks><![CDATA[<p class="body">
+    If the cell is not contained in the collection, this call will have no effect on the collection.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">Occurs when the cell is null.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="cell" type="ig.excel.WorksheetCell" optional="false">The cell to remove from the collection.</param>
+      <returns returnType="boolean">True if the cell was found and removed. False otherwise.</returns>
+    </method>
+    <method name="remove" overloadId="3">
+      <description>Removes a list of references from the collection of references.</description>
+      <remarks><![CDATA[<p class="body">
+    The references must be separated by one or more space (' ') characters.
+    </p>
+    <p class="body">
+    The references in the list cannot contain the worksheet name. They are all assumed to be from the worksheet of this collection.
+    </p>
+    <p class="body">
+    If the references are not contained in the collection, this call will have no effect on the collection.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">Occurs when the references is null.</exception>
+        <exception name="ig.ArgumentException">Occurs when the list of reference is not well formed.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="references" type="string" optional="false">The space delimited list of references to remove from the collection.</param>
+      <returns returnType="boolean">True if any cells in the references were found and removed. False otherwise.</returns>
+    </method>
+    <method name="remove" overloadId="4">
+      <description>Removes a list of references from the collection of references.</description>
+      <remarks><![CDATA[<p class="body">
+    The references must be separated by one or more space (' ') characters.
+    </p>
+    <p class="body">
+    The references in the list cannot contain the worksheet name. They are all assumed to be from the worksheet of this collection.
+    </p>
+    <p class="body">
+    If the references are not contained in the collection, this call will have no effect on the collection.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">Occurs when the references is null.</exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[Occurs when cellReferenceMode is not defined in the <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> enumeration.]]></exception>
+        <exception name="ig.ArgumentException">Occurs when the list of reference is not well formed.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="references" type="string" optional="false">The space delimited list of references to remove from the collection.</param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">The cell reference mode with which to parse the references.</param>
+      <returns returnType="boolean">True if any cells in the references were found and removed. False otherwise.</returns>
+    </method>
+    <method name="toString" overloadId="0">
+      <description>Returns the string value represent the cell and region addresses in the collection.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="toString" overloadId="1">
+      <description>Returns the string value represent the cell and region addresses in the collection.</description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[Occurs when cellReferenceMode is not defined in the <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">The cell reference mode with which to get the region strings.</param>
+    </method>
+    <method name="worksheet">
+      <description>Gets the worksheet for which this collection contains references.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+  </methods>
+</class>

@@ -1,0 +1,330 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<widget name="ui.igChartLegend" version="16.2.20162.105">
+  <overview>
+    <description><![CDATA[
+                <p>The igChartLegend control is a jQuery UI widget that displays the name of a series or its elements represented in chart plot area. Further information regarding the classes, options, events, methods and themes of this API are available under the associated tabs above.</p>
+            
+        <p>The following code snippet demonstrates how to initialize the igChartLegend control.</p>
+        For details on how to reference the required scripts and themes for the igChartLegend control read, 
+        <a href="http://www.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Using JavaScript Resources in Ignite UI</a> and <a href="http://www.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Styling and Theming Ignite UI</a>.<p></p>
+      ]]></description>
+    <screenshot src="images/igChartLegend.jpg" />
+    <codeSamples><![CDATA[
+<!doctype html>
+<html>
+<head>
+    <title>Ignite UI igChartLegend</title>
+    <!-- Infragistics Combined CSS -->
+    <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+    <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Combined Scripts -->
+    <script src="js/infragistics.core.js" type="text/javascript"></script>
+	  <script src="js/infragistics.dv.js" type="text/javascript"></script>
+
+    <script type="text/javascript">
+        $(function () {
+            var data = [
+                  { "DateString": "1/2/2010", "Open": 1000, "High": 1019.75, "Low": 967.75, "Close": 995 },
+                  { "DateString": "1/2/2010", "Open": 995, "High": 1016.75, "Low": 975, "Close": 1004 },
+                  { "DateString": "1/2/2010", "Open": 925.5, "High": 1000.25, "Low": 912.75, "Close": 999.25 },
+                  { "DateString": "1/2/2010", "Open": 940.25, "High": 1040.25, "Low": 920.75, "Close": 975.25 },
+                  { "DateString": "1/2/2010", "Open": 1020.5, "High": 1060.25, "Low": 999.75, "Close": 1050.25 }
+              ];
+
+            $("#chart").igDataChart({
+                width: "500px",
+                height: "250px",
+                dataSource: data,
+                axes: [{
+                    name: "xAxis",
+                    type: "categoryX",
+                    label: "Label",
+                    labelVisibility: "collapsed"
+                }, {
+                    name: "yAxis",
+                    type: "numericY",
+                    labelVisibility: "collapsed"
+                }],
+                series: [{
+                    name: "series",
+                    dataSource: data,
+                    title: "Price Series",
+                    type: "financial",
+                    xAxis: "xAxis",
+                    yAxis: "yAxis",
+                    openMemberPath: "Open",
+                    highMemberPath: "High",
+                    lowMemberPath: "Low",
+                    closeMemberPath: "Close",
+                    trendLineBrush: "rgba(68, 172, 214, .8)",
+                    trendLineType: "exponentialAverage",
+                    legend: {
+                        element: "legend"
+                    }
+                }],
+                horizontalZoomable: true,
+                verticalZoomable: true,
+                windowResponse: "immediate"
+            });
+        });
+    </script>
+</head>
+<body>
+    <table>
+        <tr>
+            <td>
+                <div id="chart"></div>
+            </td>
+            <td>
+                <div id="legend"></div>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>
+	]]></codeSamples>
+    <relatedSamples>
+      <link title="Common Legend" src="http://www.infragistics.com/products/jquery/sample/chart/common-legend" />
+    </relatedSamples>
+    <relatedTopics>
+      <link title="igDataChart Overview" src="http://www.igniteui.com/help/igdatachart-overview" />
+      <link title="igPieChart Overview" src="http://www.igniteui.com/help/igpiechart-overview" />
+      <link title="Configurable Visual Elements (igDataChart)" src="http://www.igniteui.com/help/igdatachart-visual-elements" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.dv.core.js</dependency>
+    <dependency>infragistics.chart_funnelchart.js</dependency>
+  </dependencies>
+  <options>
+    <option name="height" type="enumeration" defValue="null">
+      <choices>
+      </choices>
+      <description>The height of the legend. It can be set as a number in pixels, string (px) or percentage (%).</description>
+      <codeSamples><![CDATA[
+// Initialize
+$(".selector").igChartLegend({
+    height: "100px"
+});
+        
+// Get
+var height = $(".selector").igChartLegend("option", "height");
+        
+// Set
+$(".selector").igChartLegend("option", "height", "100px");
+	  ]]></codeSamples>
+    </option>
+    <option name="theme" type="string" defValue="c">
+      <description>The swatch used to style this widget.</description>
+      <codeSamples><![CDATA[
+// Initialize
+$(".selector").igChartLegend({
+    theme: "metro"
+});
+  
+// Get
+var theme = $(".selector").igChartLegend("option", "theme");
+      ]]></codeSamples>
+    </option>
+    <option name="type" type="enumeration" defValue="legend">
+      <choices>
+        <choice name="item" type="string">
+          <description>Specify the legend as item legend. It displays a legend item for each pie in the igPieChart control.</description>
+        </choice>
+        <choice name="legend" type="string">
+          <description>Specify the legend as legend. It is supported by all types of series in the igDataChart control.</description>
+        </choice>
+        <choice name="scale" type="string">
+          <description>Specify the legend as a scale legend. It displays a color/size scale for the bubble series.</description>
+        </choice>
+      </choices>
+      <description>Type of the legend.</description>
+      <codeSamples><![CDATA[
+// Initialize
+$(".selector").igChartLegend({
+    type: "item"
+});
+        
+// Get
+var type = $(".selector").igChartLegend("option", "type");
+        
+// Set
+$(".selector").igChartLegend("option", "type", "item");
+	  ]]></codeSamples>
+    </option>
+    <option name="width" type="enumeration" defValue="null">
+      <choices>
+      </choices>
+      <description>The width of the legend. It can be set as a number in pixels, string (px) or percentage (%).</description>
+      <codeSamples><![CDATA[
+// Initialize
+$(".selector").igChartLegend({
+    width: "250px"
+});
+        
+// Get
+var width = $(".selector").igChartLegend("option", "width");
+        
+// Set
+$(".selector").igChartLegend("option", "width", "250px");
+	  ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="legendItemMouseEnter" cancel="false">
+      <description>Occurs when the left mouse pointer enters an element of this legend.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.legend to get reference to current legend object.<![CDATA[<br/>]]>			Use ui.chart to get reference to chart owner object.<![CDATA[<br/>]]>			Use ui.series to get reference to current series owner object.<![CDATA[<br/>]]>			Use ui.actualItemBrush to get legend item brush.<![CDATA[<br/>]]>			Use ui.actualSeriesBrush to get series owner brush.<![CDATA[<br/>]]>			Use ui.item to get reference to chart item related to event.</description>
+      <codeSamples><![CDATA[
+// Delegate
+$(document).delegate(".selector", "igchartlegendlegenditemmouseenter", function (evt, ui) {
+    // Get reference to the current legend object.
+    ui.legend;
+    
+    // Get reference to the chart owner object.
+    ui.chart;
+    
+    // Get reference to tge current series owner object.
+    ui.series;
+    
+    // Get legend item brush.
+    ui.actualItemBrush;
+    
+    // Get series owner brush.
+    ui.actualSeriesBrush;
+});
+ 
+// Initialize
+$(".selector").igChartLegend({
+    legendItemMouseEnter: function (evt, ui) {
+
+    }
+});
+      ]]></codeSamples>
+    </event>
+    <event name="legendItemMouseLeave" cancel="false">
+      <description>Occurs when the left mouse pointer leaves an element of this legend.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.legend to get reference to current legend object.<![CDATA[<br/>]]>			Use ui.chart to get reference to chart owner object.<![CDATA[<br/>]]>			Use ui.series to get reference to current series owner object.<![CDATA[<br/>]]>			Use ui.actualItemBrush to get legend item brush.<![CDATA[<br/>]]>			Use ui.actualSeriesBrush to get series owner brush.<![CDATA[<br/>]]>			Use ui.item to get reference to chart item related to event.</description>
+      <codeSamples><![CDATA[
+// Delegate
+$(document).delegate(".selector", "igchartlegendlegenditemmouseleave", function (evt, ui) {
+    // Get reference to the current legend object.
+    ui.legend;
+    
+    // Get reference to the chart owner object.
+    ui.chart;
+    
+    // Get reference to tge current series owner object.
+    ui.series;
+    
+    // Get legend item brush.
+    ui.actualItemBrush;
+    
+    // Get series owner brush.
+    ui.actualSeriesBrush;
+});
+ 
+// Initialize
+$(".selector").igChartLegend({
+    legendItemMouseLeave: function (evt, ui) {
+
+    }
+});
+      ]]></codeSamples>
+    </event>
+    <event name="legendItemMouseLeftButtonDown" cancel="false">
+      <description>Occurs when the left mouse button is pressed while the mouse pointer is over an element of this legend.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.legend to get reference to current legend object.<![CDATA[<br/>]]>			Use ui.chart to get reference to chart owner object.<![CDATA[<br/>]]>			Use ui.series to get reference to current series owner object.<![CDATA[<br/>]]>			Use ui.actualItemBrush to get legend item brush.<![CDATA[<br/>]]>			Use ui.actualSeriesBrush to get series owner brush.<![CDATA[<br/>]]>			Use ui.item to get reference to chart item related to event.</description>
+      <codeSamples><![CDATA[
+// Delegate
+$(document).delegate(".selector", "igchartlegendlegenditemmouseleftbuttondown", function (evt, ui) {
+    // Get reference to the current legend object.
+    ui.legend;
+    
+    // Get reference to the chart owner object.
+    ui.chart;
+    
+    // Get reference to tge current series owner object.
+    ui.series;
+    
+    // Get legend item brush.
+    ui.actualItemBrush;
+    
+    // Get series owner brush.
+    ui.actualSeriesBrush;
+});
+ 
+// Initialize
+$(".selector").igChartLegend({
+    legendItemMouseLeftButtonDown: function (evt, ui) {
+
+    }
+});
+      ]]></codeSamples>
+    </event>
+    <event name="legendItemMouseLeftButtonUp" cancel="false">
+      <description>Occurs when the left mouse button is released while the mouse pointer is over an element of this legend.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.legend to get reference to current legend object.<![CDATA[<br/>]]>			Use ui.chart to get reference to chart owner object.<![CDATA[<br/>]]>			Use ui.series to get reference to current series owner object.<![CDATA[<br/>]]>			Use ui.actualItemBrush to get legend item brush.<![CDATA[<br/>]]>			Use ui.actualSeriesBrush to get series owner brush.<![CDATA[<br/>]]>			Use ui.item to get reference to chart item related to event.</description>
+      <codeSamples><![CDATA[
+// Delegate
+$(document).delegate(".selector", "igchartlegendlegenditemmouseleftbuttonup", function (evt, ui) {
+    // Get reference to the current legend object.
+    ui.legend;
+    
+    // Get reference to the chart owner object.
+    ui.chart;
+    
+    // Get reference to tge current series owner object.
+    ui.series;
+    
+    // Get legend item brush.
+    ui.actualItemBrush;
+    
+    // Get series owner brush.
+    ui.actualSeriesBrush;
+});
+ 
+// Initialize
+$(".selector").igChartLegend({
+    legendItemMouseLeftButtonUp: function (evt, ui) {
+
+    }
+});
+      ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="legend" value="ui-corner-all ui-widget-content ui-chart-legend">Classes applied on the parent element.</class>
+    <class name="legendItem" value="ui-chart-legend-item">Class applied on the legend item tr element.</class>
+    <class name="legendItemBadge" value="ui-chart-legend-item-badge">Class applied on the legend item badge td element.</class>
+    <class name="legendItemsList" value="ui-chart-legend-items-list">Class applied on the legend items table element.</class>
+    <class name="legendItemText" value="ui-chart-legend-item-text">Class applied on the legend item text td element.</class>
+  </classes>
+  <methods>
+    <method name="destroy">
+      <description>Destroys the widget.</description>
+      <codeSamples><![CDATA[
+	  $(".selector").igChartLegend("destroy");
+	  ]]></codeSamples>
+    </method>
+    <method name="exportVisualData">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="id">
+      <description>Returns the ID of the DOM element holding the legend.</description>
+      <codeSamples><![CDATA[
+	  var parentDivId = $(".selector").igChartLegend("id");
+	  ]]></codeSamples>
+      <returns returnType="string">				.</returns>
+    </method>
+    <method name="widget">
+      <description>Returns the element holding the legend.</description>
+      <codeSamples><![CDATA[ var parentDiv = $(".selector").igChartLegend("widget"); ]]></codeSamples>
+    </method>
+  </methods>
+</widget>

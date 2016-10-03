@@ -1,0 +1,396 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<widget name="ui.igSplitter" version="16.1.20161.156">
+  <overview>
+    <description><![CDATA[<p>スプリッターは、レイアウトを 2 つのパネルに分割する jQuery UI に基づくウィジェットです。エンド ユーザーがスプリッター バーを使用してパネルを展開または縮小し、パネルをサイズ変更する機能を提供します。</p>]]></description>
+    <screenshot src="images/igSplitter.png" />
+    <codeSamples><![CDATA[
+        <!doctype html>
+        <html>
+        <head>
+            <!-- jQuery Core -->
+            <script src="js/jquery.js" type="text/javascript"></script>
+            <!-- jQuery UI -->
+            <script src="js/jquery-ui.js" type="text/javascript"></script>
+            <!-- Infragistics Loader Script -->
+            <script src="js/infragistics.loader.js" type="text/javascript"></script>
+            <!-- Infragistics Loader Initialization -->
+            <script type="text/javascript">
+                $.ig.loader({
+                    scriptPath: "js/",
+                    cssPath: "css/",
+                    resources: "igSplitter"
+                });
+        
+                $.ig.loader(function () {
+                    $("#splitter").igSplitter({
+                        height: "500px",
+                        width: "700px",
+                        panels: [
+                            { size: "300px", min: "250px", max: "350px", collapsible: true },
+                            { collapsible: true }
+                        ]
+                    });
+                });
+            </script>
+        </head>
+        <body>
+            <div id="splitter">
+                <div>First Panel</div>
+                <div>Second Panel</div>
+            </div>
+        </body>
+        </html>
+        ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      <link title="ベーシック垂直スプリッター" src="http://jp.igniteui.com/splitter/basic-vertical-splitter" />
+      <link title="ベーシックの水平スプリッター" src="http://jp.igniteui.com/splitter/basic-horizontal-splitter" />
+      <link title="ネスト スプリッター" src="http://jp.igniteui.com/splitter/nested-splitters" />
+      <link title="ASP.NET MVC の基本的な使用方法" src="http://jp.igniteui.com/splitter/aspnet-mvc-helper-splitter" />
+      <link title="スプリッター API およびイベント" src="http://jp.igniteui.com/splitter/api-events-splitter" />
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      <link title="igSplitter の概要" src="http://jp.igniteui.com/help/igsplitter-overview" />
+      <link title="igSplitter の追加" src="http://jp.igniteui.com/help/adding-igsplitter" />
+      <link title="igSplitter の構成" src="http://jp.igniteui.com/help/configuring-igsplitter" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.ui.splitter-en.js</dependency>
+  </dependencies>
+  <options>
+    <option name="dragDelta" type="number" defValue="3">
+      <description>スプリッター バーのドラッグ デルタを指定します。ドラッグを開始するには、マウスが元の位置から特定の距離を移動する必要があります。</description>
+      <codeSamples><![CDATA[  
+            $("#splitter").igSplitter({
+                dragDelta: 0
+            });
+      ]]></codeSamples>
+    </option>
+    <option name="height" type="enumeration" defValue="null">
+      <choices>
+        <type name="string">
+          <description>高さと幅はピクセル (px) およびパーセント (%) で設定できます。</description>
+        </type>
+        <type name="number">
+          <description>高さと幅は数値としてピクセルで設定できます。</description>
+        </type>
+        <choice name="null" type="object">
+          <description>その他の幅が定義されない場合、その親コンテナー内のツリーに合わせられます。</description>
+        </choice>
+      </choices>
+      <description>コントロールの高さを取得または設定します。</description>
+      <codeSamples><![CDATA[  
+            $("#splitter").igSplitter({
+                height: "75%"
+            });
+
+            //Get
+            var height = $("#splitter").igSplitter('option', 'height');
+            
+            //Set
+            $("#splitter").igSplitter('option', 'height', 200);
+      ]]></codeSamples>
+    </option>
+    <option name="orientation" type="enumeration" defValue="vertical">
+      <choices>
+        <choice name="vertical" type="string">
+          <description></description>
+        </choice>
+        <choice name="horizontal" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>スプリッターの方向を指定します。</description>
+      <codeSamples><![CDATA[  
+            $("#splitter").igSplitter({
+                orientation: "horizontal"
+            });
+      ]]></codeSamples>
+    </option>
+    <option name="panels" type="array" elementType="object" defValue="[]">
+      <description>パネル設定を指定するオブジェクト オプションの配列。パネルの数は 2 以下です。設定は列挙体によって指定されます。</description>
+      <codeSamples><![CDATA[  
+            $("#splitter").igSplitter({
+                panels: [
+                    {size: "50%", min: "40%", max: "55%", collapsed: true, collapsible: true},
+                    {collapsible: true}
+                ]
+            });
+      ]]></codeSamples>
+      <children>
+        <option name="collapsed" type="bool" defValue="false">
+          <description>パネルが最初に縮小状態にあるかどうかを取得または設定します。</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="collapsible" type="bool" defValue="false">
+          <description>パネルを縮小できるかどうかを取得または設定します。</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="max" type="enumeration" defValue="null">
+          <choices>
+          </choices>
+          <description>パネルの最大サイズを取得または設定します。</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="min" type="enumeration" defValue="null">
+          <choices>
+          </choices>
+          <description>パネルの最小サイズを取得または設定します。</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="resizable" type="bool" defValue="false">
+          <description>パネルをサイズ変更できるかどうかを取得または設定します。</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="size" type="enumeration" defValue="null">
+          <choices>
+          </choices>
+          <description>パネル サイズを取得または設定します。</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="resizeOtherSplitters" type="bool" defValue="true">
+      <description>このスプリッターがサイズ変更するとき、ページのその他のスプリッターはサイズ変更されるかどうかを指定します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="width" type="enumeration" defValue="null">
+      <choices>
+        <type name="string">
+          <description>ウィジェットの幅はピクセル (px) およびパーセント (%) で設定できます (%)。</description>
+        </type>
+        <type name="number">
+          <description>ウィジェットの幅は数値としてピクセルで設定できます。</description>
+        </type>
+        <choice name="null" type="object">
+          <description>他の幅が定義されていない場合、データがフィットするよう伸縮します。</description>
+        </choice>
+      </choices>
+      <description>コントロールの幅を取得または設定します。</description>
+      <codeSamples><![CDATA[  
+            $("#splitter").igSplitter({
+                width: "25%"
+            });
+            
+            //Get
+            var width = $("#splitter").igSplitter('option', 'width');
+            
+            //Set
+            $("#splitter").igSplitter('option', 'width', 800);
+      ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="collapsed" cancel="false">
+      <description>縮小が実行された後に発生します。 <![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、スプリッター インスタンスへの参照を取得します。<![CDATA[<br/>]]>				ui.index を使用して、縮小されたパネルのインデックスを取得します。</description>
+      <codeSamples><![CDATA[  
+        //Bind
+        $(document).delegate(".selector", "igsplittercollapsed", function (evt, ui) {
+            //return reference to igSplitter
+            ui.owner;
+            // return index of collapsed panel
+            ui.index;
+        });
+ 
+        //Initialize
+        $(".selector").igSplitter({
+            collapsed: function(evt, ui) {...}
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="expanded" cancel="false">
+      <description>展開が実行された後に発生します。 <![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、スプリッター インスタンスへの参照を取得します。<![CDATA[<br/>]]>				ui.index を使用して、展開されたパネルのインデックスを取得します。</description>
+      <codeSamples><![CDATA[  
+        //Bind
+        $(document).delegate(".selector", "igsplitterexpanded", function (evt, ui) {
+            //return reference to igSplitter
+            ui.owner;
+            // return index of expanded panel
+            ui.index;
+        });
+ 
+        //Initialize
+        $(".selector").igSplitter({
+            expanded: function(evt, ui) {...}
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="layoutRefreshed" cancel="false">
+      <description>ブラウザーのサイズ変更によって、パネルが更新された後に発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、スプリッター インスタンスへの参照を取得します。</description>
+      <codeSamples><![CDATA[
+        //Bind
+        $(document).delegate(".selector", "igsplitterlayoutrefreshed", function (evt, ui) {
+            //reference to igSplitter
+            ui.owner;
+        });
+ 
+        //Initialize
+        $(".selector").igSplitter({
+            layoutRefreshed: function(evt, ui) {...}
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="layoutRefreshing" cancel="true">
+      <description>ブラウザーのサイズ変更によって、パネルが更新される前に発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、スプリッター インスタンスへの参照を取得します。</description>
+      <codeSamples><![CDATA[
+        //Bind
+        $(document).delegate(".selector", "igsplitterlayoutrefreshing", function (evt, ui) {
+            //reference to igSplitter
+            ui.owner;
+        });
+ 
+        //Initialize
+        $(".selector").igSplitter({
+            layoutRefreshing: function(evt, ui) {...}
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="resizeEnded" cancel="false">
+      <description>スプリッター バーの移動が実行された後に発生します。 <![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、スプリッター インスタンスへの参照を取得します。</description>
+      <codeSamples><![CDATA[  
+        //Bind
+        $(document).delegate(".selector", "igsplitterresizeended", function (evt, ui) {
+            //return reference to igSplitter
+            ui.owner;
+        });
+ 
+        //Initialize
+        $(".selector").igSplitter({
+            resizeEnded: function(evt, ui) {...}
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="resizeStarted" cancel="false">
+      <description>スプリッター バーの移動が実行される前に発生します。 <![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、スプリッター インスタンスへの参照を取得します。</description>
+      <codeSamples><![CDATA[  
+        //Bind
+        $(document).delegate(".selector", "igsplitterresizestarted", function (evt, ui) {
+            //return reference to igSplitter
+            ui.owner;
+        });
+ 
+        //Initialize
+        $(".selector").igSplitter({
+            resizeStarted: function(evt, ui) {...}
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="resizing" cancel="true">
+      <description>スプリッター バーの移動が実行されているときに発生します。 <![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、スプリッター インスタンスへの参照を取得します。</description>
+      <codeSamples><![CDATA[  
+        //Bind
+        $(document).delegate(".selector", "igsplitterresizing", function (evt, ui) {
+            //return reference to igSplitter
+            ui.owner;
+        });
+ 
+        //Initialize
+        $(".selector").igSplitter({
+            resizing: function(evt, ui) {...}
+        });
+      ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="bar" value="ui-igsplitter-splitbar">スプリッターの分割バーに適用されるクラス。</class>
+    <class name="barActive" value="ui-igsplitter-splitbar-focus ui-state-focus">分割バーのフォーカス状態のスタイル設定を定義するクラス。</class>
+    <class name="barCollapsed" value="ui-igsplitter-splitbar-collapsed">分割バーの縮小状態のスタイル設定を定義するクラス。</class>
+    <class name="barHover" value="ui-igsplitter-splitbar-hover ui-state-hover">分割バーのホバー状態のスタイル設定を定義するクラス。</class>
+    <class name="barInvalid" value="ui-igsplitter-splitbar-invalid">分割バーの無効な状態のスタイル設定を定義するクラス。</class>
+    <class name="barNormal" value="ui-igsplitter-splitbar-default ui-state-default">分割バーのデフォルト状態のスタイル設定を定義するクラス。</class>
+    <class name="collapseButtonDefault" value="ui-state-default">ボタンのデフォルト状態のスタイル設定を定義するクラス。</class>
+    <class name="collapseButtonHover" value="ui-igsplitter-collapse-button-hover ui-state-hover">ボタンのホバー状態のスタイル設定を定義するクラス。</class>
+    <class name="collapseButtonPressed" value="ui-igsplitter-collapse-button-pressed">ボタンの押された状態のスタイル設定を定義するクラス。</class>
+    <class name="collapseButtonSingle" value="ui-igsplitter-collapse-single-button">単一の場合に分割バーのボタンに適用されるクラス。</class>
+    <class name="horizontalCollapseButtonLeftCollapsed" value="ui-igsplitter-collapse-button-horizontal-left">縮小された場合に分割バーの左の水平縮小ボタンに適用されるクラス。</class>
+    <class name="horizontalCollapseButtonLeftCollapsedIcon" value="ui-icon ui-icon-triangle-1-s">水平方向の右縮小されたボタン アイコンを定義するクラス。</class>
+    <class name="horizontalCollapseButtonLeftExpanded" value="ui-igsplitter-collapse-button-horizontal-left">展開された場合に分割バーの左の水平縮小ボタンに適用されるクラス。</class>
+    <class name="horizontalCollapseButtonLeftExpandedIcon" value="ui-icon ui-icon-triangle-1-n">水平方向の左展開されたボタン アイコンを定義するクラス。</class>
+    <class name="horizontalCollapseButtonRightCollapsed" value="ui-igsplitter-collapse-button-horizontal-right">縮小された場合に分割バーの右の水平縮小ボタンに適用されるクラス。</class>
+    <class name="horizontalCollapseButtonRightCollapsedIcon" value="ui-icon ui-icon-triangle-1-n">水平方向の右縮小されたボタン アイコンを定義するクラス。</class>
+    <class name="horizontalCollapseButtonRightExpanded" value="ui-igsplitter-collapse-button-horizontal-right">展開された場合に分割バーの右の水平縮小ボタンに適用されるクラス。</class>
+    <class name="horizontalCollapseButtonRightExpandedIcon" value="ui-icon ui-icon-triangle-1-s">水平方向の右展開されたボタン アイコンを定義するクラス。</class>
+    <class name="horizontalPanel" value="ui-igsplitter-panel-horizontal ui-widget-content">スプリッターの水平パネルに適用されるクラス。</class>
+    <class name="noScroll" value="ui-igsplitter-no-scroll">幅が 0 の場合、パネル スクロールを無効にするクラス。</class>
+    <class name="resizeHandler" value="ui-igsplitter-splitbar-resize-handler">分割バーのサイズ変更ハンドラーに適用されるクラス。</class>
+    <class name="resizeHandlerInner" value="ui-igsplitter-splitbar-resize-handler-inner">分割バーの内部のサイズ変更ハンドラーに適用されるクラス。</class>
+    <class name="splitter" value="ui-igsplitter ui-widget ui-widget-content">最上位のコンテナー要素に適用されるクラス。</class>
+    <class name="verticalCollapseButtonLeftCollapsed" value="ui-igsplitter-collapse-button-vertical-left">縮小された場合に分割バーの左の垂直縮小ボタンに適用されるクラス。</class>
+    <class name="verticalCollapseButtonLeftCollapsedIcon" value="ui-icon ui-icon-triangle-1-e">垂直方向の左縮小されたボタン アイコンを定義するクラス。</class>
+    <class name="verticalCollapseButtonLeftExpanded" value="ui-igsplitter-collapse-button-vertical-left">展開された場合に分割バーの左の垂直縮小ボタンに適用されるクラス。</class>
+    <class name="verticalCollapseButtonLeftExpandedIcon" value="ui-icon ui-icon-triangle-1-w">垂直方向の左展開されたボタン アイコンを定義するクラス。</class>
+    <class name="verticalCollapseButtonRightCollapsed" value="ui-igsplitter-collapse-button-vertical-right">縮小された場合に分割バーの右の垂直ボタンに適用されるクラス。</class>
+    <class name="verticalCollapseButtonRightCollapsedIcon" value="ui-icon ui-icon-triangle-1-w">垂直方向の右縮小されたボタン アイコンを定義するクラス。</class>
+    <class name="verticalCollapseButtonRightExpanded" value="ui-igsplitter-collapse-button-vertical-right">展開された場合に分割バーの右の垂直縮小ボタンに適用されるクラス。</class>
+    <class name="verticalCollapseButtonRightExpandedIcon" value="ui-icon ui-icon-triangle-1-e">垂直方向の右展開されたボタン アイコンを定義するクラス。</class>
+    <class name="verticalPanel" value="ui-igsplitter-panel-vertical ui-widget-content">スプリッターの垂直パネルに適用されるクラス。</class>
+  </classes>
+  <methods>
+    <method name="collapseAt">
+      <description>指定したパネルを縮小します。</description>
+      <codeSamples><![CDATA[  
+        $(".selector").igSplitter("collapseAt", 0);
+      ]]></codeSamples>
+      <param name="index" type="object" optional="false">				縮小するパネルのインデックスを指定します。</param>
+    </method>
+    <method name="destroy">
+      <description>デストラクター。</description>
+      <codeSamples><![CDATA[  
+        $(".selector").igSplitter("destroy");
+      ]]></codeSamples>
+    </method>
+    <method name="expandAt">
+      <description>指定したパネルを展開します。</description>
+      <codeSamples><![CDATA[  
+      $(".selector").igSplitter("expandAt", 1);
+      ]]></codeSamples>
+      <param name="index" type="object" optional="false">				展開するパネルのインデックスを指定します。</param>
+    </method>
+    <method name="firstPanel">
+      <description>最初のパネルの jQuery 要素を取得します。</description>
+      <codeSamples><![CDATA[  
+      var panel = $(".selector").igSplitter("firstPanel");]]></codeSamples>
+      <returns returnType="object">				最初のパネル要素の jQuery オブジェクトを返します。</returns>
+    </method>
+    <method name="refreshLayout">
+      <description>正しく描画するには、スプリッターが描画された後にレイアウトを更新できます。</description>
+      <codeSamples><![CDATA[ $(".selector").igSplitter("refreshLayout");  ]]></codeSamples>
+    </method>
+    <method name="secondPanel">
+      <description>第 2 のパネルの jQuery 要素を取得します。</description>
+      <codeSamples><![CDATA[  
+        var panel = $(".selector").igSplitter("secondPanel");
+      ]]></codeSamples>
+      <returns returnType="object">				第 2 のパネル要素の jQuery オブジェクトを返します。</returns>
+    </method>
+    <method name="setFirstPanelSize">
+      <description>スプリッターが描画された後に最初のパネルの新しいサイズを設定できます。</description>
+      <codeSamples><![CDATA[ 
+            $(".selector").igSplitter("setFirstPanelSize", 100);
+          ]]></codeSamples>
+      <param name="size" type="object" optional="false">			最初のパネルの新しいサイズを指定します。</param>
+    </method>
+    <method name="setSecondPanelSize">
+      <description>スプリッターが描画された後に第 2 のパネルの新しいサイズを設定できます。</description>
+      <codeSamples><![CDATA[ 
+            $(".selector").igSplitter("setSecondPanelSize", 100);
+          ]]></codeSamples>
+      <param name="size" type="object" optional="false">			第 2 のパネルの新しいサイズを指定します。</param>
+    </method>
+    <method name="widget">
+      <description>このウィジェットを表す要素を返します。</description>
+      <codeSamples><![CDATA[  
+      var widget = $(".selector").igSplitter("widget");
+
+      ]]></codeSamples>
+      <returns returnType="object">				このウィジェットを表す要素を返します。</returns>
+    </method>
+  </methods>
+</widget>

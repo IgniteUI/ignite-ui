@@ -1,0 +1,205 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.WorksheetRegion" version="">
+  <overview>
+    <description>ワークシートのセルの長方形領域を表します。</description>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.WorksheetRegion" isConstructor="true" overloadId="0">
+      <description><![CDATA[<a href="ig.excel.WorksheetRegion.html">WorksheetRegion</a> クラスの新しいインスタンスを初期化します。]]></description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">ワークシートは null です。</exception>
+        <exception name="ig.InvalidOperationException">firstRow が lastRow より大きいか、firstColumn が lastColumn より大きいです。</exception>
+        <exception name="ig.ArgumentOutOfRangeException">指定された行または列インデックスは、有効な行または列領域の外にあります。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="worksheet" type="ig.excel.Worksheet" optional="false">領域が置かれるワークシート。</param>
+      <param name="firstRow" type="number" optional="false">領域の最初の行のインデックス。</param>
+      <param name="firstColumn" type="number" optional="false">領域の最初の列のインデックス。</param>
+      <param name="lastRow" type="number" optional="false">領域の最後の行のインデックス。</param>
+      <param name="lastColumn" type="number" optional="false">領域の最後の列のインデックス。</param>
+    </method>
+    <method name="applyArrayFormula">
+      <description>配列数式をセルの領域に適用します。</description>
+      <remarks><![CDATA[<p class="body">
+    値は、領域が属する <a href="ig.excel.Workbook.html">Workbook</a> の <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> に基づいて解析されます。領域の <a href="ig.excel.WorksheetRegion.html#methods:worksheet">WorksheetRegion.worksheet</a> が親コレクションから削除された場合、A1 CellReferenceMode は数式を解析するために使用されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.ArrayFormula" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">値は null または空です。</exception>
+        <exception name="ig.excel.FormulaParseException">値は有効な数式ではありません。</exception>
+        <exception name="ig.InvalidOperationException">この領域は、配列数式または領域の外に広がるデータ テーブルを含みます。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">解析および領域に適用するための配列数式。</param>
+    </method>
+    <method name="applyFormula">
+      <description>数式をセルの領域に適用します。</description>
+      <remarks><![CDATA[<p class="body">
+    値は、領域が属する <a href="ig.excel.Workbook.html">Workbook</a> の <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> に基づいて解析されます。領域の <a href="ig.excel.WorksheetRegion.html#methods:worksheet">WorksheetRegion.worksheet</a> が親コレクションから削除された場合、A1 CellReferenceMode は数式を解析するために使用されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Formula" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">値は null または空です。</exception>
+        <exception name="ig.excel.FormulaParseException">値は有効な数式ではありません。</exception>
+        <exception name="ig.InvalidOperationException">この領域は、配列数式または領域の外に広がるデータ テーブルを含みます。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">解析および領域に適用するための数式。</param>
+    </method>
+    <method name="equals">
+      <description><![CDATA[指定した値がこの <a href="ig.excel.WorksheetRegion.html">WorksheetRegion</a> 値と等しいであるかどうかを決定します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="obj" type="object" optional="false">等価をテストするための値。</param>
+    </method>
+    <method name="firstColumn">
+      <description>領域の最初の列のインデックスを取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">領域の最初の列のインデックス。</returns>
+    </method>
+    <method name="firstRow">
+      <description>領域の最初の行のインデックスを取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">領域の最初の行のインデックス。</returns>
+    </method>
+    <method name="formatAsTable" overloadId="0">
+      <description><![CDATA[領域をテーブルとして書式設定し、関連付けられた <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> を <a href="ig.excel.Worksheet.html#methods:tables.0">Worksheet.tables</a> コレクションに追加します。]]></description>
+      <remarks><![CDATA[<p class="body">
+    このテーブルを作成すると、<a href="ig.excel.Workbook.html#methods:defaultTableStyle.0">Workbook.defaultTableStyle</a> は <seealso cref="P:Infragistics.Documents.Excel.WorksheetTable.Style"/> の値に適用されます。
+    </p>
+    <p class="body">
+    tableHasHeaders が True である場合、このテーブルを作成すると、列名はヘッダー行のセルから取り込まれます。False の場合、列名が生成されてヘッダー行のセルがワークシートに挿入されます。
+    </p>
+    <p class="body">
+    列の名前は、親 WorksheetTable 内における一意の名前です。テーブルの作成時に同名の列が 2 つ以上存在する場合、各列を一意に識別できるように 2 番目以降の重複列名の末尾に番号が振られていきます。ヘッダー行のセルのなかに文字列以外の値を持つものがある場合、その値は文字列 (そのセルの現在の表示テキスト) に変換されます。ヘッダー行のセルに値を持たないものがある場合、それらのセルには生成された列名が与えられます。
+    </p>
+    <p class="body">
+    この領域に収めきれない結合セル領域がある場合、そうしたセル領域はワークシートから除外され、結合領域のセルがすべて収まるようにテーブル領域が拡張されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" />
+        <seealso type="ig.excel.Worksheet" method="tables" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="name" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTable" method="isHeaderRowVisible" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableCollection" method="add" overloadId="1" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[この領域には、別の <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> のセルが 1 つ以上含まれています。]]></exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[この領域には、マルチセルの <a href="ig.excel.ArrayFormula.html">ArrayFormula</a> が適用されるセルが 1 つ以上含まれています。]]></exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[この領域には、<a href="ig.excel.WorksheetDataTable.html">WorksheetDataTable</a> の一部であるセルが 1 つ以上含まれています。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="tableHasHeaders" type="boolean" optional="false">この領域の一番上の行にテーブルのヘッダーが含まれているかどうかを示す値です。</param>
+      <returns returnType="ig.excel.WorksheetTable"><![CDATA[作成された <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> は、この領域の書式設定付きテーブルを表します。]]></returns>
+    </method>
+    <method name="formatAsTable" overloadId="1">
+      <description><![CDATA[領域をテーブルとして書式設定し、関連付けられた <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> を <a href="ig.excel.Worksheet.html#methods:tables.0">Worksheet.tables</a> コレクションに追加します。]]></description>
+      <remarks><![CDATA[<p class="body">
+    このテーブルを作成すると、指定した tableStyle は <seealso cref="P:Infragistics.Documents.Excel.WorksheetTable.Style"/> の値に適用されます。
+    </p>
+    <p class="body">
+    tableHasHeaders が True である場合、このテーブルを作成すると、列名はヘッダー行のセルから取り込まれます。False の場合、列名が生成されてヘッダー行のセルがワークシートに挿入されます。
+    </p>
+    <p class="body">
+    列の名前は、親 WorksheetTable 内における一意の名前です。テーブルの作成時に同名の列が 2 つ以上存在する場合、各列を一意に識別できるように 2 番目以降の重複列名の末尾に番号が振られていきます。ヘッダー行のセルのなかに文字列以外の値を持つものがある場合、その値は文字列 (そのセルの現在の表示テキスト) に変換されます。ヘッダー行のセルに値を持たないものがある場合、それらのセルには生成された列名が与えられます。
+    </p>
+    <p class="body">
+    この領域に収めきれない結合セル領域がある場合、そうしたセル領域はワークシートから除外され、結合領域のセルがすべて収まるようにテーブル領域が拡張されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" />
+        <seealso type="ig.excel.Worksheet" method="tables" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="name" overloadId="0" />
+        <seealso type="ig.excel.Workbook" method="customTableStyles" overloadId="0" />
+        <seealso type="ig.excel.Workbook" method="standardTableStyles" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTable" method="style" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTable" method="isHeaderRowVisible" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableCollection" method="add" overloadId="1" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException"><![CDATA[指定した tableStyle が、<a href="ig.excel.Workbook.html#methods:customTableStyles.0">Workbook.customTableStyles</a> または <a href="ig.excel.Workbook.html#methods:standardTableStyles.0">Workbook.standardTableStyles</a> コレクションに存在しません。]]></exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[この領域には、別の <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> のセルが 1 つ以上含まれています。]]></exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[この領域には、マルチセルの <a href="ig.excel.ArrayFormula.html">ArrayFormula</a> が適用されるセルが 1 つ以上含まれています。]]></exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[この領域には、<a href="ig.excel.WorksheetDataTable.html">WorksheetDataTable</a> の一部であるセルが 1 つ以上含まれています。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="tableHasHeaders" type="boolean" optional="false">この領域の一番上の行にテーブルのヘッダーが含まれているかどうかを示す値です。</param>
+      <param name="tableStyle" type="ig.excel.WorksheetTableStyle" optional="false"><![CDATA[このテーブルに適用する <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a>、または <a href="ig.excel.Workbook.html#methods:defaultTableStyle.0">Workbook.defaultTableStyle</a> を使用する場合は null 値になります。]]></param>
+      <returns returnType="ig.excel.WorksheetTable"><![CDATA[作成された <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> は、この領域の書式設定付きテーブルを表します。]]></returns>
+    </method>
+    <method name="getBoundsInTwips" overloadId="0">
+      <description>領域の境界をトゥイップで取得します（ポイントの 1/20）。</description>
+      <remarks><![CDATA[<p class="body">
+    このメソッドによって返される境界は、ワークシートの現在の構成に限って有効です。
+    領域の前の行または列のサイズが変更されると、これらの境界は領域の位置を反映しません。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="object">ワークシートの領域の境界。 数値を持つ 'x'、'y'、'width'、'height'、'left'、'top'、'right'、および 'bottom' プロパティがあるオブジェクトです。</returns>
+    </method>
+    <method name="getBoundsInTwips" overloadId="1">
+      <description>領域の境界をトゥイップで取得します（ポイントの 1/20）。</description>
+      <remarks><![CDATA[<p class="body">
+    このメソッドによって返される境界は、ワークシートの現在の構成に限って有効です。
+    領域の前の行または列のサイズが変更されると、これらの境界は領域の位置を反映しません。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="options" type="ig.excel.PositioningOptions" optional="false">領域の境界線を取得するときに使用するオプション。</param>
+      <returns returnType="object">ワークシートの領域の境界。 数値を持つ 'x'、'y'、'width'、'height'、'left'、'top'、'right'、および 'bottom' プロパティがあるオブジェクトです。</returns>
+    </method>
+    <method name="getHashCode">
+      <description><![CDATA[<a href="ig.excel.WorksheetRegion.html">WorksheetRegion</a> のハッシュ コードを取得します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="lastColumn">
+      <description>領域の最後の列のインデックスを取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">領域の最後の列のインデックス。</returns>
+    </method>
+    <method name="lastRow">
+      <description>領域の最後の行のインデックスを取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">領域の最後の行のインデックス。</returns>
+    </method>
+    <method name="toString" overloadId="0">
+      <description>領域のセルの範囲の文字列表現を取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">領域のセルの範囲の文字列表現。</returns>
+    </method>
+    <method name="toString" overloadId="1">
+      <description>領域のセルの範囲の文字列表現を取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">セル参照を生成するために使用されるモード。</param>
+      <param name="includeWorksheetName" type="boolean" optional="false">領域アドレスにワークシート名を含むかどうかを示す値。</param>
+      <returns returnType="string">領域のセルの範囲の文字列表現。</returns>
+    </method>
+    <method name="toString" overloadId="2">
+      <description>領域のセルの範囲の文字列表現を取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">セル参照を生成するために使用されるモード。</param>
+      <param name="includeWorksheetName" type="boolean" optional="false">領域アドレスにワークシート名を含むかどうかを示す値。</param>
+      <param name="useRelativeColumn" type="boolean" optional="false">領域内のセルの列アドレスを使用するかどうかを示す値。</param>
+      <param name="useRelativeRow" type="boolean" optional="false">領域内のセルの行アドレスを使用するかどうかを示す値。</param>
+      <returns returnType="string">領域のセルの範囲の文字列表現。</returns>
+    </method>
+    <method name="worksheet">
+      <description>領域が置かれるワークシートを取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.Worksheet">領域が存在するワークシート、または領域がワークシートから外れてしまっている場合は null 値が返されます。</returns>
+    </method>
+  </methods>
+</class>

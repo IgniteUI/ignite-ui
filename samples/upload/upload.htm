@@ -1,0 +1,66 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta charset="UTF-8" />
+	<title>Infragistics jQuery Browse Button</title>
+	<link type="text/css" href="../../../Source/ClientUI/themes/default/ig.ui.browsebutton.css" rel="stylesheet" />
+	<link type="text/css" href="../../../Source/ClientUI/themes/default/ig.ui.fileupload.css" rel="stylesheet" />
+	<script type="text/javascript" src="http://code.jquery.com/jquery-1.4.2.js"></script>
+    <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.2/jquery-ui.js"></script>	
+	<script type="text/javascript" src="../../../Source/ClientUI/js/ig.ui.browsebutton.js"></script>
+    <script type="text/javascript" src="../../../Source/ClientUI/js/ig.ui.fileupload.js"></script>
+	<link type="text/css" href="../demos.css" rel="stylesheet" />
+	<script type="text/javascript">
+
+	    $(function () {
+            $("#fileuploader").igUpload({
+                autostartupload:true,
+	            width: 80,
+	            height: 20,
+	            fileselect: function (e, fd) {
+	                alert(fd.filePath);
+	            }
+	        });
+
+	        $("#fileuploader").igUpload('option', 'label', 'Upload');
+	        //	        $("#fileuploader").igUpload({
+	        //	            sources: ["http://medias.jilion.com/sublimevideo/dartmoor.mov",
+	        //						"http://medias.jilion.com/sublimevideo/dartmoor.mp4",
+	        //						"http://medias.jilion.com/sublimevideo/dartmoor.webm",
+	        //						"http://medias.jilion.com/sublimevideo/dartmoor.ogv"
+	        //				],
+	        //	            width: '480',
+	        //	            height: '220',
+	        //	            fullscreen: true,
+	        //	            browserControls: true
+	        //	        });
+	        //$('#main').draggable();
+	        var i = 0;
+	        $('#Div1').bind('click', function t(e) { $('#Div1').html(i++) });
+	        $.ajax({
+	            url: "http://www.google.bg",
+	            //type: "GET",
+	            dataType: 'text', //json
+	            complete: function (data, textStatus, XMLHttpRequest) {
+	                //alert(textStatus);
+	            }
+	        });
+	        test: function (file) {
+	            return file.replace(/.*(\/|\\)/, "");
+	        };	        
+	    });
+	</script>
+</head>
+<body>
+<div id="main">
+    <div id="fileuploader"></div>
+    <div style="clear:both; height:10px;">&nbsp;</div>
+    <div id="fileuploader2"></div>
+
+    <div id="Div1">test</div>
+
+    <div id="status" style="margin:100px;border:solid 1px red;"></div>
+</div>
+</body>
+</html>
+

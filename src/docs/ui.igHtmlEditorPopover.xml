@@ -1,0 +1,86 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<widget name="ui.igHtmlEditorPopover" version="">
+  <overview>
+    <description>
+    </description>
+    <screenshot src="" />
+    <codeSamples><![CDATA[  ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.ui.shared.js</dependency>
+    <dependency>infragistics.ui.toolbarbutton.js</dependency>
+    <dependency>infragistics.ui.toolbar.js</dependency>
+    <dependency>infragistics.ui.popover.js</dependency>
+    <dependency>infragistics.ui.splitbutton.js</dependency>
+    <dependency>infragistics.ui.colorpicker.js</dependency>
+    <dependency>infragistics.ui.colorpickersplitbutton.js</dependency>
+    <dependency>infragistics.datasource.js</dependency>
+    <dependency>infragistics.ui.combo.js</dependency>
+    <dependency>infragistics.ui.dialog.js</dependency>
+    <dependency>infragistics.ui.htmleditor-en.js</dependency>
+    <dependency>infragistics.ui.toolbar-en.js</dependency>
+  </dependencies>
+  <options>
+    <option name="isHidden" type="bool" defValue="true">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="item" type="object" defValue="null">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="target" type="object" defValue="null">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="apply" cancel="false">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="cancel" cancel="false">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="hide" cancel="false">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="show" cancel="false">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="igHtmlEditorPropertiesDialog" value="ui-ightmleditor-dialog">
+    </class>
+    <class name="igHtmlEditorPropertiesDialogContainer" value="ui-ightmleditor-dialog-container">
+    </class>
+  </classes>
+  <methods>
+    <method name="hide">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="show">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="item" type="object" optional="false">
+      </param>
+    </method>
+  </methods>
+</widget>

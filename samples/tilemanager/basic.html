@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8" />
+	<title>Ignite UI Tile Manager - basic markup sample</title>
+	<link type="text/css" href="../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />	
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.tilemanager.css" rel="stylesheet" />
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.layout.css" rel="stylesheet" />
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.splitter.css" rel="stylesheet" />
+    
+	<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.9.0/jquery.min.js"></script>
+	<script type="text/javascript" src="http://code.jquery.com/ui/1.9.2/jquery-ui.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.layoutmanager.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.splitter.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.tilemanager.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.tilemanager-en.js"></script>
+	<style type="text/css">
+		#dashboard {
+			width: 75%;
+			height: 600px;
+			position: absolute;
+			top: 75px;
+			left: 50%;
+			margin-left: -37.5%
+		}
+	
+		.ui-igtile-minimized {
+			color: blue;
+			text-align: center;
+			font-size: 20px;
+			line-height: 166px;
+		}
+		
+		.ui-igtile-maximized {
+			color: red;
+			text-align: center;
+			line-height: 566px;
+		}
+	</style>
+	<script type="text/javascript">
+		$(document).ready(function () {
+			$('#dashboard').igTileManager();
+		});
+	</script>
+</head>
+<body class="gradient">
+	<div id="dashboard" style="">
+		<div>
+			Tile 1
+		</div>
+		<div>
+			Tile 2
+		</div>
+		<div>
+			Tile 3
+		</div>		
+		<div>
+			Tile 4
+		</div>
+		<div>
+			Tile 5
+		</div>
+		<div>
+			Tile 6
+		</div>
+		<div>
+			Tile 7
+		</div>
+		<div>
+			Tile 8
+		</div>
+		<div>
+			Tile 9
+		</div>
+	</div>
+</body>
+</html>

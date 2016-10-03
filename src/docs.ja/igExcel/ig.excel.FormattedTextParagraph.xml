@@ -1,0 +1,63 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.FormattedTextParagraph" version="">
+  <overview>
+    <description>FormattedText 内の段落を表します。</description>
+    <seealsos />
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="alignment" overloadId="0">
+      <description>この段落の配置を取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="alignment" overloadId="1">
+      <description>この段落の配置を設定します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.HorizontalTextAlignment" optional="false">
+      </param>
+    </method>
+    <method name="formattedText">
+      <description>この段落の所属する FormattedText が返されます。この段落が親の書式付きテキストから削除されている場合は null 値が返されます。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="startIndex">
+      <description>全体的な書式付きテキストにおけるこの段落の先頭文字の0 から始まるインデックスを取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="unformattedString" overloadId="0">
+      <description>この段落の生文字列を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    新たに割り当てた書式設定のない文字列が以前の書式未設定文字列よりも短い場合、新たな値のデータ範囲から外れる書式設定はすべて失われます。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">指定された値は null 文字列です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">書式化されていない文字列。</returns>
+    </method>
+    <method name="unformattedString" overloadId="1">
+      <description>この段落の生文字列を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    新たに割り当てた書式設定のない文字列が以前の書式未設定文字列よりも短い場合、新たな値のデータ範囲から外れる書式設定はすべて失われます。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">指定された値は null 文字列です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+      </param>
+      <returns returnType="string">書式化されていない文字列。</returns>
+    </method>
+  </methods>
+</class>

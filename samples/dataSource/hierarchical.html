@@ -1,0 +1,68 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<title> Infragistics jQuery Data Source - Hierarchical Data Source binding to remote data </title> 
+	<script type="text/javascript" src="http://code.jquery.com/jquery-1.4.3.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.dataSource.js"></script>
+	<link type="text/css" href="../demos.css" rel="stylesheet" />
+	<script type="text/javascript"> 
+
+		 $(document).ready(function () {
+			
+			var processResponse = function (success, error) {
+
+				if (success) {
+				
+					this.bindChildren("/root:AFG/childBand1");
+					debugger;
+				} else {
+					alert(error);
+				}
+			};
+			
+			// one way to define the hierarchical data source is through a schema
+			// schema is optional below 
+			
+			// FOREIGN KEYS MUST ALWAYS BE AUTOMATICALLY INCLUDED IN THE SCHEMA, EVEN IF THEY AREN'T EXPLICITLY DEFINED !!! 
+			var band = new $.ig.Band({id: "childBand1", primaryKey: "ID", 
+			foreignKey: "CountryCode", 
+			dataSource: "/demos/server/cities.php",
+			schema: {searchField: "records", fields: [{name: "ID"}, {name: "Name"}, {name: "Population"}, {name: "CountryCode"}] }});
+			
+// thirdLevelBand = new $.ig.Band({id: "childBand2", path: "children", parentId: "childBand1", primaryKey: "something", schema: {searchField: "children", fields: [{name: "ID"}, {name: "Name"}, {name: "Population"}] }});
+			
+			var ds1 = new $.ig.HierarchicalDataSource({
+				autogenerate: false,
+				initialDataBindDepth: 10,
+				childbands:[
+					band
+					/* {schema: {searchField: "children", fields: [{name: "ID"}, {name: "Name"}, {name: "Population"}] }, localSchemaTransform: true} */
+					 /* {path: "children.streets", fields: [ { name: "CityName" } ] } */
+				],
+				callback: processResponse,
+				dataSource: "/demos/server/server.php",
+				primaryKey: "Code",
+				schema: {searchField: "records", fields: [{name: "Code"}, {name: "Name"}]},
+				// paging, filtering, sorting options. If child bands don't have defined, they will be inherited from the parent. 
+			});
+		
+			// another way is to define relations 
+			// but then what happens to the schema ? should we have an hierarchical schema control ? 
+			// "Code" is assumed to be the primary key, and "CountryCode" is assumed to be the foreign key
+			
+			/*
+			var rel1 = {childDataSourceID: "", parentDataSourceID: "", parentDataSourcePath: "", childDataSourcePath: "children", parentFields: "Code", childFields: "CountryCode" }; 
+			ds1.addRelation(rel1);
+			*/
+			
+			ds1.dataBind(); 
+			
+		});
+		
+	</script>
+</head>
+<body>
+<div id="div1"></div>
+</body>
+</html>

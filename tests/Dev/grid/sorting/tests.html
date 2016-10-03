@@ -1,0 +1,1626 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta charset="UTF-8" />
+	<title>Infragistics jQuery Client Grid - igGridSorting QUnit tests  </title>
+	<link type="text/css" href="../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
+
+	<link type="text/css" href="../../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
+
+	<script type="text/javascript" src="DB.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/jquery/dist/jquery.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/jquery-tmpl/jquery.tmpl.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/jquery-ui/jquery-ui.js"></script>
+
+
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.popover-en.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.notifier-en.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+	<!--<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.datasource.js"></script>-->
+	<script type="text/javascript" src="../../../../builds/javascript/tests/instrumentedfiles/infragistics.datasource.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.templating.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.shared.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.popover.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.notifier.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.framework.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.shared.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.hierarchical.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.editors.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.updating.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.tooltips.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.summaries.js"></script>
+	<!--The control source is instrumented and used by the Istnabul to generated code coverage.
+	To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instrument'. -->
+	<!--<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.sorting.js"></script>-->
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.sorting.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.selection.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.rowselectors.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.resizing.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.paging.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.groupby.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.multicolumnheaders.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.hiding.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.featurechooser.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.filtering.js"></script>
+
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/simulate/simulate.js"></script>
+
+	<style type="text/css">
+		body {
+			font-size: 0.75em;
+		}
+	</style>
+	<script src="http://www.igniteui.com/data-files/northwind.js"></script>
+	<script type="text/javascript">
+		var grid1Loaded = false, grid2Loaded = false, grid3Loaded = false, grid4Loaded = false, started = false;
+		var url = "http://igniteui.com/api/products?callback=?";
+		var jsonp = new $.ig.JSONPDataSource({ dataSource: url, responseDataKey: "d.results" });
+		var jsonp2 = new $.ig.JSONPDataSource({ dataSource: url, responseDataKey: "d.results" });
+		var jsonp3 = new $.ig.JSONPDataSource({ dataSource: url, responseDataKey: "d.results" });
+		var jsonp4 = new $.ig.JSONPDataSource({ dataSource: url, responseDataKey: "d.results" });
+
+		var isInitialized = false,
+			timeout = 500,
+			gridColumns = [
+				{
+					key: 'CustomerID',
+					headerText: 'CustomerID',
+					width: null,
+					dataType: 'number'
+				},
+				{
+					key: 'TerritoryID',
+					headerText: 'TerritoryID',
+					width: null,
+					dataType: 'number'
+				},
+				{
+					key: 'AccountNumber',
+					headerText: 'AccountNumber',
+					width: null,
+					dataType: 'string'
+				},
+				{
+					key: 'ModifiedDate',
+					headerText: 'ModifiedDate',
+					width: null,
+					dataType: 'date'
+				},
+				{
+					key: 'GeneratedSales',
+					headerText: 'GeneratedSales',
+					width: null,
+					dataType: 'number'
+				}
+			];
+
+		$(document).ready(function () {
+			/***** Multi-row-layout testing ******/
+			module("Multi-row-layout with SORTING", {
+				setup: function () {
+
+				},
+				teardown: function () {
+					$('#grid_mrl').remove();
+				}
+			});
+			test("Test single sorting with MRL", function () {
+				var gridId = 'grid_mrl', colKey = "ProductDescription",
+					rk = gridId + "_" + colKey, $grid;
+				$grid = createMrlGrid();
+				// sort column ProductDescription
+				$('#' + rk).trigger('click');
+				testHighlightedDataCells(gridId, colKey);
+				testHeaderCells(gridId, [{ key: colKey, dir: 'asc' }]);
+				// test unsorting
+				$grid.igGridSorting("unsortColumn", colKey);
+				testHighlightedDataCells(gridId, null);
+				testHeaderCells(gridId);
+				// sort UnitPrice
+				colKey = "UnitPrice";
+				$grid.igGridSorting("sortColumn", colKey);
+				testHighlightedDataCells(gridId, colKey);
+				testHeaderCells(gridId, [{ key: colKey, dir: 'asc' }]);
+			});
+			test("Test multi sorting with MRL", function () {
+				var gridId = 'grid_mrl', sortedCols = [], i, $grid;
+				$grid = createMrlGrid({
+					features: [
+							{
+								name: "Sorting",
+								mode: "multi"
+							}
+					]
+				});
+				sortedCols.push({
+					key: "ProductDescription",
+					dir: "desc"
+				});
+				sortedCols.push({
+					key: "ProductID",
+					dir: "desc"
+				});
+				for (i = 0; i < sortedCols.length; i++) {
+					$grid.igGridSorting("sortColumn", sortedCols[i].key, sortedCols[i].dir);
+				}
+				testHighlightedDataCells(gridId,
+										sortedCols[sortedCols.length - 1].key,
+										sortedCols[sortedCols.length - 1].dir);
+				testHeaderCells(gridId, sortedCols);
+				$grid.igGridSorting("unsortColumn", sortedCols[0].key);
+				sortedCols.splice(0, 1);// remove first element - "ProductID"
+				testHighlightedDataCells(gridId, sortedCols[0].key, sortedCols[0].dir);
+				testHeaderCells(gridId, sortedCols);
+			});
+
+			function createMrlGrid(opts) {
+				var gridId = 'grid_mrl', $grid, defOpts, i, ds = [];
+				// generate datasource
+				for (i = 0; i < 100; i++) {
+					ds.push(
+						{
+							"ProductID": i,
+							"UnitsInStock": (i + 1) + " units",
+							"ProductDescription": "Model " + Math.floor((Math.random() * 1000) + 1),
+							"UnitPrice": "$" + (i + 100),
+							"DateAdded": new Date(),
+							"InStock": !!(i % 2)
+						}
+					);
+				}
+				$('#' + gridId).remove();
+				$grid = $('<table id="' + gridId + '"></table>').appendTo($('#testbed'));
+				// template for Multi-row-layout
+				/*
+				<tr>
+					<td>${ProductID}</td>
+					<td>${UnitPrice}</td>
+					<td>${DateAdded}</td>
+					<td rowspan="2">${InStock}</td>
+				</tr>
+				<tr>
+					<td>${UnitsInStock}</td>
+					<td colspan="2">${ProductDescription}</td>
+				</tr>
+				*/
+				defOpts = {
+					dataSource: ds, //{ "ProductID": "1", "UnitsInStock": "100", "ProductDescription": "Laptop", "UnitPrice": "$ 1000", "DateAdded": new Date() };
+					primaryKey: "ProductID",
+					width: "800px",
+					height: "600px",
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "ID", key: "ProductID", dataType: "number", rowIndex: 0, columnIndex: 0 },
+						{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", rowIndex: 1, columnIndex: 0 },
+						{ headerText: "Product Description", key: "ProductDescription", dataType: "string", rowIndex: 1, columnIndex: 1, colSpan: 2 },
+						{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##", rowIndex: 0, columnIndex: 1 },
+						{ headerText: "Date Added", key: "DateAdded", dataType: "date", rowIndex: 0, columnIndex: 2 },
+						{ headerText: "In Stock", key: "InStock", dataType: "bool", rowIndex: 0, columnIndex: 3, rowSpan: 2 }
+					],
+					features: [
+						{
+							name: "Sorting",
+							mode: "multi"
+						}
+					]
+				};
+				opts = opts || {};
+				opts = $.extend(true, {}, defOpts, opts);
+				return $grid.igGrid(opts);
+			}
+			function testHeaderCellSortingIndicator(headerId, sortDir) {
+				/* sortDir "asc|desc|null|undifined|false. If sortDir is null|undifined|false - then header cell for the column specified with colKey should not have sorting indicator.
+				*/
+				var cssAsc = 'ui-iggrid-colindicator-asc',
+					cssDesc = 'ui-iggrid-colindicator-desc',
+					$th = $('#' + headerId),
+					$span = $th.find('.ui-iggrid-colindicator');
+				if (sortDir) {
+					cssClass = sortDir === 'asc' ? cssAsc : cssDesc;
+					return $span.hasClass(cssClass);
+				}
+				// if there isn't sorting then span indicator should NOT be rendered OR should not have CSS classes for asc/desc
+				return !$span.length ||
+						(!$span.hasClass(cssAsc) && !$span.hasClass(cssDesc));
+
+			}
+			function testHeaderCells(gridId, sortedCols) {
+				/* Test header cells for properly set CSS class and ASC/DESC icon
+				sortedCols - is array of objects {key: <key>, dir: "asc"|"desc"} - if dir is not specified - there isn't sorting for this column.
+				It is possible to pass empty array or to not pass this argument - it is assumed there aren't sorted columns
+				*/
+				var $thead = $('#' + gridId + '_container').find('thead'),
+					$trs = $thead.find('>tr'),
+					errMsg = '',
+					headerCssAsc = 'ui-iggrid-colheaderasc',
+					headerCssDesc = 'ui-iggrid-colheaderdesc';
+				sortedCols = sortedCols || [];
+				$trs.find('>th').each(function (ind, th) {
+					var $th = $(th), i, dir = null,
+						ascClass, descClass,
+						cellKey = $th.attr('id');
+					for (i = 0; i < sortedCols.length; i++) {
+						if (gridId + '_' + sortedCols[i].key === cellKey) {
+							dir = sortedCols[i].dir;
+							break;
+						}
+					}
+					hasAscCss = $th.hasClass(headerCssAsc);
+					hasDescCss = $th.hasClass(headerCssDesc);
+					if (!testHeaderCellSortingIndicator(cellKey, dir)) {
+						errMsg = "Header cell with id " + cellKey + " hasn't properly set sorting indicator";
+						return false;
+					}
+					if (dir) {
+						if (!(hasAscCss && dir === 'asc') &&
+							!(hasDescCss && dir === 'desc')) {
+							errMsg = "Sorted header cell with id " + cellKey + " hasn't properly set ASC/DESC CSS classes ";
+							return false; // break
+						}
+					} else if (hasAscCss || hasDescCss) {// if sorting is not applied BUT header cell has ASC or DESC css class
+						errMsg = "Header cell with id " + cellKey + " has css class for ASC/DESC";
+						return false;
+					}
+				});
+				equal(errMsg, "", "Test header cells");
+			}
+			function testHighlightedDataCells(gridId, colKey, desc) {
+				/* Test all data cells for properly set CSS class - ui-state-highlight. If colKey is null/undefined - then there aren't highlighted cells
+				*/
+				var $tbody = $('#' + gridId).find('tbody'),
+					rk = gridId + '_' + colKey,
+					$trs = $tbody.find('>tr'), errMsg = '',
+					css = !!desc ? 'ui-iggrid-coldesc ui-state-highlight' : 'ui-iggrid-colasc ui-state-highlight';
+				$trs.find('>td').each(function (ind, td) {
+					var $td = $(td),
+						cellCss = $td.attr('class') || "",
+						cellKey = $td.attr('aria-describedby');
+					if ((cellKey === rk && cellCss !== css) ||
+						(cellKey !== rk && cellCss !== '')) {
+						errMsg = "TD with key " + cellKey + " should NOT have CSS classes '" + cellCss + "'";
+						return false; // break
+					}
+				});
+				equal(errMsg, "", "Test properly set highlight class for data cells");
+			}
+			/***** //Multi-row-layout testing ******/
+
+			module("igGridSorting", {
+				setup: function () {
+					LoadTestbeds();
+				},
+				teardown: function () {
+				}
+			});
+
+			var testId_1 = "igGridSorting test 1: test columnSorting event";
+			var testId_2 = "igGridSorting test 2: test columnSorted event";
+			var testId_3 = "igGridSorting test 3: test single sorting";
+			var testId_4 = "igGridSorting test 4: test multiple sorting";
+			var testId_5 = "igGridSorting test 5: test programatic sorting";
+			var testId_6 = "igGridSorting test 6: test active, hover, focus states";
+			var testId_7 = "igGridSorting test 7: test firstSortDirection";
+			var testId_8 = "igGridSorting test 8: test currentSortDirection";
+			var testId_9 = "igGridSorting test 9: test sortedColumnTooltipFormat - before and after sorting";
+			var testId_10 = "igGridSorting test 10: test unsortedColumnTooltip - before and after sorting";
+			var testId_11 = "igGridSorting test 11: test columnSettings - allowSorting";
+			var testId_11_2 = "igGridSorting test 11.2: test columnSettings - allowSorting, after the grid has been rebound";
+			var testId_12 = "igGridSorting test 12: test columnSettings - firstSortDirection";
+			var testId_13 = "igGridSorting test 13: test applying column styles (all TDs) when having fixed headers";
+			var testId_14 = "igGridSorting test 14: test preserve focus state after ajax (refresh)";
+			var testId_15 = "igGridSorting test 15: test sorting for grid with autogenerateColumns=true (empty column collection)";
+			var testId_16 = "igGridSorting test 16: test applying sorted column header style when hiding and showing column";
+			var testId_17 = "igGridSorting test 17: test applying sorting styles when sorting is applied from feture chooser";
+			var testId_18 = "igGridSorting test 18: test applying sorted columns style to their headers";
+			var testId_19 = "igGridSorting test 19: test sorting and hiding column when having multicolumn header";
+
+			// test column sorting event
+			test(testId_1, function () {
+				var columnSorting = false;
+				var handler = function () { columnSorting = true; };
+				$("#northWind2").bind('iggridsortingcolumnsorting', handler);
+				$("#northWind2_headers").find('thead tr th:nth-child(2)').trigger('click');
+				equal(columnSorting, true, "ColumnSorting should have fired immediately");
+				$("#northWind2").unbind('iggridsortingcolumnsorting', handler);
+			});
+			// test column sorted event
+			test(testId_2, function () {
+				var columnSorted = false;
+				var handler = function () { columnSorted = true; };
+				$("#northWind2").bind('iggridsortingcolumnsorted', handler);
+				$("#northWind2_headers").find('thead tr th:nth-child(2)').trigger('click');
+				equal(columnSorted, true, "ColumnSorted should have fired immediately");
+				$("#northWind2").unbind('iggridcolumnsorted', handler);
+			});
+			// test columnSettings - allow sorting
+			test(testId_11, function () {
+				equal($("#northWind2_headers").find('thead tr th:nth-child(5)').hasClass('ui-state-default'), false, "ui-state-default shouldn't be applied to a column that cannot be sorted");
+				$("#northWind2_headers").find('thead tr th:nth-child(5)').trigger('mouseover');
+				equal($("#northWind2_headers").find('thead tr th:nth-child(5)').hasClass('ui-state-hover'), false, "ui-state-hover shouldn't be applied to a column that cannot be sorted");
+				var columnSorting = false;
+				$("#northWind2").bind('iggridsortingcolumnsorting', function () { columnSorting = true; });
+				$("#northWind2_headers").find('thead tr th:nth-child(5)').trigger('click');
+				equal(columnSorting, false, "column sorting shouldn't fire for columns that aren't allow to be sorted");
+			});
+			// now rebind the grid and tests column settings again
+			test(testId_11_2, function () {
+				$("#northWind2").igGrid('dataBind');
+				//equal($("#northWind2_headers").find('thead tr th:nth-child(5)').hasClass('ui-state-default'), false, "ui-state-default shouldn't be applied to a column that cannot be sorted");
+				$("#northWind2_headers").find('thead tr th:nth-child(5)').trigger('mouseover');
+				equal($("#northWind2_headers").find('thead tr th:nth-child(5)').hasClass('ui-state-hover'), false, "ui-state-hover shouldn't be applied to a column that cannot be sorted");
+				var columnSorting = false;
+				$("#northWind2").bind('iggridsortingcolumnsorting', function () { columnSorting = true; });
+				$("#northWind2_headers").find('thead tr th:nth-child(5)').trigger('click');
+				equal(columnSorting, false, "column sorting shouldn't fire for columns that aren't allow to be sorted");
+			});
+			// test single sorting
+			test(testId_3, function () {
+
+				// trigger mouse down to cause the column to be sorted
+				$("#northWind2_headers").find('thead tr th:nth-child(1)').trigger('click');
+				equal($("#northWind2").find('tbody tr:nth-child(1) td:nth-child(1)').text(), "77", "Cell contenst should be equal to 77");
+				$("#northWind2_headers").find('thead tr th:nth-child(1)').attr("aria-sort", "ascending");
+			});
+
+			// test multiple sorting
+			test(testId_4, function () {
+				$("#northWind2").data('igGrid').dataSource.settings.sorting.expressions = [];
+				$("#northWind2").data('igGrid').dataSource.settings.sorting.defaultFields = [];
+				$("#northWind2").igGrid('dataBind');
+
+				// now sort two columns
+				$("#northWind2").data('igGridSorting').options.mode = "multi";
+
+
+				$("#northWind2_headers").find('thead tr th:nth-child(1)').trigger('click');
+				$("#northWind2_headers").find('thead tr th:nth-child(2)').trigger('click');
+
+
+				equal($("#northWind2").find('tbody tr:nth-child(1) td:nth-child(1)').text(), "77", "Cell contenst should be equal to 77");
+
+				$("#northWind2").data('igGrid').dataSource.settings.sorting.expressions = [];
+				$("#northWind2").data('igGrid').dataSource.settings.sorting.defaultFields = [];
+				$("#northWind2").igGrid('dataBind');
+			});
+
+			// test programmatic sorting
+			test(testId_5, function () {
+				$("#northWind1").igGridSorting('sortColumn', 2, 'ascending');
+				// test if the columnSorting event has fired
+				var expr = $("#northWind1").data('igGrid').dataSource.settings.sorting.expressions;
+				equal(expr.length, 1);
+				equal(expr[0].dir, "asc");
+				equal(expr[0].fieldName, "UnitPrice");
+			});
+
+			// test active, hover, focus states
+			test(testId_6, function () {
+
+				$("#northWind1_headers").find('thead tr th:nth-child(2)').trigger('mouseover');
+				// test hover
+				equal($("#northWind1_headers").find('thead tr th:nth-child(2)').hasClass('ui-state-hover'), true, "the hovered column must have ui-state-hover applied");
+
+				$("#northWind1_headers").find('thead tr th:nth-child(2)').trigger('mouseout');
+				// test if the default style is brought back
+				equal($("#northWind1_headers").find('thead tr th:nth-child(2)').hasClass('ui-state-hover'), false, "after unhovering the ui-state-hover class should be removed");
+
+				$("#northWind1_headers").find('thead tr th:nth-child(2)').trigger('click');
+
+				// test if active style is applied
+				equal($("#northWind1_headers").find('thead tr th:nth-child(2)').hasClass('ui-state-active'), true, "the clicked column must have ui-state-active applied");
+
+				$("#northWind2").data('igGrid').dataSource.settings.sorting.expressions = [];
+				$("#northWind2").data('igGrid').dataSource.settings.sorting.defaultFields = [];
+				$("#northWind2").igGrid('dataBind');
+			});
+
+			// test first sort direction
+			test(testId_7, function () {
+				$("#northWind2_headers").find('thead tr th:nth-child(1)').trigger('click');
+				// test that the direction is descending
+				equal($("#northWind2").data('igGridSorting').options.columnSettings[0].currentSortDirection, 'descending', "the current direction must be descending");
+				$("#northWind2_headers").find('thead tr th:nth-child(1)').attr("aria-sort", "descending");
+			});
+
+			// test current sort direction
+			test(testId_8, function () {
+				$("#northWind2_headers").find('thead tr th:nth-child(1)').trigger('click');
+				equal($("#northWind2").data('igGridSorting').options.columnSettings[0].currentSortDirection, 'ascending', "the current direction must be ascending");
+				$("#northWind2_headers").find('thead tr th:nth-child(1)').attr("aria-sort", "ascending");
+
+				$("#northWind2").data('igGrid').dataSource.settings.sorting.expressions = [];
+				$("#northWind2").data('igGrid').dataSource.settings.sorting.defaultFields = [];
+				$("#northWind2").igGrid('dataBind');
+			});
+
+			// test sortedColumnTooltipFormat - before and after sorting
+			test(testId_9, function () {
+				$("#northWind2_headers").find('thead tr th:nth-child(3)').trigger('click');
+				equal($("#northWind2_headers").find('thead tr th:nth-child(3)').attr('title'), 'Sorted ascending', "Tooltip didn't apply correctly");
+				$("#northWind2_headers").find('thead tr th:nth-child(3)').trigger('click');
+				equal($("#northWind2_headers").find('thead tr th:nth-child(3)').attr('title'), 'Sorted descending', "Tooltip didn't apply correctly");
+
+				$("#northWind2").data('igGrid').dataSource.settings.sorting.expressions = [];
+				$("#northWind2").data('igGrid').dataSource.settings.sorting.defaultFields = [];
+				$("#northWind2").igGrid('dataBind');
+			});
+			// test unsortedColumnTooltip - before and after sorting
+			test(testId_10, function () {
+				equal($("#northWind1_headers").find('thead tr th:nth-child(4)').attr('title'), 'Sort column', "Tooltip didn't apply correctly");
+			});
+
+			// test columnSettings - firstSortDirection
+			test(testId_12, function () {
+				$("#northWind2_headers").find('thead tr th:nth-child(3)').trigger('click');
+				// test that the direction is descending
+				equal($("#northWind2").data('igGridSorting').options.columnSettings[2].currentSortDirection, 'ascending', "the current direction must be ascending");
+			});
+
+			// test applying column styles - all TDs - fixed headers
+			test(testId_13, function () {
+
+				$("#northWind2_headers").find('thead tr th:nth-child(1)').trigger('click');
+				equal($("#northWind2").find('tbody tr:nth-child(1) td:nth-child(1)').hasClass('ui-iggrid-coldesc'), true, "selected style should be applied to all TDs");
+				$("#northWind2").data('igGrid').dataSource.settings.sorting.expressions = [];
+				$("#northWind2").data('igGrid').dataSource.settings.sorting.defaultFields = [];
+				$("#northWind2").igGrid('dataBind');
+			});
+
+			// test sorting with autogenerateColumns = true
+			test(testId_15, function () {
+				equal($("#northWind3_headers").length, 1, "autogeneratecolumns = true must generate headers ");
+
+				equal($("#northWind3_headers").find('thead tr th:nth-child(5)').length, 1, "there must be a fifth header cell");
+			});
+
+			//T.B. bug 207121 - Hiding a sorted column and sorting another doesn't remove the sorting icon on the first one when having Multicolumn Header in igGrid
+			test(testId_19, function () {
+				stop();
+				$("#northWind4").igGridSorting("sortColumn", "ProductName", "descending");
+				setTimeout(function () {
+					$("#northWind4").igGridHiding("hideColumn", "ProductName", false, function () {
+						$("#northWind4").igGridSorting("sortColumn", "ID", "descending");
+						setTimeout(function () {
+							$("#northWind4").igGridHiding("showColumn", "ProductName", false, function () {
+								checkColumnCellsForClass($("#northWind4").data("igGrid"), "ProductName", "ui-state-highlight", true);
+								equal($("th#northWind4_ProductName").find("div span").eq(1).hasClass("ui-iggrid-colindicator-desc ui-icon"), false, "Sorting arrow should not be presented");
+								start();
+							})
+						}, 100);
+					});
+				}, 100);
+			});
+			// Test bug 225848
+			asyncTest("When hiding sorted column and sort another column - sort indicator of hidden column is not removed(when showing it) in case of sorting mode is single", function () {
+				var gridId = "northWind4";
+				$("#" + gridId + "_UnitPrice").trigger("click");
+				// hide column UnitPrice
+				// sort another column - Discontinued
+				setTimeout(function () {
+					$("#" + gridId).igGridHiding("hideColumn", "UnitPrice");
+					$("#" + gridId + "_Discontinued").trigger("click");
+				}, 300);
+				// show column UnitPrice
+				setTimeout(function () {
+					$("#" + gridId).igGridHiding("showColumn", "UnitPrice");
+				}, 600);
+				// test whether column UnitPrice has NOT sorting indicator and column Discountinued is with properly set sorting styles
+				setTimeout(function () {
+					var $th = $("#" + gridId + "_UnitPrice");
+					checkColumnCellsForClass($("#" + gridId).data("igGrid"), "Discontinued", "ui-state-highlight");
+					ok(!$th.find(".ui-iggrid-colindicator-asc").length, "It should not be rendered sorting indicator in header cell for column Unit Price");
+					start();
+				}, 1000);
+			});
+			//bug 185373
+			test("Test click header when the column is not allowed to sort", function () {
+
+				//QuantityPerUnit column
+				$("#northWind2_QuantityPerUnit").click();
+
+				ok($("#northWind2_QuantityPerUnit").hasClass("ui-state-active") === false, "Column with allowSort:false should not highlighted when clicked.");
+				ok($("#northWind2_QuantityPerUnit").find("ui-iggrid-indicatorcontainer").length === 0, "There should be no sorting indicator");
+				ok($("#northWind2").find("tr").find("td:eq(3)").hasClass("ui-state-highlight") === false, "The cells should not be highlighted.");
+			});
+
+			// test pluggable modal dialog (16.2 feature)
+			asyncTest("Test if modal dialog widget is settable and working", 2, function () {
+				var grid = $("<table id='mdp'></table>").appendTo("body"), button, dialog;
+				$.widget("ui.CustomDialog", $.ui.igGridModalDialog, {});
+				grid.igGrid({
+					autoGenerateColumns: true,
+					width: "600px",
+					height: "200px",
+					defaultColumnWidth: "100px",
+					features: [
+						{
+							name: "Sorting",
+							mode: "multi",
+							dialogWidget: "CustomDialog"
+						}
+					],
+					dataSource: [
+						{ "ProductID": 1, "ProductGroup": "9001", "Name": "Adjustable Race", "ProductNumber": "AR-5381" },
+						{ "ProductID": 2, "ProductGroup": "9001", "Name": "Bearing Ball", "ProductNumber": "BA-8327" },
+						{ "ProductID": 3, "ProductGroup": "8010", "Name": "BB Ball Bearing", "ProductNumber": "BE-2349" }
+					]
+				});
+				grid.igGridSorting("openMultipleSortingDialog");
+				setTimeout(function () {
+					start();
+					dialog = $("#mdp_multiplesorting_modalDialog");
+					notEqual(dialog.data("CustomDialog"), null, "The correct type of dialog is init.");
+					ok(dialog.is(":visible"), "The dialog opened.");
+					grid.igGrid("destroy").remove();
+				}, 500);
+			});
+
+			/************** Touch Support test ***************/
+			module("igGridSorting - Touch Support", {
+				setup: function () {
+					if (!isInitialized) {
+						stop();
+						LoadTestbedsTouchSupport();
+						setTimeout(function () { start(); }, 100);
+						isInitialized = true;
+					}
+
+				},
+				teardown: function () {
+				}
+			});
+
+			test("Test whether multiple sorting dialog is properly rendered", function () {
+				equal($('#grid1_multiplesorting_modalDialog').length, 1, 'multiple sorting should be rendered');
+				ok($('#grid1_multiplesorting_modalDialog').is(':hidden'), 'multiple sorting should be rendered');
+				$('#grid1').igGridSorting('openMultipleSortingDialog');
+			});
+
+			test("Test whether sorted columns are rendered properly", function () {
+				equal($('#grid1_multiplesorting_modalDialog_sortedcolumns ul li').length, 1, "Sorted columns should be 1");
+				equal($('#grid1_multiplesorting_modalDialog_unsortedcolumns ul li').length, 4, "Unsorted columns should be 4");
+				ok($('#grid1_CustomerID_multiplesorting_modalDialog_sortedcolumns_buttonascdesc span:eq(0)').hasClass('ui-icon-arrowthick-1-n'), 'Column CustomerID should be sorted Asc');
+
+				$('#grid1_AccountNumber_multiplesorting_unsorted_li').trigger('click');
+				$('#grid1_AccountNumber_multiplesorting_sorted_li').trigger('click');
+				ok($('#grid1_AccountNumber_multiplesorting_modalDialog_sortedcolumns_buttonascdesc span:eq(0)').hasClass('ui-icon-arrowthick-1-s'), 'Column TerritoryID should be sorted Desc');
+				$('#grid1_multiplesorting_modalDialog_footer_buttonok').trigger('click');
+			});
+
+			test("Test whether submitted sorting is properly applied", function () {
+				var isOK, i, ds = $("#grid1").data('igGrid').dataSource.settings.sorting.expressions;
+				var sortedColumns = [{ dir: 'asc', fieldName: "CustomerID" }, { dir: 'desc', fieldName: "AccountNumber" }];
+				equal(ds.length, 2, 'Sorted columns should be 2');
+				for (i = 0; i < ds.length; i++) {
+					isOK = (ds[i].dir === sortedColumns[i].dir && ds[i].fieldName === sortedColumns[i].fieldName);
+					ok(isOK, 'Check whether column for columnKey ' + ds[i].fieldName + ' is properly sorted.');
+				}
+				$('#grid1').igGridSorting('openMultipleSortingDialog');
+			});
+
+			test("Test whether submitted sorting is properly shown in dialog", function () {
+				equal($('#grid1_multiplesorting_modalDialog_sortedcolumns ul li').length, 2, "Sorted columns should be 2");
+				equal($('#grid1_multiplesorting_modalDialog_unsortedcolumns ul li').length, 3, "Unsorted columns should be 3");
+				CheckSorting("CustomerID", true);
+				CheckSorting("AccountNumber", false);
+			});
+
+			test("Test unsort - check rendering in modal dialog", function () {
+				var ds, i;
+
+				$('#grid1_CustomerID_multiplesorting_modalDialog_sortedcolumns_buttonunsort').trigger('click');
+				$('#grid1_AccountNumber_multiplesorting_modalDialog_sortedcolumns_buttonunsort').trigger('click')
+
+				equal($('#grid1_CustomerID_multiplesorting_modalDialog_sortedcolumns_buttonunsort').length, 0, "Button unsort for CustomerID column should be removed");
+				equal($('#grid1_AccountNumber_multiplesorting_modalDialog_sortedcolumns_buttonunsort').length, 0, "Button unsort for AccountNumber column should be removed");
+
+				equal($('#grid1_multiplesorting_modalDialog_unsortedcolumns ul li').length, 5, "Unsorted columns should be 5");
+				$('#grid1_multiplesorting_modalDialog_footer_buttonok').trigger('click');
+				ds = $("#grid1").data('igGrid').dataSource.settings.sorting.expressions;
+
+				equal(ds.length, 0, "Datasource sorting expressions should be removed");
+				for (i = 0; i < 5; i++) {
+					$("#grid1").find('thead tr th:nth-child(' + (i + 1) + ')').trigger('click');
+				}
+				$('#grid1').igGridSorting('openMultipleSortingDialog');
+			});
+
+			test("Test to modify sorting and to cancel(without modify)", function () {
+				var i;
+				// open and check whether all columns are properly rendered
+				for (i = 0; i < gridColumns.length; i++) {
+					CheckSorting(gridColumns[i].key, 'asc');
+				}
+				equal($('#grid1_multiplesorting_modalDialog_unsortedcolumns ul li').length, 0, "Count of unsorted columns should be 0");
+
+				// click to remove sorting
+				for (i = 0; i < gridColumns.length; i++) {
+					$('#grid1_' + gridColumns[i].key + '_multiplesorting_modalDialog_sortedcolumns_buttonunsort').trigger('click');
+				}
+				// click cancel button
+				$('#grid1_multiplesorting_modalDialog_footer_buttoncancel').trigger('click');
+				ds = $("#grid1").data('igGrid').dataSource.settings.sorting.expressions;
+				equal(ds.length, gridColumns.length, "Length of array of datasource sorting expressions should be " + gridColumns.length);
+			});
+
+			//bug 190906
+			test(testId_17, function () {
+				var headerCustomerIDCol, firstCellCustomerIdCol;
+
+				$('#grid1').igGridSorting('openMultipleSortingDialog');
+
+				if ($("#grid1_CustomerID_multiplesorting_unsorted_li").length == 1) {
+					$("#grid1_CustomerID_multiplesorting_unsorted_li").click();
+				} else {
+					$("#grid1_CustomerID_multiplesorting_sorted_li").click();
+				}
+				$("#grid1_multiplesorting_modalDialog_footer_buttonok").click();
+				headerCustomerIDCol = $("#grid1_CustomerID");
+				firstCellCustomerIdCol = $("#grid1 tr:eq(1) td:first");
+				ok(headerCustomerIDCol.hasClass("ui-iggrid-colheaderdesc") || headerCustomerIDCol.hasClass("ui-iggrid-colheaderasc"));
+				ok(firstCellCustomerIdCol.hasClass("ui-state-highlight"));
+				ok(firstCellCustomerIdCol.hasClass("ui-iggrid-colasc") || firstCellCustomerIdCol.hasClass("ui-iggrid-coldesc"));
+			});
+
+			test('Test clear all button', function () {
+				var i;
+				$('#grid1').igGridSorting('openMultipleSortingDialog');
+				equal($('#grid1_multiplesorting_modalDialog_sortedcolumns ul li').length, 5, "Sorted columns should be 5");
+				$('#grid1_sorting_modalDialog_reset_button').trigger('click');
+				equal($('#grid1_sorting_modalDialog_reset_button').length, 0, "On init reset button should be hidden");
+
+				$('#grid1_TerritoryID_multiplesorting_unsorted_li span a').trigger('click');
+				$('#grid1_AccountNumber_multiplesorting_unsorted_li span a').trigger('click');
+				$('#grid1_ModifiedDate_multiplesorting_unsorted_li span a').trigger('click');
+				$('#grid1_GeneratedSales_multiplesorting_unsorted_li span a').trigger('click');
+
+				for (i = 0; i < gridColumns.length; i++) {
+					CheckSorting(gridColumns[i].key, 'asc');
+				}
+				$('#grid1_multiplesorting_modalDialog_footer_buttoncancel').trigger('click');
+
+
+				equal($('#grid1_sorting_modalDialog_reset_button').length, 1, "Clear all button should be shown");
+
+				// click reset button and test whether the state is the same as those on init
+				$('#grid1_sorting_modalDialog_reset_button').trigger('click');
+				equal($('#grid1_sorting_modalDialog_reset_button').length, 0, "Clear all button should be removed after click");
+
+
+			});
+
+			test('Test modal dialog events', function () {
+				var handlerOpening, handlerOpened, handlerClosing, handlerClosed, handlerContentsRendering,
+					handlerContentsRendered, handlerButtonApplyClick, handlerButtonResetClick,
+					handlerSortingChanged, handlerButtonUnsortClick, handlerSortClick,
+					handlerOpeningCalled = false,
+					handlerOpenedCalled = false,
+					handlerClosingCalled = false,
+					handlerClosedCalled = false,
+					handlerContentsRenderingCalled = false,
+					handlerContentsRenderedCalled = false,
+					handlerButtonApplyClickCalled = false,
+					handlerButtonResetClickCalled = false,
+					handlerSortingChangedCalled = false,
+					handlerButtonUnsortClickCalled = false,
+					handlerSortClickCalled = false;
+
+				handlerOpening = function (evt, ui) {
+					start();
+					handlerOpeningCalled = true;
+				};
+
+				handlerOpened = function (evt, ui) {
+					start();
+					handlerOpenedCalled = true;
+				}
+
+				handlerClosing = function (evt, ui) {
+					handlerClosingCalled = true;
+				};
+
+				handlerClosed = function (evt, ui) {
+					handlerClosedCalled = true;
+				}
+
+				handlerContentsRendering = function (evt, ui) {
+					handlerContentsRenderingCalled = true;
+				}
+
+				handlerContentsRendered = function (evt, ui) {
+					handlerContentsRenderedCalled = true;
+				}
+
+				handlerButtonApplyClick = function (evt, ui) {
+					handlerButtonApplyClickCalled = true;
+				}
+
+				handlerButtonResetClick = function (evt, ui) {
+					handlerButtonResetClickCalled = true;
+				}
+
+				handlerSortingChanged = function (evt, ui) {
+					//start();
+					equal(ui.columnKey, "CustomerID", "Test inside event SortingChanged whether columnKey is properly set");
+					equal(ui.isAsc, true, "Test inside event SortingChanged whether isAscending is properly set");
+					handlerSortingChangedCalled = true;
+				}
+
+				handlerButtonUnsortClick = function (evt, ui) {
+					handlerButtonUnsortClickCalled = true;
+					equal(ui.columnKey, "CustomerID", "Test inside event button unsort click whether columnKey is properly set");
+				}
+
+				handlerSortClick = function (evt, ui) {
+					handlerSortClickCalled = true;
+					equal(ui.columnKey, "CustomerID", "Test inside event sort click whether columnKey is properly set");
+				}
+
+				$('#grid1').bind('iggridsortingmodaldialogopening', handlerOpening);
+				$('#grid1').bind('iggridsortingmodaldialogopened', handlerOpened);
+				$('#grid1').bind('iggridsortingmodaldialogclosing', handlerClosing);
+				$('#grid1').bind('iggridsortingmodaldialogclosed', handlerClosed);
+				$('#grid1').bind('iggridsortingmodaldialogcontentsrendering', handlerContentsRendering);
+				$('#grid1').bind('iggridsortingmodaldialogcontentsrendered', handlerContentsRendered);
+				$('#grid1').bind('iggridsortingmodaldialogbuttonapplyclick', handlerButtonApplyClick);
+				$('#grid1').bind('iggridsortingmodaldialogbuttonresetclick', handlerButtonResetClick);
+				$('#grid1').bind('iggridsortingmodaldialogsortingchanged', handlerSortingChanged);
+				$('#grid1').bind('iggridsortingmodaldialogbuttonunsortclick', handlerButtonUnsortClick);
+				$('#grid1').bind('iggridsortingmodaldialogsortclick', handlerSortClick);
+
+				// count of stop() should be equal to count of start()
+				stop();
+				stop();
+				$('#grid1').igGridSorting('openMultipleSortingDialog');
+				ok(handlerOpeningCalled, "Modal dialog event opening should be called");
+				ok(handlerOpenedCalled, "Modal dialog event opening should be called");
+				ok(handlerContentsRenderingCalled, "Modal dialog event contents rendering should be called");
+				ok(handlerContentsRenderedCalled, "Modal dialog event contents rendered should be called");
+				// click to change sorting
+				$('#grid1_CustomerID_multiplesorting_sorted_li').trigger('click');
+				ok(handlerSortingChangedCalled, "Modal dialog event handlerSortingChangedCalled should be called");
+
+				// click to unsort
+				$('#grid1_CustomerID_multiplesorting_modalDialog_sortedcolumns_buttonunsort').click();
+				ok(handlerButtonUnsortClickCalled, "Modal dialog event handlerButtonUnsortClick should be called");
+
+				// click to sort unsorted column
+				$('#grid1_CustomerID_multiplesorting_unsorted_li').trigger('click');
+				ok(handlerSortClickCalled, "Modal dialog event sort click should be called");
+
+				// click reset button
+				$('#grid1_sorting_modalDialog_reset_button').trigger('click');
+				ok(handlerButtonResetClickCalled, "Modal dialog event button reset click should be called");
+
+				// click apply button
+				$('#grid1_multiplesorting_modalDialog_footer_buttonok').trigger('click');
+				ok(handlerButtonApplyClickCalled, "Modal dialog event button apply click should be called");
+
+				ok(handlerClosingCalled, "Modal dialog event closing should be called");
+				ok(handlerClosedCalled, "Modal dialog event closed should be called");
+
+				// we should unbind of these events
+				$('#grid1').unbind('iggridsortingmodaldialogopening', handlerOpening);
+				$('#grid1').unbind('iggridsortingmodaldialogopened', handlerOpened);
+				$('#grid1').unbind('iggridsortingmodaldialogclosing', handlerClosing);
+				$('#grid1').unbind('iggridsortingmodaldialogclosed', handlerClosed);
+				$('#grid1').unbind('iggridsortingmodaldialogcontentsrendering', handlerContentsRendering);
+				$('#grid1').unbind('iggridsortingmodaldialogcontentsrendered', handlerContentsRendered);
+				$('#grid1').unbind('iggridsortingmodaldialogbuttonapplyclick', handlerButtonApplyClick);
+				$('#grid1').unbind('iggridsortingmodaldialogbuttonresetclick', handlerButtonResetClick);
+			});
+
+			//bug: 166438
+			test("Test clearing sorting expression from modal dialog does not remove the filter from a column", function () {
+				$('#grid1').unbind('iggridsortingmodaldialogbuttonunsortclick');
+				$("#grid1").igGridSorting("sortColumn", 1, "descending");
+				$("#grid1").igGridFiltering("filter", ([{ fieldName: "TerritoryID", expr: 4, cond: "equals" }]));
+				stop();
+				$("#grid1").igGridSorting("openMultipleSortingDialog");
+				$("#grid1_TerritoryID_multiplesorting_modalDialog_sortedcolumns_buttonunsort").trigger('click');
+				$("#grid1_multiplesorting_modalDialog_footer_buttonok").trigger('click');
+				equal($("#grid1 tbody tr").length, 8, "there must be only one record shown");
+				start();
+			});
+
+			//bug 187149
+			test(testId_16, function () {
+				$("#grid1_TerritoryID").trigger("click");
+				stop();
+				$("#grid1").igGridHiding("hideColumn", "TerritoryID", false, function () {
+					$("#grid1").igGridHiding("showColumn", 'TerritoryID', false, function () {
+						ok($("#grid1_TerritoryID").hasClass("ui-iggrid-sortableheaderactive") == true, "Sorted column's header should apply 'ui-iggrid-sortableheaderactive' class");
+						checkColumnCellsForClass($("#grid1").data("igGrid"), "TerritoryID", "ui-state-highlight");
+						start();
+					});
+				});
+			});
+
+			//bug 160381
+			test("Test for bug #160381 - Check the persistence of non-sortable columns between databinds.", 6, function () {
+				var table = $("<table></table>").attr("id", "tblreb").appendTo(document.body), i, cs,
+					data = [
+						{ col1: 1, col2: "1-2", col3: "1-3" },
+						{ col1: 2, col2: "2-2", col3: "2-3" },
+						{ col1: 3, col2: "3-2", col3: "3-3" },
+						{ col1: 4, col2: "4-2", col3: "4-3" }
+					];
+				table.igGrid({
+					autoGenerateColumns: false,
+					primaryKey: "col1",
+					columns: [
+						{ headerText: "col1", key: "col1", dataType: "number", hidden: true },
+						{ headerText: "col2", key: "col2", dataType: "string" },
+						{ headerText: "col3", key: "col3", dataType: "string" }
+					],
+					dataSource: data,
+					features: [
+						{
+							name: "Sorting",
+							type: "local",
+							columnSettings: [
+								{ columnKey: "col1", allowSorting: false },
+								{ columnKey: "col2", allowSorting: false },
+								{ columnKey: "col3", allowSorting: false }
+							]
+						}
+					]
+				});
+				// ensure no-sorting
+				cs = table.igGridSorting("option", "columnSettings");
+				for (i = 0; i < cs.length; i++) {
+					strictEqual(cs[i].allowSorting, false, "Sorting is not allowed before databind.");
+				}
+				table.igGrid("option", "dataSource", data);
+				cs = table.igGridSorting("option", "columnSettings");
+				for (i = 0; i < cs.length; i++) {
+					strictEqual(cs[i].allowSorting, false, "Sorting is not allowed after databind.");
+				}
+				table.igGrid("destroy");
+				table.remove();
+			});
+
+			function checkColumnCellsForClass(grid, columnKey, cssClass, presentClass) {
+				var i, cssClassIsMissing = false, colIndex = $("#" + grid.element.attr("id") + "_" + columnKey).data("columnIndex"),
+					rows = grid.allRows();
+				for (i = 0; i < rows.length; i++) {
+					if (!$(rows[i]).find("td:eq(" + colIndex + ")").hasClass(cssClass)) {
+						cssClassIsMissing = true;
+						break;
+					}
+				}
+				if (!presentClass) {
+					equal(cssClassIsMissing, false, "Checking that all cells for column " + columnKey + " have class:" + cssClass);
+				} else {
+					equal(cssClassIsMissing, true, "Checking that all cells for column " + columnKey + " don't have class:" + cssClass);
+				}
+
+			}
+
+			/************** Persistent Sorting test ***************/
+			module("igGridSorting - Persistence", {
+				setup: function () {
+					stop();
+					LoadTestbedsPersistentSorting();
+					setTimeout(function () { start(); }, 100);
+					isInitialized = true;
+
+				},
+				teardown: function () {
+				}
+			});
+
+			//bug 187294 - T.B.
+			test(testId_18, function () {
+				$("#grid3_EmployeeID").trigger("click");
+				$("#grid3_FirstName").trigger("click");
+				$("#grid3").igGrid("dataBind");
+				ok($("#grid3_EmployeeID").hasClass("ui-iggrid-sortableheaderactive") == false, "Previous sorted column's header should not apply 'ui-iggrid-sortableheaderactive' class");
+				ok($("#grid3_FirstName").hasClass("ui-iggrid-sortableheaderactive") == true, "Last sorted column's header should apply 'ui-iggrid-sortableheaderactive' class");
+				checkColumnCellsForClass($("#grid3").data("igGrid"), "FirstName", "ui-state-highlight");
+			});
+
+			//bug: 169650
+			test("Test headers in Sorting dialog after clicking reset button in multiple sorting dialog", function () {
+				$("#grid2").igGridSorting("sortColumn", 0, "descending");
+				$("#grid2").igGridSorting("openMultipleSortingDialog");
+				$("#grid2_sorting_modalDialog_reset_button_lbl").trigger("click");
+				equal($("#grid2_multiplesorting_modalDialog_content li").length, 5, "There should 5 column headers in the modal dialog");
+			});
+
+			//bug 217765
+			test("Test that sorting indicator does not appears after the second column sorting and calling dataBind", function () {
+				$("#grid4_EmployeeID").trigger("click");
+				$("#grid4").igGrid("dataBind");
+
+				$("#grid4_FirstName").trigger("click");
+				$("#grid4").igGrid("dataBind");
+
+				ok(!$("#grid4_EmployeeID").hasClass("ui-iggrid-colheaderasc"), "Previous sorted column's header should not apply 'ui-iggrid-sortableheaderactive' class");
+				ok($("#grid4_FirstName").hasClass("ui-iggrid-colheaderasc"), "Last sorted column's header should apply 'ui-iggrid-sortableheaderactive' class");
+				checkColumnCellsForClass($("#grid4").data("igGrid"), "FirstName", "ui-state-highlight");
+			});
+
+			module("igGridSorting - bugs automation", {
+				setup: function () {
+				},
+				teardown: function () {
+					//$("#gridBA").igGrid("destroy");
+				}
+			});
+
+			//bug #172003 - JavaScript error when sorting rows that are selected and some value contains brackets (Selection and RowSelectors features are enabled)
+			test("Test sorting when record with special symbol primary key is selected", function () {
+				stop();
+				$("#gridBA").igGrid({
+					autoGenerateColumns: false,
+					columns: [
+						{ dataType: "string", headerText: "Institution Name", key: "k0", width: 300 },
+						{ dataType: "string", headerText: "SNL Institution Key", key: "k1", width: 300 }
+					],
+					dataSource: [
+						{ k0: "77 Bank, Ltd.", k1: "4221023[U]" },
+						{ k0: "77 Bank, Ltd.", k1: "4221023" }
+					],
+					features: [
+						{ name: "Selection" },
+						{ name: "Sorting" }
+					],
+					primaryKey: "k1",
+					rendered: function () {
+						start();
+					}
+				});
+				$("#gridBA").igGridSelection("selectRowById", "4221023[U]");
+				$("#gridBA").igGridSorting("sortColumn", "k1");
+				equal($("#gridBA_k1").attr("aria-sort"), "ascending", "The header has aria sort ascending");
+				var sortedCells = $('[aria-describedby="gridBA_k1"]');
+				sortedCells.each(function (index, element) {
+					ok($(element).hasClass("ui-iggrid-colasc"), "Sorting style is applied");
+					if (sortedCells.eq(index + 1).length !== 0) {
+						ok($(element).text() <= sortedCells.eq(index + 1).text(), "Sorting is applied correctly");
+					}
+				});
+			});
+
+			/************** ComparerFunc  ***************/
+			module("igGridSorting - Setting a custom compare function via the columnSettings", {
+				setup: function () {
+					stop();
+					LoadTestbedsCompareFuncSorting();
+					setTimeout(function () { start(); }, 100);
+					isInitialized = true;
+
+				},
+				teardown: function () {
+				}
+			});
+
+			test("Test single sort on column, which has a defined compareFunc", function () {
+				//sort by City
+				$("#compareFunc_Grid_City").click();
+
+				//check if order is correct
+				equal($("#compareFunc_Grid").find('tbody tr:nth-child(1) td:nth-child(6)').text(), "UK", "Cell contenst should be equal to UK");
+				equal($("#compareFunc_Grid").find('tbody tr:nth-child(2) td:nth-child(6)').text(), "UK", "Cell contenst should be equal to UK");
+				equal($("#compareFunc_Grid").find('tbody tr:nth-child(3) td:nth-child(6)').text(), "UK", "Cell contenst should be equal to UK");
+				equal($("#compareFunc_Grid").find('tbody tr:nth-child(4) td:nth-child(6)').text(), "UK", "Cell contenst should be equal to UK");
+				equal($("#compareFunc_Grid").find('tbody tr:nth-child(5) td:nth-child(6)').text(), "USA", "Cell contenst should be equal to USA");
+
+				equal($("#compareFunc_Grid_City").attr("aria-sort"), "ascending", "Column should be sorted ascending");
+
+				$("#compareFunc_Grid_City").click();
+
+				equal($("#compareFunc_Grid").find('tbody tr:nth-child(1) td:nth-child(6)').text(), "USA", "Cell contenst should be equal to USA");
+				equal($("#compareFunc_Grid").find('tbody tr:nth-child(2) td:nth-child(6)').text(), "USA", "Cell contenst should be equal to USA");
+				equal($("#compareFunc_Grid").find('tbody tr:nth-child(3) td:nth-child(6)').text(), "USA", "Cell contenst should be equal to USA");
+				equal($("#compareFunc_Grid").find('tbody tr:nth-child(4) td:nth-child(6)').text(), "USA", "Cell contenst should be equal to USA");
+				equal($("#compareFunc_Grid").find('tbody tr:nth-child(5) td:nth-child(6)').text(), "USA", "Cell contenst should be equal to USA");
+				equal($("#compareFunc_Grid").find('tbody tr:nth-child(6) td:nth-child(6)').text(), "UK", "Cell contenst should be equal to UK");
+
+
+			});
+
+			test("Test multi sort on columns, which have compareFunc", function () {
+
+				$("#compareFunc_Grid").data('igGrid').dataSource.settings.sorting.expressions = [];
+				$("#compareFunc_Grid").data('igGrid').dataSource.settings.sorting.defaultFields = [];
+				$("#compareFunc_Grid").igGrid('dataBind');
+
+				// now sort two columns
+				$("#compareFunc_Grid").data('igGridSorting').options.mode = "multi";
+
+				$("#compareFunc_Grid_City").click();
+				$("#compareFunc_Grid_BirthDate").click();
+
+				equal($("#compareFunc_Grid").find('tbody tr:nth-child(5) td:nth-child(5)').text(), "Redmond", "Cell contenst should be equal to Redmond");
+				equal($("#compareFunc_Grid").find('tbody tr:nth-child(6) td:nth-child(5)').text(), "Seattle", "Cell contenst should be equal to Seattle");
+				equal($("#compareFunc_Grid").find('tbody tr:nth-child(7) td:nth-child(5)').text(), "Tacoma", "Cell contenst should be equal to Tacoma");
+				equal($("#compareFunc_Grid").find('tbody tr:nth-child(8) td:nth-child(5)').text(), "Seattle", "Cell contenst should be equal to Seattle");
+				equal($("#compareFunc_Grid").find('tbody tr:nth-child(9) td:nth-child(5)').text(), "Kirkland", "Cell contenst should be equal to Kirkland");
+			});
+
+			//bug 218405
+			test("Test multi sort on columns, where one has compareFunc and the other doesn't", function () {
+
+				$("#compareFunc_Grid").data('igGrid').dataSource.settings.sorting.expressions = [];
+				$("#compareFunc_Grid").data('igGrid').dataSource.settings.sorting.defaultFields = [];
+
+				$("#compareFunc_Grid").data('igGridSorting').options.mode = "multi";
+				$("#compareFunc_Grid").data('igGridSorting').options.persist = false;
+
+				$("#compareFunc_Grid").igGrid('dataBind');
+
+
+				stop();
+
+				setTimeout(function () {
+					var $trs, err = false, len = 9;
+					$("#compareFunc_Grid_EmployeeID").click();
+					$("#compareFunc_Grid_City").click();
+					$("#compareFunc_Grid_EmployeeID").click();
+					$trs = $("#compareFunc_Grid").find('>tbody>tr');
+					start();
+					ok(len)
+					for (i = 0; i < len; i++) {
+						if ($trs.eq(i).find(">td").eq(0).text() !== (len - i).toString()) {
+							err = "Error for with index " + i + ". Error: " +
+								($trs.eq(i).find(">td").eq(0).text()) + " !== " + (len - i).toString();
+							break;
+						}
+					}
+					equal(err, false, "Test content of the rendered grid row");
+				}, 100);
+
+			});
+
+			//bug 218407
+			test("Test if custom comparer function is taken into account when initial sorting is set", function () {
+
+				$("#compareFunc_Grid").igGrid("destroy");
+
+				var colSettings = [
+					{
+						columnKey: "City",
+						currentSortDirection: 'desc',
+						compareFunc: function (a, b, recordsData) {
+							var countryX = recordsData.recordX["Country"];
+							var countryY = recordsData.recordY["Country"];
+
+							return countryX > countryY ? 1 : countryX < countryY ? -1 : 0;
+
+						}
+					}
+				];
+				LoadTestbedsCompareFuncSorting(colSettings);
+
+				stop();
+				setTimeout(function () {
+					start();
+					equal($("#compareFunc_Grid").find('tbody tr:nth-child(1) td:nth-child(5)').text(), "Seattle", "Cell contenst should be equal to Seattle");
+					equal($("#compareFunc_Grid").find('tbody tr:nth-child(1) td:nth-child(6)').text(), "USA", "Cell contenst should be equal to USA");
+
+					equal($("#compareFunc_Grid").find('tbody tr:nth-child(2) td:nth-child(5)').text(), "Tacoma", "Cell contenst should be equal to Tacoma");
+					equal($("#compareFunc_Grid").find('tbody tr:nth-child(2) td:nth-child(6)').text(), "USA", "Cell contenst should be equal to USA");
+
+					equal($("#compareFunc_Grid").find('tbody tr:nth-child(3) td:nth-child(5)').text(), "Kirkland", "Cell contenst should be equal to Kirkland");
+					equal($("#compareFunc_Grid").find('tbody tr:nth-child(3) td:nth-child(6)').text(), "USA", "Cell contenst should be equal to USA");
+				}, 100);
+
+			});
+
+			//bug #214604 - When currentSortDirection is set to its default value (null) an exception is thrown
+			test("Test when currentSortDirection is set to its default value (null) an exception is not thrown", function () {
+				var error = "";
+				if ($("#gridBA").data("igGrid")) {
+					$("#gridBA").igGrid("destroy");
+				}
+				try {
+					$("#gridBA").igGrid({
+						autoGenerateColumns: false,
+						columns: [
+							{ dataType: "string", headerText: "Institution Name", key: "k0", width: 300 },
+							{ dataType: "string", headerText: "SNL Institution Key", key: "k1", width: 300 }
+						],
+						dataSource: [
+							{ k0: "77 Bank, Ltd.", k1: "1" },
+							{ k0: "77 Bank, Ltd.", k1: "2" }
+						],
+						features: [
+							{
+								name: "Sorting",
+								columnSettings: [
+									{
+										columnKey: "k0",
+										currentSortDirection: null
+									}
+								]
+							}
+						],
+						primaryKey: "k1"
+					});
+				} catch (e) {
+					error = e.message;
+				}
+
+				equal(error, "", "There were errors on the page.");
+			});
+
+			//bug #186779 - The column header caption becomes truncated with ellipsis when a data source is changed.
+			test("Test sorting does not apply 'ui-iggrid-headercell-featureenabled' class to the headers when rebinding", function () {
+				stop();
+				if ($("#gridBA").data("igGrid")) {
+					$("#gridBA").igGrid("destroy");
+				}
+				$("#gridBA").igGrid({
+					autoGenerateColumns: false,
+					columns: [
+						{ dataType: "string", headerText: "Institution Name", key: "k0", width: 300 },
+						{ dataType: "string", headerText: "SNL Institution Key", key: "k1", width: 300 }
+					],
+					dataSource: [
+						{ k0: "77 Bank, Ltd.", k1: "1" },
+						{ k0: "77 Bank, Ltd.", k1: "2" }
+					],
+					features: [
+						{ name: "Sorting" }
+					],
+					primaryKey: "k1"
+				});
+
+				$("#gridBA").igGrid("option", "dataSource", [{ k0: "75 Bank, Ltd.", k1: "2" }, { k0: "75 Bank, Ltd.", k1: "1" }]);
+				setTimeout(function () {
+					ok(!$("#gridBA [data-header-row] th").hasClass($("#gridBA").data("igGrid").css.headerCellFeatureEnabledClass),
+							"After applying new ds headers should not have 'ui-iggrid-headercell-featureenabled' class");
+					start();
+				}, 200);
+			});
+
+			//bug #217283 - Sorting style isn't removed after changing datasource when virtualization = TRUE and persist = FALSE.
+			test("Test if cell sorting style is removed after changing datasource when virtualization = true and persist = false.", function () {
+				var data = [{
+					ProductID: 1,
+					Name: "Adjustable Race",
+					ProductNumber: "RX-78",
+					MakeFlag: true
+				}, {
+					ProductID: 2,
+					Name: "Bearing Ball",
+					ProductNumber: "RGM-79",
+					MakeFlag: false
+				}];
+				stop();
+				$("#virtualGrid").igGrid({
+					virtualization: true,
+					virtualizationMode: "continuous",
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "ID", key: "ProductID", dataType: "number", width: "15%" },
+						{ headerText: "Name", key: "Name", dataType: "string", width: "40%" },
+						{ headerText: "Product Number", key: "ProductNumber", dataType: "string", width: "30%" },
+						{ headerText: "Make Flag", key: "MakeFlag", dataType: "bool", width: "15%" }
+					],
+					dataSource: data,
+					height: '400px',
+					width: "100%",
+					features: [
+						{
+							name: 'Sorting',
+							persist: false
+						}
+					]
+				});
+
+				setTimeout(function () {
+					$("#virtualGrid").igGridSorting("sortColumn", "MakeFlag", "descending");
+					setTimeout(function () {
+						start();
+						//check that cells in MakeFlag column have sorting style applied
+						$("#virtualGrid").find("tbody > tr > td:nth-child(4)").each(function () {
+							ok($(this).hasClass("ui-iggrid-coldesc") && $(this).hasClass("ui-state-highlight"), "Cell should have sorting styles applied.");
+						});
+						stop();
+
+						//change dataSource
+						$("#virtualGrid").igGrid("option", "dataSource", [{
+							ProductID: 1,
+							Name: "Adjustable Race",
+							ProductNumber: "RX-78",
+							MakeFlag: true
+						}, {
+							ProductID: 2,
+							Name: "Bearing Ball",
+							ProductNumber: "RGM-79",
+							MakeFlag: false
+						}]);
+
+						setTimeout(function () {
+							//check that cells in MakeFlag column don't have sorting style applied
+							start();
+							$("#virtualGrid").find("tbody > tr > td:nth-child(4)").each(function () {
+								ok(!$(this).hasClass("ui-iggrid-coldesc") && !$(this).hasClass("ui-state-highlight"), "Cell should NOT have sorting styles applied after binding to new data.");
+							});
+						}, 100);
+					}, 100);
+				}, 100);
+
+			});
+
+			//bug #216337 - Sorting style is lost if the grid is data bound and the page size or index is changed
+			test("Test if sorting style is persisted after grid is data bound and the page is changed", function () {
+				stop();
+				var table = $(document.body).append("<table id='persistanceAndPaging'></table>");
+				$("#persistanceAndPaging").igGrid({
+					autoGenerateColumns: false,
+					width: "100%",
+					columns: [
+						{ headerText: "Employee ID", key: "EmployeeID", dataType: "number", width: "15%" },
+						{ headerText: "First Name", key: "FirstName", dataType: "string", width: "20%" },
+						{ headerText: "Last Name", key: "LastName", dataType: "string", width: "20%" },
+						{ headerText: "Birth Date", key: "BirthDate", dataType: "date", width: "15%" },
+						{ headerText: "City", key: "City", dataType: "string", width: "15%" },
+						{ headerText: "Postal Code", key: "PostalCode", dataType: "string", width: "15%" }
+					],
+					dataSource: northwind,
+					responseDataKey: "results",
+					features: [
+						{
+							name: "Sorting",
+							type: "local"
+						}, {
+							name: "Paging",
+							pageSize: 3
+						}
+					]
+				});
+				setTimeout(function () {
+					start();
+					//click on a header to sort
+					$("#persistanceAndPaging_FirstName").click();
+
+					//dataBind
+					$("#persistanceAndPaging").igGrid("dataBind");
+
+					//check if column cells get the sorting style applied to them.
+					var cells = $("#persistanceAndPaging").find("tbody > tr").find("td[aria-describedby='persistanceAndPaging_FirstName']");
+					$(cells).each(function () {
+						ok($(this).hasClass("ui-iggrid-colasc") && $(this).hasClass("ui-state-highlight"), "Previously sorted column's cells should have sorted style.");
+					});
+
+
+					// change page index
+					$("#persistanceAndPaging").igGridPaging("pageIndex", 2);
+
+					//check if column cells get the sorting style applied to them.
+
+					cells = $("#persistanceAndPaging").find("tbody > tr").find("td[aria-describedby='persistanceAndPaging_FirstName']");
+					$(cells).each(function () {
+						ok($(this).hasClass("ui-iggrid-colasc") && $(this).hasClass("ui-state-highlight"), "Previously sorted column's cells should have sorted style.");
+					});
+
+				}, 200);
+			});
+			function CheckSorting(columnKey, isAsc) {
+				var classToCheck = ((isAsc || (isAsc === 'asc') || (isAsc === 'ascending')) ? "ui-icon-arrowthick-1-n" : "ui-icon-arrowthick-1-s");
+				ok($('#grid1_' + columnKey + '_multiplesorting_modalDialog_sortedcolumns_buttonascdesc span:eq(0)').hasClass(classToCheck), "Check column with key " + columnKey + " is properly sorted");
+				equal($('#grid1_' + columnKey + '_multiplesorting_modalDialog_sortedcolumns_buttonunsort').length, 1, "Check column with key " + columnKey + " should have button to unsort");
+			}
+
+			function LoadTestbedsTouchSupport() {
+				$("#grid1").igGrid({
+					//dataSourceUrl:'/samplesbrowser/grid/GridGetData?controller=Hierarchical&sampleid=f6a1b307-3a8c-4c33-8f99-2d8764231cca',
+					dataSource: dataSource,
+					dataSourceType: 'json',
+					autoGenerateColumns: false,
+					autoGenerateLayouts: false,
+					responseDataKey: 'Records',
+					generateCompactJSONResponse: false,
+					features: [
+						{
+							name: 'Hiding'
+						},
+						{
+							name: 'GroupBy',
+							inherit: true
+						},
+						{
+							name: 'Filtering',
+							mode: 'advanced'
+						},
+						{
+							name: 'Sorting',
+							persist: false,
+							enabled: false,
+							type: "local",
+							mode: "multi",
+							modalDialogAnimationDuration: 0,
+							columnSettings: [
+								{ columnKey: "CustomerID", currentSortDirection: 'asc' }
+							]
+						}
+					],
+					initialDataBindDepth: -1,
+					primaryKey: 'CustomerID',
+					width: '750px',
+					localSchemaTransform: true,
+					columns: gridColumns
+				});
+			}
+
+			function LoadTestbeds() {
+				if (!grid1Loaded && !grid2Loaded && !grid3Loaded && !grid4Loaded) {
+					stop(); stop(); stop(); stop();
+					$("#northWind1").igGrid({
+						virtualization: false,
+						autoGenerateColumns: false,
+						columns: [
+							{ headerText: "Product ID", key: "ID", width: "100px" },
+							{ headerText: "Product Name", key: "ProductName", width: "100px" },
+							{ headerText: "Unit Price", key: "UnitPrice", width: "100px", type: "number" },
+							{ headerText: "Discontinued", key: "Discontinued", width: "100px", type: "bool" },
+							{ headerText: "Quantity Per Unit", key: "QuantityPerUnit", width: "100px", type: "string" }
+						],
+						dataSource: jsonp,
+						rendered: function () { start(); grid1Loaded = true; },
+						headerCaption: "Northwind OData igGridSorting",
+						height: '400px',
+						features: [
+							{
+								name: 'Sorting',
+								persist: false
+							}
+						]
+					});
+
+					$("#northWind2").igGrid({
+						virtualization: false,
+						autoGenerateColumns: false,
+						columns: [
+							{ headerText: "Product ID", key: "ID", width: "100px" },
+							{ headerText: "Product Name", key: "ProductName", width: "100px" },
+							{ headerText: "Unit Price", key: "UnitPrice", width: "100px", type: "number" },
+							{ headerText: "Discontinued", key: "Discontinued", width: "100px", type: "bool" },
+							{ headerText: "Quantity Per Unit", key: "QuantityPerUnit", width: "100px", type: "string" }
+						],
+						dataSource: jsonp2,
+						headerCaption: "Northwind OData igGridSorting",
+						height: '400px',
+						rendered: function () { start(); grid2Loaded = true; },
+						features: [
+							{
+								name: 'Sorting',
+								type: "local",
+								persist: false,
+								mode: "multi",
+								firstSortDirection: "descending",
+								//mode: $.ig.Constants.SortMode.Multi,
+								columnSettings: [
+									{ columnKey: "QuantityPerUnit", allowSorting: false },
+									{ columnKey: "UnitPrice", firstSortDirection: "ascending" }
+								]
+							}
+						]
+					});
+
+					$("#northWind3").igGrid({
+						virtualization: false,
+						autoGenerateColumns: true,
+						dataSource: jsonp3,
+						//fixedHeaders: false,
+						headerCaption: "Northwind OData igGridSorting",
+						scrollbars: true,
+						height: '400px',
+						rendered: function () { start(); grid3Loaded = true; },
+						features: [
+							{
+								name: 'Sorting',
+								persist: false,
+								type: "local",
+								firstSortDirection: "descending"
+							}
+						]
+					});
+
+					$("#northWind4").igGrid({
+						autoGenerateColumns: false,
+						columns: [
+							{
+								headerText: "Product Information", key: "info", group: [
+								  { headerText: "Product ID", key: "ID", width: "100px" },
+								  { headerText: "Product Name", key: "ProductName", width: "100px" }
+								]
+							},
+							{ headerText: "Unit Price", key: "UnitPrice", width: "100px", type: "number" },
+							{ headerText: "Discontinued", key: "Discontinued", width: "100px", type: "bool" },
+							{ headerText: "Quantity Per Unit", key: "QuantityPerUnit", width: "100px", type: "string" }
+						],
+						dataSource: jsonp4,
+						height: '400px',
+						rendered: function () { start(); grid4Loaded = true; },
+						features: [
+							{
+								name: 'Sorting'
+							},
+							{
+								name: "Hiding"
+							},
+							{
+								name: "MultiColumnHeaders"
+							}
+						]
+					});
+				}
+			}
+
+			function LoadTestbedsPersistentSorting() {
+				$("#grid2").igGrid({
+					dataSource: dataSource,
+					dataSourceType: 'json',
+					autoGenerateColumns: false,
+					autoGenerateLayouts: false,
+					responseDataKey: 'Records',
+					generateCompactJSONResponse: false,
+					features: [
+						{
+							name: 'Filtering',
+							mode: 'advanced'
+						},
+						{
+							name: 'Sorting',
+							type: "local",
+							mode: "multi",
+							dialogAnimationDuration: 0
+						}
+					],
+					initialDataBindDepth: -1,
+					primaryKey: 'CustomerID',
+					width: '750px',
+					localSchemaTransform: true,
+					columns: gridColumns
+				});
+
+				$("#grid3").igGrid({
+					autoGenerateColumns: false,
+					width: "100%",
+					columns: [
+						{ headerText: "Employee ID", key: "EmployeeID", dataType: "number", width: "15%" },
+						{ headerText: "First Name", key: "FirstName", dataType: "string", width: "20%" },
+						{ headerText: "Last Name", key: "LastName", dataType: "string", width: "20%" },
+						{ headerText: "Birth Date", key: "BirthDate", dataType: "date", width: "15%" },
+						{ headerText: "City", key: "City", dataType: "string", width: "15%" },
+						{ headerText: "Postal Code", key: "PostalCode", dataType: "string", width: "15%" }
+					],
+					dataSource: northwind,
+					responseDataKey: "results",
+					features: [
+						{
+							name: "Sorting",
+							type: "local",
+							mode: "multi"
+						}
+					]
+				});
+
+				$("#grid4").igGrid({
+					autoGenerateColumns: false,
+					width: "100%",
+					columns: [
+						{ headerText: "Employee ID", key: "EmployeeID", dataType: "number", width: "15%" },
+						{ headerText: "First Name", key: "FirstName", dataType: "string", width: "20%" },
+						{ headerText: "Last Name", key: "LastName", dataType: "string", width: "20%" },
+						{ headerText: "Birth Date", key: "BirthDate", dataType: "date", width: "15%" },
+						{ headerText: "City", key: "City", dataType: "string", width: "15%" },
+						{ headerText: "Postal Code", key: "PostalCode", dataType: "string", width: "15%" }
+					],
+					dataSource: northwind,
+					responseDataKey: "results",
+					features: [
+						{
+							name: "Sorting",
+							type: "local",
+							mode: "single"
+						}
+					]
+				});
+			}
+
+			function LoadTestbedsCompareFuncSorting(colSettings) {
+
+				function compareCountry(a, b, recordsData) {
+					var countryX = recordsData.recordX["Country"];
+					var countryY = recordsData.recordY["Country"];
+
+					return countryX > countryY ? 1 : countryX < countryY ? -1 : 0;
+
+				}
+				if (!colSettings) {
+					colSettings = [{
+						columnKey: "City",
+						compareFunc: compareCountry
+					},
+							{
+								columnKey: "BirthDate",
+								compareFunc: function (a, b, recordsData) {
+									return a > b ? 1 : a < b ? -1 : 0;
+								}
+							}
+					];
+				}
+
+				//single sort
+				var options = {
+					autoGenerateColumns: false,
+					width: "100%",
+					columns: [
+						{ headerText: "Employee ID", key: "EmployeeID", dataType: "number", width: "15%" },
+						{ headerText: "First Name", key: "FirstName", dataType: "string", width: "20%" },
+						{ headerText: "Last Name", key: "LastName", dataType: "string", width: "20%" },
+						{ headerText: "Birth Date", key: "BirthDate", dataType: "date", width: "15%" },
+						{ headerText: "City", key: "City", dataType: "string", width: "15%" },
+						{ headerText: "Country", key: "Country", dataType: "string", width: "15%" },
+						{ headerText: "Postal Code", key: "PostalCode", dataType: "string", width: "15%" }
+					],
+					dataSource: northwind,
+					responseDataKey: "results",
+					features: [
+						{
+							name: "Sorting",
+							type: "local",
+							columnSettings: colSettings
+						}
+					]
+				};
+				$("#compareFunc_Grid").igGrid(options);
+
+			}
+		});
+
+		//QUnit.log = function(result, message)
+		//{
+		//	if (window.console && window.console.log)
+		//	{
+		//		window.console.log(result +' :: '+ message);
+		//	}
+		//}
+	</script>
+	<script type="text/javascript" src="../../testswarm/inject.js"></script>
+</head>
+<body>
+	<div style="float:right;width:400px;overflow:auto;">
+		<h1 id="qunit-header">Test results</h1>
+		<h2 id="qunit-banner"></h2>
+		<h2 id="qunit-userAgent"></h2>
+		<ol id="qunit-tests"></ol>
+	</div>
+	<div id="testbed">
+		<table id="northWind1"></table>
+		Northwind2:
+		<table id="northWind2"></table>
+		<table id="northWind3"></table>
+		<table id="northWind4"></table>
+
+		<h1>Test multiple sorting touch support</h1>
+		<table id="grid1"></table>
+
+		<h1>Test persistent sorting</h1>
+		<table id="grid2"></table>
+		<table id="grid3"></table>
+		<table id="grid4"></table>
+
+		<h1>Custom CompareFunc</h1>
+		<table id="compareFunc_Grid"></table>
+
+		<h1>Automate bugs</h1>
+		<table id="gridBA"></table>
+		<table id="virtualGrid"></table>
+	</div>
+</body>
+</html>
+

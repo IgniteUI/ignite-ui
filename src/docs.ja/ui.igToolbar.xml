@@ -1,0 +1,626 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<widget name="ui.igToolbar" version="16.1.20161.156">
+  <overview>
+    <description>
+    </description>
+    <screenshot src="images/igToolbar.png" />
+    <codeSamples><![CDATA[
+<!DOCTYPE HTML>
+<html>
+<head>
+    <title>Toolbar Demo</title>
+
+	<!-- Infragistics Combined CSS -->   
+    <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+    <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Combined Scripts -->
+    <script src="js/infragistics.core.js" type="text/javascript"></script>
+    <script src="js/infragistics.lob.js" type="text/javascript"></script>
+    <script type="text/javascript">
+			$(function () {
+                $('#toolbar').igToolbar({
+                    "name": "textToolbar",
+                    "displayName": "text manipulation toolbar",
+                    "isExpanded": true,
+                    "collapseButtonIcon": "ui-igbutton-collapse",
+                    "expandButtonIcon": "ui-igbutton-expand",
+                    "items": [{
+                        "name": "Bold",
+                        "type": "button",
+                        "scope": null,
+                        "props": {
+                            "allowToggling": {
+                                "value": true
+                            },
+                            "isBold": {
+                                "value": false,
+                                "action": "_isSelectedAction"
+                            },
+                            "boldButtonTooltip": {
+                                "value": "Bold",
+                                "action": "_tooltipAction"
+                            },
+                            "boldButtonIcon": {
+                                "value": "ui-igbutton-bold",
+                                "action": "_buttonIconAction"
+                            }
+                        }
+                    }, {
+                        "name": "Italic",
+                        "type": "button",
+                        "props": {
+                            "isItalic": {
+                                "value": false,
+                                "action": "_isSelectedAction"
+                            },
+                            "italicButtonTooltip": {
+                                "value": "Italic",
+                                "action": "_tooltipAction"
+                            },
+                            "italicButtonIcon": {
+                                "value": "ui-igbutton-italic",
+                                "action": "_buttonIconAction"
+                            }
+                        }
+                    }, {
+                        "name": "Underline",
+                        "type": "button",
+                        "props": {
+                            "isUnderline": {
+                                "value": false,
+                                "action": "_isSelectedAction"
+                            },
+                            "underlineButtonTooltip": {
+                                "value": "Underline",
+                                "action": "_tooltipAction"
+                            },
+                            "underlineButtonIcon": {
+                                "value": "ui-igbutton-underline",
+                                "action": "_buttonIconAction"
+                            }
+                        }
+                    }, {
+                        "name": "Strikethrough",
+                        "type": "button",
+                        "props": {
+                            "isStrikethrough": {
+                                "value": false,
+                                "action": "_isSelectedAction"
+                            },
+                            "strikethroughButtonTooltip": {
+                                "value": "Strikethrough",
+                                "action": "_tooltipAction"
+                            },
+                            "strikethroughButtonIcon": {
+                                "value": "ui-igbutton-strikethrough",
+                                "action": "_buttonIconAction"
+                            }
+                        }
+                    }, {
+                        "name": "increasefontsize",
+                        "type": "button",
+                        "handler": "_increaseFontSize",
+                        "props": {
+                            "allowToggling": {
+                                "value": false
+                            },
+                            "isIncreaseFont": {
+                                "value": false,
+                                "action": "_isSelectedAction"
+                            },
+                            "increaseFontButtonTooltip": {
+                                "value": "Increase Font Size",
+                                "action": "_tooltipAction"
+                            },
+                            "increaseFontButtonIcon": {
+                                "value": "ui-igbutton-increasefontsize",
+                                "action": "_buttonIconAction"
+                            }
+                        }
+                    }, {
+                        "name": "decreasefontsize",
+                        "type": "button",
+                        "handler": "_decreaseFontSize",
+                        "props": {
+                            "allowToggling": {
+                                "value": false
+                            },
+                            "isDecreaseFont": {
+                                "value": false,
+                                "action": "_isSelectedAction"
+                            },
+                            "decreaseFontButtonTooltip": {
+                                "value": "Decrease Font Size",
+                                "action": "_tooltipAction"
+                            },
+                            "decreaseFontButtonIcon": {
+                                "value": "ui-igbutton-decreasefontsize",
+                                "action": "_buttonIconAction"
+                            }
+                        }
+                    }]
+                });
+            });
+    </script>
+    <style> 
+        #toolbar_collapseButton {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="toolbar"></div>
+</body>
+</html>
+	]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.ui.shared.js</dependency>
+    <dependency>infragistics.ui.popover.js</dependency>
+    <dependency>infragistics.ui.toolbarbutton.js</dependency>
+    <dependency>infragistics.ui.splitbutton.js</dependency>
+    <dependency>infragistics.ui.colorpicker.js</dependency>
+    <dependency>infragistics.ui.colorpickersplitbutton.js</dependency>
+    <dependency>infragistics.ui.combo.js</dependency>
+  </dependencies>
+  <options>
+    <option name="allowCollapsing" type="bool" defValue="true">
+      <description>allowCollapsing プロパティを設定または取得します。</description>
+      <codeSamples><![CDATA[
+            //Initialize
+            $(".selector").igToolbar({
+                allowCollapsing: true
+            });
+            
+            // Get
+            var allowCollapsing = $(".selector").igToolbar("option", "allowCollapsing");
+            
+            // Set
+            $(".selector").igToolbar("option", "allowCollapsing", false);
+	  ]]></codeSamples>
+    </option>
+    <option name="collapseButtonIcon" type="string" defValue="ui-igbutton-collapsed">
+      <description>collapseButtonIcon に適用される CSS クラス。</description>
+      <codeSamples><![CDATA[
+            //Initialize
+            $(".selector").igToolbar({
+                collapseButtonIcon: "ui-igbutton-collapsed"
+            });
+            
+            // Get
+            var collapseButtonIcon = $(".selector").igToolbar("option", "collapseButtonIcon");
+            
+            // Set
+            $(".selector").igToolbar("option", "collapseButtonIcon", "ui-igbutton-collapsed");
+	  ]]></codeSamples>
+    </option>
+    <option name="displayName" type="string" defValue="">
+      <description>ウィジェットの表示名。</description>
+      <codeSamples><![CDATA[
+            //Initialize
+            $(".selector").igToolbar({
+                displayName: "toolbar"
+            });
+            
+            // Get
+            var displayName = $(".selector").igToolbar("option", "displayName");
+            
+            // Set
+            $(".selector").igToolbar("option", "displayName", "toolbar");
+	  ]]></codeSamples>
+    </option>
+    <option name="expandButtonIcon" type="string" defValue="ui-igbutton-expanded">
+      <description>expandButtonIcon に適用される CSS クラス。</description>
+      <codeSamples><![CDATA[
+            //Initialize
+            $(".selector").igToolbar({
+                expandButtonIcon: "ui-igbutton-expanded"
+            });
+            
+            // Get
+            var expandButtonIcon = $(".selector").igToolbar("option", "expandButtonIcon");
+            
+            // Set
+            $(".selector").igToolbar("option", "expandButtonIcon", "ui-igbutton-expanded");		
+	  ]]></codeSamples>
+    </option>
+    <option name="height" type="object" defValue="null">
+      <description>ウィジェットの高さを設定または取得します。</description>
+      <codeSamples><![CDATA[
+            //Initialize
+            $(".selector").igToolbar({
+                height: 200
+            });
+            
+            // Get
+            var height = $(".selector").igToolbar("option", "height");
+            
+            // Set
+            $(".selector").igToolbar("option", "height", 150);		
+	  ]]></codeSamples>
+    </option>
+    <option name="isExpanded" type="bool" defValue="true">
+      <description>ウィジェットの isExpanded プロパティを取得または設定します。</description>
+      <codeSamples><![CDATA[
+            //Initialize
+            $(".selector").igToolbar({
+                isExpanded: true
+            });
+            
+            // Get
+            var isExpanded = $(".selector").igToolbar("option", "isExpanded");
+            
+            // Set
+            $(".selector").igToolbar("option", "isExpanded", false);		
+	  ]]></codeSamples>
+    </option>
+    <option name="items" type="array" elementType="object" defValue="[]">
+      <description>ツールバーの項目を取得または設定します。</description>
+      <codeSamples><![CDATA[
+            //Initialize
+            $(".selector").igToolbar({
+                items: [{
+					"name": "Italic",
+					"type": "button",
+					"props": {
+						"isItalic": {
+							"value": false,
+							"action": "_isSelectedAction"
+						},
+						"italicButtonTooltip": {
+							"value": "Italic",
+							"action": "_tooltipAction"
+						},
+						"italicButtonIcon": {
+							"value": "ui-igbutton-italic",
+							"action": "_buttonIconAction"
+						}
+					}
+				}]
+            });
+            
+            // Get
+            var items = $(".selector").igToolbar("option", "items");
+            
+            // Set
+			var items = [{
+							"name": "Italic",
+							"type": "button",
+							"props": {
+								"isItalic": {
+									"value": false,
+									"action": "_isSelectedAction"
+								},
+								"italicButtonTooltip": {
+									"value": "Italic",
+									"action": "_tooltipAction"
+								},
+								"italicButtonIcon": {
+									"value": "ui-igbutton-italic",
+									"action": "_buttonIconAction"
+								}
+							}
+						}];
+            $(".selector").igToolbar("option", "items", items);
+	  ]]></codeSamples>
+    </option>
+    <option name="name" type="string" defValue="">
+      <description>ウィジェットの正式名。</description>
+      <codeSamples><![CDATA[
+            //Initialize
+            $(".selector").igToolbar({
+                name: "textToolbar"
+            });
+            
+            // Get
+            var name = $(".selector").igToolbar("option", "name");
+            
+            // Set
+            $(".selector").igToolbar("option", "name", "textToolbar");	
+	  ]]></codeSamples>
+    </option>
+    <option name="width" type="object" defValue="null">
+      <description>ウィジェットの幅を設定または取得します。</description>
+      <codeSamples><![CDATA[
+            //Initialize
+            $(".selector").igToolbar({
+                width: 100
+            });
+            
+            // Get
+            var width = $(".selector").igToolbar("option", "width");
+            
+            // Set
+            $(".selector").igToolbar("option", "width", 100);
+	  ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="collapsed" cancel="false">
+      <description>Cancel=&quot;false&quot; 項目が縮小された後に発生するイベント。</description>
+      <codeSamples><![CDATA[
+            //Initialize
+            $(".selector").igToolbar({
+                collapsed: function (evt, ui) {...}
+            });
+            
+            //Delegate
+            $(document).delegate(".selector", "igtoolbarcollapsed", function (evt, ui) {
+                //return reference to igToolbar object
+                ui.owner
+				//return type of the event
+				evt.type
+            });
+	  ]]></codeSamples>
+    </event>
+    <event name="collapsing" cancel="true">
+      <description>項目の縮小を完了する前に発生するイベント。</description>
+      <codeSamples><![CDATA[
+            //Initialize
+            $(".selector").igToolbar({
+                collapsing: function (evt, ui) {...}
+            });
+            
+            //Delegate
+            $(document).delegate(".selector", "igtoolbarcollapsing", function (evt, ui) {
+                //return reference to igToolbar object
+                ui.owner
+				//return type of the event
+				evt.type
+            });
+	  ]]></codeSamples>
+    </event>
+    <event name="expanded" cancel="false">
+      <description>項目が展開された後に発生するイベント。</description>
+      <codeSamples><![CDATA[
+            //Initialize
+            $(".selector").igToolbar({
+                expanded: function (evt, ui) {...}
+            });
+            
+            //Delegate
+            $(document).delegate(".selector", "igtoolbarexpanded", function (evt, ui) {
+                //return reference to igToolbar object
+                ui.owner
+				//return type of the event
+				evt.type
+            });
+	  ]]></codeSamples>
+    </event>
+    <event name="expanding" cancel="true">
+      <description>項目が展開する前に発生するイベント。</description>
+      <codeSamples><![CDATA[
+            //Initialize
+            $(".selector").igToolbar({
+                expanding: function (evt, ui) {...}
+            });
+            
+            //Delegate
+            $(document).delegate(".selector", "igtoolbarexpanding", function (evt, ui) {
+                //return reference to igToolbar object
+                ui.owner
+				//return type of the event
+				evt.type
+            });
+	  ]]></codeSamples>
+    </event>
+    <event name="itemAdded" cancel="false">
+      <description>項目が追加された後に発生するイベント。</description>
+      <codeSamples><![CDATA[
+            //Initialize
+            $(".selector").igToolbar({
+                itemAdded: function (evt, ui) {...}
+            });
+            
+            //Delegate
+            $(document).delegate(".selector", "igtoolbaritemadded", function (evt, ui) {
+                //return reference to igToolbar object
+                ui.owner
+				//return type of the event
+				evt.type
+            });
+	  ]]></codeSamples>
+    </event>
+    <event name="itemDisable" cancel="false">
+      <description>項目が無効された後に発生します。</description>
+      <codeSamples><![CDATA[
+            //Initialize
+            $(".selector").igToolbar({
+                itemDisable: function (evt, ui) {...}
+            });
+            
+            //Delegate
+            $(document).delegate(".selector", "igtoolbaritemdisable", function (evt, ui) {
+                //return reference to igToolbar object
+                ui.owner
+				//return type of the event
+				evt.type
+            });
+	  ]]></codeSamples>
+    </event>
+    <event name="itemEnabled" cancel="false">
+      <description>項目が有効された後に発生します。</description>
+      <codeSamples><![CDATA[
+            //Initialize
+            $(".selector").igToolbar({
+                itemEnabled: function (evt, ui) {...}
+            });
+            
+            //Delegate
+            $(document).delegate(".selector", "igtoolbaritemenabled", function (evt, ui) {
+                //return reference to igToolbar object
+                ui.owner
+				//return type of the event
+				evt.type
+            });
+	  ]]></codeSamples>
+    </event>
+    <event name="itemRemoved" cancel="false">
+      <description>項目が削除された後に発生するイベント。</description>
+      <codeSamples><![CDATA[
+            //Initialize
+            $(".selector").igToolbar({
+                itemRemoved: function (evt, ui) {...}
+            });
+            
+            //Delegate
+            $(document).delegate(".selector", "igtoolbaritemremoved", function (evt, ui) {
+                //return reference to igToolbar object
+                ui.owner
+				//return type of the event
+				evt.type
+            });
+	  ]]></codeSamples>
+    </event>
+    <event name="toolbarButtonClick" cancel="false">
+      <description>Cancel=&quot;false&quot; ツールバー ボタンのクリックの後に発生するイベント。</description>
+      <codeSamples><![CDATA[
+            //Initialize
+            $(".selector").igToolbar({
+                toolbarButtonClick: function (evt, ui) {...}
+            });
+            
+            //Delegate
+            $(document).delegate(".selector", "igtoolbartoolbarbuttonclick", function (evt, ui) {
+                //return reference to igToolbar object
+                ui.owner
+				//return type of the event
+				evt.type
+            });
+	  ]]></codeSamples>
+    </event>
+    <event name="toolbarComboOpening" cancel="true">
+      <description>ツールバー コンボが完全に開かれる前に発生するイベント。</description>
+      <codeSamples><![CDATA[
+            //Initialize
+            $(".selector").igToolbar({
+                toolbarComboOpening: function (evt, ui) {...}
+            });
+            
+            //Delegate
+            $(document).delegate(".selector", "igtoolbartoolbarcomboopening", function (evt, ui) {
+                //return reference to igToolbar object
+                ui.owner
+				//return type of the event
+				evt.type
+            });
+	  ]]></codeSamples>
+    </event>
+    <event name="toolbarComboSelected" cancel="false">
+      <description>ツールバー コンボの選択後に発生するイベント。</description>
+      <codeSamples><![CDATA[
+            //Initialize
+            $(".selector").igToolbar({
+                toolbarComboSelected: function (evt, ui) {...}
+            });
+            
+            //Delegate
+            $(document).delegate(".selector", "igtoolbartoolbarcomboselected", function (evt, ui) {
+                //return reference to igToolbar object
+                ui.owner
+				//return type of the event
+				evt.type
+            });
+	  ]]></codeSamples>
+    </event>
+    <event name="toolbarCustomItemClick" cancel="false">
+      <description>カスタム項目にクリックされた後に発生するイベント。</description>
+      <codeSamples><![CDATA[
+            //Initialize
+            $(".selector").igToolbar({
+                toolbarCustomItemClick: function (evt, ui) {...}
+            });
+            
+            //Delegate
+            $(document).delegate(".selector", "igtoolbartoolbarcustomitemclick", function (evt, ui) {
+                //return reference to igToolbar object
+                ui.owner
+				//return type of the event
+				evt.type
+            });
+	  ]]></codeSamples>
+    </event>
+    <event name="windowResized" cancel="false">
+      <description>Cance="false" ウィンドウがサイズ変更された後に発生します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="igToolbarButtonsHolder" value="ig-toolbar-buttons-holder">ウィジェットのツールバー ボタン ホルダーの css クラス。</class>
+    <class name="igToolbarSeparator" value="ig-toolbar-separator ui-widget-content">ウィジェットのツールバー セパレーター クラス css。</class>
+    <class name="toolbarCollapsedButton" value="ui-state-default ui-igbutton-all-caps">ウィジェットの縮小ボタン クラス css。</class>
+    <class name="toolbarWidget" value="ui-widget ui-widget-content ui-igtoolbar ui-corner-all">ウィジェット基本クラス css。</class>
+    <class name="toolbarWrapperConteiner" value="ui-widget ui-widget-content ui-igtoolbar ui-corner-all">ウィジェット ラッパー クラス css。</class>
+  </classes>
+  <methods>
+    <method name="activateItem">
+      <description>提供したインデックスと一致する項目をアクティブ化します。</description>
+      <codeSamples><![CDATA[
+		$(".selector").igToolbar("activateItem", 0);
+	  ]]></codeSamples>
+      <param name="index" type="object" optional="false">.項目のインデックス。</param>
+      <param name="activated" type="object" optional="false">.有効にされたプロパティ値。</param>
+    </method>
+    <method name="addItem">
+      <description>ウィジェット項目の配列に項目を追加します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="item" type="object" optional="false">.追加される項目。</param>
+    </method>
+    <method name="deactivateAll">
+      <description>すべてのボタンを非アクティブ化します。</description>
+      <codeSamples><![CDATA[
+		$(".selector").igToolbar("deactivateAll");
+	  ]]></codeSamples>
+    </method>
+    <method name="destroy">
+      <description>ウィジェットを破棄します。</description>
+      <codeSamples><![CDATA[
+			$(".selector").igToolbar("destroy");
+	  ]]></codeSamples>
+    </method>
+    <method name="disableItem">
+      <description>提供したインデックスと一致する項目を無効にします。</description>
+      <codeSamples><![CDATA[
+		$(".selector").igToolbar("disableItem", 0);
+	  ]]></codeSamples>
+      <param name="index" type="object" optional="false">.項目のインデックス。</param>
+      <param name="disabled" type="object" optional="false">.無効にされたプロパティ値。</param>
+    </method>
+    <method name="getItem">
+      <description>指定したインデックスを持つ項目を取得します。</description>
+      <codeSamples><![CDATA[
+			$(".selector").igToolbar("getItem", 0);
+	  ]]></codeSamples>
+      <param name="index" type="object" optional="false">.項目のインデックス。</param>
+      <returns returnType="object">指定したインデックスを持つ項目。</returns>
+    </method>
+    <method name="removeItem">
+      <description>指定したインデックスと一致する項目を削除します。</description>
+      <codeSamples><![CDATA[
+		$(".selector").igToolbar("removeItem", 0);
+	  ]]></codeSamples>
+      <param name="index" type="object" optional="false">.項目のインデックス。</param>
+      <returns returnType="object">指定したインデックスを持つ項目。</returns>
+    </method>
+    <method name="widget">
+      <description>ウィジェットがインスタンス化された要因を返します。</description>
+      <codeSamples><![CDATA[
+			$(".selector").igToolbar("widget");
+	  ]]></codeSamples>
+    </method>
+  </methods>
+</widget>

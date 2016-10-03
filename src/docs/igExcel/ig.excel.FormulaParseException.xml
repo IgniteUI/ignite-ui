@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.FormulaParseException" version="">
+  <overview>
+    <description>The exception thrown when a formula parse error occurs.</description>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.FormulaParseException" isConstructor="true" overloadId="0">
+      <description><![CDATA[Initializes a new instance of the <a href="ig.excel.FormulaParseException.html">FormulaParseException</a> class.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="ig.excel.FormulaParseException" isConstructor="true" overloadId="1">
+      <description><![CDATA[Initializes a new instance of the <a href="ig.excel.FormulaParseException.html">FormulaParseException</a> class with a specified error message.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="message" type="string" optional="false">The message that describes the error.</param>
+    </method>
+    <method name="ig.excel.FormulaParseException" isConstructor="true" overloadId="2">
+      <description><![CDATA[Initializes a new instance of the <a href="ig.excel.FormulaParseException.html">FormulaParseException</a> class with a specified error message.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="message" type="string" optional="false">The message that describes the error.</param>
+      <param name="innerException" type="ig.Error" optional="false">The exception that is the cause of this exception.</param>
+    </method>
+    <method name="ig.excel.FormulaParseException" isConstructor="true" overloadId="3">
+      <description><![CDATA[Initializes a new instance of the <a href="ig.excel.FormulaParseException.html">FormulaParseException</a> class with a specified error message 
+    and information which helps determine the location of the parse error in the formula.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="charIndexOfError" type="number" optional="false">The character index in the formulaValue parameter where the parse error occurred.</param>
+      <param name="formulaValue" type="string" optional="false">The formula which had the error being parsed.</param>
+      <param name="message" type="string" optional="false">The message that describes the error.</param>
+      <param name="portionWithError" type="string" optional="false">The portion of the formula which had the error being parsed.</param>
+    </method>
+    <method name="charIndexOfError">
+      <description><![CDATA[Gets the character index in the <a href="ig.excel.FormulaParseException.html#methods:formulaValue">FormulaParseException.formulaValue</a> at which the parse error occurred.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The character index in the FormulaValue at which the parse error occurred.</returns>
+    </method>
+    <method name="formulaValue">
+      <description>Gets the formula string which had the error being parsed.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">The formula string which had the error being parsed.</returns>
+    </method>
+    <method name="message">
+      <description>Gets the error message and the portion of the formula with the error.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="portionWithError">
+      <description>Gets the portion of the formula which contains the error.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+  </methods>
+</class>

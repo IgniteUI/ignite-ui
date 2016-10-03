@@ -1,0 +1,96 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta charset="UTF-8" />
+	<title>Infragistics jQuery HTML5 Video Player </title>
+    <script type="text/javascript" src="http://code.jquery.com/jquery-1.4.4.js"></script>
+    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.8.2/jquery-ui.js"></script>
+	<link type="text/css" href="../demos.css" rel="stylesheet" />
+	<script type="text/javascript" src="../../../Source/ClientUI/js/infragistics.loader.js"></script>
+	<script type="text/javascript" src="data.js"></script>
+	<script type="text/javascript">
+		$.ig.loader({
+			scriptPath: '../../../Source/ClientUI/js/',
+			cssPath: '../../../Source/ClientUI/css/',
+			resources: 'igVideoPlayer,igGrid.Filtering',
+			ready: function () {
+				// Loading igVideoPlayer
+				$("#player1").igVideoPlayer({
+					sources: ["http://medias.jilion.com/sublimevideo/dartmoor.mov",
+							"http://medias.jilion.com/sublimevideo/dartmoor.mp4",
+							"http://medias.jilion.com/sublimevideo/dartmoor.webm",
+							"http://medias.jilion.com/sublimevideo/dartmoor.ogv"
+					],
+					width: 800,
+					height: 340,
+					posterUrl: 'http://sublimevideo.net/demo/dartmoor.jpg?1290104465',
+					fullscreen: false,
+					browserControls: false,
+					autoplay: false,
+					title: 'Welcome to Green Field video...',
+					muted: true,
+					autohide: false
+				});
+				$('#logDiv').html(loader.log());
+
+				var formatNumber = function (val) {
+					//return val.toFixed(3);
+					return this.data.UnitsInStock.toFixed(2);
+				};
+
+				var formatDate = function (val) {
+					//return val.getDate() + "/" + (val.getMonth() + 1) + "/" + val.getFullYear();
+					return this.data.DateAdded.toLocaleDateString();
+				};
+
+				$("#igGrid1").igGrid({
+					virtualization: false,
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "EmployeeID", key: "EmployeeID", width: "90px", dataType: "number" },
+						{ headerText: "NationalIDNumber", key: "NationalIDNumber", width: "120px", dataType: "number" },
+						{ headerText: "Title", key: "Title", width: "220px", dataType: "string" },
+						{ headerText: "BirthDate", key: "BirthDate", width: "150px", dataType: "date" },
+						{ headerText: "SalariedFlag", key: "SalariedFlag", width: "100px", dataType: "bool" },
+						{ headerText: "MaxRate", key: "MaxRate", width: "100px", dataType: "number" }
+					],
+					tabIndex: 1,
+					height: '400px',
+					features:
+					[
+						{
+							name: 'Filtering',
+							caseSensitive: true,
+							mode: "advanced",
+							type: "local",
+							advancedModeEditorsVisible: true,
+							columnSettings:
+							[
+							{ columnIndex: 0, allowFiltering: true, condition: "Less than" }
+							]
+						}
+					],
+					dataSource: arrayOfArrays
+				});
+			}
+		});
+    </script>
+</head>
+<body>
+	<div id="player1" style="z-index:1000;"></div>
+	<br/>
+	<br/>
+	<br/>
+	<br/>
+	<div id="igGrid1"></div>
+	<br/>
+	<br/>
+	<br/>
+	<br/>
+	<div id="logDiv"></div>
+	<br/>
+	<br/>
+	<br/>
+</body>
+</html>
+

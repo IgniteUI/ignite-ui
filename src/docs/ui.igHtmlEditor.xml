@@ -1,0 +1,658 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<widget name="ui.igHtmlEditor" version="">
+  <overview>
+    <description><![CDATA[
+        <p>The igHtmlEditor control is a jQuery HTML editor control that features standard HTML editing capabilities. Formatting options include font face, font size, text and image alignment and link and table support. Further information regarding the classes, options, events, methods and themes of this API are available under the associated tabs above.</p>
+        <p>The following code snippet demonstrates how to initialize the igHtmlEditor control.</p>
+        For details on how to reference the required scripts and themes for the igHtmlEditor control read, 
+        <a href="http://www.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Using JavaScript Resources in Ignite UI</a> and <a href="http://www.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Styling and Theming Ignite UI</a>.<p></p>
+      ]]></description>
+    <screenshot src="images/ightmlEditor.jpg" />
+    <codeSamples><![CDATA[  
+        <!doctype html>
+        <html>
+        <head>
+            <!-- Modernizr -->
+            <script src="js/modernizr.js"></script>
+            <!-- jQuery Core -->
+            <script src="js/jquery.js"></script>
+            <!-- jQuery UI -->
+            <script src="js/jquery-ui.js"></script>
+            <!-- Infragistics loader -->
+            <script src="js/infragistics.loader.js"></script>
+            <script>
+                $.ig.loader({
+                    scriptPath: "js",
+                    cssPath: "css",
+                    resources: "igHtmlEditor"
+                });
+
+                $.ig.loader(function () {
+                    $("#htmlEditor").igHtmlEditor({
+                        width: "100%"
+                    });
+                });
+            </script>
+        </head>
+        <body>
+            <div id="htmlEditor"></div>
+        </body>
+        </html>
+    ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      <link title="Basic Usage" src="http://igniteui.com/html-editor/basic-usage" />
+      <link title="ASP.NET MVC Helper Basic Usage" src="http://igniteui.com/html-editor/aspnet-mvc-helper" />
+      <link title="Custom Icons and Styles" src="http://igniteui.com/html-editor/custom-icons-and-styles" />
+      <link title="Custom Toolbars and Buttons" src="http://igniteui.com/html-editor/custom-toolbars-and-buttons" />
+      <link title="Edit Content" src="http://igniteui.com/html-editor/edit-content" />
+      <link title="API and Events" src="http://igniteui.com/html-editor/api-and-events" />
+    </relatedSamples>
+    <relatedTopics>
+      <link title="igHtmlEditor Overview" src="http://www.igniteui.com/help/ightmleditor-overview" />
+      <link title="Adding igHtmlEditor" src="http://www.igniteui.com/help/ightmleditor-adding-ightmleditor" />
+      <link title="Working with igHtmlEditor" src="http://www.igniteui.com/help/ightmleditor-working-with-ightmleditor" />
+      <link title="Accessibility Compliance (igHtmlEditor)" src="http://www.igniteui.com/help/ightmleditor-accessibility-compliance" />
+      <link title="Known Issues And Limitations (igHtmlEditor)" src="http://www.igniteui.com/help/ightmleditor-known-issues" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.ui.shared.js</dependency>
+    <dependency>infragistics.ui.toolbarbutton.js</dependency>
+    <dependency>infragistics.ui.toolbar.js</dependency>
+    <dependency>infragistics.ui.popover.js</dependency>
+    <dependency>infragistics.ui.splitbutton.js</dependency>
+    <dependency>infragistics.ui.colorpicker.js</dependency>
+    <dependency>infragistics.ui.colorpickersplitbutton.js</dependency>
+    <dependency>infragistics.datasource.js</dependency>
+    <dependency>infragistics.ui.combo.js</dependency>
+    <dependency>infragistics.ui.dialog.js</dependency>
+    <dependency>infragistics.ui.htmleditor-en.js</dependency>
+    <dependency>infragistics.ui.toolbar-en.js</dependency>
+  </dependencies>
+  <options>
+    <option name="customToolbars" type="array" elementType="object" defValue="[]">
+      <description>The html editor custom toolbars list.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igHtmlEditor({
+                customToolbars: [
+                {
+                    name: "customToolbar",
+                    collapseButtonIcon: "ui-igbutton-collapse",
+                    expandButtonIcon: "ui-igbutton-expand",
+                    items: [{
+                        //Definition for custom button
+                        name: "customButton",
+                        type: "button",
+                        handler: function() { alert("Custom button clicked!");},
+                        scope: this,
+                        props: {
+                            isImage: {
+                                value: false,
+                                action: '_isSelectedAction'
+                            },
+                            imageButtonTooltip: {
+                                value: "Custom button tooltip",
+                                action: '_tooltipAction'
+                            },
+                            imageButtonIcon: {
+                                value: "ui-igbutton-bold",
+                                action: '_buttonIconAction'
+                            }
+                        }
+                    },
+                    {
+                        //Definition for custom combo
+                        name: "customCombo",
+                        type: "combo",
+                        handler: function(el, obj) {
+                            alert("Selected item is: " + obj.value);
+                        },
+                        scope: this,
+                        props: {
+                            customComboWidth: {
+                                value: 115,
+                                action: "_comboWidthAction"
+                            },
+                            customComboHeight: {
+                                value: "",
+                                action: "_comboHeightAction"
+                            },
+                            customComboItemsListWidth: {
+                                value: 115,
+                                action: "_comboDropDownListWidth"
+                            },
+                            customComboSource: {
+                                value: [{text: "Item 1", value: "Item 1"}, {text: "Item 2", value: "Item 2"}],
+                                action: "_comboDataSourceAction"
+                            },
+                            selectedCustomComboItem: {
+                                value: "Item 2",
+                                action: "_comboSelectedItem"
+                            }
+                        }
+                    }]
+                }]
+            });
+            
+            // Get
+            var customToolbar = $(".selector").igHtmlEditor("option", "customToolbars");
+      ]]></codeSamples>
+    </option>
+    <option name="height" type="enumeration" defValue="350">
+      <choices>
+        <type name="string">
+          <description>The widget height can be set in pixels (px) and percentage (%).</description>
+        </type>
+        <type name="number">
+          <description>The widget height can be set as a number.</description>
+        </type>
+      </choices>
+      <description>The height of the html editor. It can be set as a number in pixels, string (px) or percentage (%).</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igHtmlEditor({
+                height: 100
+                // or
+                // height: "100%"
+            });
+            
+            // Get
+            var height = $(".selector").igHtmlEditor("option", "height");
+            
+            // Set
+            $(".selector").igHtmlEditor("option", "height", 300);
+      ]]></codeSamples>
+    </option>
+    <option name="inputName" type="string" defValue="source">
+      <description>The name attribute of the html editor source view.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igHtmlEditor({
+                inputName: "blogContent"
+            });
+            
+            // Get
+            var inputName = $(".selector").igHtmlEditor("option", "inputName");
+      ]]></codeSamples>
+    </option>
+    <option name="showCopyPasteToolbar" type="bool" defValue="true">
+      <description>Shows/hides the "Copy Paste" toolbar.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igHtmlEditor({
+                showCopyPasteToolbar: false
+            });
+            
+            //Get
+            var showCopyPasteToolbar = $(".selector").igHtmlEditor("option", "showCopyPasteToolbar");
+            
+            //Set
+            $(".selector").igHtmlEditor("option", "showCopyPasteToolbar", true);
+      ]]></codeSamples>
+    </option>
+    <option name="showFormattingToolbar" type="bool" defValue="true">
+      <description>Shows/hides the "Formatting" toolbar.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igHtmlEditor({
+                showFormattingToolbar: false
+            });
+            
+            //Get
+            var showFormattingToolbar = $(".selector").igHtmlEditor("option", "showFormattingToolbar");
+            
+            //Set
+            $(".selector").igHtmlEditor("option", "showFormattingToolbar", true);
+      ]]></codeSamples>
+    </option>
+    <option name="showInsertObjectToolbar" type="bool" defValue="true">
+      <description>Shows/hides the "Insert Object" toolbar.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igHtmlEditor({
+                showInsertObjectToolbar: false
+            });
+            
+            //Get
+            var showInsertObjectToolbar = $(".selector").igHtmlEditor("option", "showInsertObjectToolbar");
+            
+            //Set
+            $(".selector").igHtmlEditor("option", "showInsertObjectToolbar", true);
+      ]]></codeSamples>
+    </option>
+    <option name="showTextToolbar" type="bool" defValue="true">
+      <description>Shows/hides the "Text" toolbar.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igHtmlEditor({
+                showTextToolbar: false
+            });
+            
+            //Get
+            var showTextToolbar = $(".selector").igHtmlEditor("option", "showTextToolbar");
+            
+            //Set
+            $(".selector").igHtmlEditor("option", "showTextToolbar", true);
+      ]]></codeSamples>
+    </option>
+    <option name="toolbarSettings" type="array" elementType="object" defValue="[]">
+      <description>The html editor toolbars list.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igHtmlEditor({
+                toolbarSettings: [
+                {
+                    name: "textToolbar",
+                    isExpanded: false
+                }]
+            });
+            
+            //Get
+            var toolbarSettings = $(".selector").igHtmlEditor("option", "toolbarSettings");
+      ]]></codeSamples>
+    </option>
+    <option name="value" type="string" defValue="">
+      <description>Used to render inside the html editor as initial content.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igHtmlEditor({
+                value: "Hello World!"
+            });
+            
+            //Get
+            var value = $(".selector").igHtmlEditor("option", "value");
+            
+            //Set
+            $(".selector").igHtmlEditor("option", "value", "Hello World!1");
+      ]]></codeSamples>
+    </option>
+    <option name="width" type="enumeration" defValue="725">
+      <choices>
+        <type name="string">
+          <description>The widget width can be set in pixels (px) and percentage (%).</description>
+        </type>
+        <type name="number">
+          <description>The widget width can be set as a number.</description>
+        </type>
+      </choices>
+      <description>The width of the html editor. It can be set as a number in pixels, string (px) or percentage (%).</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igHtmlEditor({
+                width: 700
+                //or
+                //width: "100%"
+            });
+            
+            // Get
+            var width = $(".selector").igHtmlEditor("option", "width");
+            
+            // Set
+            $(".selector").igHtmlEditor("option", "width", 300);
+      ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="actionExecuted" cancel="false">
+      <description>Event fired after a toolbar item is clicked.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igHtmlEditor({
+                actionExecuted: function (evt, ui) {...}
+            });
+            
+            //Delegate
+            $(document).delegate(".selector", "ightmleditoractionexecuted", function (evt, ui) {
+                //return reference to igHtmlEditor object
+                ui.owner
+                //return toolbar name
+                ui.toolbar;
+                //return action name
+                ui.actionName;
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="actionExecuting" cancel="true">
+      <description>Event fired before a toolbar item is clicked.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igHtmlEditor({
+                actionExecuting: function (evt, ui) {...}
+            });
+
+            //Delegate
+            $(document).delegate(".selector", "ightmleditoractionexecuting", function (evt, ui) {
+                //return reference to igHtmlEditor object
+                ui.owner
+                //return toolbar name
+                ui.toolbar;
+                //return action name
+                ui.actionName;
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="copy" cancel="false">
+      <description>Event is fired on keyboard copy action.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igHtmlEditor({
+                copy: function (evt, ui) {...}
+            });
+            
+            //Delegate
+            $(document).delegate(".selector", "ightmleditorcopy", function (evt, ui) {
+                //return reference to igHtmlEditor object
+                ui.owner
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="cut" cancel="false">
+      <description>Event is fired on keyboard cut action.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igHtmlEditor({
+                cut: function (evt, ui) {...}
+            });
+            
+            //Delegate
+            $(document).delegate(".selector", "ightmleditorcut", function (evt, ui) {
+                //return reference to igHtmlEditor object
+                ui.owner
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="paste" cancel="false">
+      <description>Event is fired on keyboard paste action.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igHtmlEditor({
+                paste: function (evt, ui) {...}
+            });
+
+            //Delegate
+            $(document).delegate(".selector", "ightmleditorpaste", function (evt, ui) {
+                //return reference to igHtmlEditor object
+                ui.owner
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="redo" cancel="false">
+      <description>Event is fired on keyboard redo action.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igHtmlEditor({
+                redo: function (evt, ui) {...}
+            });
+            
+            //Delegate
+            $(document).delegate(".selector", "ightmleditorredo", function (evt, ui) {
+                //return reference to igHtmlEditor object
+                ui.owner
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="rendered" cancel="false">
+      <description>Event fired after the whole html editor widget has been rendered.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igHtmlEditor({
+                rendered: function (evt, ui) {
+                    //return reference to igHtmlEditor object
+                    ui.owner
+                }
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="rendering" cancel="false">
+      <description>Event fired before the html editor widget has been rendered.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igHtmlEditor({
+                rendering: function (evt, ui) {
+                    //return reference to igHtmlEditor object
+                    ui.owner
+                }
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="toolbarCollapsed" cancel="false">
+      <description>Event fired after a toolbar is collapsed.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igHtmlEditor({
+                toolbarCollapsed: function (evt, ui) {...}
+            });
+            
+            //Delegate
+            $(document).delegate(".selector", "ightmleditortoolbarcollapsed", function (evt, ui) {
+                //return reference to igHtmlEditor object
+                ui.owner
+                //return reference to toolbar object
+                ui.toolbar
+                //return reference to toolbar element object
+                ui.toolbarElement
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="toolbarCollapsing" cancel="true">
+      <description>Event fired before a toolbar is collapsed.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igHtmlEditor({
+                toolbarCollapsing: function (evt, ui) {...}
+            });
+            
+            //Delegate
+            $(document).delegate(".selector", "ightmleditortoolbarcollapsing", function (evt, ui) {
+                //return reference to igHtmlEditor object
+                ui.owner
+                //return reference to toolbar object
+                ui.toolbar
+                //return reference to toolbar element object
+                ui.toolbarElement
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="toolbarExpanded" cancel="false">
+      <description>Event fired after a toolbar is expanded.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igHtmlEditor({
+                toolbarExpanded: function (evt, ui) {...}
+            });
+            
+            //Delegate
+            $(document).delegate(".selector", "ightmleditortoolbarexpanded", function (evt, ui) {
+                //return reference to igHtmlEditor object
+                ui.owner
+                //return reference to toolbar object
+                ui.toolbar
+                //return reference to toolbar element object
+                ui.toolbarElement
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="toolbarExpanding" cancel="true">
+      <description>Event fired before a toolbar is expanded.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igHtmlEditor({
+                toolbarExpanding: function (evt, ui) {...}
+            });
+            
+            //Delegate
+            $(document).delegate(".selector", "ightmleditortoolbarexpanding", function (evt, ui) {
+                //return reference to igHtmlEditor object
+                ui.owner
+                //return reference to toolbar object
+                ui.toolbar
+                //return reference to toolbar element object
+                ui.toolbarElement
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="undo" cancel="false">
+      <description>Event is fired on keyboard undo action.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igHtmlEditor({
+                undo: function (evt, ui) {...}
+            });
+            
+            //Delegate
+            $(document).delegate(".selector", "ightmleditorundo", function (evt, ui) {
+                //return reference to igHtmlEditor object
+                ui.owner
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="workspaceResized" cancel="false">
+      <description>Cancel = "false" Event is fired after reziing of workspace.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igHtmlEditor({
+                workspaceResized: function (evt, ui) {...}
+            });
+            
+            //Delegate
+            $(document).delegate(".selector", "ightmleditorworkspaceresized", function (evt, ui) {
+                //return reference to igHtmlEditor object
+                ui.owner
+            });
+      ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="htmlEditor" value="ui-widget ui-widget-content ui-corner-all ui-ightmleditor ui-helper-clearfix">The widget base class css.</class>
+    <class name="htmlEditorContent" value="ui-ightmleditor-content">The html editor content styles.</class>
+    <class name="pathFinder" value="ui-igpathfinder">The html editor dom navigation toolbar css.</class>
+    <class name="toolbarsContainer" value="ui-igtoolbars-holder">The html editor toolbars style.</class>
+    <class name="workspaceIframe" value="ui-widget-content">The workspace css.</class>
+  </classes>
+  <methods>
+    <method name="contentDocument">
+      <description>Returns the document object associated with the Html Editor's content editable area.</description>
+      <codeSamples><![CDATA[
+            var htmlEditorDocument = $(".selector").igHtmlEditor("contentDocument");
+        ]]></codeSamples>
+      <returns returnType="object">The document object associated with the Html Editor's content editable area.</returns>
+    </method>
+    <method name="contentEditable">
+      <description>Returns the content editable associated with this Html Editor.</description>
+      <codeSamples><![CDATA[
+            var htmlEditorContentEditable = $(".selector").igHtmlEditor("contentEditable");    
+        ]]></codeSamples>
+      <returns returnType="object">The content editable associated with this Html Editor.</returns>
+    </method>
+    <method name="contentWindow">
+      <description>Returns the window object associated with the Html Editor's content editable area.</description>
+      <codeSamples><![CDATA[
+            var htmlEditorContentWindow = $(".selector").igHtmlEditor("contentWindow");
+        ]]></codeSamples>
+      <returns returnType="object">The window object associated with the Html Editor's content editable area.</returns>
+    </method>
+    <method name="destroy">
+      <description>Destroys the widget.</description>
+      <codeSamples><![CDATA[ 
+            $(".selector").igHtmlEditor("destroy");
+      ]]></codeSamples>
+    </method>
+    <method name="executeAction">
+      <description>Executes htmleditor commands.</description>
+      <codeSamples><![CDATA[ 
+            $(".selector").igHtmlEditor("executeAction", "increasefontsize");
+            $(".selector").igHtmlEditor("executeAction", "bold");
+            $(".selector").igHtmlEditor("executeAction", "italic");
+            $(".selector").igHtmlEditor("executeAction", "underline");
+            $(".selector").igHtmlEditor("executeAction", "strikethrough");
+            $(".selector").igHtmlEditor("executeAction", "decreasefontsize");
+            $(".selector").igHtmlEditor("executeAction", "fontname", "Lucida Console");
+            $(".selector").igHtmlEditor("executeAction", "fontname", "Verdana");
+            $(".selector").igHtmlEditor("executeAction", "fontsize", "5");
+            $(".selector").igHtmlEditor("executeAction", "formatBlock", "h6");
+            $(".selector").igHtmlEditor("executeAction", "forecolor", "blue");
+            $(".selector").igHtmlEditor("executeAction", "backcolor", "red");
+            $(".selector").igHtmlEditor("executeAction", "justifyright");
+            $(".selector").igHtmlEditor("executeAction", "justifycenter");
+            $(".selector").igHtmlEditor("executeAction", "justifyleft");
+            $(".selector").igHtmlEditor("executeAction", "justifyfull");
+            $(".selector").igHtmlEditor("executeAction", "insertunorderedlist");
+            $(".selector").igHtmlEditor("executeAction", "insertorderedlist");
+            $(".selector").igHtmlEditor("executeAction", "outdent");
+            $(".selector").igHtmlEditor("executeAction", "indent");
+            
+            //Works on Internet Explorer only
+            $(".selector").igHtmlEditor("executeAction", "cut");
+            //Works on Internet Explorer only
+            $(".selector").igHtmlEditor("executeAction", "copy");
+            //Works on Internet Explorer only
+            $(".selector").igHtmlEditor("executeAction", "paste");
+      ]]></codeSamples>
+      <param name="actionName" type="string" optional="false">The command name.</param>
+      <param name="args" type="object" optional="true">Additional parameter for the command.</param>
+    </method>
+    <method name="getContent">
+      <description>Gets the content of the html editor.</description>
+      <codeSamples><![CDATA[ 
+            var plainContent = $(".selector").igHtmlEditor("getContent", "text");
+            var htmlContent = $(".selector").igHtmlEditor("getContent", "html");
+      ]]></codeSamples>
+      <param name="format" type="string" optional="false">Returns the content as html or plain text. Values can be "text" or "html".</param>
+      <returns returnType="string">The editor content.</returns>
+    </method>
+    <method name="insertAtCaret">
+      <description>Inserts the provided content at the position of the caret.</description>
+      <codeSamples><![CDATA[
+			$(".selector").igHtmlEditor("insertAtCaret", "<div />");					
+	  ]]></codeSamples>
+      <param name="element" type="object" optional="false">Accepts html string, DOM element or a jQuery object.</param>
+    </method>
+    <method name="isDirty">
+      <description>Returns true/false if the editor contents were modified or not.</description>
+      <codeSamples><![CDATA[ 
+            var isDirty = $(".selector").igHtmlEditor("isDirty");
+      ]]></codeSamples>
+    </method>
+    <method name="range">
+      <description>Returns Range object that represent the current range in the content editable.</description>
+      <codeSamples><![CDATA[
+			var range = $(".selector").igHtmlEditor("range");
+	  ]]></codeSamples>
+      <returns returnType="object">Returns Range object that represent the current range in the content editable.</returns>
+    </method>
+    <method name="resizeWorkspace">
+      <description>Resizes the height of the workspace.</description>
+      <codeSamples><![CDATA[ 
+        $(".selector").igHtmlEditor("resizeWorkspace");
+      ]]></codeSamples>
+    </method>
+    <method name="selection">
+      <description>Returns Selection object that represent the current selection in the content editable.</description>
+      <codeSamples><![CDATA[
+			var selection = $(".selector").igHtmlEditor("selection");
+	  ]]></codeSamples>
+      <returns returnType="object">Returns Selection object that represent the current selection in the content editable.</returns>
+    </method>
+    <method name="setContent">
+      <description>Sets the content of the html editor.</description>
+      <codeSamples><![CDATA[ 
+            $(".selector").igHtmlEditor("setContent", "Hello World!", "text");
+            $(".selector").igHtmlEditor("setContent", "<h1>Hello World!</h1>", "html");
+      ]]></codeSamples>
+      <param name="content" type="string" optional="false">The content which will be set.</param>
+      <param name="format" type="string" optional="false">The content type: "text" or "html".</param>
+    </method>
+    <method name="widget">
+      <description>Returns the element on which the widget was instantiated.</description>
+      <codeSamples><![CDATA[ 
+            var widget = $(".selector").igHtmlEditor("widget");
+      ]]></codeSamples>
+    </method>
+  </methods>
+</widget>

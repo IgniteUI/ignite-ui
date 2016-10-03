@@ -1,0 +1,152 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta charset="UTF-8" />
+	<title>Infragistics jQuery Client Grid - Basic example </title> 
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/jquery.ui.all.css" rel="stylesheet" />
+	<link type="text/css" href="../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />	
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" />
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />	
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.validator.css" rel="stylesheet" />
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.rating.css" rel="stylesheet" />
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.combo.css" rel="stylesheet" />
+
+	<script type="text/javascript" src="http://code.jquery.com/jquery-1.6.2.js"></script>
+	<script type="text/javascript" src="http://ajax.microsoft.com/ajax/jquery.templates/beta1/jquery.tmpl.js"></script>
+	<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.16/jquery-ui.js"></script>
+
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
+
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.shared.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.validator.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.editors.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.framework.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.dataSource.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.updating.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.rating.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.combo.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.rating.js"></script>
+
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.hierarchical.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.filtering.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.selection.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.tooltips.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.paging.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.sorting.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.rowselectors.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.summaries.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.groupby.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.featurechooser.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.hiding.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.resizing.js"></script>
+
+	<script type="text/javascript">
+		var i = -1, gridData = [], state = ['NJ', 'NY', 'CA'], city = ['Trenton', 'Newark', 'Monroe', 'Cranberry', 'Albany', 'Buffalo', 'Rome', 'New York', 'Los Angeles', 'San Diego', 'San Jose'];
+		while (i++ < 20) {
+			gridData[i] = {
+				ID: i,
+				State: state[i * 11 % 3],
+				City: city[(i * 11 % 3) * 4 + i % 4],
+				Title: 't' + i % 5 + ', ' + 't' + (i * 11 + 1) % 5,
+				Price: (i === 3) ? null : Math.pow((6 - i % 4), 7) * 1.25 + i
+			};
+		}
+		var stateDS = [
+			{ val: 0, txt: 'NJ' },
+			{ val: 0, txt: 'NY' },
+			{ val: 0, txt: 'CA' }
+		];
+		var cityDS = {
+			NJ: [
+				{ val: 0, txt: city[0] },
+				{ val: 1, txt: city[1] },
+				{ val: 2, txt: city[2] },
+				{ val: 3, txt: city[3] }
+			],
+			NY: [
+				{ val: 0, txt: city[4] },
+				{ val: 1, txt: city[5] },
+				{ val: 3, txt: city[6] },
+				{ val: 3, txt: city[7] }
+			],
+			CA: [
+				{ val: 1, txt: city[8] },
+				{ val: 2, txt: city[9] },
+				{ val: 3, txt: city[10] }
+			]
+		};
+		$(function() {
+			$('#grid1').igGrid({
+				virtualization: false,
+				autoGenerateColumns: false,
+				width: 480,
+				primaryKey: 'ID',
+				columns: [ {
+						headerText: 'ID', key: 'ID', width: '100px', dataType: 'number'
+					}, {
+					    headerText: 'City', key: 'City', width: '120px'
+					}, {
+					    headerText: 'State', key: 'State', width: '70px'
+					}, {
+					    headerText: 'Title', key: 'Title', width: '120px'
+					}, {
+					    headerText: 'Price', key: 'Price', width: '150px', dataType: 'number', format: 'currency'
+					}
+				],
+				dataSource: gridData,
+				height: '300px',
+				tabIndex: 1,
+				autoCommit: true,
+				features: [{
+					columnSettings: [{
+						columnKey: 'State',
+						editorType: 'combo',
+						editorOptions: {
+							mode: 'dropdown',
+							id: 'comboStateID',
+							valueKey: 'txt',
+							textKey: 'txt',
+							dataSource: stateDS
+						}
+					}, {
+						columnKey: 'City',
+						editorType: 'combo',
+						editorOptions: {
+							mode: 'dropdown',
+							valueKey: 'txt',
+							textKey: 'txt',
+							parentCombo: 'comboStateID',
+							cascadingDataSources: cityDS
+						}
+					}],
+					name: 'Updating'
+				}]
+			});
+		});
+var _once, _bugE;
+function _bug(v) {
+	if (!_bugE) {
+		_bugE = document.createElement('DIV');
+		document.body.insertBefore(_bugE, document.body.firstChild);
+		var s = _bugE.style;
+		s.position = 'absolute';
+		s.background = 'yellow';
+		s.zIndex = 10000;
+		s.left = s.top = '0px';
+		s.border = '1px dotted red';
+		s.fontSize = '12px';
+		s.fontFamily = 'courier';
+		s.left = '500px';
+		s.top = '0px';
+	}
+	_bugE.innerHTML += v + '<br />';
+}
+	</script>
+</head>
+
+<body>
+	<table id="grid1"></table>
+</body>
+</html>

@@ -1,0 +1,592 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<widget name="ui.igCheckboxEditor" version="16.2.20162.105">
+  <overview>
+    <description>
+    </description>
+    <screenshot src="images/igCheckboxEditor.png" />
+    <codeSamples><![CDATA[ 
+      <!DOCTYPE html>
+      <html>
+      <head>
+           <!--Ignite UI Required Combined CSS Files-->
+          <link href="http://cdn-na.infragistics.com/igniteui/2015.2/latest/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+          <link href="http://cdn-na.infragistics.com/igniteui/2015.2/latest/css/themes/infragistics/infragistics.ui.popover.css" rel="stylesheet" />
+          <link href="http://cdn-na.infragistics.com/igniteui/2015.2/latest/css/themes/infragistics/infragistics.ui.notifier.css" rel="stylesheet" />
+          <link href="http://cdn-na.infragistics.com/igniteui/2015.2/latest/css/themes/infragistics/infragistics.ui.editors.css" rel="stylesheet" />
+          <link href="http://cdn-na.infragistics.com/igniteui/2015.2/latest/css/themes/infragistics/infragistics.ui.shared.css" rel="stylesheet" />
+          <link href="http://cdn-na.infragistics.com/igniteui/2015.2/latest/css/structure/infragistics.css" rel="stylesheet" />
+
+          <script src="http://modernizr.com/downloads/modernizr-latest.js"></script>
+          <script src="http://code.jquery.com/jquery-1.9.1.min.js"></script>
+          <script src="http://code.jquery.com/ui/1.10.3/jquery-ui.min.js"></script>
+
+           <!--Ignite UI Required Combined JavaScript Files--> 
+          <script src="http://cdn-na.infragistics.com/igniteui/2015.2/latest/js/infragistics.core.js"></script>
+          <script src="http://cdn-na.infragistics.com/igniteui/2015.2/latest/js/infragistics.lob.js"></script>
+
+          <script type="text/javascript">
+   
+              $(document).ready(function () {
+                  $('#checkbox').igCheckboxEditor({
+                      checked: true,
+                      inputName: "chkBox2name",
+                      value: "semanticValue",
+                      readOnly: true,
+                      size: "normal"
+                  });
+              });
+
+
+          </script>
+      </head>
+      <body>
+          <input id="checkbox"/>
+      </body>
+      </html>
+    ]]></codeSamples>
+    <relatedSamples>
+      <link title="Basic Usage" src="http://igniteui.com/editors/checkbox-editor" />
+    </relatedSamples>
+    <relatedTopics>
+      <link title="igNotifier Overview" src="http://www.igniteui.com/help/igcheckboxeditor-overview" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>jquery.ui-1.9.0.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.ui.popover.js</dependency>
+    <dependency>infragistics.ui.notifier.js</dependency>
+  </dependencies>
+  <options>
+    <option name="checked" type="bool" defValue="false">
+      <description>Gets/Sets either the editor is checked or not.</description>
+      <codeSamples>
+				<![CDATA[ 
+      //Moved to Github 
+      ]]></codeSamples>
+    </option>
+    <option name="disabled" type="bool" defValue="false" inherited="true">
+      <description>Gets/Sets the disabled attribute.Does not allow editing. Disables all the buttons and iteracitons applied. On submit the current value is not sent into the request.</description>
+      <codeSamples>
+				<![CDATA[ 
+						//Moved to Github  
+      ]]></codeSamples>
+    </option>
+    <option name="height" type="enumeration" defValue="null" inherited="true">
+      <choices>
+        <type name="string">
+          <description>The height can be set in pixels (px) and percentage (%).</description>
+        </type>
+        <type name="number">
+          <description>The height can be set as a number in pixels.</description>
+        </type>
+        <choice name="null" type="object">
+          <description>will fit the editor inside its parent container, if no other heights are defined.</description>
+        </choice>
+      </choices>
+      <description>Gets/Sets how the height of the control can be set.</description>
+      <codeSamples>
+				<![CDATA[ 
+      //Moved to Github
+      ]]></codeSamples>
+    </option>
+    <option name="iconClass" type="string" defValue="ui-icon-check">
+      <description>Applies custom class on the checkbox, so that custom image can be used.<![CDATA[<br/>]]>				The following jQuery classes can be used in addition <![CDATA[<a href="http://api.jqueryui.com/theming/icons/" target="_blank">http://api.jqueryui.com/theming/icons/</a>]]>.</description>
+      <codeSamples>
+				<![CDATA[ 
+      //Moved to Github
+      ]]></codeSamples>
+    </option>
+    <option name="inputName" type="string" defValue="null" inherited="true">
+      <description>Sets the name attribute of the value input. This input is used to sent the value to the server. In case the target element is input and it has name attribute, but the developer has set the inputName option, so this option overwrites the value input and removes the attribute from the element.</description>
+      <codeSamples>
+				<![CDATA[ 
+						//Moved to Github  
+      
+      ]]></codeSamples>
+    </option>
+    <option name="readOnly" type="bool" defValue="false">
+      <description>Gets/Sets the readonly attribute. Does not allow editing. Disables changing the checkbox state. On submit the current value is sent into the request.</description>
+      <codeSamples>
+				<![CDATA[ 
+						//Moved to Github 
+      ]]></codeSamples>
+    </option>
+    <option name="size" type="enumeration" defValue="normal">
+      <choices>
+        <choice name="verysmall" type="string">
+          <description>The size of the Checkbox editor is very small.</description>
+        </choice>
+        <choice name="small" type="string">
+          <description>The size of the Checkbox editor is small.</description>
+        </choice>
+        <choice name="normal" type="string">
+          <description>The size of the Checkbox editor is normal.</description>
+        </choice>
+        <choice name="large" type="string">
+          <description>The size of the Checkbox editor is large.</description>
+        </choice>
+      </choices>
+      <description>Gets/Sets size of the checkbox based on preset styles.				For different sizes, define 'width' and 'height' options instead.</description>
+      <codeSamples>
+				<![CDATA[ 
+      //Moved to Github  
+      ]]></codeSamples>
+    </option>
+    <option name="tabIndex" type="number" defValue="0">
+      <description>Gets/Sets value in tabIndex for Checkbox Editor.</description>
+      <codeSamples>
+				<![CDATA[ 
+						//Moved to Github  
+      ]]></codeSamples>
+    </option>
+    <option name="validatorOptions" type="object" defValue="null" inherited="true">
+      <description>Gets/Sets options supported by the igValidator widget.<![CDATA[<br/>]]>				Note: Validation rules of igValidator, such as min and max value/length are applied separately triggering errors,<![CDATA[<br/>]]>				while similar options of the editor work to prevent wrong values from being entered.</description>
+      <codeSamples>
+				<![CDATA[ 
+						//Moved to Github 
+      ]]></codeSamples>
+    </option>
+    <option name="value" type="object" defValue="null" inherited="true">
+      <description>Gets/Sets value in editor. The effect of setting/getting that option depends on type of editor and on dataMode options for every type of editor.</description>
+      <codeSamples>
+				<![CDATA[ 
+				//Moved to GitHub
+      ]]></codeSamples>
+    </option>
+    <option name="width" type="enumeration" defValue="null" inherited="true">
+      <choices>
+        <type name="string">
+          <description>The widget width can be set in pixels (px) and percentage (%).</description>
+        </type>
+        <type name="number">
+          <description>The widget width can be set as a number in pixels.</description>
+        </type>
+        <choice name="null" type="object">
+          <description>will stretch to fit data, if no other widths are defined.</description>
+        </choice>
+      </choices>
+      <description>Gets/Sets how the width of the control can be set.</description>
+      <codeSamples>
+				<![CDATA[ 
+						//Moved to Github  
+      ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="blur" cancel="false" inherited="true">
+      <description>Event which is raised when input field of editor loses focus.<![CDATA[<br/>]]>				Function takes argument evt.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.</description>
+      <codeSamples><![CDATA[ //Moved to Github  
+      $(document).delegate(".selector", "igcheckboxblur", function (evt) {
+ 
+          //return browser event
+          evt.originalEvent;
+      });
+ 
+      //Initialize
+      $(".selector").igCheckboxEditor({
+          blur: function (evt) {
+          ...
+          }
+      });
+      ]]></codeSamples>
+    </event>
+    <event name="focus" cancel="false" inherited="true">
+      <description>Event which is raised when input field of editor gets focus.<![CDATA[<br/>]]>				Function takes argument evt.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.</description>
+      <codeSamples><![CDATA[ //Moved to Github  
+				$(document).delegate(".selector", "igcheckboxeditorfocus", function (evt, ui) {
+						//return browser event
+						evt.originalEvent;
+						//use to obtain reference to igEditors
+						ui.owner;
+
+			});
+ 
+			//Initialize
+			$(".selector").igCheckboxEditor({
+					focus: function (evt, ui) {
+					...
+					}
+			});		
+			]]></codeSamples>
+    </event>
+    <event name="keydown" cancel="true">
+      <description>Event which is raised on keydown event.<![CDATA[<br/>]]>				Return false in order to cancel key action.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.key to obtain value of keyCode.</description>
+      <codeSamples><![CDATA[ //Moved to Github  
+      $(document).delegate(".selector", "igcheckboxeditorkeydown", function (evt, ui) {
+            //return browser event
+            evt.originalEvent;
+            //use to obtain reference to igEditors
+            ui.owner;
+            //use to obtain value of keyCode
+            ui.key;
+      });
+ 
+      //Initialize
+      $(".selector").igCheckboxEditor({
+          keydown: function (evt, ui) {
+          ...
+          }
+      });
+      ]]></codeSamples>
+    </event>
+    <event name="keypress" cancel="true">
+      <description>Event which is raised on keypress event.<![CDATA[<br/>]]>				Return false in order to cancel key action.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.key to obtain value of keyCode.<![CDATA[<br/>]]>				Set ui.key to another character which will replace original entry.</description>
+      <codeSamples><![CDATA[ //Moved to Github  
+      $(document).delegate(".selector", "igcheckboxeditorkeypress", function (evt, ui) {
+            //return browser event
+            evt.originalEvent;
+            //use to obtain reference to igEditors
+            ui.owner;
+            //use to obtain value of keyCode
+            ui.key;
+      });
+ 
+      //Initialize
+      $(".selector").igCheckboxEditor({
+          keypress: function (evt, ui) {
+          ...
+          }
+      });
+      ]]></codeSamples>
+    </event>
+    <event name="keyup" cancel="false">
+      <description>Event which is raised on keyup event.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.key to obtain value of keyCode.</description>
+      <codeSamples><![CDATA[ //Moved to Github  
+      $(document).delegate(".selector", "igcheckboxeditorkeyup", function (evt, ui) {
+            //return browser event
+            evt.originalEvent;
+            //use to obtain reference to igEditors
+            ui.owner;
+            //use to obtain value of keyCode
+            ui.key;
+      });
+ 
+      //Initialize
+      $(".selector").igCheckboxEditor({
+          keyup: function (evt, ui) {
+          ...
+          }
+      });
+      ]]></codeSamples>
+    </event>
+    <event name="mousedown" cancel="false" inherited="true">
+      <description>Event which is raised on mousedown at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.elementType to obtain type of html element under mouse, such as field, button, spinUpper, spinLower or item#.<![CDATA[<br/>]]>				Use ui.id and ui.elementType to obtain flag which represents html element under mouse.</description>
+      <codeSamples><![CDATA[ //Moved to Github  
+      $(document).delegate(".selector", "igcheckboxeditormousedown", function (evt, ui) {
+            //return browser event
+            evt.originalEvent;
+
+            //use to obtain reference to igEditors
+            ui.owner;
+ 
+            //obtains type of html element under mouse, such as field, button, spinUpper, spinLower or item#.
+            ui.elementType;
+ 
+            //obtains flag which represents html element under mouse
+            ui.id and ui.elementType
+ 
+        });
+ 
+        //Initialize
+        $(".selector").igCheckboxEditor({
+            mousedown: function (evt, ui) {
+            ...
+            }
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="mousemove" cancel="false" inherited="true">
+      <description>Event which is raised on mousemove at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.elementType to obtain type of html element under mouse, such as field, button, spinUpper, spinLower or item#.<![CDATA[<br/>]]>				Use ui.id and ui.elementType to obtain flag which represents html element under mouse.</description>
+      <codeSamples><![CDATA[ //Moved to Github  
+      $(document).delegate(".selector", "igcheckboxeditormousemove", function (evt, ui) {
+          //return browser event
+          evt.originalEvent;
+
+          //use to obtain reference to igEditors
+          ui.owner;
+ 
+          //obtains type of html element under mouse, such as field, button, spinUpper, spinLower or item#.
+          ui.elementType;
+ 
+          //obtains flag which represents html element under mouse
+          ui.id and ui.elementType
+ 
+      });
+ 
+      //Initialize
+      $(".selector").igCheckboxEditor({
+          mousemove: function (evt, ui) {
+          ...
+          }
+      });
+      ]]></codeSamples>
+    </event>
+    <event name="mouseout" cancel="false" inherited="true">
+      <description>Event which is raised on mouseleave at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.elementType to obtain type of html element under mouse, such as field, button, spinUpper, spinLower or item#.<![CDATA[<br/>]]>				Use ui.id and ui.elementType to obtain flag which represents html element under mouse.</description>
+      <codeSamples><![CDATA[ //Moved to Github  
+      $(document).delegate(".selector", "igcheckboxeditormouseout", function (evt, ui) {
+          //return browser event
+          evt.originalEvent;
+
+          //use to obtain reference to igEditors
+          ui.owner;
+ 
+          //obtains type of html element under mouse, such as field, button, spinUpper, spinLower or item#.
+          ui.elementType;
+ 
+          //obtains flag which represents html element under mouse
+          ui.id and ui.elementType
+ 
+      });
+ 
+      //Initialize
+      $(".selector").igCheckboxEditor({
+          mouseout: function (evt, ui) {
+          ...
+          }
+      });
+      ]]></codeSamples>
+    </event>
+    <event name="mouseover" cancel="false" inherited="true">
+      <description>Event which is raised on mouseover at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.elementType to obtain type of html element under mouse, such as field, button, spinUpper, spinLower or item#.<![CDATA[<br/>]]>				Use ui.id and ui.elementType to obtain flag which represents html element under mouse.</description>
+      <codeSamples><![CDATA[ //Moved to Github  
+      $(document).delegate(".selector", "igcheckboxeditormouseover", function (evt, ui) {
+          //return browser event
+          evt.originalEvent;
+
+          //use to obtain reference to igEditors
+          ui.owner;
+ 
+          //obtains type of html element under mouse, such as field, button, spinUpper, spinLower or item#.
+          ui.elementType;
+ 
+          //obtains flag which represents html element under mouse
+          ui.id and ui.elementType
+ 
+      });
+ 
+      //Initialize
+      $(".selector").igCheckboxEditor({
+          mouseover: function (evt, ui) {
+          ...
+          }
+      });
+      ]]></codeSamples>
+    </event>
+    <event name="mouseup" cancel="false" inherited="true">
+      <description>Event which is raised on mouseup at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.elementType to obtain type of html element under mouse, such as field, button, spinUpper, spinLower or item#.<![CDATA[<br/>]]>				Use ui.id and ui.elementType to obtain flag which represents html element under mouse.</description>
+      <codeSamples><![CDATA[//Moved to Github  
+      $(document).delegate(".selector", "igcheckboxeditormouseup", function (evt, ui) {
+          //return browser event
+          evt.originalEvent;
+
+          //use to obtain reference to igEditors
+          ui.owner;
+ 
+          //obtains type of html element under mouse, such as field, button, spinUpper, spinLower or item#.
+          ui.elementType;
+ 
+          //obtains flag which represents html element under mouse
+          ui.id and ui.elementType
+ 
+      });
+ 
+      //Initialize
+      $(".selector").igCheckboxEditor({
+          mouseup: function (evt, ui) {
+          ...
+          }
+      });
+      ]]></codeSamples>
+    </event>
+    <event name="rendered" cancel="false" inherited="true">
+      <description>Event which is raised after rendering of the editor completes.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the editor performing rendering.<![CDATA[<br/>]]>				Use ui.element to get a reference to the editor element.</description>
+      <codeSamples><![CDATA[ //Moved to Github  
+        $(document).delegate(".selector", "igcheckboxeditorrendered", function (evt, ui) {
+
+          //obtain reference to the editor performing rendering
+          ui.owner;
+          //get a reference to the editor element
+          ui.element;
+ 
+        });
+ 
+        //Initialize
+        $(".selector").igCheckboxEditor({
+            rendered: function (evt, ui) {
+            ...
+            }
+        });
+
+      ]]></codeSamples>
+    </event>
+    <event name="rendering" cancel="false" inherited="true">
+      <description>Event which is raised before rendering of the editor completes.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the editor performing rendering.<![CDATA[<br/>]]>				Use ui.element to get a reference to the editor element.</description>
+      <codeSamples><![CDATA[  //Moved to Github  
+        $(document).delegate(".selector", "igcheckboxeditorrendering", function (evt, ui) {
+
+        //obtain reference to the editor performing rendering
+        ui.owner;
+        //get a reference to the editor element
+        ui.element;
+ 
+      });
+ 
+      //Initialize
+      $(".selector").igCheckboxEditor({
+          rendering: function (evt, ui) {
+          ...
+          }
+      });
+      ]]></codeSamples>
+    </event>
+    <event name="valueChanged" cancel="false">
+      <description>Event which is raised after value in editor was changed. It can be raised on lost focus or on spin events.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.newValue to obtain the new value.<![CDATA[<br/>]]>				Use ui.newState to obtain the new state.<![CDATA[<br/>]]>				Use ui.element to obtain reference to the DOM element.<![CDATA[<br/>]]>				Use ui.editorInput obtain reference to the editor input.</description>
+      <codeSamples><![CDATA[  //Moved to Github  
+      $(document).delegate(".selector", "igcheckboxeditorvaluechanged", function (evt, ui) {
+
+        //obtain reference to igEditor
+        ui.owner;
+        //gets the new value
+        ui.newValue;
+        //gets the new state
+        ui.newState;
+        //get a reference to the editor element
+        ui.element;
+        //get a reference to the editor input
+        ui.editorInput;
+ 
+      });
+ 
+      //Initialize
+      $(".selector").igCheckboxEditor({
+          valueChanged: function (evt, ui) {
+          ...
+          }
+      });
+
+      ]]></codeSamples>
+    </event>
+    <event name="valueChanging" cancel="true">
+      <description>Event which is raised before value in editor was changed.<![CDATA[<br/>]]>				Return false in order to cancel change.<![CDATA[<br/>]]>				It can be raised on lost focus or on spin events.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.newValue to obtain the new value.<![CDATA[<br/>]]>				Use ui.newState to obtain the new state.<![CDATA[<br/>]]>				Use ui.oldValue to obtain the old value.<![CDATA[<br/>]]>				Use ui.oldState to obtain the old state.<![CDATA[<br/>]]>				Use ui.element to obtain reference to the DOM element.<![CDATA[<br/>]]>				Use ui.editorInput obtain reference to the editor input.</description>
+      <codeSamples><![CDATA[ //Moved to Github  
+      $(document).delegate(".selector", "igcheckboxeditorvaluechanging", function (evt, ui) {
+
+        //obtain reference to igEditor
+        ui.owner;
+        //gets the new value
+        ui.newValue;
+        //gets the new state
+        ui.newState;
+        //gets the old value
+        ui.oldValue;
+        //gets the old state
+        ui.oldState;
+        //get a reference to the editor element
+        ui.element;
+        //get a reference to the editor input
+        ui.editorInput;
+ 
+      });
+ 
+      //Initialize
+      $(".selector").igCheckboxEditor({
+          valueChanging: function (evt, ui) {
+          ...
+          }
+      });
+
+      ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="active" value="ui-state-active">Class applied to the top element when editor is active. Default value is 'ui-state-active'.</class>
+    <class name="checkboxIcon" value="ui-icon">Class applied to the checkbox element when that holds the styles for the checkbox icon. Default value is 'ui-icon'.</class>
+    <class name="checkboxInput" value="ui-helper-hidden">Class applied to the hidden HTML checkbox input when. Default value is 'ui-helper-hidden'.</class>
+    <class name="checked" value="ui-igcheckbox-normal-on">Class applied to the checkbox element when it is checked. Default value is 'ui-igcheckbox-normal-on'.</class>
+    <class name="container" value="ui-state-default ui-corner-all ui-widget ui-checkbox-container ui-igcheckbox-normal">Classes applied to the top element when editor is rendered in container. Default value is 'ui-state-default ui-corner-all ui-widget ui-checkbox-container ui-igcheckbox-normal'.</class>
+    <class name="containerChecked" value="ui-state-checkbox-checked">Class applied to the top element when editor is checked. Default value is 'ui-state-checkbox-checked'.</class>
+    <class name="disabled" value="ui-state-disabled">Classes applied to the editing element in disabled state. Default value is 'ui-igedit-disabled ui-state-disabled'.</class>
+    <class name="editor" value="ui-igedit-input">Class applied to the main/top element. Default value is 'ui-igedit-input'.</class>
+    <class name="focus" value="ui-state-focus">Class applied to the top element when editor is on focus. Default value is 'ui-state-focus'.</class>
+    <class name="hover" value="ui-state-hover">Class applied to the top element when editor is hovered. Default value is 'ui-state-hover'.</class>
+    <class name="iconCentered" value="ui-icon-custom">Class applied to the checkbox element that there is custom width and height, in order to have the image centered. Default value is 'ui-icon-custom'.</class>
+    <class name="unchecked" value="ui-igcheckbox-normal-off">Class applied to the checkbox element when it is unchecked. Default value is 'ui-igcheckbox-normal-off'.</class>
+  </classes>
+  <methods>
+    <method name="destroy" inherited="true">
+      <description>Destructor of the widget.</description>
+      <codeSamples><![CDATA[ 						//Moved to Github   ]]></codeSamples>
+    </method>
+    <method name="editorContainer" inherited="true">
+      <description>Gets reference to jquery object which is used as top/outer element of igEditor.<![CDATA[<br/>]]>returnType="$" The container editor element.</description>
+      <codeSamples><![CDATA[
+			//Moved to Github  
+			]]></codeSamples>
+    </method>
+    <method name="field" inherited="true">
+      <description>Gets the visual editor element.<![CDATA[<br/>]]>returnType="$" The visual editor element.</description>
+      <codeSamples>
+				<![CDATA[ 
+									//Moved to Github  
+				]]></codeSamples>
+    </method>
+    <method name="hasFocus" inherited="true">
+      <description>Checks if editor has focus.</description>
+      <codeSamples><![CDATA[ 						//Moved to Github  ]]></codeSamples>
+      <returns returnType="bool">				Returns if the editor is focused or not.</returns>
+    </method>
+    <method name="hide" inherited="true">
+      <description>Hides editor.</description>
+      <codeSamples><![CDATA[ 						//Moved to Github ]]></codeSamples>
+    </method>
+    <method name="inputName" inherited="true">
+      <description>Gets/Sets name attribute applied to the editor element.</description>
+      <codeSamples>
+				<![CDATA[ 
+     						//Moved to Github  
+      ]]></codeSamples>
+      <param name="newValue" type="string" optional="true">				The new input name.</param>
+      <returns returnType="string">				Current input name.</returns>
+    </method>
+    <method name="isValid">
+      <description>Checks if value in editor is valid. Note: This function always returns true for the igCheckboxEditor.</description>
+      <codeSamples><![CDATA[						//Moved to Github ]]></codeSamples>
+      <returns returnType="bool">				Whether editor value is valid or not.</returns>
+    </method>
+    <method name="setFocus" inherited="true">
+      <description>Set focus to editor with delay.</description>
+      <codeSamples><![CDATA[ 						//Moved to Github   ]]></codeSamples>
+      <param name="delay" type="number" optional="true">				The delay before focusing the editor.</param>
+    </method>
+    <method name="show" inherited="true">
+      <description>Shows editor.</description>
+      <codeSamples><![CDATA[						//Moved to Github   ]]></codeSamples>
+    </method>
+    <method name="toggle">
+      <description>Toggles the state of the checkbox.</description>
+      <codeSamples><![CDATA[ //Moved to Github ]]></codeSamples>
+    </method>
+    <method name="validate" inherited="true">
+      <description>Triggers validation of editor and show potential warning message. If validatorOptions are set will also call validate on the igValidator.</description>
+      <codeSamples><![CDATA[ 						//Moved to Github ]]></codeSamples>
+      <returns returnType="bool">				Whether editor value is valid or not.</returns>
+    </method>
+    <method name="validator" inherited="true">
+      <description>Gets reference to igValidator used by the editor.</description>
+      <codeSamples><![CDATA[ 						//Moved to Github ]]></codeSamples>
+      <returns returnType="object">				Returns reference to igValidator or null.</returns>
+    </method>
+    <method name="value">
+      <description>Gets/Sets Current checked state/Value of the igCheckboxEditor that will be submitted by the HTML form.<![CDATA[<br/>]]>1. If the 'value' option IS NOT defined, then 'value' method will match the checked state of the editor.<![CDATA[<br/>]]>This is a good option when the checkbox is intended to operate as a Boolean editor.<![CDATA[<br/>]]>2. If the 'value' option IS defined, then 'value' method will return the 'value' option,<![CDATA[<br/>]]>the one that is going to be submitted by the HTML form to the server.<![CDATA[<br/>]]>To get checked state regardless of the 'value' option, use $("checkBox").igCheckboxEditor("option", "checked");<![CDATA[<br/>]]>returnType="boolean|string" Current checked state or the value of the igCheckboxEditor that will be submitted by the HTML form.</description>
+      <codeSamples>
+				<![CDATA[
+      //Moved to Github
+      ]]></codeSamples>
+      <param name="newValue" type="object" optional="false">
+      </param>
+    </method>
+  </methods>
+</widget>

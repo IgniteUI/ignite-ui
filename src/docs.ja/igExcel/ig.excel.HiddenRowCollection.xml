@@ -1,0 +1,82 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.HiddenRowCollection" version="">
+  <overview>
+    <description><![CDATA[非表示の <a href="ig.excel.WorksheetRow.html">WorksheetRow</a> インスタンスのコレクション。]]></description>
+    <remarks><![CDATA[<p class="body">
+    このコレクションの行は、その列の <a href="ig.excel.RowColumnBase.html#methods:hidden.0">RowColumnBase.hidden</a> プロパティが True に設定されている必要はありません。このコレクションは <a href="ig.excel.HiddenRowCollection.html#methods:worksheet">HiddenRowCollection.worksheet</a> に適用しますが、<a href="ig.excel.CustomView.html">CustomView</a> に属しません。
+    このコレクションを所有する CustomView が適用されると、このコレクションの行は、行の <a href="ig.excel.RowColumnBase.html#methods:hidden.0">RowColumnBase.hidden</a> プロパティを True に設定します。ワークシートに関連するすべての他の行は表示可能になります。
+    </p>]]></remarks>
+    <seealsos>
+      <seealso type="ig.excel.CustomView" method="getHiddenRows" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="add">
+      <description>コレクションに行を追加します。</description>
+      <remarks><![CDATA[<p class="body">
+    このコレクションは、値の重複を許可しません。指定した行がコレクションにすでに存在する場合は何も起こりません。このコレクションはそれ自体をソートするので、追加された行はコレクションの最後に追加する必要はありません。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">row は null です。</exception>
+        <exception name="ig.ArgumentException">row は、このコレクションが関連する同じワークシートに属しません。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="row" type="ig.excel.WorksheetRow" optional="false">非表示の行コレクションに追加される行。</param>
+    </method>
+    <method name="clear">
+      <description>このコレクションからすべての行をクリアします。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="contains">
+      <description>指定した行がコレクション内に存在するかどうかを決定します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="row" type="ig.excel.WorksheetRow" optional="false">コレクションで検索するための行。</param>
+      <returns returnType="boolean">行がコレクションに存在する場合は True、そうでない場合や指定された行が null であれば False。</returns>
+    </method>
+    <method name="count">
+      <description>このコレクション内の行の数を取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">このコレクション内の行の数。</returns>
+    </method>
+    <method name="item">
+      <description>指定したインデックスで行を取得します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[index が 0 未満であるか、または <a href="ig.excel.HiddenRowCollection.html#methods:count">HiddenRowCollection.count</a> 以上です。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">取得する行の 0 から始まるインデックス。</param>
+      <returns returnType="ig.excel.WorksheetRow">指定されたインデックスにある行。</returns>
+    </method>
+    <method name="remove">
+      <description>指定した行が存在する場合、コレクションから削除します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="row" type="ig.excel.WorksheetRow" optional="false">コレクションから削除する行。</param>
+      <returns returnType="boolean">行がコレクションに存在していて削除された場合は True、そうでない場合や指定された行が null であれば False。</returns>
+    </method>
+    <method name="removeAt">
+      <description>コレクション内の指定したインデックスで行を削除します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[index が 0 未満であるか、または <a href="ig.excel.HiddenRowCollection.html#methods:count">HiddenRowCollection.count</a> 以上です。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">コレクションに含まれる行の 0 から始まるインデックス番号。</param>
+    </method>
+    <method name="worksheet">
+      <description>このコレクションに関連付けられたワークシートを取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.Worksheet">このコレクションに関連付けられたワークシート。</returns>
+    </method>
+  </methods>
+</class>

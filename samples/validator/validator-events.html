@@ -1,0 +1,246 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<title></title>
+
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/jquery.ui.all.css" rel="stylesheet" />
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.rating.css" rel="stylesheet" />
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.validator.css" rel="stylesheet" />
+
+	<style type="text/css">
+	td { vertical-align:top; border:1px solid #d0d0d0; }
+	.title { font-family:Verdana; font-size:1.5em; font-weight:bold; }
+	.fonts { font-family:Verdana; font-size: 0.8em; }
+	.options { border:1px solid #808080; background:#f0f0f0; }
+	.customErrorLabel { border:1px solid #908020; background:#f0c080; font-family: Verdana; font-size: 14px; font-style:italic; margin:4px; padding:3px; width:200px; text-align:center; }
+	.showEvents { height:240px; width:370px; border:1px solid #808080; background:#f0f0f0; overflow:auto; padding-left:3px; white-space:nowrap; }
+	</style>
+
+	<script type="text/javascript" src="http://code.jquery.com/jquery-1.4.2.js"></script>
+	<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.2/jquery-ui.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.validator.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.rating.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.editors.js"></script>
+
+	<script type="text/javascript">
+	$(function ()
+	{
+		var options, sharedOptions =
+		{
+			onblur: true,
+			onsubmit: true,
+			keepFocus: 'once',
+			checkValue: function (evt, ui)
+			{
+				showEvents('checkValue', 'Cancelable. Value:' + ui.value + '. Message:' + ui.message);
+				var inv = $('#invalidCheckValue').val();
+				if (inv && '' + ui.value === inv)
+				{
+					ui.message = 'Please enter value other than "' + inv + '"';
+					return false;
+				}
+			},
+			validation: function (evt, ui)
+			{
+				showEvents('validation', 'Cancelable. Invalid:' + ui.invalid + '. Message:' + ui.message);
+				if (ui.invalid && $('#cancelValidationFailed').attr('checked'))
+				{
+					return false;
+				}
+				if (!ui.invalid && $('#cancelValidationPassed').attr('checked'))
+				{
+					return false;
+				}
+			},
+			errorShowing: function (evt, ui)
+			{
+				showEvents('errorShowing', 'Cancelable. Message:' + ui.message);
+				if (this.id === 'text3' && $('#showCustomErrorLabel').attr('checked'))
+				{
+					$('#customErrorLabel').attr('innerHTML', ui.message).show();
+					return false;
+				}
+				if ($('#cancelShow').attr('checked'))
+				{
+					return false;
+				}
+			},
+			errorShown: function (evt, ui)
+			{
+				showEvents('errorShown', 'Message:' + ui.message);
+			},
+			errorHiding: function (evt, ui)
+			{
+				showEvents('errorHiding', 'Cancelable. Message:' + ui.message + (evt.originalEvent ? '. BrowserEvent:' + evt.originalEvent.type : ''));
+				if (this.id === 'text3' && $('#showCustomErrorLabel').attr('checked'))
+				{
+					$('#customErrorLabel').hide();
+					return false;
+				}
+				if ($('#cancelHide').attr('checked'))
+				{
+					return false;
+				}
+			},
+			errorHidden: function (evt, ui)
+			{
+				showEvents('errorHidden', 'Cancelable. Message:' + ui.message + (evt.originalEvent ? '. BrowserEvent:' + evt.originalEvent.type : ''));
+			}
+		};
+		options = $.extend({ required: true }, sharedOptions);
+		// create editors
+		$('#text1').igValidator(options);
+		options = $.extend({ minLength: 3 }, sharedOptions);
+		$('#text2').igValidator(options);
+		options = $.extend({ max: 123 }, sharedOptions);
+		$('#text3').igValidator(options);
+		options = $.extend({ min: 5, max: 123 }, sharedOptions);
+		$('#text4').igValidator(options);
+		options = $.extend({}, sharedOptions);
+		$('#date1').igDateEditor(
+		{
+			minValue: new Date(1900, 0, 1),
+			maxValue: new Date(2040, 11, 31),
+			button: 'spin',
+			validatorOptions: options
+		});
+		options = $.extend({ min: 1, max: 7 }, sharedOptions);
+		$('#rating1').igRating(
+		{
+			precision: 'whole',
+			voteCount: 8,
+			valueAsPercent: false,
+			validatorOptions: options
+		});
+		// change options:
+		$('#errorMessage').change(function ()
+		{
+			var i = 0, message = getErrorMessage();
+			while (i++ < 5)
+			{
+				$('#text' + i).igValidator('option', 'errorMessage', message);
+			}
+			$('#rating1').igRating('option', 'validatorOptions', { errorMessage: message });
+			$('#rating2').igRating('option', 'validatorOptions', { errorMessage: message });
+		});
+		$('#showAllErrorsOnSubmit').click(function ()
+		{
+			$.ui.igValidator.defaults.showAllErrorsOnSubmit = getShowAllErrorsOnSubmit();
+		});
+		//
+		$('#clearList').click(function ()
+		{
+			$('#showEvents').attr('innerHTML', '');
+			eventCounter = 1;
+		});
+	});
+	function getShowAllErrorsOnSubmit()
+	{
+		return $('#showAllErrorsOnSubmit').attr('checked');
+	}
+	var eventCounter = 1;
+	function showEvents(name, val)
+	{
+		if (!$('#' + name).attr('checked'))
+		{
+			return;
+		}
+		var html = $('#showEvents').attr('innerHTML');
+		$('#showEvents').attr('innerHTML', html + eventCounter + '. ' + name + '. ' + val + '<br/>');
+		eventCounter++;
+	}
+	</script>
+</head>
+<body>
+	<form id="validationForm" method="post" action="">
+	<div class="title">Processing igValidator events for INPUT and igRating</div>
+	<table cellpadding="10" cellspacing="0" style="border-collapse:collapse;margin-top:20px;">
+		<tr>
+			<td>
+				<span class="fonts">Required</span>
+				<br />
+				<input id="text1" type="text" />
+				<br /><br />
+				<span class="fonts">Minimum length: 3</span>
+				<br />
+				<input id="text2" type="text" />
+				<br /><br />
+				<span class="fonts">Maximum: 123</span>
+				<br />
+				<input id="text3" type="text" />
+				<br /><br />
+				<span class="fonts">Range: from 5 to 500</span>
+				<br />
+				<input id="text4" type="text" />
+				<br /><br />
+				<span class="fonts">igDateEditor, range:<br />1/1/1900..12/31/2040</span>
+				<br />
+				<input id="date1" type="text" />
+				<br /><br />
+				<span class="fonts">Range: from 1 to 7</span>
+				<br />
+				<div id="rating1"></div>
+			</td>
+			<td class="fonts">
+				Options for all editors:
+				<table class="options" style="margin-top:5px;border-collapse:collapse;" cellspacing="0" cellpadding="4">
+					<tr>
+						<td title="That will suppress error message"><label for="cancelShow">Cancel showError</label></td>
+						<td title="That will suppress error message"><input id="cancelShow" type="checkbox" /></td>
+					</tr>
+					<tr>
+						<td title="That will keep error message regardless of current value"><label for="cancelHide">Cancel hideError</label></td>
+						<td title="That will keep error message regardless of current value"><input id="cancelHide" type="checkbox" /></td>
+					</tr>
+					<tr>
+						<td title="Any value will be considered as valid"><label for="cancelValidationFailed">Cancel validation failed</label></td>
+						<td title="Any value will be considered as valid"><input id="cancelValidationFailed" type="checkbox" /></td>
+					</tr>
+					<tr>
+						<td title="If previous validation failed, then any new value will be considered as invalid"><label for="cancelValidationPassed">Cancel validation passed</label></td>
+						<td title="If previous validation failed, then any new value will be considered as invalid"><input id="cancelValidationPassed" type="checkbox" /></td>
+					</tr>
+					<tr>
+						<td><label for="showCustomErrorLabel">Show custom label for 3rd editor</label></td>
+						<td><input id="showCustomErrorLabel" type="checkbox" /></td>
+					</tr>
+					<tr>
+						<td title="That value will be used as invalid while processing checkValue event">Invalid value:</td>
+						<td title="That value will be used as invalid while processing checkValue event"><input id="invalidCheckValue" style="width:50px;" value="5" /></td>
+					</tr>
+					<tr>
+						<td><label for="showAllErrorsOnSubmit">Show all errors on submit</label></td>
+						<td><input id="showAllErrorsOnSubmit" type="checkbox" /></td>
+					</tr>
+				</table>
+				<br />
+				<input type="submit" value="Submit" style="width:100px;margin-top:10px;"/>
+				<div class="customErrorLabel" id="customErrorLabel" style="display:none;"></div>
+			</td>
+			<td class="fonts">
+				Events to show:
+				<br />
+				<input id="checkValue" type="checkbox" /><label for="checkValue">checkValue</label>
+				<br />
+				<input id="validation" type="checkbox" /><label for="validation">validation</label>
+				<br />
+				<input id="errorShowing" type="checkbox" checked="checked" /><label for="errorShowing">errorShowing</label>
+				<br />
+				<input id="errorShown" type="checkbox" /><label for="errorShown">errorShown</label>
+				<br />
+				<input id="errorHiding" type="checkbox" checked="checked" /><label for="errorHiding">errorHiding</label>
+				<br />
+				<input id="errorHidden" type="checkbox" /><label for="errorHidden">errorHidden</label>
+				<br />
+				List of events:
+				<div class="showEvents" id="showEvents"></div>
+				<input type="button" id="clearList" value="Clear List" style="margin-top:5px;" />
+			</td>
+		</tr>
+	</table>
+	</form>
+</body>
+</html>

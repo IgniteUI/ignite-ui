@@ -1,0 +1,164 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.CustomView" version="">
+  <overview>
+    <description>Microsoft Excel のカスタム表示を表します。</description>
+    <remarks><![CDATA[<p class="body">
+    カスタム表示は、表示オプションを保存する方法を提供し、オプションでワークブックおよびワークブックの各ワークシートのオプションを印刷します。
+    これらのオプションは、ワークブックおよびワークシートで現在設定されているオプションで異なります。
+    </p>
+    <p class="body">
+    複数のカスタム表示はワークブックで保存でき、カスタム表示のオプションは、その <a href="ig.excel.CustomView.html#methods:apply">CustomView.apply</a> メソッドを呼び出して関係するワークブックに適用できます。
+    </p>]]></remarks>
+    <seealsos>
+      <seealso type="ig.excel.Workbook" method="customViews" overloadId="0" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="apply">
+      <description>関連するワークブックおよびそのワークシートにカスタム表示のすべてのオプションを適用します。</description>
+      <remarks><![CDATA[<p class="body">
+    現在適用されているカスタム表示を示すワークブックの状態がないので、カスタム表示の適用は、単純にそれで保存されたすべてのオプションをワークブックおよびそのワークシートにコピーします。適用されたカスタム表示が変更されると、それらの変更はワークブックまたはワークシートで更新されません。その代わりに、カスタム表示は、ワークブックまたはワークシートで変更を半径するために再適用する必要があります。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">カスタム表示は、関係するワークブックから以前に削除されました。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="getDisplayOptions">
+      <description>指定したワークシートに関連付けられた表示オプションを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    返された <a href="ig.excel.DisplayOptions.html">DisplayOptions</a> インスタンスでプロパティを設定しても、ワークシートの実際の表示は変わりません。プロパティの設定後、<a href="ig.excel.CustomView.html">CustomView</a> の <a href="ig.excel.CustomView.html#methods:apply">CustomView.apply</a> メソッドが変更内容をワークシートに適用します。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Worksheet" method="displayOptions" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">worksheet は null です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="worksheet" type="ig.excel.Worksheet" optional="false">関連する表示オプションのワークシートが取得されます。</param>
+      <returns returnType="ig.excel.CustomViewDisplayOptions">ワークシートがこのカスタム表示に関連するワークブックに属しない場合は null、そうでなければワークシートに関連する表示オプション。</returns>
+    </method>
+    <method name="getHiddenColumns">
+      <description>指定したワークシートに関連付けられた非表示列を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    返された <a href="ig.excel.HiddenColumnCollection.html">HiddenColumnCollection</a> インスタンスで列を追加しても、ワークシートの列が実際には非表示になることはありません。このコレクション内で非表示の列を変更した後、<a href="ig.excel.CustomView.html">CustomView</a> の <a href="ig.excel.CustomView.html#methods:apply">CustomView.apply</a> メソッドが列の表示/非表示を変更します。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.RowColumnBase" method="hidden" overloadId="0" />
+        <seealso type="ig.excel.CustomView" method="saveHiddenRowsAndColumns" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">worksheet は null です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="worksheet" type="ig.excel.Worksheet" optional="false">関連する非表示列のワークシートが取得されます。</param>
+      <returns returnType="ig.excel.HiddenColumnCollection"><![CDATA[<a href="ig.excel.CustomView.html#methods:saveHiddenRowsAndColumns">CustomView.saveHiddenRowsAndColumns</a> が False またはワークシートがこのカスタム表示に関連するワークブックに属しない場合は null、そうでなければワークシートに関連する非表示列のコレクション。]]></returns>
+    </method>
+    <method name="getHiddenRows">
+      <description>指定したワークシートに関連付けられた非表示行を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    返された <a href="ig.excel.HiddenRowCollection.html">HiddenRowCollection</a> インスタンスで行を追加しても、ワークシートの行が実際に非表示になることはありません。このコレクション内で非表示の行を変更した後、<a href="ig.excel.CustomView.html">CustomView</a> の <a href="ig.excel.CustomView.html#methods:apply">CustomView.apply</a> メソッドが行の表示/非表示を変更します。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.RowColumnBase" method="hidden" overloadId="0" />
+        <seealso type="ig.excel.CustomView" method="saveHiddenRowsAndColumns" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">worksheet は null です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="worksheet" type="ig.excel.Worksheet" optional="false">関連する非表示行のワークシートが取得されます。</param>
+      <returns returnType="ig.excel.HiddenRowCollection"><![CDATA[<a href="ig.excel.CustomView.html#methods:saveHiddenRowsAndColumns">CustomView.saveHiddenRowsAndColumns</a> が False またはワークシートがこのカスタム表示に関連するワークブックに属しない場合は null、そうでなければワークシートに関連する非表示行のコレクション。]]></returns>
+    </method>
+    <method name="getPrintOptions">
+      <description>指定したワークシートに関連付けられた印刷オプションを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    返される <a href="ig.excel.PrintOptions.html">PrintOptions</a> インスタンスでプロパティを設定しても、ワークシートの印刷設定が実際に変更されることはありません。プロパティの設定後、<a href="ig.excel.CustomView.html">CustomView</a> の <a href="ig.excel.CustomView.html#methods:apply">CustomView.apply</a> メソッドが変更内容をワークシートに適用します。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Worksheet" method="printOptions" />
+        <seealso type="ig.excel.CustomView" method="savePrintOptions" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">worksheet は null です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="worksheet" type="ig.excel.Worksheet" optional="false">関連する印刷オプションのワークシートが取得されます。</param>
+      <returns returnType="ig.excel.PrintOptions"><![CDATA[<a href="ig.excel.CustomView.html#methods:savePrintOptions">CustomView.savePrintOptions</a> が False またはワークシートがこのカスタム表示に関連するワークブックに属しない場合は null、そうでなければワークシートに関連する印刷オプション。]]></returns>
+    </method>
+    <method name="name" overloadId="0">
+      <description>カスタム表示の名前を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    カスタム表示の名前は Microsoft Excel のカスタム表示ダイアログに表示され、ワークブックの他のカスタム表示に対して大文字と小文字を識別しない一意でなければなりません。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">割り当てた値が null または空です。</exception>
+        <exception name="ig.ArgumentException">指定される値は、このカスタム表示の関連するワークブック (カスタム表示名は大文字と小文字を区別せずに比較される) の他のカスタム表示の名前になります。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">カスタム表示の名前です。</returns>
+    </method>
+    <method name="name" overloadId="1">
+      <description>カスタム表示の名前を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    カスタム表示の名前は Microsoft Excel のカスタム表示ダイアログに表示され、ワークブックの他のカスタム表示に対して大文字と小文字を識別しない一意でなければなりません。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">割り当てた値が null または空です。</exception>
+        <exception name="ig.ArgumentException">指定される値は、このカスタム表示の関連するワークブック (カスタム表示名は大文字と小文字を区別せずに比較される) の他のカスタム表示の名前になります。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+      </param>
+      <returns returnType="string">カスタム表示の名前です。</returns>
+    </method>
+    <method name="saveHiddenRowsAndColumns">
+      <description>非表示行および列設定がカスタム表示で保存されるかどうかを示す値を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    この値が False の場合、指定されたワークシートに関係なく、<a href="ig.excel.CustomView.html#methods:getHiddenColumns">CustomView.getHiddenColumns</a> および <a href="ig.excel.CustomView.html#methods:getHiddenRows">CustomView.getHiddenRows</a> の戻り値は常に null になります。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.CustomView" method="getHiddenColumns" />
+        <seealso type="ig.excel.CustomView" method="getHiddenRows" />
+        <seealso type="ig.excel.HiddenColumnCollection" />
+        <seealso type="ig.excel.HiddenRowCollection" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">非表示行および列設定がカスタム表示で保存されるかどうかを示す値。</returns>
+    </method>
+    <method name="savePrintOptions">
+      <description>印刷オプションがカスタム表示で保存されるかどうかを示す値を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    この値が False の場合、指定されたワークシートに関係なく、<a href="ig.excel.CustomView.html#methods:getPrintOptions">CustomView.getPrintOptions</a> の戻り値は常に null になります。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.CustomView" method="getPrintOptions" />
+        <seealso type="ig.excel.PrintOptions" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">印刷オプションがカスタム表示で保存されるかどうかを示す値。</returns>
+    </method>
+    <method name="windowOptions">
+      <description>カスタム表示に関連するワークブックのウィンドウ オプションを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    返された <a href="ig.excel.CustomView.html#methods:windowOptions">CustomView.windowOptions</a> インスタンスでプロパティを設定しても、関連するワークブックのウィンドウ オプションが実際に変更されることはありません。プロパティの設定後、<a href="ig.excel.CustomView.html">CustomView</a> の <a href="ig.excel.CustomView.html#methods:apply">CustomView.apply</a> メソッドが変更内容をワークブックに適用します。
+    </p>]]></remarks>
+      <seealsos />
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.CustomViewWindowOptions">カスタム表示に関連するワークブックのウィンドウ オプション。</returns>
+    </method>
+  </methods>
+</class>

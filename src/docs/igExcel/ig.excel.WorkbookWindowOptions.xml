@@ -1,0 +1,133 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorkbookWindowOptions" version="">
+  <overview>
+    <description>Represents the window options which are saved with the workbook.</description>
+    <remarks><![CDATA[<p class="body">
+    The properties explicitly defined on this class and not inherited from the base class, 
+    <a href="ig.excel.WindowOptions.html">WindowOptions</a>, are options that can be saved with a workbook, but 
+    not with a custom view.
+    </p>]]></remarks>
+    <seealsos>
+      <seealso type="ig.excel.Workbook" method="windowOptions" />
+      <seealso type="ig.excel.CustomViewWindowOptions" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="boundsInTwips" overloadId="0">
+      <description>Gets the bounds of the workbook's MDI child window in twips (1/20th of a point).</description>
+      <remarks><![CDATA[<p class="note">
+    <b>Note:</b> This setting cannot be saved with a <a href="ig.excel.CustomView.html">CustomView</a> in the Excel file. It can only be saved
+    with a <a href="ig.excel.Workbook.html">Workbook</a>. Therefore, there is no corresponding property in <a href="ig.excel.CustomViewWindowOptions.html">CustomViewWindowOptions</a> and
+    a newly created CustomView will not be initialized with the setting from this property.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentException">The width or height of the value assigned are less than zero.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="object">The bounds of the workbook's MDI child window in twips (1/20th of a point). This will be an object with numeric values for properties 'x', 'y', 'width', 'height', 'left', 'top', 'right', and 'bottom'.</returns>
+    </method>
+    <method name="boundsInTwips" overloadId="1">
+      <description>Sets the bounds of the workbook's MDI child window in twips (1/20th of a point).</description>
+      <remarks><![CDATA[<p class="note">
+    <b>Note:</b> This setting cannot be saved with a <a href="ig.excel.CustomView.html">CustomView</a> in the Excel file. It can only be saved
+    with a <a href="ig.excel.Workbook.html">Workbook</a>. Therefore, there is no corresponding property in <a href="ig.excel.CustomViewWindowOptions.html">CustomViewWindowOptions</a> and
+    a newly created CustomView will not be initialized with the setting from this property.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentException">The width or height of the value assigned are less than zero.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="object" optional="false">This can be an object with numeric values for properties 'x', 'y', 'width', and 'height' or 'left', 'top', 'right', and 'bottom' such as { x: 1, y: 2, width: 100, height: 200 }.</param>
+      <returns returnType="object">The bounds of the workbook's MDI child window in twips (1/20th of a point). This will be an object with numeric values for properties 'x', 'y', 'width', 'height', 'left', 'top', 'right', and 'bottom'.</returns>
+    </method>
+    <method name="firstVisibleTabIndex" overloadId="0">
+      <description>Gets the index of the first visible tab in the worksheet tab bar.</description>
+      <remarks><![CDATA[<p class="body">
+    If the worksheet tab bar is not visible, this value will not be used, but it is still saved with the workbook.
+    </p>
+    <p class="note">
+    <b>Note:</b> This setting cannot be saved with a <a href="ig.excel.CustomView.html">CustomView</a> in the Excel file. It can only be saved
+    with a <a href="ig.excel.Workbook.html">Workbook</a>. Therefore, there is no corresponding property in <a href="ig.excel.CustomViewWindowOptions.html">CustomViewWindowOptions</a> and
+    a newly created CustomView will not be initialized with the setting from this property.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WindowOptions" method="tabBarVisible" overloadId="0" />
+        <seealso type="ig.excel.WindowOptions" method="tabBarWidth" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">The value assigned is less than zero.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The index of the first visible tab in the worksheet tab bar.</returns>
+    </method>
+    <method name="firstVisibleTabIndex" overloadId="1">
+      <description>Sets the index of the first visible tab in the worksheet tab bar.</description>
+      <remarks><![CDATA[<p class="body">
+    If the worksheet tab bar is not visible, this value will not be used, but it is still saved with the workbook.
+    </p>
+    <p class="note">
+    <b>Note:</b> This setting cannot be saved with a <a href="ig.excel.CustomView.html">CustomView</a> in the Excel file. It can only be saved
+    with a <a href="ig.excel.Workbook.html">Workbook</a>. Therefore, there is no corresponding property in <a href="ig.excel.CustomViewWindowOptions.html">CustomViewWindowOptions</a> and
+    a newly created CustomView will not be initialized with the setting from this property.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WindowOptions" method="tabBarVisible" overloadId="0" />
+        <seealso type="ig.excel.WindowOptions" method="tabBarWidth" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">The value assigned is less than zero.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">The index of the first visible tab in the worksheet tab bar.</returns>
+    </method>
+    <method name="minimized" overloadId="0">
+      <description>Gets the value indicating whether the workbook's MDI child window is minimized in Microsoft Excel.</description>
+      <remarks><![CDATA[<p class="note">
+    <b>Note:</b> This setting cannot be saved with a <a href="ig.excel.CustomView.html">CustomView</a> in the Excel file. It can only be saved
+    with a <a href="ig.excel.Workbook.html">Workbook</a>. Therefore, there is no corresponding property in <a href="ig.excel.CustomViewWindowOptions.html">CustomViewWindowOptions</a> and
+    a newly created CustomView will not be initialized with the setting from this property.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.CustomViewWindowOptions" method="maximized" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">The value indicating whether the workbook's MDI child window is minimized in Microsoft Excel.</returns>
+    </method>
+    <method name="minimized" overloadId="1">
+      <description>Sets the value indicating whether the workbook's MDI child window is minimized in Microsoft Excel.</description>
+      <remarks><![CDATA[<p class="note">
+    <b>Note:</b> This setting cannot be saved with a <a href="ig.excel.CustomView.html">CustomView</a> in the Excel file. It can only be saved
+    with a <a href="ig.excel.Workbook.html">Workbook</a>. Therefore, there is no corresponding property in <a href="ig.excel.CustomViewWindowOptions.html">CustomViewWindowOptions</a> and
+    a newly created CustomView will not be initialized with the setting from this property.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.CustomViewWindowOptions" method="maximized" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+      <returns returnType="boolean">The value indicating whether the workbook's MDI child window is minimized in Microsoft Excel.</returns>
+    </method>
+    <method name="reset">
+      <description>Resets the window options to their default settings.</description>
+      <remarks><![CDATA[<p class="body">
+    The defaults used for each setting are the same defaults with which Microsoft Excel creates a blank workbook.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+  </methods>
+</class>

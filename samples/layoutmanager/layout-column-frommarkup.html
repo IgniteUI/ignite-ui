@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8" />
+	 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Ignite UI Layout Manager - Fluid 12 column layout based on CSS only - init from markup </title>
+	<link type="text/css" href="http://127.0.0.1/ig_ui13.1/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+
+	<link type="text/css" href="http://127.0.0.1/ig_ui13.1/css/structure/modules/infragistics.ui.layout.css" rel="stylesheet" />
+
+	<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.9.0/jquery.min.js"></script>
+	<script type="text/javascript" src="http://code.jquery.com/ui/1.9.2/jquery-ui.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+	<script type="text/javascript" src="http://127.0.0.1/ig_ui13.1/js/modules/infragistics.ui.layoutmanager.js"></script>
+	<style type="text/css">
+		body {
+			margin: 0;
+			font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+			font-size: 14px;
+			line-height: 20px;
+			color: #333333;
+		}
+	</style>
+	<script type="text/javascript">
+		$(document).ready(function () {
+			/*
+			$('#layout').igLayoutManager({
+				layoutMode: "column"
+			});
+			*/
+		});
+	</script>
+</head>
+<body>
+	<div id="layout" class="ig-layout-col" style="background-color:#EEEEEE;">
+		<div class="row">
+			<div class="col3">
+			<p>
+				<h3>Heading</h3>
+				Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus vel tortor vitae lacus semper viverra id ac risus. Nam id magna nibh, eget sagittis enim. Morbi velit purus, posuere id aliquet ac, elementum vitae tortor. Sed vestibulum porta risus, condimentum consequat ligula egestas a. Proin suscipit bibendum interdum. Vestibulum non velit sem, quis porttitor magna. Morbi placerat suscipit nunc. Aenean ut blandit purus. Nulla interdum quam eu nunc tempor dapibus.
+			</p>
+			</div>
+			<div class="col3">
+			<p>
+				<h3>Heading</h3>
+				Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus vel tortor vitae lacus semper viverra id ac risus. Nam id magna nibh, eget sagittis enim. Morbi velit purus, posuere id aliquet ac, elementum vitae tortor. Sed vestibulum porta risus, condimentum consequat ligula egestas a. Proin suscipit bibendum interdum. Vestibulum non velit sem, quis porttitor magna. Morbi placerat suscipit nunc. Aenean ut blandit purus. Nulla interdum quam eu nunc tempor dapibus.
+			</p>
+			</div>
+			<div class="col3">
+			<p>
+				<h3>Heading</h3>
+				Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus vel tortor vitae lacus semper viverra id ac risus. Nam id magna nibh, eget sagittis enim. Morbi velit purus, posuere id aliquet ac, elementum vitae tortor. Sed vestibulum porta risus, condimentum consequat ligula egestas a. Proin suscipit bibendum interdum. Vestibulum non velit sem, quis porttitor magna. Morbi placerat suscipit nunc. Aenean ut blandit purus. Nulla interdum quam eu nunc tempor dapibus.
+			</p>
+			</div>
+			<div class="col3">
+			<p>
+				<h3>Heading</h3>
+				Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus vel tortor vitae lacus semper viverra id ac risus. Nam id magna nibh, eget sagittis enim. Morbi velit purus, posuere id aliquet ac, elementum vitae tortor. Sed vestibulum porta risus, condimentum consequat ligula egestas a. Proin suscipit bibendum interdum. Vestibulum non velit sem, quis porttitor magna. Morbi placerat suscipit nunc. Aenean ut blandit purus. Nulla interdum quam eu nunc tempor dapibus.
+			</p>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col12" style="border: 1px solid #FF99CC;">
+				<div class="col7" style="background-color:pink;">
+				<p>
+					<h3>This is a paragraph that spans 7 cols </h3>
+					Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus vel tortor vitae lacus semper viverra id ac risus. Nam id magna nibh, eget sagittis enim. Morbi velit purus, posuere id aliquet ac, elementum vitae tortor. Sed vestibulum porta risus, condimentum consequat ligula egestas a. Proin suscipit bibendum interdum. Vestibulum non velit sem, quis porttitor magna. Morbi placerat suscipit nunc. Aenean ut blandit purus. Nulla interdum quam eu nunc tempor dapibus. 
+				</p>
+				</div>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col2" style="background-color:#00CCFF;">
+			<p>
+				<h3>This is a paragraph that spans 2 cols. it goes to the next line because the above paragraph is wrapped in a 12-col container (pink border) </h3>
+				Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus vel tortor vitae lacus semper viverra id ac risus. Nam id magna nibh, eget sagittis enim. Morbi velit purus, posuere id aliquet ac, elementum vitae tortor. Sed vestibulum porta risus, condimentum consequat ligula egestas a. Proin suscipit bibendum interdum. Vestibulum non velit sem, quis porttitor magna. Morbi placerat suscipit nunc. Aenean ut blandit purus. Nulla interdum quam eu nunc tempor dapibus.
+			</p>
+			</div>
+			<div class="col5" style="background-color:#FFCCFF;">
+			<p>
+				<h3>This is a paragraph that spans 5 cols </h3>
+				Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus vel tortor vitae lacus semper viverra id ac risus. Nam id magna nibh, eget sagittis enim. Morbi velit purus, posuere id aliquet ac, elementum vitae tortor. Sed vestibulum porta risus, condimentum consequat ligula egestas a. Proin suscipit bibendum interdum. Vestibulum non velit sem, quis porttitor magna. Morbi placerat suscipit nunc. Aenean ut blandit purus. Nulla interdum quam eu nunc tempor dapibus. 
+			</p>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

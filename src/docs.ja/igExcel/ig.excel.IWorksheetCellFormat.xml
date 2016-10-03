@@ -1,0 +1,794 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.IWorksheetCellFormat" version="">
+  <overview>
+    <description>セルの書式を表します。</description>
+    <remarks><![CDATA[<p class="body">
+    書式が公開される場所によって、それは異なる意味を持ちます。たとえば、セルの書式はそのセルのみにしか適用されず、行または列の書式はその行または列全体のセルに適用されます。スタイルの書式もあり、これは他の書式の親になることができます。つまり、それらは書式に設定されていない値のデフォルトを提供します。そして最後に、テーブル内の領域の書式などの、微分書式があります。これは、関連付けられた領域に存在するセルにデフォルト値を提供します。
+    </p>]]></remarks>
+    <seealsos>
+      <seealso type="ig.excel.WorksheetCell" method="cellFormat" />
+      <seealso type="ig.excel.RowColumnBase" method="cellFormat" />
+      <seealso type="ig.excel.WorksheetMergedCellsRegion" method="cellFormat" />
+      <seealso type="ig.excel.WorkbookStyle" method="styleFormat" />
+      <seealso type="ig.excel.WorksheetTable" method="areaFormats" overloadId="0" />
+      <seealso type="ig.excel.WorksheetTableColumn" method="areaFormats" overloadId="0" />
+      <seealso type="ig.excel.WorksheetTableStyle" method="areaFormats" overloadId="0" />
+      <seealso type="ig.excel.WorksheetCell" method="getResolvedCellFormat" />
+      <seealso type="ig.excel.RowColumnBase" method="getResolvedCellFormat" />
+      <seealso type="ig.excel.WorksheetMergedCellsRegion" method="getResolvedCellFormat" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="alignment" overloadId="0">
+      <description>セルのコンテンツの水平揃えを取得します。</description>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="verticalAlignment" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[指定された値は、<a href="ig.excel.HorizontalCellAlignment.html">HorizontalCellAlignment</a> 列挙体で定義されません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.HorizontalCellAlignment">セルのコンテンツの水平揃え。</returns>
+    </method>
+    <method name="alignment" overloadId="1">
+      <description>セルのコンテンツの水平揃えを設定します。</description>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="verticalAlignment" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[指定された値は、<a href="ig.excel.HorizontalCellAlignment.html">HorizontalCellAlignment</a> 列挙体で定義されません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.HorizontalCellAlignment" optional="false">
+      </param>
+      <returns returnType="ig.excel.HorizontalCellAlignment">セルのコンテンツの水平揃え。</returns>
+    </method>
+    <method name="bottomBorderColorInfo" overloadId="0">
+      <description>下の境界線の色を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    境界色が非デフォルト値に設定され、<a href="ig.excel.IWorksheetCellFormat.html#methods:bottomBorderStyle.0">IWorksheetCellFormat.bottomBorderStyle</a> が Default に設定されている場合、Thin に解決されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorders" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderStyle" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorkbookColorInfo">下の境界線の色。</returns>
+    </method>
+    <method name="bottomBorderColorInfo" overloadId="1">
+      <description>下の境界線の色を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    境界色が非デフォルト値に設定され、<a href="ig.excel.IWorksheetCellFormat.html#methods:bottomBorderStyle.0">IWorksheetCellFormat.bottomBorderStyle</a> が Default に設定されている場合、Thin に解決されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorders" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderStyle" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.WorkbookColorInfo" optional="false">
+      </param>
+      <returns returnType="ig.excel.WorkbookColorInfo">下の境界線の色。</returns>
+    </method>
+    <method name="bottomBorderStyle" overloadId="0">
+      <description>下枠線のスタイルを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    境界線のスタイルが非デフォルト値に設定され、<a href="ig.excel.IWorksheetCellFormat.html#methods:bottomBorderColorInfo.0">IWorksheetCellFormat.bottomBorderColorInfo</a> が null の場合、それは <a href="ig.excel.WorkbookColorInfo.html#methods:automatic">WorkbookColorInfo.automatic</a> に解決されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorders" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderStyle" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[指定された値は、<a href="ig.excel.CellBorderLineStyle.html">CellBorderLineStyle</a> 列挙体で定義されません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.CellBorderLineStyle">下枠線のスタイル。</returns>
+    </method>
+    <method name="bottomBorderStyle" overloadId="1">
+      <description>下枠線のスタイルを設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    境界線のスタイルが非デフォルト値に設定され、<a href="ig.excel.IWorksheetCellFormat.html#methods:bottomBorderColorInfo.0">IWorksheetCellFormat.bottomBorderColorInfo</a> が null の場合、それは <a href="ig.excel.WorkbookColorInfo.html#methods:automatic">WorkbookColorInfo.automatic</a> に解決されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorders" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderStyle" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[指定された値は、<a href="ig.excel.CellBorderLineStyle.html">CellBorderLineStyle</a> 列挙体で定義されません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.CellBorderLineStyle" optional="false">
+      </param>
+      <returns returnType="ig.excel.CellBorderLineStyle">下枠線のスタイル。</returns>
+    </method>
+    <method name="diagonalBorderColorInfo" overloadId="0">
+      <description>斜線の色を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    境界色が非デフォルト値に設定され、<a href="ig.excel.IWorksheetCellFormat.html#methods:diagonalBorderStyle.0">IWorksheetCellFormat.diagonalBorderStyle</a> が Default に設定されている場合、Thin に解決されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorders" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderStyle" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorkbookColorInfo">斜線の色。</returns>
+    </method>
+    <method name="diagonalBorderColorInfo" overloadId="1">
+      <description>斜線の色を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    境界色が非デフォルト値に設定され、<a href="ig.excel.IWorksheetCellFormat.html#methods:diagonalBorderStyle.0">IWorksheetCellFormat.diagonalBorderStyle</a> が Default に設定されている場合、Thin に解決されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorders" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderStyle" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.WorkbookColorInfo" optional="false">
+      </param>
+      <returns returnType="ig.excel.WorkbookColorInfo">斜線の色。</returns>
+    </method>
+    <method name="diagonalBorders" overloadId="0">
+      <description>斜線を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    斜線が None 以外に設定され、<a href="ig.excel.IWorksheetCellFormat.html#methods:diagonalBorderStyle.0">IWorksheetCellFormat.diagonalBorderStyle</a> が Default に設定されている場合、Thin に解決されます。また、<a href="ig.excel.IWorksheetCellFormat.html#methods:diagonalBorderColorInfo.0">IWorksheetCellFormat.diagonalBorderColorInfo</a> が null の場合、Color.Black に解決されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderStyle" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[指定された値は、<a href="ig.excel.CellBorderLineStyle.html">CellBorderLineStyle</a> 列挙体で定義されません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.DiagonalBorders">斜線のスタイル。</returns>
+    </method>
+    <method name="diagonalBorders" overloadId="1">
+      <description>斜線を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    斜線が None 以外に設定され、<a href="ig.excel.IWorksheetCellFormat.html#methods:diagonalBorderStyle.0">IWorksheetCellFormat.diagonalBorderStyle</a> が Default に設定されている場合、Thin に解決されます。また、<a href="ig.excel.IWorksheetCellFormat.html#methods:diagonalBorderColorInfo.0">IWorksheetCellFormat.diagonalBorderColorInfo</a> が null の場合、Color.Black に解決されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderStyle" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[指定された値は、<a href="ig.excel.CellBorderLineStyle.html">CellBorderLineStyle</a> 列挙体で定義されません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.DiagonalBorders" optional="false">
+      </param>
+      <returns returnType="ig.excel.DiagonalBorders">斜線のスタイル。</returns>
+    </method>
+    <method name="diagonalBorderStyle" overloadId="0">
+      <description>斜線のスタイルを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    境界線のスタイルが非デフォルト値に設定され、<a href="ig.excel.IWorksheetCellFormat.html#methods:diagonalBorderColorInfo.0">IWorksheetCellFormat.diagonalBorderColorInfo</a> が null の場合、それは <a href="ig.excel.WorkbookColorInfo.html#methods:automatic">WorkbookColorInfo.automatic</a> に解決されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorders" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderStyle" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[指定された値は、<a href="ig.excel.CellBorderLineStyle.html">CellBorderLineStyle</a> 列挙体で定義されません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.CellBorderLineStyle">斜線のスタイル。</returns>
+    </method>
+    <method name="diagonalBorderStyle" overloadId="1">
+      <description>斜線のスタイルを設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    境界線のスタイルが非デフォルト値に設定され、<a href="ig.excel.IWorksheetCellFormat.html#methods:diagonalBorderColorInfo.0">IWorksheetCellFormat.diagonalBorderColorInfo</a> が null の場合、それは <a href="ig.excel.WorkbookColorInfo.html#methods:automatic">WorkbookColorInfo.automatic</a> に解決されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorders" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderStyle" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[指定された値は、<a href="ig.excel.CellBorderLineStyle.html">CellBorderLineStyle</a> 列挙体で定義されません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.CellBorderLineStyle" optional="false">
+      </param>
+      <returns returnType="ig.excel.CellBorderLineStyle">斜線のスタイル。</returns>
+    </method>
+    <method name="fill" overloadId="0">
+      <description>セルの塗りつぶしを取得します。</description>
+      <seealsos>
+        <seealso type="ig.excel.CellFill" />
+        <seealso type="ig.excel.CellFillPattern" />
+        <seealso type="ig.excel.CellFillLinearGradient" />
+        <seealso type="ig.excel.CellFillRectangularGradient" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.CellFill">セルの塗りつぶし。</returns>
+    </method>
+    <method name="fill" overloadId="1">
+      <description>セルの塗りつぶしを設定します。</description>
+      <seealsos>
+        <seealso type="ig.excel.CellFill" />
+        <seealso type="ig.excel.CellFillPattern" />
+        <seealso type="ig.excel.CellFillLinearGradient" />
+        <seealso type="ig.excel.CellFillRectangularGradient" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.CellFill" optional="false">
+      </param>
+      <returns returnType="ig.excel.CellFill">セルの塗りつぶし。</returns>
+    </method>
+    <method name="font">
+      <description>デフォルト フォント書式を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    このフォント書式は、セルで使用されるデフォルト フォントです。これは、<a href="ig.excel.FormattedString.html">FormattedString</a> クラスを使用して文字単位で文字列によって上書きすることができます。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.IWorkbookFont">デフォルト フォント書式。</returns>
+    </method>
+    <method name="formatOptions" overloadId="0">
+      <description>書式が提供するプロパティのグループを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    スタイル書式の場合、この値は、スタイルをセルに適用する際に書式でどのプロパティを使用するかを示します。プロパティのその他の全てのグループはデフォルト値を返します。
+    </p>
+    <p class="body">
+    セルおよび微分書式の場合は、この値は、書式によってどのプロパティを解決して返すかを示します。その他の全てのプロパティは、親 <a href="ig.excel.IWorksheetCellFormat.html#methods:style.0">IWorksheetCellFormat.style</a> によって解決され、返されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="style" overloadId="0" />
+        <seealso type="ig.excel.WorkbookStyle" method="styleFormat" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="formatOptions" overloadId="1">
+      <description>書式が提供するプロパティのグループを設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    スタイル書式の場合、この値は、スタイルをセルに適用する際に書式でどのプロパティを使用するかを示します。プロパティのその他の全てのグループはデフォルト値を返します。
+    </p>
+    <p class="body">
+    セルおよび微分書式の場合は、この値は、書式によってどのプロパティを解決して返すかを示します。その他の全てのプロパティは、親 <a href="ig.excel.IWorksheetCellFormat.html#methods:style.0">IWorksheetCellFormat.style</a> によって解決され、返されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="style" overloadId="0" />
+        <seealso type="ig.excel.WorkbookStyle" method="styleFormat" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.WorksheetCellFormatOptions" optional="false">
+      </param>
+    </method>
+    <method name="formatString" overloadId="0">
+      <description>数値書式文字列を取得します。</description>
+      <remarks><![CDATA[<p class="body">Excel の書式文字列については、Microsoft Excel のヘルプを参照してください。</p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="validateFormatStrings" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException"><![CDATA[割り当てられた値は無効な書式文字列であり <a href="ig.excel.Workbook.html#methods:validateFormatStrings.0">Workbook.validateFormatStrings</a> は True です。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">数値書式文字列。</returns>
+    </method>
+    <method name="formatString" overloadId="1">
+      <description>数値書式文字列を設定します。</description>
+      <remarks><![CDATA[<p class="body">Excel の書式文字列については、Microsoft Excel のヘルプを参照してください。</p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="validateFormatStrings" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException"><![CDATA[割り当てられた値は無効な書式文字列であり <a href="ig.excel.Workbook.html#methods:validateFormatStrings.0">Workbook.validateFormatStrings</a> は True です。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+      </param>
+      <returns returnType="string">数値書式文字列。</returns>
+    </method>
+    <method name="indent" overloadId="0">
+      <description>平均の文字幅のインデントの単位を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    値が -1 のときは、デフォルト値が使用されることを示します。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">割り当てられた値が -1 ではなく、0 ～ 250 の有効なインデント レベル範囲の外です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">文字の平均幅の単位のインデント、またはデフォルトのインデントを使用する場合は -1。</returns>
+    </method>
+    <method name="indent" overloadId="1">
+      <description>平均の文字幅のインデントの単位を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    値が -1 のときは、デフォルト値が使用されることを示します。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">割り当てられた値が -1 ではなく、0 ～ 250 の有効なインデント レベル範囲の外です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">文字の平均幅の単位のインデント、またはデフォルトのインデントを使用する場合は -1。</returns>
+    </method>
+    <method name="leftBorderColorInfo" overloadId="0">
+      <description>左の境界線の色を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    境界色が非デフォルト値に設定され、<a href="ig.excel.IWorksheetCellFormat.html#methods:leftBorderStyle.0">IWorksheetCellFormat.leftBorderStyle</a> が Default に設定されている場合、Thin に解決されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorders" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderStyle" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorkbookColorInfo">左の境界線の色。</returns>
+    </method>
+    <method name="leftBorderColorInfo" overloadId="1">
+      <description>左の境界線の色を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    境界色が非デフォルト値に設定され、<a href="ig.excel.IWorksheetCellFormat.html#methods:leftBorderStyle.0">IWorksheetCellFormat.leftBorderStyle</a> が Default に設定されている場合、Thin に解決されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorders" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderStyle" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.WorkbookColorInfo" optional="false">
+      </param>
+      <returns returnType="ig.excel.WorkbookColorInfo">左の境界線の色。</returns>
+    </method>
+    <method name="leftBorderStyle" overloadId="0">
+      <description>左の境界スタイルを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    境界線のスタイルが非デフォルト値に設定され、<a href="ig.excel.IWorksheetCellFormat.html#methods:leftBorderColorInfo.0">IWorksheetCellFormat.leftBorderColorInfo</a> が null の場合、それは <a href="ig.excel.WorkbookColorInfo.html#methods:automatic">WorkbookColorInfo.automatic</a> に解決されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorders" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderStyle" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[指定された値は、<a href="ig.excel.CellBorderLineStyle.html">CellBorderLineStyle</a> 列挙体で定義されません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.CellBorderLineStyle">左の境界スタイル。</returns>
+    </method>
+    <method name="leftBorderStyle" overloadId="1">
+      <description>左の境界スタイルを設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    境界線のスタイルが非デフォルト値に設定され、<a href="ig.excel.IWorksheetCellFormat.html#methods:leftBorderColorInfo.0">IWorksheetCellFormat.leftBorderColorInfo</a> が null の場合、それは <a href="ig.excel.WorkbookColorInfo.html#methods:automatic">WorkbookColorInfo.automatic</a> に解決されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorders" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderStyle" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[指定された値は、<a href="ig.excel.CellBorderLineStyle.html">CellBorderLineStyle</a> 列挙体で定義されません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.CellBorderLineStyle" optional="false">
+      </param>
+      <returns returnType="ig.excel.CellBorderLineStyle">左の境界スタイル。</returns>
+    </method>
+    <method name="locked" overloadId="0">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="locked" overloadId="1">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+    </method>
+    <method name="rightBorderColorInfo" overloadId="0">
+      <description>右の境界線の色を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    境界色が非デフォルト値に設定され、<a href="ig.excel.IWorksheetCellFormat.html#methods:rightBorderStyle.0">IWorksheetCellFormat.rightBorderStyle</a> が Default に設定されている場合、Thin に解決されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorders" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderStyle" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorkbookColorInfo">右の境界色。</returns>
+    </method>
+    <method name="rightBorderColorInfo" overloadId="1">
+      <description>右の境界線の色を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    境界色が非デフォルト値に設定され、<a href="ig.excel.IWorksheetCellFormat.html#methods:rightBorderStyle.0">IWorksheetCellFormat.rightBorderStyle</a> が Default に設定されている場合、Thin に解決されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorders" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderStyle" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.WorkbookColorInfo" optional="false">
+      </param>
+      <returns returnType="ig.excel.WorkbookColorInfo">右の境界色。</returns>
+    </method>
+    <method name="rightBorderStyle" overloadId="0">
+      <description>右の境界スタイルを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    境界線のスタイルが非デフォルト値に設定され、<a href="ig.excel.IWorksheetCellFormat.html#methods:rightBorderColorInfo.0">IWorksheetCellFormat.rightBorderColorInfo</a> が null の場合、それは <a href="ig.excel.WorkbookColorInfo.html#methods:automatic">WorkbookColorInfo.automatic</a> に解決されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorders" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderStyle" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[指定された値は、<a href="ig.excel.CellBorderLineStyle.html">CellBorderLineStyle</a> 列挙体で定義されません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.CellBorderLineStyle">右の境界スタイル。</returns>
+    </method>
+    <method name="rightBorderStyle" overloadId="1">
+      <description>右の境界スタイルを設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    境界線のスタイルが非デフォルト値に設定され、<a href="ig.excel.IWorksheetCellFormat.html#methods:rightBorderColorInfo.0">IWorksheetCellFormat.rightBorderColorInfo</a> が null の場合、それは <a href="ig.excel.WorkbookColorInfo.html#methods:automatic">WorkbookColorInfo.automatic</a> に解決されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorders" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderStyle" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[指定された値は、<a href="ig.excel.CellBorderLineStyle.html">CellBorderLineStyle</a> 列挙体で定義されません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.CellBorderLineStyle" optional="false">
+      </param>
+      <returns returnType="ig.excel.CellBorderLineStyle">右の境界スタイル。</returns>
+    </method>
+    <method name="rotation" overloadId="0">
+      <description>セル コンテンツの回転角度を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    0～90 は 0～90 度上がることを示し、91～180 は 1～90 度下がることを示します。255 を指定すると垂直になります。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">セル コンテンツの回転角度。</returns>
+    </method>
+    <method name="rotation" overloadId="1">
+      <description>セル コンテンツの回転角度を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    0～90 は 0～90 度上がることを示し、91～180 は 1～90 度下がることを示します。255 を指定すると垂直になります。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">セル コンテンツの回転角度。</returns>
+    </method>
+    <method name="setFormatting">
+      <description>すべてのセル書式プロパティを指定されたセル書式からコピーします。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="source" type="ig.excel.IWorksheetCellFormat" optional="false">プロパティをコピーするセル書式。</param>
+    </method>
+    <method name="shrinkToFit" overloadId="0">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="shrinkToFit" overloadId="1">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+    </method>
+    <method name="style" overloadId="0">
+      <description><![CDATA[書式の親 <a href="ig.excel.WorkbookStyle.html">WorkbookStyle</a> を取得します。]]></description>
+      <remarks><![CDATA[<p class="body">
+    セルの親スタイルまたは微分書式は、デフォルトの書式値を提供します。存在する <a href="ig.excel.IWorksheetCellFormat.html#methods:formatOptions.0">IWorksheetCellFormat.formatOptions</a> フラグによって、書式プロパティの特定のグループのみが、親スタイルから解決されます。グループのいずれかのプロパティが非デフォルト値に設定された場合、FormatOptions は、スタイルの代わりに、書式がそのグループに値を提供するように、そのフラグを自動的に含めます。
+    </p>
+    <p class="body">
+    デフォルトで、全てのセルおよび微分書式は、通常スタイルの親スタイルを持ち、これは <a href="ig.excel.WorkbookStyleCollection.html#methods:normalStyle">WorkbookStyleCollection.normalStyle</a> プロパティによって公開されます。セルのスタイルまたは微分書式として null 値が割り当てられた場合、NormalStyle が実際に設定されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="formatOptions" overloadId="0" />
+        <seealso type="ig.excel.Workbook" method="styles" overloadId="0" />
+        <seealso type="ig.excel.WorkbookStyle" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">割り当てられた値は非 null であり、書式はスタイル書式です。</exception>
+        <exception name="ig.ArgumentException"><![CDATA[割り当てられた値が異なる <a href="ig.excel.Workbook.html">Workbook</a> から来ています。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorkbookStyle"><![CDATA[これがセルまたは微分書式の場合は <a href="ig.excel.WorkbookStyle.html">WorkbookStyle</a> インスタンス、スタイル書式の場合は null。]]></returns>
+    </method>
+    <method name="style" overloadId="1">
+      <description><![CDATA[書式の親 <a href="ig.excel.WorkbookStyle.html">WorkbookStyle</a> を設定します。]]></description>
+      <remarks><![CDATA[<p class="body">
+    セルの親スタイルまたは微分書式は、デフォルトの書式値を提供します。存在する <a href="ig.excel.IWorksheetCellFormat.html#methods:formatOptions.0">IWorksheetCellFormat.formatOptions</a> フラグによって、書式プロパティの特定のグループのみが、親スタイルから解決されます。グループのいずれかのプロパティが非デフォルト値に設定された場合、FormatOptions は、スタイルの代わりに、書式がそのグループに値を提供するように、そのフラグを自動的に含めます。
+    </p>
+    <p class="body">
+    デフォルトで、全てのセルおよび微分書式は、通常スタイルの親スタイルを持ち、これは <a href="ig.excel.WorkbookStyleCollection.html#methods:normalStyle">WorkbookStyleCollection.normalStyle</a> プロパティによって公開されます。セルのスタイルまたは微分書式として null 値が割り当てられた場合、NormalStyle が実際に設定されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="formatOptions" overloadId="0" />
+        <seealso type="ig.excel.Workbook" method="styles" overloadId="0" />
+        <seealso type="ig.excel.WorkbookStyle" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">割り当てられた値は非 null であり、書式はスタイル書式です。</exception>
+        <exception name="ig.ArgumentException"><![CDATA[割り当てられた値が異なる <a href="ig.excel.Workbook.html">Workbook</a> から来ています。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.WorkbookStyle" optional="false">
+      </param>
+      <returns returnType="ig.excel.WorkbookStyle"><![CDATA[これがセルまたは微分書式の場合は <a href="ig.excel.WorkbookStyle.html">WorkbookStyle</a> インスタンス、スタイル書式の場合は null。]]></returns>
+    </method>
+    <method name="topBorderColorInfo" overloadId="0">
+      <description>上の境界線の色を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    境界色が非デフォルト値に設定され、<a href="ig.excel.IWorksheetCellFormat.html#methods:topBorderStyle.0">IWorksheetCellFormat.topBorderStyle</a> が Default に設定されている場合、Thin に解決されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorders" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderStyle" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorkbookColorInfo">上の境界線色。</returns>
+    </method>
+    <method name="topBorderColorInfo" overloadId="1">
+      <description>上の境界線の色を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    境界色が非デフォルト値に設定され、<a href="ig.excel.IWorksheetCellFormat.html#methods:topBorderStyle.0">IWorksheetCellFormat.topBorderStyle</a> が Default に設定されている場合、Thin に解決されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorders" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderStyle" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.WorkbookColorInfo" optional="false">
+      </param>
+      <returns returnType="ig.excel.WorkbookColorInfo">上の境界線色。</returns>
+    </method>
+    <method name="topBorderStyle" overloadId="0">
+      <description>上の境界スタイルを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    境界線のスタイルが非デフォルト値に設定され、<a href="ig.excel.IWorksheetCellFormat.html#methods:topBorderColorInfo.0">IWorksheetCellFormat.topBorderColorInfo</a> が null の場合、それは <a href="ig.excel.WorkbookColorInfo.html#methods:automatic">WorkbookColorInfo.automatic</a> に解決されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorders" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderColorInfo" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[指定された値は、<a href="ig.excel.CellBorderLineStyle.html">CellBorderLineStyle</a> 列挙体で定義されません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.CellBorderLineStyle">上の境界スタイル。</returns>
+    </method>
+    <method name="topBorderStyle" overloadId="1">
+      <description>上の境界スタイルを設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    境界線のスタイルが非デフォルト値に設定され、<a href="ig.excel.IWorksheetCellFormat.html#methods:topBorderColorInfo.0">IWorksheetCellFormat.topBorderColorInfo</a> が null の場合、それは <a href="ig.excel.WorkbookColorInfo.html#methods:automatic">WorkbookColorInfo.automatic</a> に解決されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorders" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderColorInfo" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[指定された値は、<a href="ig.excel.CellBorderLineStyle.html">CellBorderLineStyle</a> 列挙体で定義されません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.CellBorderLineStyle" optional="false">
+      </param>
+      <returns returnType="ig.excel.CellBorderLineStyle">上の境界スタイル。</returns>
+    </method>
+    <method name="verticalAlignment" overloadId="0">
+      <description>セルのコンテンツの垂直揃えを取得します。</description>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="alignment" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[指定された値は、<a href="ig.excel.VerticalCellAlignment.html">VerticalCellAlignment</a> 列挙体で定義されません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.VerticalCellAlignment">セルのコンテンツの垂直揃え。</returns>
+    </method>
+    <method name="verticalAlignment" overloadId="1">
+      <description>セルのコンテンツの垂直揃えを設定します。</description>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="alignment" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[指定された値は、<a href="ig.excel.VerticalCellAlignment.html">VerticalCellAlignment</a> 列挙体で定義されません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.VerticalCellAlignment" optional="false">
+      </param>
+      <returns returnType="ig.excel.VerticalCellAlignment">セルのコンテンツの垂直揃え。</returns>
+    </method>
+    <method name="wrapText" overloadId="0">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="wrapText" overloadId="1">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+    </method>
+  </methods>
+</class>

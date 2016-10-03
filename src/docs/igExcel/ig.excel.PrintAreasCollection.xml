@@ -1,0 +1,93 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.PrintAreasCollection" version="">
+  <overview>
+    <description><![CDATA[Gets the collection of print areas in a <a href="ig.excel.Worksheet.html">Worksheet</a> or a worksheet's print settings in a <a href="ig.excel.CustomView.html">CustomView</a>.]]></description>
+    <seealsos>
+      <seealso type="ig.excel.PrintOptions" method="printAreas" overloadId="0" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="add">
+      <description>Adds a print area to the collection.</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">Occurs when printArea is null.</exception>
+        <exception name="ig.ArgumentException">Occurs when printArea overlaps with another print area in the collection.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="printArea" type="ig.excel.WorksheetRegion" optional="false">The print area to add to the collection.</param>
+    </method>
+    <method name="clear">
+      <description>Clears all print areas from the collection.</description>
+      <remarks><![CDATA[<p class="body">
+    If any page breaks are contained in a print area, they will be removed from their collection.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="horizontalPageBreaks" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="verticalPageBreaks" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="contains">
+      <description>Determines whether the specified print area is in the collection.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="printArea" type="ig.excel.WorksheetRegion" optional="false">The print area to search for in the collection.</param>
+      <returns returnType="boolean">True if the print area is in the collection; False otherwise.</returns>
+    </method>
+    <method name="count">
+      <description>Gets the number of print areas in the collection.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="item">
+      <description>Gets the print area at the specified index.</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">Occurs when index is less than 0 or greater than or equal to the size of the collection.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">The index of the print area to get.</param>
+      <returns returnType="ig.excel.WorksheetRegion"><![CDATA[A <a href="ig.excel.WorksheetRegion.html">WorksheetRegion</a> instance representing a print area in the <a href="ig.excel.Worksheet.html">Worksheet</a>.]]></returns>
+    </method>
+    <method name="remove">
+      <description>Removes the specified print area from the collection.</description>
+      <remarks><![CDATA[<p class="body">
+    If any page breaks are contained in the removed print area, they will be removed from their collection.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="horizontalPageBreaks" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="verticalPageBreaks" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">Occurs when printArea is null.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="printArea" type="ig.excel.WorksheetRegion" optional="false">The print area to remove from the collection.</param>
+      <returns returnType="boolean">True if the print area was found and removed; False otherwise.</returns>
+    </method>
+    <method name="removeAt">
+      <description>Removes the print area at the specified index from the collection.</description>
+      <remarks><![CDATA[<p class="body">
+    If any page breaks are contained in the removed print area, they will be removed from their collection.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="horizontalPageBreaks" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="verticalPageBreaks" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">Occurs when index is less than 0 or greater than or equal to the size of the collection.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">The index of the print area to remove from the collection.</param>
+    </method>
+  </methods>
+</class>

@@ -1,0 +1,1084 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<widget name="ui.igTreeGridHiding" version="16.2.20162.105">
+  <overview>
+    <description><![CDATA[
+      <p>The igTreeGrid includes the column hiding feature that allows users to remove and restore columns from the visible layout of the grid. Further information regarding the classes, options, events, methods and themes of this API are available under the associated tabs above.</p>
+      <p>
+          <a href="http://www.igniteui.com/help/igtreegrid-overview" target="_blank">Click here for more information on how to get started using this API</a>. For details on how to reference the required scripts and themes for the igGrid control read,
+          <a href="http://www.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Using JavaScript Resources in Ignite UI</a> and <a href="http://www.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Styling and Theming Ignite UI</a>.
+      </p>
+    ]]></description>
+    <screenshot src="images/igTreeGridHiding.png" />
+    <codeSamples><![CDATA[ 
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <!-- Infragistics Combined CSS -->
+            <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+            <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+
+            <!-- jQuery Core -->
+            <script src="js/jquery.js" type="text/javascript"></script>
+
+            <!-- jQuery UI -->
+            <script src="js/jquery-ui.js" type="text/javascript"></script>
+
+            <!-- Infragistics Combined Scripts -->
+            <script src="js/infragistics.core.js" type="text/javascript"></script>
+            <script src="js/infragistics.lob.js" type="text/javascript"></script>
+
+            <script type="text/javascript">
+                var employees = [
+                    { "employeeId": 0, "supervisorId": -1, "firstName": "Andrew", "lastName": "Fuller" },
+                    { "employeeId": 1, "supervisorId": -1, "firstName": "Jonathan", "lastName": "Smith" },
+                    { "employeeId": 2, "supervisorId": -1, "firstName": "Nancy", "lastName": "Davolio" },
+                    { "employeeId": 3, "supervisorId": -1, "firstName": "Steven", "lastName": "Buchanan" },
+
+                    // Andrew Fuller's direct reports
+                    { "employeeId": 4, "supervisorId": 0, "firstName": "Janet", "lastName": "Leverling" },
+                    { "employeeId": 5, "supervisorId": 0, "firstName": "Laura", "lastName": "Callahan" },
+                    { "employeeId": 6, "supervisorId": 0, "firstName": "Margaret", "lastName": "Peacock" },
+                    { "employeeId": 7, "supervisorId": 0, "firstName": "Michael", "lastName": "Suyama" },
+
+                    // Janet Leverling's direct reports
+                    { "employeeId": 8, "supervisorId": 4, "firstName": "Anne", "lastName": "Dodsworth" },
+                    { "employeeId": 9, "supervisorId": 4, "firstName": "Danielle", "lastName": "Davis" },
+                    { "employeeId": 10, "supervisorId": 4, "firstName": "Robert", "lastName": "King" },
+
+                    // Nancy Davolio's direct reports
+                    { "employeeId": 11, "supervisorId": 2, "firstName": "Peter", "lastName": "Lewis" },
+                    { "employeeId": 12, "supervisorId": 2, "firstName": "Ryder", "lastName": "Zenaida" },
+                    { "employeeId": 13, "supervisorId": 2, "firstName": "Wang", "lastName": "Mercedes" },
+
+                    // Steve Buchanan's direct reports
+                    { "employeeId": 14, "supervisorId": 3, "firstName": "Theodore", "lastName": "Zia" },
+                    { "employeeId": 15, "supervisorId": 3, "firstName": "Lacota", "lastName": "Mufutau" },
+
+                    // Lacota Mufutau's direct reports
+                    { "employeeId": 16, "supervisorId": 15, "firstName": "Jin", "lastName": "Elliott" },
+                    { "employeeId": 17, "supervisorId": 15, "firstName": "Armand", "lastName": "Ross" },
+                    { "employeeId": 18, "supervisorId": 15, "firstName": "Dane", "lastName": "Rodriquez" },
+
+                    // Dane Rodriquez's direct reports
+                    { "employeeId": 19, "supervisorId": 18, "firstName": "Declan", "lastName": "Lester" },
+                    { "employeeId": 20, "supervisorId": 18, "firstName": "Bernard", "lastName": "Jarvis" },
+
+                    // Bernard Jarvis' direct report
+                    { "employeeId": 21, "supervisorId": 20, "firstName": "Jeremy", "lastName": "Donaldson" }
+                ];
+
+               $(function () {
+                   $("#treegrid").igTreeGrid({
+                       dataSource: employees,
+                       primaryKey: "employeeId",
+                       foreignKey: "supervisorId",
+                       autoGenerateColumns: false,
+                       columns: [
+                           { headerText: "ID", key: "employeeId", width: "150px", dataType: "number" },
+                           { headerText: "First", key: "firstName", width: "150px", dataType: "string" },
+                           { headerText: "Last", key: "lastName", width: "150px", dataType: "string" }
+                       ],
+                       features: [
+                         {
+                             name: "Hiding",
+                             columnSettings: [
+                             {
+                                columnKey: "employeeId",
+                                allowHiding: true,
+                                hidden: true
+                             },
+                             {
+                                columnKey: "lastName",
+                                allowHiding: false
+                             }
+                          ]
+                         }
+                     ]
+                   });
+               });
+            </script>
+        </head>
+        <body>
+            <div id="treegrid"></div>
+        </body>
+        </html>
+    ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      <link title="igTreeGrid Overview" src="http://www.igniteui.com/help/igtreegrid-overview" />
+      <link title="Features Overview (igTreeGrid)" src="http://www.igniteui.com/help/igtreegrid-features-overview" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.datasource.js</dependency>
+    <dependency>infragistics.ui.shared.js</dependency>
+    <dependency>infragistics.ui.treegrid.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.ui.grid.framework.js</dependency>
+    <dependency>infragistics.ui.grid.hiding.js</dependency>
+  </dependencies>
+  <options>
+    <option name="columnChooserAnimationDuration" type="number" defValue="200" inherited="true">
+      <description>Specifies time of milliseconds for animation duration to show/hide modal dialog.</description>
+      <codeSamples><![CDATA[ 
+      //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+                    columnChooserAnimationDuration: 300
+                }
+            ]
+        });
+        //Get
+        var duration = $(".selector").igTreeGridHiding("option", "columnChooserAnimationDuration");	
+      ]]></codeSamples>
+    </option>
+    <option name="columnChooserButtonApplyText" type="string" defValue="" inherited="true">
+      <description>Specifies text of button which apply changes in modal dialog.</description>
+      <codeSamples><![CDATA[ 
+      //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+                    columnChooserButtonApplyText: "Apply"
+                }
+            ]
+        });
+        //Get
+        var text = $(".selector").igTreeGridHiding("option", "columnChooserButtonApplyText");
+      ]]></codeSamples>
+    </option>
+    <option name="columnChooserButtonCancelText" type="string" defValue="" inherited="true">
+      <description>Specifies text of button which cancel changes in modal dialog.</description>
+      <codeSamples><![CDATA[
+      //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+                    columnChooserButtonCancelText: "Cancel"
+                }
+            ]
+        });
+        //Get
+        var text = $(".selector").igTreeGridHiding("option", "columnChooserButtonCancelText");
+      ]]></codeSamples>
+    </option>
+    <option name="columnChooserCaptionText" type="string" defValue="" inherited="true">
+      <description>The caption of the column chooser dialog.</description>
+      <codeSamples><![CDATA[ 
+      //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+                    columnChooserCaptionText: "New Caption"
+                }
+            ]
+        });
+        //Get
+        var columnChooserCaptionText = $(".selector").igTreeGridHiding("option", "columnChooserCaptionText");	 
+      ]]></codeSamples>
+    </option>
+    <option name="columnChooserContainment" type="string" defValue="owner" inherited="true">
+      <description>Controls containment behavior.<![CDATA[<br/>]]>				owner  The column chooser dialog will be draggable only in the grid area<![CDATA[<br/>]]>				window  The column chooser dialog will be draggable in the whole window area.</description>
+      <codeSamples><![CDATA[ 
+      //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+                    columnChooserContainment: "window"
+                }
+            ]
+        });
+        
+        //Get
+        var columnChooserContainment = $(".selector").igTreeGridHiding("option", "columnChooserContainment");
+      ]]></codeSamples>
+    </option>
+    <option name="columnChooserDisplayText" type="string" defValue="" inherited="true">
+      <description>The text used in the drop down tools menu(Feature Chooser) to launch the column chooser dialog.</description>
+      <codeSamples><![CDATA[
+      //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+                    columnChooserDisplayText: "New Text"
+                }
+            ]
+        });
+        
+        //Get
+        var columnChooserDisplayText = $(".selector").igTreeGridHiding("option", "columnChooserDisplayText");
+      ]]></codeSamples>
+    </option>
+    <option name="columnChooserHeight" type="string" defValue="" inherited="true">
+      <description>The default column chooser height.</description>
+      <codeSamples><![CDATA[ 
+      //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+                    columnChooserHeight: 100
+                }
+            ]
+        });
+        //Get
+        var columnChooserHeight = $(".selector").igTreeGridHiding("option", "columnChooserHeight");
+      ]]></codeSamples>
+    </option>
+    <option name="columnChooserHideOnClick" type="bool" defValue="false" inherited="true">
+      <description>Specifies on click show/hide directly to be shown/hidden columns. If columnChooserHideOnClick is false then Apply and Cancel Buttons are shown on the bottom of modal dialog. Columns are Shown/Hidden after the Apply button is clicked.</description>
+      <codeSamples><![CDATA[
+      //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+                    columnChooserHideOnClick: true
+                }
+            ]
+        });
+        //Get
+        var onClick = $(".selector").igTreeGridHiding("option", "columnChooserHideOnClick"); 
+      ]]></codeSamples>
+    </option>
+    <option name="columnChooserHideText" type="string" defValue="" inherited="true">
+      <description>The text used in the column chooser to hide column.</description>
+      <codeSamples><![CDATA[ 
+         //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+                    columnChooserHideText: "Hide column"
+                }
+            ]
+        });
+        //Get
+        var text = $(".selector").igTreeGridHiding("option", "columnChooserHideText");
+      ]]></codeSamples>
+    </option>
+    <option name="columnChooserResetButtonLabel" type="string" defValue="" inherited="true">
+      <description>Text label for reset button.</description>
+      <codeSamples><![CDATA[
+       //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+                    columnChooserResetButtonLabel: "Reset"
+                }
+            ]
+        });
+        //Get
+        var text = $(".selector").igTreeGridHiding("option", "columnChooserResetButtonLabel");
+      ]]></codeSamples>
+    </option>
+    <option name="columnChooserShowText" type="string" defValue="" inherited="true">
+      <description>The text used in the column chooser to show column.</description>
+      <codeSamples><![CDATA[
+       //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+                    columnChooserShowText: "Show Column"
+                }
+            ]
+        });
+        //Get
+        var text = $(".selector").igTreeGridHiding("option", "columnChooserShowText");
+      
+      ]]></codeSamples>
+    </option>
+    <option name="columnChooserWidth" type="string" defValue="350" inherited="true">
+      <description>The default column chooser width.</description>
+      <codeSamples><![CDATA[ 
+      //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+                    columnChooserWidth: 100
+                }
+            ]
+        });
+        //Get
+        var columnChooserWidth = $(".selector").igTreeGridHiding("option", "columnChooserWidth");
+      ]]></codeSamples>
+    </option>
+    <option name="columnHideText" type="string" defValue="" inherited="true">
+      <description>The text used in the drop down tools menu(Feature Chooser) to hide a column.</description>
+      <codeSamples><![CDATA[ 
+      //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+                    columnHideText: "Functionallity to hide the column"
+                }
+            ]
+        });
+		//Get
+        var columnHideText = $(".selector").igTreeGridHiding("option", "columnHideText");
+      ]]></codeSamples>
+    </option>
+    <option name="columnSettings" type="array" elementType="object" defValue="[]" inherited="true">
+      <description>A list of column settings that specifies hiding options on a per column basis.</description>
+      <codeSamples><![CDATA[ 
+      //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+                    columnSettings: [
+                        { columnKey: "employeeId", allowHiding: true },
+                    ]
+                }
+            ]
+        });
+		//Get
+        var columnSettings = $(".selector").igTreeGridHiding("option", "columnSettings");
+      ]]></codeSamples>
+      <children>
+        <option name="allowHiding" type="bool" defValue="true">
+          <description>Allows the column to be hidden.</description>
+          <codeSamples><![CDATA[ 
+          //Initialize
+			$(".selector").igTreeGrid({
+				features: [
+					{
+						name: "Hiding",
+						columnSettings: [
+							{ columnIndex: 0, allowHiding: true },
+						]
+					}
+				]
+			});	
+			//Get
+				var columnSettings = $(".selector").igTreeGridHiding("option", "columnSettings");
+				var allowHiding = columnSettings[0].allowHiding;
+          ]]></codeSamples>
+        </option>
+        <option name="columnIndex" type="number" defValue="null">
+          <description>Column index. Can be used in place of column key. the preferred way of populating a column setting is to always use the column keys as identifiers.</description>
+          <codeSamples><![CDATA[
+          //Initialize
+			$(".selector").igTreeGrid({
+				features: [
+					{
+						name: "Hiding",
+						columnSettings: [
+							{ columnIndex: 0, allowHiding: true },
+						]
+					}
+				]
+			});	
+          ]]></codeSamples>
+        </option>
+        <option name="columnKey" type="string" defValue="null">
+          <description>Column key. this is a required property in every column setting if columnIndex is not set.</description>
+          <codeSamples><![CDATA[
+          /Initialize
+			$(".selector").igTreeGrid({
+				features: [
+					{
+						name: "Hiding",
+						columnSettings: [
+							{ columnKey: "employeeId", allowHiding: true },
+						]
+					}
+				]
+			});	
+          ]]></codeSamples>
+        </option>
+        <option name="hidden" type="bool" defValue="false">
+          <description>Sets the initial visibility of the column.</description>
+          <codeSamples><![CDATA[
+          //Initialize
+			$(".selector").igTreeGrid({
+				features: [
+					{
+						name: "Hiding",
+						columnSettings: [
+							{ columnKey: "employeeId", hidden: true },
+						]
+					}
+				]
+			});
+          ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="dropDownAnimationDuration" type="number" defValue="500" inherited="true">
+      <description>The duration of the dropdown animation in milliseconds.</description>
+      <codeSamples><![CDATA[
+      //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+                    dropDownAnimationDuration: 500
+                }
+            ]
+        });
+		//Get
+        var dropDownAnimationDuration = $(".selector").igTreeGridHiding("option", "dropDownAnimationDuration");
+      ]]></codeSamples>
+    </option>
+    <option name="hiddenColumnIndicatorHeaderWidth" type="number" defValue="7" inherited="true">
+      <description>The width in pixels of the hidden column indicator in the header.</description>
+      <codeSamples><![CDATA[
+      //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+                    hiddenColumnIndicatorHeaderWidth: 15
+                }
+            ]
+        });
+		//Get
+        var hiddenColumnIndicatorHeaderWidth = $(".selector").igTreeGridHiding("option", "hiddenColumnIndicatorHeaderWidth");
+      ]]></codeSamples>
+    </option>
+    <option name="hiddenColumnIndicatorTooltipText" type="string" defValue="" inherited="true">
+      <description>The text displayed in the tooltip of the hidden column indicator.</description>
+      <codeSamples><![CDATA[  
+      //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+                    hiddenColumnIndicatorTooltipText: "New Tooltip Text"
+                }
+            ]
+        });
+        //Get
+        var hiddenColumnIndicatorTooltipText = $(".selector").igTreeGridHiding("option", "hiddenColumnIndicatorTooltipText");
+      ]]></codeSamples>
+    </option>
+    <option name="inherit" type="bool" defValue="false" inherited="true">
+      <description>Enables/disables feature inheritance for the child layouts. NOTE: It only applies for igHierarchicalGrid.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="columnChooserButtonApplyClick" cancel="false" inherited="true">
+      <description>Event fired when button Apply in column chooser is clicked<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.columnsToShow to get array of columns identifiers which should be shown<![CDATA[<br/>]]>			Use ui.columnsToHide to get array of columns identifiers which should be hidden.</description>
+      <codeSamples><![CDATA[
+      //Bind after initialization		
+		$(document).delegate(".selector", "igtreegridhidingcolumnchooserbuttonapplyclick", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // reference to the igTreeGridHiding widget.
+            ui.owner; 
+            
+            // reference to the grid widget.
+            ui.owner.grid; 
+            
+            // reference to the Column Chooser jQuery element.
+            ui.columnChooserElement;  
+            
+            // reference to array of columns identifiers which should be shown.
+            ui.columnsToShow; 
+            
+            // reference to array of columns identifiers which should be hidden.
+            ui.columnsToHide; 
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+					columnChooserButtonApplyClick: function(evt, ui){ ... }
+                }
+            ]
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="columnChooserButtonResetClick" cancel="false" inherited="true">
+      <description>Event fired when button Reset in column chooser is clicked<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.</description>
+      <codeSamples><![CDATA[ 
+      //Bind after initialization		
+		$(document).delegate(".selector", "igtreegridhidingcolumnchooserbuttonresetclick", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // reference to the igTreeGridHiding widget.
+            ui.owner;
+            
+            // reference to the grid widget.
+            ui.owner.grid; 
+            
+            // reference to the Column Chooser jQuery element.
+            ui.columnChooserElement;  
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+					columnChooserButtonResetClick: function(evt, ui){ ... }
+                }
+            ]
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="columnChooserClosed" cancel="false" inherited="true">
+      <description>Event fired after the column chooser has been closed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.</description>
+      <codeSamples><![CDATA[
+      //Bind after initialization		
+		$(document).delegate(".selector", "igtreegridhidingcolumnchooserclosed", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // reference to the Column Chooser jQuery element.
+            ui.columnChooserElement;
+                      
+            // reference to the igTreeGridHiding widget
+            ui.owner;  
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+					columnChooserClosed: function(evt, ui){ ... }
+                }
+            ]
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="columnChooserClosing" cancel="true" inherited="true">
+      <description>Event fired before the column chooser is closed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.</description>
+      <codeSamples><![CDATA[ 
+        //Bind after initialization		
+		$(document).delegate(".selector", "igtreegridhidingcolumnchooserclosing", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // reference to the Column Chooser jQuery element.
+            ui.columnChooserElement;
+                      
+            // reference to the igTreeGridHiding widget
+            ui.owner;    
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+					columnChooserClosing: function(evt, ui){ ... }
+                }
+            ]
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="columnChooserContentsRendered" cancel="false" inherited="true">
+      <description>Event fired after the contents of the column chooser are rendered.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.</description>
+      <codeSamples><![CDATA[
+      //Bind after initialization		
+		$(document).delegate(".selector", "igtreegridhidingcolumnchoosercontentsrendered", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // reference to the Column Chooser jQuery element.
+            ui.columnChooserElement;
+                      
+            // reference to the igTreeGridHiding widget
+            ui.owner;
+        
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+					columnChooserContentsRendered: function(evt, ui){ ... }
+                }
+            ]
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="columnChooserContentsRendering" cancel="true" inherited="true">
+      <description>Event fired before the contents of the column chooser are rendered.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.</description>
+      <codeSamples><![CDATA[ 
+      //Bind after initialization		
+		$(document).delegate(".selector", "igtreegridhidingcolumnchoosercontentsrendering", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // reference to the Column Chooser jQuery element.
+            ui.columnChooserElement;
+                      
+            // reference to the igTreeGridHiding widget
+            ui.owner;
+        
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+					columnChooserContentsRendering: function(evt, ui){ ... }
+                }
+            ]
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="columnChooserMoving" cancel="true" inherited="true">
+      <description>Event fired every time the column chooser changes its position.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.originalPosition to get the original position of the column chooser div as { top, left } object, relative to the page.<![CDATA[<br/>]]>			Use ui.position to get the current position of the column chooser div as { top, left } object, relative to the page.</description>
+      <codeSamples><![CDATA[ 
+      //Bind after initialization		
+		$(document).delegate(".selector", "igtreegridhidingcolumnchoosermoving", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // reference to the Column Chooser jQuery element.
+            ui.columnChooserElement;
+                      
+            // reference to the igTreeGridHiding widget
+            ui.owner;
+            
+            // current postion
+            ui.position;
+            
+            // previous position
+            ui.originalPosition;
+        
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+					columnChooserMoving: function(evt, ui){ ... }
+                }
+            ]
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="columnChooserOpened" cancel="false" inherited="true">
+      <description>Event fired after the column chooser is already opened.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.</description>
+      <codeSamples><![CDATA[
+      //Bind after initialization		
+		$(document).delegate(".selector", "igtreegridhidingcolumnchooseropened", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // reference to the Column Chooser jQuery element.
+            ui.columnChooserElement;
+                      
+            // reference to the igTreeGridHiding widget
+            ui.owner;   
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+					columnChooserOpened: function(evt, ui){ ... }
+                }
+            ]
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="columnChooserOpening" cancel="true" inherited="true">
+      <description>Event fired before the column chooser is opened.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.</description>
+      <codeSamples><![CDATA[ 
+      //Bind after initialization		
+		$(document).delegate(".selector", "igtreegridhidingcolumnchooseropening", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // reference to the Column Chooser jQuery element.
+            ui.columnChooserElement;
+                      
+            // reference to the igTreeGridHiding widget
+            ui.owner;
+        
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+					columnChooserOpening: function(evt, ui){ ... }
+                }
+            ]
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="columnHidden" cancel="false" inherited="true">
+      <description>Event fired after the hiding has been executed and results are rendered.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.columnIndex to get the hidden column index. Has a value only if the column's key is a number.<![CDATA[<br/>]]>			Use ui.columnKey to get the hidden column key. Has a value only if the column's key is a string.</description>
+      <codeSamples><![CDATA[
+      //Bind after initialization		
+		$(document).delegate(".selector", "igtreegridhidingcolumnhidden", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // the index of the column, which is hidden
+            ui.columnIndex;
+            
+            // the key of the column, which is hidden
+            ui.columnKey;
+            
+            // reference to the igTreeGridHiding widget
+            ui.owner;
+        
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+					columnHidden: function(evt, ui){ ... }
+                }
+            ]
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="columnHiding" cancel="true" inherited="true">
+      <description>Event fired before a hiding operation is executed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.columnIndex to get the hidden column index. Has a value only if the column's key is a number.<![CDATA[<br/>]]>			Use ui.columnKey to get the hidden column key. Has a value only if the column's key is a string.</description>
+      <codeSamples><![CDATA[ 
+      //Bind after initialization		
+		$(document).delegate(".selector", "igtreegridhidingcolumnhiding", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // the index of the column, which is going to be hidden
+            ui.columnIndex;
+            
+            // the key of the column, which is going to be hidden
+            ui.columnKey;
+            
+            // reference to the igTreeGridHiding widget
+            ui.owner;
+        
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+					columnHiding: function(evt, ui){ ... }
+                }
+            ]
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="columnHidingRefused" cancel="false" inherited="true">
+      <description>Event fired when trying to hide all columns in fixed or unfixed area.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.columnKeys array of column keys. Has a value only if the column's key is a string.</description>
+      <codeSamples><![CDATA[
+      //Bind after initialization		
+        $(document).delegate(".selector", "igtreegridhidingcolumnhidingrefused", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // array of column keys, which are refused to hide
+            ui.columnKeys;
+            
+            // reference to the igTreeGridHiding widget
+            ui.owner;
+        
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+                    columnHidingRefused: function(evt, ui){ ... }
+                },
+                {
+                    name: "ColumnFixing"
+                }
+            ]
+        });
+      
+      ]]></codeSamples>
+    </event>
+    <event name="columnShowing" cancel="true" inherited="true">
+      <description>Event fired before a showing operation is executed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.columnIndex to get the shown column index.<![CDATA[<br/>]]>			Use ui.columnKey to get the shown column key.</description>
+      <codeSamples><![CDATA[ 
+      //Bind after initialization		
+		$(document).delegate(".selector", "igtreegridhidingcolumnshowing", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // the index of the column, which is going to be shown
+            ui.columnIndex;
+            
+            // the key of the column, which is going to be shown
+            ui.columnKey;
+            
+            // reference to the igTreeGridHiding widget
+            ui.owner;
+        
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+					columnShowing: function(evt, ui){ ... }
+                }
+            ]
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="columnShowingRefused" cancel="false" inherited="true">
+      <description>Event fired when trying to show column(s) in fixed area and total width of fixed are will be larger than whole grid width.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.columnKeys array of column keys. Has a value only if the column's key is a string.</description>
+      <codeSamples><![CDATA[ 
+       //Bind after initialization		
+        $(document).delegate(".selector", "igtreegridshowingcolumnhidingrefused", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // array of column keys, which are refused to show
+            ui.columnKeys;
+            
+            // reference to the igTreeGridHiding widget
+            ui.owner;
+        
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+                    columnShowingRefused: function(evt, ui){ ... }
+                },
+                {
+                    name: "ColumnFixing"
+                }
+            ]
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="columnShown" cancel="false" inherited="true">
+      <description>Event fired after the showing has been executed and results are rendered.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.columnIndex to get the shown column index.<![CDATA[<br/>]]>			Use ui.columnKey to get the shown column key.</description>
+      <codeSamples><![CDATA[
+      //Bind after initialization		
+		$(document).delegate(".selector", "igtreegridhidingcolumnshown", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // the index of the column, which is shown
+            ui.columnIndex;
+            
+            // the key of the column, which is shown
+            ui.columnKey;
+            
+            // reference to the igTreeGridHiding widget
+            ui.owner;
+        
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+					columnShown: function(evt, ui){ ... }
+                }
+            ]
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="multiColumnHiding" cancel="true" inherited="true">
+      <description>Event fired before a hiding operation is executed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.columnKeys to get array of the hidden column keys. In case when click on Reset button in column chooser then this is an array of column keys.</description>
+      <codeSamples><![CDATA[ 
+      //Bind after initialization		
+		    $(document).delegate(".selector", "igtreegridhidingmulticolumnhiding", function (evt, ui) { 
+              //return the triggered event
+              evt;
+            
+              // reference to the igTreeGridHiding widget
+              ui.owner;
+            
+              // reference to the igTreeGrid widget
+              ui.owner.grid;
+            
+              // array of the hidden column keys
+              ui.columnKeys;            
+          });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+					          multiColumnHiding: function(evt, ui){ ... }
+                }
+            ]
+        });      
+      ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="columnChooser" value="ui-dialog ui-draggable ui-resizable ui-iggrid-dialog ui-widget ui-widget-content ui-corner-all">Classes applied to the column chooser element.</class>
+    <class name="columnChooserContent" value="ui-dialog-content ui-iggrid-columnchooser-content">Classes applied to the column chooser dialog content.</class>
+    <class name="columnChooserHandleBar" value="ui-iggrid-columnchooser-handlebar">Classes applied to the column chooser handlebar at the bottom.</class>
+    <class name="columnChooserHeaderCaption" value="ui-dialog-titlebar ui-iggrid-columnchooser-caption ui-widget-header ui-corner-top ui-helper-reset ui-helper-clearfix">Classes applied to the column chooser dialog header caption area.</class>
+    <class name="columnChooserHeaderCaptionTitle" value="ui-dialog-title ui-iggrid-columnchooser-caption-title">Classes applied to the column chooser dialog header caption title.</class>
+    <class name="columnChooserHideButton" value="ui-iggrid-columnchooser-hidebutton">Classes applied to hide button in list item(which shows single column) in column chooser.</class>
+    <class name="columnChooserItem" value="ui-iggrid-columnchooser-item ui-widget-content">Classes applied to list item(which shows single column) in column chooser.</class>
+    <class name="columnChooserItemHidden" value="ui-iggrid-columnchooser-itemhidden">Classes applied to list item(which shows single column) in column chooser when column is hidden.</class>
+    <class name="columnChooserItemText" value="ui-iggrid-dialog-text">Classes applied to show button in list item(which shows single column) in column chooser.</class>
+    <class name="columnChooserListItems" value="ui-iggrid-columnchooser-listitems">Classes applied to list(which shows all columns) in column chooser.</class>
+    <class name="featureChooserHidingIcon" value="ui-icon ui-iggrid-icon-hide">Classes applied to the feature chooser icon for hiding feature.</class>
+    <class name="featureChooserModalDialogIcon" value="ui-icon ui-iggrid-icon-column-chooser">Classes applied to the feature chooser icon for column chooser feature.</class>
+    <class name="hiddenColumnIndicator" value="ui-iggrid-hiding-hiddencolumnindicator">Classes applied to the hidden column indicator in the header.</class>
+    <class name="hiddenColumnIndicatorMouseOver" value="ui-iggrid-hiding-indicator-mouseover">Classes applied to the hidden column indicator in the header when the mouse is over it.</class>
+    <class name="hiddenColumnIndicatorSelected" value="ui-iggrid-hiding-indicator-selected">Classes applied to the hidden column indicator in the header when it is selected(user has clicked and the dropdown is visible).</class>
+    <class name="hiddenColumnsDropDown" value="ui-iggrid-hiding-dropdown-dialog ui-widget ui-widget-content ui-corner-all">Classes applied to the hidden columns dropdown div.</class>
+    <class name="hiddenColumnsDropDownItem" value="ui-iggrid-hiding-dropdown-ddlistitemicons ui-state-default">Classes applied to the hidden columns dropdown li.</class>
+    <class name="hiddenColumnsDropDownItemHover" value="ui-iggrid-hiding-dropdown-listitem-hover ui-state-active ui-state-hover">Classes applied to the hidden columns dropdown li when hovered.</class>
+    <class name="hiddenColumnsDropDownItemText" value="ui-iggrid-hiding-dropdown-ddlistitemtext">Classes applied to the hidden columns dropdown span inside the li.</class>
+    <class name="hiddenColumnsDropDownList" value="ui-iggrid-hiding-dropdown-list ui-menu">Classes applied to the hidden columns dropdown ul.</class>
+    <class name="hidingHeaderIndicator" value="ui-iggrid-hiding-indicator">Classes applied to the hiding header icon.</class>
+  </classes>
+  <methods>
+    <method name="destroy">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igTreeGridHiding("destroy");
+      ]]></codeSamples>
+    </method>
+    <method name="hideColumn" inherited="true">
+      <description>Hides a visible column. If the column is hidden the method does nothing.<![CDATA[<br/>]]>Note: This method is asynchronous which means that it returns immediately and any subsequent code will execute in parallel. This may lead to runtime errors. To avoid them put the subsequent code in the callback parameter provided by the method.</description>
+      <codeSamples><![CDATA[ 
+      //Hide column with columnIndex 0
+		$(".selector").igTreeGridHiding("hideColumn", 0);
+    
+    //Hide multicolumnheader with key 'Root'
+		$(".selector").igTreeGridHiding("hideColumn", 'Root', true);
+    
+    //Hide column with key 'Name' with a callback function which executes after the column is hidden (hiding column operation is asynchronous)
+		$(".selector").igTreeGridHiding("hideColumn", 'Name', false, function () {
+      // Custom code which executes after the hide column operation is complete.
+    });
+      ]]></codeSamples>
+      <param name="column" type="object" optional="false">			An identifier for the column. If a number is provided it will be used as a column index else if a strings is provided it will be used as a column key.</param>
+      <param name="isMultiColumnHeader" type="bool" optional="true">			If it is true then the column is of type multicolumnheader. An identifier for the column should be of type string.</param>
+      <param name="callback" type="function" optional="true">			Specifies a custom function to be called when the column is hidden(optional).</param>
+    </method>
+    <method name="hideColumnChooser" inherited="true">
+      <description>Hides the Column Chooser dialog. If it is not visible the method does nothing.</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igTreeGridHiding("hideColumnChooser");
+      ]]></codeSamples>
+    </method>
+    <method name="hideMultiColumns" inherited="true">
+      <description>Hides visible columns specified by the array. If the column is hidden the method does nothing.<![CDATA[<br/>]]>Note: This method is asynchronous which means that it returns immediately and any subsequent code will execute in parallel. This may lead to runtime errors. To avoid them put the subsequent code in the callback parameter provided by the method.</description>
+      <codeSamples><![CDATA[ 
+      // the parameter is an array of the column keys
+      	$(".selector").igTreeGridHiding("hideMultiColumns", ['FirstName', 'Address', 'PhoneNumber'] );
+        
+        // the parameter is an array of the column index
+      	$(".selector").igTreeGridHiding("hideMultiColumns", [1, 3, 4] );
+        
+        // the parameters are an array of column keys and a callback function which executes after the columns are hidden
+        $(".selector").igTreeGridHiding("hideMultiColumns", ['FirstName', 'Address', 'PhoneNumber'], function () {
+        // Custom code which executes after the hide columns operation is complete.
+        });
+      ]]></codeSamples>
+      <param name="columns" type="array" optional="false">			An array of identifiers for the columns. If a number is provided it will be used as a column index else if a strings is provided it will be used as a column key.</param>
+      <param name="callback" type="function" optional="true">			Specifies a custom function to be called when all columns are hidden(optional).</param>
+    </method>
+    <method name="isToRenderButtonReset" inherited="true">
+      <description>Gets whether the reset button in the column chooser dialog is to be rendered or not.</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igTreeGridHiding("isToRenderButtonReset");
+      ]]></codeSamples>
+    </method>
+    <method name="removeColumnChooserResetButton" inherited="true">
+      <description>Remove Reset button in column chooser modal dialog.</description>
+      <codeSamples><![CDATA[
+      $(".selector").igTreeGridHiding("removeColumnChooserResetButton");
+      ]]></codeSamples>
+    </method>
+    <method name="renderColumnChooserResetButton" inherited="true">
+      <description>Renders the Reset button in the Column Chooser dialog.</description>
+      <codeSamples><![CDATA[
+      $(".selector").igTreeGridHiding("renderColumnChooserResetButton");
+      ]]></codeSamples>
+    </method>
+    <method name="resetHidingColumnChooser" inherited="true">
+      <description>Reset hidden/shown column to initial state of dialog(when it is opened).</description>
+      <codeSamples><![CDATA[
+      $(".selector").igTreeGridHiding("resetHidingColumnChooser");
+      ]]></codeSamples>
+    </method>
+    <method name="showColumn" inherited="true">
+      <description>Shows a hidden column. If the column is not hidden the method does nothing.<![CDATA[<br/>]]>Note: This method is asynchronous which means that it returns immediately and any subsequent code will execute in parallel. This may lead to runtime errors. To avoid them put the subsequent code in the callback parameter provided by the method.</description>
+      <codeSamples><![CDATA[ 
+      //Show column with columnIndex 0
+		$(".selector").igTreeGridHiding("showColumn", 0);
+    
+    //Show multicolumnheader with key 'Root'
+		$(".selector").igTreeGridHiding("showColumn", 'Root', true);
+    
+    //Show column with key 'Name' with a callback function which executes after the column is shown (showing column operation is asynchronous)
+		$(".selector").igTreeGridHiding("showColumn", 'Name', false, function () {
+      // Custom code which executes after the show column operation is complete.
+    });
+      ]]></codeSamples>
+      <param name="column" type="object" optional="false">			An identifier for the column. If a number is provided it will be used as a column index else if a strings is provided it will be used as a column key.</param>
+      <param name="isMultiColumnHeader" type="bool" optional="true">			If it is true then the column is of type multicolumnheader. An identifier for the column should be of type string.</param>
+      <param name="callback" type="function" optional="true">			Specifies a custom function to be called when the column(s) is shown(optional).</param>
+    </method>
+    <method name="showColumnChooser" inherited="true">
+      <description>Shows the Column Chooser dialog. If it is visible the method does nothing.</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igTreeGridHiding("showColumnChooser");
+      ]]></codeSamples>
+    </method>
+    <method name="showMultiColumns" inherited="true">
+      <description>Show visible columns specified by the array. If the column is shown the method does nothing.<![CDATA[<br/>]]>Note: This method is asynchronous which means that it returns immediately and any subsequent code will execute in parallel. This may lead to runtime errors. To avoid them put the subsequent code in the callback parameter provided by the method.</description>
+      <codeSamples><![CDATA[  
+      // the parameter is an array of the column keys
+      	$(".selector").igTreeGridHiding("showMultiColumns", ['FirstName', 'Address', 'PhoneNumber'] );
+        
+        // the parameter is an array of the column index
+      	$(".selector").igTreeGridHiding("showMultiColumns", [1, 3, 4] );
+        
+        // the parameters are an array of column keys and a callback function which executes after the columns are shown
+      	$(".selector").igTreeGridHiding("showMultiColumns", ['FirstName', 'Address', 'PhoneNumber'], function () {
+          // Custom code which executes after the show columns operation is complete.
+        });
+      ]]></codeSamples>
+      <param name="columns" type="array" optional="false">			An array of identifiers for the columns. If a number is provided it will be used as a column index else if a strings is provided it will be used as a column key.</param>
+      <param name="callback" type="function" optional="true">			Specifies a custom function to be called when all columns are shown(optional).</param>
+    </method>
+  </methods>
+</widget>

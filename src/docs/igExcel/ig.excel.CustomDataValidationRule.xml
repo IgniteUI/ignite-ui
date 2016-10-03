@@ -1,0 +1,181 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.CustomDataValidationRule" version="">
+  <overview>
+    <description>Represents a data validation rule which allows any formula to be used to validate the value applied to a cell.</description>
+    <seealsos>
+      <seealso type="ig.excel.Worksheet" method="dataValidationRules" overloadId="0" />
+      <seealso type="ig.excel.DataValidationRuleCollection" method="add" overloadId="2" />
+      <seealso type="ig.excel.DataValidationRuleCollection" method="add" overloadId="3" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.CustomDataValidationRule" isConstructor="true">
+      <description><![CDATA[Creates a new <a href="ig.excel.CustomDataValidationRule.html">CustomDataValidationRule</a> instance.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="getFormula" overloadId="0">
+      <description>Gets the formula used to validate the value applied to a cell.</description>
+      <remarks><![CDATA[<p class="body">
+    The formula will indicate the value is invalid by evaluating to False, 0, any <a href="ig.excel.ErrorValue.html">ErrorValue</a> (such as #VALUE!), 
+    or any string other than "True" (case-insensitive). 
+    True, "True" (case-insensitive), null, and non-zero numeric values will indicate a valid value has been applied.
+    </p>
+    <p class="body">
+    The address passed in is only needed if relative addresses are used in the the formula. For example, consider the formula 
+    applied is =B1, and the data validation rule is applied to the region A1:A5. If you get the formula for A1, the formula
+    =B1 will be returned. If you get the formula for A2, =B2 will be returned. Similarly, for cell A5, =B5 will be returned.
+    However, if the formula contains no references or all absolute references, the address is ignored. So
+    in the previous example, if the original formula was =$B$1, the same formula will be returned regardless of the specified 
+    address.
+    </p>
+    <p class="body">
+    address can be any valid cell or region reference on a worksheet. If a region address is specified, the
+    top-left cell or the region is used. The cell or region specified does not need to have the data validation rule applied to it. 
+    Any reference is allowed.
+    </p>
+    <p class="body">
+    The cell reference mode with which to parse address will be assumed to be A1, unless the data validation 
+    rule is applied to a worksheet which is in a workbook, in which case the <a href="ig.excel.Workbook.html#methods:cellReferenceMode.0">Workbook.cellReferenceMode</a> will be used.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.CustomDataValidationRule" method="getFormula" overloadId="1" />
+        <seealso type="ig.excel.CustomDataValidationRule" method="setFormula" overloadId="0" />
+        <seealso type="ig.excel.CustomDataValidationRule" method="setFormula" overloadId="1" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">Occurs when address is not a valid cell or regions address.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="address" type="string" optional="false">The address of the cell or region that serves as the basis for relative references, or null to use the top-left cell of 
+    the worksheet.</param>
+      <returns returnType="string">A formula used to validate the value applied to a cell.</returns>
+    </method>
+    <method name="getFormula" overloadId="1">
+      <description>Gets the formula used to validate the value applied to a cell.</description>
+      <remarks><![CDATA[<p class="body">
+    The formula will indicate the value is invalid by evaluating to False, 0, any <a href="ig.excel.ErrorValue.html">ErrorValue</a> (such as #VALUE!), 
+    or any string other than "True" (case-insensitive). 
+    True, "True" (case-insensitive), null, and non-zero numeric values will indicate a valid value has been applied.
+    </p>
+    <p class="body">
+    The address passed in is only needed if relative addresses are used in the the formula. For example, consider the formula 
+    applied is =B1, and the data validation rule is applied to the region A1:A5. If you get the formula for A1, the formula
+    =B1 will be returned. If you get the formula for A2, =B2 will be returned. Similarly, for cell A5, =B5 will be returned.
+    However, if the formula contains no references or all absolute references, the address is ignored. So
+    in the previous example, if the original formula was =$B$1, the same formula will be returned regardless of the specified 
+    address.
+    </p>
+    <p class="body">
+    address can be any valid cell or region reference on a worksheet. If a region address is specified, the
+    top-left cell or the region is used. The cell or region specified does not need to have the data validation rule applied to it. 
+    Any reference is allowed.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.CustomDataValidationRule" method="getFormula" overloadId="0" />
+        <seealso type="ig.excel.CustomDataValidationRule" method="setFormula" overloadId="0" />
+        <seealso type="ig.excel.CustomDataValidationRule" method="setFormula" overloadId="1" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">Occurs when address is not a valid cell or regions address.</exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[Occurs when format is not defined in the <a href="ig.excel.WorkbookFormat.html">WorkbookFormat</a> enumeration.]]></exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[Occurs when cellReferenceMode is not defined in the <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="address" type="string" optional="false">The address of the cell or region that serves as the basis for relative references, or null to use the top-left cell of 
+    the worksheet.</param>
+      <param name="format" type="ig.excel.WorkbookFormat" optional="false">The workbook format with which to parse address.</param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">The cell reference mode with which to parse address.</param>
+      <param name="culture" type="string" optional="false">The culture to use when generating the formula string.</param>
+      <returns returnType="string">A formula used to validate the value applied to a cell.</returns>
+    </method>
+    <method name="setFormula" overloadId="0">
+      <description>Sets the formula used to validate the value applied to a cell.</description>
+      <remarks><![CDATA[<p class="body">
+    The formula will indicate the value is invalid by evaluating to False, 0, any <a href="ig.excel.ErrorValue.html">ErrorValue</a> (such as #VALUE!), 
+    or any string other than "True" (case-insensitive). 
+    True, "True" (case-insensitive), null, and non-zero numeric values will indicate a valid value has been applied.
+    </p>
+    <p class="body">
+    The address passed in is only needed if relative addresses are used in the the formula. When the data validation rule is 
+    applied to cells or regions, the references in the formula used by each individual cell will be shifted by the offset of
+    the cell to the passed in address. For example, consider the formula specified is =B1 and the specified 
+    address is A1. If the data validation rule is then applied to the A5 cell, the formula is will use is =B5. However, if the
+    references in the formula are absolute, such as =$B$1, the same formula will be applied regardless of the specified address.
+    </p>
+    <p class="body">
+    address can be any valid cell or region reference on a worksheet. If a region address is specified, the
+    top-left cell or the region is used. The cell or region specified does not need to have the data validation rule applied to it. 
+    Any reference is allowed.
+    </p>
+    <p class="body">
+    The cell reference mode with which to parse address will be assumed to be A1, unless the data validation 
+    rule is applied to a worksheet which is in a workbook, in which case the <a href="ig.excel.Workbook.html#methods:cellReferenceMode.0">Workbook.cellReferenceMode</a> will be used.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.CustomDataValidationRule" method="getFormula" overloadId="0" />
+        <seealso type="ig.excel.CustomDataValidationRule" method="getFormula" overloadId="1" />
+        <seealso type="ig.excel.CustomDataValidationRule" method="setFormula" overloadId="1" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException"><![CDATA[Occurs when formula is null and the rule is currently applied to a <a href="ig.excel.Worksheet.html">Worksheet</a>.]]></exception>
+        <exception name="ig.excel.FormulaParseException">Occurs when formula is not a valid formula.</exception>
+        <exception name="ig.ArgumentException">Occurs when address is not a valid cell or regions address.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="formula" type="string" optional="false">The validation formula to use for the rule.</param>
+      <param name="address" type="string" optional="false">The address of the cell or region that serves as the basis for relative references, or null to use the top-left cell of 
+    the worksheet.</param>
+    </method>
+    <method name="setFormula" overloadId="1">
+      <description>Sets the formula used to validate the value applied to a cell.</description>
+      <remarks><![CDATA[<p class="body">
+    The formula will indicate the value is invalid by evaluating to False, 0, any <a href="ig.excel.ErrorValue.html">ErrorValue</a> (such as #VALUE!), 
+    or any string other than "True" (case-insensitive). 
+    True, "True" (case-insensitive), null, and non-zero numeric values will indicate a valid value has been applied.
+    </p>
+    <p class="body">
+    The address passed in is only needed if relative addresses are used in the the formula. When the data validation rule is 
+    applied to cells or regions, the references in the formula used by each individual cell will be shifted by the offset of
+    the cell to the passed in address. For example, consider the formula specified is =B1 and the specified 
+    address is A1. If the data validation rule is then applied to the A5 cell, the formula is will use is =B5. However, if the
+    references in the formula are absolute, such as =$B$1, the same formula will be applied regardless of the specified address.
+    </p>
+    <p class="body">
+    address can be any valid cell or region reference on a worksheet. If a region address is specified, the
+    top-left cell or the region is used. The cell or region specified does not need to have the data validation rule applied to it. 
+    Any reference is allowed.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.CustomDataValidationRule" method="getFormula" overloadId="0" />
+        <seealso type="ig.excel.CustomDataValidationRule" method="getFormula" overloadId="1" />
+        <seealso type="ig.excel.CustomDataValidationRule" method="setFormula" overloadId="1" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException"><![CDATA[Occurs when formula is null and the rule is currently applied to a <a href="ig.excel.Worksheet.html">Worksheet</a>.]]></exception>
+        <exception name="ig.excel.FormulaParseException">Occurs when formula is not a valid formula.</exception>
+        <exception name="ig.ArgumentException">Occurs when address is not a valid cell or regions address.</exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[Occurs when format is not defined in the <a href="ig.excel.WorkbookFormat.html">WorkbookFormat</a> enumeration.]]></exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[Occurs when cellReferenceMode is not defined in the <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="formula" type="string" optional="false">The validation formula to use for the rule.</param>
+      <param name="address" type="string" optional="false">The address of the cell or region that serves as the basis for relative references, or null to use the top-left cell of 
+    the worksheet.</param>
+      <param name="format" type="ig.excel.WorkbookFormat" optional="false">The workbook format with which to parse address.</param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">The cell reference mode with which to parse address.</param>
+      <param name="culture" type="string" optional="false">The culture to use when parsing the formula string.</param>
+    </method>
+  </methods>
+</class>

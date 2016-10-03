@@ -1,0 +1,663 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<widget name="ui.igQRCodeBarcode" version="16.1.20161.156">
+  <overview>
+    <description>
+    </description>
+    <screenshot src="images/igQRCodeBarcode.png" />
+    <codeSamples><![CDATA[ 
+<!DOCTYPE html>
+<html>
+<head>
+    <title>QR - Basic Configuration</title>
+
+    <!-- Ignite UI Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <!-- Used to style the API Viewer and Explorer UI -->
+    <link href="../../css/apiviewer.css" rel="stylesheet" type="text/css" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
+
+</head>
+<body> 
+    <div id="barcode"></div>
+
+    <script type="text/javascript">
+        $(function () {
+            $("#barcode").igQRCodeBarcode({
+                height: "300px",
+                width: "100%", 
+                data: "http://www.infragistics.com/products/jquery/samples"
+            });
+        });
+    </script>
+</body>
+</html>
+
+    ]]></codeSamples>
+    <relatedSamples>
+      <link title="バーコードの概要" src="http://jp.igniteui.com/barcode/overview" />
+    </relatedSamples>
+    <relatedTopics>
+      <link title="igQRCodeBarcode の概要" src="http://jp.igniteui.com/help/igqrcodebarcode-overview" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.8.3.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.dv.simple.core.js</dependency>
+    <dependency>infragistics.barcode_qrcodebarcode.js</dependency>
+  </dependencies>
+  <options>
+    <option name="applicationIndicator" type="string" defValue="">
+      <description>AIM International によって関係する仕様を識別するために割り当てられたアプリケーション インジケーターを取得または設定します。<![CDATA[<br/>]]>	この値は、Fnc1Mode に Industry が設定されている場合にだけ使用されます。その値の形式は、セット {a - z, A - Z} からの単一のラテン アルファベット文字か、2 桁の数値です。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igQRCodeBarcode({
+    fnc1Mode: "industry",
+    data: "(30)000 258 2365 569",
+    applicationIndicator: "25"
+});
+
+// Get
+var applicationIndicator = $(".selector").igQRCodeBarcode("option", "applicationIndicator");
+
+// Set
+$(".selector").igQRCodeBarcode("option", "applicationIndicator", "25");
+      ]]></codeSamples>
+    </option>
+    <option name="backingBrush" type="string" defValue="white">
+      <description>バーコードのバッキングを塗りつぶすために使用するブラシを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igQRCodeBarcode({
+    backingBrush: "#164F6D"
+});
+
+// Get
+var backingBrush = $(".selector").igQRCodeBarcode("option", "backingBrush");
+
+// Set
+$(".selector").igQRCodeBarcode("option", "backingBrush", "#164F6D");
+      ]]></codeSamples>
+    </option>
+    <option name="backingOutline" type="string" defValue="transparent">
+      <description>バッキングのアウトラインを使用するブラシを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igQRCodeBarcode({
+    backingOutline: "#164F6D"
+});
+
+// Get
+var backingOutline = $(".selector").igQRCodeBarcode("option", "backingOutline");
+
+// Set
+$(".selector").igQRCodeBarcode("option", "backingOutline", "#164F6D");
+      ]]></codeSamples>
+    </option>
+    <option name="backingStrokeThickness" type="number" defValue="0">
+      <description>バッキング アウトラインのストロークの太さを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igQRCodeBarcode({
+    backingStrokeThickness: 3
+});
+
+// Get
+var backingStrokeThickness = $(".selector").igQRCodeBarcode("option", "backingStrokeThickness");
+
+// Set
+$(".selector").igQRCodeBarcode("option", "backingStrokeThickness", 3);
+      ]]></codeSamples>
+    </option>
+    <option name="barBrush" type="string" defValue="black">
+      <description>バーの背景を塗りつぶすために使用するブラシを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igQRCodeBarcode({
+    barBrush: "#164F6D"
+});
+
+// Get
+var barBrush = $(".selector").igQRCodeBarcode("option", "barBrush");
+
+// Set
+$(".selector").igQRCodeBarcode("option", "barBrush", "#164F6D");
+      ]]></codeSamples>
+    </option>
+    <option name="barsFillMode" type="enumeration" defValue="fillSpace">
+      <choices>
+        <choice name="fillSpace" type="string">
+          <description>FillSpace モードでは、バーコード グリッドがコントロールの領域を埋めることを確認します。</description>
+        </choice>
+        <choice name="ensureEqualSize" type="string">
+          <description>EnsureEqualSize モードでは、各グリッドの列または行は (ピクセルで) 同じ幅または高さがあることを確認します。すべての列または行のピクセルの合計はコントロールの幅または高さより小さい可能性があります。</description>
+        </choice>
+      </choices>
+      <description>バーコード コントロールのディメンション内にグリッドが塗りつぶす方法を指定する値を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igQRCodeBarcode({
+    barsFillMode: "ensureEqualSize"
+});
+
+// Get
+var barsFillMode = $(".selector").igQRCodeBarcode("option", "barsFillMode");
+
+// Set
+$(".selector").igQRCodeBarcode("option", "barsFillMode", "ensureEqualSize");
+      ]]></codeSamples>
+    </option>
+    <option name="data" type="string" defValue="">
+      <description>データ値を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igQRCodeBarcode({
+    data: "http://www.infragistics.com/products/jquery/help"
+});
+
+// Get
+var data = $(".selector").igQRCodeBarcode("option", "data");
+
+// Set
+$(".selector").igQRCodeBarcode("option", "data", "http://www.infragistics.com/products/jquery/help");
+      ]]></codeSamples>
+    </option>
+    <option name="eciHeaderDisplayMode" type="enumeration" defValue="hide">
+      <choices>
+        <choice name="hide" type="string">
+          <description>ヘッダーを非表示にします。</description>
+        </choice>
+        <choice name="show" type="string">
+          <description>ヘッダーを表示します。</description>
+        </choice>
+      </choices>
+      <description>ECI ヘッダーを表示するかどうかを示す値を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igQRCodeBarcode({
+    eciHeaderDisplayMode: "show"
+});
+
+// Get
+var eciHeaderDisplayMode = $(".selector").igQRCodeBarcode("option", "eciHeaderDisplayMode");
+
+// Set
+$(".selector").igQRCodeBarcode("option", "eciHeaderDisplayMode", "show");
+      ]]></codeSamples>
+    </option>
+    <option name="eciNumber" type="number" defValue="3">
+      <description>各 Extended Channel Interpretation (ECI) は、6 桁の割当数 (000000 ～ 999999) によって指定されます。 <![CDATA[<br/>]]>	デフォルト値は読み込んだロケールに基づきます。ISO/IEC 8859-1 文字セットが読み込んだ場合、デフォルトは ECI 000003 (ISO/IEC 8859-1 を表す) です。それ以外の場合、デフォルト値は 000026 (UTF-8 を表す) です。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igQRCodeBarcode({
+    eciNumber: 10
+});
+
+// Get
+var eciNumber = $(".selector").igQRCodeBarcode("option", "eciNumber");
+
+// Set
+$(".selector").igQRCodeBarcode("option", "eciNumber", 10);
+      ]]></codeSamples>
+    </option>
+    <option name="encodingMode" type="enumeration" defValue="undefined">
+      <choices>
+        <choice name="undefined" type="string">
+          <description>Undefined エンコード モードが設定された場合、QR Code バーコードは内部にモードの間に切り替え、データをバイナリ文字列への変換を効率的に実行します。</description>
+        </choice>
+        <choice name="numeric" type="string">
+          <description>Numeric モードは、ディジット セット (0～9) のデータをエンコードします。通常、3 文字のデータは 10 ビットで表現されます。</description>
+        </choice>
+        <choice name="alphanumeric" type="string">
+          <description>英数字モードでは、45 文字のセット (数字 0～9、大文字 A～Z、その他の 9 個の文字: スペース、$、%、*、+、_、.、/、:) からデータがエンコードされます。通常、2 個の入力文字は 11 ビットで表現されます。</description>
+        </choice>
+        <choice name="byte" type="string">
+          <description>Byte モードでは、データは文字あたり 8 ビットでエンコードされます。Byte エンコーディング モードの文字セットはバイト データです （デフォルトでは ISO/IEC 8859-1 文字セットです)。</description>
+        </choice>
+        <choice name="kanji" type="string">
+          <description>Kanji モードでは、JIS X 0208 に基づくシフト JIS 体型に従って、漢字文字を効率的にエンコードします。各 2 バイト文字は、13 ビットのバイナリ コードワードに圧縮されます。</description>
+        </choice>
+      </choices>
+      <description>QR コード記号データを圧縮するためのエンコーディング モードを取得または設定します。Shift_JIS エンコードが読み込んだ場合、デフォルト値は undefined です。それ以外の場合、デフォルト値は byte です。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igQRCodeBarcode({
+    data: "花",
+    encodingMode: "kanji"
+});
+
+// Get
+var applicationIndicator = $(".selector").igQRCodeBarcode("option", "applicationIndicator");
+
+// Set
+$(".selector").igQRCodeBarcode("option", "applicationIndicator", "kanji");
+      ]]></codeSamples>
+    </option>
+    <option name="errorCorrectionLevel" type="enumeration" defValue="medium">
+      <choices>
+        <choice name="low" type="string">
+          <description>Low エラー訂正レベルでは、記号コードワードの 7% の回復が可能です。</description>
+        </choice>
+        <choice name="medium" type="string">
+          <description>Medium エラー訂正レベルでは、記号コードワードの 15% の回復が可能です。</description>
+        </choice>
+        <choice name="quartil" type="string">
+          <description>Quartil エラー訂正レベルでは、記号コードワードの 25% の回復が可能です。</description>
+        </choice>
+        <choice name="high" type="string">
+          <description>High エラー訂正レベルでは、記号コードワードの 30% の回復が可能です。</description>
+        </choice>
+      </choices>
+      <description>QR コード記号のエラー訂正レベルを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igQRCodeBarcode({
+    errorCorrectionLevel: "medium"
+});
+
+// Get
+var errorCorrectionLevel = $(".selector").igQRCodeBarcode("option", "errorCorrectionLevel");
+
+// Set
+$(".selector").igQRCodeBarcode("option", "errorCorrectionLevel", "medium");
+      ]]></codeSamples>
+    </option>
+    <option name="errorMessageText" type="string" defValue="">
+      <description>エラーが発生する場合に表示されるメッセージ テキストを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igQRCodeBarcode({
+    errorMessageText: "A custom error message!"
+});
+
+// Get
+var errorMessageText = $(".selector").igQRCodeBarcode("option", "errorMessageText");
+
+// Set
+$(".selector").igQRCodeBarcode("option", "errorMessageText", "A custom error message!");
+      ]]></codeSamples>
+    </option>
+    <option name="fnc1Mode" type="enumeration" defValue="none">
+      <choices>
+        <choice name="none" type="string">
+          <description>Fnc1 記号は使用しないでください。つまり、データは特定の定義済みの業界仕様またはアプリケーション仕様に従って識別されません。</description>
+        </choice>
+        <choice name="gs1" type="string">
+          <description>Fnc1 記号は、Code 128 記号内の文字の先頭位置で使用し、データが GS1 一般仕様に従ってフォーマットされていることを示します。</description>
+        </choice>
+        <choice name="industry" type="string">
+          <description>Fnc1 記号は、Code 128 記号内の文字の 2 番目の位置で使用し、データが AIM Inc. によって以前合意された特定の業界アプリケーションに従って書式設定されていることを示します。</description>
+        </choice>
+      </choices>
+      <description>指定した定義済みの業界またはアプリケーション仕様に従ってフォーマットされた記号エンコーディング メッセージを識別する FNC1 モード インジケーターを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igQRCodeBarcode({
+    data: "(10)07294760157667492700",
+    fnc1Mode: "gs1"
+});
+
+// Get
+var fnc1Mode = $(".selector").igQRCodeBarcode("option", "fnc1Mode");
+
+// Set
+$(".selector").igQRCodeBarcode("option", "fnc1Mode", "gs1");
+      ]]></codeSamples>
+    </option>
+    <option name="font" type="string" defValue="null">
+      <description>コントロールが表示するテキスト フォントを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igQRCodeBarcode({
+    font: "20px Georgia"
+});
+
+// Get
+var font = $(".selector").igQRCodeBarcode("option", "font");
+
+// Set
+$(".selector").igQRCodeBarcode("option", "font", "20px Georgia");
+      ]]></codeSamples>
+    </option>
+    <option name="fontBrush" type="string" defValue="null">
+      <description>ラベル フォントを使用するためのブラシを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igQRCodeBarcode({
+    fontBrush: "blue"
+});
+
+// Get
+var fontBrush = $(".selector").igQRCodeBarcode("option", "fontBrush");
+
+// Set
+$(".selector").igQRCodeBarcode("option", "fontBrush", "blue");
+      ]]></codeSamples>
+    </option>
+    <option name="height" type="enumeration" defValue="null">
+      <choices>
+        <type name="string">
+          <description>ウィジェットの高さはピクセル (px) およびパーセント (%) で設定できます (%)。</description>
+        </type>
+        <type name="number">
+          <description>ウィジェットの高さは数値として設定できます。</description>
+        </type>
+      </choices>
+      <description>バーコードの高さ。ピクセル、文字列 (px)、またはパーセンテージ (%) で数字として設定できます。</description>
+      <codeSamples>
+        <![CDATA[ 
+// Initialize
+$(".selector").igQRCodeBarcode({
+    height: "400px"
+});
+
+// Get
+var height = $(".selector").igQRCodeBarcode("option", "height");
+
+// Set
+$(".selector").igQRCodeBarcode("option", "height", "400px");
+      ]]>
+      </codeSamples>
+    </option>
+    <option name="sizeVersion" type="enumeration" defValue="undefined">
+      <choices>
+        <choice name="undefined" type="string">
+          <description>設定された場合、QR Code バーコードは、データを含む最小バージョンを内部に設定します。</description>
+        </choice>
+        <choice name="version1" type="string">
+          <description>Version1 は、記号に対する 21x21 モジュールのサイズを定義します。</description>
+        </choice>
+        <choice name="version2" type="string">
+          <description>Version2 は、記号に対する 25x25 モジュールのサイズを定義します。</description>
+        </choice>
+        <choice name="version3" type="string">
+          <description>Version3 は、記号に対する 29x29 モジュールのサイズを定義します。</description>
+        </choice>
+        <choice name="version4" type="string">
+          <description>Version4 は、記号に対する 33x33 モジュールのサイズを定義します。</description>
+        </choice>
+        <choice name="version5" type="string">
+          <description>Version5 は、記号に対する 37x37 モジュールのサイズを定義します。</description>
+        </choice>
+        <choice name="version6" type="string">
+          <description>Version6 は、記号に対する 41x41 モジュールのサイズを定義します。</description>
+        </choice>
+        <choice name="version7" type="string">
+          <description>Version7 は、記号に対する 45x45 モジュールのサイズを定義します。</description>
+        </choice>
+        <choice name="version8" type="string">
+          <description>Version8 は、記号に対する 49x49 モジュールのサイズを定義します。</description>
+        </choice>
+        <choice name="version9" type="string">
+          <description>Version9 は、記号に対する 53x53 モジュールのサイズを定義します。</description>
+        </choice>
+        <choice name="version10" type="string">
+          <description>Version10 は、記号に対する 57x57 モジュールのサイズを定義します。</description>
+        </choice>
+        <choice name="version11" type="string">
+          <description>Version11 は、記号に対する 61x61 モジュールのサイズを定義します。</description>
+        </choice>
+        <choice name="version12" type="string">
+          <description>Version12 は、記号に対する 65x65 モジュールのサイズを定義します。</description>
+        </choice>
+        <choice name="version13" type="string">
+          <description>Version13 は、記号に対する 69x69 モジュールのサイズを定義します。</description>
+        </choice>
+        <choice name="version14" type="string">
+          <description>Version14 は、記号に対する 73x73 モジュールのサイズを定義します。</description>
+        </choice>
+        <choice name="version15" type="string">
+          <description>Version15 は、記号に対する 77x77 モジュールのサイズを定義します。</description>
+        </choice>
+        <choice name="version16" type="string">
+          <description>Version16 は、記号に対する 81x81 モジュールのサイズを定義します。</description>
+        </choice>
+        <choice name="version17" type="string">
+          <description>Version17 は、記号に対する 85x85 モジュールのサイズを定義します。</description>
+        </choice>
+        <choice name="version18" type="string">
+          <description>Version18 は、記号に対する 89x89 モジュールのサイズを定義します。</description>
+        </choice>
+        <choice name="version19" type="string">
+          <description>Version19 は、記号に対する 93x93 モジュールのサイズを定義します。</description>
+        </choice>
+        <choice name="version20" type="string">
+          <description>Version20 は、記号に対する 97x97 モジュールのサイズを定義します。</description>
+        </choice>
+        <choice name="version21" type="string">
+          <description>Version21 は、記号に対する 101x101 モジュールのサイズを定義します。</description>
+        </choice>
+        <choice name="version22" type="string">
+          <description>Version22 は、記号に対する 105x105 モジュールのサイズを定義します。</description>
+        </choice>
+        <choice name="version23" type="string">
+          <description>Version23 は、記号に対する 109x109 モジュールのサイズを定義します。</description>
+        </choice>
+        <choice name="version24" type="string">
+          <description>Version24 は、記号に対する 113x113 モジュールのサイズを定義します。</description>
+        </choice>
+        <choice name="version25" type="string">
+          <description>Version25 は、記号に対する 117x117 モジュールのサイズを定義します。</description>
+        </choice>
+        <choice name="version26" type="string">
+          <description>Version26 は、記号に対する 121x121 モジュールのサイズを定義します。</description>
+        </choice>
+        <choice name="version27" type="string">
+          <description>Version27 は、記号に対する 125x125 モジュールのサイズを定義します。</description>
+        </choice>
+        <choice name="version28" type="string">
+          <description>Version28 は、記号に対する 129x129 モジュールのサイズを定義します。</description>
+        </choice>
+        <choice name="version29" type="string">
+          <description>Version29 は、記号に対する 133x133 モジュールのサイズを定義します。</description>
+        </choice>
+        <choice name="version30" type="string">
+          <description>Version30 は、記号に対する 137x137 モジュールのサイズを定義します。</description>
+        </choice>
+        <choice name="version31" type="string">
+          <description>Version31 は、記号に対する 141x141 モジュールのサイズを定義します。</description>
+        </choice>
+        <choice name="version32" type="string">
+          <description>Version32 は、記号に対する 145x145 モジュールのサイズを定義します。</description>
+        </choice>
+        <choice name="version33" type="string">
+          <description>Version33 は、記号に対する 149x149 モジュールのサイズを定義します。</description>
+        </choice>
+        <choice name="version34" type="string">
+          <description>Version34 は、記号に対する 153x153 モジュールのサイズを定義します。</description>
+        </choice>
+        <choice name="version35" type="string">
+          <description>Version35 は、記号に対する 157x157 モジュールのサイズを定義します。</description>
+        </choice>
+        <choice name="version36" type="string">
+          <description>Version36 は、記号に対する 161x161 モジュールのサイズを定義します。</description>
+        </choice>
+        <choice name="version37" type="string">
+          <description>Version37 は、記号に対する 165x165 モジュールのサイズを定義します。</description>
+        </choice>
+        <choice name="version38" type="string">
+          <description>Version38 は、記号に対する 169x169 モジュールのサイズを定義します。</description>
+        </choice>
+        <choice name="version39" type="string">
+          <description>Version39 は、記号に対する 173x173 モジュールのサイズを定義します。</description>
+        </choice>
+        <choice name="version40" type="string">
+          <description>Version40 は、記号に対する 177x177 モジュールのサイズを定義します。</description>
+        </choice>
+      </choices>
+      <description>QR Code 記号のサイズ バージョンを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igQRCodeBarcode({
+    sizeVersion: "version12"
+});
+
+// Get
+var sizeVersion = $(".selector").igQRCodeBarcode("option", "sizeVersion");
+
+// Set
+$(".selector").igQRCodeBarcode("option", "sizeVersion", "version12");
+      ]]></codeSamples>
+    </option>
+    <option name="stretch" type="enumeration" defValue="uniform">
+      <choices>
+        <choice name="none" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="fill" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="uniform" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="uniformToFill" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>伸縮を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igQRCodeBarcode({
+    stretch: "uniformToFill"
+});
+
+// Get
+var stretch = $(".selector").igQRCodeBarcode("option", "stretch");
+
+// Set
+$(".selector").igQRCodeBarcode("option", "stretch", "uniformToFill");
+      ]]></codeSamples>
+    </option>
+    <option name="width" type="enumeration" defValue="null">
+      <choices>
+        <type name="string">
+          <description>ウィジェットの幅をピクセル (px) またはパーセンテージ (%) に設定できます。</description>
+        </type>
+        <type name="number">
+          <description>ウィジェット幅は数値として設定できます。</description>
+        </type>
+      </choices>
+      <description>バーコードの幅。ピクセル、文字列 (px)、またはパーセンテージ (%) で数字として設定できます。</description>
+      <codeSamples>
+        <![CDATA[ 
+// Initialize
+$(".selector").igQRCodeBarcode({
+    width: "400px"
+});
+
+// Get
+var width = $(".selector").igQRCodeBarcode("option", "width");
+
+// Set
+$(".selector").igQRCodeBarcode("option", "width", "400px");
+      ]]>
+      </codeSamples>
+    </option>
+    <option name="widthToHeightRatio" type="number" defValue="3">
+      <description>幅 (XDimension) と高さ (YDimension) の比率を取得または設定します。正の値だけを受け付けます。このプロパティは QR バーコードに適用しません。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igQRCodeBarcode({
+    widthToHeightRatio: 2
+});
+
+// Get
+var widthToHeightRatio = $(".selector").igQRCodeBarcode("option", "widthToHeightRatio");
+
+// Set
+$(".selector").igQRCodeBarcode("option", "widthToHeightRatio", 2);
+      ]]></codeSamples>
+    </option>
+    <option name="xDimension" type="number" defValue="0.25">
+      <description>記号の X 次元 (狭い要素の幅) を mm 単位で取得または設定します。0.01 ～ 100 の値を受け入れます。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igQRCodeBarcode({
+    xDimension: 2
+});
+
+// Get
+var xDimension = $(".selector").igQRCodeBarcode("option", "xDimension");
+
+// Set
+$(".selector").igQRCodeBarcode("option", "xDimension", 2);
+      ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="dataChanged" cancel="false">
+      <description>データが変更されたときに発生します<![CDATA[<br/>]]>	関数は最初の引数に evt を、2 番目の引数に ui を取ります。<![CDATA[<br/>]]>	ui.owner を使用して、バーコード ウィジェットへの参照を取得します。<![CDATA[<br/>]]>	ui.newData を使用して、新しいデータを取得します。</description>
+      <codeSamples><![CDATA[ 
+//Bind
+$(document).delegate(".selector", "igqrbarcodedatachanged", function (evt, ui) {
+    // Get reference to the the barcode widget.
+    ui.owner;
+   
+    // Get the new data value
+    ui.newData; 
+});
+  
+// Initialize
+$(".selector").igQRCodeBarcode({
+    dataChanged: function(evt, ui) {...}
+});
+      ]]></codeSamples>
+    </event>
+    <event name="errorMessageDisplaying" cancel="false">
+      <description>エラーが発生したときに発生します。<![CDATA[<br/>]]>	関数は最初の引数に evt を、2 番目の引数に ui を取ります。<![CDATA[<br/>]]>	ui.owner を使用して、バーコード ウィジェットへの参照を取得します。<![CDATA[<br/>]]>	ui.errorMessage を使用して、表示されるエラー メッセージを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+//Bind
+$(document).delegate(".selector", "igqrbarcodeerrormessagedisplaying", function (evt, ui) {
+    // Get reference to the barcode widget.
+    ui.owner;
+   
+    // Get or set the error message that is to be shown
+    ui.errorMessage; 
+});
+  
+// Initialize
+$(".selector").igQRCodeBarcode({
+    errorMessageDisplaying: function(evt, ui) {...}
+});
+      ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="barcode" value="ui-barcode">メイン要素に適用されるクラス: ui-barcode ui-corner-all ui-widget-content。</class>
+    <class name="barcodeBacking" value="ui-barcode-backing">背景要素に background-color および border-color を適用するクラス。</class>
+    <class name="barcodeBar" value="ui-barcode-bar">バー要素に background-color を適用するクラス。</class>
+    <class name="barcodeLabel" value="ui-barcode-label">テキスト要素に background-color を適用するクラス。</class>
+    <class name="unsupportedBrowserClass" value="ui-html5-non-html5-supported-message ui-helper-clearfix ui-html5-non-html5">QRCodeBarcode を HTML5 と互換性のないブラウザーで開いたときに表示されるメイン要素に適用されるクラス。</class>
+  </classes>
+  <methods>
+    <method name="destroy">
+      <description>ウィジェットを破棄します。</description>
+      <codeSamples><![CDATA[ $(".selector").igQRCodeBarcode("destroy"); ]]></codeSamples>
+    </method>
+    <method name="exportVisualData">
+      <description>バーコードの描画方法についての情報を返します。</description>
+      <codeSamples><![CDATA[ $(".selector").igQRCodeBarcode("exportVisualData"); ]]></codeSamples>
+      <returns returnType="object">			ビジュアル データを含む JavaScript オブジェクト。</returns>
+    </method>
+    <method name="flush">
+      <description>バーコードの変更されたプロパティ値などのすべての保留中の変更をすぐに描画します。</description>
+      <codeSamples><![CDATA[ $(".selector").igQRCodeBarcode("flush"); ]]></codeSamples>
+    </method>
+    <method name="styleUpdated">
+      <description>ウィジェットの CSS スタイルを再ポールします。CSS スタイルが変更されたとき、このメソッドを使用します。</description>
+      <codeSamples><![CDATA[ $(".selector").igQRCodeBarcode("styleUpdated"); ]]></codeSamples>
+    </method>
+  </methods>
+</widget>

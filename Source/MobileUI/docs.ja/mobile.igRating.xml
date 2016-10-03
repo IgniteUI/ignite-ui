@@ -1,0 +1,218 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<widget name="mobile.igRating" version="&lt;build_number&gt;">
+  <overview>
+    <description><![CDATA[
+        <p>モバイル igRating コントロールを使用すると、指定された値の範囲から項目を選択し評価できます。このコントロールはモバイル デバイスのためにデザインされます。評価は整数です。コントロールは読み取り専用モードの場合、値は半値に四捨五入されます。</p>
+<p>以下のコードは、igRating コントロールの初期化方法を示します。</p>
+<a href="http://jp.igniteui.com/help/igrating(mobile)-overview" target="_blank">この API を使用した作業方法の詳細については、ここをクリックしてください</a>。igRating コントロールに必要なスクリプトおよびテーマの参照方法については、 
+        <a href="http://jp.igniteui.com/help/referencing-mobile-resources-in-netadvantage-for-jquery" target="_blank">Ignite UI でモバイル リソースの使用</a>を参照してください。
+    ]]></description>
+    <screenshot src="images/igRatingMobile.jpg" />
+    <codeSamples><![CDATA[ 
+<!doctype html>
+<html>
+<head>
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+	<!-- jQuery Mobile -->
+    <script src="js/jquery.mobile.js" type="text/javascript"></script>
+	<!-- Moderznizr -->
+    <script src="js/modernizr.js" type="text/javascript"></script>
+    <!-- Infragistics Loader Script -->
+    <script src="js/infragistics.loader.js" type="text/javascript"></script>    
+    <!-- Infragistics Loader Initialization -->
+    <script type="text/javascript">
+        $.ig.loader({
+            scriptPath: "js/",
+            cssPath: "css/",
+            resources: "igmRating"
+        });
+        
+        $.ig.loader(function () {
+            $("#igRating2").igRating({
+                value: 1
+            });
+        });
+    </script>
+</head>
+<body>
+    <div id="igRating1" 
+		data-role="igrating"
+		data-value="2">
+	</div>
+    
+    <div id="igRating2"></div>
+</body>
+</html>
+
+    ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      <link title="基本的な使用方法" src="http://jp.igniteui.com/mobile-rating/basic-usage" />
+      <link title="概要" src="http://jp.igniteui.com/mobile-rating/overview" />
+      <link title="カスタム項目" src="http://jp.igniteui.com/mobile-rating/custom-items" />
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      <link title="igRating の概要" src="http://jp.igniteui.com/help/igrating(mobile)-overview" />
+      <link title="igRating の追加" src="http://jp.igniteui.com/help/adding-igrating(mobile)-to-a-web-page" />
+      <link title="igRating データ属性" src="http://jp.igniteui.com/help/igrating-data-attributes-reference" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.7.2.js</dependency>
+    <dependency>jquery.mobile-1.2.0.js</dependency>
+  </dependencies>
+  <options>
+    <option name="inputName" type="string" defValue="null">
+      <description>MVC が値をサーバーへ渡すために使用する非表示入力の名称を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igRating({
+            inputName : "hdnInput"
+        });
+
+        //Get
+        var inputName = $(".selector").igRating("option", "inputName");
+        ]]></codeSamples>
+    </option>
+    <option name="readOnly" type="bool" defValue="false">
+      <description>レーティングが編集可能かどうかを取得または設定します。</description>
+      <codeSamples><![CDATA[         
+        //Initialize
+        $(".selector").igRating({
+            readOnly : true
+        });
+
+        //Get
+        var isReadOnly = $(".selector").igRating("option", "readOnly");
+
+        //Set
+        $(".selector").igRating("option", "readOnly", true); ]]></codeSamples>
+    </option>
+    <option name="value" type="number" defValue="null">
+      <description>値 (選択された投票) を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igRating({
+            value : 4
+        });
+
+        //Get
+        var value = $(".selector").igRating("option", "value");
+
+        //Set
+        $(".selector").igRating("option", "value", 4);
+        ]]></codeSamples>
+    </option>
+    <option name="voteCount" type="number" defValue="5">
+      <description>投票の数を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igRating({
+            voteCount : 7
+        });
+
+        //Get
+        var voteCount = $(".selector").igRating("option", "voteCount");
+
+        //Set
+        $(".selector").igRating("option", "voteCount", 7); 
+        ]]></codeSamples>
+    </option>
+    <option name="voteHeight" type="number" defValue="0">
+      <description>投票のカスタム高さ (ピクセル単位) を取得または設定します。0 の場合は、実行時のスタイル値が使用されます。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igRating({
+            voteHeight : 20
+        });
+
+        //Get
+        var height = $(".selector").igRating("option", "voteHeight");
+
+        //Set
+        $(".selector").igRating("option", "voteHeight", 20); 
+        ]]></codeSamples>
+    </option>
+    <option name="voteWidth" type="number" defValue="0">
+      <description>投票のカスタム幅 (ピクセル単位) を取得または設定します。0 の場合は、実行時のスタイル値が使用されます。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igRating({
+            voteWidth : 20
+        });
+
+        //Get
+        var width = $(".selector").igRating("option", "voteWidth");
+
+        //Set
+        $(".selector").igRating("option", "voteWidth", 20); 
+        ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="hoverChange" cancel="true">
+      <description>ホバー値が変更される前に発生するイベント。<![CDATA[<br/>]]>				アプリケーションが False を返す場合、操作はキャンセルされ、ホバー値は変更されません。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.value を使用して、新しい値を取得します。<![CDATA[<br/>]]>				ui.oldValue を使用して、古い値を取得します。</description>
+      <codeSamples><![CDATA[ 
+        //Bind after initialization
+		$(document).delegate(".selector", "igratinghoverchange", function (evt, ui) {
+            //return the triggered event
+            evt;
+            
+            //gets old value of the igRating widget
+            ui.oldValue;
+            //gets the current hovered value of the igRating widget
+            ui.value;
+        });  
+        
+        //Initialize
+        $(".selector").igRating({
+            hoverChange : function(evt, ui) {...}
+		});
+      ]]></codeSamples>
+    </event>
+    <event name="valueChange" cancel="true">
+      <description>(選択された) 値が変更される前に発生するイベント。<![CDATA[<br/>]]>				アプリケーションが false を返す場合、操作はキャンセルされ、値は変更されません。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.value を使用して、新しい値を取得します。<![CDATA[<br/>]]>				ui.oldValue を使用して、古い値を取得します。</description>
+      <codeSamples><![CDATA[         
+        //Bind after initialization
+		$(document).delegate(".selector", "igratingvaluechange", function (evt, ui) {
+            //return the triggered event
+            evt;
+            
+            //gets old value of the igRating widget
+            ui.oldValue;
+            //gets the current selected value of the igRating widget
+            ui.value;
+        });  
+        
+        //Initialize
+        $(".selector").igRating({
+            valueChange : function(evt, ui) {...}
+		});
+        ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="hovered" value="ui-igrating-hovered">ホバー状態の投票のコンテナーに適用されるクラス。デフォルト値は &apos;ui-igrating-hovered&apos; です。</class>
+    <class name="normal" value="ui-igrating ui-state-default ui-widget-content">DIV コンテナー要素に適用されるクラス。デフォルト値は &apos;ui-igrating ui-state-default ui-widget-content&apos; です。</class>
+    <class name="selected" value="ui-igrating-selected ui-state-highlight">選択された状態の投票のコンテナーに適用されるクラス。デフォルト値は &apos;ui-igrating-selected ui-state-highlight&apos; です。</class>
+    <class name="vote" value="ui-igrating-vote ui-icon ui-icon-star">投票の SPAN 要素に適用されるクラス。デフォルト値は &apos;ui-igrating-vote ui-icon ui-icon-star&apos; です。</class>
+    <class name="voteHover" value="ui-igrating-votehover">ホバー状態の投票の SPAN 要素に適用されるクラス。デフォルト値は &apos;ui-igrating-votehover&apos; です。</class>
+    <class name="voteReadOnly" value="ui-igrating-votereadonly">readOnly 状態の投票の SPAN 要素に適用されるクラス。デフォルト値は &apos;ui-igrating-votereadonly&apos; です。</class>
+    <class name="voteReadOnlySelected" value="ui-igrating-votereadonlyselected">igRating が readOnly のときに選択状態の投票の SPAN 要素に適用されるクラス。デフォルト値は &apos;ui-igrating-votereadonlyselected&apos; です。</class>
+    <class name="voteSelected" value="ui-igrating-voteselected">選択状態の投票の SPAN 要素に適用されるクラス。デフォルト値は &apos;ui-igrating-voteselected&apos; です。</class>
+  </classes>
+  <methods>
+    <method name="destroy">
+      <description>igRating を破棄します。</description>
+      <codeSamples><![CDATA[ $(".selector").igRating("destroy"); ]]></codeSamples>
+      <returns returnType="object">			この igRating への参照を返します。</returns>
+    </method>
+    <method name="value">
+      <description>(選択された) 値を取得または設定します。<![CDATA[<br/>]]>returnType=&quot;number|object&quot;。パラメーターが &quot;number&quot; でない場合、選択状態の CSS で描画される現在の値が返されます。それ以外の場合は、igRating への参照が返されます。</description>
+      <codeSamples><![CDATA[ $(".selector").igRating("value"); ]]></codeSamples>
+      <param name="val" type="number" optional="false">			選択状態の CSS で描画される新しい値。</param>
+    </method>
+  </methods>
+</widget>

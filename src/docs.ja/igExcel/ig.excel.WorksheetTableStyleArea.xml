@@ -1,0 +1,94 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.WorksheetTableStyleArea" version="" isEnum="true">
+  <overview>
+    <description>テーブルのスタイル レベルで適用される書式を持つことができる様々な領域を表します。</description>
+    <remarks><![CDATA[<p class="note">
+    <b>注:</b> テーブル スタイル エリア フォーマットで設定できるのは特定のプロパティのみです。以下の通りです:
+    <list type="bullet">
+    <item><a href="ig.excel.IWorksheetCellFormat.html#methods:bottomBorderColorInfo.0">IWorksheetCellFormat.bottomBorderColorInfo</a></item>
+    <item><a href="ig.excel.IWorksheetCellFormat.html#methods:bottomBorderStyle.0">IWorksheetCellFormat.bottomBorderStyle</a></item>
+    <item><a href="ig.excel.IWorksheetCellFormat.html#methods:fill.0">IWorksheetCellFormat.fill</a></item>
+    <item><a href="ig.excel.IWorksheetCellFormat.html#methods:leftBorderColorInfo.0">IWorksheetCellFormat.leftBorderColorInfo</a></item>
+    <item><a href="ig.excel.IWorksheetCellFormat.html#methods:leftBorderStyle.0">IWorksheetCellFormat.leftBorderStyle</a></item>
+    <item><a href="ig.excel.IWorksheetCellFormat.html#methods:rightBorderColorInfo.0">IWorksheetCellFormat.rightBorderColorInfo</a></item>
+    <item><a href="ig.excel.IWorksheetCellFormat.html#methods:rightBorderStyle.0">IWorksheetCellFormat.rightBorderStyle</a></item>
+    <item><a href="ig.excel.IWorksheetCellFormat.html#methods:topBorderColorInfo.0">IWorksheetCellFormat.topBorderColorInfo</a></item>
+    <item><a href="ig.excel.IWorksheetCellFormat.html#methods:topBorderStyle.0">IWorksheetCellFormat.topBorderStyle</a></item>
+    <item><a href="ig.excel.IWorkbookFont.html#methods:bold.0">Font.Bold</a></item>
+    <item><a href="ig.excel.IWorkbookFont.html#methods:colorInfo.0">Font.ColorInfo</a></item>
+    <item><a href="ig.excel.IWorkbookFont.html#methods:italic.0">Font.Italic</a></item>
+    <item><a href="ig.excel.IWorkbookFont.html#methods:strikeout.0">Font.Strikeout</a></item>
+    <item><a href="ig.excel.IWorkbookFont.html#methods:underlineStyle.0">Font.UnderlineStyle</a></item>
+    </list>
+    テーブル スタイル エリアでその他のいかなるフォーマットまたはフォント プロパティを設定すると例外が発生します。
+    </p>]]></remarks>
+    <seealsos>
+      <seealso type="ig.excel.WorksheetTableStyle" method="areaFormats" overloadId="0" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="alternateColumnStripe" type="ig.excel.WorksheetTableStyleArea" isStatic="true" defValue="8">
+      <description>書式は、テーブル内の偶数列のストライプに適用されます。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="alternateRowStripe" type="ig.excel.WorksheetTableStyleArea" isStatic="true" defValue="6">
+      <description>書式は、テーブル内の偶数行のストライプに適用されます。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="columnStripe" type="ig.excel.WorksheetTableStyleArea" isStatic="true" defValue="7">
+      <description>書式は、テーブル内の奇数列のストライプに適用されます。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="firstColumn" type="ig.excel.WorksheetTableStyleArea" isStatic="true" defValue="3">
+      <description>書式は、テーブル内の最初の列に適用されます。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="firstHeaderCell" type="ig.excel.WorksheetTableStyleArea" isStatic="true" defValue="9">
+      <description>書式は、テーブル内の最初のヘッダー セルに適用されます。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="firstTotalCell" type="ig.excel.WorksheetTableStyleArea" isStatic="true" defValue="11">
+      <description>書式は、テーブル内の最初の合計セルに適用されます。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="headerRow" type="ig.excel.WorksheetTableStyleArea" isStatic="true" defValue="1">
+      <description>書式は、テーブル内のヘッダー行に適用されます。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="lastColumn" type="ig.excel.WorksheetTableStyleArea" isStatic="true" defValue="4">
+      <description>書式は、テーブル内の最後の列に適用されます。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="lastHeaderCell" type="ig.excel.WorksheetTableStyleArea" isStatic="true" defValue="10">
+      <description>書式は、テーブル内の最後のヘッダー セルに適用されます。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="lastTotalCell" type="ig.excel.WorksheetTableStyleArea" isStatic="true" defValue="12">
+      <description>書式は、テーブル内の最後の合計セルに適用されます。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="rowStripe" type="ig.excel.WorksheetTableStyleArea" isStatic="true" defValue="5">
+      <description>書式は、テーブル内の奇数行のストライプに適用されます。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="totalRow" type="ig.excel.WorksheetTableStyleArea" isStatic="true" defValue="2">
+      <description>書式は、テーブル内の合計行に適用されます。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="wholeTable" type="ig.excel.WorksheetTableStyleArea" isStatic="true" defValue="0">
+      <description>書式はテーブル全体に適用されます。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.ExcelComparisonOperator" version="" isEnum="true">
+  <overview>
+    <description><![CDATA[Represents the various comparisons which can be used in the <a href="ig.excel.CustomFilterCondition.html">CustomFilterCondition</a>.]]></description>
+    <seealsos>
+      <seealso type="ig.excel.CustomFilterCondition" method="comparisonOperator" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="beginsWith" type="ig.excel.ExcelComparisonOperator" isStatic="true" defValue="6">
+      <description>Filter in string values which begin with the comparison value.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="contains" type="ig.excel.ExcelComparisonOperator" isStatic="true" defValue="10">
+      <description>Filter in string values which contain the comparison value.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="doesNotBeginWith" type="ig.excel.ExcelComparisonOperator" isStatic="true" defValue="7">
+      <description>Filter in string values which do not begin with the comparison value.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="doesNotContain" type="ig.excel.ExcelComparisonOperator" isStatic="true" defValue="11">
+      <description>Filter in string values which do not contain the comparison value.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="doesNotEndWith" type="ig.excel.ExcelComparisonOperator" isStatic="true" defValue="9">
+      <description>Filter in string values which do not end with the comparison value.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="endsWith" type="ig.excel.ExcelComparisonOperator" isStatic="true" defValue="8">
+      <description>Filter in string values which ends with the comparison value.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="equals" type="ig.excel.ExcelComparisonOperator" isStatic="true" defValue="0">
+      <description>Filter in values which are equal to the comparison value.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="greaterThan" type="ig.excel.ExcelComparisonOperator" isStatic="true" defValue="2">
+      <description>Filter in values which are greater than the comparison value.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="greaterThanOrEqual" type="ig.excel.ExcelComparisonOperator" isStatic="true" defValue="3">
+      <description>Filter in values which are greater than or equal to the comparison value.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="lessThan" type="ig.excel.ExcelComparisonOperator" isStatic="true" defValue="4">
+      <description>Filter in values which are less than the comparison value.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="lessThanOrEqual" type="ig.excel.ExcelComparisonOperator" isStatic="true" defValue="5">
+      <description>Filter in values which are less than or equal to the comparison value.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="notEqual" type="ig.excel.ExcelComparisonOperator" isStatic="true" defValue="1">
+      <description>Filter in values which are not equal to the comparison value.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

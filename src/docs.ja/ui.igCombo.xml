@@ -1,0 +1,1717 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<widget name="ui.igCombo" version="16.1.20161.156">
+  <overview>
+    <description><![CDATA[
+                <p>igCombo コントロールは jQuery コンボ ボックスであり、仮想化、オートコンプリート、自動入力候補、複数選択、および項目テンプレートをサポートします。igCombo コントロールを使用し、テキスト入力および項目リストから選択したオプションを受け入れるドロップ ダウンを作成できます。この API のクラス、オプション、イベント、メソッドおよびテーマに関する詳細は、上記の関連するタブを参照してください。</p>
+            
+        <p>以下のコード スニペットは、igCombo コントロールを初期化する方法を示します。</p>
+        <a href="http://jp.igniteui.com/help/igcombo-overview" target="_blank">この API を使用して作業を開始するための情報はここをクリックしてください</a>。igCombo コントロールに必要なスクリプトとテーマを参照する方法については、<a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Ignite UI の JavaScript リソースの使用</a> および <a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Ignite UI のスタイリングとテーマ</a>。<p></p>
+      ]]></description>
+    <screenshot src="images/igCombo.jpg" />
+    <codeSamples><![CDATA[
+      <!doctype html>
+        <html>
+        <head>
+            <!-- Infragistics Combined CSS -->
+            <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+            <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+            <!-- jQuery Core -->
+            <script src="js/jquery.js" type="text/javascript"></script>
+            <!-- jQuery UI -->
+            <script src="js/jquery-ui.js" type="text/javascript"></script>
+            <!-- Infragistics Combined Scripts -->
+            <script src="js/infragistics.core.js" type="text/javascript"></script>
+			      <script src="js/infragistics.lob.js" type="text/javascript"></script>
+            <script type="text/javascript">
+     	            $(function () {
+                          var colors = [{
+                          "Name": "Black"
+                        }, {
+                          "Name": "Blue"
+                        }, {
+                          "Name": "Brown"
+                        }, {
+                          "Name": "Red"
+                        }, {
+                          "Name": "White"
+                        }, {
+                          "Name": "Yellow"
+                        }];
+ 
+                  $("#combo").igCombo({
+                          dataSource: colors,
+                          textKey: "Name",
+                          valueKey: "Name",
+                          width: "200px"
+                    });
+                });
+            </script>
+      
+      </head>
+      <body>
+         <input id="combo" />
+      </body>
+      </html>
+      ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      <link title="フィルタリング" src="http://jp.igniteui.com/combo/filtering" />
+      <link title="編集" src="http://jp.igniteui.com/combo/editing" />
+      <link title="コンボ エディターを含むグリッド" src="http://jp.igniteui.com/combo/grid-with-combo-editor" />
+      <link title="選択およびチェックボックス" src="http://jp.igniteui.com/combo/selection-and-checkboxes" />
+      <link title="KnockoutJS のバインド" src="http://jp.igniteui.com/combo/bind-combo-with-ko" />
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      <link title="igCombo 概要" src="http://jp.igniteui.com/help/igcombo-overview" />
+      <link title="igCombo のセットアップ" src="http://jp.igniteui.com/help/igcombo-getting-started" />
+      <link title="データ バインディング igCombo" src="http://jp.igniteui.com/help/igcombo-data-binding" />
+      <link title="igCombo のアクセシビリティ準拠" src="http://jp.igniteui.com/help/igcombo-accessibility-compliance" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.8.3.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.templating.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.datasource.js</dependency>
+  </dependencies>
+  <options>
+    <option name="allowCustomValue" type="bool" defValue="false">
+      <description>入力フィールドにカスタム値を入力して保持する機能を取得または設定します。<![CDATA[<br/>]]>				注 (有効な場合):<![CDATA[<br/>]]>				1. 単一の選択のみでカスタム値の入力を許可します。<![CDATA[<br/>]]>				2. autoComplete が有効な場合、カスタム値に一番近い値でオートコンプリートされます。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="animationHideDuration" type="number" defValue="100">
+      <description>ドロップダウン リストのアニメーションを非表示にする期間 (ミリ秒) を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+//Initialize 
+$(".selector").igCombo({     
+    animationHideDuration : 25
+});  
+
+//Get 
+var animationDuration = $(".selector").igCombo("option", "animationHideDuration");  
+
+//Set 
+$(".selector").igCombo("option", "animationHideDuration", 25);   ]]></codeSamples>
+    </option>
+    <option name="animationShowDuration" type="number" defValue="100">
+      <description>ドロップダウン リストのアニメーションを表示する期間 (ミリ秒) を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+//Initialize 
+$(".selector").igCombo({     
+    animationShowDuration : 25
+});  
+
+//Get 
+var animationDuration = $(".selector").igCombo("option", "animationShowDuration");  
+
+//Set 
+$(".selector").igCombo("option", "animationShowDuration", 25);      ]]></codeSamples>
+    </option>
+    <option name="autoComplete" type="bool" defValue="false">
+      <description>リスト内で最初に一致する項目のフィールドをオートコンプリートする機能を取得または設定します。<![CDATA[<br/>]]>				注: 「autoComplete」オプションが有効な場合、「filteringCondition」オプションには「startsWith」が使用されます。</description>
+      <codeSamples>
+        <![CDATA[ 
+
+//Initialize 
+$(".selector").igCombo({     
+    autoComplete : true
+});  
+
+//Get 
+var caseSensitive = $(".selector").igCombo("option", "autoComplete");  
+
+//Set 
+$(".selector").igCombo("option", "autoComplete", false);     
+      ]]>
+      </codeSamples>
+    </option>
+    <option name="autoSelectFirstMatch" type="bool" defValue="true">
+      <description>入力すると、最初の一致する項目が自動選択されるかどうかを取得または設定します。複数選択が有効な場合にこのオプションは、代わりにアクティブ項目を一致要素に配置します。</description>
+      <codeSamples><![CDATA[ 
+//Initialize 
+$(".selector").igCombo({     
+    autoSelectFirstMatch : false
+});  
+
+//Get 
+var autoSelectFirstMatch = $(".selector").igCombo("option", "autoSelectFirstMatch");  
+
+//Set 
+$(".selector").igCombo("option", "autoSelectFirstMatch", true);
+      ]]></codeSamples>
+    </option>
+    <option name="caseSensitive" type="bool" defValue="false">
+      <description>フィルタリングおよび自動選択が大文字と小文字を区別するかどうかを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+//Initialize 
+$(".selector").igCombo({     
+    caseSensitive : true
+});  
+
+//Get 
+var caseSensitive = $(".selector").igCombo("option", "caseSensitive");  
+
+//Set 
+$(".selector").igCombo("option", "caseSensitive", true);          ]]></codeSamples>
+    </option>
+    <option name="clearButtonTitle" type="string" defValue="null">
+      <description>クリア ボタンを表す HTML 要素のタイトルを取得または設定します。$ig.Combo.locale.clearButtonTitle のオーバーライドです。</description>
+      <codeSamples><![CDATA[ 
+//Initialize 
+$(".selector").igCombo({     
+    clearButtonTitle : "Clear value"
+});  
+
+//Get 
+var title = $(".selector").igCombo("option", "clearButtonTitle");  
+
+//Set 
+$(".selector").igCombo("option", "clearButtonTitle", "Clear value");        ]]></codeSamples>
+    </option>
+    <option name="closeDropDownOnBlur" type="bool" defValue="true">
+      <description>コントロールがフォーカスを失うときに、ドロップダウン リストを閉じる機能を取得または設定します。</description>
+      <codeSamples><![CDATA[
+//Initialize 
+$(".selector").igCombo({     
+    closeDropDownOnBlur: false
+});  
+
+//Get 
+var closeDropDownOnBlur = $(".selector").igCombo("option", "closeDropDownOnBlur");
+
+//Set 
+$(".selector").igCombo("option", "closeDropDownOnBlur", false);
+]]></codeSamples>
+    </option>
+    <option name="closeDropDownOnSelect" type="bool" defValue="true">
+      <description>リストの単一の項目がマウス クリックまたは Enter の押しによって選択された場合、ドロップダウン リストを閉じる機能を取得または設定します。複数選択が有効の場合、デフォルト値は false です。複数選択が有効で、追加選択が実行される場合、ドロップダウンは閉じられません。</description>
+      <codeSamples><![CDATA[
+//Initialize 
+$(".selector").igCombo({     
+    closeDropDownOnSelect: false
+});  
+
+//Get 
+var closeDropDownOnSelect = $(".selector").igCombo("option", "closeDropDownOnSelect");
+
+//Set 
+$(".selector").igCombo("option", "closeDropDownOnSelect", false);
+      ]]></codeSamples>
+    </option>
+    <option name="dataSource" type="object" defValue="null">
+      <description>$.ig.DataSource が受け入れる有効なデータ ソース、または $.ig.DataSource 自体のインスタンスを取得または設定します。<![CDATA[<br/>]]>				注: これが文字列に設定され、「dataSourceType」オプションが設定されていない場合、$.ig.JSONDataSource が使用されます。</description>
+      <codeSamples><![CDATA[ 
+//Initialize 
+$(".selector").igCombo({     
+    dataSource : data
+});  
+
+//Get 
+var data = $(".selector").igCombo("option", "dataSource");  
+
+//Set
+$(".selector").igCombo("option", "dataSource", ds);
+   ]]></codeSamples>
+    </option>
+    <option name="dataSourceType" type="string" defValue="null">
+      <description>データ ソースのタイプ (「json」、「xml」など) を取得または設定します。$.ig.DataSource とそのタイプ プロパティのドキュメントを参照してください。</description>
+      <codeSamples><![CDATA[ 
+//Initialize 
+$(".selector").igCombo({     
+    dataSourceType : "xml"
+});  
+
+//Get 
+var dataType = $(".selector").igCombo("option", "dataSourceType");  
+    ]]></codeSamples>
+    </option>
+    <option name="dataSourceUrl" type="string" defValue="null">
+      <description>MVC など、リモート フィルタリングの要求に対して JSON を送信するのに使用する URL を取得または設定します。ロードオンデマンドが有効で、タイプが remote の場合、このオプションは必須です。</description>
+      <codeSamples><![CDATA[ 
+//Initialize 
+$(".selector").igCombo({     
+    dataSourceUrl : "data.svc"
+});  
+
+//Get 
+var dataUrl = $(".selector").igCombo("option", "dataSourceUrl");  
+       ]]></codeSamples>
+    </option>
+    <option name="delayInputChangeProcessing" type="number" defValue="250">
+      <description>入力の変更を処理する前の遅延時間の期間を指定します。各入力変更で実行される選択、フィルター、オートコンプリート、強調表示操作の回数を減らすとパフォーマンスを向上できます。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="dropDownAttachedToBody" type="bool" defValue="true">
+      <description>ドロップダウン リストのコンテナーを、コンボの本体または親に追加する機能を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+//Initialize 
+$(".selector").igCombo({     
+    dropDownAttachedToBody : true
+});  
+
+//Get 
+var dropDownAttachedToBody = $(".selector").igCombo("option", "dropDownAttachedToBody");  
+      ]]></codeSamples>
+    </option>
+    <option name="dropDownButtonTitle" type="string" defValue="null">
+      <description>ドロップダウン ボタンを表す HTML 要素のタイトルを取得または設定します。$ig.Combo.locale.dropDownButtonTitle のオーバーライドです。</description>
+      <codeSamples><![CDATA[ 
+//Initialize 
+$(".selector").igCombo({     
+    dropDownButtonTitle : "Open Dropdown"
+});  
+
+//Get 
+var title = $(".selector").igCombo("option", "dropDownButtonTitle");  
+
+//Set 
+$(".selector").igCombo("option", "dropDownButtonTitle", "Open Dropdown");           ]]></codeSamples>
+    </option>
+    <option name="dropDownOnFocus" type="bool" defValue="false">
+      <description>コンボがフォーカスを取得するときに、ドロップダウン リストを表示する機能を取得または設定します。このオプションは、モードが 'editable' の場合のみ効果があります。</description>
+      <codeSamples><![CDATA[ 
+//Initialize 
+$(".selector").igCombo({     
+    dropDownOnFocus : true
+});  
+
+//Get 
+var dropOnFocus = $(".selector").igCombo("option", "dropDownOnFocus");  
+
+//Set 
+$(".selector").igCombo("option", "dropDownOnFocus", true);        ]]></codeSamples>
+    </option>
+    <option name="dropDownOrientation" type="enumeration" defValue="auto">
+      <choices>
+      </choices>
+      <description>リストが開いたときにドロップダウン リストの開く方法を取得または設定します。オプションが auto に設定される場合、エディターがドロップダウン リストをエディターの下に開きます。スペースがない場合、リストをエディターの上に開きます。両方の方向でスペースがない場合、リストはエディターの下に開かれます。</description>
+      <codeSamples>
+        <![CDATA[ 
+//Initialize 
+$(".selector").igCombo({     
+    dropDownOrientation : "top"
+});  
+
+//Get 
+var width = $(".selector").igCombo("option", "dropDownOrientation");  
+
+//Set 
+$(".selector").igCombo("option", "dropDownOrientation", "top");
+      ]]>
+      </codeSamples>
+    </option>
+    <option name="dropDownWidth" type="enumeration" defValue="null">
+      <choices>
+        <type name="string">
+          <description>デフォルトのドロップ ダウン幅はピクセル (px) で設定できます。</description>
+        </type>
+        <type name="number">
+          <description>デフォルト ドロップダウン幅は数字で設定できます。</description>
+        </type>
+      </choices>
+      <description>ドロップダウン リストの幅 (ピクセル単位) を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+//Initialize 
+$(".selector").igCombo({     
+    dropDownWidth : 200
+});  
+
+//Get 
+var width = $(".selector").igCombo("option", "dropDownWidth");  
+
+//Set 
+$(".selector").igCombo("option", "dropDownWidth", 200);        ]]></codeSamples>
+    </option>
+    <option name="enableClearButton" type="bool" defValue="true">
+      <description>クリア ボタンを描画するかどうかを指定します。モードが単一選択のドロップダウン、readonly、または readonlylist の場合、このオプションのデフォルト値は false です。明示的に true に設定した場合も有効にできます。</description>
+      <codeSamples><![CDATA[ 
+//Initialize 
+$(".selector").igCombo({     
+    enableClearButton : false
+});  
+
+//Get 
+var enableClearButton = $(".selector").igCombo("option", "enableClearButton");  
+        ]]></codeSamples>
+    </option>
+    <option name="filterExprUrlKey" type="string" defValue="null">
+      <description>&amp;filter('col') = startsWith など、リモート要求に対してリモート フィルタリングの式をエンコードする方法を指定する URL キー名を取得または設定します。デフォルトは OData です。</description>
+      <codeSamples><![CDATA[ 
+//Initialize 
+$(".selector").igCombo({     
+    filterExprUrlKey : "filter"
+});  
+
+//Get 
+var filterKey = $(".selector").igCombo("option", "filterExprUrlKey");  
+
+//Set 
+$(".selector").igCombo("option", "filterExprUrlKey", "filter");       ]]></codeSamples>
+    </option>
+    <option name="filteringCondition" type="enumeration" defValue="contains">
+      <choices>
+      </choices>
+      <description>フィルタリングに使用する条件を取得または設定します。             注: オート コンプリートが有効な場合、フィルタリング条件は常に "startsWith" です。</description>
+      <codeSamples><![CDATA[ 
+//Initialize 
+$(".selector").igCombo({     
+    filteringCondition : "startsWith"
+});  
+
+//Get 
+var condition = $(".selector").igCombo("option", "filteringCondition");  
+
+//Set 
+$(".selector").igCombo("option", "filteringCondition", "startsWith");       ]]></codeSamples>
+    </option>
+    <option name="filteringLogic" type="enumeration" defValue="OR">
+      <choices>
+      </choices>
+      <description>フィルタリング ロジックを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+//Initialize 
+$(".selector").igCombo({     
+    filteringLogic : "and"
+});  
+
+//Get 
+var filteringLogic = $(".selector").igCombo("option", "filteringLogic");  
+
+//Set 
+$(".selector").igCombo("option", "filteringLogic", "or");
+      
+      ]]></codeSamples>
+    </option>
+    <option name="filteringType" type="enumeration" defValue="local">
+      <choices>
+        <choice name="remote" type="string">
+          <description>フィルタリングはサーバーによって実行されます。</description>
+        </choice>
+        <choice name="local" type="string">
+          <description>フィルタリングは $.ig.DataSource によって実行されます。</description>
+        </choice>
+        <choice name="none" type="string">
+          <description>フィルタリングは無効です。</description>
+        </choice>
+      </choices>
+      <description>フィルタリングのタイプを取得または設定します。            注: このオプションを "remote" に設定した場合、"css.waitFiltering" はコンボとドロップダウン リストに適用されます。</description>
+      <codeSamples><![CDATA[ 
+//Initialize 
+$(".selector").igCombo({     
+    filteringType : "remote"
+});  
+
+//Get 
+var filterType = $(".selector").igCombo("option", "filteringType");  
+
+//Set 
+$(".selector").igCombo("option", "filteringType", "remote");       ]]></codeSamples>
+    </option>
+    <option name="footerTemplate" type="string" defValue="null">
+      <description>ドロップダウン リスト内のフッターの描画に使用されるテンプレートを取得または設定します。 <![CDATA[<br/>]]>                注:<![CDATA[<br/>]]>                    1.テンプレートは DIV HTML 要素内で描画されます。<![CDATA[<br/>]]>                    2.以下の変数を使用できます: <![CDATA[<br/>]]>                        - {0}: igCombo (dataSource のビュー) 内のレコード数<![CDATA[<br/>]]>                        - {1}: dataSource 内のレコード数<![CDATA[<br/>]]>                        - {2}: サーバー上の (フィルター済み) レコード数<![CDATA[<br/>]]>                        - {3}: サーバー上のすべてのレコード数</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="format" type="string" defValue="auto">
+      <description>コンボのテキスト表示値の書式設定に使用される書式設定文字列を取得または設定します。 <![CDATA[<br/>]]>				有効なオプション:<![CDATA[<br/>]]>				"auto" (デフォルト) - Date および number オブジェクトには自動書式が使用されます。<![CDATA[<br/>]]>				"none", "", or null - 書式設定を無効にします。<![CDATA[<br/>]]><![CDATA[<br/>]]>				カスタム値としては、「currency」、「percent」、「dateLong」、「time」、「MMM-dd-yyyy H:mm tt」などが可能です。<![CDATA[<br/>]]><![CDATA[<br/>]]>				カスタム書式設定文字列が textKey 列のデータ タイプと一致します。</description>
+      <codeSamples><![CDATA[ 
+//Initialize 
+$(".selector").igCombo({     
+    format : "auto"
+});  
+
+//Get 
+var template = $(".selector").igCombo("option", "format");  
+     ]]></codeSamples>
+    </option>
+    <option name="grouping" type="object" defValue="{}">
+      <description>グループ化機能オプションを指定するオブジェクトを取得または設定します。オプションに key および dir プロパティがあります。</description>
+      <codeSamples>
+        <![CDATA[ 
+//Initialize 
+$(".selector").igCombo({     
+    grouping: {
+                  key: 'Country',
+                  dir: 'desc'
+              },
+});  
+
+//Get 
+var height = $(".selector").igCombo("option", "grouping");
+      ]]>
+      </codeSamples>
+      <children>
+        <option name="dir" type="enumeration" defValue="asc">
+          <choices>
+          </choices>
+          <description>並べ替え方向 (昇順または降順) を指定します。</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="key" type="string" defValue="null">
+          <description>レコードのグループ化に基づく列の名前を取得または設定します。このオプションを設定すると、グループ化が有効になります。</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="headerTemplate" type="string" defValue="null">
+      <description>ドロップダウン リスト内のヘッダーの描画に使用されるテンプレートを取得または設定します。テンプレートは DIV HTML 要素内で描画されます。</description>
+      <codeSamples>
+          <![CDATA[ 
+//Initialize 
+$(".selector").igCombo({     
+    headerTemplate : "<div class='dropDownHeaderFooter'>Available Products</div>"
+});  
+
+//Get 
+var height = $(".selector").igCombo("option", "headerTemplate");  
+
+//Set 
+$(".selector").igCombo("option", "headerTemplate", "<div class='dropDownHeaderClass'>Available Products</div>");
+      ]]>
+      </codeSamples>
+    </option>
+    <option name="height" type="enumeration" defValue="null">
+      <choices>
+        <type name="string">
+          <description>デフォルトの高さは、ピクセル (px)、パーセント (%)、em、および他の単位で設定できます。</description>
+        </type>
+        <type name="number">
+          <description>デフォルトの高さは数値で設定できます。</description>
+        </type>
+      </choices>
+      <description>コンボの高さを取得または設定します。数値および文字列値 (サイズの有効な HTML 単位) はサポートされます。これには %、px、em およびその他の単位が含まれます。</description>
+      <codeSamples><![CDATA[ 
+//Initialize 
+$(".selector").igCombo({     
+    height : "25px"
+});  
+
+//Get 
+var height = $(".selector").igCombo("option", "height");  
+
+//Set 
+$(".selector").igCombo("option", "height", "25px");        ]]></codeSamples>
+    </option>
+    <option name="highlightMatchesMode" type="enumeration" defValue="multi">
+      <choices>
+        <choice name="multi" type="string">
+          <description>単一項目内の複数の一致が描画されます。</description>
+        </choice>
+        <choice name="contains" type="string">
+          <description>項目内のあらゆる位置での一致が描画されます。</description>
+        </choice>
+        <choice name="startsWith" type="string">
+          <description>テキストの開始から始まる一致のみが描画されます。</description>
+        </choice>
+        <choice name="full" type="string">
+          <description>完全一致項目のみが描画されます。</description>
+        </choice>
+        <choice name="null" type="object">
+          <description>一致は描画されません。</description>
+        </choice>
+      </choices>
+      <description>ドロップダウン リストの項目内の一致部分の強調表示に使用される条件を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+//Initialize 
+$(".selector").igCombo({     
+    highlightMatchesMode : "startsWith"
+});  
+
+//Get 
+var highlightMatchesMode = $(".selector").igCombo("option", "highlightMatchesMode");  
+
+//Set 
+$(".selector").igCombo("option", "highlightMatchesMode", "full");
+      ]]></codeSamples>
+    </option>
+    <option name="initialSelectedItems" type="array" elementType="object" defValue="[]">
+      <description>コンボの初期化時に選択される項目のリストを取得または設定します。インデックスまたは値プロパティのあるオブジェクト配列を含みます。初期化一致項目が選択されます。モードが単一選択のドロップダウン、readonly、readonlylist、あるいはコンボの要素の選択時の初期化において、このオプションを設定しない場合は最初の項目が選択されます。<![CDATA[<br/>]]>				注: 初期化で読み込まれる項目のみ選択できます。ロードオンデマンドで読み込んでいない項目を選択する操作は失敗します。</description>
+      <codeSamples><![CDATA[ 
+//Initialize 
+$(".selector").igCombo({  
+		multiSelection: {
+			enabled: true,
+		},
+		initialSelectedItems : [
+		  { index: 0 },
+		  { index: 1 },
+		  { index: 2 }
+		]
+});  
+
+//Get 
+var initialSelectedItems = $(".selector").igCombo("option", "initialSelectedItems");  
+      ]]></codeSamples>
+      <children>
+        <option name="index" type="number" defValue="-1">
+          <description>Optional="true" リスト内の項目のインデックス。値は -1 よりも大きく、リスト内の項目 (dataSource 内の行) 数未満である必要があります。</description>
+          <codeSamples><![CDATA[ 
+//Initialize 
+$(".selector").igCombo({  
+		multiSelection: {
+			enabled: true,
+		},
+		initialSelectedItems : [
+		  { index: 1 },
+		  { index: 3 },
+		  { index: 5 }
+		]
+});  
+
+//Get 
+var initialSelectedItems = $(".selector").igCombo("option", "initialSelectedItems");  
+          
+          ]]></codeSamples>
+        </option>
+        <option name="value" type="object" defValue="null">
+          <description>Optional="true" 値は項目の valueKey プロパティに一致します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize 
+$(".selector").igCombo({  
+		multiSelection: {
+			enabled: true,
+		},
+    initialSelectedItems : [
+		  { value: 2 },
+		  { value: 5 },
+		]
+});  
+
+//Get 
+var initialSelectedItems = $(".selector").igCombo("option", "initialSelectedItems");
+          ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="inputName" type="string" defValue="null">
+      <description>データを送信するときに使用される非表示の INPUT 要素の名前を取得または設定します。igCombo の変更時に、その値が「,」文字で区切られた選択項目 valueKeys の値に設定されます。コンボ要素の 'name' 属性を設定し、このオプションを設定しない場合、'name' 属性は入力名として使用されます。</description>
+      <codeSamples><![CDATA[
+      //Initialize 
+$(".selector").igCombo({     
+    inputName : "textField"
+});  
+
+//Get 
+var inputName = $(".selector").igCombo("option", "inputName");  
+
+//Set 
+$(".selector").igCombo("option", "inputName", "textField");
+      ]]></codeSamples>
+    </option>
+    <option name="itemTemplate" type="string" defValue="null">
+      <description>リスト内の項目の描画に使用されるテンプレートを取得または設定します。igCombo はノードのコンテンツ テンプレートを生成するために igTemplating を使用します。<![CDATA[<br/>]]>			    テンプレート エンジンについて: &lt;a href="http://jp.igniteui.com/help/infragistics-templating-engine" target="_blank"&gt;http://jp.igniteui.com/help/infragistics-templating-engine&lt;/a&gt;。</description>
+      <codeSamples><![CDATA[ 
+//Initialize 
+$(".selector").igCombo({     
+    itemTemplate: "<span class="movieTitle">${Name}</span><img src="${Url}" />"
+});  
+
+//Get 
+var template = $(".selector").igCombo("option", "itemTemplate");  
+  ]]></codeSamples>
+    </option>
+    <option name="loadOnDemandSettings" type="object" defValue="{}">
+      <description>ロードオンデマンド機能を定義する変数のコンテナーを取得または設定します。<![CDATA[<br/>]]>				注:<![CDATA[<br/>]]>				このオプションは、データが dataSourceUrl によってリモートに読み込んだ場合のみに影響します。<![CDATA[<br/>]]>				選択は読み込んだ項目のみでサポートされます。</description>
+      <codeSamples><![CDATA[
+//Initialize 
+$(".selector").igCombo({     
+    loadOnDemandSettings: {
+                    enabled: true,
+                    pageSize: 55
+                }
+});  
+
+//Get 
+var loadOnDemandSettings = $(".selector").igCombo("option", "loadOnDemandSettings");
+//  Get the enabled state
+loadOnDemandSettings.enabled;
+//  Get the drop down list page size
+loadOnDemandSettings.pageSize;
+
+//Set 
+$(".selector").igCombo("option", "loadOnDemandSettings", { enabled: true, pageSize: 55 });
+      ]]></codeSamples>
+      <children>
+        <option name="enabled" type="bool" defValue="false">
+          <description>ロードオンデマンドを有効にするオプションを取得または設定します。コンボのターゲット要素が複数の属性が設定済みの select 要素の場合、デフォルトで true に設定されます。</description>
+          <codeSamples><![CDATA[
+//Initialize 
+$(".selector").igCombo({     
+    loadOnDemandSettings: { enabled: true }
+});  
+
+//Get 
+var loadOnDemandSettings = $(".selector").igCombo("option", "loadOnDemandSettings");
+//  Get the enabled state
+loadOnDemandSettings.enabled;
+
+//Set 
+$(".selector").igCombo("option", "loadOnDemandSettings", { enabled: true });
+          ]]></codeSamples>
+        </option>
+        <option name="pageSize" type="number" defValue="16">
+          <description>各要求に読み込むレコードの数を取得または設定します。</description>
+          <codeSamples><![CDATA[
+//Initialize 
+$(".selector").igCombo({     
+    loadOnDemandSettings: {
+                    enabled: true,
+                    pageSize: 55
+                }
+});  
+
+//Get 
+var loadOnDemandSettings = $(".selector").igCombo("option", "loadOnDemandSettings");
+//  Get the drop down list page size
+loadOnDemandSettings.pageSize;
+
+//Set 
+$(".selector").igCombo("option", "loadOnDemandSettings", { enabled: true, pageSize: 55 });
+          ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="mode" type="enumeration" defValue="editable">
+      <choices>
+        <choice name="editable" type="string">
+          <description>編集フィールドとドロップダウン リストによる値の変更を許可します。</description>
+        </choice>
+        <choice name="dropdown" type="string">
+          <description>ドロップダウン リストよる値の変更のみ許可します。</description>
+        </choice>
+        <choice name="readonlylist" type="string">
+          <description>リストのオープンは許可しますが、フィールド内の変更、またはドロップダウン リスト内での選択は許可しません。選択が設定されない場合、dataSource の最初の項目が自動的に選択されます。</description>
+        </choice>
+        <choice name="readonly" type="string">
+          <description>リストのオープン、またはフィールド内の値の変更を許可しません。選択が設定されない場合、dataSource の最初の項目が自動的に選択されます。</description>
+        </choice>
+      </choices>
+      <description>機能モードを設定・取得します。</description>
+      <codeSamples><![CDATA[ 
+//Initialize 
+$(".selector").igCombo({     
+    mode : "readonlylist"
+});  
+
+//Get 
+var mode = $(".selector").igCombo("option", "mode");  
+      ]]></codeSamples>
+    </option>
+    <option name="multiSelection" type="object" defValue="{}">
+      <description>複数選択機能オプションを指定するオブジェクトを取得または設定します。オブジェクトは、addWithKeyModifier、showCheckboxes、 itemSeparator プロパティを有効にします。注: showCheckboxes および itemSeparator は複数選択が有効な場合のみ効果があります。</description>
+      <codeSamples><![CDATA[ 
+//Initialize 
+$(".selector").igCombo({     
+      multiSelection: {
+			    enabled: true,
+			    addWithKeyModifier: false
+			    showCheckboxes: false,
+			    itemSeparator: ', '
+		  }
+});  
+
+//Get 
+var multiSelection = $(".selector").igCombo("option", "multiSelection");  
+ ]]></codeSamples>
+      <children>
+        <option name="addWithKeyModifier" type="bool" defValue="false">
+          <description>付加選択を無効にするために addWithKeyModifier を true に設定します。次に付加選択は Ctrl + マウス クリック/ Enter で実行できます。</description>
+          <codeSamples><![CDATA[
+//Initialize 
+$(".selector").igCombo({     
+      multiSelection: {
+			    addWithKeyModifier: true
+		  }
+});  
+
+//Get 
+var multiSelection = $(".selector").igCombo("option", "multiSelection");
+var addWithKeyModifier = multiSelection.addWithKeyModifier;
+
+
+//Set 
+$(".selector").igCombo("option", "multiSelection", { addWithKeyModifier: true });
+          ]]></codeSamples>
+        </option>
+        <option name="enabled" type="bool" defValue="false">
+          <description>true に設定して複数選択を有効にします。</description>
+          <codeSamples><![CDATA[ 
+//Initialize 
+$(".selector").igCombo({     
+      multiSelection: {
+			    enabled: true
+		  }
+});  
+
+//Get 
+var multiSelection = $(".selector").igCombo("option", "multiSelection");
+var enabled = multiSelection.enabled;
+
+
+//Set 
+$(".selector").igCombo("option", "multiSelection", { enabled: true });
+          ]]></codeSamples>
+        </option>
+        <option name="itemSeparator" type="string" defValue=", ">
+          <description>フィールドの項目間でどの文字列が描画されるか設定するために itemSeparator を使用します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize 
+$(".selector").igCombo({     
+      multiSelection: {
+			    itemSeparator: ', '
+		  }
+});  
+
+//Get 
+var multiSelection = $(".selector").igCombo("option", "multiSelection");
+var itemSeparator = multiSelection.itemSeparator;
+
+
+//Set 
+$(".selector").igCombo("option", "multiSelection", { itemSeparator: ". " });
+          ]]></codeSamples>
+        </option>
+        <option name="showCheckboxes" type="bool" defValue="false">
+          <description>showCheckboxes を true に設定して各ドロップ ダウン項目の前にチェック ボックスを描画します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize 
+$(".selector").igCombo({     
+      multiSelection: {
+			    showCheckboxes: true
+		  }
+});  
+
+//Get 
+var multiSelection = $(".selector").igCombo("option", "multiSelection");
+var showCheckboxes = multiSelection.showCheckboxes;
+
+//Set 
+$(".selector").igCombo("option", "multiSelection", { showCheckboxes: false });
+          ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="noMatchFoundText" type="string" defValue="null">
+      <description>「filteringType」オプションが有効であり、一致が見つからなかった場合に、条件のリスト項目のテキストを取得または設定します。$ig.Combo.locale.noMatchFoundText のオーバーライドです。</description>
+      <codeSamples><![CDATA[ 
+//Initialize 
+$(".selector").igCombo({     
+    noMatchFoundText : "Please try again"
+});  
+
+//Get 
+var text = $(".selector").igCombo("option", "noMatchFoundText");  
+
+//Set 
+$(".selector").igCombo("option", "noMatchFoundText", "Please try again"); ]]></codeSamples>
+    </option>
+    <option name="placeHolder" type="string" defValue="null">
+      <description>入力フィールドが空の場合に表示される値を取得または設定します。$.ig.Combo.locale.placeHolder のオーバーライドです。</description>
+      <codeSamples><![CDATA[ 
+
+//Initialize 
+$(".selector").igCombo({     
+    placeHolder : "Empty input field"
+});  
+
+//Get 
+var pHolder = $(".selector").igCombo("option", "placeHolder");  
+
+//Set 
+$(".selector").igCombo("option", "placeHolder", "Please type in some text");
+
+      ]]></codeSamples>
+    </option>
+    <option name="preventSubmitOnEnter" type="bool" defValue="true">
+      <description>[Enter] キーを押すと、フォームの送信を回避する機能を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+//Initialize 
+$(".selector").igCombo({     
+    preventSubmitOnEnter : true
+});  
+
+//Get 
+var pHolder = $(".selector").igCombo("option", "preventSubmitOnEnter");  
+
+//Set 
+$(".selector").igCombo("option", "preventSubmitOnEnter", false);
+      
+      ]]></codeSamples>
+    </option>
+    <option name="requestType" type="string" defValue="GET">
+      <description>要求を送信するために使用される HTTP 動詞を指定します。</description>
+      <codeSamples><![CDATA[ 
+
+//Initialize 
+$(".selector").igCombo({     
+    requestType : "GET"
+});  
+
+//Get 
+var pHolder = $(".selector").igCombo("option", "requestType");  
+
+      ]]></codeSamples>
+    </option>
+    <option name="responseContentType" type="string" defValue="null">
+      <description>応答のコンテンツ タイプ。&lt;a href="http://api.jquery.com/jQuery.ajax/" target="_blank"&gt;http://api.jquery.com/jQuery.ajax/&lt;/a&gt; =&gt; contentType を参照してください。</description>
+      <codeSamples><![CDATA[ 
+//Initialize
+ $(".selector").igCombo({
+     responseContentType : "application/json; charset=utf-8"
+ });
+ 
+ //Get
+ var responseContentType = $(".selector").igCombo("option", "responseContentType");
+
+      ]]></codeSamples>
+    </option>
+    <option name="responseDataKey" type="string" defValue="null">
+      <description>$.ig.DataSource を参照してください。応答がラップされる場合、これは基本的にデータ レコードが保持される応答内のプロパティです。</description>
+      <codeSamples><![CDATA[ 
+//Initialize 
+$(".selector").igCombo({     
+    responseDataKey : "d.results"
+});  
+
+//Get 
+var dataKey = $(".selector").igCombo("option", "responseDataKey");  
+   ]]></codeSamples>
+    </option>
+    <option name="responseDataType" type="enumeration" defValue="null">
+      <choices>
+        <choice name="json" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="xml" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="html" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="script" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="jsonp" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="text" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>URL がデータ ソースとして設定された場合の応答タイプ。&lt;a href="http://api.jquery.com/jQuery.ajax/" target="_blank"&gt;http://api.jquery.com/jQuery.ajax/&lt;/a&gt; =&gt; dataType を参照してください。</description>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igCombo({
+    responseDataType : "text"
+});
+ 
+//Get
+var responseDataType = $(".selector").igCombo("option", "responseDataType");
+
+      ]]></codeSamples>
+    </option>
+    <option name="responseTotalRecCountKey" type="string" defValue="null">
+      <description>$.ig.DataSource を参照してください。サーバー上のレコードの総数を指定する応答内のプロパティ。</description>
+      <codeSamples><![CDATA[ 
+//Initialize 
+$(".selector").igCombo({     
+    responseTotalRecCountKey : "count"
+});  
+
+//Get 
+var countKey = $(".selector").igCombo("option", "responseTotalRecCountKey");        ]]></codeSamples>
+    </option>
+    <option name="selectItemBySpaceKey" type="bool" defValue="false">
+      <description>スペースを押して項目を選択する機能を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+//Initialize 
+$(".selector").igCombo({     
+    selectItemBySpaceKey : true
+});  
+
+//Get 
+var selectSpace = $(".selector").igCombo("option", "selectItemBySpaceKey");  
+
+//Set 
+$(".selector").igCombo("option", "selectItemBySpaceKey", true);        ]]></codeSamples>
+    </option>
+    <option name="suppressKeyboard" type="bool" defValue="false">
+      <description>ドロップダウン ボタンがクリックされたとき、タッチ デバイスで画面にキーボードを表示するかどうかを取得または設定します。<![CDATA[<br/>]]>                注: コンボの入力フィールドが編集モードでフォーカスされる場合、キーボードが表示されます。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="tabIndex" type="number" defValue="null">
+      <description>コンボのフィールドの tabIndex を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+//Initialize 
+$(".selector").igCombo({     
+    tabIndex : 3
+});  
+
+//Get 
+var tabIndex = $(".selector").igCombo("option", "tabIndex");  
+
+//Set 
+$(".selector").igCombo("option", "tabIndex", 3);          ]]></codeSamples>
+    </option>
+    <option name="textKey" type="string" defValue="null">
+      <description>表示されたテキストが含まれる列の名前を取得または設定します。見つからない場合は、「valueKey」オプションが使用されます。</description>
+      <codeSamples><![CDATA[ 
+//Initialize 
+$(".selector").igCombo({     
+    textKey : "ProductName"
+});  
+
+//Get 
+var key = $(".selector").igCombo("option", "textKey");  
+  ]]></codeSamples>
+    </option>
+    <option name="validatorOptions" type="object" defValue="null">
+      <description>igValidator でサポートされるオプションを含むオブジェクトを取得または設定します。<![CDATA[<br/>]]>				注: バリデーターを動作させるには、アプリケーションで igValidator が確実に読み込まれている必要があります (ig.ui.validator.js/css ファイル)。<![CDATA[<br/>]]>				例:<![CDATA[<br/>]]>				$('#combo1').igCombo({ validatorOptions: { required: true } });</description>
+      <codeSamples><![CDATA[
+            //Initialize 
+      $(".selector").igCombo({
+          validatorOptions: {
+              required: true
+          }
+      });
+
+      //Get 
+      var text = $(".selector").igCombo("option", "validatorOptions");
+
+      //Set 
+      $(".selector").igCombo("option", "validatorOptions", {
+          required: true
+      });
+      ]]></codeSamples>
+    </option>
+    <option name="valueKey" type="string" defValue="null">
+      <description>「value」を含む列の名前を取得または設定します。見つからない場合は、最初の列の名前が使用されます。</description>
+      <codeSamples><![CDATA[ 
+//Initialize 
+$(".selector").igCombo({     
+    valueKey : "ProductID"
+});  
+
+//Get 
+var key = $(".selector").igCombo("option", "valueKey");        ]]></codeSamples>
+    </option>
+    <option name="virtualization" type="bool" defValue="false">
+      <description>ドロップダウン リストの仮想描画を使用する機能を取得または設定します。コンボにレコードが多くある場合、パフォーマンスを向上するために有効にします。<![CDATA[<br/>]]>				このオプションが有効な場合、可視項目のみが作成され、リスト内の最初の可視項目の上端がリストの上端に合わせられます。</description>
+      <codeSamples><![CDATA[ 
+//Initialize 
+$(".selector").igCombo({     
+    virtualization : true
+});  
+
+//Get 
+var isEnabled = $(".selector").igCombo("option", "virtualization");         ]]></codeSamples>
+    </option>
+    <option name="visibleItemsCount" type="number" defValue="15">
+      <description>一度に表示される項目の数を取得または設定します。 <![CDATA[<br/>]]>			   注:<![CDATA[<br/>]]>			   このオプションは、仮想化で最初のリスト項目を描画するために使用されます。</description>
+      <codeSamples><![CDATA[
+//Initialize 
+$(".selector").igCombo({
+    visibleItemsCount: 22
+});
+
+//Get 
+var count = $(".selector").igCombo("option", "visibleItemsCount");
+
+//Set 
+$(".selector").igCombo("option", "visibleItemsCount", 33 });      
+      ]]></codeSamples>
+    </option>
+    <option name="width" type="enumeration" defValue="null">
+      <choices>
+        <type name="string">
+          <description>デフォルトの幅は、ピクセル (px)、パーセント (%)、em、および他の単位で設定できます。</description>
+        </type>
+        <type name="number">
+          <description>デフォルトの幅は数値で設定できます。</description>
+        </type>
+      </choices>
+      <description>コンボの幅を取得または設定します。数値および文字列値 (サイズの有効な HTML 単位) はサポートされます。これには %、px、em およびその他の単位が含まれます。</description>
+      <codeSamples><![CDATA[ 
+//Initialize 
+$(".selector").igCombo({     
+    width : "300px"
+});  
+
+//Get 
+var width = $(".selector").igCombo("option", "width");  
+
+//Set 
+$(".selector").igCombo("option", "width", "300px");        ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="dataBinding" cancel="true">
+      <description>データ バインドが実行される前に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、データバインドを実行する igCombo への参照を取得します。<![CDATA[<br/>]]>				ui.dataSource を使用して、コンボにデータ バインドする $.ig.DataSource への参照を取得します。</description>
+      <codeSamples><![CDATA[
+          $(document).delegate(".selector", "igcombodatabinding", function (null, ui) {
+           
+           //use to obtain reference to igCombo
+           ui.owner;
+           //use to obtain reference to instance of $.ig.DataSource used by combo
+           ui.dataSource;
+                     
+       });
+
+       //Initialize
+       $(".selector").igCombo({
+           dataBinding: function (null, ui) {
+           ...
+           }
+       });
+        ]]></codeSamples>
+    </event>
+    <event name="dataBound" cancel="false">
+      <description>データ バインドが完了した後に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、データ バインドを実行する igCombo への参照を取得します。<![CDATA[<br/>]]>				ui.dataSource を使用して、コンボにデータ バインドする $.ig.DataSource への参照を取得します。<![CDATA[<br/>]]>				ui.success を使用して、データ バインディングが正しく実行されたかどうかを取得します。<![CDATA[<br/>]]>				ui.errorMessage を使用して、データ バインディングが失敗した場合のエラー メッセージを取得します。</description>
+      <codeSamples><![CDATA[
+      $(document).delegate(".selector", "igcombodatabound", function (null, ui) {
+           
+           //use to obtain reference to igCombo
+           ui.owner;
+           //use to obtain reference to instance of $.ig.DataSource used by combo
+           ui.dataSource;
+                     
+       });
+
+       //Initialize
+       $(".selector").igCombo({
+           dataBound: function (null, ui) {
+           ...
+           }
+       });
+      ]]></codeSamples>
+    </event>
+    <event name="dropDownClosed" cancel="false">
+      <description>ドロップダウン リストが閉じた後に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、igCombo への参照を取得します。<![CDATA[<br/>]]>				ui.list 要素を使用して、ドロップ ダウン リストのコンテナーを表す jquery DOM 要素への参照を取得します。</description>
+      <codeSamples><![CDATA[
+      $(document).delegate(".selector", "igcombodropdownclosed", function (evt, ui) {
+           
+           //use to obtain reference to the event browser
+           evt.originalEvent;
+           //use to obtain reference to igCombo
+           ui.owner;
+           //use to obtain reference to jQuery DOM element which represents a container of list
+           ui.element;
+                     
+       });
+
+       //Initialize
+       $(".selector").igCombo({
+           dropDownClosed: function (evt, ui) {
+           ...
+           }
+       });
+      ]]></codeSamples>
+    </event>
+    <event name="dropDownClosing" cancel="true">
+      <description>ドロップダウン リストが閉じる前に発生するイベント。<![CDATA[<br/>]]>				非表示のアクションをキャンセルするには、false を返します。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、igCombo への参照を取得します。<![CDATA[<br/>]]>				ui.list 要素を使用して、ドロップ ダウン リストのコンテナーを表す jquery DOM 要素への参照を取得します。</description>
+      <codeSamples><![CDATA[
+        $(document).delegate(".selector", "igcombodropdownclosing", function (evt, ui) {
+           
+           //use to obtain reference to the event browser
+           evt.originalEvent;
+           //use to obtain reference to igCombo
+           ui.owner;
+           //use to obtain reference to jQuery DOM element which represents a container of list
+           ui.element;
+                     
+       });
+
+       //Initialize
+       $(".selector").igCombo({
+           dropDownClosing: function (evt, ui) {
+           ...
+           }
+       });
+      ]]></codeSamples>
+    </event>
+    <event name="dropDownOpened" cancel="false">
+      <description>ドロップダウン リストが開いた後に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、igCombo への参照を取得します。<![CDATA[<br/>]]>				ui.list 要素を使用して、ドロップ ダウン リストのコンテナーを表す jquery DOM 要素への参照を取得します。</description>
+      <codeSamples><![CDATA[
+        $(document).delegate(".selector", "igcombodropdownopened", function (evt, ui) {
+           
+           //use to obtain reference to the event browser
+           evt.originalEvent;
+           //use to obtain reference to igCombo
+           ui.owner;
+           //use to obtain reference to jQuery DOM element which represents a container of list
+           ui.element;
+                     
+       });
+
+       //Initialize
+       $(".selector").igCombo({
+           dropDownOpened: function (evt, ui) {
+           ...
+           }
+       });
+      ]]></codeSamples>
+    </event>
+    <event name="dropDownOpening" cancel="true">
+      <description>ドロップダウン リストが開く前に発生するイベント。<![CDATA[<br/>]]>				ドロップダウン操作をキャンセルするには、False を返します。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、igCombo への参照を取得します。<![CDATA[<br/>]]>				ui.list 要素を使用して、ドロップ ダウン リストのコンテナーを表す jquery DOM 要素への参照を取得します。</description>
+      <codeSamples><![CDATA[
+       $(document).delegate(".selector", "igcombodropdownopening", function (evt, ui) {
+           
+           //use to obtain reference to the event browser
+           evt.originalEvent;
+           //use to obtain reference to igCombo
+           ui.owner;
+           //use to obtain reference to jQuery DOM element which represents a container of list
+           ui.element;
+                     
+       });
+
+       //Initialize
+       $(".selector").igCombo({
+           dropDownOpening: function (evt, ui) {
+           ...
+           }
+       });
+       ]]></codeSamples>
+    </event>
+    <event name="filtered" cancel="false">
+      <description>フィルタリング後に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。null にできます。<![CDATA[<br/>]]>				ui.owner を使用して、igCombo への参照を取得します。<![CDATA[<br/>]]>				ui.elements を使用して描画済みフィルターされた要素への jquery 参照を取得します。</description>
+      <codeSamples><![CDATA[
+       $(document).delegate(".selector", "igcombofiltered", function (evt, ui) {
+           
+           //use to obtain reference to the event browser
+           evt.originalEvent;
+           //use to obtain reference to igCombo
+           ui.owner;
+           //use to obtain reference to array which contains expressions supported by $.ig.DataSource
+           ui.expression;
+                     
+       });
+
+       //Initialize
+       $(".selector").igCombo({
+           filtered: function (evt, ui) {
+           ...
+           }
+       });
+       ]]></codeSamples>
+    </event>
+    <event name="filtering" cancel="true">
+      <description>データ フィルタリングの前に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、igCombo への参照を取得します。<![CDATA[<br/>]]>				ui.expression を使って、$.ig.DataSource がサポートする式を含む配列への参照を取得します。<![CDATA[<br/>]]>				各式-項目には、次のメンバーが含まれます: fieldName (textKey)、cond (filteringCondition)、expr (フィルターする値/文字列)。</description>
+      <codeSamples><![CDATA[
+        $(document).delegate(".selector", "igcombofiltering", function (evt, ui) {
+           
+           //use to obtain reference to the event browser
+           evt.originalEvent;
+           //use to obtain reference to igCombo
+           ui.owner;
+           //use to obtain reference to array which contains expressions supported by $.ig.DataSource
+           ui.expression;
+                     
+       });
+
+       //Initialize
+       $(".selector").igCombo({
+           filtering: function (evt, ui) {
+           ...
+           }
+       });
+       ]]></codeSamples>
+    </event>
+    <event name="itemsRendered" cancel="false">
+      <description>コンボ項目の描画が完了した後に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、レンダリングを実行するコンボへの参照を取得します。<![CDATA[<br/>]]>				ui.dataSource を使用して、コンボにデータ バインドする $.ig.DataSource への参照を取得します。</description>
+      <codeSamples><![CDATA[ 
+$(document).delegate(".selector", "igcomboitemsrendered", function (evt, ui) {
+    //use to obtain reference to igCombo
+    ui.owner;
+    //use to get a reference to the $.ig.DataSource combo is databound to.
+    ui.dataSource;
+});
+ 
+//Initialize
+$(".selector").igCombo({
+    itemsRendered: function(evt, ui) {...}
+});
+      ]]></codeSamples>
+    </event>
+    <event name="itemsRendering" cancel="true">
+      <description>コンボ項目の描画が実行される前に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、レンダリングを実行するコンボへの参照を取得します。<![CDATA[<br/>]]>				ui.dataSource を使用して、コンボにデータ バインドする $.ig.DataSource への参照を取得します。</description>
+      <codeSamples><![CDATA[ 
+$(document).delegate(".selector", "igcomboitemsrendering", function (evt, ui) {
+    //use to get a reference to the combo performing rendering.
+    ui.owner;
+    //use to get a reference to the $.ig.DataSource combo is databound to.
+    ui.dataSource;
+});
+ 
+//Initialize
+$(".selector").igCombo({
+    itemsRendering: function(evt, ui) {...}
+});
+      ]]></codeSamples>
+    </event>
+    <event name="rendered" cancel="false">
+      <description>コンボの描画が完了した後に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、レンダリングを実行するコンボへの参照を取得します。<![CDATA[<br/>]]>				ui.element を使用して、メイン/一番上のコンボ要素への参照を取得します。</description>
+      <codeSamples><![CDATA[ 
+$(document).delegate(".selector", "igcomborendered", function (evt, ui) {
+    //use to get a reference to the combo performing rendering.
+    ui.owner;
+    //use to get a reference to the main/top combo element.
+    ui.element;
+});
+ 
+//Initialize
+$(".selector").igCombo({
+    rendered: function(evt, ui) {...}
+});
+      ]]></codeSamples>
+    </event>
+    <event name="selectionChanged" cancel="false">
+      <description>選択の変更後に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、igCombo への参照を取得します。<![CDATA[<br/>]]>				ui.items を使用して、新しい選択項目の配列への参照を取得します。null にできます。<![CDATA[<br/>]]>				ui.oldItems を使用して、古い選択項目の配列への参照を取得します。null にできます。</description>
+      <codeSamples><![CDATA[
+        $(document).delegate(".selector", "igcomboselectionchanged", function (evt, ui) {
+           
+           //use to obtain reference to the event browser
+           evt.originalEvent;
+           //use to obtain reference to igCombo
+           ui.owner;
+           //use to obtain reference to array of new selected items. That can be null.
+           ui.items;
+            //use to obtain reference to array of old selected items. That can be null.
+           ui.oldItems;
+                     
+       });
+
+       //Initialize
+       $(".selector").igCombo({
+           selectionChanged: function (evt, ui) {
+           ...
+           }
+       });
+       ]]></codeSamples>
+    </event>
+    <event name="selectionChanging" cancel="true">
+      <description>選択の変更前に発生するイベント。<![CDATA[<br/>]]>				変更をキャンセルするには、False を返します。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、igCombo への参照を取得します。<![CDATA[<br/>]]>				新しい選択が発生する前に選択項目の配列への参照を取得するために ui.currentItems を使用します。null にできます。<![CDATA[<br/>]]>				選択が終了した後に選択されるすべての項目の配列への参照を取得するために ui.items を使用します。null にできます。</description>
+      <codeSamples><![CDATA[
+       $(document).delegate(".selector", "igcomboselectionchanging", function (evt, ui) {
+           
+           //use to obtain reference to the event browser
+           evt.originalEvent;
+           //use to obtain reference to igCombo
+           ui.owner;
+           //use to obtain reference to array of new selected items. That can be null.
+           ui.items;
+           //use to obtain reference to array of currently selected items.
+           ui.currentItems
+       });
+
+       //Initialize
+       $(".selector").igCombo({
+           selectionChanging: function (evt, ui) {
+           ...
+           }
+       });
+      ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="active" value="ui-state-active">アクティブ状態の要素に適用されるクラス。</class>
+    <class name="button" value="ui-igcombo-button ui-state-default ui-unselectable">ドロップダウン ボタンを表す DIV 要素に適用されるクラス。</class>
+    <class name="buttonIcon" value="ui-igcombo-buttonicon ui-icon-triangle-1-s ui-icon">ドロップダウン ボタン上の画像を表す DIV 要素に適用されるクラス。</class>
+    <class name="buttonLTR" value="ui-igcombo-button-ltr ui-corner-right">方向が左から右のときに、ドロップダウン ボタンを表す DIV 要素に適用されるクラス。</class>
+    <class name="buttonRTL" value="ui-igcombo-button-rtl ui-corner-left">方向が右から左のときに、ドロップダウン ボタンを表す DIV 要素に適用されるクラス。</class>
+    <class name="checkbox" value="ui-igcombo-checkbox ui-state-default ui-corner-all ui-igcheckbox-small">リスト項目内のチェックボックスを表す SPAN 要素に適用されるクラス。</class>
+    <class name="checkboxOff" value="ui-icon ui-igcombo-checkbox-off ui-igcheckbox-small-off">チェックが付いていないチェックボックスのアイコンを表す SPAN 要素に適用されるクラス。</class>
+    <class name="checkboxOn" value="ui-icon ui-icon-check ui-igcombo-checkbox-on ui-igcheckbox-small-on">チェックが付いていないチェックボックスのアイコンを表す SPAN 要素に適用されるクラス。</class>
+    <class name="clear" value="ui-igcombo-clear ui-unselectable">クリア ボタンを表す DIV 要素に適用されるクラス。</class>
+    <class name="clearHover" value="ui-igcombo-clear-hover ui-state-hover">マウス オーバー状態のクリア ボタンの SPAN 要素に適用されるクラス。</class>
+    <class name="clearIcon" value="ui-igcombo-clearicon ui-icon-circle-close ui-icon">クリア ボタン上の画像を表す DIV 要素に適用されるクラス。</class>
+    <class name="clearRTL" value="ui-igcombo-clear-rtl ui-unselectable">右から左の方向でクリア ボタンを表す DIV 要素に適用されるクラス。</class>
+    <class name="combo" value="ui-igcombo ui-widget ui-state-default ui-corner-all ui-unselectable">コンボ要素に適用されるクラス。</class>
+    <class name="comboWrapper" value="ui-igcombo-wrapper">ラッパー要素に適用されるクラス。</class>
+    <class name="disabled" value="ui-state-disabled">読み取り専用モードでコンボのトップ要素に適用されるクラス。</class>
+    <class name="dropDown" value="ui-igcombo-dropdown ui-widget ui-widget-content ui-corner-all">コンボ ドロップダウンを表す DIV 要素に適用されるクラス。リスト、ヘッダー、およびフッター コンテナーを含みます。</class>
+    <class name="dropDownListRTL" value="ig-rtl">方向が右から左のときに、ドロップダウン リストに適用されるクラス。</class>
+    <class name="dropDownMode" value="ui-igcombo-mode-dropdown">ドロップダウン モードでコンボに適用されるクラス。</class>
+    <class name="field" value="ui-igcombo-field ui-corner-all">編集要素に適用されるクラス。</class>
+    <class name="fieldHolder" value="ui-igcombo-fieldholder">編集要素のホルダーに適用されるクラス。</class>
+    <class name="fieldHolderLTR" value="ui-igcombo-fieldholder-ltr ui-corner-left">方向が左から右のときに、編集要素のホルダーに適用されるクラス。</class>
+    <class name="fieldHolderRTL" value="ui-igcombo-fieldholder-rtl ui-corner-right">方向が右から左のときに、編集要素のホルダーに適用されるクラス。</class>
+    <class name="footer" value="ui-igcombo-footer">コンボ ドロップダウンのフッターを表す DIV 要素に適用されるクラス。</class>
+    <class name="group" value="ui-igcombo-group">ドロップダウン リストでリスト項目のグループを含む要素に適用されるクラス。</class>
+    <class name="groupHeader" value="ui-igcombo-group-header ui-state-default ui-unselectable">各グループのヘッダー要素に適用されるクラス。</class>
+    <class name="header" value="ui-igcombo-header">コンボ ドロップダウンのヘッダーを表す DIV 要素に適用されるクラス。</class>
+    <class name="hidden" value="ui-helper-hidden">非表示にするためにフィルターされたリスト項目に適用されるクラス。</class>
+    <class name="hiddenField" value="ui-igcombo-hidden-field">非表示の入力フィールドに適用されるクラス。</class>
+    <class name="hover" value="ui-state-hover">ホバーされたときに要素に適用されるクラス。</class>
+    <class name="itemInFocus" value="ui-igcombo-item-in-focus">マウスによってホバーされるか、キーボードによってナビゲートされたリスト項目要素に適用されるクラス。</class>
+    <class name="list" value="ui-igcombo-list">ドロップダウン リストのコンテナーとして使用される DIV 要素に適用されるクラス。</class>
+    <class name="listItem" value="ui-igcombo-listitem ui-state-default ui-unselectable">ドロップダウン リスト内の項目を表す LI 要素に適用されるクラス。</class>
+    <class name="listItemHighlighted" value="ui-igcombo-highlight">ドロップダウン リスト内の強調表示テキストを表す LI 要素のテキストに適用されるクラス。</class>
+    <class name="listItemHolder" value="ui-igcombo-listitemholder">リスト項目のコンテナーとして使用される UL 要素に適用されるクラス。</class>
+    <class name="listItemTextWithCheckbox" value="ui-igcombo-listitemtextwithcheckbox">チェックボックスが有効な場合に、ドロップダウン リスト内のテキストの項目を表す SPAN 要素に適用されるクラス。</class>
+    <class name="listOverflow" value="ui-igcombo-list-overflow">仮想化が有効な場合、ドロップダウン コンテナー要素に適用されるクラス。</class>
+    <class name="loading" value="ui-igcombo-loading">データを取得されているとき、ドロップダウン リスト上のオーバーレイを表す DIV に適用されたクラス。</class>
+    <class name="noBorder" value="ui-igcombo-no-border">閉じた場合、ドロップダウン要素に適用されるクラス。</class>
+    <class name="noMatchFound" value="ui-igcombo-nomatchfound">フィルター操作で一致が検索されていない場合に表示される LI 要素に適用されるクラス。</class>
+    <class name="orientationBottom" value="ui-igcombo-orientation-bottom">下方向が使用される場合、コンボのドロップダウン要素に適用されるクラス。</class>
+    <class name="orientationTop" value="ui-igcombo-orientation-top">上方向が使用される場合、コンボのドロップダウン要素に適用されるクラス。</class>
+    <class name="readOnlyListMode" value="ui-igcombo-mode-readonlylist">読み取り専用リスト モードでコンボに適用されるクラス。</class>
+    <class name="readOnlyMode" value="ui-igcombo-mode-readonly">読み取り専用モードでコンボに適用されるクラス。</class>
+    <class name="recordsData" value="ui-igcombo-records-data">データ ソースのレコード数を表すフッターの span 要素に適用されるクラス。</class>
+    <class name="recordsServer" value="ui-igcombo-records-server">サーバーでフィルターされたレコード数を表すフッターの span 要素に適用されるクラス。</class>
+    <class name="recordsServerTotal" value="ui-igcombo-records-server-total">サーバーでレコードの合計数を表すフッターの span 要素に適用されるクラス。</class>
+    <class name="recordsView" value="ui-igcombo-records-view">データ ソース ビューのレコード数を表すフッターの span 要素に適用されるクラス。</class>
+    <class name="scroll" value="ui-igcombo-scroll ui-unselectable">仮想化が有効な場合、スクロール要素に適用されるクラス。</class>
+    <class name="scrollHolder" value="ui-igcombo-scrollholder ui-unselectable">仮想化が有効な場合、スクロール ホルダー要素に適用されるクラス。</class>
+    <class name="textBox" value="ui-igcombo-textbox ui-state-default ui-corner-all">テキスト ボックス コンテナーに適用されるクラス。</class>
+    <class name="unselectable" value="ui-unselectable">選択不可能な要素に適用されるクラス。</class>
+  </classes>
+  <methods>
+    <method name="activeIndex">
+      <description>リスト内のアクティブな項目のインデックスを取得または設定します。<![CDATA[<br/>]]>returnType="number|object" リスト内のアクティブな項目のインデックスを返し、パラメーターが未定義の場合は -1 を返します。それ以外の場合は、この igCombo への参照を返します。</description>
+      <codeSamples><![CDATA[ 
+//Return index of active item
+var index = $(".selector").igCombo("activeIndex");  
+
+$(".selector").igCombo("activeIndex", 5);        ]]></codeSamples>
+      <param name="index" type="number" optional="true">				リストの新しいアクティブなインデックス。アクティブな項目をクリアするには、-1 を使用します。</param>
+    </method>
+    <method name="clearFiltering">
+      <description>フィルターをクリアします。</description>
+      <codeSamples><![CDATA[ 
+$(".selector").igCombo("clearFiltering");
+      ]]></codeSamples>
+      <param name="event" type="object" optional="false">
+      </param>
+      <returns returnType="object">				この igCombo への参照を返します。</returns>
+    </method>
+    <method name="clearInput">
+      <description>入力テキストをクリアし、強調表示、フィルター、および選択をリセットします。</description>
+      <codeSamples><![CDATA[ 
+$(".selector").igCombo("clearInput");   
+      ]]></codeSamples>
+      <param name="options" type="object" optional="true">				この api メソッドの動作を制御するオプション セットのあるオブジェクト。<![CDATA[<br/>]]>					focusCombo (boolean): 選択解除後にコンボをフォーカスするために true に設定します。</param>
+      <param name="event" type="object" optional="false">
+      </param>
+      <returns returnType="object">				この igCombo への参照を返します。</returns>
+    </method>
+    <method name="closeDropDown">
+      <description>ドロップダウンを閉じます。</description>
+      <codeSamples><![CDATA[ 
+$(".selector").igCombo("closeDropDown");   
+      ]]></codeSamples>
+      <param name="callback" type="function" optional="true">				閉じるアニメーションが完了したときに実行するコールバック関数を指定します。</param>
+      <param name="event" type="object" optional="true">				このアクションを発生させたブラウザー イベントを示します (API 以外)。このパラメーターが true に設定されている場合、メソッドを呼び出すと、dropDownClosed イベントがトリガーされます。</param>
+      <returns returnType="object">				この igCombo への参照を返します。</returns>
+    </method>
+    <method name="comboWrapper">
+      <description>コンボのアウター要素の jQuery オブジェクトを取得します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="object">				jQuery アウター要素オブジェクトへの参照を返します。</returns>
+    </method>
+    <method name="dataBind">
+      <description>コンボ ボックスでデータ バインドを実行します。databinding イベントは常に発生されます。</description>
+      <codeSamples><![CDATA[ 
+$(".selector").igCombo("dataBind");         ]]></codeSamples>
+      <returns returnType="object">				この igCombo への参照を返します。</returns>
+    </method>
+    <method name="dataForElement">
+      <description>コンボの li 要素の関連データを取得します。</description>
+      <codeSamples><![CDATA[ 
+var index = $(".selector").igCombo("dataForElement", element); 
+      ]]></codeSamples>
+      <param name="$element" type="object" optional="false">				ドロップ ダウン リスト項目の jQuery 要素。</param>
+      <returns returnType="object">				null または オブジェクト - 要素の関連データ。</returns>
+    </method>
+    <method name="dataForValue">
+      <description>valueKey プロパティに一致する値に基づいた項目の関連データを取得します。</description>
+      <codeSamples><![CDATA[ 
+var index = $(".selector").igCombo("dataForValue", value);
+      ]]></codeSamples>
+      <param name="value" type="object" optional="false">				選択された場合にテストされる項目の valueKey プロパティに一致する値。</param>
+      <returns returnType="object">				null または オブジェクト - 要素の関連データ。</returns>
+    </method>
+    <method name="deselect">
+      <description>ドロップダウン リストのリスト項目を選択解除します。</description>
+      <codeSamples><![CDATA[ 
+$(".selector").igCombo("deselect", $keyNavItem, { focusCombo: true }, event); 
+      ]]></codeSamples>
+      <param name="$items" type="object" optional="false">				選択解除する項目を持つ jQuery オブジェクト。</param>
+      <param name="options" type="object" optional="true">				この api メソッドの動作を制御するオプション セットのあるオブジェクト。<![CDATA[<br/>]]>					focusCombo (boolean): 選択解除後にコンボをフォーカスするために true に設定します。<![CDATA[<br/>]]>					keepInputText (boolean): 選択解除した後、入力テキストを変更しない場合 true に設定します。デフォルトでは、入力テキストは更新されます。</param>
+      <param name="event" type="object" optional="true">				このアクションを発生させたブラウザー イベントを示します (API 以外)。このパラメーターが true に設定されている場合、メソッドを呼び出すと、selectionChanged イベントがトリガーされます。</param>
+      <returns returnType="object">				この igCombo への参照を返します。</returns>
+    </method>
+    <method name="deselectAll">
+      <description>ドロップダウン リストからすべての選択した項目を選択解除します。</description>
+      <codeSamples><![CDATA[ 
+$(".selector").igCombo("deselectAll"); 
+      ]]></codeSamples>
+      <param name="options" type="object" optional="true">				この api メソッドの動作を制御するオプション セットのあるオブジェクト。<![CDATA[<br/>]]>					focusCombo (boolean): 選択解除後にコンボをフォーカスするために true に設定します。<![CDATA[<br/>]]>					keepInputText (boolean): 選択解除した後、入力テキストを変更しない場合 true に設定します。デフォルトでは、入力テキストは更新されます。</param>
+      <param name="event" type="object" optional="true">				このアクションを発生させたブラウザー イベントを示します (API 以外)。このパラメーターが true に設定されている場合、メソッドを呼び出すと、selectionChanged イベントがトリガーされます。</param>
+      <returns returnType="object">				この igCombo への参照を返します。</returns>
+    </method>
+    <method name="deselectByIndex">
+      <description>インデックスでドロップダウン リストのリスト項目を選択解除します。</description>
+      <codeSamples><![CDATA[ 
+$(".selector").igCombo("deselectByIndex", 3);
+      ]]></codeSamples>
+      <param name="index" type="object" optional="false">				選択項目のインデックスまたはインデックスの配列。</param>
+      <param name="options" type="object" optional="true">				この api メソッドの動作を制御するオプション セットのあるオブジェクト。<![CDATA[<br/>]]>					focusCombo (boolean): 選択解除後にコンボをフォーカスするために true に設定します。<![CDATA[<br/>]]>					keepInputText (boolean): 選択解除した後、入力テキストを変更しない場合 true に設定します。デフォルトでは、入力テキストは更新されます。</param>
+      <param name="event" type="object" optional="true">				このアクションを発生させたブラウザー イベントを示します (API 以外)。このパラメーターが true に設定されている場合、メソッドを呼び出すと、selectionChanged イベントがトリガーされます。</param>
+      <returns returnType="object">				この igCombo への参照を返します。</returns>
+    </method>
+    <method name="deselectByValue">
+      <description>値に基づくドロップダウン リストのリスト項目を選択解除します。</description>
+      <codeSamples><![CDATA[ 
+$(".selector").igCombo("deselectByValue", value);
+      ]]></codeSamples>
+      <param name="value" type="object" optional="false">				選択解除される項目/項目の valueKey プロパティに一致する値または値の配列。</param>
+      <param name="options" type="object" optional="true">				この api メソッドの動作を制御するオプション セットのあるオブジェクト。<![CDATA[<br/>]]>					focusCombo (boolean): 選択解除後にコンボをフォーカスするために true に設定します。<![CDATA[<br/>]]>					keepInputText (boolean): 選択解除した後、入力テキストを変更しない場合 true に設定します。デフォルトでは、入力テキストは更新されます。</param>
+      <param name="event" type="object" optional="true">				このアクションを発生させたブラウザー イベントを示します (API 以外)。このパラメーターが true に設定されている場合、メソッドを呼び出すと、selectionChanged イベントがトリガーされます。</param>
+      <returns returnType="object">				この igCombo への参照を返します。</returns>
+    </method>
+    <method name="destroy">
+      <description>igCombo ウィジェットを破棄します。</description>
+      <codeSamples><![CDATA[ 
+$(".selector").igCombo("destroy");           ]]></codeSamples>
+      <returns returnType="object">				この igCombo への参照を返します。</returns>
+    </method>
+    <method name="dropDown">
+      <description>コンボ ウィジェットと関連づけられたドロップダウンの jQuery オブジェクトを取得します。</description>
+      <codeSamples><![CDATA[ 
+$(".selector").igCombo("dropDown"); 
+      ]]></codeSamples>
+      <returns returnType="object">				jQuery ドロップ ダウン オブジェクトへの参照を返します。</returns>
+    </method>
+    <method name="dropDownOpened">
+      <description>コンボのドロップダウン リストが開いたかどうかを示すブール値を返します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="bool">				コンボのドロップダウン リストが開いたかどうかを示すブール値を返します。</returns>
+    </method>
+    <method name="filter">
+      <description>フィルタリングをトリガーします。</description>
+      <codeSamples><![CDATA[ 
+$(".selector").igCombo("filter", "textToFilter", null);       ]]></codeSamples>
+      <param name="texts" type="object" optional="true">				文字列、または文字列の配列によってフィルターします。</param>
+      <param name="event" type="object" optional="true">				ブラウザー イベントへの参照。</param>
+      <returns returnType="object">				この igCombo への参照を返します。</returns>
+    </method>
+    <method name="filteredItems">
+      <description>コンボ ボックスのフィルター済み li 要素を表すオブジェクトのある配列を取得します。</description>
+      <codeSamples><![CDATA[ 
+$(".selector").igCombo("filteredItems"); 
+      ]]></codeSamples>
+      <returns returnType="array">				次のメンバーを含むオブジェクトのある null または配列。データ - 関連データ、要素 - li の jquery 要素。</returns>
+    </method>
+    <method name="index">
+      <description>指定したインデックスでドロップダウン リストのリスト項目を選択します。</description>
+      <codeSamples>
+        <![CDATA[ 
+$(".selector").igCombo("index", 3);
+
+$(".selector").igCombo("index", {
+  // Closes the drop down list after the selection.
+  closeDropDown: true,
+  // Focus combo after the selection.
+  focusCombo: true,
+  // Selects the item without losing other selection. Works only when multi selection is enabled.
+  additive: true,
+  // Keeps input text unchanged after the selection. By default input text is updated.
+  keepInputText: true,
+  // Keeps highlighting unchanged after the selection. By default highlighting is removed.
+  keepHighlighting: true,
+  // Keeps current navigation item unchanged after the selection. By default the navigation item is changed to the new selected item.
+  keepNavItem: true,
+  // Keeps current scroll position. By default the scroll position will change so that the last selected item is visible.
+  keepScrollPosition: true,
+  // Calling the method with this param set to "true" will trigger selection changed event.
+}, true);
+      ]]>
+      </codeSamples>
+      <param name="index" type="object" optional="true">				選択項目のインデックスまたはインデックスの配列。</param>
+      <param name="options" type="object" optional="true">				この api メソッドの動作を制御するオプション セットのあるオブジェクト。<![CDATA[<br/>]]>					closeDropDown (boolean): 選択後にドロップ ダウン リストを閉じるために true に設定します。<![CDATA[<br/>]]>					focusCombo (boolean): 選択後にコンボをフォーカスするために true に設定します。<![CDATA[<br/>]]>					additive (boolean): その他の選択を失わずに項目を選択するには true に設定します。複数選択が有効な場合のみ影響します。<![CDATA[<br/>]]>					keepFiltering (boolean): 選択後にコンボでフィルター設定を保持するために true に設定します。デフォルトでフィルター条件はクリアされます。<![CDATA[<br/>]]>					keepInputText (boolean): 選択した後、入力テキストを変更しない場合 true に設定します。デフォルトでは、入力テキストは更新されます。<![CDATA[<br/>]]>					keepHighlighting (boolean): 選択した後、強調表示を変更しない場合は true に設定します。デフォルトで、強調表示は解除されます。<![CDATA[<br/>]]>					keepNavItem (boolean): 選択した後、現在のナビゲーション項目を変更しない場合は true に設定します。デフォルトで、ナビゲーション項目は新しく選択した項目に変更されます。</param>
+      <param name="event" type="object" optional="true">				このアクションを発生させたブラウザー イベントを示します (API 以外)。このパラメーターが true に設定されている場合、メソッドを呼び出すと、selectionChanged イベントがトリガーされます。</param>
+      <returns returnType="object">				この igCombo への参照、または index パラメーターが提供される場合、インデックスの配列を返します。</returns>
+    </method>
+    <method name="isIndexSelected">
+      <description>指定したインデックスにあるデータ ソースのレコードを表す li が選択されるかどうかを確認します。</description>
+      <codeSamples><![CDATA[ 
+$(".selector").igCombo("indexisIndexSelected", 2);
+      ]]></codeSamples>
+      <param name="index" type="object" optional="false">				データ ソース レコードのインデックス。</param>
+      <returns returnType="bool">				項目が選択されるかどうかを表すブール値を返します。</returns>
+    </method>
+    <method name="isSelected">
+      <description>指定した li が選択されるかどうかを確認します。</description>
+      <codeSamples><![CDATA[ 
+var isSelected = $(".selector").igCombo("isSelected", item);       ]]></codeSamples>
+      <param name="$item" type="object" optional="false">				選択されるかどうかを確認する項目を持つ jQuery オブジェクト。</param>
+      <returns returnType="bool">				項目が選択されるかどうかを表すブール値を返します。</returns>
+    </method>
+    <method name="isValueSelected">
+      <description>指定した値を持つ li が選択されるかどうかを確認します。</description>
+      <codeSamples><![CDATA[ 
+$(".selector").igCombo("isValueSelected", value);
+      ]]></codeSamples>
+      <param name="value" type="object" optional="false">				選択された場合にテストされる項目の valueKey プロパティに一致する値。</param>
+      <returns returnType="bool">				項目が選択されるかどうかを表すブール値を返します。</returns>
+    </method>
+    <method name="items">
+      <description>コンボ ボックスの li 要素を表すオブジェクトのある配列を取得します。</description>
+      <codeSamples><![CDATA[ 
+$(".selector").igCombo("items");
+      ]]></codeSamples>
+      <returns returnType="array">				次のメンバーを含むオブジェクトのある null または配列。データ - 関連データ、要素 - li の jquery 要素。</returns>
+    </method>
+    <method name="itemsFromElement">
+      <description>コンボで要素によって指定された li 要素を表すオブジェクトを取得します。</description>
+      <codeSamples><![CDATA[ 
+$(".selector").igCombo("itemsFromElement", element);
+      ]]></codeSamples>
+      <param name="$element" type="object" optional="false">				ドロップダウン リスト項目要素を持つ jQuery オブジェクト。</param>
+      <returns returnType="object">				指定した項目が見つからない場合は null。単一の要素が提供された場合、オブジェクト。複数の要素が提供された場合、オブジェクトの配列。オブジェクトは以下のメンバーを含みます: data - 関連するデータ, element - li の jQuery 要素。</returns>
+    </method>
+    <method name="itemsFromIndex">
+      <description>コンボでインデックスによって指定された li 要素を表すオブジェクトを取得します。</description>
+      <codeSamples><![CDATA[ 
+$(".selector").igCombo("itemsFromIndex", 0);
+      ]]></codeSamples>
+      <param name="index" type="number" optional="false">				ドロップダウン リストの項目のインデックスまたはインデックスの配列。</param>
+      <returns returnType="object">				指定した項目が見つからない場合は null。単一の要素が提供された場合、オブジェクト。複数の要素が提供された場合、オブジェクトの配列。オブジェクトは以下のメンバーを含みます: data - 関連するデータ, element - li の jQuery 要素。</returns>
+    </method>
+    <method name="itemsFromValue">
+      <description>コンボで値によって指定された li 要素を表すオブジェクトを取得します。</description>
+      <codeSamples><![CDATA[ 
+$(".selector").igCombo("itemsFromValue", value);
+      ]]></codeSamples>
+      <param name="value" type="object" optional="false">				ドロップダウン リストの項目の値または値の配列。</param>
+      <returns returnType="object">				指定した項目が見つからない場合は null。単一の要素が提供された場合、オブジェクト。複数の要素が提供された場合、オブジェクトの配列。オブジェクトは以下のメンバーを含みます: data - 関連するデータ, element - li の jQuery 要素。</returns>
+    </method>
+    <method name="list">
+      <description>項目のリストを持つコンテナーの jQuery オブジェクトを取得します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="object">				jQuery リスト コンテナー オブジェクトへの参照を返します。</returns>
+    </method>
+    <method name="listItems">
+      <description>コンボ ドロップダウン リストですべての描画されるリスト項目を表す jQuery オブジェクトを取得します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="object">				コンボ ドロップダウン リストですべての描画されるリスト項目を表す jQuery オブジェクトへの参照を返します。</returns>
+    </method>
+    <method name="listScrollTop">
+      <description>項目のドロップダウン リストをスクロールする HTML 要素の scrollTop 属性を取得します。<![CDATA[<br/>]]>returnType="number|object" パラメーターが未定義の場合、scrollTop を返します。それ以外の場合は、この igCombo への参照を返します。</description>
+      <codeSamples><![CDATA[
+var scrollTop =  $(".selector").igCombo("listScrollTop");   
+      ]]></codeSamples>
+      <param name="value" type="number" optional="true">				リストの scrollTop の新しい値。注: リストが閉じて新しい値が提供された場合、openDropDown() は自動的に呼び出されます。</param>
+    </method>
+    <method name="openDropDown">
+      <description>ドロップダウンを開きます。</description>
+      <codeSamples><![CDATA[ 
+var scrollTop =  $(".selector").igCombo("openDropDown");
+      ]]></codeSamples>
+      <param name="callback" type="function" optional="true">				開くアニメーションが完了したときに実行するコールバック関数を指定します。</param>
+      <param name="focusCombo" type="object" optional="true">				このアクションを発生させたブラウザー イベントを示します (API 以外)。このパラメーターが true に設定されている場合、メソッドを呼び出すと、dropDownOpened イベントがトリガーされます。</param>
+      <param name="event" type="bool" optional="true">				False に設定すると、ドロップダウンが開いた後にコンボのテキスト入力にフォーカスを設定しません。デフォルトで、コンボの入力はフォーカス付きです。</param>
+      <returns returnType="object">				この igCombo への参照を返します。</returns>
+    </method>
+    <method name="positionDropDown">
+      <description>ドロップダウンをコンボ入力の下へ位置変更します。ドロップダウンが本体に添付されている場合のみ影響します。</description>
+      <codeSamples>
+        <![CDATA[ 
+$(".selector").igCombo("positionDropDown");
+      ]]>
+      </codeSamples>
+      <returns returnType="object">このコンボへの参照を返します。</returns>
+    </method>
+    <method name="refreshValue">
+      <description>igCombo 入力フィールドの現在テキストに基づいて igCombo 値の更新を実行します。<![CDATA[<br/>]]>更新は allowCustomValue=true の場合に使用されます。<![CDATA[<br/>]]>更新は現在のテキストを取得し、選択が適用されずに allowCustomValue=true の場合、igCombo の値として設定します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="object">このコンボへの参照を返します。</returns>
+    </method>
+    <method name="select">
+      <description>ドロップダウン リストのリスト項目を選択します。</description>
+      <codeSamples><![CDATA[ 
+var scrollTop =  $(".selector").igCombo("select", item, {
+        closeDropDown: true,
+				focusCombo: true,
+				keepFiltering: true,
+				keepInputText: true,
+        keepHighlighting: true,
+				keepNavItem: true
+			});
+      ]]></codeSamples>
+      <param name="$items" type="object" optional="false">				選択する項目を持つ jQuery オブジェクト。</param>
+      <param name="options" type="object" optional="true">				この api メソッドの動作を制御するオプション セットのあるオブジェクト。<![CDATA[<br/>]]>					closeDropDown (boolean): 選択後にドロップ ダウン リストを閉じるために true に設定します。<![CDATA[<br/>]]>					focusCombo (boolean): 選択後にコンボをフォーカスするために true に設定します。<![CDATA[<br/>]]>					additive (boolean): その他の選択を失わずに項目を選択するには true に設定します。複数選択が有効な場合のみ影響します。<![CDATA[<br/>]]>					keepFiltering (boolean): 選択後にコンボでフィルター設定を保持するために true に設定します。デフォルトでフィルター条件はクリアされます。<![CDATA[<br/>]]>					keepInputText (boolean): 選択した後、入力テキストを変更しない場合 true に設定します。デフォルトでは、入力テキストは更新されます。<![CDATA[<br/>]]>					keepHighlighting (boolean): 選択した後、強調表示を変更しない場合は true に設定します。デフォルトで、強調表示は解除されます。<![CDATA[<br/>]]>					keepNavItem (boolean): 選択した後、現在のナビゲーション項目を変更しない場合は true に設定します。デフォルトで、ナビゲーション項目は新しく選択した項目に変更されます。</param>
+      <param name="event" type="object" optional="true">				このアクションを発生させたブラウザー イベントを示します (API 以外)。このパラメーターが true に設定されている場合、メソッドを呼び出すと、selectionChanged イベントがトリガーされます。</param>
+      <returns returnType="object">				この igCombo への参照を返します。</returns>
+    </method>
+    <method name="selectAll">
+      <description>ドロップダウン リストのすべての項目を選択します。</description>
+      <codeSamples><![CDATA[ 
+var scrollTop =  $(".selector").igCombo("selectAll");
+
+      ]]></codeSamples>
+      <param name="options" type="object" optional="true">				この api メソッドの動作を制御するオプション セットのあるオブジェクト。<![CDATA[<br/>]]>					closeDropDown (boolean): 選択後にドロップ ダウン リストを閉じるために true に設定します。<![CDATA[<br/>]]>					focusCombo (boolean): 選択後にコンボをフォーカスするために true に設定します。<![CDATA[<br/>]]>					keepFiltering (boolean): 選択後にコンボでフィルター設定を保持するために true に設定します。デフォルトでフィルター条件はクリアされます。<![CDATA[<br/>]]>					keepInputText (boolean): 選択した後、入力テキストを変更しない場合 true に設定します。デフォルトでは、入力テキストは更新されます。<![CDATA[<br/>]]>					keepHighlighting (boolean): 選択した後、強調表示を変更しない場合は true に設定します。デフォルトで、強調表示は解除されます。<![CDATA[<br/>]]>					keepNavItem (boolean): 選択した後、現在のナビゲーション項目を変更しない場合は true に設定します。デフォルトで、ナビゲーション項目は新しく選択した項目に変更されます。</param>
+      <param name="event" type="object" optional="true">				このアクションを発生させたブラウザー イベントを示します (API 以外)。このパラメーターが true に設定されている場合、メソッドを呼び出すと、selectionChanged イベントがトリガーされます。</param>
+      <returns returnType="object">				この igCombo への参照を返します。</returns>
+    </method>
+    <method name="selectedItems">
+      <description>コンボ ボックスの選択されている li 要素を表すオブジェクトのある配列を取得します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="array">				次のメンバーを含むオブジェクトのある null または配列。データ - 関連データ、要素 - li の jquery 要素。</returns>
+    </method>
+    <method name="text">
+      <description>テキスト入力フィールドのテキストを取得または設定します。<![CDATA[<br/>]]>returnType="string|object"。パラメーターが未定義の場合、フィールドの現在のテキストが戻されます。それ以外の場合は、この igCombo への参照を返します。</description>
+      <codeSamples><![CDATA[ 
+var text = $(".selector").igCombo("text");  
+
+$(".selector").igCombo("text", "Orange");      ]]></codeSamples>
+      <param name="text" type="string" optional="true">				コンボの入力フィールドの新しいテキスト値。</param>
+    </method>
+    <method name="textInput">
+      <description>コンボ ウィジェットと関連づけられたテキスト入力の jQuery オブジェクトを取得します。</description>
+      <codeSamples><![CDATA[ 
+var text = $(".selector").igCombo("textInput");
+      ]]></codeSamples>
+      <returns returnType="object">				jQuery 入力オブジェクトへの参照を返します。</returns>
+    </method>
+    <method name="validate">
+      <description>トリガーを検証します。</description>
+      <codeSamples><![CDATA[ 
+$(".selector").igCombo("validate");         ]]></codeSamples>
+      <returns returnType="bool">すべてのチェックが成功した場合は True。検証が有効になっていない場合、null 値が可能です。</returns>
+    </method>
+    <method name="validator">
+      <description>igCombo が使用する igValidator への参照を取得します。</description>
+      <codeSamples><![CDATA[ 
+var validator = $(".selector").igCombo("validator");        ]]></codeSamples>
+      <param name="destroy" type="bool" optional="true">				バリデーターの破棄を要求します。</param>
+      <returns returnType="object">				igValidator への参照または null を返します。</returns>
+    </method>
+    <method name="value">
+      <description>指定した値または値の配列でドロップダウン リストのリスト項目を選択します。パラメーターを渡さないで呼び出される場合、選択された項目の値を返します。複数選択が有効の場合、選択された値の配列を返します。</description>
+      <codeSamples><![CDATA[ 
+var value = $(".selector").igCombo("value");  
+      ]]></codeSamples>
+      <param name="value" type="object" optional="true">				選択される項目/項目の valueKey プロパティに一致する値または値の配列。</param>
+      <param name="options" type="object" optional="true">				この api メソッドの動作を制御するオプション セットのあるオブジェクト。<![CDATA[<br/>]]>					closeDropDown (boolean): 選択後にドロップ ダウン リストを閉じるために true に設定します。<![CDATA[<br/>]]>					focusCombo (boolean): 選択後にコンボをフォーカスするために true に設定します。<![CDATA[<br/>]]>					additive (boolean): その他の選択を失わずに項目を選択するには true に設定します。複数選択が有効な場合のみ影響します。<![CDATA[<br/>]]>					keepFiltering (boolean): 選択後にコンボでフィルター設定を保持するために true に設定します。デフォルトでフィルター条件はクリアされます。<![CDATA[<br/>]]>					keepInputText (boolean): 選択した後、入力テキストを変更しない場合 true に設定します。デフォルトでは、入力テキストは更新されます。<![CDATA[<br/>]]>					keepHighlighting (boolean): 選択した後、強調表示を変更しない場合は true に設定します。デフォルトで、強調表示は解除されます。<![CDATA[<br/>]]>					keepNavItem (boolean): 選択した後、現在のナビゲーション項目を変更しない場合は true に設定します。デフォルトで、ナビゲーション項目は新しく選択した項目に変更されます。</param>
+      <param name="event" type="object" optional="true">				このアクションを発生させたブラウザー イベントを示します (API 以外)。このパラメーターが true に設定されている場合、メソッドを呼び出すと、selectionChanged イベントがトリガーされます。</param>
+      <returns returnType="object">				この igCombo への参照、または value パラメーターが提供される場合、値の配列を返します。</returns>
+    </method>
+    <method name="valueInput">
+      <description>コンボ ウィジェットと関連づけられた値入力の jQuery オブジェクトを取得します。</description>
+      <codeSamples><![CDATA[ 
+var text = $(".selector").igCombo("valueInput");
+      ]]></codeSamples>
+      <returns returnType="object">				jQuery 入力オブジェクトへの参照を返します。</returns>
+    </method>
+  </methods>
+</widget>

@@ -1,0 +1,1338 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<widget name="ui.igBulletGraph" version="16.1.20161.156">
+  <overview>
+    <description><![CDATA[
+      igBulletGraph コントロールは、ブレット グラフでデータを視覚化する Ignite UI コントロールです。このコントロールは、複数の他のメジャーと比較した主要なメジャーをリニア デザインでシンプルに表示します。
+       ]]></description>
+    <screenshot src="images/igBulletGraph.png" />
+    <codeSamples><![CDATA[ 
+<!DOCTYPE html>
+<html>
+<head> 
+
+    <!-- Ignite UI Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <!-- Used to style the API Viewer and Explorer UI -->
+    <link href="../../css/apiviewer.css" rel="stylesheet" type="text/css" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
+
+</head>
+<body>   
+    <div id="bulletgraph" ></div>
+
+    <script type="text/javascript">
+        $(function () {
+            $("#bulletgraph").igBulletGraph({
+                height: "80px",
+                width: "100%",
+                minimumValue: 0,  
+                maximumValue: 30,  
+                value: 26,
+                targetValue: 22,
+                ranges: [
+                    {
+                        name: 'bad',
+                        startValue: 0,
+                        endValue: 14
+                    },
+                    {
+                        name: 'acceptable',
+                        startValue: 14,
+                        endValue: 25
+                    },
+                    {
+                        name: 'good',
+                        startValue: 25,
+                        endValue: 30
+                    }],
+                transitionDuration: 1000,
+                formatLabel: function (evt, ui) {
+                        ui.label = ui.label+"K";
+                    }
+            });
+        });
+    </script>
+</body>
+</html>
+    ]]></codeSamples>
+    <relatedSamples>
+      <link title="基本構成" src="http://jp.igniteui.com/bullet-graph/basic-configuration" />
+      <link title="垂直方向" src="http://jp.igniteui.com/bullet-graph/vertical-orientation" />
+    </relatedSamples>
+    <relatedTopics>
+      <link title="igBulletGraph の概要" src="http://jp.igniteui.com/help/igbulletgraph-overview" />
+      <link title="igBulletGraph の HTML ページへの追加" src="http://jp.igniteui.com/help/igbulletgraph-adding-to-an-html-page" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.8.3.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.dv.simple.core.js</dependency>
+    <dependency>infragistics.gauge_bulletgraph.js</dependency>
+  </dependencies>
+  <options>
+    <option name="backingBrush" type="string" defValue="null">
+      <description>ブレット グラフのバッキングを塗りつぶすために使用するブラシを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    backingBrush: "#164F6D"
+});
+
+// Get
+var backingBrush = $(".selector").igBulletGraph("option", "backingBrush");
+
+// Set
+$(".selector").igBulletGraph("option", "backingBrush", "#164F6D");
+      ]]></codeSamples>
+    </option>
+    <option name="backingInnerExtent" type="number" defValue="0">
+      <description>ブレット グラフ バッキングの内側範囲を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    backingInnerExtent: 0.3
+});
+
+// Get
+var backingInnerExtent = $(".selector").igBulletGraph("option", "backingInnerExtent");
+
+// Set
+$(".selector").igBulletGraph("option", "backingInnerExtent", 0.3); 
+      ]]></codeSamples>
+    </option>
+    <option name="backingOuterExtent" type="number" defValue="1">
+      <description>ブレット グラフ バッキングの外側範囲を取得または設定します。</description>
+      <codeSamples><![CDATA[
+// Initialize
+$(".selector").igBulletGraph({
+    backingOuterExtent: 0.65
+});
+
+// Get
+var backingOuterExtent = $(".selector").igBulletGraph("option", "backingOuterExtent");
+
+// Set
+$(".selector").igBulletGraph("option", "backingOuterExtent", 0.65);
+      ]]></codeSamples>
+    </option>
+    <option name="backingOutline" type="string" defValue="null">
+      <description>バッキングのアウトラインを使用するブラシを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    backingOutline: "#164F6D"
+});
+
+// Get
+var backingOutline = $(".selector").igBulletGraph("option", "backingOutline");
+
+// Set
+$(".selector").igBulletGraph("option", "backingOutline", "#164F6D");
+       ]]></codeSamples>
+    </option>
+    <option name="backingStrokeThickness" type="number" defValue="2">
+      <description>バッキング アウトラインのストロークの太さを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    backingStrokeThickness: 3
+});
+
+// Get
+var backingStrokeThickness = $(".selector").igBulletGraph("option", "backingStrokeThickness");
+
+// Set
+$(".selector").igBulletGraph("option", "backingStrokeThickness", 3);
+      ]]></codeSamples>
+    </option>
+    <option name="font" type="string" defValue="null">
+      <description>フォントを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    font: "20px Georgia"
+});
+
+// Get
+var font = $(".selector").igBulletGraph("option", "font");
+
+// Set
+$(".selector").igBulletGraph("option", "font", "20px Georgia");
+      ]]></codeSamples>
+    </option>
+    <option name="fontBrush" type="string" defValue="null">
+      <description>ラベル フォントを使用するためのブラシを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    fontBrush: "#164F6D"
+});
+
+// Get
+var fontBrush = $(".selector").igBulletGraph("option", "fontBrush");
+
+// Set
+$(".selector").igBulletGraph("option", "fontBrush", "#164F6D"); 
+      ]]></codeSamples>
+    </option>
+    <option name="height" type="enumeration" defValue="null">
+      <choices>
+        <type name="string">
+          <description>ウィジェットの高さはピクセル (px) およびパーセント (%) で設定できます (%)。</description>
+        </type>
+        <type name="number">
+          <description>ウィジェットの高さは数値として設定できます。</description>
+        </type>
+      </choices>
+      <description>ゲージの高さ。ピクセル、文字列 (px)、またはパーセンテージ (%) で数字として設定できます。</description>
+      <codeSamples>
+        <![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    height: "150px"
+});
+
+// Get
+var height = $(".selector").igBulletGraph("option", "height");
+
+// Set
+$(".selector").igBulletGraph("option", "height", "150px");
+      ]]>
+      </codeSamples>
+    </option>
+    <option name="interval" type="number" defValue="0">
+      <description>スケールに使用する間隔を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    interval: 15
+});
+
+// Get
+var interval = $(".selector").igBulletGraph("option", "interval");
+
+// Set
+$(".selector").igBulletGraph("option", "interval", 15);
+      ]]></codeSamples>
+    </option>
+    <option name="isScaleInverted" type="bool" defValue="false">
+      <description>スケールが反転されるかどうかを示す値を取得または設定します。<![CDATA[<br/>]]>	スケールが反転された場合、スケール値が右から左へ増加します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    isScaleInverted: true
+});
+
+// Get
+var isScaleInverted = $(".selector").igBulletGraph("option", "isScaleInverted");
+
+// Set
+$(".selector").igBulletGraph("option", "isScaleInverted", true);
+      ]]></codeSamples>
+    </option>
+    <option name="labelExtent" type="number" defValue="0">
+      <description>スケールの下から計測される、0 から 1 の値でラベルを配置する位置を取得または設定します。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、ブレット グラフのラベルを非表示できます。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    labelExtent: 0.65
+});
+
+// Get
+var labelExtent = $(".selector").igBulletGraph("option", "labelExtent");
+
+// Set
+$(".selector").igBulletGraph("option", "labelExtent", 0.65);
+      ]]></codeSamples>
+    </option>
+    <option name="labelInterval" type="number" defValue="0">
+      <description>ラベルの描画に使用する間隔を取得または設定します。このデフォルトは、スケールの目盛と同じ間隔です。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    labelInterval: 15
+});
+
+// Get
+var labelInterval = $(".selector").igBulletGraph("option", "labelInterval");
+
+// Set
+$(".selector").igBulletGraph("option", "labelInterval", 15);
+      ]]></codeSamples>
+    </option>
+    <option name="labelsPostInitial" type="number" defValue="0">
+      <description>ラベルの追加を開始するための値で、スケールの MinimumValue に追加されます。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    labelsPostInitial: 5000
+});
+
+// Get
+var labelsPostInitial = $(".selector").igBulletGraph("option", "labelsPostInitial");
+
+// Set
+$(".selector").igBulletGraph("option", "labelsPostInitial", 5000);
+      ]]></codeSamples>
+    </option>
+    <option name="labelsPreTerminal" type="number" defValue="0">
+      <description>スケールの MaximumValue から差し引かれた、ラベルの追加を停止する値。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    labelsPreTerminal: 5000
+});
+
+// Get
+var labelsPreTerminal = $(".selector").igBulletGraph("option", "labelsPreTerminal");
+
+// Set
+$(".selector").igBulletGraph("option", "labelsPreTerminal", 5000);
+      ]]></codeSamples>
+    </option>
+    <option name="maximumValue" type="number" defValue="100">
+      <description>スケールの最大値を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    maximumValue: 5000
+});
+
+// Get
+var maximumValue = $(".selector").igBulletGraph("option", "maximumValue");
+
+// Set
+$(".selector").igBulletGraph("option", "maximumValue", 5000);
+      ]]></codeSamples>
+    </option>
+    <option name="minimumValue" type="number" defValue="0">
+      <description>スケールの最小値を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    minimumValue: 500
+});
+
+// Get
+var minimumValue = $(".selector").igBulletGraph("option", "minimumValue");
+
+// Set
+$(".selector").igBulletGraph("option", "minimumValue", 500);
+      ]]></codeSamples>
+    </option>
+    <option name="minorTickBrush" type="string" defValue="null">
+      <description>副目盛に使用するブラシを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    minorTickBrush: "blue"
+});
+
+// Get
+var minorTickBrush = $(".selector").igBulletGraph("option", "minorTickBrush");
+
+// Set
+$(".selector").igBulletGraph("option", "minorTickBrush", "blue");
+      ]]></codeSamples>
+    </option>
+    <option name="minorTickCount" type="number" defValue="3">
+      <description>2 つの主要目盛間の補助目盛の数を取得または設定します。</description>
+      <codeSamples><![CDATA[
+// Initialize
+$(".selector").igBulletGraph({
+    minorTickCount: 5
+});
+
+// Get
+var minorTickCount = $(".selector").igBulletGraph("option", "minorTickCount");
+
+// Set
+$(".selector").igBulletGraph("option", "minorTickCount", 5);
+      ]]></codeSamples>
+    </option>
+    <option name="minorTickEndExtent" type="number" defValue="0.2">
+      <description>ブレットグラフの前/下から計測される、0 から 1 の値で副目盛の描画を停止する位置を取得または設定します。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、ブレットグラフの標準サイズを超えて拡張できます。</description>
+      <codeSamples><![CDATA[
+// Initialize
+$(".selector").igBulletGraph({
+    minorTickEndExtent: .5
+});
+
+// Get
+var minorTickEndExtent = $(".selector").igBulletGraph("option", "minorTickEndExtent");
+
+// Set
+$(".selector").igBulletGraph("option", "minorTickEndExtent", .5);
+      ]]></codeSamples>
+    </option>
+    <option name="minorTickStartExtent" type="number" defValue="0.06">
+      <description>ブレットグラフの前/下から計測された、0 から 1 の値で副目盛の描画を開始する位置を取得または設定します。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、ブレットグラフの標準サイズを超えて拡張できます。</description>
+      <codeSamples><![CDATA[
+// Initialize
+$(".selector").igBulletGraph({
+    minorTickStartExtent: .05
+});
+
+// Get
+var minorTickStartExtent = $(".selector").igBulletGraph("option", "minorTickStartExtent");
+
+// Set
+$(".selector").igBulletGraph("option", "minorTickStartExtent", .05);
+       ]]></codeSamples>
+    </option>
+    <option name="minorTickStrokeThickness" type="number" defValue="1">
+      <description>副メモリを描画がする際に使用するストロークの太さを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    minorTickStrokeThickness: 4
+});
+
+// Get
+var minorTickStrokeThickness = $(".selector").igBulletGraph("option", "minorTickStrokeThickness");
+
+// Set
+$(".selector").igBulletGraph("option", "minorTickStrokeThickness", 4);
+      ]]></codeSamples>
+    </option>
+    <option name="orientation" type="enumeration" defValue="horizontal">
+      <choices>
+        <choice name="horizontal" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="vertical" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>スケールの向きを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    orientation: "vertical"
+});
+
+// Get
+var orientation = $(".selector").igBulletGraph("option", "orientation");
+
+// Set
+$(".selector").igBulletGraph("option", "orientation", "vertical");
+      ]]></codeSamples>
+    </option>
+    <option name="pixelScalingRatio" type="number" defValue="0">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="rangeBrushes" type="object" defValue="null">
+      <description>ブレット グラフ範囲のパレットとして使用されるブラシのコレクションを取得または設定します。<![CDATA[<br/>]]>	提供された値は、css 色文字列またはグラデーションを定義する JavaScript オブジェクトの配列である必要があります。最初の要素は、コレクションの補間モードを指定する RGB または HSV の文字列に設定するオプションがあります。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    rangeBrushes: ["#164F6D", "green", "#AF3", "yellow"],
+});
+
+// Get
+var rangeBrushes = $(".selector").igBulletGraph("option", "rangeBrushes");
+
+// Set
+$(".selector").igBulletGraph("option", "rangeBrushes", ["#164F6D", "green", "#AF3", "yellow"]);
+      ]]></codeSamples>
+    </option>
+    <option name="rangeInnerExtent" type="number" defValue="0.2">
+      <description>0 から 1 の値でコントロールの前と下から計測された、描画を開始する位置を取得または設定します。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、ブレットグラフの標準サイズを超えて拡張できます。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    rangeInnerExtent: 0.4,
+});
+
+// Get
+var rangeInnerExtent = $(".selector").igBulletGraph("option", "rangeInnerExtent");
+
+// Set
+$(".selector").igBulletGraph("option", "rangeInnerExtent", 0.4);
+      ]]></codeSamples>
+    </option>
+    <option name="rangeOuterExtent" type="number" defValue="0.95">
+      <description>ブレットグラフの前/下から計測された、0 から 1 の値で範囲の描画を停止する位置を取得または設定します。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、ブレットグラフの標準サイズを超えて拡張できます。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    rangeOuterExtent: 0.4,
+});
+
+// Get
+var rangeOuterExtent = $(".selector").igBulletGraph("option", "rangeOuterExtent");
+
+// Set
+$(".selector").igBulletGraph("option", "rangeOuterExtent", 0.4);
+      ]]></codeSamples>
+    </option>
+    <option name="rangeOutlines" type="object" defValue="null">
+      <description>ブレット グラフ アウトラインのパレットとして使用されるブラシのコレクションを取得または設定します。<![CDATA[<br/>]]>	提供された値は、css 色文字列またはグラデーションを定義する JavaScript オブジェクトの配列である必要があります。最初の要素は、コレクションの補間モードを指定する RGB または HSV の文字列に設定するオプションがあります。</description>
+      <codeSamples><![CDATA[
+// Initialize
+$(".selector").igBulletGraph({
+    rangeOutlines: ["#164F6D", "green", "#AF3", "yellow"],
+});
+
+// Get
+var rangeOutlines = $(".selector").igBulletGraph("option", "rangeOutlines");
+
+// Set
+$(".selector").igBulletGraph("option", "rangeOutlines", ["#164F6D", "green", "#AF3", "yellow"]);
+      ]]></codeSamples>
+    </option>
+    <option name="ranges" type="array" elementType="object" defValue="[]">
+      <description>ブレット グラフで描画するためのスケールの範囲を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    ranges: [
+                    {
+                        name: 'bad',
+                        startValue: 0,
+                        endValue: 50
+                    },
+                    {
+                        name: 'acceptable',
+                        startValue: 50,
+                        endValue: 80
+                    },
+                    {
+                        name: 'good',
+                        startValue: 80,
+                        endValue: 100
+                    }
+    ]
+});
+
+// Get
+var ranges = $(".selector").igBulletGraph("option", "ranges");
+
+// Set
+$(".selector").igBulletGraph("option", "ranges", [
+                    {
+                        name: 'bad',
+                        startValue: 0,
+                        endValue: 50
+                    },
+                    {
+                        name: 'acceptable',
+                        startValue: 50,
+                        endValue: 80
+                    },
+                    {
+                        name: 'good',
+                        startValue: 80,
+                        endValue: 100
+                    }
+]);
+      ]]></codeSamples>
+      <children>
+        <option name="brush" type="string" defValue="null">
+          <description>範囲を塗りつぶすために使用するブラシを取得または設定します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igBulletGraph({
+    ranges: [
+        { name: "range1", brush: "rgba(164, 189, 41, 1)" }
+    ]
+});
+
+//Get
+var ranges = $(".selector").igBulletGraph("option", "ranges");
+var brush = ranges[0].brush;
+
+//Set
+$(".selector").igBulletGraph("option", "ranges", [{name: "range1", brush:"red" }]);
+          ]]></codeSamples>
+        </option>
+        <option name="endValue" type="number" defValue="0">
+          <description>スケールに沿って範囲を終了する値を取得または設定します。</description>
+          <codeSamples>
+            <![CDATA[ 
+//Initialize
+$(".selector").igBulletGraph({
+    ranges: [
+        { name: "range1", endValue: 50 }
+    ]
+});
+
+//Get
+var ranges = $(".selector").igBulletGraph("option", "ranges");
+var endValue = ranges[0].endValue;
+
+//Set
+$(".selector").igBulletGraph("option", "ranges", [{name: "range1", endValue: 50 }]);
+          ]]>
+          </codeSamples>
+        </option>
+        <option name="innerEndExtent" type="number" defValue="0">
+          <description>範囲の内側の移動を描画を終了するゲージの前/下からの距離 (0 から 1) を取得または設定します。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、ブレットグラフの標準幅/高さを超えて拡張できます。</description>
+          <codeSamples>
+            <![CDATA[ 
+//Initialize
+$(".selector").igBulletGraph({
+    ranges: [
+        { name: "range1", innerEndExtent: 0.2 }
+    ]
+});
+
+//Get
+var ranges = $(".selector").igBulletGraph("option", "ranges");
+var innerEndExtent = ranges[0].innerEndExtent;
+
+//Set
+$(".selector").igBulletGraph("option", "ranges", [{name: "range1", innerEndExtent: 0.2 }]);
+          ]]>
+          </codeSamples>
+        </option>
+        <option name="innerStartExtent" type="number" defValue="0">
+          <description>範囲の内側の移動を描画を開始するゲージの前/下からの距離 (0 から 1) を取得または設定します。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、ブレットグラフの標準幅/高さを超えて拡張できます。</description>
+          <codeSamples>
+            <![CDATA[ 
+//Initialize
+$(".selector").igBulletGraph({
+    ranges: [
+        { name: "range1", innerStartExtent: 0.2 }
+    ]
+});
+
+//Get
+var ranges = $(".selector").igBulletGraph("option", "ranges");
+var innerStartExtent = ranges[0].innerStartExtent;
+
+//Set
+$(".selector").igBulletGraph("option", "ranges", [{name: "range1", innerStartExtent: 0.2 }]);
+          ]]>
+          </codeSamples>
+        </option>
+        <option name="name" type="string" defValue="null">
+          <description>範囲の名前を取得または設定します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igBulletGraph({
+    ranges: [
+        { name: "range1" }
+    ]
+});
+
+//Get
+var ranges = $(".selector").igBulletGraph("option", "ranges");
+var name = ranges[0].name;
+          ]]></codeSamples>
+        </option>
+        <option name="outerEndExtent" type="number" defValue="0">
+          <description>範囲の外側の移動を描画を終了するゲージの前/下からの距離 (0 から 1) を取得または設定します。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、ブレットグラフの標準幅/高さを超えて拡張できます。</description>
+          <codeSamples>
+            <![CDATA[ 
+//Initialize
+$(".selector").igBulletGraph({
+    ranges: [
+        { name: "range1", outerEndExtent: 0.8 }
+    ]
+});
+
+//Get
+var ranges = $(".selector").igBulletGraph("option", "ranges");
+var outerEndExtent = ranges[0].outerEndExtent;
+
+//Set
+$(".selector").igBulletGraph("option", "ranges", [{name: "range1", outerEndExtent: 0.8 }]);
+          ]]>
+          </codeSamples>
+        </option>
+        <option name="outerStartExtent" type="number" defValue="0">
+          <description>範囲の外部スイープの描画を開始する、ブレットグラフの前/下から計測された距離 (0 から 1) を取得または設定します。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、ブレットグラフの標準幅/高さを超えて拡張できます。</description>
+          <codeSamples>
+            <![CDATA[ 
+//Initialize
+$(".selector").igBulletGraph({
+    ranges: [
+        { name: "range1", outerStartExtent: 0.8 }
+    ]
+});
+
+//Get
+var ranges = $(".selector").igBulletGraph("option", "ranges");
+var outerStartExtent = ranges[0].outerStartExtent;
+
+//Set
+$(".selector").igBulletGraph("option", "ranges", [{name: "range1", outerStartExtent: 0.8 }]);
+          ]]>
+          </codeSamples>
+        </option>
+        <option name="outline" type="string" defValue="null">
+          <description>範囲を描画する際に使用するアウトラインを取得または設定します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igBulletGraph({
+    ranges: [
+        { name: "range1", outline: "green" }
+    ]
+});
+
+//Get
+var ranges = $(".selector").igBulletGraph("option", "ranges");
+var outline = ranges[0].outline;
+
+//Set
+$(".selector").igBulletGraph("option", "ranges", [{ name: "range1", outline: "green" }]);
+          ]]></codeSamples>
+        </option>
+        <option name="startValue" type="number" defValue="0">
+          <description>スケールに沿って範囲を開始する値を取得または設定します。</description>
+          <codeSamples>
+            <![CDATA[ 
+//Initialize
+$(".selector").igBulletGraph({
+    ranges: [
+        { name: "range1", startValue: 20 }
+    ]
+});
+
+//Get
+var ranges = $(".selector").igBulletGraph("option", "ranges");
+var startValue = ranges[0].startValue;
+
+//Set
+$(".selector").igBulletGraph("option", "ranges", [{name: "range1", startValue: 20 }]);
+          ]]>
+          </codeSamples>
+        </option>
+        <option name="strokeThickness" type="number" defValue="1">
+          <description>この範囲のアウトラインを描画するときに使用するストロークの太さを取得または設定します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igBulletGraph({
+    ranges: [
+        { name: "range1", strokeThickness: 3 }
+    ]
+});
+
+//Get
+var ranges = $(".selector").igBulletGraph("option", "ranges");
+var strokeThickness = ranges[0].strokeThickness;
+
+//Set
+$(".selector").igBulletGraph("option", "ranges", [{ name: "range1", strokeThickness: 3 }]);
+          ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="rangeToolTipTemplate" type="string" defValue="null">
+      <description>範囲のツールチップ テンプレートを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+<script id="myRangeToolTipTemplateScript" type="text/x-jquery-tmpl">
+	<div class='ui-bulletgraph-range-tooltip'  > 
+        <font color='${itemBrush}'>
+            ${item.name} : ${item.startValue}% - ${item.endValue}%
+        </font> 
+    </div>
+</script>
+      
+// Initialize
+$(".selector").igBulletGraph({
+    showToolTip: true,
+    rangeTooltipTemplate: "myRangeToolTipTemplateScript"
+});
+
+// Get
+var rangeToolTipTemplate = $(".selector").igBulletGraph("option", "rangeToolTipTemplate");
+
+// Set
+$(".selector").igBulletGraph("option", "rangeToolTipTemplate", "myRangeToolTipTemplateScript");
+      ]]></codeSamples>
+    </option>
+    <option name="scaleEndExtent" type="number" defValue="0.95">
+      <description>ブレットグラフの前/下から計測された、0 から 1 の値でスケールの描画を停止する位置を取得または設定します。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、ブレットグラフの標準サイズを超えて拡張できます。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    scaleEndExtent: .7
+});
+
+// Get
+var scaleEndExtent = $(".selector").igBulletGraph("option", "scaleEndExtent");
+
+// Set
+$(".selector").igBulletGraph("option", "scaleEndExtent", .7);
+      ]]></codeSamples>
+    </option>
+    <option name="scaleStartExtent" type="number" defValue="0.05">
+      <description>0 から 1 の値でブレット グラフの前/下から計測された、スケールの描画を開始する位置を取得または設定します。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、ブレットグラフの標準サイズを超えて拡張できます。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    scaleStartExtent: .1
+});
+
+// Get
+var scaleStartExtent = $(".selector").igBulletGraph("option", "scaleStartExtent");
+
+// Set
+$(".selector").igBulletGraph("option", "scaleStartExtent", .1);
+      ]]></codeSamples>
+    </option>
+    <option name="showToolTip" type="bool" defValue="false">
+      <description>ツールチップが有効されるかどうかを示す値を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    showToolTip: true
+});
+
+// Get
+var showToolTip = $(".selector").igBulletGraph("option", "showToolTip");
+
+// Set
+$(".selector").igBulletGraph("option", "showToolTip", true);
+      ]]></codeSamples>
+    </option>
+    <option name="showToolTipTimeout" type="number" defValue="0">
+      <description>ツールチップの表示を遅延するミリ秒を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    showToolTipTimeout: 2000
+});
+
+// Get
+var showToolTipTimeout = $(".selector").igBulletGraph("option", "showToolTipTimeout");
+
+// Set
+$(".selector").igBulletGraph("option", "showToolTipTimeout", 2000);
+      ]]></codeSamples>
+    </option>
+    <option name="targetValue" type="number" defValue="0">
+      <description>ターゲット値バーで示された値を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    targetValue: 30
+});
+
+// Get
+var targetValue = $(".selector").igBulletGraph("option", "targetValue");
+
+// Set
+$(".selector").igBulletGraph("option", "targetValue", 30);
+      ]]></codeSamples>
+    </option>
+    <option name="targetValueBreadth" type="number" defValue="3">
+      <description>ターゲット値要素の幅を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    targetValueBreadth: 5
+});
+
+// Get
+var targetValueBreadth = $(".selector").igBulletGraph("option", "targetValueBreadth");
+
+// Set
+$(".selector").igBulletGraph("option", "targetValueBreadth", 5);
+      ]]></codeSamples>
+    </option>
+    <option name="targetValueBrush" type="string" defValue="null">
+      <description>比較マーカーの塗りつぶしを描画する際に使用するブラシを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    targetValueBrush: "white"
+});
+
+// Get
+var targetValueBrush = $(".selector").igBulletGraph("option", "targetValueBrush");
+
+// Set
+$(".selector").igBulletGraph("option", "targetValueBrush", "white");
+      ]]></codeSamples>
+    </option>
+    <option name="targetValueInnerExtent" type="number" defValue="0.3">
+      <description>0 から 1 の値でコントロールの前/下から計測される、ターゲット値の描画を開始する位置を取得または設定します。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、ブレットグラフの標準サイズを超えて拡張できます。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    targetValueInnerExtent: 0.4
+});
+
+// Get
+var targetValueInnerExtent = $(".selector").igBulletGraph("option", "targetValueInnerExtent");
+
+// Set
+$(".selector").igBulletGraph("option", "targetValueInnerExtent", 0.4);
+      ]]></codeSamples>
+    </option>
+    <option name="targetValueName" type="string" defValue="null">
+      <description>ターゲット値に使用される名前を取得または設定します。名前はデフォルトのターゲット値ツールチップで表示されます。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    targetValueName: "myGoal"
+});
+
+// Get
+var targetValueName = $(".selector").igBulletGraph("option", "targetValueName");
+
+// Set
+$(".selector").igBulletGraph("option", "targetValueName", "myGoal");
+      ]]></codeSamples>
+    </option>
+    <option name="targetValueOuterExtent" type="number" defValue="0.85">
+      <description>0 から 1 の値でコントロールの前/下から計測される、ターゲット値の描画を開始する位置を取得または設定します。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、ブレットグラフの標準サイズを超えて拡張できます。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    targetValueOuterExtent: 0.1
+});
+
+// Get
+var targetValueOuterExtent = $(".selector").igBulletGraph("option", "targetValueOuterExtent");
+
+// Set
+$(".selector").igBulletGraph("option", "targetValueOuterExtent", 0.1);
+      ]]></codeSamples>
+    </option>
+    <option name="targetValueOutline" type="string" defValue="null">
+      <description>ターゲット値のアウトラインを描画する際に使用するブラシを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    targetValueOutline: "white"
+});
+
+// Get
+var targetValueOutline = $(".selector").igBulletGraph("option", "targetValueOutline");
+
+// Set
+$(".selector").igBulletGraph("option", "targetValueOutline", "white");
+      ]]></codeSamples>
+    </option>
+    <option name="targetValueStrokeThickness" type="number" defValue="1">
+      <description>ターゲット値バーのアウトラインのストローク幅を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    targetValueStrokeThickness: 3
+});
+
+// Get
+var targetValueStrokeThickness = $(".selector").igBulletGraph("option", "targetValueStrokeThickness");
+
+// Set
+$(".selector").igBulletGraph("option", "targetValueStrokeThickness", 3);
+      ]]></codeSamples>
+    </option>
+    <option name="targetValueToolTipTemplate" type="string" defValue="null">
+      <description>ターゲット値のツールチップ テンプレートを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+<script id="myTargetValueToolTipTemplateScript" type="text/x-jquery-tmpl">
+    <div class='ui-bulletgraph-targetValue-tooltip'>
+        ${item.name}: ${item.value}%
+    </div>
+</script>
+// Initialize
+$(".selector").igBulletGraph({
+    showToolTip: true,
+    targetValueTooltipTemplate: "myTargetValueToolTipTemplateScript"
+});
+// Get
+var targetValueToolTipTemplate = $(".selector").igBulletGraph("option", "targetValueToolTipTemplate");
+
+// Set
+$(".selector").igBulletGraph("option", "targetValueToolTipTemplate", "myTargetValueToolTipTemplateScript");
+    ]]></codeSamples>
+    </option>
+    <option name="tickBrush" type="string" defValue="null">
+      <description>主目盛に使用するブラシを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    tickBrush: "blue"
+});
+
+// Get
+var tickBrush = $(".selector").igBulletGraph("option", "tickBrush");
+
+// Set
+$(".selector").igBulletGraph("option", "tickBrush", "blue");
+      ]]></codeSamples>
+    </option>
+    <option name="tickEndExtent" type="number" defValue="0.2">
+      <description>ブレットグラフの前/下から計測された、0 から 1 の値で主目盛の描画を停止する位置を取得または設定します。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、ブレットグラフの標準サイズを超えて拡張できます。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    tickEndExtent: .5
+});
+
+// Get
+var tickEndExtent = $(".selector").igBulletGraph("option", "tickEndExtent");
+
+// Set
+$(".selector").igBulletGraph("option", "tickEndExtent", .5);
+      ]]></codeSamples>
+    </option>
+    <option name="ticksPostInitial" type="number" defValue="0">
+      <description>スケールの MinimumValue に追加された、メモリの追加を開始する値。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    ticksPostInitial: 50
+});
+
+// Get
+var ticksPostInitial = $(".selector").igBulletGraph("option", "ticksPostInitial");
+
+// Set
+$(".selector").igBulletGraph("option", "ticksPostInitial", 50);
+      ]]></codeSamples>
+    </option>
+    <option name="ticksPreTerminal" type="number" defValue="0">
+      <description>スケールの MinimumValue から差し引かれた、メモリの追加を停止する値。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    ticksPreTerminal: 50
+});
+
+// Get
+var ticksPreTerminal = $(".selector").igBulletGraph("option", "ticksPreTerminal");
+
+// Set
+$(".selector").igBulletGraph("option", "ticksPreTerminal", 50);
+      ]]></codeSamples>
+    </option>
+    <option name="tickStartExtent" type="number" defValue="0.1">
+      <description>ブレットグラフの前/下から計測された、0 から 1 の値で主目盛の描画を開始する位置を取得または設定します。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、ブレットグラフの標準サイズを超えて拡張できます。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    tickStartExtent: .05
+});
+
+// Get
+var tickStartExtent = $(".selector").igBulletGraph("option", "tickStartExtent");
+
+// Set
+$(".selector").igBulletGraph("option", "tickStartExtent", .05);]]></codeSamples>
+    </option>
+    <option name="tickStrokeThickness" type="number" defValue="2">
+      <description>メモリを描画する際に使用するストロークの太さを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    tickStrokeThickness: 4
+});
+
+// Get
+var tickStrokeThickness = $(".selector").igBulletGraph("option", "tickStrokeThickness");
+
+// Set
+$(".selector").igBulletGraph("option", "tickStrokeThickness", 4);
+      ]]></codeSamples>
+    </option>
+    <option name="transitionDuration" type="number" defValue="0">
+      <description>ブレットグラフで変更をアニメーション化するミリ秒を数値で取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    transitionDuration: 2000
+});
+
+// Get
+var transitionDuration = $(".selector").igBulletGraph("option", "transitionDuration");
+
+// Set
+$(".selector").igBulletGraph("option", "transitionDuration", 2000);
+      ]]></codeSamples>
+    </option>
+    <option name="value" type="number" defValue="0">
+      <description>バーが終了する値を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    value: 50
+});
+
+// Get
+var value = $(".selector").igBulletGraph("option", "value");
+
+// Set
+$(".selector").igBulletGraph("option", "value", 50);
+      ]]></codeSamples>
+    </option>
+    <option name="valueBrush" type="string" defValue="null">
+      <description>実際の値要素に使用するブラシを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    valueBrush: "white"
+});
+
+// Get
+var valueBrush = $(".selector").igBulletGraph("option", "valueBrush");
+
+// Set
+$(".selector").igBulletGraph("option", "valueBrush", "white");
+      ]]></codeSamples>
+    </option>
+    <option name="valueInnerExtent" type="number" defValue="0.5">
+      <description>0 から 1 の値でブレット グラフの前/下から計測された、実際の値の形状を描画を開始する位置を取得または設定します。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、ブレットグラフの標準サイズを超えて拡張できます。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    valueInnerExtent: .6
+});
+
+// Get
+var valueInnerExtent = $(".selector").igBulletGraph("option", "valueInnerExtent");
+
+// Set
+$(".selector").igBulletGraph("option", "valueInnerExtent", .6);
+      ]]></codeSamples>
+    </option>
+    <option name="valueName" type="string" defValue="null">
+      <description>実際値に使用される名前を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    valueName: "myProgress"
+});
+
+// Get
+var valueName = $(".selector").igBulletGraph("option", "valueName");
+
+// Set
+$(".selector").igBulletGraph("option", "valueName", "myProgress");
+      ]]></codeSamples>
+    </option>
+    <option name="valueOuterExtent" type="number" defValue="0.65">
+      <description>ブレットグラフの前/下から計測される、0 から 1 の値で実際値の形状の描画を停止する位置を取得または設定します。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、ブレットグラフの標準サイズを超えて拡張できます。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    valueOuterExtent: .6
+});
+
+// Get
+var valueOuterExtent = $(".selector").igBulletGraph("option", "valueOuterExtent");
+
+// Set
+$(".selector").igBulletGraph("option", "valueOuterExtent", .6);
+      ]]></codeSamples>
+    </option>
+    <option name="valueOutline" type="string" defValue="null">
+      <description>実際の値要素のアウトラインに使用するブラシを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    valueOutline: "white"
+});
+
+// Get
+var valueOutline = $(".selector").igBulletGraph("option", "valueOutline");
+
+// Set
+$(".selector").igBulletGraph("option", "valueOutline", "white");
+      ]]></codeSamples>
+    </option>
+    <option name="valueStrokeThickness" type="number" defValue="1">
+      <description>実際の値要素を描画する際に使用するストロークの太さを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    valueStrokeThickness: 3
+});
+
+// Get
+var valueStrokeThickness = $(".selector").igBulletGraph("option", "valueStrokeThickness");
+
+// Set
+$(".selector").igBulletGraph("option", "valueStrokeThickness", 3);
+      ]]></codeSamples>
+    </option>
+    <option name="valueToolTipTemplate" type="string" defValue="null">
+      <description>値のツールチップ テンプレートを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+<script id="myValueToolTipTemplateScript" type="text/x-jquery-tmpl">
+	<div class='ui-bulletgraph-value-tooltip'>
+        ${item.name} : ${item.value}
+    </div>
+</script>
+      
+// Initialize
+$(".selector").igBulletGraph({
+    showToolTip: true,
+    valueTooltipTemplate: "myValueToolTipTemplateScript"
+});
+
+// Get
+var valueToolTipTemplate = $(".selector").igBulletGraph("option", "valueToolTipTemplate");
+
+// Set
+$(".selector").igBulletGraph("option", "valueToolTipTemplate", "myValueToolTipTemplateScript");
+      ]]></codeSamples>
+    </option>
+    <option name="width" type="enumeration" defValue="null">
+      <choices>
+        <type name="string">
+          <description>ウィジェットの幅をピクセル (px) またはパーセンテージ (%) に設定できます。</description>
+        </type>
+        <type name="number">
+          <description>ウィジェット幅は数値として設定できます。</description>
+        </type>
+      </choices>
+      <description>ゲージの幅。ピクセル、文字列 (px)、またはパーセンテージ (%) で数字として設定できます。</description>
+      <codeSamples>
+        <![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    width: "400px"
+});
+
+// Get
+var width = $(".selector").igBulletGraph("option", "width");
+
+// Set
+$(".selector").igBulletGraph("option", "width", "400px");
+      ]]>
+      </codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="alignLabel" cancel="false">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ 
+//Bind
+$(document).delegate(".selector", "igbulletgraphalignlabel", function (evt, ui) {
+    // Get reference to igBulletGraph.
+    ui.owner;
+   
+    // Get the mimimum value of the bullet graph scale
+    ui.actualMinimumValue;
+     
+    // Get the maximum value of the bullet graph scale
+    ui.actualMaximumValue;
+ 
+    // Get the value on the the bullet graph scale associated with the label.
+    ui.value; 
+            
+    // Get whether the string value of the label.    
+    ui.label;
+            
+    //Get the width of the label.
+    ui.width;
+            
+    // Get the height of the label.
+    ui.height;
+            
+    // Get the X offset of the label on the the bullet graph scale.
+    ui.offsetX;
+            
+    // Get the Y offset of the label on the the bullet graph scale.
+    ui.offsetY;
+});
+  
+// Initialize
+$(".selector").igBulletGraph({
+    alignLabel: function(evt, ui) {...}
+});
+      ]]></codeSamples>
+    </event>
+    <event name="formatLabel" cancel="false">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ 
+//Bind
+$(document).delegate(".selector", "igbulletgraphformatlabel", function (evt, ui) {
+    // Get reference to igBulletGraph.
+    ui.owner;
+   
+    // Get the mimimum value of the bullet graph scale
+    ui.actualMinimumValue;
+     
+    // Get the maximum value of the bullet graph scale
+    ui.actualMaximumValue;  
+            
+    // Get the value on the the bullet graph scale associated with the label.
+    ui.value;
+            
+    // Get whether the string value of the label.    
+    ui.label;
+});
+  
+// Initialize
+$(".selector").igBulletGraph({
+    formatLabel: function(evt, ui) {...}
+});
+      ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="bulletGraph" value="ui-bulletgraph">メイン要素に適用されるクラス: ui-bulletGraph ui-corner-all ui-widget-content。</class>
+    <class name="bulletGraphBacking" value="ui-bulletgraph-backing">背景要素に background-color および border-color を適用するクラス。</class>
+    <class name="bulletGraphFillPalette" value="ui-bulletgraph-range-fill-palette-n">ブレット グラフの n 番の範囲の塗りつぶしに background-image を適用するクラス。グラデーション色のみを設定できます。複数のパレットを定義できます。</class>
+    <class name="bulletGraphLabel" value="ui-bulletgraph-label">テキスト要素に background-color を適用するクラス。</class>
+    <class name="bulletGraphMinorTick" value="ui-bulletgraph-minortick">補助目盛要素に background-color を適用するクラス。</class>
+    <class name="bulletGraphOutlinePalette" value="ui-bulletgraph-range-outline-palette-n">ブレット グラフの n 番の範囲のアウトラインに background-image を適用するクラス。グラデーション色のみを設定できます。複数のパレットを定義できます。</class>
+    <class name="bulletGraphPalette" value="ui-bulletgraph-range-palette-n">ブレット グラフの n 番の範囲に background-color および border-color を適用するクラス。複数のパレットを定義できます。</class>
+    <class name="bulletGraphTargetValue" value="ui-bulletgraph-targetvalue">ターゲット値要素に background-color および border-color を適用するクラス。</class>
+    <class name="bulletGraphTick" value="ui-bulletgraph-tick">目盛要素に background-color を適用するクラス。</class>
+    <class name="bulletGraphValue" value="ui-bulletgraph-value">値要素に background-color および border-color を適用するクラス。</class>
+    <class name="tooltip" value="ui-bulletgraph-tooltip ui-corner-all">ツールチップ要素に適用されるクラス: ui-bulletgraph-tooltip ui-corner-all。</class>
+    <class name="unsupportedBrowserClass" value="ui-html5-non-html5-supported-message ui-helper-clearfix ui-html5-non-html5">bulletGraph を HTML5 と互換性のないブラウザーで開いたときに表示されるメイン要素に適用されるクラス。</class>
+  </classes>
+  <methods>
+    <method name="addRange">
+      <description>新しい範囲をブレット グラフに追加します。</description>
+      <codeSamples><![CDATA[ $(".selector").igBulletGraph("addRange", { name: "Range1", value: 10, endValue: 40, brush: "red" }); ]]></codeSamples>
+      <param name="value" type="object" optional="false">				追加する範囲オブジェクト。</param>
+    </method>
+    <method name="destroy">
+      <description>ウィジェットを破棄します。</description>
+      <codeSamples><![CDATA[ $(".selector").igBulletGraph("destroy"); ]]></codeSamples>
+    </method>
+    <method name="exportVisualData">
+      <description>ブレット グラフの描画方法についての情報を返します。</description>
+      <codeSamples><![CDATA[ $(".selector").igBulletGraph("exportVisualData"); ]]></codeSamples>
+      <returns returnType="object">			ビジュアル データを含む JavaScript オブジェクト。</returns>
+    </method>
+    <method name="flush">
+      <description>ブレット グラフの変更されたプロパティ値などのすべての保留中の変更をすぐに描画します。</description>
+      <codeSamples><![CDATA[ $(".selector").igBulletGraph("flush"); ]]></codeSamples>
+    </method>
+    <method name="getRangeNames">
+      <description>「\n」記号で区切られたすべての範囲の名前を含む文字列を返します。</description>
+      <codeSamples><![CDATA[ $(".selector").igBulletGraph("getRangeNames"); ]]></codeSamples>
+    </method>
+    <method name="removeRange">
+      <description>範囲をブレット グラフから削除します。</description>
+      <codeSamples><![CDATA[ $(".selector").igBulletGraph("removeRange", { name: 'range1', remove: true }); ]]></codeSamples>
+      <param name="value" type="object" optional="false">				次のプロパティが設定される JS オブジェクト: name: nameOfTheRangeToRemove, remove: true。</param>
+    </method>
+    <method name="styleUpdated">
+      <description>ウィジェットの CSS スタイルを再ポールします。CSS スタイルが変更されたとき、このメソッドを使用します。</description>
+      <codeSamples><![CDATA[ $(".selector").igBulletGraph("styleUpdated"); ]]></codeSamples>
+    </method>
+    <method name="updateRange">
+      <description>ブレット グラフの指定した範囲を更新します。</description>
+      <codeSamples><![CDATA[ $(".selector").igBulletGraph("updateRange", "range1"); ]]></codeSamples>
+      <param name="value" type="object" optional="false">				更新する範囲オブジェクト。</param>
+    </method>
+  </methods>
+</widget>

@@ -1,0 +1,349 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.DataSchema" version="">
+  <overview>
+    <description><![CDATA[
+                <p>The DataSchema component handles transformations for Array, JSON and Xml data objects for the DataSource; any 
+                other data types are best handled by the DataSource itself. Additional examples of the DataSchema component 
+                are available in the <a href="ig.datasource.html">DataSource API documentation</a>. Further information regarding the classes, options, events, 
+                methods and themes of this API are available under the associated tabs above.</p>
+            
+        <p>The following code snippet demonstrates how to initialize the DataSchema control.</p>
+        <a href="http://www.igniteui.com/help/igdatasource-igdatasource-overview" target="_blank">Click here for more information
+        on how to get started using this API</a>. For details on how to reference the required scripts and themes for the DataSchema control read, 
+        <a href="http://www.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Using JavaScript Resources in Ignite UI</a> and <a href="http://www.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Styling and Theming Ignite UI</a>.<p></p>
+      ]]></description>
+    <screenshot src="images/DataSchema.jpg" />
+    <codeSamples><![CDATA[ 
+<!doctype html>
+<html>
+<head>
+    <!-- Infragistics Combined CSS -->
+    <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+    <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Combined Scripts -->
+    <script src="js/infragistics.core.js" type="text/javascript"></script>
+    
+		<script type="text/javascript">
+			var ds, render, products, arraySchema;
+			render = function (success, error) {
+				if (success) {
+					var resultHtml = $.ig.tmpl("<tr><td>${ProductID}</td><td>${Name}</td><td>${ProductNumber}</td></tr>", ds.dataView());
+					$("#table").html(resultHtml);
+
+				} else {
+					alert(error);
+				}
+			};
+
+			products = [
+				{
+					"ProductID": 1,
+					"Name": "Adjustable Race",
+					"ProductNumber": "AR-5381"
+				},
+				{
+					"ProductID": 2,
+					"Name": "Bearing Ball",
+					"ProductNumber": "BA-8327"
+				}
+			];
+	 
+			arraySchema = new $.ig.DataSchema("array", {
+				fields: [{
+					name: "ProductID",
+					type: "number"
+				}, {
+					name: "Name",
+					type: "string"
+				}, {
+					name: "ProductNumber",
+					type: "string"
+				}]
+			});
+	 
+			$(function () {
+				ds = new $.ig.DataSource({
+					dataSource: products,
+					callback: render,
+					schema: arraySchema
+				});
+	 
+				ds.dataBind();
+			});
+		</script>
+	</head>
+	<body>
+		<table id="table"></table>
+	</body>
+	</html>
+
+    ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      <link title="HTML Binding" src="http://www.igniteui.com/data-source/html-binding" />
+      <link title="OData" src="http://www.igniteui.com/data-source/odata" />
+      <link title="XML Binding" src="http://www.igniteui.com/data-source/xml-binding" />
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      <link title="Using DataSchema" src="http://www.igniteui.com/help/igdatasource-using-dataschema" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="schema" type="object" defValue="{}">
+      <description>The $.ig.DataSchema handles transformations for Array, JSON and Xml data objects.<![CDATA[<br/>]]>		If your data is in any other format and/or needs to be additionally worked on, please pass it through $.ig.DataSource first.<![CDATA[<br/>]]>		Eg: When you need to fetch the data remotely, or when it is stored in a string and needs to be evaluated first.</description>
+      <codeSamples><![CDATA[ 
+      var xmlSchema = new $.ig.DataSchema(
+        "xml", 
+            {fields:[ 
+                {name : "FirstName", xpath: "generalInfo/@firstName"}, 
+                {name : "LastName", xpath : "generalInfo/@lastName"}, 
+                {name : "Email",  xpath : "generalInfo"} ], 
+                searchField:"//person"
+            }
+        ); 
+      ]]></codeSamples>
+      <children>
+        <option name="fields" type="array" elementType="object" defValue="[]">
+          <description>A list of field definitions specifying the schema of the data source. Field objects description: {name, [type], [xpath]}.</description>
+          <codeSamples><![CDATA[ 
+    var xmlSchema = new $.ig.DataSchema(
+        "xml", 
+            {fields:[ 
+                {name : "FirstName", xpath: "generalInfo/@firstName"}, 
+                {name : "LastName", xpath : "generalInfo/@lastName"}, 
+                {name : "Email",  xpath : "generalInfo"} ], 
+                searchField:"//person"
+            }
+        ); 
+          ]]></codeSamples>
+          <children>
+            <option name="mapper" type="enumeration" defValue="">
+              <choices>
+              </choices>
+              <description>This option is applicable only for fields with fieldDataType="object". Reference to a function (string or function) that can be used for complex data extraction from the data records, whose return value will be used for all data operations associated with this field.</description>
+              <codeSamples><![CDATA[ 
+                var xmlSchema = new $.ig.DataSchema(
+                    "xml",
+                        {fields: [
+                            {name: "ID", type: "number"}, 
+                            {name: "Name", type: "number"}, 
+                            {name: "Price", type: "string"},
+                            {name: "Category", type: "object", mapper: function (record) {
+                                return record.Category.Name;
+                              }
+                            }]
+                        }
+                   );
+              ]]></codeSamples>
+            </option>
+            <option name="name" type="string" defValue="">
+              <description>Name of the field.</description>
+              <codeSamples><![CDATA[ 
+                var xmlSchema = new $.ig.DataSchema(
+                    "xml",
+                        {fields: [
+                            {name: "ID", type: "number"}, 
+                            {name: "Name", type: "number"}, 
+                            {name: "Price", type: "string"} ]
+                        }
+                   );
+              ]]></codeSamples>
+            </option>
+            <option name="type" type="enumeration" defValue="">
+              <choices>
+                <type name="string">
+                  <description>
+                  </description>
+                </type>
+                <type name="number">
+                  <description>
+                  </description>
+                </type>
+                <type name="bool">
+                  <description>
+                  </description>
+                </type>
+                <type name="date">
+                  <description>
+                  </description>
+                </type>
+                <type name="object">
+                  <description>
+                  </description>
+                </type>
+              </choices>
+              <description>data type of the field						string						number						bool						date						object.</description>
+              <codeSamples><![CDATA[ 
+              var xmlSchema = new $.ig.DataSchema(
+                  "xml",
+                     {fields: [
+                          {name: "ID", type: "number"}, 
+                          {name: "Name", type: "number"}, 
+                          {name: "Price", type: "string"},
+                          {name: "OrderDate", type: "date"},
+                          {name: "Delivered", type: "bool"},
+                          {name: "Category", type: "object", mapper: function (record) {
+                             return record.Category.Name;
+                           }
+                         }]
+                     }
+                  );
+              ]]></codeSamples>
+            </option>
+            <option name="xpath" type="string" defValue="">
+              <description>The XPath expression to map the node to the field.</description>
+              <codeSamples><![CDATA[ 
+              var xmlSchema = new $.ig.DataSchema(
+                  "xml", 
+                      {fields:[ 
+                          {name : "ID", xpath: "generalInfo/@ID"}, 
+                          {name : "Name", xpath : "generalInfo/@Name"}, 
+                          {name : "Email",  xpath : "generalInfo/@Email""} ]
+                      }
+                  ); 
+              ]]></codeSamples>
+            </option>
+          </children>
+        </option>
+        <option name="outputResultsName" type="string" defValue="null">
+          <description>This is the property in the resulting object where actual resulting records will be put. (So the result will not be array but an object if this is defined), after the potential data source transformation.</description>
+          <codeSamples><![CDATA[ 
+          var arrayOfObjectsSchema = new $.ig.DataSchema(
+                "array", 
+                { outputResultsName: 
+                    "res_data", fields:[ 
+                        {name: "make", type: "string"}, 
+                        {name: "model", type: "string"}, 
+                        {name: "year", type: "number"} 
+                    ]
+                } 
+            );  
+            ]]></codeSamples>
+        </option>
+        <option name="searchField" type="string" defValue="null">
+          <description>This is the property (path) in the data source where the records are located.</description>
+          <codeSamples><![CDATA[ 
+              var xmlSchema = new $.ig.DataSchema(
+        "xml", 
+            {fields:[ 
+                {name : "FirstName", xpath: "generalInfo/@firstName"}, 
+                {name : "LastName", xpath : "generalInfo/@lastName"}, 
+                {name : "Email",  xpath : "generalInfo"} ], 
+                searchField:"//person"
+            }
+        ); ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+  </options>
+  <methods>
+    <method name="ig.DataSchema" isConstructor="true">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ 
+        var xmlSchema = new $.ig.DataSchema(
+            "xml", 
+                {fields:[ 
+                    {name : "FirstName", xpath: "generalInfo/@firstName"}, 
+                    {name : "LastName", xpath : "generalInfo/@lastName"}, 
+                    {name : "Email",  xpath : "generalInfo"} ], 
+                    searchField:"//person"
+                }
+            ); 
+            ]]></codeSamples>
+      <param name="type" type="object" optional="false">
+      </param>
+      <param name="options" type="object" optional="false">
+      </param>
+    </method>
+    <method name="fields">
+      <description>Type="array" A list of field definitions specifying the schema of the data source.<![CDATA[<br/>]]>Field objects description: {fieldName, [fieldDataType], [fieldXPath]}.</description>
+      <codeSamples><![CDATA[ 
+      var xmlSchema = new $.ig.DataSchema(
+		"xml", 
+			{fields:[ 
+				{name : "FirstName", xpath: "generalInfo/@firstName"}, 
+				{name : "LastName", xpath : "generalInfo/@lastName"}, 
+				{name : "Email",  xpath : "generalInfo"} ], 
+				searchField:"//person"
+			}
+		); 
+					    
+		var fields = xmlSchema.fields();
+     ]]></codeSamples>
+    </method>
+    <method name="isEmpty">
+      <description>Specifies if the object is null, undefined, or an empty string.</description>
+      <codeSamples><![CDATA[ 
+      var arrayOfObjectsSchema = new $.ig.DataSchema("array", { 
+          outputResultsName: "res_data", 
+          fields:[ 
+              {
+                  name: "make", 
+                  type: "string"
+              }, 
+              {
+                  name: "model", 
+                  type: "string"
+              }
+          ]
+      }); 
+   
+      var result = arrayOfObjectsSchema.isEmpty(obj);
+      ]]></codeSamples>
+      <param name="o" type="object" optional="false">			the object to check for being empty.</param>
+    </method>
+    <method name="isObjEmpty">
+      <description>Specifies if the object has custom properties or not.</description>
+      <codeSamples><![CDATA[ 
+      var arrayOfObjectsSchema = new $.ig.DataSchema("array", { 
+          outputResultsName: "res_data", 
+          fields:[ 
+              {
+                  name: "make", 
+                  type: "string"
+              }, 
+              {
+                  name: "model", 
+                  type: "string"
+              }
+          ]
+      }); 
+   
+      var result = arrayOfObjectsSchema.isObjEmpty(obj);
+      ]]></codeSamples>
+      <param name="obj" type="object" optional="false">			the object to check for presence or lack of custom properties.</param>
+    </method>
+    <method name="transform">
+      <description>Performs a transformation on the schema so that the resulting data matches the schema.</description>
+      <codeSamples><![CDATA[ 
+          var arrayOfObjectsSchema = new $.ig.DataSchema("array", { 
+                outputResultsName: "res_data", 
+                fields:[ 
+                    {
+                        name: "make", 
+                        type: "string"
+                    }, 
+                    {
+                        name: "model", 
+                        type: "string"
+                    }
+                ]
+            }); 
+            
+            var data = arrayOfObjectsSchema.transform(arrayOfObjects);
+      ]]></codeSamples>
+      <param name="data" type="object" optional="false">			the data to transform.</param>
+      <returns returnType="object">			the transformed data.</returns>
+    </method>
+  </methods>
+</class>

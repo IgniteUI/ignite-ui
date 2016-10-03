@@ -1,0 +1,77 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.WorksheetDataTableCollection" version="">
+  <overview>
+    <description><![CDATA[ワークシートの <a href="ig.excel.WorksheetDataTable.html">WorksheetDataTable</a> インスタンスのコレクション。]]></description>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="add">
+      <description>新しいデータ テーブルを作成してコレクションに追加します。</description>
+      <remarks><![CDATA[<p class="body">
+    指定した入力セルは、異なるセル参照でなければならず、少なくともひとつが非 null でなければなりません。
+    データ テーブルの詳細は、<a href="ig.excel.WorksheetDataTable.html">WorksheetDataTable</a> の概要を参照してください。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">cellsInTable は null です。</exception>
+        <exception name="ig.ArgumentException">cellsInTable は、このコレクションを持つワークシートに属さない領域です。</exception>
+        <exception name="ig.ArgumentException">columnInputCell は null ではなく、このコレクションを持つワークシートに属しません。</exception>
+        <exception name="ig.ArgumentException">rowInputCell は null ではなく、このコレクションを持つワークシートに属しません。</exception>
+        <exception name="ig.InvalidOperationException">columnInputCell および rowInputCell は null です。</exception>
+        <exception name="ig.InvalidOperationException">columnInputCell および rowInputCell は同じセルです。</exception>
+        <exception name="ig.InvalidOperationException">columnInputCell または rowInputCell は、cellsInTable 領域に含まれます。</exception>
+        <exception name="ig.InvalidOperationException">cellsInTable 領域の 1 つ以上の内部セルは (最も左の列とトップの行を除くすべてのセル)、他のデータ テーブルの内部セルであるか、配列数値のセルで、その他のエンティティの範囲全体は、cellsInTable の内部セルの外に拡張します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="cellsInTable" type="ig.excel.WorksheetRegion" optional="false">データ テーブルのセルの領域。</param>
+      <param name="columnInputCell" type="ig.excel.WorksheetCell" optional="false">データ テーブルの列入力セルとして使用されるセル。</param>
+      <param name="rowInputCell" type="ig.excel.WorksheetCell" optional="false">データ テーブルの行入力セルとして使用されるセル。</param>
+      <returns returnType="ig.excel.WorksheetDataTable">新しく作成されたデータ テーブル。</returns>
+    </method>
+    <method name="clear">
+      <description>このコレクションからすべてのデータ テーブルをクリアします。</description>
+      <remarks><![CDATA[<p class="body">
+    データ テーブルをコレクションから削除すると、使用できなくなります。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="count">
+      <description>このコレクション内のデータ テーブルの数を取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">このコレクション内のデータ テーブルの数。</returns>
+    </method>
+    <method name="item">
+      <description>指定したインデックスにある、コレクション内のデータ テーブルを取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">取得するデータ テーブルの 0 から始まるインデックス。</param>
+      <returns returnType="ig.excel.WorksheetDataTable">指定されたインデックスにあるデータ テーブル。</returns>
+    </method>
+    <method name="remove">
+      <description>指定したデータ テーブルをコレクションから削除します。</description>
+      <remarks><![CDATA[<p class="body">
+    データ テーブルをコレクションから削除すると、使用できなくなります。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="dataTable" type="ig.excel.WorksheetDataTable" optional="false">コレクションから削除するデータテーブル。</param>
+      <returns returnType="boolean">データテーブルの削除に成功した場合は True、データテーブルがコレクションになかった場合は False。</returns>
+    </method>
+    <method name="removeAt">
+      <description>指定したインデックスにあるデータ テーブルをコレクションから削除します。</description>
+      <remarks><![CDATA[<p class="body">
+    データ テーブルをコレクションから削除すると、使用できなくなります。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">コレクションから削除するデータ テーブルの 0 から始まるインデックス。</param>
+    </method>
+  </methods>
+</class>

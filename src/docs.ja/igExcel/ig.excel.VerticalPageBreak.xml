@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.VerticalPageBreak" version="">
+  <overview>
+    <description><![CDATA[<a href="ig.excel.Worksheet.html">Worksheet</a> の垂直の改ページを表します。]]></description>
+    <seealsos>
+      <seealso type="ig.excel.PrintOptions" method="verticalPageBreaks" overloadId="0" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.VerticalPageBreak" isConstructor="true" overloadId="0">
+      <description><![CDATA[新しい <a href="ig.excel.VerticalPageBreak.html">VerticalPageBreak</a> インスタンスを作成します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="firstColumOnPage" type="number" optional="false">この改ページ後のページ上の最初の列の 0 で始まるインデックス。</param>
+    </method>
+    <method name="ig.excel.VerticalPageBreak" isConstructor="true" overloadId="1">
+      <description><![CDATA[新しい <a href="ig.excel.VerticalPageBreak.html">VerticalPageBreak</a> インスタンスを作成します。]]></description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="printAreas" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">printArea が null でなく、firstColumOnPage が印刷範囲の外側にあるか、印刷範囲の左の列のインデックスである場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="firstColumOnPage" type="number" optional="false">この改ページ後のページ上の最初の列の 0 で始まるインデックス。</param>
+      <param name="printArea" type="ig.excel.WorksheetRegion" optional="false">改ページが発生する印刷範囲か、シート全体で改ページが発生する場合は null。</param>
+    </method>
+    <method name="firstColumnOnPage">
+      <description>この改ページ後のページ上の最初の列のゼロから始まるインデックスを取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+  </methods>
+</class>

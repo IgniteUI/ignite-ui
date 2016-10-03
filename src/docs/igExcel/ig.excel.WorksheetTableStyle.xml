@@ -1,0 +1,294 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorksheetTableStyle" version="">
+  <overview>
+    <description><![CDATA[Represents a style which can be applied to a <a href="ig.excel.WorksheetTable.html">WorksheetTable</a>.]]></description>
+    <seealsos>
+      <seealso type="ig.excel.WorksheetTable" method="style" overloadId="0" />
+      <seealso type="ig.excel.Workbook" method="defaultTableStyle" overloadId="0" />
+      <seealso type="ig.excel.Workbook" method="customTableStyles" overloadId="0" />
+      <seealso type="ig.excel.Workbook" method="standardTableStyles" overloadId="0" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.WorksheetTableStyle" isConstructor="true" overloadId="0">
+      <description><![CDATA[Creates a custom <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> instance.]]></description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">name is null or empty.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">The name of the new style.</param>
+    </method>
+    <method name="alternateColumnStripeWidth" overloadId="0">
+      <description>Gets the number of columns which will span each alternate column stripe.</description>
+      <remarks><![CDATA[<p class="body">
+    The stripe sizes must be between 1 and 9, inclusive.
+    </p>
+    <p class="body">
+    The column stripes are assigned from left to right in the table, first assigning the column stripe, then the alternate column 
+    stripe, then repeating.
+    </p>
+    <p class="body">
+    The alternate column stripe format is defined in the <a href="ig.excel.WorksheetTableStyle.html#methods:areaFormats.0">WorksheetTableStyle.areaFormats</a> collection and keyed by the 
+    <a href="ig.excel.WorksheetTableStyleArea.html">WorksheetTableStyleArea</a>.AlternateColumnStripe value.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableStyle" method="columnStripeWidth" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[The value is set and <a href="ig.excel.WorksheetTableStyle.html#methods:isCustom">WorksheetTableStyle.isCustom</a> is False, indicating that the style is a read-only, standard table style.]]></exception>
+        <exception name="ig.ArgumentOutOfRangeException">The value assigned is less than 1 or greater than 9.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The number of columns which will span each alternate column stripe.</returns>
+    </method>
+    <method name="alternateColumnStripeWidth" overloadId="1">
+      <description>Sets the number of columns which will span each alternate column stripe.</description>
+      <remarks><![CDATA[<p class="body">
+    The stripe sizes must be between 1 and 9, inclusive.
+    </p>
+    <p class="body">
+    The column stripes are assigned from left to right in the table, first assigning the column stripe, then the alternate column 
+    stripe, then repeating.
+    </p>
+    <p class="body">
+    The alternate column stripe format is defined in the <a href="ig.excel.WorksheetTableStyle.html#methods:areaFormats.0">WorksheetTableStyle.areaFormats</a> collection and keyed by the 
+    <a href="ig.excel.WorksheetTableStyleArea.html">WorksheetTableStyleArea</a>.AlternateColumnStripe value.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableStyle" method="columnStripeWidth" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[The value is set and <a href="ig.excel.WorksheetTableStyle.html#methods:isCustom">WorksheetTableStyle.isCustom</a> is False, indicating that the style is a read-only, standard table style.]]></exception>
+        <exception name="ig.ArgumentOutOfRangeException">The value assigned is less than 1 or greater than 9.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">The number of columns which will span each alternate column stripe.</returns>
+    </method>
+    <method name="alternateRowStripeHeight" overloadId="0">
+      <description>Gets the number of rows which will span each alternate row stripe.</description>
+      <remarks><![CDATA[<p class="body">
+    The stripe sizes must be between 1 and 9, inclusive.
+    </p>
+    <p class="body">
+    The row stripes are assigned from top to bottom in the table, first assigning the row stripe, then the alternate row
+    stripe, then repeating.
+    </p>
+    <p class="body">
+    The alternate row stripe format is defined in the <a href="ig.excel.WorksheetTableStyle.html#methods:areaFormats.0">WorksheetTableStyle.areaFormats</a> collection and keyed by the 
+    <a href="ig.excel.WorksheetTableStyleArea.html">WorksheetTableStyleArea</a>.AlternateRowStripe value.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableStyle" method="rowStripeHeight" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[The value is set and <a href="ig.excel.WorksheetTableStyle.html#methods:isCustom">WorksheetTableStyle.isCustom</a> is False, indicating that the style is a read-only, standard table style.]]></exception>
+        <exception name="ig.ArgumentOutOfRangeException">The value assigned is less than 1 or greater than 9.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The number of rows which will span each alternate row stripe.</returns>
+    </method>
+    <method name="alternateRowStripeHeight" overloadId="1">
+      <description>Sets the number of rows which will span each alternate row stripe.</description>
+      <remarks><![CDATA[<p class="body">
+    The stripe sizes must be between 1 and 9, inclusive.
+    </p>
+    <p class="body">
+    The row stripes are assigned from top to bottom in the table, first assigning the row stripe, then the alternate row
+    stripe, then repeating.
+    </p>
+    <p class="body">
+    The alternate row stripe format is defined in the <a href="ig.excel.WorksheetTableStyle.html#methods:areaFormats.0">WorksheetTableStyle.areaFormats</a> collection and keyed by the 
+    <a href="ig.excel.WorksheetTableStyleArea.html">WorksheetTableStyleArea</a>.AlternateRowStripe value.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableStyle" method="rowStripeHeight" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[The value is set and <a href="ig.excel.WorksheetTableStyle.html#methods:isCustom">WorksheetTableStyle.isCustom</a> is False, indicating that the style is a read-only, standard table style.]]></exception>
+        <exception name="ig.ArgumentOutOfRangeException">The value assigned is less than 1 or greater than 9.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">The number of rows which will span each alternate row stripe.</returns>
+    </method>
+    <method name="areaFormats" overloadId="0">
+      <description><![CDATA[Gets the collection of formats used for each area of a <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> to which the style is applied.]]></description>
+      <remarks><![CDATA[<p class="body">
+    The area formats specified are differential formats. In other words, only the properties that are set to non-default values will be
+    applied to the appropriate cells. An area format can define only a background color or only font information and that format will be 
+    applied to the cells while all other formatting properties on the cells will be maintained.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="areaFormats" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="areaFormats" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="areaFormats" overloadId="1">
+      <description>Gets the format for the specified area.</description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">area is not defined.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="area" type="ig.excel.WorksheetTableStyleArea" optional="false">The area for which to get the format.</param>
+      <returns returnType="ig.excel.IWorksheetCellFormat"><![CDATA[An <a href="ig.excel.IWorksheetCellFormat.html">IWorksheetCellFormat</a> instance describing the appearance of the specified area.]]></returns>
+    </method>
+    <method name="clone">
+      <description>Duplicates the style and returns a deep copy.</description>
+      <remarks><![CDATA[<p class="body">
+    A cloned style must be added to the <a href="ig.excel.Workbook.html#methods:customTableStyles.0">Workbook.customTableStyles</a> collection before it can be applied to a 
+    <a href="ig.excel.WorksheetTable.html">WorksheetTable</a>.
+    </p>
+    <p class="body">
+    The only value not cloned from the style is the <a href="ig.excel.WorksheetTableStyle.html#methods:isCustom">WorksheetTableStyle.isCustom</a> value. Cloning a standard style creates a custom style with 
+    the same style settings which can then be changed.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">name is null or empty.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">The name to give to the cloned style.</param>
+      <returns returnType="ig.excel.WorksheetTableStyle">The clone of the style.</returns>
+    </method>
+    <method name="columnStripeWidth" overloadId="0">
+      <description>Gets the number of columns which will span each column stripe.</description>
+      <remarks><![CDATA[<p class="body">
+    The stripe sizes must be between 1 and 9, inclusive.
+    </p>
+    <p class="body">
+    The column stripes are assigned from left to right in the table, first assigning the column stripe, then the alternate column 
+    stripe, then repeating.
+    </p>
+    <p class="body">
+    The column stripe format is defined in the <a href="ig.excel.WorksheetTableStyle.html#methods:areaFormats.0">WorksheetTableStyle.areaFormats</a> collection and keyed by the 
+    <a href="ig.excel.WorksheetTableStyleArea.html">WorksheetTableStyleArea</a>.ColumnStripe value.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableStyle" method="alternateColumnStripeWidth" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[The value is set and <a href="ig.excel.WorksheetTableStyle.html#methods:isCustom">WorksheetTableStyle.isCustom</a> is False, indicating that the style is a read-only, standard table style.]]></exception>
+        <exception name="ig.ArgumentOutOfRangeException">The value assigned is less than 1 or greater than 9.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The number of columns which will span each column stripe.</returns>
+    </method>
+    <method name="columnStripeWidth" overloadId="1">
+      <description>Sets the number of columns which will span each column stripe.</description>
+      <remarks><![CDATA[<p class="body">
+    The stripe sizes must be between 1 and 9, inclusive.
+    </p>
+    <p class="body">
+    The column stripes are assigned from left to right in the table, first assigning the column stripe, then the alternate column 
+    stripe, then repeating.
+    </p>
+    <p class="body">
+    The column stripe format is defined in the <a href="ig.excel.WorksheetTableStyle.html#methods:areaFormats.0">WorksheetTableStyle.areaFormats</a> collection and keyed by the 
+    <a href="ig.excel.WorksheetTableStyleArea.html">WorksheetTableStyleArea</a>.ColumnStripe value.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableStyle" method="alternateColumnStripeWidth" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[The value is set and <a href="ig.excel.WorksheetTableStyle.html#methods:isCustom">WorksheetTableStyle.isCustom</a> is False, indicating that the style is a read-only, standard table style.]]></exception>
+        <exception name="ig.ArgumentOutOfRangeException">The value assigned is less than 1 or greater than 9.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">The number of columns which will span each column stripe.</returns>
+    </method>
+    <method name="isCustom">
+      <description>Gets the value indicating whether the style is a custom style.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">True id this is a custom table style; False if this is a read-only, standard table style.</returns>
+    </method>
+    <method name="name" overloadId="0">
+      <description>Gets the name of the style.</description>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[The value is set and <a href="ig.excel.WorksheetTableStyle.html#methods:isCustom">WorksheetTableStyle.isCustom</a> is False, indicating that the style is a read-only, standard table style.]]></exception>
+        <exception name="ig.ArgumentException">The value assigned is null, empty, or greater than 255 characters in length.</exception>
+        <exception name="ig.ArgumentException"><![CDATA[The value assigned matches the name of another custom style in the owning <a href="ig.excel.Workbook.html#methods:customTableStyles.0">Workbook.customTableStyles</a> collection.
+    Table names are compared case-insensitively.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">The name of the style.</returns>
+    </method>
+    <method name="name" overloadId="1">
+      <description>Sets the name of the style.</description>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[The value is set and <a href="ig.excel.WorksheetTableStyle.html#methods:isCustom">WorksheetTableStyle.isCustom</a> is False, indicating that the style is a read-only, standard table style.]]></exception>
+        <exception name="ig.ArgumentException">The value assigned is null, empty, or greater than 255 characters in length.</exception>
+        <exception name="ig.ArgumentException"><![CDATA[The value assigned matches the name of another custom style in the owning <a href="ig.excel.Workbook.html#methods:customTableStyles.0">Workbook.customTableStyles</a> collection.
+    Table names are compared case-insensitively.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+      </param>
+      <returns returnType="string">The name of the style.</returns>
+    </method>
+    <method name="rowStripeHeight" overloadId="0">
+      <description>Gets the number of rows which will span each row stripe.</description>
+      <remarks><![CDATA[<p class="body">
+    The stripe sizes must be between 1 and 9, inclusive.
+    </p>
+    <p class="body">
+    The row stripes are assigned from top to bottom in the table, first assigning the row stripe, then the alternate row
+    stripe, then repeating.
+    </p>
+    <p class="body">
+    The row stripe format is defined in the <a href="ig.excel.WorksheetTableStyle.html#methods:areaFormats.0">WorksheetTableStyle.areaFormats</a> collection and keyed by the 
+    <a href="ig.excel.WorksheetTableStyleArea.html">WorksheetTableStyleArea</a>.RowStripe value.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableStyle" method="alternateRowStripeHeight" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[The value is set and <a href="ig.excel.WorksheetTableStyle.html#methods:isCustom">WorksheetTableStyle.isCustom</a> is False, indicating that the style is a read-only, standard table style.]]></exception>
+        <exception name="ig.ArgumentOutOfRangeException">The value assigned is less than 1 or greater than 9.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The number of rows which will span each row stripe.</returns>
+    </method>
+    <method name="rowStripeHeight" overloadId="1">
+      <description>Sets the number of rows which will span each row stripe.</description>
+      <remarks><![CDATA[<p class="body">
+    The stripe sizes must be between 1 and 9, inclusive.
+    </p>
+    <p class="body">
+    The row stripes are assigned from top to bottom in the table, first assigning the row stripe, then the alternate row
+    stripe, then repeating.
+    </p>
+    <p class="body">
+    The row stripe format is defined in the <a href="ig.excel.WorksheetTableStyle.html#methods:areaFormats.0">WorksheetTableStyle.areaFormats</a> collection and keyed by the 
+    <a href="ig.excel.WorksheetTableStyleArea.html">WorksheetTableStyleArea</a>.RowStripe value.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableStyle" method="alternateRowStripeHeight" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[The value is set and <a href="ig.excel.WorksheetTableStyle.html#methods:isCustom">WorksheetTableStyle.isCustom</a> is False, indicating that the style is a read-only, standard table style.]]></exception>
+        <exception name="ig.ArgumentOutOfRangeException">The value assigned is less than 1 or greater than 9.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">The number of rows which will span each row stripe.</returns>
+    </method>
+  </methods>
+</class>

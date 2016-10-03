@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.TopOrBottomFilter" version="">
+  <overview>
+    <description>Represents a filter which can filter in cells in the upper or lower portion of the sorted values.</description>
+    <seealsos>
+      <seealso type="ig.excel.WorksheetTableColumn" method="filter" />
+      <seealso type="ig.excel.WorksheetTableColumn" method="applyTopOrBottomFilter" overloadId="0" />
+      <seealso type="ig.excel.WorksheetTableColumn" method="applyTopOrBottomFilter" overloadId="1" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="type" overloadId="0">
+      <description>Gets the type of the filter.</description>
+      <seealsos>
+        <seealso type="ig.excel.TopOrBottomFilter" method="value" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[The value assign is not defined in the <a href="ig.excel.TopOrBottomFilterType.html">TopOrBottomFilterType</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.TopOrBottomFilterType">TopValues or BottomValues to filter in the top or bottom N value in the list of sorted values; TopPercentage or BottomPercentage 
+    to filter in the top or bottom N percentage of values in the list of sorted values.</returns>
+    </method>
+    <method name="type" overloadId="1">
+      <description>Sets the type of the filter.</description>
+      <seealsos>
+        <seealso type="ig.excel.TopOrBottomFilter" method="value" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[The value assign is not defined in the <a href="ig.excel.TopOrBottomFilterType.html">TopOrBottomFilterType</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.TopOrBottomFilterType" optional="false">
+      </param>
+      <returns returnType="ig.excel.TopOrBottomFilterType">TopValues or BottomValues to filter in the top or bottom N value in the list of sorted values; TopPercentage or BottomPercentage 
+    to filter in the top or bottom N percentage of values in the list of sorted values.</returns>
+    </method>
+    <method name="value" overloadId="0">
+      <description>Gets the number or percentage of value of values which should be filtered in.</description>
+      <remarks><![CDATA[<p class="body">
+    When <a href="ig.excel.TopOrBottomFilter.html#methods:type.0">TopOrBottomFilter.type</a> is TopValues or BottomValues, Value indicates the number of value which should be filtered in.
+    When Type is TopPercentage or BottomPercentage, Value indicates percentage to filter in. For example, a Value of 15 and
+    a Type of BottomPercentage will filter in the bottom 15 percent of values.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">The value assigned is less than 1 or greater than 500.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The number or percentage of items which should be filtered in.</returns>
+    </method>
+    <method name="value" overloadId="1">
+      <description>Sets the number or percentage of value of values which should be filtered in.</description>
+      <remarks><![CDATA[<p class="body">
+    When <a href="ig.excel.TopOrBottomFilter.html#methods:type.0">TopOrBottomFilter.type</a> is TopValues or BottomValues, Value indicates the number of value which should be filtered in.
+    When Type is TopPercentage or BottomPercentage, Value indicates percentage to filter in. For example, a Value of 15 and
+    a Type of BottomPercentage will filter in the bottom 15 percent of values.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">The value assigned is less than 1 or greater than 500.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">The number or percentage of items which should be filtered in.</returns>
+    </method>
+  </methods>
+</class>

@@ -1,0 +1,632 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<widget name="ui.igGridSelection" version="16.1.20161.156">
+  <overview>
+    <description><![CDATA[
+        <p>igGrid コントロールおよび igHierarchicalGrid コントロールはどちらもセル選択機能を備えています。使用可能なモードには、グリッドでの単一または複数のセル選択があります。この API のクラス、オプション、イベント、メソッド、およびテーマに関するさらに詳しい情報は上の関連するタブの下で入手可能です。</p>
+        <p>次のコード スニペットは、igGrid コントロールを初期化する方法を示します。</p>
+        この API を使用した作業方法の詳細については<a href="http://jp.igniteui.com/help/iggrid-selection" target="_blank">ここ</a>をクリックしてください。igGrid コントロールの必要なスクリプトおよびテーマを参照する方法については、
+      <a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources">「Ignite UI で JavaScript リソースを使用する」</a>および <a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming">Ignite UI のスタイル設定とテーマ</a>を参照してください。<p></p>
+      ]]></description>
+    <screenshot src="images/igGridSelection.jpg" />
+    <codeSamples><![CDATA[  
+        <!doctype html>
+        <html>
+        <head>
+            <!-- Infragistics Combined CSS -->
+            <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+            <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+            <!-- jQuery Core -->
+            <script src="js/jquery.js" type="text/javascript"></script>
+            <!-- jQuery UI -->
+            <script src="js/jquery-ui.js" type="text/javascript"></script>
+            <!-- Infragistics Combined Scripts -->
+            <script src="js/infragistics.core.js" type="text/javascript"></script>
+                  <script src="js/infragistics.lob.js" type="text/javascript"></script>
+            <script type="text/javascript">
+                var products = [
+                    { "ProductID": 1, "Name": "Adjustable Race", "ProductNumber": "AR-5381" },
+                    { "ProductID": 2, "Name": "Bearing Ball", "ProductNumber": "BA-8327" },
+                    { "ProductID": 3, "Name": "BB Ball Bearing", "ProductNumber": "BE-2349" },
+                    { "ProductID": 4, "Name": "Headset Ball Bearings", "ProductNumber": "BE-2908" },
+                    { "ProductID": 316, "Name": "Blade", "ProductNumber": "BL-2036" },
+                    { "ProductID": 317, "Name": "LL Crankarm", "ProductNumber": "CA-5965" },
+                    { "ProductID": 318, "Name": "ML Crankarm", "ProductNumber": "CA-6738" },
+                    { "ProductID": 319, "Name": "HL Crankarm", "ProductNumber": "CA-7457" },
+                    { "ProductID": 320, "Name": "Chainring Bolts", "ProductNumber": "CB-2903" }
+                ];
+
+                $(function () {
+                    $("#gridSelection").igGrid({
+                        columns: [
+                            { headerText: "Product ID", key: "ProductID", dataType: "number" },
+                            { headerText: "Product Name", key: "Name", dataType: "string" },
+                            { headerText: "Product Number", key: "ProductNumber", dataType: "string" }
+                        ],
+                        features: [{
+                            name: "Selection",
+                            mode: "row",
+                            multipleSelection: true,
+                            activation: true
+                        }],
+                        width: "500px",
+                        dataSource: products
+                    });
+                });
+            </script>
+        </head>
+        <body>
+            <div id="gridSelection"></div>
+        </body>
+        </html>
+    ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      <link title="選択 (igGrid)" src="http://jp.igniteui.com/grid/selection" />
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      <link title="igGrid の概要" src="http://jp.igniteui.com/help/iggrid-overview" />
+      <link title="igGrid 選択" src="http://jp.igniteui.com/help/iggrid-selection" />
+      <link title="igGrid 機能" src="http://jp.igniteui.com/help/iggrid-features-landing-page" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.ui.grid.framework.js</dependency>
+    <dependency>infragistics.ui.shared.js</dependency>
+    <dependency>infragistics.datasource.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="activation" type="bool" defValue="true">
+      <description>行およびセルのアクティブ化を有効または無効にします。アクティブ化は、キーボードによるセルおよび行のナビゲートおよび [CTRL] / [SHIFT] キーを使用した行およびセルの選択を実行する機能を意味します。これは、MS Excel でのセルや行の選択と同様の機能です。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Selection",
+                    activation : false
+                }
+            ]
+        });
+        
+        //Get
+        var activation = $(".selector").igGridSelection("option", "activation");
+        
+        //Set
+        $(".selector").igGridSelection("option", "activation", true);
+      ]]></codeSamples>
+    </option>
+    <option name="allowMultipleRangeSelection" type="bool" defValue="true">
+      <description>選択モードが 'cell' の場合、複数の選択ウィンドウを CTRL + ドラッグする機能を有効または無効にします。</description>
+      <codeSamples><![CDATA[ 
+       //Initialize
+$(".selector").igGrid({
+    features : [
+        {
+            name : "Selection",
+            allowMultipleRangeSelection : value
+        }
+    ]
+});
+ 
+//Get
+var allowMultipleRangeSelection = $(".selector").igGridSelection("option", "multipleSelection");
+ 
+//Set
+$(".selector").igGridSelection("option", "allowMultipleRangeSelection", value);
+      ]]></codeSamples>
+    </option>
+    <option name="mode" type="enumeration" defValue="row">
+      <choices>
+        <choice name="row" type="string">
+          <description>行選択モードを定義します。</description>
+        </choice>
+        <choice name="cell" type="string">
+          <description>セル選択モードを定義します。</description>
+        </choice>
+      </choices>
+      <description>選択のタイプを定義します。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Selection",
+                    mode : "cell"
+                }
+            ]
+        });
+
+        //Get
+        var selectionMode = $(".selector").igGridSelection("option", "mode");
+
+        //Set
+        $(".selector").igGridSelection("option", "mode", "cell");
+        ]]></codeSamples>
+    </option>
+    <option name="mouseDragSelect" type="bool" defValue="true">
+      <description>マウスでのドラッグによる選択を有効または無効にします。セルの選択にのみ適用可能です。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Selection",
+                    mouseDragSelect : false
+                }
+            ]
+        });
+
+        //Get
+        var dragSelect = $(".selector").igGridSelection("option", "mouseDragSelect");
+
+        //Set
+        $(".selector").igGridSelection("option", "mouseDragSelect", false);
+        ]]></codeSamples>
+    </option>
+    <option name="multipleCellSelectOnClick" type="bool" defValue="false">
+      <description>True の場合、Ctrl キーを押し続けているかのようにセルの複数選択が実行されます。モードが行に設定されると、このオプションは無視されます。<![CDATA[<br/>]]>			このオプションは、タッチパネル環境で断続的に複数の選択をする際に便利です。</description>
+      <codeSamples><![CDATA[         
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Selection",
+                    multipleCellSelectOnClick : true
+                }
+            ]
+        });
+
+        //Get
+        var dragSelect = $(".selector").igGridSelection("option", "multipleCellSelectOnClick");
+
+        //Set
+        $(".selector").igGridSelection("option", "multipleCellSelectOnClick", true);
+        ]]></codeSamples>
+    </option>
+    <option name="multipleSelection" type="bool" defValue="false">
+      <description>セルおよび行の複数選択を有効または無効にします。モードに依存します。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Selection",
+                    multipleSelection : value
+                }
+            ]
+        });
+
+        //Get
+        var multiSelect = $(".selector").igGridSelection("option", "multipleSelection");
+
+        //Set
+        $(".selector").igGridSelection("option", "multipleSelection", value);
+        ]]></codeSamples>
+    </option>
+    <option name="persist" type="bool" defValue="true">
+      <description>状態間で選択の永続化を有効/無効にします。</description>
+      <codeSamples><![CDATA[
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Selection",
+                    persist : false
+                }
+            ]
+        });
+
+        //Get
+        var persist = $(".selector").igGridSelection("option", "persist");
+
+        //Set
+        $(".selector").igGridSelection("option", "persist", false);
+      ]]></codeSamples>
+    </option>
+    <option name="skipChildren" type="bool" defValue="true">
+      <description>true が基本的にスキップする場合、階層型グリッドのコンテキストにおいて、下 / 上 / 右 / 左矢印キーと共に子グリッドの幅に入ります。</description>
+      <codeSamples><![CDATA[  
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Selection",
+                    skipChildren : false
+                }
+            ]
+        });
+ 
+        //Get
+        var skipChildren = $(".selector").igGridSelection("option", "skipChildren");
+ 
+        //Set
+        $(".selector").igGridSelection("option", "skipChildren", false);
+      ]]></codeSamples>
+    </option>
+    <option name="touchDragSelect" type="bool" defValue="true">
+      <description>連続タッチ イベントで有効/無効を選択します。セルの選択およびタッチパネル対応環境でのみ利用できます。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Selection",
+                    touchDragSelect : false
+                }
+            ]
+        });
+
+        //Get
+        var dragSelect = $(".selector").igGridSelection("option", "touchDragSelect");
+
+        //Set
+        $(".selector").igGridSelection("option", "touchDragSelect", false);
+      ]]></codeSamples>
+    </option>
+    <option name="wrapAround" type="bool" defValue="true">
+      <description>wrapAround が有効で、選択が最初または最後の行またはセルの場合、エンドユーザーがさらに進もうとすると、最初または最後の行またはセルが選択されます。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Selection",
+                    wrapAround : false
+                }
+            ]
+        });
+
+
+        //Get
+        var wrap = $(".selector").igGridSelection("option", "wrapAround");
+
+        //Set
+        $(".selector").igGridSelection("option", "wrapAround", false);
+      ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="activeCellChanged" cancel="false">
+      <description>セルがアクティブになった後に発生するイベント (フォーカス スタイルが適用されます)。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSelection への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			セル オブジェクトへの参照を取得するには ui.cell を使用します。<![CDATA[<br/>]]>			ui.cell.element を使用して、セルの DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.cell.columnKey を使用して列のキーを取得します。<![CDATA[<br/>]]>			ui.cell.rowId を使用して、プライマリ キーが定義されるか、永続化が有効な場合に行 id を取得します。<![CDATA[<br/>]]>			ui.cell.index を使用して、列のインデックスを取得します。<![CDATA[<br/>]]>			ui.cell.row を使用して、行の DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.cell.rowIndex を使用して、行のインデックスを取得します。</description>
+      <codeSamples><![CDATA[  
+            //Delegate
+            $(document).delegate(".selector", "iggridselectionactivecellchanged", function (evt, ui) {
+                //return reference to igGridSelection object
+                ui.owner;
+                //return reference to cell object
+                ui.cell;
+            });
+
+            //Initialize
+            $(".selector").igGrid({
+                features: [
+                    {
+                        name: "Selection",
+                        mode: "cell",
+                        activeCellChanged: function (evt, ui) {...}
+                    }
+                ]
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="activeCellChanging" cancel="true">
+      <description>セルがアクティブになる前に発生するイベント (フォーカス スタイルが適用され、キャンセル可能です)。<![CDATA[<br/>]]>			アクティブなセルの変更をキャンセルするには、false を返します。	<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSelection への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			セル オブジェクトへの参照を取得するには ui.cell を使用します。<![CDATA[<br/>]]>			ui.cell.element を使用して、セルの DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.cell.columnKey を使用して列のキーを取得します。<![CDATA[<br/>]]>			ui.cell.rowId を使用して、プライマリ キーが定義されるか、永続化が有効な場合に行 id を取得します。<![CDATA[<br/>]]>			ui.cell.index を使用して、列のインデックスを取得します。<![CDATA[<br/>]]>			ui.cell.row を使用して、行の DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.cell.rowIndex を使用して、行のインデックスを取得します。</description>
+      <codeSamples><![CDATA[  
+            //Delegate
+            $(document).delegate(".selector", "iggridselectionactivecellchanging", function (evt, ui) {
+                //return reference to igGridSelection object
+                ui.owner;
+                //return reference to cell object
+                ui.cell;
+            });
+
+            //Initialize
+            $(".selector").igGrid({
+                features: [
+                    {
+                        name: "Selection",
+                        mode: "cell",
+                        activeCellChanging: function (evt, ui) {...}
+                    }
+                ]
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="activeRowChanged" cancel="false">
+      <description>行がアクティブになった後に発生するイベント (フォーカス スタイルが適用されます)。 <![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSelection への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.row を使用して、行オブジェクトへの参照を取得します。<![CDATA[<br/>]]>			ui.row.element を使用して、アクティブな行の DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.row.index を使用して、行のインデックスを取得します。<![CDATA[<br/>]]>			ui.row.id を使用して、プライマリ キーが定義されるか、永続化が有効な場合にアクティブ行 id を取得します。</description>
+      <codeSamples><![CDATA[  
+            //Delegate
+            $(document).delegate(".selector", "iggridselectionactiverowchanged", function (evt, ui) {
+                //return reference to igGridSelection object
+                ui.owner;
+                //return reference to row object
+                ui.row;
+            });
+
+            //Initialize
+            $(".selector").igGrid({
+                features: [
+                    {
+                        name: "Selection",
+                        mode: "row",
+                        activeRowChanged: function (evt, ui) {...}
+                    }
+                ]
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="activeRowChanging" cancel="true">
+      <description>行がアクティブになる前に発生するイベント (フォーカス スタイルが適用され、キャンセル可能です)。<![CDATA[<br/>]]>			アクティブな行の変更をキャンセルするには、false を返します。			<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSelection への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.row を使用して、行オブジェクトへの参照を取得します。<![CDATA[<br/>]]>			ui.row.element を使用して、アクティブな行の DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.row.index を使用して、アクティブな行のインデックスを取得します。<![CDATA[<br/>]]>			ui.row.id を使用して、プライマリ キーが定義されるか、永続化が有効な場合にアクティブ行 id を取得します。</description>
+      <codeSamples><![CDATA[  
+            //Delegate
+            $(document).delegate(".selector", "iggridselectionactiverowchanging", function (evt, ui) {
+                //return reference to igGridSelection object
+                ui.owner;
+                //return reference to row object
+                ui.row;
+            });
+
+            //Initialize
+            $(".selector").igGrid({
+                features: [
+                    {
+                        name: "Selection",
+                        mode: "row",
+                        activeRowChanging: function (evt, ui) {...}
+                    }
+                ]
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="cellSelectionChanged" cancel="true">
+      <description>セルが選択された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSelection への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			セル オブジェクトへの参照を取得するには ui.cell を使用します。<![CDATA[<br/>]]>			ui.cell.element を使用して、セルの DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.cell.columnKey を使用して、列キーへの参照を取得します。<![CDATA[<br/>]]>			ui.cell.rowId を使用して、プライマリ キーが定義されるか、永続化が有効な場合に行 id を取得します。<![CDATA[<br/>]]>			ui.cell.index を使用して、列のインデックスを取得します。<![CDATA[<br/>]]>			ui.cell.row を使用して、行の DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.cell.rowIndex を使用して、行のインデックスを取得します。<![CDATA[<br/>]]>			ui.selectedCells を使用して、選択したセルのオブジェクト配列への参照を取得します。</description>
+      <codeSamples><![CDATA[  
+            //Delegate
+            $(document).delegate(".selector", "iggridselectioncellselectionchanged", function (evt, ui) {
+                //return reference to igGridSelection object
+                ui.owner;
+                //return reference to cell object
+                ui.cell;
+                //return reference to selected cells object array
+                ui.selectedCells;
+            });
+
+            //Initialize
+            $(".selector").igGrid({
+                features: [
+                    {
+                        name: "Selection",
+                        mode: "cell",
+                        cellSelectionChanged: function (evt, ui) {...}
+                    }
+                ]
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="cellSelectionChanging" cancel="true">
+      <description>セルが選択される前に発生するイベント。キャンセル可能です。<![CDATA[<br/>]]>			セルの選択の変更をキャンセルするには、false を返します。			<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSelection への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			セル オブジェクトへの参照を取得するには ui.cell を使用します。<![CDATA[<br/>]]>			ui.cell.element を使用して、セルの DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.cell.columnKey を使用して、列キーへの参照を取得します。<![CDATA[<br/>]]>			ui.cell.rowId を使用して、プライマリ キーが定義されるか、永続化が有効な場合に行 id を取得します。<![CDATA[<br/>]]>			ui.cell.index を使用して、列のインデックスを取得します。<![CDATA[<br/>]]>			ui.cell.row を使用して、行の DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.cell.rowIndex を使用して、行のインデックスを取得します。<![CDATA[<br/>]]>			ui.selectedCells を使用して、選択したセルのオブジェクト配列への参照を取得します。<![CDATA[<br/>]]>			ui.firstColumnIndex を使用して、範囲選択で最初のセルの列インデックスを取得します。<![CDATA[<br/>]]>			ui.firstRowIndex を使用して、範囲選択で最初のセルの行インデックスを取得します。<![CDATA[<br/>]]>			ui.lastColumnIndex を使用して、範囲選択で最後のセルの列インデックスを取得します。<![CDATA[<br/>]]>			ui.lastRowIndex を使用して、範囲選択で最後のセルの行インデックスを取得します。</description>
+      <codeSamples><![CDATA[  
+            //Delegate
+            $(document).delegate(".selector", "iggridselectioncellselectionchanging", function (evt, ui) {
+                //return reference to igGridSelection object
+                ui.owner;
+                //return reference to cell object
+                ui.cell;
+                //return reference to selected cells object array
+                ui.selectedCells;
+            });
+
+            //Initialize
+            $(".selector").igGrid({
+                features: [
+                    {
+                        name: "Selection",
+                        mode: "cell",
+                        cellSelectionChanging: function (evt, ui) {...}
+                    }
+                ]
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="rowSelectionChanged" cancel="false">
+      <description>行が選択された後に発生するイベントです。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSelection への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.row を使用して、行オブジェクトへの参照を取得します。<![CDATA[<br/>]]>			ui.row.element を使用して、行の DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.row.index を使用して、行のインデックスを取得します。<![CDATA[<br/>]]>			ui.row.id を使用して、プライマリ キーが定義されるか、永続化が有効な場合に行 id を取得します。<![CDATA[<br/>]]>			ui.selectedRows を使用して、行のオブジェクト配列への参照を取得します。</description>
+      <codeSamples><![CDATA[  
+            //Delegate
+            $(document).delegate(".selector", "iggridselectionrowselectionchanged", function (evt, ui) {
+                //return reference to igGridSelection object
+                ui.owner;
+                //return reference to igGrid object
+                ui.owner.grid
+                //return reference to row object in format {index, element}
+                ui.row;
+                //return row index
+                ui.row.index
+                //return reference to row DOM element
+                ui.row.element
+                //return reference to selected cells object array
+                ui.selectedRows;
+            });
+
+            //Initialize
+            $(".selector").igGrid({
+                features: [
+                    {
+                        name: "Selection",
+                        mode: "row",
+                        rowSelectionChanged: function (evt, ui) {...}
+                    }
+                ]
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="rowSelectionChanging" cancel="true">
+      <description>行が選択される前に発生するイベント。キャンセル可能です。<![CDATA[<br/>]]>			選択の変更をキャンセルするには、false を返します。			<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSelection への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.row を使用して、行オブジェクトへの参照を取得します。<![CDATA[<br/>]]>			ui.row.element を使用して、行の DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.row.index を使用して、行のインデックスを取得します。<![CDATA[<br/>]]>			ui.row.id を使用して、プライマリ キーが定義されるか、永続化が有効な場合に行 id を取得します。<![CDATA[<br/>]]>			ui.selectedRows を使用して、行のオブジェクト配列への参照を取得します。<![CDATA[<br/>]]>ui.startIndex を使用して、範囲行選択の開始インデックスを取得します。<![CDATA[<br/>]]>			ui.endIndex を使用して、範囲行選択の終了インデックスを取得します。</description>
+      <codeSamples><![CDATA[ 
+            //Delegate
+            $(document).delegate(".selector", "iggridselectionrowselectionchanging", function (evt, ui) {
+                //return reference to igGridSelection object
+                ui.owner;
+                //return reference to igGrid object
+                ui.owner.grid
+                //return reference to row object in format {index, element}
+                ui.row;
+                //return row index
+                ui.row.index
+                //return reference to row DOM element
+                ui.row.element
+                //return reference to selected cells object array
+                ui.selectedRows;
+            });
+
+            //Initialize
+            $(".selector").igGrid({
+                features: [
+                    {
+                        name: "Selection",
+                        mode: "row",
+                        rowSelectionChanging: function (evt, ui) {...}
+                    }
+                ]
+            });
+      ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="activeCell" value="ui-iggrid-activecell ui-state-focus">もしあれば、現在のアクティブ セルに適用されるクラス (mode = &quot;cell&quot;)。</class>
+    <class name="activeRow" value="ui-iggrid-activerow ui-state-focus">もしあれば、現在のアクティブ行に適用されるクラス (mode = &quot;row&quot;)。</class>
+    <class name="selectedCell" value="ui-iggrid-selectedcell ui-state-active">セルが選択されると、そのセルに適用されるクラス。</class>
+    <class name="selectedRow" value="ui-iggrid-selectedrow ui-state-active">行が選択されると、その行に適用されるクラス。</class>
+  </classes>
+  <methods>
+    <method name="activeCell">
+      <description>{element: , row: , index: , rowIndex: , columnKey: } の書式設定がある現在アクティブな (フォーカスを持つ) セルがある場合、それを返します。</description>
+      <codeSamples><![CDATA[ 
+            var cell = $(".selector").igGridSelection("activeCell");      
+            ]]></codeSamples>
+      <returns returnType="object">				.</returns>
+    </method>
+    <method name="activeRow">
+      <description>{element: , index: } の書式設定がある現在アクティブな (フォーカスを持つ) 行がある場合、それを返します。</description>
+      <codeSamples><![CDATA[ 
+      var row = $(".selector").igGridSelection("activeRow");
+      ]]></codeSamples>
+      <returns returnType="object">				.</returns>
+    </method>
+    <method name="clearSelection">
+      <description>選択したセル、選択した行、アクティブ セル、およびアクティブ行をすべてクリアします。それに応じて UI も更新します。</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igGridSelection("clearSelection");
+      ]]></codeSamples>
+    </method>
+    <method name="deselectCell">
+      <description>行と列によってセルを選択解除します。</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igGridSelection("deselectCell", 1, 2);
+      ]]></codeSamples>
+      <param name="row" type="number" optional="false">				行インデックス。</param>
+      <param name="col" type="number" optional="false">				列インデックス。</param>
+      <param name="isFixed" type="bool" optional="true">
+        セルがグリッドの固定領域または固定されていない領域の部分にあるかどうか。
+      </param>
+    </method>
+    <method name="deselectCellById">
+      <description>行 id または列キーでセルを選択解除します。</description>
+      <codeSamples>
+        <![CDATA[
+        $(".selector").igGridSelection("deselectCell", "AF565TR", 2);
+      ]]></codeSamples>
+      <param name="id" type="object" optional="false">				行 ID。</param>
+      <param name="colKey" type="string" optional="false">				列キー。</param>
+    </method>
+    <method name="deselectRow">
+      <description>インデックスによって行を選択解除します。</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igGridSelection("deselectRow", 5);
+      ]]></codeSamples>
+      <param name="index" type="number" optional="false">				行インデックス。</param>
+    </method>
+    <method name="deselectRowById">
+      <description>行 ID によって行を選択解除します。</description>
+      <codeSamples>
+        <![CDATA[ 
+      $(".selector").igGridSelection("deselectRowById", "AK1234DE");
+      ]]></codeSamples>
+      <param name="id" type="object" optional="false">				行 ID。</param>
+    </method>
+    <method name="destroy">
+      <description>選択ウィジェットを破棄します。</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igGridSelection("destroy");
+      ]]></codeSamples>
+    </method>
+    <method name="selectCell">
+      <description>行と列によってセルを選択します。</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igGridSelection("selectCell", 1, 5);
+      ]]></codeSamples>
+      <param name="row" type="number" optional="false">				行インデックス。</param>
+      <param name="col" type="number" optional="false">				列インデックス。</param>
+      <param name="isFixed" type="object" optional="false">
+        セルがグリッドの固定領域または固定されていない領域の部分にあるかどうか。
+      </param>
+    </method>
+    <method name="selectCellById">
+      <description>行 id または列キーでセルを選択します。</description>
+      <codeSamples>
+        <![CDATA[ 
+       $(".selector").igGridSelection("selectCell", "DF-5678-FG", "ProductNumber");
+      ]]></codeSamples>
+      <param name="id" type="object" optional="false">				行 ID。</param>
+      <param name="colKey" type="string" optional="false">				列キー。</param>
+    </method>
+    <method name="selectedCell">
+      <description>{element: , row: , index: , rowIndex: , columnKey: } の書式設定がある現在選択されているセルある場合、それを返します。<![CDATA[<br/>]]>複数選択が有効な場合、関数は null を返します。</description>
+      <codeSamples><![CDATA[ 
+      var cell = $(".selector").igGridSelection("selectedCell");
+      ]]></codeSamples>
+      <returns returnType="object">				.</returns>
+    </method>
+    <method name="selectedCells">
+      <description>すべてのオブジェクトが {element: , row: , index: , rowIndex: , columnKey: } の書式を持つ選択セルの任意の並びの配列を返します。<![CDATA[<br/>]]>複数選択が無効な場合、関数は null を返します。</description>
+      <codeSamples><![CDATA[ 
+      var cells = $(".selector").igGridSelection("selectedCells");
+      ]]></codeSamples>
+      <returns returnType="array">				.</returns>
+    </method>
+    <method name="selectedRow">
+      <description>{element: , index: } の書式設定がある現在選択されている行がある場合、それを返します。<![CDATA[<br/>]]>複数選択が有効な場合、関数は null を返します。</description>
+      <codeSamples><![CDATA[ 
+                var row = $(".selector").igGridSelection("selectedRow");
+      ]]></codeSamples>
+      <returns returnType="object">				.</returns>
+    </method>
+    <method name="selectedRows">
+      <description>すべてのオブジェクトが {element: , index: } の書式を持つ選択行の配列を返します。<![CDATA[<br/>]]>複数選択が無効な場合、関数は null を返します。</description>
+      <codeSamples><![CDATA[ 
+      var variable = $(".selector").igGridSelection("selectedRows");
+      ]]></codeSamples>
+      <returns returnType="array">				.</returns>
+    </method>
+    <method name="selectRow">
+      <description>インデックスで行を選択します。</description>
+      <codeSamples><![CDATA[ 
+        $(".selector").igGridSelection("selectRow", 10);
+      ]]></codeSamples>
+      <param name="index" type="number" optional="false">				行インデックス。</param>
+    </method>
+    <method name="selectRowById">
+      <description>行 ID によって行を選択します。</description>
+      <codeSamples>
+        <![CDATA[ 
+       $(".selector").igGridSelection("selectRowById", 1);
+      ]]>
+      </codeSamples>
+      <param name="id" type="object" optional="false">				行 ID。</param>
+    </method>
+  </methods>
+</widget>

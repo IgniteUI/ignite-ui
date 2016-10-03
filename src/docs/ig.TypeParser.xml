@@ -1,0 +1,69 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.TypeParser" version="">
+  <overview>
+    <description>
+    </description>
+    <screenshot src="" />
+    <codeSamples><![CDATA[  ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <methods>
+    <method name="empty">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="isNullOrUndefined">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="obj" type="object" optional="false">
+      </param>
+    </method>
+    <method name="num">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="toBool">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="obj" type="object" optional="false">
+      </param>
+    </method>
+    <method name="toDate">
+      <description>L.A. 18 June 2012 Fixing bug #113265 Column 'date' shows empty values as 'NaN'.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="obj" type="object" optional="false">
+      </param>
+      <param name="pk" type="object" optional="false">
+      </param>
+      <param name="key" type="object" optional="false">
+      </param>
+    </method>
+    <method name="toNumber">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="obj" type="object" optional="false">
+      </param>
+    </method>
+    <method name="toStr">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="obj" type="object" optional="false">
+      </param>
+    </method>
+  </methods>
+</class>

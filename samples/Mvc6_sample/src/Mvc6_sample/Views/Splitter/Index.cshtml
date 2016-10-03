@@ -1,0 +1,28 @@
+﻿@using Infragistics.Web.Mvc
+
+@{
+    ViewData["Title"] = "igSplitter Sample";
+}
+
+@section scripts {
+}
+
+@(Html.Infragistics()
+    .Loader()
+    .ScriptPath(ViewData["igLoaderScriptPath"].ToString())
+    .CssPath(ViewData["igLoaderCssPath"].ToString())
+    .Render()
+)
+
+@(Html.Infragistics()
+    .Splitter()
+    .ID("splitter")
+    .Height("500px")
+    .Orientation(SplitterOrientation.Horizontal)
+    .SplitterPanelSettings(p =>
+    {
+        p.AddPanel().Size("150px").Min("30px").Max("280px");
+        p.AddPanel().Size("150px").Collapsible(true);
+    })
+    .Render()
+)

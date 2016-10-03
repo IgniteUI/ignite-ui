@@ -1,0 +1,368 @@
+<!DOCTYPE html PUBLIC "//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<title>Test GroupBy + Virtualization</title>
+	<link type="text/css" href="../../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
+
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery/dist/jquery.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery-tmpl/jquery.tmpl.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery-ui/jquery-ui.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.js"></script>
+
+
+	<link type="text/css" href="../../../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.tree.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
+
+	<!--<script type="text/javascript" src="../../qunit/jquery.js"></script>
+	<script type="text/javascript" src="../../qunit/jquery.tmpl.js"></script>
+	<script type="text/javascript" src="../../qunit/jquery-ui.js"></script>-->
+
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.dataSource-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.editors-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.validator-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.tree-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.popover-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.notifier-en.js"></script>
+
+
+	<!--JS Debug-->
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.dataSource.js"></script>
+	<!--<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.dataSource.js"></script>-->
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.shared.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.popover.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.notifier.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.scroll.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.framework.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.shared.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.editors.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.validator.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.hierarchical.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.updating.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.tooltips.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.summaries.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.sorting.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.selection.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.rowselectors.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.resizing.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.paging.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.hiding.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.featurechooser.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.filtering.js"></script>
+	<!--<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.filtering.js"></script>-->
+	<!--The control source is instrumented and used by the Istnabul to generated code coverage.
+	To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instrument'. -->
+	<!--<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.groupby.js"></script>-->
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.groupby.js"></script>
+
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.tree.js"></script>
+	<script type="text/javascript" src="../common.js"></script>
+	<script type="text/javascript" src="../nw-invoices.js"></script>
+	
+	<script type="text/javascript">
+		$(function () {
+			module("GroupBy + Virtualization basic tests", {
+				setup: function () {
+					var opts = {
+						rowVirtualization: true,
+						virtualizationMode: "continuous",
+						features: [
+							{
+								name: "GroupBy"
+							},
+							{
+								name: "Filtering"
+							}
+						]
+					};
+					//pause testing until grids are initialized
+					createGrid(opts);
+				},
+				teardown: function () {
+					//$("#grid").remove();
+				}
+			});
+			test("Test rendering of grouped columns", function () {
+				var $grid, gb, $gbRows;
+				$grid = $("#grid");
+				gb = $grid.data("igGridGroupBy");
+				gb.groupByColumn("ProductID");
+				$gbRows = $grid.find("[data-grouprow]");
+				ok($gbRows.length && $gbRows[0].innerText === "ID: 0 (1)", "Test first grouped record");
+				$("#grid_scrollContainer").scrollTop(2000000); // scroll to bottom
+				stop();
+				setTimeout(function () {
+					var $trs = getRows(), $lastGbRow = $trs.last().prev();
+
+					ok($trs.last().find(">td").eq(1).text() === "9999", "Test content of the last cell(of the last data row)");
+					ok($lastGbRow.attr("data-grouprow") && $lastGbRow.find("td:nth-child(2)").text() === "ID: 9999 (1)", "Test last grouped row");
+					start();
+				}, 50);
+			});
+
+			test("Test toggle group", function () {
+				var $tr, gb, $grid = $("#grid"), $groupedRows;
+				gb = $grid.data("igGridGroupBy");
+				gb.groupByColumn("UnitsInStock");
+				gb.groupByColumn("ProductDescription");
+				
+				$groupedRows = $grid.find("tbody>tr[data-grouprow]");
+				$tr = $groupedRows.first();
+				toggleGroupRow($tr);
+		
+				testGroupedRow($tr, false);
+				
+				$groupedRows = $grid.find("tbody>tr[data-grouprow]");
+				$tr = $groupedRows.eq(1);
+				toggleGroupRow($tr);
+				testGroupedRow($tr, false);
+
+				$groupedRows = $grid.find("tbody>tr");
+				$tr = $groupedRows.eq(0);
+				testGroupedRow($groupedRows.eq(0), false);
+				testGroupedRow($groupedRows.eq(1), false);
+				testGroupedRow($groupedRows.eq(2), true);
+
+				$("#grid_scrollContainer").scrollTop(1000000); // scroll to bottom
+				$("#grid_scrollContainer").scrollTop(0); // scroll to top
+				stop();
+				setTimeout(function () {
+					$trs = $grid.find("tbody>tr");
+					/*first 4 rows should be groupby-rows*/
+					testGroupedRow($trs.eq(0), false);
+					testGroupedRow($trs.eq(1), false);
+					testGroupedRow($trs.eq(2), true);
+					testGroupedRow($trs.eq(3), true);
+					$tr = $trs.eq(4);
+					ok($tr.attr("data-id") === "10" &&
+						$tr.find("td[aria-describedby='grid_ProductID']").text() === "10", "Test first visible data row");
+					start();
+				}, 50);
+			});
+
+			test("Test groupby + filtering", function () {
+				/* Test GroupBy + Filtering as following these basic steps:
+				1. Group by column "UnitsInStocs" descending
+				2. Collapse second grouped record(those with ProductID 9998)
+				3. Apply filtering(filter ProductID > 9000)
+				4. Test whether DOM is properly rendered and second grouped record is collapsed
+				5. Apply filtering(filter ProductID > 9990)
+				6. Test whether DOM is properly rendered and second grouped record is collapsed
+				7. Clear filter and test DOM
+				8. Scroll to bottom
+				*/
+				var $tr, gb, $grid = $("#grid"), $trs;
+				gb = $grid.data("igGridGroupBy");
+				gb.groupByColumn("UnitsInStock", null, "desc");
+				// collapse second grouped row
+				$trs = $grid.find("tbody>tr[data-grouprow]");
+				$tr = $trs.eq(1);
+				toggleGroupRow($tr);
+				// apply filtering 
+				filter("ProductID", "greaterThan", 9000)
+				$tr = $grid.find("tbody>tr").eq(2);
+				testGroupedRow($tr, false);
+				// apply filtering
+				filter("ProductID", "greaterThan", 9990)
+				$trs = $grid.find("tbody>tr");
+				equal($trs.length, 17, "Test count of all rendered rows");
+				testGroupedRow($trs.eq(0), true);
+				testGroupedRow($trs.eq(2), false);
+				$tr = $trs.last();
+				ok($tr.find(">td").eq(1).text() === "9991" && $tr.attr("data-id") === "9991",
+					"Test last rendered row");
+				// clear filter
+				clearFilter();
+				$trs = $grid.find("tbody>tr");
+				testGroupedRow($trs.eq(0), true);
+				testGroupedRow($trs.eq(2), false);
+				$("#grid_scrollContainer").scrollTop(10000000); // scroll to bottom
+				stop();
+				setTimeout(function () {
+					$trs = $grid.find("tbody>tr");
+					$tr = $trs.last();
+					
+					ok($tr.attr("data-id") === "0" &&
+						$tr.find("td[aria-describedby='grid_ProductID']").text() === "0", "Test last visible data row");
+					$tr = $tr.prev();
+					testGroupedRow($tr, true);
+					start();
+				}, 50);
+			});
+
+			module("GroupBy + Virtualization + initialExpand: false", {
+				setup: function () {
+					var opts = {
+						rowVirtualization: true,
+						virtualizationMode: "continuous",
+						features: [
+							{
+								name: "GroupBy",
+								initialExpand: false,
+								columnSettings: [
+									{
+										columnKey: "InStock",
+										isGroupBy: true,
+										dir: "desc"
+									}
+								]
+
+							},
+							{
+								name: "Filtering"
+							}
+						]
+					};
+					//pause testing until grids are initialized
+					createGrid(opts);
+				},
+				teardown: function () {
+					//$("#grid").remove();
+				}
+			});
+			test("Test initialExpand: false", function () {
+				var $trs = getRows(), gb = $("#grid").data("igGridGroupBy");
+				testGroupedRow($trs.first(), false);
+				ok($trs.length === 1 &&
+					$trs.first().find(">td").eq(1).text() === "In Stock: false (10000)",
+					"Test rendered rows");
+				toggleGroupRow($trs.first());
+				$trs = getRows();
+				testGroupedRow($trs.first(), true);
+				ok($trs.length > 2, "Test count of rendered rows");
+				$("#grid_scrollContainer").scrollTop(10000000); // scroll to bottom
+				stop();
+				setTimeout(function () {
+					$trs = getRows();
+					$tr = $trs.last();
+
+					ok($tr.attr("data-id") === "9999" &&
+						$tr.find(">td").eq(1).text() === "9999", "Test last visible data row");
+					gb.collapse("InStock:");
+					$trs = getRows();
+					testGroupedRow($trs.first(), false);
+					ok($trs.length === 1 &&
+						$trs.find(">td").eq(1).text() === "In Stock: false (10000)",
+					"Test rendered rows after collapsing first group row");
+					gb.expand("InStock:");
+					$trs = getRows();
+					testGroupedRow($trs.first(), true);
+					ok($trs.length > 1 &&
+						$trs.find(">td").eq(1).text() === "In Stock: false (10000)",
+					"Test rendered rows after collapsing first group row");
+					start();
+				}, 50);
+			});
+			module("Bug automation");
+
+			//bug 223771
+			test("Test that if there's a large amount of group rows, you've scrolled to the bottom and you expand a row the grid does not scroll up/down and the expanded row remain in view", function(){
+				var opts = {
+					rowVirtualization: true,
+					virtualizationMode: "continuous",
+					features: [
+						{
+							name: "GroupBy",
+							initialExpand: false,
+							columnSettings: [
+								{ columnKey: "ProductID", isGroupBy: true }
+							]
+						}
+					]
+				};
+				//pause testing until grids are initialized
+				createGrid(opts);
+				stop();
+				setTimeout(function () {
+					$("#grid_scrollContainer").scrollTop(10000000); // scroll to bottom
+
+					setTimeout(function () {
+				
+						//expand last row
+						var lastRow = $("#grid").find("tr.ui-iggrid-groupedrow").last();
+						var rowID = lastRow.attr("data-id");
+						var pos = lastRow.position().top;
+						lastRow.find("span.ui-iggrid-expandbutton").mousedown();
+
+						setTimeout(function () {
+							start();
+							//row should be rendered 
+							var grRow = $("tr[data-id = '" + rowID + "']");
+							equal(grRow.length, 1, "Row should be rendered in the DOM.");
+							equal(pos, grRow.position().top, "ScrollTop should not change.");
+						}, 300);
+					},300);
+				}, 200);
+			});
+			
+			test("Test if virtual grid can scroll to the bottom when there is a grouped column.", function () {
+				
+				var grid = $('<table id="grid1"></table>').appendTo($('#testbed'));
+				grid.igGrid({
+					autoGenerateColumns: false,
+					autofitLastColumn: false,
+					renderCheckboxes: true,
+					width: "100%",
+					height: "400px",
+					rowVirtualization: true,
+					virtualizationMode: "continuous",
+					columns: [
+					   { headerText: "ProductName", key: "ProductName", dataType: "string", width: "15%" },
+					   { headerText: "ShipName", key: "ShipName", dataType: "string", width: "20%" },
+					   { headerText: "OrderDate", key: "OrderDate", dataType: "date", width: "10%" },
+					   { headerText: "ExtendedPrice", key: "ExtendedPrice", dataType: "number", format: "currency", width: "10%" },
+					   { headerText: "ShipAddress", key: "ShipAddress", dataType: "string", width: "15%" },
+					   { headerText: "ShipCity", key: "ShipCity", dataType: "string", width: "10%" },
+					   { headerText: "ShipCountry", key: "ShipCountry", dataType: "string", width: "10%" },
+					   { headerText: "ShipPostalCode", key: "ShipPostalCode", dataType: "string", width: "10%" }
+					],
+					dataSource: northwindInvoices,
+					features:
+					[
+						{
+							name: "GroupBy"
+						}
+					]
+				});
+				stop();
+				setTimeout(function () {
+					//groupBy
+					$("#grid1").igGridGroupBy("groupByColumn", "ShipName");
+
+					setTimeout(function () {
+						//start scrolling until bottom
+
+						var intertval = setInterval(function () {
+							var evt = jQuery.Event("DOMMouseScroll", { originalEvent: { deltaX: 0, deltaY: 1 } });
+							$("#grid1_displayContainer").trigger(evt);
+						}, 1);
+
+						setTimeout(function () {
+							start();
+							clearInterval(intertval);
+							//grid should be scrolled to the bottom
+							var scrContainer = $("#grid1_displayContainer")[0];
+							ok(scrContainer.scrollTop === (scrContainer.scrollHeight - scrContainer.offsetHeight), "Grid should be scrolled to the bottom but isn't.");
+						}, 1500);
+					}, 500);
+				}, 500);
+			});
+		});
+	</script>
+</head>
+<body>
+	<div id="testbed" style="float: left;"></div>
+	<div style="float:right;width:400px;overflow:auto;">
+		<h1 id="qunit-header">Test results</h1>
+		<h2 id="qunit-banner"></h2>
+		<h2 id="qunit-userAgent"></h2>
+		<ol id="qunit-tests"></ol>
+	</div>
+</body>
+</html>

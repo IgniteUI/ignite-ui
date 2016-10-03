@@ -1,0 +1,3537 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta charset="UTF-8" />
+	<title>Infragistics jQuery Client Grid - Framework QUnit tests  </title>
+
+	<link type="text/css" href="../../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
+
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/jquery/dist/jquery.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/jquery-tmpl/jquery.tmpl.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/jquery-ui/jquery-ui.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.js"></script>
+
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.dataSource-en.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
+
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.dataSource.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.templating.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.shared.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.dataSource.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.popover.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.editors.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.summaries.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.sorting.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.selection.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.resizing.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.rowselectors.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.responsive.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.paging.js"></script>
+	<!--The control source is instrumented and used by the Istnabul to generated code coverage.
+	To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instrument'. -->
+	<!--<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.framework.js"></script>-->
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.framework.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.shared.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.featurechooser.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.columnfixing.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.filtering.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.updating.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.columnmoving.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.multicolumnheaders.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.hiding.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.groupby.js"></script>
+
+	<style type="text/css">
+		body {
+			font-size: 0.75em;
+		}
+
+		.column-class {
+			background-color: #4515C9;
+			color: white;
+			text-align: right;
+		}
+
+		.red-background {
+			background-color: #f00;
+		}
+
+		.blue-text {
+			color: blue;
+		}
+	</style>
+
+	<script type="text/javascript">
+		var grid1Loaded, grid2Loaded, grid3Loaded, grid4Loaded, started, rendered1 = false, rendered2 = false, rendered3 = false, rendered4 = false, rendered5 = false;
+
+		var renderingFired = false, dataRenderedFired = false, dataRenderingFired = false, headerRenderingFired = false, headerRenderedFired = false, headerCellRenderedFired = false, dataBoundFired = false;
+
+		var testId_1 = "igGrid test 1: test width and height";
+		var testId_2 = "igGrid test 2: test default column width ";
+		var testId_3 = "igGrid test 3: test autogenerate columns true and false";
+		var testId_4 = "igGrid test 4: test row template";
+		var testId_5 = "igGrid test 5: test jQuery templating: true / false";
+		var testId_6 = "igGrid test 6: test columns collection - widths, types, dataKeyField, etc.";
+		var testId_7 = "igGrid test 7: test showHeader = false";
+		var testId_8 = "igGrid test 8: test fixedHeaders = false";
+		var testId_9 = "igGrid test 9: test headerCaption";
+		var testId_10 = "igGrid test 10: test tab index";
+		var testId_11 = "igGrid test 11: test accessibility rendering";
+		var testId_12 = "igGrid test 12: only height defined";
+		var testId_13 = "igGrid test 13: only width defined";
+		//var testId_14 = "igGrid test 14: test responseDataKey";
+		var testId_15 = "igGrid test 15: test cellClick event";
+		var testId_16 = "igGrid test 16: test dataBinding event";
+		var testId_17 = "igGrid test 17: test dataBound event";
+		var testId_18 = "igGrid test 18: test rendering event";
+		var testId_19 = "igGrid test 19: test rendered event";
+		var testId_20 = "igGrid test 20: test dataRendering event";
+		var testId_21 = "igGrid test 21: test dataRendered event";
+		var testId_22 = "igGrid test 22: test headerRendering event";
+		var testId_23 = "igGrid test 23: test headerRendered event";
+		var testId_24 = "igGrid test 24: test headerCellRendered event";
+
+		var testId_25 = "igGrid test 25: test generate data source options";
+		var testId_26 = "igGrid test 26: test setup data source";
+		var testId_27 = "igGrid test 27: test container()";
+		var testId_28 = "igGrid test 28: test virtualization rendering";
+		var testId_29 = "igGrid test 29: test init feature functionality";
+		var testId_30 = "igGrid test 30: test getCellText API functionality";
+		var testId_31 = "igGrid test 31: test getCellValue API functionality";
+		var testId_32 = "igGrid test 32: test cellAt API functionality";
+		var testId_33 = "igGrid test 33: test contextMenu event";
+		var testId_34 = "igGrid test 34: Grid initializes properly and does not throw an error when defaultColumnWidth is number";
+		var testId_35 = "igGrid test 35: test aria-readonly attribute";
+		var testId_36 = "igGrid test 36: test runtime set of alternateRowStyles to true and false";
+
+		//Mapper tests
+		var testId_37 = "igGrid test 37: test mapper function rendering";
+		var testId_38 = "igGrid test 38: test getCellValue method when mapper is defined ";
+		var testId_39 = "igGrid test 39: test mapper function rendering with column templating.";
+
+		var testId_40 = "igGrid test 40: Test destroy method(automating bug 159857)";
+
+		var testId_41 = "igGrid test 41: Test columns width when hiding column";
+		//var url = "http://labs.infragistics.com/igniteui/api/products?callback=?";
+		var namedDataMch = new Array();
+		namedDataMch.push({ "ProductID": 1, "UnitsInStock": "0", "ProductDescription": "Laptop", "UnitPrice": "$ 1000", "Seller": "Petko", "Office": "IG Bulgaria", "Country": "BG", "City": "Sofia", "Address": "kv. Vitosha, Sofia", "Manager": "Didka", "Floor": "3", "Salary": "1000", "Gender": "Male", "Language": "Bulgarian", "EmployeeManager": "Ivan", "Department": "Engeneering", "Team": "ASP.NET/jQuery QE", "FeatureCrew": "jQ Grid", "Position": "QE", "PositionLevel": "Intern", "BirthDate": new Date(1311677200000), "IsActive": true });
+		namedDataMch.push({ "ProductID": 2, "UnitsInStock": "15", "ProductDescription": "Hamburger", "UnitPrice": "$ 10", "Seller": "Petko", "Office": "IG Bulgaria", "Country": "BG", "City": "Sofia", "Address": "kv. Vitosha, Sofia", "Manager": "Didka", "Floor": "3", "Salary": "1000", "Gender": "Male", "Language": "Bulgarian", "EmployeeManager": "Ivan", "Department": "Engeneering", "Team": "ASP.NET/jQuery QE", "FeatureCrew": "jQ Grid", "Position": "QE", "PositionLevel": "Intern", "BirthDate": new Date(1312677200000), "IsActive": true });
+		namedDataMch.push({ "ProductID": 3, "UnitsInStock": "43", "ProductDescription": "Beer", "UnitPrice": "$ 1000", "Seller": "Todor", "Office": "IG Bulgaria", "Country": "BG", "City": "Sofia", "Address": "kv. Dianabad, Sofia", "Manager": "Didka", "Floor": "3", "Salary": "1000", "Gender": "Male", "Language": "Bulgarian", "EmployeeManager": "Ivan", "Department": "Engeneering", "Team": "ASP.NET/jQuery QE", "FeatureCrew": "jQ Grid", "Position": "QE", "PositionLevel": "Trainee", "BirthDate": new Date(1313677207000), "IsActive": false });
+		namedDataMch.push({ "ProductID": 4, "UnitsInStock": "32", "ProductDescription": "mobile phone", "UnitPrice": "$ 1000", "Seller": "Todor", "Office": "IG Bulgaria", "Country": "BG", "City": "Sofia", "Address": "kv. Vitosha, Varna", "Manager": "Didka", "Floor": "3", "Salary": "1000", "Gender": "Male", "Language": "Bulgarian", "EmployeeManager": "Ivan", "Department": "Engeneering", "Team": "ASP.NET/jQuery QE", "FeatureCrew": "jQ Grid", "Position": "QE", "PositionLevel": "Intern", "BirthDate": new Date(1314677207000), "IsActive": true });
+		namedDataMch.push({ "ProductID": 5, "UnitsInStock": "65", "ProductDescription": "trainers", "UnitPrice": "$ 1000", "Seller": "Todor", "Office": "IG Bulgaria", "Country": "BG", "City": "Sofia", "Address": "kv. Vitosha, Sofia", "Manager": "Didka", "Floor": "3", "Salary": "1000", "Gender": "Male", "Language": "Bulgarian", "EmployeeManager": "Ivan", "Department": "Engeneering", "Team": "ASP.NET/jQuery QE", "FeatureCrew": "jQ Grid", "Position": "QE", "PositionLevel": "Intern", "BirthDate": new Date(1315677207000), "IsActive": false });
+		namedDataMch.push({ "ProductID": 6, "UnitsInStock": "25", "ProductDescription": "coffee cup", "UnitPrice": "$ 2100", "Seller": "Todor", "Office": "IG Bulgaria", "Country": "BG", "City": "Sofia", "Address": "kv. Dianabad, Sofia", "Manager": "Didka", "Floor": "3", "Salary": "1000", "Gender": "Male", "Language": "Bulgarian", "EmployeeManager": "Ivan", "Department": "Engeneering", "Team": "ASP.NET/jQuery QE", "FeatureCrew": "jQ Grid", "Position": "QE", "PositionLevel": "Intern", "BirthDate": new Date(1310677207000), "IsActive": true });
+		namedDataMch.push({ "ProductID": 7, "UnitsInStock": "98", "ProductDescription": "BMW 323 CI", "UnitPrice": "$ 2100", "Seller": "Petko", "Office": "IG Bulgaria", "Country": "BG", "City": "Sofia", "Address": "kv. Vitosha, Sofia", "Manager": "Didka", "Floor": "3", "Salary": "1000", "Gender": "Male", "Language": "Bulgarian", "EmployeeManager": "Ivan", "Department": "Engeneering", "Team": "ASP.NET/jQuery QE", "FeatureCrew": "jQ Grid", "Position": "QE", "PositionLevel": "Intern", "BirthDate": new Date(1310677207000), "IsActive": true });
+		namedDataMch.push({ "ProductID": 8, "UnitsInStock": "99", "ProductDescription": "mouse", "UnitPrice": "$ 2100", "Seller": "Petko", "Office": "IG Bulgaria", "Country": "EU", "City": "Sofia", "Address": "kv. Vitosha, Varna", "Manager": "Lyubo", "Floor": "3", "Salary": "1000", "Gender": "Male", "Language": "Bulgarian", "EmployeeManager": "Ivan", "Department": "Engeneering", "Team": "ASP.NET/jQuery QE", "FeatureCrew": "jQ Grid", "Position": "QE", "PositionLevel": "Intern", "BirthDate": new Date(1310677207000), "IsActive": false });
+		namedDataMch.push({ "ProductID": 9, "UnitsInStock": "43", "ProductDescription": "keyboard", "UnitPrice": "$ 2100", "Seller": "Petko", "Office": "IG Bulgaria", "Country": "EU", "City": "Sofia", "Address": "kv. Vitosha, Sofia", "Manager": "Lyubo", "Floor": "3", "Salary": "1000", "Gender": "Male", "Language": "Bulgarian", "EmployeeManager": "Ivan", "Department": "Engeneering", "Team": "ASP.NET/jQuery QE", "FeatureCrew": "jQ Grid", "Position": "QE", "PositionLevel": "Intern", "BirthDate": new Date(1316677207000), "IsActive": false });
+		namedDataMch.push({ "ProductID": 10, "UnitsInStock": "69", "ProductDescription": "fish", "UnitPrice": "$ 2100", "Seller": "Petko", "Office": "IG Bulgaria", "Country": "EU", "City": "Sofia", "Address": "kv. Dianabad, Sofia", "Manager": "Lyubo", "Floor": "3", "Salary": "1000", "Gender": "Male", "Language": "Bulgarian", "EmployeeManager": "Ivan", "Department": "Engeneering", "Team": "ASP.NET/jQuery QE", "FeatureCrew": "jQ Grid", "Position": "QE", "PositionLevel": "Intern", "BirthDate": new Date(1310677207000), "IsActive": false });
+		var url = "http://igniteui.com/api/products?callback=?";
+		var jsonp = new $.ig.JSONPDataSource({ dataSource: url, responseDataKey: "d.results.Results", responseTotalRecCountKey: "Count" });
+		var njsonp = new $.ig.JSONPDataSource({ dataSource: url, responseDataKey: "d.results" });
+		var njsonp2 = new $.ig.JSONPDataSource({ dataSource: url, responseDataKey: "d.results" });
+		var njsonp3 = new $.ig.JSONPDataSource({ dataSource: url, responseDataKey: "d.results" });
+		var njsonp4 = new $.ig.JSONPDataSource({ dataSource: url, responseDataKey: "d.results" });
+		var njsonp5 = new $.ig.JSONPDataSource({ dataSource: url, responseDataKey: "d.results" });
+		var njsonp6 = new $.ig.JSONPDataSource({ dataSource: url, responseDataKey: "d.results" });
+		var data = [
+					{ "ID": 1, "Name": "John Smith", "Age": 45 },
+					{ "ID": 2, "Name": "Mary Johnson", "Age": 32 },
+					{ "ID": 3, "Name": "Bob Ferguson", "Age": 27 }
+		];
+
+		function renderingFiredFn() { renderingFired = true; }
+		function dataRenderedFiredFn() { dataRenderedFired = true; }
+		function dataRenderingFiredFn() { dataRenderingFired = true; }
+		function headerRenderingFiredFn() { headerRenderingFired = true; }
+		function headerRenderedFiredFn() { headerRenderedFired = true; }
+		function headerCellRenderedFiredFn() { headerCellRenderedFired = true; }
+		function dataBoundFiredFn() { dataBoundFired = true; }
+		function createGrid(opts) {
+			var gridId = 'grid', $grid, defOpts, i, ds = [];
+			// generate datasource
+			for (i = 0; i < 100; i++) {
+				ds.push(
+					{
+						"ProductID": i,
+						"UnitsInStock": (i + 1) + " units",
+						"ProductDescription": "Model " + Math.floor((Math.random() * 1000) + 1),
+						"UnitPrice": "$" + (i + 100),
+						"DateAdded": new Date(),
+						"InStock": !!(i % 2)
+					}
+				);
+			}
+			$('#' + gridId).remove();
+			$grid = $('<table id="' + gridId + '"></table>').appendTo($('#testbed'));
+			defOpts = {
+				dataSource: ds,
+				primaryKey: "ProductID",
+				width: "800px",
+				height: "300px",
+				defaultColumnWidth: 250,
+				columns: [
+					{ headerText: "ID", key: "ProductID", dataType: "number" },
+					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number" },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "string" },
+					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##" },
+					{ headerText: "Date Added", key: "DateAdded", dataType: "date" },
+					{ headerText: "In Stock", key: "InStock", dataType: "bool" }
+				]
+			};
+			opts = opts || {};
+			opts = $.extend(true, {}, defOpts, opts);
+			return $grid.igGrid(opts);
+		}
+		function testWidthOfGridContainers(gridId, width) {
+			equal($("#" + gridId + "_headers").parent().outerWidth(), width, "Width of headers table should be 1000px");
+			equal($("#" + gridId + "_scroll").outerWidth(), width, "Width of headers table should be 1000px");
+			equal($("#" + gridId + "_hscroller_container").outerWidth(), width, "Width of headers table should be 1000px");
+			equal($("#" + gridId + "_container").outerWidth(), width, "Width of headers table should be 1000px");
+		}
+		$(function () {
+			module("Dynamically set width of the grid(implement task 219527 - test basic grid scenarios without any features)", {
+				setup: function () {
+
+				},
+				teardown: function () {
+					//$("#grid").remove();
+				}
+			});
+
+			test("Width in pixels - enlarge/shrink grid width", function () {
+				var width = 1000;
+				createGrid();
+
+				$("#grid").igGrid("option", "width", width);
+				testWidthOfGridContainers(width);
+				equal($("#grid_InStock").outerWidth(), 250, "Test width of the last column");
+				width = 300;
+
+				$("#grid").igGrid("option", "width", width);
+				testWidthOfGridContainers(width);
+				equal($("#grid_InStock").outerWidth(), 250, "Test width of the last column");
+			});
+			test("Width in percentage - enlarge/shrink grid width", function () {
+				var width = "100%";
+				createGrid({ width: "50%" });
+				$("#grid").igGrid("option", "width", width);
+				equal($("#grid_container")[0].style.width, width, "Test width of outer grid container");
+				equal($("#grid_DateAdded").outerWidth(), 250, "Test width of the last column");
+				width = "30%";
+				$("#grid").igGrid("option", "width", width);
+				equal($("#grid_container")[0].style.width, width, "Test width of outer grid container");
+				equal($("#grid_InStock").outerWidth(), 250, "Test width of the last column");
+				equal($("#grid_hscroller_container")[0].style.display, "", "Hscroller container should be visible");
+			});
+			test("Virtual grid - width in pixels - enlarge/shrink grid width", function () {
+				var width = "1000px", $grid;
+				createGrid({ width: 200, rowVirtualization: true, autofitLastColumn: false });
+				$grid = $("#grid");
+				// Test bug 220884: Resizing in px when virtualization is enabled and autofitLastColumn is false, causes grid data table width to be greater than grid thead width
+				$grid.igGrid("option", "width", "1700px");
+				ok(parseFloat($grid.find(">colgroup>col:last")[0].style.width) === 250 &&
+					$("#grid_InStock").outerWidth() === 250);
+				testWidthOfGridContainers(1700);
+				// create new virtual grid with autofitLastColumn: true
+				createGrid({ width: 200, rowVirtualization: true });
+				$("#grid").igGrid("option", "width", width);
+				testWidthOfGridContainers(width);
+				width = 300;
+				$("#grid").igGrid("option", "width", width);
+				testWidthOfGridContainers(width);
+				equal($("#grid_DateAdded").outerWidth(), 250, "Test width of the column with key DateAdded");
+				equal($("#grid_hscroller_container")[0].style.display, "", "Hscroller container should be visible");
+				//equal($("#grid_virtualContainer").outerWidth(), width, "Test width of the virtual container");
+				equal($("#grid_headers_v").outerWidth(), width, "Test width of the virtual container");
+			});
+			test("Virtual grid - width in percentages - enlarge/shrink grid width", function () {
+				var width = "50%";
+				createGrid({ width: width, rowVirtualization: true });
+				width = "100%";
+				$("#grid").igGrid("option", "width", width);
+				equal($("#grid_container")[0].style.width, width, "Test width of outer grid container");
+				width = "20%";
+				$("#grid").igGrid("option", "width", width);
+				equal($("#grid_container")[0].style.width, width, "Test width of outer grid container");
+				equal($("#grid_DateAdded").outerWidth(), 250, "Test width of the column with key DateAdded");
+				//equal($("#grid_hscroller_container")[0].style.display, "", "Hscroller container should be visible");
+				ok($("#grid_virtualContainer")[0].style.width === "100%", "Test width of the virtual container");
+				ok($("#grid_headers_v")[0].style.width === "100%", "Test width of the virtual container");
+			});
+
+			module("netflixGrid", {
+				setup: function () {
+					if (!rendered1 && !rendered2 && !rendered3 && !rendered4 && !rendered5) {
+						stop(); stop(); stop(); stop(); stop();
+						$("#netflixGrid").igGrid({
+							virtualization: false,
+							autoGenerateColumns: false,
+							columns: [
+								{ headerText: "Product Name", key: "ProductName", width: "150px", template: "<td class='column-class'>${ProductName}</td>" },
+								{ headerText: "Image", key: "CategoryImageUrl", width: "300px", template: "<img width='110' height='150' src='${CategoryImageUrl}' />" },
+								{ headerText: "Quantity Per Unit", key: "QuantityPerUnit", width: "400px", template: "<p>{{html QuantityPerUnit}}</p>" }
+							],
+							responseDataKey: "d.results.Results",
+							responseTotalRecCountKey: "Count",
+							dataSource: jsonp,
+							rendered: function () { start(); rendered1 = true; },
+							caption: "NetFlix OData , JSONP, paging, sorting",
+							height: '400px',
+							width: '850px',
+							features: [
+								{
+									name: 'Paging',
+									pageSize: 10
+								}
+							]
+						});
+
+						$("#northwindGrid1").igGrid({
+							virtualization: false,
+							autoGenerateColumns: false,
+							defaultColumnWidth: '150px',
+							fixedHeaders: false,
+							fixedFooters: false,
+							showFooter: true,
+							columns: [
+								{ headerText: "Product ID", key: "ID", dataType: "number" },
+								{ headerText: "Product Name", key: "ProductName" },
+								{ headerText: "Unit Price", key: "UnitPrice", dataType: "number" },
+								{ headerText: "Discontinued", key: "Discontinued", dataType: "bool" },
+								{ headerText: "Quantity Per Unit", key: "QuantityPerUnit", dataType: "string" }
+							],
+							dataSource: njsonp,
+							rendered: function () { start(); rendered2 = true; },
+							tabIndex: 1,
+							headerRendering: headerRenderingFiredFn,
+							headerRendered: headerRenderedFiredFn,
+							headerCellRendered: headerCellRenderedFiredFn,
+							caption: "Northwind OData",
+							//scrollbars: true,
+							height: '400px'
+						});
+
+						$("#northwindGrid2").igGrid({
+							virtualization: false,
+							autoGenerateColumns: true,
+							fixedHeaders: false,
+							/*
+							columns: [
+								{name:"Product ID", dataKeyField:"ProductID", width: "100px"},
+								{name:"Product Name", dataKeyField:"ProductName", width: "100px"},
+								{name:"Unit Price", dataKeyField: "UnitPrice", width: "100px", type: "number"},
+								{name:"Discontinued", dataKeyField: "Discontinued", width: "100px"},
+								{name:"Quantity Per Unit", dataKeyField: "QuantityPerUnit", width: "100px", type: "string"}
+							],
+							*/
+							dataSource: njsonp2,
+							rendered: function () { start(); rendered3 = true; },
+							caption: "Northwind OData Autogenerate columns",
+							//scrollbars: true,
+							//height:'400px',
+							width: '700px',
+						});
+
+						$("#northwindGrid3").igGrid({
+							virtualization: false,
+							autoGenerateColumns: false,
+							fixedHeaders: true,
+							showHeader: false,
+							primaryKey: "ID",
+							columns: [
+								{ headerText: "Product ID", key: "ID", width: "100px" },
+								{ headerText: "Product Name", key: "ProductName", width: "100px" },
+								{ headerText: "Unit Price", key: "UnitPrice", width: "100px", type: "number" },
+								{ headerText: "Discontinued", key: "Discontinued", width: "100px" },
+								{ headerText: "Quantity Per Unit", key: "QuantityPerUnit", width: "150px", type: "string" }
+							],
+							dataSource: njsonp3,
+							rendered: function () { start(); rendered4 = true; },
+							rendering: renderingFiredFn,
+							dataRendered: dataRenderedFiredFn,
+							dataRendering: dataRenderingFiredFn,
+							dataBound: dataBoundFiredFn,
+							jQueryTemplating: false,
+							caption: "Northwind OData ",
+							//scrollbars: true,
+							height: '400px',
+							width: '300px',
+						});
+
+						var northwindProductsJSON = [
+				{ "ID": 0, "Name": "Bread", "Description": "Whole grain bread", "ReleaseDate": "\/Date(694224000000)\/", "DiscontinuedDate": null, "Rating": 4, "Price": "2.5", "Category": { "ID": 0, "Name": "Food" } },
+				{ "ID": 1, "Name": "Milk", "Description": "Low fat milk", "ReleaseDate": "\/Date(812505600000)\/", "DiscontinuedDate": null, "Rating": 3, "Price": "3.5", "Category": { "ID": 1, "Name": "Beverages" } },
+				{ "ID": 2, "Name": "Vint Soda", "Description": "Americana Variety - Mix of 6 flavors", "ReleaseDate": "\/Date(970358400000)\/", "DiscontinuedDate": null, "Rating": 3, "Price": "20.9", "Category": { "ID": 1, "Name": "Beverages" } },
+				{ "ID": 3, "Name": "Havina Cola", "Description": "The Original Key Lime Cola", "ReleaseDate": "\/Date(1128124800000)\/", "DiscontinuedDate": "\/Date(1159660800000)\/", "Rating": 3, "Price": "19.9", "Category": { "ID": 1, "Name": "Beverages" } },
+				{ "ID": 4, "Name": "Fruit Punch", "Description": "Mango flavor, 8.3 Ounce Cans (Pack of 24)", "ReleaseDate": "\/Date(1041724800000)\/", "DiscontinuedDate": null, "Rating": 3, "Price": "22.99", "Category": { "ID": 1, "Name": "Beverages" } },
+				{ "ID": 5, "Name": "Cranberry Juice", "Description": "16-Ounce Plastic Bottles (Pack of 12)", "ReleaseDate": "\/Date(1154649600000)\/", "DiscontinuedDate": null, "Rating": 3, "Price": "22.8", "Category": { "ID": 1, "Name": "Beverages" }, },
+				{ "ID": 6, "Name": "Pink Lemonade", "Description": "36 Ounce Cans (Pack of 3)", "ReleaseDate": "\/Date(1162684800000)\/", "DiscontinuedDate": null, "Rating": 3, "Price": "18.8", "Category": { "ID": 1, "Name": "Beverages" }, },
+				{ "ID": 7, "Name": "DVD Player", "Description": "1080P Upconversion DVD Player", "ReleaseDate": "\/Date(1163548800000)\/", "DiscontinuedDate": null, "Rating": 3, "Price": "35.88", "Category": { "ID": 2, "Name": "Electronics" } },
+				{ "ID": 8, "Name": "LCD HDTV", "Description": "42 inch 1080p LCD with Built-in Blu-ray Disc Player", "ReleaseDate": "\/Date(1210204800000)\/", "DiscontinuedDate": null, "Rating": 3, "Price": "1088.8", "Category": { "ID": 2, "Name": "Electronics" } }
+						];
+						$("#mappedGrid").igGrid({
+							columns: [
+							{ headerText: "", key: "ID", dataType: "number", width: "200px" },
+							{ headerText: "Name", key: "Name", dataType: "string", width: "200px" },
+							{ headerText: "Description", key: "Description", dataType: "string", width: "200px" },
+							{
+								headerText: "Category", key: "Category", dataType: "object", width: "200px", mapper: function (record) {
+									return record.Category.Name;
+								}
+							}
+							],
+							autoGenerateColumns: false,
+							dataSource: northwindProductsJSON
+						});
+						$("#northwindGrid4").igGrid({
+							autoGenerateColumns: false,
+							autofitLastColumn: true,
+							primaryKey: "ID",
+							columns: [
+								{ headerText: "Product ID", key: "ID", width: "100px" },
+								{ headerText: "Product Name", key: "ProductName", width: "100px" },
+								{ headerText: "Unit Price", key: "UnitPrice", width: "100px", type: "number" },
+								{ headerText: "Discontinued", key: "Discontinued", width: "100px" },
+								{ headerText: "Quantity Per Unit", key: "QuantityPerUnit", width: "150px", type: "string" }
+							],
+							dataSource: njsonp6,
+							rendered: function () { start(); rendered5 = true; },
+							features: [
+								{
+									name: "Hiding"
+								}
+							]
+						});
+
+					}
+				},
+			});
+
+
+			// test width and height
+			test(testId_1, function () {
+				equal($("#netflixGrid_container").height(), 400, "The expected height is 400px");
+			});
+
+			// testing default column width
+			test(testId_2, function () {
+				// K.D. April 23rd, 2012 Width of the grid is the sum of the column widths + scrollbar width.
+				equal($("#northwindGrid1_container").width(), 5 * 150 + $('#northwindGrid1').data('igGrid')._scrollbarWidth(), "The expected width is 750px");
+			});
+
+			// autogenerate columns - true. The test will pass if the second column's header says "ProductID", and the second cell
+			// of the first row is equal to 1
+			test(testId_3, function () {
+				equal($("#northwindGrid2 thead tr th:nth-child(1)").text(), "ID", "There should be headers generated and the second column header should be ID");
+				// cell contents
+				equal($("#northwindGrid2 tbody tr:nth-child(1) td:nth-child(1)").text(), "1", "the text of the second cell in the first row should be equal to 1");
+			});
+
+			// Row template
+			test(testId_4, function () {
+				equal($("#netflixGrid tbody tr:nth-child(1) td:nth-child(2)").children().first()[0].tagName.toLowerCase(), "img", "the second column is expected to have an image");
+				ok($("#netflixGrid tbody tr:nth-child(1) td:nth-child(1)").hasClass('column-class'), "the templated class was not applied");
+			});
+
+			// testing jQuery Templating = false
+			test(testId_5, function () {
+				equal($("#northwindGrid3 tbody tr:nth-child(1) td:nth-child(1)").text(), "1", "the text of the first cell in the first row should be equal to 1");
+			});
+
+			// testing column collections (northwind grid 3)
+			test(testId_6, function () {
+				// 1. test if there are exactly 5 columns in the grid
+				equal($("#netflixGrid").data('igGrid').options.columns.length, 3, "the expected number of defined columns is 3");
+				equal($("#netflixGrid tr:nth-child(1)").children().length, 3, "the expected number of cells in each row is 3");
+
+				// 2. test if the first column name is "Product ID"
+				equal($("#netflixGrid_headers thead th:nth-child(1)").text(), "Product Name", "the expected column name is 'Product Name'");
+				// 3. test if the first column width is 100 px
+				equal($("#netflixGrid_headers colgroup col:nth-child(1)").attr('style').toLowerCase().indexOf('width') === 0, true, "the expected column width should be set");
+				equal($("#netflixGrid colgroup col:nth-child(1)").attr('style').toLowerCase().indexOf('width') === 0, true, "the expected column width should be set");
+
+				// 4. test if the last column width is 400px (quantity per unit)
+				equal($("#netflixGrid_headers colgroup col:nth-child(3)").attr('style').toLowerCase().indexOf('width') === 0, true, "the expected column width should be set");
+				equal($("#netflixGrid colgroup col:nth-child(3)").attr('style').toLowerCase().indexOf('width') === 0, true, "the expected column width should be set");
+
+				equal($("#netflixGrid_headers colgroup col:nth-child(3)").attr('style').toLowerCase().indexOf('400px') !== -1, true, "the expected column width should be 400px");
+
+				equal($("#netflixGrid_headers colgroup col:nth-child(1)").attr('style').toLowerCase().indexOf('150px') !== -1, true, "the expected column width should be 150px");
+
+				// 5. test if the third column type is indeed a number (Unit price)
+				equal($.type($("#northwindGrid1").data('igGrid').dataSource.dataView()[0].ID), "number", "the expected type for records in the third column is number");
+			});
+
+			// test showHeader = false
+			test(testId_7, function () {
+				equal($("#northwindGrid3_headers").length, 0, "There shouldn't be any headers rendered in this grid");
+			});
+
+			// test fixedHeaders = false
+			test(testId_8, function () {
+				equal($("#northwindGrid1_scroll table thead tr").length, 1, "expected the thead to be inside the data table when fixedHeaders=false");
+			});
+
+			// test headerCaption set to some string
+			test(testId_9, function () {
+				equal($("#northwindGrid1_caption").length, 1, "Expected the header caption element to be present in the northwindGrid1 grid");
+				equal($("#northwindGrid1_caption").text(), "Northwind OData", "header caption mismatch: expected Northwind OData");
+			});
+
+			// test tab index
+			test(testId_10, function () {
+				equal($("#northwindGrid1_container").attr('tabIndex'), '1', "Expected the tab index to be set to 1");
+			});
+
+			// test accessibility rendering = true
+			test(testId_11, function () {
+				equal($("#northwindGrid1 tr th:first").attr('role'), 'columnheader', "the first header cell a role attribute with columnheader value.");
+				equal($("#northwindGrid1 tr th:first").attr('aria-label'), 'Product ID', "the label on the first header cell is not rendered with the header text.");
+				equal($("#northwindGrid1 tr th:first").attr('tabIndex'), 1, "Tab index of the th was not rendered to be the same as the grid's.");
+				equal($("#northwindGrid1 tbody tr:nth-child(1) td:nth-child(1)").attr('role'), 'gridcell', "the first cell in the first row must have a role attribute with gridcell value.");
+				equal($("#northwindGrid1 tbody tr:nth-child(1) td:nth-child(1)").attr('aria-describedby'), 'northwindGrid1_ID', "the first cell in the first row must have an aria-describedby attribute and it must be equal to ID");
+				equal($("#northwindGrid1 tbody tr:nth-child(1) td:nth-child(1)").attr('tabIndex'), 1, "Tab index of the td was not rendered to be the same as the grid's.");
+				equal($("#northwindGrid1").attr("role"), "grid", "The role aria attribute is not as expected for the container element.");
+				equal($("#northwindGrid1 thead").attr("role"), "rowgroup", "The thead role aria attribute is not as expected.");
+				equal($("#northwindGrid1 tbody").attr("role"), "rowgroup", "The tbody role aria attribute is not as expected.");
+				equal($("#northwindGrid1 tfoot").attr("role"), "rowgroup", "The tfoot role aria attribute is not as expected.");
+			});
+
+			// test only height defined
+			test(testId_12, function () {
+				equal($("#netflixGrid_container").width(), 850, "The grid must have a calculated width of 850 px"); // consider the scrollbar width, too
+			});
+
+			// test only width defined
+			test(testId_13, function () {
+				equal($("#netflixGrid_container").height(), 400, "The grid must have a fixed height of 400 px"); // also consider the scrollbar width
+			});
+
+			//#165339
+			// test cellClick event
+			test(testId_15, function () {
+				var cellClickTimeout = setTimeout(function () {
+					ok(false, "The cell should be clicked but it wasn't! ");
+					start();
+				}, 1000);
+				$('#northwindGrid3').bind('iggridcellclick', function (evt, ui) {
+					clearTimeout(cellClickTimeout);
+					equal(ui.rowKey, 1);
+					equal(ui.rowIndex, 0);
+					equal(ui.colIndex, 0);
+					equal(ui.colKey, "ID");
+					ok(true, "The cell is clicked correctly");
+					ok(typeof (ui.rowKey) === "number", "The parameter should be of type number.");
+					start();
+				});
+				stop();
+				$("#northwindGrid3 tbody tr:nth-child(1) td:nth-child(1)").trigger('click');
+			});
+
+			// test dataBinding event
+			test(testId_16, function () {
+				var dataBinding = false;
+				$('#northwindGrid3').bind('iggriddatabinding', function () { dataBinding = true; });
+				$('#northwindGrid3').igGrid('dataBind');
+				equal(dataBinding, true, "DataBinding event should be fired when we call dataBind() on the igGrid object");
+			});
+
+			// renderingFired, dataRenderedFired, dataRenderingFired, headerRenderingFired, headerRenderedFired, headerCellRenderedFired;
+			// test dataBound event
+			test(testId_17, function () {
+				equal(dataBoundFired, true, "the dataBound should fire");
+			});
+
+			// test rendering event
+			test(testId_18, function () {
+				equal(renderingFired, true, "the rendering should fire");
+			});
+
+			// test dataRendering event
+			test(testId_20, function () {
+				equal(dataRenderingFired, true, "the dataRendering should fire");
+			});
+
+			// test dataRendered event
+			test(testId_21, function () {
+				equal(dataRenderedFired, true, "the dataRendered should fire");
+			});
+
+			// test headerRendering
+			test(testId_22, function () {
+				equal(headerRenderingFired, true, "the headerRendering should fire");
+			});
+
+			// test headerRendered event
+			test(testId_23, function () {
+				equal(headerRenderedFired, true, "the headerRendered should fire");
+			});
+
+			// test headerCellRendered event
+			test(testId_24, function () {
+				equal(headerCellRenderedFired, true, "the headerCellRendered should fire");
+			});
+
+			test(testId_30, function () {
+				var actualCellText;
+				// by row index and column key
+				actualCellText = $("#northwindGrid1").igGrid("getCellText", 2, "ProductName");
+				equal(actualCellText, "Aniseed Syrup", "the getCellText API doesn't return the correct value");
+				// by row index and column index
+				actualCellText = $("#northwindGrid1").igGrid("getCellText", 2, 1);
+				equal(actualCellText, "Aniseed Syrup", "the getCellText API doesn't return the correct value");
+				stop();
+				setTimeout(function () {
+					// by primary key and column key
+					actualCellText = $("#northwindGrid3").igGrid("getCellText", 3, "ProductName");
+					equal(actualCellText, "Aniseed Syrup", "the getCellText API doesn't return the correct value");
+					// by primary key and column index
+					actualCellText = $("#northwindGrid3").igGrid("getCellText", 3, 1);
+					equal(actualCellText, "Aniseed Syrup", "the getCellText API doesn't return the correct value");
+					start();
+				}, 1000);
+			});
+
+			test(testId_31, function () {
+				// by primary key and column key
+				var actualCellText = $("#northwindGrid3").igGrid("getCellValue", 3, "ProductName");
+				equal(actualCellText, "Aniseed Syrup", "the getCellValue API doesn't return the correct value");
+				// TODO by primary key and column index
+				//actualCellText = $("#northwindGrid3").igGrid("getCellValue", 3, 1);
+				//equal(actualCellText, "Aniseed Syrup", "the getCellValue API doesn't return the correct value");
+				// by row index and column key
+				actualCellText = $("#northwindGrid1").igGrid("getCellValue", 2, "ProductName");
+				equal(actualCellText, "Aniseed Syrup", "the getCellValue API doesn't return the correct value");
+				//TODO by row index and column index
+				//actualCellText = $("#northwindGrid1").igGrid("getCellValue", 2, 1);
+				//equal(actualCellText, "Aniseed Syrup", "the getCellValue API doesn't return the correct value");
+			});
+
+			test(testId_32, function () {
+				// by row index and column index
+				actualCellText = $("#northwindGrid1").igGrid("cellAt", 1, 2);
+				equal($(actualCellText).text(), "Aniseed Syrup", "the cellAt API doesn't return the correct value");
+			});
+
+			// test cellRightClick event
+			test(testId_33, function () {
+				var timeout = setTimeout(function () {
+					ok(false, "The cell right click event should fire but it didn't! ");
+					start();
+				}, 1000);
+				$('#northwindGrid3').bind('iggridcellrightclick', function (evt, ui) {
+					clearTimeout(timeout);
+					equal(ui.rowKey, 1);
+					equal(ui.rowIndex, 0);
+					equal(ui.colIndex, 0);
+					equal(ui.colKey, "ID");
+					ok(true, "The cell right click is fired correctly");
+					start();
+				});
+				stop();
+				$("#northwindGrid3 tbody tr:nth-child(1) td:nth-child(1)").trigger('contextmenu');
+			});
+
+			//Bug 187609
+			test(testId_34, 1, function () {
+				stop();
+				try {
+					$("#TestGrid7").igGrid({
+						autoGenerateColumns: false,
+						defaultColumnWidth: 100,
+						height: '400px',
+						columns: [
+							{ headerText: "Product ID", key: "ID", dataType: "number" },
+							{ headerText: "Product Name", key: "ProductName" },
+							{ headerText: "Unit Price", key: "UnitPrice", dataType: "number" },
+							{ headerText: "Discontinued", key: "Discontinued", dataType: "bool" },
+							{ headerText: "Quantity Per Unit", key: "QuantityPerUnit", dataType: "string" }
+						],
+						dataSource: njsonp,
+						rendered: function () {
+							start();
+							ok(true, "Grid should initialize properly and not throw an error when defaultColumnWidth is number");
+						}
+					});
+				} catch (e) {
+					ok(false, "Grid should initialize properly and not throw an error when defaultColumnWidth is number");
+					start();
+				}
+			});
+			// Bug #210678
+			test(testId_36, 2, function () {
+				var grid = $("#northwindGrid3"),
+					dars = grid.igGrid("option", "alternateRowStyles"),
+					checker = function (ars) {
+						if (ars) {
+							equal(grid.find("tr.ui-iggrid-altrecord").length, Math.floor(grid.find("tr").length / 2), "The grid the right amount of alternating row styles.");
+						} else {
+							equal(grid.find("tr.ui-iggrid-altrecord").length, 0, "The grid has no alternating row styles.");
+						}
+					};
+				grid.igGrid("option", "alternateRowStyles", !dars);
+				checker(!dars);
+				grid.igGrid("option", "alternateRowStyles", dars);
+				checker(dars);
+			});
+
+			test(testId_37, function () {
+				//check if grid has rendered the mapped value
+				var grid = $("#mappedGrid");
+				var mapper = grid.igGrid("option", "columns")[3].mapper;
+				var count = grid.igGrid("allRows").length;
+				var dataView = grid.data("igGrid").dataSource.dataView();
+				for (var i = 0; i < count; i++) {
+					var cellText = $(grid.igGrid("cellAt", 3, i)).text();
+					var mappedValue = mapper(dataView[i]);
+					equal(mappedValue.toString(), cellText, "The grid cell should display the mapped value.");
+				}
+			});
+
+			test(testId_38, function () {
+				var grid = $("#mappedGrid");
+				equal(grid.igGrid("getCellValue", 0, "Category"), "Food", "getCellValue method should return the mapped value.");
+			});
+
+			test(testId_39, function () {
+				var grid = $("#mappedGrid").data("igGrid");
+				grid.options.columns[3].template = "${Category.ID} : ${Category.Name}";
+				grid.dataBind();
+
+				var templatedCells = grid.allRows().find("td[aria-describedby='mappedGrid_Category']");
+				equal($(templatedCells[0]).text().trim(), "0 : Food", "Check if cell contains is templated value");
+				equal($(templatedCells[1]).text().trim(), "1 : Beverages", "Check if cell contains is templated value");
+
+			});
+
+			//Task 203287 QUnit automation of aria-readonly attribite
+			test(testId_35, function () {
+				equal($("#northwindGrid1 tr td:first").attr('aria-readonly'), "false", "Aria read-only attribute is correctly applied on intial grid load");
+			});
+
+			// T.B. Bug #216021(Column widths are changed when hiding column in igGrid which has no width set)
+			test(testId_41, function () {
+				stop();
+				var grid = $("#northwindGrid4"), initGridWidth = grid.width(),
+					firstColWidth = parseInt(grid.igGrid("option", "columns")[0].width, 10),
+					secondColWidth = parseInt(grid.igGrid("option", "columns")[1].width, 10),
+					thirdColWidth = parseInt(grid.igGrid("option", "columns")[2].width, 10),
+					fourthColWidth = parseInt(grid.igGrid("option", "columns")[3].width, 10),
+					lastColWidth = parseInt(grid.igGrid("option", "columns")[4].width, 10);
+				grid.igGridHiding("hideColumn", 4, false, function () {
+					start();
+					ok(grid.width() < initGridWidth, "Remain columns should not expand their width to fit grid width");
+					equal(initGridWidth - lastColWidth, 400, "Remain grid width after last column hiding should be 400px")
+					equal(firstColWidth, 100, "First column width should be 100px");
+					equal(secondColWidth, 100, "Second column width should be 100px");
+					equal(thirdColWidth, 100, "Third column width should be 100px");
+					equal(fourthColWidth, 100, "Fourth column width should be 100px");
+				});
+
+			});
+
+			var testGridRendered = false, testGrid1Rendered = false, testGrid2Rendered = false, testGrid3Rendered = false, testGrid4Rendered = false, testGrid5Rendered = false, testGrid6Rendered = false;
+			module("Methods Automation Tests", {
+				setup: function () {
+					if (!testGridRendered && !testGrid1Rendered && !testGrid2Rendered && !testGrid3Rendered && !testGrid4Rendered && !testGrid5Rendered && !testGrid6Rendered) {
+						stop(); stop(); stop(); stop(); stop(); stop(); stop();
+
+						$("#TestGrid").igGrid({
+							autoGenerateColumns: false,
+							defaultColumnWidth: '150px',
+							columns: [
+									{ headerText: "Product ID", key: "ID", dataType: "number" },
+									{ headerText: "Product Name", key: "ProductName" },
+									{ headerText: "Unit Price", key: "UnitPrice", dataType: "number" },
+									{ headerText: "Discontinued", key: "Discontinued", dataType: "bool" },
+									{ headerText: "Quantity Per Unit", key: "QuantityPerUnit", dataType: "string" }
+							],
+
+							dataSource: njsonp,
+							features: [
+								{
+									name: "Selection",
+									activation: true,
+									mode: "cell"
+								},
+								{
+									name: "Resizing",
+									deferredResizing: false,
+									allowDoubleClickToResize: true
+								},
+								{
+									name: "RowSelectors"
+								},
+								{
+									name: "ColumnFixing"
+								}
+							],
+							primaryKey: "ID",
+							height: '400px',
+							width: '700px',
+							showHeader: true,
+							rowsRendered: function (evt, ui) {
+								start();
+								testGridRendered = true;
+							}
+						});
+
+						$("#TestGrid1").igGrid({
+							autoGenerateColumns: false,
+							defaultColumnWidth: '150px',
+							columns: [
+								{ headerText: "ID", key: "ID", dataType: "number", hidden: true },
+								{ headerText: "Name", key: "Name", dataType: "string" },
+								{ headerText: "Age", key: "Age", dataType: "number" }
+							],
+							features: [
+								{ name: "MultiColumnHeaders" }
+							],
+							dataSource: data,
+							primaryKey: "ID",
+							height: '400px',
+							width: '500px',
+							showHeader: true,
+							rowsRendered: function (evt, ui) {
+								start();
+								testGrid1Rendered = true;
+							}
+						});
+
+						$("#TestGrid2").igGrid({
+							autoGenerateColumns: false,
+							defaultColumnWidth: '150px',
+							columns: [
+									{ headerText: "Product ID", key: "ID", dataType: "number" },
+									{ headerText: "Product Name", key: "ProductName", dataType: "string" },
+									{ headerText: "Unit Price", key: "UnitPrice", dataType: "number" },
+									{ headerText: "Discontinued", key: "Discontinued", dataType: "bool" },
+									{ headerText: "Quantity Per Unit", key: "QuantityPerUnit", dataType: "string" },
+									{
+										headerText: "Date", key: "Date", dataType: "date", unbound: true, format: "date",
+										unboundValues: [new Date("4/24/2012"), new Date("8/24/2012"), new Date("6/24/2012"), new Date("7/24/2012"), new Date("9/24/2012"), new Date("10/24/2012"), new Date("11/24/2012")]
+									},
+							],
+							features: [
+								{
+									name: "Selection",
+									activation: true,
+									mode: "cell"
+								},
+								{
+									name: "Hiding"
+								}
+							],
+							fixedHeaders: false,
+							dataSource: njsonp2,
+							primaryKey: "ID",
+							height: '400px',
+							showHeader: true,
+							showFooter: true,
+							rowsRendered: function (evt, ui) {
+								start();
+								testGrid2Rendered = true;
+							}
+						});
+
+						$("#TestGrid3").igGrid({
+							autoGenerateColumns: false,
+							defaultColumnWidth: '150px',
+							columns: [
+									{ headerText: "Product ID", key: "ID", dataType: "number" },
+									{ headerText: "Product Name", key: "ProductName" },
+									{ headerText: "Unit Price", key: "UnitPrice", dataType: "number" },
+									{ headerText: "Discontinued", key: "Discontinued", dataType: "bool" },
+									{ headerText: "Quantity Per Unit", key: "QuantityPerUnit", dataType: "string" }
+							],
+
+							dataSource: njsonp3,
+							features: [
+								{
+									name: "ColumnFixing"
+								}
+							],
+							primaryKey: "ID",
+							height: '400px',
+							width: '500px',
+							showHeader: true,
+							rowsRendered: function (evt, ui) {
+								start();
+								testGrid3Rendered = true;
+							}
+						});
+
+						$("#TestGrid4").igGrid({
+							autoGenerateColumns: false,
+							defaultColumnWidth: '150px',
+							columns: [
+									{ headerText: "Product ID", key: "ID", dataType: "number" },
+									{ headerText: "Product Name", key: "ProductName" },
+									{ headerText: "Unit Price", key: "UnitPrice", dataType: "number" },
+									{ headerText: "Discontinued", key: "Discontinued", dataType: "bool" },
+									{ headerText: "Quantity Per Unit", key: "QuantityPerUnit", dataType: "string" }
+							],
+
+							dataSource: njsonp4,
+							features: [
+								{
+									name: "ColumnMoving"
+								},
+								{
+									name: "Selection",
+									activation: true,
+									mode: "cell",
+									multipleSelection: true
+								}
+							],
+							primaryKey: "ID",
+							height: '400px',
+							showHeader: true,
+							rowsRendered: function (evt, ui) {
+								start();
+								testGrid4Rendered = true;
+							}
+						});
+
+						$("#TestGrid5").igGrid({
+							autoGenerateColumns: false,
+							defaultColumnWidth: '150px',
+							columns: [
+									{ headerText: "Product ID", key: "ID", dataType: "number" },
+									{ headerText: "Product Name", key: "ProductName" },
+									{ headerText: "Unit Price", key: "UnitPrice", dataType: "number" },
+									{ headerText: "Discontinued", key: "Discontinued", dataType: "bool" },
+									{ headerText: "Quantity Per Unit", key: "QuantityPerUnit", dataType: "string" }
+							],
+
+							dataSource: njsonp5,
+							features: [
+								{
+									name: "Selection",
+									activation: true,
+									mode: "row",
+									multipleSelection: true
+								},
+							],
+							primaryKey: "ID",
+							height: '400px',
+							showHeader: true,
+							rowsRendered: function (evt, ui) {
+								start();
+								testGrid5Rendered = true;
+							}
+						});
+
+						var grid6TestData = [
+							{ "ID": 1, "ProductName": "Chai", "QuantityPerUnit": "10 boxes x 20 bags", "UnitPrice": 18.0000, "Discontinued": false },
+							{ "ID": 2, "ProductName": null, "QuantityPerUnit": "24 - 12 oz bottles", "UnitPrice": 19.0000, "Discontinued": false },
+						];
+						$("#TestGrid6").igGrid({
+							autoGenerateColumns: false,
+							defaultColumnWidth: '150px',
+							columns: [
+									{ headerText: "Product ID", key: "ID", dataType: "number" },
+									{
+										headerText: "Product Name", key: "ProductName", formatter: function (val) {
+											return val;
+										}
+									},
+									{ headerText: "Unit Price", key: "UnitPrice", dataType: "number" },
+									{ headerText: "Discontinued", key: "Discontinued", dataType: "bool" },
+									{ headerText: "Quantity Per Unit", key: "QuantityPerUnit", dataType: "string" }
+							],
+
+							dataSource: grid6TestData,
+							primaryKey: "ID",
+							height: '400px',
+							showHeader: true,
+							rowsRendered: function (evt, ui) {
+								start();
+								testGrid6Rendered = true;
+							}
+						});
+					}
+				}
+			});
+
+			//Test: activeCell
+			test("activeCell", function () {
+				var activeCell;
+				$("#TestGrid").igGridSelection("selectCell", 1, 4);
+				activeCell = $("#TestGrid").igGrid("activeCell");
+				equal(activeCell.rowIndex, 1, "The activeCell row index should be 1");
+				equal(activeCell.index, 4, "The activeCell index should be 4");
+				equal(activeCell.columnKey, "QuantityPerUnit", "The activeCell column key should be QuantityPerUnit");
+				//equal(activeCell.isFixed, false, "The activeCell column should not be fixed");
+				equal(activeCell.row[0], $("#TestGrid tr:eq(1)")[0]);
+				equal(activeCell.element[0], $("#TestGrid tr:eq(1) td:eq(4)")[0]);
+			});
+
+			//Test: activeCell when Hiding enabled
+			test("activeCellHiding", function () {
+				var activeCell;
+
+				$("#TestGrid2").igGridSelection("selectCell", 1, 3);
+				activeCell = $("#TestGrid2").igGrid("activeCell");
+				equal(activeCell.rowIndex, 1, "The activeCell row index should be 1");
+				equal(activeCell.index, 3, "The activeCell index should be 3");
+				equal(activeCell.columnKey, "Discontinued", "The activeCell column key should be Discontinued");
+				//equal(activeCell.isFixed, false, "The activeCell column should not be fixed");
+				equal(activeCell.row[0], $("#TestGrid2 tr:eq(2)")[0]);
+				equal(activeCell.element[0], $("#TestGrid2 tr:eq(2) td:eq(3)")[0]);
+			});
+
+			//Test: activeCell when ColumnFixing enabled
+			//test("activeCellColumnFixing", function () {
+			//	var activeCell;
+			//
+			//	//BUG
+			//
+			//	//$("#TestGrid").igGridColumnFixing("fixColumn", "Discontinued", false);
+			//	//$("#TestGrid_mainFixedContainer").igGridSelection("selectCell", 0, 0, true);
+			//	//activeCell = $("#TestGrid_mainFixedContainer").igGrid("activeCell");
+			//	//equal(activeCell.rowIndex, 1, "The activeCell row index should be 1");
+			//	//equal(activeCell.index, 1, "The activeCell index should be 1");
+			//	//equal(activeCell.columnKey, "ProductName", "The activeCell column key should be ProductName");
+			//	//equal(activeCell.isFixed, true, "The activeCell column should be fixed");
+			//	//equal(activeCell.row[0], $("#TestGrid_mainFixedContainer tr:eq(1)")[0]);
+			//	//equal(activeCell.element[0], $("#TestGrid_mainFixedContainer tr:eq(1) td:eq(1)")[0]);
+			//});
+
+			//Test: activeRow
+			test("activeRow", function () {
+				var activeRow;
+				$("#TestGrid5").igGridSelection("selectRow", 0);
+				activeRow = $("#TestGrid5").igGrid("activeRow");
+				equal(activeRow.element[0], $("#TestGrid5 tr:eq(0)")[0]);
+				equal(activeRow.index, 0, "The activeRow index should be 0");
+				equal(activeRow.id, 1, "The activeRow id should be 1");
+			});
+
+			var fail = false;
+			//Test: allFixedRows
+			test("allFixedRows", function () {
+				$("#TestGrid3").igGridColumnFixing("fixColumn", "QuantityPerUnit", false);
+				var allFixedRows = $("#TestGrid3").igGrid("allFixedRows");
+
+				for (var i = 0; i < njsonp.data().length; i++) {
+					equal(allFixedRows.eq(i).text(), njsonp.data()[i].QuantityPerUnit)
+				}
+			});
+
+			//Test: allRows
+			test("allRows", function () {
+				var allRows = $("#TestGrid").igGrid("allRows");
+				for (var i = 0; i < njsonp.data().length; i++) {
+					equal(allRows.eq(i).children("td:eq(0)").text(), njsonp.data()[i].ID.toString());
+					equal(allRows.eq(i).children("td:eq(1)").text(), njsonp.data()[i].ProductName);
+					equal(allRows.eq(i).children("td:eq(2)").text(), njsonp.data()[i].UnitPrice);
+					equal(allRows.eq(i).children("td:eq(3)").text(), njsonp.data()[i].Discontinued.toString());
+					equal(allRows.eq(i).children("td:eq(4)").text(), njsonp.data()[i].QuantityPerUnit);
+				}
+			});
+
+			//Test: cellAt
+			test("cellAt", function () {
+				var cellAt;
+				cellAt = $("#TestGrid").igGrid("cellAt", 3, 4);
+				equal(cellAt, $("#TestGrid tr:eq(4) td:eq(3)")[0]);
+			});
+
+			//Test: cellAt when Hiding enabled
+			test("cellAtHiding", function () {
+				var cellAt;
+				cellAt = $("#TestGrid").igGrid("cellAt", 3, 4);
+				equal(cellAt, $("#TestGrid tr:eq(4) td:eq(3)")[0]);
+				equal(cellAt.innerHTML, $("#TestGrid tr:eq(4) td:eq(3)")[0].innerHTML);
+			});
+
+			//Test: cellAt when ColumnFixing enabled
+			test("cellAtColumnFixing", function () {
+				var cellAt;
+				$("#TestGrid3").igGridColumnFixing("fixColumn", "ID", false);
+				cellAt = $("#TestGrid3").igGrid("cellAt", 0, 4, true);
+				equal(cellAt, $("#TestGrid3_fixed tr:eq(4) td:eq(0)")[0], "Expected '<td>'");
+			});
+
+			//Test: cellById
+			test("cellById", function () {
+				var cellById;
+				cellById = $("#TestGrid").igGrid("cellById", 1, "ProductName");
+				equal(cellById[0].innerHTML, "Chai", "The cell should have value 'Chai'");
+			});
+
+			//Test: columnByKey
+			//test("columnByKey", function () {
+			//	BUG 179192
+			//	var columnByKey;
+			//	columnByKey = $("#TestGrid2").igGrid("columnByKey", "ProductName");
+			//	equal(columnByKey.headerText, "Product Name", "The column header text should be 'Product Name'");
+			//	equal(columnByKey.key, "ProductName", "The column key should be 'ProductName'");
+			//	equal(columnByKey.hidden, false, "The column should not be hidden");
+			//	equal(columnByKey.width, "150px", "The column width should be 150px");
+			//});
+
+			//Test: columnByKey when Hiding enabled
+			test("columnByKeyHiding", function () {
+				var columnByKey;
+				var columns = $("#TestGrid2").data("igGrid").options.columns;
+
+				columnByKey = $("#TestGrid2").igGrid("columnByKey", "ProductName");
+				equal(columnByKey.headerText, columns[1].headerText, "The column header text should be 'Product Name'");
+				equal(columnByKey.key, columns[1].key, "The column key should be 'ProductName'");
+				equal(columnByKey.hidden, columns[1].hidden, "The column should be hidden");
+				equal(columnByKey.width, columns[1].width, "The column width should be 150px");
+			});
+
+			//Test: columnByKey when Resizing enabled
+			test("columnByKeyResizing", function () {
+				var columnByKey;
+				$("#TestGrid").igGridResizing("resize", "ProductName", 50);
+				columnByKey = $("#TestGrid").igGrid("columnByKey", "ProductName");
+				equal(columnByKey.headerText, $("#TestGrid_headers tr th:eq(1) span:eq(1)")[0].innerHTML, "The column header text should be 'Product Name'");
+				equal(columnByKey.key, $("#TestGrid").data("igGrid").options.columns[1].key, "The column key should be 'ProductName'");
+				equal(columnByKey.hidden, $("#TestGrid").igGrid("option", "columns")[1].hidden, "The column should not be hidden");
+				equal(columnByKey.width, $("#TestGrid").igGrid("option", "columns")[1].width, "The column width should be 50px");
+			});
+
+			//Test: columnByText
+			test("columnByText", function () {
+				var columnByText;
+				columnByText = $("#TestGrid").igGrid("columnByText", "Product Name");
+				equal(columnByText.headerText, $("#TestGrid_headers tr th:eq(1) span.ui-iggrid-headertext")[0].innerHTML, "The column header text should be 'Product Name'");
+				equal(columnByText.key, $("#TestGrid").data("igGrid").options.columns[1].key, "The column key should be 'ProductName'");
+				equal(columnByText.hidden, $("#TestGrid").igGrid("option", "columns")[1].hidden, "The column should not be hidden");
+				equal(columnByText.width, $("#TestGrid").igGrid("option", "columns")[1].width, "The column width should be 150px");
+			});
+
+			//Test: columnByText when Hiding enabled
+			test("columnByTextHiding", function () {
+				var columnByText;
+				columnByText = $("#TestGrid").igGrid("columnByText", "Product Name");
+				equal(columnByText.headerText, $("#TestGrid").data("igGrid").options.columns[1].headerText, "The column header text should be 'Product Name'");
+				equal(columnByText.key, $("#TestGrid").data("igGrid").options.columns[1].key, "The column key should be 'ProductName'");
+				equal(columnByText.hidden, $("#TestGrid").igGrid("option", "columns")[1].hidden, "The column should be hidden");
+				equal(columnByText.width, $("#TestGrid").igGrid("option", "columns")[1].width, "The column width should be 150px");
+			});
+
+			//Test: columnByText when Resizing enabled
+			test("columnByTextResizing", function () {
+				var columnByText;
+				$("#TestGrid").igGridResizing("resize", "ProductName", 50);
+				columnByText = $("#TestGrid").igGrid("columnByText", "Product Name");
+				equal(columnByText.headerText, $("#TestGrid_headers tr th:eq(1) span:eq(1)")[0].innerHTML, "The column header text should be 'Product Name'");
+				equal(columnByText.key, $("#TestGrid").data("igGrid").options.columns[1].key, "The column key should be 'ProductName'");
+				equal(columnByText.hidden, $("#TestGrid").igGrid("option", "columns")[1].hidden, "The column should not be hidden");
+				equal(columnByText.width, $("#TestGrid").igGrid("option", "columns")[1].width, "The column width should be 50px");
+			});
+
+			//Test: container
+			test("container", function () {
+				var container = $("#TestGrid").igGrid("container");
+				equal(container[0].id, "TestGrid_container", "The grid container id is correct");
+			});
+
+			//TODO: Test: dataBind
+			//test("dataBind", function () {
+			//
+			//});
+
+			//Test: dataSourceObject
+			test("dataSourceObject", function () {
+
+				dataSourceObject = $("#TestGrid1").igGrid("dataSourceObject");
+				$("#TestGrid1").igGrid("dataSourceObject")[0].Name = "test";
+
+				$("#TestGrid1").igGrid("dataBind");
+				equal(dataSourceObject[0].Name, $("#TestGrid1 tr:eq(0) td:eq(0)")[0].innerHTML, "The first cell's value from column 'Name' should be modified to 'test'");
+
+			});
+
+			//Test: findRecordByKey
+			test("findRecordByKey", function () {
+				var record;
+				record = $("#TestGrid").igGrid("findRecordByKey", 1);
+				equal(record.ID, parseInt($("#TestGrid tr:eq(0) td:eq(0)")[0].innerHTML), "The ID should be '1'");
+				equal(record.ProductName, $("#TestGrid tr:eq(0) td:eq(1)")[0].innerHTML, "The ProductName should be 'Chai'");
+				equal(record.UnitPrice, parseInt($("#TestGrid tr:eq(0) td:eq(2)")[0].innerHTML), "The UnitPrice should be '18'");
+				equal(record.Discontinued.toString(), $("#TestGrid tr:eq(0) td:eq(3)")[0].innerHTML, "The Discontinued should be 'false'");
+				equal(record.QuantityPerUnit, $("#TestGrid tr:eq(0) td:eq(4)")[0].innerHTML, "The QuantityPerUnit should be '10 boxes x 20 bags'");
+			});
+
+			//Test: fixedBodyContainer, fixedContainer
+			test("fixedBodyContainer", function () {
+				$("#TestGrid").igGridColumnFixing("fixColumn", "ID", false);
+				$("#TestGrid").igGridColumnFixing("fixColumn", "ProductName", false);
+				$("#TestGrid").igGridColumnFixing("fixColumn", "UnitPrice", false);
+
+
+				var fixedBodyContainer = $("#TestGrid").igGrid("fixedBodyContainer");
+				var fixedContainer = $("#TestGrid").igGrid("fixedContainer");
+
+				equal(fixedBodyContainer[0].id, $("#TestGrid_fixedBodyContainer")[0].id, "The fixedBodyContainer id should be 'fixedBodyContainerTestGrid_fixedBodyContainer'");
+				equal(fixedContainer[0].id, $("#TestGrid_mainFixedContainer")[0].id, "The fixedBodyContainer id should be 'fixedBodyContainerTestGrid_mainFixedContainer'");
+			});
+
+			//Test: fixedFooterContainer, fixedFootersTable, fixedHeaderContainer, fixedHeadersTable
+			test("fixedHeaderFooter", function () {
+				$("#TestGrid").igGridColumnFixing("fixColumn", "ID", false);
+				$("#TestGrid").igGridColumnFixing("fixColumn", "ProductName", false);
+				$("#TestGrid").igGridColumnFixing("fixColumn", "UnitPrice", false);
+
+
+				var fixedFooterContainer = $("#TestGrid").igGrid("fixedFooterContainer");
+				var fixedFootersTable = $("#TestGrid").igGrid("fixedFootersTable");
+				var fixedHeaderContainer = $("#TestGrid").igGrid("fixedHeaderContainer");
+				var fixedHeadersTable = $("#TestGrid").igGrid("fixedHeadersTable");
+
+				equal(fixedFooterContainer[0].id, $("#TestGrid_fixedFooterContainer")[0].id, "The fixedFooterContainer id should be 'fixedHeaderFooterTestGrid_fixedFooterContainer'")
+				equal(fixedFootersTable[0].id, $("#TestGrid_footers_fixed")[0].id, "The fixedFootersTable id should be 'fixedHeaderFooterTestGrid_footers_fixed'")
+				equal(fixedHeaderContainer[0].id, $("#TestGrid_fixedHeaderContainer")[0].id, "The fixedHeaderContainer id should be 'fixedHeaderFooterTestGrid_fixedHeaderContainer'")
+				equal(fixedHeadersTable[0].id, $("#TestGrid_headers_fixed")[0].id, "The fixedHeadersTable id should be 'fixedHeaderFooterTestGrid_headers_fixed'")
+			});
+
+			//Test: fixedRowAt, fixedRows, fixedTable, footersTable
+			test("fixedRows", function () {
+				$("#TestGrid").igGridColumnFixing("fixColumn", "ID", false);
+				$("#TestGrid").igGridColumnFixing("fixColumn", "ProductName", false);
+				$("#TestGrid").igGridColumnFixing("fixColumn", "UnitPrice", false);
+
+				var fixedRow = $("#TestGrid").igGrid("fixedRowAt", 1);
+				equal(fixedRow.children[1].innerHTML, $("#TestGrid_fixedBodyContainer tr:eq(1) td:eq(0)")[0].innerHTML, "The fixed row first cell should have value '2'");
+				equal(fixedRow.children[2].innerHTML, $("#TestGrid_fixedBodyContainer tr:eq(1) td:eq(1)")[0].innerHTML, "The fixed row second cell should have value 'Chang'");
+				equal(fixedRow.children[3].innerHTML, $("#TestGrid_fixedBodyContainer tr:eq(1) td:eq(2)")[0].innerHTML, "The fixed row third cell should have value '19'");
+
+				var fixedRows = $("#TestGrid").igGrid("fixedRows"); // Not working
+
+				var fixedTable = $("#TestGrid").igGrid("fixedTable");
+				equal(fixedTable[0].id, $("#TestGrid_fixed")[0].id, "The id of fixed table should be 'fixedRowsTestGrid_fixed'");
+
+				var footer = $("#TestGrid").igGrid("footersTable"); // TODO
+			});
+
+			//Test: getCellText, getCellValue
+			test("getCellTextValue", function () {
+				var text = $("#TestGrid2").igGrid("getCellText", 3, "ProductName");
+				var data = $("#TestGrid2").igGrid("getCellValue", 3, "ProductName");
+
+				equal(text, "Aniseed Syrup", "The cell text should be 'Aniseed Syrup'");
+				equal(data, "Aniseed Syrup", "The cell value should be 'Aniseed Syrup'");
+			});
+
+			//Test: getDetachedRecord
+			test("getDetachedRecord", function () {
+				var ds = $("#TestGrid").igGrid("option", "dataSource");
+				var transactionObject = ds.addRow(78, { ProductName: "test", UnitPrice: "40", Discontinued: false, QuantityPerUnit: "test" }, true)
+				var record = $("#TestGrid").igGrid("getDetachedRecord", transactionObject);
+
+				equal(record.ProductName, "test", "The newly added record for 'ProductName' should be with value 'test'");
+				equal(record.UnitPrice, "40", "The newly added record for 'UnitPrice' should be with value '40'");
+				equal(record.Discontinued, false, "The newly added record for 'Discontinued' should be with value 'false'");
+				equal(record.QuantityPerUnit, "test", "The newly added record for 'QuantityPerUnit' should be with value 'test'");
+			});
+
+			//Test: getUnboundColumnByKey, getUnboundValues
+			test("getUnboundValues", function () {
+				var ucKey = $('#TestGrid2').igGrid('getUnboundColumnByKey', 'Date');
+				equal(ucKey.dataType, $('#TestGrid2').data("igGrid").options.columns[5].dataType, "The unbound column dataType should be 'date'");
+				equal(ucKey.format, $('#TestGrid2').data("igGrid").options.columns[5].format, "The unbound column format should be 'date'")
+				equal(ucKey.headerText, $('#TestGrid2').data("igGrid").options.columns[5].headerText, "The unbound column headerText should be 'Date'")
+				equal(ucKey.hidden, $('#TestGrid2').data("igGrid").options.columns[5].hidden, "The unbound column should not be hidden");
+				equal(ucKey.key, $('#TestGrid2').data("igGrid").options.columns[5].key, "The unbound column key should be 'Date'");
+				equal(ucKey.unbound, $('#TestGrid2').data("igGrid").options.columns[5].unbound, "Column with key 'Date' should be unbound");
+				for (var i = 0; i < njsonp2.data().length; i++) {
+					equal(ucKey.unboundValues[i], njsonp2.data()[i].Date);
+				}
+				equal(ucKey.width, $('#TestGrid2').data("igGrid").options.columns[5].width, "The unbound column should have 150px width");
+			});
+
+			// test committing with rowId passed to the commit function
+			test("commit with rowid", 5, function () {
+				var table, ds = [
+					{ "Name": "Petko is awesome", "ProductID": 0, "BirthDate": "2015-12-04T16:22:44.721Z", "UnitsInStock": 50 },
+					{ "Name": "Dani", "ProductID": 1, "BirthDate": "2015-12-04T16:22:44.721Z", "UnitsInStock": 51 },
+					{ "Name": "Nadya", "ProductID": 2, "BirthDate": "2015-12-04T16:22:44.721Z", "UnitsInStock": 52 }
+				];
+				table = $("<table></table>")
+					.attr("id", "tableCommit");
+				table.appendTo(document.body);
+				$("#tableCommit").igGrid({
+					autoGenerateColumns: false,
+					height: "500px",
+					enableUTCDates: true,
+					columns: [
+						{ headerText: "Name", key: "Name", dataType: "string", width: "160px" },
+						{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "130px" },
+						{ headerText: "Birth Date", key: "BirthDate", dataType: "date", width: "220px" },
+						{ headerText: "Units In Stock", key: "UnitsInStock", dataType: "number", width: "120px" }
+					],
+					features: [
+						{
+							name: "Updating"
+						}
+					],
+					dataSource: ds,
+					primaryKey: "ProductID"
+				});
+				// add two records with Updating
+				$("#tableCommit").igGridUpdating("addRow", { "Name": "New name", "ProductID": 3, "BirthDate": new Date(), "UnitsInStock": 100 });
+				$("#tableCommit").igGridUpdating("addRow", { "Name": "New name", "ProductID": 4, "BirthDate": new Date(), "UnitsInStock": 100 });
+				// commit just the first
+				$("#tableCommit").igGrid("commit", 3);
+				// check if the last one has modified styles but the one committed doesn't
+				ok(!$("#tableCommit").igGrid("rowById", 3).hasClass("ui-iggrid-modifiedrecord"), "The committed row has its modified style removed");
+				ok($("#tableCommit").igGrid("rowById", 4).hasClass("ui-iggrid-modifiedrecord"), "The yet to be committed row has its modified style remain");
+				// try a similar thing for delete row
+				$("#tableCommit").igGridUpdating("deleteRow", 2);
+				$("#tableCommit").igGrid("commit", 2);
+				ok(!$("#tableCommit").igGrid("rowById", 3).hasClass("ui-iggrid-modifiedrecord"), "The committed row has its modified style removed");
+				ok($("#tableCommit").igGrid("rowById", 4).hasClass("ui-iggrid-modifiedrecord"), "The yet to be committed row has its modified style remain");
+				ok(!$("#tableCommit").igGrid("rowById", 2).length, "The committed deletion removed the row correctly");
+				$("#tableCommit").igGrid("destroy");
+				$("#tableCommit").remove();
+			});
+
+			//Test: hasFixedColumns, hasFixedDataSkippedColumns, headersTable
+			//test("hasFixedColumns", function () {
+			//	$("#TestGrid3").igGridColumnFixing("fixColumn", "ProductName", false);
+			//
+			//	var hasFixedColumns = $("#TestGrid3").igGrid("hasFixedColumns");
+			//	ok(hasFixedColumns, "The grid should have fixed columns");
+			//	var hasFixedDataSkippedColumns = $("#TestGrid3").igGrid("hasFixedDataSkippedColumns");
+			//	ok(hasFixedDataSkippedColumns, "The grid should have RowSelectors");
+			//	var headers = $("#TestGrid3").igGrid("headersTable");
+			//	equal(headers[0].id, "TestGrid3_headers", "The headersTable id should be 'TestGrid3_headers'");
+			//	equal(headers[0].children[1].children[0].children[0].id, "TestGrid3_UnitPrice", "The first header id should be 'TestGrid3_UnitPrice'");
+			//	equal(headers[0].children[1].children[0].children[1].id, "TestGrid3_Discontinued", "The second header id should be 'TestGrid3_Discontinued'");
+			//});
+
+			//Test: hideColumn, id
+			//test("hideColumn", function () {
+			//	var id = $("#TestGrid2").igGrid("id");
+			//	equal(id, "TestGrid2", "The grid table id should be 'TestGrid2'");
+
+			//	$("#TestGrid2").igGrid("hideColumn", "ID");
+			//	stop();
+			//	setTimeout(function () {
+			//		equal($("#TestGrid2").data("igGrid").options.columns[0].hidden, true, "The ProductID column should be hidden");
+			//		equal($("#TestGrid2 colgroup > col").length, 5, "The columns should be 5");
+			//		start();
+			//	}, 1000);
+			//});
+
+			//Test: isFixedColumn
+			test("isFixedColumn", function () {
+				var isFixedColumn = $("#TestGrid").igGrid("isFixedColumn", "ProductName");
+				ok(isFixedColumn, "The ProductName column should be fixed");
+			});
+
+			//Test: moveColumn
+			//test("moveColumn", function () {
+			//	$("#TestGrid4").igGrid("moveColumn", "ProductName", "ID", false, true);
+			//	equal($("#TestGrid4").igGrid("option", "columns")[0].key, "ProductName", "The first column should be ProductName");
+			//	equal($("#TestGrid4").igGrid("option", "columns")[1].key, "ID", "The second column should be ID");
+			//	stop();
+			//	setTimeout(function () {
+			//		equal($("#TestGrid4_headers thead > tr > th:eq(0)")[0].id, "TestGrid4_ProductName", "Test column with id TestGrid4_ProductName is on proper place");
+			//		equal($("#TestGrid4_headers thead > tr > th:eq(1)")[0].id, "Test column with id TestGrid4_ID is on proper place");
+			//		start();
+			//	}, 1000);
+			//});
+
+			//Test: renderMultiColumnHeader
+			test("renderMultiColumnHeader", function () {
+
+				var columns = [
+					{
+						headerText: "Information",
+						key: "Info",
+						group: [
+							{ headerText: "Name", key: "Name" },
+							{ headerText: "Age", key: "Age" },
+						]
+					}
+				];
+
+				var renderMultiColumnHeader = $("#TestGrid1").igGrid("renderMultiColumnHeader", columns);
+				equal(renderMultiColumnHeader[0].children[0].children[0], $("#TestGrid1")[0].children[0].children[0]);
+			});
+
+			//Test: renderNewRow
+			test("renderNewRow", function () {
+
+				$("#TestGrid1").igGrid("renderNewRow", {
+					ID: 4,
+					Name: "tsanna",
+					Age: 24
+				});
+
+				equal($("#TestGrid1").igGrid("allRows").length, $("#TestGrid1 tr").length, "The grid should have 4 rows");
+				equal($("#TestGrid1").data("igGrid").rows()[3].children[0].innerHTML, "tsanna");
+				equal($("#TestGrid1").data("igGrid").rows()[3].children[1].innerHTML, "24");
+
+			});
+
+			//Test: rowAt, rowById, rows
+			test("rowAt", function () {
+				var row = $("#TestGrid5").igGrid("rowAt", 1);
+				equal(row.getAttribute("data-id"), "2", "The row data-id should be '2'");
+				equal(row.cells[0].innerHTML, "2", "First cell should have value '2'");
+				equal(row.cells[1].innerHTML, "Chang", "Second cell should have value 'Chang'");
+				equal(row.cells[2].innerHTML, "19", "Third cell should have value '19'");
+				equal(row.cells[3].innerHTML, "false", "Fourth cell should have value 'false'");
+				equal(row.cells[4].innerHTML, "24 - 12 oz bottles", "Fifth cell should have value '24 - 12 oz bottles'");
+
+				var rows = $("#TestGrid5").igGrid("rows");
+				for (var i = 0; i < njsonp5.data().length; i++) {
+					equal(rows.eq(i).children("td:eq(0)").text(), njsonp5.data()[i].ID);
+					equal(rows.eq(i).children("td:eq(1)").text(), njsonp5.data()[i].ProductName);
+					equal(rows.eq(i).children("td:eq(2)").text(), njsonp5.data()[i].UnitPrice);
+					equal(rows.eq(i).children("td:eq(3)").text(), njsonp5.data()[i].Discontinued.toString());
+					equal(rows.eq(i).children("td:eq(4)").text(), njsonp5.data()[i].QuantityPerUnit);
+				}
+			});
+
+			//Test: selectedCell, selectedCells
+			test("selectedCell", function () {
+				$("#TestGrid4").igGridSelection("selectCell", 2, 3);
+				var cell = $("#TestGrid4").igGrid("selectedCells")[0];
+				equal(cell.columnKey, "Discontinued", "The selected cell key should be 'Discontinued'");
+				equal(cell.element[0].innerHTML, "false", "The selected cell inner text should be 'false'");
+				equal(cell.index, 3, "The selected cell should have index '3'");
+				equal(cell.rowIndex, 2, "The selected cell row index should be '0'");
+				//equal(cell.isFixed, false, "The selected cell should not be fixed");
+
+				cell = $("#TestGrid4").igGrid("selectedCell");
+				equal(cell, null, "With multiple selection single selection API should return null");
+				//equal(cells[0].columnKey, "Discontinued", "The selected cell key should be 'Discontinued'");
+				//equal(cells[0].element[0].innerHTML, "false", "The selected cell inner text should be 'false'");
+				//equal(cells[0].index, 3, "The selected cell should have index '3'");
+				//equal(cells[0].rowIndex, 2, "The selected cell row index should be '0'");
+				//equal(cells[0].isFixed, false, "The selected cell should not be fixed");
+
+			});
+
+			//Test: scrollContainer, selectedRow, selectedRows
+			test("selectedRow", function () {
+				var container = $("#TestGrid5").igGrid("scrollContainer");
+				equal(container[0].id, "TestGrid5_scroll", "The scrollContainer id should be 'TestGrid5_scroll'");
+				$("#TestGrid5").igGridSelection("selectRow", 0);
+				var row = $("#TestGrid5").igGrid("selectedRows")[0];
+				equal(row.id, 1, "The row id should be '1'");
+				equal(row.index, 0, "The row index should be '0'");
+				equal(row.element[0].cells[0].innerHTML, "1", "The first cell should have value '1'");
+				equal(row.element[0].cells[1].innerHTML, "Chai", "The second cell should have value 'Chai'");
+				equal(row.element[0].cells[2].innerHTML, "18", "The third cell should have value '18'");
+				equal(row.element[0].cells[3].innerHTML, "false", "The fourth cell should have value 'false'");
+				equal(row.element[0].cells[4].innerHTML, "10 boxes x 20 bags", "The fifth cell should have value '10 boxes x 20 bags'");
+
+				row = $("#TestGrid5").igGrid("selectedRow");
+				equal(row, null, "With multiple selection single selection API should return null");
+			});
+			//bug 177775:'fixedRows' API method does not return the fixed rows
+			test("Test 'fixedRows' API method", function () {
+				var fixedRowsCount = $("#TestGrid").igGrid("fixedRows").length;
+				var totalRowsCount = $("#TestGrid_fixedBodyContainer").find("tr").length;
+				equal(fixedRowsCount, totalRowsCount, "Fixed rows should be equal to the total rows count.");
+				equal($("#TestGrid").igGrid("fixedRows").first().find("td").length, 3, "Fixed Row should have 3 child cells");
+
+			});
+
+			//bug 179199:If there aren't any data-skip columns hasFixedDataSkippedColumns method returns the element of the grid.
+			test("Test 'hasFixedDataSkippedColumns' API method", function () {
+				ok($("#TestGrid").igGrid('hasFixedDataSkippedColumns'), "hasFixedDataSkippedColumns should return true since the grid has non-data fixed columns(row selectors)");
+				//unfixes non-data fixed columns
+				$("#TestGrid").igGridColumnFixing("unfixDataSkippedColumns");
+				ok(!$("#TestGrid").igGrid('hasFixedDataSkippedColumns'), "hasFixedDataSkippedColumns should return false when we unfix the non-data fixed columns.");
+
+				ok(!$("#TestGrid3").igGrid('hasFixedDataSkippedColumns'), "hasFixedDataSkippedColumns should return false when we unfix the non-data fixed columns.");
+			});
+			// Automating bug #159857: Calling igGrid.destroy doesn't remove the COLGROUP, TFOOT and THEAD tags as well as some attributes on the grid placeholder element
+			test(testId_40, function () {
+				var $table = $('<table id="testGrid"></table>').appendTo(document.body);
+				$table.igGrid({
+					autoGenerateColumns: false,
+					defaultColumnWidth: '150px',
+					columns: [
+						{ headerText: "ID", key: "ID", dataType: "number", hidden: true },
+						{ headerText: "Name", key: "Name", dataType: "string" },
+						{ headerText: "Age", key: "Age", dataType: "number" }
+					],
+					features: [
+						{ name: "MultiColumnHeaders" }
+					],
+					dataSource: data,
+					primaryKey: "ID",
+					height: '400px',
+					width: '500px'
+				});
+				$table.igGrid('destroy');
+				$table = $('#testGrid');
+				equal($table.children().length, 0, 'Length of children should be 0');
+				equal($table[0].attributes.length, 1, "Length of attributes should be 1 - id");
+				ok($table.parent().is('body'), "After destroying igGrid it should be shown only table DOM element - revert to its initial state");
+				$table.remove();
+			});
+
+			var cssColumnTestId_1 = "igGrid Column CSS rendering Test 1: Basic render test",
+				cssColumnTestId_2 = "igGrid Column CSS rendering Test 2: Basic databind test",
+				cssColumnTestId_3 = "igGrid Column CSS rendering Test 3: Outer Template integration test *with class*", // columnCssClass should be ingored
+				cssColumnTestId_4 = "igGrid Column CSS rendering Test 4: Inner Template integration test",				// columnCssClass should be applied
+				cssColumnTestId_5 = "igGrid Column CSS rendering Test 5: Outer Template integration test *no class*",	// columnCssClass should be ignored
+				cssColumnTestId_6 = "igGrid Column CSS rendering Test 6: Inner Template integration test in virt grid",	// columnCssClass should be applied
+				cssColumnTestId_7 = "igGrid Column CSS rendering Test 7: ColumnMoving integration test",
+				cssColumnTestId_8 = "igGrid Column CSS rendering Test 8: ColumnFixing integration test",
+				cssColumnTestId_9 = "igGrid Column CSS rendering Test 9: Selection persistence integration test",
+				cssColumnTestDs = [
+					{ ProductID: 1, UnitsInStock: 385, ProductDescription: 5, UnitPrice: 358.74, DateAdded: "2004-06-20T20:18:20.469" },
+					{ ProductID: 2, UnitsInStock: 602, ProductDescription: 3, UnitPrice: 140.28, DateAdded: "2000-02-21T22:56:16.331" },
+					{ ProductID: 3, UnitsInStock: 608, ProductDescription: 3, UnitPrice: 567.43, DateAdded: "2002-04-21T09:06:07.142" },
+					{ ProductID: 4, UnitsInStock: 402, ProductDescription: 2, UnitPrice: 785.99, DateAdded: "2001-03-27T03:57:27.373" }
+				],
+				commonOpts = {
+					autoGenerateColumns: false,
+					width: "600px",
+					height: "200px",
+					defaultColumnWidth: "100px",
+					primaryKey: "ProductID",
+					columns: [
+						{ headerText: "ID", key: "ProductID", dataType: "number" },
+						{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number" },
+						{ headerText: "Product Description", key: "ProductDescription", dataType: "number" },
+						{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "currency", columnCssClass: "red-background" },
+						{ headerText: "Date Added", key: "DateAdded", dataType: "date", headerCssClass: "blue-text" }
+					],
+					dataSource: cssColumnTestDs
+				};
+
+			//bug 187148:Return value of the formatter function is not consistent for null data.
+			test("test formatter rendering null values", function () {
+				var allRows = $("#TestGrid6").igGrid("allRows");
+				equal(allRows.eq(1).children("td:eq(1)").text(), "null");
+				equal($("#TestGrid6").igGrid("getCellValue", 2, "ProductName"), null);
+				equal($("#TestGrid6").igGrid("getCellText", 2, "ProductName"), "null");
+			});
+			//bug 187148:Return value of the formatter function is not consistent for null data.
+			test("test formatter rendering null values", function () {
+				var allRows = $("#TestGrid6").igGrid("allRows");
+				equal(allRows.eq(1).children("td:eq(1)").text(), "null");
+				equal($("#TestGrid6").igGrid("getCellValue", 2, "ProductName"), null);
+				equal($("#TestGrid6").igGrid("getCellText", 2, "ProductName"), "null");
+			});
+			// bug 190451:Cannot bind grid to FunctionDataSource
+			test("test binding to FunctionDataSource", function () {
+				var errorCount = 0, myDataSource = function () {
+					arrayOfArraysData = [
+						["AED", "Emirati Dirham", "Jun  1 1998 12:00AM"],
+						["AFA", "Afghani", "Jun  1 1998 12:00AM"],
+						["ALL", "Lek", "Jun  1 1998 12:00AM"],
+						["AMD", "Armenian Dram", "Jun  1 1998 12:00AM"],
+					];
+
+					return arrayOfArraysData;
+				};
+
+				var arraySchema = new $.ig.DataSchema("array", {
+					fields: [{
+						name: "CurrencyCode",
+						type: "string"
+					}, {
+						name: "Name",
+						type: "string"
+					}, {
+						name: "ModifiedDate",
+						type: "string"
+					}]
+				});
+				var ds = new $.ig.FunctionDataSource({
+					dataSource: myDataSource,
+					schema: arraySchema
+				});
+
+				ds.dataBind();
+				stop();
+				try {
+					$("#TestGrid7").igGrid({
+						dataSource: ds
+					});
+
+				} catch (e) {
+					errorCount++;
+					ok(false, "An error was thrown during databinding:" + e.message);
+				}
+				setTimeout(function () {
+					start();
+					equal(errorCount, 0, "There should be no errors on the page");
+				}, 100);
+			});
+			// bug 160364:getCellValue with non-existing column should throw an error
+			test("test for bug #160364", 1, function () {
+				var t = $("<table></table>").attr("id", "gcvt").appendTo(document.body);
+				t.igGrid({
+					autoGenerateColumns: false,
+					primaryKey: "PK",
+					width: "500px",
+					columns: [
+						{ key: "PK", headerText: "PK", dataType: "number" },
+						{ key: "colA", headerText: "colA", dataType: "string" },
+						{ key: "colB", headerText: "colB", dataType: "string" },
+						{ key: "colC", headerText: "colC", dataType: "string" }
+					],
+					dataSource: [
+						{ PK: 1, colA: "text1", colB: "text2", colC: "text3" },
+						{ PK: 2, colA: "text1", colB: "text2", colC: "text3" },
+						{ PK: 3, colA: "text1", colB: "text2", colC: "text3" },
+						{ PK: 4, colA: "text1", colB: "text2", colC: "text3" },
+						{ PK: 5, colA: "text1", colB: "text2", colC: "text3" }
+					]
+				});
+				try {
+					t.igGrid("getCellValue", 2, "somecolumn");
+				} catch (e) {
+					ok(e.message === $.ig.Grid.locale.noSuchColumnDefined, "getCellValue threw an error because the column key doesn't exist.");
+				}
+				t.igGrid("destroy");
+				t.remove();
+			});
+
+			module("Column CSS Rendering", {
+				setup: function () {
+					$("table").each(function () {
+						var $table = $(this);
+						if ($table.data("igGrid")) {
+							$table.igGrid("destroy");
+						}
+					});
+				}
+			});
+
+			test(cssColumnTestId_1, 10, function () {
+				var table = $("#columnCssGrid"), hcss, ccss, header, headerIdx;
+				// just check if the grid renders the css classes
+				table.igGrid($.extend(true, {}, commonOpts));
+				// check header
+				header = $("#columnCssGrid_DateAdded");
+				headerIdx = header.index();
+				hcss = commonOpts.columns[4].headerCssClass;
+				strictEqual(header.hasClass(hcss), true, "tests if the header css class is applied on the header");
+				// test if child cells are unaffected by headerCssClass option
+				$.each(table.find("td:nth-child(" + (headerIdx + 1) + ")"), function () {
+					strictEqual($(this).hasClass(hcss), false, "tests if the header css class is incorrectly applied on the cells of the column that has only header classes");
+				});
+				// check cells
+				header = $("#columnCssGrid_UnitPrice");
+				headerIdx = header.index();
+				ccss = commonOpts.columns[3].columnCssClass;
+				strictEqual(header.hasClass(ccss), false, "tests if the css class is incorrectly applied on the header");
+				$.each(table.find("td:nth-child(" + (headerIdx + 1) + ")"), function () {
+					strictEqual($(this).hasClass(ccss), true, "tests if the css class is applied on the cells of the column that has column classes");
+				});
+			});
+
+			test(cssColumnTestId_2, 10, function () {
+				var table = $("#columnCssGrid"), hcss, ccss, header, headerIdx;
+				// check if the classes remain post rebind
+				table.igGrid($.extend(true, {}, commonOpts));
+				table.igGrid("dataBind");
+				// check header
+				header = $("#columnCssGrid_DateAdded");
+				headerIdx = header.index();
+				hcss = commonOpts.columns[4].headerCssClass;
+				strictEqual(header.hasClass(hcss), true, "tests if the header css class is applied on the header");
+				// test if child cells are unaffected by headerCssClass option
+				$.each(table.find("td:nth-child(" + (headerIdx + 1) + ")"), function () {
+					strictEqual($(this).hasClass(hcss), false, "tests if the header css class is incorrectly applied on the cells of the column that has only header classes");
+				});
+				// check cells
+				header = $("#columnCssGrid_UnitPrice");
+				headerIdx = header.index();
+				ccss = commonOpts.columns[3].columnCssClass;
+				strictEqual(header.hasClass(ccss), false, "tests if the css class is incorrectly applied on the header");
+				$.each(table.find("td:nth-child(" + (headerIdx + 1) + ")"), function () {
+					strictEqual($(this).hasClass(ccss), true, "tests if the css class is applied on the cells of the column that has column classes");
+				});
+			});
+
+			test(cssColumnTestId_3, 5, function () {
+				var table = $("#columnCssGrid"), hcss, ccss, header, headerIdx;
+				// check if templates correctly override the classes for the data cells
+				table.igGrid($.extend(true, {}, commonOpts, {
+					columns: [
+						{ headerText: "ID", key: "ProductID", dataType: "number" },
+						{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number" },
+						{ headerText: "Product Description", key: "ProductDescription", dataType: "number" },
+						{
+							headerText: "Unit Price",
+							key: "UnitPrice",
+							dataType: "number",
+							format: "currency",
+							headerCssClass: "blue-text",
+							columnCssClass: "red-background",
+							template: "<td class='other-class'>${UnitPrice}</td>"
+						},
+						{ headerText: "Date Added", key: "DateAdded", dataType: "date", }
+					]
+				}));
+				header = $("#columnCssGrid_UnitPrice");
+				headerIdx = header.index();
+				hcss = commonOpts.columns[4].headerCssClass;
+				ccss = commonOpts.columns[3].columnCssClass;
+				strictEqual(header.hasClass(hcss), true, "tests if the css class is applied on the header of a templated column");
+				$.each(table.find("td:nth-child(" + (headerIdx + 1) + ")"), function () {
+					strictEqual($(this).hasClass(ccss), false, "tests if the css class is incorrectly applied on the cells of the column with template");
+				});
+			});
+
+			test(cssColumnTestId_4, 5, function () {
+				var table = $("#columnCssGrid"), hcss, ccss, header, headerIdx;
+				// check if templates correctly override the classes for the data cells
+				table.igGrid($.extend(true, {}, commonOpts, {
+					columns: [
+						{ headerText: "ID", key: "ProductID", dataType: "number" },
+						{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number" },
+						{ headerText: "Product Description", key: "ProductDescription", dataType: "number" },
+						{
+							headerText: "Unit Price",
+							key: "UnitPrice",
+							dataType: "number",
+							format: "currency",
+							headerCssClass: "blue-text",
+							columnCssClass: "red-background",
+							template: "<span class='other-class'>${UnitPrice}</span>"
+						},
+						{ headerText: "Date Added", key: "DateAdded", dataType: "date" }
+					]
+				}));
+				header = $("#columnCssGrid_UnitPrice");
+				headerIdx = header.index();
+				hcss = commonOpts.columns[4].headerCssClass;
+				ccss = commonOpts.columns[3].columnCssClass;
+				strictEqual(header.hasClass(hcss), true, "tests if the css class is applied on the header of a templated column");
+				$.each(table.find("td:nth-child(" + (headerIdx + 1) + ")"), function () {
+					strictEqual($(this).hasClass(ccss), true, "tests if the css class is correctly applied on the cells of the column with inner template");
+				});
+			});
+
+			test(cssColumnTestId_5, 5, function () {
+				var table = $("#columnCssGrid"), hcss, ccss, header, headerIdx;
+				// check if templates correctly override the classes for the data cells
+				table.igGrid($.extend(true, {}, commonOpts, {
+					columns: [
+						{ headerText: "ID", key: "ProductID", dataType: "number" },
+						{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number" },
+						{ headerText: "Product Description", key: "ProductDescription", dataType: "number" },
+						{
+							headerText: "Unit Price",
+							key: "UnitPrice",
+							dataType: "number",
+							format: "currency",
+							headerCssClass: "blue-text",
+							columnCssClass: "red-background",
+							template: "<td><span class='other-class'>${UnitPrice}</span></td>"
+						},
+						{ headerText: "Date Added", key: "DateAdded", dataType: "date", }
+					]
+				}));
+				header = $("#columnCssGrid_UnitPrice");
+				headerIdx = header.index();
+				hcss = commonOpts.columns[4].headerCssClass;
+				ccss = commonOpts.columns[3].columnCssClass;
+				strictEqual(header.hasClass(hcss), true, "tests if the css class is applied on the header of a templated column");
+				$.each(table.find("td:nth-child(" + (headerIdx + 1) + ")"), function () {
+					strictEqual($(this).hasClass(ccss), false, "tests if the css class is incorrectly applied on the cells of the column with inner template");
+				});
+			});
+
+			test(cssColumnTestId_6, 5, function () {
+				var table = $("#columnCssGrid"), hcss, ccss, header, headerIdx;
+				// check if templates correctly override the classes for the data cells
+				table.igGrid($.extend(true, {}, commonOpts, {
+					rowVirtualization: true,
+					virtualizationMode: "fixed",
+					columns: [
+						{ headerText: "ID", key: "ProductID", dataType: "number" },
+						{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number" },
+						{ headerText: "Product Description", key: "ProductDescription", dataType: "number" },
+						{
+							headerText: "Unit Price",
+							key: "UnitPrice",
+							dataType: "number",
+							format: "currency",
+							headerCssClass: "blue-text",
+							columnCssClass: "red-background",
+							template: "<span class='other-class'>${UnitPrice}</span>"
+						},
+						{ headerText: "Date Added", key: "DateAdded", dataType: "date" }
+					]
+				}));
+				header = $("#columnCssGrid_UnitPrice");
+				headerIdx = header.index();
+				hcss = commonOpts.columns[4].headerCssClass;
+				ccss = commonOpts.columns[3].columnCssClass;
+				strictEqual(header.hasClass(hcss), true, "tests if the css class is applied on the header of a templated column");
+				$.each(table.find("td:nth-child(" + (headerIdx + 1) + ")"), function () {
+					strictEqual($(this).hasClass(ccss), true, "tests if the css class is correctly applied on the cells of the column with inner template");
+				});
+			});
+
+			test(cssColumnTestId_7, 20, function () {
+				var table = $("#columnCssGrid"), hcss, ccss, header, headerIdx;
+				// test if classes are kept / reapplied after moving both in DOM and by rerendering
+				// check if templates correctly override the classes for the data cells
+				table.igGrid($.extend(true, {}, commonOpts));
+				// move column in dom
+				table.igGrid("moveColumn", "UnitPrice", "DateAdded", true, true);
+				// check header
+				header = $("#columnCssGrid_DateAdded");
+				headerIdx = header.index();
+				hcss = commonOpts.columns[4].headerCssClass;
+				strictEqual(header.hasClass(hcss), true, "tests if the header css class is applied on the header");
+				// test if child cells are unaffected by headerCssClass option
+				$.each(table.find("td:nth-child(" + (headerIdx + 1) + ")"), function () {
+					strictEqual($(this).hasClass(hcss), false, "tests if the header css class is incorrectly applied on the cells of the column that has only header classes");
+				});
+				// check cells
+				header = $("#columnCssGrid_UnitPrice");
+				headerIdx = header.index();
+				ccss = commonOpts.columns[3].columnCssClass;
+				strictEqual(header.hasClass(ccss), false, "tests if the css class is incorrectly applied on the header");
+				$.each(table.find("td:nth-child(" + (headerIdx + 1) + ")"), function () {
+					strictEqual($(this).hasClass(ccss), true, "tests if the css class is applied on the cells of the column that has column classes");
+				});
+				table.igGrid("moveColumn", "DateAdded", "ProductID", false, false);
+				// check header
+				header = $("#columnCssGrid_DateAdded");
+				headerIdx = header.index();
+				strictEqual(header.hasClass(hcss), true, "tests if the header css class is applied on the header");
+				// test if child cells are unaffected by headerCssClass option
+				$.each(table.find("td:nth-child(" + (headerIdx + 1) + ")"), function () {
+					strictEqual($(this).hasClass(hcss), false, "tests if the header css class is incorrectly applied on the cells of the column that has only header classes");
+				});
+				// check cells
+				header = $("#columnCssGrid_UnitPrice");
+				headerIdx = header.index();
+				strictEqual(header.hasClass(ccss), false, "tests if the css class is incorrectly applied on the header");
+				$.each(table.find("td:nth-child(" + (headerIdx + 1) + ")"), function () {
+					strictEqual($(this).hasClass(ccss), true, "tests if the css class is applied on the cells of the column that has column classes");
+				});
+			});
+
+			test(cssColumnTestId_8, 10, function () {
+				var table = $("#columnCssGrid"), fTable,
+					hcss = commonOpts.columns[4].headerCssClass, ccss = commonOpts.columns[3].columnCssClass,
+					header, headerIdx;
+				// check if fixed columns get their styles applied
+				table.igGrid($.extend(true, {}, commonOpts, {
+					defaultColumnWidth: "200px",
+					features: [
+						{
+							name: "ColumnFixing",
+							columnSettings: [
+								{ columnKey: "UnitPrice", isFixed: true },
+								{ columnKey: "DateAdded", isFixed: true }
+							]
+						}
+					]
+				}));
+				fTable = $("#columnCssGrid_fixed");
+				// check header
+				header = $("#columnCssGrid_DateAdded");
+				headerIdx = header.index();
+				strictEqual(header.hasClass(hcss), true, "tests if the header css class is applied on the header");
+				// test if child cells are unaffected by headerCssClass option
+				$.each(fTable.find("td:nth-child(" + (headerIdx + 1) + ")"), function () {
+					strictEqual($(this).hasClass(hcss), false, "tests if the header css class is incorrectly applied on the cells of the column that has only header classes");
+				});
+				// check cells
+				header = $("#columnCssGrid_UnitPrice");
+				headerIdx = header.index();
+				strictEqual(header.hasClass(ccss), false, "tests if the css class is incorrectly applied on the header");
+				$.each(fTable.find("td:nth-child(" + (headerIdx + 1) + ")"), function () {
+					strictEqual($(this).hasClass(ccss), true, "tests if the css class is applied on the cells of the column that has column classes");
+				});
+			});
+
+			test(cssColumnTestId_9, 10, function () {
+				var table = $("#columnCssGrid"), hcss = commonOpts.columns[4].headerCssClass,
+					ccss = commonOpts.columns[3].columnCssClass, header, headerIdx;
+				// check if persisted selection doesn't overwrite applied styles
+				table.igGrid($.extend(true, {}, commonOpts, {
+					features: [
+						{
+							name: "Selection",
+							mode: "cell"
+						}
+					]
+				}));
+				table.igGridSelection("selectCellById", 1, "UnitPrice");
+				table.igGrid("dataBind");
+				// check header
+				header = $("#columnCssGrid_DateAdded");
+				headerIdx = header.index();
+				hcss = commonOpts.columns[4].headerCssClass;
+				strictEqual(header.hasClass(hcss), true, "tests if the header css class is applied on the header");
+				// test if child cells are unaffected by headerCssClass option
+				$.each(table.find("td:nth-child(" + (headerIdx + 1) + ")"), function () {
+					strictEqual($(this).hasClass(hcss), false, "tests if the header css class is incorrectly applied on the cells of the column that has only header classes");
+				});
+				// check cells
+				header = $("#columnCssGrid_UnitPrice");
+				headerIdx = header.index();
+				ccss = commonOpts.columns[3].columnCssClass;
+				strictEqual(header.hasClass(ccss), false, "tests if the css class is incorrectly applied on the header");
+				$.each(table.find("td:nth-child(" + (headerIdx + 1) + ")"), function () {
+					strictEqual($(this).hasClass(ccss), true, "tests if the css class is applied on the cells of the column that has column classes");
+				});
+			});
+
+			module("Multi-Row-Layout", {
+				teardown: function () {
+					$("table").each(function () {
+						var $table = $(this);
+						if ($table.data("igGrid")) {
+							$table.igGrid("destroy");
+						}
+					});
+				},
+				setup: function () {
+					var grid = $("#grid-mrl");
+					if (!grid.length) {
+						grid = $("<table></table>").attr("id", "grid-mrl").appendTo(document.body);
+					}
+				}
+			});
+
+			var initMRLGrid = function (ds, cols) {
+				$("#grid-mrl").igGrid({
+					dataSource: ds,
+					width: "800px",
+					height: "600px",
+					autoGenerateColumns: false,
+					primaryKey: "ProductID",
+					//rowLayoutTemplate: "#template1",
+					columns: cols,
+					autofitLastColumn: false
+				});
+			};
+
+			var sourceData = [
+				{ "ProductID": 1, "UnitsInStock": 385, "ProductDescription": "hcupquwaf oh", "UnitPrice": 358.74353459046387, "DateAdded": "2004-06-20T20:18:20.469", InStock: true }, { "ProductID": 2, "UnitsInStock": 602, "ProductDescription": "eliyoqfqfei", "UnitPrice": 140.2894189303226, "DateAdded": "2000-02-21T22:56:16.331", InStock: true }, { "ProductID": 3, "UnitsInStock": 608, "ProductDescription": "vduejuievck", "UnitPrice": 567.43131092164253, "DateAdded": "2002-04-21T09:06:07.142", InStock: true }, { "ProductID": 4, "UnitsInStock": 402, "ProductDescription": "kdargy", "UnitPrice": 785.99307722691128, "DateAdded": "2001-03-27T03:57:27.373", InStock: true }, { "ProductID": 5, "UnitsInStock": 338, "ProductDescription": "wdilltsp", "UnitPrice": 157.42114473014192, "DateAdded": "2006-02-28T21:22:04.059", InStock: true }, { "ProductID": 6, "UnitsInStock": 163, "ProductDescription": "je uflu", "UnitPrice": 178.17069924351324, "DateAdded": "1996-10-24T06:51:53.93", InStock: true }, { "ProductID": 7, "UnitsInStock": 754, "ProductDescription": "stda", "UnitPrice": 641.50092314998665, "DateAdded": "1999-11-19T06:10:35.984", InStock: true }, { "ProductID": 8, "UnitsInStock": 876, "ProductDescription": "s", "UnitPrice": 482.6490187471029, "DateAdded": "2003-09-08T02:56:00.786", InStock: true }, { "ProductID": 9, "UnitsInStock": 487, "ProductDescription": "ysiirxhq", "UnitPrice": 328.64968214586827, "DateAdded": "2008-05-01T16:32:56.484", InStock: true }, { "ProductID": 10, "UnitsInStock": 772, "ProductDescription": "qksgodmcxpr", "UnitPrice": 317.77626896173524, "DateAdded": "2005-07-02T15:09:35.235", InStock: true }, { "ProductID": 11, "UnitsInStock": 91, "ProductDescription": "gqja", "UnitPrice": 835.35262608684252, "DateAdded": "2005-11-24T15:27:24.869", InStock: true }, { "ProductID": 12, "UnitsInStock": 373, "ProductDescription": "mcklekokvje", "UnitPrice": 950.05332536532228, "DateAdded": "2008-02-05T17:34:32.33", InStock: true }, { "ProductID": 13, "UnitsInStock": 128, "ProductDescription": "chahri aqo", "UnitPrice": 605.33572342495233, "DateAdded": "1995-09-20T06:30:08.226", InStock: true }, { "ProductID": 14, "UnitsInStock": 974, "ProductDescription": "uxchofdcqhr", "UnitPrice": 337.816288386386, "DateAdded": "1997-08-30T04:46:57.619", InStock: true }, { "ProductID": 15, "UnitsInStock": 831, "ProductDescription": "lckdwfstjqll", "UnitPrice": 61.901600594586505, "DateAdded": "2006-08-02T06:17:53.35", InStock: true }, { "ProductID": 16, "UnitsInStock": 880, "ProductDescription": "ipmalbpf", "UnitPrice": 880.33023331329707, "DateAdded": "2004-02-27T11:14:01.404", InStock: true }, { "ProductID": 17, "UnitsInStock": 6, "ProductDescription": "soieecdl", "UnitPrice": 160.88354595046656, "DateAdded": "2008-05-25T03:48:18.866", InStock: true }, { "ProductID": 18, "UnitsInStock": 66, "ProductDescription": "bdspctbi", "UnitPrice": 795.78518252623508, "DateAdded": "2005-11-25T01:02:03.414", InStock: true }, { "ProductID": 19, "UnitsInStock": 349, "ProductDescription": "ptkjmdggf", "UnitPrice": 84.841480518151769, "DateAdded": "1995-06-09T15:01:27.879", InStock: true }, { "ProductID": 20, "UnitsInStock": 777, "ProductDescription": "ggwo", "UnitPrice": 415.5868116838796, "DateAdded": "2001-06-18T21:56:49.773", InStock: true }, { "ProductID": 21, "UnitsInStock": 483, "ProductDescription": "wxghycb", "UnitPrice": 508.51840409846903, "DateAdded": "2004-06-29T23:02:58.962", InStock: true }, { "ProductID": 22, "UnitsInStock": 852, "ProductDescription": "f", "UnitPrice": 650.31641984838825, "DateAdded": "2003-02-26T16:52:38.362", InStock: true }, { "ProductID": 23, "UnitsInStock": 416, "ProductDescription": "txypsi cy", "UnitPrice": 342.97733863022984, "DateAdded": "2007-10-14T15:15:36.628", InStock: true }, { "ProductID": 24, "UnitsInStock": 495, "ProductDescription": "tig", "UnitPrice": 866.8202496444901, "DateAdded": "1997-05-06T20:02:33.214", InStock: true }, { "ProductID": 25, "UnitsInStock": 761, "ProductDescription": "damadtpf m", "UnitPrice": 654.98906031948934, "DateAdded": "2006-01-19T14:21:57.221", InStock: true }, { "ProductID": 26, "UnitsInStock": 863, "ProductDescription": "ukk", "UnitPrice": 862.21862438238156, "DateAdded": "2006-11-06T01:41:06.098", InStock: true }, { "ProductID": 27, "UnitsInStock": 511, "ProductDescription": "dipgohvlrjlt", "UnitPrice": 585.70867198785231, "DateAdded": "2002-11-12T04:10:18.261", InStock: true }, { "ProductID": 28, "UnitsInStock": 703, "ProductDescription": "xkystc", "UnitPrice": 452.14767356037521, "DateAdded": "2005-04-24T17:39:35.172", InStock: true }, { "ProductID": 29, "UnitsInStock": 116, "ProductDescription": "xywv ifw", "UnitPrice": 994.3622103866013, "DateAdded": "2005-06-25T02:39:40.516", InStock: true }, { "ProductID": 30, "UnitsInStock": 885, "ProductDescription": "nktsgcdxgr", "UnitPrice": 110.15233961406739, "DateAdded": "1995-06-12T00:47:07.053", InStock: true }, { "ProductID": 31, "UnitsInStock": 515, "ProductDescription": "uscaw", "UnitPrice": 952.30408057212094, "DateAdded": "1997-06-10T22:53:42.068", InStock: true }, { "ProductID": 32, "UnitsInStock": 982, "ProductDescription": "vnvjc", "UnitPrice": 533.84466866675984, "DateAdded": "2005-04-29T20:47:25.994", InStock: true }, { "ProductID": 33, "UnitsInStock": 531, "ProductDescription": "n", "UnitPrice": 165.96344307342707, "DateAdded": "2008-06-28T06:21:45.868", InStock: true }, { "ProductID": 34, "UnitsInStock": 518, "ProductDescription": " uhmdievwhon", "UnitPrice": 488.20615442851846, "DateAdded": "2006-03-11T06:00:20.357", InStock: true }, { "ProductID": 35, "UnitsInStock": 952, "ProductDescription": "xonawejr j", "UnitPrice": 587.99506844393682, "DateAdded": "1997-09-30T03:38:00.797", InStock: true }, { "ProductID": 36, "UnitsInStock": 107, "ProductDescription": "imgtce", "UnitPrice": 584.4598582873399, "DateAdded": "2001-05-18T13:07:26.164", InStock: true }, { "ProductID": 37, "UnitsInStock": 1, "ProductDescription": "d qntnax", "UnitPrice": 578.63076756644557, "DateAdded": "1998-05-17T18:12:00.144", InStock: true }, { "ProductID": 38, "UnitsInStock": 613, "ProductDescription": "hkaujol", "UnitPrice": 742.57109255649664, "DateAdded": "2006-06-30T06:32:57.816", InStock: true }, { "ProductID": 39, "UnitsInStock": 47, "ProductDescription": "jybfrpsemo", "UnitPrice": 945.66090355890844, "DateAdded": "2008-10-25T18:59:53.989", InStock: true }, { "ProductID": 40, "UnitsInStock": 888, "ProductDescription": "vxkipov", "UnitPrice": 871.36453896358819, "DateAdded": "2006-10-25T23:37:41.51", InStock: true }, { "ProductID": 41, "UnitsInStock": 182, "ProductDescription": "rhtyxfvbffn", "UnitPrice": 709.7318902191389, "DateAdded": "1999-09-05T00:26:03.969", InStock: true }, { "ProductID": 42, "UnitsInStock": 352, "ProductDescription": "u bx", "UnitPrice": 382.14106829005345, "DateAdded": "2002-10-12T09:17:07.452", InStock: true }, { "ProductID": 43, "UnitsInStock": 178, "ProductDescription": "mq i", "UnitPrice": 121.20838888045792, "DateAdded": "2001-08-15T05:47:07.403", InStock: true }, { "ProductID": 44, "UnitsInStock": 874, "ProductDescription": "ewjygxe", "UnitPrice": 574.95679174315035, "DateAdded": "2000-03-14T17:19:38.518", InStock: true }, { "ProductID": 45, "UnitsInStock": 86, "ProductDescription": "pghec hsvs", "UnitPrice": 833.38180269737813, "DateAdded": "2006-12-23T00:39:37.253", InStock: true }, { "ProductID": 46, "UnitsInStock": 335, "ProductDescription": "aggwwsq", "UnitPrice": 387.82904361739247, "DateAdded": "2005-10-13T13:10:20.442", InStock: true }, { "ProductID": 47, "UnitsInStock": 362, "ProductDescription": "wj wumogrn", "UnitPrice": 970.15589334543608, "DateAdded": "1998-03-09T04:23:19.235", InStock: true }, { "ProductID": 48, "UnitsInStock": 470, "ProductDescription": "htq tibajfq", "UnitPrice": 937.73001382953021, "DateAdded": "2005-02-14T22:57:09.185", InStock: true }, { "ProductID": 49, "UnitsInStock": 458, "ProductDescription": "cfnxj", "UnitPrice": 244.55325642812684, "DateAdded": "2004-07-17T07:38:23.842", InStock: true }, { "ProductID": 50, "UnitsInStock": 301, "ProductDescription": "afemp bau n", "UnitPrice": 938.9382297820124, "DateAdded": "2009-10-30T17:42:54.848", InStock: true }, { "ProductID": 51, "UnitsInStock": 365, "ProductDescription": "yruysfvvcxnh", "UnitPrice": 395.47981107397, "DateAdded": "1998-10-19T02:20:00.335", InStock: true }, { "ProductID": 52, "UnitsInStock": 57, "ProductDescription": "rluymcok", "UnitPrice": 415.14773124104723, "DateAdded": "1997-07-25T04:58:33.564", InStock: true }, { "ProductID": 53, "UnitsInStock": 607, "ProductDescription": "qw", "UnitPrice": 408.55828458841808, "DateAdded": "1997-05-07T12:55:49.725", InStock: true }, { "ProductID": 54, "UnitsInStock": 874, "ProductDescription": "xrjqmpdi", "UnitPrice": 74.9114365665761, "DateAdded": "2003-04-22T13:07:55.224", InStock: true }, { "ProductID": 55, "UnitsInStock": 69, "ProductDescription": "qtsiukdij", "UnitPrice": 862.0117510957698, "DateAdded": "1996-05-22T02:38:20.031", InStock: true }, { "ProductID": 56, "UnitsInStock": 385, "ProductDescription": "opsefnj", "UnitPrice": 439.46405846600612, "DateAdded": "2006-07-22T01:31:59.328", InStock: true }, { "ProductID": 57, "UnitsInStock": 294, "ProductDescription": "eayeu", "UnitPrice": 154.58256944761732, "DateAdded": "1995-12-06T15:23:28.195", InStock: true }, { "ProductID": 58, "UnitsInStock": 51, "ProductDescription": "rltig", "UnitPrice": 79.517301209046181, "DateAdded": "2009-07-07T10:34:15.913", InStock: true }, { "ProductID": 59, "UnitsInStock": 987, "ProductDescription": "ebp bx", "UnitPrice": 983.08853431748616, "DateAdded": "2001-04-29T09:57:58.506", InStock: true }, { "ProductID": 60, "UnitsInStock": 185, "ProductDescription": " qfwmjctlyn", "UnitPrice": 261.04854478549612, "DateAdded": "2006-12-28T20:57:10.543", InStock: true }, { "ProductID": 61, "UnitsInStock": 43, "ProductDescription": "u", "UnitPrice": 112.33829060212631, "DateAdded": "2007-06-20T12:38:17.543", InStock: true }, { "ProductID": 62, "UnitsInStock": 385, "ProductDescription": "dnjxnerex e", "UnitPrice": 389.18836153540218, "DateAdded": "2009-07-17T17:32:06.55", InStock: true }
+			];
+
+			var mrlTestId_1 = "igGrid Multi-Row-Layout Test 1: render MRL (no widths)";
+			var mrlTestId_2 = "igGrid Multi-Row-Layout Test 2: hoverstyle for MRL (no widths)";
+
+			test(mrlTestId_1, 10, function () {
+				var grid = $("#grid-mrl"), tr, testRows;
+				// test the following MRL
+				//	<tr>
+				//		<td>${ProductID}</td>
+				//		<td>${UnitPrice}</td>
+				//		<td>${DateAdded}</td>
+				//		<td rowspan="2">${InStock}</td>
+				//	</tr>
+				//	<tr>
+				//		<td>${UnitsInStock}</td>
+				//		<td colspan="2">${ProductDescription}</td>
+				//	</tr>
+				initMRLGrid(sourceData, [
+					{ headerText: "ID", key: "ProductID", dataType: "number", rowIndex: 0, columnIndex: 0 },
+					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", rowIndex: 1, columnIndex: 0 },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "string", rowIndex: 1, columnIndex: 1, colSpan: 2 },
+					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##", rowIndex: 0, columnIndex: 1 },
+					{ headerText: "Date Added", key: "DateAdded", dataType: "date", rowIndex: 0, columnIndex: 2 },
+					{ headerText: "In Stock", key: "InStock", dataType: "bool", rowIndex: 0, columnIndex: 3, rowSpan: 2 }
+				]);
+				// get first record and do the same checks for the header
+				testRows = [
+					grid.find("tr[data-id='" + 1 + "']"),
+					grid.igGrid("headersTable").find("tr")
+				];
+				for (var i = 0; i < testRows.length; i++) {
+					tr = testRows[i];
+					equal(tr.length, 2, "The right amount of rows are rendered for the MRL for the first record or header.");
+					equal(tr.eq(0).children().length, 4, "The right amount of cells are rendered for the first row in the MRL for the first record or header.");
+					equal(tr.eq(1).children().length, 2, "The right amount of cells are rendered for the second row in the MRL for the first record or header.");
+					equal(tr.eq(0).children().eq(3).attr("rowspan"), "2", "The proper rowspan is set for the last cell in the first row in the MRL for the first record or header");
+					equal(tr.eq(1).children().eq(1).attr("colspan"), "2", "The proper colspan is set for the last cell in the second row in the MRL for the first record or header");
+				}
+			});
+
+			test(mrlTestId_2, 6, function () {
+				var grid = $("#grid-mrl"), trs, tds;
+				// test the following MRL
+				//	<tr>
+				//		<td>${ProductID}</td>
+				//		<td>${UnitPrice}</td>
+				//		<td>${DateAdded}</td>
+				//		<td rowspan="2">${InStock}</td>
+				//	</tr>
+				//	<tr>
+				//		<td>${UnitsInStock}</td>
+				//		<td colspan="2">${ProductDescription}</td>
+				//	</tr>
+				initMRLGrid(sourceData, [
+					{ headerText: "ID", key: "ProductID", dataType: "number", rowIndex: 0, columnIndex: 0 },
+					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", rowIndex: 1, columnIndex: 0 },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "string", rowIndex: 1, columnIndex: 1, colSpan: 2 },
+					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##", rowIndex: 0, columnIndex: 1 },
+					{ headerText: "Date Added", key: "DateAdded", dataType: "date", rowIndex: 0, columnIndex: 2 },
+					{ headerText: "In Stock", key: "InStock", dataType: "bool", rowIndex: 0, columnIndex: 3, rowSpan: 2 }
+				]);
+				// get first record and do the same checks for the header
+				trs = grid.find("tr[data-id='" + 1 + "']");
+				trs.eq(1).trigger("mousemove");
+				tds = trs.children();
+				for (i = 0; i < tds.length; i++) {
+					ok(tds.eq(i).hasClass("ui-state-hover"), "The current cell of a MRL record has hover style.");
+				}
+			});
+
+			module("Multi-Row-Layout - widths", {
+				teardown: function () {
+					$("table").each(function () {
+						var $table = $(this);
+						if ($table.data("igGrid")) {
+							$table.igGrid("destroy");
+						}
+					});
+				},
+				setup: function () {
+					var grid = $("#grid-mrl");
+					if (!grid.length) {
+						grid = $("<table></table>").attr("id", "grid-mrl").appendTo(document.body);
+					}
+				}
+			});
+			var mrlTestId_3 = "igGrid Multi-Row-Layout Test 3: MRL widths(pixels) - basic";
+			var mrlTestId_4 = "igGrid Multi-Row-Layout Test 4: MRL widths(pixels) - basic 2";
+			var mrlTestId_5 = "igGrid Multi-Row-Layout Test 5: MRL widths(pixels) - simple";
+			var mrlTestId_6 = "igGrid Multi-Row-Layout Test 6: MRL widths(pixels) - simple 2";
+			var mrlTestId_7 = "igGrid Multi-Row-Layout Test 7: MRL widths(pixels) - complex";
+			var mrlTestId_8 = "igGrid Multi-Row-Layout Test 8: MRL widths(percentage)";
+			var mrlTestId_9 = "igGrid Multi-Row-Layout Test 9: MRL navigationIndex rendering";
+
+			test(mrlTestId_3, function () {
+
+				initMRLGrid(sourceData, [
+					{ headerText: "ID", key: "ProductID", dataType: "number", rowIndex: 1, columnIndex: 0, width: "100px" },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "string", rowIndex: 0, columnIndex: 0, colSpan: 2, width: "300px" },
+					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##", rowIndex: 1, columnIndex: 1 }
+				]);
+
+				expectedColGroups(["100px", "200px"]);
+				expectedColWidths(["100px", "300px", 200]);
+
+				$("#grid-mrl").igGrid("destroy");
+				$("<table></table>").attr("id", "grid-mrl").appendTo(document.body);
+
+				initMRLGrid(sourceData, [
+					{ headerText: "ID", key: "ProductID", dataType: "number", rowIndex: 1, columnIndex: 0, width: "100px" },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "string", rowIndex: 0, columnIndex: 0, colSpan: 3, width: "300px" },
+					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##", rowIndex: 1, columnIndex: 1, colSpan: 2 }
+				]);
+
+				expectedColGroups(["100px", "100px", "100px"]);
+				expectedColWidths(["100px", "300px", 200]);
+
+				$("#grid-mrl").igGrid("destroy");
+				$("<table></table>").attr("id", "grid-mrl").appendTo(document.body);
+
+				initMRLGrid(sourceData, [
+					{ headerText: "ID", key: "ProductID", dataType: "number", rowIndex: 1, columnIndex: 0, width: "100px" },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "string", rowIndex: 0, columnIndex: 0, colSpan: 3 },
+					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##", rowIndex: 1, columnIndex: 1, colSpan: 2, width: "200px" }
+				]);
+
+				expectedColGroups(["100px", "100px", "100px"]);
+				expectedColWidths(["100px", 300, "200px"]);
+
+				$("#grid-mrl").igGrid("destroy");
+				$("<table></table>").attr("id", "grid-mrl").appendTo(document.body);
+
+				//Widths cannot be calculated in the following scenario
+
+				initMRLGrid(sourceData, [
+					{ headerText: "ID", key: "ProductID", dataType: "number", rowIndex: 1, columnIndex: 0 },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "string", rowIndex: 0, columnIndex: 0, colSpan: 3 },
+					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##", rowIndex: 1, columnIndex: 1, colSpan: 2, width: "200px" }
+				]);
+
+				expectedColGroups(["0px", "100px", "100px"]);
+				expectedColWidths([null, null, "200px"]);
+
+				$("#grid-mrl").igGrid("destroy");
+				$("<table></table>").attr("id", "grid-mrl").appendTo(document.body);
+
+			});
+
+			test(mrlTestId_4, function () {
+				initMRLGrid(sourceData, [
+					{ headerText: "ID", key: "ProductID", dataType: "number", rowIndex: 2, columnIndex: 0, width: "200px" },
+					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", rowIndex: 1, columnIndex: 0, width: "300px", colSpan: 2 },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "string", rowIndex: 0, columnIndex: 0, colSpan: 4 },
+					{ headerText: "Date Added", key: "DateAdded", dataType: "date", rowIndex: 1, columnIndex: 2, width: "200px", colSpan: 2 },
+					{ headerText: "In Stock", key: "InStock", dataType: "bool", rowIndex: 2, columnIndex: 1, colSpan: 3 }
+				]);
+
+				expectedColGroups(["200px", "100px", "100px", "100px"]);
+				expectedColWidths(["200px", "300px", 500, "200px", 300]);
+
+
+				$("#grid-mrl").igGrid("destroy");
+				$("<table></table>").attr("id", "grid-mrl").appendTo(document.body);
+
+				initMRLGrid(sourceData, [
+				{ headerText: "ID", key: "ProductID", dataType: "number", rowIndex: 2, columnIndex: 0, width: "200px" },
+				{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", rowIndex: 1, columnIndex: 0, width: "300px", colSpan: 2 },
+				{ headerText: "Product Description", key: "ProductDescription", dataType: "string", rowIndex: 0, columnIndex: 0, colSpan: 4 },
+				{ headerText: "Date Added", key: "DateAdded", dataType: "date", rowIndex: 1, columnIndex: 2, colSpan: 2 },
+				{ headerText: "In Stock", key: "InStock", dataType: "bool", rowIndex: 2, columnIndex: 1, colSpan: 3, width: "300px" }
+				]);
+
+				expectedColGroups(["200px", "100px", "100px", "100px"]);
+				expectedColWidths(["200px", "300px", 500, 200, "300px"]);
+
+				$("#grid-mrl").igGrid("destroy");
+				$("<table></table>").attr("id", "grid-mrl").appendTo(document.body);
+
+
+				initMRLGrid(sourceData, [
+					{ headerText: "ID", key: "ProductID", dataType: "number", rowIndex: 2, columnIndex: 0, width: "200px" },
+					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", rowIndex: 1, columnIndex: 0, width: "300px", colSpan: 2 },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "string", rowIndex: 0, columnIndex: 0, colSpan: 4 },
+					{ headerText: "Date Added", key: "DateAdded", dataType: "date", rowIndex: 1, columnIndex: 2, colSpan: 2 },
+					{ headerText: "In Stock", key: "InStock", dataType: "bool", rowIndex: 2, columnIndex: 1, colSpan: 3 }
+				]);
+
+				expectedColGroups(["200px", "100px", "0px", "0px"]);
+				expectedColWidths(["200px", "300px", null, null, null]);
+
+				$("#grid-mrl").igGrid("destroy");
+				$("<table></table>").attr("id", "grid-mrl").appendTo(document.body);
+
+			});
+
+			test(mrlTestId_5, function () {
+				initMRLGrid(sourceData, [
+				{ headerText: "ID", key: "ProductID", dataType: "number", rowIndex: 0, columnIndex: 0, width: "200px" },
+					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##", rowIndex: 0, columnIndex: 1, colSpan: 3 },
+					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", rowIndex: 2, columnIndex: 3 },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "string", rowIndex: 1, columnIndex: 0, colSpan: 3 },
+					{ headerText: "Date Added", key: "DateAdded", dataType: "date", rowIndex: 2, columnIndex: 1, colSpan: 2, width: "600px" },
+					{ headerText: "In Stock", key: "InStock", dataType: "bool", rowIndex: 1, columnIndex: 3, width: 400 },
+					{ headerText: "Unbound", key: "Unbound", unbound: true, rowIndex: 2, columnIndex: 0 }
+				]);
+
+				expectedColGroups(["200px", "300px", "300px", "400px"]);
+				expectedColWidths(["200px", 1000, 400, 800, "600px", 400, "200px"]);
+
+
+				$("#grid-mrl").igGrid("destroy");
+				$("<table></table>").attr("id", "grid-mrl").appendTo(document.body);
+
+				initMRLGrid(sourceData, [
+					{ headerText: "ID", key: "ProductID", dataType: "number", rowIndex: 0, columnIndex: 0 },
+					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##", rowIndex: 0, columnIndex: 1, colSpan: 3, width: 1000 },
+					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", rowIndex: 2, columnIndex: 3 },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "string", rowIndex: 1, columnIndex: 0, colSpan: 3, width: 800 },
+					{ headerText: "Date Added", key: "DateAdded", dataType: "date", rowIndex: 2, columnIndex: 1, colSpan: 2, width: 600 },
+					{ headerText: "In Stock", key: "InStock", dataType: "bool", rowIndex: 1, columnIndex: 3 },
+					{ headerText: "Unbound", key: "Unbound", unbound: true, rowIndex: 2, columnIndex: 0 }
+				]);
+
+				expectedColGroups(["200px", "300px", "300px", "400px"]);
+				expectedColWidths([200, 1000, 400, 800, 600, 400, 200]);
+
+
+				$("#grid-mrl").igGrid("destroy");
+				$("<table></table>").attr("id", "grid-mrl").appendTo(document.body);
+
+				initMRLGrid(sourceData, [
+				{ headerText: "ID", key: "ProductID", dataType: "number", rowIndex: 0, columnIndex: 0 },
+				{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##", rowIndex: 0, columnIndex: 1, colSpan: 3, width: 900 },
+				{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", rowIndex: 2, columnIndex: 3 },
+				{ headerText: "Product Description", key: "ProductDescription", dataType: "string", rowIndex: 1, columnIndex: 0, colSpan: 3, width: 900 },
+				{ headerText: "Date Added", key: "DateAdded", dataType: "date", rowIndex: 2, columnIndex: 1, colSpan: 2 },
+				{ headerText: "In Stock", key: "InStock", dataType: "bool", rowIndex: 1, columnIndex: 3 },
+				{ headerText: "Unbound", key: "Unbound", unbound: true, rowIndex: 2, columnIndex: 0 }
+				]);
+
+				expectedColGroups(["300px", "300px", "300px", "300px"]);
+				expectedColWidths([null, 900, null, 900, null, null, null]);
+
+
+				$("#grid-mrl").igGrid("destroy");
+				$("<table></table>").attr("id", "grid-mrl").appendTo(document.body);
+
+			});
+
+			test(mrlTestId_6, function () {
+				initMRLGrid(sourceData, [
+					{ headerText: "ID", key: "ProductID", dataType: "number", rowIndex: 0, columnIndex: 0, width: "100px" },
+					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##", rowIndex: 0, columnIndex: 1, colSpan: 2 },
+					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", rowIndex: 1, columnIndex: 2, colSpan: 3, width: "800px" },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "string", rowIndex: 2, columnIndex: 0, colSpan: 4 },
+					{ headerText: "Date Added", key: "DateAdded", dataType: "date", rowIndex: 1, columnIndex: 0, colSpan: 2, width: "200px" },
+					{ headerText: "In Stock", key: "InStock", dataType: "bool", rowIndex: 2, columnIndex: 4, width: 300 },
+					{ headerText: "Unbound", key: "Unbound", unbound: true, rowIndex: 0, columnIndex: 3, colSpan: 2, width: "400px" }
+				]);
+
+				expectedColGroups(["100px", "100px", "400px", "100px", "300px"]);
+				expectedColWidths(["100px", 500, "800px", 700, "200px", 300, "400px"]);
+
+				$("#grid-mrl").igGrid("destroy");
+				$("<table></table>").attr("id", "grid-mrl").appendTo(document.body);
+
+				initMRLGrid(sourceData, [
+					{ headerText: "ID", key: "ProductID", dataType: "number", rowIndex: 0, columnIndex: 0, width: "100px" },
+					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##", rowIndex: 0, columnIndex: 1, colSpan: 2 },
+					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", rowIndex: 1, columnIndex: 2, colSpan: 3 },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "string", rowIndex: 2, columnIndex: 0, colSpan: 4 },
+					{ headerText: "Date Added", key: "DateAdded", dataType: "date", rowIndex: 1, columnIndex: 0, colSpan: 2, width: "200px" },
+					{ headerText: "In Stock", key: "InStock", dataType: "bool", rowIndex: 2, columnIndex: 4, width: 300 },
+					{ headerText: "Unbound", key: "Unbound", unbound: true, rowIndex: 0, columnIndex: 3, colSpan: 2, width: "400px" }
+				]);
+
+				expectedColGroups(["100px", "100px", "0px", "200px", "300px"]);
+				expectedColWidths(["100px", null, null, null, "200px", 300, "400px"]);
+
+				$("#grid-mrl").igGrid("destroy");
+				$("<table></table>").attr("id", "grid-mrl").appendTo(document.body);
+			});
+
+			test(mrlTestId_7, function () {
+				initMRLGrid(sourceData, [
+					{ headerText: "ID", key: "ProductID", dataType: "number", rowIndex: 0, columnIndex: 0, width: "100px" },
+					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", rowIndex: 1, columnIndex: 0, colSpan: 2 },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "string", rowIndex: 2, columnIndex: 0, colSpan: 3 },
+					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##", rowIndex: 0, columnIndex: 1, colSpan: 3, width: "500px" },
+					{ headerText: "Date Added", key: "DateAdded", dataType: "date", rowIndex: 1, columnIndex: 2, colSpan: 2, width: 300 },
+					{ headerText: "In Stock", key: "InStock", dataType: "bool", rowIndex: 2, columnIndex: 3, width: "200px" }
+				]);
+
+				expectedColGroups(["100px", "200px", "100px", "200px"]);
+				expectedColWidths(["100px", 300, 400, "500px", 300, "200px"]);
+
+				$("#grid-mrl").igGrid("destroy");
+				$("<table></table>").attr("id", "grid-mrl").appendTo(document.body);
+
+				initMRLGrid(sourceData, [
+					{ headerText: "ID", key: "ProductID", dataType: "number", rowIndex: 0, columnIndex: 0, width: "100px" },
+					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", rowIndex: 1, columnIndex: 0, colSpan: 2, width: "200px" },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "string", rowIndex: 2, columnIndex: 0, colSpan: 3 },
+					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##", rowIndex: 0, columnIndex: 1, colSpan: 3, width: "300px" },
+					{ headerText: "Date Added", key: "DateAdded", dataType: "date", rowIndex: 1, columnIndex: 2, colSpan: 2 },
+					{ headerText: "In Stock", key: "InStock", dataType: "bool", rowIndex: 2, columnIndex: 3, width: "100px" }
+				]);
+
+				expectedColGroups(["100px", "100px", "100px", "100px"]);
+				expectedColWidths(["100px", "200px", 300, "300px", 200, "100px"]);
+
+				$("#grid-mrl").igGrid("destroy");
+				$("<table></table>").attr("id", "grid-mrl").appendTo(document.body);
+
+				initMRLGrid(sourceData, [
+					{ headerText: "ID", key: "ProductID", dataType: "number", rowIndex: 0, columnIndex: 0, width: "100px" },
+					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", rowIndex: 1, columnIndex: 0, colSpan: 2, width: "300px" },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "string", rowIndex: 2, columnIndex: 0, colSpan: 3, width: "400px" },
+					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##", rowIndex: 0, columnIndex: 1, colSpan: 3 },
+					{ headerText: "Date Added", key: "DateAdded", dataType: "date", rowIndex: 1, columnIndex: 2, colSpan: 2 },
+					{ headerText: "In Stock", key: "InStock", dataType: "bool", rowIndex: 2, columnIndex: 3, width: "200px" }
+				]);
+
+				expectedColGroups(["100px", "200px", "100px", "200px"]);
+				expectedColWidths(["100px", "300px", "400px", 500, 300, "200px"]);
+
+				$("#grid-mrl").igGrid("destroy");
+				$("<table></table>").attr("id", "grid-mrl").appendTo(document.body);
+
+				initMRLGrid(sourceData, [
+					{ headerText: "ID", key: "ProductID", dataType: "number", rowIndex: 0, columnIndex: 0, width: "100px" },
+					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", rowIndex: 1, columnIndex: 0, colSpan: 2, width: "300px" },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "string", rowIndex: 2, columnIndex: 0, colSpan: 3, width: "400px" },
+					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##", rowIndex: 0, columnIndex: 1, colSpan: 3 },
+					{ headerText: "Date Added", key: "DateAdded", dataType: "date", rowIndex: 1, columnIndex: 2, colSpan: 2 },
+					{ headerText: "In Stock", key: "InStock", dataType: "bool", rowIndex: 2, columnIndex: 3 }
+				]);
+
+				expectedColGroups(["100px", "200px", "100px", "0px"]);
+				expectedColWidths(["100px", "300px", "400px", null, null, null]);
+
+				$("#grid-mrl").igGrid("destroy");
+				$("<table></table>").attr("id", "grid-mrl").appendTo(document.body);
+
+			});
+
+			test(mrlTestId_8, function () {
+				initMRLGrid(sourceData, [
+					{ headerText: "ID", key: "ProductID", dataType: "number", rowIndex: 0, columnIndex: 0, width: "20%" },
+					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", rowIndex: 1, columnIndex: 0, width: "20%" },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "string", rowIndex: 1, columnIndex: 1, colSpan: 2 },
+					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##", rowIndex: 0, columnIndex: 1, width: "20%" },
+					{ headerText: "Date Added", key: "DateAdded", dataType: "date", rowIndex: 0, columnIndex: 2, width: "20%" },
+					{ headerText: "In Stock", key: "InStock", dataType: "bool", rowIndex: 0, columnIndex: 3, rowSpan: 2 },
+					{ headerText: "Unbound", key: "Unbound", unbound: true, width: "80%", dataType: "string", rowIndex: 2, columnIndex: 0, colSpan: 4, formula: function (row) { return "Unbound Value"; } }
+				]);
+
+				expectedColGroups(["20%", "20%", "20%", "20%"]);
+				expectedColWidths(["20%", "20%", "40%", "20%", "20%", "20%", "80%"]);
+
+				$("#grid-mrl").igGrid("destroy");
+				$("<table></table>").attr("id", "grid-mrl").appendTo(document.body);
+
+				initMRLGrid(sourceData, [
+					{ headerText: "ID", key: "ProductID", dataType: "number", rowIndex: 0, columnIndex: 0 },
+					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", rowIndex: 1, columnIndex: 0, width: "20%" },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "string", rowIndex: 1, columnIndex: 1, colSpan: 2, width: "40%" },
+					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##", rowIndex: 0, columnIndex: 1 },
+					{ headerText: "Date Added", key: "DateAdded", dataType: "date", rowIndex: 0, columnIndex: 2 },
+					{ headerText: "In Stock", key: "InStock", dataType: "bool", rowIndex: 0, columnIndex: 3, rowSpan: 2, width: "20%" },
+					{ headerText: "Unbound", key: "Unbound", unbound: true, dataType: "string", rowIndex: 2, columnIndex: 0, colSpan: 4, formula: function (row) { return "Unbound Value"; } }
+				]);
+
+				expectedColGroups(["20%", "20%", "20%", "20%"]);
+				expectedColWidths(["20%", "20%", "40%", null, null, "20%", "80%"]);
+
+				$("#grid-mrl").igGrid("destroy");
+				$("<table></table>").attr("id", "grid-mrl").appendTo(document.body);
+
+				initMRLGrid(sourceData, [
+					{ headerText: "ID", key: "ProductID", dataType: "number", rowIndex: 0, columnIndex: 0, width: "20%" },
+					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##", rowIndex: 0, columnIndex: 1, colSpan: 4 },
+					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", rowIndex: 1, columnIndex: 0, colSpan: 2 },
+					{ headerText: "Date Added", key: "DateAdded", dataType: "date", rowIndex: 1, columnIndex: 2, colSpan: 2 },
+					{ headerText: "Unbound", key: "Unbound", unbound: true, dataType: "string", rowIndex: 1, columnIndex: 4, colSpan: 1, rowSpan: 2, formula: function (row) { return "Unbound Value"; } },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "string", rowIndex: 2, columnIndex: 0, colSpan: 3 },
+					{ headerText: "In Stock", key: "InStock", dataType: "bool", rowIndex: 2, columnIndex: 3, width: "10%" },
+					{ headerText: "Unbound 1", key: "Unbound1", unbound: true, dataType: "string", rowIndex: 3, columnIndex: 0, colSpan: 5, formula: function (row) { return "Unbound 1 Value"; } },
+					{ headerText: "Unbound 2", key: "Unbound2", unbound: true, dataType: "string", rowIndex: 4, columnIndex: 0, colSpan: 4, formula: function (row) { return "Unbound 2 Value"; } },
+					{ headerText: "Unbound 3", key: "Unbound3", unbound: true, dataType: "string", rowIndex: 4, columnIndex: 4, colSpan: 1, rowSpan: 2, formula: function (row) { return "Unbound 2 Value"; }, width: "20%" },
+					{ headerText: "Unbound 4", key: "Unbound4", unbound: true, dataType: "string", rowIndex: 5, columnIndex: 0, colSpan: 2, rowSpan: 2, formula: function (row) { return "Unbound 4 Value"; }, width: "50%" },
+					{ headerText: "Unbound 5", key: "Unbound5", unbound: true, dataType: "string", rowIndex: 5, columnIndex: 2, colSpan: 2, formula: function (row) { return "Unbound 5 Value"; }, width: "20%" },
+					{ headerText: "Unbound 6", key: "Unbound6", unbound: true, dataType: "string", rowIndex: 6, columnIndex: 2, colSpan: 3, formula: function (row) { return "Unbound 6 Value"; } }
+				]);
+
+				expectedColGroups(["20%", "30%", "10%", "10%", "20%"]);
+				expectedColWidths(["20%", null, "50%", "20%", "20%", "60%", "10%", "90%", "70%", "20%", "50%", "20%", "40%"]);
+
+				$("#grid-mrl").igGrid("destroy");
+				$("<table></table>").attr("id", "grid-mrl").appendTo(document.body);
+
+				initMRLGrid(sourceData, [
+					{ headerText: "ID", key: "ProductID", dataType: "number", rowIndex: 0, columnIndex: 0, width: "20%" },
+					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##", rowIndex: 0, columnIndex: 1, colSpan: 4 },
+					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", rowIndex: 1, columnIndex: 0, colSpan: 2 },
+					{ headerText: "Date Added", key: "DateAdded", dataType: "date", rowIndex: 1, columnIndex: 2, colSpan: 2 },
+					{ headerText: "Unbound", key: "Unbound", unbound: true, dataType: "string", rowIndex: 1, columnIndex: 4, colSpan: 1, rowSpan: 2, formula: function (row) { return "Unbound Value"; } },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "string", rowIndex: 2, columnIndex: 0, colSpan: 3 },
+					{ headerText: "In Stock", key: "InStock", dataType: "bool", rowIndex: 2, columnIndex: 3, width: "10%" },
+					{ headerText: "Unbound 1", key: "Unbound1", unbound: true, dataType: "string", rowIndex: 3, columnIndex: 0, colSpan: 5, formula: function (row) { return "Unbound 1 Value"; } },
+					{ headerText: "Unbound 2", key: "Unbound2", unbound: true, dataType: "string", rowIndex: 4, columnIndex: 0, colSpan: 4, formula: function (row) { return "Unbound 2 Value"; } },
+					{ headerText: "Unbound 3", key: "Unbound3", unbound: true, dataType: "string", rowIndex: 4, columnIndex: 4, colSpan: 1, rowSpan: 2, formula: function (row) { return "Unbound 2 Value"; }, width: "20%" },
+					{ headerText: "Unbound 4", key: "Unbound4", unbound: true, dataType: "string", rowIndex: 5, columnIndex: 0, colSpan: 2, rowSpan: 2, formula: function (row) { return "Unbound 4 Value"; }, width: "50%" },
+					{ headerText: "Unbound 5", key: "Unbound5", unbound: true, dataType: "string", rowIndex: 5, columnIndex: 2, colSpan: 2, formula: function (row) { return "Unbound 5 Value"; } },
+					{ headerText: "Unbound 6", key: "Unbound6", unbound: true, dataType: "string", rowIndex: 6, columnIndex: 2, colSpan: 3, formula: function (row) { return "Unbound 6 Value"; } }
+				]);
+
+				expectedColGroups(["20%", "30%", "0px", "10%", "20%"]);
+				expectedColWidths(["20%", null, "50%", null, "20%", null, "10%", null, null, "20%", "50%", null, null]);
+
+				$("#grid-mrl").igGrid("destroy");
+				$("<table></table>").attr("id", "grid-mrl").appendTo(document.body);
+			});
+
+			function expectedNavIndexes(row, exp) {
+				var i, j, cells;
+				for (i = 0; i < row.length; i++) {
+					cells = row.eq(i).children();
+					for (j = 0; j < cells.length; j++) {
+						equal(cells.eq(j).data("navindex"), exp[i][j], "The cell has the correct navigationIndex applied.");
+					}
+				}
+			}
+
+			test(mrlTestId_9, 24, function () {
+				var row;
+				// all nav indexes set
+				initMRLGrid(sourceData, [
+					{ headerText: "ID", key: "ProductID", dataType: "number", rowIndex: 0, columnIndex: 0, navigationIndex: 0 },
+					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", rowIndex: 1, columnIndex: 0, navigationIndex: 5 },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "string", rowIndex: 1, columnIndex: 1, colSpan: 2, navigationIndex: 1 },
+					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##", rowIndex: 0, columnIndex: 1, navigationIndex: 3 },
+					{ headerText: "Date Added", key: "DateAdded", dataType: "date", rowIndex: 0, columnIndex: 2, navigationIndex: 2 },
+					{ headerText: "In Stock", key: "InStock", dataType: "bool", rowIndex: 0, columnIndex: 3, rowSpan: 2, navigationIndex: 4 }
+				]);
+				row = $("#grid-mrl").igGrid("rowById", 1);
+				expectedNavIndexes(row, [
+					[0, 3, 2, 4],
+					[5, 1]
+				]);
+				$("#grid-mrl").igGrid("destroy");
+
+				// repeated nav indexes (shouldn't work)
+				initMRLGrid(sourceData, [
+					{ headerText: "ID", key: "ProductID", dataType: "number", rowIndex: 0, columnIndex: 0, navigationIndex: 0 },
+					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", rowIndex: 1, columnIndex: 0, navigationIndex: 5 },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "string", rowIndex: 1, columnIndex: 1, colSpan: 2, navigationIndex: 1 },
+					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##", rowIndex: 0, columnIndex: 1, navigationIndex: 3 },
+					{ headerText: "Date Added", key: "DateAdded", dataType: "date", rowIndex: 0, columnIndex: 2, navigationIndex: 2 },
+					{ headerText: "In Stock", key: "InStock", dataType: "bool", rowIndex: 0, columnIndex: 3, rowSpan: 2, navigationIndex: 0 }
+				]);
+				row = $("#grid-mrl").igGrid("rowById", 1);
+				expectedNavIndexes(row, [
+					[0, 3, 2, 4], // InStock is set to 0 but should be 4 since it will be assigned a new value as 0 is already used
+					[5, 1]
+				]);
+				$("#grid-mrl").igGrid("destroy");
+
+				// no nav indexes applied (should be assigned regardless in order of browser tab sequence)
+				initMRLGrid(sourceData, [
+					{ headerText: "ID", key: "ProductID", dataType: "number", rowIndex: 0, columnIndex: 0 },
+					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", rowIndex: 1, columnIndex: 0 },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "string", rowIndex: 1, columnIndex: 1, colSpan: 2 },
+					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##", rowIndex: 0, columnIndex: 1 },
+					{ headerText: "Date Added", key: "DateAdded", dataType: "date", rowIndex: 0, columnIndex: 2 },
+					{ headerText: "In Stock", key: "InStock", dataType: "bool", rowIndex: 0, columnIndex: 3, rowSpan: 2 }
+				]);
+				row = $("#grid-mrl").igGrid("rowById", 1);
+				expectedNavIndexes(row, [
+					[0, 1, 2, 3],
+					[4, 5]
+				]);
+				$("#grid-mrl").igGrid("destroy");
+				
+				// some indexes applied - the remaining should be assigned values in order of browser tab sequence
+				initMRLGrid(sourceData, [
+					{ headerText: "ID", key: "ProductID", dataType: "number", rowIndex: 0, columnIndex: 0 },
+					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", rowIndex: 1, columnIndex: 0, navigationIndex: 5 },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "string", rowIndex: 1, columnIndex: 1, colSpan: 2, navigationIndex: 1 },
+					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##", rowIndex: 0, columnIndex: 1 },
+					{ headerText: "Date Added", key: "DateAdded", dataType: "date", rowIndex: 0, columnIndex: 2, navigationIndex: 2 },
+					{ headerText: "In Stock", key: "InStock", dataType: "bool", rowIndex: 0, columnIndex: 3, rowSpan: 2 }
+				]);
+				row = $("#grid-mrl").igGrid("rowById", 1);
+				expectedNavIndexes(row, [
+					[0, 3, 2, 4],
+					[5, 1]
+				]);
+				$("#grid-mrl").igGrid("destroy");
+			});
+
+			function expectedColGroups(res) {
+				$("#grid-mrl_headers").find("colgroup").children().each(function (index) {
+					equal($(this).css("width"), res[index], "Expected Width of col " + index + " in colGroup: " + res[index] + " . Actual: " + $(this).css("width"));
+				});
+			}
+			function expectedColWidths(res) {
+				$($("#grid-mrl").data("igGrid").options.columns).each(function (index) {
+					equal(this.width, res[index], "Expected Width of column key:" + this.key + " is " + res[index] + " . Actual: " + this.width);
+				});
+			}
+
+			module("Multi-Row-Layout - APis and Events", {
+				teardown: function () {
+					$("table").each(function () {
+						var $table = $(this);
+						if ($table.data("igGrid")) {
+							$table.igGrid("destroy");
+						}
+					});
+				},
+				setup: function () {
+					var grid = $("#grid-mrl");
+					if (!grid.length) {
+						grid = $("<table></table>").attr("id", "grid-mrl").appendTo(document.body);
+					}
+				}
+			});
+
+			var mrlTestId_10 = "igGrid Multi-Row-Layout: MRL - APIs";
+			var mrlTestId_11 = "igGrid Multi-Row-Layout: MRL - Events";
+
+			test(mrlTestId_10, function () {
+				initMRLGrid(sourceData, [
+					{ headerText: "ID", key: "ProductID", dataType: "number", rowIndex: 0, columnIndex: 0, width: "20%" },
+					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##", rowIndex: 0, columnIndex: 1, colSpan: 4 },
+					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", rowIndex: 1, columnIndex: 0, colSpan: 2 },
+					{ headerText: "Date Added", key: "DateAdded", dataType: "date", rowIndex: 1, columnIndex: 2, colSpan: 2 },
+					{ headerText: "Unbound", key: "Unbound", unbound: true, dataType: "string", rowIndex: 1, columnIndex: 4, colSpan: 1, rowSpan: 2, formula: function (row) { return "Unbound Value"; } },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "string", rowIndex: 2, columnIndex: 0, colSpan: 3 },
+					{ headerText: "In Stock", key: "InStock", dataType: "bool", rowIndex: 2, columnIndex: 3, width: "10%" },
+					{ headerText: "Unbound 1", key: "Unbound1", unbound: true, dataType: "string", rowIndex: 3, columnIndex: 0, colSpan: 5, formula: function (row) { return "Unbound 1 Value"; } },
+					{ headerText: "Unbound 2", key: "Unbound2", unbound: true, dataType: "string", rowIndex: 4, columnIndex: 0, colSpan: 4, formula: function (row) { return "Unbound 2 Value"; } },
+					{ headerText: "Unbound 3", key: "Unbound3", unbound: true, dataType: "string", rowIndex: 4, columnIndex: 4, colSpan: 1, rowSpan: 2, formula: function (row) { return "Unbound 2 Value"; }, width: "20%" },
+					{ headerText: "Unbound 4", key: "Unbound4", unbound: true, dataType: "string", rowIndex: 5, columnIndex: 0, colSpan: 2, rowSpan: 2, formula: function (row) { return "Unbound 4 Value"; }, width: "50%" },
+					{ headerText: "Unbound 5", key: "Unbound5", unbound: true, dataType: "string", rowIndex: 5, columnIndex: 2, colSpan: 2, formula: function (row) { return "Unbound 5 Value"; } },
+					{ headerText: "Unbound 6", key: "Unbound6", unbound: true, dataType: "string", rowIndex: 6, columnIndex: 2, colSpan: 3, formula: function (row) { return "Unbound 6 Value"; } }
+				]);
+				//test rowAt
+				var row = $("#grid-mrl").igGrid("rowAt", 0);
+				equal($(row).attr("data-id"), "1", "Row at index 0 should have id=1");
+				equal($(row).children("td").length, 2, "Row at index 0 should have 2 child td");
+				equal($(row).children("td").first().text(), "1", "First cell has value 1.");
+
+				row = $("#grid-mrl").igGrid("rowAt", 1);
+				equal($(row).attr("data-id"), "1", "Row at index 1 should have id=1");
+				equal($(row).children("td").length, 3, "Row at index 1 should have 3 child td");
+				equal($(row).children("td").first().text(), "385", "First cell has value 385.");
+
+				row = $("#grid-mrl").igGrid("rowAt", 10);
+				equal($(row).attr("data-id"), "2", "Row at index 10 should have id=2");
+				equal($(row).children("td").length, 1, "Row at index 10 should have 1 child td");
+				equal($(row).children("td").first().text(), "Unbound 1 Value", "First cell has value: Unbound 1 Value.");
+
+
+				//test rowById
+				var rows = $("#grid-mrl").igGrid("rowById", 1);
+				equal(rows.length, 7, "There should be 7 tr elements in total");
+
+				var rec = sourceData[0];
+
+				for (var i = 0; i < rows.length; i++) {
+					var row = rows[i];
+					for (var j = 0; j < $(row).children().length; j++) {
+						var cell = $(row).children()[j];
+						var col = $("#grid-mrl").igGrid("getColumnByTD", $(cell)).column.key;
+						if (rec[col.key]) {
+							if (col.dataType === "date") {
+								equal($($(row).children()[j]).text(), $.ig.formatter(new Date(rec[col.key])).toString(), "The rows should contain the data from the related data record");
+							} else {
+								equal($($(row).children()[j]).text(), $.ig.formatter(rec[col.key]).toString(), "The rows should contain the data from the related data record");
+							}
+						}
+					}
+				}
+
+
+				//test cellAt
+
+				//with simple cell
+				equal($($("#grid-mrl").igGrid("cellAt", 0, 0)).text(), "1", "Cell content at colIndex 0 and row index 0 is correct.");
+
+				//with cell with multi-column span
+				ok($($("#grid-mrl").igGrid("cellAt", 1, 0)).text() === $($("#grid-mrl").igGrid("cellAt", 2, 0)).text()
+				&& $($("#grid-mrl").igGrid("cellAt", 2, 0)).text() === $($("#grid-mrl").igGrid("cellAt", 3, 0)).text()
+				&& $($("#grid-mrl").igGrid("cellAt", 3, 0)).text() === $($("#grid-mrl").igGrid("cellAt", 4, 0)).text(), "The results at row index 0 and col index 1, 2, 3 and 4 should point to the same cell with colSpan=4");
+
+				//with cell with multi-row span
+				ok($($("#grid-mrl").igGrid("cellAt", 4, 1)).text() === $($("#grid-mrl").igGrid("cellAt", 4, 2)).text(), "The results at colIndex 4 and row index 1 and 2  should point to the same cell with rowSpan=2");
+
+				//test cellById
+				equal($($("#grid-mrl").igGrid("cellById", 2, "ProductID")).text(), "2", "Cell content is correct.");
+				equal($($("#grid-mrl").igGrid("cellById", 2, "UnitPrice")).text(), "140.29", "Cell content is correct.");
+				equal($($("#grid-mrl").igGrid("cellById", 2, "UnitsInStock")).text(), "602", "Cell content is correct.");
+				equal($($("#grid-mrl").igGrid("cellById", 2, "DateAdded")).text(), "2/22/2000", "Cell content is correct.");
+				equal($($("#grid-mrl").igGrid("cellById", 2, "Unbound")).text(), "Unbound Value", "Cell content is correct.");
+				equal($($("#grid-mrl").igGrid("cellById", 2, "ProductDescription")).text(), "eliyoqfqfei", "Cell content is correct.");
+				equal($($("#grid-mrl").igGrid("cellById", 2, "InStock")).text(), "true", "Cell content is correct.");
+				equal($($("#grid-mrl").igGrid("cellById", 2, "Unbound1")).text(), "Unbound 1 Value", "Cell content is correct.");
+
+				//test getCellText
+				equal($("#grid-mrl").igGrid("getCellText", 2, "ProductID"), "2", "Cell content is correct.");
+				equal($("#grid-mrl").igGrid("getCellText", 2, "UnitPrice"), "140.29", "Cell content is correct.");
+				equal($("#grid-mrl").igGrid("getCellText", 2, "UnitsInStock"), "602", "Cell content is correct.");
+				equal($("#grid-mrl").igGrid("getCellText", 2, "DateAdded"), "2/22/2000", "Cell content is correct.");
+				equal($("#grid-mrl").igGrid("getCellText", 2, "Unbound"), "Unbound Value", "Cell content is correct.");
+				equal($("#grid-mrl").igGrid("getCellText", 2, "ProductDescription"), "eliyoqfqfei", "Cell content is correct.");
+				equal($("#grid-mrl").igGrid("getCellText", 2, "InStock"), "true", "Cell content is correct.");
+				equal($("#grid-mrl").igGrid("getCellText", 2, "Unbound1"), "Unbound 1 Value", "Cell content is correct.");
+
+				//test getCellValue
+
+				equal($("#grid-mrl").igGrid("getCellValue", 2, "ProductID"), 2, "Cell content is correct.");
+				equal(parseInt($("#grid-mrl").igGrid("getCellValue", 2, "UnitPrice")), 140, "Cell content is correct.");
+				equal(parseInt($("#grid-mrl").igGrid("getCellValue", 2, "UnitsInStock")), 602, "Cell content is correct.");
+				equal($.ig.formatter($("#grid-mrl").igGrid("getCellValue", 2, "DateAdded")), $.ig.formatter(new Date("2/22/2000")), "Cell content is correct.");
+				equal($("#grid-mrl").igGrid("getCellValue", 2, "Unbound"), "Unbound Value", "Cell content is correct.");
+				equal($("#grid-mrl").igGrid("getCellValue", 2, "ProductDescription"), "eliyoqfqfei", "Cell content is correct.");
+				equal($("#grid-mrl").igGrid("getCellValue", 2, "InStock"), true, "Cell content is correct.");
+				equal($("#grid-mrl").igGrid("getCellValue", 2, "Unbound1"), "Unbound 1 Value", "Cell content is correct.");
+
+				//test getElementInfo - row, cell
+
+				//test with td
+				var cell = $("#grid-mrl").igGrid("cellAt", 0, 0);
+
+				var info = $("#grid-mrl").igGrid("getElementInfo", cell);
+				equal(info.rowId, 1, "rowId is correct");
+				equal(info.rowIndex, 0, "rowIndex is correct");
+				equal(info.recordIndex, 0, "recordIndex is correct");
+				equal(info.column.key, "ProductID", "columnKey is correct");
+
+				cell = $("#grid-mrl").igGrid("cellAt", 1, 0);
+				info = $("#grid-mrl").igGrid("getElementInfo", cell);
+				equal(info.rowId, 1, "rowId is correct");
+				equal(info.rowIndex, 0, "rowIndex is correct");
+				equal(info.recordIndex, 0, "recordIndex is correct");
+				equal(info.column.key, "UnitPrice", "columnKey is correct");
+
+				cell = $("#grid-mrl").igGrid("cellAt", 2, 0);
+				info = $("#grid-mrl").igGrid("getElementInfo", cell);
+				equal(info.rowId, 1, "rowId is correct");
+				equal(info.rowIndex, 0, "rowIndex is correct");
+				equal(info.recordIndex, 0, "recordIndex is correct");
+				equal(info.column.key, "UnitPrice", "columnKey is correct");
+
+				//test with tr
+				var row = $("#grid-mrl").igGrid("rowAt", 8);
+				info = $("#grid-mrl").igGrid("getElementInfo", row);
+				equal(info.rowId, 2, "rowId is correct");
+				equal(info.rowIndex, 8, "rowIndex is correct");
+				equal(info.recordIndex, 1, "recordIndex is correct");
+				equal(info.column, null, "Column should be null if we passed a tr element.");
+
+			});
+			test(mrlTestId_11, 6, function () {
+				initMRLGrid(sourceData, [
+					{ headerText: "ID", key: "ProductID", dataType: "number", rowIndex: 0, columnIndex: 0, width: "20%" },
+					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##", rowIndex: 0, columnIndex: 1, colSpan: 4 },
+					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", rowIndex: 1, columnIndex: 0, colSpan: 2 },
+					{ headerText: "Date Added", key: "DateAdded", dataType: "date", rowIndex: 1, columnIndex: 2, colSpan: 2 },
+					{ headerText: "Unbound", key: "Unbound", unbound: true, dataType: "string", rowIndex: 1, columnIndex: 4, colSpan: 1, rowSpan: 2, formula: function (row) { return "Unbound Value"; } },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "string", rowIndex: 2, columnIndex: 0, colSpan: 3 },
+					{ headerText: "In Stock", key: "InStock", dataType: "bool", rowIndex: 2, columnIndex: 3, width: "10%" },
+					{ headerText: "Unbound 1", key: "Unbound1", unbound: true, dataType: "string", rowIndex: 3, columnIndex: 0, colSpan: 5, formula: function (row) { return "Unbound 1 Value"; } },
+					{ headerText: "Unbound 2", key: "Unbound2", unbound: true, dataType: "string", rowIndex: 4, columnIndex: 0, colSpan: 4, formula: function (row) { return "Unbound 2 Value"; } },
+					{ headerText: "Unbound 3", key: "Unbound3", unbound: true, dataType: "string", rowIndex: 4, columnIndex: 4, colSpan: 1, rowSpan: 2, formula: function (row) { return "Unbound 2 Value"; }, width: "20%" },
+					{ headerText: "Unbound 4", key: "Unbound4", unbound: true, dataType: "string", rowIndex: 5, columnIndex: 0, colSpan: 2, rowSpan: 2, formula: function (row) { return "Unbound 4 Value"; }, width: "50%" },
+					{ headerText: "Unbound 5", key: "Unbound5", unbound: true, dataType: "string", rowIndex: 5, columnIndex: 2, colSpan: 2, formula: function (row) { return "Unbound 5 Value"; } },
+					{ headerText: "Unbound 6", key: "Unbound6", unbound: true, dataType: "string", rowIndex: 6, columnIndex: 2, colSpan: 3, formula: function (row) { return "Unbound 6 Value"; } }
+				]);
+
+				//test cellClick and cellRightClick
+				$(document).delegate("#grid-mrl", "iggridcellclick", function (evt, ui) {
+
+					equal(ui.rowKey, 1, "rowKey is correct");
+					equal(ui.rowIndex, 1, "rowIndex is correct");
+					equal(ui.colKey, "Unbound", "colKey is correct");
+				});
+
+				$(document).delegate("#grid-mrl", "iggridcellrightclick", function (evt, ui) {
+
+					equal(ui.rowKey, 1, "rowKey is correct");
+					equal(ui.rowIndex, 1, "rowIndex is correct");
+					equal(ui.colKey, "Unbound", "colKey is correct");
+				});
+
+				stop();
+
+				$($("#grid-mrl").igGrid("cellAt", 4, 1)).click();
+
+
+				$($("#grid-mrl").igGrid("cellAt", 4, 1)).trigger({
+					type: 'click',
+					which: 3
+				});
+
+				setTimeout(function () {
+					start();
+				}, 200);
+			});
+
+
+			module( "Columns setter", {
+				setup: function () {
+					var grid = $( "#grid-columns-setter" );
+					if ( !grid.length ) {
+						grid = $( "<table></table>" ).attr( "id", "grid-columns-setter" ).appendTo( $( "#testbed" ) );
+					}
+				},
+				teardown: function () {
+					var grid = $( "#grid-columns-setter" );
+					if ( grid.length > 0 ) {
+						grid.remove();
+					}
+				}
+			} );
+
+			var ColumnsDefinition1 = [
+				{ headerText: "ID", key: "ProductID", dataType: "number" },
+				{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number" },
+				{ headerText: "Product Description", key: "ProductDescription", dataType: "number" },
+				{ headerText: "Unit Price", key: "UnitPrice", dataType: "number" },
+				{ headerText: "Date Added", key: "DateAdded", dataType: "date" }
+			];
+			var ColumnsDefinition2 = [
+				{ headerText: "ID", key: "ProductID", dataType: "number" },
+				{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number" },
+				{ headerText: "Product Description", key: "ProductDescription", dataType: "number" }
+			];
+			var ColumnsDefinition3 = [
+				{ headerText: "Unit Price", key: "UnitPrice", dataType: "number" },
+				{ headerText: "Date Added", key: "DateAdded", dataType: "date" }
+			];
+			var getCScommonOpts = function ( cols ) {
+				return $.extend( true, {}, {
+					autoGenerateColumns: false,
+					width: "600px",
+					height: "200px",
+					defaultColumnWidth: "100px",
+					primaryKey: "ProductID",
+					columns: $.extend( true, [], cols ),
+					dataSource: cssColumnTestDs
+				} );
+			}
+
+			test( "igGrid Columns Setter Test 1: Apply the same columns in different order", function () {
+				var table = $( "#grid-columns-setter" );
+				var newCols = $.extend( true, [], ColumnsDefinition1 );
+				var firstColumn = newCols.pop();
+				newCols.push( firstColumn );
+				table.igGrid( getCScommonOpts( ColumnsDefinition1 ) );
+				table.igGrid( "option", "columns", newCols );
+				$.each( table.igGrid( "container" ).find( "thead tr[data-header-row] th" ), function ( index ) {
+					equal( $( this ).text(), newCols[index].headerText,
+						"Columns header texts are correct"
+					);
+				} );
+				$.each( table.find( "tbody tr:first td" ), function ( index ) {
+					equal( $( this ).attr( "aria-describedby" ), table.attr( "id" ) + "_" + newCols[index].key,
+						"The cells are aligned with their header cells" );
+				} );
+			} );
+
+			test( "igGrid Columns Setter Test 2: Apply different set of columns", function () {
+				var table = $( "#grid-columns-setter" );
+				var newCols = $.extend( true, [], ColumnsDefinition3 );
+				table.igGrid( getCScommonOpts( ColumnsDefinition2 ) );
+				table.igGrid( "option", "columns", newCols );
+				$.each( table.igGrid( "container" ).find( "thead tr[data-header-row] th" ), function ( index ) {
+					equal( $( this ).text(), newCols[index].headerText,
+						"Columns header texts are correct"
+					);
+				} );
+				$.each( table.find( "tbody tr:first td" ), function ( index ) {
+					equal( $( this ).attr( "aria-describedby" ), table.attr( "id" ) + "_" + newCols[index].key,
+						"The cells are aligned with their header cells" );
+				} );
+			} );
+
+			test( "igGrid Columns Setter Test 3: Apply columns with smaller/bigger width so that horizontal scrollbar is removed/applied", function () {
+				var table = $( "#grid-columns-setter" );
+				var newCols = $.extend( true, [], [
+					{ headerText: "ID", key: "ProductID", dataType: "number", width: "200px" },
+					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", width: "200px" },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "number", width: "200px" },
+					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", width: "200px" },
+					{ headerText: "Date Added", key: "DateAdded", dataType: "date", width: "200px" }]
+				);
+				table.igGrid( getCScommonOpts( ColumnsDefinition2 ) );
+				table.igGrid( "option", "columns", newCols );
+				$.each( table.igGrid( "container" ).find( "thead tr[data-header-row] th" ), function ( index ) {
+					equal( $( this ).text(), newCols[index].headerText,
+						"Columns header texts are correct"
+					);
+				} );
+				equal( $( "#grid-columns-setter_hscroller" ).is( ":visible" ), true,
+					"Horizontal scrollbar is visible" );
+				equal( $( "#grid-columns-setter_hscroller_inner" ).css( "width" ), "1000px",
+					"Scrollbar width should be 1000px(sum of all columns)" );
+				var newCols = $.extend( true, [], [
+					{ headerText: "ID", key: "ProductID", dataType: "number", width: "100px" },
+					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", width: "100px" }]
+				);
+				table.igGrid( "option", "columns", newCols );
+				$.each( table.igGrid( "container" ).find( "thead tr[data-header-row] th" ), function ( index ) {
+					equal( $( this ).text(), newCols[index].headerText,
+						"Columns header texts are correct"
+					);
+				} );
+				equal( $( "#grid-columns-setter_hscroller" ).is( ":visible" ), false,
+					"Horizontal scrollbar is not visible" );
+			} );
+
+			test( "igGrid Columns Setter Test 6: Change a column to be hidden", function () {
+				var table = $( "#grid-columns-setter" );
+				var newCols = $.extend( true, [], [
+					{ headerText: "ID", key: "ProductID", dataType: "number", hidden: true },
+					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number" },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "number" },
+					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number" },
+					{ headerText: "Date Added", key: "DateAdded", dataType: "date" }]
+				);
+				table.igGrid( getCScommonOpts( ColumnsDefinition1 ) );
+				table.igGrid( "option", "columns", newCols );
+				var colsWithoutHidden = newCols.splice( 1 );
+				$.each( table.igGrid( "container" ).find( "thead tr[data-header-row] th" ), function ( index ) {
+					equal( $( this ).text(), colsWithoutHidden[index].headerText,
+						"Columns header texts are correct"
+					);
+				} );
+				$.each( table.find( "tbody tr:first td" ), function ( index ) {
+					equal( $( this ).attr( "aria-describedby" ), table.attr( "id" ) + "_" + colsWithoutHidden[index].key,
+						"The cells are aligned with their header cells" );
+				} );
+			} );
+
+			test( "igGrid Columns Setter Test 7: Change the type of a column", function () {
+				var table = $( "#grid-columns-setter" );
+				table.igGrid( {
+					autoGenerateColumns: false,
+					width: "600px",
+					height: "200px",
+					defaultColumnWidth: "100px",
+					primaryKey: "ProductID",
+					columns: $.extend( true, [], ColumnsDefinition1 ),
+					dataSource: cssColumnTestDs,
+					features: [
+						{ name: "Filtering" }
+					]
+				} );
+				var newCols = [
+					{ headerText: "ID", key: "ProductID", dataType: "string" }
+				];
+				table.igGrid( "option", "columns", newCols );
+				$.each( table.igGrid( "container" ).find( "thead tr[data-header-row] th" ), function ( index ) {
+					equal( $( this ).text(), newCols[index].headerText,
+						"Columns header texts are correct"
+					);
+				} );
+				var textFilterEditor = $( ".ui-iggrid-filtercell[aria-describedby='grid-columns-setter_ProductID'] span[data-filter-editor='true']" ).data( "igTextEditor" );
+				ok( textFilterEditor !== null && textFilterEditor !== undefined,
+					"igTextEditor is used for filtering editor" );
+			} );
+
+			test( "igGrid Columns Setter Test 8: Set MultiColumnHeaders", function () {
+				var table = $( "#grid-columns-setter" );
+				table.igGrid( {
+					autoGenerateColumns: false,
+					width: "600px",
+					height: "200px",
+					defaultColumnWidth: "100px",
+					primaryKey: "ProductID",
+					columns: $.extend( true, [], ColumnsDefinition1 ),
+					dataSource: cssColumnTestDs,
+					features: [
+						{ name: "MultiColumnHeaders" }
+					]
+				} );
+				var newCols = [
+					{ headerText: "ID", key: "ProductID", dataType: "number" },
+					{
+						headerText: "Product Information", key: "ProductInfo", group: [
+						  { headerText: "Units in Stock", key: "UnitsInStock", dataType: "number" },
+						  { headerText: "Product Description", key: "ProductDescription", dataType: "number" },
+						  { headerText: "Unit Price", key: "UnitPrice", dataType: "number" },
+						]
+					},
+					{ headerText: "Date Added", key: "DateAdded", dataType: "date" }
+				];
+				table.igGrid( "option", "columns", newCols );
+				$.each( table.igGrid( "container" ).find( "thead tr[data-mch-level='1'] th" ), function ( index ) {
+					equal( $( this ).text(), newCols[index].headerText,
+						"Columns header texts are correct"
+					);
+				} );
+				$.each( table.igGrid( "container" ).find( "thead tr[data-mch-level='0'] th" ), function ( index ) {
+					equal( $( this ).text(), newCols[1].group[index].headerText,
+						"Columns header texts are correct"
+					);
+				} );
+			} );
+
+			test( "igGrid Columns Setter Test 9: Apply new set of columns when autoGenerateColumns is true", function () {
+				var table = $( "#grid-columns-setter" );
+				table.igGrid( {
+					autoGenerateColumns: true,
+					width: "600px",
+					height: "200px",
+					defaultColumnWidth: "100px",
+					primaryKey: "ProductID",
+					columns: $.extend( true, [], ColumnsDefinition2 ),
+					dataSource: cssColumnTestDs,
+					features: [
+						{ name: "MultiColumnHeaders" }
+					]
+				} );
+				var newCols = $.extend( true, [], ColumnsDefinition3 );
+				table.igGrid( "option", "columns", ColumnsDefinition3 );
+				$.each( table.igGrid( "container" ).find( "thead tr[data-header-row] th" ), function ( index ) {
+					if ( index < ColumnsDefinition3.length ) {
+						//defined
+						equal( $( this ).text(), ColumnsDefinition3[index].headerText,
+							"Columns header texts are correct"
+						);
+					} else {
+						//autogenerated
+						equal( $( this ).text(), ColumnsDefinition1[index - ColumnsDefinition3.length].key,
+							"Columns header texts are correct"
+						);
+					}
+				} );
+			} );
+
+			test( "igGrid Columns Setter Test 10: Apply new set of columns when localSchemaTransform is false", function () {
+				var table = $( "#grid-columns-setter" );
+				var newCols = $.extend( true, [], ColumnsDefinition1 );
+				var firstColumn = newCols.pop();
+				newCols.push( firstColumn );
+				table.igGrid( {
+					autoGenerateColumns: false,
+					localSchemaTransform: false,
+					width: "600px",
+					height: "200px",
+					defaultColumnWidth: "100px",
+					primaryKey: "ProductID",
+					columns: $.extend( true, [], ColumnsDefinition2 ),
+					dataSource: cssColumnTestDs,
+					features: [
+						{ name: "MultiColumnHeaders" }
+					]
+				} );
+				table.igGrid( "option", "columns", newCols );
+				$.each( table.igGrid( "container" ).find( "thead tr[data-header-row] th" ), function ( index ) {
+					equal( $( this ).text(), newCols[index].headerText,
+						"Columns header texts are correct"
+					);
+				} );
+				$.each( table.find( "tbody tr:first td" ), function ( index ) {
+					equal( $( this ).attr( "aria-describedby" ), table.attr( "id" ) + "_" + newCols[index].key,
+						"The cells are aligned with their header cells" );
+				} );
+			} );
+
+			test( "igGrid Columns Setter Test 11: Add new unbound column", function () {
+				var table = $( "#grid-columns-setter" );
+				table.igGrid( getCScommonOpts( ColumnsDefinition1 ) );
+				table.igGrid( "option", "columns", [
+					{ headerText: "ID", key: "ProductID", dataType: "number" },
+					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number" },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "number" },
+					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number" },
+					{
+						headerText: "Total", key: "TotalUC", width: "200px", unbound: true, formula: function ( data, grid ) {
+							return data["UnitPrice"] * data["UnitsInStock"];
+						}
+					}
+				] );
+				equal( table.find( "tbody tr:first td" ).length, 5,
+					"There are 5 columns rendered" );
+				equal( table.igGrid( "container" ).find( "thead tr[data-header-row] th:last" ).text(), "Total",
+					"The header text for Unbound column is correct" );
+				equal( table.find( "tbody tr:first td:last" ).attr( "aria-describedby" ), table.attr( "id" ) + "_TotalUC",
+					"The unbound cell is aligned with its header cell" );
+				equal( cssColumnTestDs[0].UnitPrice * cssColumnTestDs[0].UnitsInStock,
+					table.find( "tbody tr:first td:last" ).text(),
+					"The formula for unbound column is being calculated correctly" );
+			} );
+
+			// bug #223815 - Sorting expressions are not cleared when setting columns option
+			test( "igGrid Columns Setter Test 12: Grid persistence features are losing their states", function () {
+				var table = $( "#grid-columns-setter" );
+				var newCols = $.extend( true, [], ColumnsDefinition1 );
+				table.igGrid( {
+					autoGenerateColumns: false,
+					width: "600px",
+					height: "400px",
+					defaultColumnWidth: "100px",
+					primaryKey: "ProductID",
+					columns: $.extend( true, [], ColumnsDefinition2 ),
+					dataSource: cssColumnTestDs,
+					features: [
+						{ name: "Paging", pageSize: 2 },
+						{ name: "Filtering" },
+						{ name: "Sorting" },
+						{ name: "GroupBy" }
+					]
+				} );
+				table.igGridPaging( "pageIndex", 1 );
+				table.igGridFiltering( "filter", ( [{ fieldName: "ProductID", expr: 1, cond: "equals", logic: "OR" }] ) );
+				table.igGridSorting( "sortColumn", "UnitsInStock", "descending" );
+				table.igGridGroupBy( "groupByColumn", "UnitsInStock" );
+				table.igGrid( "option", "columns", newCols );
+				$.each( table.igGrid( "container" ).find( "thead tr[data-header-row] th" ), function ( index ) {
+					equal( $( this ).text(), ColumnsDefinition1[index].headerText,
+						"Columns header texts are correct"
+					);
+				} );
+				$.each( table.find( "tbody tr:first td" ), function ( index ) {
+					equal( $( this ).attr( "aria-describedby" ), table.attr( "id" ) + "_" + ColumnsDefinition1[index].key,
+						"The cells are aligned with their header cells" );
+				} );
+
+				equal( table.igGrid( "container" ).find( ".ui-iggrid-pagelist .ui-iggrid-pagelinkcurrent" ).text(), 1,
+					"The paging should be to the first page" );
+				equal( table.igGrid( "container" ).find( "#grid-columns-setter_groupbyarea li.ui-iggrid-groupedcolumnlabel" ).length, 0,
+					"There are no grouped columns" );
+				equal( table.find( "tr[data-grouprow='true']" ).length, 0,
+					"There are no group rows" );
+				equal( table.igGrid( "container" ).find( "thead th[aria-sort='descending']" ).length, 0,
+					"There are no sorted columns" );
+				equal( table.igGrid( "container" ).find( "thead td[aria-describedby='grid-columns-setter_ProductID'] span[data-filter-editor='true']" ).igNumericEditor( "value" ),
+					null,
+					"Filtering editor shouldn't have filter applied" );
+			} );
+
+			//bug #223758 - Fixing columns after setting new columns collections is throwing an error
+			test( "igGrid Columns Setter Test 13: Grid column fixing is not preserved", function () {
+				var table = $( "#grid-columns-setter" );
+				var newCols = $.extend( true, [], ColumnsDefinition1 );
+				table.igGrid( {
+					autoGenerateColumns: false,
+					width: "600px",
+					height: "400px",
+					defaultColumnWidth: "100px",
+					primaryKey: "ProductID",
+					columns: $.extend( true, [], ColumnsDefinition2 ),
+					dataSource: cssColumnTestDs,
+					features: [
+						{ name: "ColumnFixing" }
+					]
+				} );
+				table.igGridColumnFixing( "fixColumn", "ProductID" );
+				table.igGrid( "option", "columns", newCols );
+				$.each( table.igGrid( "container" ).find( "thead tr[data-header-row] th" ), function ( index ) {
+					equal( $( this ).text(), ColumnsDefinition1[index].headerText,
+						"Columns header texts are correct"
+					);
+				} );
+				$.each( table.find( "tbody tr:first td" ), function ( index ) {
+					equal( $( this ).attr( "aria-describedby" ), table.attr( "id" ) + "_" + ColumnsDefinition1[index].key,
+						"The cells are aligned with their header cells" );
+				} );
+				equal( $( "#grid-columns-setter_mainFixedContainer" ).length, 0,
+					"There are no fixed columns" );
+				table.igGridColumnFixing("fixColumn", "ProductID");
+				equal($("#grid-columns-setter_mainFixedContainer").length, 1,
+					"There is one fixed columns");
+			} );
+
+			// bug# 223784 - Initial grouping is not applied when clearing the group and setting columns
+			test( "igGrid Columns Setter Test 13: Grid initial columnsSettings are re-initialized", function () {
+				var table = $( "#grid-columns-setter" );
+				var newCols = $.extend( true, [], ColumnsDefinition1 );
+				table.igGrid( {
+					autoGenerateColumns: false,
+					width: "600px",
+					height: "400px",
+					defaultColumnWidth: "100px",
+					primaryKey: "ProductID",
+					columns: $.extend( true, [], ColumnsDefinition2 ),
+					dataSource: cssColumnTestDs,
+					features: [
+						{
+							name: "Filtering",
+							columnSettings: [
+								{
+									columnKey: "ProductID",
+									defaultExpressions: [
+										{ expr: 1, cond: "greaterThan" }
+									]
+								}
+							]
+						},
+						{ name: "Paging", pageSize: 2, currentPageIndex: 1 },
+						{
+							name: "Sorting",
+							columnSettings: [
+								{
+									columnKey: "UnitsInStock",
+									allowSorting: true,
+									currentSortDirection: "ascending"
+								}
+							]
+						},
+						{
+							name: "GroupBy",
+							columnSettings: [
+								{ columnKey: "ProductID", isGroupBy: true }
+							]
+						}
+					]
+				} );
+				table.igGridPaging( "pageIndex", 0 );
+				table.igGridFiltering( "filter", ( [{ fieldName: "ProductID", expr: 2, cond: "equals", logic: "OR" }] ) );
+				table.igGridSorting( "clearSorting" );
+				table.igGridGroupBy( "ungroupAll" );
+				table.igGrid( "option", "columns", newCols );
+				$.each( table.igGrid( "container" ).find( "thead tr[data-header-row] th:not([data-skip='true'])" ), function ( index ) {
+					equal( $( this ).text(), ColumnsDefinition1[index].headerText,
+						"Columns header texts are correct"
+					);
+				} );
+				$.each( table.find( "tbody tr:not([data-grouprow='true']):first td:not([data-skip='true'])" ), function ( index ) {
+					equal( $( this ).attr( "aria-describedby" ), table.attr( "id" ) + "_" + ColumnsDefinition1[index].key,
+						"The cells are aligned with their header cells" );
+				} );
+				equal( table.igGrid( "container" ).find( ".ui-iggrid-pagelist .ui-iggrid-pagelinkcurrent" ).text(), 2,
+					"The paging should be to the second page" );
+				equal( table.igGrid( "container" ).find( "#grid-columns-setter_groupbyarea li.ui-iggrid-groupedcolumnlabel" ).length, 1,
+					"There are no grouped columns" );
+				equal( table.igGrid( "container" ).find( "#grid-columns-setter_groupbyarea li.ui-iggrid-groupedcolumnlabel" ).attr( "data-key" ),
+					"ProductID",
+					"The grid is grouped by ProductID" );
+				equal( table.igGrid( "container" ).find( "thead th[aria-sort]" ).length, 1,
+					"The grid is sorted by one column" );
+				equal( table.igGrid( "container" ).find( "thead th#grid-columns-setter_UnitsInStock[aria-sort='ascending']" ).length, 1,
+					"The grid is sorted by UnitsInStock column ascending" );
+				equal( table.igGrid( "container" ).find( "thead td[aria-describedby='grid-columns-setter_ProductID'] span[data-filter-editor='true']" ).igNumericEditor( "value" ),
+					1,
+					"Filtering editor have filter applied" );
+				equal( table.igGrid( "container" ).find( "thead #grid-columns-setter_dd_ProductID_button" ).attr( "title" ),
+					"Greater than filter applied",
+					"Filtering editor have Greater than filter applied" );
+			} );
+
+			//bug# 223901 - Multi-Row Layout is not refreshed when setting new columns definition
+			test( "igGrid Columns Setter Test 14: Grid allow setting MRL as columns", function () {
+				var table = $( "#grid-columns-setter" );
+				var newCols = $.extend( true, [], ColumnsDefinition1 );
+				table.igGrid( {
+					autoGenerateColumns: false,
+					width: "600px",
+					height: "400px",
+					defaultColumnWidth: "100px",
+					primaryKey: "ProductID",
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", width: "200px", dataType: "number", rowIndex: 0, columnIndex: 0, colSpan: 2 },
+						{ headerText: "Units in Stock", key: "UnitsInStock", width: "200px", dataType: "number", rowIndex: 1, columnIndex: 0, colSpan: 1 },
+						{ headerText: "Unit Price", key: "UnitPrice", width: "200px", dataType: "string", rowIndex: 1, columnIndex: 1, colSpan: 1 },
+						{ headerText: "Product Description", key: "ProductDescription", width: "200px", dataType: "string", rowIndex: 0, columnIndex: 2, rowSpan: 2 }
+					],
+					dataSource: cssColumnTestDs
+				} );
+
+				equal(table.igGrid( "container" ).find( "thead tr[data-header-row]").length, 2,
+					"There are two header rows");
+
+				table.igGrid( "option", "columns", newCols );
+
+				$.each( table.igGrid( "container" ).find( "thead tr[data-header-row] th:not([data-skip='true'])" ), function ( index ) {
+					equal( $( this ).text(), ColumnsDefinition1[index].headerText,
+						"Columns header texts are correct"
+					);
+				} );
+				$.each( table.find( "tbody tr:not([data-grouprow='true']):first td:not([data-skip='true'])" ), function ( index ) {
+					equal( $( this ).attr( "aria-describedby" ), table.attr( "id" ) + "_" + ColumnsDefinition1[index].key,
+						"The cells are aligned with their header cells" );
+				} );
+
+				equal(table.igGrid( "container" ).find( "thead tr[data-header-row]").length, 1,
+					"There is one header row");
+			} );
+
+			module("bug automation", {
+				setup: function () {
+					var grid = $("#grid-bug-automation");
+					if (!grid.length) {
+						grid = $("<table></table>").attr("id", "grid-bug-automation").appendTo(document.body);
+					}
+				},
+				teardown: function () {
+					var grid = $("#grid-bug-automation");
+					if (grid.length > 0) {
+						grid.remove();
+					}
+				}
+			});
+
+
+			//bug 217438
+			test("Change height runtime in grid with fixed virtualization where autoAdjustHeight=true", function () {
+				var options = {
+					dataSource: [{ id: 1, "Name": "John Smith", "Age": 45 }, { id: 2, "Name": "Mary Johnson", "Age": 32 }, { id: 3, "Name": "Bob Ferguson", "Age": 27 },
+								{ id: 4, "Name": "John Smith", "Age": 45 }, { id: 5, "Name": "Mary Johnson", "Age": 32 }, { id: 6, "Name": "Bob Ferguson", "Age": 27 }, { id: 7, "Name": "John Smith", "Age": 45 },
+								{ id: 8, "Name": "Mary Johnson", "Age": 32 }, { id: 9, "Name": "Bob Ferguson", "Age": 27 }],
+					primaryKey: "id",
+					columns: [
+						{ key: "id", width: "50px" },
+						{ key: "Name", width: "200px" },
+					  { key: "Age", width: "200px" }
+					],
+					height: "200px",
+					width: "500px",
+					autoAdjustHeight: false,
+					virtualization: true,
+					virtualizationMode: "fixed"
+				};
+
+				stop();
+				$("#grid-bug-automation").igGrid(options);
+				setTimeout(function () {
+					$("#grid-bug-automation").igGrid('option', 'height', "400px");
+
+					//check if display container height is updated
+					start();
+					var displayContainer = $("#grid-bug-automation_displayContainer");
+					var scrollContainer = $("#grid-bug-automation_scrollContainer");
+					ok(displayContainer.height() === scrollContainer.height() && scrollContainer.height() === 400, "Height of display container should be 400px");
+				}, 100);
+
+
+			});
+
+			test("Change height runtime in grid with continuous virtualization where autoAdjustHeight=true", function () {
+				var options = {
+					dataSource: [{ id: 1, "Name": "John Smith", "Age": 45 }, { id: 2, "Name": "Mary Johnson", "Age": 32 }, { id: 3, "Name": "Bob Ferguson", "Age": 27 },
+								{ id: 4, "Name": "John Smith", "Age": 45 }, { id: 5, "Name": "Mary Johnson", "Age": 32 }, { id: 6, "Name": "Bob Ferguson", "Age": 27 }, { id: 7, "Name": "John Smith", "Age": 45 },
+								{ id: 8, "Name": "Mary Johnson", "Age": 32 }, { id: 9, "Name": "Bob Ferguson", "Age": 27 }],
+					primaryKey: "id",
+					columns: [
+						{ key: "id", width: "50px" },
+						{ key: "Name", width: "200px" },
+					  { key: "Age", width: "200px" }
+					],
+					height: "200px",
+					width: "500px",
+					autoAdjustHeight: false,
+					virtualization: true,
+					virtualizationMode: "continuous"
+				};
+
+				stop();
+				$("#grid-bug-automation").igGrid(options);
+				setTimeout(function () {
+					$("#grid-bug-automation").igGrid('option', 'height', "400px");
+
+					//check if display container height is updated
+					start();
+					var displayContainer = $("#grid-bug-automation_displayContainer");
+					var scrollContainer = $("#grid-bug-automation_scrollContainer");
+					ok(displayContainer.height() === scrollContainer.height() && scrollContainer.height() === 400, "Height of display container should be 400px");
+				}, 100);
+			});
+
+			//T.B. bug 212105("Option autofitLastColumn:false is not working properly when rowVirtualization is enabled and total width of the columns is less than grid width")
+			test("Option autofitLastColumn:false is not working properly when rowVirtualization is enabled", function () {
+				var i, ds = [], count = 1500;
+				// generate datasource
+				for (i = 0; i < count; i++) {
+					ds.push({
+						"ID": i,
+						"CompanyName": "Name " + i,
+						"ContactName": "Maria Anders " + i
+					});
+				}
+				var options = {
+					dataSource: ds,
+					primaryKey: "ID",
+					columns: [
+						{ headerText: "Customer ID", key: "ID", dataType: "string", width: "100px" },
+						{ headerText: "Company Name", key: "CompanyName", dataType: "string", width: "200px" },
+						{ headerText: "Contact Name", key: "ContactName", dataType: "string", width: "100px" }
+					],
+					autoGenerateColumns: false,
+					width: "800px",
+					height: "400px",
+					autofitLastColumn: false,
+					rowVirtualization: true,
+					virtualization: false,
+					virtualizationMode: 'continuous',
+					avgRowHeight: 75,
+				};
+				stop();
+				$("#grid-bug-automation").igGrid(options);
+				var idColWidth = $("#grid-bug-automation_headers colgroup").find("col").eq(0).width(), companyColWidth = $("#grid-bug-automation_headers colgroup").find("col").eq(1).width(),
+					contactColWidth = $("#grid-bug-automation_headers colgroup").find("col").eq(2).width();
+				var colWidthSum = idColWidth + companyColWidth + contactColWidth;
+				equal($("#grid-bug-automation_headers colgroup").find("col").eq(0).width(), parseInt($("#grid-bug-automation").igGrid("option", "columns")[0].width), "Customer ID column should have 100px width");
+				equal($("#grid-bug-automation_headers colgroup").find("col").eq(1).width(), parseInt($("#grid-bug-automation").igGrid("option", "columns")[1].width), "Company Name column should have 200px width");
+				equal($("#grid-bug-automation_headers colgroup").find("col").eq(2).width(), parseInt($("#grid-bug-automation").igGrid("option", "columns")[2].width), "Contact Name column should have 100px width");
+				equal(colWidthSum, $("#grid-bug-automation").width(), "Sum of columns widths should equal to grid width");
+				equal($("#grid-bug-automation_displayContainer").width(), $("#grid-bug-automation_container").width() - $("#grid-bug-automation_scrollContainer").width(), "");
+				start();
+			});
+			//T.B. bug 214909("Horizontal scrollbar changes width when a column is fixed and commit API is called")
+			test("Horizontal scrollbar changes width when commit API is called", function () {
+				var options = {
+					dataSource: namedDataMch,
+					primaryKey: "ProductID",
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "100px" },
+						{ headerText: "Units In Stock", key: "UnitsInStock", dataType: "number", width: "110px" },
+						{ headerText: "Product Description", key: "ProductDescription", dataType: "string", width: "150px" },
+						{ headerText: "Unit Price", key: "UnitPrice", dataType: "string", width: "140px" },
+						{ headerText: "Seller", key: "Seller", dataType: "string", width: "100px" },
+						{ headerText: "Office", key: "Office", dataType: "string", width: "100px" },
+						{ headerText: "Position Level", key: "PositionLevel", dataType: "string", width: "100px" },
+						{ headerText: "Birth Date", key: "BirthDate", dataType: "date", width: "100px" },
+						{ headerText: "Is Active", key: "IsActive", dataType: "bool", width: "100px" }
+					],
+					autoGenerateColumns: false,
+					width: "550px",
+					height: "250px",
+					features: [
+						{
+							name: "Updating"
+						}
+					]
+				};
+				stop();
+				$("#grid-bug-automation").igGrid(options);
+				$("#grid-bug-automation").igGrid("commit");
+				equal($("#grid-bug-automation_hscroller").css("overflow"), "scroll", "Horizontal scrollbar should have overflow:scroll");
+				equal($("#grid-bug-automation_hscroller").find("div").width(), $("#grid-bug-automation").width() - 17, "Horizontal scrollbar width should be a substraction between grid table width and vertical scrollbar width");
+				equal($("#grid-bug-automation_headers").parent().offset().left, $("#grid-bug-automation_scroll").offset().left, "");
+				start();
+			});
+
+			var employees = [
+				{
+					"EmployeeID": "56250fa57ab1535722e564a6",
+					"FirstName": "Downs",
+					"LastName": "Holcomb",
+					"Country": "Italy",
+					"Age": 35,
+					"RegistererDate": new Date("07-25-2015"),
+					"IsActive": false
+				}];
+
+			//212862
+			test("Test auto-detection of dataTypes when not all of them are set in the columns collection ", function () {
+				var options = {
+					dataSource: employees,
+					primaryKey: "EmployeeID",
+					columns: [
+						{ key: "EmployeeID", width: "50px", dataType: "string" },
+						{ key: "FirstName", width: "200px" },
+						{ key: "LastName", width: "200px" },
+						{ key: "Country", width: "200px" },
+						{ key: "Age", width: "200px" },
+						{ key: "RegistererDate", width: "200px" },
+						{ key: "IsActive", width: "200px" }
+					],
+					height: "200px",
+					width: "500px",
+				};
+
+				stop();
+				$("#grid-bug-automation").igGrid(options);
+				setTimeout(function () {
+					start();
+					//check column's data types. They should be populated based on the data types received from the data source
+					$($("#grid-bug-automation").data("igGrid").options.columns).each(function (index) {
+						var o = employees[0][this.key];
+						if (o && o.getTime && !isNaN(o.getTime())) {
+							ok(this.dataType === "date", "The data type should be auto-detected correctly based on the data source record. Expected: date, Actual: " + this.dataType);
+						} else if (typeof (o) === "boolean") {
+							ok(this.dataType === "bool", "The data type should be auto-detected correctly based on the data source record. Expected: date, Actual: " + this.dataType);
+						}
+						else {
+							ok(typeof (o) === this.dataType, "The data type should be auto-detected correctly based on the data source record. Expected: " + typeof (o) + ", Actual: " + this.dataType);
+						}
+					});
+				}, 100);
+
+
+			});
+
+			test("Test auto-detection of dataTypes when the data source is empty ", function () {
+
+				var options = {
+					dataSource: [],
+					primaryKey: "EmployeeID",
+					columns: [
+						{ key: "EmployeeID", width: "50px", dataType: "string" },
+						{ key: "FirstName", width: "200px" },
+						{ key: "LastName", width: "200px" },
+						{ key: "Country", width: "200px" },
+						{ key: "Age", width: "200px", },
+						{ key: "RegistererDate", width: "200px" },
+						{ key: "IsActive", width: "200px" }
+					],
+					height: "200px",
+					width: "500px",
+				};
+
+				stop();
+				$("#grid-bug-automation").igGrid(options);
+				setTimeout(function () {
+					start();
+					//check column's data types. They should be populated based on the data types received from the data source
+					$($("#grid-bug-automation").data("igGrid").options.columns).each(function (index) {
+						ok(this.dataType === "string", "The data type should be set to string if there's no data source based on which we can detect the actual types.");
+					});
+				}, 100);
+			});
+
+			test("Test auto-detection of dataTypes when the data source is remote ", function () {
+				var options = {
+					dataSource: new $.ig.JSONPDataSource({ dataSource: url, responseDataKey: "d.results" }),
+					primaryKey: "ID",
+					columns: [
+						{ key: "ID", width: "50px" },
+						{ key: "ProductName", width: "200px" },
+						{ key: "UnitsInStock", width: "200px" },
+						{ key: "Discontinued", width: "200px" }
+					],
+					height: "200px",
+					width: "500px"
+				};
+
+				stop();
+				$("#grid-bug-automation").igGrid(options);
+				$(document).delegate("#grid-bug-automation", "iggridrendered", function (evt, ui) {
+					start();
+					var data = $("#grid-bug-automation").data("igGrid").dataSource.data();
+					//check column's data types. They should be populated based on the data types received from the data source
+					$($("#grid-bug-automation").data("igGrid").options.columns).each(function (index) {
+						var o = data[0][this.key];
+						if (o && o.getTime && !isNaN(o.getTime())) {
+							ok(this.dataType === "date", "The data type should be auto-detected correctly based on the data source record. Expected: date, Actual: " + this.dataType);
+						} else if (typeof (o) === "boolean") {
+							ok(this.dataType === "bool", "The data type should be auto-detected correctly based on the data source record. Expected: date, Actual: " + this.dataType);
+						}
+						else {
+							ok(typeof (o) === this.dataType, "The data type should be auto-detected correctly based on the data source record. Expected: " + typeof (o) + ", Actual: " + this.dataType);
+						}
+					});
+				});
+
+			});
+
+			//Bug #219190 - Grid is thowing an error when the data source is empty
+			test("Test initializing a grid with empty data source", function () {
+				var options = {
+					primaryKey: "id",
+					columns: [
+						{ key: "id" }
+					],
+					height: "200px",
+					width: "500px",
+					responseDataKey: 'Records',
+					features: [
+						{
+							name: "Filtering"
+						}
+					]
+				};
+				$(document).undelegate("#grid-bug-automation", "iggridrendered").delegate("#grid-bug-automation", "iggridrendered", function (evt, ui) {
+					ok(true, "The grid is rendered correctly");
+					$(document).undelegate("#grid-bug-automation", "iggridrendered");
+					start();
+				});
+				stop();
+				$("#grid-bug-automation").igGrid(options);
+			});
+
+
+			//Bug 217557: If the grid does not have height hasVerticalScrollbar method returns true.
+			test("Test hasVerticalScrollbar method returns true when the grid does not have height ", function () {
+				var options = {
+					dataSource: namedDataMch,
+					primaryKey: "ProductID",
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "100px" },
+						{ headerText: "Units In Stock", key: "UnitsInStock", dataType: "number", width: "110px" },
+						{ headerText: "Product Description", key: "ProductDescription", dataType: "string", width: "150px" },
+						{ headerText: "Unit Price", key: "UnitPrice", dataType: "string", width: "140px" }
+					],
+
+				};
+
+				stop();
+				$("#grid-bug-automation").igGrid(options);
+				var hasVScrollbar = $("#grid-bug-automation").igGrid('hasVerticalScrollbar');
+				equal(hasVScrollbar, false, 'The "hasVerticalScrollbar" method should return false"');
+				start();
+			});
+
+			//Bug 220507
+			test("Test the getColByTD when the TD is decorated with additional aria-describedby props", function () {
+				var cell, options = {
+					dataSource: namedDataMch,
+					primaryKey: "ProductID",
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "100px" },
+						{ headerText: "Units In Stock", key: "UnitsInStock", dataType: "number", width: "110px" },
+						{ headerText: "Product Description", key: "ProductDescription", dataType: "string", width: "150px" },
+						{ headerText: "Unit Price", key: "UnitPrice", dataType: "string", width: "140px" }
+					]
+				};
+				$("#grid-bug-automation").igGrid(options);
+				cell = $("#grid-bug-automation").igGrid("cellById", 1, "ProductID");
+				cell.addClass("error").attr("title", "error test");
+				// jquery ui tooltip will modify the aria-describedby attr
+				$("#grid-bug-automation").tooltip({
+					items: "td.error"
+				});
+				equal(
+					$("#grid-bug-automation").data("igGrid").getColumnByTD(cell).column.key,
+					"ProductID",
+					"The function features use to get the column from a TD returned a correct result"
+				);
+			});
+
+			//bug 221802
+			test("Test if grid is resized when container is hidden and then displayed", function(){
+				stop();
+				var hiddenContainer = $("<div id='hiddenContainer' style='display:none; width: 300px; height: 500px;'></div>").appendTo(document.body);
+				grid = $("<table></table>").attr("id", "grid-bug-221802").appendTo($("#hiddenContainer"));
+				var cell, options = {
+					height: 200,
+					width: "100%",
+					dataSource: namedDataMch,
+					primaryKey: "ProductID",
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "25%" },
+						{ headerText: "Units In Stock", key: "UnitsInStock", dataType: "number", width: "25%" },
+						{ headerText: "Product Description", key: "ProductDescription", dataType: "string", width: "25%" },
+						{ headerText: "Unit Price", key: "UnitPrice", dataType: "string", width: "25%" }
+					]
+				};
+				$("#grid-bug-221802").igGrid(options);
+
+				setTimeout(function () {
+					$("#hiddenContainer").show();
+					setTimeout(function () {
+						var currWidth = $("#grid-bug-221802_headers").width();
+						$("#hiddenContainer").hide();
+						setTimeout(function () {
+							start();
+							$("#hiddenContainer").show();
+
+							equal($("#grid-bug-221802_headers").width(), currWidth, "Column header's width should not change when the container is hidden and then shown.");
+						}, 1000);
+					}, 200);
+				}, 200)
+
+			});
+		});
+	</script>
+	<script type="text/javascript" src="../../testswarm/inject.js"></script>
+</head>
+<body>
+	<div style="float: right; width: 400px; overflow: auto;">
+		<h1 id="qunit-header">Test results</h1>
+		<h2 id="qunit-banner"></h2>
+		<h2 id="qunit-userAgent"></h2>
+		<ol id="qunit-tests"></ol>
+	</div>
+	<div style="float: left;" id="testbed">
+		<table id="netflixGrid"></table>
+		<table id="northwindGrid1"></table>
+		<table id="northwindGrid2"></table>
+		<table id="northwindGrid3"></table>
+        <table id="northwindGrid4"></table>
+		<table id="mappedGrid"></table>
+		<table id="TestGrid"></table>
+		<br />
+		<table id="TestGrid1"></table>
+		<br />
+		<table id="TestGrid2"></table>
+		<br />
+		<table id="TestGrid3"></table>
+		<br />
+		<table id="TestGrid4"></table>
+		<br />
+		<table id="TestGrid5"></table>
+		<br />
+		<table id="TestGrid6"></table>
+		<br />
+		<table id="TestGrid7"></table>
+		<br />
+		<table id="columnCssGrid"></table>
+	</div>
+</body>
+</html>

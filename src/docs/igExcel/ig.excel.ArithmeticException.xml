@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.ArithmeticException" version="">
+  <overview>
+    <description>Represents an arithmetic error.</description>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.ArithmeticException" isConstructor="true">
+      <description><![CDATA[Creates an <a href="ig.excel.ArithmeticException.html">ArithmeticException</a> instance.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="message" type="string" optional="true">The message describing the error.</param>
+      <param name="innerException" type="ig.Error" optional="true">The nested error, if any, which caused this error.</param>
+    </method>
+  </methods>
+</class>

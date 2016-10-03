@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.ShapeFill" version="">
+  <overview>
+    <description>形状の塗りつぶしのための抽象基本クラス。</description>
+    <seealsos>
+      <seealso type="ig.excel.WorksheetShape" method="fill" overloadId="0" />
+      <seealso type="ig.excel.ShapeFillSolid" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.ShapeFill" isConstructor="true">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="fromColor" isStatic="true">
+      <description>単色の塗りつぶしアウトラインを説明するためのインスタンスを作成します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="solidColor" type="string" optional="false">作成する塗りつぶし色。</param>
+      <returns returnType="ig.excel.ShapeFill"><![CDATA[指定した色を持つ <a href="ig.excel.ShapeFillSolid.html">ShapeFillSolid</a> インスタンス。]]></returns>
+    </method>
+    <method name="fromColorInfo" isStatic="true">
+      <description>単色の塗りつぶしアウトラインを説明するためのインスタンスを作成します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="solidColorInfo" type="ig.excel.WorkbookColorInfo" optional="false"><![CDATA[作成する塗りつぶし色を説明する <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a>。]]></param>
+      <returns returnType="ig.excel.ShapeFill"><![CDATA[指定した色を持つ <a href="ig.excel.ShapeFillSolid.html">ShapeFillSolid</a> インスタンス。]]></returns>
+    </method>
+  </methods>
+</class>

@@ -1,0 +1,86 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.Dimension" version="">
+  <overview>
+    <description>キューブ内のディメンションを表します。</description>
+    <screenshot src="images/clear.png" />
+    <codeSamples><![CDATA[
+<!doctype html>
+<html>
+<head>
+   <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Combined Scripts -->
+    <script src="js/infragistics.core.js" type="text/javascript"></script>
+    <script src="js/infragistics.lob.js" type="text/javascript"></script>
+    <script type="text/javascript">
+        $.support.cors = true;                
+        $(function () {
+            var dataSource = new $.ig.OlapXmlaDataSource({
+                serverUrl: "http://sampledata.infragistics.com/olap/msmdpump.dll",
+                catalog: "Adventure Works DW Standard Edition",
+                cube: "Adventure Works"
+            });
+			
+            dataSource.initialize().done(function(metadataTree) {
+                // get given dimension by its unique name
+                var dDate = dataSource.getDimension("[Date]");
+            });
+        });
+    </script>
+</head>
+<body>
+</body>
+</html>
+    ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <link title="igOlapXmlaDataSource の概要" src="http://jp.igniteui.com/help/igolapxmladatasource-overview" />
+      <link title="igOlapFlatDataSource の概要" src="http://jp.igniteui.com/help/igolapflatdatasource-overview" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <methods>
+    <method name="caption">
+      <description>ユーザーにディメンションの名前を表示する際に使用されるキューブのキャプションを返します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+      </param>
+      <returns returnType="string">次元のキャプション。</returns>
+    </method>
+    <method name="description">
+      <description>ディメンションのユーザー フレンドリな説明を返します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+      </param>
+      <returns returnType="string">次元の説明。</returns>
+    </method>
+    <method name="dimensionType">
+      <description>値が $.ig.DimensionType 列挙型のディメンション タイプを返します。<![CDATA[<br/>]]>&lt;br/&gt;$.ig.DimensionType.prototype.unknown = 0;<![CDATA[<br/>]]>$.ig.DimensionType.prototype.time = 1;<![CDATA[<br/>]]>$.ig.DimensionType.prototype.measure = 2;<![CDATA[<br/>]]>$.ig.DimensionType.prototype.other = 3;<![CDATA[<br/>]]>$.ig.DimensionType.prototype.quantitative = 5;<![CDATA[<br/>]]>$.ig.DimensionType.prototype.accounts = 6;<![CDATA[<br/>]]>$.ig.DimensionType.prototype.customers = 7;<![CDATA[<br/>]]>$.ig.DimensionType.prototype.products = 8;<![CDATA[<br/>]]>$.ig.DimensionType.prototype.scenario = 9;<![CDATA[<br/>]]>$.ig.DimensionType.prototype.utility = 10;<![CDATA[<br/>]]>$.ig.DimensionType.prototype.currency = 11;<![CDATA[<br/>]]>$.ig.DimensionType.prototype.rates = 12;<![CDATA[<br/>]]>$.ig.DimensionType.prototype.channel = 13;<![CDATA[<br/>]]>$.ig.DimensionType.prototype.promotion = 14;<![CDATA[<br/>]]>$.ig.DimensionType.prototype.organization = 15;<![CDATA[<br/>]]>$.ig.DimensionType.prototype.billOfMaterials = 16;<![CDATA[<br/>]]>$.ig.DimensionType.prototype.geography = 17;.<![CDATA[]]></description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+      </param>
+      <returns returnType="number">$.ig.DimensionType 列挙体の値。</returns>
+    </method>
+    <method name="name">
+      <description>ディメンションの名前を返します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+      </param>
+      <returns returnType="string">次元の名前。</returns>
+    </method>
+    <method name="uniqueName">
+      <description>ディメンションの一意の名前を返します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+      </param>
+      <returns returnType="string">次元の一意の名前。</returns>
+    </method>
+  </methods>
+</class>

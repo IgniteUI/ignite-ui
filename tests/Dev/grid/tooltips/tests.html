@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<link type="text/css" href="../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
+    <link type="text/css" href="../../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" />
+    <!-- <link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" /> -->
+    <link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+    <link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
+
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/jquery/dist/jquery.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/jquery-tmpl/jquery.tmpl.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/jquery-ui/jquery-ui.js"></script> 
+
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.dataSource-en.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.editors-en.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.popover-en.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.notifier-en.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.validator-en.js"></script>
+
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+    <script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.dataSource.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.templating.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.shared.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.popover.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.notifier.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.editors.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.paging.js"></script>
+    <script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.framework.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.hierarchical.js"></script>
+	<!--The control source is instrumented and used by the Istnabul to generated code coverage. 
+	To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instrument'. -->
+	<!--<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.tooltips.js"></script>-->
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.tooltips.js"></script>		
+
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.js"></script>
+
+    <style>
+        body {
+            font-size: 0.75em;
+        }
+
+        #grid1 {
+            white-space: nowrap;
+        }
+
+        #grid2 {
+            white-space: nowrap;
+			font-size: 10px;
+        }
+    </style>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+            var namedData = new Array();
+			namedData[0] = { "ProductID": 1, "UnitsInStock": 100,	"ProductDescription": "Quite a long long long long long long long long content to be tested against"	};
+			namedData[1] = { "ProductID": 2, "UnitsInStock": 15, 	"ProductDescription": "Hamburger" 	};
+			namedData[2] = { "ProductID": 3, "UnitsInStock": 4.356, "ProductDescription": "Beer"		};
+			namedData[3] = { "ProductID": 4, "UnitsInStock": 7, 	"ProductDescription": "Quite a long content to be tested with" };
+			namedData[4] = { "ProductID": 5, "UnitsInStock": 799, 	"ProductDescription": "Lemon Juice" };
+
+            var hierarchicalData = new Array();
+			hierarchicalData.push({ "ProductID": 1, "Name": "Pr1", "Features": [ { "FeatureID": 1, "Name": "Feature" } ]});
+			var columnDefinitions = [
+				{ headerText: "Product ID", key: "ProductID", dataType: "number" },
+				{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number" },
+				{ headerText: "Product Description", key: "ProductDescription", dataType: "string" },
+				{ headerText: "Unit Price", key: "UnitPrice", dataType: "string" },
+				{ headerText: "Date Added", key: "DateAdded", dataType: "string" },
+				{ headerText: "Date Second", key: "DateSecond", dataType: "string" },
+				{ headerText: "Unit Sold", key: "DateSold", dataType: "string" },
+				{ headerText: "Unit Removed", key: "DateRemoved", dataType: "string" }
+			];
+
+			var namedData1 = new Array();
+			namedData1[0] = { "ProductID": "1", "UnitsInStock": "100", "ProductDescription": "Laptop", "UnitPrice": "$ 1000", "DateAdded": new Date(), "DateSecond": new Date(), "DateSold": new Date(), "DateRemoved": new Date() };
+			namedData1[1] = { "ProductID": "2", "UnitsInStock": "15", "ProductDescription": "Hamburger", "UnitPrice": "$ 10", "DateAdded": new Date(), "DateSecond": new Date(), "DateSold": new Date(), "DateRemoved": new Date() };
+			namedData1[2] = { "ProductID": "3", "UnitsInStock": "4356", "ProductDescription": "Beer", "UnitPrice": "$ 1000", "DateAdded": new Date(), "DateSecond": new Date(), "DateSold": new Date(), "DateRemoved": new Date() };
+			namedData1[3] = { "ProductID": "4", "UnitsInStock": "32", "ProductDescription": "mobile phone", "UnitPrice": "$ 1000", "DateAdded": new Date(), "DateSecond": new Date(), "DateSold": new Date(), "DateRemoved": new Date() };
+			namedData1[4] = { "ProductID": "5", "UnitsInStock": "65", "ProductDescription": "trainers", "UnitPrice": "$ 1000", "DateAdded": new Date(), "DateSecond": new Date(), "DateSold": new Date(), "DateRemoved": new Date() };
+			namedData1[5] = { "ProductID": "6", "UnitsInStock": "25", "ProductDescription": "coffee cup", "UnitPrice": "$ 1000", "DateAdded": new Date(), "DateSecond": new Date(), "DateSold": new Date(), "DateRemoved": new Date() };
+			namedData1[6] = { "ProductID": "7", "UnitsInStock": "98", "ProductDescription": "BMW 323 CI", "UnitPrice": "$ 1000", "DateAdded": new Date(), "DateSecond": new Date(), "DateSold": new Date(), "DateRemoved": new Date() };
+			namedData1[7] = { "ProductID": "8", "UnitsInStock": "998", "ProductDescription": "mouse", "UnitPrice": "$ 1000", "DateAdded": new Date(), "DateSecond": new Date(), "DateSold": new Date(), "DateRemoved": new Date() };
+			namedData1[8] = { "ProductID": "9", "UnitsInStock": "43", "ProductDescription": "keyboard", "UnitPrice": "$ 1000", "DateAdded": new Date(), "DateSecond": new Date(), "DateSold": new Date(), "DateRemoved": new Date() };
+			namedData1[9] = { "ProductID": "10", "UnitsInStock": "69", "ProductDescription": "fish", "UnitPrice": "$ 1000", "DateAdded": new Date(), "DateSecond": new Date(), "DateSold": new Date(), "DateRemoved": new Date() };
+			namedData1[10] = { "ProductID": "11", "UnitsInStock": "100", "ProductDescription": "Laptop", "UnitPrice": "$ 1000", "DateAdded": new Date(), "DateSecond": new Date(), "DateSold": new Date(), "DateRemoved": new Date() };
+			namedData1[11] = { "ProductID": "12", "UnitsInStock": "15", "ProductDescription": "Hamburger", "UnitPrice": "$ 10", "DateAdded": new Date(), "DateSecond": new Date(), "DateSold": new Date(), "DateRemoved": new Date() };
+			namedData1[12] = { "ProductID": "13", "UnitsInStock": "4356", "ProductDescription": "Beer", "UnitPrice": "$ 1000", "DateAdded": new Date(), "DateSecond": new Date(), "DateSold": new Date(), "DateRemoved": new Date() };
+			namedData1[13] = { "ProductID": "14", "UnitsInStock": "32", "ProductDescription": "mobile phone", "UnitPrice": "$ 1000", "DateAdded": new Date(), "DateSecond": new Date(), "DateSold": new Date(), "DateRemoved": new Date() };
+			namedData1[14] = { "ProductID": "15", "UnitsInStock": "65", "ProductDescription": "trainers", "UnitPrice": "$ 1000", "DateAdded": new Date(), "DateSecond": new Date(), "DateSold": new Date(), "DateRemoved": new Date() };
+			namedData1[15] = { "ProductID": "16", "UnitsInStock": "25", "ProductDescription": "coffee cup", "UnitPrice": "$ 1000", "DateAdded": new Date(), "DateSecond": new Date(), "DateSold": new Date(), "DateRemoved": new Date() };
+			namedData1[16] = { "ProductID": "17", "UnitsInStock": "98", "ProductDescription": "BMW 323 CI", "UnitPrice": "$ 1000", "DateAdded": new Date(), "DateSecond": new Date(), "DateSold": new Date(), "DateRemoved": new Date() };
+			namedData1[17] = { "ProductID": "18", "UnitsInStock": "998", "ProductDescription": "mouse", "UnitPrice": "$ 1000", "DateAdded": new Date(), "DateSecond": new Date(), "DateSold": new Date(), "DateRemoved": new Date() };
+			namedData1[18] = { "ProductID": "19", "UnitsInStock": "43", "ProductDescription": "keyboard", "UnitPrice": "$ 1000", "DateAdded": new Date(), "DateSecond": new Date(), "DateSold": new Date(), "DateRemoved": new Date() };
+			namedData1[19] = { "ProductID": "20", "UnitsInStock": "69", "ProductDescription": "fish", "UnitPrice": "$ 1000", "DateAdded": new Date(), "DateSecond": new Date(), "DateSold": new Date(), "DateRemoved": new Date() };
+
+            loadTestbeds();
+
+            function loadTestbeds() {
+
+                $("#grid1").igGrid({
+                    autoGenerateColumns: false,
+                    width: 400,
+                    dataSource: namedData,
+                    fixedHeaders: false,
+                    columns: [
+						{ headerText: "Product ID", key: "ProductID", width: "20%", dataType: "number" },
+						{ headerText: "Units in Stock", key: "UnitsInStock", width: "20%", dataType: "number" },
+						{ headerText: "Product Description", key: "ProductDescription", width: "60%", dataType: "string" }
+                    ],
+                    features: [{
+                        name: "Tooltips",
+                        columnSettings: [
+							{ columnKey: "ProductID", allowTooltips: true },
+							{ columnKey: "UnitsInStock", allowTooltips: true },
+							{ columnKey: "ProductDescription", allowTooltips: true }
+                        ],
+                        visibility: "always",
+                        showDelay: 500,
+                        hideDelay: 200
+                    }]
+                });
+
+                $("#grid2").igGrid({
+                    autoGenerateColumns: false,
+                    width: 400,
+                    dataSource: namedData,
+                    fixedHeaders: false,
+                    columns: [
+						{ headerText: "Product ID", key: "ProductID", width: "20%", dataType: "number" },
+						{ headerText: "Units in Stock", key: "UnitsInStock", width: "20%", dataType: "number" },
+						{ headerText: "Product Description", key: "ProductDescription", width: "60%", dataType: "string" }
+                    ],
+                    features: [{
+                        name: "Tooltips",
+                        columnSettings: [
+							{ columnKey: "ProductID", allowTooltips: true },
+							{ columnKey: "UnitsInStock", allowTooltips: true },
+							{ columnKey: "ProductDescription", allowTooltips: true }
+                        ],
+                        showDelay: 500,
+                        hideDelay: 200
+                    }]
+                });
+
+                $("#grid3").igGrid({
+                    autoGenerateColumns: false,
+                    width: 400,
+                    dataSource: namedData,
+                    fixedHeaders: false,
+                    columns: [
+						{ headerText: "Product ID", key: "ProductID", width: "20%", dataType: "number" },
+						{ headerText: "Units in Stock", key: "UnitsInStock", width: "20%", dataType: "number" },
+						{ headerText: "Product Description", key: "ProductDescription", width: "60%", dataType: "string" }
+                    ],
+                    features: [{
+                        name: "Tooltips",
+                        columnSettings: [
+							{ columnKey: "ProductID", allowTooltips: true },
+							{ columnKey: "UnitsInStock", allowTooltips: true },
+							{ columnKey: "ProductDescription", allowTooltips: true }
+                        ],
+                        visibility: "always",
+                        showDelay: 500,
+                        hideDelay: 200,
+                        style: "popover"
+                    }]
+                });
+
+                $("#grid4").igHierarchicalGrid({
+                    autoGenerateColumns: false,
+                    width: "400px",
+                    primaryKey: "ProductID",
+                    dataSource: hierarchicalData,
+                    columns: [
+						{ headerText: "Product ID", key: "ProductID", width: "20%", dataType: "number" },
+						{ headerText: "Name", key: "Name", width: "80%", dataType: "string" }
+                    ],
+                    features: [{
+                        name: "Tooltips",
+                        visibility: "always",
+                        inherit: true
+                    }],
+                    columnLayouts: [{
+                        key: "Features",
+                        width: "100%",
+                        primaryKey: "FeatureID",
+                        foreignKey: "ProductID",
+                        autoGenerateColumns: false,
+                        columns: [
+							{ headerText: "Feature ID", key: "FeatureID", width: "20%", dataType: "number" },
+							{ headerText: "Name", key: "Name", width: "80%", dataType: "string" }
+                        ]
+                    }]
+                });
+
+                var data = [
+                   { "No": 1, "Name": "John Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith", "Age": 45 },
+                   { "No": 2, "Name": "Mary Johnson", "Age": 32 },
+                   { "No": 3, "Name": "Bob Ferguson", "Age": 27 }
+                ];
+
+                $("#grid5").igGrid({
+                    dataSource: data,
+                    primaryKey: "No",
+                    width: "500px",
+                    height: "200px",
+                    features: [
+                        {
+                            name: "Tooltips",
+                            visibility: "always",
+                            style: "popover"
+                        }
+                    ]
+                });
+
+                var i = 0;
+                var northwindProductsJSON = [];
+                for (i = 0 ; i < 100 ; i++) {
+                	northwindProductsJSON.push({ "ID": i, "Name": "Bread " + i, "Description": "Whole grain bread" + i, "ReleaseDate": "\/Date(694224000000)\/", "DiscontinuedDate": "\/Date(1159660800000)\/", "Rating": 4, "Price": "2.5", "Category": { "ID": i % 3, "Name": "Food " + i, "Date": "\/Date(1159660800000)\/" } });
+                }
+                $("#mappedGrid").igGrid({
+					dataSource: data,
+					primaryKey: "No",
+					width: "500px",
+					height: "200px",
+					columns: [
+						{ headerText: "", key: "ID", dataType: "number", width: "200px" },
+						{ headerText: "Name", key: "Name", dataType: "string", width: "200px" },
+						{ headerText: "Description", key: "Description", dataType: "object", width: "200px" },
+						{
+						headerText: "Category", key: "Category", dataType: "object", width: "200px", mapper: function (record) {
+							return record.Category.Name;
+						}
+					}
+                	],
+                	autoGenerateColumns: false,
+                	dataSource: northwindProductsJSON,
+                	features: [
+                        {
+                        	name: "Tooltips",
+                        	visibility: "always",
+                        	style: "popover"
+                        }
+                	]
+                });
+
+				$('#img1').igPopover({
+					direction: "right",
+					position: "start",
+					//closeOnBlur: false,
+					animationDuration: 100,
+					width: 400,
+					height: 300,
+					maxHeight: "450px",
+					maxWidth: "450px",
+					contentTemplate: "<input type='checkbox' onclick='clickMe()' value='Checkbox' /> Infragistics' Logo",
+					headerTemplate: {
+						closeButton: true,
+						title: "No title"
+					},
+					showOn: "mouseenter"
+				});
+
+            }
+
+            module("igGridTooltips");
+
+            // Rendering tests
+            var testId_11 = "igGridTooltips options test 1.1: rendering test";
+			var testId_12 = "igGridTooltips options test 1.2: rendering igPopover test";
+
+            // Options tests
+            var testId_21 = "igGridTooltips options test 2.1: visibility never test";
+            var testId_22 = "igGridTooltips options test 2.2: visibility always test";
+            var testId_23 = "igGridTooltips options test 2.3: visibility overflow test";
+
+            var testId_31 = "igGridTooltips options test 3.1: columns settings test";
+            // Events tests
+            var testId_41 = "igGridTooltips events test 4.1: showing test";
+            var testId_42 = "igGridTooltips events test 4.2: showing cancel test";
+
+            var testId_43 = "igGridTooltips events test 4.3: hiding test";
+            var testId_44 = "igGridTooltips events test 4.4: hiding cancel test";
+            // Position test
+            var testId_51 = "igGridTooltips position test 5.1: tooltip position test";
+            // Values test
+            var testId_61 = "igGridTooltips values test 6.1: values test";
+
+            // Popover test
+            var testId_71 = "igGridTooltips popover test 7.1.: popover test";
+
+            // Destroy test
+            var testId_81 = "igGridTooltips popover test 8.1.: destroy test";
+
+            var testId_91 = "igGridTooltips bug automatization tests 9.1: 159320 - hierarchical tbody event binding";
+
+            // Test showing whether the tooltips are rendered correctly.
+            test(testId_11, 10, function () {
+                ok($('#grid1_tooltips').length > 0, "Widget rendered.");
+                ok($('#grid1_tooltips_content').length > 0, "Widget content container rendered.");
+                ok($('#grid1_tooltips_ruler').length > 0, "Widget ruler rendered.");
+
+                var widget = $('#grid1_tooltips');
+                var widgetContent = $('#grid1_tooltips_content');
+
+                checkClass(widget, 'ui-tooltip');
+                checkClass(widget, 'ui-widget');
+                checkClass(widget, 'ui-corner-all');
+                checkClass(widget, 'ui-widget-content');
+                checkClass(widget, 'ui-iggrid-tooltip');
+
+                checkClass(widgetContent, 'ui-tooltip-content');
+                checkClass(widgetContent, 'ui-iggrid-tooltip-content');
+            });
+
+			// Test showing whether the tooltips are rendered correctly.
+			test(testId_12, 11, function () {
+				stop();
+				$("#img1").igPopover("show");
+				setTimeout(function () {
+					ok($('#grid3_tooltips').length > 0, "Widget grid rendered.");
+					ok($('#img1_popover').length > 0, "Widget popover rendered.");
+
+					var widget = $('#img1_popover');
+					var widgetContent = $('#img1_popover_contentFrame');
+					var arrow = $('#img1_popover_arrow');
+					var title = $('#img1_popover_title');
+					var closeBtn = $('#img1_popover_closeBtn');
+
+					checkClass(widget, 'ui-igpopover');
+					checkClass(widget, 'ui-widget');
+					checkClass(closeBtn, 'ui-icon-closethick');
+					checkClass(closeBtn, 'ui-icon');
+					checkClass(widgetContent, 'ui-widget-content');
+					checkClass(widgetContent, 'ui-corner-all');
+					checkClass(arrow, 'ui-igpopover-arrow-left');
+					checkClass(title, 'ui-igpopover-title');
+
+					ok(widget.is(":visible"), "Popover is visible");
+
+					start();
+				}, 500);
+			});
+
+            // Test showing whether the visibility "never" option works correctly
+            asyncTest(testId_21, function () {
+                $("#grid1").igGridTooltips("option", "visibility", "never");
+                var showTimeOut = $("#grid1").igGridTooltips("option", "showDelay");
+                var target = $("#grid1").children()[2].children[0].children[2];
+                var event = jQuery.Event("mousemove");
+                var pos = getAbsolutePosition(target);
+                event.pageX = pos.X + 3;
+                event.pageY = pos.Y + 3;
+                event.target = target;
+
+                $("#grid1").trigger("mouseenter");
+                $(target).trigger(event);
+
+				setTimeout(function() { 
+                    ok($('#grid1_tooltips').css("display") === "none", "Tooltip not shown!");
+                    start();
+                }, showTimeOut + 500);
+
+                $("#grid1").trigger("mouseleave");
+            });
+
+            // Test showing whether the visibility "always" option works correctly
+            asyncTest(testId_22, function () {
+                $("#grid1").igGridTooltips("option", "visibility", "always");
+                var showTimeOut = $("#grid1").igGridTooltips("option", "showDelay");
+                var target = $("#grid1 tbody tr:first>td");
+                var event = jQuery.Event("mousemove");
+                var pos = getAbsolutePosition(target[1]);
+                event.pageX = pos.X + 3;
+                event.pageY = pos.Y + 3;
+
+                $("#grid1").trigger("mouseenter");
+                $(target).trigger(event);
+
+				setTimeout(function() { 
+                    ok($('#grid1_tooltips').css("display") !== "none", "Tooltip shown!");
+                    start();
+                }, showTimeOut + 500);
+            });
+
+            // Test showing whether the visibility "overflow" option works correctly
+            asyncTest(testId_23, function () {
+                $("#grid1").igGridTooltips("option", "visibility", "overflow");
+
+                var showTimeOut = $("#grid1").igGridTooltips("option", "showDelay");
+                var target1 = $("#grid1 tbody tr:first>td")[2];
+                var target2 = $("#grid2 tbody tr:first>td")[1];
+
+                var event1 = jQuery.Event("mousemove");
+                var pos1 = getAbsolutePosition(target1);
+                event1.pageX = pos1.X + 3;
+                event1.pageY = pos1.Y + 3;
+
+                var event2 = jQuery.Event("mousemove");
+                var pos2 = getAbsolutePosition(target2);
+                event2.pageX = pos2.X + 3;
+                event2.pageY = pos2.Y + 3;
+
+                $("#grid1").trigger("mouseenter");
+                $("#grid2").trigger("mouseenter");
+
+                $(target1).trigger(event1);
+				setTimeout(function() { 
+                    ok($('#grid1_tooltips').css("display") !== "none", "Tooltip shown!");
+				}, showTimeOut + 1000);
+
+                $(target2).trigger(event2);
+				setTimeout(function() { 
+                    start();
+                    ok($('#grid2_tooltips').css("display") === "none", "Tooltip not shown!");
+				}, showTimeOut + 1000);
+            });
+
+            // Test showing whether column settings works.
+            asyncTest(testId_31, function () {
+                $("#grid1 tbody").trigger("mouseleave");
+                setTimeout(function () {
+                    $("#grid1").igGridTooltips("option", "visibility", "always");
+                    var settings = $("#grid1").igGridTooltips("option", "columnSettings");
+                    settings[2].allowTooltips = false;
+                    var settings = $("#grid1").igGridTooltips("option", "columnSettings", settings);
+
+                    var showTimeOut = $("#grid1").igGridTooltips("option", "showDelay");
+                    var target = $("#grid1 tbody tr:first>td")[2];
+                    var event = jQuery.Event("mousemove");
+                    var pos = getAbsolutePosition(target);
+                    event.pageX = pos.X + 3;
+                    event.pageY = pos.Y + 3;
+                    event.target = target;
+
+                    $("#grid1").trigger("mouseenter");
+                    $(target).trigger(event);
+
+					setTimeout(function() {
+                        start();
+                        ok($('#grid1_tooltips').css("display") === "none", "Tooltip not shown!");
+                    }, showTimeOut + 500);
+                }, 500);
+            });
+
+            var cancelS = false;
+            var cancelH = false;
+            $("#grid1").bind({
+				iggridtooltipstooltipshowing : function (event, ui) {
+                    if (cancelS === false) {
+                        return true;
+                    }
+                    return false;
+                },
+				iggridtooltipstooltiphiding : function (event, ui) {
+                    if (cancelH === false) {
+                        return true;
+                    }
+                    return false;
+                }
+            });
+
+            // Showing trigger test.
+            asyncTest(testId_41, function () {
+                var showTimeOut = $("#grid1").igGridTooltips("option", "showDelay");
+                var target = $("#grid1 tbody tr:first>td")[1];
+                var event = jQuery.Event("mousemove");
+                var pos = getAbsolutePosition(target);
+                event.pageX = pos.X + 3;
+                event.pageY = pos.Y + 3;
+                event.target = target;
+
+                $("#grid1").trigger("mouseenter");
+                $(target).trigger(event);
+
+				setTimeout(function() {
+                    start();
+                    ok($('#grid1_tooltips').css("display") !== "none", "Tooltip shown!");
+                }, showTimeOut + 500);
+
+            });
+
+            // Showing cancel test
+            asyncTest(testId_42, function () {
+                var showTimeOut = $("#grid1").igGridTooltips("option", "showDelay");
+                var target = $($("#grid1 tbody tr")[2]).find("td")[1];
+                var event = jQuery.Event("mousemove");
+                var pos = getAbsolutePosition(target);
+                event.pageX = pos.X + 3;
+                event.pageY = pos.Y + 3;
+                event.target = target;
+
+                cancelS = true;
+                $(target).trigger(event);
+
+				setTimeout(function() {
+                    start();
+                    ok($('#grid1_tooltips').css("display") === "none", "Tooltip not shown!");
+                    $("#grid1").unbind("iggridtooltipstooltipshowing");
+                }, showTimeOut + 500);
+            });
+
+            // Hiding trigger test
+            asyncTest(testId_43, function () {
+                var showTimeOut = $("#grid1").igGridTooltips("option", "showDelay");
+
+                $("#grid1").trigger("mouseleave");
+
+				setTimeout(function() {
+                    start();
+                    ok($('#grid1_tooltips').css("display") === "none", "Tooltip shown!");
+                }, showTimeOut + 500);
+            });
+
+            // Hiding cancel test
+            asyncTest(testId_44, function () {
+                var showTimeOut = $("#grid1").igGridTooltips("option", "showDelay");
+                var target = $("#grid1 tbody tr:first>td")[1];
+                var event = jQuery.Event("mousemove");
+                var pos = getAbsolutePosition(target);
+                event.pageX = pos.X + 3;
+                event.pageY = pos.Y + 3;
+                event.target = target;
+
+                $("#grid1").trigger("mouseenter");
+                $(target).trigger(event);
+
+				setTimeout(function() {
+                    $("#grid1").trigger("mouseleave");
+                    cancelH = true;
+
+					setTimeout(function() {
+                        start();
+                        ok($('#grid1_tooltips').css("display") !== "none", "Tooltip not shown!");
+                        $("#grid1").unbind("iggridtooltipstooltiphiding");
+                    }, showTimeOut + 500);
+                }, showTimeOut + 500);
+            });
+
+            // Position Test
+            asyncTest(testId_51, function () {
+                $("#grid1").trigger("mouseleave");
+
+                var showTimeOut = $("#grid1").igGridTooltips("option", "showDelay");
+                var target = $($("#grid1 tbody tr")[2]).find("td")[1];
+                var event = jQuery.Event("mousemove");
+                var pos = getAbsolutePosition(target);
+                event.pageX = pos.X + 3;
+                event.pageY = pos.Y + 3;
+                event.target = target;
+
+                $("#grid1").trigger("mouseenter");
+                $(target).trigger(event);
+
+				setTimeout(function() {
+                    var target = $($("#grid1 tbody tr")[2]).find("td")[1];
+                    var pos = getAbsolutePosition(target);
+
+                    ok($('#grid1_tooltips').offset().left === pos.X + 13, "Tooltip X correct!");
+                    ok($('#grid1_tooltips').offset().top === pos.Y + 18, "Tooltip Y correct!");
+
+                    var target = $($("#grid1 tbody tr")[3]).find("td")[1];
+                    var event = jQuery.Event("mousemove");
+                    var pos = getAbsolutePosition(target);
+                    event.pageX = pos.X + 3;
+                    event.pageY = pos.Y + 3;
+                    event.target = target;
+
+                    $(target).trigger(event);
+
+					setTimeout(function() {
+                        var target = $($("#grid1 tbody tr")[3]).find("td")[1];
+                        var pos = getAbsolutePosition(target);
+
+                        ok($('#grid1_tooltips').offset().left === pos.X + 13, "Tooltip X correct!");
+                        ok($('#grid1_tooltips').offset().top === pos.Y + 18, "Tooltip Y correct!");
+
+                        var target = $($("#grid1 tbody tr")[3]).find("td")[0];
+                        var event = jQuery.Event("mousemove");
+                        var pos = getAbsolutePosition(target);
+                        event.pageX = pos.X + 3;
+                        event.pageY = pos.Y + 3;
+                        event.target = target;
+
+                        $(target).trigger(event);
+
+						setTimeout(function() {
+                            start();
+                            var target = $($("#grid1 tbody tr")[3]).find("td")[0];
+                            var pos = getAbsolutePosition(target);
+                            ok($('#grid1_tooltips').offset().left === pos.X + 13, "Tooltip X correct!");
+                            ok($('#grid1_tooltips').offset().top === pos.Y + 18, "Tooltip Y correct!");
+                        }, showTimeOut + 500);
+                    }, showTimeOut + 500);
+                }, showTimeOut + 500);
+            });
+
+            // Values Test
+            asyncTest(testId_61, function () {
+                $("#grid1").trigger("mouseleave");
+
+                var showTimeOut = $("#grid1").igGridTooltips("option", "showDelay");
+                var target = $($("#grid1 tbody tr")[1]).find("td")[1];
+                var event = jQuery.Event("mousemove");
+                var pos = getAbsolutePosition(target);
+                event.pageX = pos.X + 3;
+                event.pageY = pos.Y + 3;
+                event.target = target;
+
+                $("#grid1").trigger("mouseenter");
+                $(target).trigger(event);
+
+				setTimeout(function() {
+                    ok($('#grid1_tooltips').children()[0].textContent === "15", "Tooltip value 15 correct!");
+                    target = $($("#grid1 tbody tr")[2]).find("td")[1];
+                    event = jQuery.Event("mousemove");
+                    pos = getAbsolutePosition(target);
+                    event.pageX = pos.X + 3;
+                    event.pageY = pos.Y + 3;
+                    event.target = target;
+
+                    $(target).trigger(event);
+
+					setTimeout(function() {
+                        ok($('#grid1_tooltips').children()[0].textContent === "4.356", "Tooltip value 4.356 correct!");
+                        target = $($("#grid1 tbody tr")[2]).find("td")[0];
+                        event = jQuery.Event("mousemove");
+                        pos = getAbsolutePosition(target);
+                        event.pageX = pos.X + 3;
+                        event.pageY = pos.Y + 3;
+                        event.target = target;
+
+                        $(target).trigger(event);
+
+						setTimeout(function() {
+                            start();
+                            ok($('#grid1_tooltips').children()[0].textContent === "3", "Tooltip value 3 correct!");
+                        }, showTimeOut + 500);
+                    }, showTimeOut + 500);
+                }, showTimeOut + 500);
+            });
+
+
+            // Popover Test
+            asyncTest(testId_71, function () {
+                var showTimeOut = $("#grid3").igGridTooltips("option", "showDelay");
+                var target = $($("#grid3 tbody tr")[2]).find("td")[2]; // 3rd row 3rd cell
+                var event = jQuery.Event("mousemove");
+                var pos = getAbsolutePosition(target);
+                event.pageX = pos.X + 3;
+                event.pageY = pos.Y + 3;
+                event.target = target;
+
+                $("#grid3").trigger("mouseenter");
+                $(target).trigger(event);
+				setTimeout(function() {
+                    ok($('#grid3_tooltips').css("display") !== "none", "Popover not shown!");
+                    ok($('#grid3_tooltips_popover').css("display") !== "none", "Popover not shown!");
+                    ok($('#rid3_tooltips_popover_contentFrame').css("display") !== "none", "Popover not shown!");
+                    ok($('#grid3_tooltips_popover_closeBtn').css("display") !== "none", "Popover doesn't have close button!");
+                    ok($('#grid3_toogrid3_tooltips_popover_contentInnerltips').css("display") !== "none", "Popover not shown!");
+                    ok($('#grid3_tooltips_popover_arrow').css("display") !== "none", "Popover not shown!");
+                    checkClass($('#grid3_tooltips_popover_arrow'), 'ui-igpopover-arrow-top');
+                    //					$('#grid3_tooltips_popover_closeBtn').trigger("click");
+					//setTimeout(function() {
+                        start();
+                        //						ok($('#grid3_tooltips_popover').css("display") === "none", "Popover shown after close buttons is clicked!");
+					//}, 200);
+                }, showTimeOut + 500);
+            });
+
+            test(testId_81, function () {
+                $("#grid1").igGridTooltips("destroy");
+                $("#grid3").igGridTooltips("destroy");
+
+                ok($('#grid1_tooltips').length === 0, "Widget not destroyed");
+                ok($('#grid1_tooltips_container').length === 0, "Widget not destroyed");
+                ok($('#grid1_tooltips_ruler').length === 0, "Widget not destroyed");
+
+                ok($('#grid3_tooltips').length === 0, "Popover not shown!");
+                ok($('#grid3_tooltips_popover').length === 0, "Popover not shown!");
+                ok($('#rid3_tooltips_popover_contentFrame').length === 0, "Popover not shown!");
+                ok($('#grid3_tooltips_popover_closeBtn').length === 0, "Popover doesn't have close button!");
+                ok($('#grid3_toogrid3_tooltips_popover_contentInnerltips').length === 0, "Popover not shown!");
+                ok($('#grid3_tooltips_popover_arrow').length === 0, "Popover not shown!");
+            });
+
+            test(testId_91, 2, function () {
+                var grid = $("#grid4"),
+					counter = 0,
+					rhandler = function (evt, ui) {
+						var target = grid.find("tbody:last").find(">tr:first>td:last"),
+							event = jQuery.Event("mousemove"),
+							pos = getAbsolutePosition(target[0]);
+					    event.pageX = pos.X + 3;
+					    event.pageY = pos.Y + 3;
+					    event.target = target;
+					    grid.trigger("mouseenter");
+					    target.trigger(event);
+					},
+					thandler = function (evt, ui) {
+					    if (counter === 0) {
+					        start();
+					        strictEqual(ui.tooltip, "Feature", "correct tooltip shown after expand");
+					        counter++;
+					        stop();
+					        var target = grid.find("tbody>tr:first>td:last"),
+								event = jQuery.Event("mousemove"),
+								pos = getAbsolutePosition(target[0]);
+					        event.pageX = pos.X + 3;
+					        event.pageY = pos.Y + 3;
+					        event.target = target;
+					        grid.trigger("mouseenter");
+					        target.trigger(event);
+					        setTimeout(function () {
+					            // timeout after which we won't wait for the second tooltip but continue with tests
+					            if ($("div[id^='grid4'][role='tooltip']:visible").length === 1) {
+					                start();
+					            }
+							}, 1000);
+					    } else if (counter === 1) {
+					        start();
+					        strictEqual(ui.tooltip, "Pr1", "correct tooltip shown after expand");
+					    }
+					}
+				//grid.bind("ighierarchicalgridrowexpanded", rhandler);
+                grid.bind("iggridtooltipstooltipshown", thandler);
+                stop();
+				grid.igHierarchicalGrid("expand", grid.find("tr[data-id='1']"), rhandler);
+            });
+
+            //bug 185813:Popover tooltip appears on the bottom of the cell only if the bottom part is hidden because of the grid's height.
+            test("Verify tooltip position when cell height is larger than the available grid height", function () {
+                var showTimeOut = $("#grid5").igGridTooltips("option", "showDelay");
+                var target = $($("#grid5 tbody tr")[0]).find("td")[1]; // 0 row 2nd cell
+                var event = jQuery.Event("mousemove");
+                var pos = getAbsolutePosition(target);
+                event.pageX = pos.X + 3;
+                event.pageY = pos.Y + 3;
+                event.target = target;
+
+                $("#grid5").trigger("mouseenter");
+                $(target).trigger(event);
+                stop();
+			    stop();
+                //wait for tooltip to show
+                setTimeout(function () {
+                    start();
+
+                    var expectedPositionTop = $("#grid5_scroll").offset().top + $("#grid5_scroll").outerHeight();
+                    var positionTop = $("#grid5_tooltips_popover").position().top;
+                    ok(positionTop + 1 > expectedPositionTop && positionTop - 1 < expectedPositionTop, "The expected top position of the popover is:" + expectedPositionTop + ". Actual top position:" + positionTop);
+
+                }, showTimeOut + 500);
+            });
+
+            test("Test tooltips on cell from mapped column", function () {
+            	var showTimeOut = $("#mappedGrid").igGridTooltips("option", "showDelay");
+            	var target = $($("#mappedGrid tbody tr")[0]).find("td")[3]; // 0 row 3rd cell
+            	var event = jQuery.Event("mousemove");
+            	var pos = getAbsolutePosition(target);
+            	event.pageX = pos.X + 3;
+            	event.pageY = pos.Y + 3;
+            	event.target = target;
+
+            	$("#mappedGrid").trigger("mouseenter");
+            	$(target).trigger(event);
+            	stop();
+            	//wait for tooltip to show
+            	setTimeout(function () {
+            		start();
+            		var tooltipsText = $("#mappedGrid_tooltips_popover").text();
+            		equal(tooltipsText, "Food 0", "Ensure tooltips show the mapped value.");
+            	}, showTimeOut + 500);
+            });
+
+            //bug 186350: Popover tooltip appears below the grid even when there's not enough space on the page
+            test("Verify tooltip position when there's not enough space below the grid to show the tooltip", function () {
+                stop();
+                //destroy grid
+                $("#grid5").igGrid("destroy");
+
+                setTimeout(function () {
+                    var data = [
+                { "No": 1, "Name": "John Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith", "Age": 45 },
+                { "No": 2, "Name": "Mary Johnson", "Age": 32 },
+                { "No": 3, "Name": "Bob Ferguson", "Age": 27 }
+                    ];
+                    //recreate grid
+                    $("#grid5").igGrid({
+                        dataSource: data,
+                        primaryKey: "No",
+                        width: "500px",
+                        height: "200px",
+                        features: [
+                            {
+                                name: "Tooltips",
+                                visibility: "always",
+                                style: "popover"
+                            }
+                        ]
+                    });
+
+                    setTimeout(function () {
+                        //move grid to bottom
+                        $("#grid5_container").offset({ top: 1000, left: 0 });
+                        //scroll to bottom
+			            $(document).scrollTop(1000);
+
+                        var showTimeOut = $("#grid5").igGridTooltips("option", "showDelay");
+                        var target = $($("#grid5 tbody tr")[0]).find("td")[1]; // 0 row 2nd cell
+                        var event = jQuery.Event("mousemove");
+                        var pos = getAbsolutePosition(target);
+                        event.pageX = pos.X + 3;
+                        event.pageY = pos.Y + 3;
+                        event.target = target;
+
+                        $("#grid5").trigger("mouseenter");
+                        $(target).trigger(event);
+
+                        //wait for tooltip to show
+                        setTimeout(function () {
+                            start();
+
+                            var expectedPositionTop = $("#grid5_scroll").offset().top - $("#grid5_tooltips_popover").height();
+                            var positionTop = $("#grid5_tooltips_popover").position().top;
+                            ok(positionTop + 1 > expectedPositionTop && positionTop - 1 < expectedPositionTop, "The expected top position of the popover is:" + expectedPositionTop + ". Actual top position:" + positionTop);
+
+                        }, showTimeOut + 500);
+                    }, 100);
+                }, 100);
+            });
+
+            //bug 186400
+            test("Verify tooltip position when only small part of the column is shown and style visibility is popover", function () {
+                //change col width so that there's a horizontal scrollbar
+                stop();
+                //destroy grid
+                $("#grid5").igGrid("destroy");
+
+                setTimeout(function () {
+                    var data = [
+                { "No": 1, "Name": "John Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith", "Age": 45 },
+                { "No": 2, "Name": "Mary Johnson", "Age": 32 },
+                { "No": 3, "Name": "Bob Ferguson", "Age": 27 }
+                    ];
+                    //recreate grid
+                    $("#grid5").igGrid({
+                        dataSource: data,
+                        primaryKey: "No",
+                        width: "150px",
+                        height: "200px",
+                        columns: [
+                            { headerText: "No", key: "No", dataType: "number", hidden: false, width: 100 },
+                            { headerText: "Name", key: "Name", dataType: "string", hidden: false, width: 200 },
+                            { headerText: "Age", key: "Age", dataType: "number", hidden: false, width: 100 }
+                        ],
+                        features: [
+                            {
+                                name: "Tooltips",
+                                visibility: "always",
+                                style: "popover"
+                            }
+                        ]
+                    });
+			        setTimeout(function () {
+                    var showTimeOut = $("#grid5").igGridTooltips("option", "showDelay");
+                    var target = $($("#grid5 tbody tr")[0]).find("td")[1]; // 0 row 2nd cell
+                    var event = jQuery.Event("mousemove");
+                    var pos = getAbsolutePosition(target);
+                    event.pageX = pos.X + 3;
+                    event.pageY = pos.Y + 3;
+                    event.target = target;
+
+                    $("#grid5").trigger("mouseenter");
+                    $(target).trigger(event);
+                    //wait for the tooltip to show
+                    setTimeout(function () {
+                        start();
+                    	// M.P.: Calculating the midpoint of the visible part of the second column to equals the midpoint of the tooltip.
+                        var expectedPos = parseInt($("#grid5").igGrid("option", "columns")[0].width) + ((parseInt($("#grid5").igGrid("option", "width")) - parseInt($("#grid5").igGrid("option", "columns")[0].width)) / 2);
+                        var actualPos = $("#grid5_tooltips_popover").position().left + ($("#grid5_tooltips_popover").width() / 2) - $("#grid5").igGrid("container").offset().left;
+                        ok(expectedPos + 1 > actualPos && expectedPos - 1 < actualPos, "The tooltip should be positioned over the visible part of the cell. Actual left:" + actualPos + ", Expected:" + expectedPos);
+                    }, showTimeOut + 500);
+                }, 200);
+			    },100);
+            });
+
+        	//bug 187462: Tooltip does not show all the content if the cell has a long text with popover style
+            test("Test showing tooltip with long text with popover style", function () {
+            	stop();
+
+            	var ds = [
+				{ "_rowId": 1, col1: "aaaaaaaaaabbbbbbbbbbccccccccccddddddddddeeeeeeeeeeffffffffffgggggggggghhhhhhhhhhiiiiiiiiiijjjjjjjjjjkkkkkkkkkkllllllllllmmmmmmmmmmnnnnnnnnnnooooooooooppppppppppqqqqqqqqqqrrrrrrrrrrssssssssssttttttttttuuuuuuuuuuvvvvvvvvvvwwwwwwwwwwxxxxxxxxxxyyyyyyyyyyzzzzzzzzzz1aaaaaaaaaabbbbbbbbbbccccccccccddddddddddeeeeeeeeeeffffffffffgggggggggghhhhhhhhhhiiiiiiiiiijjjjjjjjjjkkkkkkkkkkllllllllllmmmmmmmmmmnnnnnnnnnnooooooooooppppppppppqqqqqqqqqqrrrrrrrrrrssssssssssttttttttttuuuuuuuuuuvvvvvvvvvvwwwwwwwwwwxxxxxxxxxxyyyyyyyyyyzzzzzzzzzz2", col2: false },
+				{ "_rowId": 2, col1: "abc", col2: false },
+				{ "_rowId": 3, col1: "abc", col2: false }
+            	];
+            	$("#grid5").igGrid("destroy");
+            	setTimeout(function () {
+            		$("#grid5").igGrid({
+            			autoGenerateColumns: true,
+            			width: "100%",
+            			dataSource: ds,
+            			primaryKey: "_rowId",
+            			autoCommit: true,
+            			features: [
+							{
+								name: "Tooltips",
+								style: "popover",
+								visibility: "always"
+							}
+
+            			]
+            		});
+            		var showTimeOut = $("#grid5").igGridTooltips("option", "showDelay");
+            		var target = $($("#grid5 tbody tr")[0]).find("td")[1]; // 0 row 2nd cell
+            		var event = jQuery.Event("mousemove");
+            		var pos = getAbsolutePosition(target);
+            		event.pageX = pos.X + 3;
+            		event.pageY = pos.Y + 3;
+            		event.target = target;
+
+            		$("#grid5").trigger("mouseenter");
+            		$(target).trigger(event);
+            		//wait for the tooltip to show
+            		setTimeout(function () {
+            			start();
+            			ok($("#grid5_tooltips_popover_contentInner").height() <= $("#grid5_tooltips_popover_contentFrame").height(), "Popover content should be fully visible");
+            			}, showTimeOut + 500);
+            	}, 400);
+            });
+            
+        	//bug 217827: igTooltips makes the igPaging element moves on hover
+            test("Test showing tooltip with long text with popover style", function () {
+
+            	stop();
+
+            	$("#gridContainer").append("<table id='grid_Withpager'><table>");
+            	var ds = [
+				{ "_rowId": 1, col1: "aaaaaaaaaabbbbbbbbbbccccccccccddddddddddeeeeeeeeeeffffffffffgggggggggghhhhhhhhhhiiiiiiiiiijjjjjjjjjjkkkkkkkkkkllllllllllmmmmmmmmmmnnnnnnnnnnooooooooooppppppppppqqqqqqqqqqrrrrrrrrrrssssssssssttttttttttuuuuuuuuuuvvvvvvvvvvwwwwwwwwwwxxxxxxxxxxyyyyyyyyyyzzzzzzzzzz1aaaaaaaaaabbbbbbbbbbccccccccccddddddddddeeeeeeeeeeffffffffffgggggggggghhhhhhhhhhiiiiiiiiiijjjjjjjjjjkkkkkkkkkkllllllllllmmmmmmmmmmnnnnnnnnnnooooooooooppppppppppqqqqqqqqqqrrrrrrrrrrssssssssssttttttttttuuuuuuuuuuvvvvvvvvvvwwwwwwwwwwxxxxxxxxxxyyyyyyyyyyzzzzzzzzzz2", col2: false },
+				{ "_rowId": 2, col1: "abc", col2: false },
+				{ "_rowId": 3, col1: "abc", col2: false }
+            	];
+            	$("#grid_Withpager").igGrid({
+            		autoGenerateColumns: true,
+            		width: "100%",
+            		showFooter: true,
+            		dataSource: ds,
+            		primaryKey: "_rowId",
+            		autoCommit: true,
+            		features: [
+						{
+							name: "Tooltips",
+							visibility: "overflow"
+						},
+						{
+							name: "Paging",
+							pageSize: 3
+						}
+            		]
+            	});
+
+            	setTimeout(function () {
+            		var showTimeOut = $("#grid_Withpager").igGridTooltips("option", "showDelay");
+            		var target = $($("#grid_Withpager tbody tr")[0]).find("td")[1]; // 0 row 2nd cell
+            		var event = jQuery.Event("mousemove");
+            		var pos = getAbsolutePosition(target);
+            		event.pageX = pos.X + 3;
+            		event.pageY = pos.Y + 3;
+            		event.target = target;
+
+            		var containerHeight = $("#grid_Withpager_container").height();
+            		$("#grid_Withpager").trigger("mouseenter");
+            		$(target).trigger(event);
+            		//wait for the tooltip to show
+            		setTimeout(function () {
+            			start();
+            			equal($("#grid_Withpager_container").height(), containerHeight, "Container height should not change when a tooltip is shown.");
+            		}, showTimeOut + 500);
+            	}, 200);
+            });
+
+        	//bug 215732
+            test("Test if popover shows when when the text has an ellipsis", function () {
+
+            	$("#gridContainer").append("<table id='grid_Ellipsis'><table>");
+            	var data = [
+				 { "i": 1, "Name": "John Smith", "Age": 45.343455 },
+				 { "i": 2, "Name": "Mary Johnson", "Age": 32.2353442 },
+				 { "i": 3, "Name": "Bob Ferguson", "Age": 27.234345 }];
+
+            	$("#grid_Ellipsis").igGrid({
+					dataSource: data,
+					height: 500,
+					rowVirtualization: true,
+					columns: [
+						{ headerText: "i", key: "i", dataType: "number", width: 200 },
+						{ headerText: "Age", key: "Age", dataType: "number", width: 45, formatter: function (num) { return num.toFixed(3); } },
+						{ headerText: "Name", key: "Name", dataType: "string", width: 80 },
+					],
+					features: [
+						{
+							name: "Tooltips",
+							columnSettings: [
+							   { columnKey: "Age", allowTooltips: true },
+							   { columnKey: "Name", allowTooltips: true }
+							],
+							cursorLeftOffset: 10,
+							cursorTopOffset: 15,
+							fadeTimespan: 150,
+							hideDelay: 300,
+							inherit: false,
+							showDelay: 0,
+							style: "tooltip",
+							visibility: "overflow"
+						}
+					]
+            	});
+
+            	stop();
+
+            	setTimeout(function () {
+            		var target = $($("#grid_Ellipsis tbody tr")[1]).find("td")[1]; // 1 row 2nd cell
+            		var event = jQuery.Event("mousemove");
+            		var pos = getAbsolutePosition(target);
+            		event.pageX = pos.X + 3;
+            		event.pageY = pos.Y + 3;
+            		event.target = target;
+
+            		$("#grid_Ellipsis").trigger("mouseenter");
+            		$(target).trigger(event);
+            		setTimeout(function () {
+            			start();
+            			ok($("#grid_Ellipsis_tooltips:visible").length > 0, "Popover should be visible for overflown cell content");
+            		}, 500);
+            	}, 200);
+
+			});
+
+			module("Popover specific tests", {
+				setup: function () {
+					stop();
+					$("#testarea").append("<table id='grid'></table>");
+					$("#grid").igGrid({
+						autoGenerateColumns: false,
+						width: 1150,
+						height: 550,
+						columns: [
+							{ headerText: "Product ID", key: "ProductID", dataType: "number", width: 100 },
+							{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", width: 150 },
+							{ headerText: "Product Description", key: "ProductDescription", dataType: "string", width: 150 },
+							{ headerText: "Unit Price", key: "UnitPrice", dataType: "string", width: 150 },
+							{ headerText: "Date Added", key: "DateAdded", dataType: "string", width: 150 },
+							{ headerText: "Date Second", key: "DateSecond", dataType: "string", width: 150 },
+							{ headerText: "Unit Sold", key: "DateSold", dataType: "string", width: 150 },
+							{ headerText: "Unit Removed", key: "DateRemoved", dataType: "string", width: 150 }
+						],
+						defaultColumnWidth: 140,
+						columns: columnDefinitions,
+						features: [
+						{
+							name: "Tooltips",
+							visibility: "always",
+							style: "popover"
+						}
+						],
+						dataSource: namedData1,
+						responseDataKey: "ProductID"
+					});
+
+					setTimeout(function () { start(); }, 200);
+
+				},
+				teardown: function () {
+					$("#testarea").empty();
+				}
+			});
+
+			// bug 192052
+			test("Test tooltips popover when it is positioned to the left", function () {
+				var showTimeOut, target, event, pos, delta;
+
+				showTimeOut = $("#grid").igGridTooltips("option", "showDelay");
+				target = $($("#grid tbody tr")[1]).find("td")[6];
+				event = jQuery.Event("mousemove");
+				pos = getAbsolutePosition(target);
+				event.pageX = pos.X + 3;
+				event.pageY = pos.Y + 3;
+				event.target = target;
+
+				$("#grid_tooltips").igPopover({ direction: "left" });
+				$("#grid").trigger("mouseenter");
+				$(target).trigger(event);
+
+				stop();
+				setTimeout(function () {
+					popover = $("#grid_tooltips_popover");
+					popoverMidpoint = popover.position().top + popover.height() / 2;
+					delta = Math.abs(popover.position().left + popover.width() - $(target).position().left);
+					//popover should be shown to left
+					ok(delta <= 11, "Horizontal position is correct");
+					ok($(target).offset().top < popoverMidpoint, "Popover's midpoint should be bellow the top of the target");
+					ok(popoverMidpoint < $(target).offset().top + $(target).height(), "Popover's midpoint should be bellow the bottom of the target");
+					start();
+				}, showTimeOut + 200);
+            });
+
+			//bug 221185
+
+            test("Test if cell’s tooltip appears in the right position if the window is scrolled to the right.", function () {
+				stop();
+            	$("#gridContainer").prepend("<table id='grid_window'><table>");
+            	var data = [
+				 { "i": 1, "Name": "John Smith", "Age": 45.343455 },
+				 { "i": 2, "Name": "Mary Johnson", "Age": 32.2353442 },
+				 { "i": 3, "Name": "Bob Ferguson", "Age": 27.234345 }];
+
+            	$("#grid_window").igGrid({
+            		dataSource: data,
+					height: 600,
+            		width: $(window).width() + 1000,
+            		columns: [
+						{ headerText: "i", key: "i", dataType: "number" },
+						{ headerText: "Age", key: "Age", dataType: "number"},
+						{ headerText: "Name", key: "Name", dataType: "string" }
+            		],
+            		features: [
+						{
+							name: "Tooltips",
+							visibility: "always"
+						}
+            		]
+            	});
+
+            	setTimeout(function(){
+					//scroll the cell in view
+            		$($("#grid_window tbody tr")[2]).find("td")[2].scrollIntoView();
+					var showTimeOut = $("#grid_window").igGridTooltips("option", "showDelay");
+					var target = $($("#grid_window tbody tr")[2]).find("td")[2]; //3rd row 3rd cell
+					var event = jQuery.Event("mousemove");
+					var pos = getAbsolutePosition(target);
+					event.pageX = pos.X + 3;
+					event.pageY = pos.Y + 3;
+					event.target = target;
+					$(target).trigger(event);
+					setTimeout(function () {
+						start();
+						//check position
+						var target = $($("#grid_window tbody tr")[2]).find("td")[2]; //3rd row 3rd cell
+						var pos = getAbsolutePosition(target);
+						ok($('#grid_window_tooltips').offset().left === pos.X + 13, "Tooltip X correct!");
+						ok($('#grid_window_tooltips').offset().top === pos.Y + 18, "Tooltip Y correct!");
+
+						$('#grid_window').igGrid("destroy");
+					}, showTimeOut + 500);
+				},200);
+
+			});
+
+            function checkClass(cont, classToCheck) {
+                ok(cont.hasClass(classToCheck), 'The control with id: ' + cont[0].id + ' does not contain the class: ' + classToCheck);
+            }
+
+            function getAbsolutePosition(element) {
+                var position = { X: 0, Y: 0 };
+                var cElement = element;
+
+                while (cElement !== null) {
+                    position.X += cElement.offsetLeft;
+                    position.Y += cElement.offsetTop;
+
+                    cElement = cElement.offsetParent;
+                }
+
+                return position;
+            }
+        });
+
+    </script>
+</head>
+<body>
+    <div style="float: right; width: 400px; overflow: auto;">
+        <h1 id="qunit-header">Test results</h1>
+        <h2 id="qunit-banner"></h2>
+        <h2 id="qunit-userAgent"></h2>
+        <ol id="qunit-tests"></ol>
+    </div>
+    <div style="float: left;" id="gridContainer">
+
+		<div id="testarea">
+		</div>
+
+        <table id="grid5"></table>
+        <table id="grid1"></table>
+        <table id="grid2"></table>
+        <table id="grid3"></table>
+        <table id="grid4"></table>
+		<table id="mappedGrid"></table>
+		<img id="img1" src='http://www.infragistics.com/assets/images/logo.png' title="Default title" alt="ALT text for the IG logo" />
+
+
+    </div>
+</body>
+</html>

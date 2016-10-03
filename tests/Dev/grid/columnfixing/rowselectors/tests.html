@@ -1,0 +1,427 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<title>Column Fixing with RowSelectors</title>
+	<link type="text/css" href="../../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" /> 
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" /> 
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" /> 
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery/dist/jquery.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery-tmpl/jquery.tmpl.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery-ui/jquery-ui.js"></script>
+
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.dataSource-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
+
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.dataSource.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.templating.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.shared.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.popover.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.editors.js"></script>
+
+	<!--<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.framework.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.featurechooser.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.paging.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.hiding.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.filtering.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.multicolumnheaders.js"></script>
+		<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.selection.js"></script>
+		<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.rowselectors.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.columnfixing.js"></script>-->
+	
+	<!--The control source is instrumented and used by the Istnabul to generated code coverage. 
+	To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instrument'. -->
+
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.framework.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.featurechooser.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.paging.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.hiding.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.filtering.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.multicolumnheaders.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.selection.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.rowselectors.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.columnfixing.js"></script>
+
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.js"></script>
+	<script type="text/javascript" src="../basicTest.js"></script>
+	<style>
+		body {
+			font-size: 0.75em;
+		}
+	</style>
+
+	<script type="text/javascript">
+		$(document).ready(function () {
+			var initialized = false;
+			function loadTestbeds() {
+				// Grid with fixed headers
+				$("#grid1").igGrid({
+					autoGenerateColumns: false,
+					columns: $.extend(true, [], gridColumns),
+					primaryKey: 'ProductID',
+					dataSource: $.extend(true, [], namedData),
+					width: '800px',
+					height: '300px',
+					fixedHeaders: false,
+					features: [
+						{
+							name: 'ColumnFixing'
+						},
+						{
+							name: 'Selection'
+						},
+						{
+							name: 'RowSelectors'
+						}
+					]
+				});
+				// grid unfixed headers
+				$("#grid2").igGrid({
+					virtualization: false,
+					autoGenerateColumns: false,
+					columns: $.extend(true, [], gridColumns),
+					primaryKey: 'ProductID',
+					dataSource: $.extend(true, [], namedData),
+					width: '800px',
+					height: '300px',
+					features: [
+						{
+							name: 'ColumnFixing',
+							fixNondataColumns: false
+						},
+						{
+							name: 'Selection'
+						},
+						{
+							name: 'RowSelectors'
+						}
+					]
+				});
+			}
+			module("igGridColumnFixing with RowSelectors", {
+				setup: function() {
+					//pause testing until grids are initialized
+					if (!initialized) {
+						stop();
+						loadTestbeds();
+						setTimeout(function () { start(); }, 100);
+						initialized = true;
+					}
+				},
+				teardown: function() {
+				}
+			});
+			var testId_1 = "Grid1(dataskip is true by default) test rendering";
+			var testId_2 = "Grid1(dataskip is true) test selection rows(with keyboard navigation).";
+			var testId_3 = "Grid1(dataskip is true) unfix all columns - test unfixNonDataColumns.";
+			var testId_4 = "Grid2(dataskip is false) test selection rows(with keyboard navigation).";
+			var testId_5 = "Grid3(dataskip is true by default) test selection rows when clicking on checkbox.";
+			var testId_6 = "Grid3 test row selectors, fixed column and hidden column when there are MCH";
+			// test grid with fixedHeaders: false and dataskip columns to be by default true. Main scenarios are:
+			// 1. Whether nondata columns(row selector column) is properly rendered in fixed area
+			// 2. Selecting first row
+			// 3. Fix first column
+			// 4. Selecting row
+			// 5. Unfixing column and checking whether nondata column is properly rendered in fixed area
+			// 6. Selecting another row
+			test(testId_1, function () {
+				var $tbody, $fixedTBody;
+				var id = 'grid1';
+				$.ig.testingCF.testFixedColumns(id, 'Test after filtering ProductID with 1.', [], 1);
+				$.ig.testingCF.fixColumns(id, ['UnitsInStock', 'ProductID']);
+				stop();
+				setTimeout(function () {
+					$.ig.testingCF.testFixedColumns(id, 'Test after filtering ProductID with 1.', ['UnitsInStock', 'ProductID'], 1);
+					start();
+				}, 400);
+			});
+			// test grid with fixedHeaders: true and dataskip columns to be unfixed. Main scenarios are:
+			// 1. Fixing first column and properly sync between fixed and unfixed area when scrolling
+			// 2. Selecting first row
+			// 3. Fix first column
+			// 4. Unfixing the first column - testing whether non data columns are part of unfixed area
+			// 5. Selecting another row 
+			test(testId_2, function () {
+				var id = 'grid1';
+				selectRow(id, 1);
+				testRowSelector(id, 1);
+				selectRow(id, 5);
+				testRowSelector(id, 5);
+				$.ig.testingCF.emulateKeyDown("up", false, false, getRow(id, 5)[0]);
+				testRowSelector(id, 4);
+				selectRow(id, 0);
+				$.ig.testingCF.emulateKeyDown("up", false, false, getRow(id, 0)[0]);
+				testRowSelector(id, 19);
+			});
+			test(testId_3, function () {
+				var $tbody, $fixedTBody;
+				var id = 'grid1';
+				$.ig.testingCF.unfixColumns(id, ['UnitsInStock', 'ProductID']);
+				stop();
+				setTimeout(function () {
+					var $grid = $('#' + id);
+					$.ig.testingCF.testFixedColumns(id, 'Test after filtering ProductID with 1.', [], 1);
+					// test fixNonDataColumns
+					equal($grid.igGrid('hasFixedDataSkippedColumns'), true, 'Test has fixed data skip columns');
+					$grid.igGridColumnFixing('unfixDataSkippedColumns');
+					equal($grid.igGrid('hasFixedDataSkippedColumns'), false, 'Test has fixed data skip columns');
+					w = 0;
+					$grid.find('>colgroup>col').each(function (ind, col) { w += parseFloat(col.style.width); });
+					equal(w, parseFloat($grid[0].style.width), 'Test grid table width');
+					equal($('#' + id + '_mainFixedContainer').length, 0, "There should not be rendered main fixed container");
+					$grid.igGridColumnFixing('fixDataSkippedColumns');
+					$.ig.testingCF.testFixedColumns(id, 'Test after filtering ProductID with 1.', [], 1);
+					start();
+				}, 400);
+			});
+			test(testId_4, function () {
+				var $tbody, $fixedTBody;
+				var id = 'grid2';
+				$.ig.testingCF.resetColumnsCollections();
+				$.ig.testingCF.fixColumns(id, ['UnitsInStock']);
+				stop();
+				setTimeout(function () {
+					$.ig.testingCF.testFixedColumns(id, 'Test after filtering ProductID with 1.', ['UnitsInStock'], 1);
+
+					selectRow(id, 1);
+					testRowSelector(id, 1);
+					$.ig.testingCF.emulateKeyDown("down", false, false, getRow(id, 1)[0]);
+					testRowSelector(id, 2);
+					
+					start();
+				}, 400);
+			});
+			//workitem: 159748, 214304
+			test(testId_5, function () {
+				var $tbody, $fixedTBody;
+				var id = 'grid3';
+				stop();
+
+				$("#grid3").igGrid({
+					virtualization: false,
+					autoGenerateColumns: false,
+					columns: $.extend(true, [], gridColumns),
+					primaryKey: 'ProductID',
+					dataSource: $.extend(true, [], namedData),
+					width: '800px',
+					height: '300px',
+					rendered: function() {
+						//start();
+
+						$.ig.testingCF.resetColumnsCollections();
+						$.ig.testingCF.fixColumns(id, ['UnitsInStock']);
+						//stop();
+						setTimeout(function () {
+							$.ig.testingCF.testFixedColumns(id, 'Test after filtering ProductID with 1.', ['UnitsInStock'], 1);
+
+							$("#grid3").one("iggriddatarendered", function () {
+								getRow(id, 1, true).find("[data-role='checkbox']").click();
+								testRowSelector(id, 1, "unfixed");
+								$("#grid3").igGrid("destroy");
+								start();
+							});
+
+							$("#grid3").igGrid("dataBind");
+
+							//start();
+						}, 400);
+					},
+					features: [
+						{
+							name: 'ColumnFixing',
+							fixNondataColumns: false
+						},
+						{
+							name: 'Selection'
+						},
+						{
+							name: 'RowSelectors',
+							enableCheckBoxes: true
+						}
+					]
+				});
+			});
+			// workitem: 200699, 214344
+			test(testId_6, function () {
+				stop();
+				$("#grid3").igGrid({
+					columns: [
+						{ headerText: "", key: "FixedCols", group: [
+							{ headerText: "ProductID", key: "ProductID", dataType: "number", width: "150px" },
+							{ headerText: "Name", key: "Name", dataType: "string", width: "250px" },
+						]},
+						{ headerText: "Company Information", columnKey: "CompanyInformation", group: [
+							{ headerText: "Category", key: "Category", dataType: "string", width: "150px" },
+							{ headerText: "ProductNumber", key: "ProductNumber", dataType: "string", width: "150px" },
+						]},
+						{ headerText: "Grp 0", columnKey: "Grp0", group: [
+							{ headerText: "DMP", key: "dmp0", dataType: "number", width: "70px" },
+							{ headerText: "HDMP", key: "hdmp0", dataType: "number", width: "70px", hidden: true },
+							{ headerText: "IMG", key: "img0", dataType: "number", width: "70px" },
+							{ headerText: "EL", key: "el0", dataType: "number", width: "70px" },
+						]},
+						{ headerText: "Grp 1", columnKey: "Grp1", group: [
+							{ headerText: "DMP", key: "dmp1", dataType: "number", width: "70px" },
+							{ headerText: "HDMP", key: "hdmp1", dataType: "number", width: "70px", hidden: true },
+							{ headerText: "IMG", key: "img1", dataType: "number", width: "70px" },
+							{ headerText: "EL", key: "el1", dataType: "number", width: "70px" },
+						]},
+						{ headerText: "Grp 2", columnKey: "Grp2", group: [
+							{ headerText: "DMP", key: "dmp2", dataType: "number", width: "70px" },
+							{ headerText: "HDMP", key: "hdmp2", dataType: "number", width: "70px", hidden: true },
+							{ headerText: "IMG", key: "img2", dataType: "number", width: "70px" },
+							{ headerText: "EL", key: "el2", dataType: "number", width: "70px", hidden: true },
+						]}
+					],
+					dataSource: [],
+					height: "500px",
+					width: "700px",
+					features: [
+						{ name: 'Selection', mode: 'row', multipleSelection: true },
+						{ name: 'RowSelectors', enableCheckBoxes: true, enableRowNumbering: false },
+						{ name: 'MultiColumnHeaders' },
+						{ name: "ColumnFixing", fixingDirection: "left", showFixButtons: false, columnSettings: [{ columnKey: "FixedCols", isFixed: true }] }
+					],
+					rendered: function () {
+						ok($("#grid3_mainFixedContainer .ui-iggrid-rowselector-header").length === 1, "Row selector header is rendered");
+						ok($("#grid3_headers tr[data-mch-level='1'] th").length === 4, "There are four multi column headers on the first level");
+
+						setTimeout(function () {
+							start();
+							$("#grid3").igGrid("destroy");
+						}, 1);
+					}
+				});
+			});
+		});
+
+		var cssSelectedRow = "ui-iggrid-activerow",
+			cssSelectedCell = "ui-iggrid-selectedcell ui-state-active";
+		
+		function selectRow(gridId, index, triggerInFixedArea) {
+			var containers = $.ig.testingCF.gridTBodys(gridId),
+				$fixedBody = containers.fixed, $unfixedBody = containers.unfixed,
+				$tbody = $unfixedBody,
+				$tr,
+				mouseDown = jQuery.Event("mousedown"),
+				mouseUp = jQuery.Event("mouseup"),
+				pointerDown = jQuery.Event("pointerdown"),
+				pointerUp = jQuery.Event("pointerup");
+
+			if (triggerInFixedArea) {
+				$tbody = $fixedBody;
+			}
+			$tr = $tbody.find("tr").eq(index);
+
+			mouseDown.which = mouseUp.which = pointerDown.which = pointerUp.which = 1;
+			mouseDown.originalEvent = {};
+			mouseUp.originalEvent = {};
+			mouseDown.originalEvent.preventDefault = function () { };
+			mouseUp.originalEvent.preventDefault = function () { };
+			mouseDown.originalEvent.originalTarget = mouseUp.originalEvent.originalTarget = $tr;
+			mouseDown.target = $tr;
+			mouseUp.target = $tr;
+			pointerDown.target = $tr;
+			pointerUp.target = $tr;
+
+			$tr.trigger(mouseDown);
+			$tr.trigger(mouseUp);
+			
+			$tr.trigger(pointerDown);
+			$tr.trigger(pointerUp);
+			//$tbody
+			//	.trigger(mouseDown)
+			//	.trigger(mouseUp);
+			//$(window).trigger(mouseDown)
+			//	.trigger(mouseUp);
+		}
+		function getRow(gridId, index, triggerInFixedArea) {
+			var containers = $.ig.testingCF.gridTBodys(gridId),
+				$fixedBody = containers.fixed, $unfixedBody = containers.unfixed,
+				$tbody = $unfixedBody,
+				$tr;
+
+			if (triggerInFixedArea) {
+				$tbody = $fixedBody;
+			}
+			return $tbody.find("tr").eq(index);
+		}
+		function testRowSelector (gridId, rowIndex, activePart) {
+			var containers = $.ig.testingCF.gridTBodys(gridId),
+				$fixedBody = containers.fixed, $unfixedBody = containers.unfixed,
+				errMsg = '',
+				fixedRows = $fixedBody.find('tr'),
+				unfixedRows = $unfixedBody.find('tr');
+
+			fixedRows.each(function (index) {
+				var $fixedTR = $(this),
+					$tr = $(unfixedRows[index]);
+
+				if (index === rowIndex) {
+					if (!$tr.hasClass(cssSelectedRow) && !(activePart == "fixed")) {
+						errMsg = "Unfixed row with index " + index + " should have selected class.";
+						return false;
+					}
+					if (!$fixedTR.hasClass(cssSelectedRow) && !(activePart == "unfixed")) {
+						errMsg = "Fixed row with index " + index + " should have selected class.";
+						return false;
+					}
+
+					if (!$tr.find("td,th").hasClass(cssSelectedCell)) {
+						errMsg = "Unfixed cells for row with index " + index + " should have selected CELL class. ";
+						return false;
+					}
+
+					if (!$fixedTR.find("td,th").hasClass(cssSelectedCell)) {
+						errMsg = "Fixed cells for row with index " + index + " should have selected CELL class. ";
+						return false;
+					}
+				} else {
+					if ($tr.hasClass(cssSelectedRow)) {
+						errMsg = "Unfixed row with index " + index + " should NOT have selected class.";
+						return false;
+					}
+					if ($fixedTR.hasClass(cssSelectedRow)) {
+						errMsg = "Fixed row with index " + index + " should NOT have selected class.";
+						return false;
+					}
+
+					if ($tr.find("td,th").hasClass(cssSelectedCell)) {
+						errMsg = "Unfixed cells for row with index " + index + " should NOT have selected CELL class. ";
+						return false;
+					}
+
+					if ($fixedTR.find("td,th").hasClass(cssSelectedCell)) {
+						errMsg = "Fixed cells for row with index " + index + " should NOT have selected CELL class. ";
+						return false;
+					}
+				}
+			});
+			equal(errMsg, "", "Test css classes properly applied for rows/cells in fixed/unfixed area. Selected row with index " + rowIndex);
+		}
+	</script>
+</head>
+<body>
+	<div style="float: right; width: 400px; overflow: auto;">
+		<h1 id="qunit-header">Test results</h1>
+		<h2 id="qunit-banner"></h2>
+		<h2 id="qunit-userAgent"></h2>
+		<ol id="qunit-tests"></ol>
+	</div>
+	<div style="float: left;">
+		<h2>Row Selectors with fixedHeaders: false</h2>
+		<p>Flat Grid - Column Fixing Fixed Headers with height</p>
+		<table id="grid1"></table>
+
+		<p>Row Selectors with fixedHeaders: true</p>
+		<table id="grid2"></table>
+
+		<p>Row Selectors and Column Fixing bugs</p>
+		<table id="grid3"></table>
+	</div>
+</body>
+</html>

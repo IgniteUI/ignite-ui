@@ -1,0 +1,80 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.CustomListSortCondition" version="">
+  <overview>
+    <description>カスタムの順序付き値リストに基づいてセルを並べ替えるために使用される並べ替え条件です。</description>
+    <remarks><![CDATA[<p class="body">
+    並べ替えの方向が昇順である場合は、カスタム リストに含まれているセルが最初に現れてそのリスト内での順序通りに並べられ、そのあとに他のセルが現れて並べ替え以前の順序と同じ相対順序で並べられていくという形でデータ範囲の並べ替えが行われます。並べ替えの方向が降順である場合は、カスタム リストに含まれていないセルが最初にデータ領域に現れて、並べ替え以前の順序と同じ相対順序で並べられます。そのあとには他のセルがリストとは逆の順序で並べられていきます。
+    </p>
+    <p class="body">
+    この並べ替え条件に指定されたリスト値が文字列値です。並べ替えられるセルが文字列値を含むセルである場合には、その値に基づいてセルの並べ替えが行われます。そうでない場合にはセル テキストが使用されます。たとえば、セルの値が 0.01 であっても、そのセルがパーセンテージ セルとして書式設定されている場合、この並べ替え条件でセルを並べ替えるために使用されるテキストは、「0.01」ではなく、「1%」になります。セル テキストが使用される場合、さまざまなセルで繰り返し利用される埋め込み文字がセルの書式文字列に含まれていても、そうした文字は比較に使用されるセル テキストから除外されます。
+    </p>
+    <p class="body">
+    セルの値をカスタム リスト内の値と突き合わせる場合、文字列の比較は、<a href="ig.excel.SortSettings`1.html#methods:caseSensitive.0">SortSettings`1.caseSensitive</a> の設定によって、大文字・小文字を区別または区別せずに比較されます。
+    </p>
+    <p class="body">
+    セル テキストに埋め込み文字が繰り返し現れる場合、そうした文字は文字列の比較対象から除外されます。
+    </p>]]></remarks>
+    <seealsos>
+      <seealso type="ig.excel.SortSettings`1" method="caseSensitive" overloadId="0" />
+      <seealso type="ig.excel.SortSettings`1" method="sortConditions" overloadId="0" />
+      <seealso type="ig.excel.SortCondition" method="sortDirection" />
+      <seealso type="ig.excel.WorksheetCell" method="getText" overloadId="1" />
+      <seealso type="ig.excel.WorksheetRow" method="getCellText" overloadId="1" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.CustomListSortCondition" isConstructor="true">
+      <description><![CDATA[新しい <a href="ig.excel.CustomListSortCondition.html">CustomListSortCondition</a> インスタンスを作成します。]]></description>
+      <remarks><![CDATA[<p class="body">
+    並べ替えの方向が昇順である場合は、カスタム リストに含まれているセルが最初に現れてそのリスト内での順序通りに並べられ、そのあとに他のセルが現れて並べ替え以前の順序と同じ相対順序で並べられていくという形でデータ範囲の並べ替えが行われます。並べ替えの方向が降順である場合は、カスタム リストに含まれていないセルが最初にデータ領域に現れて、並べ替え以前の順序と同じ相対順序で並べられます。そのあとには他のセルがリストとは逆の順序で並べられていきます。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[sortDirection が <a href="ig.excel.SortDirection.html">SortDirection</a> 列挙体で定義されていないです。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="sortDirection" type="ig.excel.SortDirection" optional="false">データの並べ替えに使用する方向。</param>
+      <param name="list" type="string[]" optional="false" isParams="true">並べ替えの優先順位に従って並べられた値のリスト。</param>
+    </method>
+    <method name="equals">
+      <description><![CDATA[<a href="ig.excel.CustomListSortCondition.html">CustomListSortCondition</a> が指定されたオブジェクトと等しいかどうかを決定します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="obj" type="object" optional="false">等しいかどうかをテストするためのオブジェクト。</param>
+      <returns returnType="boolean">指定したオブジェクトがこのインスタンスと等しい場合は True、そうでない場合は False。</returns>
+    </method>
+    <method name="getHashCode">
+      <description><![CDATA[<a href="ig.excel.CustomListSortCondition.html">CustomListSortCondition</a> のハッシュ コードを取得します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">このインスタンスのハッシュに使用できる数値。</returns>
+    </method>
+    <method name="list">
+      <description>並べ替えに使用する値の優先順位リストを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    この並べ替え条件に指定されたリスト値が文字列値です。並べ替えられるセルが文字列値を含むセルである場合には、その値に基づいてセルの並べ替えが行われます。そうでない場合にはセル テキストが使用されます。たとえば、セルの値が 0.01 であっても、そのセルがパーセンテージ セルとして書式設定されている場合、この並べ替え条件でセルを並べ替えるために使用されるテキストは、「0.01」ではなく、「1%」になります。セル テキストが使用される場合、さまざまなセルで繰り返し利用される埋め込み文字がセルの書式文字列に含まれていても、そうした文字は比較に使用されるセル テキストから除外されます。
+    </p>
+    <p class="body">
+    セルの値をカスタム リスト内の値と突き合わせる場合、文字列の比較は、<a href="ig.excel.SortSettings`1.html#methods:caseSensitive.0">SortSettings`1.caseSensitive</a> の設定によって、大文字・小文字を区別または区別せずに比較されます。
+    </p>
+    <p class="body">
+    セル テキストに埋め込み文字が繰り返し現れる場合、そうした文字は文字列の比較対象から除外されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.SortSettings`1" method="caseSensitive" overloadId="0" />
+        <seealso type="ig.excel.WorksheetCell" method="getText" overloadId="1" />
+        <seealso type="ig.excel.WorksheetRow" method="getCellText" overloadId="1" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+  </methods>
+</class>

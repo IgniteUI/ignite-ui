@@ -1,0 +1,686 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<widget name="ui.igFunnelChart" version="16.2.20162.105">
+  <overview>
+    <description><![CDATA[
+      <p>
+        The igFunnelChart™ is a new funnel chart control that displays data in a funnel shape. 
+        It displays sections in a top-down composition each representing the data as slices from largest value to the smallest value.
+      </p>
+      <p>
+        The following code snippet demonstrates how to initialize the igFunnelChart control with column fixing feature.
+      </p>
+      <a href="http://www.igniteui.com/help/igfunnelchart-overview" target="_blank">
+        Click here for more information
+        on how to get started using this API
+      </a>. For details on how to reference the required scripts and themes for the igGrid control read,
+      <a href="http://www.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Using JavaScript Resources in Ignite UI</a> and <a href="http://www.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Styling and Theming Ignite UI</a>.
+      ]]></description>
+    <screenshot src="images/igFunnelChart.png" />
+    <codeSamples><![CDATA[ 
+<!doctype html>
+<html>
+<head>
+    <!-- Infragistics Combined CSS -->   
+    <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+    <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Combined Scripts -->
+    <script src="js/infragistics.core.js" type="text/javascript"></script>
+    <script src="js/infragistics.dv.js" type="text/javascript"></script>
+    <script type="text/javascript">
+        var data = [
+            { Budget: 30, Department: "Administration" },
+            { Budget: 50, Department: "Sales" },
+            { Budget: 60, Department: "IT" },
+            { Budget: 50, Department: "Marketing" },
+            { Budget: 100, Department: "Development" },
+            { Budget: 20, Department: "Support" }
+        ]; 
+
+        $(function () {
+            $("#chart").igFunnelChart({
+                width: "100%",
+                height: "450px",
+                dataSource: data,
+                valueMemberPath: "Budget",
+                innerLabelMemberPath: "Budget",
+                innerLabelVisibility: "visible",
+                outerLabelMemberPath: "Department",
+                outerLabelVisibility: "visible"
+            });
+        });
+    </script>
+</head>
+<body>
+    <div id="chart"></div>
+</body>
+</html>
+]]></codeSamples>
+    <relatedSamples>
+      <link title="Funnel Chart" src="http://www.igniteui.com/funnel-chart/funnel-chart" />
+      <link title="Server Side Bindings" src="http://www.igniteui.com/funnel-chart/server-binding" />
+      <link title="XML Binding" src="http://www.igniteui.com/funnel-chart/xml-binding" />
+      <link title="Slice Selection" src="http://www.igniteui.com/funnel-chart/slice-selection" />
+      <link title="Styling" src="http://www.igniteui.com/funnel-chart/styling" />
+      <link title="Bezier Curve And Tooltips" src="http://www.igniteui.com/funnel-chart/bezier-curve-and-tooltips" />
+    </relatedSamples>
+    <relatedTopics>
+      <link title="igFunnelChart Overview" src="http://www.igniteui.com/help/igfunnelchart-overview" />
+      <link title="Adding igFunnelChart" src="http://www.igniteui.com/help/igfunnelchart-adding" />
+      <link title="Bind igFunnelChart to Data" src="http://www.igniteui.com/help/igfunnelchart-binding-to-data" />
+      <link title="Styling igFunnelChart" src="http://www.igniteui.com/help/igfunnelchart-styling" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.ui.basechart.js</dependency>
+  </dependencies>
+  <options>
+    <option name="allowSliceSelection" type="bool" defValue="false">
+      <description>Gets or sets whether to allow slices to be selected.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igFunnelChart({
+    allowSliceSelection : true
+});
+ 
+// Get
+var selection = $(".selector").igFunnelChart("option", "allowSliceSelection");
+
+// Set
+$(".selector").igFunnelChart("option", "allowSliceSelection", true);          ]]></codeSamples>
+    </option>
+    <option name="bezierPoints" type="string" defValue="null">
+      <description>Gets or sets values for upper and lower bezier points. That option has effect only when useBezierCurve is enabled.<![CDATA[<br/>]]>				Value should provide 4 numeric values in range from 0 to 1 separated by space character.<![CDATA[<br/>]]>				The first number defines upper-x position, second: upper-y, third: lower-x, fourth: lower-y.<![CDATA[<br/>]]>				The null or invalid value will reset internal default, which is "0.5 0 0.5 1".<![CDATA[<br/>]]>				Example:<![CDATA[<br/>]]>				bezierPoints: "0.4 0.1 0.6 1".</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igFunnelChart({
+    bezierPoints : "0.3 0.1 0.7 1"
+});
+ 
+// Get
+var points = $(".selector").igFunnelChart("option", "bezierPoints");
+
+// Set
+$(".selector").igFunnelChart("option", "bezierPoints", "0.3 0.1 0.7 1");        ]]></codeSamples>
+    </option>
+    <option name="bottomEdgeWidth" type="number" defValue="0.35">
+      <description>Gets or sets the percentage (from near 0 to 1) of space the bottom edge of the funnel should take.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igFunnelChart({
+    bottomEdgeWidth : 1
+});
+ 
+// Get
+var width = $(".selector").igFunnelChart("option", "bottomEdgeWidth");
+
+// Set
+$(".selector").igFunnelChart("option", "bottomEdgeWidth", 1);         ]]></codeSamples>
+    </option>
+    <option name="brushes" type="object" defValue="null">
+      <description>Gets or sets the Brushes property.<![CDATA[<br/>]]>	The brushes property defines the palette from which automatically assigned brushes are selected.<![CDATA[<br/>]]>	The value provided should be an array of css color strings or JavaScript objects defining gradients. Optionally the first element can be a string reading "RGB" or "HSV" to specify the interpolation mode of the collection.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igFunnelChart({
+    brushes: ["#7DC3D9", "#3e5354", "#9EB5B4", "#5DD1C6", "#AFD1CE", "#2B768E"]
+});
+ 
+// Get
+var brushes = $(".selector").igFunnelChart("option", "brushes");
+
+// Set
+$(".selector").igFunnelChart("option", "brushes", ["#7DC3D9", "#3e5354", "#9EB5B4", "#5DD1C6", "#AFD1CE", "#2B768E"]);            
+      ]]></codeSamples>
+    </option>
+    <option name="dataSource" type="object" defValue="null" inherited="true">
+      <description>Gets sets a valid data source.<![CDATA[<br/>]]>				That can be instance of array or primitives, array of objects, instance of $.ig.DataSource, or any other data accepted by $.ig.DataSource.<![CDATA[<br/>]]>				Note: if it is set to string and "dataSourceType" option is not set, then $.ig.JSONPDataSource is used.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="dataSourceType" type="string" defValue="null" inherited="true">
+      <description>Gets sets data source type (such as "json", "xml", etc). Please refer to the documentation of $.ig.DataSource and its type property.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="dataSourceUrl" type="string" defValue="null" inherited="true">
+      <description>Gets sets url which is used for sending JSON on request for remote data.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="formatInnerLabel" type="object" defValue="null">
+      <description>Gets or sets the formatter function for inner labels. Function should return string and it takes 3 parameters: 1st-value of item to format, 2nd-index of item within data, 3rd-reference to igFunnelChart.</description>
+      <codeSamples><![CDATA[ 
+function formatFunction(val) {
+    return "Label: " + val;
+};      
+
+// Initialize
+$(".selector").igFunnelChart({
+    formatInnerLabel : formatFunction
+});
+ 
+// Get
+var func = $(".selector").igFunnelChart("option", "formatInnerLabel");
+
+// Set
+$(".selector").igFunnelChart("option", "formatInnerLabel", formatFunction);        ]]></codeSamples>
+    </option>
+    <option name="formatOuterLabel" type="object" defValue="null">
+      <description>Gets or sets the formatter function for outer labels. Function should return string and it takes 3 parameters: 1st-value of item to format, 2nd-index of item within data, 3rd-reference to igFunnelChart.</description>
+      <codeSamples><![CDATA[ 
+function formatFunction(val) {
+    return "Label: " + val;
+};      
+
+// Initialize
+$(".selector").igFunnelChart({
+    formatOuterLabel : formatFunction
+});
+ 
+// Get
+var func = $(".selector").igFunnelChart("option", "formatOuterLabel");
+
+// Set
+$(".selector").igFunnelChart("option", "formatOuterLabel", formatFunction);        ]]></codeSamples>
+    </option>
+    <option name="funnelSliceDisplay" type="enumeration" defValue="null">
+      <choices>
+        <choice name="uniform" type="string">
+          <description>The slice heights should be uniform.</description>
+        </choice>
+        <choice name="weighted" type="string">
+          <description>The slice heights should be weighted by value.</description>
+        </choice>
+      </choices>
+      <description>Gets or sets the how the heights of the funnel slices should be configured.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igFunnelChart({
+    funnelSliceDisplay : "uniform"
+});
+ 
+// Get
+var display = $(".selector").igFunnelChart("option", "funnelSliceDisplay");
+
+// Set
+$(".selector").igFunnelChart("option", "funnelSliceDisplay", "uniform");   
+]]></codeSamples>
+    </option>
+    <option name="height" type="number" defValue="null" inherited="true">
+      <description>The height of the chart.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="innerLabelMemberPath" type="string" defValue="null">
+      <description>Gets or sets the InnerLabel mapping property for the current series object.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igFunnelChart({
+    innerLabelMemberPath : "value"
+});
+ 
+// Get
+var path = $(".selector").igFunnelChart("option", "innerLabelMemberPath");
+
+// Set
+$(".selector").igFunnelChart("option", "innerLabelMemberPath", "value");     ]]></codeSamples>
+    </option>
+    <option name="innerLabelVisibility" type="enumeration" defValue="null">
+      <choices>
+        <choice name="visible" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="collapsed" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>Gets or sets whether the inner labels are visible.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igFunnelChart({
+    innerLabelVisibility : "visible"
+});
+ 
+// Get
+var visibility = $(".selector").igFunnelChart("option", "innerLabelVisibility");
+
+// Set
+$(".selector").igFunnelChart("option", "innerLabelVisibility", "visible");          ]]></codeSamples>
+    </option>
+    <option name="isInverted" type="bool" defValue="false">
+      <description>Gets or sets if the funnel should be rendered inverted.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igFunnelChart({
+    isInverted : true
+});
+ 
+// Get
+var inverted = $(".selector").igFunnelChart("option", "isInverted");
+
+// Set
+$(".selector").igFunnelChart("option", "isInverted", true);        ]]></codeSamples>
+    </option>
+    <option name="legend" type="object" defValue="null">
+      <description>Gets or sets the Legend for the chart.<![CDATA[<br/>]]>				The value of that option can be a string with the id of existing html element. That element should be empty and it will be used to create igChartLegend widget.<![CDATA[<br/>]]>				If element was not found, then new DIV element is created and inserted into parent after chart element.<![CDATA[<br/>]]>				Value of that option can be an object with member "element", which contains the id of legend-element.<![CDATA[<br/>]]>				In this case, that object also may contain options supported by the igChartLegend widget, such as "width", "height" and events, such as "legendItemMouseLeftButtonDown", "legendItemMouseEnter", etc.<![CDATA[<br/>]]>				Examples:<![CDATA[<br/>]]>				legend: {}<![CDATA[<br/>]]>				legend: "idOfDiv"<![CDATA[<br/>]]>				legend: { element: "idOfDiv", width: 300 }<![CDATA[<br/>]]>				legend: { legendItemMouseLeftButtonDown: function (evt, ui) { ui.chart.toggleSelection(ui.item); } }.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igFunnelChart({
+    legend : "legendId"
+});
+ 
+// Get
+var legend = $(".selector").igFunnelChart("option", "legend");
+
+// Set
+$(".selector").igFunnelChart("option", "legend", "legendId");         ]]></codeSamples>
+    </option>
+    <option name="legendItemBadgeTemplate" type="object" defValue="null">
+      <description>Gets or sets the LegendItemBadgeTemplate to use for the legend items.<![CDATA[<br/>]]>	The provided object should have properties called render and optionally measure.<![CDATA[<br/>]]>	These are functions which will be called that will be called to handle the user specified custom rendering.<![CDATA[<br/>]]>	measure will be passed an object that looks like this:<![CDATA[<br/>]]>	{<![CDATA[<br/>]]>	    context: [either a DOM element or a CanvasContext2D depending on the particular template scenario],<![CDATA[<br/>]]>	    width: [if value is present, specifies the available width, user may set to desired width for content],<![CDATA[<br/>]]>	    height: [if value is present, specifies the available height, user may set to desired height for content],<![CDATA[<br/>]]>	    isConstant: [user should set to true if desired with and height will always be the same for this template],<![CDATA[<br/>]]>	    data: [if present, represents the contextual data for this template]<![CDATA[<br/>]]>	}<![CDATA[<br/>]]>	render will be passed an object that looks like this:<![CDATA[<br/>]]>	{<![CDATA[<br/>]]>	    context: [either a DOM element or a CanvasContext2D depending on the particular template scenario],<![CDATA[<br/>]]>	    xPosition: [if present, specifies the x position at which to render the content],<![CDATA[<br/>]]>	    yPosition: [if present, specifies the y position at which to render the content],<![CDATA[<br/>]]>	    availableWidth: [if present, specifies the available width in which to render the content],<![CDATA[<br/>]]>	    availableHeight: [if present, specifies the available height in which to render the content],<![CDATA[<br/>]]>	    data: [if present, specifies the data that is in context for this content],<![CDATA[<br/>]]>	    isHitTestRender: [if true, indicates that this is a special render pass for hit testing, in which case the brushes from the data should be used]<![CDATA[<br/>]]>	}.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="maxRecCount" type="number" defValue="null" inherited="true">
+      <description>Gets sets maximum number of displayed records in chart.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="outerLabelAlignment" type="enumeration" defValue="null">
+      <choices>
+        <choice name="left" type="string">
+          <description>The labels will be displayed to the left of the chart.</description>
+        </choice>
+        <choice name="right" type="string">
+          <description>The labels will be displayed to the right of the chart.</description>
+        </choice>
+      </choices>
+      <description>Gets or sets which side of the chart the outer labels should appear.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igFunnelChart({
+    outerLabelAlignment : "left"
+});
+ 
+// Get
+var alignment = $(".selector").igFunnelChart("option", "outerLabelAlignment");
+
+// Set
+$(".selector").igFunnelChart("option", "outerLabelAlignment", "left");         ]]></codeSamples>
+    </option>
+    <option name="outerLabelMemberPath" type="string" defValue="null">
+      <description>Gets or sets the OuterLabel mapping property for the current series object.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igFunnelChart({
+    outerLabelMemberPath : "value"
+});
+ 
+// Get
+var path = $(".selector").igFunnelChart("option", "outerLabelMemberPath");
+
+// Set
+$(".selector").igFunnelChart("option", "outerLabelMemberPath", "value");         ]]></codeSamples>
+    </option>
+    <option name="outerLabelTextStyle" type="string" defValue="null">
+      <description>Gets or sets the text style for inner labels.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="outerLabelVisibility" type="enumeration" defValue="null">
+      <choices>
+        <choice name="visible" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="collapsed" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>Gets or sets whether the outer labels are visible.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igFunnelChart({
+    outerLabelVisibility : "visible"
+});
+ 
+// Get
+var visibility = $(".selector").igFunnelChart("option", "outerLabelVisibility");
+
+// Set
+$(".selector").igFunnelChart("option", "outerLabelVisibility", "visible");           ]]></codeSamples>
+    </option>
+    <option name="outlines" type="object" defValue="null">
+      <description>Gets or sets the Outlines property.<![CDATA[<br/>]]>	The Outlines property defines the palette from which automatically assigned Outlines are selected.<![CDATA[<br/>]]>	The value provided should be an array of css color strings or JavaScript objects defining gradients. Optionally the first element can be a string reading "RGB" or "HSV" to specify the interpolation mode of the collection.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igFunnelChart({
+    outlines : [ "#3189A6", "#212D2E", "#5C7877", "#2FA498", "#487D78", "#163F4B" ]
+});
+ 
+// Get
+var visibility = $(".selector").igFunnelChart("option", "outlines");
+
+// Set
+$(".selector").igFunnelChart("option", "outlines", [ "#3189A6", "#212D2E", "#5C7877", "#2FA498", "#487D78", "#163F4B" ]);       ]]></codeSamples>
+    </option>
+    <option name="outlineThickness" type="number" defValue="-1">
+      <description>Gets or sets the thickness of outline around slices.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igFunnelChart({
+    outlineThickness : 1
+});
+ 
+// Get
+var thickness = $(".selector").igFunnelChart("option", "outlineThickness");
+
+// Set
+$(".selector").igFunnelChart("option", "outlineThickness", 1);        ]]></codeSamples>
+    </option>
+    <option name="pixelScalingRatio" type="number" defValue="0">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="responseDataKey" type="string" defValue="null" inherited="true">
+      <description>See $.ig.DataSource. This is basically the property in the responses where data records are held, if the response is wrapped.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="responseTotalRecCountKey" type="string" defValue="null" inherited="true">
+      <description>See $.ig.DataSource. property in the response specifying the total number of records on the server.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="selectedSliceStyle" type="object" defValue="null">
+      <description>Gets or sets the style to use for selected slices.<![CDATA[<br/>]]>	That can be used to set stroke (outline color), fill (background color) and opacity.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igFunnelChart({
+    selectedSliceStyle: {
+        fill: "lightblue",
+        stroke: "black"
+    }
+});
+ 
+// Get
+var style = $(".selector").igFunnelChart("option", "selectedSliceStyle");
+
+// Set
+$(".selector").igFunnelChart("option", "selectedSliceStyle", { fill: "lightblue", stroke: "black" });            
+     ]]></codeSamples>
+    </option>
+    <option name="textStyle" type="string" defValue="null">
+      <description>Gets or sets the text style for inner labels.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="tooltipTemplate" type="string" defValue="null" inherited="true">
+      <description>Gets sets template for tooltip associated with chart item.<![CDATA[<br/>]]>				Example: "Value: $(ValueMemberPathInDataSource)".</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="transitionDuration" type="number" defValue="0">
+      <description>Gets or sets how long the animations should take to run.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igFunnelChart({
+    transitionDuration : 1
+});
+ 
+// Get
+var thickness = $(".selector").igFunnelChart("option", "transitionDuration");
+
+// Set
+$(".selector").igFunnelChart("option", "transitionDuration", 1);        ]]></codeSamples>
+    </option>
+    <option name="unselectedSliceStyle" type="object" defValue="null">
+      <description>Gets or sets the style to use for unselected slices.<![CDATA[<br/>]]>	That can be used to set stroke (outline color), fill (background color) and opacity.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igFunnelChart({
+    unselectedSliceStyle: {
+        fill: "lightblue",
+        stroke: "black"
+    }
+});
+ 
+// Get
+var style = $(".selector").igFunnelChart("option", "unselectedSliceStyle");
+
+// Set
+$(".selector").igFunnelChart("option", "unselectedSliceStyle", { fill: "lightblue", stroke: "black" });       ]]></codeSamples>
+    </option>
+    <option name="useBezierCurve" type="bool" defValue="false">
+      <description>Gets or sets whether to use a Bezier curve to define the funnel.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igFunnelChart({
+    useBezierCurve : true
+});
+ 
+// Get
+var isBezier = $(".selector").igFunnelChart("option", "useBezierCurve");
+
+// Set
+$(".selector").igFunnelChart("option", "useBezierCurve", true);           ]]></codeSamples>
+    </option>
+    <option name="useOuterLabelsForLegend" type="bool" defValue="false">
+      <description>Gets or sets whether to use the outer labels to identify the legend items.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igFunnelChart({
+    useOuterLabelsForLegend : true
+});
+ 
+// Get
+var useLabels = $(".selector").igFunnelChart("option", "useOuterLabelsForLegend");
+
+// Set
+$(".selector").igFunnelChart("option", "useOuterLabelsForLegend", true);          ]]></codeSamples>
+    </option>
+    <option name="useUnselectedStyle" type="bool" defValue="false">
+      <description>Gets or sets whether to use the unselected style on unselected slices.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igFunnelChart({
+    useUnselectedStyle : true
+});
+ 
+// Get
+var useUnselected = $(".selector").igFunnelChart("option", "useUnselectedStyle");
+
+// Set
+$(".selector").igFunnelChart("option", "useUnselectedStyle", true);            ]]></codeSamples>
+    </option>
+    <option name="valueMemberPath" type="string" defValue="null">
+      <description>Gets or sets the value member path for the funnel chart.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igFunnelChart({
+    valueMemberPath : "value"
+});
+ 
+// Get
+var path = $(".selector").igFunnelChart("option", "valueMemberPath");
+
+// Set
+$(".selector").igFunnelChart("option", "valueMemberPath", "value");        ]]></codeSamples>
+    </option>
+    <option name="width" type="number" defValue="null" inherited="true">
+      <description>The width of the chart.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="dataBinding" cancel="true" inherited="true">
+      <description>Event which is raised before data binding.<![CDATA[<br/>]]>				Return false in order to cancel data binding.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.dataSource to obtain reference to instance of $.ig.DataSource.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="dataBound" cancel="false" inherited="true">
+      <description>Event which is raised after data binding.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.data to obtain reference to array actual data which is displayed by chart.<![CDATA[<br/>]]>				Use ui.dataSource to obtain reference to instance of $.ig.DataSource.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="hideTooltip" cancel="true" inherited="true">
+      <description>Event which is raised before tooltip is hidden.<![CDATA[<br/>]]>				Return false in order to cancel hiding and keep tooltip visible.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.item to obtain reference to item.<![CDATA[<br/>]]>				Use ui.element to obtain reference to jquery object which represents tooltip or value of ui.element from last updateTooltip event. Value of that member can be replaced by custom element.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="sliceClicked" cancel="false">
+      <description>Event which is raised when a slice is clicked.<![CDATA[<br/>]]>	Function takes first argument null and second argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain reference to igFunnelChart.<![CDATA[<br/>]]>	Use ui.index to obtain index of clicked slice.<![CDATA[<br/>]]>	Use ui.item to obtain reference to clicked slice item.<![CDATA[<br/>]]>	Use ui.selected to check if slice became selected.</description>
+      <codeSamples><![CDATA[ 
+//Delegate
+$(document).delegate(".selector", "igfunnelchartsliceclicked", function (evt, ui) {
+    // Get reference to igFunnelChart.
+    ui.owner;
+    
+    // Get index of clicked slice.
+    ui.index;
+    
+    // Get reference to clicked data item.
+    ui.item;
+    
+    // Get whether the clicked slice has a selected state.    
+    ui.selected;
+});
+ 
+// Initialize
+$(".selector").igFunnelChart({
+    sliceClicked: function(evt, ui) {...}
+});        ]]></codeSamples>
+    </event>
+    <event name="updateTooltip" cancel="true" inherited="true">
+      <description>Event which is raised before tooltip is updated.<![CDATA[<br/>]]>				Return false in order to cancel updating and hide tooltip.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.text to obtain html of tooltip. Value of that member can be modified. If modified value is null or empty string, then current content of tooltip keeps old value.<![CDATA[<br/>]]>				Use ui.item to obtain reference to item. Value of that member can be modified or replaced by custom item.<![CDATA[<br/>]]>				Use ui.x to obtain left position of tooltip in pixels relative to widget. Value of that member can be modified.<![CDATA[<br/>]]>				Use ui.y to obtain top position of tooltip in pixels relative to widget. Value of that member can be modified.<![CDATA[<br/>]]>				Use ui.element to obtain reference to jquery object which represents tooltip. Value of that member can be replaced by custom element.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="chart" value="ui-funnel ui-corner-all ui-widget-content">Get the class applied to main element: ui-funnel ui-corner-all ui-widget-content.</class>
+    <class name="tooltip" value="ui-funnel-tooltip ui-widget-content ui-corner-all">Get the class applied to the tooltip element: ui-funnel-tooltip ui-widget-content ui-corner-all.</class>
+    <class name="unsupportedBrowserClass" value="ui-html5-non-html5-supported-message ui-helper-clearfix ui-html5-non-html5">Get the class applied to main element, shown when the chart is opened in a non HTML5 compatible browser.</class>
+  </classes>
+  <methods>
+    <method name="addItem" inherited="true">
+      <description>Adds a new item to the data source and notifies the chart.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="item" type="object" optional="false">				The item that we want to add to the data source.</param>
+      <returns returnType="object">				Returns a reference to this chart.</returns>
+    </method>
+    <method name="chart" inherited="true">
+      <description>Get reference to chart object.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="object">				Returns reference to chart.</returns>
+    </method>
+    <method name="dataBind" inherited="true">
+      <description>Binds data to the chart.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="destroy">
+      <description>Destroys widget.</description>
+      <codeSamples><![CDATA[ 
+$(".selector").igFunnelChart("destroy");      ]]></codeSamples>
+    </method>
+    <method name="exportVisualData">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="findIndexOfItem" inherited="true">
+      <description>Find index of item within actual data used by chart.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="item" type="object" optional="false">				The reference to item.</param>
+      <returns returnType="number">				Returns -1 or index of item.</returns>
+    </method>
+    <method name="getData" inherited="true">
+      <description>Get reference of actual data used by chart.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="array">				Returns null or reference to data.</returns>
+    </method>
+    <method name="getDataItem" inherited="true">
+      <description>Get item within actual data used by chart. That is similar to this.getData()[ index ].</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="index" type="object" optional="false">				Index of data item.</param>
+      <returns returnType="object">				Returns null or reference to data item.</returns>
+    </method>
+    <method name="insertItem" inherited="true">
+      <description>Inserts a new item to the data source and notifies the chart.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="item" type="object" optional="false">				the new item that we want to insert in the data source.</param>
+      <param name="index" type="number" optional="false">				The index in the data source where the new item will be inserted.</param>
+      <returns returnType="object">				Returns a reference to this chart.</returns>
+    </method>
+    <method name="isSelected">
+      <description>Checks if slice is selected.</description>
+      <codeSamples><![CDATA[ 
+var isSelected = $(".selector").igFunnelChart("isSelected", 1);      ]]></codeSamples>
+      <param name="slice" type="object" optional="false">				Index of slice or reference to slice-data-item.</param>
+      <returns returnType="bool">				Returns true if slice is selected.</returns>
+    </method>
+    <method name="notifyClearItems" inherited="true">
+      <description>Notifies the chart that the items have been cleared from an associated data source.<![CDATA[<br/>]]>It's not necessary to notify more than one target of a change if they share the same items source.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="dataSource" type="object" optional="false">				The data source in which the change happened.</param>
+      <returns returnType="object">				Returns a reference to this chart.</returns>
+    </method>
+    <method name="notifyInsertItem" inherited="true">
+      <description>Notifies the target axis or series that an item has been inserted at the specified index in its data source.<![CDATA[<br/>]]>It's not necessary to notify more than one target of a change if they share the same items source.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="dataSource" type="object" optional="false">				The data source in which the change happened.</param>
+      <param name="index" type="number" optional="false">				The index in the items source where the new item has been inserted.</param>
+      <param name="newItem" type="object" optional="false">				the new item that has been set in the collection.</param>
+      <returns returnType="object">				Returns a reference to this chart.</returns>
+    </method>
+    <method name="notifyRemoveItem" inherited="true">
+      <description>Notifies the target axis or series that an item has been removed from the specified index in its data source.<![CDATA[<br/>]]>It's not necessary to notify more than one target of a change if they share the same items source.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="dataSource" type="object" optional="false">				The data source in which the change happened.</param>
+      <param name="index" type="number" optional="false">				The index in the items source from where the old item has been removed.</param>
+      <param name="oldItem" type="object" optional="false">				the old item that has been removed from the collection.</param>
+      <returns returnType="object">				Returns a reference to this chart.</returns>
+    </method>
+    <method name="notifySetItem" inherited="true">
+      <description>Notifies the chart that an item has been set in an associated data source.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="dataSource" type="object" optional="false">				The data source in which the change happened.</param>
+      <param name="index" type="number" optional="false">				The index in the items source that has been changed.</param>
+      <param name="newItem" type="object" optional="false">				the new item that has been set in the collection.</param>
+      <param name="oldItem" type="object" optional="false">				the old item that has been overwritten in the collection.</param>
+      <returns returnType="object">				Returns a reference to this chart.</returns>
+    </method>
+    <method name="removeItem" inherited="true">
+      <description>Deletes an item from the data source and notifies the chart.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="index" type="number" optional="false">				The index in the data source from where the item will be been removed.</param>
+      <returns returnType="object">				Returns a reference to this chart.</returns>
+    </method>
+    <method name="selectedSliceIndexes">
+      <description>Gets sets array of indexes of selected slices.<![CDATA[<br/>]]>returnType="array|object" If parameter is undefined, then array of selected indexes is returned. Otherwise, it returns reference to igFunnelChart.</description>
+      <codeSamples><![CDATA[ 
+// Get
+var selected = $(".selector").igFunnelChart("selectedSliceIndexes"); 
+
+// Set
+$(".selector").igFunnelChart("selectedSliceIndexes", [0, 1, 4]); 
+]]></codeSamples>
+      <param name="selection" type="array" optional="true">				Array or selected slice indexes.</param>
+    </method>
+    <method name="selectedSliceItems">
+      <description>Gets array of selected slice items.<![CDATA[<br/>]]>returnType="array|object" If parameter is undefined, then array of selected items is returned. Otherwise, it returns reference to igFunnelChart.</description>
+      <codeSamples><![CDATA[ 
+// Get
+var selected = $(".selector").igFunnelChart("selectedSliceItems"); 
+
+// Set
+$(".selector").igFunnelChart("selectedSliceItems", [slice1, slice2, slice3]);      ]]></codeSamples>
+      <param name="selection" type="array" optional="true">				Array or selected slice items.</param>
+    </method>
+    <method name="setItem" inherited="true">
+      <description>Updates an item in the data source and notifies the chart.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="index" type="number" optional="false">				The index of the item in the data source that we want to change.</param>
+      <param name="item" type="object" optional="false">				The new item object that will be set in the data source.</param>
+      <returns returnType="object">				Returns a reference to this chart.</returns>
+    </method>
+    <method name="toggleSelection">
+      <description>Toggles selected state of slice.</description>
+      <codeSamples><![CDATA[ 
+$(".selector").igFunnelChart("toggleSelection", 1);      ]]></codeSamples>
+      <param name="slice" type="object" optional="false">				Index of slice or reference to slice-data-item.</param>
+      <returns returnType="object">				Returns reference to igFunnelChart.</returns>
+    </method>
+  </methods>
+</widget>

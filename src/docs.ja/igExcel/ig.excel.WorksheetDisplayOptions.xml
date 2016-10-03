@@ -1,0 +1,213 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.WorksheetDisplayOptions" version="">
+  <overview>
+    <description>ワークシートから制御のみが可能な表示オプションを公開するクラス。</description>
+    <seealsos>
+      <seealso type="ig.excel.Worksheet" method="displayOptions" />
+      <seealso type="ig.excel.CustomViewDisplayOptions" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="magnificationInNormalView" overloadId="0">
+      <description>これが通常表示として表示される時のワークシートの拡大レベルを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    拡大率は、通常の表示拡大率のパーセントとして保存されます。100 の値は標準の拡大率を示し、200 の値は標準の表示サイズの 2 倍にズームされることを示します。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetDisplayOptions" method="magnificationInPageBreakView" overloadId="0" />
+        <seealso type="ig.excel.WorksheetDisplayOptions" method="magnificationInPageLayoutView" overloadId="0" />
+        <seealso type="ig.excel.DisplayOptions" method="view" overloadId="0" />
+        <seealso type="ig.excel.CustomViewDisplayOptions" method="magnificationInCurrentView" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">指定された値は、ワークシートの拡大率レベルの有効範囲の外です。レベルは 10 から 400 の間にある必要があります</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">これが通常表示として表示される時のワークシートの拡大レベル。</returns>
+    </method>
+    <method name="magnificationInNormalView" overloadId="1">
+      <description>これが通常表示として表示される時のワークシートの拡大レベルを設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    拡大率は、通常の表示拡大率のパーセントとして保存されます。100 の値は標準の拡大率を示し、200 の値は標準の表示サイズの 2 倍にズームされることを示します。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetDisplayOptions" method="magnificationInPageBreakView" overloadId="0" />
+        <seealso type="ig.excel.WorksheetDisplayOptions" method="magnificationInPageLayoutView" overloadId="0" />
+        <seealso type="ig.excel.DisplayOptions" method="view" overloadId="0" />
+        <seealso type="ig.excel.CustomViewDisplayOptions" method="magnificationInCurrentView" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">指定された値は、ワークシートの拡大率レベルの有効範囲の外です。レベルは 10 から 400 の間にある必要があります</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">これが通常表示として表示される時のワークシートの拡大レベル。</returns>
+    </method>
+    <method name="magnificationInPageBreakView" overloadId="0">
+      <description>これが改ページ プレビューで表示される時のワークシートの拡大レベルを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    拡大率は、通常の表示拡大率のパーセントとして保存されます。100 の値は標準の拡大率を示し、200 の値は標準の表示サイズの 2 倍にズームされることを示します。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetDisplayOptions" method="magnificationInNormalView" overloadId="0" />
+        <seealso type="ig.excel.WorksheetDisplayOptions" method="magnificationInPageLayoutView" overloadId="0" />
+        <seealso type="ig.excel.DisplayOptions" method="view" overloadId="0" />
+        <seealso type="ig.excel.CustomViewDisplayOptions" method="magnificationInCurrentView" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">指定された値は、ワークシートの拡大率レベルの有効範囲の外です。レベルは 10 から 400 の間にある必要があります</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">これが改ページ プレビューで表示される時のワークシートの拡大レベル。</returns>
+    </method>
+    <method name="magnificationInPageBreakView" overloadId="1">
+      <description>これが改ページ プレビューで表示される時のワークシートの拡大レベルを設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    拡大率は、通常の表示拡大率のパーセントとして保存されます。100 の値は標準の拡大率を示し、200 の値は標準の表示サイズの 2 倍にズームされることを示します。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetDisplayOptions" method="magnificationInNormalView" overloadId="0" />
+        <seealso type="ig.excel.WorksheetDisplayOptions" method="magnificationInPageLayoutView" overloadId="0" />
+        <seealso type="ig.excel.DisplayOptions" method="view" overloadId="0" />
+        <seealso type="ig.excel.CustomViewDisplayOptions" method="magnificationInCurrentView" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">指定された値は、ワークシートの拡大率レベルの有効範囲の外です。レベルは 10 から 400 の間にある必要があります</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">これが改ページ プレビューで表示される時のワークシートの拡大レベル。</returns>
+    </method>
+    <method name="magnificationInPageLayoutView" overloadId="0">
+      <description>これがページ レイアウト表示として表示される時のワークシートの拡大レベルを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    拡大率は、通常の表示拡大率のパーセントとして保存されます。100 の値は標準の拡大率を示し、200 の値は標準の表示サイズの 2 倍にズームされることを示します。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetDisplayOptions" method="magnificationInNormalView" overloadId="0" />
+        <seealso type="ig.excel.WorksheetDisplayOptions" method="magnificationInPageBreakView" overloadId="0" />
+        <seealso type="ig.excel.DisplayOptions" method="view" overloadId="0" />
+        <seealso type="ig.excel.CustomViewDisplayOptions" method="magnificationInCurrentView" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">指定された値は、ワークシートの拡大率レベルの有効範囲の外です。レベルは 10 から 400 の間にある必要があります</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">これがページ レイアウト表示として表示される時のワークシートの拡大レベル。</returns>
+    </method>
+    <method name="magnificationInPageLayoutView" overloadId="1">
+      <description>これがページ レイアウト表示として表示される時のワークシートの拡大レベルを設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    拡大率は、通常の表示拡大率のパーセントとして保存されます。100 の値は標準の拡大率を示し、200 の値は標準の表示サイズの 2 倍にズームされることを示します。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetDisplayOptions" method="magnificationInNormalView" overloadId="0" />
+        <seealso type="ig.excel.WorksheetDisplayOptions" method="magnificationInPageBreakView" overloadId="0" />
+        <seealso type="ig.excel.DisplayOptions" method="view" overloadId="0" />
+        <seealso type="ig.excel.CustomViewDisplayOptions" method="magnificationInCurrentView" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">指定された値は、ワークシートの拡大率レベルの有効範囲の外です。レベルは 10 から 400 の間にある必要があります</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">これがページ レイアウト表示として表示される時のワークシートの拡大レベル。</returns>
+    </method>
+    <method name="orderColumnsRightToLeft" overloadId="0">
+      <description>列が右から左に順番に並べられるかどうかを示す値を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    列が右から左に順番に並べられる場合、ワークシートの他の要素は異なって表示されます。垂直スクロール バーはワークシートの左側に表示され、通常はワークシートの左側に表示されるワークシート タブ バ―は右側に表示されます。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">列が右から左に順番に並べられるかどうかを示す値。</returns>
+    </method>
+    <method name="orderColumnsRightToLeft" overloadId="1">
+      <description>列が右から左に順番に並べられるかどうかを示す値を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    列が右から左に順番に並べられる場合、ワークシートの他の要素は異なって表示されます。垂直スクロール バーはワークシートの左側に表示され、通常はワークシートの左側に表示されるワークシート タブ バ―は右側に表示されます。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+      <returns returnType="boolean">列が右から左に順番に並べられるかどうかを示す値。</returns>
+    </method>
+    <method name="resetCore">
+      <description>表示オプションをデフォルト設定にリセットします。</description>
+      <remarks><![CDATA[<p class="body">
+    各設定で使用されるデフォルトは、Microsoft Excel が空のワークブックを作成するデフォルトと同じです。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="showWhitespaceInPageLayoutView" overloadId="0">
+      <description>ページ レイアウト表示のワークシートのページの空白を表示するかどうかを示す値を取得します。</description>
+      <remarks><![CDATA[<p class="note">
+    <B>注:</B> ワークシートの表示に影響を及ぼすこの値については、<a href="ig.excel.DisplayOptions.html#methods:view.0">DisplayOptions.view</a> を PageLayout に設定する必要があります。ただし、異なる表示が使用される場合、これはワークブックで保存されます。
+    </p>
+    <p class="note">
+    <b>注:</b> PageLayout の <a href="ig.excel.WorksheetView.html">WorksheetView</a> 値は Excel 2007 に限ってサポートされます。 
+    その View のあるワークシートが Microsoft Excel のそれ以前のバージョンで表示されている場合、その表示は Normal 表示にデフォルト設定されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.DisplayOptions" method="view" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">ページ レイアウト表示のワークシートのページの空白を表示するかどうかを示す値。</returns>
+    </method>
+    <method name="showWhitespaceInPageLayoutView" overloadId="1">
+      <description>ページ レイアウト表示のワークシートのページの空白を表示するかどうかを示す値を設定します。</description>
+      <remarks><![CDATA[<p class="note">
+    <B>注:</B> ワークシートの表示に影響を及ぼすこの値については、<a href="ig.excel.DisplayOptions.html#methods:view.0">DisplayOptions.view</a> を PageLayout に設定する必要があります。ただし、異なる表示が使用される場合、これはワークブックで保存されます。
+    </p>
+    <p class="note">
+    <b>注:</b> PageLayout の <a href="ig.excel.WorksheetView.html">WorksheetView</a> 値は Excel 2007 に限ってサポートされます。 
+    その View のあるワークシートが Microsoft Excel のそれ以前のバージョンで表示されている場合、その表示は Normal 表示にデフォルト設定されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.DisplayOptions" method="view" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+      <returns returnType="boolean">ページ レイアウト表示のワークシートのページの空白を表示するかどうかを示す値。</returns>
+    </method>
+    <method name="tabColorInfo" overloadId="0">
+      <description><![CDATA[Microsoft Excel のタブ バーの関連するワークシートのタブで使用するための <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a> を取得します。]]></description>
+      <remarks><![CDATA[<p class="body">
+    タブ バーが表示できない場合、この色は表示されません。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WindowOptions" method="tabBarVisible" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorkbookColorInfo">Microsoft Excel のタブ バーの関連するワークシートのタブで使用するための WorkbookColorInfo。</returns>
+    </method>
+    <method name="tabColorInfo" overloadId="1">
+      <description><![CDATA[Microsoft Excel のタブ バーの関連するワークシートのタブで使用するための <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a> を設定します。]]></description>
+      <remarks><![CDATA[<p class="body">
+    タブ バーが表示できない場合、この色は表示されません。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WindowOptions" method="tabBarVisible" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.WorkbookColorInfo" optional="false">
+      </param>
+      <returns returnType="ig.excel.WorkbookColorInfo">Microsoft Excel のタブ バーの関連するワークシートのタブで使用するための WorkbookColorInfo。</returns>
+    </method>
+  </methods>
+</class>

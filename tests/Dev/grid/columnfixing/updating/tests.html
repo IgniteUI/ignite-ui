@@ -1,0 +1,166 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Column Fixing with Updating</title>
+	<link type="text/css" href="../../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" /> 
+    <link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" /> 
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" /> 
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
+
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery/dist/jquery.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery-tmpl/jquery.tmpl.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery-ui/jquery-ui.js"></script>
+
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.dataSource-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.popover-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.notifier-en.js"></script>
+
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.dataSource.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.templating.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.shared.js"></script>
+    <script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.popover.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.notifier.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.editors.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.shared.js"></script>
+
+	
+	<!--<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.framework.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.featurechooser.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.updating.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.hiding.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.filtering.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.multicolumnheaders.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.columnfixing.js"></script>-->
+	
+	<!--The control source is instrumented and used by the Istnabul to generated code coverage.
+	To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instrument'. -->
+
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.framework.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.featurechooser.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.updating.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.hiding.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.filtering.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.multicolumnheaders.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.columnfixing.js"></script>
+
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.js"></script>
+    <script type="text/javascript" src="../basicTest.js"></script>
+    <style>
+		body {
+			font-size: 0.75em;
+		}
+	</style>
+
+    <script type="text/javascript">
+    	var minimalVisibleAreaWidth = 30
+    	gridTotalWidth = 800;
+    	$(document).ready(function () {
+    		module("Updating", {
+    			setup: function () {
+    			},
+    			teardown: function () {
+    				$("#grid").igGrid("destroy");
+    			}
+    		});
+    		//bug #158504 - The topmost Multi-Column Headers columns can be fixed/unfixed with igGridColumnFixing.allowFixing set to false
+    		test("Test updating", function () {
+    			var gridId = 'grid', cols, $grid = $("#" + gridId);
+    			stop();
+    			$grid.igGrid({
+    				autoGenerateColumns: false,
+					autoCommit: true,
+    				columns: $.extend(true, [], gridColumns),
+    				primaryKey: 'ProductID',
+    				dataSource: $.extend(true, [], namedData),
+    				width: '800px',
+    				height: '300px',
+    				fixedHeaders: false,
+    				features: [
+						{
+							name: 'ColumnFixing',
+							columnSettings: [{ columnKey: gridColumns[1].key, isFixed: true }]
+						},
+						{
+							name: "Updating"
+						}
+    				],
+    				rendered: function () {
+    					start();
+    				}
+    			});
+    			cols = $.ig.testingCF.changeColumnsCollection(gridColumns, [gridColumns[1].key], true);
+    			$.ig.testingCF.testFixedColumns(gridId, 'All columns are unfixed', null, false, cols);
+    			$grid.igGridUpdating('addRow', { "ProductID": 100 });
+    			$.ig.testingCF.testFixedColumns(gridId, 'All columns are unfixed', null, false, cols);
+    			// delete few rows
+    			$grid.igGridUpdating('deleteRow', 1)
+    				.igGridUpdating('deleteRow', 2)
+    				.igGridUpdating('deleteRow', 3);
+				// last row increases its height
+    			$grid.igGridUpdating('updateRow', 100, { "ProductID": 100, ProductDescription: "a<br />b<br />c" });
+				$.ig.testingCF.testFixedColumns(gridId, 'All columns are unfixed', null, false, cols);
+    			//$grid.igGridUpdating('startEdit', 1);
+    		});
+
+    		test("Test if UI in fixed columns is  updated after rollback is called with updateUI=true", function () {
+    			var gridId = 'grid', cols, $grid = $("#" + gridId);
+    			stop();
+    			$grid.igGrid({
+    				autoGenerateColumns: false,
+    				autoCommit: false,
+    				columns: $.extend(true, [], gridColumns),
+    				primaryKey: 'ProductID',
+    				dataSource: $.extend(true, [], namedData),
+    				width: '800px',
+    				height: '300px',
+    				fixedHeaders: false,
+    				features: [
+						{
+							name: 'ColumnFixing',
+							columnSettings: [{ columnKey: gridColumns[1].key, isFixed: true }]
+						},
+						{
+							name: "Updating"
+						}
+    				]
+    			});
+
+    			setTimeout(function () {
+					start();
+    				$grid.igGridUpdating('deleteRow', 1);
+    				var rows = $("#grid_fixed, #grid").find("tr[data-id='1']");
+    				$(rows).each(function () {
+    					ok($(this).hasClass("ui-iggrid-deletedrecord"), "The row in the fixed and the unfixed area should have the deleted record style.");
+					});
+    				$grid.igGrid("rollback", 1, true);
+
+    				rows = $("#grid_fixed, #grid").find("tr[data-id='1']");
+    				$(rows).each(function () {
+    					ok(!$(this).hasClass("ui-iggrid-deletedrecord"), "The row in the fixed and the unfixed area should not have the deleted record style after rollback is called.");
+    				});
+    			}, 300);
+    		});
+    	});
+
+
+    	
+    </script>
+</head>
+<body>
+    <div style="float: right; width: 400px; overflow: auto;">
+		<h1 id="qunit-header">Test results</h1>
+		<h2 id="qunit-banner"></h2>
+		<h2 id="qunit-userAgent"></h2>
+		<ol id="qunit-tests"></ol>
+	</div>
+	<div style="float: left;">
+		<h2>Basic test updating + column fixing</h2>
+		<table id="grid"></table>
+    </div>
+</body>
+</html>

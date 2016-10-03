@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.DataValidationCriteria" version="" isEnum="true">
+  <overview>
+    <description>Determines what types of cell values are allowed and how the cell value is validated against the constraint(s).</description>
+    <seealsos>
+      <seealso type="ig.excel.ValueConstraintDataValidationRule" method="validationCriteria" overloadId="0" />
+      <seealso type="ig.excel.OneConstraintDataValidationRule" />
+      <seealso type="ig.excel.TwoConstraintDataValidationRule" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="date" type="ig.excel.DataValidationCriteria" isStatic="true" defValue="4">
+      <description>Dates with or without time portions are allowed as well as numbers equivalent to valid dates.
+    When comparing against constraints, the cell value is used.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="decimal" type="ig.excel.DataValidationCriteria" isStatic="true" defValue="2">
+      <description>Only numbers are allowed.
+    When comparing against constraints, the cell value is used.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="textLength" type="ig.excel.DataValidationCriteria" isStatic="true" defValue="6">
+      <description>Non-error values are allowed.
+    When comparing against constraints, the length of the cell value's text equivalent is used.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="time" type="ig.excel.DataValidationCriteria" isStatic="true" defValue="5">
+      <description>Times are allowed are well as numbers equivalent to valid times without a date portion.
+    When comparing against constraints, the cell value is used.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="wholeNumber" type="ig.excel.DataValidationCriteria" isStatic="true" defValue="1">
+      <description>Only numbers are allowed and they cannot have a fractional part.
+    When comparing against constraints, the cell value is used.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

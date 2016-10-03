@@ -1,0 +1,63 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.PredefinedShapeType" version="" isEnum="true">
+  <overview>
+    <description>Microsoft Excel で定義済みの形状のタイプを表します。</description>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="diamond" type="ig.excel.PredefinedShapeType" isStatic="true" defValue="4">
+      <description><![CDATA[<a href="ig.excel.DiamondShape.html">DiamondShape</a> の形状を表します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="ellipse" type="ig.excel.PredefinedShapeType" isStatic="true" defValue="3">
+      <description><![CDATA[<a href="ig.excel.EllipseShape.html">EllipseShape</a> の形状を表します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="heart" type="ig.excel.PredefinedShapeType" isStatic="true" defValue="74">
+      <description><![CDATA[<a href="ig.excel.HeartShape.html">HeartShape</a> の形状を表します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="irregularSeal1" type="ig.excel.PredefinedShapeType" isStatic="true" defValue="71">
+      <description><![CDATA[<a href="ig.excel.IrregularSeal1Shape.html">IrregularSeal1Shape</a> の形状を表します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="irregularSeal2" type="ig.excel.PredefinedShapeType" isStatic="true" defValue="72">
+      <description><![CDATA[<a href="ig.excel.IrregularSeal2Shape.html">IrregularSeal2Shape</a> の形状を表します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="lightningBolt" type="ig.excel.PredefinedShapeType" isStatic="true" defValue="73">
+      <description><![CDATA[<a href="ig.excel.LightningBoltShape.html">LightningBoltShape</a> の形状を表します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="line" type="ig.excel.PredefinedShapeType" isStatic="true" defValue="20">
+      <description><![CDATA[<a href="ig.excel.LineShape.html">LineShape</a> の形状を表します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="pentagon" type="ig.excel.PredefinedShapeType" isStatic="true" defValue="56">
+      <description><![CDATA[<a href="ig.excel.PentagonShape.html">PentagonShape</a> の形状を表します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="rectangle" type="ig.excel.PredefinedShapeType" isStatic="true" defValue="1">
+      <description><![CDATA[<a href="ig.excel.RectangleShape.html">RectangleShape</a> の形状を表します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="rightTriangle" type="ig.excel.PredefinedShapeType" isStatic="true" defValue="6">
+      <description><![CDATA[<a href="ig.excel.RightTriangleShape.html">RightTriangleShape</a> の形状を表します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="straightConnector1" type="ig.excel.PredefinedShapeType" isStatic="true" defValue="32">
+      <description><![CDATA[<a href="ig.excel.StraightConnector1Shape.html">StraightConnector1Shape</a> の形状を表します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

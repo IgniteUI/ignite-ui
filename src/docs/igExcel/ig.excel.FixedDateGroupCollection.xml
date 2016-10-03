@@ -1,0 +1,106 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.FixedDateGroupCollection" version="">
+  <overview>
+    <description>A collection of fixed date groups.</description>
+    <seealsos>
+      <seealso type="ig.excel.FixedValuesFilter" method="dateGroups" overloadId="0" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="add">
+      <description>Adds a fixed date group to the collection.</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">item is null.</exception>
+        <exception name="ig.ArgumentException">item is already in the collection.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="item" type="ig.excel.FixedDateGroup" optional="false">The fixed date group to add to the collection.</param>
+    </method>
+    <method name="clear">
+      <description>Clears the collection.</description>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[The collection is owned by a <a href="ig.excel.FixedValuesFilter.html">FixedValuesFilter</a> which only allowed the values in the collection.
+    Clearing the collection would prevent the filter from including any values, which is not allowed for a FixedValuesFilter.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="contains">
+      <description>Determines whether the specified fixed date group is in the collection.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="item" type="ig.excel.FixedDateGroup" optional="false">The fixed date group to find in the collection.</param>
+      <returns returnType="boolean">True if the item is in the collection; False otherwise.</returns>
+    </method>
+    <method name="count">
+      <description>Gets the number of fixed date groups in the collection.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="indexOf">
+      <description>Gets the index of the specified fixed date group in the collection.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="item" type="ig.excel.FixedDateGroup" optional="false">The fixed date group to find in the collection.</param>
+      <returns returnType="number">The 0-based index of the specified fixed date group in the collection or -1 if the item is not in the collection.</returns>
+    </method>
+    <method name="insert">
+      <description>Inserts a fixed date group into the collection.</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">item is null.</exception>
+        <exception name="ig.ArgumentException">item is already in the collection.</exception>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[index is less than 0 or greater than <a href="ig.excel.FixedDateGroupCollection.html#methods:count">FixedDateGroupCollection.count</a>.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">The 0-based index where the value should be inserted.</param>
+      <param name="item" type="ig.excel.FixedDateGroup" optional="false">The fixed date group to insert into the collection.</param>
+    </method>
+    <method name="item" overloadId="0">
+      <description>Gets the fixed date group at the specified index.</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[index is less than 0 or greater than or equal to <a href="ig.excel.FixedDateGroupCollection.html#methods:count">FixedDateGroupCollection.count</a>.]]></exception>
+        <exception name="ig.ArgumentNullException">The value assigned is null.</exception>
+        <exception name="ig.ArgumentException">The value assigned is already in the collection.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">The 0-based index of the value to get or set.</param>
+    </method>
+    <method name="item" overloadId="1">
+      <description>Sets the fixed date group at the specified index.</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[index is less than 0 or greater than or equal to <a href="ig.excel.FixedDateGroupCollection.html#methods:count">FixedDateGroupCollection.count</a>.]]></exception>
+        <exception name="ig.ArgumentNullException">The value assigned is null.</exception>
+        <exception name="ig.ArgumentException">The value assigned is already in the collection.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">The 0-based index of the value to get or set.</param>
+      <param name="value" type="ig.excel.FixedDateGroup" optional="false">
+      </param>
+    </method>
+    <method name="remove">
+      <description>Removes the fixed date group from the collection.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="item" type="ig.excel.FixedDateGroup" optional="false">The fixed date group to remove from the collection.</param>
+      <returns returnType="boolean">True if the value was found and removed; False otherwise.</returns>
+    </method>
+    <method name="removeAt">
+      <description>Removes the fixed date group at the specified index.</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[index is less than 0 or greater than or equal to <a href="ig.excel.FixedDateGroupCollection.html#methods:count">FixedDateGroupCollection.count</a>.]]></exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[This operation removes the last item in the collection and it is owned by a <a href="ig.excel.FixedValuesFilter.html">FixedValuesFilter</a> which only 
+    allowed the values in the collection. Clearing the collection would prevent the filter from including any values, which 
+    is not allowed for a FixedValuesFilter.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">The 0-based index of the value to remove.</param>
+    </method>
+  </methods>
+</class>

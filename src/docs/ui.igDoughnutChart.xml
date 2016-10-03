@@ -1,0 +1,1103 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<widget name="ui.igDoughnutChart" version="16.2.20162.105">
+  <overview>
+    <description><![CDATA[<p>The igDoughnutChart displays data similar to a pie chart and can display multiple sets of data around a common center. Further information regarding the classes, options, events, methods and themes of this API are available under the associated tabs above.
+        The following code snippet demonstrates how to initialize the igDoughnutChart control.</p>]]></description>
+    <screenshot src="images/igDoughnutChart.png" />
+    <codeSamples><![CDATA[
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <title></title>
+
+            <!-- Ignite UI Required Combined CSS Files -->
+            <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+            <link href="css/structure/infragistics.css" rel="stylesheet" />
+
+            <script src="js/modernizr.min.js"></script>
+            <script src="js/jquery.min.js"></script>
+            <script src="js/jquery-ui.min.js"></script>
+
+            <!-- Ignite UI Required Combined JavaScript Files -->
+            <script src="js/infragistics.core.js"></script>
+            <script src="js/infragistics.dv.js"></script>
+
+        </head>
+        <body>
+
+            <div id="chart"></div>
+
+            <script>
+                $(function () {
+
+                    var data = [
+                        { "CountryName": "China", "Pop1990": 1141, "Pop2008": 1333, "Pop2025": 1458 },
+                        { "CountryName": "India", "Pop1990": 849, "Pop2008": 1140, "Pop2025": 1398 },
+                        { "CountryName": "United States", "Pop1990": 250, "Pop2008": 304, "Pop2025": 352 },
+                        { "CountryName": "Indonesia", "Pop1990": 178, "Pop2008": 228, "Pop2025": 273 },
+                        { "CountryName": "Brazil", "Pop1990": 150, "Pop2008": 192, "Pop2025": 223 }
+                    ];
+
+                    $("#chart").igDoughnutChart({
+                        width: "500px",
+                        height: "500px",
+                        series:
+                            [{
+                                    name: "Pop1990",
+                                    labelMemberPath: "CountryName",
+                                    valueMemberPath: "Pop1990",
+                                    dataSource: data
+                            }]
+                    });
+
+                });
+            </script>
+
+        </body>
+        </html>
+        ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      <link title="Bind to JSON" src="http://igniteui.com/doughnut-chart/bind-json" />
+      <link title="Other Category" src="http://igniteui.com/doughnut-chart/other-category" />
+      <link title="Labels and Tooltips" src="http://igniteui.com/doughnut-chart/labels-tooltips" />
+      <link title="Bind Collection" src="http://igniteui.com/doughnut-chart/bind-to-collection" />
+    </relatedSamples>
+    <relatedTopics>
+      <link title="igDoughnutChart Overview" src="http://www.igniteui.com/help/igdoughnutchart-overview" />
+      <link title="Adding igDoughnutChart to an HTML Page" src="http://www.igniteui.com/help/igdoughnutchart-adding-to-an-html-page" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.datasource.js</dependency>
+    <dependency>infragistics.dv.core.js</dependency>
+    <dependency>infragistics.dvcommonwidget.js</dependency>
+    <dependency>infragistics.templating.js</dependency>
+    <dependency>infragistics.ui.chartlegend.js</dependency>
+    <dependency>infragistics.ui.basechart.js</dependency>
+    <dependency>infragistics.chart_piechart.js</dependency>
+  </dependencies>
+  <options>
+    <option name="allowSliceExplosion" type="bool" defValue="true">
+      <description>Gets or sets whether the slices can be exploded.</description>
+      <codeSamples><![CDATA[ 
+        // Initialize
+        $("#chart").igDoughnutChart({
+            allowSliceExplosion : true
+        });
+        
+        // Get
+        var allowSliceExplosion = $("#chart").igDoughnutChart("option", "allowSliceExplosion");
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "allowSliceExplosion", true);
+      ]]></codeSamples>
+    </option>
+    <option name="allowSliceSelection" type="bool" defValue="true">
+      <description>Gets or sets whether the slices can be selected.</description>
+      <codeSamples><![CDATA[ 
+        // Initialize
+        $("#chart").igDoughnutChart({
+            allowSliceSelection : true
+        });
+        
+        // Get
+        var allowSliceSelection = $("#chart").igDoughnutChart("option", "allowSliceSelection");
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "allowSliceSelection", true);
+      ]]></codeSamples>
+    </option>
+    <option name="dataSource" type="object" defValue="null" inherited="true">
+      <description>Gets sets a valid data source.<![CDATA[<br/>]]>				That can be instance of array or primitives, array of objects, instance of $.ig.DataSource, or any other data accepted by $.ig.DataSource.<![CDATA[<br/>]]>				Note: if it is set to string and "dataSourceType" option is not set, then $.ig.JSONPDataSource is used.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="dataSourceType" type="string" defValue="null" inherited="true">
+      <description>Gets sets data source type (such as "json", "xml", etc). Please refer to the documentation of $.ig.DataSource and its type property.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="dataSourceUrl" type="string" defValue="null" inherited="true">
+      <description>Gets sets url which is used for sending JSON on request for remote data.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="height" type="enumeration" defValue="null">
+      <choices>
+        <type name="string">
+          <description>The widget height can be set in pixels (px) and percentage (%).</description>
+        </type>
+        <type name="number">
+          <description>The widget height can be set as a number.</description>
+        </type>
+      </choices>
+      <description>The height of the chart. It can be set as a number in pixels, string (px) or percentage (%).</description>
+      <codeSamples><![CDATA[ 
+        // Initialize
+        $("#chart").igDoughnutChart({
+            height : "400px"
+        });
+        
+        // Get
+        var height = $("#chart").igDoughnutChart("option", "height");
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "height", "400px");
+        ]]></codeSamples>
+    </option>
+    <option name="innerExtent" type="number" defValue="40">
+      <description>Gets or sets the inner extent of the doughnut chart. It is percent from the outer ring's radius.</description>
+      <codeSamples><![CDATA[ 
+        // Initialize
+        $("#chart").igDoughnutChart({
+            innerExtent : 10
+        });
+        
+        // Get
+        var innerExtent = $("#chart").igDoughnutChart("option", "innerExtent");
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "innerExtent", 10);
+      ]]></codeSamples>
+    </option>
+    <option name="isSurfaceInteractionDisabled" type="object" defValue="false">
+      <description>Gets or sets whether all surface interactions with the plot area should be disabled.</description>
+      <codeSamples><![CDATA[ 
+        // Initialize
+        $("#chart").igDoughnutChart({
+            isSurfaceInteractionDisabled : true
+        });
+        
+        // Get
+        var isSurfaceInteractionDisabled = $("#chart").igDoughnutChart("option", "isSurfaceInteractionDisabled");
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "isSurfaceInteractionDisabled", true);
+      ]]></codeSamples>
+    </option>
+    <option name="maxRecCount" type="number" defValue="null" inherited="true">
+      <description>Gets sets maximum number of displayed records in chart.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="responseDataKey" type="string" defValue="null" inherited="true">
+      <description>See $.ig.DataSource. This is basically the property in the responses where data records are held, if the response is wrapped.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="responseTotalRecCountKey" type="string" defValue="null" inherited="true">
+      <description>See $.ig.DataSource. property in the response specifying the total number of records on the server.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="selectedStyle" type="object" defValue="null">
+      <description>Gets or sets the style used when a slice is selected.</description>
+      <codeSamples><![CDATA[ 
+        // Initialize
+        $("#chart").igDoughnutChart({
+            selectedStyle : { fill: "red", stroke: "blue", strokeThickness: 3, opacity: 1 }
+        });
+        
+        // Get
+        var selectedStyle = $("#chart").igDoughnutChart("option", "selectedStyle");
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "selectedStyle", { fill: "red", stroke: "blue", strokeThickness: 3, opacity: 1 });
+      ]]></codeSamples>
+    </option>
+    <option name="series" type="array" elementType="object" defValue="[]">
+      <description>An array of series objects.</description>
+      <codeSamples><![CDATA[ 
+        // Initialize
+        $("#chart").igDoughnutChart({
+           series: 
+              [{
+                  name: "Pop1990",
+                  labelMemberPath: "CountryName",
+                  valueMemberPath: "Pop1990",
+                  dataSource: data
+              }]
+        });
+        
+        // Get (Only returns the value last set to the option, the actual series that are displayed may differ.)
+        var series = $("#chart").igDoughnutChart("option", "series");
+        
+        // Update the series with the specified name
+        $("#chart").igDoughnutChart("option", "series", [{ name: "Pop1990", brushes: ["red"] }]);
+      ]]></codeSamples>
+      <children>
+        <option name="brushes" type="object" defValue="null">
+          <description>Gets or sets the Brushes property.<![CDATA[<br/>]]>	The brushes property defines the palette from which automatically assigned slice brushes are selected.<![CDATA[<br/>]]>	The value provided should be an array of css color strings or JavaScript objects defining gradients. Optionally the first element can be a string reading "RGB" or "HSV" to specify the interpolation mode of the collection.</description>
+          <codeSamples><![CDATA[ 
+        // Initialize
+        $("#chart").igDoughnutChart({
+           series: 
+              [{
+                  brushes: ["red", "yellow", "blue"],
+                  name: "Pop1990",
+                  labelMemberPath: "CountryName",
+                  valueMemberPath: "Pop1990",
+                  dataSource: data
+              }]
+        });
+        
+        // Get
+        var series = $("#chart").igDoughnutChart("option", "series");
+        series[0].brushes;
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "series", [{ name: "Pop1990", brushes: ["red", "yellow", "blue"] }]);
+      ]]></codeSamples>
+        </option>
+        <option name="formatLabel" type="object" defValue="null">
+          <description>Sets or gets a function which takes an object that produces a formatted label for displaying in the chart.</description>
+          <codeSamples><![CDATA[ 
+        // Initialize
+        $("#chart").igDoughnutChart({
+           series: 
+              [{
+                  formatLabel: function(context){
+                    // context.isOthersSlice; returns true if this is the "others" slice
+                    // context.item; returns the datasource item for the current slice
+                    // context.itemLabel; returns the label that will be used
+                    // context.percentValue; returns the percent value for the current slice
+                    
+                    // In order to change the label you need to return the desired string e.g.:
+                    return Math.round(context.percentValue * 10) / 10;
+                  },
+                  name: "Pop1990",
+                  labelMemberPath: "CountryName",
+                  valueMemberPath: "Pop1990",
+                  dataSource: data
+              }]
+        });
+        
+        // Get
+        var series = $("#chart").igDoughnutChart("option", "series");
+        series[0].formatLabel;
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "series", [{ name: "Pop1990", formatLabel: function(context) {return context.itemLabel.toLowerCase(); } }]);
+          ]]></codeSamples>
+        </option>
+        <option name="formatLegendLabel" type="object" defValue="null">
+          <description>Sets or gets a function which takes an object that produces a formatted label for displaying in the chart's legend.</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="isSurfaceInteractionDisabled" type="object" defValue="null">
+          <description>Gets or sets whether all surface interactions with the plot area should be disabled.</description>
+          <codeSamples><![CDATA[ 
+        // Initialize
+        $("#chart").igDoughnutChart({
+           series: 
+              [{
+                  isSurfaceInteractionDisabled: true,
+                  name: "Pop1990",
+                  labelMemberPath: "CountryName",
+                  valueMemberPath: "Pop1990",
+                  dataSource: data
+              }]
+        });
+        
+        // Get
+        var series = $("#chart").igDoughnutChart("option", "series");
+        series[0].isSurfaceInteractionDisabled;
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "series", [{ name: "Pop1990", isSurfaceInteractionDisabled: true }]);
+          ]]></codeSamples>
+        </option>
+        <option name="itemsSource" type="object" defValue="null">
+          <description>Gets or sets the data source for the chart.</description>
+          <codeSamples><![CDATA[ 
+        // Initialize
+        $("#chart").igDoughnutChart({
+           series: 
+              [{
+                  itemsSource: [
+                { "CountryName": "China", "Pop1990": 1141, "Pop2008": 1333, "Pop2025": 1458 },
+                { "CountryName": "India", "Pop1990": 849, "Pop2008": 1140, "Pop2025": 1398 },
+                { "CountryName": "United States", "Pop1990": 250, "Pop2008": 304, "Pop2025": 352 },
+                { "CountryName": "Indonesia", "Pop1990": 178, "Pop2008": 228, "Pop2025": 273 },
+                { "CountryName": "Brazil", "Pop1990": 150, "Pop2008": 192, "Pop2025": 223 }
+              ],
+                  name: "Pop1990",
+                  labelMemberPath: "CountryName",
+                  valueMemberPath: "Pop1990"
+              }]
+        });
+        
+        // Get
+        var series = $("#chart").igDoughnutChart("option", "series");
+        series[0].itemsSource;
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "series", [{ name: "Pop1990", itemsSource: [
+                { "CountryName": "China", "Pop1990": 1141, "Pop2008": 1333, "Pop2025": 1458 },
+                { "CountryName": "India", "Pop1990": 849, "Pop2008": 1140, "Pop2025": 1398 },
+                { "CountryName": "United States", "Pop1990": 250, "Pop2008": 304, "Pop2025": 352 },
+                { "CountryName": "Indonesia", "Pop1990": 178, "Pop2008": 228, "Pop2025": 273 },
+                { "CountryName": "Brazil", "Pop1990": 150, "Pop2008": 192, "Pop2025": 223 }]}]);
+          ]]></codeSamples>
+        </option>
+        <option name="labelExtent" type="number" defValue="10">
+          <description>Gets or sets the pixel amount, by which the labels are offset from the edge of the slices.</description>
+          <codeSamples><![CDATA[ 
+        // labelsPosition has to be set to "outsideEnd" in order for the labelExtent to apply
+        // Initialize
+        $("#chart").igDoughnutChart({
+           series: 
+              [{
+                  labelExtent: 50,
+                  labelsPosition: "outsideEnd",
+                  name: "Pop1990",
+                  labelMemberPath: "CountryName",
+                  valueMemberPath: "Pop1990",
+                  dataSource: data
+              }]
+        });
+        
+        // Get
+        var series = $("#chart").igDoughnutChart("option", "series");
+        series[0].labelExtent;
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "series", [{ name: "Pop1990", labelExtent: 50 }]);
+          ]]></codeSamples>
+        </option>
+        <option name="labelMemberPath" type="string" defValue="null">
+          <description>Gets or sets the property name that contains the labels.</description>
+          <codeSamples><![CDATA[ 
+        // Initialize
+        $("#chart").igDoughnutChart({
+           series: 
+              [{
+                  labelMemberPath: "CountryName",
+                  valueMemberPath: "Pop1990",
+                  name: "Pop1990",
+                  dataSource: data
+              }]
+        });
+        
+        // Get
+        var series = $("#chart").igDoughnutChart("option", "series");
+        series[0].labelMemberPath;
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "series", [{ name: "Pop1990", labelMemberPath: "Pop1990" }]);
+          ]]></codeSamples>
+        </option>
+        <option name="labelsPosition" type="enumeration" defValue="center">
+          <choices>
+            <choice name="none" type="string">
+              <description>.</description>
+            </choice>
+            <choice name="center" type="string">
+              <description>.</description>
+            </choice>
+            <choice name="insideEnd" type="string">
+              <description>.</description>
+            </choice>
+            <choice name="outsideEnd" type="string">
+              <description>.</description>
+            </choice>
+            <choice name="bestFit" type="string">
+              <description>
+              </description>
+            </choice>
+          </choices>
+          <description>Gets or sets the position of chart labels.</description>
+          <codeSamples><![CDATA[ 
+        // Initialize
+        $("#chart").igDoughnutChart({
+           series: 
+              [{
+                  labelsPosition: "outsideEnd",
+                  valueMemberPath: "Pop1990",
+                  name: "Pop1990",
+                  dataSource: data
+              }]
+        });
+        
+        // Get
+        var series = $("#chart").igDoughnutChart("option", "series");
+        series[0].labelsPosition;
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "series", [{ name: "Pop1990", labelsPosition: "outsideEnd" }]);
+          ]]></codeSamples>
+        </option>
+        <option name="leaderLineMargin" type="number" defValue="6">
+          <description>Gets or sets the margin between a label and its leader line. The default is 6 pixels.</description>
+          <codeSamples><![CDATA[ 
+        // Initialize
+        $("#chart").igDoughnutChart({
+           series: 
+              [{
+                  leaderLineMargin: 0,
+                  labelsPosition: "outsideEnd",
+                  valueMemberPath: "Pop1990",
+                  name: "Pop1990",
+                  dataSource: data
+              }]
+        });
+        
+        // Get
+        var series = $("#chart").igDoughnutChart("option", "series");
+        series[0].leaderLineMargin;
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "series", [{ name: "Pop1990", leaderLineMargin: 0 }]);
+          ]]></codeSamples>
+        </option>
+        <option name="leaderLineStyle" type="object" defValue="null">
+          <description>Gets or sets the style for the leader lines.</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="leaderLineType" type="enumeration" defValue="straight">
+          <choices>
+            <choice name="straight" type="string">
+              <description>.</description>
+            </choice>
+            <choice name="arc" type="string">
+              <description>.</description>
+            </choice>
+            <choice name="spline" type="string">
+              <description>
+              </description>
+            </choice>
+          </choices>
+          <description>Gets or sets what type of leader lines will be used for the outside end labels.</description>
+          <codeSamples><![CDATA[ 
+        // Initialize
+        $("#chart").igDoughnutChart({
+           series: 
+              [{
+                  leaderLineType: "spline",
+                  labelsPosition: "outsideEnd",
+                  valueMemberPath: "Pop1990",
+                  name: "Pop1990",
+                  dataSource: data
+              }]
+        });
+        
+        // Get
+        var series = $("#chart").igDoughnutChart("option", "series");
+        series[0].leaderLineType;
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "series", [{ name: "Pop1990", leaderLineType: "spline" }]);
+          ]]></codeSamples>
+        </option>
+        <option name="leaderLineVisibility" type="enumeration" defValue="visible">
+          <choices>
+            <choice name="visible" type="string">
+              <description>.</description>
+            </choice>
+            <choice name="collapsed" type="string">
+              <description>
+              </description>
+            </choice>
+          </choices>
+          <description>Gets or sets whether the leader lines are visible.</description>
+          <codeSamples><![CDATA[ 
+        // Initialize
+        $("#chart").igDoughnutChart({
+           series: 
+              [{
+                  leaderLineVisibility: "collapsed",
+                  labelsPosition: "outsideEnd",
+                  valueMemberPath: "Pop1990",
+                  name: "Pop1990",
+                  dataSource: data
+              }]
+        });
+        
+        // Get
+        var series = $("#chart").igDoughnutChart("option", "series");
+        series[0].leaderLineVisibility;
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "series", [{ name: "Pop1990", leaderLineVisibility: "collapsed" }]);
+          ]]></codeSamples>
+        </option>
+        <option name="legend" type="object" defValue="null">
+          <description>Gets or sets the legend used for the current chart.</description>
+          <codeSamples><![CDATA[ 
+        // You need to supply a dom element to use for the legend (preferably a div element)
+        // Initialize
+        $("#chart").igDoughnutChart({
+           series: 
+              [{
+                  legend: $("selectorForLegendElement"),
+                  valueMemberPath: "Pop1990",
+                  name: "Pop1990",
+                  dataSource: data
+              }]
+        });
+        
+        // Get
+        var series = $("#chart").igDoughnutChart("option", "series");
+        series[0].legend;
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "series", [{ name: "Pop1990", legend: $("selectorForLegendElement") }]);
+          ]]></codeSamples>
+        </option>
+        <option name="legendLabelMemberPath" type="string" defValue="null">
+          <description>Gets or sets the property name that contains the legend labels.</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="othersCategoryText" type="string" defValue="Others">
+          <description>Gets or sets the label of the Others slice.</description>
+          <codeSamples><![CDATA[ 
+        // Initialize
+        $("#chart").igDoughnutChart({
+           series:
+              [{
+                  othersCategoryText: "Others Label",
+                  valueMemberPath: "Pop1990",
+                  name: "Pop1990",
+                  dataSource: data
+              }]
+        });
+        
+        // Get
+        var series = $("#chart").igDoughnutChart("option", "series");
+        series[0].othersCategoryText;
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "series", [{ name: "Pop1990", othersCategoryText: "Others Label" }]);
+          ]]></codeSamples>
+        </option>
+        <option name="othersCategoryThreshold" type="number" defValue="3">
+          <description>Gets or sets the threshold value that determines if slices are grouped into the Others slice.</description>
+          <codeSamples><![CDATA[ 
+        // Initialize
+        $("#chart").igDoughnutChart({
+           series:
+              [{
+                  othersCategoryThreshold: 5,
+                  valueMemberPath: "Pop1990",
+                  name: "Pop1990",
+                  dataSource: data
+              }]
+        });
+        
+        // Get
+        var series = $("#chart").igDoughnutChart("option", "series");
+        series[0].othersCategoryThreshold;
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "series", [{ name: "Pop1990", othersCategoryThreshold: 5 }]);
+          ]]></codeSamples>
+        </option>
+        <option name="othersCategoryType" type="enumeration" defValue="percent">
+          <choices>
+            <choice name="number" type="string">
+              <description>.</description>
+            </choice>
+            <choice name="percent" type="string">
+              <description>
+              </description>
+            </choice>
+          </choices>
+          <description>Gets or sets whether to use numeric or percent-based threshold value.</description>
+          <codeSamples><![CDATA[ 
+        // Initialize
+        $("#chart").igDoughnutChart({
+           series:
+              [{
+                  othersCategoryType: "number",
+                  valueMemberPath: "Pop1990",
+                  name: "Pop1990",
+                  dataSource: data
+              }]
+        });
+        
+        // Get
+        var series = $("#chart").igDoughnutChart("option", "series");
+        series[0].othersCategoryType;
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "series", [{ name: "Pop1990", othersCategoryType: "number", }]);
+          ]]></codeSamples>
+        </option>
+        <option name="outlines" type="object" defValue="null">
+          <description>Gets or sets the Outlines property.<![CDATA[<br/>]]>	The Outlines property defines the palette from which automatically assigned slice outlines are selected.<![CDATA[<br/>]]>	The value provided should be an array of css color strings or JavaScript objects defining gradients. Optionally the first element can be a string reading "RGB" or "HSV" to specify the interpolation mode of the collection.</description>
+          <codeSamples><![CDATA[ 
+        // Initialize
+        $("#chart").igDoughnutChart({
+           series: 
+              [{
+                  outlines: ["red", "yellow", "blue"],
+                  name: "Pop1990",
+                  labelMemberPath: "CountryName",
+                  valueMemberPath: "Pop1990",
+                  dataSource: data
+              }]
+        });
+        
+        // Get
+        var series = $("#chart").igDoughnutChart("option", "series");
+        series[0].outlines;
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "series", [{ name: "Pop1990", outlines: ["red", "yellow", "blue"] }]);
+      ]]></codeSamples>
+        </option>
+        <option name="radiusFactor" type="number" defValue="0.9">
+          <description>Gets or sets the scaling factor of the chart's radius. Value between 0 and 1.</description>
+          <codeSamples><![CDATA[ 
+        // Initialize
+        $("#chart").igDoughnutChart({
+           series: 
+              [{
+                  radiusFactor: 0.6,
+                  name: "Pop1990",
+                  labelMemberPath: "CountryName",
+                  valueMemberPath: "Pop1990",
+                  dataSource: data
+              }]
+        });
+        
+        // Get
+        var series = $("#chart").igDoughnutChart("option", "series");
+        series[0].radiusFactor;
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "series", [{ name: "Pop1990", radiusFactor: 0.6 }]);
+      ]]></codeSamples>
+        </option>
+        <option name="selectedStyle" type="object" defValue="null">
+          <description>Gets or sets the style used when a slice is selected.</description>
+          <codeSamples><![CDATA[ 
+        // Initialize
+        $("#chart").igDoughnutChart({
+           series: 
+              [{
+                  selectedStyle: { fill: "red", stroke: "blue", strokeThickness: 3, opacity: 1 },
+                  name: "Pop1990",
+                  labelMemberPath: "CountryName",
+                  valueMemberPath: "Pop1990",
+                  dataSource: data
+              }]
+        });
+        
+        // Get
+        var series = $("#chart").igDoughnutChart("option", "series");
+        series[0].selectedStyle;
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "series", [{ name: "Pop1990", selectedStyle: { fill: "red", stroke: "blue", strokeThickness: 3, opacity: 1 } }]);
+      ]]></codeSamples>
+        </option>
+        <option name="showTooltip" type="bool" defValue="false">
+          <description>Whether the series should render a tooltip.</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="startAngle" type="number" defValue="0">
+          <description>Gets or sets the starting angle of the chart.<![CDATA[<br/>]]>	The default zero value is equivalent to 3 o'clock.</description>
+          <codeSamples><![CDATA[ 
+        // Initialize
+        $("#chart").igDoughnutChart({
+           series: 
+              [{
+                  startAngle: 90,
+                  name: "Pop1990",
+                  labelMemberPath: "CountryName",
+                  valueMemberPath: "Pop1990",
+                  dataSource: data
+              }]
+        });
+        
+        // Get
+        var series = $("#chart").igDoughnutChart("option", "series");
+        series[0].startAngle;
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "series", [{ name: "Pop1990", startAngle: 90 }]);
+      ]]></codeSamples>
+        </option>
+        <option name="tooltipTemplate" type="string" defValue="null">
+          <description>The name of template or the template itself that chart tooltip will use to render.</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="type" type="enumeration" defValue="flat">
+          <choices>
+            <choice name="flat" type="string">
+              <description>Series has flat 1-dimensional data.</description>
+            </choice>
+          </choices>
+          <description>Gets or sets the current series type.</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="valueMemberPath" type="string" defValue="null">
+          <description>Gets or Sets the property name that contains the values.</description>
+          <codeSamples><![CDATA[ 
+        // Initialize
+        $("#chart").igDoughnutChart({
+           series: 
+              [{
+                  valueMemberPath: "Pop1990",
+                  name: "Pop1990",
+                  labelMemberPath: "CountryName",
+                  dataSource: data
+              }]
+        });
+        
+        // Get
+        var series = $("#chart").igDoughnutChart("option", "series");
+        series[0].valueMemberPath;
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "series", [{ name: "Pop1990", valueMemberPath: "Pop1990" }]);
+      ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="tooltipTemplate" type="string" defValue="null" inherited="true">
+      <description>Gets sets template for tooltip associated with chart item.<![CDATA[<br/>]]>				Example: "Value: $(ValueMemberPathInDataSource)".</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="width" type="enumeration" defValue="null">
+      <choices>
+        <type name="string">
+          <description>The widget width can be set in pixels (px) and percentage (%).</description>
+        </type>
+        <type name="number">
+          <description>The widget width can be set as a number.</description>
+        </type>
+      </choices>
+      <description>The width of the chart. It can be set as a number in pixels, string (px) or percentage (%).</description>
+      <codeSamples><![CDATA[
+        // Initialize
+        $("#chart").igDoughnutChart({
+            width : "400px"
+        });
+        
+        // Get
+        var width = $("#chart").igDoughnutChart("option", "width");
+        
+        // Set
+        $("#chart").igDoughnutChart("option", "width", "400px");
+      ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="browserNotSupported" cancel="false">
+      <description>Event fired when the control is displayed on a non HTML5 compliant browser.</description>
+      <codeSamples><![CDATA[ 
+//Bind
+$(document).delegate(".selector", "igdoughnutchartbrowsernotsupported", function (evt, ui) {
+    // do something
+});
+  
+// Initialize
+$(".selector").igDoughnutChart({
+    browserNotSupported: function(evt, ui) {...}
+});
+]]></codeSamples>
+    </event>
+    <event name="dataBinding" cancel="true" inherited="true">
+      <description>Event which is raised before data binding.<![CDATA[<br/>]]>				Return false in order to cancel data binding.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.dataSource to obtain reference to instance of $.ig.DataSource.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="dataBound" cancel="false" inherited="true">
+      <description>Event which is raised after data binding.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.data to obtain reference to array actual data which is displayed by chart.<![CDATA[<br/>]]>				Use ui.dataSource to obtain reference to instance of $.ig.DataSource.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="hideTooltip" cancel="true" inherited="true">
+      <description>Event which is raised before tooltip is hidden.<![CDATA[<br/>]]>				Return false in order to cancel hiding and keep tooltip visible.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.item to obtain reference to item.<![CDATA[<br/>]]>				Use ui.element to obtain reference to jquery object which represents tooltip or value of ui.element from last updateTooltip event. Value of that member can be replaced by custom element.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="holeDimensionsChanged" cancel="false">
+      <description>Raised when the dimensions (center point or radius) of the doughnut hole change.</description>
+      <codeSamples><![CDATA[ 
+//Bind
+$(document).delegate(".selector", "igdoughnutchartholedimensionschanged", function (evt, ui) {
+    //Get the center of the hole.
+    ui.center;
+            
+    // Get the options object of the doughnut chart.
+    ui.doughnut;
+            
+    // Get the radius.
+    ui.radius;
+});
+
+// Initialize
+$(".selector").igDoughnutChart({
+    holeDimensionsChanged: function(evt, ui) {...}
+});
+      ]]></codeSamples>
+    </event>
+    <event name="sliceClick" cancel="false">
+      <description>Raised when the slice is clicked.</description>
+      <codeSamples><![CDATA[ 
+//Bind
+$(document).delegate(".selector", "igdoughnutchartsliceclick", function (evt, ui) {
+    // Get the options object of the doughnut chart.
+    ui.doughnut;
+
+    // Get an object containing information about the clicked slice.
+    ui.slice;
+});
+  
+// Initialize
+$(".selector").igDoughnutChart({
+    sliceClick: function(evt, ui) {...}
+});
+      ]]></codeSamples>
+    </event>
+    <event name="tooltipHidden" cancel="false">
+      <description>Event fired after a tooltip is hidden <![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.element to get reference to tooltip DOM element.<![CDATA[<br/>]]>			Use ui.item to get reference to current series item object.<![CDATA[<br/>]]>			Use ui.chart to get reference to chart object.<![CDATA[<br/>]]>			Use ui.series to get reference to current series object.<![CDATA[<br/>]]>			Use ui.actualItemBrush to get item brush.<![CDATA[<br/>]]>			Use ui.actualSeriesBrush to get series brush.</description>
+      <codeSamples><![CDATA[ 
+//Bind
+$(document).delegate(".selector", "igdoughnutcharttooltiphidden", function (evt, ui) {
+    // Get the options object of the doughnut chart.
+    ui.doughnut;
+
+    // Get the jQuery object containing the tooltip.
+    ui.element;
+    
+    // Get the datasource item displayed in the tooltip.
+    ui.item;
+    
+    // Get the current series.
+    ui.series;
+});
+  
+// Initialize
+$(".selector").igDoughnutChart({
+    tooltipHidden: function(evt, ui) {...}
+});
+      ]]></codeSamples>
+    </event>
+    <event name="tooltipHiding" cancel="true">
+      <description>Event fired when the mouse has left a series and the tooltip is about to hide<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.element to get reference to tooltip DOM element.<![CDATA[<br/>]]>			Use ui.item to get reference to current series item object.<![CDATA[<br/>]]>			Use ui.chart to get reference to chart object.<![CDATA[<br/>]]>			Use ui.series to get reference to current series object.<![CDATA[<br/>]]>			Use ui.actualItemBrush to get item brush.<![CDATA[<br/>]]>			Use ui.actualSeriesBrush to get series brush.</description>
+      <codeSamples><![CDATA[ 
+//Bind
+$(document).delegate(".selector", "igdoughnutcharttooltiphiding", function (evt, ui) {
+    // Get the options object of the doughnut chart.
+    ui.doughnut;
+
+    // Get the jQuery object containing the tooltip.
+    ui.element;
+    
+    // Get the datasource item displayed in the tooltip.
+    ui.item;
+    
+    // Get the current series.
+    ui.series;
+});
+  
+// Initialize
+$(".selector").igDoughnutChart({
+    tooltipHiding: function(evt, ui) {...}
+});
+      ]]></codeSamples>
+    </event>
+    <event name="tooltipShowing" cancel="true">
+      <description>Event fired when the mouse has hovered on a series and the tooltip is about to show <![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.element to get reference to tooltip DOM element.<![CDATA[<br/>]]>			Use ui.item to get reference to current series item object.<![CDATA[<br/>]]>			Use ui.chart to get reference to chart object.<![CDATA[<br/>]]>			Use ui.series to get reference to current series object.<![CDATA[<br/>]]>			Use ui.actualItemBrush to get item brush.<![CDATA[<br/>]]>			Use ui.actualSeriesBrush to get series brush.</description>
+      <codeSamples><![CDATA[ 
+//Bind
+$(document).delegate(".selector", "igdoughnutcharttooltipshowing", function (evt, ui) {
+    // Get the options object of the doughnut chart.
+    ui.doughnut;
+
+    // Get the jQuery object containing the tooltip.
+    ui.element;
+    
+    // Get the datasource item displayed in the tooltip.
+    ui.item;
+    
+    // Get the current series.
+    ui.series;
+});
+  
+// Initialize
+$(".selector").igDoughnutChart({
+    tooltipShowing: function(evt, ui) {...}
+});
+      ]]></codeSamples>
+    </event>
+    <event name="tooltipShown" cancel="false">
+      <description>Event fired after a tooltip is shown<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.element to get reference to tooltip DOM element.<![CDATA[<br/>]]>			Use ui.item to get reference to current series item object.<![CDATA[<br/>]]>			Use ui.chart to get reference to chart object.<![CDATA[<br/>]]>			Use ui.series to get reference to current series object.<![CDATA[<br/>]]>			Use ui.actualItemBrush to get item brush.<![CDATA[<br/>]]>			Use ui.actualSeriesBrush to get series brush.</description>
+      <codeSamples><![CDATA[ 
+//Bind
+$(document).delegate(".selector", "igdoughnutcharttooltipshown", function (evt, ui) {
+    // Get the options object of the doughnut chart.
+    ui.doughnut;
+
+    // Get the jQuery object containing the tooltip.
+    ui.element;
+    
+    // Get the datasource item displayed in the tooltip.
+    ui.item;
+    
+    // Get the current series.
+    ui.series;
+});
+  
+// Initialize
+$(".selector").igDoughnutChart({
+    tooltipShown: function(evt, ui) {...}
+});
+      ]]></codeSamples>
+    </event>
+    <event name="updateTooltip" cancel="true" inherited="true">
+      <description>Event which is raised before tooltip is updated.<![CDATA[<br/>]]>				Return false in order to cancel updating and hide tooltip.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.text to obtain html of tooltip. Value of that member can be modified. If modified value is null or empty string, then current content of tooltip keeps old value.<![CDATA[<br/>]]>				Use ui.item to obtain reference to item. Value of that member can be modified or replaced by custom item.<![CDATA[<br/>]]>				Use ui.x to obtain left position of tooltip in pixels relative to widget. Value of that member can be modified.<![CDATA[<br/>]]>				Use ui.y to obtain top position of tooltip in pixels relative to widget. Value of that member can be modified.<![CDATA[<br/>]]>				Use ui.element to obtain reference to jquery object which represents tooltip. Value of that member can be replaced by custom element.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="chart" value="ui-doughnut ui-corner-all ui-widget-content">Get the class applied to main element: ui-doughnut ui-corner-all ui-widget-content.</class>
+    <class name="tooltip" value="ui-doughnut-tooltip ui-widget-content ui-corner-all">Get the class applied to the tooltip element: ui-doughnut-tooltip ui-widget-content ui-corner-all.</class>
+    <class name="unsupportedBrowserClass" value="ui-html5-non-html5-supported-message ui-helper-clearfix ui-html5-non-html5">Get the class applied to main element, shown when the chart is opened in a non HTML5 compatible browser.</class>
+  </classes>
+  <methods>
+    <method name="addItem" inherited="true">
+      <description>Adds a new item to the data source and notifies the chart.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="item" type="object" optional="false">				The item that we want to add to the data source.</param>
+      <returns returnType="object">				Returns a reference to this chart.</returns>
+    </method>
+    <method name="addSeries">
+      <description>Adds a new series to the doughnut chart.</description>
+      <codeSamples><![CDATA[ 
+        $("#chart").igDoughnutChart("addSeries", {name: "series2", labelMemberPath: "Pop2008", valueMemberPath: "Pop2008", dataSource: data});
+      ]]></codeSamples>
+      <param name="seriesObj" type="object" optional="false">				The series object to be added.</param>
+    </method>
+    <method name="chart" inherited="true">
+      <description>Get reference to chart object.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="object">				Returns reference to chart.</returns>
+    </method>
+    <method name="dataBind" inherited="true">
+      <description>Binds data to the chart.</description>
+      <codeSamples><![CDATA[ 
+      $("#chart").igDoughnutChart("dataBind");
+      ]]></codeSamples>
+    </method>
+    <method name="destroy">
+      <description>Destroys the widget.</description>
+      <codeSamples><![CDATA[ 
+        $("#chart").igDoughnutChart("destroy");
+      ]]></codeSamples>
+    </method>
+    <method name="exportVisualData">
+      <description>Returns information about how the doughnut chart is rendered.</description>
+      <codeSamples><![CDATA[ 
+      var visualData = $("#chart").igDoughnutChart("exportVisualData");
+      ]]></codeSamples>
+      <returns returnType="object">			a JavaScript object containing the visual data.</returns>
+    </method>
+    <method name="findIndexOfItem" inherited="true">
+      <description>Find index of item within actual data used by chart.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="item" type="object" optional="false">				The reference to item.</param>
+      <returns returnType="number">				Returns -1 or index of item.</returns>
+    </method>
+    <method name="flush">
+      <description>Causes all of the series that have pending changes e.g. by changed property values to be rendered immediately.</description>
+      <codeSamples><![CDATA[ 
+      $("#chart").igDoughnutChart("flush");
+      ]]></codeSamples>
+    </method>
+    <method name="getCenterCoordinates">
+      <description>Returns the center of the doughnut chart.</description>
+      <codeSamples><![CDATA[ 
+      var point = $("#chart").igDoughnutChart("getCenterCoordinates");
+      // returns the x coordinate of the center
+      point.x
+      // returns the y coordinate of the center
+      point.y
+      ]]></codeSamples>
+      <returns returnType="object">			a JavaScript object specifying x and y coordinates of the point.</returns>
+    </method>
+    <method name="getData" inherited="true">
+      <description>Get reference of actual data used by chart.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="array">				Returns null or reference to data.</returns>
+    </method>
+    <method name="getDataItem" inherited="true">
+      <description>Get item within actual data used by chart. That is similar to this.getData()[ index ].</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="index" type="object" optional="false">				Index of data item.</param>
+      <returns returnType="object">				Returns null or reference to data item.</returns>
+    </method>
+    <method name="getHoleRadius">
+      <description>Returns the radius of the chart's hole.</description>
+      <codeSamples><![CDATA[ 
+        var radius = $("#chart").igDoughnutChart("getHoleRadius");
+      ]]></codeSamples>
+      <returns returnType="number">			.</returns>
+    </method>
+    <method name="insertItem" inherited="true">
+      <description>Inserts a new item to the data source and notifies the chart.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="item" type="object" optional="false">				the new item that we want to insert in the data source.</param>
+      <param name="index" type="number" optional="false">				The index in the data source where the new item will be inserted.</param>
+      <returns returnType="object">				Returns a reference to this chart.</returns>
+    </method>
+    <method name="notifyClearItems" inherited="true">
+      <description>Notifies the chart that the items have been cleared from an associated data source.<![CDATA[<br/>]]>It's not necessary to notify more than one target of a change if they share the same items source.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="dataSource" type="object" optional="false">				The data source in which the change happened.</param>
+      <returns returnType="object">				Returns a reference to this chart.</returns>
+    </method>
+    <method name="notifyInsertItem" inherited="true">
+      <description>Notifies the target axis or series that an item has been inserted at the specified index in its data source.<![CDATA[<br/>]]>It's not necessary to notify more than one target of a change if they share the same items source.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="dataSource" type="object" optional="false">				The data source in which the change happened.</param>
+      <param name="index" type="number" optional="false">				The index in the items source where the new item has been inserted.</param>
+      <param name="newItem" type="object" optional="false">				the new item that has been set in the collection.</param>
+      <returns returnType="object">				Returns a reference to this chart.</returns>
+    </method>
+    <method name="notifyRemoveItem" inherited="true">
+      <description>Notifies the target axis or series that an item has been removed from the specified index in its data source.<![CDATA[<br/>]]>It's not necessary to notify more than one target of a change if they share the same items source.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="dataSource" type="object" optional="false">				The data source in which the change happened.</param>
+      <param name="index" type="number" optional="false">				The index in the items source from where the old item has been removed.</param>
+      <param name="oldItem" type="object" optional="false">				the old item that has been removed from the collection.</param>
+      <returns returnType="object">				Returns a reference to this chart.</returns>
+    </method>
+    <method name="notifySetItem" inherited="true">
+      <description>Notifies the chart that an item has been set in an associated data source.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="dataSource" type="object" optional="false">				The data source in which the change happened.</param>
+      <param name="index" type="number" optional="false">				The index in the items source that has been changed.</param>
+      <param name="newItem" type="object" optional="false">				the new item that has been set in the collection.</param>
+      <param name="oldItem" type="object" optional="false">				the old item that has been overwritten in the collection.</param>
+      <returns returnType="object">				Returns a reference to this chart.</returns>
+    </method>
+    <method name="removeItem" inherited="true">
+      <description>Deletes an item from the data source and notifies the chart.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="index" type="number" optional="false">				The index in the data source from where the item will be been removed.</param>
+      <returns returnType="object">				Returns a reference to this chart.</returns>
+    </method>
+    <method name="removeSeries">
+      <description>Removes the specified series from the doughnut chart.</description>
+      <codeSamples><![CDATA[ 
+        $("#chart").igDoughnutChart("removeSeries", {name: "series2"});
+      ]]></codeSamples>
+      <param name="seriesObj" type="object" optional="false">				The series object identifying the series to be removed.</param>
+    </method>
+    <method name="setItem" inherited="true">
+      <description>Updates an item in the data source and notifies the chart.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="index" type="number" optional="false">				The index of the item in the data source that we want to change.</param>
+      <param name="item" type="object" optional="false">				The new item object that will be set in the data source.</param>
+      <returns returnType="object">				Returns a reference to this chart.</returns>
+    </method>
+    <method name="updateSeries">
+      <description>Updates the series with the specified name with the specified new property values.</description>
+      <codeSamples><![CDATA[ 
+      $("#chart").igDoughnutChart("updateSeries", {name: "series1", labelMemberPath: "Pop2008", valueMemberPath: "Pop2008"});
+      ]]></codeSamples>
+      <param name="value" type="object" optional="false">				The series object identifying the series to be updated.</param>
+    </method>
+  </methods>
+</widget>

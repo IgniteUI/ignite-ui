@@ -1,0 +1,355 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.DisplayOptions" version="">
+  <overview>
+    <description>ワークシートとカスタム表示の両方で保存できるワークシートで使用できるさまざまな表示オプションを公開する抽象基本クラス。</description>
+    <remarks><![CDATA[<p class="body">
+    このクラスは、Microsoft Excel で表示した時にどのようにワークシートが表示されるかを制御する方法を提供します。
+    </p>]]></remarks>
+    <seealsos>
+      <seealso type="ig.excel.CustomViewDisplayOptions" />
+      <seealso type="ig.excel.WorksheetDisplayOptions" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="clearSelection">
+      <description>保存した選択情報を削除します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="frozenPaneSettings">
+      <description>ワークシートで固定されたペインを制御する設定を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    ワークブック ファイルで保存されるこれらの設定については、<a href="ig.excel.DisplayOptions.html#methods:panesAreFrozen.0">DisplayOptions.panesAreFrozen</a> は True でなければなりません。
+    </p>
+    <p class="note">
+    <B>注:/B> 固定または固定されていないペインは同時に使用できません。したがって、ペインが固定されているかされていないかによって異なり、これらの設定は使用されない場合があります。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.DisplayOptions" method="panesAreFrozen" overloadId="0" />
+        <seealso type="ig.excel.DisplayOptions" method="unfrozenPaneSettings" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.FrozenPaneSettings">ワークシートで固定されたペインを制御する設定。</returns>
+    </method>
+    <method name="gridlineColor" overloadId="0">
+      <description>ワークシートのグリッド線のカラーを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    ワークブックが標準パレットを使用している場合、カラー セットはパレットになければ変更される場合があります。
+    この場合、標準パレットに最も近いカラーが使用されます。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">ワークブックがカスタム パレットを使用してこのカラーを設定している場合、カスタム パレットは過度のカラーを使用します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">ワークシートのグリッド線のカラー。</returns>
+    </method>
+    <method name="gridlineColor" overloadId="1">
+      <description>ワークシートのグリッド線のカラーを設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    ワークブックが標準パレットを使用している場合、カラー セットはパレットになければ変更される場合があります。
+    この場合、標準パレットに最も近いカラーが使用されます。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">ワークブックがカスタム パレットを使用してこのカラーを設定している場合、カスタム パレットは過度のカラーを使用します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+      </param>
+      <returns returnType="string">ワークシートのグリッド線のカラー。</returns>
+    </method>
+    <method name="panesAreFrozen" overloadId="0">
+      <description>ワークシートのペインが固定されているかどうかを示す値を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    このプロパティの値に基づいて、<a href="ig.excel.DisplayOptions.html#methods:frozenPaneSettings">DisplayOptions.frozenPaneSettings</a> または <a href="ig.excel.DisplayOptions.html#methods:unfrozenPaneSettings">DisplayOptions.unfrozenPaneSettings</a> がワークシートで使用されます。未使用の設定は無視され、ワークブック ストリームで保存されません。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.DisplayOptions" method="frozenPaneSettings" />
+        <seealso type="ig.excel.DisplayOptions" method="unfrozenPaneSettings" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">ワークシートのペインが固定されているかどうかを示す値。</returns>
+    </method>
+    <method name="panesAreFrozen" overloadId="1">
+      <description>ワークシートのペインが固定されているかどうかを示す値を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    このプロパティの値に基づいて、<a href="ig.excel.DisplayOptions.html#methods:frozenPaneSettings">DisplayOptions.frozenPaneSettings</a> または <a href="ig.excel.DisplayOptions.html#methods:unfrozenPaneSettings">DisplayOptions.unfrozenPaneSettings</a> がワークシートで使用されます。未使用の設定は無視され、ワークブック ストリームで保存されません。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.DisplayOptions" method="frozenPaneSettings" />
+        <seealso type="ig.excel.DisplayOptions" method="unfrozenPaneSettings" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+      <returns returnType="boolean">ワークシートのペインが固定されているかどうかを示す値。</returns>
+    </method>
+    <method name="reset">
+      <description>表示オプションをデフォルト設定にリセットします。</description>
+      <remarks><![CDATA[<p class="body">
+    各設定で使用されるデフォルトは、Microsoft Excel が空のワークブックを作成するデフォルトと同じです。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="resetCore">
+      <description>表示オプションをデフォルト設定にリセットします。</description>
+      <remarks><![CDATA[<p class="body">
+    各設定で使用されるデフォルトは、Microsoft Excel が空のワークブックを作成するデフォルトと同じです。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="showExpansionIndicatorBelowGroupedRows" overloadId="0">
+      <description>展開インジケーターをグループ化またはインデントされる行の下に表示するかどうかを示す値を取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="showExpansionIndicatorBelowGroupedRows" overloadId="1">
+      <description>展開インジケーターをグループ化またはインデントされる行の下に表示するかどうかを示す値を設定します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+    </method>
+    <method name="showExpansionIndicatorToRightOfGroupedColumns" overloadId="0">
+      <description>展開インジケーターをグループ化またはインデントされる行の右に表示するかどうかを示す値を取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="showExpansionIndicatorToRightOfGroupedColumns" overloadId="1">
+      <description>展開インジケーターをグループ化またはインデントされる行の右に表示するかどうかを示す値を設定します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+    </method>
+    <method name="showFormulasInCells" overloadId="0">
+      <description>数式がセルで表示されるかどうかを示す値を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    この値が True の場合、数式の文字列はセルで表示されます。この値が False であれば、数式の結果はセルで表示されます。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">数式がセルで表示されるかどうかを示す値。</returns>
+    </method>
+    <method name="showFormulasInCells" overloadId="1">
+      <description>数式がセルで表示されるかどうかを示す値を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    この値が True の場合、数式の文字列はセルで表示されます。この値が False であれば、数式の結果はセルで表示されます。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+      <returns returnType="boolean">数式がセルで表示されるかどうかを示す値。</returns>
+    </method>
+    <method name="showGridlines" overloadId="0">
+      <description>グリッド線がセル間で表示されるかどうかを示す値を取得します。</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="printGridlines" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">グリッド線がセル間で表示されるかどうかを示す値。</returns>
+    </method>
+    <method name="showGridlines" overloadId="1">
+      <description>グリッド線がセル間で表示されるかどうかを示す値を設定します。</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="printGridlines" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+      <returns returnType="boolean">グリッド線がセル間で表示されるかどうかを示す値。</returns>
+    </method>
+    <method name="showOutlineSymbols" overloadId="0">
+      <description>アウトライン記号がアウトライン列および行で表示されるかどうかを示す値を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    アウトライン記号が表示される場合、Microsoft Excel のアウトライン レベルまたは行および列の視覚表示を提供します。さらに、アウトライン記号にはアウトライン グループを展開および縮小することができる拡張インジケータが含まれます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.RowColumnBase" method="outlineLevel" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">アウトライン記号がアウトライン列および行で表示されるかどうかを示す値。</returns>
+    </method>
+    <method name="showOutlineSymbols" overloadId="1">
+      <description>アウトライン記号がアウトライン列および行で表示されるかどうかを示す値を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    アウトライン記号が表示される場合、Microsoft Excel のアウトライン レベルまたは行および列の視覚表示を提供します。さらに、アウトライン記号にはアウトライン グループを展開および縮小することができる拡張インジケータが含まれます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.RowColumnBase" method="outlineLevel" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+      <returns returnType="boolean">アウトライン記号がアウトライン列および行で表示されるかどうかを示す値。</returns>
+    </method>
+    <method name="showRowAndColumnHeaders" overloadId="0">
+      <description>行および列ヘッダを表示するかどうかを示す値を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    行および列ヘッダは、行または列の識別子を表示します。それらをクリックすることで行または列ですべてのセルをユーザーは簡単に選択することもできます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="printRowAndColumnHeaders" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">行および列ヘッダを表示するかどうかを示す値。</returns>
+    </method>
+    <method name="showRowAndColumnHeaders" overloadId="1">
+      <description>行および列ヘッダを表示するかどうかを示す値を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    行および列ヘッダは、行または列の識別子を表示します。それらをクリックすることで行または列ですべてのセルをユーザーは簡単に選択することもできます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="printRowAndColumnHeaders" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+      <returns returnType="boolean">行および列ヘッダを表示するかどうかを示す値。</returns>
+    </method>
+    <method name="showRulerInPageLayoutView" overloadId="0">
+      <description>ページ レイアウト表示でルーラーを表示するかどうかを示す値を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    この値が True の場合、ルーラーはページ レイアウト表示でアクティブ ページの列ヘッダの上に表示されます。他のルーラーはアクティブ ページの行ヘッダの前にも表示されます。
+    </p>
+    <p class="note">
+    <b>注:</b> このプロパティは、<a href="ig.excel.DisplayOptions.html#methods:view.0">DisplayOptions.view</a> が PageLayout の場合に限ってワークシート表示に影響を与えます。
+    </p>
+    <p class="note">
+    <b>注:</b> PageLayout の <a href="ig.excel.WorksheetView.html">WorksheetView</a> 値は Excel 2007 に限ってサポートされます。 
+    その View のあるワークシートが Microsoft Excel のそれ以前のバージョンで表示されている場合、その表示は Normal 表示にデフォルト設定されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.DisplayOptions" method="view" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">ページ レイアウト表示でルーラーを表示するかどうかを示す値。</returns>
+    </method>
+    <method name="showRulerInPageLayoutView" overloadId="1">
+      <description>ページ レイアウト表示でルーラーを表示するかどうかを示す値を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    この値が True の場合、ルーラーはページ レイアウト表示でアクティブ ページの列ヘッダの上に表示されます。他のルーラーはアクティブ ページの行ヘッダの前にも表示されます。
+    </p>
+    <p class="note">
+    <b>注:</b> このプロパティは、<a href="ig.excel.DisplayOptions.html#methods:view.0">DisplayOptions.view</a> が PageLayout の場合に限ってワークシート表示に影響を与えます。
+    </p>
+    <p class="note">
+    <b>注:</b> PageLayout の <a href="ig.excel.WorksheetView.html">WorksheetView</a> 値は Excel 2007 に限ってサポートされます。 
+    その View のあるワークシートが Microsoft Excel のそれ以前のバージョンで表示されている場合、その表示は Normal 表示にデフォルト設定されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.DisplayOptions" method="view" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+      <returns returnType="boolean">ページ レイアウト表示でルーラーを表示するかどうかを示す値。</returns>
+    </method>
+    <method name="showZeroValues" overloadId="0">
+      <description>ゼロ値がセルで表示されるかどうかを示す値を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    この値が True の場合、ゼロの値を持つセルはそれらの値を表示し、そうでなければそれらのセルは空で表示されます。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">ゼロ値がセルで表示されるかどうかを示す値。</returns>
+    </method>
+    <method name="showZeroValues" overloadId="1">
+      <description>ゼロ値がセルで表示されるかどうかを示す値を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    この値が True の場合、ゼロの値を持つセルはそれらの値を表示し、そうでなければそれらのセルは空で表示されます。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+      <returns returnType="boolean">ゼロ値がセルで表示されるかどうかを示す値。</returns>
+    </method>
+    <method name="unfrozenPaneSettings">
+      <description>ワークシートで固定されていないペインを制御する設定を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    ワークブック ファイルで保存されるこれらの設定については、<a href="ig.excel.DisplayOptions.html#methods:panesAreFrozen.0">DisplayOptions.panesAreFrozen</a> は False でなければなりません。
+    </p>
+    <p class="note">
+    <B>注:/B> 固定または固定されていないペインは同時に使用できません。したがって、ペインが固定されているかされていないかによって異なり、これらの設定は使用されない場合があります。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.DisplayOptions" method="panesAreFrozen" overloadId="0" />
+        <seealso type="ig.excel.DisplayOptions" method="frozenPaneSettings" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.UnfrozenPaneSettings">ワークシートで固定されていないペインを制御する設定。</returns>
+    </method>
+    <method name="view" overloadId="0">
+      <description>ワークシートの現在の表示を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    この表示は、Microsoft Excel のワークシートの全体表示を決定します。
+    </p>
+    <p class="note">
+    <b>注:</b> PageLayout の <a href="ig.excel.WorksheetView.html">WorksheetView</a> 値は Excel 2007 に限ってサポートされます。 
+    その View のあるワークシートが Microsoft Excel のそれ以前のバージョンで表示されている場合、その表示は Normal 表示にデフォルト設定されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.CustomViewDisplayOptions" method="magnificationInCurrentView" overloadId="0" />
+        <seealso type="ig.excel.WorksheetDisplayOptions" method="magnificationInNormalView" overloadId="0" />
+        <seealso type="ig.excel.WorksheetDisplayOptions" method="magnificationInPageBreakView" overloadId="0" />
+        <seealso type="ig.excel.WorksheetDisplayOptions" method="magnificationInPageLayoutView" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">指定された値は、WorksheetView 列挙体で定義されません。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorksheetView">ワークシートの現在の表示。</returns>
+    </method>
+    <method name="view" overloadId="1">
+      <description>ワークシートの現在の表示を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    この表示は、Microsoft Excel のワークシートの全体表示を決定します。
+    </p>
+    <p class="note">
+    <b>注:</b> PageLayout の <a href="ig.excel.WorksheetView.html">WorksheetView</a> 値は Excel 2007 に限ってサポートされます。 
+    その View のあるワークシートが Microsoft Excel のそれ以前のバージョンで表示されている場合、その表示は Normal 表示にデフォルト設定されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.CustomViewDisplayOptions" method="magnificationInCurrentView" overloadId="0" />
+        <seealso type="ig.excel.WorksheetDisplayOptions" method="magnificationInNormalView" overloadId="0" />
+        <seealso type="ig.excel.WorksheetDisplayOptions" method="magnificationInPageBreakView" overloadId="0" />
+        <seealso type="ig.excel.WorksheetDisplayOptions" method="magnificationInPageLayoutView" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">指定された値は、WorksheetView 列挙体で定義されません。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.WorksheetView" optional="false">
+      </param>
+      <returns returnType="ig.excel.WorksheetView">ワークシートの現在の表示。</returns>
+    </method>
+    <method name="visibility" overloadId="0">
+      <description>ワークシートの可視性を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    可視性は、ワークシートのタブが Microsoft Excel の下のタブ バーに表示されるかどうかを決定します。 
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[指定された値は、<a href="ig.excel.WorksheetVisibility.html">WorksheetVisibility</a> 列挙体で定義されません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorksheetVisibility">ワークシートの可視性。</returns>
+    </method>
+    <method name="visibility" overloadId="1">
+      <description>ワークシートの可視性を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    可視性は、ワークシートのタブが Microsoft Excel の下のタブ バーに表示されるかどうかを決定します。 
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[指定された値は、<a href="ig.excel.WorksheetVisibility.html">WorksheetVisibility</a> 列挙体で定義されません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.WorksheetVisibility" optional="false">
+      </param>
+      <returns returnType="ig.excel.WorksheetVisibility">ワークシートの可視性。</returns>
+    </method>
+  </methods>
+</class>

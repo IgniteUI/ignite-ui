@@ -1,0 +1,1054 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<widget name="ui.igSparkline" version="16.1.20161.156">
+  <overview>
+    <description><![CDATA[
+      <p>スパークライン チャート コントロールは、データのトレンド、変更、パターンをコンパクトで分かりやすいチャートで表示します。以下のチャート タイプをサポートします: 折れ線、柱状、エリア、win-loss。マーカー、ツールチップ、標準範囲、およびトレンドラインを使用して詳細を表示できます。</p>
+<p>この API のクラス、オプション、イベント、メソッドおよびテーマに関する詳細は、上記の関連するタブを参照してください。</p>
+        <p>次のコード スニペットは igSparkline コントロールの初期化方法を示しています。</p>
+        <p>igSparkline コントロールに必要なスクリプトおよびテーマの参照方法についての詳細は、
+        <a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Ignite UI での JavaScript リソースの使用</a>および <a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Ignite UI のスタイルとテーマの設定</a>をお読みください。
+        </p>
+      ]]></description>
+    <screenshot src="images/igSparkline.png" />
+    <codeSamples><![CDATA[ 
+<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+
+    <!-- Ignite UI Required Combined CSS Files -->
+    <link href="/infragistics/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="/infragistics/css/structure/infragistics.css" rel="stylesheet" />
+
+    <script src="/js/modernizr.min.js"></script>
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="/infragistics/js/infragistics.core.js"></script>
+    <script src="/infragistics/js/infragistics.dv.js"></script>
+
+</head>
+<body>
+
+    <!-- Target element for the igSparkline -->
+    <div id="sparkline"></div>
+
+    <script>
+
+        $(function () {
+
+            var invoiceData = [
+                { "OrderDate": "\/Date(836452800000)\/", "ExtendedPrice": 168.0000, "Freight": 32.3800 },
+                { "OrderDate": "\/Date(836452800000)\/", "ExtendedPrice": 98.0000, "Freight": 32.3800 },
+                { "OrderDate": "\/Date(836452800000)\/", "ExtendedPrice": 174.0000, "Freight": 32.3800 },
+                { "OrderDate": "\/Date(836539200000)\/", "ExtendedPrice": 167.4000, "Freight": 11.6100 },
+                { "OrderDate": "\/Date(836539200000)\/", "ExtendedPrice": 1696.0000, "Freight": 11.6100 },
+                { "OrderDate": "\/Date(836798400000)\/", "ExtendedPrice": 77.0000, "Freight": 65.8300 },
+                { "OrderDate": "\/Date(836798400000)\/", "ExtendedPrice": 1261.4000, "Freight": 65.8300 },
+                { "OrderDate": "\/Date(836798400000)\/", "ExtendedPrice": 214.2000, "Freight": 65.8300 },
+                { "OrderDate": "\/Date(836798400000)\/", "ExtendedPrice": 95.7600, "Freight": 41.3400 },
+                { "OrderDate": "\/Date(836798400000)\/", "ExtendedPrice": 222.3000, "Freight": 41.3400 },
+                { "OrderDate": "\/Date(836798400000)\/", "ExtendedPrice": 336.0000, "Freight": 41.3400 },
+                { "OrderDate": "\/Date(836884800000)\/", "ExtendedPrice": 2462.4000, "Freight": 51.3000 },
+                { "OrderDate": "\/Date(836884800000)\/", "ExtendedPrice": 47.5000, "Freight": 51.3000 },
+                { "OrderDate": "\/Date(836884800000)\/", "ExtendedPrice": 1088.0000, "Freight": 51.3000 },
+                { "OrderDate": "\/Date(836971200000)\/", "ExtendedPrice": 200.0000, "Freight": 58.1700 },
+                { "OrderDate": "\/Date(836971200000)\/", "ExtendedPrice": 604.8000, "Freight": 58.1700 },
+                { "OrderDate": "\/Date(836971200000)\/", "ExtendedPrice": 640.0000, "Freight": 58.1700 },
+                { "OrderDate": "\/Date(837057600000)\/", "ExtendedPrice": 45.9000, "Freight": 22.9800 },
+                { "OrderDate": "\/Date(837057600000)\/", "ExtendedPrice": 342.7200, "Freight": 22.9800 },
+                { "OrderDate": "\/Date(837057600000)\/", "ExtendedPrice": 168.0000, "Freight": 22.9800 },
+                { "OrderDate": "\/Date(837144000000)\/", "ExtendedPrice": 304.0000, "Freight": 148.3300 },
+            ];
+
+            $("#sparkline").igSparkline({
+                dataSource: invoiceData,
+                height: "100px",
+                width: "300px",
+                valueMemberPath: 'ExtendedPrice',
+                labelMemberPath: 'OrderDate'
+            });
+
+        });
+    </script>  
+
+</body>
+</html>
+    ]]></codeSamples>
+    <relatedSamples>
+      <link title="JSON データへのバインド" src="http://jp.igniteui.com/sparkline/bind-json" />
+      <link title="チャート タイプ" src="http://jp.igniteui.com/sparkline/chart-types" />
+      <link title="グリッドのスパークライン" src="http://jp.igniteui.com/sparkline/sparkline-in-grid" />
+    </relatedSamples>
+    <relatedTopics>
+      <link title="igSparkline の概要" src="http://jp.igniteui.com/help/igsparkline-overview" />
+      <link title="igSparkline の追加" src="http://jp.igniteui.com/help/igsparkline-adding-igsparkline" />
+      <link title="jQuery と ASP.NET MVC ヘルパー API リンク (igSparkline)" src="http://jp.igniteui.com/help/igsparkline-jquery-and-aspnet-mvc-api" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.ui.basechart.js</dependency>
+  </dependencies>
+  <options>
+    <option name="brush" type="string" defValue="null">
+      <description>スパークライン ブラシを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+    brush : "#00FF00"
+});
+ 
+// Get
+var brush = $(".selector").igSparkline("option", "brush");
+
+// Set
+$(".selector").igSparkline("option", "brush", "#00FF00");      ]]></codeSamples>
+    </option>
+    <option name="dataSource" type="object" defValue="null" inherited="true">
+      <description>有効なデータ ソースを取得または設定します。<![CDATA[<br/>]]>				配列またはプリミティブのインスタンス、オブジェクトの配列、$.ig.DataSource のインスタンス、または $.ig.DataSource で有効なデータが可能です。<![CDATA[<br/>]]>				注: これが文字列に設定され、「dataSourceType」オプションが設定されていない場合、$.ig.JSONPDataSource が使用されます。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="dataSourceType" type="string" defValue="null" inherited="true">
+      <description>データ ソースのタイプ (「json」、「xml」など) を取得または設定します。$.ig.DataSource とそのタイプ プロパティのドキュメントを参照してください。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="dataSourceUrl" type="string" defValue="null" inherited="true">
+      <description>リモート データの要求で JSON を送信するために使用される URL を取得または設定します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="displayNormalRangeInFront" type="bool" defValue="true">
+      <description>スパークラインの標準範囲の位置を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+    displayNormalRangeInFront : true
+});
+ 
+// Get
+var display = $(".selector").igSparkline("option", "displayNormalRangeInFront");
+
+// Set
+$(".selector").igSparkline("option", "displayNormalRangeInFront", true);         ]]></codeSamples>
+    </option>
+    <option name="displayType" type="enumeration" defValue="line">
+      <choices>
+        <choice name="line" type="string">
+          <description>スパークラインを線として表示します。</description>
+        </choice>
+        <choice name="area" type="string">
+          <description>スパークラインを塗りつぶされた多角形として表示します。</description>
+        </choice>
+        <choice name="column" type="string">
+          <description>スパークラインをワンセットの柱状チャートとして表示します。</description>
+        </choice>
+        <choice name="winLoss" type="string">
+          <description>スパークラインをワンセットの柱状チャートとしてブール値単位で表示します。</description>
+        </choice>
+      </choices>
+      <description>スパークラインの表示タイプを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+    displayType : "area"
+});
+ 
+// Get
+var type = $(".selector").igSparkline("option", "displayType");
+
+// Set
+$(".selector").igSparkline("option", "displayType", "area");        ]]></codeSamples>
+    </option>
+    <option name="firstMarkerBrush" type="string" defValue="null">
+      <description>スパークラインの始値マーカー ブラシを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+    firstMarkerBrush : "#00FF00"
+});
+ 
+// Get
+var brush = $(".selector").igSparkline("option", "firstMarkerBrush");
+
+// Set
+$(".selector").igSparkline("option", "firstMarkerBrush", "#00FF00");        ]]></codeSamples>
+    </option>
+    <option name="firstMarkerSize" type="number" defValue="-1">
+      <description>スパークラインの始値マーカーのサイズを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+    firstMarkerSize : 1
+});
+ 
+// Get
+var size = $(".selector").igSparkline("option", "firstMarkerSize");
+
+// Set
+$(".selector").igSparkline("option", "firstMarkerSize", 1);        ]]></codeSamples>
+    </option>
+    <option name="firstMarkerVisibility" type="enumeration" defValue="collapsed">
+      <choices>
+        <choice name="visible" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="collapsed" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>スパークラインの始値マーカーの表示状態を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+    firstMarkerVisibility : "visible"
+});
+ 
+// Get
+var visibility = $(".selector").igSparkline("option", "firstMarkerVisibility");
+
+// Set
+$(".selector").igSparkline("option", "firstMarkerVisibility", "visible");         ]]></codeSamples>
+    </option>
+    <option name="formatLabel" type="object" defValue="null">
+      <description>オブジェクトを取得して、チャートの表示のために書式設定されるラベルを作成する関数を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+function formatFunction(val) {
+    return "Label: " + val;
+};      
+
+// Initialize
+$(".selector").igSparkline({
+    formatLabel : formatFunction
+});
+ 
+// Get
+var func = $(".selector").igSparkline("option", "formatLabel");
+
+// Set
+$(".selector").igSparkline("option", "formatLabel", formatFunction);  
+
+]]></codeSamples>
+    </option>
+    <option name="height" type="enumeration" defValue="null">
+      <choices>
+        <type name="string">
+          <description>ウィジェットの高さはピクセル (px) およびパーセント (%) で設定できます (%)。</description>
+        </type>
+        <type name="number">
+          <description>ウィジェットの高さは数値として設定できます。</description>
+        </type>
+      </choices>
+      <description>スパークラインの高さ。ピクセル、文字列 (px)、またはパーセンテージ (%) を数字で設定できます。</description>
+      <codeSamples>
+        <![CDATA[
+				// Initialize
+					$(".selector").igSparkline({
+							height : "100px"
+					});
+ 
+					// Get
+					var height = $(".selector").igSparkline("option", "height");
+
+					// Set
+					$(".selector").igSparkline("option", "height", "200px"); 
+			]]>
+      </codeSamples>
+    </option>
+    <option name="highMarkerBrush" type="string" defValue="null">
+      <description>スパークラインの最大値マーカー ブラシを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+    highMarkerBrush : "#00FF00"
+});
+ 
+// Get
+var brush = $(".selector").igSparkline("option", "highMarkerBrush");
+
+// Set
+$(".selector").igSparkline("option", "highMarkerBrush", "#00FF00");        ]]></codeSamples>
+    </option>
+    <option name="highMarkerSize" type="number" defValue="-1">
+      <description>スパークラインの最大値マーカーのサイズを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+    highMarkerSize : 1
+});
+ 
+// Get
+var size = $(".selector").igSparkline("option", "highMarkerSize");
+
+// Set
+$(".selector").igSparkline("option", "highMarkerSize", 1);         ]]></codeSamples>
+    </option>
+    <option name="highMarkerVisibility" type="enumeration" defValue="collapsed">
+      <choices>
+        <choice name="visible" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="collapsed" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>スパークラインの最大値マーカーの表示状態を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+    highMarkerVisibility : "visible"
+});
+ 
+// Get
+var visibility = $(".selector").igSparkline("option", "highMarkerVisibility");
+
+// Set
+$(".selector").igSparkline("option", "highMarkerVisibility", "visible");        ]]></codeSamples>
+    </option>
+    <option name="horizontalAxisBrush" type="string" defValue="null">
+      <description>スパークラインの横軸線ブラシを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+    horizontalAxisBrush : "#00FF00"
+});
+ 
+// Get
+var brush = $(".selector").igSparkline("option", "horizontalAxisBrush");
+
+// Set
+$(".selector").igSparkline("option", "horizontalAxisBrush", "#00FF00");        ]]></codeSamples>
+    </option>
+    <option name="horizontalAxisLabel" type="object" defValue="null">
+      <description>横軸で表示する値またはコンテンツ。<![CDATA[<br/>]]>	「{0}」などの書式付き文字列または DataTemplate に設定できます。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+    horizontalAxisLabel : "Label"
+});
+ 
+// Get
+var label = $(".selector").igSparkline("option", "horizontalAxisLabel");
+
+// Set
+$(".selector").igSparkline("option", "horizontalAxisLabel", "Label");        ]]></codeSamples>
+    </option>
+    <option name="horizontalAxisVisibility" type="enumeration" defValue="collapsed">
+      <choices>
+        <choice name="visible" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="collapsed" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>水平軸の表示状態を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+    horizontalAxisVisibility : "visible"
+});
+ 
+// Get
+var visibility = $(".selector").igSparkline("option", "horizontalAxisVisibility");
+
+// Set
+$(".selector").igSparkline("option", "horizontalAxisVisibility", "visible");        ]]></codeSamples>
+    </option>
+    <option name="labelMemberPath" type="string" defValue="null">
+      <description>データ ソースの各項目からラベルを取得するための列またはプロパティ名の文字列識別子。これらのラベルは最初の項目と最後の項目から取得され、水平軸によって表示されます。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+    labelMemberPath : "label"
+});
+ 
+// Get
+var path = $(".selector").igSparkline("option", "labelMemberPath");
+
+// Set
+$(".selector").igSparkline("option", "labelMemberPath", "label");         ]]></codeSamples>
+    </option>
+    <option name="lastMarkerBrush" type="string" defValue="null">
+      <description>スパークラインの終値マーカー ブラシを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+    lastMarkerBrush : "#00FF00"
+});
+ 
+// Get
+var brush = $(".selector").igSparkline("option", "lastMarkerBrush");
+
+// Set
+$(".selector").igSparkline("option", "lastMarkerBrush", "#00FF00");        ]]></codeSamples>
+    </option>
+    <option name="lastMarkerSize" type="number" defValue="-1">
+      <description>スパークラインの終値マーカーのサイズを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+    lastMarkerSize : 1
+});
+ 
+// Get
+var size = $(".selector").igSparkline("option", "lastMarkerSize");
+
+// Set
+$(".selector").igSparkline("option", "lastMarkerSize", 1);         ]]></codeSamples>
+    </option>
+    <option name="lastMarkerVisibility" type="enumeration" defValue="collapsed">
+      <choices>
+        <choice name="visible" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="collapsed" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>スパークラインの終値マーカーの表示状態を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+    lastMarkerVisibility : "visible"
+});
+ 
+// Get
+var visibility = $(".selector").igSparkline("option", "lastMarkerVisibility");
+
+// Set
+$(".selector").igSparkline("option", "lastMarkerVisibility", "visible");        ]]></codeSamples>
+    </option>
+    <option name="lineThickness" type="number" defValue="-1">
+      <description>スパークラインの線の太さを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+    lineThickness : 1
+});
+ 
+// Get
+var size = $(".selector").igSparkline("option", "lineThickness");
+
+// Set
+$(".selector").igSparkline("option", "lineThickness", 1);         ]]></codeSamples>
+    </option>
+    <option name="lowMarkerBrush" type="string" defValue="null">
+      <description>スパークラインの最小値マーカー ブラシを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+    lowMarkerBrush : "#00FF00"
+});
+ 
+// Get
+var brush = $(".selector").igSparkline("option", "lowMarkerBrush");
+
+// Set
+$(".selector").igSparkline("option", "lowMarkerBrush", "#00FF00");        ]]></codeSamples>
+    </option>
+    <option name="lowMarkerSize" type="number" defValue="-1">
+      <description>スパークラインの最大値マーカーのサイズを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+    lowMarkerSize : 1
+});
+ 
+// Get
+var size = $(".selector").igSparkline("option", "lowMarkerSize");
+
+// Set
+$(".selector").igSparkline("option", "lowMarkerSize", 1);        ]]></codeSamples>
+    </option>
+    <option name="lowMarkerVisibility" type="enumeration" defValue="collapsed">
+      <choices>
+        <choice name="visible" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="collapsed" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>スパークラインの最小値マーカーの表示状態を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+    lowMarkerVisibility : "visible"
+});
+ 
+// Get
+var visibility = $(".selector").igSparkline("option", "lowMarkerVisibility");
+
+// Set
+$(".selector").igSparkline("option", "lowMarkerVisibility", "visible");        ]]></codeSamples>
+    </option>
+    <option name="markerBrush" type="string" defValue="null">
+      <description>スパークラインのマーカー ブラシを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+    markerBrush : "#00FF00"
+});
+ 
+// Get
+var brush = $(".selector").igSparkline("option", "markerBrush");
+
+// Set
+$(".selector").igSparkline("option", "markerBrush", "#00FF00");        ]]></codeSamples>
+    </option>
+    <option name="markerSize" type="number" defValue="-1">
+      <description>スパークラインのマーカー サイズを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+    markerSize : 1
+});
+ 
+// Get
+var size = $(".selector").igSparkline("option", "markerSize");
+
+// Set
+$(".selector").igSparkline("option", "markerSize", 1);         ]]></codeSamples>
+    </option>
+    <option name="markerVisibility" type="enumeration" defValue="collapsed">
+      <choices>
+        <choice name="visible" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="collapsed" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>スパークラインのマーカーの表示状態を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+    markerVisibility : "visible"
+});
+ 
+// Get
+var visibility = $(".selector").igSparkline("option", "markerVisibility");
+
+// Set
+$(".selector").igSparkline("option", "markerVisibility", "visible");        ]]></codeSamples>
+    </option>
+    <option name="maxRecCount" type="number" defValue="null" inherited="true">
+      <description>チャートに表示されるレコードの最大数を取得または設定します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="negativeBrush" type="string" defValue="null">
+      <description>スパークラインの負値のブラシを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+    negativeBrush : "#00FF00"
+});
+ 
+// Get
+var brush = $(".selector").igSparkline("option", "negativeBrush");
+
+// Set
+$(".selector").igSparkline("option", "negativeBrush", "#00FF00");        ]]></codeSamples>
+    </option>
+    <option name="negativeMarkerBrush" type="string" defValue="null">
+      <description>スパークラインの負値マーカー ブラシを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+    negativeMarkerBrush : "#00FF00"
+});
+ 
+// Get
+var brush = $(".selector").igSparkline("option", "negativeMarkerBrush");
+
+// Set
+$(".selector").igSparkline("option", "negativeMarkerBrush", "#00FF00");        ]]></codeSamples>
+    </option>
+    <option name="negativeMarkerSize" type="number" defValue="-1">
+      <description>スパークラインの負値マーカーのサイズを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+    negativeMarkerSize : 1
+});
+ 
+// Get
+var size = $(".selector").igSparkline("option", "negativeMarkerSize");
+
+// Set
+$(".selector").igSparkline("option", "negativeMarkerSize", 1);        ]]></codeSamples>
+    </option>
+    <option name="negativeMarkerVisibility" type="enumeration" defValue="collapsed">
+      <choices>
+        <choice name="visible" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="collapsed" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>スパークラインの負値マーカーの表示状態を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+    negativeMarkerVisibility : "visible"
+});
+ 
+// Get
+var visibility = $(".selector").igSparkline("option", "negativeMarkerVisibility");
+
+// Set
+$(".selector").igSparkline("option", "negativeMarkerVisibility", "visible");        ]]></codeSamples>
+    </option>
+    <option name="normalRangeFill" type="string" defValue="null">
+      <description>スパークラインの標準範囲ブラシを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+    normalRangeFill : "#00FF00"
+});
+ 
+// Get
+var brush = $(".selector").igSparkline("option", "normalRangeFill");
+
+// Set
+$(".selector").igSparkline("option", "normalRangeFill", "#00FF00");          ]]></codeSamples>
+    </option>
+    <option name="normalRangeMaximum" type="number" defValue="0">
+      <description>標準範囲の最大値を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+    normalRangeMaximum : 100
+});
+ 
+// Get
+var max = $(".selector").igSparkline("option", "normalRangeMaximum");
+
+// Set
+$(".selector").igSparkline("option", "normalRangeMaximum", 100);       ]]></codeSamples>
+    </option>
+    <option name="normalRangeMinimum" type="number" defValue="0">
+      <description>標準範囲の最小値を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+    normalRangeMinimum : 10
+});
+ 
+// Get
+var min = $(".selector").igSparkline("option", "normalRangeMinimum");
+
+// Set
+$(".selector").igSparkline("option", "normalRangeMinimum", 10);        ]]></codeSamples>
+    </option>
+    <option name="normalRangeVisibility" type="enumeration" defValue="collapsed">
+      <choices>
+        <choice name="visible" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="collapsed" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>スパークラインの標準範囲の表示状態を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+    normalRangeVisibility : "visible"
+});
+ 
+// Get
+var visibility = $(".selector").igSparkline("option", "normalRangeVisibility");
+
+// Set
+$(".selector").igSparkline("option", "normalRangeVisibility", "visible");        ]]></codeSamples>
+    </option>
+    <option name="pixelScalingRatio" type="number" defValue="0">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="responseDataKey" type="string" defValue="null" inherited="true">
+      <description>$.ig.DataSource を参照してください。応答がラップされる場合、これは基本的にデータ レコードが保持される応答内のプロパティです。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="responseTotalRecCountKey" type="string" defValue="null" inherited="true">
+      <description>$.ig.DataSource を参照してください。サーバー上のレコードの総数を指定する応答内のプロパティ。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="tooltipTemplate" type="string" defValue="null" inherited="true">
+      <description>チャート項目に関連付けるツールチップのテンプレートを取得または設定します<![CDATA[<br/>]]>				例: "Value: $(ValueMemberPathInDataSource)"。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="trendLineBrush" type="string" defValue="null">
+      <description>スパークラインのトレンドライン ブラシを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+    trendLineBrush : "#00FF00"
+});
+ 
+// Get
+var brush = $(".selector").igSparkline("option", "trendLineBrush");
+
+// Set
+$(".selector").igSparkline("option", "trendLineBrush", "#00FF00");        ]]></codeSamples>
+    </option>
+    <option name="trendLinePeriod" type="number" defValue="7">
+      <description>スパークラインで使用するトレンドラインの範囲を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+    trendLinePeriod : 10
+});
+ 
+// Get
+var period = $(".selector").igSparkline("option", "trendLinePeriod");
+
+// Set
+$(".selector").igSparkline("option", "trendLinePeriod", 10);          ]]></codeSamples>
+    </option>
+    <option name="trendLineThickness" type="number" defValue="-1">
+      <description>スパークライン トレンドラインの太さを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+    trendLineThickness : 1
+});
+ 
+// Get
+var size = $(".selector").igSparkline("option", "trendLineThickness");
+
+// Set
+$(".selector").igSparkline("option", "trendLineThickness", 1);         ]]></codeSamples>
+    </option>
+    <option name="trendLineType" type="enumeration" defValue="none">
+      <choices>
+        <choice name="none" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="linearFit" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="quadraticFit" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="cubicFit" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="quarticFit" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="quinticFit" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="logarithmicFit" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="exponentialFit" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="powerLawFit" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="simpleAverage" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="exponentialAverage" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="modifiedAverage" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="cumulativeAverage" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="weightedAverage" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>スパークラインで使用するトレンドラインのタイプを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+    trendLineType : "linearFit"
+});
+ 
+// Get
+var type = $(".selector").igSparkline("option", "trendLineType");
+
+// Set
+$(".selector").igSparkline("option", "trendLineType", "linearFit");        ]]></codeSamples>
+    </option>
+    <option name="unknownValuePlotting" type="enumeration" defValue="dontPlot">
+      <choices>
+        <choice name="linearInterpolate" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="dontPlot" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>null 値の処理方法を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+    unknownValuePlotting : "linearInterpolate"
+});
+ 
+// Get
+var type = $(".selector").igSparkline("option", "unknownValuePlotting");
+
+// Set
+$(".selector").igSparkline("option", "unknownValuePlotting", "linearInterpolate");        ]]></codeSamples>
+    </option>
+    <option name="valueMemberPath" type="string" defValue="null">
+      <description>値列への文字列パスを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+    valueMemberPath : "value"
+});
+ 
+// Get
+var path = $(".selector").igSparkline("option", "valueMemberPath");
+
+// Set
+$(".selector").igSparkline("option", "valueMemberPath", "value");      ]]></codeSamples>
+    </option>
+    <option name="verticalAxisBrush" type="string" defValue="null">
+      <description>スパークラインの縦軸線ブラシを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+    verticalAxisBrush : "#00FF00"
+});
+ 
+// Get
+var brush = $(".selector").igSparkline("option", "verticalAxisBrush");
+
+// Set
+$(".selector").igSparkline("option", "verticalAxisBrush", "#00FF00");        ]]></codeSamples>
+    </option>
+    <option name="verticalAxisLabel" type="object" defValue="null">
+      <description>縦軸で表示する値またはコンテンツ。<![CDATA[<br/>]]>	「{0:n}」などの書式付き文字列または DataTemplate に設定できます。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+    verticalAxisLabel : "Label"
+});
+ 
+// Get
+var label = $(".selector").igSparkline("option", "verticalAxisLabel");
+
+// Set
+$(".selector").igSparkline("option", "verticalAxisLabel", "Label");      ]]></codeSamples>
+    </option>
+    <option name="verticalAxisVisibility" type="enumeration" defValue="collapsed">
+      <choices>
+        <choice name="visible" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="collapsed" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>垂直軸の表示状態を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+    verticalAxisVisibility : "visible"
+});
+ 
+// Get
+var visibility = $(".selector").igSparkline("option", "verticalAxisVisibility");
+
+// Set
+$(".selector").igSparkline("option", "verticalAxisVisibility", "visible");        ]]></codeSamples>
+    </option>
+    <option name="width" type="enumeration" defValue="null">
+      <choices>
+        <type name="string">
+          <description>ウィジェットの幅をピクセル (px) またはパーセンテージ (%) に設定できます。</description>
+        </type>
+        <type name="number">
+          <description>ウィジェット幅は数値として設定できます。</description>
+        </type>
+      </choices>
+      <description>スパークラインの幅。ピクセル、文字列 (px)、またはパーセンテージ (%) を数字で設定できます。</description>
+      <codeSamples>
+        <![CDATA[
+			// Initialize
+				$(".selector").igSparkline({
+						width : "300px"
+				});
+ 
+				// Get
+				var width = $(".selector").igSparkline("option", "width");
+
+				// Set
+				$(".selector").igSparkline("option", "width", "500px"); 
+			]]>
+      </codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="dataBinding" cancel="true">
+      <description>データ バインド前に発生するイベント。<![CDATA[<br/>]]>				関数は最初の引数に null を、2 番目の引数に ui を取ります。<![CDATA[<br/>]]>				ui.owner を使用して igSparkline への参照を取得します。<![CDATA[<br/>]]>				$.ig.DataSource のインスタンスへの参照を取得するために ui.dataSource を使用します。</description>
+      <codeSamples><![CDATA[ 
+//Delegate
+$(document).delegate(".selector", "igsparklinedatabinding", function (evt, ui) {
+    // Get reference to igSparkline.
+    ui.owner;
+    
+    // Get reference to instance of $.ig.DataSource.
+    ui.dataSource;
+});
+ 
+// Initialize
+$(".selector").igSparkline({
+    dataBinding: function(evt, ui) {...}
+});      ]]></codeSamples>
+    </event>
+    <event name="dataBound" cancel="false">
+      <description>データ バインド後に発生するイベント。<![CDATA[<br/>]]>				関数は最初の引数に null を、2 番目の引数に ui を取ります。<![CDATA[<br/>]]>				ui.owner を使用して igSparkline への参照を取得します。<![CDATA[<br/>]]>				チャートで表示される実際のデータを配列するために参照を取得します。<![CDATA[<br/>]]>				$.ig.DataSource のインスタンスへの参照を取得するために ui.dataSource を使用します。</description>
+      <codeSamples><![CDATA[ 
+//Delegate
+$(document).delegate(".selector", "igsparklinedatabound", function (evt, ui) {
+    // Get reference to igBaseChart.
+    ui.owner;
+    
+    // Get reference to igSparkline's array data.
+    ui.data;
+    
+    // Get reference to instance of $.ig.DataSource.
+    ui.dataSource;
+});
+ 
+// Initialize
+$(".selector").igSparkline({
+    dataBound: function(evt, ui) {...}
+});       ]]></codeSamples>
+    </event>
+    <event name="hideTooltip" cancel="true" inherited="true">
+      <description>ツールチップが非表示になる前に発生されるイベント。<![CDATA[<br/>]]>				ツールチップの非表示をキャンセルして表示するために false を返します。<![CDATA[<br/>]]>				関数は最初の引数に null を、2 番目の引数に ui を取ります。<![CDATA[<br/>]]>				チャート ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>				項目への参照を取得するために ui.item を使用します。<![CDATA[<br/>]]>				前回の updateTooltip イベントの更新またはツールチップから ui.element 値を表す jquery オブジェクトへの参照を取得するために ui.element を使用します。カスタム要素で置き換えられるメンバーの値。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="updateTooltip" cancel="true" inherited="true">
+      <description>ツールチップが更新される前に発生されるイベント。<![CDATA[<br/>]]>				ツールチップの更新および非表示をキャンセルするために false を返します。<![CDATA[<br/>]]>				関数は最初の引数に null を、2 番目の引数に ui を取ります。<![CDATA[<br/>]]>				チャート ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>				ツールチップの html を取得するために ui.text を使用します。変更可能なメンバーの値。変更された値が null または空値の場合、現在のツールチップ コンテンツは古い値を保持します。<![CDATA[<br/>]]>				項目への参照を取得するために ui.item を使用します。変更可能またはカスタム項目で置き換えられるメンバーの値。<![CDATA[<br/>]]>				ウィジェットに関連するツールチップの左位置をピクセルで取得するために ui.x を使用します。変更可能なメンバーの値。<![CDATA[<br/>]]>				ウィジェットに関連するツールチップの上位置をピクセルで取得するために ui.y を使用します。変更可能なメンバーの値。<![CDATA[<br/>]]>				ツールチップを表す jquery オブジェクトへの参照を取得するための ui.element を使用します。カスタム要素で置き換えられるメンバーの値。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="chart" value="ui-sparkline ui-corner-all ui-widget-content">メイン要素に適用されるクラスを取得します: ui-sparkline ui-corner-all ui-widget-content。</class>
+    <class name="tooltip" value="ui-sparkline-tooltip ui-widget-content ui-corner-all">ツールチップ要素に適用されるクラスを取得します:  ui-sparkline-tooltip ui-widget-content ui-corner-all。</class>
+    <class name="unsupportedBrowserClass" value="ui-html5-non-html5-supported-message ui-helper-clearfix ui-html5-non-html5">チャートを HTML5 と互換性のないブラウザーで開いたときに表示されるメイン要素に適用されるクラスを取得します。</class>
+  </classes>
+  <methods>
+    <method name="addItem" inherited="true">
+      <description>新しい項目をデータ ソースに追加し、チャートに通知します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="item" type="object" optional="false">				データ ソースに追加する必要がある項目。</param>
+      <returns returnType="object">				このチャートへの参照を返します。</returns>
+    </method>
+    <method name="chart" inherited="true">
+      <description>チャート オブジェクトへの参照を取得します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="object">				チャートへの参照を返します。</returns>
+    </method>
+    <method name="dataBind" inherited="true">
+      <description>
+        データをチャートにバインドします。
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="destroy">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ 
+$(".selector").igSparkline("destroy");       ]]></codeSamples>
+    </method>
+    <method name="findIndexOfItem" inherited="true">
+      <description>チャートに使用される実際のデータ内の項目のインデックスを検索します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="item" type="object" optional="false">				項目への参照。</param>
+      <returns returnType="number">				-1 または項目のインデックスを返します。</returns>
+    </method>
+    <method name="getData" inherited="true">
+      <description>チャートに使用される実際のデータへの参照を取得します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="array">				null またはデータへの参照を返します。</returns>
+    </method>
+    <method name="getDataItem" inherited="true">
+      <description>チャートに使用される実際のデータの項目を取得します。this.getData()[ index ] に似ています。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="index" type="object" optional="false">				データ項目のインデックス。</param>
+      <returns returnType="object">				null またはデータ項目への参照を返します。</returns>
+    </method>
+    <method name="insertItem" inherited="true">
+      <description>新しい項目をデータ ソースに挿入し、チャートに通知します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="item" type="object" optional="false">				データ ソースに挿入する必要がある新規項目。</param>
+      <param name="index" type="number" optional="false">				新しい項目が挿入されるデータ ソースのインデックス。</param>
+      <returns returnType="object">				このチャートへの参照を返します。</returns>
+    </method>
+    <method name="notifyClearItems" inherited="true">
+      <description>項目が関連付けられたデータ ソースからクリアされたことをチャートに通知します。<![CDATA[<br/>]]>同じ項目のソースを共有しているかどうか、変更の複数のターゲットに通知する必要はありません。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="dataSource" type="object" optional="false">				変更が発生したデータ ソース。</param>
+      <returns returnType="object">				このチャートへの参照を返します。</returns>
+    </method>
+    <method name="notifyInsertItem" inherited="true">
+      <description>項目がそのデータ ソースの指定されたインデックスに挿入されたことを対象の軸またはシリーズに通知します。<![CDATA[<br/>]]>同じ項目のソースを共有しているかどうか、変更の複数のターゲットに通知する必要はありません。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="dataSource" type="object" optional="false">				変更が発生したデータ ソース。</param>
+      <param name="index" type="number" optional="false">				新しい項目が挿入された項目ソースのインデックス。</param>
+      <param name="newItem" type="object" optional="false">				コレクションに設定された新しい項目。</param>
+      <returns returnType="object">				このチャートへの参照を返します。</returns>
+    </method>
+    <method name="notifyRemoveItem" inherited="true">
+      <description>項目がそのデータ ソースの指定されたインデックスから削除されたことを対象の軸またはシリーズに通知します。<![CDATA[<br/>]]>同じ項目のソースを共有しているかどうか、変更の複数のターゲットに通知する必要はありません。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="dataSource" type="object" optional="false">				変更が発生したデータ ソース。</param>
+      <param name="index" type="number" optional="false">				旧項目の削除元となった項目ソースのインデックス。</param>
+      <param name="oldItem" type="object" optional="false">				コレクションから削除された旧項目。</param>
+      <returns returnType="object">				このチャートへの参照を返します。</returns>
+    </method>
+    <method name="notifySetItem" inherited="true">
+      <description>項目が関連付けられたデータ ソースに設定されたことをチャートに通知します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="dataSource" type="object" optional="false">				変更が発生したデータ ソース。</param>
+      <param name="index" type="number" optional="false">				変更された項目ソースのインデックス。</param>
+      <param name="newItem" type="object" optional="false">				コレクションに設定された新しい項目。</param>
+      <param name="oldItem" type="object" optional="false">				コレクションで上書きされた旧項目。</param>
+      <returns returnType="object">				このチャートへの参照を返します。</returns>
+    </method>
+    <method name="removeItem" inherited="true">
+      <description>項目をデータ ソースから削除し、チャートに通知します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="index" type="number" optional="false">				項目が削除されるデータ ソースのインデックス。</param>
+      <returns returnType="object">				このチャートへの参照を返します。</returns>
+    </method>
+    <method name="setItem" inherited="true">
+      <description>データ ソース内の項目を更新し、チャートに通知します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="index" type="number" optional="false">				変更する必要があるデータ ソース内の項目のインデックス。</param>
+      <param name="item" type="object" optional="false">				データ ソース内で設定する新規項目オブジェクト。</param>
+      <returns returnType="object">				このチャートへの参照を返します。</returns>
+    </method>
+  </methods>
+</widget>

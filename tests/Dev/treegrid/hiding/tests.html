@@ -1,0 +1,559 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8" />
+    <title>Infragistics jQuery Client TreeGridUpdating Integration QUnit tests</title>
+
+    <link type="text/css" href="../../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" />
+    <link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
+    <link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+    <link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
+    <link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.treegrid.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
+    <link type="text/css" href="../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
+
+    <script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/jquery/dist/jquery.js"></script>
+    <script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/jquery-tmpl/jquery.tmpl.js"></script>
+    <script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/jquery-ui/jquery-ui.js"></script>
+    <script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.js"></script>
+
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.dataSource-en.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.treegrid-en.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.editors-en.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.popover-en.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.notifier-en.js"></script>
+
+
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.dataSource.js"></script>
+    <!--The control source is instrumented and used by the Istnabul to generated code coverage.
+    To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instrument'. -->
+    <!-- <script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.datasource.js"></script> -->
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.templating.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.shared.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.framework.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.shared.js"></script>
+    <!--The control source is instrumented and used by the Istnabul to generated code coverage.
+    To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instrument'. -->
+    <!-- <script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.framework.js"></script> -->
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.popover.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.notifier.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.editors.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.featurechooser.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.filtering.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.sorting.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.multicolumnheaders.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.columnfixing.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.updating.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.tooltips.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.hiding.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.paging.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.selection.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.multicolumnheaders.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.updating.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.columnfixing.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.hiding.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.tooltips.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.filtering.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.selection.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.multicolumnheaders.js"></script>
+    <!--The control source is instrumented and used by the Istnabul to generated code coverage.
+    To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instrument'. -->
+    <!-- <script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.treegrid.js"></script> -->
+
+    <script type="text/javascript" src="../common.js"></script>
+    <script>
+        $(document).ready(function () {
+            var treegrid = $("#treegrid"),
+                testId_1, testId_2, testId_3, testId_4, testId_5, testId_6, testId_7, testId_8, testId_9;
+
+            /*  igTreeGriHiding Common  */
+            module("igTreeGridHiding common", {
+                setup: function () {
+                    //start when treegrid is rendered
+                },
+                teardown: function () {
+                    treegrid.unbind(".treegrid");
+                    treegrid.igTreeGrid("destroy");
+                }
+            });
+
+            testId_1 = "test 1: Initially hidden columns";
+
+            test(testId_1, function () {
+                stop();
+
+                createTreeGrid({
+                    features: [
+                        {
+                            name: "Hiding",
+                            dropDownAnimationDuration: 0,
+                            columnChooserAnimationDuration: 0,
+                            columnSettings: [
+                                { columnKey: "id", allowHiding: false, hidden: true },
+                                { columnKey: "tasks", allowHiding: true, hidden: true }
+                            ]
+                        }
+                        , {name: "Filtering", mode: 'advanced'}
+                    ],
+                    width: "800px"
+                }, true);
+
+                CheckColumnHeadersText(["Start", "Finish", "Duration", "Progress"], false);
+                CheckHidddenColumnIndicator(["start"], false, true);
+
+            });
+            testId_2 = "Check dropdown items";
+            test(testId_2, function () {
+                var itemTexts;
+                createTreeGrid({
+                    features: [
+                        {
+                            name: "Hiding",
+                            dropDownAnimationDuration: 0,
+                            columnChooserAnimationDuration: 0,
+                            columnSettings: [
+                                { columnKey: "id", allowHiding: false, hidden: true },
+                                { columnKey: "tasks", allowHiding: true, hidden: true }
+                            ]
+                        }
+                        , { name: "Filtering", mode: 'advanced' }
+                    ],
+                    width: "800px"
+                }, true);
+                //open hidden columns drop down
+                getGridHeaders("treegrid", true)
+               .eq(0)
+               .find("div[data-hiddencolindicator=left] > a")
+               .mousedown();
+
+                //get texts
+                itemTexts = $("div[data-hiding-inddropdown=treegrid] > ul > li.ui-iggrid-hiding-dropdown-ddlistitemicons")
+                    .map(function (index, li) {
+                        return $(li).find("span").text();
+                    })
+                    .get();
+
+                deepEqual(itemTexts, ["Tasks"], "Check dropdown items");
+            });
+
+            testId_3 = "Hide column with column chooser";
+            test(testId_3, function () {
+                var eventsOrder = ["columnchooserOpening", "columnChooserContentsRendering",
+                    "columnChooserContentsRendered", "columnchooserOpened", "buttonApplyClick", "columnChooserClosing", "columnChooserClosed",
+                    "columnHiding", "columnHidden"], events = [];
+                createTreeGrid({
+                    features: [
+                        {
+                            name: "Hiding",
+                            dropDownAnimationDuration: 0,
+                            columnChooserAnimationDuration: 0,
+                            columnSettings: [
+                                { columnKey: "id", allowHiding: false, hidden: true },
+                                { columnKey: "tasks", allowHiding: true, hidden: true }
+                            ]
+                        }
+                    ],
+                    width: "800px"
+                }, true);
+
+                $('#treegrid').bind("igtreegridhidingcolumnchooseropening.treegrid", function (evt, ui) {
+                    events.push("columnchooserOpening");
+                });
+
+                $('#treegrid').bind("igtreegridhidingcolumnchoosercontentsrendering.treegrid", function (evt, ui) {
+                    events.push("columnChooserContentsRendering");
+                });
+
+                $('#treegrid').bind("igtreegridhidingcolumnchoosercontentsrendered.treegrid", function (evt, ui) {
+                    events.push("columnChooserContentsRendered");
+                });
+
+                $('#treegrid').bind("igtreegridhidingcolumnchooseropened.treegrid", function (evt, ui) {
+                    events.push("columnchooserOpened");
+                });
+
+                $('#treegrid').bind("igtreegridhidingcolumnchooserbuttonapplyclick.treegrid", function (evt, ui) {
+                    deepEqual(ui.columnsToHide, ["start"], "EventArg columnsToHide is correct");
+                    deepEqual(ui.columnsToShow, [], "EventArg columnsToShow is correct");
+                    ok(ui.columnChooserElement.hasClass("ui-iggrid-dialog"), "EventArg columnChooserElement is correct");
+                    events.push("buttonApplyClick");
+                });
+
+                $('#treegrid').bind("igtreegridhidingcolumnhiding.treegrid", function (evt, ui) {
+                    equal(ui.columnKey, "start", "EventArg columnKey is correct");
+                    events.push("columnHiding");
+                });
+
+                $('#treegrid').bind("igtreegridhidingcolumnhidden.treegrid", function (evt, ui) {
+                    equal(ui.columnKey, "start", "EventArg columnKey is correct");
+                    events.push("columnHidden");
+                });
+
+                $('#treegrid').bind("igtreegridhidingcolumnchooserclosing.treegrid", function (evt, ui) {
+                    events.push("columnChooserClosing");
+                });
+
+                $('#treegrid').bind("igtreegridhidingcolumnchooserclosed.treegrid", function (evt, ui) {
+                    events.push("columnChooserClosed");
+                });
+
+
+                var hiddenIndicator =
+                getGridHeaders("treegrid", false)
+                .eq(0)
+                .find("div[data-hiddencolindicator=left] > a");
+                stop();
+
+                //click on the hidden column indicator
+                hiddenIndicator.mousedown();
+                //click on the column chooser button
+                $("div[data-hiding-inddropdown=treegrid] a.ui-igbutton").mousedown();
+
+                //trigger blur on the dropdown button to close the dropdown
+                hiddenIndicator.blur();
+
+                //click the Start column hiding button
+                $('#treegrid_start_columnchooser_li').trigger('click');
+
+                //click on the close button of the column chooser
+                $('#treegrid_hiding_modalDialog_footer_buttonok').trigger('click');
+
+                setTimeout(function () {
+                    deepEqual(events, eventsOrder, "Events fired in the correct order");
+                    CheckColumnHeadersText(["Finish", "Duration", "Progress"], false);
+                    CheckHidddenColumnIndicator(["finish"], false, true);                  
+                    start();
+                }, 1000);
+            });
+
+            testId_4 = "Hide column with hiding icon";
+            test(testId_4, function () {
+                var eventsOrder = ["columnHiding", "columnHidden"], events = [];
+                stop();
+                createTreeGrid({
+                    features: [
+                        {
+                            name: "Hiding",
+                            dropDownAnimationDuration: 0,
+                            columnChooserAnimationDuration: 0
+                        }
+                    ],
+                    width: "800px"
+                }, true);
+
+                $('#treegrid').bind("igtreegridhidingcolumnhiding.treegrid", function (evt, ui) {
+                    equal(ui.columnKey, "tasks", "EventArg columnKey is correct");
+                    events.push("columnHiding");
+                });
+
+                $('#treegrid').bind("igtreegridhidingcolumnhidden.treegrid", function (evt, ui) {
+                    equal(ui.columnKey, "tasks", "EventArg columnKey is correct");                  
+                    events.push("columnHidden");
+                });
+
+                $("#treegrid_tasks").find("span.ui-iggrid-hiding-indicator").trigger('click');
+
+                stop();
+                setTimeout(function () {
+                    start();
+                    deepEqual(events, eventsOrder, "Events fired in the correct order");
+                    CheckColumnHeadersText(["ID", "Start", "Finish", "Duration", "Progress"], false);
+                    CheckHidddenColumnIndicator(["start"], false, true);
+                  
+                }, 100);
+
+            });
+
+            testId_5 = "Unhide column with dropdown";
+            test(testId_5, function () {
+                var eventsOrder = ["columnShowing", "columnShown"]; events = [];
+                stop();
+                createTreeGrid({
+                    features: [
+                        {
+                            name: "Hiding",
+                            dropDownAnimationDuration: 0,
+                            columnChooserAnimationDuration: 0,
+                            columnSettings: [
+                                { columnKey: "tasks", allowHiding: true, hidden: true }
+                            ]
+                        }
+                    ],
+                    width: "800px"
+                }, true);
+
+                $('#treegrid').bind("igtreegridhidingcolumnshowing.treegrid", function (evt, ui) {
+                    events.push("columnShowing");
+                });
+                $('#treegrid').bind("igtreegridhidingcolumnshown.treegrid", function (evt, ui) {
+                    events.push("columnShown");
+                });
+
+                var hiddenIndicator =
+			    getGridHeaders("treegrid", true).eq(0).find("div[data-hiddencolindicator=left] > a");
+
+                //click on the hidden column indicator
+                hiddenIndicator.mousedown();
+
+                //click on the specific hidden column item
+                $("div[data-hiding-inddropdown=treegrid] > ul > li")
+                    .filter(function (index) {
+                        return $(this).find("span").text() === "Tasks";
+                    })
+                    .mousedown();
+
+                stop();
+                setTimeout(function () {
+                    start();
+                    deepEqual(events, eventsOrder, "Events fired in the correct order");
+                    CheckColumnHeadersText(["ID", "Tasks", "Start", "Finish", "Duration", "Progress"], false);
+                    //there should be no hiddencolindicator
+                    hiddenIndicator = getGridHeaders("treegrid", true).eq(0).find("div[data-hiddencolindicator=left] > a");
+                    equal(hiddenIndicator.length, 0, "There should be no hiding indicator since all columns are visible");
+                    
+                }, 100);
+
+            });
+
+            testId_6 = "API showColumnChooser/hideColumnChooser";
+            test(testId_6, function () {
+                stop();
+                createTreeGrid({
+                    features: [
+                        {
+                            name: "Hiding",
+                            dropDownAnimationDuration: 0,
+                            columnChooserAnimationDuration: 0,
+                            columnSettings: [
+                                { columnKey: "tasks", allowHiding: true, hidden: true }
+                            ]
+                        }
+                    ],
+                    width: "800px"
+                }, true);
+
+                $("#treegrid").igTreeGridHiding("showColumnChooser");
+                ok($("#treegrid_hiding_modalDialog").is(":visible"), "Check that column chooser is visible.");
+                $("#treegrid").igTreeGridHiding("hideColumnChooser");
+
+                //pause the test and check async if the column chooser has hidden as it is fadeToggled
+                //and does not disappear immediately
+                stop();
+                setTimeout(function () {
+                    start();
+                    ok(!$("#treegrid_hiding_modalDialog").is(":visible"), "Check that column chooser is hidden.");
+                }, 500);
+            });
+
+            testId_7 = "API showColumn/hideColumn";
+            test(testId_7, function () {
+                stop();
+                createTreeGrid({
+                    features: [
+                        {
+                            name: "Hiding",
+                            dropDownAnimationDuration: 0,
+                            columnChooserAnimationDuration: 0,
+                            columnSettings: [
+                                { columnKey: "id", allowHiding: true, hidden: true }
+                            ]
+                        }
+                    ],
+                    width: "800px"
+                }, true);
+
+                $("#treegrid").igTreeGridHiding("hideColumn", "duration");
+
+                stop();
+                setTimeout(function () {
+                    start();
+                    CheckColumnHeadersText(["Tasks", "Start", "Finish", "Progress"], false);
+                    CheckHidddenColumnIndicator(["tasks","progress"], false, true);
+                }, 100);
+
+            });
+
+            testId_8 = "test Multicolumn headers: show/hide multicolumn header";
+            test(testId_8, function () {
+                var expectedVisibleColumns;
+                stop();
+                createTreeGrid({
+                    autoGenerateColumns: false,
+                    fixedHeaders: true,
+                    columns: [
+                        {
+                            headerText: "Group1", key: "Group1", group: [
+                        { headerText: "ID", key: "id", width: "120px", dataType: "number" },
+                        { headerText: "Tasks", key: "tasks", width: "250px", dataType: "string" },
+                        { headerText: "Start", key: "start", width: "130px", dataType: "string" },
+                            ]
+                        },
+                        {
+                            headerText: "Group2", key: "Group2", group: [
+                            { headerText: "Finish", key: "finish", width: "130px", dataType: "string" },
+                            { headerText: "Duration", key: "duration", width: "100px", dataType: "string" },
+                            { headerText: "Progress", key: "progress", width: "130px", dataType: "string" }
+                            ]
+                        }
+                    ],
+                    features: [
+                        {
+                            name: "Hiding",
+                            dropDownAnimationDuration: 0,
+                            columnChooserAnimationDuration: 0
+                        },
+                        {
+                            name: 'MultiColumnHeaders'
+                        }
+                    ],
+                    width: "800px"
+                },true, true);
+
+                //hide with hiding icon
+                $("#treegrid_Group1").find("span.ui-iggrid-hiding-indicator").trigger("click");
+
+                expectedVisibleColumns = ["Group2", "Finish", "Duration", "Progress"];
+                stop();
+                setTimeout(function () {
+                    start();
+                    var visibleColumnHeaders = getGridHeaderTable("treegrid", false).find("tr[data-mch-level] > th:visible > span.ui-iggrid-headertext");
+                    visibleColumnHeaders.each(function (index) {
+                        equal($(this).text(), expectedVisibleColumns[index], "Header text at index: " + index + " should be '"
+                            + expectedVisibleColumns[index] + "'. Actual:" + $(this).text());
+                    });
+
+                    //show one of the child cols
+                    var hiddenIndicator =
+               getGridHeaders("treegrid", true).eq(0).find("div[data-hiddencolindicator=left] > a");
+
+                    //click on the hidden column indicator
+                    hiddenIndicator.mousedown();
+
+                    //click on the specific hidden column item
+                    $("div[data-hiding-inddropdown=treegrid] > ul > li")
+                        .filter(function (index) {
+                            return $(this).find("span").text() === "Tasks";
+                        })
+                        .mousedown();
+                    expectedVisibleColumns = ["Group1", "Group2", "Tasks", "Finish", "Duration", "Progress"];
+                    stop();
+                    setTimeout(function () {
+                        start();
+                        visibleColumnHeaders = getGridHeaderTable("treegrid", false).find("tr[data-mch-level] > th:visible > span.ui-iggrid-headertext");
+                        visibleColumnHeaders.each(function (index) {
+                            equal($(this).text(), expectedVisibleColumns[index], "Header text at index: " + index + " should be '"
+                                + expectedVisibleColumns[index] + "'. Actual:" + $(this).text());
+                        });
+
+                    }, 100);
+
+                }, 100);
+
+
+            });
+
+            ///*  igTreeGriHiding featurechooser  */
+            module("igTreeGridHiding with featurechooser", {
+                setup: function () {
+                    //start when treegrid is rendered
+                },
+                teardown: function () {
+                    treegrid.unbind(".treegrid");
+                    treegrid.igTreeGrid("destroy");
+                }
+            });
+
+            testId_9 = "Hide column from feature chooser";
+            test(testId_9, function () {
+                stop();
+                createTreeGrid({
+                    features: [
+                        {
+                            name: "Hiding"
+                        },
+                        {
+                            name: "Filtering",
+                            mode: "advanced"
+                        },
+                        {
+                            name: "Sorting",
+                            mode: "multiple"
+                        }
+                    ],
+                    width: "800px"
+                }, true);
+
+                
+                stop();
+                setTimeout(function () {
+                    $("#treegrid_featureChooser_headerButton_tasks").trigger("mousedown");
+                    $('#treegrid_featurechooser_dd_li_tasks_Hiding').trigger('mousedown');
+
+                    setTimeout(function () {
+                        start();
+                        CheckColumnHeadersText(["ID","Start", "Finish","Duration", "Progress"], false);
+                    }, 500);
+                },500);
+            });
+
+        });
+
+
+        function CheckColumnHeadersText(expectedValues, fixedHeaders) {
+            var headerTexts = getGridHeaders("treegrid", false).find("span.ui-iggrid-headertext");
+            headerTexts.each(function (index) {
+                equal($(this).text(), expectedValues[index], "Header text at index: " + index + " should be '"
+                    + expectedValues[index] + "'. Actual:" + $(this).text());
+            });
+        }
+
+        function CheckHidddenColumnIndicator(expectedValues, fixedHeaders, isLeft) {
+            var gridId = "treegrid";
+            var gridIndicatorColumns =
+                     getGridHeaders(gridId, fixedHeaders)
+                     .filter(function (index) {
+                         if (isLeft) {
+                             return $(this).find("div[data-hiddencolindicator=left]").length > 0;
+                         } else {
+                             return $(this).find("div[data-hiddencolindicator=right]").length > 0;
+                         }
+                     })
+                     .map(function (index, th) {
+                         return $(th).attr("id").substr(gridId.length + 1);
+                     })
+                     .get();
+
+            deepEqual(gridIndicatorColumns, expectedValues, "Column with header text: " + expectedValues.toString() + " should have hidden column indicators");
+        }
+
+        function getGridHeaders(gridId, fixedHeaders) {
+            return getGridHeaderTable(gridId, fixedHeaders)
+                .children("thead")
+                .children("tr")
+                .not("[data-skip=true]")
+                .first()
+                .children("th")
+                .not("[data-skip=true]");
+        }
+        function getGridHeaderTable(gridId, fixedHeaders) {
+            var headerTableId = fixedHeaders ? gridId + "_headers" : gridId;
+            return $("#" + headerTableId);
+        }
+    </script>
+</head>
+<body>
+    <div style="float: right; width: 400px; overflow: auto; vertical-align: top;">
+        <h1 id="qunit-header">Test results</h1>
+        <h2 id="qunit-banner"></h2>
+        <h2 id="qunit-userAgent"></h2>
+        <ol id="qunit-tests"></ol>
+    </div>
+    <div id="container" style="float: left;">
+        <table id="treegrid"></table>
+    </div>
+</body>
+</html>

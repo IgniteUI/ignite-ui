@@ -1,0 +1,156 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorksheetMergedCellsRegion" version="">
+  <overview>
+    <description>Represents a merged region of cells, or cells which share a value and format and appear as one cell when 
+    viewed in Microsoft Excel.</description>
+    <remarks><![CDATA[<p class="body">
+    Merged cell regions cannot overlap (a cell can only belong to one merged cell region). In addition, 
+    <a href="ig.excel.ArrayFormula.html">ArrayFormula</a> and <a href="ig.excel.WorksheetDataTable.html">WorksheetDataTable</a> instances cannot be applied to merged cell
+    regions.
+    </p>]]></remarks>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="cellFormat">
+      <description>Gets the cell formatting for the merged cell region.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.IWorksheetCellFormat">The cell formatting for the merged cell region.</returns>
+    </method>
+    <method name="comment" overloadId="0">
+      <description>Gets the comment for the merged cells region.</description>
+      <remarks><![CDATA[<p class="body">
+    The comment of the merged region can also be accessed from the top-left cell of the merged region of cells.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorksheetCellComment">The comment for the merged cells region.</returns>
+    </method>
+    <method name="comment" overloadId="1">
+      <description>Sets the comment for the merged cells region.</description>
+      <remarks><![CDATA[<p class="body">
+    The comment of the merged region can also be accessed from the top-left cell of the merged region of cells.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.WorksheetCellComment" optional="false">
+      </param>
+      <returns returnType="ig.excel.WorksheetCellComment">The comment for the merged cells region.</returns>
+    </method>
+    <method name="formula">
+      <description>Gets the formula which has been applied to the merged region.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.Formula">The formula which has been applied to the merged region or null if no formula has been applied.</returns>
+    </method>
+    <method name="getResolvedCellFormat">
+      <description>Gets the resolved cell formatting for this merged cell region.</description>
+      <remarks><![CDATA[<p class="body">
+    If any cell format properties are the default values on the merged cell region, the values from the owning row's cell format will be used.
+    If those are default, then the values from the owning column's cell format will be used. Otherwise, the workbook default values
+    will be used.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetMergedCellsRegion" method="cellFormat" />
+        <seealso type="ig.excel.RowColumnBase" method="cellFormat" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.IWorksheetCellFormat">A format object describing the actual formatting that will be used when displayed this cell in Microsoft Excel.</returns>
+    </method>
+    <method name="value" overloadId="0">
+      <description>Gets the value of the merged cell region.</description>
+      <remarks><![CDATA[<p class="body">The types supported for the value are:
+    <BR/>
+    <ul>
+    <li class="taskitem"><span class="taskitemtext">System.Byte</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.SByte</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int16</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int64</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt16</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt64</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt32</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int32</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Single</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Double</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Boolean</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Char</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Enum</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Decimal</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.DateTime</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.String</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Text.StringBuilder</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.DBNull</span></li>
+    <li class="taskitem"><span class="taskitemtext"><a href="ig.excel.ErrorValue.html">ErrorValue</a></span></li>
+    <li class="taskitem"><span class="taskitemtext"><a href="ig.excel.FormattedString.html">FormattedString</a></span></li>
+    </ul>
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="value" overloadId="0" />
+        <seealso type="ig.excel.WorksheetCell" method="isCellTypeSupported" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.NotSupportedException">The assigned value's type is not supported and can't be exported to Excel.</exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[The value assigned is a <a href="ig.excel.WorksheetMergedCellsRegion.html#methods:formula">WorksheetMergedCellsRegion.formula</a>. Instead, <a href="ig.excel.Formula.html#methods:applyTo.2">Formula.applyTo</a> 
+    should be called on the Formula, passing in the cell.]]></exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[The value assigned is a <a href="ig.excel.WorksheetDataTable.html">WorksheetDataTable</a>. Instead, the <a href="ig.excel.WorksheetDataTable.html#methods:cellsInTable.0">WorksheetDataTable.cellsInTable</a>
+    should be set to a region containing the cell.]]></exception>
+        <exception name="ig.InvalidOperationException">The value assigned is a FormattedString which is the value another cell or merged cell region.</exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[The value is assigned and this cell is part of an <a href="ig.excel.ArrayFormula.html">ArrayFormula</a> or WorksheetDataTable.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="object">The value of the merged cell region.</returns>
+    </method>
+    <method name="value" overloadId="1">
+      <description>Sets the value of the merged cell region.</description>
+      <remarks><![CDATA[<p class="body">The types supported for the value are:
+    <BR/>
+    <ul>
+    <li class="taskitem"><span class="taskitemtext">System.Byte</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.SByte</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int16</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int64</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt16</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt64</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt32</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int32</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Single</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Double</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Boolean</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Char</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Enum</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Decimal</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.DateTime</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.String</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Text.StringBuilder</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.DBNull</span></li>
+    <li class="taskitem"><span class="taskitemtext"><a href="ig.excel.ErrorValue.html">ErrorValue</a></span></li>
+    <li class="taskitem"><span class="taskitemtext"><a href="ig.excel.FormattedString.html">FormattedString</a></span></li>
+    </ul>
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="value" overloadId="0" />
+        <seealso type="ig.excel.WorksheetCell" method="isCellTypeSupported" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.NotSupportedException">The assigned value's type is not supported and can't be exported to Excel.</exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[The value assigned is a <a href="ig.excel.WorksheetMergedCellsRegion.html#methods:formula">WorksheetMergedCellsRegion.formula</a>. Instead, <a href="ig.excel.Formula.html#methods:applyTo.2">Formula.applyTo</a> 
+    should be called on the Formula, passing in the cell.]]></exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[The value assigned is a <a href="ig.excel.WorksheetDataTable.html">WorksheetDataTable</a>. Instead, the <a href="ig.excel.WorksheetDataTable.html#methods:cellsInTable.0">WorksheetDataTable.cellsInTable</a>
+    should be set to a region containing the cell.]]></exception>
+        <exception name="ig.InvalidOperationException">The value assigned is a FormattedString which is the value another cell or merged cell region.</exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[The value is assigned and this cell is part of an <a href="ig.excel.ArrayFormula.html">ArrayFormula</a> or WorksheetDataTable.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+      </param>
+      <returns returnType="object">The value of the merged cell region.</returns>
+    </method>
+  </methods>
+</class>

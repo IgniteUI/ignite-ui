@@ -1,0 +1,95 @@
+﻿@using Infragistics.Web.Mvc
+
+@{
+    ViewData["Title"] = "igGrid Sample";
+}
+
+@section scripts {
+    <style type="text/css">
+        .myEvensIcon {
+            background-image: url("http://localhost/ig_ui16.2/css/structure/images/igGrid/filter-icons-333333.png");
+            background-position-x: -336px;
+            background-position-y: 0px;
+        }
+    </style>
+
+    <script type="text/javascript">
+		function editRowEndedHandler(evt, ui) {
+		    $("#grid1").igGrid("saveChanges", mySuccess);
+		}
+
+		function dataDirtyHandler(evt, ui) {
+		    $("#grid1").igGrid("saveChanges", mySuccess);
+		    return false;
+		}
+
+		function mySuccess(data, textStatus, jqXHR) {
+			//	Call the grid's datasource's _saveChangeSuccess method.
+			$("#grid1").data("igGrid").dataSource._saveChangesSuccess(data, textStatus, jqXHR);
+
+			formSuccess(data, textStatus, jqXHR);	//	Call our custom success method.
+		}
+
+		function formSuccess(data, textStatus, jqXHR) {
+			$("#txtTest").val(data.result);
+		}
+
+		function evensFilter(val, expr, t, ignoreCase, preciseDateFormat) {
+		    return (val % 2) === 0;
+		}
+    </script>
+}
+
+@(Html.Infragistics()
+    .Loader()
+    .ScriptPath(ViewData["igLoaderScriptPath"].ToString())
+    .CssPath(ViewData["igLoaderCssPath"].ToString())
+    .Render()
+)
+
+<input type="text" id="txtTest"/>
+
+@(Html.Infragistics().Grid<SampleData.Product>().ID("grid1")
+    .PrimaryKey("ProductID")
+    .Columns(column =>
+    {
+        column.For(x => x.ProductID).HeaderText("Product ID").Width("100px");
+        column.For(x => x.ProductName).HeaderText("Product Name").Width("200px");
+        column.For(x => x.UnitsInStock).HeaderText("In Stock").Width("200px");
+        column.For(x => x.ReorderLevel).HeaderText("Reorder Level").Width("200px");
+    })
+    .Features(features =>
+    {
+        features.Updating()
+            .StartEditTriggers(GridStartEditTriggers.Click)
+            .EditMode(GridEditMode.Row)
+            .EnableDeleteRow(true)
+            .AddClientEvent("editRowEnded", "editRowEndedHandler")
+            .AddClientEvent("dataDirty", "dataDirtyHandler");
+        features.Filtering().Type(OpType.Remote).Mode(FilterMode.Advanced).AdvancedModeEditorsVisible(true).ColumnSettings(cs => {
+            cs.ColumnSetting().ColumnKey("UnitsInStock").CustomConditions(cond => {
+                cond.AddCustomCondition("evens", c => c.LabelText("Evens").RequireExpr(false).FilterImgIcon("myEvensIcon").FilterFunc("evensFilter"));
+            });
+        });
+        features.Sorting().Type(OpType.Remote);
+        features.Paging().Type(OpType.Remote).PageSize(10);
+        features.Selection().MultipleSelection(true).Mode(SelectionMode.Row);
+        features.RowSelectors().EnableCheckBoxes(true);
+        features.Hiding().ColumnSettings(cs => {
+            cs.ColumnSetting().ColumnKey("ProductID").AllowHiding(false);
+            cs.ColumnSetting().ColumnKey("ProductName").AllowHiding(false);
+        });
+        features.Resizing().ColumnSettings(settings =>
+        {
+            settings.ColumnSetting().ColumnKey("ProductName").AllowResizing(false);
+            settings.ColumnSetting().ColumnKey("UnitsInStock").MinimumWidth(40).MaximumWidth(400);
+        });
+        features.Summaries();
+    })
+    .Height("800")
+    .Width("600")
+    .DataSourceUrl(Url.Action("GetData"))
+    .UpdateUrl(Url.Action("SaveAllTheChanges"))
+    .DataBind()
+    .Render()
+)

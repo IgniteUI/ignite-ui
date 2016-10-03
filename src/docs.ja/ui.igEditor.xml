@@ -1,0 +1,1354 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<widget name="ui.igEditor" version="16.1.20161.156">
+  <overview>
+    <description><![CDATA[
+        <p>igEditor クラスは、igCurrencyEditor、igDateEditor、igDatePicker、igMaskEditor、igNumericEditor、igPercentEditor および igTextEditor の基本となっています。この API のクラス、オプション、イベント、メソッド、およびテーマの詳細は、上記の関連するタブの下に表示されます。</p>
+        <p>次のコード スニペットは igEditor コントロールの初期化方法を示しています。</p>
+        igEditor コントロールに必要なスクリプトおよびテーマの参照方法についての詳細は、
+        <a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Ignite UI での JavaScript リソースの使用</a>および <a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Ignite UI のスタイルとテーマの設定</a>をお読みください。<p></p>
+      ]]></description>
+    <screenshot src="images/igEditor.jpg" />
+    <codeSamples><![CDATA[
+      <!doctype html>
+        <html>
+        <head>
+            <!-- Infragistics Combined CSS -->
+            <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+            <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+            <!-- jQuery Core -->
+            <script src="js/jquery.js" type="text/javascript"></script>
+            <!-- jQuery UI -->
+            <script src="js/jquery-ui.js" type="text/javascript"></script>
+            <!-- Infragistics Combined Scripts -->
+            <script src="js/infragistics.core.js" type="text/javascript"></script>
+            <script src="js/infragistics.lob.js" type="text/javascript"></script>
+            <script type="text/javascript">
+              $(function(){
+                   $("#editor").igEditor({
+                       width: 200,
+	                     type:1
+                   });
+              });
+            </script>
+        </head>
+        <body>
+           <input id="editor" />
+        </body>
+        </html>
+      ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      <link title="基本的な使用方法" src="http://jp.igniteui.com/editors/basic-usage" />
+      <link title="検証" src="http://jp.igniteui.com/editors/validation" />
+      <link title="エディターのローカリゼーション" src="http://jp.igniteui.com/editors/localizing-editors" />
+      <link title="フォーム値の保存と読み込み" src="http://jp.igniteui.com/editors/load-and-save-form-values" />
+      <link title="データ注釈の検証" src="http://jp.igniteui.com/editors/data-annotation-validation" />
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>jquery.ui.datepicker.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="animationHideDuration" type="number" defValue="200">
+      <description>ドロップダウン リストが非表示になるときのアニメーションの期間 (ミリ秒単位) を取得または設定します。type を datepicker に設定した場合、jquery.ui.datepicker にその機能がないため、オプションはサポートされません。デフォルトは 200 です。値が 5 より小さい場合、アニメーションは無効になります。</description>
+      <codeSamples><![CDATA[
+      //Initialize
+      $(".selector").igEditor({
+          animationHideDuration: 500
+      });
+ 
+      //Get
+      var animationHideDuration= $(".selector").igEditor("option", "animationHideDuration");
+ 
+      //Set
+      $(".selector").igEditor("option", "animationHideDuration", 500);
+      ]]></codeSamples>
+    </option>
+    <option name="animationShowDuration" type="number" defValue="200">
+      <description>ドロップダウン リストまたはカレンダーが表示される場合に、アニメーションの時間 (ミリ秒単位) を設定または取得します。デフォルトは 200 です。値が 5 より小さい場合、アニメーションは無効になります。</description>
+      <codeSamples><![CDATA[
+      //Initialize
+      $(".selector").igEditor({
+        animationShowDuration: 500
+      });
+ 
+      //Get
+      var animationShowDuration= $(".selector").igEditor("option", "animationShowDuration");
+ 
+      //Set
+      $(".selector").igEditor("option", "animationShowDuration", 500);
+      ]]></codeSamples>
+    </option>
+    <option name="button" type="enumeration" defValue="none">
+      <choices>
+        <choice name="dropdown" type="string">
+          <description>リストを開く/閉じるボタンはエディターの右側に配置されます。</description>
+        </choice>
+        <choice name="clear" type="string">
+          <description>値をクリアするボタンはエディターの右側に配置されます。</description>
+        </choice>
+        <choice name="spin" type="string">
+          <description>スピン ボタンはエディターの右側に配置されます。</description>
+        </choice>
+      </choices>
+      <description>スピンおよびドロップダウン ボタンの可視性を取得または設定します。このオプションは、初期化時にのみ設定できます。「dropdown,spin」または「spinclear」などの組み合わせもサポートされています。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igEditor({
+            button : "dropdown"
+        });
+
+        //Get
+        var button = $(".selector").igEditor("option", "button");
+
+        //Set
+        $(".selector").igEditor("option", "button", "spin");
+        ]]></codeSamples>
+    </option>
+    <option name="display" type="string" defValue="inline-block">
+      <description>outer HTML 要素の style.display を取得または設定します。<![CDATA[<br/>]]>				値が &quot;&quot; の場合、style.display を変更できません。<![CDATA[<br/>]]>				ベース HTML 要素が INPUT、TEXTAREA、SPAN または DIV でない場合、このオプションの値を空の文字列に設定します。<![CDATA[<br/>]]>				これは、一部のブラウザーで、ブラウザーのデフォルト以外の表示を処理できない場合があるためです。<![CDATA[<br/>]]>				たとえば、エディターのベース要素が TD の場合、Chrome の動作に問題が発生します。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igEditor({
+            display : "block"
+        });
+
+        //Get
+        var display = $(".selector").igEditor("option", "display");
+
+        //Set
+        $(".selector").igEditor("option", "display", "block");]]></codeSamples>
+    </option>
+    <option name="dropDownOnReadOnly" type="bool" defValue="false">
+      <description>&quot;readOnly&quot; オプションをオーバーライドし、ドロップダウン リストを表示して、リストからエディターの値を変更できるようにする機能を取得または設定します。値が False の場合、&quot;readOnly&quot; が True だとドロップダウンできません。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igEditor({
+            dropDownOnReadOnly : true
+        });
+
+        //Get
+        var readOnly = $(".selector").igEditor("option", "dropDownOnReadOnly");
+
+        //Set
+        $(".selector").igEditor("option", "dropDownOnReadOnly", true);      
+      ]]></codeSamples>
+    </option>
+    <option name="dropDownTriggers" type="enumeration" defValue="button,ctrl+arrow,alt+arrow">
+      <choices>
+        <choice name="arrow" type="string">
+          <description>下矢印でドロップダウンを表示し、上矢印でドロップダウンを非表示にします。</description>
+        </choice>
+        <choice name="button" type="string">
+          <description>ドロップダウンの表示と非表示;。</description>
+        </choice>
+        <choice name="focus" type="string">
+          <description>フォーカスされたドロップダウンの表示。</description>
+        </choice>
+        <choice name="A-Z" type="string">
+          <description>大文字を示すドロップダウン。</description>
+        </choice>
+      </choices>
+      <description>ドロップダウン リストまたは予定表の表示をトリガーするアクションのリストを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igEditor({
+            dropDownTriggers : "button,0,1,2,3,4,5,6,7,8,9"
+        });
+
+        //Get
+        var triggers = $(".selector").igEditor("option", "dropDownTriggers");
+
+        //Set
+        $(".selector").igEditor("option", "dropDownTriggers", "button,0,1,2,3,4,5,6,7,8,9");      
+      ]]></codeSamples>
+    </option>
+    <option name="focusOnSpin" type="bool" defValue="false">
+      <description>このオプションが無効でエディターがフォーカスを持たない場合、スピン ボタンをクリックすると、エディター内のテキストを (フォーカスではなく) 表示形式に保ち、スピン アクションを実行します。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igEditor({
+            focusOnSpin : true
+        });
+
+        //Get
+        var spinFocus = $(".selector").igEditor("option", "focusOnSpin");
+
+        //Set
+        $(".selector").igEditor("option", "focusOnSpin", true);
+        ]]></codeSamples>
+    </option>
+    <option name="height" type="number" defValue="null">
+      <description>エディターの高さ (ピクセル単位) を取得または設定します。<![CDATA[<br/>]]>				正の値のみが効果を持ちます。<![CDATA[<br/>]]>				このオプションが設定されていない場合は、base HTML 要素の style.height の値が自動的に使用されます。ただし、この値は px 単位である必要があります。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igEditor({
+            height : 25
+        });
+
+        //Get
+        var height = $(".selector").igEditor("option", "height");
+
+        //Set
+        $(".selector").igEditor("option", "height", 25);
+        ]]></codeSamples>
+    </option>
+    <option name="hideEnterKey" type="bool" defValue="true">
+      <description>ブラウザーから [Enter] キーを非表示する機能を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igEditor({
+            hideEnterKey : false
+        });
+
+        //Get
+        var hideKey = $(".selector").igEditor("option", "hideEnterKey");
+
+        //Set
+        $(".selector").igEditor("option", "hideEnterKey", false);
+        ]]></codeSamples>
+    </option>
+    <option name="inputName" type="string" defValue="null">
+      <description>非表示の INPUT 要素の名前を取得または設定します。変更で値はエディターの現在値に設定されます。</description>
+      <codeSamples><![CDATA[
+      //Initialize 
+      $(".selector").igEditor({     
+          inputName : "textField"
+      });  
+ 
+      //Get 
+      var inputName = $(".selector").igEditor("option", "inputName");  
+ 
+      //Set 
+      $(".selector").igEditor("option", "inputName", "textField");
+      ]]></codeSamples>
+    </option>
+    <option name="listColumns" type="number" defValue="1">
+      <description>ドロップダウン リストの列数を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igEditor({
+            listColumns : 2
+        });
+
+        //Get
+        var listCols = $(".selector").igEditor("option", "listColumns");
+
+        //Set
+        $(".selector").igEditor("option", "listColumns", 2);
+        ]]></codeSamples>
+    </option>
+    <option name="listDropDownAsChild" type="bool" defValue="false">
+      <description>ドロップダウン リストの場所を取得または設定します。<![CDATA[<br/>]]>				値が True の場合、main HTML 要素の子として、リストの HTML 要素を作成します。<![CDATA[<br/>]]>				値が False の場合、body の子として、リストを作成します。<![CDATA[<br/>]]>				注:<![CDATA[<br/>]]>				このオプションは、listItems で定義されたドロップダウンに対してのみ効果があります。<![CDATA[<br/>]]>				エディターの main (outer) HTML 要素が SPAN または DIV などのコンテナーのとき、ボタンが有効なとき、renderInContainer が有効なとき、またはテーマが設定されているときのみ、True の値がサポートされています。<![CDATA[<br/>]]>				値が True の場合、より適切な配置が可能であり、エディターが複雑なレイアウトで &quot;position:fixed&quot; を持つコンテナーに配置されているときに役に立ちます。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igEditor({
+            listDropDownAsChild : true
+        });
+
+        //Get
+        var listChild = $(".selector").igEditor("option", "listDropDownAsChild");
+
+        //Set
+        $(".selector").igEditor("option", "listDropDownAsChild", true);      ]]></codeSamples>
+    </option>
+    <option name="listItems" type="array" defValue="null">
+      <description>ドロップダウン リスト、スピン、検証およびオートコンプリートの機能で使用する項目のリストを取得または設定します。<![CDATA[<br/>]]>				リスト内の項目には、文字列、数、日付またはオブジェクトが任意の組み合わせで可能です。<![CDATA[<br/>]]>				エディターのタイプが日付または datepicker で、項目が文字列の場合、igEditor はそれを日付オブジェクトへ変換して、その項目を表示形式で表示します。<![CDATA[<br/>]]>				エディターのタイプが数値、通貨、またはパーセントで、項目が文字列の場合、igEditor はそれを数へ変換して、その項目を表示形式で表示します。<![CDATA[<br/>]]>				項目がオブジェクトで、メンバー &quot;text&quot; を含んでいる場合、そのメンバーが使用されます。<![CDATA[<br/>]]>				項目がオブジェクトで、さらに、&quot;text&quot; が関数 getHtml() の場合、その関数がリスト内の項目の描画に使用されます。項目の value プロパティが設定される場合、選択済みの値は field().data('value') から取得できます。<![CDATA[<br/>]]>				リスト項目が選択されると、項目または item.text を使用して、特定のエディターの &quot;value&quot; を設定します。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igEditor({
+            listItems : [
+                "red",
+                "blue",
+                "yellow"
+            ]
+        });
+
+        //Get
+        var items = $(".selector").igEditor("option", "listItems");
+
+        //Set
+        $(".selector").igEditor("option", "listItems", ["red", "blue", "yellow"]);
+        ]]></codeSamples>
+    </option>
+    <option name="listMaxHeight" type="number" defValue="300">
+      <description>ドロップダウン リストの最大の高さ (ピクセル単位) を取得または設定します。値がゼロまたは負の場合、リストの高さはリスト内の項目数によって定義されます。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igEditor({
+            listMaxHeight : 400
+        });
+
+        //Get
+        var height = $(".selector").igEditor("option", "listMaxHeight");
+
+        //Set
+        $(".selector").igEditor("option", "listMaxHeight", 400);
+        ]]></codeSamples>
+    </option>
+    <option name="listWidth" type="number" defValue="0">
+      <description>ドロップダウン リストのカスタムの幅 (ピクセル単位) を取得または設定します。値がゼロまたは負の場合、エディターの幅がドロップダウンの幅に設定されます。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igEditor({
+            listWidth : 200
+        });
+
+        //Get
+        var width = $(".selector").igEditor("option", "listWidth");
+
+        //Set
+        $(".selector").igEditor("option", "listWidth", 200);
+        ]]></codeSamples>
+    </option>
+    <option name="locale" type="object" defValue="null">
+      <description>コンポーネントのローカライズで使用される文字列を取得または設定します。ボタンのタイトル、エラー メッセージなどを含みます。オブジェクトの値がペアまたは key:value メンバーを含む必要があります。注:ロケールのサブオプションは igEditor のメイン オプションに表示されます。このケースではメインオプションの中の値は最優先でロケールに対応する値をオーバーライドします。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igEditor({
+            locale : "th"
+        });
+
+        //Get
+        var regional = $(".selector").igEditor("option", "locale");
+
+        //Set
+        $(".selector").igEditor("option", "locale", "th");
+        ]]></codeSamples>
+    </option>
+    <option name="nullText" type="string" defValue="null">
+      <description>エディターがフォーカスを持たず、エディター内の &quot;value&quot; が null または空の文字列ときのエディターに表示されるテキストを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igEditor({
+            nullText : "Enter Value"
+        });
+
+        //Get
+        var nullText = $(".selector").igEditor("option", "nullText");
+
+        //Set
+        $(".selector").igEditor("option", "nullText", "Enter Value");
+        ]]></codeSamples>
+    </option>
+    <option name="readOnly" type="bool" defValue="false">
+      <description>False の場合はキーボードからエディターを変更し、True の場合はキーボードを無効にする機能を取得または設定します。<![CDATA[<br/>]]>				注:<![CDATA[<br/>]]>				&quot;spinOnReadOnly&quot; が有効の場合、&quot;readOnly&quot; に関係なく、この値はスピンで変更されます。<![CDATA[<br/>]]>				&quot;listItems&quot; が項目を持ち、&quot;dropDownTriggers&quot; が定義されている場合、&quot;readOnly&quot; に関係なく、値はドロップダウン リストから変更されます。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igEditor({
+            readOnly : true
+        });
+
+        //Get
+        var readOnly = $(".selector").igEditor("option", "readOnly");
+
+        //Set
+        $(".selector").igEditor("option", "readOnly", true);
+        ]]></codeSamples>
+    </option>
+    <option name="renderInContainer" type="bool" defValue="false">
+      <description>入力フィールドを SPAN 内で折り返すオプションを取得または設定します。<![CDATA[<br/>]]>				このオプションは初期化時にのみ設定でき、base 要素が INPUT または TEXTAREA のときのみ使用可能です。<![CDATA[<br/>]]>				ドロップダウン ボタンまたはスピン ボタンが有効かテーマが設定されている場合、このオプションは効果がありません。<![CDATA[<br/>]]>				このプロパティの理由は、様々な igEditor コントロールが HTML インライン内にあり、その一部でボタンを有効になっているときに、それらのコントロールを垂直方向に配置可能にするためです。<![CDATA[<br/>]]>				すべてのエディターが SPAN ラッパー内で作成される場合、それらは同じ行に表示されます。そうでない場合、SPAN 内のエディターは INPUT エディターより 3 から 6 ピクセル上にずれます。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igEditor({
+            renderInContainer : true
+        });
+
+        //Get
+        var inContainer = $(".selector").igEditor("option", "renderInContainer");
+
+        //Set
+        $(".selector").igEditor("option", "renderInContainer", true);
+        ]]></codeSamples>
+    </option>
+    <option name="required" type="bool" defValue="false">
+      <description>エディターに空の値があるかの検証を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igEditor({
+            required : true
+        });
+
+        //Get
+        var isRequired = $(".selector").igEditor("option", "required");
+
+        //Set
+        $(".selector").igEditor("option", "required", true);
+        ]]></codeSamples>
+    </option>
+    <option name="selectionOnFocus" type="enumeration" defValue="-1">
+      <choices>
+        <choice name="select" type="string">
+          <description>すべてのテキストを選択します。</description>
+        </choice>
+        <choice name="-1" type="number">
+          <description>すべてのテキストを選択します。</description>
+        </choice>
+        <choice name="start" type="string">
+          <description>テキストの初めにキャレットを設定します。</description>
+        </choice>
+        <choice name="0" type="number">
+          <description>テキストの初めにキャレットを設定します。</description>
+        </choice>
+        <choice name="end" type="string">
+          <description>テキストの終わりにキャレットを設定します。</description>
+        </choice>
+        <choice name="1" type="number">
+          <description>テキストの終わりにキャレットを設定します。</description>
+        </choice>
+        <choice name="default" type="string">
+          <description>ブラウザーのデフォルト動作を使用します (マスク、数値、および日付エディターの場合信頼性がありません)。</description>
+        </choice>
+        <choice name="2" type="number">
+          <description>ブラウザーのデフォルト動作を使用します (マスク、数値、および日付エディターの場合信頼性がありません)。</description>
+        </choice>
+      </choices>
+      <description>エディターにフォーカスがあるときの入力フィールド内の選択/カレットの動作を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igEditor({
+            selectionOnFocus: 0
+        });
+ 
+        //Get
+        var selectionOnFocus= $(".selector").igEditor("option", "selectionOnFocus");
+ 
+        //Set
+        $(".selector").igEditor("option", "selectionOnFocus", 0);
+      ]]></codeSamples>
+    </option>
+    <option name="spinOnReadOnly" type="bool" defValue="false">
+      <description>&quot;readOnly&quot; オプションをオーバーライドし、スピン イベント発生時にエディターの &quot;value&quot; を変更できるようにする機能を取得または設定します。値が False の場合、&quot;readOnly&quot; が True だとスピンは使用できません。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igEditor({
+            spinOnReadOnly : true
+        });
+
+        //Get
+        var spin = $(".selector").igEditor("option", "spinOnReadOnly");
+
+        //Set
+        $(".selector").igEditor("option", "spinOnReadOnly", true);     
+        ]]></codeSamples>
+    </option>
+    <option name="spinWrapAround" type="bool" defValue="false">
+      <description>エディターがホバー項目を開いたドロップダウン リストからその反対側へ自動的に変更する機能を取得または設定します。ドロップダウン リストがない場合、このオプションは効果がありません。 リストからその反対側へ自動的に変更する機能を取得または設定します。<![CDATA[<br/>]]>				listItems の場合、リスト内の最初と最後の項目を最小値および最大値として使用します。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igEditor({
+            spinWrapAround : true
+        });
+
+        //Get
+        var spinAround = $(".selector").igEditor("option", "spinWrapAround");
+
+        //Set
+        $(".selector").igEditor("option", "spinWrapAround", true);
+        ]]></codeSamples>
+    </option>
+    <option name="tabIndex" type="number" defValue="null">
+      <description>エディター入力の tabIndex 属性を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igEditor({
+            tabIndex : 3
+        });
+
+        //Get
+        var tabIndex = $(".selector").igEditor("option", "tabIndex");
+
+        //Set
+        $(".selector").igEditor("option", "tabIndex", 3);
+        ]]></codeSamples>
+    </option>
+    <option name="textAlign" type="enumeration" defValue="null">
+      <choices>
+        <choice name="null" type="object">
+          <description>
+          </description>
+        </choice>
+        <choice name="left" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="right" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="center" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>エディター内のテキストの水平配置を取得または設定します。このオプションを設定した場合、&apos;right&apos; は &apos;numeric、&apos;currency&apos; 、および &apos;percent&apos; エディターで使用され、&apos;left&apos;  はその他のすべてのタイプのエディターで使用されます。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igEditor({
+            textAlign : "center"
+        });
+
+        //Get
+        var align = $(".selector").igEditor("option", "textAlign");
+
+        //Set
+        $(".selector").igEditor("option", "textAlign", "center");
+        ]]></codeSamples>
+    </option>
+    <option name="theme" type="string" defValue="null">
+      <description>エディターが使用する CSS クラスのセレクターを取得または設定します<![CDATA[<br/>]]>				このオプションは、エディターのすべてのデフォルト CSS スタイルをカスタム値に置き換えることを可能にします。<![CDATA[<br/>]]>				アプリケーションは、&quot;theme&quot; セレクターを持つ CSS オプションで定義されるすべてのメンバーの CSS クラスを提供する必要があります。<![CDATA[<br/>]]>				たとえば、このプロパティが &quot;mytheme&quot; に設定されている場合、アプリケーションは以下の CSS クラスを提供する必要があります。<![CDATA[<br/>]]>				.mytheme .ui-igedit-field{...};<![CDATA[<br/>]]>				.mytheme .ui-igedit-focus{...};<![CDATA[<br/>]]>				など<![CDATA[<br/>]]>				注: ベース要素が INPUT または TEXTAREA で renderInContainer またはボタンが有効でないとき、テーマの変更はサポートされていません。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igEditor({
+            theme : "redmond"
+        });
+
+        //Get
+        var theme = $(".selector").igEditor("option", "theme");
+
+        //Set
+        $(".selector").igEditor("option", "theme", "redmond");
+        ]]></codeSamples>
+    </option>
+    <option name="type" type="enumeration" defValue="null">
+      <choices>
+        <choice name="text" type="string">
+          <description>テキスト エディターが作成されます。</description>
+        </choice>
+        <choice name="0" type="number">
+          <description>テキストエディターが作成されます (&apos;text&apos; と同じ)。</description>
+        </choice>
+        <choice name="mask" type="string">
+          <description>マスク エディターが作成されます。</description>
+        </choice>
+        <choice name="1" type="number">
+          <description>マスク エディターが作成されます (&apos;mask&apos; と同じ)。</description>
+        </choice>
+        <choice name="date" type="string">
+          <description>日付エディターが作成されます。</description>
+        </choice>
+        <choice name="2" type="number">
+          <description>日時エディターが作成されます (&apos;date&apos; と同じ)。</description>
+        </choice>
+        <choice name="datepicker" type="string">
+          <description>日付ピッカーが作成されます。</description>
+        </choice>
+        <choice name="3" type="number">
+          <description>日付ピッカーが作成されます (&apos;datepicker&apos; と同じ)。</description>
+        </choice>
+        <choice name="numeric" type="string">
+          <description>数値エディターが作成されます。</description>
+        </choice>
+        <choice name="4" type="number">
+          <description>数値エディターが作成されます (&apos;numeric&apos; と同じ)。</description>
+        </choice>
+        <choice name="currency" type="string">
+          <description>通貨エディターが作成されます。</description>
+        </choice>
+        <choice name="5" type="number">
+          <description>通貨エディターが作成されます (&apos;numeric&apos; と同じ)。</description>
+        </choice>
+        <choice name="percent" type="string">
+          <description>パーセント エディターが作成されます。</description>
+        </choice>
+        <choice name="6" type="number">
+          <description>パーセント エディターが作成されます (&apos;numeric&apos; と同じ)。</description>
+        </choice>
+      </choices>
+      <description>エディターのタイプを設定します。このオプションを設定されずに &apos;value&apos; オプションが定義されていいて、&apos;value&apos; が Number 型に設定されている場合、 &apos;numeric&apos; 型が使用されます。&apos;value&apos; 型が Date の場合、&apos;date&apos; が使用されます。&apos;value&apos; の他のすべての型には &apos;text&apos; が使用されます。注：オプションが &apos;datepicker&apos; に設定されている場合、アプリケーションで jquery.ui.datepicker によって使用される css および js ファイルが使用可能であることを確認してください。</description>
+      <codeSamples><![CDATA[
+          //Initialize
+          $(".selector").igEditor({
+              type: "text"
+          });
+ 
+          //Get
+          var type= $(".selector").igEditor("option", "type");
+ 
+          //Set
+          $(".selector").igEditor("option", "type", 0);
+      ]]></codeSamples>
+    </option>
+    <option name="validatorOptions" type="object" defValue="null">
+      <description>igValidator でサポートされるオプションを取得または設定します。<![CDATA[<br/>]]>				検証を有効にして、デフォルトを使用するには、空のオブジェクトを使用します。<![CDATA[<br/>]]>				注: min、max、minLength、required などの igValidator の検証規則はサポートされていませんが、igEditor の同様のプロパティを使用する必要があります。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igEditor({
+            validatorOptions : {
+                onblur: true
+            }
+        });
+
+        //Get
+        var validateOptions = $(".selector").igEditor("option", "validatorOptions");
+
+        //Set
+        $(".selector").igEditor("option", "validatorOptions", {onblur: true});
+        ]]></codeSamples>
+    </option>
+    <option name="value" type="object" defValue="null">
+      <description>エディター内の値を取得または設定します。エディターのタイプおよび dataMode オプションに基づいたオプションを取得または設定する効果。エディターのタイプによって、それは文字列、数字または Date になり得ます。初期化およびタイプ オプションがない場合に使用され、&apos;value&apos; が Number の場合、エディターが自動的に作成されます。&apos;value&apos; が Date の場合、&apos;date&apos; エディターが作成されます。value がオブジェクトの場合、text および value の 2 つのプロパティがあるはずです。dataType および表示される値を取得するには、text のプロパティを使用します。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igEditor({
+            value : 42
+        });
+
+        //Get
+        var value = $(".selector").igEditor("option", "value");
+
+        //Set
+        $(".selector").igEditor("option", "value", 42);      
+        ]]></codeSamples>
+    </option>
+    <option name="width" type="number" defValue="null">
+      <description>エディターの幅 (ピクセル単位) を取得または設定します。<![CDATA[<br/>]]>				正の値のみが効果を持ちます。このオプションが設定されていない場合は、base HTML 要素の style.width の値が自動的に使用されます。ただし、この値は px 単位である必要があります。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igEditor({
+            width : 200
+        });
+
+        //Get
+        var width = $(".selector").igEditor("option", "width");
+
+        //Set
+        $(".selector").igEditor("option", "width", 200);
+        ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="blur" cancel="false">
+      <description>エディターの入力フィールドがフォーカスを失ったとき発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt を取ります。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。</description>
+      <codeSamples><![CDATA[
+          $(document).delegate(".selector", "igeditorblur", function (evt) {
+
+              //return browser event
+              evt.originalEvent;
+          });
+
+          //Initialize
+          $(".selector").igEditor({
+              blur: function (evt) {
+              ...
+              }
+          });
+      ]]></codeSamples>
+    </event>
+    <event name="buttonClick" cancel="false">
+      <description>ボタンがマウスでクリックされたときに発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt を取ります。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。</description>
+      <codeSamples><![CDATA[
+           $(document).delegate(".selector", "igeditorbuttonclick", function (evt) {
+                
+              //return browser event
+              evt.originalEvent;
+          });
+          
+          //Initialize
+          $(".selector").igEditor({
+              buttonClick: function (evt) {
+              ...
+              }
+          });
+        ]]></codeSamples>
+    </event>
+    <event name="focus" cancel="false">
+      <description>エディターの入力フィールドがフォーカスを取得したとき発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt を取ります。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。</description>
+      <codeSamples><![CDATA[
+             $(document).delegate(".selector", "igeditorfocus", function (evt) {
+                  
+                //return browser event
+                evt.originalEvent;
+            });
+            
+            //Initialize
+            $(".selector").igEditor({
+                focus: function (evt) {
+                ...
+                }
+            });
+          ]]></codeSamples>
+    </event>
+    <event name="hideDropDown" cancel="true">
+      <description>ドロップダウン リストまたは予定表を開く前に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取ります。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.value を使用して、リスト内の選択項目または予定表の日付への参照を取得します。<![CDATA[<br/>]]>				ui.value が null でなく定義されていない場合、ドロップダウン リストまたは予定表の選択によってドロップダウンが閉じていることを意味します。<![CDATA[<br/>]]>				そうでない場合、フォーカスを失ったことまたは [Esc] キーを押したことによってドロップダウンが閉じています。<![CDATA[<br/>]]>				非表示動作をキャンセルし、ドロップダウンを表示状態にするために、False を返します。<![CDATA[<br/>]]>				blur イベントに対してそのアクションをキャンセルしないでください。<![CDATA[<br/>]]>				注: datepicker の予定表の場合、evt または evt.originalEvent は null が可能です。blur に対してまたは [Esc] キーによって予定表が閉じた場合にこれが発生します。<![CDATA[<br/>]]>				この状況で False を返しても、ドロップダウン カレンダーを閉じることを防ぐことはできません。</description>
+      <codeSamples><![CDATA[
+          $(document).delegate(".selector", "igeditorhidedropdown", function (evt, ui) {
+
+              //return browser event
+              evt.originalEvent;
+
+              //return true if the drop down is closed due to selection and false if the drop down is closed due to losing focus or pressing Esc
+              ui.value
+          });
+
+          //Initialize
+          $(".selector").igEditor({
+              hideDropDown: function (evt, ui) {...
+              }
+          });
+        ]]></codeSamples>
+    </event>
+    <event name="invalidValue" cancel="false">
+      <description>エディターに無効な値が含まれている場合にフォーカスを失ったとき発生するイベント。このイベントは、デフォルトの &quot;text&quot; タイプのエディターに加えすべてのエディターで使用可能です。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.value を使用して、値の候補を取得します。<![CDATA[<br/>]]>				ui.value を設定して、値の候補を変更します。<![CDATA[<br/>]]>				エディターのタイプが数値、通貨、パーセント、日付、または datepicker の場合、ui.text にはユーザーが入力した実際のテキストが含まれています。<![CDATA[<br/>]]>				エディターのタイプが数値、通貨、またはパーセントの場合、ui.reason は、フラグ &quot;null&quot;、&quot;format&quot;、または &quot;limit&quot; を持つことが可能です。<![CDATA[<br/>]]>				エディターのタイプが日付または datepicker の場合、ui には以下の追加メンバーが含まれています。<![CDATA[<br/>]]>				ui.reason は、フラグ &quot;null&quot;、&quot;dayOfMonth&quot;、&quot;numberOfFields&quot;、&quot;limit&quot;、または &quot;invalid&quot; を持つこと可能です。<![CDATA[<br/>]]>				ui.year - 入力された日付の年。<![CDATA[<br/>]]>				ui.month - 入力された日付の月。<![CDATA[<br/>]]>				ui.day - 入力された日付の日。<![CDATA[<br/>]]>				ui.hours - 入力された日付の時。<![CDATA[<br/>]]>				ui.minutes - 入力された日付の分。<![CDATA[<br/>]]>				ui.seconds - 入力された日付の秒。<![CDATA[<br/>]]>				ui.milliseconds - 入力された日付のミリ秒。</description>
+      <codeSamples><![CDATA[
+        $(document).delegate(".selector", "igeditorinvalidvalue", function (evt, ui) {
+          //return browser event
+          evt.originalEvent;
+
+          //obtains the suggested value
+          ui.value;
+          //if type is numeric, currency, percent, date or datepicker contains actual text entered by user
+          ui.text;
+
+          //if editor is date or datepicker you have these additional members:
+    
+          //may have following flags: "null", "dayOfMonth", "numberOfFields", "limit", "invalid"
+          ui.reason;
+          //year of entered date
+          ui.year;
+          //month of entered date
+          ui.month;
+          //day of entered date
+          ui.day;
+          //hours of entered date
+          ui.hours;
+          //minutes of entered date
+          ui.minutes;
+          //seconds of entered date
+          ui.seconds;
+          //milliseconds of entered date
+          ui.milliseconds;
+      });
+
+      //Initialize
+      $(".selector").igEditor({
+          invalidValue: function (evt, ui) {
+          ...
+          }
+      });
+            ]]></codeSamples>
+    </event>
+    <event name="keydown" cancel="true">
+      <description>keydown イベントに対して発生するイベント。<![CDATA[<br/>]]>				キー操作をキャンセルするには、False を返します。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.key を使用して keyCode の値を取得します。</description>
+      <codeSamples><![CDATA[
+        $(document).delegate(".selector", "igeditorkeydown", function (evt, ui) {
+            //return browser event
+            evt.originalEvent;
+            //use to obtain value of keyCode
+            ui.key;
+      });
+
+      //Initialize
+      $(".selector").igEditor({
+          keydown: function (evt, ui) {
+          ...
+          }
+      });
+      ]]></codeSamples>
+    </event>
+    <event name="keypress" cancel="true">
+      <description>keypress イベントに対して発生するイベント。<![CDATA[<br/>]]>				キー操作をキャンセルするには、False を返します。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.key を使用して keyCode の値を取得します。<![CDATA[<br/>]]>				ui.key を元のエントリを置き換える別の文字に設定します。</description>
+      <codeSamples><![CDATA[
+        $(document).delegate(".selector", "igeditorkeypress", function (evt, ui) {
+            //return browser event
+            evt.originalEvent;
+            
+            //use to obtain value of keyCode
+            ui.key;
+            //set the ui.key to "A" -a cahracter which will replace the original entry
+            ui.key = 65;
+        });
+
+        //Initialize
+        $(".selector").igEditor({
+            keypress: function (evt, ui) {
+            ...
+            }
+        });       
+        ]]></codeSamples>
+    </event>
+    <event name="keyup" cancel="false">
+      <description>keyup イベントに対して発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.key を使用して keyCode の値を取得します。</description>
+      <codeSamples><![CDATA[
+        $(document).delegate(".selector", "igeditorkeyup", function (evt, ui) {
+            //return browser event
+            evt.originalEvent;
+            
+            //use to obtain value of keyCode
+            ui.key;
+
+        });
+
+        //Initialize
+        $(".selector").igEditor({
+            keyup: function (evt, ui) {
+            ...
+            }
+        });
+        ]]></codeSamples>
+    </event>
+    <event name="listSelected" cancel="false">
+      <description>リスト項目が選択された後に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.index を使用して、新しい選択インデックスを取得します。<![CDATA[<br/>]]>				ui.oldIndex を使用して、古い選択インデックスを取得します。<![CDATA[<br/>]]>				ui.item を使用して、新しい選択インデックスへの参照を取得します。</description>
+      <codeSamples><![CDATA[
+        $(document).delegate(".selector", "igeditorlistselected", function (evt, ui) {
+
+            //return browser event
+            evt.originalEvent;
+            //gets the new selected index
+            ui.index;
+            //gets the old selected index
+            ui.oldIndex;
+            //gets reference to the new selected item
+            ui.item;
+        });
+
+        //Initialize
+        $(".selector").igEditor({
+            listSelected: function (evt, ui) {
+            ...
+            }
+        });
+        ]]></codeSamples>
+    </event>
+    <event name="listSelecting" cancel="true">
+      <description>リスト項目が選択される前に発生するイベント。<![CDATA[<br/>]]>				選択操作をキャンセルするには、False を返します。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.index を使用して、新しい選択インデックスを取得します。<![CDATA[<br/>]]>				ui.oldIndex を使用して、古い選択インデックスを取得します。<![CDATA[<br/>]]>				ui.item を使用して、新しい選択インデックスへの参照を取得します。</description>
+      <codeSamples><![CDATA[
+        $(document).delegate(".selector", "igeditorlistselecting", function (evt, ui) {
+
+            //return browser event
+            evt.originalEvent;
+            //gets the new selected index
+            ui.index;
+            //gets the old selected index
+            ui.oldIndex;
+            //gets reference to the new selected item
+            ui.item;
+        });
+
+        //Initialize
+        $(".selector").igEditor({
+            listSelecting: function (evt, ui) {
+            ...
+            }
+        });        
+        ]]></codeSamples>
+    </event>
+    <event name="mousedown" cancel="false">
+      <description>ドロップダウン リストを含むエディターの任意の部分での mousedown に対して発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.elementType を使用して、マウス位置の HTML 要素のタイプ (field、button、spinUpper、spinLower、または item# など) を取得します。<![CDATA[<br/>]]>				ui.id および ui.elementType を使用して、マウス位置の HTML 要素を表すフラグを取得します。</description>
+      <codeSamples><![CDATA[
+        $(document).delegate(".selector", "igeditormousedown", function (evt, ui) {
+            //return browser event
+            evt.originalEvent;
+
+            //obtains type of html element under mouse, such as field, button, spinUpper, spinLower or item#.
+            ui.elementType;
+
+            //obtains id of html element under mouse, such as field, button, spinUpper, spinLower or item#.
+            ui.id;
+
+        });
+
+        //Initialize
+        $(".selector").igEditor({
+            mousedown: function (evt, ui) {
+            ...
+            }
+        });
+        ]]></codeSamples>
+    </event>
+    <event name="mouseleave" cancel="false">
+      <description>ドロップダウン リストを含むエディターの任意の部分での mouseleave に対して発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.elementType を使用して、マウス位置の HTML 要素のタイプ (field、button、spinUpper、spinLower、または item# など) を取得します。<![CDATA[<br/>]]>				ui.id および ui.elementType を使用して、マウス位置の HTML 要素を表すフラグを取得します。</description>
+      <codeSamples><![CDATA[
+        $(document).delegate(".selector", "igeditormouseleave", function (evt, ui) {
+            //return browser event
+            evt.originalEvent;
+
+            //obtains type of html element under mouse, such as field, button, spinUpper, spinLower or item#.
+            ui.elementType;
+
+            //obtains id of html element under mouse, such as field, button, spinUpper, spinLower or item#.
+            ui.id;
+        });
+
+        //Initialize
+        $(".selector").igEditor({
+            mouseleave: function (evt, ui) {
+            ...
+            }
+        });
+        ]]></codeSamples>
+    </event>
+    <event name="mousemove" cancel="false">
+      <description>ドロップダウン リストを含むエディターの任意の部分での mousemove に対して発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.elementType を使用して、マウス位置の HTML 要素のタイプ (field、button、spinUpper、spinLower、または item# など) を取得します。<![CDATA[<br/>]]>				ui.id および ui.elementType を使用して、マウス位置の HTML 要素を表すフラグを取得します。</description>
+      <codeSamples><![CDATA[
+        $(document).delegate(".selector", "igeditormousemove", function (evt, ui) {
+            //return browser event
+            evt.originalEvent;
+
+            //obtains type of html element under mouse, such as field, button, spinUpper, spinLower or item#.
+            ui.elementType;
+
+            //obtains id of html element under mouse, such as field, button, spinUpper, spinLower or item#.
+            ui.id;
+
+        });
+
+        //Initialize
+        $(".selector").igEditor({
+            mousemove: function (evt, ui) {
+            ...
+            }
+        });
+        ]]></codeSamples>
+    </event>
+    <event name="mouseover" cancel="false">
+      <description>ドロップダウン リストを含むエディターの任意の部分での mouseover に対して発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.elementType を使用して、マウス位置の HTML 要素のタイプ (field、button、spinUpper、spinLower、または item# など) を取得します。<![CDATA[<br/>]]>				ui.id および ui.elementType を使用して、マウス位置の HTML 要素を表すフラグを取得します。</description>
+      <codeSamples><![CDATA[
+      $(document).delegate(".selector", "igeditormouseover", function (evt, ui) {
+          //return browser event
+          evt.originalEvent;
+            
+          //obtains type of html element under mouse, such as field, button, spinUpper, spinLower or item#.
+          ui.elementType;
+
+          //obtains id of html element under mouse, such as field, button, spinUpper, spinLower or item#.
+          ui.id;
+      });
+
+      //Initialize
+      $(".selector").igEditor({
+          mouseover: function (evt, ui) {
+          ...
+          }
+      });
+      ]]></codeSamples>
+    </event>
+    <event name="mouseup" cancel="false">
+      <description>ドロップダウン リストを含むエディターの任意の部分での mouseup に対して発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.elementType を使用して、マウス位置の HTML 要素のタイプ (field、button、spinUpper、spinLower、または item# など) を取得します。<![CDATA[<br/>]]>				ui.id および ui.elementType を使用して、マウス位置の HTML 要素を表すフラグを取得します。</description>
+      <codeSamples><![CDATA[
+      $(document).delegate(".selector", "igeditormouseup", function (evt, ui) {
+          //return browser event
+          evt.originalEvent;
+
+
+          //obtains type of html element under mouse, such as field, button, spinUpper, spinLower or item#.
+          ui.elementType;
+
+          //obtains id of html element under mouse, such as field, button, spinUpper, spinLower or item#.
+          ui.id;
+
+      });
+
+      //Initialize
+      $(".selector").igEditor({
+          mouseup: function (evt, ui) {
+          ...
+          }
+      });
+        ]]></codeSamples>
+    </event>
+    <event name="showDropDown" cancel="true">
+      <description>ドロップダウン リストまたは予定表を開く前に発生するイベント。<![CDATA[<br/>]]>				ドロップダウン操作をキャンセルするには、False を返します。<![CDATA[<br/>]]>				関数は引数 evt を取ります。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。</description>
+      <codeSamples><![CDATA[
+        $(document).delegate(".selector", "igeditorshowdropdown", function (evt) {
+
+            //return browser event
+            evt.originalEvent;
+
+        });
+
+        //Initialize
+        $(".selector").igEditor({
+            showDropDown: function (evt) {
+            ...
+            }
+        });
+        ]]></codeSamples>
+    </event>
+    <event name="spin" cancel="true">
+      <description>スピン イベントに対して発生するイベント。<![CDATA[<br/>]]>				スピン操作をキャンセルするには、False を返します。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.delta を使用して増減のデルタを取得します。<![CDATA[<br/>]]>				ui.value を使用して、スピン操作をする前のエディターの &quot;value&quot; を取得します。</description>
+      <codeSamples><![CDATA[
+        $(document).delegate(".selector", "igeditorspin", function (evt, ui) {
+
+            //gets delta for increment or decrement
+            ui.delta;
+            //gets the "value" of editor before spin action
+            ui.value;
+
+        });
+
+        //Initialize
+        $(".selector").igEditor({
+            spin: function (evt, ui) {
+            ...
+            }
+        });
+        ]]></codeSamples>
+    </event>
+    <event name="textChanged" cancel="false">
+      <description>エディター内のテキストが変更された後に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.text を使用して新しい値を取得し、ui.oldText を使用して古い値を取得します。</description>
+      <codeSamples><![CDATA[
+        $(document).delegate(".selector", "igeditortextchanged", function (evt, ui) {
+
+            //gets the new text
+            ui.text;
+            //gets the old text
+            ui.oldText;
+
+        });
+
+        //Initialize
+        $(".selector").igEditor({
+            textChanged: function (evt, ui) {
+            ...
+            }
+        });
+        ]]></codeSamples>
+    </event>
+    <event name="valueChanged" cancel="false">
+      <description>エディター内の値が変更された後に発生するイベント。フォーカスの消失またはスピン イベントに対して発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.value を使用して新しい値を取得し、ui.oldValue を使用して古い値を取得します。</description>
+      <codeSamples><![CDATA[ 
+        $(document).delegate(".selector", "igeditorvaluechanged", function (evt, ui) {
+
+          //gets the new value
+          ui.value;
+          //gets the old value
+          ui.oldValue;
+
+      });
+
+      //Initialize
+      $(".selector").igEditor({
+          valueChanged: function (evt, ui) {
+          ...
+          }
+      });
+      ]]></codeSamples>
+    </event>
+    <event name="valueChanging" cancel="true">
+      <description>エディター内の値が変更される前に発生するイベント。<![CDATA[<br/>]]>				変更をキャンセルするには、False を返します。<![CDATA[<br/>]]>				フォーカスの消失またはスピン イベントに対して発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.value を使用して新しい値を取得し、ui.oldValue を使用して古い値を取得します。</description>
+      <codeSamples><![CDATA[
+        $(document).delegate(".selector", "igeditorvaluechanging", function (evt, ui) {
+
+            //gets the new value
+            ui.value;
+            //gets the old value
+            ui.oldValue;
+
+        });
+
+        //Initialize
+        $(".selector").igEditor({
+            valueChanging: function (evt, ui) {
+            ...
+            }
+        });
+        ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="button" value="ui-igedit-button">ボタンを表す SPAN 要素に適用されるクラス。デフォルト値は &apos;ui-igedit-button&apos; です。</class>
+    <class name="buttonClear" value="ui-igedit-buttonclear">クリア ボタンを表す SPAN 要素に適用されるクラス。デフォルト値は &apos;ui-igedit-buttonclear&apos; です。</class>
+    <class name="buttonClearImage" value="ui-igedit-buttonimage ui-icon-circle-close ui-icon">クリア ボタン上の画像を表す SPAN 要素に適用されるクラス。デフォルト値は &apos;ui-igedit-buttonimage ui-icon-circle-close ui-icon&apos; です。</class>
+    <class name="buttonDefault" value="ui-igedit-buttondefault ui-state-default">デフォルト状態 (フォーカスなし、マウスなし、押下なし) のボタンの SPAN 要素に適用されるクラス。デフォルト値は &apos;ui-igedit-buttondefault ui-state-default&apos; です。</class>
+    <class name="buttonDisabled" value="ui-igedit-buttondisabled ui-state-disabled">無効な状態のボタンの SPAN 要素に適用されるクラス。デフォルト値は &apos;ui-igedit-buttondisabled ui-state-disabled&apos; です。</class>
+    <class name="buttonFocus" value="ui-igedit-buttonfocus">エディターにフォーカスがあるときのボタンの SPAN 要素に適用されるクラス。デフォルト値は &apos;ui-igedit-buttonfocus&apos; です。</class>
+    <class name="buttonHover" value="ui-igedit-buttonhover ui-state-hover">マウス オーバー状態のボタンの SPAN 要素に適用されるクラス。デフォルト値は &apos;ui-igedit-buttonhover ui-state-hover&apos; です。</class>
+    <class name="buttonImage" value="ui-igedit-buttonimage ui-icon-triangle-1-s ui-icon">ドロップダウン/クリア ボタン上の画像を表す SPAN 要素に適用されるクラス。デフォルト値は &apos;ui-igedit-buttonimage ui-icon-triangle-1-s ui-icon&apos; です。</class>
+    <class name="buttonImageDisabled" value="ui-igedit-buttonimagedisabled">無効な状態のボタン上の画像を表す SPAN 要素に適用されるクラス。デフォルト値は &apos;ui-igedit-buttonimagedisabled&apos; です。</class>
+    <class name="buttonImageHover" value="ui-igedit-buttonimagehover">マウス オーバー状態のボタン上の画像を表す SPAN 要素に適用されるクラス。デフォルト値は &apos;ui-igedit-buttonimagehover&apos; です。</class>
+    <class name="buttonImagePressed" value="ui-igedit-buttonimagepressed">押下状態のボタン上の画像を表す SPAN 要素に適用されるクラス。デフォルト値は &apos;ui-igedit-buttonimagepressed&apos; です。</class>
+    <class name="buttonPressed" value="ui-igedit-buttonpressed ui-state-highlight">押下状態のボタンの SPAN 要素に適用されるクラス。デフォルト値は &apos;ui-igedit-buttonpressed ui-state-highlight&apos; です。</class>
+    <class name="buttonRtl" value="ui-igedit-button-rtl">方向が rtl のときに、ボタンを表す SPAN 要素に適用されるクラス。デフォルト値は &apos;ui-igedit-button-rtl&apos; です。</class>
+    <class name="buttonsImageStateOverride" value="ui-igedit-buttonsimagestateoverride">エディターにフォーカスがあるかマウス オーバーであり、マウス オーバーが特定のボタンに属していないときのボタンの画像に適用されるクラス。デフォルト値は &apos;ui-igedit-buttonsimagestateoverride&apos; です。</class>
+    <class name="container" value="ui-igedit-container">エディターがコンテナーに描画される場合に最上位の要素に適用されるクラス。デフォルト値は &apos;ui-igedit-container&apos; です。</class>
+    <class name="disabled" value="ui-igedit-disabled ui-state-disabled">無効な状態の編集要素に適用されるクラス。デフォルト値は &apos;ui-igedit-disabled ui-state-disabled&apos; です。</class>
+    <class name="dropDown" value="ui-igedit-dropdown">項目のリストまたは datepicker 予定表を含むドロップダウン要素に適用されるクラス。デフォルト値は &apos;ui-igedit-dropdown&apos; です。</class>
+    <class name="editor" value="ui-igedit ui-state-default ui-widget ui-corner-all">メイン/最上位の要素に適用されるクラス。デフォルト値は &apos;ui-igedit ui-state-default ui-widget ui-corner-all&apos; です。</class>
+    <class name="field" value="ui-igedit-field">編集要素に適用されるクラス。デフォルト値は &apos;ui-igedit-field&apos; です。</class>
+    <class name="fieldRtl" value="ui-igedit-rtl">方向が rtl のときに、フィールドに適用されるクラス。デフォルト値は &apos;ui-igedit-rtl&apos; です。</class>
+    <class name="focus" value="ui-igedit-focus ui-state-focus">フォーカスのある状態の編集要素に適用されるクラス。デフォルト値は &apos;ui-igedit-focus ui-state-focus&apos; です。</class>
+    <class name="hover" value="ui-igedit-hover ui-state-hover">マウス オーバー状態の編集要素に適用されるクラス。デフォルト値は &apos;ui-igedit-hover ui-state-hover&apos; です。</class>
+    <class name="list" value="ui-igedit-list ui-widget ui-widget-content ui-corner-all">ドロップダウン リストのコンテナーとして使用される DIV 要素に適用されるクラス。デフォルト値は &apos;ui-igedit-list ui-widget ui-widget-content ui-corner-all’ です。</class>
+    <class name="listItem" value="ui-igedit-listitem ui-state-default">ドロップダウン リスト内の項目を表す SPAN 要素に適用されるクラス。デフォルト値は &apos;ui-igedit-listitem ui-state-default&apos; です。</class>
+    <class name="listItemColumnBorder" value="ui-igedit-listitemcolumnborder">ドロップダウン リスト内の右側の列にある SPAN 要素に適用されるクラス。これは、リスト内で複数の列が有効である場合にのみ効果を持ちます。デフォルト値は &apos;ui-igedit-listitemcolumnborder&apos; です。</class>
+    <class name="listItemHover" value="ui-igedit-listitemhover ui-state-hover">マウス オーバー状態のドロップダウン リスト内の項目を表す SPAN 要素に適用されるクラスに適用されるクラス。デフォルト値は &apos;ui-igedit-listitemhover ui-state-hover&apos; です。</class>
+    <class name="listItemSelected" value="ui-igedit-listitemselected ui-state-highlight">ドロップダウン リスト内の選択項目を表す SPAN 要素に適用されるクラスに適用されるクラス。デフォルト値は &apos;ui-igedit-listitemselected ui-state-highlight’ です。</class>
+    <class name="negative" value="ui-igedit-negative">値が負のときの数値エディターの編集要素に適用されるクラス。デフォルト値は &apos;ui-igedit-negative&apos; です。</class>
+    <class name="noBottomCorners" value="ui-igedit-no-bottom-corners">リストがエディターの下にある場合、メイン要素に適用されるクラス。リストがエディターの上にある場合、リストに適用されるクラス。デフォルト値は &apos;ui-igedit-no-bottom-corners&apos; です。</class>
+    <class name="noTopCorners" value="ui-igedit-no-top-corners">リストがエディターの上にある場合、メイン要素に適用されるクラス。リストがエディターの下にある場合、リストに適用されるクラス。デフォルト値は &apos;ui-igedit-no-top-corners&apos; です。</class>
+    <class name="nullValue" value="ui-igedit-nullvalue">値を持たない編集要素に適用されるクラス。デフォルト値は &apos;ui-igedit-nullvalue&apos; です。</class>
+    <class name="spinButton" value="ui-igedit-spinbutton">スピン ボタンを表す SPAN 要素に適用されるクラス。デフォルト値は &apos;ui-igedit-spinbutton&apos; です。</class>
+    <class name="spinButtonImage" value="ui-igedit-buttonimage ui-igedit-spinbuttonimage">スピン ボタン上の画像を表す SPAN 要素に適用されるクラス。デフォルト値は &apos;ui-igedit-spinbuttonimage ui-igedit-spinbuttonimage&apos; です。</class>
+    <class name="spinLowerImage" value="ui-igedit-spinlowerimage ui-icon-carat-1-s ui-icon">下のスピン ボタン上の画像を表す SPAN 要素に適用されるクラス。デフォルト値は &apos;ui-igedit-spinlowerimage ui-icon-carat-1-s ui-icon&apos; です。</class>
+    <class name="spinLowerImageDisabled" value="ui-igedit-spinlowerimagedisabled">無効な状態の下のスピン ボタン上の画像を表す SPAN 要素に適用されるクラス。デフォルト値は &apos;ui-igedit-spinlowerimagedisabled&apos; です。</class>
+    <class name="spinLowerImageHover" value="ui-igedit-spinlowerimagehover">マウス オーバー状態の下のスピン ボタン上の画像を表す SPAN 要素に適用されるクラス。デフォルト値は &apos;ui-igedit-spinlowerimagehover&apos; です。</class>
+    <class name="spinLowerImagePressed" value="ui-igedit-spinlowerimagepressed">押下状態の下のスピン ボタン上の画像を表す SPAN 要素に適用されるクラス。デフォルト値は &apos;ui-igedit-spinlowerimagepressed&apos; です。</class>
+    <class name="spinUpperImage" value="ui-igedit-spinupperimage ui-icon-carat-1-n ui-icon">上のスピン ボタン上の画像を表す SPAN 要素に適用されるクラス。デフォルト値は &apos;ui-igedit-spinupperimage ui-icon-carat-1-n ui-icon&apos; です。</class>
+    <class name="spinUpperImageDisabled" value="ui-igedit-spinupperimagedisabled">無効な状態の上のスピン ボタン上の画像を表す SPAN 要素に適用されるクラス。デフォルト値は &apos;ui-igedit-spinupperimagedisabled&apos; です。</class>
+    <class name="spinUpperImageHover" value="ui-igedit-spinupperimagehover">マウス オーバー状態の上のスピン ボタン上の画像を表す SPAN 要素に適用されるクラス。デフォルト値は &apos;ui-igedit-spinupperimagehover&apos; です。</class>
+    <class name="spinUpperImagePressed" value="ui-igedit-spinupperimagepressed">押下状態の上のスピン ボタン上の画像を表す SPAN 要素に適用されるクラス。デフォルト値は &apos;ui-igedit-spinupperimagepressed&apos; です。</class>
+    <class name="textArea" value="ui-igedit-textarea">TEXTAREA 要素に適用されるクラス。デフォルト値は &apos;ui-igedit-textarea&apos; です。</class>
+  </classes>
+  <methods>
+    <method name="addListItem">
+      <description>項目をリストに追加します。</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igEditor("addListItem", "New Item", 0);
+      ]]></codeSamples>
+      <param name="item" type="object" optional="false">				リスト用の項目。文字列、数字または Date オブジェクトになり得ます。</param>
+      <param name="index" type="number" optional="true">				項目が挿入される現在のリスト内のインデックス。パラメーターがないか、大きすぎるか、または負の値の場合、項目はリストに追加されます。</param>
+      <returns returnType="object">				この igEditor への参照を返します。</returns>
+    </method>
+    <method name="addListItems">
+      <description>複数の項目をリストに追加します。</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igEditor("addListItems", ["red", "blue"], 0);
+      
+      ]]></codeSamples>
+      <param name="items" type="object" optional="false">				項目の配列。</param>
+      <param name="index" type="number" optional="true">				項目が挿入される現在のリスト内のインデックス。パラメーターがないか、大きすぎるか、または負の値の場合、項目はリストに追加されます。</param>
+      <returns returnType="object">				この igEditor への参照を返します。</returns>
+    </method>
+    <method name="clearListItems">
+      <description>リストから全ての項目を削除します。</description>
+      <codeSamples><![CDATA[ 
+        $(".selector").igEditor("clearListItems");
+      ]]></codeSamples>
+      <returns returnType="object">				この igEditor への参照を返します。</returns>
+    </method>
+    <method name="destroy">
+      <description>エディターを破棄し、base 要素を開始前の状態に戻します。</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igEditor("destroy");
+      ]]></codeSamples>
+      <returns returnType="object">				この igEditor への参照を返します。</returns>
+    </method>
+    <method name="dropDownElement">
+      <description>ドロップダウンのコンテナーとして使用される jquery オブジェクトへの参照を取得します。<![CDATA[<br/>]]>returnType=&quot;$&quot;。jquery オブジェクトへの参照または null を返します。これは、リスト項目のコンテナーが可能です。igDatePicker の場合は、jquery.datepicker の予定表が可能です。</description>
+      <codeSamples><![CDATA[ 
+      var container = $(".selector").igEditor("dropDownElement");
+      ]]></codeSamples>
+    </method>
+    <method name="dropDownVisible">
+      <description>ドロップダウン リストの表示/非表示を取得または設定します。<![CDATA[<br/>]]>returnType=&quot;bool|object&quot;。パラメーターが定義されている場合はこの igCombo への参照を返し、ドロップダウンが表示の場合は true、ドロップダウンが非表示の場合は false を返します。</description>
+      <codeSamples><![CDATA[ 
+        //Get
+        var isVisible = $(".selector").igEditor("dropDownVisible");
+
+        //Set
+        $(".selector").igEditor("dropDownVisible", true);
+        ]]></codeSamples>
+      <param name="showHide" type="bool" optional="true">				値が True の場合はドロップダウンを表示し、False の場合はドロップダウンを非表示にします。.</param>
+    </method>
+    <method name="field">
+      <description>編集フィールドとして使用される jquery オブジェクトへの参照を取得します。<![CDATA[<br/>]]>returnType=&quot;$&quot;。jquery オブジェクトへの参照を返します。INPUT または TEXTAREA が可能です。</description>
+      <codeSamples><![CDATA[ 
+      var field = $(".selector").igEditor("field");
+      ]]></codeSamples>
+    </method>
+    <method name="findListItemIndex">
+      <description>テキストによってリスト項目のインデックスを検索します。</description>
+      <codeSamples><![CDATA[ 
+        var index = $(".selector").igEditor("findListItemIndex", "search value", true);     
+        ]]></codeSamples>
+      <param name="text" type="string" optional="false">				検索するテキスト。</param>
+      <param name="ignoreCase" type="bool" optional="true">				値が True の場合、要求を大文字小文字を無視に設定します。</param>
+      <param name="partial" type="bool" optional="true">				値が True の場合、完全一致ではなく部分検索を実行します。</param>
+      <param name="contains" type="bool" optional="true">				値が True の場合は、項目のテキスト内の任意の部分の検索を実行し、そうでない場合は前方一致検索を実行します。</param>
+      <returns returnType="number">				項目のインデックスまたは -1 を返します。</returns>
+    </method>
+    <method name="getRegionalOption">
+      <description>数値エディターおよび日付エディターで使用する地域オプションの計算値を取得します。</description>
+      <codeSamples><![CDATA[ 
+            var dayNames = $(".selector").igEditor("getRegionalOption", "dayNames");
+      ]]></codeSamples>
+      <param name="name" type="string" optional="false">				&quot;monthNames&quot;、&quot;dateLongPattern&quot;、&quot;currencySymbol&quot; などの地域オプションの名前。</param>
+      <returns returnType="string">				エディターで使用されるオプションの値を返します。</returns>
+    </method>
+    <method name="getSelectedListItem">
+      <description>リスト内の選択された項目への参照を取得します。<![CDATA[<br/>]]>returnType=&quot;string|number|date|object&quot;。選択された項目への参照または null を返します。</description>
+      <codeSamples><![CDATA[ 
+      var item = $(".selector").igEditor("getSelectedListItem");
+      ]]></codeSamples>
+    </method>
+    <method name="getSelectedText">
+      <description>エディター内の選択されたテキストを取得します。</description>
+      <codeSamples><![CDATA[ 
+      var text = $(".selector").igEditor("getSelectedText");
+      ]]></codeSamples>
+      <returns returnType="string">				選択されたテキストを返します。</returns>
+    </method>
+    <method name="getSelection">
+      <description>選択の左端または右端を取得します。このメソッドはエディターにフォーカスがある場合のみ使用できます。</description>
+      <codeSamples><![CDATA[
+      $(".selector").igEditor("getSelection",true);
+      ]]></codeSamples>
+      <param name="start" type="bool" optional="true">				True の場合、選択の左端が返されます。それ以外の場合は、選択の右端が返されます。</param>
+      <returns returnType="number">				選択の左端または右端の配置。</returns>
+    </method>
+    <method name="getValueByMode">
+      <description>dataMode によってエディター内の値を取得します。<![CDATA[<br/>]]>returnType=&quot;string|number|date|object&quot;。エディター内の値または null を返します。</description>
+      <codeSamples><![CDATA[ 
+        var textValue = $(".selector").igEditor("getValueByMode", "text");      
+        ]]></codeSamples>
+      <param name="mode" type="string" optional="false">				エディターでサポートされる dataMode オプションの値。文字列または数字になり得ます。たとえば、数値エディターの場合、-1 から 11 までの範囲内の数、または &quot;text&quot;、&quot;double&quot;、&quot;byte&quot; などの文字列が可能です。</param>
+      <param name="v" type="object" optional="true">				内部使用のみ。</param>
+      <param name="getVal" type="object" optional="true">				内部使用のみ。</param>
+    </method>
+    <method name="hasFocus">
+      <description>エディターがフォーカスを持つかどうかを取得します。</description>
+      <codeSamples><![CDATA[       
+        var focus = $(".selector").igEditor("hasFocus");
+        ]]></codeSamples>
+      <returns returnType="bool">				エディターにフォーカスがある場合、true を返します。</returns>
+    </method>
+    <method name="hasInvalidMessage">
+      <description>無効なメッセージが表示されているかどうかをチェックします。</description>
+      <codeSamples><![CDATA[ 
+      var hasInvalidMessage = $(".selector").igEditor("hasInvalidMessage");      
+      ]]></codeSamples>
+      <returns returnType="bool">				メッセージが表示される場合は True を返します。</returns>
+    </method>
+    <method name="hide">
+      <description>エディターを非表示にします。</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igEditor("hide");
+      ]]></codeSamples>
+      <returns returnType="object">				この igEditor への参照を返します。</returns>
+    </method>
+    <method name="isValid">
+      <description>エディター内の値が値かどうかチェックします。注: このメソッドはエディターに (編集モードで) フォーカスがある場合、失敗することがあります。</description>
+      <codeSamples><![CDATA[ 
+      var isValid = $(".selector").igEditor("isValid");
+      ]]></codeSamples>
+      <returns returnType="bool">				値が有効な場合、true を返します。値が無効な場合、false を返します。</returns>
+    </method>
+    <method name="mainElement">
+      <description>エディターをラップする jQuery 要素への参照を取得します。<![CDATA[<br/>]]>returnType=&quot;$&quot;。jquery オブジェクトへの参照を返します。</description>
+      <codeSamples><![CDATA[ 
+      var element = $(".selector").igEditor("mainElement");
+      ]]></codeSamples>
+    </method>
+    <method name="paste">
+      <description>カレットの位置、または現在選択を上書きしてテキストを挿入します。エディターがフォーカスを持つ場合、このメソッドは現在選択を上書きしてテキストを挿入します。エディターがフォーカスを持たない場合、このメソッドはエディターの値をテキストに設定します。注: メソッドは &quot;textChanged&quot; イベントを発生させます。</description>
+      <codeSamples><![CDATA[
+      $(".selector").igEditor("paste","text");
+      ]]></codeSamples>
+      <param name="txt" type="string" optional="false">				貼り付ける新しいテキスト値。</param>
+      <param name="flag" type="bool" optional="true">				内部使用のみ。</param>
+      <returns returnType="object">				この igEditor への参照を返します。</returns>
+    </method>
+    <method name="remove">
+      <description>エディターをその親要素から削除します。ただし、その他の機能は保持します。</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igEditor("remove");
+      ]]></codeSamples>
+      <returns returnType="object">				この igEditor への参照を返します。</returns>
+    </method>
+    <method name="removeListItem">
+      <description>リストから項目を削除します。</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igEditor("removeListItem", "red");]]></codeSamples>
+      <param name="item" type="object" optional="false">				リスト内の現在の項目。文字列、数字または Date オブジェクトになり得ます。</param>
+      <returns returnType="object">				この igEditor への参照を返します。</returns>
+    </method>
+    <method name="removeListItemAt">
+      <description>リストからインデックス位置の項目を削除します。</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igEditor("removeListItemAt", 0);
+      ]]></codeSamples>
+      <param name="index" type="number" optional="false">				項目のインデックス。負の数の場合、リスト内の最後の項目が削除されます。</param>
+      <returns returnType="object">				この igEditor への参照を返します。</returns>
+    </method>
+    <method name="select">
+      <description>エディターで開始インデックスおよび終了インデックスの間のテキストを選択します。パラメーターが等しい場合、このメソッドはカレットの場所を設定します。このメソッドはエディターにフォーカスがある場合のみ効果があります。</description>
+      <codeSamples><![CDATA[
+        $(".selector").igEditor("select",1,5);
+        ]]></codeSamples>
+      <param name="sel0" type="number" optional="true">				選択の左端。パラメーターがない場合、すべてのテキストが選択されます。</param>
+      <param name="sel1" type="number" optional="true">				選択の右端。パラメーターがない場合、最初のパラメーターの値が使用されます。</param>
+      <param name="val" type="string" optional="true">				内部使用のみ (新しいテキスト)。</param>
+      <returns returnType="object">				この igEditor への参照を返します。</returns>
+    </method>
+    <method name="selectedListIndex">
+      <description>リ選択したリスト項目のインデックスを取得します。選択した項目をインデックスによって設定します。</description>
+      <codeSamples><![CDATA[ 
+        //Get
+        var index = $(".selector").igEditor("selectedListIndex");
+
+        //Set
+        $(".selector").igEditor("selectedListIndex", 1);
+        ]]></codeSamples>
+      <param name="index" type="number" optional="true">				項目のインデックス。</param>
+      <returns returnType="number">				パラメーターが未定義の場合、選択された項目のインデックスを返します。</returns>
+    </method>
+    <method name="setFocus">
+      <description>指定した遅延時間の後にフォーカスをエディターに設定します。</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igEditor("setFocus", true);
+      ]]></codeSamples>
+      <param name="delay" type="number" optional="true">				遅延 (ミリ秒)。パラメーターがない場合、ゼロを使用します。パラメーターが -1 の場合、遅延時間なしでフォーカスが設定されます。</param>
+      <returns returnType="object">				この igEditor への参照を返します。</returns>
+    </method>
+    <method name="show">
+      <description>(非表示の場合に) エディターを表示します。</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igEditor("show");]]></codeSamples>
+      <returns returnType="object">				この igEditor への参照を返します。</returns>
+    </method>
+    <method name="spin">
+      <description>パラメーターにしたがってエディター内の値を増減させます。<![CDATA[<br/>]]>エディターに listItems がある場合、このメソッドはリスト内の選択したインデックスを増減させ、エディター内の値を新しい選択項目に設定します。<![CDATA[<br/>]]>このとき、デルタが正の場合、リストの選択インデックスは 1 だけ増加し、デルタが負の場合、リストの選択インデックスは 1 だけ減少します。</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igEditor("spin", 1);
+      ]]></codeSamples>
+      <param name="delta" type="number" optional="false">				エディター内の現在の値を増加または減少させる値。</param>
+      <returns returnType="object">				この igEditor への参照を返します。</returns>
+    </method>
+    <method name="text">
+      <description>エディター内のテキストを取得または設定します。<![CDATA[<br/>]]>returnType=&quot;string|object&quot;。パラメーターが定義されていない場合、エディター内のテキストを返します。そうでない場合には、この igEditor への参照を返します。</description>
+      <codeSamples><![CDATA[ 
+        //Get
+        var text = $(".selector").igEditor("text");
+
+        //Set
+        $(".selector").igEditor("text", "new text");
+        ]]></codeSamples>
+      <param name="val" type="string" optional="true">				エディターの新しいテキスト。</param>
+      <param name="flag" type="number" optional="true">				内部使用のみ。</param>
+    </method>
+    <method name="validate">
+      <description>エディターの検証をトリガーし、エラー メッセージを表示します。このメソッドは、検証が有効なときのみ効果があります。</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igEditor("validate");
+      ]]></codeSamples>
+      <param name="noLabel" type="bool" optional="true">				値が True の場合は、検証に失敗した場合にエラー メッセージをスキップできます。</param>
+      <returns returnType="bool">				値が有効な場合、True を返します。値が無効で、エラー メッセージが表示された場合、False を返します。</returns>
+    </method>
+    <method name="validator">
+      <description>igEditor で使用される igValidator への参照を取得します。</description>
+      <codeSamples><![CDATA[
+          var validator = $(".selector").igEditor("validator");
+      ]]></codeSamples>
+      <returns returnType="object">				igValidator への参照または null を返します。</returns>
+    </method>
+    <method name="value">
+      <description>エディター内の値を取得または設定します。<![CDATA[<br/>]]>returnType=&quot;string|number|date|object&quot;。パラメーターが定義されていない場合、エディター内の値を返します。そうでない場合には、この igEditor への参照を返します。</description>
+      <codeSamples><![CDATA[ 
+        //Get
+        var editorVal = $(".selector").igEditor("value");
+
+        //Set
+        $(".selector").igEditor("value", 42);
+        ]]></codeSamples>
+      <param name="val" type="object" optional="true">				エディターの新しい値。文字列、数字または Date オブジェクトになり得ます。</param>
+    </method>
+  </methods>
+</widget>

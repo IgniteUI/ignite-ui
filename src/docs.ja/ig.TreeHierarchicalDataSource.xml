@@ -1,0 +1,3552 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.TreeHierarchicalDataSource" version="">
+  <overview>
+    <description><![CDATA[
+    <p>igTreeHierarchicalDataSource コンポーネントは、igDataSource を拡張し、全般スキーマの階層データのサポートを追加するクライアント側コンポーネントです。フィルター、ページング、並べ替え、更新、およびロードオンデマンド サポートを提供します。<a href="http://jp.igniteui.com/help/igtreegrid-overview#flat-data">フラット</a>および<a href="http://jp.igniteui.com/help/igtreegrid-overview#hierarchical-data">階層</a>データ ソースへのバインドのサポートもあります。このコンポーネントは igTreeGrid コントロールにより使用されます。この API のクラス、イベント、メソッドおよびテーマに関する詳細は、上記の関連タブを参照してください。</p>
+    <p>以下のコード スニペットは、TreeHierarchicalDataSource コントロールを初期化する方法を示します。</p>
+    TreeHierarchicalDataSource コントロールに必要なスクリプトとテーマを参照する方法については、<a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Ignite UI の JavaScript リソースの使用</a>および <a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Ignite UI のスタイリングとテーマ</a>をご覧ください。<p></p>
+  ]]></description>
+    <screenshot src="images/TreeHierarchicalDataSource.png" />
+    <codeSamples><![CDATA[ 
+<!doctype html>
+<html>
+<head>
+    <!-- Infragistics Combined CSS -->
+    <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+    <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+    <style>
+        table { width:100%; border-top:1px solid #b1b1b1; border-right:1px solid #b1b1b1; border-spacing: 0;}
+        table th, table td { text-align:left; border-bottom:1px solid #b1b1b1; border-left:1px solid #b1b1b1; padding:4px;}
+        span[data-level="1"] {
+            padding-left: 20px;
+        }
+        span[data-level="2"] {
+            padding-left: 40px;
+        }
+    </style>
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Combined Scripts -->
+    <script src="js/infragistics.core.js" type="text/javascript"></script>
+    
+    <script type="text/javascript">
+        var products  = [
+            { "ID": 0, "Name": "Food", "Price": "-", "Category": { "ID": 0, "Name": "Name", "isActive": false }, "Products": [
+                {"ID": 15, "Name": "Sandwich", "Price": "-", "Products": [
+                    { "ID": 16, "Name": "Club sandwich", "Price": "3.5" }
+                ] }
+            ]},
+            { "ID": 17, "Name": "Accessories", "Price": "-", "Category": { "ID": 1, "Name": "Name1", "isActive": false } },
+            {
+                "ID": 19, "Name": "Toys", "Price": "-", "Category": { "ID": 2, "Name": "Name2", "isActive": false }, "Products": [
+                    { "ID": 20, "Name": "Action Figures", "Price": "3.5" }
+                ]
+            }
+       ];
+       $(function () {
+            function render(success, error, ds) {
+                if (success) {
+                    var template = "<tr><td><span data-level='${dataLevel}'>${ID}</span></td><td>${Name}</td><td>${Price}</td></tr>",
+                    resultHtml = $.ig.tmpl(template, ds.flatDataView());
+                    $("#table").html(resultHtml);
+                } else {
+                    alert(error);
+                }
+            }
+            var ds = new $.ig.TreeHierarchicalDataSource({
+                dataSource: products,
+                callback: render,
+                treeDS: {
+                    childDataKey: "Products",
+                    initialExpandDepth: 10,
+                    propertyDataLevel: "dataLevel"
+                }
+            });
+                ds.dataBind();
+       });
+    </script>
+</head>
+<body>
+    <table id="table"></table>
+</body>
+</html>
+    ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="settings" type="object" defValue="{}">
+      <description>データ ソースの設定を構成します。</description>
+      <codeSamples><![CDATA[ 
+          var ds = new $.ig.TreeHierarchicalDataSource({
+              dataSource: products
+          });
+          ds.dataBind();
+      ]]></codeSamples>
+      <children>
+        <option name="aggregateTransactions" type="bool" defValue="false" inherited="true">
+          <description>true に設定した場合、次の動作を実行します:<![CDATA[<br/>]]>			新しい行が追加された後に削除された場合、トランザクションはログに追加されません。 <![CDATA[<br/>]]>			行またはセルが編集された場合、値は元の値に戻され、トランザクションも削除されます。<![CDATA[<br/>]]>			注: このオプションは、autoCommit が false に設定される場合のみに適用されます。</description>
+          <codeSamples><![CDATA[ 
+				var ds = new $.ig.TreeHierarchicalDataSource({
+	              aggregateTransactions: true,
+                  dataSource: arrayOfObjects
+                });
+          ]]></codeSamples>
+        </option>
+        <option name="autoCommit" type="bool" defValue="false" inherited="true">
+          <description>自動コミットが True の場合、saveChanges() によって値または値の組が更新されると、データは自動的にデータ ソースにコミットされます。</description>
+          <codeSamples><![CDATA[ 
+                var ds = new $.ig.TreeHierarchicalDataSource({
+	                autoCommit: true
+                });
+          ]]></codeSamples>
+        </option>
+        <option name="callback" type="function" defValue="null" inherited="true">
+          <description>データ バインドの完了時に呼び出すコールバック関数。</description>
+          <codeSamples><![CDATA[ 
+				var render = function (success, error) {
+					if (success) {
+						alert("success");
+					} else {
+						alert(error);
+					}
+				}
+		
+				$(window).load(function () {			
+					var url = "http://odata.netflix.com/Catalog/Titles?$format=json&$callback=?"; 
+					ds = new $.ig.TreeHierarchicalDataSource({
+						type: "remoteUrl", 
+						callback: render, 
+						dataSource: url, 
+						schema: oDataSchema, 
+						responseDataKey : "d.results", 
+						responseDataType: "jsonp", 
+					});
+					ds.dataBind();			
+				});
+          ]]></codeSamples>
+        </option>
+        <option name="callee" type="object" defValue="null" inherited="true">
+          <description>コールバック関数を呼び出す対象となるオブジェクト。</description>
+          <codeSamples><![CDATA[ 
+                var Bob = {
+	                name: "Bob",
+	                greet: function () {
+		                alert("Hi, I'm " + this.name);
+	                }
+                };
+
+                var products = [];
+                products[0] = {
+	                "ProductID": 1,
+	                "Name": "Adjustable Race",
+	                "ProductNumber": "AR-5381"
+                };
+                products[1] = {
+	                "ProductID": 2,
+	                "Name": "Bearing Ball",
+	                "ProductNumber": "BA-8327"
+                };
+
+                var ds;
+
+                $(document).ready(function () {
+	                ds = new $.ig.TreeHierarchicalDataSource({
+		                dataSource: products,
+		                callee: Bob,
+		                callback: Bob.greet
+	                });
+
+	                ds.dataBind();
+                });
+          ]]></codeSamples>
+        </option>
+        <option name="data" type="array" elementType="object" defValue="[]" inherited="true">
+          <description>これは、データ ソースからフェッチされた後の正規化された (変換された) 結果データです。</description>
+          <codeSamples><![CDATA[ 
+                        var ds = new $.ig.TreeHierarchicalDataSource({
+		                    data: normalizedArrayOfObjects
+                        });
+          ]]></codeSamples>
+        </option>
+        <option name="dataBinding" type="object" defValue="null" inherited="true">
+          <description>クライアント側の dataBinding イベント。関数名を指す文字列または関数を指すオブジェクトが可能です。</description>
+          <codeSamples><![CDATA[ 
+                var myDataBinding = function () {
+		                alert("myDataBinding");
+	                }
+
+                var products = [];
+                products[0] = {
+	                "ProductID": 1,
+	                "Name": "Adjustable Race",
+	                "ProductNumber": "AR-5381"
+                };
+                products[1] = {
+	                "ProductID": 2,
+	                "Name": "Bearing Ball",
+	                "ProductNumber": "BA-8327"
+                };
+
+                var ds;
+
+                $(window).ready(function () {
+	                ds = new $.ig.TreeHierarchicalDataSource({
+		                dataBinding: myDataBinding,
+		                dataSource: products
+	                });
+                });    
+          ]]></codeSamples>
+        </option>
+        <option name="dataBound" type="object" defValue="null" inherited="true">
+          <description>クライアント側の dataBound イベント。関数名を指す文字列または関数を指すオブジェクトが可能です。</description>
+          <codeSamples><![CDATA[ 
+                var myDataBound = function () {
+		                alert("myDataBound");
+	                }
+
+                var products = [];
+                products[0] = {
+	                "ProductID": 1,
+	                "Name": "Adjustable Race",
+	                "ProductNumber": "AR-5381"
+                };
+                products[1] = {
+	                "ProductID": 2,
+	                "Name": "Bearing Ball",
+	                "ProductNumber": "BA-8327"
+                };
+
+                var ds;
+
+                $(window).ready(function () {
+	                ds = new $.ig.TreeHierarchicalDataSource({
+		                dataBound: myDataBound
+	                });
+
+	                ds.dataBind();
+
+                });
+          ]]></codeSamples>
+        </option>
+        <option name="dataSource" type="object" defValue="null" inherited="true">
+          <description>これはデータのソースです。正規化されていません。配列、JSON オブジェクトへの参照、HTML テーブルの DOM 要素、または関数が可能です。</description>
+          <codeSamples><![CDATA[ 
+				var jsonSchema = new $.ig.DataSchema("json", {fields:[ 
+				{name: "ProductID", type: "number"},
+				{name: "Name", type: "string"},
+				{name: "ProductNumber", type: "string"},
+				{name: "Color", type: "string"}, 
+				{name: "StandardCost", type: "string"}],  
+				searchField:"Records" });
+			
+				ds = new $.ig.TreeHierarchicalDataSource({type: "json", dataSource: jsonData, schema: jsonSchema});
+				ds.dataBind();	
+          ]]></codeSamples>
+        </option>
+        <option name="fields" type="array" elementType="object" defValue="[]" inherited="true">
+          <description>*** 重要な注意: オプションは非推奨です ***<![CDATA[<br/>]]>			データ ソースのスキーマを指定するフィールド定義のリスト。 <![CDATA[<br/>]]>			フィールド オブジェクトの説明: {name, [type], [xpath]}。</description>
+          <codeSamples><![CDATA[ 
+                var products = [];
+                products[0] = {
+	                "ProductID": 1,
+	                "Name": "Adjustable Race",
+	                "ProductNumber": "AR-5381"
+                };
+                products[1] = {
+	                "ProductID": 2,
+	                "Name": "Bearing Ball",
+	                "ProductNumber": "BA-8327"
+                };
+
+                var ds;
+                $(window).ready(function () {
+
+	                ds = new $.ig.TreeHierarchicalDataSource({
+		                dataSource: products,
+		                fields: [{
+			                name: "ProductID",
+			                type: "number"
+		                }, {
+			                name: "Name",
+			                type: "string"
+		                }, {
+			                name: "ProductNumber",
+			                type: "string"
+		                }]
+	                });
+
+	                ds.dataBind();
+                });
+          ]]></codeSamples>
+        </option>
+        <option name="filtering" type="object" defValue="{}" inherited="true">
+          <description>組み込みのフィルタリング機能に関連する設定。</description>
+          <codeSamples><![CDATA[ 
+			jsonDs = new $.ig.TreeHierarchicalDataSource( {
+                filtering: { 
+                    type: "local",
+                    caseSensitive: true,
+                    applyToAllData: true
+                }, 
+                dataSource: jsonData				
+			}).dataBind();
+          ]]></codeSamples>
+          <children>
+            <option name="applyToAllData" type="bool" defValue="true">
+              <description>ページング、並べ替え、またはフィルタリングのタイプがローカルの場合、applyToAllData が True であると、ローカルに存在するデータ ソース全体に対してフィルタリングが実行されます。そうでない場合は、現在の dataView に対してのみ実行されます。タイプがリモートの場合、この設定は効果がありません。</description>
+              <codeSamples><![CDATA[ 
+			jsonDs = new $.ig.TreeHierarchicalDataSource( {
+                filtering: { 
+                    type: "local",
+                    caseSensitive: true,
+                    applyToAllData: true
+                }, 
+                dataSource: jsonData				
+			}).dataBind(); 
+              ]]></codeSamples>
+            </option>
+            <option name="caseSensitive" type="bool" defValue="false">
+              <description>データの大文字と小文字を区別するフィルタリングを有効または無効にします。ローカルのフィルタリングでのみ機能します。</description>
+              <codeSamples><![CDATA[ 
+            jsonDs = new $.ig.TreeHierarchicalDataSource( {
+                filtering: { 
+                    type: "local",
+                    caseSensitive: true,
+                    applyToAllData: true
+                }, 
+                dataSource: jsonData				
+			}).dataBind();
+              ]]></codeSamples>
+            </option>
+            <option name="customConditions" type="object" defValue="null">
+              <description>定義されるカスタム フィルター条件をオブジェクトとして含むオブジェクト。</description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+            </option>
+            <option name="customFunc" type="object" defValue="null">
+              <description>文字列または関数オブジェクトを指すことができます。渡されるパラメーターは、1) フィルタリングされるデータ配列、2) フィルタリングの式定義です。フィルターされたデータの配列を返します。</description>
+              <codeSamples><![CDATA[ 
+                    var ds;
+
+                    var render = function (success, error) {
+		                    if (success) {
+			                    var expr = "Cr";
+			                    cond = "startsWith";
+
+			                    ds.filter([{
+				                    fieldName: "Name",
+				                    expr: expr,
+				                    cond: cond
+			                    }], true);
+
+                          var template = "<tr><td>${Name}</td><td>${Price}</td><td>${Rating}</td></tr>",
+                          resultHtml = $.ig.tmpl(template, ds.dataView());
+                          $("#table").html(resultHtml);
+		                    } else {
+			                    alert(error);
+		                    }
+	                    }
+
+
+                    var myCustomFunc = function (fieldExpression, data) {
+		                    var result = [];
+		                    result[0] = data[0];
+		                    return result;
+	                    }
+
+                    $(window).load(function () {
+	                    var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+	                    ds = new $.ig.TreeHierarchicalDataSource({
+		                    callback: render,
+		                    dataSource: url,
+		                    schema: {
+			                    fields: [{
+				                    name: "Name"
+			                    }, {
+				                    name: "Price"
+			                    }, {
+				                    name: "Rating"
+			                    }],
+			                    searchField: "d"
+		                    },
+		                    responseDataKey: "d",
+		                    responseDataType: "jsonp",
+		                    filtering: {
+			                    type: "remote",
+			                    customFunc: myCustomFunc
+		                    }
+	                    });
+	                    ds.dataBind();
+
+                    });
+              ]]></codeSamples>
+            </option>
+            <option name="defaultFields" type="array" elementType="object" defValue="[]">
+              <description>データは dataBind() のすぐ後で予めフィルターされます。</description>
+              <codeSamples><![CDATA[ 
+                    $(window).load(function () {
+	                    var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+	                    ds = new $.ig.TreeHierarchicalDataSource({
+		                    callback: render,
+		                    dataSource: url,
+		                    schema: {
+			                    fields: [{
+				                    name: "Name"
+			                    }, {
+				                    name: "Price"
+			                    }, {
+				                    name: "Rating"
+			                    }],
+			                    searchField: "d"
+		                    },
+		                    responseDataKey: "d",
+		                    responseDataType: "jsonp",
+		                    filtering: {
+			                    type: "remote",
+			                    defaultFields: [
+									{
+										fieldName: "Price", 
+										cond:"GreaterThan", 
+										expr: 20
+									}
+								]
+		                    }
+	                    });
+	                    ds.dataBind();
+                    });
+              ]]></codeSamples>
+            </option>
+            <option name="expressions" type="array" elementType="object" defValue="[]">
+              <description>式オブジェクトのリスト。以下のキーと値のペアが含まれます: fieldName、式 (検索文字列)、条件、ロジック (AND/OR)。</description>
+              <codeSamples><![CDATA[ 
+            var url = "/demos/server/proxy.php?url=http://services.odata.org/OData/OData.svc/Products?$format=json";
+			ds = new $.ig.TreeHierarchicalDataSource({
+                callback:render, 
+                dataSource: url, 
+			    localSchemaTransform: false, 
+                responseDataKey: "d",
+			    filtering: {
+                    expressions:[
+                        {
+                            fieldName: "Price", 
+                            cond:"GreaterThan", 
+                            expr: 20
+                        }
+                    ]
+                },
+			    schema: {
+                    fields: [
+                        {name : "Price"}, 
+                        {name : "Name"}, 
+                        {name: "Rating"}
+                    ], 
+                    searchField: "d"
+                }
+			});
+			
+			ds.dataBind(); 
+              ]]></codeSamples>
+            </option>
+            <option name="exprString" type="string" defValue="">
+              <description>SQL のようなエンコードされた式文字列。「expressions」より優先があります。例: col2 &amp;gt; 100; col2 LIKE %test%。</description>
+              <codeSamples><![CDATA[ 
+                    var render = function (success, error) {
+		                    if (success) {
+                          var template = "<tr><td>${Name}</td><td>${Price}</td><td>${Rating}</td></tr>",
+                          resultHtml = $.ig.tmpl(template, ds.dataView());
+                          $("#table").html(resultHtml);
+		                    } else {
+			                    alert(error);
+		                    }
+	                    }
+
+                    var ds;
+
+                    $(window).load(function () {
+	                    var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+	                    ds = new $.ig.TreeHierarchicalDataSource({
+		                    callback: render,
+		                    dataSource: url,
+		                    schema: {
+			                    fields: [{
+				                    name: "Name"
+			                    }, {
+				                    name: "Price"
+			                    }, {
+				                    name: "Rating"
+			                    }],
+			                    searchField: "d"
+		                    },
+		                    responseDataKey: "d",
+		                    responseDataType: "jsonp",
+		                    filtering: {
+			                    type: "remote",
+			                    exprString: "Name LIKE Cr%"
+		                    }
+	                    });
+	                    ds.dataBind();
+                    });
+              ]]></codeSamples>
+            </option>
+            <option name="filterExprUrlKey" type="string" defValue="null">
+              <description>リモート フィルタリングが実行される場合に、要求の中でエンコードされる URL キー。デフォルト null は OData スタイルの URL エンコードを意味します。詳細は <![CDATA[<a href="http://www.odata.org/developers/protocols/uri-conventions" target="_blank">http://www.odata.org/developers/protocols/uri-conventions</a>]]> を参照してください。</description>
+              <codeSamples><![CDATA[ 
+                    var render = function (success, error) {
+		                    if (success) {
+                          var template = "<tr><td>${Name}</td><td>${Price}</td><td>${Rating}</td></tr>",
+                          resultHtml = $.ig.tmpl(template, ds.dataView());
+                          $("#table").html(resultHtml);
+		                    } else {
+			                    alert(error);
+		                    }
+	                    }
+
+                    var ds;
+
+                    $(window).load(function () {
+	                    var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+	                    ds = new $.ig.TreeHierarchicalDataSource({
+		                    callback: render,
+		                    dataSource: url,
+		                    schema: {
+			                    fields: [{
+				                    name: "Name"
+			                    }, {
+				                    name: "Price"
+			                    }, {
+				                    name: "Rating"
+			                    }],
+			                    searchField: "d"
+		                    },
+		                    responseDataKey: "d",
+		                    responseDataType: "jsonp",
+		                    filtering: {
+			                    type: "remote",
+			                    filterExprUrlKey: "filter",
+			                    expressions: [{
+				                    fieldName: "Name",
+				                    cond: "Contains",
+				                    expr: "Cr"
+			                    }]
+		                    }
+	                    });
+	                    ds.dataBind();
+                    });
+              ]]></codeSamples>
+            </option>
+            <option name="filterLogicUrlKey" type="string" defValue="filterLogic">
+              <description>フィルタリング ロジックが AND か OR かどうかを示す、要求の中でエンコードされる URL キー。</description>
+              <codeSamples><![CDATA[ 
+                    var render = function (success, error) {
+		                    if (success) {
+                          var template = "<tr><td>${Name}</td><td>${Price}</td><td>${Rating}</td></tr>",
+                          resultHtml = $.ig.tmpl(template, ds.dataView());
+                          $("#table").html(resultHtml);
+		                    } else {
+			                    alert(error);
+		                    }
+	                    }
+
+                    var ds;
+
+                    $(window).load(function () {
+	                    var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+	                    ds = new $.ig.TreeHierarchicalDataSource({
+		                    callback: render,
+		                    dataSource: url,
+		                    schema: {
+			                    fields: [{
+				                    name: "Name"
+			                    }, {
+				                    name: "Price"
+			                    }, {
+				                    name: "Rating"
+			                    }],
+			                    searchField: "d"
+		                    },
+		                    responseDataKey: "d",
+		                    responseDataType: "jsonp",
+		                    filtering: {
+			                    type: "remote",
+			                    filterLogicUrlKey: "testFilterLogicUrlKey",
+			                    expressions: [{
+				                    fieldName: "Name",
+				                    cond: "Contains",
+				                    expr: "Cr",
+				                    logic: "OR"
+			                    }]
+		                    }
+	                    });
+	                    ds.dataBind();
+                    });
+              ]]></codeSamples>
+            </option>
+            <option name="type" type="enumeration" defValue="remote">
+              <choices>
+                <choice name="remote" type="string">
+                  <description>パラメーターはエンコードされ、バックエンド次第で応答から解釈されます。</description>
+                </choice>
+                <choice name="local" type="string">
+                  <description>データは自動的にクライアント側でフィルターされます。</description>
+                </choice>
+              </choices>
+              <description>フィルタリング タイプ。</description>
+              <codeSamples><![CDATA[ 
+            jsonDs = new $.ig.TreeHierarchicalDataSource( {
+                filtering: { 
+                    type: "local",
+                    caseSensitive: true,
+                    applyToAllData: true
+                }, 
+                dataSource: jsonData			
+			}).dataBind();
+              ]]></codeSamples>
+            </option>
+          </children>
+        </option>
+        <option name="groupby" type="object" defValue="{}" inherited="true">
+          <description>
+          </description>
+          <codeSamples>
+            <![CDATA[ 
+				ds = new $.ig.DataSource({
+					dataSource: products,
+					groupby: {
+						defaultCollapseState: true
+					}
+				});
+
+				ds.dataBind();
+			 ]]>
+          </codeSamples>
+          <children>
+            <option name="defaultCollapseState" type="bool" defValue="false">
+              <description>デフォルトの縮小状態。</description>
+              <codeSamples>
+                <![CDATA[ 
+					ds = new $.ig.DataSource({
+						dataSource: products,
+						groupby: {
+							defaultCollapseState: true
+						}
+					});
+				 ]]>
+              </codeSamples>
+            </option>
+          </children>
+        </option>
+        <option name="id" type="string" defValue="ds" inherited="true">
+          <description>これを設定する必要があるのは、データ ソースが文字列形式でテーブルに設定される場合だけです。非表示のダミー データ コンテナーを本文中に作成し、テーブル データをそれに追加する必要があります。</description>
+          <codeSamples><![CDATA[ 
+                var ds = $.ig.TreeHierarchicalDataSource({
+	                id: "myId"
+                });
+          ]]></codeSamples>
+        </option>
+        <option name="localSchemaTransform" type="bool" defValue="true" inherited="true">
+          <description>False に設定すると、JavaScript コード内でローカルに定義されている場合でもスキーマの変換が無効になります。</description>
+          <codeSamples><![CDATA[ 
+            var url = "/demos/server/proxy.php?url=http://services.odata.org/OData/OData.svc/Products?$format=json";
+			ds = new $.ig.TreeHierarchicalDataSource({
+                callback:render, 
+                dataSource: url, 
+			    localSchemaTransform: false, 
+                responseDataKey: "d",
+			    schema: {fields: [
+                    {name : "Price"}, 
+                    {name : "Name"}, 
+                    {name: "Rating"}
+                ]}
+            });
+			
+			ds.dataBind();
+          ]]></codeSamples>
+        </option>
+        <option name="outputResultsName" type="string" defValue="null" inherited="true">
+          <description>これは、実際の結果レコードが配置される dataView 内のプロパティです。(つまり、これが定義される場合、dataView は配列ではなくオブジェクトです)、潜在的なデータ ソース変換の後。</description>
+          <codeSamples><![CDATA[ 
+                var render = function (success, error) {
+		                if (success) {
+                      var template = "<tr><td>${Name}</td><td>${Price}</td><td>${Rating}</td></tr>",
+                      resultHtml = $.ig.tmpl(template, ds.dataView());
+                      $("#table").html(resultHtml);
+		                } else {
+			                alert(error);
+		                }
+	                }
+                var ds;
+                $(window).load(function () {
+	                var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+	                ds = new $.ig.TreeHierarchicalDataSource({
+		                callback: render,
+		                dataSource: url,
+		                schema: {
+			                fields: [{
+				                name: "Name"
+			                }, {
+				                name: "Price"
+			                }, {
+				                name: "Rating"
+			                }],
+			                searchField: "d"
+		                },
+		                responseDataKey: "d",
+		                responseDataType: "jsonp",
+		                outputResultsName: "myOutputResultsName"
+	                });
+	                ds.dataBind();
+                });
+          ]]></codeSamples>
+        </option>
+        <option name="paging" type="object" defValue="{}" inherited="true">
+          <description>組み込みのページング機能に関連する設定。</description>
+          <codeSamples><![CDATA[ 
+				$(window).load(function () {
+					ds = new $.ig.TreeHierarchicalDataSource({
+						type: "json", 
+						dataSource: adventureWorks, 
+						responseDataKey: "Records", 
+						paging: {
+							enabled : true, 
+							pageSize:10, 
+							type: "local" 
+						}
+					});
+					
+					ds.dataBind();			
+				});		
+          ]]></codeSamples>
+          <children>
+            <option name="appendPage" type="bool" defValue="false">
+              <description>データの新しいページが要求される場合、新しいデータを依存のデータに追加するかどうかを決定します。</description>
+              <codeSamples><![CDATA[ 
+					var ds = new $.ig.TreeHierarchicalDataSource({
+					dataSource: products,  
+					paging: {
+						enabled: true,
+						appendPage : true
+					}
+              ]]></codeSamples>
+            </option>
+            <option name="enabled" type="bool" defValue="false">
+              <description>ページングはデフォルトで有効ではありません。</description>
+              <codeSamples><![CDATA[ 
+					ds = new $.ig.TreeHierarchicalDataSource({
+						type: "json", 
+						dataSource: adventureWorks, 
+						responseDataKey: "Records", 
+						paging: {
+							enabled : true, 
+							pageSize:10, 
+							type: "local" 
+						}
+					});
+              ]]></codeSamples>
+            </option>
+            <option name="pageIndex" type="number" defValue="0">
+              <description>現在のページのインデックスです。</description>
+              <codeSamples><![CDATA[ 
+              	ds = new $.ig.TreeHierarchicalDataSource({
+					type: "json", 
+					dataSource: adventureWorks, 
+					responseDataKey: "Records",
+					schema: jsonSchema, 
+					paging: 
+                    {
+                        enabled : true, 
+                        pageSize:10, 
+                        type: "local",
+                        pageIndex: 2
+                    }
+                });
+				ds.dataBind();	
+              ]]></codeSamples>
+            </option>
+            <option name="pageIndexUrlKey" type="string" defValue="null">
+              <description>現在要求されているページ インデックスを説明するエンコードされた URL パラメーターの名前を示します。</description>
+              <codeSamples><![CDATA[ 
+                    var ds = new $.ig.TreeHierarchicalDataSource({
+	                    type: "json",
+	                    dataSource: adventureWorks,
+	                    responseDataKey: "Records",
+	                    paging: {
+		                    enabled: true,
+		                    pageSize: 10,
+		                    pageIndex: 2,
+		                    pageIndexUrlKey: "myPageIndexUrlKey",
+		                    type: "local"
+	                    }
+                    });
+              ]]></codeSamples>
+            </option>
+            <option name="pageSize" type="number" defValue="5">
+              <description>各ページのレコード数。</description>
+              <codeSamples><![CDATA[ 
+            		ds = new $.ig.TreeHierarchicalDataSource({
+						type: "json", 
+						dataSource: adventureWorks, 
+						responseDataKey: "Records", 
+						paging: {
+							enabled : true, 
+							pageSize:10, 
+							type: "local" 
+						}
+					});
+              ]]></codeSamples>
+            </option>
+            <option name="pageSizeUrlKey" type="string" defValue="null">
+              <description>現在要求されているページ サイズを説明するエンコードされた URL パラメーターの名前を示します。</description>
+              <codeSamples><![CDATA[ 
+                     var ds = new $.ig.TreeHierarchicalDataSource({
+ 	                    type: "json",
+ 	                    dataSource: adventureWorks,
+ 	                    responseDataKey: "Records",
+ 	                    paging: {
+ 		                    enabled: true,
+ 		                    pageSize: 10,
+ 		                    pageSizeUrlKey: "myPageSizeUrlKey",
+ 		                    type: "local"
+ 	                    }
+                     });
+              ]]></codeSamples>
+            </option>
+            <option name="type" type="enumeration" defValue="remote">
+              <choices>
+                <choice name="local" type="string">
+                  <description>データはクライアント側でページングされます。</description>
+                </choice>
+                <choice name="remote" type="string">
+                  <description>リモート要求が完了し、URL パラメーターがエンコードされました。</description>
+                </choice>
+              </choices>
+              <description>ページング操作のタイプ。</description>
+              <codeSamples><![CDATA[ 
+              		ds = new $.ig.TreeHierarchicalDataSource({
+						type: "json", 
+						dataSource: adventureWorks, 
+						responseDataKey: "Records", 
+						paging: {
+							enabled : true, 
+							pageSize:10, 
+							type: "local" 
+						}
+					});
+              ]]></codeSamples>
+            </option>
+          </children>
+        </option>
+        <option name="primaryKey" type="string" defValue="null" inherited="true">
+          <description>一意のフィールド識別子。</description>
+          <codeSamples><![CDATA[ 
+              $(window).load(function () {
+					ds = new $.ig.TreeHierarchicalDataSource({
+                        primaryKey: "CustomerID",
+						type: "json", 
+						dataSource: adventureWorks, 
+						responseDataKey: "Records", 
+					});
+					
+					ds.dataBind();			
+			    });
+          ]]></codeSamples>
+        </option>
+        <option name="requestType" type="string" defValue="GET" inherited="true">
+          <description>要求を送信するために使用される HTTP 動詞を指定します。</description>
+          <codeSamples><![CDATA[ 
+              $(window).load(function () {
+					ds = new $.ig.TreeHierarchicalDataSource({
+                        primaryKey: "CustomerID",
+						requestType: "GET", 
+						dataSource: "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?", 
+						responseDataKey: "Records", 
+					});
+					
+					ds.dataBind();
+			    });
+          ]]></codeSamples>
+        </option>
+        <option name="responseContentType" type="string" defValue="null" inherited="true">
+          <description>応答のコンテンツ タイプ。See <![CDATA[<a href="http://api.jquery.com/jQuery.ajax/" target="_blank">http://api.jquery.com/jQuery.ajax/</a>]]> =&amp;gt; contentType を参照してください。</description>
+          <codeSamples><![CDATA[ 
+                 var ds = new $.ig.TreeHierarchicalDataSource({
+ 	                type: "json",
+ 	                dataSource: adventureWorks,
+ 	                responseDataKey: "Records",
+ 	                responseContentType: "application/x-www-form-urlencoded; charset=UTF8;"
+                 });
+          ]]></codeSamples>
+        </option>
+        <option name="responseDataKey" type="string" defValue="null" inherited="true">
+          <description>データ レコード配列を保持する場所を指定する応答内のプロパティ (応答がラップされる場合)。</description>
+          <codeSamples><![CDATA[ 
+          		var url = "http://odata.netflix.com/Catalog/Titles?$format=json&$callback=?";
+		        var jsonp = new $.ig.TreeHierarchicalDataSource({type: "json", dataSource: url, responseDataKey: "d.results"});
+          ]]></codeSamples>
+        </option>
+        <option name="responseDataType" type="enumeration" defValue="null" inherited="true">
+          <choices>
+            <choice name="json" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="xml" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="html" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="script" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="jsonp" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="text" type="string">
+              <description>
+              </description>
+            </choice>
+          </choices>
+          <description>URL がデータ ソースとして設定された場合の応答タイプ。See <![CDATA[<a href="http://api.jquery.com/jQuery.ajax/" target="_blank">http://api.jquery.com/jQuery.ajax/</a>]]> =&amp;gt; dataType を参照してください。</description>
+          <codeSamples><![CDATA[ 
+				var render = function (success, error) {
+					if (success) {
+						alert("success");
+					} else {
+						alert(error);
+					}
+				}
+		
+				$(window).load(function () {			
+					var url = "http://odata.netflix.com/Catalog/Titles?$format=json&$callback=?"; 
+					ds = new $.ig.TreeHierarchicalDataSource({
+						type: "remoteUrl", 
+						callback: render, 
+						dataSource: url, 
+						schema: oDataSchema, 
+						responseDataKey : "d.results", 
+						responseDataType: "jsonp", 
+					});
+					ds.dataBind();			
+				});
+          ]]></codeSamples>
+        </option>
+        <option name="responseTotalRecCountKey" type="string" defValue="null" inherited="true">
+          <description>バックエンド内のレコードの総数を指定する応答内のプロパティ (ページングに必要です)。</description>
+          <codeSamples><![CDATA[ 
+                 var ds = new $.ig.TreeHierarchicalDataSource({
+ 	                type: "json",
+ 	                dataSource: adventureWorks,
+ 	                responseDataKey: "Records",
+ 	                responseTotalRecCountKey: "1024"
+                 });
+          ]]></codeSamples>
+        </option>
+        <option name="rowAdded" type="function" defValue="null" inherited="true">
+          <description>行が追加されたときに呼び出される関数。<![CDATA[<br/>]]>			関数は最初の引数に項目を、2 番目の引数に dataSource を取ります。<![CDATA[<br/>]]>			item.row を使用して、追加された行への参照を取得します。<![CDATA[<br/>]]>			item.rowId を使用して、行 ID を取得します。<![CDATA[<br/>]]>			dataSource を使用して、$.ig.DataSource への参照を取得します。</description>
+          <codeSamples><![CDATA[ 
+                $.ig.TreeHierarchicalDataSource({
+                        rowAdded: function (item, dataSource) {…}    
+                     });
+          ]]></codeSamples>
+        </option>
+        <option name="rowDeleted" type="function" defValue="null" inherited="true">
+          <description>行が削除されたときに呼び出される関数。<![CDATA[<br/>]]>			item.row を使用して、削除された行への参照を取得します。<![CDATA[<br/>]]>			item.rowId を使用して、行 ID を取得します。<![CDATA[<br/>]]>			item.rowIndex を使用して、行インデックスを取得します。<![CDATA[<br/>]]>			dataSource を使用して、$.ig.DataSource への参照を取得します。</description>
+          <codeSamples><![CDATA[ 
+                $.ig.TreeHierarchicalDataSource({
+                        rowDeleted: function (item, dataSource) {…}    
+                     });
+          ]]></codeSamples>
+        </option>
+        <option name="rowInserted" type="function" defValue="null" inherited="true">
+          <description>行が挿入されたときに呼び出される関数。<![CDATA[<br/>]]>			関数は最初の引数に項目を、2 番目の引数に dataSource を取ります。<![CDATA[<br/>]]>			item.row を使用して、挿入された行への参照を取得します。<![CDATA[<br/>]]>			item.rowId を使用して、行 ID を取得します。<![CDATA[<br/>]]>			item.rowIndex を使用して、行インデックスを取得します。<![CDATA[<br/>]]>			dataSource を使用して、$.ig.DataSource への参照を取得します。</description>
+          <codeSamples><![CDATA[ 
+                $.ig.TreeHierarchicalDataSource({
+                        rowInserted: function (item, dataSource) {…}    
+                     });
+        ]]></codeSamples>
+        </option>
+        <option name="rowUpdated" type="function" defValue="null" inherited="true">
+          <description>行が更新 (編集) されたときに呼び出される関数。 <![CDATA[<br/>]]>			関数は最初の引数に項目を、2 番目の引数に dataSource を取ります。<![CDATA[<br/>]]>			item.rowIndex を使用して、行インデックスを取得します。<![CDATA[<br/>]]>			item.newRow を使用して、更新された行への参照を取得します。<![CDATA[<br/>]]>			item.oldRow を使用して、更新された行への参照を取得します。<![CDATA[<br/>]]>			dataSource を使用して、$.ig.DataSource への参照を取得します。</description>
+          <codeSamples><![CDATA[ 
+                $.ig.TreeHierarchicalDataSource({
+                        rowUpdated: function (item, dataSource) {…}    
+                     });
+          ]]></codeSamples>
+        </option>
+        <option name="schema" type="object" defValue="null" inherited="true">
+          <description>データのどのフィールドにバインドするかを定義するスキーマ オブジェクト。</description>
+          <codeSamples><![CDATA[ 
+				var jsonSchema = new $.ig.DataSchema("json", {fields:[ 
+				{name: "ProductID", type: "number"},
+				{name: "Name", type: "string"},
+				{name: "ProductNumber", type: "string"},
+				{name: "Color", type: "string"}, 
+				{name: "StandardCost", type: "string"}],  
+				searchField:"Records" });
+			
+				ds = new $.ig.TreeHierarchicalDataSource({type: "json", dataSource: jsonData, schema: jsonSchema});
+				ds.dataBind();	
+          ]]></codeSamples>
+        </option>
+        <option name="serializeTransactionLog" type="bool" defValue="true" inherited="true">
+          <description>True の場合、リモート要求によってコミットが実行されると、更新された値のトランザクション ログ (もしあれば) を必ずシリアル化します。</description>
+          <codeSamples><![CDATA[ 
+                $.ig.TreeHierarchicalDataSource({
+                        serializeTransactionLog: false
+                     });
+          ]]></codeSamples>
+        </option>
+        <option name="sorting" type="object" defValue="{}" inherited="true">
+          <description>組み込みの並べ替え機能に関連する設定。</description>
+          <codeSamples><![CDATA[ 
+          		$(window).load(function () {
+					ds = new $.ig.TreeHierarchicalDataSource({
+						type: "json", 
+						dataSource: adventureWorks, 
+                        sorting: {
+                            type: "local",
+                            caseSensitive: true
+                        }   
+					});
+					
+					ds.dataBind();			
+				});	
+          ]]></codeSamples>
+          <children>
+            <option name="applyToAllData" type="bool" defValue="true">
+              <description>並べ替えタイプがローカルの場合、applyToAllData が True であると、並べ替えは、ローカルに存在するデータ ソース全体に対して実行されます。そうでない場合は、現在の dataView に対して実行されます。並べ替えのタイプがリモートの場合、この設定は効果がありません。</description>
+              <codeSamples><![CDATA[ 
+                jsonDs = new $.ig.TreeHierarchicalDataSource({
+                sorting: { 
+                    type: "local", 
+                    applyToAllData: true
+                }, 
+                dataSource: jsonData 
+            }).dataBind();
+              ]]></codeSamples>
+            </option>
+            <option name="caseSensitive" type="bool" defValue="false">
+              <description>並べ替えが大文字と小文字を区別するかどうかを指定します。ローカルの並べ替えでのみ操作します。</description>
+              <codeSamples><![CDATA[ 
+                        $(window).load(function () {
+					        ds = new $.ig.TreeHierarchicalDataSource({
+						        type: "json", 
+						        dataSource: adventureWorks, 
+                                sorting: {
+                                    type: "local",
+                                    caseSensitive: true
+                                }   
+					        });
+					
+					        ds.dataBind();			
+				        });              
+              ]]></codeSamples>
+            </option>
+            <option name="compareFunc" type="object" defValue="null">
+              <description>カスタムの比較並べ替え関数。次の引数を受けとります: フィールド、スキーマ、並べ替えが昇順かどうかを示すブール値、変換関数 (customConvertFunc オプションを確認する必要があります)。値が等しい場合、値 0 を返します。val1 &amp;gt; val2 の場合、値 0 を返します。val1 &amp;lt; val2 の場合、値 -1 を返します。</description>
+              <codeSamples><![CDATA[ 
+                                  var render = function (success, error) {
+		                    if (success) {
+                          var template = "<tr><td>${Name}</td><td>${Price}</td><td>${Rating}</td></tr>",
+                          resultHtml = $.ig.tmpl(template, ds.dataView());
+                          $("#table").html(resultHtml);
+		                    } else {
+			                    alert(error);
+		                    }
+	                    }
+
+                    var myCompareFunc = function (fields, schema, reverse, convertf) {
+		                    return function (val1, val2) {
+			                    if (val1.Price > val2.Price) {
+				                    return 1;
+			                    }
+
+			                    if (val1.Price < val2.Price) {
+				                    return -1;
+			                    }
+
+			                    return 0;
+		                    }
+	                    }
+
+                    var ds;
+                    $(window).load(function () {
+	                    var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+	                    ds = new $.ig.TreeHierarchicalDataSource({
+		                    callback: render,
+		                    dataSource: url,
+		                    schema: {
+			                    fields: [{
+				                    name: "Name"
+			                    }, {
+				                    name: "Price"
+			                    }, {
+				                    name: "Rating"
+			                    }],
+			                    searchField: "d"
+		                    },
+		                    responseDataKey: "d",
+		                    responseDataType: "jsonp",
+		                    sorting: {
+			                    type: "local",
+			                    compareFunc: myCompareFunc,
+			                    defaultFields: [{
+				                    fieldName: "Price"
+			                    }]
+		                    }
+	                    });
+	                    ds.dataBind();
+                    });
+              ]]></codeSamples>
+            </option>
+            <option name="customConvertFunc" type="object" defValue="null">
+              <description>カスタム データ値の変換関数 (並べ替え関数から呼び出されます)。データ セルの値および列キーを受け取り、変換された値を返します。</description>
+              <codeSamples><![CDATA[ 
+                    var render = function (success, error) {
+		                    if (success) {
+                          var template = "<tr><td>${Name}</td><td>${Price}</td><td>${Rating}</td></tr>",
+                          resultHtml = $.ig.tmpl(template, ds.dataView());
+                          $("#table").html(resultHtml);
+		                    } else {
+			                    alert(error);
+		                    }
+	                    }
+
+                    var myCompareFunc = function (fields, schema, reverse, convertf) {
+		                    return function (obj1, obj2) {
+			                    a = convertf(obj1);
+			                    b = convertf(obj2);
+
+			                    if (a > b) {
+				                    return 1;
+			                    }
+
+			                    if (a < b) {
+				                    return -1;
+			                    }
+
+			                    return 0;
+		                    }
+	                    }
+
+                    var myCustomConvertFunc = function (obj) {
+		                    return obj.Price;
+	                    }
+
+                    var ds;
+                    $(window).load(function () {
+	                    var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+	                    ds = new $.ig.TreeHierarchicalDataSource({
+		                    callback: render,
+		                    dataSource: url,
+		                    schema: {
+			                    fields: [{
+				                    name: "Name"
+			                    }, {
+				                    name: "Price"
+			                    }, {
+				                    name: "Rating"
+			                    }],
+			                    searchField: "d"
+		                    },
+		                    responseDataKey: "d",
+		                    responseDataType: "jsonp",
+		                    sorting: {
+			                    type: "local",
+			                    compareFunc: myCompareFunc,
+			                    customConvertFunc: myCustomConvertFunc,
+			                    defaultFields: [{
+				                    fieldName: "Price"
+			                    }]
+		                    }
+	                    });
+	                    ds.dataBind();
+                    });
+              ]]></codeSamples>
+            </option>
+            <option name="customFunc" type="object" defValue="null">
+              <description>文字列または関数オブジェクトを指すことができるカスタムの並べ替え関数。関数が呼び出されると、次の引数が渡されます: データ配列、フィールド (フィールド定義の配列)、方向 ("asc" または "desc")。関数は並べ替えられたデータ配列を返す必要があります。</description>
+              <codeSamples><![CDATA[ 
+                    var render = function (success, error) {
+		                    if (success) {
+                          var template = "<tr><td>${Name}</td><td>${Price}</td><td>${Rating}</td></tr>",
+                          resultHtml = $.ig.tmpl(template, ds.dataView());
+                          $("#table").html(resultHtml);
+		                    } else {
+			                    alert(error);
+		                    }
+	                    }
+
+                    var myCustomFunc = function (data, fields, direction) {
+		                    function myCompareFunc(obj1, obj2) {
+			                    if (direction == "desc") {
+				                    return obj2[fields[0].fieldName] - obj1[fields[0].fieldName];
+			                    }
+
+			                    return obj1[fields[0].fieldName] - obj2[fields[0].fieldName];
+		                    }
+		                    var result = data.sort(myCompareFunc);
+		                    return result;
+	                    }
+
+                    var ds;
+                    $(window).load(function () {
+	                    var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+	                    ds = new $.ig.TreeHierarchicalDataSource({
+		                    callback: render,
+		                    dataSource: url,
+		                    schema: {
+			                    fields: [{
+				                    name: "Name"
+			                    }, {
+				                    name: "Price"
+			                    }, {
+				                    name: "Rating"
+			                    }],
+			                    searchField: "d"
+		                    },
+		                    responseDataKey: "d",
+		                    responseDataType: "jsonp",
+		                    sorting: {
+			                    type: "local",
+			                    customFunc: myCustomFunc,
+			                    defaultFields: [{
+				                    fieldName: "Price"
+			                    }],
+			                    defaultDirection: "desc"
+		                    }
+	                    });
+	                    ds.dataBind();
+                    });
+              ]]></codeSamples>
+            </option>
+            <option name="defaultDirection" type="enumeration" defValue="none">
+              <choices>
+                <choice name="none" type="string">
+                  <description>
+                  </description>
+                </choice>
+                <choice name="asc" type="string">
+                  <description>
+                  </description>
+                </choice>
+                <choice name="desc" type="string">
+                  <description>
+                  </description>
+                </choice>
+              </choices>
+              <description>並べ替えの方向。</description>
+              <codeSamples><![CDATA[ 
+            jsonDs = new $.ig.TreeHierarchicalDataSource({
+                sorting: { 
+                    type: "local", 
+                    defaultDirection: "asc" 
+                }, 
+                dataSource: jsonData 
+            }).dataBind();
+              ]]></codeSamples>
+            </option>
+            <option name="defaultFields" type="array" elementType="object" defValue="[]">
+              <description>defaultDirection が "none" でなく、defaultFields が指定されている場合、dataBind() のすぐ後に、データは最初に適宜並べ替えられます。</description>
+              <codeSamples><![CDATA[ 
+	                var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+	                var ds = new $.ig.TreeHierarchicalDataSource({
+		                callback: render,
+		                dataSource: url,
+		                schema: {
+			                fields: [{
+				                name: "Name"
+			                }, {
+				                name: "Price"
+			                }, {
+				                name: "Rating"
+			                }],
+			                searchField: "d"
+		                },
+		                responseDataKey: "d",
+		                responseDataType: "jsonp",
+		                sorting: {
+			                type: "local",
+			                defaultFields: [{
+				                fieldName: "Price"
+			                }]
+		                }
+	                });
+              ]]></codeSamples>
+            </option>
+            <option name="expressions" type="array" elementType="object" defValue="[]">
+              <description>並べ替えの式のリスト。次のキー (およびそれぞれの値) で構成されます: fieldName、direction、および compareFunc (オプション)。</description>
+              <codeSamples><![CDATA[ 
+			ds = new $.ig.TreeHierarchicalDataSource({
+                callback: render, 
+                dataSource: url, 
+			    localSchemaTransform: false, 
+                responseDataKey: "d",			
+			    sorting: {
+                    expressions:[
+                        {
+                            fieldName:"Rating", 
+                            dir:"asc"}, 
+                        {
+                            fieldName:"Price", dir:"asc"
+                        }
+                    ]},
+			});
+			
+			ds.dataBind();
+              ]]></codeSamples>
+            </option>
+            <option name="exprString" type="string" defValue="">
+              <description>式よりも優先される「SQL ライクな」エンコードされた式の文字列です。sort() を参照してください。例: col2 &amp;gt; 100 ORDER BY asc。</description>
+              <codeSamples><![CDATA[ 
+            function sortRemote() {			
+			    ds.settings.sorting.type = "remote";
+			
+			    // remote sort
+			    ds.settings.sorting.exprString = "GNP " + dir;
+			    ds.dataBind();			
+		    }
+              ]]></codeSamples>
+            </option>
+            <option name="sortUrlAscValueKey" type="string" defValue="null">
+              <description>昇順の並べ替えの URL パラメーター値。デフォルトは null で、OData 規則を使用します。</description>
+              <codeSamples><![CDATA[ 
+	                var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+	                var ds = new $.ig.TreeHierarchicalDataSource({
+		                callback: render,
+		                dataSource: url,
+		                schema: {
+			                fields: [{
+				                name: "Name"
+			                }, {
+				                name: "Price"
+			                }, {
+				                name: "Rating"
+			                }],
+			                searchField: "d"
+		                },
+		                responseDataKey: "d",
+		                responseDataType: "jsonp",
+		                sorting: {
+			                type: "local",
+			                sortUrlAscValueKey: "mySortUrlAscValueKey"
+		                }
+	                });
+              ]]></codeSamples>
+            </option>
+            <option name="sortUrlDescValueKey" type="string" defValue="null">
+              <description>降順の並べ替えの URL パラメーター値。デフォルトは null で、OData 規則を使用します。</description>
+              <codeSamples><![CDATA[ 
+	                var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+	                var ds = new $.ig.TreeHierarchicalDataSource({
+		                callback: render, 
+		                dataSource: url,
+		                schema: {
+			                fields: [
+				                {name: "Name"}, 
+				                {name: "Price"}, 
+				                {name: "Rating"}
+			                ], 
+			                searchField: "d"
+		                },
+		                responseDataKey: "d", 
+		                responseDataType: "jsonp",
+		                sorting: {
+			                type: "local",
+			                sortUrlDescValueKey: "mySortUrlDescValueKey"
+		                }  
+	                });
+              ]]></codeSamples>
+            </option>
+            <option name="sortUrlKey" type="string" defValue="null">
+              <description>並べ替えの式を URL 内でエンコードする方法を指定する URL パラメーター名。デフォルトは null で、OData 規則を使用します。</description>
+              <codeSamples><![CDATA[ 
+	                var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+	                var ds = new $.ig.TreeHierarchicalDataSource({
+		                callback: render, 
+		                dataSource: url,
+		                schema: {
+			                fields: [
+				                {name: "Name"}, 
+				                {name: "Price"}, 
+				                {name: "Rating"}
+			                ], 
+			                searchField: "d"
+		                },
+		                responseDataKey: "d", 
+		                responseDataType: "jsonp",
+		                sorting: {
+			                type: "local",
+			                sortUrlKey: "mySortUrlKey"
+		                }  
+	                });
+              ]]></codeSamples>
+            </option>
+            <option name="type" type="enumeration" defValue="remote">
+              <choices>
+                <choice name="remote" type="string">
+                  <description>
+                  </description>
+                </choice>
+                <choice name="local" type="string">
+                  <description>
+                  </description>
+                </choice>
+              </choices>
+              <description>並べ替えをローカルで適用するかリモートで (リモート要求によって) 適用するかを指定します。</description>
+              <codeSamples><![CDATA[ 
+                        $(window).load(function () {
+					        ds = new $.ig.TreeHierarchicalDataSource({
+						        type: "json", 
+						        dataSource: adventureWorks, 
+                                sorting: {
+                                    type: "local",
+                                    caseSensitive: true
+                                }   
+					        });
+					
+					        ds.dataBind();			
+				        });	
+              ]]></codeSamples>
+            </option>
+          </children>
+        </option>
+        <option name="summaries" type="object" defValue="{}" inherited="true">
+          <description>組み込みの集計機能に関連する設定。</description>
+          <codeSamples><![CDATA[ 
+                var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+	            var ds = new $.ig.TreeHierarchicalDataSource({
+		            callback: render,
+		            dataSource: url,
+		            schema: {
+			            fields: [{
+				            name: "Name"
+			            }, {
+				            name: "Price"
+			            }, {
+				            name: "Rating"
+			            }],
+			            searchField: "d"
+		            },
+		            responseDataKey: "d",
+		            responseDataType: "jsonp",
+		            summaries: {
+			            type: "remote",
+			            columnSettings: [{
+				            columnKey: "Price",
+				            allowSummaries: false,
+				            summaryOperands: [{
+					            type: "count",
+					            active: true,
+					            order: 0
+				            }]
+			            }],
+			            summariesResponseKey: "d"
+		            }
+	            });
+          ]]></codeSamples>
+          <children>
+            <option name="columnSettings" type="array" elementType="object" defValue="[]">
+              <description>カスタム集計オプションを列ごとに指定する列設定のリスト。</description>
+              <codeSamples><![CDATA[ 
+                    var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+                    var ds = new $.ig.TreeHierarchicalDataSource({
+	                    callback: render,
+	                    dataSource: url,
+	                    schema: {
+		                    fields: [{
+			                    name: "Name"
+		                    }, {
+			                    name: "Price"
+		                    }, {
+			                    name: "Rating"
+		                    }],
+		                    searchField: "d"
+	                    },
+	                    responseDataKey: "d",
+	                    responseDataType: "jsonp",
+	                    summaries: {
+		                    columnSettings: [{
+			                    columnKey: "Price",
+			                    allowSummaries: false,
+			                    summaryOperands: [{
+				                    type: "count",
+				                    active: true,
+				                    order: 0
+			                    }]
+		                    }]
+	                    }
+
+                    });
+              ]]></codeSamples>
+            </option>
+            <option name="summariesResponseKey" type="string" defValue="summaries">
+              <description>集計の応答からデータを取得するキー。集計がリモートの場合のみに使用されます。</description>
+              <codeSamples><![CDATA[ 
+                    var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+                    var ds = new $.ig.TreeHierarchicalDataSource({
+	                    callback: render,
+	                    dataSource: url,
+	                    schema: {
+		                    fields: [{
+			                    name: "Name"
+		                    }, {
+			                    name: "Price"
+		                    }, {
+			                    name: "Rating"
+		                    }],
+		                    searchField: "d"
+	                    },
+	                    responseDataKey: "d",
+	                    responseDataType: "jsonp",
+	                    summaries: {
+		                    summariesResponseKey: "d"
+	                    }
+
+                    });
+              ]]></codeSamples>
+            </option>
+            <option name="summaryExecution" type="enumeration" defValue="afterfilteringandpaging">
+              <choices>
+                <choice name="priortofilteringandpaging" type="string">
+                  <description>
+                  </description>
+                </choice>
+                <choice name="afterfilteringbeforepaging" type="string">
+                  <description>
+                  </description>
+                </choice>
+                <choice name="afterfilteringandpaging" type="string">
+                  <description>
+                  </description>
+                </choice>
+              </choices>
+              <description>いつ集計値を計算するかを決定します。</description>
+              <codeSamples><![CDATA[ 
+                    var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+                    var ds = new $.ig.TreeHierarchicalDataSource({
+	                    callback: render,
+	                    dataSource: url,
+	                    schema: {
+		                    fields: [{
+			                    name: "Name"
+		                    }, {
+			                    name: "Price"
+		                    }, {
+			                    name: "Rating"
+		                    }],
+		                    searchField: "d"
+	                    },
+	                    responseDataKey: "d",
+	                    responseDataType: "jsonp",
+	                    summaries: {
+		                    summaryExecution: "priortofilteringandpaging"
+	                    }
+
+                    });
+              ]]></codeSamples>
+            </option>
+            <option name="summaryExprUrlKey" type="string" defValue="summaries">
+              <description>応答からデータを取得する URL キー。集計がリモートの場合のみに使用されます。</description>
+              <codeSamples><![CDATA[ 
+                    var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+                    var ds = new $.ig.TreeHierarchicalDataSource({
+	                    callback: render,
+	                    dataSource: url,
+	                    schema: {
+		                    fields: [{
+			                    name: "Name"
+		                    }, {
+			                    name: "Price"
+		                    }, {
+			                    name: "Rating"
+		                    }],
+		                    searchField: "d"
+	                    },
+	                    responseDataKey: "d",
+	                    responseDataType: "jsonp",
+	                    summaries: {
+		                    summaryExprUrlKey: "mySummaries"
+	                    }
+                    });
+              ]]></codeSamples>
+            </option>
+            <option name="type" type="enumeration" defValue="remote">
+              <choices>
+                <choice name="remote" type="string">
+                  <description>リモート要求が完了し、URL パラメーターがエンコードされました。</description>
+                </choice>
+                <choice name="local" type="string">
+                  <description>データはクライアント側でページングされます。</description>
+                </choice>
+              </choices>
+              <description>集計をローカルまたはリモートで (リモート要求によって) 適用するかを指定します。</description>
+              <codeSamples><![CDATA[ 
+              	    var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+	                var ds = new $.ig.TreeHierarchicalDataSource({
+		                callback: render,
+		                dataSource: url,
+		                schema: {
+			                fields: [{
+				                name: "Name"
+			                }, {
+				                name: "Price"
+			                }, {
+				                name: "Rating"
+			                }],
+			                searchField: "d"
+		                },
+		                responseDataKey: "d",
+		                responseDataType: "jsonp",
+		                summaries: {
+			                type: "remote"
+		                }
+	                });
+              ]]></codeSamples>
+            </option>
+          </children>
+        </option>
+        <option name="treeDS" type="object" defValue="{}">
+          <description>ツリー固有データ ソースの設定を構成します。</description>
+          <codeSamples><![CDATA[ 
+            var ds = new $.ig.TreeHierarchicalDataSource({
+                dataSource: products,
+                treeDS: {
+                    childDataKey: "Products",
+                    initialExpandDepth: 10,
+                    propertyDataLevel: "dataLevel"
+                }
+            });
+            ]]></codeSamples>
+          <children>
+            <option name="childDataKey" type="string" defValue="null">
+              <description>階層データ ソースの子データの配列のプロパティ名。</description>
+              <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            treeDS: {
+                childDataKey: "Products"
+            }
+        });
+              ]]></codeSamples>
+            </option>
+            <option name="customEncodeUrlFunc" type="function" defValue="null">
+              <description>レコードの展開/縮小などの操作でサーバーからデータを要求する場合、呼び出すカスタム関数を指定します。設定される場合、関数はエンコードされた URL を返します。パラメーターはデータ レコード (型: object) および展開 (型: bool)。</description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+            </option>
+            <option name="dataSourceUrl" type="string" defValue="null">
+              <description>リモート URL をデータ ソースとして指定します。そこから AJAX コール ($.ajax) を使用してデータが取得されます。</description>
+              <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            treeDS: {
+                dataSourceUrl: "/api/products"
+            }
+        });
+              ]]></codeSamples>
+            </option>
+            <option name="enableRemoteLoadOnDemand" type="bool" defValue="false">
+              <description>データがリモート サーバーからオンデマンドで読み込まれるかどうかを指定します。デフォルトは False です。</description>
+              <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            treeDS: {
+                dataSourceUrl: "/api/products",
+                enableRemoteLoadOnDemand: true
+            }
+        });
+              ]]></codeSamples>
+            </option>
+            <option name="filtering" type="object" defValue="{}">
+              <description>データ ソースのフィルター設定を構成します。</description>
+              <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            filtering: {
+              enabled: true,
+              type: "local"
+            },
+            treeDS: {
+                filtering: {
+                    displayMode: "showWithAncestorsAndDescendants"
+                }
+            }
+        });
+              ]]></codeSamples>
+              <children>
+                <option name="displayMode" type="enumeration" defValue="showWithAncestors">
+                  <choices>
+                  </choices>
+                  <description>displayMode が showWithAncestorsAndDescendants の場合、子レコードがフィルター条件と一致しなくても、フィルター条件と一致するすべてのレコードおよびその子レコードを表示します。displayMode が showWithAncestors の場合、フィルター条件と一致するレコードのみを表示し、子レコードがフィルター条件と一致しない場合、子レコードを表示しません。</description>
+                  <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            filtering: {
+              enabled: true,
+              type: "local"
+            },
+            treeDS: {
+                filtering: {
+                    displayMode: "showWithAncestorsAndDescendants"
+                }
+            }
+        });
+                  ]]></codeSamples>
+                </option>
+                <option name="fromLevel" type="number" defValue="0">
+                  <description>フィルターの適用を開始するデータ バインドされたレベルを指定します。0 は最初のレベルです。</description>
+                  <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            filtering: {
+              enabled: true,
+              type: "local"
+            },
+            treeDS: {
+                filtering: {
+                    fromLevel: 1
+                }
+            }
+        });
+                  ]]></codeSamples>
+                </option>
+                <option name="matchFiltering" type="string" defValue="__matchFiltering">
+                  <description>フィルター データ ソースのプロパティ。dataRecord オブジェクトのプロパティの名前。dataRow がフィルター条件と一致するかどうかを示します。フィルターが適用される場合のみに使用されます。</description>
+                  <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            filtering: {
+              enabled: true,
+              type: "local"
+            },
+            treeDS: {
+                filtering: {
+                    matchFiltering: "isFiltered"
+                }
+            }
+        });
+                  ]]></codeSamples>
+                </option>
+                <option name="toLevel" type="number" defValue="-1">
+                  <description>フィルターの適用を開始するデータ バインドされたレベルを指定します。-1 の場合、フィルターは最後のデータ バインドされたレベルに適用されます。</description>
+                  <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            filtering: {
+              enabled: true,
+              type: "local"
+            },
+            treeDS: {
+                filtering: {
+                    toLevel: 5
+                }
+            }
+        });
+                  ]]></codeSamples>
+                </option>
+              </children>
+            </option>
+            <option name="foreignKey" type="string" defValue="null">
+              <description>自己参照フラット データ ソースで使用される一意識別子。フラット データ ソースの間の関係を作成するために primaryKey と使用されます。</description>
+              <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            treeDS: {
+                foreignKey: "ParentID"
+            }
+        });
+              ]]></codeSamples>
+            </option>
+            <option name="initialExpandDepth" type="number" defValue="-1">
+              <description>初回の描画時にツリー グリッドが展開される深さを指定します。すべての行を展開するには、値を -1 に設定します。デフォルトは -1 です。</description>
+              <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            treeDS: {
+                initialExpandDepth: 5
+            }
+        });
+              ]]></codeSamples>
+            </option>
+            <option name="initialFlatDataView" type="bool" defValue="false">
+              <description>TRUE に設定される場合、データ ソースが正規化し、変換される (dataLevel および展開状態が設定される) ことが予想されます。データ ソースは flatDataView として使用されます。ページングがリモートで、ページング モードが allLevels、または機能がリモート (返された結果の処理がサーバーで実行される) の場合に使用されます。</description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+            </option>
+            <option name="paging" type="object" defValue="{}">
+              <description>データ ソースのページング設定を構成します。</description>
+              <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            paging: {
+                enabled : true, 
+                pageSize:10, 
+                type: "local" 
+            },
+            treeDS: {
+                paging: {
+                  mode: "allLevels"
+                }
+            }
+        });
+              ]]></codeSamples>
+              <children>
+                <option name="contextRowMode" type="enumeration" defValue="none">
+                  <choices>
+                    <choice name="none" type="string">
+                      <description>コンテキスト行を描画しません。</description>
+                    </choice>
+                    <choice name="parent" type="string">
+                      <description>直接の親行の読み取り専用表現を描画します。</description>
+                    </choice>
+                    <choice name="breadcrumb" type="string">
+                      <description>すべての先祖のフル パスを表す読み取り専用ブレッドクラム トレイルを描画します。</description>
+                    </choice>
+                  </choices>
+                  <description>データが次のページにオーバーフローする場合、リーフ レベル行のコンテキストを説明するモードが複数あります。mode オプションが rootLevelOnly の場合、コンテキスト行は常に contextRowRootText オプションの値を表示します。</description>
+                  <codeSamples><![CDATA[  ]]></codeSamples>
+                </option>
+                <option name="mode" type="enumeration" defValue="rootLevelOnly">
+                  <choices>
+                    <choice name="allLevels" type="string">
+                      <description>ページングで表示されているすべてのレコードを含みます。</description>
+                    </choice>
+                  </choices>
+                  <description>ページング モードを取得または設定します。</description>
+                  <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            paging: {
+                enabled : true, 
+                pageSize:10, 
+                type: "local" 
+            },
+            treeDS: {
+                paging: {
+                  mode: "allLevels"
+                }
+            }
+        });
+                  ]]></codeSamples>
+                </option>
+              </children>
+            </option>
+            <option name="persistExpansionStates" type="bool" defValue="false">
+              <description>True の場合、内部リストで展開状態を保存し、サーバーに送信します。REST アーキテクチャの主な制約である状態なしの操作を対象とし、クライアント固有のデータ (展開状態など) はサーバーに保存されるべきではありません。</description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+            </option>
+            <option name="propertyDataLevel" type="string" defValue="__ig_options.dataLevel">
+              <description>階層のレベルを指定するプロパティの名前。デフォルト値は __ig_options.dataLevel です。</description>
+              <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            treeDS: {
+              propertyDataLevel: "_dataLevel"
+            }
+        });
+              ]]></codeSamples>
+            </option>
+            <option name="propertyExpanded" type="string" defValue="__ig_options.expanded">
+              <description>データ項目の展開状態を指定するプロパティの名前。デフォルト値は __ig_options.expanded です。</description>
+              <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            treeDS: {
+              propertyExpanded: "_expanded"
+            }
+        });
+              ]]></codeSamples>
+            </option>
+            <option name="requestDataCallback" type="function" defValue="null">
+              <description>データのリモート要求が完了したときに呼び出すカスタム関数を指定します。</description>
+              <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            treeDS: {
+              dataSourceUrl: "/api/products",
+              requestDataCallback: function () {
+
+              }
+            }
+        });
+              ]]></codeSamples>
+            </option>
+            <option name="requestDataErrorCallback" type="function" defValue="null">
+              <description>データのリモート要求がエラーで完了したときに呼び出すカスタム関数を指定します。</description>
+              <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            treeDS: {
+              dataSourceUrl: "/api/products",
+              requestDataErrorCallback: function () {
+
+              }
+            }
+        });
+              ]]></codeSamples>
+            </option>
+            <option name="requestDataSuccessCallback" type="function" defValue="null">
+              <description>データのリモート要求が正常に完了したときに呼び出すカスタム関数を指定します。</description>
+              <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            treeDS: {
+        dataSourceUrl: "/api/products",
+        requestDataSuccessCallback: function () {
+        
+        }
+            }
+        });
+              ]]></codeSamples>
+            </option>
+            <option name="sorting" type="object" defValue="{}">
+              <description>データ ソースの並べ替え設定を構成します。</description>
+              <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            treeDS: {
+                sorting: {
+          fromLevel: 1,
+          toLevel: 5
+        }
+            }
+        });
+              ]]></codeSamples>
+              <children>
+                <option name="fromLevel" type="number" defValue="0">
+                  <description>並べ替えの適用を開始するデータ バインドされたレベルを指定します。0 は最初のレベルです。</description>
+                  <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            treeDS: {
+                sorting: {
+          fromLevel: 1,
+          toLevel: 5
+        }
+            }
+        });
+                  ]]></codeSamples>
+                </option>
+                <option name="toLevel" type="number" defValue="-1">
+                  <description>並べ替えの適用を開始するデータ バインドされたレベルを指定します。-1 の場合、並べ替えは最後のデータ バインドされたレベルに適用されます。</description>
+                  <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            treeDS: {
+                sorting: {
+          fromLevel: 1,
+          toLevel: 5
+        }
+            }
+        });
+                  ]]></codeSamples>
+                </option>
+              </children>
+            </option>
+          </children>
+        </option>
+        <option name="type" type="enumeration" defValue="unknown" inherited="true">
+          <choices>
+            <choice name="json" type="string">
+              <description>データソースが、既に評価済みの JSON (JavaScript オブジェクト/配列) であるか、または JSON に対して評価できる文字列であるかを指定します。</description>
+            </choice>
+            <choice name="xml" type="string">
+              <description>データソースが、XML Document オブジェクト、または XML に対して評価できる文字列であるかを指定します。</description>
+            </choice>
+            <choice name="unknown" type="string">
+              <description>データ ソースが不明なタイプであることを指定します。その場合、それは分析され、可能な場合は自動的に検出されます。</description>
+            </choice>
+            <choice name="array" type="string">
+              <description>データ ソースがオブジェクトのシンプルな配列であることを指定します。</description>
+            </choice>
+            <choice name="function" type="string">
+              <description>データ ソースが関数を指していることを指定します。データ バインド中、関数が呼び出され、結果はオブジェクトの配列であると見なされます。</description>
+            </choice>
+            <choice name="htmlTableString" type="string">
+              <description>データ ソースが HTML テーブルを表す文字列を指していることを指定します。</description>
+            </choice>
+            <choice name="htmlTableId" type="string">
+              <description>データ ソースが、ページに読み込まれた HTML Table 要素の ID を指していることを指定します。</description>
+            </choice>
+            <choice name="htmlTableDom" type="string">
+              <description>データ ソースは TABLE タイプの DOM オブジェクトを指しています。</description>
+            </choice>
+            <choice name="invalid" type="string">
+              <description>データ ソースが分析され (タイプが不明な場合)、タイプを検出できない場合は常に設定します。</description>
+            </choice>
+            <choice name="remoteUrl" type="string">
+              <description>データ ソースが、そこから AJAX コール ($.ajax) を使ってデータが検索される、リモート URL を指していることを指定します。</description>
+            </choice>
+            <choice name="htmlListDom" type="string">
+              <description>データ ソースは UL/OL タイプの DOM オブジェクトを指しています。</description>
+            </choice>
+            <choice name="htmlSelectDom" type="string">
+              <description>データ ソースは SELECT タイプの DOM オブジェクトを指しています。</description>
+            </choice>
+            <choice name="empty" type="string">
+              <description>
+              </description>
+            </choice>
+          </choices>
+          <description>データ ソースのタイプ。</description>
+          <codeSamples>
+            <![CDATA[ 
+				$(window).load(function () {			
+					var url = "http://odata.netflix.com/Catalog/Titles?$format=json&$callback=?"; 
+					ds = new $.ig.TreeHierarchicalDataSource({
+						type: "remoteUrl", 
+						callback: render, 
+						dataSource: url, 
+						schema: oDataSchema, 
+						responseDataKey : "d.results", 
+						responseDataType: "jsonp", 
+					});
+					ds.dataBind();			
+				});
+          ]]></codeSamples>
+        </option>
+        <option name="updateUrl" type="string" defValue="null" inherited="true">
+          <description>更新するリモート URL を指定します。saveChages() が呼び出されると、これに対してすぐにAJAX リクエストが実行されます。</description>
+          <codeSamples>
+            <![CDATA[ 
+	            var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+	            var ds = new $.ig.TreeHierarchicalDataSource({
+		            callback: render,
+		            dataSource: url,
+		            schema: {
+			            fields: [{
+				            name: "Name"
+			            }, {
+				            name: "Price"
+			            }, {
+				            name: "Rating"
+			            }],
+			            searchField: "d"
+		            },
+		            responseDataKey: "d",
+		            responseDataType: "jsonp",
+		            updateUrl: "http://example.com/myUpdateUrl/"
+
+	            });
+          ]]></codeSamples>
+        </option>
+        <option name="urlParamsEncoded" type="object" defValue="null" inherited="true">
+          <description>URL パラメーターがエンコードされた後に発生するイベント (リモート要求が実行されたとき)。関数名または関数オブジェクト自体を指すことができます。</description>
+          <codeSamples>
+            <![CDATA[ 
+                var render = function (success, error) {
+		                if (success) {
+                      var template = "<tr><td>${Name}</td><td>${Price}</td><td>${Rating}</td></tr>",
+                      resultHtml = $.ig.tmpl(template, ds.dataView());
+                      $("#table").html(resultHtml);
+		                } else {
+			                alert(error);
+		                }
+	                }
+
+                var myUrlParamsEncoded = function (item, params) {
+		                alert("myUrlParamsEncoded");
+	                }
+
+                var ds;
+                $(window).load(function () {
+	                var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+	                ds = new $.ig.TreeHierarchicalDataSource({
+		                callback: render,
+		                dataSource: url,
+		                schema: {
+			                fields: [{
+				                name: "Name"
+			                }, {
+				                name: "Price"
+			                }, {
+				                name: "Rating"
+			                }],
+			                searchField: "d"
+		                },
+		                responseDataKey: "d",
+		                responseDataType: "jsonp",
+		                urlParamsEncoded: myUrlParamsEncoded
+	                });
+	                ds.dataBind();
+                });
+          ]]></codeSamples>
+        </option>
+        <option name="urlParamsEncoding" type="object" defValue="null" inherited="true">
+          <description>URL パラメーターがエンコードされる前に発生するイベント。関数名または関数オブジェクト自体を指すことができます。</description>
+          <codeSamples>
+            <![CDATA[ 
+                var render = function (success, error) {
+		                if (success) {
+                      var template = "<tr><td>${Name}</td><td>${Price}</td><td>${Rating}</td></tr>",
+                      resultHtml = $.ig.tmpl(template, ds.dataView());
+                      $("#table").html(resultHtml);
+		                } else {
+			                alert(error);
+		                }
+	                }
+
+                var myUrlParamsEncoding = function (item, params) {
+		                alert("myUrlParamsEncoding");
+	                }
+
+                var ds;
+                $(window).load(function () {
+	                var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+	                ds = new $.ig.TreeHierarchicalDataSource({
+		                callback: render,
+		                dataSource: url,
+		                schema: {
+			                fields: [{
+				                name: "Name"
+			                }, {
+				                name: "Price"
+			                }, {
+				                name: "Rating"
+			                }],
+			                searchField: "d"
+		                },
+		                responseDataKey: "d",
+		                responseDataType: "jsonp",
+		                urlParamsEncoding: myUrlParamsEncoding
+	                });
+	                ds.dataBind();
+                });
+          ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+  </options>
+  <methods>
+    <method name="ig.TreeHierarchicalDataSource" isConstructor="true">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            callback: render,
+            treeDS: {
+                childDataKey: "Products",
+                initialExpandDepth: 10,
+                propertyDataLevel: "dataLevel"
+            }
+        });
+            ds.dataBind();
+      ]]></codeSamples>
+      <param name="options" type="object" optional="false">
+      </param>
+    </method>
+    <method name="addNode" inherited="true">
+      <description>ツリー データ ソースに新しいノードを追加します。コミットまたはロール バックできるトランザクションを作成します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="data" type="object" optional="false">			トランザクション データ。</param>
+    </method>
+    <method name="addRow" inherited="true">
+      <description>データ ソースに新しい行を追加します。コミットまたはロール バックできるトランザクションを作成します。</description>
+      <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            primaryKey: "ID",
+            treeDS: {
+                childDataKey: "Products"
+            }
+        });
+        ds.addRow(123, {
+            ID: 123,
+            Name: "CD Player",
+            Price: "40"
+        }, true);
+      ]]></codeSamples>
+      <param name="rowId" type="object" optional="false">			レコード キー - primaryKey (文字列) またはインデックス (数) です。</param>
+      <param name="rowObject" type="object" optional="false">			新しいレコード データ。</param>
+      <param name="autoCommit" type="bool" optional="false">			autoCommit が True の場合、データ ソースは自動的に更新され、トランザクションは蓄積されたトランザクション ログにそのまま格納されます。</param>
+      <returns returnType="object">			.作成されたトランザクション オブジェクト。</returns>
+    </method>
+    <method name="allTransactions" inherited="true">
+      <description>保留されているまたはデータ ソースにコミットされたすべてのトランザクション オブジェクトのリストを返します。</description>
+      <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            treeDS: {
+                childDataKey: "Products"
+            }
+        });
+        ds.dataBind();
+        ds.allTransactions();
+      ]]></codeSamples>
+      <returns returnType="array">			.</returns>
+    </method>
+    <method name="analyzeDataSource" inherited="true">
+      <description>dataSource 設定を解析し、データ ソースのタイプを自動的に決定します。データ ソースのタイプを返します。settings.type を参照してください。</description>
+      <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            treeDS: {
+                childDataKey: "Products"
+            }
+        });
+
+        ds.analyzeDataSource();
+      ]]></codeSamples>
+      <returns returnType="string">			.</returns>
+    </method>
+    <method name="clearLocalFilter">
+      <description>元のデータにリセットしてページングを適用すると、データ ビューに適用されるローカル フィルターをクリアします。</description>
+      <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            filtering: {
+              enabled: true,
+              type: "local"
+            },
+            treeDS: {
+                childDataKey: "Products"
+            }
+        });
+
+        ds.clearLocalFilter();
+      ]]></codeSamples>
+    </method>
+    <method name="clearLocalSorting" inherited="true">
+      <description>元のデータにリセットしてページングを適用すると、データ ビューに適用されるローカル並べ替えをクリアします。</description>
+      <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            treeDS: {
+                childDataKey: "Products"
+            }
+        });
+
+        ds.clearLocalSorting();
+      ]]></codeSamples>
+    </method>
+    <method name="clearMatchFiltering">
+      <description>フィルターされたデータ ソースのデータ レコード オブジェクトの __matchFiltering プロパティをクリアします。__matchFiltering プロパティは、レコードが指定したフィルター条件と一致するかどうかを決定します。</description>
+      <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            filtering: {
+              enabled: true,
+              type: "local"
+            },
+            treeDS: {
+                childDataKey: "Products"
+            }
+        });
+
+        ds.clearMatchFiltering();
+    ]]></codeSamples>
+      <param name="data" type="object" optional="true">			クリアするデータ オブジェクトの配列。設定されていない場合、現在のフィルター付きのデータ配列は使用されます。</param>
+    </method>
+    <method name="commit" inherited="true">
+      <description>ログにあるすべてのトランザクションについてデータ ソースを更新します。</description>
+      <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            treeDS: {
+                childDataKey: "Products"
+            }
+        });
+
+        ds.commit();
+      ]]></codeSamples>
+      <param name="id" type="number" optional="true">			コミットするトランザクションの ID。ID が指定されていない場合、すべてのトランザクションをデータ ソースにコミットします。</param>
+    </method>
+    <method name="data" inherited="true">
+      <description>ローカルのページング、並べ替え、フィルタリングなどを考慮せずに、すべてのバインドされたデータを返します。</description>
+      <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            treeDS: {
+                childDataKey: "Products"
+            }
+        });
+            ds.dataBind();
+    var data = ds.data();
+      ]]></codeSamples>
+      <returns returnType="object">			.</returns>
+    </method>
+    <method name="dataBind">
+      <description>現在のデータ ソースに対するデータ バインド。<![CDATA[<br/>]]>databinding は次のワークフローで機能します。<![CDATA[<br/>]]>1. databinding イベントが発生します。<![CDATA[<br/>]]>2. データ ソース タイプに応じて (analyzeDataSource() を参照)、以下を実行します。<![CDATA[<br/>]]>3. タイプが HtmlTable の場合、テーブルを解析して、データと dataView をそれぞれ設定します。<![CDATA[<br/>]]>タイプが Function の場合、それを呼び出し、Paging/Filtering/Sorting を適用し、この _dataView を設定します。デベロッパーが独自のページング、フィルタリング、または並べ替えを実行したい場合。<![CDATA[<br/>]]>その場合、PageIndexChanging や DataFiltering や ColumnSorting のクライアント側イベントを処理し、それらをキャンセルします。<![CDATA[<br/>]]>ページング、並べ替え、フィルタリングが無効の場合、この _data を使用して領域を節約します。<![CDATA[<br/>]]>データ ソースのタイプが RemoteUrl の場合、jQuery の $.ajax API を使用して、サービスに対するリモート要求をトリガーします。param() API を使用して、URL をエンコードします。<![CDATA[<br/>]]>データ ソースが無効な場合、例外をスローします。<![CDATA[<br/>]]>解析された実行時のデータ ソース タイプ、つまり、analyzeDataSource() の結果が Unknown の場合、<![CDATA[<br/>]]>settings.type の値は XML または JSON に設定されます。文字列の場合、JSON を評価し、XML を解析してオブジェクト ツリーを作成します。<![CDATA[<br/>]]>4. ここで、スキーマが提供されている場合、データを正規化または変換します。これは、追加のデータ型変換を意味します。<![CDATA[<br/>]]>5. 次に、OpType が Local の場合、データのページング、並べ替え、フィルタリングのいずれか、またはすべてを実行して結果をこの _dataView に格納します。<![CDATA[<br/>]]>6. databound イベントが発生します。<![CDATA[<br/>]]>.</description>
+      <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            treeDS: {
+                childDataKey: "Products"
+            }
+        });
+            ds.dataBind();
+      ]]></codeSamples>
+      <param name="callback" type="string" optional="true">			コールバック関数。</param>
+      <param name="callee" type="object" optional="true">			コールバックが実行される呼び出し先オブジェクト。何も指定しない場合、グローバル実行コンテキストを仮定します。</param>
+    </method>
+    <method name="dataSource" inherited="true">
+      <description>dataSource 設定を取得または設定します。指定したパラメーターがない場合、settings.dataSource を返します。</description>
+      <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            treeDS: {
+                childDataKey: "Products"
+            }
+        });
+        var dataSource = ds.dataSource();
+      ]]></codeSamples>
+      <param name="ds" type="object" optional="true">			.</param>
+      <returns returnType="object">			.</returns>
+    </method>
+    <method name="dataSummaries" inherited="true">
+      <description>集計データを返します。</description>
+      <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            treeDS: {
+                childDataKey: "Products"
+            }
+        });
+        var summaries = ds.dataSummaries();
+      ]]></codeSamples>
+      <returns returnType="object">			 *.</returns>
+    </method>
+    <method name="dataView" inherited="true">
+      <description>現在の正規化または変換され、ページング、フィルタリング、または並べ替えされたデータ、つまり dataView を返します。</description>
+      <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            treeDS: {
+                childDataKey: "Products"
+            }
+        });
+        ds.dataBind();
+        var view = ds.dataView();
+      ]]></codeSamples>
+      <returns returnType="array">			データ レコードの配列。</returns>
+    </method>
+    <method name="deleteRow">
+      <description>
+        データ ソースから行を削除します。
+      </description>
+      <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            treeDS: {
+                childDataKey: "Products"
+            }
+        });
+        ds.dataBind();
+        ds.deleteRow(15);
+      ]]></codeSamples>
+      <param name="rowId" type="object" optional="false">			レコード キー - primaryKey (文字列) またはインデックス (数) です。</param>
+      <param name="autoCommit" type="bool" optional="false">			autoCommit が True の場合、データ ソースは自動的に更新され、トランザクションは蓄積されたトランザクション ログにそのまま格納されます。</param>
+      <returns returnType="object">			作成されたトランザクション オブジェクト。</returns>
+    </method>
+    <method name="fields" inherited="true">
+      <description>フィールドのリストをデータ ソースに設定します。パラメーターが何も指定されていない場合、既存のフィールドのリストを単に返します。</description>
+      <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            treeDS: {
+                childDataKey: "Products"
+            }
+        });
+        ds.dataBind();
+        var fields = ds.fields();
+      ]]></codeSamples>
+      <param name="fields" type="object" optional="true">			フィールドは次の形式です: {key: 'fieldKey', dataType: 'string/number/date' }。</param>
+      <returns returnType="object">			パラメーターが何も指定されていない場合、既存のフィールドのリストを返します。</returns>
+    </method>
+    <method name="filter">
+      <description>データ ソースをローカルでフィルタリングします。リモートのフィルタリングは、dataBind() を呼び出し、settings.filtering.expressions を設定するだけで実行できます。結果 (フィルタリングされたデータ) を取得するには、dataView() を呼び出します。<![CDATA[<br/>]]>例: [{fieldName : "firstName", expr: "abc", cond: "StartsWith"}, {fieldName : "lastName"}]。<![CDATA[<br/>]]>例 2: [{fieldIndex : 1} , {fieldIndex : 2, expr: "a", cond : "contains"}]。<![CDATA[<br/>]]>expr は、"abc" などのフィルター用の式テキストまたは *test* などの正規表現です。<![CDATA[<br/>]]>cond は、startsWith、endsWith、contains、equals、doesNotEqual、doesNotContain などのフィルタリング条件です。<![CDATA[<br/>]]>expr が正規表現であることを検出すると、"cond" の部分は無視されます。<![CDATA[<br/>]]>.</description>
+      <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            filtering: {
+              enabled: true,
+              type: "local"
+            },
+            dataSource: products,
+            treeDS: {
+                childDataKey: "Products"
+            }
+        });
+        ds.dataBind();
+        ds.filter([{fieldName : "Name", expr: "Milk", cond: "Equals"}], "AND", true);
+      ]]></codeSamples>
+      <param name="fieldExpressions" type="object" optional="false">			フィールド式定義のリスト。</param>
+      <param name="boolLogic" type="object" optional="false">			ブール ロジック。許される値は、AND および OR です。</param>
+      <param name="keepFilterState" type="bool" optional="false">			keepFilterState を True に設定すると、前のフィルタリングの式を破棄しません。</param>
+      <param name="fieldExpressionsOnStrings" type="object" optional="false">フィールド式定義 (または AND/OR 演算子により分割される条件を持つ文字列 - "ID = 1 OR ID = 2" など) のリスト。適用されると、関連フィールドを文字列として使用し、文字列型に有効な条件のみを適用できます。
+      </param>
+    </method>
+    <method name="filteredData" inherited="true">
+      <description>ローカル フィルタリングが適用される場合、フィルター済みのデータを返します。フィルタリングが適用されないか、フィルター型が remote の場合、undefined を返します。</description>
+      <codeSamples>
+        <![CDATA[ 
+				ds = new $.ig.DataSource({
+					dataSource: products,
+					primaryKey: "ProductID",
+					filtering: {
+						type: "local",
+						caseSensitive: true,
+						applyToAllData: true
+					}
+				});
+
+				ds.dataBind();
+				//Get
+				var filteredData = ds.filteredData();
+			 ]]>
+      </codeSamples>
+      <returns returnType="array">			フィルター済みのデータ レコードの配列。</returns>
+    </method>
+    <method name="filterSettings" inherited="true">
+      <description>フィルタリング設定のリストを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            filtering: {
+              enabled: true,
+              type: "local"
+            },
+            treeDS: {
+                childDataKey: "Products"
+            }
+        });
+
+        ds.filterSettings();
+      ]]></codeSamples>
+      <param name="f" type="object" optional="true">			すべてのフィルタリング設定を保持するオブジェクト。settings.filtering を参照してください。</param>
+    </method>
+    <method name="findRecordByKey">
+      <description>指定されたキーによってレコードを返します (設定の中で primaryKey が設定されている必要があります)。</description>
+      <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            primaryKey: "ID",
+            treeDS: {
+                childDataKey: "Products"
+            }
+        });
+
+        ds.dataBind();
+        var record = ds.findRecordByKey(14);
+      ]]></codeSamples>
+      <param name="key" type="object" optional="false">			レコードのプライマリ キー。</param>
+      <param name="ds" type="string" optional="true">			レコードを検索する先のデータ ソース。設定されていない場合、現在のデータ ソースは使用されます。</param>
+      <param name="objPath" type="object" optional="true">			オブジェクトへのパス。例: {path: '5/1'}。</param>
+      <returns returnType="object">			検索したレコードを指定する JavaScript オブジェクト。レコードが検索されていない場合は null。</returns>
+    </method>
+    <method name="flatDataView">
+      <description>現在のフラット データ ビューを返します。</description>
+      <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            primaryKey: "ID",
+            treeDS: {
+                childDataKey: "Products"
+            }
+        });
+
+        ds.dataBind();
+        var flatView = ds.flatDataView();
+      ]]></codeSamples>
+      <returns returnType="object">			現在のフラット データ ビュー。</returns>
+    </method>
+    <method name="generateFlatData">
+      <description>フラット データを生成します。<![CDATA[<br/>]]>生成されたフラット データ、フラット表示可能なデータ、レコード数、および表示レコード数を含むオブジェクトを返します。</description>
+      <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            primaryKey: "ID",
+            treeDS: {
+                childDataKey: "Products"
+            }
+        });
+
+        ds.dataBind();
+        var flatData = ds.generateFlatData(products);
+      ]]></codeSamples>
+      <param name="data" type="object" optional="false">			変換されたデータのデータ レコード。</param>
+      <param name="level" type="number" optional="true">			フラット データの再帰生成を開始するレベル。設定されていない場合、0 に設定されます。</param>
+      <returns returnType="object">			生成されたフラット データ。</returns>
+    </method>
+    <method name="generateFlatDataView">
+      <description>現在の (階層) データからフラット データ ビューを生成します。</description>
+      <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            primaryKey: "ID",
+            treeDS: {
+                childDataKey: "Products"
+            }
+        });
+
+        ds.dataBind();
+        ds.generateFlatDataView();
+      ]]></codeSamples>
+    </method>
+    <method name="getCellValue" inherited="true">
+      <description>指定した fieldName でレコードからセル値を取得します。フィールドに定義されたマッパーがある場合、マッパー値による解決済みが返されます。</description>
+      <codeSamples>
+        <![CDATA[ 
+				ds = new $.ig.DataSource({
+					dataSource: products,
+					primaryKey: "ProductID"
+				});
+
+				ds.dataBind();
+				//Get
+				var value = ds.getCellValue("Name", {ProductID: 1, Name: "Adjustable Race", ProductNumber: "AR-5381"});
+			 ]]>
+      </codeSamples>
+      <param name="fieldName" type="string" optional="false">			fieldName - フィールドの名前。</param>
+      <param name="record" type="object" optional="false">			取得元のレコード。</param>
+      <returns returnType="object">			.セルの値。</returns>
+    </method>
+    <method name="getChildrenByKey">
+      <description>渡されたデータ ソースで親レコードのキーによって子レコードを取得します。</description>
+      <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            primaryKey: "ID",
+            treeDS: {
+                childDataKey: "Products"
+            }
+        });
+
+        ds.dataBind();
+        var children = ds.getChildrenByKey(14);
+      ]]></codeSamples>
+      <param name="key" type="object" optional="false">				レコードのプライマリ キー。</param>
+      <param name="ds" type="object" optional="true">				データ ソース。</param>
+      <returns returnType="object">				子レコードの配列。</returns>
+    </method>
+    <method name="getDataBoundDepth">
+      <description>ツリー グリッド階層の現在のデータ バインドされた深さを取得します。</description>
+      <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            primaryKey: "ID",
+            treeDS: {
+                childDataKey: "Products"
+            }
+        });
+
+        ds.dataBind();
+        var depth = ds.getDataBoundDepth();
+      ]]></codeSamples>
+    </method>
+    <method name="getDetachedRecord" inherited="true">
+      <description>コミットされ、ただしデータ ソースからデタッチされたトランザクションを表すスタンドアローン オブジェクト (copy) を返します。</description>
+      <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            primaryKey: "ID",
+            treeDS: {
+                childDataKey: "Products"
+            }
+        });
+        var transactionObject = ds.addRow(123, {
+            Name: "CD Player",
+            Price: "40"
+        }, true);
+        var detachedObject = ds.getDetachedRecord(transactionObject);
+      ]]></codeSamples>
+      <param name="t" type="object" optional="false">			トランザクション オブジェクト。</param>
+      <returns returnType="object">			データ ソースからのレコードのコピー。</returns>
+    </method>
+    <method name="getExpandStateById">
+      <description>指定した ID を持つ行が展開されるかどうかを取得します。行が展開されている場合、true を返します。それ以外の場合、false を返します。</description>
+      <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            primaryKey: "ID",
+            treeDS: {
+                childDataKey: "Products"
+            }
+        });
+
+        ds.dataBind();
+        var state = ds.getExpandStateById(454);
+      ]]></codeSamples>
+      <param name="rowId" type="string" optional="false">			//行の ID。</param>
+      <returns returnType="bool">			//展開されている場合、true を返します。それ以外の場合、false を返します。</returns>
+    </method>
+    <method name="getFilteredRecordsCount">
+      <description>フィルターされたレコードのカウントを取得します。</description>
+      <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            primaryKey: "ID",
+            treeDS: {
+                childDataKey: "Products"
+            }
+        });
+
+        ds.dataBind();
+        ds.filter([{fieldName : "Name", expr: "Milk", cond: "Equals"}], "AND", true);
+        var state = ds.getFilteredRecordsCount();
+      ]]></codeSamples>
+      <returns returnType="number">			フィルターされたレコードの数。</returns>
+    </method>
+    <method name="getFilteredRecordsCountFromDataView">
+      <description>dataView 内のフィルターされたレコードのカウントを取得します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="number">			dataView 内のフィルターされたレコードのカウント。</returns>
+    </method>
+    <method name="getFilteringMatchRecordsCount">
+      <description>データソース内のフィルターと一致するレコードの総数を返します。dataSource が remote でフィルターを適用した場合、メタデータの 'filtering.countRecords' プロパティを設定した際にその値が使用されます。設定しない場合、totalRecordsCount を返します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="number">			フィルターと一致するレコードの数。フィルターが適用されていない場合、totalRecordsCount を返します。</returns>
+    </method>
+    <method name="getFlatData">
+      <description>表示状態/展開状態に関係ないフラット データを返します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="object">			現在のフラット データ。</returns>
+    </method>
+    <method name="getFlatDataCount">
+      <description>表示状態/展開状態に関係ないレコードの合計数を返します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="number">			フラット表現でのすべてのデータ レコードのカウント。</returns>
+    </method>
+    <method name="getFlatDataForRecord">
+      <description>フラット データに変換された子データを返します。</description>
+      <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            primaryKey: "ID",
+            treeDS: {
+                childDataKey: "Products"
+            }
+        });
+
+        ds.dataBind();
+        var record = ds.findRecordByKey(14);
+        var data = ds.getFlatDataForRecord(record);
+      ]]></codeSamples>
+      <param name="record" type="object" optional="false">			変換され、フラットとして返されたデータのデータ レコード。</param>
+      <param name="level" type="number" optional="true">			レベル。設定されていない場合、0 に設定されます。</param>
+      <returns returnType="object">			変換されたデータ。</returns>
+    </method>
+    <method name="getParentRowsForRow">
+      <description>渡されたレコードの親レコードを取得します。</description>
+			<codeSamples>
+				<![CDATA[ 
+					var ds = new $.ig.TreeHierarchicalDataSource({
+					dataSource: products,
+					primaryKey: "ID",
+					treeDS: {
+						childDataKey: "Products"
+					}
+				});
+				ds.dataBind();
+
+				var parentRows = ds.getParentRowsForRow({ "ID": 16, "Name": "Club sandwich", "Price": "3.5" });
+			
+			]]>
+			</codeSamples>
+      <param name="dataRow" type="object" optional="false">			子レコード。</param>
+      <param name="ds" type="object" optional="true">			関連する親レコードを検索する先のデータ ソース。</param>
+      <returns returnType="object">			指定した子レコードの親レコードの配列。</returns>
+    </method>
+    <method name="getPathBy">
+      <description>レコードまたはレコードのキーによってレコードへのパスを取得します。</description>
+      <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            primaryKey: "ID",
+            treeDS: {
+                childDataKey: "Products"
+            }
+        });
+
+        ds.dataBind();
+        var path = ds.getPathBy(14);
+      ]]></codeSamples>
+      <param name="record" type="object" optional="false">			文字列または数値としてレコードまたはレコードのキー。</param>
+    </method>
+    <method name="getVisibleFlatData">
+      <description>表示可能なフラット データを返します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="object">			現在の表示可能なフラット データ。</returns>
+    </method>
+    <method name="groupByData" inherited="true">
+      <description>データおよびデータ以外のグループ化されたレコードのコレクションを返します。 階層データのフラット表現。</description>
+      <codeSamples>
+        <![CDATA[ 
+				ds = new $.ig.DataSource({
+					dataSource: products,
+					primaryKey: "ProductID",
+					groupby: {
+						defaultCollapseState: true
+					}
+				});
+
+				ds.dataBind();
+
+				var groupedData = ds.groupByData();
+			 ]]>
+      </codeSamples>
+      <returns returnType="array">			レコードの配列。</returns>
+    </method>
+    <method name="groupByDataView" inherited="true">
+      <description>現在の正規化または変換され、ページング、フィルタリング、または並べ替えされたグループ化データを返します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="array">			データおよびデータ以外のグループ化されたレコードの配列。</returns>
+    </method>
+    <method name="hasTotalRecordsCount" inherited="true">
+      <description>サーバー側バックエンド内のレコードの総数を指定するプロパティを含むサーバーからの応答を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            primaryKey: "ID",
+            treeDS: {
+                childDataKey: "Products"
+            }
+        });
+
+        ds.dataBind();
+        var hasTotalRecordsCount = ds.hasTotalRecordsCount();
+      ]]></codeSamples>
+      <param name="hasCount" type="bool" optional="false">			サーバー側バックエンド内のレコードの総数を示すプロパティがデータ ソースに含まれるかどうか指定します。</param>
+    </method>
+    <method name="insertRow">
+      <description>データ ソースに新しい行を追加します。コミットまたはロール バックできるトランザクションを作成します。</description>
+      <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            primaryKey: "ID",
+            treeDS: {
+                childDataKey: "Products"
+            }
+        });
+
+        ds.dataBind();
+        ds.insertRow(22,{Name: "CD Player", Price: "40"}, 2, true, 1);
+      ]]></codeSamples>
+      <param name="rowId" type="object" optional="false">			レコード キー - primaryKey (文字列) またはインデックス (数) です。</param>
+      <param name="rowObject" type="object" optional="false">			新しいレコード データ。</param>
+      <param name="rowIndex" type="number" optional="false">			新しい行を挿入する行インデックス。</param>
+      <param name="autoCommit" type="bool" optional="false">			autoCommit が True の場合、データ ソースは自動的に更新され、トランザクションは蓄積されたトランザクション ログにそのまま格納されます。</param>
+      <param name="parentRowId" type="object" optional="false">			ある場合、親行のプライマリ キーの値。</param>
+      <returns returnType="object">			.作成されたトランザクション オブジェクト。</returns>
+    </method>
+    <method name="isGroupByApplied" inherited="true">
+      <description>グループ化が指定した並べ替え式で適用されるかどうかを確認します。</description>
+      <codeSamples>
+        <![CDATA[ 
+				ds = new $.ig.DataSource({
+					dataSource: products,
+					primaryKey: "ProductID",
+					groupby: {
+						defaultCollapseState: true
+					},
+					sorting: {
+						expressions:[
+							{
+								fieldName: "Name",
+								dir: "desc"
+							}
+					]}
+				});
+
+				ds.dataBind();
+
+				var sortingExprArray = ds.settings.sorting.expressions;
+				var isApplied = ds.isGroupByApplied(sortingExprArray);
+			 ]]>
+      </codeSamples>
+      <param name="exprs" type="array" optional="true">			並べ替え式の配列。 設定されていない場合、並べ替え設定で定義される式を確認します。</param>
+      <returns returnType="bool">			グループ化が適用される場合は True を返します。</returns>
+    </method>
+    <method name="isGroupByRecordCollapsed" inherited="true">
+      <description>指定したグループ化レコードが縮小されたかどうかを確認します。</description>
+      <codeSamples>
+        <![CDATA[ 
+				ds = new $.ig.DataSource({
+					dataSource: products,
+					primaryKey: "ProductID",
+					groupby: {
+						defaultCollapseState: true
+					}
+				});
+
+				ds.dataBind();
+
+				var isCollapsed = ds.isGroupByRecordCollapsed({id:"ProductID:49"});
+			 ]]>
+      </codeSamples>
+      <param name="gbRec" type="object" optional="false">			グループ化されたレコードの ID、またはグループ化されたレコード。</param>
+      <returns returnType="bool">			True の場合、グループ化されたレコードが縮小されます。</returns>
+    </method>
+    <method name="isTransformedToHierarchicalData">
+      <description>データ ソースがフラットから階層へ変換されたかどうかを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            primaryKey: "ID",
+            treeDS: {
+                childDataKey: "Products"
+            }
+        });
+
+        ds.dataBind();
+        var transformed = ds.isTransformedToHierarchicalData();
+      ]]></codeSamples>
+      <param name="isTransformed" type="bool" optional="true">			データ ソースが変換としてマークされたかどうかを決定します。</param>
+    </method>
+    <method name="metadata" inherited="true">
+      <description>指定したキーに対するメタデータ オブジェクトを返します。</description>
+      <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            primaryKey: "ID",
+            treeDS: {
+                childDataKey: "Products"
+            }
+        });
+
+        ds.dataBind();
+        var metadata = ds.metadata();
+      ]]></codeSamples>
+      <param name="key" type="string" optional="false">			レコードのプライマリ キー。</param>
+      <returns returnType="object">			メタデータ オブジェクト。</returns>
+    </method>
+    <method name="nextPage" inherited="true">
+      <description>ページ インデックスを次のページ インデックスに等しくなるように設定し、データ ソースを再バインドします。</description>
+      <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            primaryKey: "ID",
+            treeDS: {
+              childDataKey: "Products"
+            }
+        });
+
+        ds.dataBind();
+        ds.nextPage();
+      ]]></codeSamples>
+    </method>
+    <method name="pageCount" inherited="true">
+      <description>合計ページ数を返します。</description>
+      <codeSamples><![CDATA[ 
+                var ds = new $.ig.TreeHierarchicalDataSource({
+                    dataSource: products,
+                    paging: {
+                        enabled : true, 
+                        pageSize:10, 
+                        type: "local" 
+                    },
+                    treeDS: {
+                      childDataKey: "Products",
+                      paging: {
+                       mode: "allLevels"
+                    }
+                });
+                
+                var count = ds.pageCount();     ]]></codeSamples>
+      <returns returnType="number">			ページ総数。</returns>
+    </method>
+    <method name="pageIndex" inherited="true">
+      <description>現在のページ インデックスを取得または設定します。インデックスがパラメーターとして渡される場合、データ ソースを再バインドします。</description>
+      <codeSamples><![CDATA[              
+                var ds = new $.ig.TreeHierarchicalDataSource({
+                    dataSource: products,
+                    paging: {
+                        enabled : true, 
+                        pageSize:10, 
+                        type: "local" 
+                    },
+                    treeDS: {
+                      childDataKey: "Products",
+                      paging: {
+                        mode: "allLevels"
+                      }
+                    }
+                });
+                
+                //Get
+                var currentIndex = ds.pageIndex();
+                
+                //Set
+                ds.pageIndex(5); ]]></codeSamples>
+      <param name="index" type="number" optional="true">			ページ インデックス。指定していない場合、現在のページ インデックスを返します。</param>
+      <returns returnType="number">			現在のページ インデックス。</returns>
+    </method>
+    <method name="pageSize" inherited="true">
+      <description>ページ サイズを取得または設定します。パラメーターが指定した場合にデータ ソースを再バインドします。渡されたパラメーターがない場合、現在のページ サイズを返します。</description>
+      <codeSamples><![CDATA[ 
+                var ds = new $.ig.TreeHierarchicalDataSource({
+                    dataSource: products,
+                    paging: {
+                        enabled : true, 
+                        pageSize:10, 
+                        type: "local" 
+                    },
+                    treeDS: {
+                    childDataKey: "Products",
+                      paging: {
+                        mode: "allLevels"
+                      }
+                    }
+                });
+                
+                //Get
+                var size = ds.pageSize();
+                
+                //Set
+                ds.pageSize(25);  ]]></codeSamples>
+      <param name="s" type="number" optional="true">			ページ サイズ。</param>
+    </method>
+    <method name="pageSizeDirty" inherited="true">
+      <description>内部使用。</description>
+      <codeSamples><![CDATA[ 
+                  N/A
+       ]]></codeSamples>
+    </method>
+    <method name="pagingSettings" inherited="true">
+      <description>ページング設定のリストを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+            var ds = new $.ig.TreeHierarchicalDataSource({
+                dataSource: products,
+              paging: {
+                  enabled : true, 
+                  pageSize:10, 
+                  type: "local" 
+              },
+              treeDS: {
+                childDataKey: "Products",
+                  paging: {
+                  mode: "allLevels"
+                  }
+              }
+            });
+
+            var myPagingSettings = {
+                enabled: true,
+                pageSize: 10,
+                pageIndex: 2,
+                type: "local"
+            };
+
+            // Set
+            ds.pagingSettings(myPagingSettings);
+
+            // Get
+            var pagingSettings = ds.pagingSettings();   ]]></codeSamples>
+      <param name="p" type="object" optional="true">			すべてのページング設定を保持するオブジェクト。settings.paging を参照してください。</param>
+    </method>
+    <method name="pendingTransactions" inherited="true">
+      <description>データ ソースへのコミットまたはロール バックが保留されているすべてのトランザクション オブジェクトのリストを返します。</description>
+      <codeSamples><![CDATA[ 
+            var ds = new $.ig.TreeHierarchicalDataSource({
+                dataSource: products,
+              treeDS: {
+                childDataKey: "Products"
+              }
+            });
+            ds.addRow(123, {
+                Name: "CD Player",
+                Price: "40"
+            }, true);
+            var pendingTransactions = ds.pendingTransactions());
+      ]]></codeSamples>
+      <returns returnType="array">			.</returns>
+    </method>
+    <method name="persistedPageIndex" inherited="true">
+      <description>保持されるページ インデックスを取得または設定します。フィルタリングが適用され、明示的に DataBind を呼び出す場合のみ実行します。</description>
+      <codeSamples><![CDATA[       
+        N/A
+      ]]></codeSamples>
+      <param name="value" type="number" optional="true">			保持されるページ インデックス。指定していない場合、保持する現在のページ インデックスを返します。</param>
+      <returns returnType="number">			保持される現在のページ インデックス。</returns>
+    </method>
+    <method name="prevPage" inherited="true">
+      <description>ページ インデックスを前のページ インデックスに等しくなるように設定し、データ ソースを再バインドします。</description>
+      <codeSamples><![CDATA[
+                var ds = new $.ig.TreeHierarchicalDataSource({
+                    dataSource: products,
+                    paging: {
+                        enabled : true, 
+                        pageSize:10, 
+                        type: "local" 
+                    },
+                    treeDS: {
+                    childDataKey: "Products",
+                      paging: {
+                        mode: "allLevels"
+                      }
+                    }
+                });
+
+                ds.prevPage(); ]]></codeSamples>
+    </method>
+    <method name="processDataPerLevel">
+      <description>指定したレベルの渡されたデータを処理し、スキーマ変換を適用します。</description>
+      <codeSamples><![CDATA[ 
+      
+      ]]></codeSamples>
+      <param name="data" type="object" optional="false">			処理して変換するデータ。</param>
+      <param name="level" type="number" optional="true">			データが属するレベル。設定されていない場合、0 に設定されます。</param>
+      <param name="suppressTransformation" type="bool" optional="true">			データのスキーマを変換するかどうかを決定します。true の場合、スキーマ変換は適用されません。</param>
+      <returns returnType="object">			処理されたデータ ソース。</returns>
+    </method>
+    <method name="recordsForPage" inherited="true">
+      <description>指定したページのレコードのリストを返します。ページングが有効です。</description>
+      <codeSamples><![CDATA[ 
+            var ds = new $.ig.TreeHierarchicalDataSource({
+                dataSource: products,
+              paging: {
+                  enabled : true, 
+                  pageSize:10, 
+                  type: "local" 
+              },
+              treeDS: {
+                childDataKey: "Products",
+                  paging: {
+                  mode: "allLevels"
+                  }
+              }
+            });
+
+            var recordsForPage = ds.recordsForPage(2);  ]]></codeSamples>
+      <param name="p" type="number" optional="false">			レコードが返されるページ インデックス。</param>
+    </method>
+    <method name="removeNode" inherited="true">
+      <description>ツリー データ ソースからノードを削除します。コミットまたはロール バックできるトランザクションを作成します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="data" type="object" optional="false">			トランザクション データ。</param>
+    </method>
+    <method name="removeRecordByIndex" inherited="true">
+      <description>特定のインデックスのデータ ソースからレコードを削除します。</description>
+      <codeSamples><![CDATA[ 
+            var ds = new $.ig.TreeHierarchicalDataSource({
+              dataSource: products,
+              treeDS: {
+                childDataKey: "Products"
+              }
+            });
+            ds.dataBind();
+            ds.removeRecordByIndex(0); ]]></codeSamples>
+      <param name="index" type="number" optional="false">			レコードのインデックス。</param>
+      <param name="origDs" type="object" optional="false">
+      </param>
+    </method>
+    <method name="removeRecordByKey">
+      <description>渡されたキー パラメーターの primaryKey で指定された特定のレコードをデータ ソースから削除します。</description>
+      <codeSamples><![CDATA[       
+            var ds = new $.ig.TreeHierarchicalDataSource({
+              dataSource: products,
+              primaryKey: "ID"
+              treeDS: {
+                childDataKey: "Products"
+              }
+            });
+            ds.dataBind();
+            ds.removeRecordByKey(14); ]]></codeSamples>
+      <param name="key" type="object" optional="false">			レコードのプライマリ キー。</param>
+      <param name="origDs" type="object" optional="false">
+      </param>
+    </method>
+    <method name="rollback" inherited="true">
+      <description>データ ソースをまったく更新せずに、トランザクション ログをクリアします。</description>
+      <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            primaryKey: "ID",
+            treeDS: {
+                childDataKey: "Products"
+            }
+        });
+        ds.dataBind();
+        ds.addRow(123, {
+            ID: 123,
+            Name: "CD Player",
+            Price: "40"
+        }, true);
+        ds.rollback(); ]]></codeSamples>
+      <param name="id" type="object" optional="true">			トランザクションを検索するレコード ID。ID が指定されていない場合、すべてのトランザクションをデータ ソースにロールバックします。</param>
+    </method>
+    <method name="saveChanges" inherited="true">
+      <description>変更を URL としてシリアル化することで、$.ajax を使用して settings.updateUrl にポストします。</description>
+      <codeSamples><![CDATA[ 
+            var ds = new $.ig.TreeHierarchicalDataSource({
+              dataSource: products,
+              primaryKey: "ID",
+              treeDS: {
+                  childDataKey: "Products"
+              },
+                updateUrl: "/api/products"
+            });
+            ds.dataBind();
+            ds.addRow(0, {
+              ID: 0,
+                Name: "CD Player",
+                Price: "40"
+            }, true);
+            ds.addRow(1, {
+              ID: 1,
+                Name: "CD Player1",
+                Price: "40"
+            }, true);
+            ds.addRow(2, {
+              ID: 2,
+                Name: "CD Player2",
+                Price: "40"
+            }, true);
+
+            // Option 1: Save changes without callbacks
+            ds.saveChanges();
+
+            // Option 2: Save changes with success and error callbacks
+            ds.saveChanges(function (data) {
+                $("#message").text("Changes were saved successfully").fadeIn(3000).fadeOut(5000);
+            },
+            function(jqXHR, textStatus, errorThrown) {
+                $("#message").text("An error occurred while saving the changes. Error details: " + textStatus).fadeIn(3000).fadeOut(5000);
+            });
+      ]]></codeSamples>
+      <param name="success" type="function" optional="false">updateUrl オプションへの AJAX リクエストに成功したときに呼び出すカスタム関数を指定します (オプション)。</param>
+      <param name="error" type="function" optional="false">updateUrl オプションへの AJAX リクエストに失敗したときに呼び出すカスタム関数を指定します (オプション)。</param>
+    </method>
+    <method name="schema" inherited="true">
+      <description>スキーマ定義を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+      var jsonSchema = new $.ig.DataSchema("json", {
+                fields: [{
+                    name: "ID",
+                    type: "number"
+                }, {
+                    name: "Name",
+                    type: "string"
+                }, {
+                    name: "Price",
+                    type: "number"
+                }]
+            });
+
+            ds = new $.ig.TreeHierarchicalDataSource();
+
+            // Set
+            ds.schema(jsonSchema);
+
+            // Get
+            var myJsonSchema = ds.schema(); ]]></codeSamples>
+      <param name="s" type="object" optional="true">			スキーマ オブジェクト。</param>
+      <param name="t" type="string" optional="true">			データ ソースのタイプ。settings.type を参照してください。</param>
+    </method>
+    <method name="setCellValue" inherited="true">
+      <description>rowId と colId で指定されたセルのセル値を設定します。更新操作のトランザクションを作成して返します。</description>
+      <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            primaryKey: "ID",
+            treeDS: {
+                childDataKey: "Products"
+            }
+        });
+        ds.dataBind();
+        ds.setCellValue(123, "Name", "DVD Player", true);]]></codeSamples>
+      <param name="rowId" type="object" optional="false">			rowId - 行キー (文字列) またはインデックス (数) です。</param>
+      <param name="colId" type="object" optional="false">			column id - 列キー (文字列) またはインデックス (数) です。</param>
+      <param name="val" type="object" optional="false">			新しい値。</param>
+      <param name="autoCommit" type="bool" optional="false">			autoCommit が True の場合、データ ソースを自動的に更新し、トランザクションは蓄積されたトランザクション ログにそのまま格納されます。</param>
+      <returns returnType="object">			.作成されたトランザクション オブジェクト。</returns>
+    </method>
+    <method name="setExpandedStateByPrimaryKey">
+      <description>プライマリ キーによって行の展開状態を設定します。</description>
+      <codeSamples><![CDATA[ 
+            var ds = new $.ig.TreeHierarchicalDataSource({
+                dataSource: products,
+                primaryKey: "ID",
+                treeDS: {
+                    childDataKey: "Products"
+                }
+            });
+            ds.dataBind();
+            ds.setExpandedStateByPrimaryKey(0, true); ]]></codeSamples>
+      <param name="rowId" type="string" optional="false">			行の ID。</param>
+      <param name="expanded" type="bool" optional="false">			True の場合、行が展開されます。それ以外の場合、縮小されます。</param>
+      <param name="callbackArgs" type="function" optional="false">			行の状態が変更されたときに呼び出すカスタム関数を指定します。</param>
+    </method>
+    <method name="setExpandedStateByRowIndex">
+      <description>インデックスによって行の展開/縮小状態を設定します。</description>
+      <codeSamples><![CDATA[ 
+            var ds = new $.ig.TreeHierarchicalDataSource({
+                dataSource: products,
+                primaryKey: "ID",
+                treeDS: {
+                    childDataKey: "Products"
+                }
+            });
+            ds.dataBind();
+            ds.setExpandedStateByRowIndex(9, true);
+      ]]></codeSamples>
+      <param name="index" type="number" optional="false">			行のインデックス。</param>
+      <param name="expanded" type="bool" optional="false">			True の場合、行が展開されます。それ以外の場合、縮小されます。</param>
+      <param name="callbackArgs" type="function" optional="false">			行の状態が変更されたときに呼び出すカスタム関数を指定します。</param>
+    </method>
+    <method name="shouldCallGenerateFlatDataView">
+      <description>フラット データ ビューが generateFlatDataView メソッドを呼ぶことによって生成されるかどうかを取得します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="sort">
+      <description>データ ソースをローカルで並べ替えます。結果 (並べ替えデータ) を取得するには、dataView() を呼び出します。リモートのフィルタリングは、dataBind() を呼び出し、settings.sorting.expressions を設定するだけで実行できます。<![CDATA[<br/>]]>複数列の並べ替えを有効にするには、keepSortState を True に設定します。<![CDATA[<br/>]]>fields =&amp;gt; フィールド オブジェクト定義の配列:<![CDATA[<br/>]]>例: [{fieldName : "firstName"}, {fieldName : "lastName"}]。<![CDATA[<br/>]]>例 2: [{fieldIndex : 1} , {fieldIndex : 2}]。</description>
+      <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            sorting: {
+                enabled: true,
+                type: "local"
+            },
+            primaryKey: "ID",
+            treeDS: {
+                childDataKey: "Products"
+            }
+        });
+        ds.dataBind();
+        ds.sort([{fieldName : "Name"}], "desc", false);]]></codeSamples>
+      <param name="fields" type="object" optional="false">			フィールド オブジェクト定義の配列。</param>
+      <param name="direction" type="string" optional="false">			asc / desc 方向。</param>
+    </method>
+    <method name="sortData">
+      <description>パスしたデータを並べ替え、並べ替えた結果を返します。<![CDATA[<br/>]]>.</description>
+      <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            sorting: {
+                enabled: true,
+                type: "local"
+            },
+            primaryKey: "ID",
+            treeDS: {
+                childDataKey: "Products"
+            }
+        });
+        ds.dataBind();
+        var result = ds.sortData(products, [{fieldName : "Name"}], "asc");
+      ]]></codeSamples>
+      <param name="data" type="object" optional="false">			並べ替えられるデータ。<![CDATA[<br/>]]><![CDATA[<br/>]]>			fields =&amp;gt; フィールド オブジェクト定義の配列: <![CDATA[<br/>]]>			例: [{fieldName : "firstName"}, {fieldName : "lastName"}]。<![CDATA[<br/>]]>			例 2: [{fieldIndex : 1} , {fieldIndex : 2}]。</param>
+      <param name="fields" type="object" optional="false">			フィールド オブジェクト定義の配列。</param>
+      <param name="direction" type="string" optional="false">			asc / desc 方向。</param>
+    </method>
+    <method name="sortDataRecursive">
+      <description>指定したデータを再帰的に並べ替えます。<![CDATA[<br/>]]>fields =&amp;gt; フィールド オブジェクト定義の配列:<![CDATA[<br/>]]>例: [{fieldName : "firstName"}, {fieldName : "lastName"}]。<![CDATA[<br/>]]>例 2: [{fieldIndex : 1} , {fieldIndex : 2}]。<![CDATA[<br/>]]>.</description>
+      <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            sorting: {
+                enabled: true,
+                type: "local"
+            },
+            primaryKey: "ID",
+            treeDS: {
+                childDataKey: "Products"
+            }
+        });
+        ds.dataBind();
+        var result = ds.sortDataRecursive(products, 0, [{fieldName : "Name"}], "asc");
+      ]]></codeSamples>
+      <param name="data" type="object" optional="false">			並べ替えるデータ配列。</param>
+      <param name="level" type="number" optional="false">			データが属するレベル。</param>
+      <param name="fields" type="object" optional="false">			フィールド オブジェクト定義の配列。</param>
+      <param name="direction" type="string" optional="false">			asc / desc 方向。</param>
+    </method>
+    <method name="sortSettings" inherited="true">
+      <description>ページング設定のリストを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+            var ds = new $.ig.TreeHierarchicalDataSource({
+                dataSource: products,
+                sorting: {
+                    enabled: true,
+                    type: "local"
+                },
+                primaryKey: "ID",
+                treeDS: {
+                    childDataKey: "Products"
+                }
+            });
+
+            var sortSettings = {
+                type: "local",
+                defaultFields: [{
+                    fieldName: "col2"
+                }],
+                defaultDirection: "desc"
+            };
+
+            // Set
+            ds.sortSettings(sortSettings);
+
+            // Get
+            var mySortSettings = ds.sortSettings(); ]]></codeSamples>
+      <param name="s" type="object" optional="true">			すべての並べ替え設定を保持するオブジェクト。settings.sorting を参照してください。</param>
+    </method>
+    <method name="stringToJSONObject" inherited="true">
+      <description>文字列を解析し、評価した JSON オブジェクトを返します。</description>
+      <codeSamples><![CDATA[ 
+      var ds = new $.ig.TreeHierarchicalDataSource();
+      var jsonObj = ds.stringToJSONObject('[{"Name":"CD Player","Price":10.90}]');    ]]></codeSamples>
+      <param name="s" type="string" optional="false">			文字列の JSON。</param>
+    </method>
+    <method name="stringToXmlObject" inherited="true">
+      <description>文字列を解析し、XML 文書を返します。</description>
+      <codeSamples><![CDATA[ 
+      var ds = new $.ig.TreeHierarchicalDataSource();
+      var xmlObj = ds.stringToXmlObject("<Element><Name>CD Player</Name><Price>10.90</Price></Element>");  ]]></codeSamples>
+      <param name="s" type="string" optional="false">			文字列で表現した XML。</param>
+    </method>
+    <method name="summariesResponse" inherited="true">
+      <description>データ ソースがリモート データにバインドされる場合のみ利用できます。<![CDATA[<br/>]]>集計データを取得または設定します。<![CDATA[<br/>]]>key または dsObj が設定されていない場合、集計データを返します。<![CDATA[<br/>]]>key 引数を使用して dsObj 渡された引数から集計データを取得します。</description>
+      <codeSamples>
+        <![CDATA[ 
+				var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+				var ds = new $.ig.DataSource({
+					callback: render,
+					dataSource: url,
+					schema: {
+						fields: [{
+							name: "Name"
+						}, {
+							name: "Price"
+						}, {
+							name: "Rating"
+						}],
+						searchField: "d"
+					},
+					responseDataKey: "d",
+					responseDataType: "jsonp"
+				});
+
+				var mySummariesSettings = {
+					type: "remote",
+					columnSettings: [{
+						columnKey: "Price",
+						allowSummaries: false,
+						summaryOperands: [{
+							type: "count",
+							active: true,
+							order: 0
+						}]
+					}],
+					summariesResponseKey: "d"
+				};
+
+				// Set
+				ds.summariesSettings(mySummariesSettings);
+
+				// Get
+				var summariesSettings = ds.summariesSettings();
+			 ]]>
+      </codeSamples>
+      <param name="key" type="string" optional="true">			集計データを取得する応答キー (例: Metadata.Summaries)。</param>
+      <param name="dsObj" type="object" optional="true">			データ ソース オブジェクト - データ レコードおよびメタデータについての情報を含みます (集計の情報を保存します)。</param>
+      <returns returnType="object">			データ集計のオブジェクト。つまり、データソースに ID および Name の 2 つの列がある場合、データ集計の予期された書式は {max: 1, min: 0, count: 2}, Name: {count: 1}} です。</returns>
+    </method>
+    <method name="summariesSettings" inherited="true">
+      <description>集計設定のリストを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+          N/A
+      ]]></codeSamples>
+      <param name="s" type="object" optional="true">			すべての集計設定を含むオブジェクト。settings.summaries を参照してください。</param>
+    </method>
+    <method name="tableToObject" inherited="true">
+      <description>HTML TABLE DOM 要素を、レコード データを含むオブジェクトの JavaScript 配列に変換します。</description>
+      <codeSamples><![CDATA[ 
+      var ds = new $.ig.TreeHierarchicalDataSource();
+      var tableObj = ds.tableToObject("<table><tr><td>CD Player</td><td>10.90</td></tr><tr><td>CD Player 1</td><td>10.90</td></tr><tr><td>CD Player 2</td><td>10.90</td></tr></table>"); 
+       ]]></codeSamples>
+      <param name="tableDOM" type="domelement" optional="false">			変換する TABLE DOM 要素。</param>
+      <returns returnType="object">			.</returns>
+    </method>
+    <method name="toggleGroupByRecord" inherited="true">
+      <description>指定した ID のグループ化されたレコードを切り替え、コレクションの表示されているグループ化データおよびデータ ビューを更新します。</description>
+      <codeSamples>
+        <![CDATA[ 
+				ds = new $.ig.DataSource({
+					dataSource: products,
+					primaryKey: "ProductID",
+					groupby: {
+						defaultCollapseState: true
+					}
+				});
+
+				ds.dataBind();
+				//Set
+				ds.toggleGroupByRecord("ProductID:49", true);
+			 ]]>
+      </codeSamples>
+      <param name="id" type="string" optional="false">			DOM の各グループ行の data-id 属性。</param>
+      <param name="collapsed" type="bool" optional="false">			True の場合、レコードが縮小されます。それ以外の場合、展開されます。</param>
+    </method>
+    <method name="toggleRow">
+      <description>行の状態を行の id によって切り替えます。</description>
+      <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            primaryKey: "ID",
+            treeDS: {
+                childDataKey: "Products"
+            }
+        });
+        ds.dataBind();
+        ds.toggleRow(3);
+      ]]></codeSamples>
+      <param name="rowId" type="string" optional="false">			行の ID。</param>
+      <param name="callbackArgs" type="function" optional="false">			行の状態が変更されたときに呼び出すカスタム関数を指定します。</param>
+    </method>
+    <method name="totalLocalRecordsCount">
+      <description>ローカル データ ソース内のレコードの総数を返します。</description>
+      <codeSamples><![CDATA[  
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            primaryKey: "ID",
+            treeDS: {
+                childDataKey: "Products"
+            }
+        });
+        ds.dataBind();
+
+        var count = ds.totalLocalRecordsCount(); ]]></codeSamples>
+      <returns returnType="number">			ローカルにバインド/存在されるレコードの総数。</returns>
+    </method>
+    <method name="totalRecordsCount" inherited="true">
+      <description>データ ソースがリモート データにバインドされる場合のみ利用できます。データソース内のレコードの総数を取得または設定します。データ バインドがリモートで、ページングまたはフィルタリングが有効な場合、実際のレコードの総数は<![CDATA[<br/>]]>クライアントに存在するレコード数に一致しない場合があります。</description>
+      <codeSamples><![CDATA[ 
+            var ds = new $.ig.TreeHierarchicalDataSource({
+                dataSource: products,
+                primaryKey: "ID",
+                treeDS: {
+                    childDataKey: "Products"
+                }
+            });
+            ds.dataBind();
+
+            //Get
+            var count = ds.totalRecordsCount();
+      ]]></codeSamples>
+      <param name="count" type="number" optional="true">			レコードの総数。</param>
+      <param name="key" type="string" optional="true">			レコードの合計数値を含むプロパティ名。</param>
+      <param name="dsObj" type="object" optional="true">			.</param>
+      <param name="context" type="object" optional="true">			.</param>
+    </method>
+    <method name="transactionsAsString" inherited="true">
+      <description>蓄積されたトランザクション ログを文字列として返します。URL に渡す場合など有効に利用するのが目的です。</description>
+      <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            primaryKey: "ID",
+            treeDS: {
+                childDataKey: "Products"
+            }
+        });
+        ds.addRow(123, {
+            ID: 123,
+            Name: "CD Player",
+            Price: "40"
+        }, true);
+
+        var transactionsAsString = ds.transactionsAsString();   ]]></codeSamples>
+      <returns returnType="string">			.</returns>
+    </method>
+    <method name="transformedData" inherited="true">
+      <description>変換された実行に従って、変換されたデータを返します:<![CDATA[<br/>]]>1.ページングおよびフィルタリング前<![CDATA[<br/>]]>2.フィルタリング後、ページング前<![CDATA[<br/>]]>3.フィルタリングおよびページング後<![CDATA[<br/>]]>.</description>
+      <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            primaryKey: "ID",
+            treeDS: {
+                childDataKey: "Products"
+            }
+        });
+
+        ds.transformedData("priortofilteringandpaging");     ]]></codeSamples>
+      <param name="transformedExecution" type="object" optional="false">
+      </param>
+      <returns returnType="object">			.</returns>
+    </method>
+    <method name="transformToHierarchicalData">
+      <description>階層データをフラット データを変換し、結果を返します。</description>
+      <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            primaryKey: "ID",
+            treeDS: {
+                childDataKey: "Products"
+            }
+        });
+        ds.transformToHierarchicalData(flatData);
+      ]]></codeSamples>
+      <param name="data" type="object" optional="false">			階層に変換されるフラット データ。</param>
+      <returns returnType="object">			変換済みデータ ソース。</returns>
+    </method>
+    <method name="type" inherited="true">
+      <description>dataSource のタイプを取得または設定します。指定したパラメーターがない場合、settings.type を返します。<![CDATA[<br/>]]>returnType="json|xml|unknown|array|function|htmlTableString|htmlTableId|htmlTableDom|invalid|remoteUrl|empty".</description>
+      <codeSamples><![CDATA[ 
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            primaryKey: "ID",
+            treeDS: {
+                childDataKey: "Products"
+            }
+        });
+
+        // Set
+        ds.type("json");
+
+        // Get
+        var myType = ds.type();       ]]></codeSamples>
+      <param name="t" type="object" optional="true">			.</param>
+    </method>
+    <method name="updateRow" inherited="true">
+      <description>データ ソース内のレコードを更新します。コミットまたはロール バックできるトランザクションを作成します。</description>
+      <codeSamples><![CDATA[    
+        var ds = new $.ig.TreeHierarchicalDataSource({
+            dataSource: products,
+            primaryKey: "ID",
+            treeDS: {
+                childDataKey: "Products"
+            }
+        });
+        ds.addRow(123, {
+            ID: 123,
+            Name: "CD Player",
+            Price: "40"
+        }, true);
+
+        ds.updateRow(123, {
+          Name: "DVD Player1",
+          Price: "10"
+        }, true);     ]]></codeSamples>
+      <param name="rowId" type="object" optional="false">			レコード キー - primaryKey (文字列) またはインデックス (数) です。</param>
+      <param name="rowObject" type="object" optional="false">			更新するキー/値のペアを含むレコード オブジェクト。スキーマ内または (スキーマが定義されていない場合は) データ ソース内で定義されたすべてのフィールドのキー/値のペアを含む必要はありません。</param>
+      <param name="autoCommit" type="bool" optional="false">			autoCommit が True の場合、データ ソースは自動的に更新され、トランザクションは蓄積されたトランザクション ログにそのまま格納されます。</param>
+      <returns returnType="object">			.作成されたトランザクション オブジェクト。</returns>
+    </method>
+    <method name="visibleGroupByData" inherited="true">
+      <description>データおよびデータ以外のグループ化されたレコードのコレクションを返します。 表示されているレコードのみを返します (縮小されているグループ化されたレコードの子がコレクションに含まれていません)。</description>
+      <codeSamples>
+        <![CDATA[ 
+				ds = new $.ig.DataSource({
+					dataSource: products,
+					callback: render,
+					groupby: {
+						defaultCollapseState: true
+					}
+				});
+
+				ds.dataBind();
+				//Get
+				var visibleGroupByData = ds.visibleGroupByData();
+			 ]]>
+      </codeSamples>
+      <returns returnType="array">			レコードの配列。</returns>
+    </method>
+  </methods>
+</class>

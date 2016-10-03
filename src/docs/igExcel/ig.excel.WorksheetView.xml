@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorksheetView" version="" isEnum="true">
+  <overview>
+    <description>Represents the various views for a worksheet.</description>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="normal" type="ig.excel.WorksheetView" isStatic="true" defValue="0">
+      <description>The worksheet is displayed in the normal view.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="pageBreakPreview" type="ig.excel.WorksheetView" isStatic="true" defValue="2">
+      <description>This view shows a preview of where pages will break when the worksheet is printed.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="pageLayout" type="ig.excel.WorksheetView" isStatic="true" defValue="1">
+      <description>The worksheet is displayed as it will appear when printed. This view displays where
+    printed pages will begin and end as well as any headers or footers for the workbook.
+    This value is only supported in Excel 2007 and defaults to Normal in earlier version.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

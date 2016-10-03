@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.DateSystem" version="" isEnum="true">
+  <overview>
+    <description>Represents the various ways a date can be stored internally.</description>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="from1900" type="ig.excel.DateSystem" isStatic="true" defValue="0">
+      <description>Dates are stored as time elapsed since 1900.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="from1904" type="ig.excel.DateSystem" isStatic="true" defValue="1">
+      <description>Dates are stored as time elapsed since 1904 (used mainly on Apple computers).</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

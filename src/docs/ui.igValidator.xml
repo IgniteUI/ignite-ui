@@ -1,0 +1,458 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<widget name="ui.igValidator" version="16.2.20162.105">
+  <overview>
+    <description>
+    </description>
+    <screenshot src="images/igValidator.png" />
+    <codeSamples><![CDATA[ 
+    <!DOCTYPE html>
+    <html>
+    <head>
+         <!--Ignite UI Required Combined CSS Files-->
+        <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+        <link href="css/themes/infragistics/infragistics.ui.popover.css" rel="stylesheet" />
+        <link href="css/themes/infragistics/infragistics.ui.notifier.css" rel="stylesheet" />
+        <link href="css/themes/infragistics/infragistics.ui.editors.css" rel="stylesheet" />
+        <link href="css/themes/infragistics/infragistics.ui.shared.css" rel="stylesheet" />
+        <link href="css/structure/infragistics.css" rel="stylesheet" />
+
+        <script src="js/modernizr-latest.js"></script>
+        <script src="js/jquery.js"></script>
+        <script src="js/jquery-ui.js"></script>
+
+         <!--Ignite UI Required Combined JavaScript Files--> 
+        <script src="js/infragistics.core.js"></script>
+        <script src="js/infragistics.lob.js"></script>
+
+        <script type="text/javascript">
+   
+            $(document).ready(function () {
+
+                $('#validator').igTextEditor({
+                    placeHolder: "User name"
+                });
+
+                  $('#validator').igValidator({
+                    notificationOptions: {
+                        direction: "right",
+                        showIcon: "true",
+                        mode:"popover"
+                    },
+                    required:true
+                  });
+            });
+
+
+        </script>
+    </head>
+    <body>
+        <input id="validator"/>
+    </body>
+    </html>
+    ]]></codeSamples>
+    <relatedSamples>
+      <link title="Basic Usage" src="http://igniteui.com/validator/basic-usage" />
+    </relatedSamples>
+    <relatedTopics>
+      <link title="igValidator Overview" src="http://www.igniteui.com/help/igvalidator-overview" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.ui.popover.js</dependency>
+    <dependency>infragistics.ui.notifier.js</dependency>
+  </dependencies>
+  <options>
+    <option name="creditCard" type="enumeration" defValue="false">
+      <choices>
+        <choice name="bool" type="bool">
+          <description>A boolean value indicating if the field should be an Credit Card number.</description>
+        </choice>
+        <choice name="object" type="object">
+          <description>A configuration object with optional error message (e.g. creditCard: { errorMessage: "Enter a valid card number"} ).</description>
+        </choice>
+      </choices>
+      <description>Gets or sets option to validate if value is a Credit Card number.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="custom" type="enumeration" defValue="null">
+      <choices>
+        <choice name="function" type="function">
+          <description>The function to call.</description>
+        </choice>
+        <choice name="string" type="string">
+          <description>Function name, must be in global namespace (window["name"]).</description>
+        </choice>
+        <choice name="object" type="object">
+          <description>A configuration object with method property being the function and optional error message.</description>
+        </choice>
+      </choices>
+      <description>Gets or sets a custom function to perform validation. Use 'this' to reference the calling validator and the value and optional field settings argument to determine and return the state of the field.</description>
+      <codeSamples><![CDATA[
+            Move to GitHub
+      ]]></codeSamples>
+    </option>
+    <option name="date" type="enumeration" defValue="false">
+      <choices>
+        <choice name="bool" type="bool">
+          <description>A boolean value indicating if the field should be a valid JavaScript Date or can be parsed as one.</description>
+        </choice>
+        <choice name="object" type="object">
+          <description>A configuration object with optional error message (e.g. date: { errorMessage: "Enter a valid number"} ).</description>
+        </choice>
+      </choices>
+      <description>Gets or sets option to validate if value is a date. This can help guide the valueRange validation.			Note: Dependat on JavaScript Date parsing which will accept a wide range of values.</description>
+      <codeSamples><![CDATA[ 
+            Move to GitHub
+      ]]></codeSamples>
+    </option>
+    <option name="email" type="enumeration" defValue="false">
+      <choices>
+        <choice name="bool" type="bool">
+          <description>A boolean value indicating if the field should be an email.</description>
+        </choice>
+        <choice name="object" type="object">
+          <description>A configuration object with optional error message (e.g. email: { errorMessage: "Enter a valid email"} ).</description>
+        </choice>
+      </choices>
+      <description>Gets or sets option to validate if value is an email.</description>
+      <codeSamples><![CDATA[ 
+            Move to GitHub
+      ]]></codeSamples>
+    </option>
+    <option name="equalTo" type="enumeration" defValue="null">
+      <choices>
+        <choice name="string" type="string">
+          <description>A valid jQuery selector for the target element.</description>
+        </choice>
+        <choice name="object" type="object">
+          <description>A reference to the jQuery object for the target or an object with selector property and custom errorMessage.</description>
+        </choice>
+      </choices>
+      <description>Requires the value in this field to be the same as another input element or editor control.</description>
+      <codeSamples><![CDATA[ 
+            Move to GitHub
+      ]]></codeSamples>
+    </option>
+    <option name="errorMessage" type="string" defValue="null">
+      <description>Gets or sets text for error-message to be used if none is set for the particular rule. Overrides default rule-specific error messages.</description>
+      <codeSamples><![CDATA[ 
+      Move to GitHub
+      ]]></codeSamples>
+    </option>
+    <option name="fields" type="array" elementType="object" defValue="[]">
+      <description>List of field items describing each field with validation options and a required selector. Fields can contain any of the validation rules and triggers but not other fields or event handlers.<![CDATA[<br/>]]>			Accepted options are also inherited from the global control configuration if not set.</description>
+      <codeSamples><![CDATA[ 
+      Move to GitHub
+      ]]></codeSamples>
+      <children>
+        <option name="selector" type="enumeration" defValue="null">
+          <choices>
+            <choice name="string" type="string">
+              <description>A valid jQuery selector for the element.</description>
+            </choice>
+            <choice name="object" type="object">
+              <description>A reference to a jQuery object.</description>
+            </choice>
+          </choices>
+          <description>The DOM element (input or control target) to be validated. This field setting is required.</description>
+          <codeSamples><![CDATA[ 
+                Move to GitHub
+          ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="lengthRange" type="enumeration" defValue="null">
+      <choices>
+        <choice name="array" type="array">
+          <description>An array of two numbers, where the first value is the minimum and the second is the maximum. (e.g. lengthRange: [ 1, 10] ).</description>
+        </choice>
+        <choice name="object" type="object">
+          <description>A configuration object with optional error message. Message strings can contain format items for min and max respecitively (e.g. lengthRange: { min: 6, max: 20, errorMessage: "Password must be at least {0} long and no more than {1}." } ).</description>
+        </choice>
+      </choices>
+      <description>Gets or sets minimum and maximum length of text or number of selected items. Null or 0 values are ignored.</description>
+      <codeSamples><![CDATA[ 
+        Move to GitHub
+      ]]></codeSamples>
+    </option>
+    <option name="messageTarget" type="domelement" defValue="null">
+      <description>Gets or sets custom jQuery element, which innerHTML will be used to show validation messages. That can be SPAN, LABEL or DIV.</description>
+      <codeSamples><![CDATA[ 
+       Move to GitHub
+      ]]></codeSamples>
+    </option>
+    <option name="notificationOptions" type="object" defValue="null">
+      <description>Options for the igNotifier used to show error messages.</description>
+      <codeSamples><![CDATA[ 
+        Move to GitHub
+      ]]></codeSamples>
+    </option>
+    <option name="number" type="enumeration" defValue="false">
+      <choices>
+        <choice name="bool" type="bool">
+          <description>A boolean value indicating if the field should be a number.</description>
+        </choice>
+        <choice name="object" type="object">
+          <description>A configuration object with errorMessage, decimalSeparator and thousandsSeparator. Those properties are all optional.</description>
+        </choice>
+      </choices>
+      <description>Gets or sets option to validate if value is a number. Default separators for decimals and thousands are '.' and ',' respectively.</description>
+      <codeSamples><![CDATA[ 
+            Move to GitHub
+      ]]></codeSamples>
+    </option>
+    <option name="onblur" type="bool" defValue="true">
+      <description>Gets or sets triggering validation when editor lost focus.</description>
+      <codeSamples><![CDATA[ 
+       Move to GitHub
+      ]]></codeSamples>
+    </option>
+    <option name="onchange" type="bool" defValue="false">
+      <description>Gets or sets triggering validation when value in editor was changed.</description>
+      <codeSamples><![CDATA[ 
+       Move to GitHub
+      ]]></codeSamples>
+    </option>
+    <option name="onsubmit" type="bool" defValue="true">
+      <description>Gets or sets triggering validation when form gets onsubmit event.</description>
+      <codeSamples><![CDATA[ 
+       Move to GitHub
+      ]]></codeSamples>
+    </option>
+    <option name="optionalIndication" type="bool" defValue="false">
+      <description>Option to show a label indication next to optional fields.<![CDATA[<br/>]]>			Note: Indicators are not supported on grouped controls such as checkbox or radio button sets and the igRating control.</description>
+      <codeSamples><![CDATA[ 
+      Move to GitHub
+      ]]></codeSamples>
+    </option>
+    <option name="pattern" type="enumeration" defValue="null">
+      <choices>
+        <choice name="string" type="string">
+          <description>A string containing regular expression.</description>
+        </choice>
+        <choice name="object" type="object">
+          <description>A RegExp object or an object with expression and errorMessage properties.</description>
+        </choice>
+      </choices>
+      <description>Gets or sets regular expression which is used to validate value in text editor.</description>
+      <codeSamples><![CDATA[ 
+      Move to GitHub
+      ]]></codeSamples>
+    </option>
+    <option name="required" type="enumeration" defValue="false">
+      <choices>
+        <choice name="bool" type="bool">
+          <description>A boolean value indicating if the field is required.</description>
+        </choice>
+        <choice name="object" type="object">
+          <description>A configuration object with optional error message (e.g. required: { errorMessage: "Error!"} ).</description>
+        </choice>
+      </choices>
+      <description>Gets or sets option to validate if value was entered (not empty text, selected item, etc.).</description>
+      <codeSamples><![CDATA[ 
+       
+      ]]></codeSamples>
+    </option>
+    <option name="requiredIndication" type="bool" defValue="false">
+      <description>Option to show an asterisks indication next to required fields.<![CDATA[<br/>]]>			Note: Indicators are not supported on grouped controls such as checkbox or radio button sets and the igRating control.</description>
+      <codeSamples><![CDATA[ 
+      Move to GitHub
+      ]]></codeSamples>
+    </option>
+    <option name="successMessage" type="string" defValue="null">
+      <description>Gets or sets text for success message. Note there is no default, so setting this message will enable showing success indications.</description>
+      <codeSamples><![CDATA[ 
+      Move to GitHub
+      ]]></codeSamples>
+    </option>
+    <option name="threshold" type="number" defValue="-1">
+      <description>Gets or sets validation minimum input length. Validation won't be triggered for input before that value is reached on change and blur.<![CDATA[<br/>]]>			Note: This will have no effect on required fields on form submit.</description>
+      <codeSamples><![CDATA[ 
+       Move to GitHub
+      ]]></codeSamples>
+    </option>
+    <option name="valueRange" type="enumeration" defValue="null">
+      <choices>
+        <choice name="array" type="array">
+          <description>An array of two numbers or dates, where the first is the minimum and the second is the maximum. (e.g. valueRange: [ 1, 10] ).</description>
+        </choice>
+        <choice name="object" type="object">
+          <description>A configuration object with optional error message. Message strings can contain format items for min and max respecitively (e.g. lengthRange: { min: 6, max: 20, errorMessage: "Value must be between {0} and {1}." } ).</description>
+        </choice>
+      </choices>
+      <description>Gets or sets minimum and maximum values. Null values are ignored.</description>
+      <codeSamples><![CDATA[ 
+             Move to GitHub
+      ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="error" cancel="false">
+      <description>Event raised for invalid field after value was validated but before any action takes effect.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.value to get current value in target.<![CDATA[<br/>]]>			Use ui.valid to determine the outcome of the validation.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			ui.rule is populated with the name of the rule that failed validation, if any.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
+      <codeSamples><![CDATA[ 
+            Move to GitHub
+      ]]></codeSamples>
+    </event>
+    <event name="errorHidden" cancel="false">
+      <description>Event which is raised after error message was hidden.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			Use ui.target to get reference to the target of the message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
+      <codeSamples><![CDATA[
+      Move to GitHub
+      ]]></codeSamples>
+    </event>
+    <event name="errorHiding" cancel="true">
+      <description>Event which is raised before error message is hidden.<![CDATA[<br/>]]>			Return false in order to keep error message displayed.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			Use ui.target to get reference to the target of the message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
+      <codeSamples><![CDATA[ 
+      Move to GitHub
+      ]]></codeSamples>
+    </event>
+    <event name="errorShowing" cancel="true">
+      <description>Event which is raised before error message is displayed.<![CDATA[<br/>]]>			Return false in order to prevent error message display.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			Use ui.target to get reference to the target of the message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
+      <codeSamples><![CDATA[ 
+      Move to GitHub
+      ]]></codeSamples>
+    </event>
+    <event name="errorShown" cancel="false">
+      <description>Event which is raised after error message was displayed.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			Use ui.target to get reference to the target of the message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
+      <codeSamples><![CDATA[ 
+      Move to GitHub
+      ]]></codeSamples>
+    </event>
+    <event name="formError" cancel="false">
+      <description>Event triggered on Validator instance level after failed validation on form submit event<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.target to get reference of the event target form.</description>
+      <codeSamples><![CDATA[ 
+            Move to GitHub
+      ]]></codeSamples>
+    </event>
+    <event name="formSuccess" cancel="false">
+      <description>Event triggered on Validator instance level after successful validation on form submit event<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.target to get reference of the event target form.</description>
+      <codeSamples><![CDATA[ 
+            Move to GitHub
+      ]]></codeSamples>
+    </event>
+    <event name="formValidated" cancel="false">
+      <description>Event triggered on Validator instance level after validation on form submit event<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.target to get reference of the event target form.<![CDATA[<br/>]]>			Use ui.valid to determine the outcome of the validation.</description>
+      <codeSamples><![CDATA[ 
+            Move to GitHub
+      ]]></codeSamples>
+    </event>
+    <event name="formValidating" cancel="true">
+      <description>Event triggered on Validator instance level before handling a form submit event.<![CDATA[<br/>]]>			Return false to cancel to skip validating and potentially allow the submit if no other other validators return erros.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.target to get reference of the event target form.</description>
+      <codeSamples><![CDATA[ 
+            Move to GitHub
+      ]]></codeSamples>
+    </event>
+    <event name="success" cancel="false">
+      <description>Event raised for valid field  after value was validated but before any action takes effect.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.value to get current value in target.<![CDATA[<br/>]]>			Use ui.valid to determine the outcome of the validation.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
+      <codeSamples><![CDATA[
+            Move to GitHub
+      ]]></codeSamples>
+    </event>
+    <event name="successHidden" cancel="false">
+      <description>Event which is raised after success message was hidden.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			Use ui.target to get reference to the target of the message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
+      <codeSamples><![CDATA[ 
+            Move to GitHub
+      ]]></codeSamples>
+    </event>
+    <event name="successHiding" cancel="true">
+      <description>Event which is raised before success message is hidden.<![CDATA[<br/>]]>			Return false in order to keep success message displayed.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			Use ui.target to get reference to the target of the message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
+      <codeSamples><![CDATA[ 
+            Move to GitHub
+      ]]></codeSamples>
+    </event>
+    <event name="successShowing" cancel="true">
+      <description>Event which is raised before success message is displayed.<![CDATA[<br/>]]>			Return false in order to prevent success message display.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			Use ui.target to get reference to the target of the message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
+      <codeSamples><![CDATA[ 
+            Move to GitHub
+      ]]></codeSamples>
+    </event>
+    <event name="successShown" cancel="false">
+      <description>Event which is raised after success message was displayed.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			Use ui.target to get reference to the target of the message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
+      <codeSamples><![CDATA[ 
+           Move to GitHub
+      ]]></codeSamples>
+    </event>
+    <event name="validated" cancel="false">
+      <description>Event which is raised after value was validated but before any action takes effect.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.value to get current value in target.<![CDATA[<br/>]]>			Use ui.valid to determine the outcome of the validation.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			ui.rule is populated with the name of the rule that failed validation, if any.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
+      <codeSamples><![CDATA[ 
+            Move to GitHub
+      ]]></codeSamples>
+    </event>
+    <event name="validating" cancel="true">
+      <description>Event which is raised on validation before default validation logic is applied.<![CDATA[<br/>]]>			Return false in order to cancel the event and consider the field valid.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.value to get current value in target.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
+      <codeSamples><![CDATA[ 
+            Move to GitHub
+      ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="optionalIndication" value="ui-igvalidator-optional-indication">Class applied to the indication span next to optional fields .</class>
+    <class name="requiredIndication" value="ui-igvalidator-required-indication">Class applied to the asterisks indication span next to required fields .</class>
+    <class name="target" value="ui-igvalidator-target">Class applied to the target element with validation. Has no visual effect.</class>
+  </classes>
+  <methods>
+    <method name="addField">
+      <description>Adds an new input to the fields collection and initializes it with the validator. Note: Additional fields are only accepted if the validator has been created with the collection.</description>
+      <codeSamples>
+        <![CDATA[ 
+          Move to GitHub
+      ]]></codeSamples>
+      <param name="field" type="object" optional="false">			An object with the field selector and options.</param>
+    </method>
+    <method name="destroy">
+      <description>Destroys the validator widget.</description>
+      <codeSamples><![CDATA[Move to GitHub ]]></codeSamples>
+    </method>
+    <method name="getErrorMessages">
+      <description>Gets all current error messages for invalid field(s). Note that this method does not valdiate and states and messages are only updated on validation, so<![CDATA[<br/>]]>this can be used on formValidated event or after validate/isValid method calls.</description>
+      <codeSamples><![CDATA[ Move to GitHub ]]></codeSamples>
+      <param name="field" type="object" optional="true">			Selector or zero-based index for a single field to get error message for.</param>
+      <returns returnType="array">			An array of all current error messages.</returns>
+    </method>
+    <method name="hide">
+      <description>Hide any possible message (either messageTarget or igNotifier).<![CDATA[<br/>]]>Note: When the validator has a fields colleciton, not passing a field will hide messages on all fields.</description>
+      <codeSamples><![CDATA[ Move to GitHub ]]></codeSamples>
+      <param name="field" type="object" optional="true">			Optional field to hide message for.</param>
+    </method>
+    <method name="isMessageDisplayed">
+      <description>Check for currently displayed message(s). Takes an optional field.<![CDATA[<br/>]]>Note: When the validator has a fields colleciton, not passing a field will return a cumulative true even if just one field has visible message.</description>
+      <codeSamples><![CDATA[ Move to GitHub ]]></codeSamples>
+      <param name="field" type="object" optional="true">			Selector or zero-based index for a single field to get error message for.</param>
+      <returns returnType="bool">			True if there is a currently visible message.</returns>
+    </method>
+    <method name="isValid">
+      <description>Trigger validation but do not display error messages.</description>
+      <codeSamples><![CDATA[ Move to GitHub ]]></codeSamples>
+      <param name="field" type="object" optional="true">			Optional field object to check (skips other fields, only works with fields collection).</param>
+      <returns returnType="bool">			True if the field(s) passed all checks.</returns>
+    </method>
+    <method name="notifier">
+      <description>Gets the notifier for the igValidator or for a single filed.</description>
+      <codeSamples><![CDATA[ Move to GitHub ]]></codeSamples>
+      <param name="field" type="object" optional="true">			Optional field object, its selector or zero-based index to get notifier for.</param>
+      <returns returnType="object">			Reference to igNotifier or null on incorect field.</returns>
+    </method>
+    <method name="removeField">
+      <description>Removes an input from the fields collection.</description>
+      <codeSamples><![CDATA[ Move to GitHub ]]></codeSamples>
+      <param name="field" type="object" optional="false">			The field object to remove, its zero-based index or selector.</param>
+    </method>
+    <method name="updateField">
+      <description>Updates a field in the validator collection. Used to reinitialize field in case a control has been created after the validator or to pass in new options.</description>
+      <codeSamples><![CDATA[ 
+          Move to GitHub
+      ]]></codeSamples>
+      <param name="field" type="object" optional="false">			The field object to update, its zero-based index or selector.</param>
+      <param name="fieldOptions" type="object" optional="true">			New options to apply to the fields.</param>
+    </method>
+    <method name="validate">
+      <description>Trigger validation and show errors for invalid fields.</description>
+      <codeSamples><![CDATA[ Move to GitHub ]]></codeSamples>
+      <param name="field" type="object" optional="true">			Optional field object to check. Only has effect with fields collection and skips other fields.</param>
+      <returns returnType="bool">			True if the field(s) passed all checks.</returns>
+    </method>
+  </methods>
+</widget>

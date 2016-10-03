@@ -1,0 +1,360 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Infragistics jQuery Tree Test</title>
+    <script type="text/javascript" src="http://code.jquery.com/jquery-1.10.2.js"></script>
+	<script type="text/javascript" src="http://code.jquery.com/ui/1.9.2/jquery-ui.js"></script>
+
+	<script type="text/javascript" src="../../../Source/ClientUI/js/infragistics.loader.js"></script>
+	<style type="text/css">
+    /*adding these styles just for this demo page*/
+    .ui-igtree-dropindicator{margin-left:35px;}
+    </style>
+    <script type="text/javascript">
+		$.ig.loader({
+			scriptPath: '../../../Source/ClientUI/js/',
+			cssPath: '../../../Source/ClientUI/css/',
+			resources: 'igTree',
+			ready: function () {
+				$("#tree1").css('float', 'left').igTree({
+					dataSource: buildData(document, null),
+					checkboxMode: 'triState',
+					parentNodeImageUrl: 'images/folder.gif',
+					parentNodeImageTooltip: 'folder',
+					leafNodeImageUrl: 'images/folder_images.gif',
+					leafNodeImageTooltip: 'music',
+					bindings: {
+						textKey: 'text',
+						childDataProperty: 'children'
+					},
+					dragAndDrop: true,
+					dragAndDropSettings: {
+						allowDrop: true,
+						customDropValidation: function (target) {
+							var targetNode = $(this).closest('li[data-role=node]');
+							if (targetNode.length) {
+								var depth = parseInt(targetNode.closest('ul').attr('data-depth'));
+								if (depth === 2) {
+									return false;
+								}
+							}
+							return true;
+						}
+					}
+				});
+				
+				$('#tree2').css('float', 'left').igTree({
+					width: '300px',
+					checkboxMode: 'triState',
+					parentNodeImageUrl: 'images/folder.gif',
+					parentNodeImageTooltip: 'folder',
+					leafNodeImageUrl: 'images/folder_images.gif',
+					leafNodeImageTooltip: 'music',
+					dragAndDrop: true,
+					dragAndDropSettings: {
+						allowDrop: false
+					}
+				});
+				$('#addButton').click( function () {
+					$('#tree2').igTree('addNode', { Text: 'New Node' });
+				});
+				$('#addButton1').click( function () {
+					$('#tree2').igTree('addNode', { Text: 'New Node' }, $('#tree2').igTree('nodeByPath', $('#Path').val()));
+				});
+				$('#removeButton').click( function () {
+					$('#tree2').igTree('removeAt', $('#Path').val());
+				});
+				$('#toggleCheckbox').click(function () {
+					var mode = $('#tree1').igTree('option', 'checkboxMode');
+					if (mode === 'off') {
+						$('#tree1').igTree('option', 'checkboxMode', 'triState');
+					} else {
+						$('#tree1').igTree('option', 'checkboxMode', 'off');
+					}
+				});
+				function buildData (element, parent) {
+					var obj = {
+							text: element.nodeName ? element.nodeName : 'Document',
+							children: [],
+							parent: parent
+						};
+					$(element).children().each(function (index, element) {
+						obj.children.push(buildData(this, obj));
+					});
+					return obj;
+				}
+			}
+		});
+			
+    </script>
+</head>
+
+<body>
+	<div id="themeSwitcher">
+	</div>
+	<input id="Path" type='text' />
+	<input id='addButton' type='button' value='Add Node' />
+	<input id="addButton1" type="button" value="Add to Root" />
+	<input id="removeButton" type="button" value="Remove" />
+	<input id="toggleCheckbox" type="button" value="Toggle Checkboxes" />
+	<div>Tree 1</div>
+    <div id="tree1">
+			<li>
+				<a>node 1</a>
+				<ul>
+					<li>
+						<a>child 1</a>
+					</li>
+					<li>
+						<a>child 2</a>
+					</li>
+					<li>
+						<a>child 3</a>
+					</li>
+					<li>
+						<a>child 4</a>
+						<ul>
+							<li>
+								<a>child 1</a>
+							</li>
+							<li>
+								<a>child 2</a>
+							</li>
+							<li>
+								<a>child 3</a>
+							</li>
+							<li>
+								<a>child 4</a>
+							</li>
+							<li>
+								<a>child 5</a>
+								<ul>
+									<li>
+										<a>child 1</a>
+									</li>
+									<li>
+										<a>child 2</a>
+									</li>
+									<li>
+										<a>child 3</a>
+									</li>
+									<li>
+										<a>child 4</a>
+									</li>
+									<li>
+										<a>child 5</a>
+									</li>
+								</ul>
+							</li>
+						</ul>
+					</li>
+					<li>
+						<a>child 5</a>
+						<ul>
+							<li>
+								<a>child 1</a>
+							</li>
+							<li>
+								<a>child 2</a>
+							</li>
+							<li>
+								<a>child 3</a>
+							</li>
+							<li>
+								<a>child 4</a>
+							</li>
+							<li>
+								<a>child 5</a>
+								<ul>
+									<li>
+										<a>child 1</a>
+									</li>
+									<li>
+										<a>child 2</a>
+									</li>
+									<li>
+										<a>child 3</a>
+									</li>
+									<li>
+										<a>child 4</a>
+									</li>
+									<li>
+										<a>child 5</a>
+									</li>
+								</ul>
+							</li>
+						</ul>
+					</li>
+				</ul>
+			</li>
+			<li>
+				<a>node 2</a>
+				<ul>
+					<li>
+						<a>child 1</a>
+					</li>
+					<li>
+						<a>child 2</a>
+					</li>
+					<li>
+						<a>child 3</a>
+					</li>
+					<li>
+						<a>child 4</a>
+					</li>
+					<li>
+						<a>child 5</a>
+						<ul>
+							<li>
+								<a>child 1</a>
+							</li>
+							<li>
+								<a>child 2</a>
+							</li>
+							<li>
+								<a>child 3</a>
+							</li>
+							<li>
+								<a>child 4</a>
+							</li>
+							<li>
+								<a>child 5</a>
+								<ul>
+									<li>
+										<a>child 1</a>
+									</li>
+									<li>
+										<a>child 2</a>
+									</li>
+									<li>
+										<a>child 3</a>
+									</li>
+									<li>
+										<a>child 4</a>
+									</li>
+									<li>
+										<a>child 5</a>
+									</li>
+								</ul>
+							</li>
+						</ul>
+					</li>
+				</ul>
+			</li>
+			<li>
+				<a>node 3</a>
+				<ul>
+					<li>
+						<a>child 1</a>
+					</li>
+					<li>
+						<a>child 2</a>
+					</li>
+					<li>
+						<a>child 3</a>
+					</li>
+					<li>
+						<a>child 4</a>
+					</li>
+					<li>
+						<a>child 5</a>
+						<ul>
+							<li>
+								<a>child 1</a>
+							</li>
+							<li>
+								<a>child 2</a>
+							</li>
+							<li>
+								<a>child 3</a>
+							</li>
+							<li>
+								<a>child 4</a>
+							</li>
+							<li>
+								<a>child 5</a>
+								<ul>
+									<li>
+										<a>child 1</a>
+									</li>
+									<li>
+										<a>child 2</a>
+									</li>
+									<li>
+										<a>child 3</a>
+									</li>
+									<li>
+										<a>child 4</a>
+									</li>
+									<li>
+										<a>child 5</a>
+									</li>
+								</ul>
+							</li>
+						</ul>
+					</li>
+				</ul>
+			</li>
+			<li>
+				<a>node 4</a>
+				<ul>
+					<li>
+						<a>child 1</a>
+					</li>
+					<li>
+						<a>child 2</a>
+					</li>
+					<li>
+						<a>child 3</a>
+					</li>
+					<li>
+						<a>child 4</a>
+					</li>
+					<li>
+						<a>child 5</a>
+						<ul>
+							<li>
+								<a>child 1</a>
+							</li>
+							<li>
+								<a>child 2</a>
+							</li>
+							<li>
+								<a>child 3</a>
+							</li>
+							<li>
+								<a>child 4</a>
+							</li>
+							<li>
+								<a>child 5</a>
+								<ul>
+									<li>
+										<a>child 1</a>
+									</li>
+									<li>
+										<a>child 2</a>
+									</li>
+									<li>
+										<a>child 3</a>
+									</li>
+									<li>
+										<a>child 4</a>
+									</li>
+									<li>
+										<a>child 5</a>
+									</li>
+								</ul>
+							</li>
+						</ul>
+					</li>
+				</ul>
+			</li>
+			<li>
+				<a>node 5</a>
+			</li>
+			<li>
+				<a>node 6</a>
+			</li>
+		</ul>
+</body>
+</html>

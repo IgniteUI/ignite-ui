@@ -1,0 +1,99 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.FillPatternStyle" version="" isEnum="true">
+  <overview>
+    <description>塗りつぶしパターン スタイルの列挙体。プロパティをオーバーライドする状況では、Default値を使用します。</description>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="default" type="ig.excel.FillPatternStyle" isStatic="true" defValue="-1">
+      <description>廃止。代わりに None を使用してください。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="diagonalCrosshatch" type="ig.excel.FillPatternStyle" isStatic="true" defValue="9">
+      <description>網掛けパターン - 左下がり斜線、格子</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="diagonalStripe" type="ig.excel.FillPatternStyle" isStatic="true" defValue="8">
+      <description>網掛けパターン - 左下がり斜線、縞</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="gray12percent" type="ig.excel.FillPatternStyle" isStatic="true" defValue="17">
+      <description>網掛けパターン - 12.5%灰色</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="gray25percent" type="ig.excel.FillPatternStyle" isStatic="true" defValue="4">
+      <description>網掛けパターン - 25%灰色</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="gray50percent" type="ig.excel.FillPatternStyle" isStatic="true" defValue="2">
+      <description>網掛けパターン - 50%灰色</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="gray6percent" type="ig.excel.FillPatternStyle" isStatic="true" defValue="18">
+      <description>網掛けパターン - 6.25%灰色</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="gray75percent" type="ig.excel.FillPatternStyle" isStatic="true" defValue="3">
+      <description>網掛けパターン - 75%灰色</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="horizontalStripe" type="ig.excel.FillPatternStyle" isStatic="true" defValue="5">
+      <description>網掛けパターン - 横、縞</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="none" type="ig.excel.FillPatternStyle" isStatic="true" defValue="0">
+      <description>網掛けパターンなし</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="reverseDiagonalStripe" type="ig.excel.FillPatternStyle" isStatic="true" defValue="7">
+      <description>網掛けパターン - 右下がり斜線、縞</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="solid" type="ig.excel.FillPatternStyle" isStatic="true" defValue="1">
+      <description>網掛けパターンの前景色による塗りつぶし</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="thickDiagonalCrosshatch" type="ig.excel.FillPatternStyle" isStatic="true" defValue="10">
+      <description>網掛けパターン - 極太線、左下がり斜線、格子</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="thinDiagonalCrosshatch" type="ig.excel.FillPatternStyle" isStatic="true" defValue="16">
+      <description>網掛けパターン - 実線、左下がり斜線、格子</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="thinDiagonalStripe" type="ig.excel.FillPatternStyle" isStatic="true" defValue="14">
+      <description>網掛けパターン - 実線、左下がり斜線、縞</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="thinHorizontalCrosshatch" type="ig.excel.FillPatternStyle" isStatic="true" defValue="15">
+      <description>網掛けパターン - 実線、横、格子</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="thinHorizontalStripe" type="ig.excel.FillPatternStyle" isStatic="true" defValue="11">
+      <description>網掛けパターン - 実線、横、縞</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="thinReverseDiagonalStripe" type="ig.excel.FillPatternStyle" isStatic="true" defValue="13">
+      <description>網掛けパターン - 実線、右下がり斜線、縞</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="thinVerticalStripe" type="ig.excel.FillPatternStyle" isStatic="true" defValue="12">
+      <description>網掛けパターン - 実線、縦、縞</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="verticalStripe" type="ig.excel.FillPatternStyle" isStatic="true" defValue="6">
+      <description>網掛けパターン - 縦、縞</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

@@ -1,0 +1,90 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.HiddenColumnCollection" version="">
+  <overview>
+    <description><![CDATA[A collection of hidden <a href="ig.excel.WorksheetColumn.html">WorksheetColumn</a> instances.]]></description>
+    <remarks><![CDATA[<p class="body">
+    The columns in this collection do not necessarily have their <a href="ig.excel.RowColumnBase.html#methods:hidden.0">RowColumnBase.hidden</a> property
+    set to True. This collection applies to a <a href="ig.excel.HiddenColumnCollection.html#methods:worksheet">HiddenColumnCollection.worksheet</a>, but belongs to a <a href="ig.excel.CustomView.html">CustomView</a>.
+    When the CustomView which owns this collection is applied, the columns in this collection will have their
+    <a href="ig.excel.RowColumnBase.html#methods:hidden.0">RowColumnBase.hidden</a> property set to True. All other columns in the associated worksheet will
+    be made visible.
+    </p>]]></remarks>
+    <seealsos>
+      <seealso type="ig.excel.CustomView" method="getHiddenColumns" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="add">
+      <description>Adds a column to the collection.</description>
+      <remarks><![CDATA[<p class="body">
+    This collection does not allow duplicate values. If the specified column already exists in the collection,
+    nothing will happen. This collection also keeps itself sorted, so the column added will not necessarily be
+    added at the end of the collection.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">column is null.</exception>
+        <exception name="ig.ArgumentException">column does not belong to the same worksheet this collection is associated with.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="column" type="ig.excel.WorksheetColumn" optional="false">The column to be added to the hidden columns collection.</param>
+    </method>
+    <method name="clear">
+      <description>Clears all columns from the collection.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="contains">
+      <description>Determines whether the specified column exists in the collection.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="column" type="ig.excel.WorksheetColumn" optional="false">The column to search for in the collection.</param>
+      <returns returnType="boolean">True if the column exists in the collection; False otherwise or if the specified column is null.</returns>
+    </method>
+    <method name="count">
+      <description>Gets the number of columns in the collection.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The number of columns in the collection.</returns>
+    </method>
+    <method name="item">
+      <description>Gets the column at the specified index.</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[index is less than zero or index is greater than or 
+    equal to <a href="ig.excel.HiddenColumnCollection.html#methods:count">HiddenColumnCollection.count</a>.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">The zero-based index of the column to get.</param>
+      <returns returnType="ig.excel.WorksheetColumn">The column at the specified index.</returns>
+    </method>
+    <method name="remove">
+      <description>Removes the specified column from the collection if it exists.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="column" type="ig.excel.WorksheetColumn" optional="false">The column to removed from the collection.</param>
+      <returns returnType="boolean">True if the column existed in the collection and was removed; False otherwise or if the 
+    specified column is null.</returns>
+    </method>
+    <method name="removeAt">
+      <description>Removes the column at the specified index in the collection.</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[index is less than zero or index is greater than or 
+    equal to <a href="ig.excel.HiddenColumnCollection.html#methods:count">HiddenColumnCollection.count</a>.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">The zero-based index of the column in the collection.</param>
+    </method>
+    <method name="worksheet">
+      <description>Gets the worksheet associated with this collection.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.Worksheet">The worksheet associated with this collection.</returns>
+    </method>
+  </methods>
+</class>

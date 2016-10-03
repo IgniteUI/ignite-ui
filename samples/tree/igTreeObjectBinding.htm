@@ -1,0 +1,123 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Infragistics jQuery Tree Array Object Binding</title>
+    <script type="text/javascript" src="http://code.jquery.com/jquery-1.4.4.js"></script>
+	<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.2/jquery-ui.js"></script>
+
+	<script type="text/javascript" src="../../../Source/ClientUI/js/infragistics.loader.js"></script>
+	
+    <script type="text/javascript">
+		var data = [
+			{ Text: 'Root item 1', Expanded: true, Nodes: [
+				{Text: 'Child item 1'},
+				{Text: 'Child item 2'},
+				{Text: 'Child item 3'},
+				{Text: 'Child item 4'},
+				{Text: 'Child item 5', Nodes: [
+					{Text: 'Child item 1'},
+					{Text: 'Child item 2'},
+					{Text: 'Child item 3'},
+					{Text: 'Child item 4'},
+					{Text: 'Child item 5', Nodes: [
+						{Text: 'Child item 1'},
+						{Text: 'Child item 2'},
+						{Text: 'Child item 3'},
+						{Text: 'Child item 4'}
+					]}
+				]}
+			]},
+			{ Text: 'Root item 2',  Nodes: [
+				{Text: 'Child item 1'},
+				{Text: 'Child item 2'},
+				{Text: 'Child item 3'},
+				{Text: 'Child item 4'},
+				{Text: 'Child item 5', Nodes: [
+					{Text: 'Child item 1'},
+					{Text: 'Child item 2'},
+					{Text: 'Child item 3'},
+					{Text: 'Child item 4'},
+					{Text: 'Child item 5', Nodes: [
+						{Text: 'Child item 1'},
+						{Text: 'Child item 2'},
+						{Text: 'Child item 3'},
+						{Text: 'Child item 4'}
+					]}
+				]}
+			]},
+			{ Text: 'Root item 1', Expanded: true, Nodes: [
+				{Text: 'Child item 1'},
+				{Text: 'Child item 2'},
+				{Text: 'Child item 3'},
+				{Text: 'Child item 4'},
+				{Text: 'Child item 5', Nodes: [
+					{Text: 'Child item 1'},
+					{Text: 'Child item 2'},
+					{Text: 'Child item 3'},
+					{Text: 'Child item 4'},
+					{Text: 'Child item 5', Nodes: [
+						{Text: 'Child item 1'},
+						{Text: 'Child item 2'},
+						{Text: 'Child item 3'},
+						{Text: 'Child item 4'}
+					]}
+				]}
+			]},
+			{Text: 'Root item 1', Nodes: [
+				{Text: 'Child item 1'},
+				{Text: 'Child item 2'},
+				{Text: 'Child item 3'},
+				{Text: 'Child item 4'},
+				{Text: 'Child item 5', Nodes: [
+					{Text: 'Child item 1'},
+					{Text: 'Child item 2'},
+					{Text: 'Child item 3'},
+					{Text: 'Child item 4'},
+					{Text: 'Child item 5', Nodes: [
+						{Text: 'Child item 1'},
+						{Text: 'Child item 2'},
+						{Text: 'Child item 3'},
+						{Text: 'Child item 4'}
+					]}
+				]}
+			]}
+		];
+	
+		$.ig.loader({
+			scriptPath: '../../../Source/ClientUI/js/',
+			cssPath: '../../../Source/ClientUI/css/',
+			resources: 'igTree',
+			ready: function () {
+			
+				$("#tree1").igTree({
+					checkboxMode: 'biState',
+					singleBranchExpand: true,
+					dataSource: data,
+					bindings: {
+						childDataProperty: 'Nodes',
+						textKey: 'Text',
+						expandedKey: 'Expanded'
+					}
+				});
+			
+			}
+		});
+    </script>
+</head>
+
+<body>
+	<div id="themeSwitcher">
+	</div>
+	<div>Tree 1</div>
+    <div id="tree1">
+		
+    </div>
+	
+	<div id="tree2">
+		<ul>
+		
+		</ul>
+	</div>
+	
+</body>
+</html>

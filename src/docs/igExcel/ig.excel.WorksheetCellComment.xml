@@ -1,0 +1,84 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorksheetCellComment" version="">
+  <overview>
+    <description>Represents a comment for a cell.</description>
+    <remarks><![CDATA[<p class="body">
+    Comments cannot be added to a worksheet's or a shape group's shapes collection. Instead, they must be set directly on the cell 
+    with the cell's <a href="ig.excel.WorksheetCell.html#methods:comment.0">WorksheetCell.comment</a> property.
+    </p>
+    <p class="body">
+    It is not required that the anchors of this shape be initialized before setting it as the comment of a cell. If the 
+    <a href="ig.excel.WorksheetShape.html#methods:topLeftCornerCell.0">WorksheetShape.topLeftCornerCell</a> and <a href="ig.excel.WorksheetShape.html#methods:bottomRightCornerCell.0">WorksheetShape.bottomRightCornerCell</a> anchors are both null when
+    the comment is applied to a cell, default anchor cells will be used based on the cell.
+    </p>]]></remarks>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.WorksheetCellComment" isConstructor="true" overloadId="0">
+      <description><![CDATA[Creates a new instance of the <a href="ig.excel.WorksheetCellComment.html">WorksheetCellComment</a> class.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="author" overloadId="0">
+      <description>Gets the author of the comment.</description>
+      <remarks><![CDATA[<p class="body">
+    This information is not displayed in the Microsoft Excel UI and is for informational purposes only.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">The author of the comment.</returns>
+    </method>
+    <method name="author" overloadId="1">
+      <description>Sets the author of the comment.</description>
+      <remarks><![CDATA[<p class="body">
+    This information is not displayed in the Microsoft Excel UI and is for informational purposes only.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+      </param>
+      <returns returnType="string">The author of the comment.</returns>
+    </method>
+    <method name="cell">
+      <description>Gets the cell to which the comment is applied.</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="comment" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorksheetCell">The cell to which the comment is applied.</returns>
+    </method>
+    <method name="text" overloadId="0">
+      <description>Gets the formatted text of the comment.</description>
+      <remarks><![CDATA[<p class="body">
+    Getting the value of this property will always return a non-null value. If null is set on the property, it will subsequently 
+    return an empty formatted string.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.FormattedString">The formatted text of the comment.</returns>
+    </method>
+    <method name="text" overloadId="1">
+      <description>Sets the formatted text of the comment.</description>
+      <remarks><![CDATA[<p class="body">
+    Getting the value of this property will always return a non-null value. If null is set on the property, it will subsequently 
+    return an empty formatted string.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.FormattedString" optional="false">
+      </param>
+      <returns returnType="ig.excel.FormattedString">The formatted text of the comment.</returns>
+    </method>
+    <method name="worksheet">
+      <description>Gets the worksheet on which the shape resides.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.Worksheet">The worksheet on which the shape resides.</returns>
+    </method>
+  </methods>
+</class>

@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.IImageEncoder" version="">
+  <overview>
+    <description>
+    </description>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="encode">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="image" type="ig.excel.BitmapSource" optional="false">
+      </param>
+      <param name="encodingProperties" type="ig.IList`1" optional="false">
+      </param>
+      <param name="stream" type="ig.Stream" optional="false">
+      </param>
+    </method>
+    <method name="imageFormat">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+  </methods>
+</class>

@@ -1,0 +1,188 @@
+<!DOCTYPE html PUBLIC "//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<title>Test GroupBy + Filtering</title>
+	<link type="text/css" href="../../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
+
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery/dist/jquery.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery-tmpl/jquery.tmpl.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery-ui/jquery-ui.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.js"></script>
+
+
+	<link type="text/css" href="../../../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.tree.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
+
+	<!--<script type="text/javascript" src="../../qunit/jquery.js"></script>
+	<script type="text/javascript" src="../../qunit/jquery.tmpl.js"></script>
+	<script type="text/javascript" src="../../qunit/jquery-ui.js"></script>-->
+
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.dataSource-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.editors-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.validator-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.tree-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.popover-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.notifier-en.js"></script>
+
+
+	<!--JS Debug-->
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.dataSource.js"></script>
+	<!--<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.dataSource.js"></script>-->
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.shared.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.popover.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.notifier.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.framework.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.shared.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.editors.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.validator.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.hierarchical.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.updating.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.tooltips.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.summaries.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.sorting.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.selection.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.rowselectors.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.resizing.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.paging.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.hiding.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.featurechooser.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.filtering.js"></script>
+	<!--<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.filtering.js"></script>-->
+	<!--The control source is instrumented and used by the Istnabul to generated code coverage.
+	To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instrument'. -->
+	<!--<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.groupby.js"></script>-->
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.groupby.js"></script>
+
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.tree.js"></script>
+	<script type="text/javascript" src="../common.js"></script>
+	<script type="text/javascript">
+		function getFilterLabel(gridId) {
+			gridId = gridId || "grid";
+			return $("#" + gridId + "_container").find(".ui-iggrid-results");
+		}
+		$(function () {
+			module("GroupBy + Simple filtering", {
+				setup: function () {
+					var opts = {
+						rowVirtualization: false,
+						features: [
+							{
+								name: "GroupBy",
+								columnSettings: [{
+									columnKey: "ProductID",
+									isGroupBy: true
+								}]
+							},
+							{
+								name: "Filtering",
+								mode: "simple"
+							}
+						]
+					};
+					createGrid(opts, "grid", 40);
+				},
+				teardown: function () {
+				}
+			});
+			test("Basic tests", function () {
+				var $trs;
+				filter("ProductID", "greaterThan", 1);
+				$trs = getRows();
+				ok(getFilterLabel().text() === "38 matching records" &&
+					$trs.length === 76,
+					"Test filter result label and count of rendered rows");
+				toggleGroupRow($trs.eq(0));
+				$trs = getRows();
+				ok(getFilterLabel().text() === "38 matching records" &&
+					$trs.length === 75,
+					"Test filter result label and count of rendered rows");
+				// test whether row with ID 2 is collapsed even when filter is applied
+				filter("ProductID", "greaterThan", 0);
+				$trs = getRows();
+				ok(getFilterLabel().text() === "39 matching records" &&
+					$trs.length === 77,
+					"Test filter result label and count of rendered rows");
+				testGroupedRow($trs.eq(0), true);
+				testGroupedRow($trs.eq(2), false);
+				ok($trs.eq(0).find(">td").eq(1).text() === "ID: 1 (1)",
+					"Test content of the first grouped row");
+			});
+			test("Filtering + Expansion states persistence", function () {
+				var $trs;
+				filter("UnitsInStock", "contains", "4");
+				$trs = getRows();
+				toggleGroupRow($trs.eq(0));
+				sortGroupedColumn("ProductID");
+				$trs = getRows();
+				testGroupedRow($trs.last(), false);
+				testGroupedRow($trs.first(), true);
+				ok($trs.last().find(">td").eq(1).text() === "ID: 4 (1)",
+					$trs.first().find(">td").eq(1).text() === "ID: 34 (1)",
+					"Test content of the last grouped row");
+				ok(getFilterLabel().text() === "4 matching records",
+					"Test content of filter label");
+			});
+			module("GroupBy + Advanced Filtering", {
+				setup: function () {
+					var opts = {
+						rowVirtualization: false,
+						features: [
+							{
+								name: "GroupBy",
+								columnSettings: [{
+									columnKey: "InStock",
+									isGroupBy: true
+								}]
+							},
+							{
+								name: "Filtering",
+								mode: "advanced"
+							}
+						]
+					};
+					createGrid(opts, "grid", 40);
+				},
+				teardown: function () {
+				}
+			});
+			test("Basic tests", function () {
+				$trs = getRows();
+				toggleGroupRow($trs.first());
+				filter("UnitsInStock", "contains", "4");
+				$trs = getRows();
+				testGroupedRow($trs.first(), false);
+				ok($trs.length === 1 &&
+					$trs.eq(0).find(">td").eq(1).text() === "In Stock: false (4)" &&
+					getFilterLabel().text() === "4 matching records",
+					"Test after filtering is applied");
+				toggleGroupRow($trs.eq(0));
+				$trs = getRows();
+				testGroupedRow($trs.first(), true);
+
+				clearFilter();
+				$trs = getRows();
+				testGroupedRow($trs.first(), true);
+				ok($trs.length === 41 &&
+					$trs.eq(0).find(">td").eq(1).text() === "In Stock: false (40)",
+					"Test when filtering is cleared");
+			});
+		});
+	</script>
+</head>
+<body>
+	<div id="testbed" style="float: left;"></div>
+	<div style="float:right;width:400px;overflow:auto;">
+		<h1 id="qunit-header">Test results</h1>
+		<h2 id="qunit-banner"></h2>
+		<h2 id="qunit-userAgent"></h2>
+		<ol id="qunit-tests"></ol>
+	</div>
+</body>
+</html>

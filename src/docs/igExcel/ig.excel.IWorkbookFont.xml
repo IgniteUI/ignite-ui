@@ -1,0 +1,157 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.IWorkbookFont" version="">
+  <overview>
+    <description>Represents a font for the cell in the related context.</description>
+    <remarks><![CDATA[<p class="body">
+    If a property of a font has a default value, value of the previous font in resolution chain is used. The resolution priority 
+    is the following: 
+    <list type="number">
+    <item>Cell (highest priority)</item>
+    <item>Row</item>
+    <item>Column</item>
+    <item>Default Cell Format (lowest priority)</item>
+    </list>
+    For example, if a column font is set to blue and bold and a row font is set to italic and not bold, the font in the cell at 
+    the intersection of the row and column would have blue, italic text in the saved workbook.
+    </p>]]></remarks>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="bold" overloadId="0">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="bold" overloadId="1">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+    </method>
+    <method name="colorInfo" overloadId="0">
+      <description>Gets the foreground color of the font.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorkbookColorInfo">The foreground color of the font.</returns>
+    </method>
+    <method name="colorInfo" overloadId="1">
+      <description>Sets the foreground color of the font.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.WorkbookColorInfo" optional="false">
+      </param>
+      <returns returnType="ig.excel.WorkbookColorInfo">The foreground color of the font.</returns>
+    </method>
+    <method name="height" overloadId="0">
+      <description>Gets the font height in twips (1/20th of a point).</description>
+      <remarks><![CDATA[<p class="body">
+    A negative value indicates the default font height, in which case the default font height is used.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">The value assigned is positive and outside the valid font height range of 20 and 8180.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The font height in twips (1/20th of a point).</returns>
+    </method>
+    <method name="height" overloadId="1">
+      <description>Sets the font height in twips (1/20th of a point).</description>
+      <remarks><![CDATA[<p class="body">
+    A negative value indicates the default font height, in which case the default font height is used.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">The value assigned is positive and outside the valid font height range of 20 and 8180.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">The font height in twips (1/20th of a point).</returns>
+    </method>
+    <method name="italic" overloadId="0">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="italic" overloadId="1">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+    </method>
+    <method name="name" overloadId="0">
+      <description>Gets the font family name.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">The font family name.</returns>
+    </method>
+    <method name="name" overloadId="1">
+      <description>Sets the font family name.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+      </param>
+      <returns returnType="string">The font family name.</returns>
+    </method>
+    <method name="setFontFormatting">
+      <description>Sets all font properties to specific font formatting.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="source" type="ig.excel.IWorkbookFont" optional="false">Source font format.</param>
+    </method>
+    <method name="strikeout" overloadId="0">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="strikeout" overloadId="1">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+    </method>
+    <method name="superscriptSubscriptStyle" overloadId="0">
+      <description>Gets the value which indicates whether the font is superscript or subscript.</description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[The value assigned is not defined in the <a href="ig.excel.FontSuperscriptSubscriptStyle.html">FontSuperscriptSubscriptStyle</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.FontSuperscriptSubscriptStyle">The value which indicates whether the font is superscript or subscript.</returns>
+    </method>
+    <method name="superscriptSubscriptStyle" overloadId="1">
+      <description>Sets the value which indicates whether the font is superscript or subscript.</description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[The value assigned is not defined in the <a href="ig.excel.FontSuperscriptSubscriptStyle.html">FontSuperscriptSubscriptStyle</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.FontSuperscriptSubscriptStyle" optional="false">
+      </param>
+      <returns returnType="ig.excel.FontSuperscriptSubscriptStyle">The value which indicates whether the font is superscript or subscript.</returns>
+    </method>
+    <method name="underlineStyle" overloadId="0">
+      <description>Gets the underline style of the font.</description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[The value assigned is not defined in the <a href="ig.excel.FontUnderlineStyle.html">FontUnderlineStyle</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.FontUnderlineStyle">The underline style of the font.</returns>
+    </method>
+    <method name="underlineStyle" overloadId="1">
+      <description>Sets the underline style of the font.</description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[The value assigned is not defined in the <a href="ig.excel.FontUnderlineStyle.html">FontUnderlineStyle</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.FontUnderlineStyle" optional="false">
+      </param>
+      <returns returnType="ig.excel.FontUnderlineStyle">The underline style of the font.</returns>
+    </method>
+  </methods>
+</class>

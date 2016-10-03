@@ -1,0 +1,832 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<widget name="mobile.igList" version="">
+  <overview>
+    <description><![CDATA[
+    <p>igList は、モバイル環境でリスト機能を提供する jQuery コントロールです。コントロールは、テンプレート、<a href="mobile.igListViewFiltering.html">フィルタリング</a>,<a href="mobile.igListViewSorting.html">並べ替え/グループ化</a>および <a href="mobile.igListViewLoadOnDemand.html">ロードオンデマンド</a>機能があります。</p>
+    <p>igList コントロールはフラット リストを表示し、igListView コントロールのベースとして使用されます。</p>
+<p>以下のコードは、igList コントロールの初期化方法を示します。</p>
+<a href="http://jp.igniteui.com/help/iglistview-overview" target="_blank">この API を使用した作業方法の詳細については、ここをクリックしてください</a>。igList コントロールに必要なスクリプトおよびテーマの参照方法については、 
+        <a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Ignite UI での JavaScript リソースの使用</a>および <a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Ignite UI のスタイルとテーマの設定</a>を参照してください。
+    ]]></description>
+    <screenshot src="images/igList.jpg" />
+    <codeSamples><![CDATA[ 
+        <!doctype html>
+        <html>
+        <head>
+            <!-- jQuery Mobile Styles -->
+            <link rel="stylesheet" href="../content/jqm/jquery.mobile.structure.min.css" />
+            <!-- jQuery Core -->
+            <script type="text/javascript" src="js/jquery.js"></script>
+            <!-- jQuery Mobile Core -->
+            <script type="text/javascript" src="js/jquery.mobile.js"><script>
+            <!-- Infragistics mobile loader -->
+            <script type="text/javascript" src="js/infragistics.mobile.loader.js"></script>
+            <script type="text/javascript">
+                var northwindEmployees = [
+                    { "ID": 1, "Name": "Davolio, Nancy", "Title": "Sales Representative", "ImageUrl": "../content/images/nw/employees/1.png", "Phone": "(206) 555-9857", "PhoneUrl": "tel:(206) 555-9857" },
+                    { "ID": 2, "Name": "Fuller, Andrew", "Title": "Vice President, Sales", "ImageUrl": "../content/images/nw/employees/2.png", "Phone": "(206) 555-9482", "PhoneUrl": "tel:(206) 555-9482" },
+                    { "ID": 3, "Name": "Leverling, Janet", "Title": "Sales Representative", "ImageUrl": "../content/images/nw/employees/3.png", "Phone": "(206) 555-3412", "PhoneUrl": "tel:(206) 555-3412" },
+                    { "ID": 4, "Name": "Peacock, Margaret", "Title": "Sales Representative", "ImageUrl": "../content/images/nw/employees/4.png", "Phone": "(206) 555-8122", "PhoneUrl": "tel:(206) 555-8122" },
+                    { "ID": 5, "Name": "Buchanan, Steven", "Title": "Sales Manager", "ImageUrl": "../content/images/nw/employees/5.png", "Phone": "(71) 555-4848", "PhoneUrl": "tel:(71) 555-4848" },
+                    { "ID": 6, "Name": "Suyama, Michael", "Title": "Sales Representative", "ImageUrl": "../content/images/nw/employees/6.png", "Phone": "(71) 555-7773", "PhoneUrl": "tel:(71) 555-7773" },
+                    { "ID": 7, "Name": "King, Robert", "Title": "Sales Representative", "ImageUrl": "../content/images/nw/employees/7.png", "Phone": "(71) 555-5598", "PhoneUrl": "tel:(71) 555-5598" },
+                    { "ID": 8, "Name": "Callahan, Laura", "Title": "Inside Sales Coordinator", "ImageUrl": "../content/images/nw/employees/8.png", "Phone": "(206) 555-1189", "PhoneUrl": "tel:(206) 555-1189" },
+                    { "ID": 9, "Name": "Dodsworth, Anne", "Title": "Sales Representative", "ImageUrl": "../content/images/nw/employees/9.png", "Phone": "(71) 555-4444", "PhoneUrl": "tel:(71) 555-4444" }
+                ];
+            </script>
+            <script type="text/javascript">
+                $.ig.loader({
+                    scriptPath: "../../js/",
+                    cssPath: "../../css/",
+                    resources: "igmList",
+                    theme: "ios"
+                });
+                $.ig.loader(function() {
+                    $("#igList").igList({
+                        iconMode: "thumbnail",
+                        dataSource: northwindEmployees,
+                        bindings: {
+                            headerKey: "Name",
+                            primaryKey: "ID",
+                            textKey: "Phone",
+                            imageUrlKey: "ImageUrl"
+                        }
+                    });
+                });
+            </script>
+        </head>
+        <body>
+        <div id="igList"></div>
+        </body>
+        </html>
+    ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      <link title="JSON のバインド" src="http://jp.igniteui.com/mobile-list-view/json-binding" />
+      <link title="Collection にバインド" src="http://jp.igniteui.com/mobile-list-view/bind-collection" />
+      <link title="検索" src="http://jp.igniteui.com/mobile-list-view/search" />
+      <link title="ロードオンデマンド" src="http://jp.igniteui.com/mobile-list-view/load-on-demand" />
+      <link title="並べ替えとグループ化のプリセット" src="http://jp.igniteui.com/mobile-list-view/sort-group-presets" />
+      <link title="テンプレート" src="http://jp.igniteui.com/mobile-list-view/templates" />
+      <link title="概要" src="http://jp.igniteui.com/mobile-list-view/overview" />
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      <link title="igListView の概要" src="http://jp.igniteui.com/help/iglistview-overview" />
+      <link title="igListView の Web ページへの追加" src="http://jp.igniteui.com/help/iglistview-adding-iglistview-to-a-web-page" />
+      <link title="並べ替えの構成" src="http://jp.igniteui.com/help/iglistview-configuring-sorting" />
+      <link title="フィルタリングの構成" src="http://jp.igniteui.com/help/iglistview-configuring-filtering" />
+      <link title="グループ化の構成" src="http://jp.igniteui.com/help/iglistview-configuring-grouping" />
+      <link title="ロード オン デマンドの構成" src="http://jp.igniteui.com/help/iglistview-configuring-load-on-demand" />
+      <link title="マルチレベル データ バインドの構成" src="http://jp.igniteui.com/help/iglistview-configuring-multi-level-data-binding" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.7.2.js</dependency>
+    <dependency>jquery.mobile-1.2.0.js</dependency>
+    <dependency>infragistics.datasource.js</dependency>
+    <dependency>infragistics.ui.shared.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="bindings" type="object" defValue="{}">
+      <description>データ バインド プロパティとキーを指定します。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                dataSource: northwindEmployees,
+                bindings: {
+                    countKey: "count",
+                    countXPath: "@count",
+                    descriptionKey: "description",
+                    descriptionXPath: "@description",
+                    detailsTitleKey: "title",
+                    detailsTitleXPath: "@title",
+                    headerKey: "header",
+                    headerXPath: "@header",
+                    imageUrlKey: "imageurl",
+                    imageUrlXPath: "@imageurl",
+                    isDividerKey: "isdivider",
+                    navigateUrlKey: "navigateurl",
+                    navigateUrlXPath: "@navigateurl",
+                    primaryKey: "ID",
+                    textKey: "text",
+                    textXPath: "@text",
+                    customBindings: [
+                        {
+                            fieldName: "CategoryName",
+                            dataType: "string"
+                        }
+                    ]
+                }
+            });
+            
+            //Get
+            var bindings = $(".selector").igListView("option", "bindings");
+      ]]></codeSamples>
+      <children>
+        <option name="countKey" type="string" defValue="count">
+          <description>その値がノードのカウントとして使用される、data source プロパティの名前を指定します。</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="countXPath" type="string" defValue="@count">
+          <description>ノード カウントへの XPath を指定します。クライアントのみのXML への直接バインディングで使用されます。</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="customBindings" type="array" elementType="object" defValue="[]">
+          <description>カスタム バインディングのオブジェクト リスト。これによって追加データが item または details テンプレートで使用されることになります。<![CDATA[<br/>]]>					各項目は、fieldName、dataType、および &apos;format&apos; のキー/値のペアを含むオブジェクトになります。</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="descriptionKey" type="string" defValue="description">
+          <description>その値がノードのカウントとして使用される、data source プロパティの名前を指定します。</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="descriptionXPath" type="string" defValue="@description">
+          <description>クライアントのみの XML への直接バインディングで使用されるリスト項目記述への XPath を指定します。</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="detailsTitleKey" type="string" defValue="title">
+          <description>その値がノードのサブ ページのタイトルになる、data source プロパティの名前を指定します。</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="detailsTitleXPath" type="string" defValue="@title">
+          <description>タイトル属性／ノードへの XPath を指定します。クライアントのみのXML への直接バインディングで使用されます。</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="headerKey" type="string" defValue="header">
+          <description>その値がノードのカウントとして使用される、data source プロパティの名前を指定します。</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="headerXPath" type="string" defValue="@header">
+          <description>リスト項目ヘッダーへの XPath を指定します。クライアントのみのXML への直接バインディングで使用されます。</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="imageUrlKey" type="string" defValue="imageurl">
+          <description>データ ソース プロパティの名前を指定します。 <![CDATA[<br/>]]>								このプロパティの値が当該のノードの画像 URL として使用されることになります。</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="imageUrlXPath" type="string" defValue="@imageurl">
+          <description>画像 URL 属性/ノードへの XPath を指定します。クライアントのみのXML への直接バインディングで使用されます。</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="isDividerKey" type="string" defValue="isdivider">
+          <description>項目が読み取り専用のリスト ディバイダーを表すかどうかを決定するために使用される data source プロパティの名前を指定します。</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="navigateUrlKey" type="string" defValue="navigateurl">
+          <description>データ ソース プロパティの名前を指定します。 <![CDATA[<br/>]]>								このプロパティの値がノード アンカーの href 属性として使用されることになります。</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="navigateUrlXPath" type="string" defValue="@navigateurl">
+          <description>ナビゲート URL 属性/ノードへの XPath を指定します。クライアントのみのXML への直接バインディングで使用されます。</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="primaryKey" type="string" defValue="null">
+          <description>データ ソース プロパティの名前を指定します。<![CDATA[<br/>]]>								このプロパティの値が当該のデータのプライマリ キー属性になります。このプロパティは、ロードオンデマンドが有効なときに使用されます。このプロパティを使用すると、ノード パスはインデックスではなく<![CDATA[<br/>]]>								プライマリ キーに基づいて生成されることになります。</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="textKey" type="string" defValue="text">
+          <description>その値がノード テキストになる、data source プロパティの名前を指定します。</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="textXPath" type="string" defValue="@text">
+          <description>テキスト属性/ノードへの XPath を指定します。クライアントのみのXML への直接バインディングで使用されます。</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="countTheme" type="string" defValue="c">
+      <description>カウント バブルに適用する見本 (ある場合) 。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                countTheme: "c"
+            });
+            
+            //Get
+            var countTheme = $(".selector").igListView("option", "countTheme");
+      ]]></codeSamples>
+    </option>
+    <option name="createSubPagesOnInit" type="bool" defValue="false">
+      <description>このオプションを True に設定すると、ローカル データのサブ ページは、リスト ビューが最初にバインドされるときに作成されます。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                createSubPagesOnInit: true
+            });
+            
+            //Get
+            var toCreateSubPagesOnInit = $(".selector").igListView("option", "createSubPagesOnInit"); 
+      ]]></codeSamples>
+    </option>
+    <option name="dataSource" type="object" defValue="null">
+      <description>$.ig.DataSource が受け入れる有効なデータ ソースまたは $.ig.DataSource 自体のインスタンスが可能です。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                dataSource: northwindEmployees
+            });
+            
+            //Get
+            var dataSource = $(".selector").igListView("option", "dataSource");
+      ]]></codeSamples>
+    </option>
+    <option name="dataSourceType" type="string" defValue="null">
+      <description>データ ソースのタイプ (&quot;json&quot; など) を明示的に設定します。$.ig.DataSource とそのタイプ プロパティのドキュメントを参照してください。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                dataSourceType: "json"
+            });
+            
+            //Get
+            var dataSourceType = $(".selector").igListView("option", "dataSourceType");
+      ]]></codeSamples>
+    </option>
+    <option name="dataSourceUrl" type="string" defValue="null">
+      <description>リモート URL をデータ ソースとして指定します。そこから AJAX コール ($.ajax) を使用してデータが取得されます。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                dataSourceUrl: "/Products"
+            });
+            
+            //Get
+            var dataSourceUrl = $(".selector").igListView("option", "dataSourceUrl");
+      ]]></codeSamples>
+    </option>
+    <option name="enableUtcDates" type="bool" defValue="false">
+      <description>UTC として日付の書式を有効にします。注: UTC としてエンコードし、日付がバックエンドから場合に望ましい場合があります。日付がクライアント ( ブラウザー) で作成される場合、enableUTCDates を false に設定することが望ましいです。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="features" type="object" elementType="object" defValue="[]">
+      <description>並べ替え、フィルタリングなどのリスト機能の定義のリスト。各機能はそれぞれ別のオプションを使用します。オプションについては機能ごとに文書化されています。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "Sorting"
+                    }
+                ]
+            });
+            
+            //Get
+            var features = $(".selector").igListView("option", "features");
+      ]]></codeSamples>
+    </option>
+    <option name="imageMode" type="enumeration" defValue="thumbnail">
+      <choices>
+        <choice name="none" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="icon" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="thumbnail" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>画像、アイコンまたはサムネイルを表示するかどうか。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                imageMode: "icon"
+            });
+            
+            //Get
+            var imageMode = $(".selector").igListView("option", "imageMode");
+      ]]></codeSamples>
+    </option>
+    <option name="inset" type="bool" defValue="false">
+      <description>リスト表示がページにインセットで現れるかどうか。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                inset: true
+            });
+            
+            //Get
+            var inset = $(".selector").igListView("option", "inset");
+      ]]></codeSamples>
+    </option>
+    <option name="itemDetailsTemplate" type="string" defValue="null">
+      <description>サブ ページ内のリスト項目の詳細を描画するために使用される、IG templating スタイル テンプレート。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                itemDetailsTemplate: "<div><h2>${Title}</h2><p>${Description}</p></div>"
+            });
+            
+            //Get
+            var itemDetailsTemplate = $(".selector").igListView("option", "itemDetailsTemplate");
+      ]]></codeSamples>
+    </option>
+    <option name="itemHeaderSize" type="enumeration" defValue="h2">
+      <choices>
+      </choices>
+      <description>LI に見出しタグを表示するかどうか。値に基づいて H1 から H6 に設定できます。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                itemHeaderSize: "h3"
+            });
+            
+            //Get
+            var itemHeaderSize = $(".selector").igListView("option", "itemHeaderSize");
+      ]]></codeSamples>
+    </option>
+    <option name="itemTemplate" type="string" defValue="null">
+      <description>リスト項目を描画するために使用される、IG templating スタイル テンプレート。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                itemTemplate: "<div><h2>${Name}</h2><p>${Phone}</p></div>"
+            });
+            
+            //Get
+            var itemTemplate = $(".selector").igListView("option", "itemTemplate");
+      ]]></codeSamples>
+    </option>
+    <option name="itemTheme" type="string" defValue="null">
+      <description>リスト項目に適用される見本。null の場合、親から決定されるか、&apos;c&apos; はデフォルト値です。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                itemTheme: "c"
+            });
+            
+            //Get
+            var itemTheme = $(".selector").igListView("option", "itemTheme");
+      ]]></codeSamples>
+    </option>
+    <option name="listDividerTheme" type="string" defValue="b">
+      <description>リスト区分線に適用される見本。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                listDividerTheme: "b"
+            });
+            
+            //Get
+            var listDividerTheme = $(".selector").igListView("option", "listDividerTheme");
+      ]]></codeSamples>
+    </option>
+    <option name="localSchemaTransform" type="bool" defValue="true">
+      <description>このオプションが False の場合、リストがバインドされるデータは、バインディングに基づく追加の変換なく「そのまま」で使用されます。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                localSchemaTransform: true
+            });
+            
+            //Get
+            var localSchemaTransform = $(".selector").igListView("option", "localSchemaTransform");
+      ]]></codeSamples>
+    </option>
+    <option name="numberedList" type="bool" defValue="false">
+      <description>ol または ul がデータバインドされたリストの主要な要素として使用されるかどうかを示します。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                numberedList: false
+            });
+            
+            //Get
+            var numberedList = $(".selector").igListView("option", "numberedList");
+      ]]></codeSamples>
+    </option>
+    <option name="responseDataKey" type="string" defValue="null">
+      <description>$.ig.DataSource を参照してください。応答がラップされる場合、これは基本的に、データ レコードが保持される応答内のプロパティです。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                responseDataKey: "Products"
+            });
+            
+            //Get
+            var responseDataKey = $(".selector").igListView("option", "responseDataKey");
+      ]]></codeSamples>
+    </option>
+    <option name="responseDataType" type="string" defValue="null">
+      <description>応答のタイプ (&quot;json&quot; など) を明示的に設定します。$.ig.DataSource とそのタイプ プロパティのドキュメントを参照してください。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="responseTotalRecCountKey" type="string" defValue="null">
+      <description>$.ig.DataSource を参照してください。サーバー上のレコードの総数を指定する応答内のプロパティ。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                responseTotalRecCountKey: "totalCount"
+            });
+            
+            //Get
+            var responseTotalRecCountKey = $(".selector").igListView("option", "responseTotalRecCountKey");
+      ]]></codeSamples>
+    </option>
+    <option name="searchFooterTheme" type="string" defValue="d">
+      <description>検索 (フィルター/並べ替え) トレー フッターに適用する見本。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                searchFooterTheme: "d"
+            });
+            
+            //Get
+            var searchFooterTheme = $(".selector").igListView("option", "searchFooterTheme");
+      ]]></codeSamples>
+    </option>
+    <option name="searchTheme" type="string" defValue="c">
+      <description>検索 (フィルター/並べ替え) トレーに適用する見本。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                searchTheme: "c"
+            });
+            
+            //Get
+            var searchTheme = $(".selector").igListView("option", "searchTheme");
+      ]]></codeSamples>
+    </option>
+    <option name="searchTrayExpandLabel" type="string" defValue="null">
+      <description>縮小されてすべての状態がデフォルトの時に検索トレイのフッターに表示されるテキスト。  <![CDATA[<br/>]]>				null の場合、$.ig.mobileListView.locale.searchTrayExpandLabel を使用します。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                searchTrayExpandLabel: "Expand/Collapse"
+            });
+            
+            //Get
+            var searchTrayExpandLabel = $(".selector").igListView("option", "searchTrayExpandLabel");
+      ]]></codeSamples>
+    </option>
+    <option name="showCount" type="bool" defValue="true">
+      <description>カウント バブルを表示するかどうか。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                showCount: true
+            });
+            
+            //Get
+            var showCount = $(".selector").igListView("option", "showCount");
+      ]]></codeSamples>
+    </option>
+    <option name="subPageHeaderTheme" type="string" defValue="b">
+      <description>サブ ページのヘッダーに適用される見本。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                subPageHeaderTheme: "b"
+            });
+            
+            //Get
+            var subPageHeaderTheme = $(".selector").igListView("option", "subPageHeaderTheme");
+      ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="dataBinding" cancel="true">
+      <description>データ バインドの実行前に発生するイベント。<![CDATA[<br/>]]>			データ バインディングをキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igList への参照を取得します。</description>
+      <codeSamples><![CDATA[ 
+            //Delegate
+            $(document).delegate(".selector", "iglistdatabinding", function (evt, ui) {
+                //return reference to igListView object
+                ui.owner;
+            });
+
+            //Initialize
+            $(".selector").igListView({
+                dataBinding : function (evt, ui) {...}
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="dataBound" cancel="false">
+      <description>データ バインドが完了した後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igList への参照を取得します。</description>
+      <codeSamples><![CDATA[ 
+            //Delegate
+            $(document).delegate(".selector", "iglistdatabound", function (evt, ui) {
+                //return reference to igListView object
+                ui.owner;
+            });
+
+            //Initialize
+            $(".selector").igListView({
+                dataBound : function (evt, ui) {...}
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="dataRendered" cancel="false">
+      <description>イベントは、リストが完全に描画される前に発生します。<![CDATA[<br/>]]>			ui.owner を使用して、igList への参照を取得します。</description>
+      <codeSamples><![CDATA[ 
+            //Delegate
+            $(document).delegate(".selector", "iglistdatarendered", function (evt, ui) {
+                //return reference to igListView object
+                ui.owner;
+            });
+
+            //Initialize
+            $(".selector").igListView({
+                dataRendered : function (evt, ui) {...}
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="dataRendering" cancel="true">
+      <description>イベントは、UL/OL をクリーンアップし、新しい項目をレンダリングする前に発生します。<![CDATA[<br/>]]>			ui.owner を使用して、igList への参照を取得します。</description>
+      <codeSamples><![CDATA[ 
+            //Delegate
+            $(document).delegate(".selector", "iglistdatarendering", function (evt, ui) {
+                //return reference to igListView object
+                ui.owner;
+            });
+
+            //Initialize
+            $(".selector").igListView({
+                dataRendering : function (evt, ui) {...}
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="footerRendered" cancel="false">
+      <description>イベントは、リスト表示フッターの描画後に発生します。<![CDATA[<br/>]]>			ui.owner を使用して、igList への参照を取得します。</description>
+      <codeSamples><![CDATA[ 
+            //Delegate
+            $(document).delegate(".selector", "iglistfooterrendered", function (evt, ui) {
+                //return reference to igListView object
+                ui.owner;
+            });
+
+            //Initialize
+            $(".selector").igListView({
+                footerRendered : function (evt, ui) {...}
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="footerRendering" cancel="true">
+      <description>イベントは、リストに対してフッターが描画される前に発生します。コンテンツをフッターに追加するために使用します。<![CDATA[<br/>]]>			ui.owner を使用して、igList への参照を取得します。<![CDATA[<br/>]]>			ui.footerContents を使用して footerContents (最初に空) への参照を取得します。</description>
+      <codeSamples><![CDATA[ 
+            //Delegate
+            $(document).delegate(".selector", "iglistfooterrendering", function (evt, ui) {
+                //return reference to igListView object
+                ui.owner;
+                //return reference to footer contents
+                ui.footerContents;
+            });
+
+            //Initialize
+            $(".selector").igListView({
+                footerRendering : function (evt, ui) {...}
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="itemRendered" cancel="false">
+      <description>リスト項目を表す html-string が生成された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igList への参照を取得します。<![CDATA[<br/>]]>			dataSource によって定義されるリスト項目への参照を取得するために ui.item を使用します。<![CDATA[<br/>]]>			ui.item を使用して項目のインデックスを取得します。<![CDATA[<br/>]]>			ui.bindings を使用して描画で使用されるバインディングへの参照を取得します。<![CDATA[<br/>]]>			ui.html を使用してリスト項目の HTML を取得します。メンバーが変更され、元の HTML の代わりにカスタム値は使用されます。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="itemRendering" cancel="true">
+      <description>新しいリスト項目を描画する前に発生されるイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igList への参照を取得します。<![CDATA[<br/>]]>			dataSource によって定義されるリスト項目への参照を取得するために ui.item を使用します。オブジェクトのメンバーが変更され、描画はカスタム値を使用します。<![CDATA[<br/>]]>			ui.item を使用して項目のインデックスを取得します。<![CDATA[<br/>]]>			ui.bindings を使用して描画で使用されるバインディングへの参照を取得します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="itemsRendered" cancel="false">
+      <description>イベントは、リスト項目が作成され、DOM に追加された後に発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igList への参照を取得します。<![CDATA[<br/>]]>			ui.hasSubPages を使用して、リスト項目にサブ ページがあるかどうかを示すブール値を取得します。</description>
+      <codeSamples><![CDATA[ 
+            //Delegate
+            $(document).delegate(".selector", "iglistitemsrendered", function (evt, ui) {
+                //return reference to igListView object
+                ui.owner;
+                //return boolean indicating if any list item has sub pages
+                ui.hasSubPages;
+            });
+
+            //Initialize
+            $(".selector").igListView({
+                itemsRendered : function (evt, ui) {...}
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="itemsRendering" cancel="true">
+      <description>イベントは、新しいリスト項目の描画前に発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igList への参照を取得します。<![CDATA[<br/>]]>			ui.items を使用して、最後に描画される html を表す文字列への参照を取得します。<![CDATA[<br/>]]>			ui.index を使用して、レンダリングを開始するデータ ビューのインデックスを取得または設定します。<![CDATA[<br/>]]>			ui.dataView を使用して、レンダリングに使用されるデータ ビューへの参照を取得します。</description>
+      <codeSamples><![CDATA[ 
+            //Delegate
+            $(document).delegate(".selector", "iglistitemsrendering", function (evt, ui) {
+                //return reference to igListView object
+                ui.owner;
+                //return reference to string representing html that will be rendered at end
+                ui.items;
+                //get or set the index in the data view where rendering should begin
+                ui.index;
+                //return reference to the data view that is being used for rendering
+                ui.dataView;
+            });
+
+            //Initialize
+            $(".selector").igListView({
+                itemsRendering: function (evt, ui) {...}
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="renderedTray" cancel="false">
+      <description>イベントは、リストに対して検索トレーが描画される後に発生します。<![CDATA[<br/>]]>			ui.owner を使用して、igList への参照を取得します。<![CDATA[<br/>]]>			ui.tray を使用して、実際のトレイへの参照を取得します。<![CDATA[<br/>]]>			ui.needTray を使用して、トレイが必要かどうかを設定します。持続トレイは 1。フッターが展開/縮小するトレイは 2。<![CDATA[<br/>]]>			ui.css を使用して、トレイが描画されると割り当てられる css クラスへの参照を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+            //Delegate
+            $(document).delegate(".selector", "iglistrenderedtray", function (evt, ui) {
+                //return reference to igListView object
+                ui.owner;
+                //return reference to the actual tray
+                ui.tray;
+                //set whether a tray is needed
+                // 1 for persistent tray
+                // 2 for tray with footer to collapse/expand
+                ui.needTray;
+                // get or set the reference to the css class that will be assigned to the tray once rendered
+                ui.css;
+            });
+
+            //Initialize
+            $(".selector").igListView({
+                renderedTray: function (evt, ui) {...}
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="renderedTrayFooterBar" cancel="false">
+      <description>イベントは、リストに対して検索トレーのフッター バーが描画された後に発生します。<![CDATA[<br/>]]>			ui.owner を使用して、igList への参照を取得します。</description>
+      <codeSamples><![CDATA[ 
+            //Delegate
+            $(document).delegate(".selector", "iglistrenderedtrayfooterbar", function (evt, ui) {
+                //return reference to igListView object
+                ui.owner;
+            });
+
+            //Initialize
+            $(".selector").igListView({
+                renderedTrayFooterBar: function (evt, ui) {...}
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="renderingTray" cancel="true">
+      <description>イベントは、リストに対して検索トレーが描画される前に発生します。<![CDATA[<br/>]]>			ui.owner を使用して、igList への参照を取得します。<![CDATA[<br/>]]>			ui.tray を使用して、実際のトレイへ (初期値は null で設定する必要があります) の参照を取得します。<![CDATA[<br/>]]>			ui.needTray を使用して、トレイが必要かどうかを設定します。持続トレイは 1。フッターが展開/縮小するトレイは 2。<![CDATA[<br/>]]>			ui.css を使用して、トレイが描画されると割り当てられる css クラスへの参照を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+            //Delegate
+            $(document).delegate(".selector", "iglistrenderingtray", function (evt, ui) {
+                //return reference to igListView object
+                ui.owner;
+                //return reference to the actual tray
+                ui.tray;
+                //set whether a tray is needed
+                // 1 for persistent tray
+                // 2 for tray with footer to collapse/expand
+                ui.needTray;
+                // get or set the reference to the css class that will be assigned to the tray once rendered
+                ui.css;
+            });
+
+            //Initialize
+            $(".selector").igListView({
+                renderingTray: function (evt, ui) {...}
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="renderingTrayFooterBar" cancel="true">
+      <description>イベントは、リストに対して検索トレーのフッター バーが描画される前に発生します。<![CDATA[<br/>]]>			ui.owner を使用して、igList への参照を取得します。<![CDATA[<br/>]]>			ui.trayFooter を使用してトレイ フッター バーになる div への参照を取得します。</description>
+      <codeSamples><![CDATA[ 
+            //Delegate
+            $(document).delegate(".selector", "iglistrenderingtrayfooterbar", function (evt, ui) {
+                //return reference to igListView object
+                ui.owner;
+                //return reference to the div that will be the tray footer bar
+                ui.trayFooter;
+            });
+
+            //Initialize
+            $(".selector").igListView({
+                renderingTrayFooterBar: function (evt, ui) {...}
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="requestError" cancel="false">
+      <description>リストがリモート操作 (データのバインディング、ロードオンデマンド、並べ替えなど) をしている時に、<![CDATA[<br/>]]>				リクエストにエラーがある場合に発生するイベント。 <![CDATA[<br/>]]>				ui.owner を使用して igList への参照を取得します。<![CDATA[<br/>]]>				ui.message を使用して、サーバーからのエラー メッセージを取得します。</description>
+      <codeSamples><![CDATA[ 
+            //Delegate
+            $(document).delegate(".selector", "iglistrequesterror", function (evt, ui) {
+                //return reference to igListView object
+                ui.owner;
+                //return error message coming from the server
+                ui.message;
+            });
+
+            //Initialize
+            $(".selector").igListView({
+                requestError: function (evt, ui) {...}
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="schemaGenerated" cancel="false">
+      <description>修正する必要がある場合に、$.ig.DataSource スキーマが生成された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igList への参照を取得します。<![CDATA[<br/>]]>			ui.schema を使用して、データ ソース スキーマへの参照を取得します。<![CDATA[<br/>]]>			ui.dataSource を使用して、データ ソースへの参照を取得します。</description>
+      <codeSamples><![CDATA[ 
+            //Delegate
+            $(document).delegate(".selector", "iglistschemagenerated", function (evt, ui) {
+                //return reference to igListView object
+                ui.owner;
+                //return reference to the data source schema
+                ui.schema;
+                //return reference to the data source
+                ui.dataSource;
+            });
+
+            //Initialize
+            $(".selector").igListView({
+                schemaGenerated: function (evt, ui) {...}
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="subPageCreated" cancel="false">
+      <description>イベントは、子リストおよび/または詳細が作成されるときにページの後で発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、サブ ページを作成した igList への参照を取得します。<![CDATA[<br/>]]>			ui.subPage を使用して、ナビゲーションされる新しい Page オブジェクトへの参照を取得します。</description>
+      <codeSamples><![CDATA[ 
+            //Delegate
+            $(document).delegate(".selector", "iglistsubpagecreated", function (evt, ui) {
+                //return reference to igListView object
+                ui.owner;
+                //return reference to the new 'Page' object that will be navigated to
+                ui.subPage;
+            });
+
+            //Initialize
+            $(".selector").igListView({
+                subPageCreated: function (evt, ui) {...}
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="subPageCreating" cancel="true">
+      <description>イベントは、子リストおよび/または詳細のページが作成される前に発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、サブ ページを作成する igList への参照を取得します。<![CDATA[<br/>]]>			サブ ページに表示されるタイトルを取得または設定するために ui.subPageTitle を使用します。<![CDATA[<br/>]]>			詳細および子リストの後に表示する追加コンテンツを取得または設定するために ui.extraContents を使用します。</description>
+      <codeSamples><![CDATA[ 
+            //Delegate
+            $(document).delegate(".selector", "iglistsubpagecreating", function (evt, ui) {
+                //return reference to igListView object
+                ui.owner;
+                //get or set the title that will be displayed in the sub page
+                ui.subPageTitle;
+                //get or set any extra contents that should be displayed after details and child list
+                ui.extraContents;
+            });
+
+            //Initialize
+            $(".selector").igListView({
+                subPageCreating: function (evt, ui) {...}
+            });
+      ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="baseList" value="ui-listview ui-group-theme-{0}">項目を含まれるリスト要素に割り当てられるクラス。</class>
+    <class name="baseListItem" value="ui-li">リスト項目の要素に割り当てられるクラス。</class>
+    <class name="count" value="ui-li-count ui-btn-up-{0} ui-btn-corner-all ui-btn">リスト項目にバブルをカウントするために割り当てられるクラス。</class>
+    <class name="detailsTemplate" value="ui-iglist-details">項目の詳細テンプレートのコンテナーに適用するクラス。</class>
+    <class name="igList" value="ig-listview">igList であることを示すためにメイン要素に割り当てられるクラス。</class>
+    <class name="imageIcon" value="ui-li-icon ui-li-thumb">アイコンの場合、リスト項目の画像要素に割り当てられるクラス。</class>
+    <class name="imageThumb" value="ui-li-thumb">サムネイルの場合、リスト項目の画像要素に割り当てられるクラス。</class>
+    <class name="insetList" value="ui-listview-inset ui-corner-all ui-shadow">リストがインセットの場合、リスト要素に割り当てられるクラス。</class>
+    <class name="insetSearchArea" value="ui-listview-filter-inset">リストがインセットの場合、検索領域のフォーム要素に割り当てられるクラス。</class>
+    <class name="insetSearchTray" value="ui-listview-filter-inset">リストがインセットの場合、検索オプションを含む div に割り当てられるクラス。</class>
+    <class name="insetSearchTrayFooter" value="ui-iglist-tray-footer-inset">リストがインセットの場合、検索領域のフッターに割り当てられるクラス。</class>
+    <class name="lastNonInsetItem" value="ui-li-last">インセットされていないリストの最後の li に適用されるクラス。</class>
+    <class name="liHasCount" value="ui-li-has-count">カウント バブルがある場合、リスト項目要素に割り当てられるクラス。</class>
+    <class name="liHasIcon" value="ui-li-has-icon">アイコン画像がある場合、リスト項目要素に割り当てられるクラス。</class>
+    <class name="liHasThumb" value="ui-li-has-thumb">サムネイル画像がある場合、リスト項目要素に割り当てられるクラス。</class>
+    <class name="liIconRight" value="ui-btn-icon-right ui-li-has-arrow ui-icon-carat-r">右側 (子または URL) にアイコンがある場合、リスト項目要素に割り当てられるクラス。</class>
+    <class name="listDivider" value="ui-li ui-li-divider ui-bar-{0} ui-li-has-count">区分線項目に適用されるクラス。{0} は listDividerTheme によって置き換えます。</class>
+    <class name="readOnlyListItem" value="ui-li ui-li-static ui-body-{0}">読み取り専用の場合、リスト項目要素に割り当てられるクラス。</class>
+    <class name="searchArea" value="ui-listview-filter ui-bar-{0}">検索領域を含まれるフォーム要素に割り当てられるクラス。{0} は searchTheme によって置き換えます。</class>
+    <class name="searchTray" value="ui-iglist-tray">プリセットおよびキーワード検索の入力を含む検索領域の div に割り当てられるクラス。</class>
+    <class name="searchTrayCollapse" value="ui-iglist-tray-collapse ui-bar-{0}">検索トレーの縮小領域に割り当てられるクラス。縮小ボタンを含みます。</class>
+    <class name="searchTrayCollapsed" value="ui-iglist-tray-collapsed">縮小された検索領域に割り当てられるクラス。</class>
+    <class name="searchTrayCollapseIcon" value="ui-icon ui-icon-arrow-u">検索トレーを縮小するアイコンに割り当てられるクラス。</class>
+    <class name="searchTrayCollapseOpen" value="ui-iglist-tray-collapse-open">トレーが開いたときに検索トレーの縮小領域に割り当てられるクラス。</class>
+    <class name="searchTrayExpandIcon" value="ui-icon ui-icon-arrow-d ui-iglist-tray-footer-empty-icon">検索トレーを展開するアイコンに割り当てられるクラス。</class>
+    <class name="searchTrayExpandText" value="ui-iglist-tray-footer-empty">適用されている並べ替え/フィルター条件がない場合に表示されるフッターのテキストを含む要素に割り当てられるクラス。</class>
+    <class name="searchTrayFooter" value="ui-iglist-tray-footer ui-bar-{0}">検索トレーのフッター要素に割り当てられるクラス。検索条件を説明するテキストを表示します。<![CDATA[<br/>]]>				{0} は searchFooterTheme によって置き換えます。</class>
+    <class name="searchTrayFooterCollapsed" value="ui-iglist-tray-footer-collapsed">トレーが縮小したときに検索トレーのフッター要素に割り当てられるクラス。</class>
+  </classes>
+  <methods>
+    <method name="container">
+      <description>リスト ウィジェットの最上位のコンテナーである DIV を返します。</description>
+      <codeSamples><![CDATA[ 
+      var container = $(".selector").igListView("container");
+      ]]></codeSamples>
+      <returns returnType="domelement">				.</returns>
+    </method>
+    <method name="dataBind">
+      <description>リストをデータ バインドします。</description>
+      <codeSamples><![CDATA[ $(".selector").igListView("dataBind"); ]]></codeSamples>
+    </method>
+    <method name="destroy">
+      <description>要素から属性および css クラスを削除し、機能を削除し、リスト要素を空になると、リストを破棄します。</description>
+      <codeSamples><![CDATA[ $(".selector").igListView("destroy"); ]]></codeSamples>
+    </method>
+    <method name="toggleSearchArea">
+      <description>検索トレーがある場合、フッターにクリックをトリガーして検索トレーの表示状態を切り替えます。</description>
+      <codeSamples><![CDATA[ $(".selector").igListView("toggleSearchArea"); ]]></codeSamples>
+    </method>
+  </methods>
+</widget>

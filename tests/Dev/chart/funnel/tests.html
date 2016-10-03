@@ -1,0 +1,297 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<link type="text/css" href="../../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.chart.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
+	
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/jquery/dist/jquery.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/jquery-ui/jquery-ui.js"></script>
+	<link type="text/css" href="../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.js"></script>
+	
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.templating.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.dataSource.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.shared.js"></script>
+	
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ext_core.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ext_collections.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ext_ui.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.dv_core.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.dv_geometry.js"></script>
+
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.funnelchart.js"></script>
+
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.legend.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.chartlegend.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.dvcommonwidget.js"></script>
+
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.basechart.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.funnelchart.js"></script>
+	<script type="text/javascript">
+	// datasource
+	var fired, binding, bound, hideTT, showTT, clickUI, legendState = 1;
+
+	function getData(num, two) {
+		var data = [];
+		for (var i = 0; i < num; i++) {
+			data[i] = two ? { Label: "Label" + i.toString(), Value: (i % 4) * 5 + i * 3, Value1: ((i + 2) % 5) * 3 + i * 6 } :
+				{ Lbl: "Lbl" + i.toString(), Val: (i % 4) * 5 + i * 3, Val1: ((i + 2) % 5) * 3 + i * 6 };
+		}
+		return data;
+	}
+	var legendMouseEvents = function(evt, ui) {
+		fired = true;
+		ok(ui.chart === $('#chart1').data('igFunnelChart'), 'chart argument options');
+		ok(ui.legend === $('#legend1').data('igChartLegend').options, 'legend argument options')
+	}
+	var legendOptions = { 
+		element: "legend1", 
+		width: 100,
+		legendItemMouseEnter: legendMouseEvents,
+		legendItemMouseLeave: legendMouseEvents,
+		legendItemMouseLeftButtonUp: legendMouseEvents,
+		legendItemMouseLeftButtonDown: legendMouseEvents
+	}
+	function clickAt (x, y) {
+		// find top/last canvas, which supposed to get all mouse events
+		var e, nodes = $('#chart1').children('canvas'), elem = nodes[nodes.length - 1], elem$ = $(elem);
+		// trigger mousemove/down/up at same point
+		e = jQuery.Event("mousemove");
+		e.button = 0;
+		e.pageX = x;
+		e.pageY = y;
+		elem$.trigger(e);
+		e = jQuery.Event("mousedown");
+		e.button = 0;
+		e.pageX = x;
+		e.pageY = y;
+		elem$.trigger(e);
+		e = jQuery.Event("mouseup");
+		e.button = 0;
+		e.pageX = x;
+		e.pageY = y;
+		elem$.trigger(e);
+	}
+	
+	function nativeClickAt(x, y) {
+		mouseInteraction("mousemove", x, y);
+		mouseInteraction("mousedown", x, y);
+		mouseInteraction("mouseup", x, y);
+	}
+
+	function mouseInteraction(type, x, y) {
+		// create a mouse click event
+		var event = document.createEvent('MouseEvents');
+		var nodes = $('#chart1').children('canvas'), element = nodes[nodes.length - 1];
+
+		if (typeof MouseEvent === "function") {
+			event = new MouseEvent(type, { "clientX": x, "clientY": y, "button": 0 });
+		} else {
+			event.initMouseEvent(type, true, false, null, null, x, y, x, y);
+		}
+
+		// send click to element
+		element.dispatchEvent(event);
+	}
+
+	$(function () {
+		$("#chart1").igFunnelChart({
+			sliceClicked: function (evt, ui) { clickUI = ui; },
+			dataBinding: function (evt, ui) { binding = true; },
+			dataBound: function (evt, ui) { bound = true; },
+			updateTooltip: function (evt, ui) { showTT = true; },
+			hideTooltip: function (evt, ui) { hideTT = true; },
+			width: 400,
+			height: 400,
+			dataSource: getData(8, true),
+			legend: legendOptions,
+			valueMemberPath: "Value",
+			tooltipTemplate: "Value:${Value}<br>Val:${Val}",
+			outerLabelVisibility: "visible",
+			outerLabelMemberPath: "Label",
+			innerLabelMemberPath: "Value",
+			useOuterLabelsForLegend: true
+		});
+		asyncTest("initialize funnel chart", function () {
+			ok($('#chart1').data().igFunnelChart, 'init chart');
+			ok(binding, 'dataBinding event raised');
+			ok(bound, 'dataBound event raised');
+			var table = $('#legend1').children('table');
+			var rows = $(table).children('tr');
+			ok(rows.length === 8, 'legend should have 8 items:' + rows.length);
+			var td = $(rows[1]).children('td')[1];
+			var txt = $(td).text();
+			ok(txt === "Label6", 'second legend item should be Label6:' + txt);
+			// canvas
+			var canvas = $('#chart1').children('canvas');
+			ok(canvas.length === 4, 'sparkline has 4 canvas:' + canvas.length);
+			setTimeout(function () { start(); }, 100);
+		});
+		module("funnel chart");
+		asyncTest("new items", function () {
+			var chart = $('#chart1');
+			// change members to match with new data
+			chart.igFunnelChart("option", "valueMemberPath", "Val");
+			var v = chart.igFunnelChart("option", "valueMemberPath");
+			ok(v === "Val", 'valueMemberPath change:' + v);
+			chart.igFunnelChart("option", "innerLabelMemberPath", "Val");
+			v = chart.igFunnelChart("option", "innerLabelMemberPath");
+			ok(v === "Val", 'innerLabelMemberPath change:' + v);
+			chart.igFunnelChart("option", "outerLabelMemberPath", "Lbl");
+			v = chart.igFunnelChart("option", "outerLabelMemberPath");
+			ok(v === "Lbl", 'outerLabelMemberPath change:' + v);
+			// change data
+			var data = getData(5);
+			binding = bound = false;
+			chart.igFunnelChart("option", "dataSource", data);
+			ok(binding, 'dataBinding event raised');
+			ok(bound, 'dataBound event raised');
+			v = chart.igFunnelChart("option", "dataSource");
+			ok(v === data, 'dataSource change:' + v);
+			// allow selection
+			chart.igFunnelChart("option", "allowSliceSelection", true);
+			v = chart.igFunnelChart("option", "allowSliceSelection");
+			ok(v, 'allowSliceSelection change:' + v);
+			// change selection
+			v = chart.igFunnelChart("selectedSliceIndexes");
+			ok(!v || !v.length, 'check empty selection:' + v);
+			v = chart.igFunnelChart("isSelected", 2);
+			ok(!v, '3rd item is not selected:' + v);
+			chart.igFunnelChart("toggleSelection", 2);
+			v = chart.igFunnelChart("selectedSliceIndexes");
+			ok(v && v.length === 1 && v[0] === 2, 'selection has 3rd item after toggle:' + v);
+			v = chart.igFunnelChart("isSelected", 2);
+			ok(v, '3rd item is selected by toggle:' + v);
+			chart.igFunnelChart("selectedSliceIndexes", [1, 3]);
+			v = chart.igFunnelChart("selectedSliceIndexes");
+			ok(v && v.length === 2 && (v[0] === 1 && v[1] === 3 || v[0] === 3 && v[1] === 1), 'selected 2nd and 4th item:' + v);
+			chart.igFunnelChart("selectedSliceIndexes", null);
+			v = chart.igFunnelChart("selectedSliceIndexes");
+			ok(!v || !v.length, 'selectedSliceIndexes=null unselected all items:' + v);
+			// test click events
+			showTT = false;
+			clickUI = null;
+			nativeClickAt(250, 100);
+			ok(clickUI && clickUI.index === 2, 'click at 250,100 was on slice at 2nd index:' + (clickUI ? clickUI.index : "?"));
+			ok(clickUI && clickUI.selected, 'click at 250,100 selected slice:' + (clickUI ? clickUI.selected : "?"));
+			ok(showTT, 'mousemove and click at 250,100 showed tooltip');
+			v = chart.igFunnelChart("selectedSliceIndexes");
+			ok(v && v.length === 1, 'click selected one item:' + (v ? v.length : "?"));
+			clickUI = null;
+			nativeClickAt(250, 100);
+			ok(clickUI && clickUI.index === 2, 'another click at 250,100 was on slice at 2nd index:' + (clickUI ? clickUI.index : "?"));
+			ok(clickUI && !clickUI.selected, 'another click at 250,100 unselected slice:' + (clickUI ? clickUI.selected : "?"));
+			v = chart.igFunnelChart("selectedSliceIndexes");
+			ok(!v || v.length === 0, 'click on same slice unselected item:' + (v ? v.length : "0"));
+			hideTT = false;
+			nativeClickAt(20, 200);
+			ok(hideTT, 'mousemove and click at 20,200 did not hide tooltip');
+			// test legend
+			var table = $('#legend1').children('table');
+			var rows = $(table).children('tr');
+			ok(rows.length === 5, 'legend should have 5 items:' + rows.length);
+			var td = $(rows[1]).children('td')[1];
+			var txt = $(td).text();
+			ok(txt === "Lbl2", 'second legend item should be Lbl2:' + txt);
+			setTimeout(function() { start();}, 100);
+		});
+		module("legend methods");
+		legendTests();
+		asyncTest("destroy legend", function () {
+			$('#legend1').igChartLegend('destroy');
+			ok(!$('#legend1').data('igChartLegend'), 'destroy legend');
+			setTimeout(function() { start(); }, 100);
+		});
+		asyncTest("funnel chart create legend", 0, function () {
+			fired = false;
+			$('#legend1').igChartLegend();
+			$('#chart1').igFunnelChart('option', 'legend', legendOptions);
+			legendState++;
+			setTimeout(function() { legendTests(); }, 100);
+			setTimeout(function() { start(); }, 100);
+		});
+		
+	});
+	function legendTests() {
+		asyncTest("initialize legend" + legendState, function () {
+			ok($('#legend1').data().igChartLegend, 'init legend');
+			ok($('#legend1').width() === 100, 'legend width');
+			checkClass($('#legend1'), "ui-corner-all");//"ui-chart-legend-items-list");
+			checkClass($('#legend1'), "ui-widget-content");
+			checkClass($('#legend1'), "ui-chart-legend");
+			var table = $('#legend1').children('table');
+			checkClass($(table), "ui-chart-legend-items-list");
+			$.each($(table).children(), function(i, elem) {
+				if($(elem).is('tr')) {
+					checkClass($(elem), "ui-chart-legend-item");
+					var badge = $(elem).children('td')[0];
+					checkClass($(badge), "ui-chart-legend-item-badge");
+					var text = $(elem).children('td')[1];
+					checkClass($(text), "ui-chart-legend-item-text");
+				}
+			});
+			setTimeout(function () { start(); }, 100);
+		});
+		module("legend events " + legendState);
+		asyncTest("mouse enter " + legendState, function () {
+			fired = false;
+			var event = jQuery.Event("mousemove");
+			var table = $('#legend1').children('table');
+			var legItem = $(table).children('tr')[1] || $(table).children('tbody').children('tr')[1];
+			event.target = legItem;
+			$(legItem).trigger(event);
+			ok(fired, 'mouse enter event fired ' + legendState);
+			setTimeout(function() { start(); }, 100);
+		});
+		asyncTest("mouse leave " + legendState, function () {
+			fired = false;
+			var event = jQuery.Event("mouseleave");
+			var table = $('#legend1').children('table');
+			var legItem = $(table).children('tr')[1] || $(table).children('tbody').children('tr')[1];
+			event.target = legItem;
+			$(legItem).trigger(event);
+			ok(fired, 'mouse leave event fired ' + legendState);
+			setTimeout(function() { start(); }, 100);
+		});
+		asyncTest("mouse down " + legendState, function () {
+			fired = false;
+			var event = jQuery.Event("mousedown");
+			var table = $('#legend1').children('table');
+			var legItem = $(table).children('tr')[1] || $(table).children('tbody').children('tr')[1];
+			event.target = legItem;
+			$(legItem).trigger(event);
+			ok(fired, 'mouse down event fired ' + legendState);
+			setTimeout(function() { start(); }, 100);
+		});
+		asyncTest("mouse up " + legendState, function () {
+			fired = false;
+			var event = jQuery.Event("mouseup");
+			var table = $('#legend1').children('table');
+			var legItem = $(table).children('tr')[1] || (table).children('tbody').children('tr')[1];
+			event.target = legItem;
+			$(legItem).trigger(event);
+			ok(fired, 'mouse up event fired ' + legendState);
+			setTimeout(function() { start(); }, 100);
+		});
+	}
+
+	function checkClass(cont, classToCheck) {
+		ok(cont.hasClass(classToCheck), 'The control with id: ' + cont[0].id + ' does not contain the class: ' + classToCheck);
+	}
+	</script>
+</head>
+<body>
+	<div style="float: right; width: 400px; overflow: auto;">
+		<h1 id="qunit-header">Test results</h1>
+		<h2 id="qunit-banner"></h2>
+		<h2 id="qunit-userAgent"></h2>
+		<ol id="qunit-tests"></ol>
+	</div>
+	<div style="float: left;">
+		<div id="chart1"></div>
+		<div id="legend1"></div>
+	</div>
+</body>
+</html>

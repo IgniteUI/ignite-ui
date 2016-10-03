@@ -1,0 +1,300 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<title></title>
+
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/jquery.ui.all.css" rel="stylesheet" />
+<!--
+	<link href="../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+-->
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.validator.css" rel="stylesheet" />
+
+	<style type="text/css">
+	td { vertical-align:top; border:1px solid #d0d0d0; }
+	.title { font-family:Verdana; font-size:1.5em; font-weight:bold; }
+	.fonts { font-family:Verdana; font-size: 0.8em; }
+	.options { border:1px solid #808080; background:#f0f0f0; }
+	</style>
+
+	<script type="text/javascript" src="http://code.jquery.com/jquery-1.4.2.js"></script>
+	<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.2/jquery-ui.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.validator.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.editors.js"></script>
+
+	<script type="text/javascript">
+	$(function ()
+	{
+		// initialize showAllErrorsOnSubmit (in case of browser-back after redirect)
+		$.ui.igValidator.defaults.showAllErrorsOnSubmit = getShowAllErrorsOnSubmit();
+		// create editors
+		$('#text1').igEditor(
+		{
+			validatorOptions: getValidationOptions(),
+			required: getRequired(),
+			width: 190
+		});
+		$('#mask1').igMaskEditor(
+		{
+			validatorOptions: getValidationOptions(),
+			required: getRequired(),
+			width: 190,
+			inputMask: '(000) 000-0000'
+		});
+		$('#mask2').igMaskEditor(
+		{
+			validatorOptions: getValidationOptions(),
+			required: getRequired(),
+			width: 190
+		});
+		$('#numeric1').igNumericEditor(
+		{
+			validatorOptions: getValidationOptions(),
+			required: getRequired(),
+			dataMode: 'sbyte',
+			button: 'spin',
+			width: 190
+		});
+		$('#currency1').igCurrencyEditor(
+		{
+			validatorOptions: getValidationOptions(),
+			required: getRequired(),
+			button: 'spin',
+			minValue: 5,
+			maxValue: 500,
+			width: 190
+		});
+		$('#date1').igDateEditor(
+		{
+			validatorOptions: getValidationOptions(),
+			required: getRequired(),
+			button: 'spin',
+			minValue: new Date(1900, 0, 1),
+			maxValue: new Date(2200, 11, 31),
+			width: 190
+		});
+		$('#datepicker1').igDatePicker(
+		{
+			validatorOptions: getValidationOptions(),
+			required: getRequired(),
+			button: 'dropdown',
+			width: 190
+		});
+		// change options:
+		$('#errorMessage').change(function ()
+		{
+			var opt = {'errorMessage': getErrorMessage()};
+			$('#text1').igEditor('option', 'validatorOptions', opt);
+			$('#mask1').igMaskEditor('option', 'validatorOptions', opt);
+			$('#mask2').igMaskEditor('option', 'validatorOptions', opt);
+			$('#numeric1').igNumericEditor('option', 'validatorOptions', opt);
+			$('#currency1').igCurrencyEditor('option', 'validatorOptions', opt);
+			$('#date1').igDateEditor('option', 'validatorOptions', opt);
+			$('#datepicker1').igDatePicker('option', 'validatorOptions', opt);
+		});
+		$('#required').click(function ()
+		{
+			var required = getRequired();
+			$('#text1').igEditor('option', 'required', required);
+			$('#mask1').igMaskEditor('option', 'required', required);
+			$('#mask2').igMaskEditor('option', 'required', required);
+			$('#numeric1').igNumericEditor('option', 'required', required);
+			$('#currency1').igCurrencyEditor('option', 'required', required);
+			$('#date1').igDateEditor('option', 'required', required);
+			$('#datepicker1').igDatePicker('option', 'required', required);
+		});
+		$('.validatorOptions').click(function ()
+		{
+			var validatorOptions = getValidationOptions();
+			$('#text1').igEditor('option', 'validatorOptions', validatorOptions);
+			$('#mask1').igMaskEditor('option', 'validatorOptions', validatorOptions);
+			$('#mask2').igMaskEditor('option', 'validatorOptions', validatorOptions);
+			$('#numeric1').igNumericEditor('option', 'validatorOptions', validatorOptions);
+			$('#currency1').igCurrencyEditor('option', 'validatorOptions', validatorOptions);
+			$('#date1').igDateEditor('option', 'validatorOptions', validatorOptions);
+			$('#datepicker1').igDatePicker('option', 'validatorOptions', validatorOptions);
+		});
+		$('#animationShow').igNumericEditor({ dataMode: 'ushort', nullable: false }).bind({ editorvaluechanged: function (evt, ui)
+		{
+			var opt = {'animationShow': ui.value};
+			$('#text1').igEditor('option', 'validatorOptions', opt);
+			$('#mask1').igMaskEditor('option', 'validatorOptions', opt);
+			$('#mask2').igMaskEditor('option', 'validatorOptions', opt);
+			$('#numeric1').igNumericEditor('option', 'validatorOptions', opt);
+			$('#currency1').igCurrencyEditor('option', 'validatorOptions', opt);
+			$('#date1').igDateEditor('option', 'validatorOptions', opt);
+			$('#datepicker1').igDatePicker('option', 'validatorOptions', opt);
+		}});
+		$('#animationHide').igNumericEditor({ dataMode: 'ushort', nullable: false }).bind({ editorvaluechanged: function (evt, ui)
+		{
+			var opt = {'animationHide': ui.value};
+			$('#text1').igEditor('option', 'validatorOptions', opt);
+			$('#mask1').igMaskEditor('option', 'validatorOptions', opt);
+			$('#mask2').igMaskEditor('option', 'validatorOptions', opt);
+			$('#numeric1').igNumericEditor('option', 'validatorOptions', opt);
+			$('#currency1').igCurrencyEditor('option', 'validatorOptions', opt);
+			$('#date1').igDateEditor('option', 'validatorOptions', opt);
+			$('#datepicker1').igDatePicker('option', 'validatorOptions', opt);
+		}});
+		$('#alignment').change(function ()
+		{
+			var opt, align = getAlignment();
+			opt = {'alignment': align};
+			$('body').css('padding-left', align === 'left' ? '280px' : '');
+			$('#text1').igEditor('option', 'validatorOptions', opt);
+			$('#mask1').igMaskEditor('option', 'validatorOptions', opt);
+			$('#mask2').igMaskEditor('option', 'validatorOptions', opt);
+			$('#numeric1').igNumericEditor('option', 'validatorOptions', opt);
+			$('#currency1').igCurrencyEditor('option', 'validatorOptions', opt);
+			$('#date1').igDateEditor('option', 'validatorOptions', opt);
+			$('#datepicker1').igDatePicker('option', 'validatorOptions', opt);
+		});
+		$('#showAllErrorsOnSubmit').click(function ()
+		{
+			$.ui.igValidator.defaults.showAllErrorsOnSubmit = getShowAllErrorsOnSubmit();
+		});
+		$('#formSubmit').click(function ()
+		{
+			var form = $("#validationForm")[0];
+			form.submit();
+		});
+	});
+	function getValidationOptions()
+	{
+		var validatorOptions = {};
+		validatorOptions.onblur = $('#onblurFlag').attr('checked');
+		validatorOptions.onchange = $('#onchangeFlag').attr('checked');
+		validatorOptions.onsubmit = $('#onsubmitFlag').attr('checked');
+		validatorOptions.formSubmit = $('#formSubmitFlag').attr('checked');
+		validatorOptions.keepFocus = $('#keepFocus').val();
+		validatorOptions.showIcon = $('#showIcon').attr('checked');
+		return validatorOptions;
+	}
+	function getAlignment()
+	{
+		return $('#alignment').val();
+	}
+	function getRequired()
+	{
+		return $('#required').attr('checked');
+	}
+	function getShowAllErrorsOnSubmit()
+	{
+		return $('#showAllErrorsOnSubmit').attr('checked');
+	}
+	function getErrorMessage()
+	{
+		var message = $('#errorMessage').val();
+		return (message.length < 1) ? null : message;
+	}
+	</script>
+</head>
+<body>
+	<form id="validationForm" method="post" action="">
+	<div class="title">Validation options of igEditor</div>
+	<table cellpadding="10" cellspacing="0" style="border-collapse:collapse;margin-top:20px;">
+		<tr>
+			<td>
+				<span class="fonts">Text</span>
+				<br />
+				<input id="text1" type="text" />
+				<br /><br />
+				<span class="fonts" title="The 0 flag is required entry for digit">Mask: (000) 000-0000</span>
+				<br />
+				<input id="mask1" type="text" title="The 0 flag is required entry for digit" />
+				<br /><br />
+				<span class="fonts" title="The C flag is optional entry for any character">Mask: CCCCCCCCCC</span>
+				<br />
+				<input id="mask2" type="text" title="The C flag is optional entry for any character" />
+				<br /><br />
+				<span class="fonts" title="Validation for limits of signed byte (from -128 to 127) is automatic">Numeric (signed byte)</span>
+				<br />
+				<input id="numeric1" type="text" title="Validation for limits of signed byte (from -128 to 127) is automatic" />
+				<br /><br />
+				<span class="fonts">Currency, range: 5..500</span>
+				<br />
+				<input id="currency1" type="text" />
+				<br /><br />
+				<span class="fonts">Date: 1/1/1900..12/31/2200</span>
+				<br />
+				<input id="date1" type="text" />
+				<br /><br />
+				<span class="fonts">Datepicker</span>
+				<br />
+				<input id="datepicker1" type="text" />
+			</td>
+			<td class="fonts">
+				Options for all validators:
+				<table class="options" style="margin-top:5px;border-collapse:collapse;" cellspacing="0" cellpadding="4">
+					<tr>
+						<td><label for="required">Required entry</label></td>
+						<td><input id="required" type="checkbox" /></td>
+					</tr>
+					<tr>
+						<td>Custom error message</td>
+						<td><input id="errorMessage" style="width:80px;" /></td>
+					</tr>
+					<tr>
+						<td><label for="onblurFlag">Validate onblur</label></td>
+						<td><input class="validatorOptions" id="onblurFlag" checked="checked" type="checkbox" /></td>
+					</tr>
+					<tr>
+						<td><label for="onchangeFlag">Validate onchange</label></td>
+						<td><input class="validatorOptions" id="onchangeFlag" checked="checked" type="checkbox" /></td>
+					</tr>
+					<tr>
+						<td><label for="onsubmitFlag">Validate onsubmit</label></td>
+						<td><input class="validatorOptions" id="onsubmitFlag" checked="checked" type="checkbox" /></td>
+					</tr>
+					<tr>
+						<td><label for="formSubmitFlag">Validate on form.submit()</label></td>
+						<td><input class="validatorOptions" id="formSubmitFlag" type="checkbox" /></td>
+					</tr>
+					<tr>
+						<td><label for="keepFocus">Keep focus on failed validation</label></td>
+						<td>
+							<select class="validatorOptions" id="keepFocus">
+								<option>never</option>
+								<option>once</option>
+								<option selected="selected">always</option>
+							</select>
+						</td>
+					</tr>
+					<tr>
+						<td><label for="showIcon">Show error icon</label></td>
+						<td><input class="validatorOptions" id="showIcon" checked="checked" type="checkbox" /></td>
+					</tr>
+					<tr>
+						<td><label for="animationShow">Show animation in milliseconds</label></td>
+						<td><input id="animationShow" style="width:40px" value="300" type="text" /></td>
+					</tr>
+					<tr>
+						<td><label for="animationHide">Hide animation in milliseconds</label></td>
+						<td><input id="animationHide" style="width:40px" value="300" type="text" /></td>
+					</tr>
+					<tr>
+						<td title="That option affects all validators and it can not be set for individual one"><label for="showAllErrorsOnSubmit">Show all errors on submit</label></td>
+						<td title="That option affects all validators and it can not be set for individual one"><input id="showAllErrorsOnSubmit" type="checkbox" /></td>
+					</tr>
+					<tr>
+						<td>Error label alignment</td>
+						<td>
+							<select id="alignment">
+								<option selected="selected">bottom</option>
+								<option>left</option>
+								<option>right</option>
+							</select>
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+	</table>
+	<br />
+	<input type="submit" value="Submit Button" style="margin-right:10px;"/>
+	<input type="button" id="formSubmit" value="Submit by form.submit()" />
+	</form>
+</body>
+</html>

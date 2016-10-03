@@ -1,0 +1,1110 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta charset="UTF-8" />
+	<title>Infragistics jQuery Client TreeGrid QUnit tests</title>
+
+	<link type="text/css" href="../../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.treegrid.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
+	
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/jquery/dist/jquery.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/jquery-tmpl/jquery.tmpl.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/jquery-ui/jquery-ui.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.js"></script>
+	
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.dataSource-en.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.popover-en.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.editors-en.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.notifier-en.js"></script>
+
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.dataSource.js"></script>
+	<!--The control source is instrumented and used by the Istnabul to generated code coverage. 
+	To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instrument'. -->
+	<!-- <script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.datasource.js"></script> -->
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.templating.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.shared.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.framework.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.shared.js"></script>
+	<!--The control source is instrumented and used by the Istnabul to generated code coverage. 
+	To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instrument'. -->
+	<!-- <script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.framework.js"></script> -->
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.popover.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.notifier.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.editors.js"></script>
+
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.featurechooser.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.filtering.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.sorting.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.multicolumnheaders.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.columnfixing.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.updating.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.tooltips.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.hiding.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.paging.js"></script>
+
+	<!--The control source is instrumented and used by the Istnabul to generated code coverage. 
+	To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instrument'. -->
+	 <!--<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.js"></script> -->
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.treegrid.js"></script>
+	<!--<script type="text/javascript" src="../../../../source/clientui/js/modules/infragistics.ui.treegrid.updating.js"></script>-->
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.treegrid.updating.js"></script>
+	<!--<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.columnfixing.js"></script>-->
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.treegrid.columnfixing.js"></script>
+
+	<script type="text/javascript" src="../common.js"></script>
+
+	<style type="text/css">
+		body {
+			font-size: 0.75em;
+		}
+
+		.column-class {
+			background-color: #4515C9;
+			color: white;
+			text-align: right;
+		}
+
+		.red-background {
+			background-color: #f00;
+		}
+
+		.blue-text {
+			color: blue;
+		}
+	</style>
+
+	<script type="text/javascript">
+
+		$(document).ready(function() {
+			var treegrid = $("#treegrid"),
+				testId_1,
+				testId_2,
+				testId_3,
+				testId_4,
+				testId_5,
+				testId_6,
+				testId_7,
+				testId_8,
+				testId_9,
+				testId_10,
+				testId_11,
+				testId_12,
+				testId_13,
+				testId_14,
+				testId_15,
+				testId_16,
+				testId_17,
+				testId_18,
+				testId_19,
+				testId_20,
+				testId_21,
+				testId_22,
+				testId_23,
+				testId_24;
+
+			/*  igTreeGrid Integration  */
+			module("igTreeGrid Basic Integration", {
+				setup: function() {
+					//start when treegrid is rendered
+					//in this module the creation of the tree grid is in every test, because the options are different it is not possible to combine them
+				},
+				teardown: function () {
+					//treegrid.igTreeGrid("destroy");
+				}
+			});
+
+			testId_1 = "test 1: test usage of multi column headers";
+			testId_2 = "test 2: test usage of multi column headers with rendered expand cell";
+			testId_3 = "test 3: test column fixing";
+			testId_4 = "test 4: test column fixing with rendered expand cell and data binding";
+			testId_5 = "test 5: test column fixing with auto generated cells and data binding";
+			testId_6 = "test 6: test column fixing trigger expanding a cell";
+			testId_7 = "test 7: test updating";
+			testId_8 = "test 8: test updating update row method";
+			testId_9 = "test 9: test updating add row method";
+			testId_10 = "test 10: test updating delete root";
+			testId_11 = "test 11: test updating delete all childs and delete not existing row";
+			testId_12 = "test 12: test generation of primary key";
+			testId_13 = "test 13: test updating autoCommit: true";
+			testId_14 = "test 14: test updating when the data source is hierarchical";
+			testId_15 = "test 15: test tooltips";
+			testId_16 = "test 16: test tooltips and column fixing when renderExpansionIndicatorColumn is true";
+			testId_17 = "test 17: test columnfixing with column fixing and fix direction to left";
+			testId_18 = "test 18: test column moving move first column";
+			testId_19 = "test 19: test tooltips and column fixing hovering data skip column";
+			testId_20 = "test 20: test updating a cell";
+			testId_21 = "test 21: test deleting all childs when expand cell is renderd";
+			testId_22 = "test 22: test columnCssClass outer template *with class*";	// columnCssClass should be ingored
+			testId_23 = "test 23: test columnCssClass inner template";				// columnCssClass should be applied
+			testId_24 = "test 24: test columnCssClass outer template *no class*";	// columnCssClass should be ignored
+
+			function verifyMCH() {
+
+				equal(treegrid.find("#treegrid_mch1").attr("colspan"), "3", "MCH should span to 3 headers");
+				equal(treegrid.find("#treegrid_mch1").attr("data-mch-id"), "mch1", "MCH should be with its correct id");
+				notEqual(typeof treegrid.data("igTreeGrid"), "undefined", "treegrid initialized correctly");
+				equal(treegrid.find("#treegrid_finish").attr("rowspan"), "2", "column rendered correctly");
+
+				//verification for misalignment
+				//compare first and last cell from one row with their headers should be enough
+				var firstCell = treegrid.find("tbody tr:first td[data-skip!=true]:first"),
+					firstHeader = treegrid.find("#treegrid_id"),
+					lastCell = treegrid.find("tbody tr:first td:last"),
+					lastHeader = treegrid.find("#treegrid_progress");
+				equal(firstHeader.outerWidth(),
+					  firstCell.outerWidth(),
+					  "First column header and cell are equally big");
+
+				equal(firstCell.position().left,
+					  firstHeader.position().left,
+					  "First column header and cell are equally big");
+
+				equal(lastHeader.outerWidth(),
+					  lastCell.outerWidth(),
+					  "Last column header and cell are equally big");
+
+				equal(lastCell.position().left,
+					  lastHeader.position().left,
+					  "Last column header and cell are equally big");
+
+				equal(firstHeader.attr("role"), "columnheader",
+					"First column should have role columnheader");
+				equal(firstHeader.attr("aria-label"), firstHeader.find(".ui-iggrid-headertext").text(),
+					"First column should have aria-label attribute");
+				equal(firstHeader.attr("tabindex"), "0",
+					"The multi column header has tabindex attribute");
+
+				equal(lastHeader.attr("role"), "columnheader",
+					"Last column should have role columnheader");
+				equal(lastHeader.attr("aria-label"), lastHeader.find(".ui-iggrid-headertext").text(),
+					"Last column should have aria-label attribute");
+				equal(lastHeader.attr("tabindex"), "0",
+					"The multi column header has tabindex attribute");
+			};
+
+			function getAbsolutePosition(element) {
+				var position = { X: 0, Y: 0 };
+				var cElement = element;
+
+				while (cElement !== null) {
+					position.X += cElement.offsetLeft;
+					position.Y += cElement.offsetTop;
+
+					cElement = cElement.offsetParent;
+				}
+
+				return position;
+			}
+
+			test(testId_1, function() {
+				stop();
+				createTreeGrid({
+					columns: [
+						{ headerText: "MCH1", key: "mch1", group: [
+							{ headerText: "ID", key: "id", width: "120px", dataType: "number" },
+							{ headerText: "Tasks", key: "tasks", width: "250px", dataType: "string" },
+							{ headerText: "Start", key: "start", width: "130px", dataType: "string" }
+						]},
+						{ headerText: "Finish", key: "finish", width: "130px", dataType: "string" },
+						{ headerText: "Duration", key: "duration", width: "100px", dataType: "string" },
+						{ headerText: "Progress", key: "progress", width: "130px", dataType: "string" }
+					],
+					features: [
+						{ name: "MultiColumnHeaders" }
+					]
+				}, true, true);
+
+				verifyMCH();
+			});
+
+			test(testId_2, function() {
+				stop();
+				createTreeGrid({
+					columns: [
+						{ headerText: "MCH1", key: "mch1", group: [
+							{ headerText: "ID", key: "id", width: "120px", dataType: "number" },
+							{ headerText: "Tasks", key: "tasks", width: "250px", dataType: "string" },
+							{ headerText: "Start", key: "start", width: "130px", dataType: "string" },
+						]},
+						{ headerText: "Finish", key: "finish", width: "130px", dataType: "string" },
+						{ headerText: "Duration", key: "duration", width: "100px", dataType: "string" },
+						{ headerText: "Progress", key: "progress", width: "130px", dataType: "string" }
+					],
+					features: [
+						{ name: "MultiColumnHeaders" }
+					],
+					renderExpansionIndicatorColumn: true
+				}, true, true);
+
+				verifyMCH();
+
+				var expandCellHeader = treegrid.find("thead th[data-skip=true]"),
+					expandCell = treegrid.find("tbody tr:first td[data-skip=true]");
+
+				//verify the alignment of the expand cell
+				equal(expandCellHeader.outerWidth(),
+					  expandCell.outerWidth(),
+					  "Expand column header and cell are equally big");
+
+				equal(expandCellHeader.position().left,
+					  expandCell.position().left,
+					  "Expand column header and cell are equally big");
+			});
+
+			test(testId_3, function() {
+				stop();
+				createTreeGrid({
+					features: [
+						{
+							name: "ColumnFixing",
+							columnSettings: [
+								{
+									columnKey: "employeeID",
+									isFixed: true,
+									allowFixing: false
+								}
+							]
+						}
+					],
+					width: 600,
+					height: 400
+				}, false);
+
+				var indentation = treegrid.igTreeGrid("option", "indentation");
+
+				//verify are row heights syncronized
+				treegrid.find("tbody tr").each(function (index, element) {
+					equal($(element).position().top,
+						  $("#treegrid_fixed tbody tr:eq(" + index + ")").position().top,
+						  "The top position of the fixed and unfixed part is syncronized");
+					equal($(element).outerHeight(),
+						  $("#treegrid_fixed tbody tr:eq(" + index + ")").outerHeight(),
+						  "The height of the fixed and unfixed rows");
+
+					//verify indentation
+					equal($("#treegrid_fixed tbody tr:eq(" + index + ")").find("span.ui-igtreegrid-expandcell").css("padding-left"),
+					$(element).attr("aria-level") * indentation + "px", "Indentation is correct");
+				});
+			});
+
+			//workitems: 184810, 184808, 184802
+			test(testId_4, function () {
+				stop();
+				createTreeGrid({
+				features: [
+						{
+							name: "ColumnFixing",
+							columnSettings: [
+								{
+									columnKey: "employeeID",
+									isFixed: true,
+								}
+							],
+							fixNondataColumns: false
+						}
+					],
+					width: 600,
+					height: 400,
+					//renderExpansionIndicatorColumn: true
+				}, false);
+
+				var rowHeight = treegrid.find("tbody tr[data-id='4']").outerHeight(),
+					indentation = treegrid.igTreeGrid("option", "indentation");
+
+				treegrid.igTreeGrid("dataBind");
+
+				//verify the data from the first row
+				equal($("#treegrid_fixed tbody tr:first td[data-skip!='true']:first").text(),
+					  flatDS[0].employeeID,
+					  "First cell from fixed area has correct value");
+				
+				equal($("#treegrid tbody tr:first td[data-skip!='true']:first").text(),
+					  flatDS[0].firstName,
+					  "First cell from fixed area has correct value");
+				
+				equal($("#treegrid tbody tr:first td[data-skip!='true']:last").text(),
+					  flatDS[0].reportsTo,
+					  "First cell from fixed area has correct value");
+
+				//treegrid.igTreeGrid("toggleRowById", 4);
+				//equal(treegrid.find("tbody tr[data-id='4']").outerHeight(), rowHeight, "Row height does not change");
+				////check if the expand indicator is changed
+				//ok(treegrid.find("tbody tr[data-id='4']").find("span[data-expand-button]").hasClass("ui-icon-plus"), "Expand cell is correct when in fixed area");
+
+				//verify length of rows
+				equal(treegrid.find("tbody tr").length, flatDS.length, "All treegrid records are rendered");
+
+				//equal($("#treegrid_fixed td.ui-igtreegrid-expandercell").eq(0).text(), "", "Expand cell does not contain text");
+				//equal($("#treegrid_fixed tbody tr:first td").length + 
+				//      treegrid.find("tbody tr:first td").length,
+				//      treegrid.igTreeGrid("option", "columns").length + 1,
+				//      "there is a column for expand indicator");
+
+				//verify are row heights syncronized
+				treegrid.find("tbody tr").each(function (index, element) {
+					equal($(element).position().top,
+						  $("#treegrid_fixed tbody tr:eq(" + index + ")").position().top,
+						  "The top position of the fixed and unfixed part is syncronized");
+					equal($(element).outerHeight(),
+						  $("#treegrid_fixed tbody tr:eq(" + index + ")").outerHeight(),
+						  "The height of the fixed and unfixed rows");
+				});
+			});
+
+			//workitem 184803
+			test(testId_5, function () {
+				stop();
+				createTreeGrid({
+					features: [
+						{
+							name: "ColumnFixing",
+						}
+					],
+					width: 600,
+					height: 400,
+					autoGenerateColumns: true,
+					defaultColumnWidth: 100,
+					columns: []
+				}, false, true);
+
+				treegrid.igTreeGrid("dataBind");
+
+				equal(treegrid.find("tbody tr").length, flatDS.length, "All treegrid records are rendered");
+			});
+
+			//bug #185956
+			test(testId_6, function () {
+				stop();
+				createTreeGrid({
+					features: [
+						{
+							name: "ColumnFixing",
+						}
+					],
+					width: 600,
+					height: 400
+				}, true);
+
+				treegrid.igTreeGrid("dataBind");
+
+				equal(treegrid.find("tbody tr").length, 15, "All treegrid records are rendered");
+
+				treegrid.igTreeGridColumnFixing("fixColumn", "id");
+				$(document).on("igtreegridrowcollapsed", "#treegrid", function (evt, ui) {
+					ok($("#treegrid_fixed tbody tr[data-id='0'] span.ui-igtreegrid-expansion-indicator").hasClass("ui-icon-plus"), "First row is collapsed");
+
+					$("#treegrid_fixed span[data-expand-button]").eq(0).mouseup();
+
+					$(document).on("igtreegridrowexpanded", "#treegrid", function (evt, ui) {
+						ok($("#treegrid_fixed tbody tr[data-id='0'] span.ui-igtreegrid-expansion-indicator").hasClass("ui-icon-minus"), "First row is collapsed");
+
+						//verify are row heights syncronized
+						treegrid.find("tbody tr").each(function (index, element) {
+							equal($(element).position().top,
+								  $("#treegrid_fixed tbody tr:eq(" + index + ")").position().top,
+								  "The top position of the fixed and unfixed part is syncronized");
+							equal($(element).outerHeight(),
+								  $("#treegrid_fixed tbody tr:eq(" + index + ")").outerHeight(),
+								  "The height of the fixed and unfixed rows");
+						});
+						//off
+						$(document).off("igtreegridrowcollapsed");
+						$(document).off("igtreegridrowexpanded");
+						start();
+					});
+					
+				});
+
+				$("#treegrid_fixed span[data-expand-button]").eq(0).mouseup();
+				stop();
+			});
+
+			test(testId_7, function () {
+				stop();
+				createTreeGrid({
+					features: [
+						{
+							name: "Updating",
+						}
+					],
+					width: "800px"
+				}, true);
+
+				var indentation = treegrid.igTreeGrid("option", "indentation"),
+					firstRow = treegrid.find("tbody tr:first"),
+					pKey = treegrid.igTreeGrid("option", "primaryKey");
+				var editor, key;
+
+				treegrid.igTreeGridUpdating("startEdit", 0);
+				ok(treegrid.igTreeGridUpdating("isEditing"), "Enter in edit mode");
+				firstRow.find("td").each(function (index, element) {
+					key = treegrid.igTreeGrid("option", "columns")[index].key;
+					editor = treegrid.igTreeGridUpdating("editorForKey", key);
+					equal($(element).text(), hierarchicalDS[0][key], "The value cell is correct");
+					equal($(element).text(), getEditorFilterInstance(editor).options.provider.getValue(), "The value of the editor is correct");
+				});
+
+				treegrid.igTreeGridUpdating("endEdit", 0);
+				ok(!treegrid.igTreeGridUpdating("isEditing"), "Exit edit mode");
+
+				//verify indentation
+				treegrid.find("tbody tr").each(function (index, element) {
+					equal($(element).find("span.ui-igtreegrid-expandcell").css("padding-left"),
+					$(element).attr("aria-level") * indentation + "px", "Indentation is correct");
+				});
+
+				//verify attributes of the first row
+				equal(firstRow.attr("aria-expanded"), "true", "Row should be expanded");
+				equal(firstRow.attr("data-id"), hierarchicalDS[0][pKey].toString(), "Id of the row should be correct");
+				equal(firstRow.attr("aria-level"), "0", "Row should be from the first level");
+
+				$(document).on("igtreegridrowcollapsed", "#treegrid", function (evt, ui) {
+					//attributes should retain only aria-expanded should change
+					equal(firstRow.attr("aria-expanded"), "false", "Row should be collapsed");
+					equal(firstRow.attr("data-id"), hierarchicalDS[0][pKey].toString(), "Id of the row should be correct");
+					equal(firstRow.attr("aria-level"), "0", "Row should be from the first level");
+
+					$(document).on("igtreegridrowexpanded", "#treegrid", function (evt, ui) {
+					    equal(firstRow.attr("aria-expanded"), "true", "Row should be expanded");
+						equal(firstRow.attr("data-id"), hierarchicalDS[0][pKey].toString(), "Id of the row should be correct");
+						equal(firstRow.attr("aria-level"), "0", "Row should be from the first level");
+
+						//off
+						$(document).off("igtreegridrowcollapsed");
+						$(document).off("igtreegridrowexpanded");
+						start();
+					});
+
+					//trigger click and verify we are not in edit mode and row should be collapsed
+					firstRow.find("span[data-expand-button]").eq(0).mouseup();					
+				});
+				//trigger expanding
+				firstRow.find("span[data-expand-button]").eq(0).mouseup();				
+				stop();
+			});
+
+			test(testId_8, function () {
+				stop();
+				createTreeGrid({
+					features: [
+						{
+							name: "Updating"
+						}
+					]
+				}, false);
+
+				var row;
+
+				treegrid.igTreeGridUpdating("updateRow", 4, { firstName: "Bob", lastName: "Cangaroo", reportsTo: "nobody" });
+				row = treegrid.find("tbody tr[data-id='4']");
+
+				equal(row.find("td:eq(0)").text(), "4", "The id of the record is correct");
+				equal(row.find("td:eq(1)").text(), "Bob", "The first name of the record is correct");
+				equal(row.find("td:eq(2)").text(), "Cangaroo", "The last name of the record is correct");
+				equal(row.find("td:eq(3)").text(), "nobody", "The reports to of the record is correct");
+
+				//row is still expanded and from second level
+				equal(row.attr("aria-level"), "1", "data level index of this row should be 1");
+				equal(row.attr("aria-expanded"), "true", "row should be collapsed");
+			});
+
+			test(testId_9, function () {
+				stop();
+				createTreeGrid({
+					features: [
+						{
+							name: "Updating"
+						}
+					]
+				}, false);
+
+				var row;
+
+				treegrid.igTreeGridUpdating("addRow", { employeeID: "22", firstName: "Bob", lastName: "Cangaroo", reportsTo: "nobody" });
+
+				row = treegrid.find("tbody tr[data-id='22']");
+
+				//verify length of rows
+				equal(treegrid.find("tbody tr").length, flatDS.length + 1, "All treegrid records are rendered");
+
+				equal(row.find("td:eq(0)").text(), "22", "The id of the record is correct");
+				equal(row.find("td:eq(1)").text(), "Bob", "The first name of the record is correct");
+				equal(row.find("td:eq(2)").text(), "Cangaroo", "The last name of the record is correct");
+				equal(row.find("td:eq(3)").text(), "nobody", "The reports to of the record is correct");
+			});
+
+			test(testId_10, function () {
+				stop();
+				createTreeGrid({
+					features: [
+						{
+							name: "Updating"
+						}
+					]
+				}, false);
+
+				treegrid.igTreeGridUpdating("deleteRow", 4);
+			    //row with id 4 has 3 childs so visible records for the treegrid should be as much as flatDS - 3
+				stop();
+				setTimeout(function () {
+				    start();
+				    equal(treegrid.find("tbody tr:visible").length, flatDS.length - 3, "The 3 childs of the row with id 4 are not visible");
+				    ok(treegrid.find("tbody tr[data-id='4']").hasClass("ui-iggrid-deletedrecord"), "The row contains a class for deleted records");
+				    //commit
+				    treegrid.igTreeGrid("commit");
+				    //now rendered rows should be as flatDS - 4(3 child of the row and the row)
+				    equal(treegrid.find("tbody tr").length, flatDS.length - 4, "The 3 childs of the row with id 4 and the row are not visible");
+				    //root of row with id 4 is row with id 0 and it should not not change its expander indicator since it has other childs
+				    ok(treegrid.find("tbody tr[data-id='0'] span[data-expand-button]").hasClass("ui-icon-minus"), "The expand indicator class isn't changed");
+
+				    //first row is still expanded and with not changed data-id
+				    equal(treegrid.find("tbody tr:first").attr("data-id"), "0", "Attribute data-id of the row is correct");
+				    equal(treegrid.find("tbody tr:first").attr("aria-expanded"), "true", "Row is still expanded");
+				    //next row should be with data-id equal to 5(4th and its childs should be deleted)
+				    equal(treegrid.find("tbody tr:eq(1)").attr("data-id"), "5", "Row is still expanded");
+
+				}, 100);
+			});
+
+			//bug #189383
+			test(testId_11, function () {
+				stop();
+				createTreeGrid({
+					features: [
+						{
+							name: "Updating"
+						}
+					]
+				}, false);
+
+				treegrid.igTreeGridUpdating("deleteRow", 8);
+				treegrid.igTreeGridUpdating("deleteRow", 9);
+				treegrid.igTreeGridUpdating("deleteRow", 10);
+
+				ok(treegrid.find("tbody tr[data-id='8']").hasClass("ui-iggrid-deletedrecord"), "The row contains a class for deleted records");
+				ok(treegrid.find("tbody tr[data-id='9']").hasClass("ui-iggrid-deletedrecord"), "The row contains a class for deleted records");
+				ok(treegrid.find("tbody tr[data-id='10']").hasClass("ui-iggrid-deletedrecord"), "The row contains a class for deleted records");
+
+				treegrid.igTreeGrid("commit");
+				equal(treegrid.find("tbody tr").length, flatDS.length - 3, "The 3 childs of the row with id 4 are deleted");
+
+				ok(treegrid.find("tbody tr[data-id='4'] span[data-expand-button]").length === 0, "Expand indicator button is removed");
+				ok(treegrid.find("tbody tr[data-id='4']").attr("aria-expanded") === undefined, "No aria-expanded attribute");
+
+				//third row is with data-id equal to 5
+				ok(treegrid.find("tbody tr:eq(2)").attr("data-id"), "5", "Attribute data-id is correct");
+
+			    //delete not existing row
+			    try {
+			        treegrid.igTreeGridUpdating("deleteRow", 1000);
+			    } catch (e) {
+			    	equal(e.message, "The specified record or property was not found. Verify the criteria for your search and adjust them if necessary.", "When deleting a non-existing row an error is thrown.");
+			    }
+				
+				treegrid.igTreeGrid("commit");
+				equal(treegrid.find("tbody tr").length, flatDS.length - 3, "No other rows are deleted");
+			});
+
+			//click on add new row and test for the generated primary key value
+			//workitem 185114
+			test(testId_12, function () {
+				stop();
+				createTreeGrid({
+					features: [
+						{
+						    name: "Updating",
+                            enableAddRow:true
+						}
+					]
+				}, false);
+
+				treegrid.find("thead td.ui-iggrid-addrow").click();
+
+				var editor = treegrid.find("thead tr[data-new-row='true'] td.ui-iggrid-editingcell:first div.ui-iggrid-editor");
+				var editorValue = getEditorFilterInstance(editor).options.provider.getValue();
+				var	result = true;
+
+				flatDS.forEach(function (element) {
+					if (element.employeeID == editorValue) {
+						result = false;
+					}
+				});
+
+				//when the new generatad primary key should be unique
+				ok(result, "The primary key was generated correctly");
+			});
+
+			//bug #185126
+			//autoCommit: true
+			test(testId_13, function () {
+				stop();
+				createTreeGrid({
+					features: [
+						{
+							name: "Updating"
+						}
+					],
+					autoCommit: true
+				}, false);
+
+				var row = treegrid.find("tbody tr:eq(1)");
+
+				//Delete all childs of row with id 4
+				treegrid.igTreeGridUpdating("deleteRow", 8);
+				treegrid.igTreeGridUpdating("deleteRow", 9);
+				treegrid.igTreeGridUpdating("deleteRow", 10);
+
+				equal(treegrid.find("tbody tr").length, flatDS.length - 3, "The 3 childs of the row with id 4 are deleted");
+
+				ok(treegrid.find("tbody tr[data-id='4'] span[data-expand-button]").length === 0, "Expand indicator button is removed");
+				//ok(treegrid.find("tbody tr[data-id='4']").attr("aria-expanded") === undefined, "No aria-expanded attribute");
+
+				//third row is with data-id equal to 5
+				//equal(treegrid.find("tbody tr:eq(2)").attr("data-id"), "5", "Attribute data-id is correct");
+
+				//update 4th row
+				treegrid.igTreeGridUpdating("updateRow", 4, { firstName: "Bob", lastName: "Cangaroo", reportsTo: "nobody" });
+				equal(row.attr("data-id"), "4", "Attribute data-id is correct");
+				//ok(row.attr("aria-expanded") === undefined, "Attribute aria-expanded is removed");
+				equal(treegrid.find("tbody tr:eq(2)").attr("data-id"), "5", "Attribute data-id is correct");
+
+				equal(row.find("td:eq(0)").text(), "4", "The id of the record is correct");
+				equal(row.find("td:eq(1)").text(), "Bob", "The first name of the record is correct");
+				equal(row.find("td:eq(2)").text(), "Cangaroo", "The last name of the record is correct");
+				equal(row.find("td:eq(3)").text(), "nobody", "The reports to of the record is correct");
+			});
+
+			//updating with hierarchical data source
+			test(testId_14, function () {
+				stop();
+				createTreeGrid({
+					features: [
+						{
+							name: "Updating"
+						}
+					]
+				}, true);
+
+				var flattData = [],
+					complexProp = treegrid.igTreeGrid("option", "childDataKey"),
+					editors,
+					columns = treegrid.igTreeGrid("option", "columns"),
+					row = treegrid.find("tbody tr[data-id='8']");
+
+				flatten(hierarchicalDS, complexProp, flattData);
+				//enter edit mode for the row with id = 8
+				treegrid.igTreeGridUpdating("startEdit", 8);
+
+				editors = row.find("div.ui-iggrid-editor");
+
+				editors.each(function (index, element) {
+					equal(getEditorFilterInstance($(element)).options.provider.getValue(), flattData[6][columns[index].key], "The value of the editor is correct");
+				});
+
+				equal(row.attr("data-id"), "8", "data-id of the row is correct");
+				equal(row.attr("aria-level"), "2", "data level is correct");
+			});
+
+			test(testId_15, function () {
+				stop();
+				createTreeGrid({
+					features: [
+						{
+							name: "Tooltips",
+							visibility: "always"
+						}
+					]
+				}, true);
+
+				var cell = treegrid.find("tbody tr:first td:last"),
+					showTimeOut = treegrid.igGridTooltips("option", "showDelay");
+					target = cell[0],
+					evnt = jQuery.Event("mousemove"),
+					pos = getAbsolutePosition(target);
+				evnt.pageX = pos.X + 3;
+				evnt.pageY = pos.Y + 3;
+				evnt.target = target;
+
+				//mousemove to the last cel from the first row to show tooltip
+				$("#grid1").trigger("mouseenter");
+				$(target).trigger(evnt);
+
+
+				stop();
+				setTimeout(function () 
+                {
+					start();
+
+					//verify the tooltip is shown
+					ok($("#treegrid_tooltips").is(":visible"), "Tooltip is visible");
+					//verify the content of the tooltip
+					equal($("#treegrid_tooltips_content").text(), cell.text(), "Tooltip is correct");
+
+				}, showTimeOut + 500);
+			});
+
+			test(testId_16, function () {
+				stop();
+				createTreeGrid({
+					features: [
+						{
+							name: "Tooltips",
+							visibility: "always"
+						},
+						{
+							name: "ColumnFixing",
+							columnSettings: [
+								{ columnKey: "employeeID", isFixed: true }
+							]
+						},
+					],
+					width: 500,
+					height:300,
+					renderExpansionIndicatorColumn: true
+				}, false);
+
+				var cell = treegrid.find("tbody tr:first td:first"),
+					showTimeOut = treegrid.igGridTooltips("option", "showDelay");
+				target = cell[0],
+				event = jQuery.Event("mousemove"),
+				pos = getAbsolutePosition(target);
+				event.pageX = pos.X + 3;
+				event.pageY = pos.Y + 3;
+				event.target = target;
+
+				//mousemove to the last cel from the first row to show tooltip
+				$("#grid1").trigger("mouseenter");
+				$(target).trigger(event);
+
+
+				stop();
+				setTimeout(function () {
+					start();
+
+					//verify the tooltip is shown
+					ok($("#treegrid_tooltips").is(":visible"), "Tooltip is visible");
+					//verify the content of the tooltip
+					equal($("#treegrid_tooltips_content").text(), cell.text(), "Tooltip is correct");
+
+				}, showTimeOut + 500);
+			});
+
+			test(testId_17, function () {
+			    stop();
+			   
+				createTreeGrid({
+					features: [
+						{
+							name: "ColumnFixing",
+							columnSettings: [
+								{
+									columnKey: "employeeID",
+									isFixed: true
+								}
+							],
+							fixingDirection: "left",
+							fixNondataColumns: false
+						}
+					],
+					width: 600,
+					height: 400,
+					renderExpansionIndicatorColumn: true
+				}, false);
+
+				stop();
+				var indentation = treegrid.igTreeGrid("option", "indentation");
+
+				//verify are row heights syncronized
+				treegrid.find("tbody tr").each(function (index, element) {
+					equal($(element).position().top,
+						  $("#treegrid_fixed tbody tr:eq(" + index + ")").position().top,
+						  "The top position of the fixed and unfixed part is syncronized");
+					equal($(element).outerHeight(),
+						  $("#treegrid_fixed tbody tr:eq(" + index + ")").outerHeight(),
+						  "The height of the fixed and unfixed rows");
+
+					//verify indentation
+					equal($("#treegrid_fixed tbody tr:eq(" + index + ")").find("span.ui-igtreegrid-expansion-indicator-container").css("margin-left"),
+					$(element).attr("aria-level") * indentation + "px", "Indentation is correct");
+					start();
+				});
+			});
+
+			test(testId_18, function () {
+				stop();
+				createTreeGrid({
+					features: [
+						{
+							name: "Hiding",
+							columnSettings: [
+								{ columnKey: "employeeID", hidden: true }
+							]
+						}
+					]
+				}, false);
+
+				var indentation = treegrid.igTreeGrid("option", "indentation");
+				//level * indentation == padding
+
+				equal(treegrid.find("tbody tr:first td").length,
+					  treegrid.igTreeGrid("option", "columns").length - 1,
+					  "There is one hidden column");
+
+				//verify length of rows
+				equal(treegrid.find("tbody tr").length, flatDS.length, "All treegrid records are rendered");
+				//verify indentation of the expaner cell
+				treegrid.find("tbody tr").each(function (index, element) {
+					equal($(element).find("span.ui-igtreegrid-expandcell").css("padding-left"), 
+					$(element).attr("aria-level") * indentation + "px", "Indentation is correct");
+				});
+				//there are expand buttons rendered
+				ok(treegrid.find("span[data-expand-button]").length !== 0, "treegrid has rendered it's expand buttons");
+			});
+
+			test(testId_19, function () {
+				stop();
+				createTreeGrid({
+					features: [
+						{
+							name: "Tooltips",
+							visibility: "always"
+						},
+						{
+							name: "ColumnFixing",
+							columnSettings: [
+								{ columnKey: "employeeID", isFixed: true }
+							]
+						},
+					],
+					width: 500,
+					height: 300,
+					renderExpansionIndicatorColumn: true
+				}, false);
+
+				var cell = $("#treegrid_fixed tbody tr:first td:first"),
+				showTimeOut = treegrid.igGridTooltips("option", "showDelay");
+				target = cell[0],
+				event = jQuery.Event("mousemove"),
+				pos = getAbsolutePosition(target);
+				event.pageX = pos.X + 3;
+				event.pageY = pos.Y + 3;
+				event.target = target;
+
+				//mousemove to the expand column and verify no tooltip is showing
+				$("#grid1").trigger("mouseenter");
+				$(target).trigger(event);
+
+
+				stop();
+				setTimeout(function () {
+					start();
+
+					//verify the tooltip is not shown
+					ok($("#treegrid_tooltips").not(":visible"), "Tooltip is not visible");
+
+				}, showTimeOut + 500);
+			});
+
+			test(testId_20, function () {
+				stop();
+				createTreeGrid({
+					features: [
+						{ name: "Updating", editMode: "cell" }
+					]
+				});
+
+				var key = "firstName";
+
+				treegrid.igTreeGridUpdating("startEdit", 0, 1);
+				ok(treegrid.igTreeGridUpdating("isEditing"), "Enter in edit mode");
+
+				//verify value in the editor is correct
+				equal(treegrid.find("tbody tr:first td:eq(1)").text(),
+					getEditorFilterInstance(treegrid.igTreeGridUpdating("editorForKey", key)).options.provider.getValue(),
+					"Value in editor is the same as the value in the cell");
+
+				treegrid.igTreeGridUpdating("endEdit");
+				ok(!treegrid.igTreeGridUpdating("isEditing"), "Exit edit mode");
+
+				$("#grid").igTreeGridUpdating("setCellValue", 0, "firstName", "Snowman");
+				ok(treegrid.find("tbody tr:first td:eq(1)").text(), "Snowman", "setCellValue works as expected");
+			});
+
+			test(testId_21, function () {
+				stop();
+				createTreeGrid({
+					renderExpansionIndicatorColumn: true,
+					autoCommit: true,
+					features: [
+						{ name: "Updating" },
+						//{ name: "ColumnFixing" }
+					],
+					width: 600
+				});
+
+				treegrid.igTreeGridUpdating("deleteRow", 8);
+				treegrid.igTreeGridUpdating("deleteRow", 9);
+				treegrid.igTreeGridUpdating("deleteRow", 10);
+
+				//check row with id 4 does not have expand/collapse button
+				ok(treegrid.find("tbody tr[data-id='4'] td:first span[data-expand-button]").length === 0,
+					"Treegrid does not remove its expand indicators");
+			});
+
+			test(testId_22, 46, function () {
+				var table = $("#treegrid"), hcss, ccss, header, headerIdx;
+				// check if templates correctly override the classes for the data cells
+				createTreeGrid({
+					columns: [
+						{
+							headerText: "Employee ID",
+							key: "employeeID",
+							width: "200px",
+							dataType: "number",
+							headerCssClass: "blue-text",
+							columnCssClass: "red-background",
+							template: "<td class='other-class'>${employeeID}</td>"
+						},
+						{ headerText: "First Name", key: "firstName", width: "220px", dataType: "string" },
+						{
+							headerText: "Last Name",
+							key: "lastName",
+							width: "220px",
+							dataType: "string",
+							headerCssClass: "blue-text",
+							columnCssClass: "red-background",
+							template: "<td class='other-class'>${lastName}</td>"
+						},
+						{ headerText: "Reports To", key: "reportsTo", width: "130px", dataType: "string" }
+					],
+				});
+				header = $("#treegrid_lastName");
+				headerIdx = header.index();
+				hcss = "blue-text";
+				ccss = "red-background";
+				strictEqual(header.hasClass(hcss), true, "tests if the css class is applied on the header of a templated column");
+				$.each(table.find("td:nth-child(" + (headerIdx + 1) + ")"), function () {
+					strictEqual($(this).hasClass(ccss), false, "tests if the css class is incorrectly applied on the cells of the column with template");
+				});
+				header = $("#treegrid_employeeID");
+				headerIdx = header.index();
+				hcss = "blue-text";
+				ccss = "red-background";
+				strictEqual(header.hasClass(hcss), true, "tests if the css class is applied on the header of a templated column");
+				$.each(table.find("td:nth-child(" + (headerIdx + 1) + ")"), function () {
+					strictEqual($(this).hasClass(ccss), false, "tests if the css class is incorrectly applied on the cells of the column with template");
+				});
+			});
+
+			test(testId_23, 46, function () {
+				var table = $("#treegrid"), hcss, ccss, header, headerIdx;
+				// check if templates correctly override the classes for the data cells
+				createTreeGrid({
+					columns: [
+						{
+							headerText: "Employee ID",
+							key: "employeeID",
+							width: "200px",
+							dataType: "number",
+							headerCssClass: "blue-text",
+							columnCssClass: "red-background",
+							template: "<span class='other-class'>${employeeID}</span>"
+						},
+						{ headerText: "First Name", key: "firstName", width: "220px", dataType: "string" },
+						{
+							headerText: "Last Name",
+							key: "lastName",
+							width: "220px",
+							dataType: "string",
+							headerCssClass: "blue-text",
+							columnCssClass: "red-background",
+							template: "<span class='other-class'>${lastName}</span>"
+						},
+						{ headerText: "Reports To", key: "reportsTo", width: "130px", dataType: "string" }
+					],
+				});
+				header = $("#treegrid_lastName");
+				headerIdx = header.index();
+				hcss = "blue-text";
+				ccss = "red-background";
+				strictEqual(header.hasClass(hcss), true, "tests if the css class is applied on the header of a templated column");
+				$.each(table.find("td:nth-child(" + (headerIdx + 1) + ")"), function () {
+					strictEqual($(this).hasClass(ccss), true, "tests if the css class is correctly applied on the cells of the column with inner template");
+				});
+				header = $("#treegrid_employeeID");
+				headerIdx = header.index();
+				hcss = "blue-text";
+				ccss = "red-background";
+				strictEqual(header.hasClass(hcss), true, "tests if the css class is applied on the header of a templated column");
+				$.each(table.find("td:nth-child(" + (headerIdx + 1) + ")"), function () {
+					strictEqual($(this).hasClass(ccss), true, "tests if the css class is correctly applied on the cells of the column with inner template");
+				});
+			});
+
+			test(testId_24, 46, function () {
+				var table = $("#treegrid"), hcss, ccss, header, headerIdx;
+				// check if templates correctly override the classes for the data cells
+				createTreeGrid({
+					columns: [
+						{
+							headerText: "Employee ID",
+							key: "employeeID",
+							width: "200px",
+							dataType: "number",
+							headerCssClass: "blue-text",
+							columnCssClass: "red-background",
+							template: "<td><span class='other-class'>${employeeID}</span></td>"
+						},
+						{ headerText: "First Name", key: "firstName", width: "220px", dataType: "string" },
+						{
+							headerText: "Last Name",
+							key: "lastName",
+							width: "220px",
+							dataType: "string",
+							headerCssClass: "blue-text",
+							columnCssClass: "red-background",
+							template: "<td><span class='other-class'>${lastName}</span></td>"
+						},
+						{ headerText: "Reports To", key: "reportsTo", width: "130px", dataType: "string" }
+					],
+				});
+				header = $("#treegrid_lastName");
+				headerIdx = header.index();
+				hcss = "blue-text";
+				ccss = "red-background";
+				strictEqual(header.hasClass(hcss), true, "tests if the css class is applied on the header of a templated column");
+				$.each(table.find("td:nth-child(" + (headerIdx + 1) + ")"), function () {
+					strictEqual($(this).hasClass(ccss), false, "tests if the css class is incorrectly applied on the cells of the column with inner template");
+				});
+				header = $("#treegrid_employeeID");
+				headerIdx = header.index();
+				hcss = "blue-text";
+				ccss = "red-background";
+				strictEqual(header.hasClass(hcss), true, "tests if the css class is applied on the header of a templated column");
+				$.each(table.find("td:nth-child(" + (headerIdx + 1) + ")"), function () {
+					strictEqual($(this).hasClass(ccss), false, "tests if the css class is incorrectly applied on the cells of the column with inner template");
+				});
+			});
+		});
+	</script>
+
+</head>
+<body>
+	<div style="float: right; width: 400px; overflow: auto; vertical-align: top;">
+		<h1 id="qunit-header">Test results</h1>
+		<h2 id="qunit-banner"></h2>
+		<h2 id="qunit-userAgent"></h2>
+		<ol id="qunit-tests"></ol>
+	</div>
+	<div id="container" style="float: left;">
+		<table id="treegrid"></table>
+	</div>
+</body>
+</html>

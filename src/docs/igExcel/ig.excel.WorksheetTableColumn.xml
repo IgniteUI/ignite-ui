@@ -1,0 +1,605 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorksheetTableColumn" version="">
+  <overview>
+    <description><![CDATA[Represents a column in a <a href="ig.excel.WorksheetTable.html">WorksheetTable</a>.]]></description>
+    <remarks><![CDATA[<p class="body">
+    Each column contains various settings for controlling the contents, formatting, sorting, and filtering within it.
+    </p>]]></remarks>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="applyAverageFilter">
+      <description><![CDATA[Applies an <a href="ig.excel.AverageFilter.html">AverageFilter</a> to the column.]]></description>
+      <seealsos>
+        <seealso type="ig.excel.AverageFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="filter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="clearFilter" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[type is not defined in the <a href="ig.excel.AverageFilterType.html">AverageFilterType</a> enumeration.]]></exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[The <a href="ig.excel.WorksheetTable.html#methods:isFilterUIVisible.0">WorksheetTable.isFilterUIVisible</a> value of the owning table is False. 
+    Filters cannot be applied when the header row or filter button is hidden.]]></exception>
+        <exception name="ig.InvalidOperationException">If column was removed from the table.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="type" type="ig.excel.AverageFilterType" optional="false">The value indicating whether to filter in values below or above the average of the data range.</param>
+    </method>
+    <method name="applyCustomFilter" overloadId="0">
+      <description><![CDATA[Applies a <a href="ig.excel.CustomFilter.html">CustomFilter</a> to the column.]]></description>
+      <remarks><![CDATA[<p class="note">
+    <b>Note:</b> If the filter condition value is longer than 255 characters in length and the workbook is saved in one of 
+    the 2003 formats, the correct rows will be hidden in the saved file, but the filter will be missing from the column.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.CustomFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="filter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="clearFilter" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">condition is null.</exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[The <a href="ig.excel.WorksheetTable.html#methods:isFilterUIVisible.0">WorksheetTable.isFilterUIVisible</a> value of the owning table is False. 
+    Filters cannot be applied when the header row or filter button is hidden.]]></exception>
+        <exception name="ig.InvalidOperationException">If column was removed from the table.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="condition" type="ig.excel.CustomFilterCondition" optional="false">The condition which must pass for the data to be filtered in.</param>
+    </method>
+    <method name="applyCustomFilter" overloadId="1">
+      <description><![CDATA[Applies a <a href="ig.excel.CustomFilter.html">CustomFilter</a> to the column.]]></description>
+      <remarks><![CDATA[<p class="body">
+    If condition2 is null, the conditionalOperator value is irrelevant.
+    </p>
+    <p class="note">
+    <b>Note:</b> If one of the filter condition values is longer than 255 characters in length and the workbook is saved in one of 
+    the 2003 formats, the correct rows will be hidden in the saved file, but the filter will be missing from the column.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.CustomFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="filter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="clearFilter" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">condition1 is null.</exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[conditionalOperator is not defined in the <a href="ig.excel.ConditionalOperator.html">ConditionalOperator</a> enumeration.]]></exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[The <a href="ig.excel.WorksheetTable.html#methods:isFilterUIVisible.0">WorksheetTable.isFilterUIVisible</a> value of the owning table is False. 
+    Filters cannot be applied when the header row or filter button is hidden.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="condition1" type="ig.excel.CustomFilterCondition" optional="false">The first condition used to filter the data.</param>
+      <param name="condition2" type="ig.excel.CustomFilterCondition" optional="false">The second condition used to filter the data.</param>
+      <param name="conditionalOperator" type="ig.excel.ConditionalOperator" optional="false">The operator which defines how to logically combine condition1 and condition2.</param>
+    </method>
+    <method name="applyDatePeriodFilter">
+      <description><![CDATA[Applies an <a href="ig.excel.DatePeriodFilter.html">DatePeriodFilter</a> to the column.]]></description>
+      <remarks><![CDATA[<p class="body">
+    If the type is Month, a value of 1 indicates January, 2 indicates February, and so on. 
+    If type is Quarter, a value of 1 indicates Quarter 1, and so on.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.DatePeriodFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="filter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="clearFilter" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[type is not defined in the <a href="ig.excel.DatePeriodFilterType.html">DatePeriodFilterType</a> enumeration.]]></exception>
+        <exception name="ig.ArgumentException">type is Quarter and value is less than 1 or greater than 4 or
+    type is Month and value is less than 1 or greater than 12.</exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[The <a href="ig.excel.WorksheetTable.html#methods:isFilterUIVisible.0">WorksheetTable.isFilterUIVisible</a> value of the owning table is False. 
+    Filters cannot be applied when the header row or filter button is hidden.]]></exception>
+        <exception name="ig.InvalidOperationException">If column was removed from the table.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="type" type="ig.excel.DatePeriodFilterType" optional="false">The type of date period to filter in.</param>
+      <param name="value" type="number" optional="false">The 1-based value of the month or quarter to filter in.</param>
+    </method>
+    <method name="applyFillFilter">
+      <description><![CDATA[Applies a <a href="ig.excel.FillFilter.html">FillFilter</a> to the column.]]></description>
+      <seealsos>
+        <seealso type="ig.excel.FillFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="filter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="clearFilter" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">fill is null.</exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[The <a href="ig.excel.WorksheetTable.html#methods:isFilterUIVisible.0">WorksheetTable.isFilterUIVisible</a> value of the owning table is False. 
+    Filters cannot be applied when the header row or filter button is hidden.]]></exception>
+        <exception name="ig.InvalidOperationException">If column was removed from the table.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="fill" type="ig.excel.CellFill" optional="false"><![CDATA[A <a href="ig.excel.CellFill.html">CellFill</a> by which the cells should be filtered.]]></param>
+    </method>
+    <method name="applyFixedValuesFilter" overloadId="1">
+      <description><![CDATA[Applies a <a href="ig.excel.FixedValuesFilter.html">FixedValuesFilter</a> to the column.]]></description>
+      <seealsos>
+        <seealso type="ig.excel.FixedValuesFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="filter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="clearFilter" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">dateGroups is null.</exception>
+        <exception name="ig.ArgumentNullException">A FixedDateGroup in the dateGroups collection is null.</exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[calendarType is not defined in the <a href="ig.excel.CalendarType.html">CalendarType</a> enumeration.]]></exception>
+        <exception name="ig.ArgumentException">Multiple items in dateGroups are equal to each other.</exception>
+        <exception name="ig.InvalidOperationException">includeBlanks is False and dateGroups has no items. At least one value must be allowed.</exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[The <a href="ig.excel.WorksheetTable.html#methods:isFilterUIVisible.0">WorksheetTable.isFilterUIVisible</a> value of the owning table is False. 
+    Filters cannot be applied when the header row or filter button is hidden.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="includeBlanks" type="boolean" optional="false">The value which indicates whether blank cells should be filtered in.</param>
+      <param name="calendarType" type="ig.excel.CalendarType" optional="false">The calendar type used to interpret values in the dateGroups collection.</param>
+      <param name="dateGroups" type="ig.excel.FixedDateGroup[]" optional="false" isParams="true">The collection of fixed date groups which should be filtered in.</param>
+    </method>
+    <method name="applyFontColorFilter" overloadId="0">
+      <description><![CDATA[Applies a <a href="ig.excel.FontColorFilter.html">FontColorFilter</a> to the column.]]></description>
+      <seealsos>
+        <seealso type="ig.excel.FontColorFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="filter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="clearFilter" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">fontColorInfo is null.</exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[The <a href="ig.excel.WorksheetTable.html#methods:isFilterUIVisible.0">WorksheetTable.isFilterUIVisible</a> value of the owning table is False. 
+    Filters cannot be applied when the header row or filter button is hidden.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="fontColorInfo" type="ig.excel.WorkbookColorInfo" optional="false"><![CDATA[A <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a> which describes the font color by which the cells should be filtered.]]></param>
+    </method>
+    <method name="applyFontColorFilter" overloadId="1">
+      <description><![CDATA[Applies a <a href="ig.excel.FontColorFilter.html">FontColorFilter</a> to the column.]]></description>
+      <seealsos>
+        <seealso type="ig.excel.FontColorFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="filter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="clearFilter" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">fontColor is empty.</exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[The <a href="ig.excel.WorksheetTable.html#methods:isFilterUIVisible.0">WorksheetTable.isFilterUIVisible</a> value of the owning table is False. 
+    Filters cannot be applied when the header row or filter button is hidden.]]></exception>
+        <exception name="ig.InvalidOperationException">If column was removed from the table.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="fontColor" type="string" optional="false">The font color by which the cells should be filtered.</param>
+    </method>
+    <method name="applyRelativeDateRangeFilter">
+      <description><![CDATA[Applies a <a href="ig.excel.RelativeDateRangeFilter.html">RelativeDateRangeFilter</a> to the column.]]></description>
+      <remarks><![CDATA[<p class="body">
+    The RelativeDateRangeFilter allows you to filter in dates which are in the previous, current, or next time period 
+    relative to the date when the filter was applied. The time periods available are day, week, month, quarter, year.
+    So when using the previous filter type with a day duration, a 'yesterday' filter is created. Or when using a current 
+    filter type with a year duration, a 'this year' filter is created. However, these filters compare the data against 
+    the date when the filter was created. So a 'this year' filter created in 1999 will filter in all cells containing 
+    dates in 1999, even if the workbook is opened in 2012.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.RelativeDateRangeFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="filter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="clearFilter" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[offset is not defined in the <a href="ig.excel.RelativeDateRangeOffset.html">RelativeDateRangeOffset</a> enumeration.]]></exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[duration is not defined in the <a href="ig.excel.RelativeDateRangeDuration.html">RelativeDateRangeDuration</a> enumeration.]]></exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[The <a href="ig.excel.WorksheetTable.html#methods:isFilterUIVisible.0">WorksheetTable.isFilterUIVisible</a> value of the owning table is False. 
+    Filters cannot be applied when the header row or filter button is hidden.]]></exception>
+        <exception name="ig.InvalidOperationException">If column was removed from the table.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="offset" type="ig.excel.RelativeDateRangeOffset" optional="false">The offset of relative filter. This combined with the duration determines the full range of accepted dates.</param>
+      <param name="duration" type="ig.excel.RelativeDateRangeDuration" optional="false">The duration of the full range of accepted dates.</param>
+    </method>
+    <method name="applyTopOrBottomFilter" overloadId="0">
+      <description><![CDATA[Applies a <a href="ig.excel.TopOrBottomFilter.html">TopOrBottomFilter</a> to the column which will filter in the top 10 values in the list of sorted values.]]></description>
+      <seealsos>
+        <seealso type="ig.excel.TopOrBottomFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="filter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="clearFilter" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[The <a href="ig.excel.WorksheetTable.html#methods:isFilterUIVisible.0">WorksheetTable.isFilterUIVisible</a> value of the owning table is False. 
+    Filters cannot be applied when the header row or filter button is hidden.]]></exception>
+        <exception name="ig.InvalidOperationException">If column was removed from the table.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="applyTopOrBottomFilter" overloadId="1">
+      <description><![CDATA[Applies a <a href="ig.excel.TopOrBottomFilter.html">TopOrBottomFilter</a> to the column.]]></description>
+      <seealsos>
+        <seealso type="ig.excel.TopOrBottomFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="filter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="clearFilter" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[type is not defined in the <a href="ig.excel.TopOrBottomFilterType.html">TopOrBottomFilterType</a> enumeration.]]></exception>
+        <exception name="ig.ArgumentOutOfRangeException">value is less than 1 or greater than 500.</exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[The <a href="ig.excel.WorksheetTable.html#methods:isFilterUIVisible.0">WorksheetTable.isFilterUIVisible</a> value of the owning table is False. 
+    Filters cannot be applied when the header row or filter button is hidden.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="type" type="ig.excel.TopOrBottomFilterType" optional="false">The type of the filter.</param>
+      <param name="value" type="number" optional="false">The number or percentage of value of values which should be filtered in.</param>
+    </method>
+    <method name="applyYearToDateFilter">
+      <description><![CDATA[Applies a <a href="ig.excel.YearToDateFilter.html">YearToDateFilter</a> to the column.]]></description>
+      <seealsos>
+        <seealso type="ig.excel.YearToDateFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="filter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="clearFilter" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[The <a href="ig.excel.WorksheetTable.html#methods:isFilterUIVisible.0">WorksheetTable.isFilterUIVisible</a> value of the owning table is False. 
+    Filters cannot be applied when the header row or filter button is hidden.]]></exception>
+        <exception name="ig.InvalidOperationException">If column was removed from the table.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="areaFormats" overloadId="0">
+      <description>Gets the collection of formats used for each area of the column.</description>
+      <remarks><![CDATA[<p class="body">
+    The available areas of the column which can have a format set are the header, data, and totals areas.
+    </p>
+    <p class="body">
+    Applying a format to an area will apply the format to all cells in that area.
+    </p>
+    <p class="body">
+    If any area formats on the columns are set when the table is resized to give it more rows, the new cells in the column will 
+    get the new format applied.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableColumn" method="filter" />
+        <seealso type="ig.excel.WorksheetTable" method="areaFormats" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableStyle" method="areaFormats" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTable" method="resize" overloadId="1" />
+        <seealso type="ig.excel.WorksheetTable" method="resize" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="areaFormats" overloadId="1">
+      <description>Gets the format for the specified area.</description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">area is not defined.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="area" type="ig.excel.WorksheetTableColumnArea" optional="false">The area for which to get the format.</param>
+      <returns returnType="ig.excel.IWorksheetCellFormat"><![CDATA[An <a href="ig.excel.IWorksheetCellFormat.html">IWorksheetCellFormat</a> instance describing the appearance of the specified area.]]></returns>
+    </method>
+    <method name="clearFilter">
+      <description>Removes the filter from the column if one is applied.</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyAverageFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyCustomFilter" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyCustomFilter" overloadId="1" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyDatePeriodFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyFillFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyFixedValuesFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyFixedValuesFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyFixedValuesFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyFixedValuesFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyFontColorFilter" overloadId="1" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyFontColorFilter" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyRelativeDateRangeFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyTopOrBottomFilter" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyTopOrBottomFilter" overloadId="1" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyYearToDateFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="filter" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">If column was removed from the table.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="columnFormula">
+      <description>Gets the formula associated with the data area of the column.</description>
+      <remarks><![CDATA[<p class="body">
+    When the column formula is set and the table is resized to give it more rows, the new cells in the column will have the column formula 
+    applied to them.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableColumn" method="setColumnFormula" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.Formula"><![CDATA[A <a href="ig.excel.Formula.html">Formula</a> instance representing the formula for the data area of the column or null if no formula is applied.]]></returns>
+    </method>
+    <method name="dataAreaRegion">
+      <description><![CDATA[Gets the <a href="ig.excel.WorksheetRegion.html">WorksheetRegion</a> which represents the region of cells in the data area of the column.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="filter">
+      <description>Gets the filter applied to the column.</description>
+      <remarks><![CDATA[<p class="body">
+    Filters are not constantly evaluated as data within the table changes. Filters are applied to the table only when they are 
+    added or removed on a column in the table or when the <a href="ig.excel.WorksheetTable.html#methods:reapplyFilters">WorksheetTable.reapplyFilters</a> method is called.
+    </p>
+    <p class="note">
+    <B>Note:</B> When the filters are reevaluated, the rows of any cells which don't meet the filter criteria of their column will 
+    be hidden. When a row is filtered out, the entire row is hidden from the worksheet, so any data outside the table but in the 
+    same row will also be hidden.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyAverageFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyCustomFilter" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyCustomFilter" overloadId="1" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyDatePeriodFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyFontColorFilter" overloadId="1" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyFontColorFilter" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyFixedValuesFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyFixedValuesFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyFixedValuesFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyFixedValuesFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyRelativeDateRangeFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyTopOrBottomFilter" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyTopOrBottomFilter" overloadId="1" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyYearToDateFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="clearFilter" />
+        <seealso type="ig.excel.WorksheetTable" method="clearFilters" />
+        <seealso type="ig.excel.WorksheetTable" method="reapplyFilters" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.Filter"><![CDATA[A <a href="ig.excel.WorksheetTableColumn.html#methods:filter">WorksheetTableColumn.filter</a>-derived instance if a filter is applied or null if the column is not filtered.]]></returns>
+    </method>
+    <method name="headerCell">
+      <description><![CDATA[Gets the <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> which represents the header cell for the column.]]></description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="isHeaderRowVisible" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorksheetCell">A WorksheetCell which represents the header cell for the column or null if the header row is not visible in the table.</returns>
+    </method>
+    <method name="index">
+      <description><![CDATA[Gets the 0-based index of the column in the owning <a href="ig.excel.WorksheetTable.html#methods:columns.0">WorksheetTable.columns</a> collection.]]></description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="columns" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The 0-based index of the column in its collection or -1 if the column has been removed from the table.</returns>
+    </method>
+    <method name="name" overloadId="0">
+      <description>Gets the name of the column.</description>
+      <remarks><![CDATA[<p class="body">
+    If the header row is visible in the <a href="ig.excel.WorksheetTable.html">WorksheetTable</a>, the name of the column will be displayed in the cell of the 
+    column in the header row.
+    </p>
+    <p class="body">
+    When the WorksheetTable is created, the column names will be taken from the cells in the header row. If the table does not 
+    contain a header row, the column names will be generated.
+    </p>
+    <p class="body">
+    The column names are unique within the owning WorksheetTable. If, when the table is created, there are two or more columns with 
+    the same name, the second and subsequent duplicate column names will have a number appended to make them unique. If any cells in 
+    the header row have a non-string value, their value will be changed to a string (the current display text of the cell). If any 
+    cells in the header row have no value, they will be given a generated column name.
+    </p>
+    <p class="body">
+    If the Name property is set to a null or empty string, a column name will be generated. If the value is set to a column name which
+    already exists in the table, the column with the higher index will have a number appended to its name so all column names can stay 
+    unique.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="isHeaderRowVisible" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">From the setter if column was removed from the table.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">The unique name of the column within the owning WorksheetTable.</returns>
+    </method>
+    <method name="name" overloadId="1">
+      <description>Sets the name of the column.</description>
+      <remarks><![CDATA[<p class="body">
+    If the header row is visible in the <a href="ig.excel.WorksheetTable.html">WorksheetTable</a>, the name of the column will be displayed in the cell of the 
+    column in the header row.
+    </p>
+    <p class="body">
+    When the WorksheetTable is created, the column names will be taken from the cells in the header row. If the table does not 
+    contain a header row, the column names will be generated.
+    </p>
+    <p class="body">
+    The column names are unique within the owning WorksheetTable. If, when the table is created, there are two or more columns with 
+    the same name, the second and subsequent duplicate column names will have a number appended to make them unique. If any cells in 
+    the header row have a non-string value, their value will be changed to a string (the current display text of the cell). If any 
+    cells in the header row have no value, they will be given a generated column name.
+    </p>
+    <p class="body">
+    If the Name property is set to a null or empty string, a column name will be generated. If the value is set to a column name which
+    already exists in the table, the column with the higher index will have a number appended to its name so all column names can stay 
+    unique.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="isHeaderRowVisible" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">From the setter if column was removed from the table.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+      </param>
+      <returns returnType="string">The unique name of the column within the owning WorksheetTable.</returns>
+    </method>
+    <method name="setColumnFormula" overloadId="1">
+      <description>Sets the formula to use in the data cells in the column.</description>
+      <remarks><![CDATA[<p class="body">
+    If any relative cell or region references are in the specified formula, it will be assumed that the actual formula is being applied to 
+    the first data cell in the column. When the formula is applied to other cells in the column, the relative references will be offset by
+    the appropriate amount.
+    </p>
+    <p class="body">
+    When the column formula is set and the table is resized to give it more rows, the new cells in the column will have the column formula 
+    applied to them.
+    </p>
+    <p class="body">
+    If there was a different column formula applied previously and it was applied to any of the cells in the column, setting it to a 
+    different formula will overwrite the formulas on those cells, regardless of the value of overwriteExistingValues.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableColumn" method="columnFormula" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException"><![CDATA[<exception cref="T:System.InvalidOperationException">If column was removed from the table.</exception>
+    formula is already applied to something else, such as a cell or table column.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="formula" type="ig.excel.Formula" optional="false">The formula for the data cells of the column or null to remove the current column formula.</param>
+      <param name="overwriteExistingValues" type="boolean" optional="false">True to overwrite the existing cells values and apply the formula to all data cells in the column. 
+    False to only apply the formula to the cells with no value set.</param>
+    </method>
+    <method name="sortCondition" overloadId="0">
+      <description>Gets the sort condition used to sort the column in the table.</description>
+      <remarks><![CDATA[<p class="body">
+    When a sort condition is set on the column, the SortConditions collection on the <a href="ig.excel.WorksheetTable.html#methods:sortSettings">WorksheetTable.sortSettings</a> will be cleared 
+    and the new sort condition will be added. To sort by multiple columns, the sort conditions must be added to the SortConditions collection 
+    instead of set on the column. However, if a sort condition is cleared with this property, just the sort condition for the column will be 
+    removed from the SortConditions collection. All other SortConditions will remain in the collection.
+    </p>
+    <p class="note">
+    <B>Note:</B> Sort conditions are not constantly evaluated as data within the table changes. Sort conditions are applied to the table 
+    only when they are are added or removed on a column in the table or when the <a href="ig.excel.WorksheetTable.html#methods:reapplySortConditions">WorksheetTable.reapplySortConditions</a> method 
+    is called.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="sortSettings" />
+        <seealso type="ig.excel.SortSettings`1" method="sortConditions" overloadId="0" />
+        <seealso type="ig.excel.SortConditionCollection`1" />
+        <seealso type="ig.excel.WorksheetTable" method="clearSortConditions" />
+        <seealso type="ig.excel.WorksheetTable" method="reapplySortConditions" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">From the setter if column was removed from the table.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.SortCondition"><![CDATA[The <a href="ig.excel.WorksheetTableColumn.html#methods:sortCondition.0">WorksheetTableColumn.sortCondition</a>-derived instance used to sort the column or null of the column is not sorted.]]></returns>
+    </method>
+    <method name="sortCondition" overloadId="1">
+      <description>Sets the sort condition used to sort the column in the table.</description>
+      <remarks><![CDATA[<p class="body">
+    When a sort condition is set on the column, the SortConditions collection on the <a href="ig.excel.WorksheetTable.html#methods:sortSettings">WorksheetTable.sortSettings</a> will be cleared 
+    and the new sort condition will be added. To sort by multiple columns, the sort conditions must be added to the SortConditions collection 
+    instead of set on the column. However, if a sort condition is cleared with this property, just the sort condition for the column will be 
+    removed from the SortConditions collection. All other SortConditions will remain in the collection.
+    </p>
+    <p class="note">
+    <B>Note:</B> Sort conditions are not constantly evaluated as data within the table changes. Sort conditions are applied to the table 
+    only when they are are added or removed on a column in the table or when the <a href="ig.excel.WorksheetTable.html#methods:reapplySortConditions">WorksheetTable.reapplySortConditions</a> method 
+    is called.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="sortSettings" />
+        <seealso type="ig.excel.SortSettings`1" method="sortConditions" overloadId="0" />
+        <seealso type="ig.excel.SortConditionCollection`1" />
+        <seealso type="ig.excel.WorksheetTable" method="clearSortConditions" />
+        <seealso type="ig.excel.WorksheetTable" method="reapplySortConditions" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">From the setter if column was removed from the table.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.SortCondition" optional="false">
+      </param>
+      <returns returnType="ig.excel.SortCondition"><![CDATA[The <a href="ig.excel.WorksheetTableColumn.html#methods:sortCondition.0">WorksheetTableColumn.sortCondition</a>-derived instance used to sort the column or null of the column is not sorted.]]></returns>
+    </method>
+    <method name="table">
+      <description><![CDATA[Gets the <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> to which the column belongs.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorksheetTable">The WorksheetTable to which the column belongs or null if the column has been removed from the table.</returns>
+    </method>
+    <method name="totalCell">
+      <description><![CDATA[Gets the <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> which represents the total cell for the column.]]></description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="isTotalsRowVisible" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorksheetCell">A WorksheetCell which represents the total cell for the column or null if the totals row is not visible in the table.</returns>
+    </method>
+    <method name="totalFormula" overloadId="0">
+      <description>Gets the formula to use in the total cell of the column.</description>
+      <remarks><![CDATA[<p class="body">
+    The total formula can be set regardless of whether or not the totals row is visible. If the totals row is hidden, the
+    formula will not be applied anywhere. When the totals row is visible, it will be applied to the total cell of the column.
+    </p>
+    <p class="body">
+    Setting the TotalFormula to a non-null value will clear the <a href="ig.excel.WorksheetTableColumn.html#methods:totalLabel.0">WorksheetTableColumn.totalLabel</a>, and vice versa.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableColumn" method="totalLabel" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTable" method="isTotalsRowVisible" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">The value is already applied to something else, such as a cell or table column.</exception>
+        <exception name="ig.InvalidOperationException">From the setter if column was removed from the table.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="totalFormula" overloadId="1">
+      <description>Sets the formula to use in the total cell of the column.</description>
+      <remarks><![CDATA[<p class="body">
+    The total formula can be set regardless of whether or not the totals row is visible. If the totals row is hidden, the
+    formula will not be applied anywhere. When the totals row is visible, it will be applied to the total cell of the column.
+    </p>
+    <p class="body">
+    Setting the TotalFormula to a non-null value will clear the <a href="ig.excel.WorksheetTableColumn.html#methods:totalLabel.0">WorksheetTableColumn.totalLabel</a>, and vice versa.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableColumn" method="totalLabel" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTable" method="isTotalsRowVisible" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">The value is already applied to something else, such as a cell or table column.</exception>
+        <exception name="ig.InvalidOperationException">From the setter if column was removed from the table.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.Formula" optional="false">
+      </param>
+    </method>
+    <method name="totalLabel" overloadId="0">
+      <description>Gets the text label to use in the total cell of the column.</description>
+      <remarks><![CDATA[<p class="body">
+    The total label can be set regardless of whether or not the totals row is visible. If the totals row is hidden, the
+    label will not be displayed anywhere. When the totals row is visible, it will be set as the value of the total cell of the column.
+    </p>
+    <p class="body">
+    Setting the <a href="ig.excel.WorksheetTableColumn.html#methods:totalFormula.0">WorksheetTableColumn.totalFormula</a> to a non-null value will clear the TotalLabel, and vice versa.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableColumn" method="totalFormula" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTable" method="isTotalsRowVisible" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">From the setter if column was removed from the table.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="totalLabel" overloadId="1">
+      <description>Sets the text label to use in the total cell of the column.</description>
+      <remarks><![CDATA[<p class="body">
+    The total label can be set regardless of whether or not the totals row is visible. If the totals row is hidden, the
+    label will not be displayed anywhere. When the totals row is visible, it will be set as the value of the total cell of the column.
+    </p>
+    <p class="body">
+    Setting the <a href="ig.excel.WorksheetTableColumn.html#methods:totalFormula.0">WorksheetTableColumn.totalFormula</a> to a non-null value will clear the TotalLabel, and vice versa.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableColumn" method="totalFormula" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTable" method="isTotalsRowVisible" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">From the setter if column was removed from the table.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+      </param>
+    </method>
+    <method name="wholeColumnRegion">
+      <description><![CDATA[Gets the <a href="ig.excel.WorksheetRegion.html">WorksheetRegion</a> which represents the region of cells in the whole column, including the header and total cells, 
+    if visible.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+  </methods>
+</class>

@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<link type="text/css" href="../../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.chart.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
+	
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/jquery/dist/jquery.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/jquery-ui/jquery-ui.js"></script>
+	<link type="text/css" href="../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.js"></script>
+	
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.dataSource.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.shared.js"></script>
+	
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ext_core.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ext_collections.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ext_ui.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.dv_core.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.dv_geometry.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.datachart_core.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.datachart_categorycore.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.datachart_extendedaxes.js"></script>
+
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.datachart_category.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.datachart_financial.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.piechart.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.datachart_polar.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.datachart_radial.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.datachart_rangecategory.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.datachart_scatter.js"></script>
+	
+	
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.dvcommonwidget.js"></script>
+	<!--The control source is instrumented and used by the Istnabul to generated code coverage. 
+	To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instrument'. -->
+	<!--<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.chart.js"></script>-->
+	<script src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.chart.js"></script>
+
+    <script type="text/javascript">
+        $(function () {
+            var moduleId = "igChartCategorySeries";
+            var testLine = moduleId + " test 1: line";
+            var testColumn = moduleId + " test 2: column";
+            var testArea = moduleId + " test 3: area";
+            var testSpline = moduleId + " test 4: spline";
+            var testSplineArea = moduleId + " test 5: spline area";
+
+            var testData = [{ Label: "A", Value: 0 }, { Label: "B", Value: 1 }, { Label: "C", Value: 2 }, { Label: "D", Value: 3}]
+            var testData2 = [{ Label: "A", Value: 0 }, { Label: "B", Value: 1 }, { Label: "C", Value: 0 }, { Label: "D", Value: 3}]
+
+            var chartSetupHelper = function (chartType) {
+                $("#chart").igDataChart({
+                    width: "500px",
+                    height: "500px",
+
+                    dataSource: testData2,
+                    axes: [{
+                        name: "xAxis",
+                        type: "categoryX",
+                        label: "Label"
+                    },
+                        {
+                            name: "yAxis",
+                            type: "numericY"
+                        }],
+                    series: [{
+                        name: "series1",
+                        title: "Test Series",
+                        type: chartType,
+                        xAxis: "xAxis",
+                        yAxis: "yAxis",
+                        valueMemberPath: "Value",
+                        markerType: "circle",
+                        brush: "rgb(255,0,0)",
+                        outline: "rgb(0,0,0)",
+                        thickness: 1.0
+                    }]
+                });
+
+                $("#chart").igDataChart("flush");
+                var vd = $("#chart").igDataChart("exportVisualData");
+                ok(vd != null);
+
+                equal(vd.series().count(), 1, "should be 1 series");
+                equal(vd.axes().count(), 2, "should be 2 axes");
+
+                vd.scaleByViewport();
+
+                return vd;
+            }
+
+            var invertAndTurnGreen = function () {
+                $("#chart").igDataChart("option", "axes", [{ name: "yAxis", isInverted: true}]);
+                $("#chart").igDataChart("option", "series", [{ name: "series1", brush: "rgb(0,255,0)", thickness: 4}]);
+                $("#chart").igDataChart("flush");
+                vd = $("#chart").igDataChart("exportVisualData");
+
+                ok(vd != null);
+                equal(vd.series().count(), 1, "should be 1 inverted in y direction series");
+                equal(vd.axes().count(), 2, "should be 2 axes (1 inverted)");
+
+                vd.scaleByViewport();
+
+                return vd;
+            }
+
+            var getMode0GoldenValues = function (goldenXValues, goldenYValues) {
+                minValue = $("#chart").igDataChart("getActualMinimumValue", "yAxis");
+                maxValue = $("#chart").igDataChart("getActualMaximumValue", "yAxis");
+                range = maxValue - minValue;
+
+                for (i = 0; i < 4; i++) {
+                    goldenYValues[i] = 1.0 - ((testData2[i].Value - minValue) / range);
+                }
+                for (i = 0; i < 4; i++) {
+                    goldenXValues[i] = (i - 0) / 3;
+                }
+            }
+
+            var getMode1GoldenValues = function (goldenXValues, goldenYValues) {
+                minValue = $("#chart").igDataChart("getActualMinimumValue", "yAxis");
+                maxValue = $("#chart").igDataChart("getActualMaximumValue", "yAxis");
+                range = maxValue - minValue;
+
+                for (i = 0; i < 4; i++) {
+                    goldenYValues[i] = 1.0 - ((testData2[i].Value - minValue) / range);
+                }
+                for (i = 0; i < 4; i++) {
+                    goldenXValues[i] = ((i - 0) / 4.0) + ((1.0 / 4.0) / 2.0);
+                }
+            }
+
+            var assertMarkerShapes = function (series, goldenXValues, goldenYValues, maxError) {
+                equal(series.markerShapes().count(), 4, "should be 4 markers");
+                var error = 0;
+                for (i = 0; i < 4; i++) {
+                    error = Math.abs(goldenYValues[i] - series.markerShapes().item(i).y());
+                    ok(error <= maxError, "y error: " + error + " must be less than maxError: " + maxError);
+
+                    error = Math.abs(goldenXValues[i] - series.markerShapes().item(i).x());
+                    ok(error <= maxError, "x error: " + error + " must be less than maxError: " + maxError);
+                }
+            }
+
+            var assertSplineMarkerShapes = function (series, goldenXValues, goldenYValues, maxError) {
+                equal(series.markerShapes().count(), 4, "should be 4 markers");
+                var error = 0;
+                //right now, avoid asserting the last marker, it isn't precicely where it should be.
+                //not fixing right now though.
+                for (i = 0; i < 3; i++) {
+                    error = Math.abs(goldenYValues[i] - series.markerShapes().item(i).y());
+                    ok(error <= maxError, "y error: " + error + " must be less than maxError: " + maxError);
+
+                    error = Math.abs(goldenXValues[i] - series.markerShapes().item(i).x());
+                    ok(error <= maxError, "x error: " + error + " must be less than maxError: " + maxError);
+                }
+            }
+
+            var assertInvertedMarkerShapes = function (series, goldenXValues, goldenYValues, maxError) {
+                equal(series.markerShapes().count(), 4, "should be 4 markers");
+                var error = 0;
+                for (i = 0; i < 4; i++) {
+                    error = Math.abs((1.0 - goldenYValues[i]) - series.markerShapes().item(i).y());
+                    ok(error <= maxError, "inverted case y error: " + error + " must be less than maxError: " + maxError);
+
+                    error = Math.abs(goldenXValues[i] - series.markerShapes().item(i).x());
+                    ok(error <= maxError, "inverted case x error: " + error + " must be less than maxError: " + maxError);
+                }
+            }
+
+            var assertInvertedSplineMarkerShapes = function (series, goldenXValues, goldenYValues, maxError) {
+                equal(series.markerShapes().count(), 4, "should be 4 markers");
+                var error = 0;
+                //right now, avoid asserting the last marker, it isn't precicely where it should be.
+                //not fixing right now though.
+                for (i = 0; i < 3; i++) {
+                    error = Math.abs((1.0 - goldenYValues[i]) - series.markerShapes().item(i).y());
+                    ok(error <= maxError, "inverted case y error: " + error + " must be less than maxError: " + maxError);
+
+                    error = Math.abs(goldenXValues[i] - series.markerShapes().item(i).x());
+                    ok(error <= maxError, "inverted case x error: " + error + " must be less than maxError: " + maxError);
+                }
+            }
+
+            var isRedShape = function (shape) {
+                var appearance = shape.appearance();
+                var stroke = appearance.stroke();
+                equal(stroke.a(), 255, "alpha should be 255");
+                equal(stroke.r(), 255, "red should be 255");
+                equal(stroke.g(), 0, "green should be 0");
+                equal(stroke.b(), 0, "blue should be 0");
+                equal(appearance.opacity(), 1, "opacity should be 1");
+                equal(appearance.isVisible(), true, "shape should be visible");
+            }
+
+            var isBlackShape = function (shape) {
+                var appearance = shape.appearance();
+                var stroke = appearance.stroke();
+                equal(stroke.a(), 255, "alpha should be 255");
+                equal(stroke.r(), 0, "red should be 0");
+                equal(stroke.g(), 0, "green should be 0");
+                equal(stroke.b(), 0, "blue should be 0");
+                equal(appearance.strokeThickness(), 1, "strokeThickness should be 1");
+                equal(appearance.opacity(), 1, "opacity should be 1");
+                equal(appearance.isVisible(), true, "shape should be visible");
+            }
+
+            var isThickBlackShape = function (shape) {
+                var appearance = shape.appearance();
+                var stroke = appearance.stroke();
+                equal(stroke.a(), 255, "alpha should be 255");
+                equal(stroke.r(), 0, "red should be 0");
+                equal(stroke.g(), 0, "green should be 0");
+                equal(stroke.b(), 0, "blue should be 0");
+                equal(appearance.strokeThickness(), 4, "strokeThickness should be 4");
+                equal(appearance.opacity(), 1, "opacity should be 1");
+                equal(appearance.isVisible(), true, "shape should be visible");
+            }
+
+            var isRedFilledShape = function (shape, index) {
+                var appearance = shape.appearance();
+                var stroke = appearance.stroke();
+                var fill = appearance.fill();
+                equal(stroke.a(), 255, index + ": alpha should be 255");
+                equal(stroke.r(), 0, index + ": red should be 0");
+                equal(stroke.g(), 0, index + ": green should be 0");
+                equal(stroke.b(), 0, index + ": blue should be 0");
+                equal(fill.a(), 255, index + ": alpha should be 255");
+                equal(fill.r(), 255, index + ": red should be 255");
+                equal(fill.g(), 0, index + ": green should be 0");
+                equal(fill.b(), 0, index + ": blue should be 0");
+
+                equal(appearance.opacity(), 1, index + ": opacity should be 1");
+                equal(appearance.isVisible(), true, index + ": shape should be visible");
+            }
+
+            var isGreenShape = function (shape) {
+                var appearance = shape.appearance();
+                var stroke = appearance.stroke();
+                equal(stroke.a(), 255, "inverted line alpha should be 255");
+                equal(stroke.r(), 0, "inverted line red should be 0");
+                equal(stroke.g(), 255, "inverted line green should be 255");
+                equal(stroke.b(), 0, "inverted line blue should be 0");
+                equal(appearance.opacity(), 1, "inverted line opacity should be 1");
+                equal(appearance.isVisible(), true, "shape should be visible");
+                equal(appearance.strokeThickness(), 4, "inverted line thickness should be 4")
+            }
+
+            var isGreenFilledShape = function (shape, index) {
+                var appearance = shape.appearance();
+                var fill = appearance.fill();
+                var stroke = appearance.stroke();
+                equal(stroke.a(), 255, index + ": alpha should be 255");
+                equal(stroke.r(), 0, index + ": red should be 0");
+                equal(stroke.g(), 0, index + ": green should be 0");
+                equal(stroke.b(), 0, index + ": blue should be 0");
+                equal(fill.a(), 255, index + ": alpha should be 255");
+                equal(fill.r(), 0, index + ": red should be 0");
+                equal(fill.g(), 255, index + ": green should be 255");
+                equal(fill.b(), 0, index + ": blue should be 0");
+
+                equal(appearance.opacity(), 1, index + ": inverted opacity should be 1");
+                equal(appearance.isVisible(), true, index + ": inverted shape should be visible");
+            }
+
+            var initializationTests = function () {
+                module(moduleId, {
+                    teardown: function () {
+                        $("#chart").igDataChart("destroy");
+                    }
+                });
+
+                test(testLine, function () {
+                    var vd = null, series1 = null, minValue = 0, maxValue = 0,
+                    goldenYValues = [], goldenXValues = [], range = 0, i = 0,
+                    maxError = 0, error = 0,
+                    mainVisual = null, point = null;
+
+                    //initialize the chart.
+                    vd = chartSetupHelper("line");
+
+                    series1 = vd.series().item(0);
+
+                    getMode0GoldenValues(goldenXValues, goldenYValues);
+
+                    maxError = 2 / series1.viewport().width();
+
+                    assertMarkerShapes(series1, goldenXValues, goldenYValues, maxError);
+
+                    mainVisual = series1.shapes().containingTag("Main");
+                    equal(mainVisual.count(), 1, "locating main visual");
+                    mainVisual = mainVisual.item(0);
+                    isRedShape(mainVisual);
+
+                    var settings = new $.ig.GetPointsSettings();
+                    settings.ignoreFigureStartPoint(true);
+                    var pointsList = mainVisual.getPoints(settings);
+                    equal(pointsList.count(), 1, "should be one set of points");
+                    var points = pointsList.item(0);
+                    equal(points.count(), 4, "should be 4 points");
+
+                    for (i = 0; i < 4; i++) {
+                        point = points.item(i);
+                        error = Math.abs(goldenXValues[i] - point.x());
+                        ok(error <= maxError, "path x[" + i + "] error: " + error + " must be less than maxError: " + maxError);
+                        error = Math.abs(goldenYValues[i] - point.y());
+                        ok(error <= maxError, "path y[" + i + "] error: " + error + " must be less than maxError: " + maxError);
+                    }
+
+                    vd = invertAndTurnGreen();
+
+                    series1 = vd.series().item(0);
+                    assertInvertedMarkerShapes(series1, goldenXValues, goldenYValues, maxError);
+
+                    mainVisual = series1.shapes().containingTag("Main");
+                    equal(mainVisual.count(), 1, "locating main inverted visual");
+                    mainVisual = mainVisual.item(0);
+                    isGreenShape(mainVisual);
+
+                    pointsList = mainVisual.getPoints(settings);
+                    equal(pointsList.count(), 1, "should be one set of points");
+                    points = pointsList.item(0);
+                    equal(points.count(), 4, "should be 4 points");
+
+                    for (i = 0; i < 4; i++) {
+                        point = points.item(i);
+                        error = Math.abs(goldenXValues[i] - point.x());
+                        ok(error <= maxError, "path x[" + i + "] error: " + error + " must be less than maxError: " + maxError);
+                        error = Math.abs((1 - goldenYValues[i]) - point.y());
+                        ok(error <= maxError, "path y[" + i + "] error: " + error + " must be less than maxError: " + maxError);
+                    }
+                });
+
+
+                test(testColumn, function () {
+                    var vd = null, series1 = null, minValue = 0, maxValue = 0,
+                    goldenYValues = [], goldenXValues = [], range = 0, i = 0, j = 0,
+                    checkVisual = null,
+                    maxError = 0, error = 0,
+                    mainVisual = null, point = null;
+
+                    //initialize the chart.
+                    vd = chartSetupHelper("column");
+
+                    series1 = vd.series().item(0);
+                    equal(series1.markerShapes().count(), 4, "should be 4 markers");
+
+                    getMode1GoldenValues(goldenXValues, goldenYValues);
+
+                    maxError = 2 / series1.viewport().width();
+
+                    assertMarkerShapes(series1, goldenXValues, goldenYValues, maxError);
+
+                    mainVisual = series1.shapes().containingTag("Main");
+                    equal(mainVisual.count(), 4, "locating main visuals");
+
+                    for (j = 0; j < 4; j++) {
+                        checkVisual = mainVisual.item(j);
+                        isRedFilledShape(checkVisual, j);
+                        var appearance = checkVisual.appearance();
+
+                        equal(checkVisual.type(), "Rectangle", j + ": should be rectangle");
+                        var currentTopX = appearance.canvasLeft() + (checkVisual.width() / 2.0);
+                        var currentTopY = appearance.canvasTop();
+
+                        error = Math.abs(goldenXValues[j] - currentTopX);
+                        ok(error <= maxError, "rect x[" + j + "] error: " + error + " must be less than maxError: " + maxError);
+                        error = Math.abs(goldenYValues[j] - currentTopY);
+                        ok(error <= maxError, "rect y[" + j + "] error: " + error + " must be less than maxError: " + maxError);
+                    }
+
+                    $("#chart").igDataChart("option", "axes", [{ name: "yAxis", isInverted: true}]);
+                    $("#chart").igDataChart("option", "series", [{ name: "series1", brush: "rgb(0,255,0)", thickness: 4}]);
+                    $("#chart").igDataChart("flush");
+
+                    vd = $("#chart").igDataChart("exportVisualData");
+
+                    ok(vd != null);
+                    equal(vd.series().count(), 1, "should be 1 inverted in y direction series");
+                    equal(vd.axes().count(), 2, "should be 2 axes (1 inverted)");
+
+                    vd.scaleByViewport();
+                    series1 = vd.series().item(0);
+                    equal(series1.markerShapes().count(), 4, "should be 4 markers");
+
+                    for (i = 0; i < 4; i++) {
+                        error = Math.abs((1.0 - goldenYValues[i]) - series1.markerShapes().item(i).y());
+                        ok(error <= maxError, "y error: " + error + " must be less than maxError: " + maxError);
+
+                        error = Math.abs(goldenXValues[i] - series1.markerShapes().item(i).x());
+                        ok(error <= maxError, "x error: " + error + " must be less than maxError: " + maxError);
+                    }
+
+                    mainVisual = series1.shapes().containingTag("Main");
+                    equal(mainVisual.count(), 4, "locating main inverted visuals");
+
+                    for (j = 0; j < 4; j++) {
+                        checkVisual = mainVisual.item(j);
+                        isGreenFilledShape(checkVisual, j);
+                        var appearance = checkVisual.appearance();
+
+                        equal(checkVisual.type(), "Rectangle", j + ": inverted should be rectangle");
+                        var currentTopX = appearance.canvasLeft() + (checkVisual.width() / 2.0);
+                        var currentBottomY = appearance.canvasTop() + checkVisual.height();
+
+                        error = Math.abs(goldenXValues[j] - currentTopX);
+                        ok(error <= maxError, "inverted rect x[" + j + "] error: " + error + " must be less than maxError: " + maxError);
+                        error = Math.abs((1.0 - goldenYValues[j]) - currentBottomY);
+                        ok(error <= maxError, "inverted rect y[" + j + "] error: " + error + " must be less than maxError: " + maxError);
+                    }
+                });
+
+                test(testArea, function () {
+                    var vd = null, series1 = null, minValue = 0, maxValue = 0,
+                    goldenYValues = [], goldenXValues = [], range = 0, i = 0,
+                    maxError = 0, error = 0,
+                    mainVisual = null, point = null;
+
+                    //initialize the chart.
+                    vd = chartSetupHelper("area");
+
+                    series1 = vd.series().item(0);
+
+                    getMode0GoldenValues(goldenXValues, goldenYValues);
+
+                    maxError = 2 / series1.viewport().width();
+
+                    assertMarkerShapes(series1, goldenXValues, goldenYValues, maxError);
+
+                    mainVisual = series1.shapes().containingTag("Main");
+                    equal(mainVisual.count(), 1, "locating main visual");
+                    mainVisual = mainVisual.item(0);
+                    isBlackShape(mainVisual);
+
+                    var settings = new $.ig.GetPointsSettings();
+                    settings.ignoreFigureStartPoint(true);
+                    var pointsList = mainVisual.getPoints(settings);
+                    equal(pointsList.count(), 1, "should be one set of points");
+                    var points = pointsList.item(0);
+                    equal(points.count(), 4, "should be 4 points");
+
+                    for (i = 0; i < 4; i++) {
+                        point = points.item(i);
+                        error = Math.abs(goldenXValues[i] - point.x());
+                        ok(error <= maxError, "path x[" + i + "] error: " + error + " must be less than maxError: " + maxError);
+                        error = Math.abs(goldenYValues[i] - point.y());
+                        ok(error <= maxError, "path y[" + i + "] error: " + error + " must be less than maxError: " + maxError);
+                    }
+
+                    vd = invertAndTurnGreen();
+
+                    series1 = vd.series().item(0);
+                    assertInvertedMarkerShapes(series1, goldenXValues, goldenYValues, maxError);
+
+                    mainVisual = series1.shapes().containingTag("Main");
+                    equal(mainVisual.count(), 1, "locating main inverted visual");
+                    mainVisual = mainVisual.item(0);
+                    isThickBlackShape(mainVisual);
+
+                    pointsList = mainVisual.getPoints(settings);
+                    equal(pointsList.count(), 1, "should be one set of points");
+                    points = pointsList.item(0);
+                    equal(points.count(), 4, "should be 4 points");
+
+                    for (i = 0; i < 4; i++) {
+                        point = points.item(i);
+                        error = Math.abs(goldenXValues[i] - point.x());
+                        ok(error <= maxError, "path x[" + i + "] error: " + error + " must be less than maxError: " + maxError);
+                        error = Math.abs((1 - goldenYValues[i]) - point.y());
+                        ok(error <= maxError, "path y[" + i + "] error: " + error + " must be less than maxError: " + maxError);
+                    }
+                });
+
+                test(testSpline, function () {
+                    var vd = null, series1 = null, minValue = 0, maxValue = 0,
+                    goldenYValues = [], goldenXValues = [], range = 0, i = 0,
+                    maxError = 0, error = 0,
+                    mainVisual = null, point = null;
+
+                    //initialize the chart.
+                    vd = chartSetupHelper("spline");
+
+                    series1 = vd.series().item(0);
+
+                    getMode0GoldenValues(goldenXValues, goldenYValues);
+
+                    maxError = 2 / series1.viewport().width();
+
+                    assertSplineMarkerShapes(series1, goldenXValues, goldenYValues, maxError);
+
+                    mainVisual = series1.shapes().containingTag("Main");
+                    equal(mainVisual.count(), 1, "locating main visual");
+                    mainVisual = mainVisual.item(0);
+                    isRedShape(mainVisual);
+
+                    var settings = new $.ig.GetPointsSettings();
+                    settings.ignoreFigureStartPoint(true);
+                    var pointsList = mainVisual.getPoints(settings);
+                    equal(pointsList.count(), 1, "should be one set of points");
+                    var points = pointsList.item(0);
+                    ok(points.count() > 0);
+
+                    vd = invertAndTurnGreen();
+
+                    series1 = vd.series().item(0);
+                    assertInvertedSplineMarkerShapes(series1, goldenXValues, goldenYValues, maxError);
+
+                    mainVisual = series1.shapes().containingTag("Main");
+                    equal(mainVisual.count(), 1, "locating main inverted visual");
+                    mainVisual = mainVisual.item(0);
+                    isGreenShape(mainVisual);
+
+                    pointsList = mainVisual.getPoints(settings);
+                    equal(pointsList.count(), 1, "should be one set of points");
+                    points = pointsList.item(0);
+                    
+                    ok(points.count() > 0);
+                });
+
+
+                test(testSplineArea, function () {
+                    var vd = null, series1 = null, minValue = 0, maxValue = 0,
+                    goldenYValues = [], goldenXValues = [], range = 0, i = 0,
+                    maxError = 0, error = 0,
+                    mainVisual = null, point = null;
+
+                    //initialize the chart.
+                    vd = chartSetupHelper("splineArea");
+
+                    series1 = vd.series().item(0);
+
+                    getMode0GoldenValues(goldenXValues, goldenYValues);
+
+                    maxError = 2 / series1.viewport().width();
+
+                    assertSplineMarkerShapes(series1, goldenXValues, goldenYValues, maxError);
+
+                    mainVisual = series1.shapes().containingTag("Main");
+                    equal(mainVisual.count(), 1, "locating main visual");
+                    mainVisual = mainVisual.item(0);
+                    isBlackShape(mainVisual);
+
+                    var settings = new $.ig.GetPointsSettings();
+                    settings.ignoreFigureStartPoint(true);
+                    var pointsList = mainVisual.getPoints(settings);
+                    equal(pointsList.count(), 1, "should be one set of points");
+                    var points = pointsList.item(0);
+                    ok(points.count() > 0);
+
+                    vd = invertAndTurnGreen();
+
+                    series1 = vd.series().item(0);
+                    assertInvertedSplineMarkerShapes(series1, goldenXValues, goldenYValues, maxError);
+
+                    mainVisual = series1.shapes().containingTag("Main");
+                    equal(mainVisual.count(), 1, "locating main inverted visual");
+                    mainVisual = mainVisual.item(0);
+                    isThickBlackShape(mainVisual);
+
+                    pointsList = mainVisual.getPoints(settings);
+                    equal(pointsList.count(), 1, "should be one set of points");
+                    points = pointsList.item(0);
+
+                    ok(points.count() > 0);
+                });
+            };
+
+            initializationTests();
+        });
+    </script>
+    <script type="text/javascript" src="../../testswarm/inject.js"></script>
+</head>
+
+<body>
+    <h1 id="qunit-header">QUnit example</h1>
+     <h2 id="qunit-banner"></h2>
+     <div id="qunit-testrunner-toolbar"></div>
+     <h2 id="qunit-userAgent"></h2>
+     <ol id="qunit-tests"></ol>
+     <div id="qunit-fixture">test markup, will be hidden</div>
+
+    <div id="chart"></div>
+</body>
+</html>

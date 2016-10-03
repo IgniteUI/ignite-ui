@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.WorksheetTableArea" version="" isEnum="true">
+  <overview>
+    <description>テーブル レベルで適用される書式を持つことができる様々な領域を表します。</description>
+    <seealsos>
+      <seealso type="ig.excel.WorksheetTable" method="areaFormats" overloadId="0" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="dataArea" type="ig.excel.WorksheetTableArea" isStatic="true" defValue="1">
+      <description>書式はテーブルのデータ領域に適用されます。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="headerRow" type="ig.excel.WorksheetTableArea" isStatic="true" defValue="2">
+      <description>書式はヘッダー行に適用されます。上側の境界線プロパティを除きすべてをこの領域フォーマットで設定可能です。上側の境界線プロパティを設定すると例外が発生します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="totalsRow" type="ig.excel.WorksheetTableArea" isStatic="true" defValue="3">
+      <description>書式は合計行に適用されます。下側の境界線プロパティを除きすべてをこの領域フォーマットで設定可能です。下側の境界線プロパティを設定すると例外が発生します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="wholeTable" type="ig.excel.WorksheetTableArea" isStatic="true" defValue="0">
+      <description>書式はテーブル全体に適用されます。この領域フォーマットで設定可能なのは外側の境界線プロパティだけです。
+    その他何を設定しても例外が発生します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

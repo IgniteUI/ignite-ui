@@ -1,0 +1,284 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <link id="Link1" type="text/css" href="../../../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />	
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />	
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+	<link type="text/css" href="../../../qunit/qunit.css" rel="stylesheet" />
+
+	<script type="text/javascript" src="http://code.jquery.com/jquery-1.7.2.js"></script>
+	<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.18/jquery-ui.js"></script>
+	<script type='text/javascript' src='../../../qunit/knockout-latest.debug.js'></script>
+	<script type='text/javascript' src='../../../qunit/knockout.mapping-latest.debug.js'></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.templating.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.shared.js"></script>
+    <script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.popover.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.datasource.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.editors.js"></script>	
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.sorting.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.filtering.js"></script>	
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.updating.js"></script>	
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.resizing.js"></script>	
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.paging.js"></script>	
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.framework.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.hierarchical.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.groupby.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.tooltips.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.hiding.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.featurechooser.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.columnmoving.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.cellmerging.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.summaries.js"></script>
+	<script type="text/javascript" src="../../../qunit/qunit.js"></script>
+	<script type="text/javascript" src="../../../common/test-util.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/extensions/infragistics.datasource.knockoutjs.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/extensions/infragistics.ui.grid.knockout-extensions.js"></script>
+	<script src="adventureWorksCustomerSales.js" type="text/javascript"></script>
+    <style type="text/css">
+        body
+        {
+            font-size: 0.75em;
+        }
+    </style>	
+	<script type="text/javascript">
+		var customerSalesModel, modifiedDataSource = {}, Records = [];
+
+		$(document).ready(function () {
+			function getAbsolutePosition(element) {
+				var position = { X: 0, Y: 0 };
+				var cElement = element;
+
+				while (cElement !== null) {
+					position.X += cElement.offsetLeft;
+					position.Y += cElement.offsetTop;
+
+					cElement = cElement.offsetParent;
+				}
+
+				return position;
+			}
+			function deleteRow(gridId, pk) {
+				var updating, bool, elem$, tbl$;
+				equals($('#' + gridId).length, 1, 'Grid element is missing');
+				updating = $('#' + gridId).data('igGridUpdating');
+				updating.deleteRow(pk);
+			}
+			function addRow(gridId) {
+				var updating, bool, elem$, tbl$, td$, main$;
+				equals($('#' + gridId).length, 1, 'Grid element is missing');
+				updating = $('#' + gridId).data('igGridUpdating');
+				tbl$ = updating.element;
+				main$ = tbl$.parent().parent();
+				bool = updating.startAddRowEdit();
+				td$ = main$.find('.ui-iggrid-addrow').find('td');
+				equals(bool, true, 'Add new row editing not started');
+				equals(td$[0].offsetWidth === 0, true, 'Add new row TD became invisible');
+				updating.endEdit(true);
+			}
+			function getCellValue(grid_id, rowIndex, cellIndex) {
+				return $($('#' + grid_id).data('igGrid').cellAt(cellIndex, rowIndex)).text();
+			}
+			function setCellValue(grid_id, rowIndex, cellIndex, cellValue) {
+				var updating, bool, elem$, tbl$, tr$;
+				equals($('#' + grid_id).length, 1, 'Grid element is missing');
+				updating = $('#' + grid_id).data('igGridUpdating');
+				tbl$ = updating.element;
+
+				updating.startEdit(rowIndex, cellIndex);
+				bool = updating.isEditing();
+				equals(bool, true, 'Editing not started');
+				tr$ = $(tbl$.find('tbody').find('tr[data-skip!=true]')[rowIndex]);
+				elem$ = tr$.find('.ui-iggrid-editingcell[data-parent!=true]');
+				if (updating.option('editMode') === "row") {
+					$(elem$[cellIndex]).find('span').igEditor('value', cellValue);
+				} else {
+					elem$.find('span').igEditor('value', cellValue);
+				}
+
+
+				updating._modified = 1;
+				updating.endEdit(1, { type: 'mousedown' });
+				equals(cellValue, $(elem$[0]).text(), 'Cell was not updated with value ' + cellValue);
+			}
+			function normalizeDate(date) {
+				// Note: dataSource in grid requires Date object for a column with dataType:"date".
+				if (!date)
+					return null;
+				if (date.getTime)
+					return date;
+				if (!date.substring)
+					return null;
+				if (date.indexOf("(") > 0)
+					return new Date(parseInt(date.substring(date.indexOf("(") + 1, date.lastIndexOf(")"))));
+				return Date.parse(date);
+			}
+			function loadTestbeds() {
+
+				for (var i = 0; i < 10; i++) {
+					var currentItem = {};
+					currentItem["AccountNumber"] = adventureWorksCustomerSales.Records[i].AccountNumber;
+					currentItem["CustomerAddresses"] = adventureWorksCustomerSales.Records[i].CustomerAddresses;
+					currentItem["CustomerID"] = adventureWorksCustomerSales.Records[i].CustomerID;
+					currentItem["GeneratedSales"] = adventureWorksCustomerSales.Records[i].GeneratedSales;
+					currentItem["ModifiedDate"] = normalizeDate(adventureWorksCustomerSales.Records[i].ModifiedDate);
+					var salesPersons = adventureWorksCustomerSales.Records[i].SalesPersons;
+					for (var j = 0; j < salesPersons.Records.length; j++) {
+						salesPersons.Records[j].ModifiedDate = normalizeDate(salesPersons.Records[j].ModifiedDate);
+					}
+					currentItem["SalesPersons"] = salesPersons;
+					currentItem["TerritoryID"] = adventureWorksCustomerSales.Records[i].TerritoryID;
+					Records.push(currentItem);
+				}
+				modifiedDataSource["Records"] = Records;
+				modifiedDataSource["TotalRecordsCount"] = adventureWorksCustomerSales.TotalRecordsCount;
+				customerSalesModel = ko.mapping.fromJS(modifiedDataSource);
+				customerSalesModel.totalGeneratedSales = ko.computed(function () {
+					var result = 0;
+					for (var i = 0; i < customerSalesModel.Records().count(); i++) {
+						if (ko.isObservable(customerSalesModel.Records()[i].GeneratedSales))
+							result += parseFloat(customerSalesModel.Records()[i].GeneratedSales());
+						else
+							result += parseFloat(customerSalesModel.Records()[i].GeneratedSales);
+					}
+					return result;
+				});
+
+				customerSalesModel.totalRootRecords = ko.computed(function () {
+					var totalRecords = 0;
+					totalRecords = customerSalesModel.Records().count();
+					return totalRecords;
+				});
+				customerSalesModel.totalQuota = ko.computed(function () {
+					var totalQuota = 0;
+					for (var i = 0; i < customerSalesModel.Records()[0].SalesPersons.Records().count(); i++) {
+						if (ko.isObservable(customerSalesModel.Records()[0].SalesPersons.Records()[i].SalesQuota))
+							totalQuota += parseFloat(customerSalesModel.Records()[0].SalesPersons.Records()[i].SalesQuota());
+						else
+							totalQuota += parseFloat(customerSalesModel.Records()[0].SalesPersons.Records()[i].SalesQuota);
+					}
+					return totalQuota;
+				});
+				customerSalesModel.totalBonus = ko.computed(function () {
+					var totalBonus = 0;
+					for (var i = 0; i < customerSalesModel.Records()[0].SalesPersons.Records().count(); i++) {
+						if (ko.isObservable(customerSalesModel.Records()[0].SalesPersons.Records()[i].Bonus))
+							totalBonus += parseFloat(customerSalesModel.Records()[0].SalesPersons.Records()[i].Bonus());
+						else
+							totalBonus += parseFloat(customerSalesModel.Records()[0].SalesPersons.Records()[i].Bonus);
+					}
+					return totalBonus;
+				});
+
+				ko.applyBindings(customerSalesModel);
+
+			}
+			loadTestbeds();
+
+		});
+		QUnit.log = function (result, message) {
+			if (window.console && window.console.log) {
+				if (!result.result) {
+					window.console.log(result + ' :: ' + message + ' :: ' + result.message);
+				}
+			}
+		};
+	</script>
+</head>
+
+<body>
+<div style="float:left; width:650px;">
+FirstId: <input type="text" id='first' data-bind="value: customerSalesModel.Records()[0].SalesPersons.Records()[0].SalesPersonID">
+
+
+<table id="grid1" data-bind="igHierarchicalGrid: {dataSource: customerSalesModel.Records, width: 700,
+	                responseDataKey: 'Records',
+	                primaryKey: 'CustomerID',
+	                dataSourceType: 'json',
+					expandCollapseAnimations: false,
+					autoCommit: true,
+                    columns: [
+                        {key: 'CustomerID', headerText: 'ID', width: 50, dataType: 'number'},
+                        {key: 'TerritoryID', headerText: 'Territory ID', width: 100, dataType: 'number'},
+                        {key: 'AccountNumber', headerText: 'Account Number', width: 150},
+                        {key: 'ModifiedDate', headerText: 'Modified Date', width: 150,  dataType: 'date' },
+                        {key: 'GeneratedSales', headerText: 'Generated Sales', width: 150, dataType: 'number'}
+                    ],
+	                columnLayouts: [
+                    	{
+			                key: 'SalesPersons',
+			                primaryKey: 'SalesPersonID',
+			                foreignKey: 'TerritoryID',
+			                responseDataKey: 'Records',
+                            autoGenerateColumns: false,
+			                dataSourceType: 'json',
+							autoCommit: true,
+                            features: [
+		                        {name: 'GroupBy'},{
+			                        name: 'Updating',
+			                        editMode: 'rowedittemplate',
+
+		                        },{name: 'ColumnMoving'}, {name: 'Hiding'}, {name: 'Tooltips', visibility: 'always'},{name:'Sorting'}, {name:'Filtering'}, {name:'Paging', pageSize:1}
+	                        ],
+                            columns: [
+                                {key: 'SalesPersonID', headerText: 'ID', width: 50, dataType: 'number'},
+                                {key: 'SalesQuota', headerText: 'Sales Quota', width: 100, dataType: 'number'},
+                                {key: 'Bonus', headerText: 'Bonus', width: 150, dataType: 'number'},
+                                {key: 'SalesLastYear', headerText: 'Sales Last Year', width: 150, dataType: 'number'},
+                                {key: 'ModifiedDate', headerText: 'Modified Date', width: 150, dataType: 'date'}
+                            ],
+						   columnLayouts: [
+							{
+								key: 'SalesPersonQuotaHistories',
+								primaryKey: 'rowguid',
+								responseDataKey: 'Records',
+								autoGenerateColumns: true,
+								autoGenerateLayots: false,
+								dataSourceType: 'json',
+								autoCommit: true,
+								features: [
+									{name: 'ColumnMoving'},{name: 'Hiding'},{name: 'GroupBy'},{name: 'Tooltips', visibility: 'always'},{
+										name: 'Updating',
+										editMode: 'row'
+									}
+								],
+							}
+							]
+		                },
+		                {
+			                key: 'CustomerAddresses',
+			                primaryKey: 'AddressID',
+			                foreignKey: 'CustomerID',
+			                responseDataKey: 'Records',
+			                dataSourceType: 'json',
+                            autoGenerateColumns: false,
+							autoCommit: true,
+                            features: [
+		                        {name: 'ColumnMoving'},{name: 'Hiding'},{name: 'GroupBy'},{name: 'Tooltips', visibility: 'always'},{
+			                        name: 'Updating',
+			                        editMode: 'row'
+		                        }
+	                        ],
+                            columns: [
+                                {key: 'CustomerID', headerText: 'ID', width: 60, dataType: 'number'},
+                                {key: 'AddressID', headerText: 'Address ID', width: 120, dataType: 'number'},
+                                {key: 'AddressTypeID', headerText: 'Address Type', width: 120, dataType: 'number'},
+                                {key: 'ModifiedDate', headerText: 'Modified Date', width: 100, dataType: 'date'}
+                            ]
+		                }
+
+	                ],
+	                features: [
+		                {name: 'ColumnMoving'},{name: 'Hiding'},{name: 'GroupBy'},{name: 'Tooltips', visibility: 'always'},{name: 'Filtering'},{
+			                name: 'Updating',
+			                editMode: 'row'
+		                }
+	                ]
+ }">
+        </table>
+ </div>
+
+</body>
+</html>

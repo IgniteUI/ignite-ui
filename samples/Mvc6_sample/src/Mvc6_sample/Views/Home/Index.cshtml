@@ -1,0 +1,16 @@
+﻿@using Mvc6_sample.Controllers;
+@model List<LinkData>
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+@using Infragistics.Web.Mvc
+
+<ul>
+    @foreach (LinkData link in Model)
+    {
+        <li>
+            @Html.ActionLink(link.LinkText, link.Action, link.Controller, link.RouteValues)
+        </li>
+    }
+</ul>

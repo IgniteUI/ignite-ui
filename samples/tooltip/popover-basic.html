@@ -1,0 +1,335 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+
+    <link type="text/css" href="http://localhost/ig_ui14.1/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link type="text/css" href="http://localhost/ig_ui14.1/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
+    <script type="text/javascript" src="http://code.jquery.com/jquery-1.7.2.js"></script>
+    <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.9.0/jquery-ui.js"></script>
+    <script type="text/javascript" src="http://localhost/ig_ui14.1/js/modules/infragistics.util.js"></script>
+    <script type="text/javascript" src="http://localhost/ig_ui14.1/js/modules/infragistics.ui.popover.js"></script>
+    <script type="text/javascript" src="http://localhost/ig_ui14.1/js/modules/infragistics.templating.js"></script>
+    <!-- Used to style the API Viewer and Explorer UI -->
+    <link href="apiviewer.css" rel="stylesheet" type="text/css" />
+    <!-- Used to add markup and provide logging 
+        functionality for the API Explorer and API Viewer UI -->
+    <script src="apiviewer.js"></script>
+</head>
+
+<body>
+    <h4>selectors : input & showOn : focus</h4>
+    <div id="popoverTooltip" style="position:relative; left:300px; top: 200px">
+        <input style="width: 200px" title="Sofia,Bulgaria" value="Sofia,Bulgaria" />
+        <br />
+        <input style="width: 200px" title="Madrid,Spain" value="Madrid,Spain" />
+        <br />
+        <input style="width: 200px" title="Montevideo,Uruguay" value="Montevideo,Uruguay" />
+        <br />
+        <input style="width: 200px" title="Prague,Czech republic" value="Prague,Czech republic" />
+        <br />
+        <input style="width: 200px" title="Tokyo,Japan" value="Tokyo,Japan" />
+        <br />
+        <input style="width: 200px" title="Sofia,Bulgaria" value="London,England" />
+        <br />
+    </div>
+    <hr />
+    <h4>target: $( "#img1" ) & showOn : click</h4>
+    <div id="imgPopover">
+        <table>
+            <tr>
+                <td style="align-items: initial">
+                    <input value="Show" id="showBth" type='button' onclick="return showTooltip();" title="Show" />
+                    <br />
+                    <input value="Hide" id="hideBth" type='button' onclick="return hideTooltip();" title="Hide" />
+                </td>
+                <td>
+                    <img id="img1" src='http://fbcdn-profile-a.akamaihd.net/hprofile-ak-ash4/c10.10.160.160/426095_158241357660065_1944655374_a.jpg' title="Default title" alt="ALT text for the IG logo" />
+                </td>
+            </tr>
+        </table>
+    </div>
+    <hr />
+    <h4>Selectors : a (anchor) & showOn : mouseenter &  closeOnBlur: false (in order to be able to select the text</h4>
+    <div class="demo-section">
+        <div id="bodyParts">
+            <a href="#" title="mano" id="hand"></a>
+            <a href="#" title="hombro" id="shoulder"></a>
+            <a href="#" title="cabeza" id="head"></a>
+            <a href="#" title="cuello" id="neck"></a>
+            <a href="#" title="dedo" id="finger"></a>
+            <a href="#" title="pulgar" id="thumb"></a>
+            <a href="#" title="muñeca" id="wrist"></a>
+            <a href="#" title="codo" id="elbow"></a>
+            <a href="#" title="pecho" id="breast"></a>
+            <a href="#" title="vientre" id="belly"></a>
+            <a href="#" title="muslo" id="thigh"></a>
+            <a href="#" title="knee" id="knee"></a>
+            <a href="#" title="lower leg" id="lowerleg"></a>
+            <a href="#" title="toe" id="toe"></a>
+            <a href="#" title="calf" id="calf"></a>
+            <a href="#" title="ankle" id="ankle"></a>
+            <a href="#" title="foot" id="foot"></a>
+            <a href="#" title="bottom" id="bottom"></a>
+            <a href="#" title="back" id="back"></a>
+            <a href="#" title="upper arm" id="upperarm"></a>
+            <a href="#" title="forearm" id="forearm"></a>
+        </div>
+    </div>
+    <style>
+        .demo-section {
+            width: 692px;
+        }
+
+        #bodyParts {
+            position: relative;
+            width: 692px;
+            height: 480px;
+            left: 300px;
+            margin: 0 auto;
+            background: url('Body Parts.png') no-repeat 0 0;
+        }
+
+            #bodyParts a {
+                position: absolute;
+                display: block;
+                width: 23px;
+                height: 23px;
+                background-color: #0094ff;
+                -moz-border-radius: 25px;
+                -webkit-border-radius: 25px;
+                border-radius: 25px;
+                border: 0;
+                -moz-box-shadow: 0 0 0 1px rgba(0,0,0,0.5);
+                -webkit-box-shadow: 0 0 0 0px rgba(0,0,0,0.5);
+                box-shadow: 0 0 0 0px rgba(0,0,0,0.5);
+                -moz-transition: -moz-box-shadow .3s;
+                -webkit-transition: -webkit-box-shadow .3s;
+                transition: box-shadow .3s;
+            }
+
+        #hand {
+            top: 85px;
+            left: -2px;
+        }
+
+        #shoulder {
+            top: 106px;
+            left: 86px;
+        }
+
+        #head {
+            top: 36px;
+            left: 136px;
+        }
+
+        #neck {
+            top: 85px;
+            left: 193px;
+        }
+
+        #finger {
+            top: 0px;
+            left: 196px;
+        }
+
+        #thumb {
+            top: 18px;
+            left: 246px;
+        }
+
+        #wrist {
+            top: 40px;
+            left: 268px;
+        }
+
+        #elbow {
+            top: 100px;
+            left: 280px;
+        }
+
+        #breast {
+            top: 155px;
+            left: 235px;
+        }
+
+        #belly {
+            top: 207px;
+            left: 230px;
+        }
+
+        #thigh {
+            top: 286px;
+            left: 230px;
+        }
+
+        #knee {
+            top: 331px;
+            left: 211px;
+        }
+
+        #lowerleg {
+            top: 373px;
+            left: 206px;
+        }
+
+        #toe {
+            top: 418px;
+            left: 214px;
+        }
+
+        #calf {
+            top: 382px;
+            left: 110px;
+        }
+
+        #ankle {
+            top: 354px;
+            left: 84px;
+        }
+
+        #foot {
+            top: 340px;
+            left: 35px;
+        }
+
+        #bottom {
+            top: 258px;
+            left: 88px;
+        }
+
+        #back {
+            top: 228px;
+            left: 102px;
+        }
+
+        #upperarm {
+            top: 202px;
+            left: 95px;
+        }
+
+        #forearm {
+            top: 165px;
+            left: 2px;
+        }
+    </style>
+
+    <div class="api-viewer"></div>
+
+    <script>
+        $( function ()
+        {
+            var popOver = $( '#popoverTooltip' ).igPopover( {               
+                direction: "right",
+                position: "start",
+                
+                closeOnBlur: true,
+                animationDuration: 150,
+                maxHeight: null,
+                maxWidth: 260,
+                contentTemplate: contentFunction,
+                selectors: "[title]",
+                headerTemplate: {
+                    title: "To display the location of the city is used Google maps",
+                    closeButton: true
+                },
+                showOn: "focus"
+            } );
+
+            $( '#img1' ).igPopover( {               
+                direction: "right",
+                position: "start",
+                closeOnBlur: true,
+                animationDuration: 150,
+                maxHeight: null,
+                maxWidth: null,
+                contentTemplate: "<input type='checkbox' onclick='clickMe()' value='Checkbox' /> Infragistics' Logo",
+                headerTemplate: {
+                    closeButton: true,
+                    title: "No title"
+                },
+                showing: function ( event, ui )
+                {
+                    ui.content = $( "#img1" );
+                    return true;
+                },
+                showOn: "click"
+            } );
+
+            var tableTemplate = "<table><thead><tr><th>English</th><th>Spanish</th></tr></thead><tbody ><tr><td>${en}</td><td>${es}</td></tr></tbody></table>";
+            $( '#bodyParts' ).igPopover( {               
+                direction: "auto",
+                position: "auto",
+                closeOnBlur: false,
+                animationDuration: 150,
+                defaultMaxHeight: 300,
+                selectors: "a",
+                containment: $("#bodyParts"),
+                headerTemplate: {
+                    closeButton: true,
+                    title: "Body parts a a a a a a a a  a a a a a a a a"
+                },
+                contentTemplate: function (e)
+                {
+                    if ( $( this ).is( "a" ) )
+                    {
+                        var data =  [{ en: $( this ).attr( "id" ), es: $( this ).attr( "title" ) }] ;
+                        return $.ig.tmpl( tableTemplate, data );
+                    }
+                },
+                //contentTemplate: $.ig.tmpl( "<table><thead><tr><th>English</th><th>Spanish</th></tr></thead><tbody ><tr><td>${ this.attr('id')}</td><td>${$( this ).attr('title')}</td></tr></tbody></table>",
+                //    $(this.Element) ),
+                showOn: "mouseenter"
+            } );
+
+            $( "#bodyParts" ).find( "a" ).click( false );
+
+            var apiViewer = new $.ig.apiViewer();
+
+            $( "#popoverTooltip" ).on( "igpopoverpopovershowing", function ( evt, ui )
+            {
+                var message = "igpopoverpopovershowing";
+                apiViewer.log( message );
+            } );
+
+            $( "#popoverTooltip" ).on( "igpopoverpopovershown", function ( evt, ui )
+            {
+                var message = "igpopoverpopovershown";
+                apiViewer.log( message );
+            } );
+
+            $( "#popoverTooltip" ).on( "igpopoverpopoverhiding", function ( evt, ui )
+            {
+                var message = "igpopoverpopoverhiding";
+                apiViewer.log( message );
+            } );
+
+            $( "#popoverTooltip" ).on( "igpopoverpopoverhidden", function ( evt, ui )
+            {
+                var message = "igpopoverpopoverhidden";
+                apiViewer.log( message );
+            } );
+        } );
+        function showTooltip()
+        {
+            $( "#img1" ).igPopover( "show" );
+        }
+        function hideTooltip()
+        {
+            $( "#img1" ).igPopover( "hide" );
+        }
+        function clickMe()
+        {
+            alert( "Click me!" );
+        }
+        function contentFunction ()
+        {
+            var imgTemplate = "<img class='map' alt='${value}' src='http://maps.google.com/maps/api/staticmap?zoom=10&size=250x250&maptype=terrain&sensor=false&center=${value}'>"
+
+            var element = $( this );
+            var data = [{ value: element.attr( "value" ) }];
+            return $.ig.tmpl( imgTemplate, data );
+        }
+
+    </script>
+</body>
+</html>

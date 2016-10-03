@@ -1,0 +1,974 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<widget name="ui.igCategoryChart" version="16.2.20162.209">
+  <overview>
+    <description>
+    </description>
+    <screenshot src="" />
+    <codeSamples><![CDATA[  ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.ui.basechart.js</dependency>
+  </dependencies>
+  <options>
+    <option name="bottomMargin" type="number" defValue="0">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="brushes" type="object" defValue="null">
+      <description>The palette of brushes to use for coloring the chart series.<![CDATA[<br/>]]>	The value provided should be an array of css color strings or JavaScript objects defining gradients. Optionally the first element can be a string reading "RGB" or "HSV" to specify the interpolation mode of the collection.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="chartType" type="enumeration" defValue="line">
+      <choices>
+        <choice name="line" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="area" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="column" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="point" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="stepLine" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="stepArea" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="spline" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="splineArea" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="waterfall" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="auto" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>The type of chart series to generate from the data.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="dataSource" type="object" defValue="null" inherited="true">
+      <description>Gets sets a valid data source.<![CDATA[<br/>]]>				That can be instance of array or primitives, array of objects, instance of $.ig.DataSource, or any other data accepted by $.ig.DataSource.<![CDATA[<br/>]]>				Note: if it is set to string and "dataSourceType" option is not set, then $.ig.JSONPDataSource is used.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="dataSourceType" type="string" defValue="null" inherited="true">
+      <description>Gets sets data source type (such as "json", "xml", etc). Please refer to the documentation of $.ig.DataSource and its type property.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="dataSourceUrl" type="string" defValue="null" inherited="true">
+      <description>Gets sets url which is used for sending JSON on request for remote data.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="excludedProperties" type="object" defValue="null">
+      <description>Gets or sets a set of property paths that should be excluded from consideration by the category chart.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="height" type="number" defValue="null" inherited="true">
+      <description>The height of the chart.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="includedProperties" type="object" defValue="null">
+      <description>Gets or sets a set of property paths that should be included for consideration by the category chart, leaving the remaineder excluded. If null, all properties will be considered.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="isHorizontalZoomEnabled" type="bool" defValue="null">
+      <description>Determines if a horizontal zoom will occur when the user initiates a mouse wheel or mouse drag operation.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="isTransitionInEnabled" type="bool" defValue="null">
+      <description>Gets or sets whether data series should transition into the plot area when a new data source is assigned.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="isVerticalZoomEnabled" type="bool" defValue="null">
+      <description>Determines if a vertical zoom will occur when the user initiates a mouse wheel or mouse drag operation.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="itemsSource" type="object" defValue="null">
+      <description>A collection of data items used to generate the chart.<![CDATA[<br/>]]>	The ItemsSource of a Category Chart can be a list of objects containing one or more numeric properties.  Additionally, if the objects in the list implement the IEnumerable interface, the Category Chart will attempt to delve into the sub-collections when reading through the datasource.  Databinding can be further configured by attributing the data item classes with the DataSeriesMemberIntentAttribute.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="leftMargin" type="number" defValue="0">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="legend" type="object" defValue="null">
+      <description>The legend to connect this chart to.<![CDATA[<br/>]]>	When the legend property is set, the chart will use it to display information about its series.  Legends can be shared by multiple chart controls.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="markerBrushes" type="object" defValue="null">
+      <description>The palette of brushes to use for data point markers.<![CDATA[<br/>]]>	The value provided should be an array of css color strings or JavaScript objects defining gradients. Optionally the first element can be a string reading "RGB" or "HSV" to specify the interpolation mode of the collection.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="markerCollisionAvoidance" type="enumeration" defValue="null">
+      <choices>
+        <choice name="none" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="omit" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>The desired behavior for markers in each series which are placed too close together for the current view, resulting in a collision.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="markerOutlines" type="object" defValue="null">
+      <description>The palette of outlines to use for data point markers.<![CDATA[<br/>]]>	The value provided should be an array of css color strings or JavaScript objects defining gradients. Optionally the first element can be a string reading "RGB" or "HSV" to specify the interpolation mode of the collection.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="markerTypes" type="object" defValue="null">
+      <description>Data point marker shapes to use for series in this chart.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="maxRecCount" type="number" defValue="null" inherited="true">
+      <description>Gets sets maximum number of displayed records in chart.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="negativeBrushes" type="object" defValue="null">
+      <description>The palette to use for negative items in waterfall series.<![CDATA[<br/>]]>	The value provided should be an array of css color strings or JavaScript objects defining gradients. Optionally the first element can be a string reading "RGB" or "HSV" to specify the interpolation mode of the collection.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="outlines" type="object" defValue="null">
+      <description>The palette of brushes to use for outlines on the chart series.<![CDATA[<br/>]]>	The value provided should be an array of css color strings or JavaScript objects defining gradients. Optionally the first element can be a string reading "RGB" or "HSV" to specify the interpolation mode of the collection.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="resolution" type="number" defValue="1">
+      <description>The rendering resolution for series in this chart.<![CDATA[<br/>]]>	Where n = Resolution, for every n horizontal pixels, combine all items into a single datapoint.  When Resolution = 0, all datapoints will be rendered as graphical objects.  Charts with a higher resolution will have faster performance.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="responseDataKey" type="string" defValue="null" inherited="true">
+      <description>See $.ig.DataSource. This is basically the property in the responses where data records are held, if the response is wrapped.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="responseTotalRecCountKey" type="string" defValue="null" inherited="true">
+      <description>See $.ig.DataSource. property in the response specifying the total number of records on the server.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="rightMargin" type="number" defValue="0">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="subtitle" type="string" defValue="null">
+      <description>Text to display below the Title, above the plot area.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="subtitleAlignment" type="enumeration" defValue="center">
+      <choices>
+        <choice name="left" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="center" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="right" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="stretch" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>Horizontal alignment which determines the subtitle position, relative to the left and right edges of the control.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="subtitleBottomMargin" type="number" defValue="0">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="subtitleLeftMargin" type="number" defValue="0">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="subtitleRightMargin" type="number" defValue="0">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="subtitleTextColor" type="object" defValue="null">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="subtitleTextStyle" type="object" defValue="null">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="subtitleTopMargin" type="number" defValue="0">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="thickness" type="number" defValue="1">
+      <description>The thickness of the chart series.  Depending on the ChartType, this can be the main brush used, or just the outline.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="title" type="string" defValue="null">
+      <description>Text to display above the plot area.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="titleAlignment" type="enumeration" defValue="center">
+      <choices>
+        <choice name="left" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="center" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="right" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="stretch" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>Horizontal alignment which determines the title position, relative to the left and right edges of the control.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="titleBottomMargin" type="number" defValue="0">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="titleLeftMargin" type="number" defValue="0">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="titleRightMargin" type="number" defValue="0">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="titleTextColor" type="object" defValue="null">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="titleTextStyle" type="object" defValue="null">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="titleTopMargin" type="number" defValue="0">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="toolTip" type="object" defValue="null">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="tooltipTemplate" type="object" defValue="null">
+      <description>The id of a template element to use for tooltips, or markup representing the tooltip template.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="topMargin" type="number" defValue="0">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="transitionDuration" type="number" defValue="0">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="transitionEasingFunction" type="object" defValue="null">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="transitionInDuration" type="number" defValue="0">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="transitionInEasingFunction" type="object" defValue="null">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="transitionInMode" type="enumeration" defValue="null">
+      <choices>
+        <choice name="auto" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="fromZero" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="sweepFromLeft" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="sweepFromRight" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="sweepFromTop" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="sweepFromBottom" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="sweepFromCenter" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="accordionFromLeft" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="accordionFromRight" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="accordionFromTop" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="accordionFromBottom" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="expand" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="sweepFromCategoryAxisMinimum" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="sweepFromCategoryAxisMaximum" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="sweepFromValueAxisMinimum" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="sweepFromValueAxisMaximum" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="accordionFromCategoryAxisMinimum" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="accordionFromCategoryAxisMaximum" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="accordionFromValueAxisMinimum" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="accordionFromValueAxisMaximum" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>Gets or sets the method by which to animate the data into the chart when the chart data source is swapped.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="transitionInSpeedType" type="enumeration" defValue="null">
+      <choices>
+        <choice name="auto" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="normal" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="valueScaled" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="indexScaled" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="random" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>Gets or sets the duration of the data series' transition in morph.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="trendLineBrushes" type="object" defValue="null">
+      <description>Palette to use for trendlines in this chart.<![CDATA[<br/>]]>	The value provided should be an array of css color strings or JavaScript objects defining gradients. Optionally the first element can be a string reading "RGB" or "HSV" to specify the interpolation mode of the collection.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="trendLineThickness" type="number" defValue="1.5">
+      <description>The thickness to apply to trendlines.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="trendLineType" type="enumeration" defValue="null">
+      <choices>
+        <choice name="none" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="linearFit" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="quadraticFit" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="cubicFit" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="quarticFit" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="quinticFit" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="logarithmicFit" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="exponentialFit" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="powerLawFit" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="simpleAverage" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="exponentialAverage" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="modifiedAverage" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="cumulativeAverage" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="weightedAverage" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>Determines the formula to use for trendlines.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="unknownValuePlotting" type="enumeration" defValue="null">
+      <choices>
+        <choice name="linearInterpolate" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="dontPlot" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>Determines how unknown values will be plotted on the chart.	Null and Double.NaN are two examples of unknown values.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="width" type="number" defValue="null" inherited="true">
+      <description>The width of the chart.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="windowRect" type="object" defValue="null">
+      <description>A rectangle representing the current scroll and zoom state of the chart.<![CDATA[<br/>]]>	WindowRect is expressed as a Rectangle with coordinates and sizes between 0 and 1.<![CDATA[<br/>]]>	The provided object should have numeric properties called left, top, width and height.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisExtent" type="number" defValue="0">
+      <description>The distance between the X-axis and the bottom of the chart.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisFormatLabel" type="object" defValue="null">
+      <description>A function which takes an context object and returns a formatted label for the X-axis.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisGap" type="number" defValue="0">
+      <description>Gets or sets the amount of space between adjacent categories for the X-axis.<![CDATA[<br/>]]>	The gap is silently clamped to the range [0, inf] when used.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisInterval" type="number" defValue="0">
+      <description>Gets or sets the frequency of displayed labels along the X-axis.<![CDATA[<br/>]]>	The set value is a factor that determines which labels will be hidden. For example, an interval of 2 will display every other label.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisInverted" type="bool" defValue="null">
+      <description>When true, inverts the direction of the X-axis, placing the first data items on the right side.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisLabel" type="object" defValue="null">
+      <description>The format for labels along the X-axis.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisLabelAngle" type="number" defValue="0">
+      <description>The angle of rotation for labels along the X-axis.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisLabelBottomMargin" type="number" defValue="0">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisLabelHorizontalAlignment" type="enumeration" defValue="center">
+      <choices>
+        <choice name="left" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="center" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="right" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="stretch" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>Horizontal alignment of X-axis labels.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisLabelLeftMargin" type="number" defValue="0">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisLabelRightMargin" type="number" defValue="0">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisLabelTextColor" type="object" defValue="null">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisLabelTextStyle" type="object" defValue="null">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisLabelTopMargin" type="number" defValue="0">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisLabelVerticalAlignment" type="enumeration" defValue="top">
+      <choices>
+        <choice name="top" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="center" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="bottom" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="stretch" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>Vertical alignment of X-axis labels.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisLabelVisibility" type="enumeration" defValue="null">
+      <choices>
+        <choice name="visible" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="collapsed" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>Visibility of X-axis labels.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisMajorStroke" type="string" defValue="null">
+      <description>The color to apply to major gridlines along the X-axis.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisMajorStrokeThickness" type="number" defValue="0">
+      <description>The thickness to apply to major gridlines along the X-axis.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisMinorInterval" type="number" defValue="0">
+      <description>Gets or sets the frequency of displayed minor lines along the X-axis.<![CDATA[<br/>]]>	The set value is a factor that determines how the minor lines will be displayed.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisMinorStroke" type="string" defValue="null">
+      <description>The color to apply to minor gridlines along the X-axis.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisMinorStrokeThickness" type="number" defValue="0">
+      <description>The thickness to apply to minor gridlines along the X-axis.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisOverlap" type="number" defValue="0">
+      <description>Gets or sets the amount of overlap between adjacent categories for the X-axis.<![CDATA[<br/>]]>	The overlap is silently clamped to the range [-1, 1] when used.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisStrip" type="string" defValue="null">
+      <description>The color to apply to stripes along the X-axis.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisStroke" type="string" defValue="null">
+      <description>The color to apply to the X-axis line.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisStrokeThickness" type="number" defValue="0">
+      <description>The thickness to apply to the X-axis line.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisTickLength" type="number" defValue="0">
+      <description>The length of tickmarks along the X-axis.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisTickStroke" type="string" defValue="null">
+      <description>The color to apply to tickmarks along the X-axis.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisTickStrokeThickness" type="number" defValue="0">
+      <description>The thickness to apply to tickmarks along the X-axis.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisTitle" type="string" defValue="null">
+      <description>Text to display below the X-axis.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisTitleAlignment" type="enumeration" defValue="center">
+      <choices>
+        <choice name="left" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="center" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="right" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="stretch" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>Horizontal alignment of the X-axis title.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisTitleAngle" type="number" defValue="0">
+      <description>The angle of rotation for the X-axis title.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisTitleBottomMargin" type="number" defValue="0">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisTitleExtent" type="number" defValue="0">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisTitleLeftMargin" type="number" defValue="0">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisTitleMargin" type="number" defValue="0">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisTitleRightMargin" type="number" defValue="0">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisTitleTextColor" type="string" defValue="null">
+      <description>Text color for the X-axis title.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisTitleTextStyle" type="string" defValue="null">
+      <description>A string representing the text style of X-axis labels.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="xAxisTitleTopMargin" type="number" defValue="0">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisExtent" type="number" defValue="0">
+      <description>The distance between the Y-axis and the left edge of the chart.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisFormatLabel" type="object" defValue="null">
+      <description>A function which takes a context object and returns a formatted label for the Y-axis.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisInterval" type="number" defValue="0">
+      <description>The distance between each labels and grid line along the Y-axis.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisInverted" type="bool" defValue="null">
+      <description>When true, inverts the direction of the Y-axis, placing the minimum numeric value at the top of the axis.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisIsLogarithmic" type="bool" defValue="null">
+      <description>When true, the Y-axis will use a logarithmic scale, instead of a linear one.<![CDATA[<br/>]]>	Since log(-1) is imaginary and log(0) is undefined, it is recommended to enable this property only when the Y-axis minimum is greater than zero.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisLabel" type="object" defValue="null">
+      <description>The format for labels along the Y-axis.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisLabelAngle" type="number" defValue="0">
+      <description>The angle of rotation for labels along the Y-axis.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisLabelBottomMargin" type="number" defValue="0">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisLabelHorizontalAlignment" type="enumeration" defValue="right">
+      <choices>
+        <choice name="left" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="center" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="right" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="stretch" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>Horizontal alignment of Y-axis labels.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisLabelLeftMargin" type="number" defValue="0">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisLabelRightMargin" type="number" defValue="0">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisLabelTextColor" type="object" defValue="null">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisLabelTextStyle" type="object" defValue="null">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisLabelTopMargin" type="number" defValue="0">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisLabelVerticalAlignment" type="enumeration" defValue="center">
+      <choices>
+        <choice name="top" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="center" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="bottom" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="stretch" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>Vertical alignment of Y-axis labels.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisLabelVisibility" type="enumeration" defValue="null">
+      <choices>
+        <choice name="visible" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="collapsed" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>Visibility of Y-axis labels.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisLogarithmBase" type="number" defValue="10">
+      <description>The base value to use in the log function when mapping the position of data items along the Y-axis.<![CDATA[<br/>]]>	This property is effective only when YAxisIsLogarithmic is true.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisMajorStroke" type="string" defValue="null">
+      <description>The color to apply to major gridlines along the Y-axis.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisMajorStrokeThickness" type="number" defValue="0">
+      <description>The thickness to apply to major gridlines along the Y-axis.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisMaximumValue" type="number" defValue="0">
+      <description>The data value corresponding to the top position on the Y-axis.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisMinimumValue" type="number" defValue="0">
+      <description>The data value corresponding to the bottom position on the Y-axis.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisMinorInterval" type="number" defValue="0">
+      <description>Gets or sets the frequency of displayed minor lines along the Y-axis.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisMinorStroke" type="string" defValue="null">
+      <description>The color to apply to minor gridlines along the Y-axis.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisMinorStrokeThickness" type="number" defValue="0">
+      <description>The thickness to apply to minor gridlines along the Y-axis.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisStrip" type="string" defValue="null">
+      <description>The color to apply to stripes along the Y-axis.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisStroke" type="string" defValue="null">
+      <description>The color to apply to the Y-axis line.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisStrokeThickness" type="number" defValue="0">
+      <description>The thickness to apply to the Y-axis line.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisTickLength" type="number" defValue="0">
+      <description>The length of tickmarks along the Y-axis.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisTickStroke" type="string" defValue="null">
+      <description>The color to apply to tickmarks along the Y-axis.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisTickStrokeThickness" type="number" defValue="0">
+      <description>The thickness to apply to tickmarks along the Y-axis.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisTitle" type="string" defValue="null">
+      <description>Text to display to the left of the Y-axis.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisTitleAlignment" type="enumeration" defValue="center">
+      <choices>
+        <choice name="top" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="center" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="bottom" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="stretch" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>Vertical alignment of the Y-axis title.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisTitleAngle" type="number" defValue="0">
+      <description>The angle of rotation for the Y-axis title.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisTitleBottomMargin" type="number" defValue="0">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisTitleExtent" type="number" defValue="0">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisTitleLeftMargin" type="number" defValue="0">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisTitleMargin" type="number" defValue="0">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisTitleRightMargin" type="number" defValue="0">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisTitleTextColor" type="string" defValue="null">
+      <description>Text color for the Y-axis title.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisTitleTextStyle" type="string" defValue="null">
+      <description>A string representing the text style of Y-axis labels.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="yAxisTitleTopMargin" type="number" defValue="0">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="dataBinding" cancel="true" inherited="true">
+      <description>Event which is raised before data binding.<![CDATA[<br/>]]>				Return false in order to cancel data binding.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.dataSource to obtain reference to instance of $.ig.DataSource.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="dataBound" cancel="false" inherited="true">
+      <description>Event which is raised after data binding.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.data to obtain reference to array actual data which is displayed by chart.<![CDATA[<br/>]]>				Use ui.dataSource to obtain reference to instance of $.ig.DataSource.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="hideTooltip" cancel="true" inherited="true">
+      <description>Event which is raised before tooltip is hidden.<![CDATA[<br/>]]>				Return false in order to cancel hiding and keep tooltip visible.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.item to obtain reference to item.<![CDATA[<br/>]]>				Use ui.element to obtain reference to jquery object which represents tooltip or value of ui.element from last updateTooltip event. Value of that member can be replaced by custom element.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="propertyChanged" cancel="false">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="updateTooltip" cancel="true" inherited="true">
+      <description>Event which is raised before tooltip is updated.<![CDATA[<br/>]]>				Return false in order to cancel updating and hide tooltip.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.text to obtain html of tooltip. Value of that member can be modified. If modified value is null or empty string, then current content of tooltip keeps old value.<![CDATA[<br/>]]>				Use ui.item to obtain reference to item. Value of that member can be modified or replaced by custom item.<![CDATA[<br/>]]>				Use ui.x to obtain left position of tooltip in pixels relative to widget. Value of that member can be modified.<![CDATA[<br/>]]>				Use ui.y to obtain top position of tooltip in pixels relative to widget. Value of that member can be modified.<![CDATA[<br/>]]>				Use ui.element to obtain reference to jquery object which represents tooltip. Value of that member can be replaced by custom element.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="chart" value="ui-category ui-corner-all ui-widget-content ui-categorychart-container">Get the class applied to main element: ui-category ui-corner-all ui-widget-content.</class>
+    <class name="tooltip" value="ui-category-tooltip ui-widget-content ui-corner-all">Get the class applied to the tooltip element: ui-category-tooltip ui-widget-content ui-corner-all.</class>
+    <class name="unsupportedBrowserClass" value="ui-html5-non-html5-supported-message ui-helper-clearfix ui-html5-non-html5">Get the class applied to main element, shown when the chart is opened in a non HTML5 compatible browser.</class>
+  </classes>
+  <methods>
+    <method name="addItem" inherited="true">
+      <description>Adds a new item to the data source and notifies the chart.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="item" type="object" optional="false">				The item that we want to add to the data source.</param>
+      <returns returnType="object">				Returns a reference to this chart.</returns>
+    </method>
+    <method name="chart" inherited="true">
+      <description>Get reference to chart object.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="object">				Returns reference to chart.</returns>
+    </method>
+    <method name="dataBind" inherited="true">
+      <description>Binds data to the chart.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="destroy">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="exportVisualData">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="findIndexOfItem" inherited="true">
+      <description>Find index of item within actual data used by chart.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="item" type="object" optional="false">				The reference to item.</param>
+      <returns returnType="number">				Returns -1 or index of item.</returns>
+    </method>
+    <method name="getData" inherited="true">
+      <description>Get reference of actual data used by chart.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="array">				Returns null or reference to data.</returns>
+    </method>
+    <method name="getDataItem" inherited="true">
+      <description>Get item within actual data used by chart. That is similar to this.getData()[ index ].</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="index" type="object" optional="false">				Index of data item.</param>
+      <returns returnType="object">				Returns null or reference to data item.</returns>
+    </method>
+    <method name="id">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="insertItem" inherited="true">
+      <description>Inserts a new item to the data source and notifies the chart.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="item" type="object" optional="false">				the new item that we want to insert in the data source.</param>
+      <param name="index" type="number" optional="false">				The index in the data source where the new item will be inserted.</param>
+      <returns returnType="object">				Returns a reference to this chart.</returns>
+    </method>
+    <method name="notifyClearItems" inherited="true">
+      <description>Notifies the chart that the items have been cleared from an associated data source.<![CDATA[<br/>]]>				It's not necessary to notify more than one target of a change if they share the same items source.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="dataSource" type="object" optional="false">				The data source in which the change happened.</param>
+      <returns returnType="object">				Returns a reference to this chart.</returns>
+    </method>
+    <method name="notifyInsertItem" inherited="true">
+      <description>Notifies the target axis or series that an item has been inserted at the specified index in its data source.<![CDATA[<br/>]]>				It's not necessary to notify more than one target of a change if they share the same items source.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="dataSource" type="object" optional="false">				The data source in which the change happened.</param>
+      <param name="index" type="number" optional="false">				The index in the items source where the new item has been inserted.</param>
+      <param name="newItem" type="object" optional="false">				the new item that has been set in the collection.</param>
+      <returns returnType="object">				Returns a reference to this chart.</returns>
+    </method>
+    <method name="notifyRemoveItem" inherited="true">
+      <description>Notifies the target axis or series that an item has been removed from the specified index in its data source.<![CDATA[<br/>]]>				It's not necessary to notify more than one target of a change if they share the same items source.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="dataSource" type="object" optional="false">				The data source in which the change happened.</param>
+      <param name="index" type="number" optional="false">				The index in the items source from where the old item has been removed.</param>
+      <param name="oldItem" type="object" optional="false">				the old item that has been removed from the collection.</param>
+      <returns returnType="object">				Returns a reference to this chart.</returns>
+    </method>
+    <method name="notifySetItem" inherited="true">
+      <description>Notifies the chart that an item has been set in an associated data source.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="dataSource" type="object" optional="false">				The data source in which the change happened.</param>
+      <param name="index" type="number" optional="false">				The index in the items source that has been changed.</param>
+      <param name="newItem" type="object" optional="false">				the new item that has been set in the collection.</param>
+      <param name="oldItem" type="object" optional="false">				the old item that has been overwritten in the collection.</param>
+      <returns returnType="object">				Returns a reference to this chart.</returns>
+    </method>
+    <method name="removeItem" inherited="true">
+      <description>Deletes an item from the data source and notifies the chart.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="index" type="number" optional="false">				The index in the data source from where the item will be been removed.</param>
+      <returns returnType="object">				Returns a reference to this chart.</returns>
+    </method>
+    <method name="setItem" inherited="true">
+      <description>Updates an item in the data source and notifies the chart.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="index" type="number" optional="false">				The index of the item in the data source that we want to change.</param>
+      <param name="item" type="object" optional="false">				The new item object that will be set in the data source.</param>
+      <returns returnType="object">				Returns a reference to this chart.</returns>
+    </method>
+  </methods>
+</widget>

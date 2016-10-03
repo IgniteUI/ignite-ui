@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.CellFillLinearGradient" version="">
+  <overview>
+    <description>An immutable object which represents a linear gradient fill for a cell.</description>
+    <seealsos>
+      <seealso type="ig.excel.IWorksheetCellFormat" method="fill" overloadId="0" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.CellFillLinearGradient" isConstructor="true">
+      <description><![CDATA[Creates a new <a href="ig.excel.CellFillLinearGradient.html">CellFillLinearGradient</a> instance.]]></description>
+      <exceptions>
+        <exception name="ig.ArgumentException">stops contains less than two gradient stops. There must be at least two stops to define the gradient.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="angle" type="number" optional="false">The angle, in degrees, of the direction of the linear gradient, going clockwise from the left-to-right direction.</param>
+      <param name="stops" type="ig.excel.CellFillGradientStop[]" optional="false" isParams="true">Two or more gradient stops which describe the color transitions and their positions within the gradient.</param>
+    </method>
+    <method name="angle">
+      <description>Gets the angle, in degrees, of the direction of the linear gradient, going clockwise from the left-to-right direction.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="equals">
+      <description><![CDATA[Determines whether the <a href="ig.excel.CellFillLinearGradient.html">CellFillLinearGradient</a> is equal to the specified object.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="obj" type="object" optional="false">The object to test for equality.</param>
+      <returns returnType="boolean">True if the object is equal to this instance; False otherwise.</returns>
+    </method>
+    <method name="getHashCode">
+      <description><![CDATA[Gets the hash code for the <a href="ig.excel.CellFillLinearGradient.html">CellFillLinearGradient</a>.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">A number which can be used to hash this instance.</returns>
+    </method>
+  </methods>
+</class>

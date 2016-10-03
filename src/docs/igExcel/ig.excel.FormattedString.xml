@@ -1,0 +1,142 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.FormattedString" version="">
+  <overview>
+    <description>Represents a string with mixed formatting in a cell or cell comment.</description>
+    <remarks><![CDATA[<p class="body">
+    The formatting of the string is controlled in a similar fashion as it would be in Microsoft Excel. In Excel, the user
+    must select a portion of the text and set the various formatting properties of that selected text. 
+    </p>
+    <p class="body">
+    With the FormattedString, a portion of the string is "selected" by calling either <a href="ig.excel.FormattedString.html#methods:getFont.0">GetFont(int)</a> or 
+    <a href="ig.excel.FormattedString.html#methods:getFont.1">GetFont(int,int)</a>. Formatting properties are then set on the returned 
+    <a href="ig.excel.FormattedStringFont.html">FormattedStringFont</a> and all characters in the font's selection range are given these properties.
+    </p>
+    <p class="body">
+    Getting the formatting properties of a <a href="ig.excel.FormattedStringFont.html">FormattedStringFont</a> will return the formatting of the first 
+    character in font's selection range. This is similar to Excel, which will update the formatting interface to 
+    reflect the formatting of the first character in a selection range when a cell's text is selected.
+    </p>]]></remarks>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.FormattedString" isConstructor="true" overloadId="2">
+      <description><![CDATA[Creates a new instance of the <a href="ig.excel.FormattedString.html">FormattedString</a> class.]]></description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">unformattedString is null.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="unformattedString" type="string" optional="false">The string that will be displayed in the cell with the formatting.</param>
+    </method>
+    <method name="clone">
+      <description><![CDATA[Creates a new <a href="ig.excel.FormattedString.html">FormattedString</a> that is a copy of this one.]]></description>
+      <remarks><![CDATA[<p class="body">
+    This should be used if the same formatted string needs to be used in multiple cells.
+    The FormattedString class can only exist as the <a href="ig.excel.WorksheetCell.html#methods:value.0">WorksheetCell.value</a>
+    of one cell at a time. If the FormattedString is already the value of a cell, and needs
+    to be set as the value of another cell, clone the FormattedString and set the returned
+    clone as value of the cell.
+    </p>
+    <p class="body">
+    The cloned FormattedString only takes its original configuration for this instance.
+    If this instance is cloned and than changed, the clone will not be changed as well; it will
+    remain as it was when it was cloned.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.FormattedString">A new FormattedString that is a copy of this one.</returns>
+    </method>
+    <method name="equals">
+      <description><![CDATA[Determines whether the specified Object is equal to this <a href="ig.excel.FormattedString.html">FormattedString</a>.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="obj" type="object" optional="false">The value to test for equality to this FormattedString.</param>
+      <returns returnType="boolean">True if the obj is a FormattedString instance and it contains the same unformatted 
+    string and formatting as this FormattedString; False otherwise.</returns>
+    </method>
+    <method name="getFont" overloadId="0">
+      <description>Gets the font which controls the formatting properties in the string from the specified start index to 
+    the end of the string.</description>
+      <remarks><![CDATA[<p class="body">
+    If the start index is greater than or equal to the length of the unformatted string, no exception 
+    will be thrown. It will be thrown later when one of the formatting properties of the returned
+    <a href="ig.excel.FormattedStringFont.html">FormattedStringFont</a> is set.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">startIndex is less than zero.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="startIndex" type="number" optional="false">The index of the first character the returned font controls.</param>
+      <returns returnType="ig.excel.FormattedStringFont">A FormattedStringFont instance which controls the formatting of the end portion of the string.</returns>
+    </method>
+    <method name="getFont" overloadId="1">
+      <description>Gets the font which controls the formatting properties in the string from the specified start index for
+    the specified number of characters.</description>
+      <remarks><![CDATA[<p class="body">
+    If the start index is greater than or equal to the length of the unformatted string, no exception 
+    will be thrown. It will be thrown later when one of the formatting properties of the returned
+    <a href="ig.excel.FormattedStringFont.html">FormattedStringFont</a> is set.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">startIndex is less than zero.</exception>
+        <exception name="ig.ArgumentOutOfRangeException">length is less than one. A zero length string cannot be controlled by a formatting font.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="startIndex" type="number" optional="false">The index of the first character the returned font controls.</param>
+      <param name="length" type="number" optional="false">The number of characters after the start index controlled by the returned font.</param>
+      <returns returnType="ig.excel.FormattedStringFont">A FormattedStringFont instance which controls the formatting of a portion of the string.</returns>
+    </method>
+    <method name="getFormattingRuns">
+      <description>Gets the collection of formatting runs representing contiguous blocks of similar formatting starting at the beginning of the string.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="getHashCode">
+      <description><![CDATA[Calculates the has code for this <a href="ig.excel.FormattedString.html">FormattedString</a>.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">A number which can be used in hashing functions.</returns>
+    </method>
+    <method name="toString">
+      <description><![CDATA[Returns the String that represents this <a href="ig.excel.FormattedString.html">FormattedString</a>.
+    This is just the unformatted string.]]></description>
+      <remarks><![CDATA[<p class="body">
+    This will return the same value as <a href="ig.excel.FormattedString.html#methods:unformattedString.0">FormattedString.unformattedString</a>.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">The String that represents this FormattedString.</returns>
+    </method>
+    <method name="unformattedString" overloadId="0">
+      <description>Gets the unformatted string.</description>
+      <remarks><![CDATA[<p class="body">
+    If the new unformatted string assigned is shorter than the old unformatted string, all formatting
+    outside the range of the new value will be lost.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">The value assigned is a null string.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">The unformatted string.</returns>
+    </method>
+    <method name="unformattedString" overloadId="1">
+      <description>Sets the unformatted string.</description>
+      <remarks><![CDATA[<p class="body">
+    If the new unformatted string assigned is shorter than the old unformatted string, all formatting
+    outside the range of the new value will be lost.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">The value assigned is a null string.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+      </param>
+      <returns returnType="string">The unformatted string.</returns>
+    </method>
+  </methods>
+</class>

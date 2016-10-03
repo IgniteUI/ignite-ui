@@ -1,0 +1,90 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta charset="UTF-8" />
+	<title>Infragistics jQuery Client Grid - Basic example </title>
+	<script type="text/javascript" src="http://code.jquery.com/jquery-1.4.4.js"></script>
+	<script type="text/javascript" src="http://ajax.microsoft.com/ajax/jquery.templates/beta1/jquery.tmpl.js"></script>
+	<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.2/jquery-ui.js"></script>
+
+	<script type="text/javascript" src="../../../Source/ClientUI/js/infragistics.loader.js"></script>
+
+	<link type="text/css" href="../demos.css" rel="stylesheet" />
+	<script type="text/javascript">
+
+		$.ig.loader({
+			scriptPath: '../../../Source/ClientUI/js/',
+			cssPath: '../../../Source/ClientUI/css/',
+			resources: 'igGrid.Paging.Sorting',
+			ready: function () {
+		
+				$("#grid1").igGrid({
+					autoGenerateColumns: false,
+					virtualization: false,
+					columns: [
+						{ headerText: "Country Code", key: "Code", width: "100px", dataType: "string" },
+						{ headerText: "Country Name", key: "Name", width: "80px", dataType: "string" },
+						{ headerText: "Continent", key: "Continent", width: "150px", dataType: "string" },
+						{ headerText: "Region", key: "Region", width: "150px", dataType: "string" },
+						{ headerText: "Head of State", key: "HeadOfState", width: "100px", dataType: "string" },
+						{ headerText: "GNP", key: "GNP", width: "100px", dataType: "number" },
+						{ headerText: "Population", key: "Population", width: "100px", dataType: "number" },
+						{ headerText: "LifeExpectancy", key: "LifeExpectancy", width: "150px", dataType: "number" }
+					],
+					dataSource: '/Samples/demos.dev/server/server.php', //if called directly this will result in the json returned directly from the PHP code 
+					responseDataKey: 'records',
+					height: 400,
+					features: [
+						{
+							name: 'Paging',
+							recordCountKey: 'totalCount', // these are necessary such that OData is not used, but we are encoding the params ourselves. 
+							pageSizeUrlKey: 'psize',
+							pageIndexUrlKey: 'page',
+							type: "remote"
+						},
+						{
+							name: 'Sorting',
+							sortUrlKey: "sort", // same for sorting
+							sortUrlKeyAscValue: "asc",
+							sortUrlKeyDescValue: "desc",
+							type: "remote"
+						}
+					]
+				});
+			
+			
+				$("#grid3").igGrid({
+					rowHeight: '25px',
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "ID", key: "ID", width: "100px", dataType: "number" },
+						{ headerText: "Name", key: "Name", width: "150px", dataType: "string" },
+						{ headerText: "District", key: "District", width: "100px", dataType: "string" },
+						{ headerText: "Population", key: "Population", width: "150px", dataType: "number" }
+					],
+					dataSource: '/Samples/demos.dev/server/cities.php',
+					//dataSource: namedData,
+					//jQueryTemplating: false,
+					//rowTemplate: "<tr><td> ${ID} </td> <td>${District}</td> <td>${Population} </td> <td> <input type=\"checkbox\" value=\"${Name}\"/> </td></tr>",
+					//rowTemplate: "<tr><td>ID: ${id}</td></tr>",
+					//headerTemplate: "<tr class='ui-iggrid-header'> <th> ID </th></tr>",
+					responseDataKey: 'records',
+					height: '400px',
+					//scrollbars: true
+					//width: '400px'
+				});
+			
+			}
+		});
+	</script>
+</head>
+<body>
+<span id="log"> </span>
+<div id="loading"> Loading ... </div>
+<table id="grid1"></table>
+<table id="grid3"></table>
+<div id="grid2"></div>
+<table id="cities"><tbody></tbody></table>
+</body>
+</html>
+

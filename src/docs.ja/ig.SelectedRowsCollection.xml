@@ -1,0 +1,238 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.SelectedRowsCollection" version="">
+  <overview>
+    <description>
+    </description>
+    <screenshot src="" />
+    <codeSamples><![CDATA[  ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.ui.grid.framework.js</dependency>
+    <dependency>infragistics.ui.shared.js</dependency>
+    <dependency>infragistics.datasource.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="settings" type="object" defValue="{}" inherited="true">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <children>
+        <option name="multipleSelection" type="bool" defValue="false">
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="owner" type="object" defValue="null">
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="subscribers" type="object" defValue="{}">
+          <description>
+          </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+  </options>
+  <methods>
+    <method name="ig.SelectedRowsCollection" isConstructor="true" inherited="true">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="options" type="object" optional="false">
+      </param>
+    </method>
+    <method name="activate" inherited="true">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="identifier" type="object" optional="false">
+      </param>
+      <param name="element" type="object" optional="false">
+      </param>
+      <param name="suppress" type="object" optional="false">
+      </param>
+    </method>
+    <method name="activeRow">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="addSubscriber" inherited="true">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="subscriber" type="object" optional="false">
+      </param>
+      <param name="owner" type="object" optional="false">
+      </param>
+    </method>
+    <method name="changeOwner" inherited="true">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="newOwner" type="object" optional="false">
+      </param>
+    </method>
+    <method name="cleanAll" inherited="true">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="forOwner" type="object" optional="false">
+      </param>
+    </method>
+    <method name="clearSelection" inherited="true">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="forOwner" type="object" optional="false">
+      </param>
+    </method>
+    <method name="deactivate" inherited="true">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="suppress" type="object" optional="false">
+      </param>
+    </method>
+    <method name="deselect" inherited="true">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="identifier" type="object" optional="false">
+      </param>
+      <param name="info" type="object" optional="false">
+      </param>
+      <param name="suppress" type="object" optional="false">
+      </param>
+    </method>
+    <method name="deselectAll" inherited="true">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="suppress" type="object" optional="false">
+      </param>
+    </method>
+    <method name="elementFromIdentifier">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="identifier" type="object" optional="false">
+      </param>
+    </method>
+    <method name="elementPosition">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="identifier" type="object" optional="false">
+      </param>
+      <param name="element" type="object" optional="false">
+      </param>
+    </method>
+    <method name="isActive">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="identifier" type="object" optional="false">
+      </param>
+      <param name="forOwner" type="object" optional="false">
+      </param>
+    </method>
+    <method name="isSelected">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="identifier" type="object" optional="false">
+      </param>
+      <param name="forOwner" type="object" optional="false">
+      </param>
+    </method>
+    <method name="onlyOneSelected">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="rangeDeselect" inherited="true">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="range" type="object" optional="false">
+      </param>
+      <param name="info" type="object" optional="false">
+      </param>
+      <param name="suppress" type="object" optional="false">
+      </param>
+    </method>
+    <method name="rangeSelect" inherited="true">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="range" type="object" optional="false">
+      </param>
+      <param name="add" type="object" optional="false">
+      </param>
+      <param name="prevRange" type="object" optional="false">
+      </param>
+      <param name="info" type="object" optional="false">
+      </param>
+      <param name="suppress" type="object" optional="false">
+      </param>
+    </method>
+    <method name="removeSubscriber" inherited="true">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="subscriberId" type="object" optional="false">
+      </param>
+      <param name="owner" type="object" optional="false">
+      </param>
+    </method>
+    <method name="select" inherited="true">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="identifier" type="object" optional="false">
+      </param>
+      <param name="add" type="object" optional="false">
+      </param>
+      <param name="info" type="object" optional="false">
+      </param>
+      <param name="suppress" type="object" optional="false">
+      </param>
+    </method>
+    <method name="selectedCells" inherited="true">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="selectedDataRows">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="selectedRows">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="selectionLength" inherited="true">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="toggle" inherited="true">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="element" type="object" optional="false">
+      </param>
+    </method>
+  </methods>
+</class>

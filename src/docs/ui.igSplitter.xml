@@ -1,0 +1,397 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<widget name="ui.igSplitter" version="16.2.20162.105">
+  <overview>
+    <description><![CDATA[<p>The splitter is a widget based on jQuery UI that manages layout into two panels with split bar and provides the end user with a rich interaction functionality including the ability to expand/collapse panel, and resize panels via split bar.</p>]]></description>
+    <screenshot src="images/igSplitter.png" />
+    <codeSamples><![CDATA[
+        <!doctype html>
+        <html>
+        <head>
+            <!-- jQuery Core -->
+            <script src="js/jquery.js" type="text/javascript"></script>
+            <!-- jQuery UI -->
+            <script src="js/jquery-ui.js" type="text/javascript"></script>
+            <!-- Infragistics Loader Script -->
+            <script src="js/infragistics.loader.js" type="text/javascript"></script>
+            <!-- Infragistics Loader Initialization -->
+            <script type="text/javascript">
+                $.ig.loader({
+                    scriptPath: "js/",
+                    cssPath: "css/",
+                    resources: "igSplitter"
+                });
+        
+                $.ig.loader(function () {
+                    $("#splitter").igSplitter({
+                        height: "500px",
+                        width: "700px",
+                        panels: [
+                            { size: "300px", min: "250px", max: "350px", collapsible: true },
+                            { collapsible: true }
+                        ]
+                    });
+                });
+            </script>
+        </head>
+        <body>
+            <div id="splitter">
+                <div>First Panel</div>
+                <div>Second Panel</div>
+            </div>
+        </body>
+        </html>
+        ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      <link title="Basic Vertical Splitter" src="http://www.igniteui.com/splitter/basic-vertical-splitter" />
+      <link title="Basic Horizontal Splitter" src="http://www.igniteui.com/splitter/basic-horizontal-splitter" />
+      <link title="Nested Splitters" src="http://www.igniteui.com/splitter/nested-splitters" />
+      <link title="ASP.NET MVC Basic Usage" src="http://www.igniteui.com/splitter/aspnet-mvc-helper-splitter" />
+      <link title="Splitter API and Events" src="http://www.igniteui.com/splitter/api-events-splitter" />
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      <link title="igSplitter Overview" src="http://www.igniteui.com/help/igsplitter-overview" />
+      <link title="Adding igSplitter" src="http://www.igniteui.com/help/adding-igsplitter" />
+      <link title="Configuring igSplitter" src="http://www.igniteui.com/help/configuring-igsplitter" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.ui.splitter-en.js</dependency>
+  </dependencies>
+  <options>
+    <option name="dragDelta" type="number" defValue="3">
+      <description>Specifies drag delta of the split bar. In order to start dragging move, the mouse has to be moved specific distance from original position.</description>
+      <codeSamples><![CDATA[  
+            $("#splitter").igSplitter({
+                dragDelta: 0
+            });
+      ]]></codeSamples>
+    </option>
+    <option name="height" type="enumeration" defValue="null">
+      <choices>
+        <type name="string">
+          <description>The height width can be set in pixels (px) and percentage (%).</description>
+        </type>
+        <type name="number">
+          <description>The height width can be set as a number in pixels.</description>
+        </type>
+        <choice name="null" type="object">
+          <description>will fit the tree inside its parent container, if no other widths are defined.</description>
+        </choice>
+      </choices>
+      <description>Gets sets how the height of the control can be set.</description>
+      <codeSamples><![CDATA[  
+            $("#splitter").igSplitter({
+                height: "75%"
+            });
+
+            //Get
+            var height = $("#splitter").igSplitter('option', 'height');
+            
+            //Set
+            $("#splitter").igSplitter('option', 'height', 200);
+      ]]></codeSamples>
+    </option>
+    <option name="orientation" type="enumeration" defValue="vertical">
+      <choices>
+        <choice name="vertical" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="horizontal" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>Specifies the orientation of the splitter.</description>
+      <codeSamples><![CDATA[  
+            $("#splitter").igSplitter({
+                orientation: "horizontal"
+            });
+      ]]></codeSamples>
+    </option>
+    <option name="panels" type="array" elementType="object" defValue="[]">
+      <description>Array of objects options that specify the panels settings. The panels are no more than two. Settings are specified via enumeration.</description>
+      <codeSamples><![CDATA[  
+            $("#splitter").igSplitter({
+                panels: [
+                    {size: "50%", min: "40%", max: "55%", collapsed: true, collapsible: true},
+                    {collapsible: true}
+                ]
+            });
+      ]]></codeSamples>
+      <children>
+        <option name="collapsed" type="bool" defValue="false">
+          <description>Gets sets whether the panel is initially collapsed.</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="collapsible" type="bool" defValue="false">
+          <description>Gets sets whether the panel can be collapsed.</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="max" type="enumeration" defValue="null">
+          <choices>
+          </choices>
+          <description>Gets sets the maximum size that the panel can have.</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="min" type="enumeration" defValue="null">
+          <choices>
+          </choices>
+          <description>Gets sets the minimum size that the panel can have.</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="resizable" type="bool" defValue="false">
+          <description>Gets sets whether the panel can be resized.</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="size" type="enumeration" defValue="null">
+          <choices>
+          </choices>
+          <description>Gets sets the size of the panel.</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="resizeOtherSplitters" type="bool" defValue="true">
+      <description>Specifies whether the other splitters on the page will be resized as this splitter resizes.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="width" type="enumeration" defValue="null">
+      <choices>
+        <type name="string">
+          <description>The widget width can be set in pixels (px) and percentage (%).</description>
+        </type>
+        <type name="number">
+          <description>The widget width can be set as a number in pixels.</description>
+        </type>
+        <choice name="null" type="object">
+          <description>will stretch to fit data, if no other widths are defined.</description>
+        </choice>
+      </choices>
+      <description>Gets sets how the width of the control can be set.</description>
+      <codeSamples><![CDATA[  
+            $("#splitter").igSplitter({
+                width: "25%"
+            });
+            
+            //Get
+            var width = $("#splitter").igSplitter('option', 'width');
+            
+            //Set
+            $("#splitter").igSplitter('option', 'width', 800);
+      ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="collapsed" cancel="false">
+      <description>Fired after collapsing is performed<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the splitter instance.<![CDATA[<br/>]]>				Use ui.index to get an index of collased panel.</description>
+      <codeSamples><![CDATA[  
+        //Bind
+        $(document).delegate(".selector", "igsplittercollapsed", function (evt, ui) {
+            //return reference to igSplitter
+            ui.owner;
+            // return index of collapsed panel
+            ui.index;
+        });
+ 
+        //Initialize
+        $(".selector").igSplitter({
+            collapsed: function(evt, ui) {...}
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="expanded" cancel="false">
+      <description>Fired after expanding is performed<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the splitter instance.<![CDATA[<br/>]]>				Use ui.index to get an index of expanded panel.</description>
+      <codeSamples><![CDATA[  
+        //Bind
+        $(document).delegate(".selector", "igsplitterexpanded", function (evt, ui) {
+            //return reference to igSplitter
+            ui.owner;
+            // return index of expanded panel
+            ui.index;
+        });
+ 
+        //Initialize
+        $(".selector").igSplitter({
+            expanded: function(evt, ui) {...}
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="layoutRefreshed" cancel="false">
+      <description>Fired after the panels are refreshed because of browser"s resizing.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the splitter instance.</description>
+      <codeSamples><![CDATA[
+        //Bind
+        $(document).delegate(".selector", "igsplitterlayoutrefreshed", function (evt, ui) {
+            //reference to igSplitter
+            ui.owner;
+        });
+ 
+        //Initialize
+        $(".selector").igSplitter({
+            layoutRefreshed: function(evt, ui) {...}
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="layoutRefreshing" cancel="true">
+      <description>Fired before the panels are going to go refreshed because of browser"s resizing.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the splitter instance.</description>
+      <codeSamples><![CDATA[
+        //Bind
+        $(document).delegate(".selector", "igsplitterlayoutrefreshing", function (evt, ui) {
+            //reference to igSplitter
+            ui.owner;
+        });
+ 
+        //Initialize
+        $(".selector").igSplitter({
+            layoutRefreshing: function(evt, ui) {...}
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="resizeEnded" cancel="false">
+      <description>Fired after split bar move is performed<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the splitter instance.</description>
+      <codeSamples><![CDATA[  
+        //Bind
+        $(document).delegate(".selector", "igsplitterresizeended", function (evt, ui) {
+            //return reference to igSplitter
+            ui.owner;
+        });
+ 
+        //Initialize
+        $(".selector").igSplitter({
+            resizeEnded: function(evt, ui) {...}
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="resizeStarted" cancel="false">
+      <description>Fired before split bar move is performed<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the splitter instance.</description>
+      <codeSamples><![CDATA[  
+        //Bind
+        $(document).delegate(".selector", "igsplitterresizestarted", function (evt, ui) {
+            //return reference to igSplitter
+            ui.owner;
+        });
+ 
+        //Initialize
+        $(".selector").igSplitter({
+            resizeStarted: function(evt, ui) {...}
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="resizing" cancel="true">
+      <description>Fired while split bar move is performed<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the splitter instance.</description>
+      <codeSamples><![CDATA[  
+        //Bind
+        $(document).delegate(".selector", "igsplitterresizing", function (evt, ui) {
+            //return reference to igSplitter
+            ui.owner;
+        });
+ 
+        //Initialize
+        $(".selector").igSplitter({
+            resizing: function(evt, ui) {...}
+        });
+      ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="bar" value="ui-igsplitter-splitbar">Class applied to the split bar in the splitter.</class>
+    <class name="barActive" value="ui-igsplitter-splitbar-focus ui-state-focus">Classes defining the focus state style of the split bar.</class>
+    <class name="barCollapsed" value="ui-igsplitter-splitbar-collapsed">Class defining the collapsed state style of the split bar.</class>
+    <class name="barHover" value="ui-igsplitter-splitbar-hover ui-state-hover">Classes defining the hover state style of the split bar.</class>
+    <class name="barInvalid" value="ui-igsplitter-splitbar-invalid">Class defining the invalid state style of the split bar.</class>
+    <class name="barNormal" value="ui-igsplitter-splitbar-default ui-state-default">Classes defining the default state style of the split bar.</class>
+    <class name="collapseButtonDefault" value="ui-state-default">Class defining the default state style of the button.</class>
+    <class name="collapseButtonHover" value="ui-igsplitter-collapse-button-hover ui-state-hover">Classes defining the hover state style of the button.</class>
+    <class name="collapseButtonPressed" value="ui-igsplitter-collapse-button-pressed">Class defining the pressed state style of the button.</class>
+    <class name="collapseButtonSingle" value="ui-igsplitter-collapse-single-button">Class applied to a button in the split bar when it is single.</class>
+    <class name="horizontalCollapseButtonLeftCollapsed" value="ui-igsplitter-collapse-button-horizontal-left">Class applied to the left horizontal collapse button in the split bar when it is collapsed.</class>
+    <class name="horizontalCollapseButtonLeftCollapsedIcon" value="ui-icon ui-icon-triangle-1-s">Class defining the right collapsed button icon in horizontal orientation.</class>
+    <class name="horizontalCollapseButtonLeftExpanded" value="ui-igsplitter-collapse-button-horizontal-left">Class applied to the left horizontal collapse button in the split bar when it is expanded.</class>
+    <class name="horizontalCollapseButtonLeftExpandedIcon" value="ui-icon ui-icon-triangle-1-n">Class defining the left expanded button icon in horizontal orientation.</class>
+    <class name="horizontalCollapseButtonRightCollapsed" value="ui-igsplitter-collapse-button-horizontal-right">Class applied to the right horizontal collapse button in the split bar when it is collapsed.</class>
+    <class name="horizontalCollapseButtonRightCollapsedIcon" value="ui-icon ui-icon-triangle-1-n">Class defining the right collapsed button icon in horizontal orientation.</class>
+    <class name="horizontalCollapseButtonRightExpanded" value="ui-igsplitter-collapse-button-horizontal-right">Class applied to the right horizontal collapse button in the split bar when it is expanded.</class>
+    <class name="horizontalCollapseButtonRightExpandedIcon" value="ui-icon ui-icon-triangle-1-s">Class defining the right expanded button icon in horizontal orientation.</class>
+    <class name="horizontalPanel" value="ui-igsplitter-panel-horizontal ui-widget-content">Classes applied to the horizontal panel in the splitter.</class>
+    <class name="noScroll" value="ui-igsplitter-no-scroll">Classes disabling the panel scrolling while width is zero.</class>
+    <class name="resizeHandler" value="ui-igsplitter-splitbar-resize-handler">Class applied to the resize handler in the split bar.</class>
+    <class name="resizeHandlerInner" value="ui-igsplitter-splitbar-resize-handler-inner">Class applied to the inner resize handler in the split bar.</class>
+    <class name="splitter" value="ui-igsplitter ui-widget ui-widget-content">Classes applied to the top container element.</class>
+    <class name="verticalCollapseButtonLeftCollapsed" value="ui-igsplitter-collapse-button-vertical-left">Class applied to the left vertical collapse button in the split bar when it is collapsed.</class>
+    <class name="verticalCollapseButtonLeftCollapsedIcon" value="ui-icon ui-icon-triangle-1-e">Class defining the left collapsed button icon in vertical orientation.</class>
+    <class name="verticalCollapseButtonLeftExpanded" value="ui-igsplitter-collapse-button-vertical-left">Class applied to the left vertical collapse button in the split bar when it is expanded.</class>
+    <class name="verticalCollapseButtonLeftExpandedIcon" value="ui-icon ui-icon-triangle-1-w">Classes defining the left expanded collapse button icon in vertical orientation.</class>
+    <class name="verticalCollapseButtonRightCollapsed" value="ui-igsplitter-collapse-button-vertical-right">Class applied to the right vertical button in the split bar when it is collapsed.</class>
+    <class name="verticalCollapseButtonRightCollapsedIcon" value="ui-icon ui-icon-triangle-1-w">Class defining the right collapsed button icon in vertical orientation.</class>
+    <class name="verticalCollapseButtonRightExpanded" value="ui-igsplitter-collapse-button-vertical-right">Class applied to the right vertical collapse button in the split bar when it is expanded.</class>
+    <class name="verticalCollapseButtonRightExpandedIcon" value="ui-icon ui-icon-triangle-1-e">Class defining the right expanded button icon in vertical orientation.</class>
+    <class name="verticalPanel" value="ui-igsplitter-panel-vertical ui-widget-content">Classes applied to the vertical panel in the splitter.</class>
+  </classes>
+  <methods>
+    <method name="collapseAt">
+      <description>Collapse the specified panel.</description>
+      <codeSamples><![CDATA[  
+        $(".selector").igSplitter("collapseAt", 0);
+      ]]></codeSamples>
+      <param name="index" type="object" optional="false">				Specifies the index of the panel to collapse.</param>
+    </method>
+    <method name="destroy">
+      <description>Destructor.</description>
+      <codeSamples><![CDATA[  
+        $(".selector").igSplitter("destroy");
+      ]]></codeSamples>
+    </method>
+    <method name="expandAt">
+      <description>Expand the specified panel.</description>
+      <codeSamples><![CDATA[  
+      $(".selector").igSplitter("expandAt", 1);
+      ]]></codeSamples>
+      <param name="index" type="object" optional="false">				Specifies the index of the panel to expand.</param>
+    </method>
+    <method name="firstPanel">
+      <description>Retrieves the jQuery element of the first panel.</description>
+      <codeSamples><![CDATA[  
+      var panel = $(".selector").igSplitter("firstPanel");]]></codeSamples>
+      <returns returnType="object">				Returns the jQuery object of the first panel element.</returns>
+    </method>
+    <method name="refreshLayout">
+      <description>You can refresh layout after the splitter is rendered in order to render it correctly.</description>
+      <codeSamples><![CDATA[ $(".selector").igSplitter("refreshLayout");  ]]></codeSamples>
+    </method>
+    <method name="secondPanel">
+      <description>Retrieves the jQuery element of the second panel.</description>
+      <codeSamples><![CDATA[  
+        var panel = $(".selector").igSplitter("secondPanel");
+      ]]></codeSamples>
+      <returns returnType="object">				Returns the jQuery object of the second panel element.</returns>
+    </method>
+    <method name="setFirstPanelSize">
+      <description>You can set new size of the first panel after the splitter is rendered.</description>
+      <codeSamples><![CDATA[ 
+            $(".selector").igSplitter("setFirstPanelSize", 100);
+          ]]></codeSamples>
+      <param name="size" type="object" optional="false">			Specifies the new size of the first panel.</param>
+    </method>
+    <method name="setSecondPanelSize">
+      <description>You can set new size of the second panel after the splitter is rendered.</description>
+      <codeSamples><![CDATA[ 
+            $(".selector").igSplitter("setSecondPanelSize", 100);
+          ]]></codeSamples>
+      <param name="size" type="object" optional="false">			Specifies the new size of the second panel.</param>
+    </method>
+    <method name="widget">
+      <description>Returns the element that represents this widget.</description>
+      <codeSamples><![CDATA[  
+      var widget = $(".selector").igSplitter("widget");
+
+      ]]></codeSamples>
+      <returns returnType="object">				Returns the element that represents this widget.</returns>
+    </method>
+  </methods>
+</widget>

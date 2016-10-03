@@ -1,0 +1,238 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta charset="UTF-8" />
+	<title>Infragistics jQuery Client Grid - Column Fixing</title>
+	<script type="text/javascript" src="http://code.jquery.com/jquery-1.7.2.min.js"></script>
+	<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.18/jquery-ui.min.js"></script>
+	<!--CSS Debug-->
+	<link type="text/css" href="http://localhost/ig_ui14.1/css/themes/infragistics/infragistics.theme.css"
+		  rel="stylesheet" />
+	<link type="text/css" href="http://localhost/ig_ui14.1/css/structure/modules/infragistics.ui.shared.css"
+		  rel="stylesheet" />
+	<link type="text/css" href="http://localhost/ig_ui14.1/css/structure/modules/infragistics.ui.grid.css"
+		  rel="stylesheet" />
+	<link type="text/css" href="http://localhost/ig_ui14.1/css/structure/modules/infragistics.ui.editors.css"
+		  rel="stylesheet" />
+	<link type="text/css" href="http://localhost/ig_ui14.1/css/structure/modules/infragistics.ui.validator.css"
+		  rel="stylesheet" />
+	<link type="text/css" href="http://localhost/ig_ui14.1/css/structure/modules/infragistics.ui.popover.css"
+		  rel="stylesheet" />
+	<link type="text/css" href="http://localhost/ig_ui14.1/css/structure/jquery.ui.datepicker.css"
+		  rel="stylesheet" />
+	<!--EN Localization-->
+	<script type="text/javascript" src="http://localhost/ig_ui14.1/js/modules/i18n/infragistics.dataSource-en.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui14.1/js/modules/i18n/infragistics.ui.grid-en.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui14.1/js/modules/i18n/infragistics.ui.editors-en.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui14.1/js/modules/i18n/infragistics.ui.validator-en.js"></script>
+	<!--/EN Localization-->
+	<!--JS Debug-->
+	<script type="text/javascript" src="http://localhost/ig_ui14.1/js/modules/infragistics.util.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui14.1/js/modules/infragistics.dataSource.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui14.1/js/modules/infragistics.ui.shared.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui14.1/js/modules/infragistics.ui.popover.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui14.1/js/modules/infragistics.ui.grid.framework.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui14.1/js/modules/infragistics.ui.editors.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui14.1/js/modules/infragistics.ui.validator.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui14.1/js/modules/infragistics.ui.grid.cellmerging.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui14.1/js/modules/infragistics.ui.grid.updating.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui14.1/js/modules/infragistics.ui.grid.tooltips.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui14.1/js/modules/infragistics.ui.grid.summaries.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui14.1/js/modules/infragistics.ui.grid.sorting.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui14.1/js/modules/infragistics.ui.grid.selection.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui14.1/js/modules/infragistics.ui.grid.rowselectors.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui14.1/js/modules/infragistics.ui.grid.resizing.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui14.1/js/modules/infragistics.ui.grid.paging.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui14.1/js/modules/infragistics.ui.grid.hiding.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui14.1/js/modules/infragistics.ui.grid.featurechooser.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui14.1/js/modules/infragistics.ui.grid.filtering.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui14.1/js/modules/infragistics.ui.grid.groupby.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui14.1/js/modules/infragistics.ui.grid.multicolumnheaders.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui14.1/js/modules/infragistics.ui.grid.columnfixing.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui14.1/js/modules/infragistics.ui.grid.columnmoving.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui14.1/js/modules/infragistics.templating.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui14.1/js/modules/jquery.scrollTo-1.4.3.1.js"></script>
+
+	<script type="text/javascript">
+		var namedData = [], unitsInStock, j = 0, elemI;
+		for (var i = 0; i < 31; i++) {
+			unitsInStock = 'unitsInStock ' + j;
+			if (i % 3 === 0) {
+				j++;
+			}
+			elemI = i;
+			if (i === 3) {
+				elemI = 1;
+			}
+			if (i === 1) {
+				unitsInStock += '<br /> 1';
+			}
+			namedData.push(
+				{
+					"ProductID": elemI,
+					"UnitsInStock": unitsInStock,
+					"ProductDescription": "beer" + elemI + ((elemI % 2 === 0) ? "<br /> a" : ""),
+					"ProductDescription2": "test" + elemI + ((elemI % 3 === 0) ? "<br /> b" : ""),
+					"UnitPrice": "$ " + elemI,
+					"Office": "IG Bulgaria " + elemI,
+					"Seller": "Krisi" + elemI,
+					"Country": "BG" + elemI,
+					"City": "Sofia" + elemI,
+					"Address": "kv. Vitosha" + elemI,
+					"Manager": "Didka" + elemI,
+					"Floor": elemI,
+					"Salary": elemI,
+					"Gender": "Male" + elemI,
+					"Language": "Bulgarian " + elemI,
+					"EmployeeManager": "Ivan" + elemI,
+					"Department": "Engeneering " + elemI,
+					"Team": "ASP.NET/jQuery QE" + elemI,
+					"FeatureCrew": "jQ Grid" + elemI,
+					"Position": "QE" + elemI,
+					"PositionLevel": "Intern" + elemI,
+					"BirthDate": new Date(1110677202000) + elemI,
+					"IsActive": (elemI % 2 === 0)
+				}
+			);
+		}
+
+		$(function () {
+			$('#buttonUnfixAll').bind({
+				click: function () {
+					$("#grid1").igGridColumnFixing("unfixAllColumns");
+				}
+			});
+			$('#grid2_hscroller').bind({
+				scroll: function (event) {
+					var scroller = $('#grid2_hscroller'), scrollContainer;
+					$('#grid2_container').scrollLeft(scroller.scrollLeft());
+				}
+			});
+			var startDate, startDateUnfixing;
+			//return;
+			var cols = [
+                    { headerText: "Units in Stock", key: "UnitsInStock", dataType: "string", width: "120px" },
+                    { headerText: "Product Description", key: "ProductDescription", dataType: "string", width: "150px" },
+                    { headerText: "ProductID", key: "ProductID", dataType: "number", width: "120px" },
+                    { headerText: "Country", key: "Country", dataType: "string", width: "150px" },
+                    { headerText: "City", key: "City", dataType: "string", width: "150px" }
+			],
+                colsMCH = [
+                    {
+                    	headerText: 'Root3', group: [
+						   { headerText: "Product Description", key: "ProductDescription", dataType: "string", width: "150px" },
+						   { headerText: "Units in Stock", key: "UnitsInStock", dataType: "string", width: "120px" }
+                    	]
+                    },
+                    {
+                    	headerText: 'Root',
+                    	group: [
+					        { headerText: "ProductID", key: "ProductID", dataType: "number", width: "220px" },
+                            {
+                            	headerText: 'Root2', group: [
+								  { headerText: "Office", key: "Office", dataType: "string", width: "120px" },
+								  { headerText: "Country", key: "Country", dataType: "string", width: "180px" }
+                            	]
+                            }
+                    	]
+                    },
+                    { headerText: "City", key: "City", dataType: "string", width: "150px" },
+                    { headerText: "Position", key: "Position", dataType: "string", width: "250px" }
+                ];
+
+
+			$("#grid1").igGrid({
+				virtualization: false,
+				autoCommit: true,
+				autoGenerateColumns: false,
+				columns: colsMCH,//colsMCH,
+				primaryKey: 'ProductID',
+				dataSource: namedData,
+				width: '640px',
+				height: '300px',
+				//fixedHeaders: false,
+				features: [
+					{
+						name: "MultiColumnHeaders"
+					},
+					{
+						name: 'ColumnFixing',
+						//fixingDirection: 'right',
+						columnSettings: [
+                            {
+                            	columnKey: 'UnitsInStock'
+                            	//isFixed: true
+                            }, {
+                            	//columnKey: 'ProductID',
+                            	isFixed: true
+                            }, {
+                            	//columnKey: 'ProductID',
+                            	//isFixed: true
+                            }
+						],
+						columnFixing: function (ev, data) {
+							startDate = new Date().getTime();
+						},
+						columnFixed: function (ev, data) {
+							$('#info').text(new Date().getTime() - startDate + ' (column fixing)');
+						},
+						columnUnfixing: function (ev, data) {
+							startDateUnfixing = new Date().getTime();
+						},
+						columnUnfixed: function (ev, data) {
+							$('#info').text(new Date().getTime() - startDateUnfixing + ' (column UNfixing)');
+						}
+					},
+                    {
+                    	name: "Hiding"
+                    	//columnChooserHideOnClick: true
+                    },
+					{
+						//name: "Updating"
+					},
+					{
+						name: "Sorting",
+						//mode: "multiple"
+					},
+					{
+						//name: "Selection"
+					}
+					,
+					{
+						//name: "RowSelectors"
+					}
+				]
+			});
+
+		});
+
+	</script>
+</head>
+<body>
+	<style>
+		.ui-iggrid-fixcolumn-headerbuttoncontainer {
+			float: left;
+		}
+
+		.ui-iggrid-fixedcontainer-left {
+			1border-right: solid 2px red !important;
+		}
+
+		.ui-iggrid-fixedcontainer-right {
+			1border-left: solid 2px red !important;
+		}
+	</style>
+
+	Column Fixing and ColumnHiding:
+	<table id="grid1"></table>
+
+
+	<div style="clear: both;">&nbsp;</div>
+	<div style="margin: 30px 0 0 0; border: solid 1px red; padding: 10px; width: 300px;">
+		Rendering time in ms: <span id="info"></span>
+	</div>
+	<button id="buttonUnfixAll">
+		Unfix all
+	</button>
+</body>
+</html>

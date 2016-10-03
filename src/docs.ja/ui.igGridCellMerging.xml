@@ -1,0 +1,240 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<widget name="ui.igGridCellMerging" version="16.1.20161.156">
+  <overview>
+    <description><![CDATA[
+        <p>igGrid の結合セル機能は、隣接する列の同じ値を持つセルを結合します。同じ値を持つセルを結合できるため、列を並び替えた後に便利な機能です。
+
+<p>以下のコード スニペットは、igGrid コントロールを初期化する方法を示します。</p>
+        この API を使用して作業を開始する方法は<a href="http://jp.igniteui.com/help/iggrid-overview" target="_blank">
+        こちら</a>をクリックしてください。igGrid コントロールの必要なスクリプトおよびテーマを参照する方法については、
+      <a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources">「Ignite UI で JavaScript リソースを使用する」</a>および <a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming">Ignite UI のスタイル設定とテーマ</a>を参照してください。<p></p>
+      ]]></description>
+    <screenshot src="images/igGridMergedCells.png" />
+    <codeSamples><![CDATA[ 
+<!doctype html>
+<html>
+<head>
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+	<!-- jQuery Mobile -->
+    <script src="js/jquery.mobile.js" type="text/javascript"></script>
+	<!-- Moderznizr -->
+    <script src="js/modernizr.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Loader Script -->
+    <script src="js/infragistics.loader.js" type="text/javascript"></script>    
+	<!-- Infragistics Loader Initialization -->
+    <script type="text/javascript">
+		$.ig.loader({
+			scriptPath: 'js/',
+			cssPath: 'css/',
+			resources: 'igGrid.CellMerging.Sorting.Updating'
+		})
+		
+		var productData = [
+			{ "ProductID": "1", "UnitsInStock": "100", "ProductDescription": "Laptop", "UnitPrice": "$ 1000" , "DateAdded": new Date() },
+			{ "ProductID": "2", "UnitsInStock": "15", "ProductDescription": "Hamburger", "UnitPrice": "$ 10", "DateAdded": new Date() },
+			{ "ProductID": "3", "UnitsInStock": "4356", "ProductDescription": "Beer", "UnitPrice": "$ 1000", "DateAdded": new Date() },
+			{ "ProductID": "4", "UnitsInStock": "32", "ProductDescription": "mobile phone", "UnitPrice": "$ 1000", "DateAdded": new Date() },
+			{ "ProductID": "5", "UnitsInStock": "65", "ProductDescription": "trainers", "UnitPrice": "$ 1000", "DateAdded": new Date() },
+			{ "ProductID": "6", "UnitsInStock": "25", "ProductDescription": "coffee cup", "UnitPrice": "$ 1000", "DateAdded": new Date() },
+			{ "ProductID": "7", "UnitsInStock": "98", "ProductDescription": "BMW 323 CI", "UnitPrice": "$ 1000", "DateAdded": new Date() },
+			{ "ProductID": "8", "UnitsInStock": "998", "ProductDescription": "mouse", "UnitPrice": "$ 1000", "DateAdded": new Date() },
+			{ "ProductID": "9", "UnitsInStock": "43", "ProductDescription": "keyboard", "UnitPrice": "$ 1000", "DateAdded": new Date() },
+			{ "ProductID": "10", "UnitsInStock": "69", "ProductDescription": "fish", "UnitPrice": "$ 1000", "DateAdded": new Date() },
+			{ "ProductID": "11", "UnitsInStock": "100", "ProductDescription": "Laptop", "UnitPrice": "$ 1000" , "DateAdded": new Date() },
+			{ "ProductID": "12", "UnitsInStock": "15", "ProductDescription": "Hamburger", "UnitPrice": "$ 10", "DateAdded": new Date() },
+			{ "ProductID": "13", "UnitsInStock": "4356", "ProductDescription": "Beer", "UnitPrice": "$ 1000", "DateAdded": new Date() },
+			{ "ProductID": "14", "UnitsInStock": "32", "ProductDescription": "mobile phone", "UnitPrice": "$ 1000", "DateAdded": new Date() },
+			{ "ProductID": "15", "UnitsInStock": "65", "ProductDescription": "trainers", "UnitPrice": "$ 1000", "DateAdded": new Date() },
+			{ "ProductID": "16", "UnitsInStock": "25", "ProductDescription": "coffee cup", "UnitPrice": "$ 1000", "DateAdded": new Date() },
+			{ "ProductID": "17", "UnitsInStock": "98", "ProductDescription": "BMW 323 CI", "UnitPrice": "$ 1000", "DateAdded": new Date() },
+			{ "ProductID": "18", "UnitsInStock": "998", "ProductDescription": "BMW 323 CI", "UnitPrice": "$ 1000", "DateAdded": new Date() },
+			{ "ProductID": "19", "UnitsInStock": "43", "ProductDescription": "keyboard", "UnitPrice": "$ 1000", "DateAdded": new Date() },
+			{ "ProductID": "20", "UnitsInStock": "69", "ProductDescription": "fish", "UnitPrice": "$ 1000", "DateAdded": new Date() },
+		];
+		
+		$.ig.loader(function () {
+			$("#grid1").igGrid({
+				dataSource: productData,
+				responseDataKey: "ProductID",
+				fixedFooters: false,
+				fixedHeaders: true,
+				virtualization: false,
+				autoGenerateColumns: false,
+				width: 600,
+				defaultColumnWidth: 140,
+				columns: [
+					{ headerText: "Product ID", key: "ProductID", dataType: "number", width: 100},
+					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", width: 150},
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "string", width: 150},
+					{ headerText: "Unit Price", key: "UnitPrice", dataType: "string", width: 150 }
+				],
+				features: [
+					{
+						name: "CellMerging",
+						initialState: "merged"
+					},
+					{
+						name: "Sorting",
+						type: "local",
+						mode: "multiple"
+					}
+				]
+			});
+		});
+	</script>
+</head>
+<body>
+	<table id="grid1"></table>
+</body>
+    ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      <link title="セル結合 (igGrid)" src="http://jp.igniteui.com/grid/cell-merging" />
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      <link title="セル結合の概要" src="http://jp.igniteui.com/help/iggrid-cellmerging-overview" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.ui.grid.framework.js</dependency>
+    <dependency>infragistics.ui.shared.js</dependency>
+    <dependency>infragistics.datasource.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="inherit" type="bool" defValue="false">
+      <description>子レイアウトで機能継承を有効または無効にします。注: igHierarchicalGrid のみに適用します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="initialState" type="enumeration" defValue="regular">
+      <choices>
+        <choice name="regular" type="string">
+          <description>グリッドはセルの結合で初期化されません。</description>
+        </choice>
+        <choice name="merged" type="string">
+          <description>グリッドはセルの結合で初期化されます。</description>
+        </choice>
+      </choices>
+      <description>初期状態を制御します。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "CellMerging",
+                    initialState: "merged"
+                }
+            ]
+        });
+        
+        //Get
+        var state = $(".selector").igGridCellMerging("option", "initialState");
+      ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="cellsMerged" cancel="false">
+      <description>ui.row を使用して、結合されたグループが開始する行への参照を取得します。<![CDATA[<br/>]]>			ui.rowIndex を使用して、結合されたグループが開始する行のインデックスを取得します。<![CDATA[<br/>]]>			ui.rowKey を使用して、結合されたグループが開始する行のキーを取得します。<![CDATA[<br/>]]>			ui.owner を使用して igGridCellMerging へを取得します。<![CDATA[<br/>]]>			ui.grid を使用して igGridCellMerging が初期化される igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.value を使用し、繰り返されるセル値を取得して結合グループを作成します。<![CDATA[<br/>]]>			ui.count を使用して結像されたセルの合計数を取得します。</description>
+      <codeSamples><![CDATA[ 
+        //Bind after initialization
+        $(document).delegate(".selector", "iggridcellmergingcellsmerged", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // Get reference to the row the merged group starts in.
+            ui.row;
+            
+            // Get the index of the row the merged group starts in.
+            ui.rowIndex;
+            
+            // Get the key of the row the merged group starts in.
+            ui.rowKey;
+            
+            // Get reference to igGridCellMerging widget.
+            ui.owner;
+            
+            // Get reference to the igGrid the igGridCellMerging are initialized for.
+            ui.grid;
+            
+            // Get the cells value which is repeated and caused the merged group to be created.
+            ui.value;
+            
+            // Get the total count of cells that were merged.
+            ui.count;
+        
+        });
+        
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "CellMerging",
+                    cellsMerged: function(evt, ui){ ... }
+                }
+            ]
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="cellsMerging" cancel="true">
+      <description>新しく結合されたセル グループが作成される前に発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.row を使用して、結合されたグループが開始する行への参照を取得します。<![CDATA[<br/>]]>			ui.rowIndex を使用して、結合されたグループが開始する行のインデックスを取得します。<![CDATA[<br/>]]>			ui.rowKey を使用して、結合されたグループが開始する行のキーを取得します。<![CDATA[<br/>]]>			ui.owner を使用して igGridCellMerging へを取得します。<![CDATA[<br/>]]>			ui.grid を使用して igGridCellMerging が初期化される igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.value を使用し、繰り返されるセル値を取得して結合グループを作成します。</description>
+      <codeSamples><![CDATA[ 
+        //Bind after initialization
+        $(document).delegate(".selector", "iggridcellmergingcellsmerging", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // Get reference to the row the merged group starts in.
+            ui.row;
+            
+            // Get the index of the row the merged group starts in.
+            ui.rowIndex;
+            
+            // Get the key of the row the merged group starts in.
+            ui.rowKey;
+            
+            // Get reference to igGridCellMerging widget.
+            ui.owner;
+            
+            // Get reference to the igGrid the igGridCellMerging are initialized for.
+            ui.grid;
+            
+            // Get the cells value which is repeated and caused the merged group to be created.
+            ui.value;
+            
+            // Get the total count of cells that were merged.
+            ui.count;
+        
+        });
+        
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "CellMerging",
+                    cellsMerging: function(evt, ui){ ... }
+                }
+            ]
+        });
+      ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="mergedCell" value="ui-iggrid-mergedcell">結合されたグループの各セルに適用されるクラス。</class>
+    <class name="mergedCellsBottom" value="ui-iggrid-mergedcellsbottom">結合されたグループの下のセルに適用されるクラス。</class>
+    <class name="mergedCellsTop" value="ui-iggrid-mergedcellstop">結合されたグループの上のセルに適用されるクラス。</class>
+  </classes>
+  <methods>
+    <method name="destroy">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ $(".selector").igGridCellMerging("destroy"); ]]></codeSamples>
+    </method>
+  </methods>
+</widget>

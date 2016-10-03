@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.PageBreak" version="">
+  <overview>
+    <description><![CDATA[Base class for horizontal and vertical page breaks in a <a href="ig.excel.Worksheet.html">Worksheet</a>.]]></description>
+    <seealsos>
+      <seealso type="ig.excel.PrintOptions" method="clearPageBreaks" />
+      <seealso type="ig.excel.PrintOptions" method="insertPageBreak" overloadId="0" />
+      <seealso type="ig.excel.PrintOptions" method="insertPageBreak" overloadId="1" />
+      <seealso type="ig.excel.PrintOptions" method="insertPageBreak" overloadId="2" />
+      <seealso type="ig.excel.PrintOptions" method="horizontalPageBreaks" overloadId="0" />
+      <seealso type="ig.excel.PrintOptions" method="verticalPageBreaks" overloadId="0" />
+      <seealso type="ig.excel.HorizontalPageBreak" />
+      <seealso type="ig.excel.VerticalPageBreak" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="equals">
+      <description><![CDATA[Determines whether this <a href="ig.excel.PageBreak.html">PageBreak</a> is equal to the specified object.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="obj" type="object" optional="false">The object to test.</param>
+      <returns returnType="boolean">True if the object is the same type as this PageBreak and has the same data; False otherwise.</returns>
+    </method>
+    <method name="getHashCode">
+      <description><![CDATA[Gets the hash code for the <a href="ig.excel.PageBreak.html">PageBreak</a>.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">A hash code for the instance.</returns>
+    </method>
+    <method name="printArea">
+      <description>Gets the print area in which the page break occurs.</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="printAreas" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorksheetRegion"><![CDATA[A <seealso cref="T:Infragistics.Documents.Excel.WorksheetRegion"/> instance that is the print area where the page break occurs or null if the 
+    page break occurs across the entire sheet.]]></returns>
+    </method>
+  </methods>
+</class>

@@ -1,0 +1,584 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.WorksheetTable" version="">
+  <overview>
+    <description>テーブルとして書式設定されたセルの領域を表します。</description>
+    <remarks><![CDATA[<p class="body">
+    テーブルは、一定範囲の関連データを管理/分析する際に役立ちます。テーブル内のデータの管理は、ワークシート内にある他のデータとは別個に行えます。
+    </p>
+    <p class="body">
+    テーブルには 1 つ以上の列が含まれ、並べ替えや絞り込みが行えるようになっています。列に適用できる並べ替え条件や絞り込み条件にはさまざまなタイプがあります。絞り込みに関するタイプは Infragistics.Documents.Excel.Filtering 名前空間で調べることができ、フィルターは、<a href="ig.excel.WorksheetTableColumn.html#methods:filter">WorksheetTableColumn.filter</a> プロパティを設定することによって列に適用できるようになります。並べ替えに関するタイプは Infragistics.Documents.Excel.Sorting 名前空間で調べることができ、列の並べ替えは、<a href="ig.excel.WorksheetTableColumn.html#methods:sortCondition.0">WorksheetTableColumn.sortCondition</a> を設定することによって、もしくは <a href="ig.excel.WorksheetTable.html#methods:sortSettings">WorksheetTable.sortSettings</a> に関する <a href="ig.excel.SortSettings`1.html#methods:sortConditions.0">SortSettings`1.sortConditions</a> コレクションを作成することによって実現できます。
+    </p>
+    <p class="body">
+    テーブルには、計算式に基づいて列値を動的に決定する集計列を含めることができます。<a href="ig.excel.WorksheetTableColumn.html">WorksheetTableColumn</a> は、<a href="ig.excel.WorksheetTableColumn.html#methods:columnFormula">WorksheetTableColumn.columnFormula</a> の設定によって集計列にすることができます。
+    </p>
+    <p class="body">
+    テーブルには、そのテーブルに関する集計情報を表示する集計行を含めることもできます。これは、  <a href="ig.excel.WorksheetTable.html#methods:isTotalsRowVisible.0">WorksheetTable.isTotalsRowVisible</a> を True に設定することで表示できます。集計行の各列には、<a href="ig.excel.WorksheetTableColumn.html#methods:totalLabel.0">WorksheetTableColumn.totalLabel</a> と <a href="ig.excel.WorksheetTableColumn.html#methods:totalFormula.0">WorksheetTableColumn.totalFormula</a> のいずれかを設定することにより、それぞれテキストまたは集計値を表示できるようになります。
+    </p>]]></remarks>
+    <seealsos>
+      <seealso type="ig.excel.Worksheet" method="tables" overloadId="0" />
+      <seealso type="ig.excel.WorksheetRegion" method="formatAsTable" overloadId="0" />
+      <seealso type="ig.excel.WorksheetRegion" method="formatAsTable" overloadId="1" />
+      <seealso type="ig.excel.WorksheetCell" method="associatedTable" />
+      <seealso type="ig.excel.WorksheetRow" method="getCellAssociatedTable" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="areaFormats" overloadId="0">
+      <description><![CDATA[<a href="ig.excel.WorksheetTable.html">WorksheetTable</a> の各領域で使用される書式のコレクションを取得します。]]></description>
+      <remarks><![CDATA[<p class="body">
+    書式設定の対象として選択できるテーブル領域は、テーブル全体、ヘッダー、データ、および集計領域です。
+    </p>
+    <p class="body">
+    ある領域に書式を適用すると、その領域内のすべてのセルに同じ書式が適用されます。
+    </p>
+    <p class="body">
+    テーブルのサイズを変更して列の数を増やすときに特定のテーブル領域に関する書式を設定した場合、新しい列の領域書式設定がテーブルの領域書式設定と初期化されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableColumn" method="filter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="areaFormats" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableStyle" />
+        <seealso type="ig.excel.WorksheetTable" method="resize" overloadId="1" />
+        <seealso type="ig.excel.WorksheetTable" method="resize" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="areaFormats" overloadId="1">
+      <description>特定の領域に関する書式を取得します。</description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">領域は定義されていません。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="area" type="ig.excel.WorksheetTableArea" optional="false">書式を取得したい領域。</param>
+      <returns returnType="ig.excel.IWorksheetCellFormat"><![CDATA[指定した領域の外観を説明する <a href="ig.excel.IWorksheetCellFormat.html">IWorksheetCellFormat</a> インスタンス。]]></returns>
+    </method>
+    <method name="clearFilters">
+      <description>テーブル内の列からフィルターをすべて消去します。</description>
+      <remarks><![CDATA[<p class="body">
+    このメソッドを呼び出したときにフィルターが存在していてフィルターの消去が実行された場合、テーブルのデータ領域にあって非表示になっていた行がすべて表示されるようになります。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="reapplyFilters" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="filter" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="clearSortConditions">
+      <description>テーブルの列から並べ替え条件をすべて消去します。</description>
+      <remarks><![CDATA[<p class="note">
+    <b>注:</b> Microsoft Excel における場合と同じように、並べ替え条件を消去してもテーブルが元の未ソート状態に戻ることはありません。テーブルは最後に並べ替えられた状態のままです。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="sortSettings" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="sortCondition" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="columns" overloadId="0">
+      <description>このテーブル内にある列のコレクションを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    各列は <a href="ig.excel.WorksheetTableColumn.html">WorksheetTableColumn</a> インスタンスによって表され、コンテンツの制御や、列の書式/並べ替え/フィルター処理に関する各種設定値を備えています。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableColumn" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="columns" overloadId="1">
+      <description><![CDATA[指定したインデックスにある <a href="ig.excel.WorksheetTableColumn.html">WorksheetTableColumn</a> を取得します。]]></description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">インデックスが、ゼロ未満、またはコレクションに含まれる列数以上の値です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">取得する列のインデックス (ゼロを基準とした数値)。</param>
+      <returns returnType="ig.excel.WorksheetTableColumn">指定されたインデックスにある WorksheetTableColumn 。</returns>
+    </method>
+    <method name="columns" overloadId="2">
+      <description><![CDATA[指定した名前の <a href="ig.excel.WorksheetTableColumn.html">WorksheetTableColumn</a> が返されます。この列が存在しない場合は null が返されます。]]></description>
+      <remarks><![CDATA[<p class="body">
+    列名は大文字と小文字を区別せずに比較されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableColumn" method="name" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">取得する列の名前。</param>
+      <returns returnType="ig.excel.WorksheetTableColumn">指定した名前の WorksheetTableColumn が返されます。指定した名前の列が存在しない場合は null 値が返されます。</returns>
+    </method>
+    <method name="dataAreaRegion">
+      <description><![CDATA[テーブルのデータ領域内にあるセル領域を表す <a href="ig.excel.WorksheetRegion.html">WorksheetRegion</a> を取得します。]]></description>
+      <remarks><![CDATA[<p class="body">
+    テーブルのデータ領域を Resize オーバーロードを使用して変更できます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="resize" overloadId="1" />
+        <seealso type="ig.excel.WorksheetTable" method="resize" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="deleteColumns">
+      <description>1 列以上を表から削除します。</description>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">操作が許可されていない場合、例えばワークシートからデータが移動される恐れがある場合。</exception>
+        <exception name="ig.IndexOutOfRangeException">インデックスが負の数の場合。</exception>
+        <exception name="ig.ArgumentOutOfRangeException">カウントが 1 より小さい、または表に含まれる列数以上の値の場合。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="tableColumnIndex" type="number" optional="false">削除は、表の最初の列から適用されます。</param>
+      <param name="count" type="number" optional="true">削除する列の数。</param>
+    </method>
+    <method name="deleteDataRows">
+      <description>表から 1 つ以上の行を削除します。</description>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">操作が許可されていない場合、例えばワークシートからデータが移動される恐れがある場合。</exception>
+        <exception name="ig.IndexOutOfRangeException">インデックスが負の数の場合。</exception>
+        <exception name="ig.ArgumentOutOfRangeException">カウントが 1 より小さい、または表に含まれる行数 (ヘッダーおよび合計行以外) 以上の値の場合。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="dataRowIndex" type="number" optional="false"><![CDATA[削除は、<a href="ig.excel.WorksheetTable.html#methods:dataAreaRegion">WorksheetTable.dataAreaRegion</a> の最初の行から適用されます。]]></param>
+      <param name="count" type="number" optional="true">削除する行の数。</param>
+    </method>
+    <method name="displayBandedColumns" overloadId="0">
+      <description><![CDATA[隔列書式を <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> の該当列に適用するどうかを示す値を取得または設定します。]]></description>
+      <remarks><![CDATA[<p class="body">
+    列の書式は、WorksheetTable に適用される <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> によって決まります。こうした書式は、<a href="ig.excel.WorksheetTableStyle.html#methods:areaFormats.0">WorksheetTableStyle.areaFormats</a> コレクションに収められ、.ColumnStripe 値および <a href="ig.excel.WorksheetTableStyleArea.html">WorksheetTableStyleArea</a>.ColumnStripe 値の参照キーが付けられます。AlternateColumnStripe 値に領域の書式が適用されていない場合、このプロパティはテーブルの表示に影響を与えません。
+    </p>
+    <p class="body">
+    この値が True であり、かつ、隔列ストライプに関する領域書式がない場合、ストライプの幅は <a href="ig.excel.WorksheetTableStyle.html#methods:columnStripeWidth.0">WorksheetTableStyle.columnStripeWidth</a> と <a href="ig.excel.WorksheetTableStyle.html#methods:alternateColumnStripeWidth.0">WorksheetTableStyle.alternateColumnStripeWidth</a> の値によって定義されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="style" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableStyle" method="areaFormats" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableStyleArea" />
+        <seealso type="ig.excel.WorksheetTableStyle" method="columnStripeWidth" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableStyle" method="alternateColumnStripeWidth" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="displayBandedColumns" overloadId="1">
+      <description><![CDATA[隔列書式を <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> の該当列に適用するどうかを示す値を取得または設定します。]]></description>
+      <remarks><![CDATA[<p class="body">
+    列の書式は、WorksheetTable に適用される <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> によって決まります。こうした書式は、<a href="ig.excel.WorksheetTableStyle.html#methods:areaFormats.0">WorksheetTableStyle.areaFormats</a> コレクションに収められ、.ColumnStripe 値および <a href="ig.excel.WorksheetTableStyleArea.html">WorksheetTableStyleArea</a>.ColumnStripe 値の参照キーが付けられます。AlternateColumnStripe 値に領域の書式が適用されていない場合、このプロパティはテーブルの表示に影響を与えません。
+    </p>
+    <p class="body">
+    この値が True であり、かつ、隔列ストライプに関する領域書式がない場合、ストライプの幅は <a href="ig.excel.WorksheetTableStyle.html#methods:columnStripeWidth.0">WorksheetTableStyle.columnStripeWidth</a> と <a href="ig.excel.WorksheetTableStyle.html#methods:alternateColumnStripeWidth.0">WorksheetTableStyle.alternateColumnStripeWidth</a> の値によって定義されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="style" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableStyle" method="areaFormats" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableStyleArea" />
+        <seealso type="ig.excel.WorksheetTableStyle" method="columnStripeWidth" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableStyle" method="alternateColumnStripeWidth" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+    </method>
+    <method name="displayBandedRows" overloadId="0">
+      <description><![CDATA[隔列書式を <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> の該当列に適用するどうかを示す値を取得または設定します。]]></description>
+      <remarks><![CDATA[<p class="body">
+    列の書式は、WorksheetTable に適用される <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> によって決まります。こうした書式は、<a href="ig.excel.WorksheetTableStyle.html#methods:areaFormats.0">WorksheetTableStyle.areaFormats</a> コレクションに収められ、<a href="ig.excel.WorksheetTableStyleArea.html">WorksheetTableStyleArea</a>.RowStripe 値および WorksheetTableStyleArea.AlternateRowStripe 値の参照キーが付けられます。AlternateRowStripe 値に関して適用される領域書式がない場合、このプロパティはテーブルの表示に影響を与えません。
+    </p>
+    <p class="body">
+    この値が True であり、かつ、隔列ストライプに関する領域書式がない場合、ストライプの幅は <a href="ig.excel.WorksheetTableStyle.html#methods:rowStripeHeight.0">WorksheetTableStyle.rowStripeHeight</a> と <a href="ig.excel.WorksheetTableStyle.html#methods:alternateRowStripeHeight.0">WorksheetTableStyle.alternateColumnStripeWidth</a> の値によって定義されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="style" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableStyle" method="areaFormats" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableStyleArea" />
+        <seealso type="ig.excel.WorksheetTableStyle" method="rowStripeHeight" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableStyle" method="alternateRowStripeHeight" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="displayBandedRows" overloadId="1">
+      <description><![CDATA[隔列書式を <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> の該当列に適用するどうかを示す値を設定します。]]></description>
+      <remarks><![CDATA[<p class="body">
+    列の書式は、WorksheetTable に適用される <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> によって決まります。こうした書式は、<a href="ig.excel.WorksheetTableStyle.html#methods:areaFormats.0">WorksheetTableStyle.areaFormats</a> コレクションに収められ、<a href="ig.excel.WorksheetTableStyleArea.html">WorksheetTableStyleArea</a>.RowStripe 値および WorksheetTableStyleArea.AlternateRowStripe 値の参照キーが付けられます。AlternateRowStripe 値に関して適用される領域書式がない場合、このプロパティはテーブルの表示に影響を与えません。
+    </p>
+    <p class="body">
+    この値が True であり、かつ、隔列ストライプに関する領域書式がない場合、ストライプの幅は <a href="ig.excel.WorksheetTableStyle.html#methods:rowStripeHeight.0">WorksheetTableStyle.rowStripeHeight</a> と <a href="ig.excel.WorksheetTableStyle.html#methods:alternateRowStripeHeight.0">WorksheetTableStyle.alternateColumnStripeWidth</a> の値によって定義されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="style" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableStyle" method="areaFormats" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableStyleArea" />
+        <seealso type="ig.excel.WorksheetTableStyle" method="rowStripeHeight" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableStyle" method="alternateRowStripeHeight" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+    </method>
+    <method name="displayFirstColumnFormatting" overloadId="0">
+      <description><![CDATA[隔列書式を <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> の該当列に適用するどうかを示す値を取得または設定します。]]></description>
+      <remarks><![CDATA[<p class="body">
+    先頭列の書式は、<a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> に適用される  によって決まります。この書式は、<a href="ig.excel.WorksheetTableStyle.html#methods:areaFormats.0">WorksheetTableStyle.areaFormats</a> コレクションに収められ、<a href="ig.excel.WorksheetTableStyleArea.html">WorksheetTableStyleArea</a>.FirstColumn 値の参照キーが付けられます。FirstColumn 値に領域の書式が適用されていない場合、このプロパティはテーブルの表示に影響を与えません。
+    </p>
+    <p class="body">
+    テーブルの列が 1 つだけであるときに先頭列と最終列の両方の書式を適用した場合、最終列の書式が優先されることになります。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="displayLastColumnFormatting" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTable" method="style" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableStyle" method="areaFormats" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableStyleArea" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="displayFirstColumnFormatting" overloadId="1">
+      <description><![CDATA[隔列書式を <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> の該当列に適用するどうかを示す値を取得または設定します。]]></description>
+      <remarks><![CDATA[<p class="body">
+    先頭列の書式は、<a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> に適用される  によって決まります。この書式は、<a href="ig.excel.WorksheetTableStyle.html#methods:areaFormats.0">WorksheetTableStyle.areaFormats</a> コレクションに収められ、<a href="ig.excel.WorksheetTableStyleArea.html">WorksheetTableStyleArea</a>.FirstColumn 値の参照キーが付けられます。FirstColumn 値に領域の書式が適用されていない場合、このプロパティはテーブルの表示に影響を与えません。
+    </p>
+    <p class="body">
+    テーブルの列が 1 つだけであるときに先頭列と最終列の両方の書式を適用した場合、最終列の書式が優先されることになります。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="displayLastColumnFormatting" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTable" method="style" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableStyle" method="areaFormats" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableStyleArea" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+    </method>
+    <method name="displayLastColumnFormatting" overloadId="0">
+      <description><![CDATA[最後の列書式を <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> の該当列に適用するどうかを示す値を取得または設定します。]]></description>
+      <remarks><![CDATA[<p class="body">
+    最終列の書式は、WorksheetTable に適用される <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> によって決まります。この書式は、<a href="ig.excel.WorksheetTableStyle.html#methods:areaFormats.0">WorksheetTableStyle.areaFormats</a> コレクションに収められ、<a href="ig.excel.WorksheetTableStyleArea.html">WorksheetTableStyleArea</a>.LastColumn 値の参照キーが付けられます。LastColumn 値に関して適用される領域書式がない場合、このプロパティはテーブルの表示に影響を与えません。
+    </p>
+    <p class="body">
+    テーブルの列が 1 つだけであるときに先頭列と最終列の両方の書式を適用した場合、最終列の書式が優先されることになります。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="displayFirstColumnFormatting" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTable" method="style" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableStyle" method="areaFormats" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableStyleArea" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="displayLastColumnFormatting" overloadId="1">
+      <description><![CDATA[最後の列書式を <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> の該当列に適用するどうかを示す値を取得または設定します。]]></description>
+      <remarks><![CDATA[<p class="body">
+    最終列の書式は、WorksheetTable に適用される <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> によって決まります。この書式は、<a href="ig.excel.WorksheetTableStyle.html#methods:areaFormats.0">WorksheetTableStyle.areaFormats</a> コレクションに収められ、<a href="ig.excel.WorksheetTableStyleArea.html">WorksheetTableStyleArea</a>.LastColumn 値の参照キーが付けられます。LastColumn 値に関して適用される領域書式がない場合、このプロパティはテーブルの表示に影響を与えません。
+    </p>
+    <p class="body">
+    テーブルの列が 1 つだけであるときに先頭列と最終列の両方の書式を適用した場合、最終列の書式が優先されることになります。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="displayFirstColumnFormatting" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTable" method="style" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableStyle" method="areaFormats" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableStyleArea" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+    </method>
+    <method name="headerRowRegion">
+      <description><![CDATA[テーブルのヘッダー行にあるセル領域を表す <a href="ig.excel.WorksheetRegion.html">WorksheetRegion</a> を取得します。]]></description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="isHeaderRowVisible" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTable" method="resize" overloadId="1" />
+        <seealso type="ig.excel.WorksheetTable" method="resize" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorksheetRegion">テーブルのヘッダー行にあるセル領域を表す WorksheetRegion が返されます。ヘッダー行が非表示になっている場合は null 値が返されます。</returns>
+    </method>
+    <method name="insertColumns" overloadId="0">
+      <description>表に 1 つ以上の列を挿入します。</description>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">操作が許可されていない場合、例えばワークシートからデータが移動される恐れがある場合。</exception>
+        <exception name="ig.IndexOutOfRangeException">インデックスが負の数の場合。</exception>
+        <exception name="ig.ArgumentOutOfRangeException">カウントが 1 より小さい場合。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="tableColumnIndex" type="number" optional="false">表の最初の列に対して適用される挿入ポイント。</param>
+      <param name="count" type="number" optional="true">挿入する列数</param>
+    </method>
+    <method name="insertDataRows">
+      <description>表に 1 つ以上の行を挿入します。</description>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">操作が許可されていない場合、例えばワークシートからデータが移動される恐れがある場合。</exception>
+        <exception name="ig.IndexOutOfRangeException">インデックスが負の数の場合。</exception>
+        <exception name="ig.ArgumentOutOfRangeException">カウントが 1 より小さい場合。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="dataRowIndex" type="number" optional="false"><![CDATA[<a href="ig.excel.WorksheetTable.html#methods:dataAreaRegion">WorksheetTable.dataAreaRegion</a> の最初の行に対して適用される挿入ポイント。]]></param>
+      <param name="count" type="number" optional="true">挿入する列数</param>
+    </method>
+    <method name="isFilterUIVisible" overloadId="0">
+      <description>フィルターを許可し、テーブル ヘッダーにフィルター ボタンを表示するかどうかを示す値を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    <a href="ig.excel.WorksheetTable.html#methods:isHeaderRowVisible.0">WorksheetTable.isHeaderRowVisible</a> が False の場合、このプロパティは False でなければならず、True に設定するとエラーが発生します。
+    <a href="ig.excel.WorksheetTable.html#methods:isHeaderRowVisible.0">WorksheetTable.isHeaderRowVisible</a> が True に設定されると、このプロパティも自動的に True に設定されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="isHeaderRowVisible" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[指定された値は True で、<a href="ig.excel.WorksheetTable.html#methods:isHeaderRowVisible.0">WorksheetTable.isHeaderRowVisible</a> は False です。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="isFilterUIVisible" overloadId="1">
+      <description>フィルターを許可し、テーブル ヘッダーにフィルター ボタンを表示するかどうかを示す値を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    <a href="ig.excel.WorksheetTable.html#methods:isHeaderRowVisible.0">WorksheetTable.isHeaderRowVisible</a> が False の場合、このプロパティは False でなければならず、True に設定するとエラーが発生します。
+    <a href="ig.excel.WorksheetTable.html#methods:isHeaderRowVisible.0">WorksheetTable.isHeaderRowVisible</a> が True に設定されると、このプロパティも自動的に True に設定されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="isHeaderRowVisible" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[指定された値は True で、<a href="ig.excel.WorksheetTable.html#methods:isHeaderRowVisible.0">WorksheetTable.isHeaderRowVisible</a> は False です。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+    </method>
+    <method name="isHeaderRowVisible" overloadId="0">
+      <description>列ヘッダー行を表示するかどうかを示す値を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    ヘッダー行が表示されている場合、各データ列の上のセルに <a href="ig.excel.WorksheetTableColumn.html#methods:name.0">WorksheetTableColumn.name</a> 値を含みます。したがって、どのヘッダー セルにも常に文字列値が表示されることになります。また、そうした文字列値はすべて一意の値をとります。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableColumn" method="name" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">列のヘッダーを含んでいる行が表示される場合は True、非表示の場合は False。</returns>
+    </method>
+    <method name="isHeaderRowVisible" overloadId="1">
+      <description>列ヘッダーを含む行を表示するかどうかを示す値を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    ヘッダー行が表示されている場合、各データ列の上のセルに <a href="ig.excel.WorksheetTableColumn.html#methods:name.0">WorksheetTableColumn.name</a> 値を含みます。したがって、どのヘッダー セルにも常に文字列値が表示されることになります。また、そうした文字列値はすべて一意の値をとります。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableColumn" method="name" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+      <returns returnType="boolean">列のヘッダーを含んでいる行が表示される場合は True、非表示の場合は False。</returns>
+    </method>
+    <method name="isTotalsRowVisible" overloadId="0">
+      <description>列の合計を含む行を表示するかどうかを示す値を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    集計行が表示されている場合、各データ列の下には、集計値やテキスト値を示すセル、もしくは空のセルが表示されます。
+    このセルに集計値を表示するには、<a href="ig.excel.WorksheetTableColumn.html#methods:totalFormula.0">WorksheetTableColumn.totalFormula</a> を設定します。テキストのラベルを表示するには、<a href="ig.excel.WorksheetTableColumn.html#methods:totalLabel.0">WorksheetTableColumn.totalLabel</a> を設定します。両方を設定した場合、集計値が優先されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableColumn" method="totalFormula" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="totalLabel" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">この値が True に設定され、テーブルはワークシートの最後の行を占有します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">列集計値を含んでいる行が表示される場合は True、非表示の場合は False。</returns>
+    </method>
+    <method name="isTotalsRowVisible" overloadId="1">
+      <description>列の合計を含む行を表示するかどうかを示す値を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    集計行が表示されている場合、各データ列の下には、集計値やテキスト値を示すセル、もしくは空のセルが表示されます。
+    このセルに集計値を表示するには、<a href="ig.excel.WorksheetTableColumn.html#methods:totalFormula.0">WorksheetTableColumn.totalFormula</a> を設定します。テキストのラベルを表示するには、<a href="ig.excel.WorksheetTableColumn.html#methods:totalLabel.0">WorksheetTableColumn.totalLabel</a> を設定します。両方を設定した場合、集計値が優先されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableColumn" method="totalFormula" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="totalLabel" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">この値が True に設定され、テーブルはワークシートの最後の行を占有します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+      <returns returnType="boolean">列集計値を含んでいる行が表示される場合は True、非表示の場合は False。</returns>
+    </method>
+    <method name="reapplyFilters">
+      <description>テーブル内の列に定義されているフィルターに基づいてテーブル内の全データ セルにフィルターを適用しなおします。</description>
+      <remarks><![CDATA[<p class="body">
+    フィルターは、テーブル データの変更に伴って絶えず評価しなおされるというわけではありません。フィルターがテーブルに適用されるのは、テーブル列のフィルターが追加または削除されたときや、ReapplyFilters メソッドが呼び出されたときだけです。
+    </p>
+    <p class="body">
+    どのテーブル列にもフィルターが設定されていない場合、このメソッドは列データに対して何も行いません。
+    </p>
+    <p class="note">
+    <B>注:</B>  フィルターを評価しなおした場合、テーブル列のフィルター条件を満たしていないセルがあると、そうしたセルの行は表示されなくなります。フィルター アウトされた行がある場合、その行全体がワークシートで非表示になるため、同じ行のデータは、テーブルの外側にあっても表示されなくなります。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="clearFilters" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="filter" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="reapplySortConditions">
+      <description>テーブル内の列に定義されている並べ替え条件に基づいてテーブル内の全データ セルに並べ替え条件を適用しなおします。</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="sortSettings" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="sortCondition" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="resize" overloadId="0">
+      <description>テーブルをワークシートの新しいデータの範囲にサイズ変更します。</description>
+      <remarks><![CDATA[<p class="body">
+    合計行が表示される場合、自動的に最後のデータ行の下に配置されます。合計行が新しいテーブル領域にある場合、新しいデータ行の下に移動されます。新しいデータ行が 1 行上に移動されます。 
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[<a href="ig.excel.WorksheetTable.html">WorksheetTable</a> がワークシートから削除された場合に発生します。]]></exception>
+        <exception name="ig.InvalidOperationException">新しい領域に結合されたセル、配列数式、データ テーブル、または他のテーブルがある場合に発生します。</exception>
+        <exception name="ig.ArgumentNullException">headerAndDataRegion が null の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">他のワークシートの headerAndDataRegion またはテーブルのワークシートから移動された場合に発生します。</exception>
+        <exception name="ig.ArgumentException">headerAndDataRegion の上側がテーブルの上側と同じではない場合に発生します。</exception>
+        <exception name="ig.ArgumentException">headerAndDataRegion がテーブルで 1 つ以上のデータ行を含まない場合に発生します。</exception>
+        <exception name="ig.ArgumentException">headerAndDataRegion が現在のテーブル領域と重複しない場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="headerAndDataRegion" type="ig.excel.WorksheetRegion" optional="false">表示される場合、1 つ以上のデータ行を持って、重複して、現在のテーブル領域と同じトップ位置を持つテーブルのヘッダーおよびデータの新しい領域。</param>
+    </method>
+    <method name="resize" overloadId="1">
+      <description>テーブルをワークシートの新しいデータの範囲にサイズ変更します。</description>
+      <remarks><![CDATA[<p class="body">
+    合計行が表示される場合、自動的に最後のデータ行の下に配置されます。合計行が新しいテーブル領域にある場合、新しいデータ行の下に移動されます。新しいデータ行が 1 行上に移動されます。 
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[<a href="ig.excel.WorksheetTable.html">WorksheetTable</a> がワークシートから削除された場合に発生します。]]></exception>
+        <exception name="ig.InvalidOperationException">headerAndDataRegionAddress は、相対 R1C1 アドレスの場合に発生します。元のセルを取得するオーバー読み込みは、相対 R1C1 参照を解決するために使用される必要があります。</exception>
+        <exception name="ig.InvalidOperationException">新しい領域に結合されたセル、配列数式、データ テーブル、または他のテーブルがある場合に発生します。</exception>
+        <exception name="ig.ArgumentNullException">headerAndDataRegionAddress が null の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">headerAndDataRegionAddress は、無効な名前であるか、ワークブックのセル参照モードの無効なセルまたは領域アドレスの場合に発生します。</exception>
+        <exception name="ig.ArgumentException">headerAndDataRegionAddress の上側がテーブルの上側と同じではない場合に発生します。</exception>
+        <exception name="ig.ArgumentException">headerAndDataRegionAddress がテーブルで 1 つ以上のデータ行を含まない場合に発生します。</exception>
+        <exception name="ig.ArgumentException">headerAndDataRegionAddress が現在のテーブル領域と重複しない場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="headerAndDataRegionAddress" type="string" optional="false">表示される場合、1 つ以上のデータ行を持って、重複して、現在のテーブル領域と同じトップ位置を持つテーブルのヘッダーおよびデータの新しい領域のアドレス。</param>
+    </method>
+    <method name="resize" overloadId="2">
+      <description>テーブルをワークシートの新しいデータの範囲にサイズ変更します。</description>
+      <remarks><![CDATA[<p class="body">
+    合計行が表示される場合、自動的に最後のデータ行の下に配置されます。合計行が新しいテーブル領域にある場合、新しいデータ行の下に移動されます。新しいデータ行が 1 行上に移動されます。 
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[<a href="ig.excel.WorksheetTable.html">WorksheetTable</a> がワークシートから削除された場合に発生します。]]></exception>
+        <exception name="ig.InvalidOperationException">headerAndDataRegionAddress は、相対 R1C1 アドレスの場合に発生します。元のセルを取得するオーバー読み込みは、相対 R1C1 参照を解決するために使用される必要があります。</exception>
+        <exception name="ig.InvalidOperationException">新しい領域に結合されたセル、配列数式、データ テーブル、または他のテーブルがある場合に発生します。</exception>
+        <exception name="ig.ArgumentNullException">headerAndDataRegionAddress が null の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">headerAndDataRegionAddress は、無効な名前であるか、ワークブックのセル参照モードの無効なセルまたは領域アドレスの場合に発生します。</exception>
+        <exception name="ig.ArgumentException">headerAndDataRegionAddress の上側がテーブルの上側と同じではない場合に発生します。</exception>
+        <exception name="ig.ArgumentException">headerAndDataRegionAddress がテーブルで 1 つ以上のデータ行を含まない場合に発生します。</exception>
+        <exception name="ig.ArgumentException">headerAndDataRegionAddress が現在のテーブル領域と重複しない場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="headerAndDataRegionAddress" type="string" optional="false">表示される場合、1 つ以上のデータ行を持って、重複して、現在のテーブル領域と同じトップ位置を持つテーブルのヘッダーおよびデータの新しい領域のアドレス。</param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">セル アドレスを解析する時に使用されるセル参照モード。</param>
+    </method>
+    <method name="sortSettings">
+      <description>テーブル データの並べ替え方式を決定する設定値を取得します。</description>
+      <remarks><![CDATA[<p class="note">
+    注: 並べ替え条件は、テーブル データの変更に伴って常に評価されるというわけではありません。並べ替え条件がテーブルに適用されるのは、テーブル列のフィルターが追加または削除されたときや、<a href="ig.excel.WorksheetTable.html#methods:reapplySortConditions">WorksheetTable.reapplySortConditions</a> メソッドが呼び出されたときだけです。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="reapplySortConditions" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="sortCondition" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="style" overloadId="0">
+      <description><![CDATA[<a href="ig.excel.WorksheetTable.html">WorksheetTable</a> で使用するスタイルを取得または設定します。]]></description>
+      <remarks><![CDATA[<p class="body">
+    <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> はテーブル内の各種領域で使用する書式を定義します。こうした書式は、まだ書式プロパティの設定されていないセルに関するデフォルトとして使用されます。
+    </p>
+    <p class="body">
+    WorksheetTableStyle に指定した領域書式は差分書式です。つまり、デフォルト以外の値に設定されているプロパティのみが該当セルに適用されます。領域書式で定義できるは、背景色またはフォント情報のみで、その書式はセルに適用されることになりますが、他の書式プロパティはすべて保持されます。
+    </p>
+    <p class="body">
+    この値を null 値に設定すると、Style は <a href="ig.excel.Workbook.html#methods:defaultTableStyle.0">Workbook.defaultTableStyle</a> に設定されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="defaultTableStyle" overloadId="0" />
+        <seealso type="ig.excel.Workbook" method="customTableStyles" overloadId="0" />
+        <seealso type="ig.excel.Workbook" method="standardTableStyles" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException"><![CDATA[指定した値が、<a href="ig.excel.Workbook.html#methods:customTableStyles.0">Workbook.customTableStyles</a> または <a href="ig.excel.Workbook.html#methods:standardTableStyles.0">Workbook.standardTableStyles</a> コレクションに存在しません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorksheetTableStyle"><![CDATA[各種テーブル領域書式のデフォルトを定義する <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> インスタンス。]]></returns>
+    </method>
+    <method name="style" overloadId="1">
+      <description><![CDATA[<a href="ig.excel.WorksheetTable.html">WorksheetTable</a> で使用するスタイルを取得または設定します。]]></description>
+      <remarks><![CDATA[<p class="body">
+    <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> はテーブル内の各種領域で使用する書式を定義します。こうした書式は、まだ書式プロパティの設定されていないセルに関するデフォルトとして使用されます。
+    </p>
+    <p class="body">
+    WorksheetTableStyle に指定した領域書式は差分書式です。つまり、デフォルト以外の値に設定されているプロパティのみが該当セルに適用されます。領域書式で定義できるは、背景色またはフォント情報のみで、その書式はセルに適用されることになりますが、他の書式プロパティはすべて保持されます。
+    </p>
+    <p class="body">
+    この値を null 値に設定すると、Style は <a href="ig.excel.Workbook.html#methods:defaultTableStyle.0">Workbook.defaultTableStyle</a> に設定されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="defaultTableStyle" overloadId="0" />
+        <seealso type="ig.excel.Workbook" method="customTableStyles" overloadId="0" />
+        <seealso type="ig.excel.Workbook" method="standardTableStyles" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException"><![CDATA[指定した値が、<a href="ig.excel.Workbook.html#methods:customTableStyles.0">Workbook.customTableStyles</a> または <a href="ig.excel.Workbook.html#methods:standardTableStyles.0">Workbook.standardTableStyles</a> コレクションに存在しません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.WorksheetTableStyle" optional="false">
+      </param>
+      <returns returnType="ig.excel.WorksheetTableStyle"><![CDATA[各種テーブル領域書式のデフォルトを定義する <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> インスタンス。]]></returns>
+    </method>
+    <method name="toString" overloadId="0">
+      <description>テーブルの文字列表現を取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">テーブルの文字列表現。</returns>
+    </method>
+    <method name="totalsRowRegion">
+      <description><![CDATA[テーブルのすべての行にあるセル領域を表す <a href="ig.excel.WorksheetRegion.html">WorksheetRegion</a> を取得します。]]></description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="isTotalsRowVisible" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTable" method="resize" overloadId="1" />
+        <seealso type="ig.excel.WorksheetTable" method="resize" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorksheetRegion">テーブルの集計行にあるセル領域を表す WorksheetRegion が返されます。集計行が非表示になっている場合は null 値が返されます。</returns>
+    </method>
+    <method name="wholeTableRegion">
+      <description><![CDATA[テーブル全体に含まれるセル領域 (ヘッダーや集計行が表示される場合にはそれらを含めた全表示領域) を表す <a href="ig.excel.WorksheetRegion.html">WorksheetRegion</a> を取得します。]]></description>
+      <remarks><![CDATA[<p class="body">
+    テーブルの領域を Resize オーバーロードを使用して変更できます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="resize" overloadId="1" />
+        <seealso type="ig.excel.WorksheetTable" method="resize" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="worksheet">
+      <description><![CDATA[このテーブルが属する <a href="ig.excel.WorksheetTable.html#methods:worksheet">WorksheetTable.worksheet</a> を取得します。]]></description>
+      <seealsos>
+        <seealso type="ig.excel.Worksheet" method="tables" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.Worksheet">このテーブルの所属する Worksheet が返されます。このテーブルが親 Worksheet から削除されている場合は null 値が返されます。</returns>
+    </method>
+  </methods>
+</class>

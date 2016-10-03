@@ -1,0 +1,1429 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<widget name="ui.igTreeGridSorting" version="16.1.20161.156">
+  <overview>
+    <description>
+      <![CDATA[
+      <p>igTreeGrid の並べ替え機能を使用すると、ユーザーは、指定された列の並べ替え順序および階層に従ってグリッド内の行を順序付けできます。昇順および降順の並べ替え方向があります。この API のクラス、オプション、イベント、メソッドおよびテーマに関する詳細は、上記の関連するタブを参照してください。</p>
+      <p>
+          <a href="http://jp.igniteui.com/help/igtreegrid-overview" target="_blank">この API を使用して作業を開始するための情報はここをクリックしてください</a>。igGrid コントロールの必要なスクリプトおよびテーマを参照する方法については、
+          <a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">「Ignite UI で JavaScript リソースを使用する」</a>および<a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">「Ignite UI のスタイル設定とテーマ」</a>を参照してください。
+      </p>
+    ]]>
+    </description>
+    <screenshot src="images/igTreeGridSorting.png" />
+    <codeSamples>
+      <![CDATA[ 
+      <!DOCTYPE html>
+      <html>
+      <head>
+          <!-- Infragistics Combined CSS -->
+          <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+          <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+
+          <!-- jQuery Core -->
+          <script src="js/jquery.js" type="text/javascript"></script>
+
+          <!-- jQuery UI -->
+          <script src="js/jquery-ui.js" type="text/javascript"></script>
+
+          <!-- Infragistics Combined Scripts -->
+          <script src="js/infragistics.core.js" type="text/javascript"></script>
+          <script src="js/infragistics.lob.js" type="text/javascript"></script>
+
+          <script type="text/javascript">
+              var employees = [
+                  { "employeeId": 0, "supervisorId": -1, "firstName": "Andrew", "lastName": "Fuller" },
+                  { "employeeId": 1, "supervisorId": -1, "firstName": "Jonathan", "lastName": "Smith" },
+                  { "employeeId": 2, "supervisorId": -1, "firstName": "Nancy", "lastName": "Davolio" },
+                  { "employeeId": 3, "supervisorId": -1, "firstName": "Steven", "lastName": "Buchanan" },
+
+                  // Andrew Fuller's direct reports
+                  { "employeeId": 4, "supervisorId": 0, "firstName": "Janet", "lastName": "Leverling" },
+                  { "employeeId": 5, "supervisorId": 0, "firstName": "Laura", "lastName": "Callahan" },
+                  { "employeeId": 6, "supervisorId": 0, "firstName": "Margaret", "lastName": "Peacock" },
+                  { "employeeId": 7, "supervisorId": 0, "firstName": "Michael", "lastName": "Suyama" },
+
+                  // Janet Leverling's direct reports
+                  { "employeeId": 8, "supervisorId": 4, "firstName": "Anne", "lastName": "Dodsworth" },
+                  { "employeeId": 9, "supervisorId": 4, "firstName": "Danielle", "lastName": "Davis" },
+                  { "employeeId": 10, "supervisorId": 4, "firstName": "Robert", "lastName": "King" },
+
+                  // Nancy Davolio's direct reports
+                  { "employeeId": 11, "supervisorId": 2, "firstName": "Peter", "lastName": "Lewis" },
+                  { "employeeId": 12, "supervisorId": 2, "firstName": "Ryder", "lastName": "Zenaida" },
+                  { "employeeId": 13, "supervisorId": 2, "firstName": "Wang", "lastName": "Mercedes" },
+
+                  // Steve Buchanan's direct reports
+                  { "employeeId": 14, "supervisorId": 3, "firstName": "Theodore", "lastName": "Zia" },
+                  { "employeeId": 15, "supervisorId": 3, "firstName": "Lacota", "lastName": "Mufutau" },
+
+                  // Lacota Mufutau's direct reports
+                  { "employeeId": 16, "supervisorId": 15, "firstName": "Jin", "lastName": "Elliott" },
+                  { "employeeId": 17, "supervisorId": 15, "firstName": "Armand", "lastName": "Ross" },
+                  { "employeeId": 18, "supervisorId": 15, "firstName": "Dane", "lastName": "Rodriquez" },
+
+                  // Dane Rodriquez's direct reports
+                  { "employeeId": 19, "supervisorId": 18, "firstName": "Declan", "lastName": "Lester" },
+                  { "employeeId": 20, "supervisorId": 18, "firstName": "Bernard", "lastName": "Jarvis" },
+
+                  // Bernard Jarvis' direct report
+                  { "employeeId": 21, "supervisorId": 20, "firstName": "Jeremy", "lastName": "Donaldson" }
+              ];
+
+             $(function () {
+                 $("#treegrid").igTreeGrid({
+                     dataSource: employees,
+                     primaryKey: "employeeId",
+                     foreignKey: "supervisorId",
+                     autoGenerateColumns: false,
+                     columns: [
+                         { headerText: "ID", key: "employeeId", width: "150px", dataType: "number" },
+                         { headerText: "First", key: "firstName", width: "150px", dataType: "string" },
+                         { headerText: "Last", key: "lastName", width: "150px", dataType: "string" }
+                     ],
+                     features: [
+                         {
+                             name: "Sorting"
+                         }
+                     ]
+                 });
+             });
+          </script>
+      </head>
+      <body>
+          <div id="treegrid"></div>
+      </body>
+      </html>
+    ]]>
+    </codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      <link title="概要" src="http://jp.igniteui.com/tree-grid/overview" />
+      <link title="ファイル エクスプローラー" src="http://jp.igniteui.com/tree-grid/file-explorer" />
+      <link title="リモート機能" src="http://jp.igniteui.com/tree-grid/remote-features" />
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      <link title="igTreeGrid の概要" src="http://jp.igniteui.com/help/igtreegrid-overview" />
+      <link title="機能の概要 (igTreeGrid)" src="http://jp.igniteui.com/help/igtreegrid-features-overview" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.datasource.js</dependency>
+    <dependency>infragistics.ui.shared.js</dependency>
+    <dependency>infragistics.ui.treegrid.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.ui.grid.framework.js</dependency>
+    <dependency>infragistics.ui.grid.sorting.js</dependency>
+  </dependencies>
+  <options>
+    <option name="applySortedColumnCss" type="bool" defValue="true" inherited="true">
+      <description>並べ替えた列の特別なスタイル設定を有効/無効にします。False の場合、並べ替えられた列のセルで並べ替えに関連する特別なスタイルは適用されません。</description>
+      <codeSamples>
+        <![CDATA[ //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Sorting",
+                    applySortedColumnCss : false
+                }
+            ]
+        });
+            
+        //Get
+        var sortCss = $(".selector").igTreeGridSorting("option", "applySortedColumnCss");
+
+        //Set
+        $(".selector").igTreeGridSorting("option", "applySortedColumnCss", false); ]]></codeSamples>
+    </option>
+    <option name="caseSensitive" type="bool" defValue="false" inherited="true">
+      <description>並べ替えの大文字と小文字の区別を有効または無効にします。ローカルの並べ替えでのみ操作します。</description>
+      <codeSamples>
+        <![CDATA[ //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Sorting",
+                    caseSensitive : true
+                }
+            ]
+        });
+            
+        //Get
+        var caseSensitive = $(".selector").igTreeGridSorting("option", "caseSensitive");
+
+        //Set
+        $(".selector").igTreeGridSorting("option", "caseSensitive", true); ]]></codeSamples>
+    </option>
+    <option name="columnSettings" type="array" elementType="object" defValue="[]" inherited="true">
+      <description>特定の列のカスタムの並べ替え設定 (並べ替えが有効か無効か、デフォルトの並べ替え方向、最初の並べ替え方向など) を指定するカスタム列設定のリスト。</description>
+      <codeSamples>
+        <![CDATA[ //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Sorting",
+                    columnSettings : [
+				        {
+                            columnIndex: 0, 
+                            allowSorting: true, 
+                            firstSortDirection: "ascending", 
+                            currentSortDirection: "descending"
+                        }
+			        ]
+                }
+            ]
+        });
+
+        //Get
+        var colSettings = $(".selector").igTreeGridSorting("option", "columnSettings");
+
+        //Set
+        var colSettings = [
+				{
+                    columnKey: "firstName", 
+                    allowSorting: true, 
+                    firstSortDirection: "ascending", 
+                    currentSortDirection: "descending"
+                }
+			];
+            
+        $(".selector").igTreeGridSorting("option", "columnSettings", colSettings); ]]></codeSamples>
+      <children>
+        <option name="allowSorting" type="bool" defValue="true">
+          <description>指定された列での並べ替えを有効または無効にします。デフォルトでは、すべての列が並べ替え可能です。</description>
+          <codeSamples>
+            <![CDATA[ //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Sorting",
+                    columnSettings : [
+                        {
+                            columnIndex: 0, 
+                            allowSorting: true, 
+                            firstSortDirection: "ascending", 
+                            currentSortDirection: "descending"
+                        }
+                    ]
+                }
+            ]
+        }); ]]></codeSamples>
+        </option>
+        <option name="columnIndex" type="number" defValue="null">
+          <description>列インデックス。すべての列設定にキーまたはインデックスのどちらかを設定する必要があります。</description>
+          <codeSamples>
+            <![CDATA[ //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Sorting",
+                    columnSettings : [
+                        {
+                            columnIndex: 0, 
+                            allowSorting: true, 
+                            firstSortDirection: "ascending", 
+                            currentSortDirection: "descending"
+                        }
+                    ]
+                }
+            ]
+        }); ]]></codeSamples>
+        </option>
+        <option name="columnKey" type="string" defValue="null">
+          <description>列キー。すべての列設定にキーまたはインデックスのどちらかを設定する必要があります。</description>
+          <codeSamples>
+            <![CDATA[ //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Sorting",
+                    columnSettings : [
+                        {
+                            columnKey: "employeeId",
+                            allowSorting: true, 
+                            firstSortDirection: "ascending", 
+                            currentSortDirection: "descending"
+                        }
+                    ]
+                }
+            ]
+        }); ]]></codeSamples>
+        </option>
+        <option name="compareFunc" type="enumeration" defValue="null">
+          <choices>
+            <choice name="string" type="string">
+              <description>グローバル ウィンドウ オブジェクトにある文字列としての関数名。</description>
+            </choice>
+            <choice name="function" type="function">
+              <description>カスタム比較で使用される関数。</description>
+            </choice>
+          </choices>
+          <description>カスタム比較に使用される関数 (文字列または関数) への参照。</description>
+          <codeSamples>  <![CDATA[ 
+          function myCompareFunc(a, b, recordsData) { 
+           var countryX = recordsData.recordX["Country"];
+           var countryY = recordsData.recordY["Country"];
+           return countryX > countryY ? 1 : countryX < countryY ? -1 : 0;
+          }
+          
+        //Initialize
+           $(".selector").igTreeGrid({
+               features : [
+                   {
+                       name : "Sorting",
+                       columnSettings : [
+                           {
+                               columnIndex: 0, 
+                               allowSorting: true, 
+                               firstSortDirection: "ascending", 
+                               compareFunc: "myCompareFunc"
+                           }
+                       ]
+                   }
+               ]
+           });
+          ]]></codeSamples>
+        </option>
+        <option name="currentSortDirection" type="enumeration" defValue="null">
+          <choices>
+            <choice name="asc" type="string">
+              <description>
+                列データの初期の並べ替えは昇順です。
+              </description>
+            </choice>
+            <choice name="desc" type="string">
+              <description>
+                列データの初期の並べ替えは降順です。
+              </description>
+            </choice>
+          </choices>
+          <description>現在の (またはデフォルトの) 並べ替え方向。この設定が指定されていない場合、このオプションに基づいて列が描画および並べ替えされます。</description>
+          <codeSamples>
+            <![CDATA[ //Initialize
+            $(".selector").igTreeGrid({
+                features : [
+                    {
+                        name : "Sorting",
+                        columnSettings : [
+                            {
+                                columnIndex: 0, 
+                                allowSorting: true, 
+                                firstSortDirection: "ascending", 
+                                currentSortDirection: "descending"
+                            }
+                        ]
+                    }
+                ]
+            }); ]]></codeSamples>
+        </option>
+        <option name="firstSortDirection" type="enumeration" defValue="null">
+          <choices>
+            <choice name="asc" type="string">
+              <description>
+                列データの最初の並べ替えは昇順です。
+              </description>
+            </choice>
+            <choice name="desc" type="string">
+              <description>
+                列データの最初の並べ替えは降順です。
+              </description>
+            </choice>
+          </choices>
+          <description>それまでその列で並べ替えをしていない場合、これは最初の並べ替え方向になります。</description>
+          <codeSamples>
+            <![CDATA[ //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Sorting",
+                    columnSettings : [
+                        {
+                            columnIndex: 0, 
+                            allowSorting: true, 
+                            firstSortDirection: "ascending", 
+                            currentSortDirection: "descending"
+                        }
+                    ]
+                }
+            ]
+        }); ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="customSortFunction" type="function" defValue="null" inherited="true">
+      <description>カスタム並べ替え関数 (または文字列として関数の名前)。3 つのパラメーターを受け付けます - 並べ替えるデータ、データ ソースのフィールド定義の配列、および並べ替える方向 (オプション)。この関数は、並べ替えられたデータ配列を返します。</description>
+      <codeSamples>
+        <![CDATA[ var myCustomFunc = function(data, fields, direction) {
+	    function myCompareFunc(obj1, obj2) {
+		    if (direction == "descending")
+		    {
+			    return obj2[fields[0].fieldName] - obj1[fields[0].fieldName];
+		    }
+		    return obj1[fields[0].fieldName] - obj2[fields[0].fieldName];
+	    }
+	    var result = data.sort(myCompareFunc);
+	    return result;
+    }
+
+    //Initialize
+    $(".selector").igTreeGrid({
+        features : [
+            {
+                name : "Sorting",
+                customSortFunction : myCustomFunc
+            }
+        ]
+    });
+    
+    //Get
+    var sortFunc = $(".selector").igTreeGridSorting("option", "customSortFunction");
+ 
+    //Set
+    $(".selector").igTreeGridSorting("option", "customSortFunction", myCustomFunc); ]]></codeSamples>
+    </option>
+    <option name="dialogWidget" type="string" defValue="igGridModalDialog" inherited="true">
+      <description>使用するダイアログ ウィジェットの名前。$.ui.igGridModalDialog から継承します。</description>
+      <codeSamples>
+        <![CDATA[ 
+				// Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name : "Sorting",
+							dialogWidget: "advancedModalDialog"
+						}
+					]
+				});
+
+				// Get
+				var widgetName = $(".selector").igGridSorting("option", "dialogWidget");
+			 ]]>
+      </codeSamples>
+    </option>
+    <option name="featureChooserSortAsc" type="string" defValue="" inherited="true">
+      <description>昇順で並べ替えるために機能セレクター項目でテキストを指定します (タッチ環境のみで表示されます)。</description>
+      <codeSamples>
+      <![CDATA[ //Initialize
+    $(".selector").igTreeGrid({
+        features : [
+            {
+                name : "Sorting",
+                featureChooserSortAsc : "Sort A to Z"
+            }
+        ]
+    });
+    
+    //Get
+    var featureChooserSortAsc = $(".selector").igTreeGridSorting("option", "featureChooserSortAsc"); ]]></codeSamples>
+    </option>
+    <option name="featureChooserSortDesc" type="string" defValue="" inherited="true">
+      <description>降順で並べ替えるために機能セレクター項目でテキストを指定します (タッチ環境のみで表示されます)。</description>
+      <codeSamples>
+      <![CDATA[ //Initialize
+    $(".selector").igTreeGrid({
+        features : [
+            {
+                name : "Sorting",
+                featureChooserSortDesc : "Sort Z to A"
+            }
+        ]
+    });
+    
+    //Get
+    var featureChooserSortDesc = $(".selector").igTreeGridSorting("option", "featureChooserSortDesc"); ]]></codeSamples>
+    </option>
+    <option name="featureChooserText" type="string" defValue="" inherited="true">
+      <description>機能セレクターのテキストを指定します。</description>
+      <codeSamples>
+        <![CDATA[ //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Sorting",
+                    featureChooserText : "Sorting"
+                }
+            ]
+        });
+    
+        //Get
+        var text = $(".selector").igTreeGridSorting("option", "featureChooserText");
+ 
+        //Set
+        $(".selector").igTreeGridSorting("option", "featureChooserText", "Sorting"); ]]></codeSamples>
+    </option>
+    <option name="firstSortDirection" type="enumeration" defValue="ascending" inherited="true">
+      <choices>
+        <choice name="ascending" type="string">
+          <description>
+            列データの最初の並べ替えは昇順です。
+          </description>
+        </choice>
+        <choice name="descending" type="string">
+          <description>
+            列データの最初の並べ替えは降順です。
+          </description>
+        </choice>
+      </choices>
+      <description>それまでその列で並べ替えをしていない場合、最初のクリックまたはキーの押下で使用する並べ替え方向を指定します。</description>
+      <codeSamples>
+        <![CDATA[ //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Sorting",
+                    firstSortDirection : "descending"
+                }
+            ]
+        });
+
+        //Get
+        var direction = $(".selector").igTreeGridSorting("option", "firstSortDirection");
+
+        //Set
+        $(".selector").igTreeGridSorting("option", "firstSortDirection", "descending");  ]]></codeSamples>
+    </option>
+    <option name="fromLevel" type="number" defValue="0">
+      <description>並べ替えの適用を開始するデータ バインドされたレベルを指定します。0 は最初のレベルです。</description>
+      <codeSamples>
+        <![CDATA[ //Initialize
+    $(".selector").igTreeGrid({
+        features : [
+            {
+                name : "Sorting",
+                fromLevel: 1
+            }
+        ]
+    });
+
+    //Get
+    var fromLevel = $(".selector").igTreeGridSorting("option", "fromLevel"); ]]></codeSamples>
+    </option>
+    <option name="inherit" type="bool" defValue="false" inherited="true">
+      <description>子レイアウトで機能継承を有効または無効にします。注: igHierarchicalGrid のみに適用します。</description>
+      <codeSamples>
+        <![CDATA[ 
+				// Initialize
+				$(".selector").igHierarchicalGrid({
+					features: [
+						{
+							name: "Sorting",
+							inherit: true
+						}
+					]
+				});
+
+				// Get
+				var inherit = $(".selector").igGridSorting("option", "inherit");
+			 ]]>
+      </codeSamples>
+    </option>
+    <option name="modalDialogAnimationDuration" type="number" defValue="200" inherited="true">
+      <description>モーダル ダイアログを表示/非表示にするためにアニメーション期間のミリ秒の時間を指定します。</description>
+      <codeSamples>
+        <![CDATA[ //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Sorting",
+                    modalDialogAnimationDuration : 300
+                }
+            ]
+        });
+    
+        //Get
+        var duration = $(".selector").igTreeGridSorting("option", "modalDialogAnimationDuration");
+ 
+        //Set
+        $(".selector").igTreeGridSorting("option", "modalDialogAnimationDuration", 300);  ]]></codeSamples>
+    </option>
+    <option name="modalDialogButtonApplyText" type="string" defValue="" inherited="true">
+      <description>モーダル ダイアログで変更を適用するボタンのテキストを指定します。</description>
+      <codeSamples>
+        <![CDATA[ //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Sorting",
+                    modalDialogButtonApplyText : "Apply"
+                }
+            ]
+        });
+
+        //Get
+        var text = $(".selector").igTreeGridSorting("option", "modalDialogButtonApplyText");
+
+        //Set
+        $(".selector").igTreeGridSorting("option", "modalDialogButtonApplyText", "Apply"); ]]></codeSamples>
+    </option>
+    <option name="modalDialogButtonCancelText" type="string" defValue="" inherited="true">
+      <description>モーダル ダイアログで変更をキャンセルするボタンのテキストを指定します。</description>
+      <codeSamples>
+        <![CDATA[ //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Sorting",
+                    modalDialogButtonCancelText : "Cancel"
+                }
+            ]
+        });
+
+        //Get
+        var text = $(".selector").igTreeGridSorting("option", "modalDialogButtonCancelText");
+
+        //Set
+        $(".selector").igTreeGridSorting("option", "modalDialogButtonCancelText", "Cancel"); ]]></codeSamples>
+    </option>
+    <option name="modalDialogCaptionButtonAsc" type="string" defValue="" inherited="true">
+      <description>複数の並べ替えダイアログで昇順に並べ替えられた各列のキャプションを指定します。</description>
+      <codeSamples>
+        <![CDATA[ //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Sorting",
+                    modalDialogCaptionButtonAsc : "Ascending"
+                }
+            ]
+        });
+
+        //Get
+        var caption = $(".selector").igTreeGridSorting("option", "modalDialogCaptionButtonAsc");
+
+        //Set
+        $(".selector").igTreeGridSorting("option", "modalDialogCaptionButtonAsc", "Ascending"); ]]></codeSamples>
+    </option>
+    <option name="modalDialogCaptionButtonDesc" type="string" defValue="" inherited="true">
+      <description>[複数並べ替え] ダイアログの降順に並べ替えられた項目ごとにキャプションを指定します。</description>
+      <codeSamples>
+        <![CDATA[ //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Sorting",
+                    modalDialogCaptionButtonDesc : "Descending"
+                }
+            ]
+        });
+
+        //Get
+        var caption = $(".selector").igTreeGridSorting("option", "modalDialogCaptionButtonDesc");
+
+        //Set
+        $(".selector").igTreeGridSorting("option", "modalDialogCaptionButtonDesc", "Descending"); ]]></codeSamples>
+    </option>
+    <option name="modalDialogCaptionButtonUnsort" type="string" defValue="" inherited="true">
+      <description>[複数並べ替え] ダイアログの [並べ替えなし]ボタンのキャプションを指定します。</description>
+      <codeSamples>
+        <![CDATA[ //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Sorting",
+                    modalDialogCaptionButtonUnsort : "Unsort"
+                }
+            ]
+        });
+
+        //Get
+        var caption = $(".selector").igTreeGridSorting("option", "modalDialogCaptionButtonUnsort");
+
+        //Set
+        $(".selector").igTreeGridSorting("option", "modalDialogCaptionButtonUnsort", "Unsort"); ]]></codeSamples>
+    </option>
+    <option name="modalDialogCaptionText" type="string" defValue="" inherited="true">
+      <description>[複数並べ替え] ダイアログのキャプションのテキストを指定します。</description>
+      <codeSamples>
+        <![CDATA[ //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Sorting",
+                    modalDialogCaptionText : "Multiple Sorting"
+                }
+            ]
+        });
+
+        //Get
+        var caption = $(".selector").igTreeGridSorting("option", "modalDialogCaptionText");
+
+        //Set
+        $(".selector").igTreeGridSorting("option", "modalDialogCaptionText", "Multiple Sorting"); ]]></codeSamples>
+    </option>
+    <option name="modalDialogHeight" type="enumeration" defValue="" inherited="true">
+      <choices>
+        <type name="string">
+          <description>ウィジェットの高さはピクセル (px) およびパーセント (%) で設定できます (%)。</description>
+        </type>
+        <type name="number">
+          <description>幅の高さは数値 (25) として設定できます。</description>
+        </type>
+      </choices>
+      <description>複数の並べ替えダイアログの高さを指定します。</description>
+      <codeSamples>
+        <![CDATA[ //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Sorting",
+                    modalDialogHeight : 300
+                }
+            ]
+        });
+
+        //Get
+        var height = $(".selector").igTreeGridSorting("option", "modalDialogHeight");
+
+        //Set
+        $(".selector").igTreeGridSorting("option", "modalDialogHeight", 300); ]]></codeSamples>
+    </option>
+    <option name="modalDialogResetButtonLabel" type="string" defValue="" inherited="true">
+      <description>複数の並べ替えダイアログで並べ替えが解除された列ごとに並べ替えボタンのラベルを指定します。</description>
+      <codeSamples>
+        <![CDATA[ //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Sorting",
+                    modalDialogResetButtonLabel : "Reset"
+                }
+            ]
+        });
+
+        //Get
+        var label = $(".selector").igTreeGridSorting("option", "modalDialogResetButtonLabel");
+
+        //Set
+        $(".selector").igTreeGridSorting("option", "modalDialogResetButtonLabel", "Reset"); ]]></codeSamples>
+    </option>
+    <option name="modalDialogSortByButtonText" type="string" defValue="" inherited="true">
+      <description>複数の並べ替えダイアログで並べ替えが解除された列ごとに並べ替えボタンのテキストを指定します。</description>
+      <codeSamples>
+        <![CDATA[ //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Sorting",
+                    modalDialogSortByButtonText : "Sort By"
+                }
+            ]
+        });
+
+        //Get
+        var text = $(".selector").igTreeGridSorting("option", "modalDialogSortByButtonText");
+
+        //Set
+        $(".selector").igTreeGridSorting("option", "modalDialogSortByButtonText", "Sort By"); ]]></codeSamples>
+    </option>
+    <option name="modalDialogSortOnClick" type="bool" defValue="false" inherited="true">
+      <description>複数の並べ替えダイアログで列を並べ替える/並べ替えを解除するをクリックした時に直ちに並べ替えが適用されるかどうかを指定します。false の場合 [適用] ボタンが表示され、ボタンをクリックすると並べ替えが適用されます。</description>
+      <codeSamples>
+        <![CDATA[ //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Sorting",
+                    modalDialogSortOnClick : true
+                }
+            ]
+        });
+
+        //Get
+        var text = $(".selector").igTreeGridSorting("option", "modalDialogSortOnClick");
+
+        //Set
+        $(".selector").igTreeGridSorting("option", "modalDialogSortOnClick", true); ]]></codeSamples>
+    </option>
+    <option name="modalDialogWidth" type="number" defValue="350" inherited="true">
+      <choices>
+        <choice name="string" type="string">
+          <description>幅をピクセル単位で文字列として指定します ("300px")。</description>
+        </choice>
+        <choice name="number" type="number">
+          <description>幅をピクセル単位で数値として指定します (300)。</description>
+        </choice>
+      </choices>
+      <description>複数の並べ替えダイアログの幅を指定します。</description>
+      <codeSamples>
+        <![CDATA[ //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Sorting",
+                    modalDialogWidth : true
+                }
+            ]
+        });
+
+        //Get
+        var width = $(".selector").igTreeGridSorting("option", "modalDialogWidth");
+
+        //Set
+        $(".selector").igTreeGridSorting("option", "modalDialogWidth", 300); ]]></codeSamples>
+    </option>
+    <option name="mode" type="enumeration" defValue="single" inherited="true">
+      <choices>
+        <choice name="single" type="string">
+          <description>
+            単一の列のみを並べ替えます。新しい列を並べ替えると、以前に並べ替えた列の並べ替えが保持されていません。
+          </description>
+        </choice>
+        <choice name="multi" type="string">
+          <description>有効な場合、前に列の並べ替えを行った状態はクリアされません。</description>
+        </choice>
+      </choices>
+      <description>単一列の並べ替えまたは複数列の並べ替えを定義します。</description>
+      <codeSamples>
+        <![CDATA[ //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Sorting",
+                    mode : "multi" 
+                }
+            ]
+        });
+
+        //Get
+        var mode = $(".selector").igTreeGridSorting("option", "mode");
+
+        //Set
+        $(".selector").igTreeGridSorting("option", "mode", "multi"); ]]></codeSamples>
+    </option>
+    <option name="persist" type="bool" defValue="true" inherited="true">
+      <description>状態の間に並べ替えの永続化を有効/無効にします。</description>
+      <codeSamples>
+        <![CDATA[ //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Sorting",
+                    persist : false 
+                }
+            ]
+        });
+
+        //Get
+        var persist = $(".selector").igTreeGridSorting("option", "persist");
+
+        //Set
+        $(".selector").igTreeGridSorting("option", "persist", true); ]]></codeSamples>
+    </option>
+    <option name="sortedColumnTooltip" type="string" defValue="" inherited="true">
+      <description>並べ替えられた列の jQuery テンプレート化形式のカスタム ツールチップ。</description>
+      <codeSamples>
+        <![CDATA[ //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Sorting",
+                    sortedColumnTooltip : "Sorted"
+                }
+            ]
+        });
+
+        //Get
+        var tooltip = $(".selector").igTreeGridSorting("option", "sortedColumnTooltip");
+
+        //Set
+        $(".selector").igTreeGridSorting("option", "sortedColumnTooltip", "Sorted"); ]]></codeSamples>
+    </option>
+    <option name="sortingDialogContainment" type="string" defValue="owner" inherited="true">
+      <description>複数並べ替えダイアログのコンテインメント動作を管理します。<![CDATA[<br/>]]>				owner  複数並べ替えダイアログはグリッド領域のみにドラッグ可能です。<![CDATA[<br/>]]>				window  複数並べ替えダイアログはウィンドウ領域の全体にドラッグ可能です。</description>
+      <codeSamples>
+        <![CDATA[ //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Sorting",
+                    sortingDialogContainment : "window"
+                }
+            ]
+        });
+
+        //Get
+        var sortingDialogContainment = $(".selector").igTreeGridSorting("option", "sortingDialogContainment"); ]]></codeSamples>
+    </option>
+    <option name="sortUrlKey" type="string" defValue="null" inherited="true">
+      <description>並べ替えの式を URL 内でエンコードする方法を指定する URL パラメーター名。OData conventions. ex: ?sort(col1)=asc を使用します。</description>
+      <codeSamples>
+        <![CDATA[ //Initialize
+    $(".selector").igTreeGrid({
+        features : [
+            {
+                name : "Sorting",
+                sortUrlKey: "myCustomSort"
+            }
+        ]
+    });
+
+    //Get
+    var sortKey = $(".selector").igTreeGridSorting("option", "sortUrlKey");
+ 
+    //Set
+    $(".selector").igTreeGridSorting("option", "sortUrlKey", "myCustomSort"); ]]></codeSamples>
+    </option>
+    <option name="sortUrlKeyAscValue" type="string" defValue="null" inherited="true">
+      <description>昇順の並べ替えの URL パラメーター値。OData 規約を使用します。例: ?sort(col1)=asc。</description>
+      <codeSamples>
+        <![CDATA[ //Initialize
+    $(".selector").igTreeGrid({
+        features : [
+            {
+                name : "Sorting",
+                sortUrlKey: "myCustomSort",
+			    sortUrlKeyAscValue: "myAsc"
+            }
+        ]
+    });
+
+    //Get
+    var sortKeyAsc = $(".selector").igTreeGridSorting("option", "sortUrlKeyAscValue");
+ 
+    //Set
+    $(".selector").igTreeGridSorting("option", "sortUrlKeyAscValue", "myAsc"); ]]></codeSamples>
+    </option>
+    <option name="sortUrlKeyDescValue" type="string" defValue="null" inherited="true">
+      <description>降順の並べ替えの URL パラメーター値。OData 規約を使用します。</description>
+      <codeSamples>
+        <![CDATA[ //Initialize
+    $(".selector").igTreeGrid({
+        features : [
+            {
+                name : "Sorting",
+                sortUrlKey: "myCustomSort",
+			    sortUrlKeyDescValue: "myDesc"
+            }
+        ]
+    });
+
+    //Get
+    var sortKeyDesc = $(".selector").igTreeGridSorting("option", "sortUrlKeyDescValue");
+ 
+    //Set
+    $(".selector").igTreeGridSorting("option", "sortUrlKeyDescValue", "myDesc"); ]]></codeSamples>
+    </option>
+    <option name="toLevel" type="number" defValue="-1">
+      <description>並べ替えの適用を開始するデータ バインドされたレベルを指定します。-1 の場合、並べ替えは最後のデータ バインドされたレベルに適用されます。</description>
+      <codeSamples>
+        <![CDATA[ //Initialize
+    $(".selector").igTreeGrid({
+        features : [
+            {
+                name : "Sorting",
+                toLevel: -1
+            }
+        ]
+    });
+
+    //Get
+    var toLevel = $(".selector").igTreeGridSorting("option", "toLevel"); ]]></codeSamples>
+    </option>
+    <option name="type" type="enumeration" defValue="null" inherited="true">
+      <choices>
+        <choice name="remote" type="string">
+          <description>
+            並べ替えはサーバー側操作としてリモートで実行されます。
+          </description>
+        </choice>
+        <choice name="local" type="string">
+          <description>
+            並べ替えは <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> コンポーネントによってローカルで実行されます。
+          </description>
+        </choice>
+      </choices>
+      <description>ローカルまたはリモート並べ替えを定義します。</description>
+      <codeSamples>
+        <![CDATA[ //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Sorting",
+                    type : "remote"
+                }
+            ]
+        });
+
+        //Get
+        var sortType = $(".selector").igTreeGridSorting("option", "type");
+
+        //Set
+        $(".selector").igTreeGridSorting("option", "type", "remote"); ]]></codeSamples>
+    </option>
+    <option name="unsortedColumnTooltip" type="string" defValue="" inherited="true">
+      <description>並べ替えされていない列の jQuery テンプレート化形式のカスタム ツールチップ。</description>
+      <codeSamples>
+        <![CDATA[ //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Sorting",
+                    unsortedColumnTooltip : "Unsorted"
+                }
+            ]
+        });
+        
+        //Get
+        var tooltip = $(".selector").igTreeGridSorting("option", "unsortedColumnTooltip");
+        
+        //Set
+        $(".selector").igTreeGridSorting("option", "unsortedColumnTooltip", "Unsorted"); ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="columnSorted" cancel="false" inherited="true">
+      <description>列が並べ替えられ、データが再描画された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSorting への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.columnKey を使用して、列のキーを取得します。<![CDATA[<br/>]]>			ui.direction を使用して、並べ替えの方向を取得します。<![CDATA[<br/>]]>			ui.expressions を使用して並べ替え済みの式を取得します。</description>
+      <codeSamples>
+        <![CDATA[ //Delegate
+			$(document).delegate(".selector", "igtreegridsortingcolumnsorted", function (evt, ui) {
+				//return reference to igTreeGridSorting object
+				ui.owner;
+				//return reference igTreeGrid object
+				ui.owner.grid;
+				//return column key
+				ui.columnKey;
+				//return sort direction
+				ui.direction;
+			});
+
+			//Initialize
+            $(".selector").igTreeGrid({
+				features: [{
+					name: "Sorting",
+					type: "local",
+					columnSorted: function (evt, ui) {...}
+				}]
+			}); ]]></codeSamples>
+    </event>
+    <event name="columnSorting" cancel="true" inherited="true">
+      <description>ある列に対して並べ替えを呼び出す前に発生するイベント。<![CDATA[<br/>]]>			行の並べ替えをキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSorting への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.columnKey を使用して、列のキーを取得します。<![CDATA[<br/>]]>			ui.direction を使用して、並べ替えの方向を取得します。<![CDATA[<br/>]]>			ui.expressions を使用して並べ替え式を取得します。</description>
+      <codeSamples>
+        <![CDATA[ //Delegate
+			$(document).delegate(".selector", "igtreegridsortingcolumnsorting", function (evt, ui) {
+				//return reference to igTreeGridSorting object
+				ui.owner;
+				//return reference igTreeGrid object
+				ui.owner.grid;
+				//return column key
+				ui.columnKey;
+				//return sort direction
+				ui.direction;
+			});
+
+			//Initialize
+            $(".selector").igTreeGrid({
+				features: [{
+					name: "Sorting",
+					type: "local",
+					columnSorting: function (evt, ui) {...}
+				}]
+			}); ]]></codeSamples>
+    </event>
+    <event name="modalDialogButtonApplyClick" cancel="true" inherited="true">
+      <description>モーダル ダイアログの [適用] ボタンをクリックしたときに発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モーダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>			並べ替える列の配列を取得するには ui.columnsToSort を使用します。配列はオブジェクトおよび並べ替えの順序を含みます。順序は Asc または Desc です。オブジェクトは columnIdentifier です。</description>
+      <codeSamples>
+        <![CDATA[ //Delegate
+			$(document).delegate(".selector", "igtreegridsortingmodaldialogbuttonapplyclick", function (evt, ui) {
+				
+                // Get reference to igTreeGridSorting object
+				ui.owner;
+                
+				// Get the reference to the igTreeGrid widget.
+				ui.owner.grid;
+                
+				// Get a reference to the modal dialog element. This is a jQuery object.
+				ui.modalDialogElement;
+                
+				// Get array of columns which should be sorted - array of objects of sort order - Asc/Desc and columnIdentifier
+				ui.columnsToSort;
+			});
+
+			//Initialize
+            $(".selector").igTreeGrid({
+				features: [{
+					name: "Sorting",
+					modalDialogButtonApplyClick: function (evt, ui) {...}
+				}]
+			}); ]]></codeSamples>
+    </event>
+    <event name="modalDialogButtonResetClick" cancel="true" inherited="true">
+      <description>並べ替えをリセットするボタンをクリックしたときに発生するイベント。 <![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モーダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。</description>
+      <codeSamples>
+        <![CDATA[ //Delegate
+			$(document).delegate(".selector", "igtreegridsortingmodaldialogbuttonresetclick", function (evt, ui) {
+				
+                // Get reference to igTreeGridSorting object
+				ui.owner;
+                
+				// Get the reference to the igTreeGrid widget.
+				ui.owner.grid;
+                
+				// Get a reference to the modal dialog element. This is a jQuery object.
+				ui.modalDialogElement;
+			});
+
+			//Initialize
+            $(".selector").igTreeGrid({
+				features: 
+                [{
+					name: "Sorting",
+					modalDialogButtonResetClick: function (evt, ui) {...}
+				}]
+			}); ]]></codeSamples>
+    </event>
+    <event name="modalDialogButtonUnsortClick" cancel="true" inherited="true">
+      <description>列の並べ替えをしないボタンをモーダル ダイアログでクリックした場合に発生するイベント<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モーダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>			ui.columnKey を使用して列キーを取得します。</description>
+      <codeSamples>
+        <![CDATA[ //Delegate
+			$(document).delegate(".selector", "igtreegridsortingmodaldialogbuttonunsortclick", function (evt, ui) {
+				
+                // Get reference to igTreeGridSorting object
+				ui.owner;
+                
+				// Get the reference to the igTreeGrid widget.
+				ui.owner.grid;
+                
+				// Get a reference to the modal dialog element. This is a jQuery object.
+				ui.modalDialogElement;
+                
+                // Get column key.
+                ui.columnKey;
+			});
+
+			//Initialize
+            $(".selector").igTreeGrid({
+				features: 
+                [{
+					name: "Sorting",
+					modalDialogButtonUnsortClick: function (evt, ui) {...}
+				}]
+			}); ]]></codeSamples>
+    </event>
+    <event name="modalDialogClosed" cancel="false" inherited="true">
+      <description>モーダル ダイアログが閉じた後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モーダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。</description>
+      <codeSamples>
+        <![CDATA[ // Delegate
+			$(document).delegate(".selector", "igtreegridsortingmodaldialogclosed", function (evt, ui) {
+				
+                // Get reference to igTreeGridSorting object
+				ui.owner;
+                
+				// Get the reference to the igTreeGrid widget.
+				ui.owner.grid;
+                
+				// Get a reference to the modal dialog element. This is a jQuery object.
+				ui.modalDialogElement;
+			});
+
+			// Initialize
+            $(".selector").igTreeGrid({
+				features: 
+                [{
+					name: "Sorting",
+					modalDialogClosed: function (evt, ui) {...}
+				}]
+			}); ]]></codeSamples>
+    </event>
+    <event name="modalDialogClosing" cancel="true" inherited="true">
+      <description>モーダル ダイアログが閉じる前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モーダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。</description>
+      <codeSamples>
+        <![CDATA[ // Delegate
+			$(document).delegate(".selector", "igtreegridsortingmodaldialogclosing", function (evt, ui) {
+				
+                // Get reference to igTreeGridSorting object
+				ui.owner;
+                
+				// Get the reference to the igTreeGrid widget.
+				ui.owner.grid;
+                
+				// Get a reference to the modal dialog element. This is a jQuery object.
+				ui.modalDialogElement;
+			});
+
+			// Initialize
+            $(".selector").igTreeGrid({
+				features: 
+                [{
+					name: "Sorting",
+					modalDialogClosing: function (evt, ui) {...}
+				}]
+			}); ]]></codeSamples>
+    </event>
+    <event name="modalDialogContentsRendered" cancel="false" inherited="true">
+      <description>モーダル ダイアログのコンテンツが描画された後に発生するイベント<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モーダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。</description>
+      <codeSamples>
+        <![CDATA[ // Delegate
+	    // Delegate
+			$(document).delegate(".selector", "igtreegridsortingmodaldialogcontentsrendered", function (evt, ui) {
+				
+                // Get reference to igTreeGridSorting object
+				ui.owner;
+                
+				// Get the reference to the igTreeGrid widget.
+				ui.owner.grid;
+                
+				// Get a reference to the modal dialog element. This is a jQuery object.
+				ui.modalDialogElement;
+			});
+
+			// Initialize
+            $(".selector").igTreeGrid({
+				features: 
+                [{
+					name: "Sorting",
+					modalDialogContentsRendered: function (evt, ui) {...}
+				}]
+			}); ]]></codeSamples>
+    </event>
+    <event name="modalDialogContentsRendering" cancel="true" inherited="true">
+      <description>モーダル ダイアログのコンテンツが描画される前に発生するイベント<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モーダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。</description>
+      <codeSamples>
+        <![CDATA[ $(document).delegate(".selector", "igtreegridsortingmodaldialogcontentsrendering", function (evt, ui) {
+				
+                // Get reference to igTreeGridSorting object
+				ui.owner;
+                
+				// Get the reference to the igTreeGrid widget.
+				ui.owner.grid;
+                
+				// Get a reference to the modal dialog element. This is a jQuery object.
+				ui.modalDialogElement;
+			});
+
+			// Initialize
+            $(".selector").igTreeGrid({
+				features: 
+                [{
+					name: "Sorting",
+					modalDialogContentsRendering: function (evt, ui) {...}
+				}]
+			}); ]]></codeSamples>
+    </event>
+    <event name="modalDialogMoving" cancel="true" inherited="true">
+      <description>モーダル ダイアログの位置が変更するたびに発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モーダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>			モーダル ダイアログ div の元の位置をページに相対して { top, left } オブジェクトとして取得するには ui.originalPosition を使用します。<![CDATA[<br/>]]>			モーダル ダイアログ div の現在の位置をページに相対して { top, left } オブジェクトとして取得するには ui.position を使用します。</description>
+      <codeSamples>
+        <![CDATA[ // Delegate
+			$(document).delegate(".selector", "igtreegridsortingmodaldialogmoving", function (evt, ui) {
+				
+                // Get reference to igTreeGridSorting object
+				ui.owner;
+                
+				// Get the reference to the igTreeGrid widget.
+				ui.owner.grid;
+                
+				// Get a reference to the modal dialog element. This is a jQuery object.
+				ui.modalDialogElement;
+                
+                // Get the original position of the modal dialog div as { top, left } object, relative to the page.
+                ui.originalPosition;
+                
+                // Get the current position of the modal dialog div as { top, left } object, relative to the page.
+                ui.position;
+			});
+
+			// Initialize
+            $(".selector").igTreeGrid({
+				features: 
+                [{
+					name: "Sorting",
+					modalDialogMoving: function (evt, ui) {...}
+				}]
+			}); ]]></codeSamples>
+    </event>
+    <event name="modalDialogOpened" cancel="false" inherited="true">
+      <description>モーダル ダイアログがすでに開いた後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モーダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。</description>
+      <codeSamples>
+        <![CDATA[ // Delegate
+			$(document).delegate(".selector", "igtreegridsortingmodaldialogopened", function (evt, ui) {
+				
+                // Get reference to igTreeGridSorting object
+				ui.owner;
+                
+				// Get the reference to the igTreeGrid widget.
+				ui.owner.grid;
+                
+				// Get a reference to the modal dialog element. This is a jQuery object.
+				ui.modalDialogElement;
+			});
+
+			// Initialize
+            $(".selector").igTreeGrid({
+				features: 
+                [{
+					name: "Sorting",
+					modalDialogOpened: function (evt, ui) {...}
+				}]
+			}); ]]></codeSamples>
+    </event>
+    <event name="modalDialogOpening" cancel="true" inherited="true">
+      <description>モーダル ダイアログが開く前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モーダル ダイアログ要素への参照を取得するには ui.columnChooserElement を使用します。これは jQuery オブジェクトです。</description>
+      <codeSamples>
+        <![CDATA[ // Delegate
+			$(document).delegate(".selector", "igtreegridsortingmodaldialogopening", function (evt, ui) {
+				
+                // Get reference to igTreeGridSorting object
+				ui.owner;
+                
+				// Get the reference to the igTreeGrid widget.
+				ui.owner.grid;
+                
+				// Get a reference to the modal dialog element. This is a jQuery object.
+				ui.modalDialogElement;
+			});
+
+			// Initialize
+            $(".selector").igTreeGrid({
+				features: 
+                [{
+					name: "Sorting",
+					modalDialogOpening: function (evt, ui) {...}
+				}]
+			}); ]]></codeSamples>
+    </event>
+    <event name="modalDialogSortClick" cancel="true" inherited="true">
+      <description>並べ替えられていない列をクリックして、モーダル ダイアログで並べ替える場合に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モーダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>			ui.columnKey を使用して列キーを取得します。</description>
+      <codeSamples>
+        <![CDATA[ // Delegate
+			$(document).delegate(".selector", "igtreegridsortingmodaldialogsortclick", function (evt, ui) {
+				
+                // Get reference to igTreeGridSorting object
+				ui.owner;
+                
+				// Get the reference to the igTreeGrid widget.
+				ui.owner.grid;
+                
+				// Get a reference to the modal dialog element. This is a jQuery object.
+				ui.modalDialogElement;
+                
+                // Get the column key.
+                ui.columnKey;
+			});
+
+			// Initialize
+            $(".selector").igTreeGrid({
+				features: 
+                [{
+					name: "Sorting",
+					modalDialogSortClick: function (evt, ui) {...}
+				}]
+			}); ]]></codeSamples>
+    </event>
+    <event name="modalDialogSortingChanged" cancel="true" inherited="true">
+      <description>列の並べ替えがモーダル ダイアログで変更された場合に発生するイベント。列を並べ替える必要があります。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridSorting ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			モーダル ダイアログ要素への参照を取得するには ui.modalDialogElement を使用します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>			ui.columnKey を使用して列キーを取得します。<![CDATA[<br/>]]>			列を昇順または降順に並べ替えるかどうかを決定するには ui.isAsc を使用します。True の場合は昇順順序です。</description>
+      <codeSamples>
+        <![CDATA[ // Delegate
+			$(document).delegate(".selector", "igtreegridsortingmodaldialogsortingchanged", function (evt, ui) {
+                
+                // Get reference to igTreeGridSorting object
+				ui.owner;
+                
+				// Get the reference to the igTreeGrid widget.
+				ui.owner.grid;
+                
+				// Get a reference to the modal dialog element. This is a jQuery object.
+				ui.modalDialogElement;
+                
+                // Get the column key.
+                ui.columnKey;
+                
+                // Get whether column should be ascending or not. If true it should be ascending
+                ui.isAsc;
+			});
+
+			// Initialize
+            $(".selector").igTreeGrid({
+				features: 
+                [{
+					name: "Sorting",
+					modalDialogSortingChanged: function (evt, ui) {...}
+				}]
+			}); ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="ascendingColumn" value="ui-iggrid-colasc ui-state-highlight">昇順に並べ替えられるある列のセルに適用されるクラス。</class>
+    <class name="ascendingColumnHeader" value="ui-iggrid-colheaderasc">昇順に並べ替えられる列ヘッダーに適用されるクラス。</class>
+    <class name="descendingColumn" value="ui-iggrid-coldesc ui-state-highlight">降順に並べ替えられるある列のセルに適用されるクラス。</class>
+    <class name="descendingColumnHeader" value="ui-iggrid-colheaderdesc">降順に並べ替えられる列ヘッダーに適用されるクラス。</class>
+    <class name="dialogAsdDescButton" value="ui-iggrid-sorting-dialog-ascdescbutton">複数並べ替えダイアログで昇順/降順ボタンに適用されるクラス。</class>
+    <class name="dialogButtonAsc" value="ui-button ui-corner-all ui-button-icon-only ig-sorting-indicator">複数並べ替えダイアログで並べ替えた列の昇順ボタンに適用されるクラス。</class>
+    <class name="dialogButtonAscIcon" value="ui-button-icon-primary ui-icon ui-icon-arrowthick-1-n">複数並べ替えダイアログで並べ替えた列の昇順ボタン アイコンに適用されるクラス。</class>
+    <class name="dialogButtonDesc" value="ui-button ui-corner-all ui-button-icon-only ig-sorting-indicator">複数並べ替えダイアログで並べ替えた列の降順ボタン アイコンに適用されるクラス。</class>
+    <class name="dialogButtonDescIcon" value="ui-button-icon-primary ui-icon ui-icon-arrowthick-1-s">複数並べ替えダイアログで並べ替えた列の降順ボタン アイコンに適用されるクラス。</class>
+    <class name="dialogButtonsHover" value="ui-state-hover">複数並べ替えダイアログの並べ替え解除ボタンなどのホバーされたボタンに適用されるクラス。</class>
+    <class name="dialogButtonUnsort" value="ui-iggrid-sorting-dialog-sortbybuttons ui-button ui-widget ui-state-default ui-corner-all ui-button-icon-only ui-igbutton ui-widget-content ui-igbutton-remove">複数並べ替えダイアログで並べ替えた列の並べ替え解除ボタンに適用されるクラス。</class>
+    <class name="dialogButtonUnsortContainer" value="ui-button-icon-primary ui-icon ui-icon-circle-close">複数並べ替えダイアログで並べ替えた列の並べ替え解除ボタンに適用されるクラス。</class>
+    <class name="dialogItemText" value="ui-iggrid-dialog-text">複数並べ替えダイアログで並べ替えていない列名を表示するコンテナーに適用されるクラス。</class>
+    <class name="dialogSortedColumns" value="ui-iggrid-sorting-dialog-sortedcolumns">複数並べ替えダイアログで並べ替えた列のコンテナーに適用されるクラス。</class>
+    <class name="dialogSortedColumnsItem" value="ui-widget-content">複数並べ替えダイアログで各並べ替えた列のリスト項目に適用されるクラス。</class>
+    <class name="dialogSortedColumnTextContainer" value="ui-iggrid-dialog-text">複数並べ替えダイアログで並べ替えた列名を表示するコンテナーに適用されるクラス。</class>
+    <class name="dialogUnsortedColumns" value="ui-iggrid-sorting-dialog-unsortedcolumns">複数並べ替えダイアログで並べ替えていない列のコンテナーに適用されるクラス。</class>
+    <class name="dialogUnsortedColumnsItem" value="ui-widget-content">複数並べ替えダイアログで並べ替えていない各列のリスト項目に適用されるクラス。</class>
+    <class name="dialogUnsortedColumnsSortByButton" value="ui-iggrid-sorting-dialog-unsortedcolumns-sortbybutton">複数並べ替えダイアログで各列の並べ替えボタンに適用されるクラス。</class>
+    <class name="fcSortIndicatorAscending" value="ui-iggrid-featurechooser-li-iconcontainer ui-icon ui-iggrid-icon-sort-a-z">機能セレクターで昇順並べ替えインジケーターに適用されるクラス。</class>
+    <class name="fcSortIndicatorDescending" value="ui-iggrid-featurechooser-li-iconcontainer ui-icon ui-iggrid-icon-sort-z-a">機能セレクターで降順並べ替えインジケーターに適用されるクラス。</class>
+    <class name="featureChooserModalDialogIcon" value="ui-icon ui-iggrid-icon-multiple-sorting">複数並べ替えダイアログを表示する昨日セレクター アイコンに適用されるクラス。</class>
+    <class name="modalDialogSortByColumn" value="ui-iggrid-sorting-dialog-sortbybutton">複数並べ替えダイアログで並べ替え条件ボタンに適用されるクラス。</class>
+    <class name="sortableColumnHeader" value="ui-iggrid-sortableheader ui-state-default">並べ替え可能な列ヘッダーに適用されるクラス。</class>
+    <class name="sortableColumnHeaderActive" value="ui-iggrid-sortableheaderactive ui-state-active">アクティブな (キーボードでのナビゲートやクリックのできる) 並べ替え可能なヘッダーに適用されるクラス。</class>
+    <class name="sortableColumnHeaderFocus" value="ui-iggrid-sortableheaderfocus ui-state-focus">フォーカスがある並べ替え可能な列ヘッダーに適用されるクラス。</class>
+    <class name="sortableColumnHeaderHover" value="ui-iggrid-sortableheaderhover ui-state-hover">ホバー状態の並べ替え可能な列ヘッダーに適用されるクラス。</class>
+    <class name="sortIndicator" value="ui-iggrid-colindicator">列ヘッダー内に描画される並べ替えインジケーター SPAN に適用されるクラス。</class>
+    <class name="sortIndicatorAscending" value="ui-iggrid-colindicator-asc ui-icon ui-icon-arrowthick-1-n">昇順状態の並べ替えインジケーター スパンに適用されるクラス。</class>
+    <class name="sortIndicatorDescending" value="ui-iggrid-colindicator-desc ui-icon ui-icon-arrowthick-1-s">降順状態の並べ替えインジケーター スパンに適用されるクラス。</class>
+  </classes>
+  <methods>
+    <method name="clearSorting" inherited="true">
+      <description>すべての並べ替えた列で現在の並べ替えを解除し、UI を更新します。</description>
+      <codeSamples><![CDATA[ $(".selector").igTreeGridSorting("clearSorting"); ]]></codeSamples>
+    </method>
+    <method name="closeMultipleSortingDialog" inherited="true">
+      <description>複数並べ替えダイアログを閉じます。</description>
+      <codeSamples><![CDATA[ $(".selector").igTreeGridSorting("closeMultipleSortingDialog"); ]]></codeSamples>
+    </method>
+    <method name="destroy">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ $(".selector").igTreeGridSorting("destroy"); ]]></codeSamples>
+    </method>
+    <method name="isColumnSorted">
+      <description>指定した columnKey を持つ列を並べ替える (データ ソースの並べ替え式から取得される) かどうかを返します。</description>
+      <codeSamples><![CDATA[ $(".selector").igTreeGridSorting("isColumnSorted", "employeeId"); ]]></codeSamples>
+      <param name="columnKey" type="string" optional="false">				列キー (文字列)。</param>
+      <returns returnType="bool">				.</returns>
+    </method>
+    <method name="openMultipleSortingDialog" inherited="true">
+      <description>複数並べ替えダイアログを開きます。</description>
+      <codeSamples><![CDATA[ $(".selector").igTreeGridSorting("openMultipleSortingDialog"); ]]></codeSamples>
+    </method>
+    <method name="removeDialogClearButton" inherited="true">
+      <description>[複数並べ替え] ダイアログの [クリア] ボタンを削除します。</description>
+      <codeSamples><![CDATA[ $(".selector").igTreeGridSorting("removeDialogClearButton"); ]]></codeSamples>
+    </method>
+    <method name="renderMultipleSortingDialogContent" inherited="true">
+      <description>並べ替えられた項目および並べ替えられていない項目の [複数並べ替え] ダイアログの内容を描画します。</description>
+      <codeSamples><![CDATA[ $(".selector").igTreeGridSorting("renderMultipleSortingDialogContent", true); ]]></codeSamples>
+      <param name="isToCallEvents" type="object" optional="false">
+      </param>
+    </method>
+    <method name="sortColumn" inherited="true">
+      <description>グリッド列を並べ替え、UI を更新します。</description>
+      <codeSamples><![CDATA[ $(".selector").igTreeGridSorting("sortColumn", 1, "descending"); ]]></codeSamples>
+      <param name="index" type="object" optional="false">				列キー (文字列) またはインデックス (数値) - 複数行グリッドのみ列キーが使用できます。並べ替える列を指定します。モードが複数の場合、前の並べ替え状態がクリアされません。</param>
+      <param name="direction" type="object" optional="false">				並べ替え方向 (昇順または降順) を指定します。</param>
+    </method>
+    <method name="sortMultiple" inherited="true">
+      <description>グリッド列を並べ替え、UI を更新します。</description>
+      <codeSamples><![CDATA[ $(".selector").igTreeGridSorting("sortMultiple"); ]]></codeSamples>
+    </method>
+    <method name="unsortColumn" inherited="true">
+      <description>指定した columnKey/columnIndex を持つグリッド列で並べ替えを解除し、UI を更新します。</description>
+      <codeSamples><![CDATA[ $(".selector").igTreeGridSorting("unsortColumn"); ]]></codeSamples>
+      <param name="index" type="object" optional="false">				列キー (文字列) またはインデックス (数値) - 複数行グリッドのみ列キーが使用できます。並べ替えを解除する列を指定します。モードが複数の場合、前の並べ替え状態がクリアされません。</param>
+    </method>
+  </methods>
+</widget>

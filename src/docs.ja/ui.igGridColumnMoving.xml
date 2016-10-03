@@ -1,0 +1,1250 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<widget name="ui.igGridColumnMoving" version="16.1.20161.156">
+  <overview>
+    <description><![CDATA[ 
+        <p>igGrid コントロールおよび igHierarchicalGrid コントロールはどちらも、グリッド内の列移動機能を備えています。列移動機能を使用すると、グリッドの列の順序を変更できます。列移動機能は 2 つのモードがあります:</p>
+<p>immediate モードは、ドラッグの間に列ヘッダーを移動し、列の切り替えにアニメーションを追加します。列のコンテンツの移動は、列ヘッダーをドロップした後に実行されます。</p>
+        <p>遅延モードは、列のドロップする位置を示す矢印を使用します。</p>
+        <p>この API のクラス、オプション、イベント、メソッド、およびテーマの詳細は、上記の関連するタブの下に表示されます</p>
+
+        <p>以下のコード スニペットは、igGrid コントロールの列移動機能を初期化する方法を示します。</p>
+        <a href="http://jp.igniteui.com/help/iggrid-columnmoving-overview" target="_blank">この API を使用して開始する方法の詳細を表示するには、ここをクリックしてください。</a>.igGrid コントロールの必要なスクリプトおよびテーマを参照する方法については、
+      <a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources">「Ignite UI で JavaScript リソースを使用する」</a>および <a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming">Ignite UI のスタイル設定とテーマ</a>を参照してください。<p></p>
+        ]]></description>
+    <screenshot src="images/igGridColumnMoving.jpg" />
+    <codeSamples><![CDATA[ 
+<!doctype html>
+<html>
+<head>
+    <!-- Infragistics Combined CSS -->
+    <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+    <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Combined Scripts -->
+    <script src="js/infragistics.core.js" type="text/javascript"></script>
+	  <script src="js/infragistics.lob.js" type="text/javascript"></script>
+    <script type="text/javascript">
+        var products = [
+            { "ProductID": 1, "Name": "Adjustable Race", "ProductNumber": "AR-5381" },
+            { "ProductID": 2, "Name": "Bearing Ball", "ProductNumber": "BA-8327" },
+            { "ProductID": 3, "Name": "BB Ball Bearing", "ProductNumber": "BE-2349" },
+            { "ProductID": 4, "Name": "Headset Ball Bearings", "ProductNumber": "BE-2908" },
+            { "ProductID": 316, "Name": "Blade", "ProductNumber": "BL-2036" },
+            { "ProductID": 317, "Name": "LL Crankarm", "ProductNumber": "CA-5965" },
+            { "ProductID": 318, "Name": "ML Crankarm", "ProductNumber": "CA-6738" },
+            { "ProductID": 319, "Name": "HL Crankarm", "ProductNumber": "CA-7457" },
+            { "ProductID": 320, "Name": "Chainring Bolts", "ProductNumber": "CB-2903" }
+        ];
+ 
+        $(function () {
+            $("#gridColumnMoving").igGrid({
+                columns: [
+                    { headerText: "Product ID", key: "ProductID", dataType: "number" },
+                    { headerText: "Product Name", key: "Name", dataType: "string" },
+                    { headerText: "Product Number", key: "ProductNumber", dataType: "string" }
+                ],
+                features:[
+                    {
+                        name: "ColumnMoving"
+                    }
+                ],
+                width: "500px",
+                dataSource: products
+            });
+        });
+    </script>
+</head>
+<body>
+    <div id="gridColumnMoving"></div>
+</body>
+</html>
+    ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      <link title="列移動 (igGrid)" src="http://jp.igniteui.com/grid/column-moving" />
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      <link title="列移動の概要" src="http://jp.igniteui.com/help/iggrid-columnmoving-overview" />
+      <link title="列移動の有効化" src="http://jp.igniteui.com/help/iggrid-columnmoving-enabling" />
+      <link title="列移動の構成" src="http://jp.igniteui.com/help/iggrid-columnmoving-configuring" />
+      <link title="コードによる列の移動" src="http://jp.igniteui.com/help/iggrid-columnmoving-movingcolumnsprogrammatically" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>jquery.ui.mouse.js</dependency>
+    <dependency>jquery.ui.draggable.js</dependency>
+    <dependency>infragistics.ui.grid.framework.js</dependency>
+    <dependency>infragistics.ui.tree.js</dependency>
+    <dependency>infragistics.ui.shared.js</dependency>
+    <dependency>infragistics.datasource.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.ui.grid.shared.js</dependency>
+    <dependency>infragistics.ui.grid.featurechooser.js</dependency>
+  </dependencies>
+  <options>
+    <option name="addMovingDropdown" type="bool" defValue="true">
+      <description>ヘッダー セルは、 移動ヘルパー ドロップダウンを開く追加ボタンを含むかどうか指定します。</description>
+      <codeSamples><![CDATA[ 
+       //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "ColumnMoving",
+                    addMovingDropdown: false
+                }
+            ]
+        });
+        
+        //Get
+        var addMovingDropdown = $(".selector").igGridColumnMoving("option", "addMovingDropdown");	
+      ]]></codeSamples>
+    </option>
+    <option name="columnMovingDialogContainment" type="string" defValue="owner">
+      <description>列移動ダイアログのコンテインメント動作を管理します。<![CDATA[<br/>]]>				owner - ダイアログはグリッド領域でのみドラッグ可能です。<![CDATA[<br/>]]>				window - ダイアログはウィンドウ領域全体でドラッグ可能です。</description>
+      <codeSamples><![CDATA[ 
+      //Initialize
+       $(".selector").igGrid({
+        features: [
+          {
+              name : "ColumnMoving",
+              columnMovingDialogContainment : "window"
+           }
+        ]
+      });
+ 
+    //Get
+    var columnMovingDialogContainment = $(".selector").igGridColumnMoving("option", "columnMovingDialogContainment");
+
+      ]]></codeSamples>
+    </option>
+    <option name="columnSettings" type="array" elementType="object" defValue="[]">
+      <description>列の移動オプションを指定する列設定のリスト。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "ColumnMoving",
+                    columnSettings: [
+                        { columnKey: "ProductID", allowMoving: true }
+                    ]
+                }
+            ]
+        });
+        
+		    //Get
+        var columnSettings = $(".selector").igGridColumnMoving("option", "columnSettings");
+      ]]></codeSamples>
+      <children>
+        <option name="allowMoving" type="bool" defValue="true">
+          <description>列の移動を許可します。</description>
+          <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "ColumnMoving",
+                    columnSettings: [
+                        { columnIndex: 0, allowMoving: true }
+                    ]
+                }
+            ]
+        });
+        
+		    //Get
+        var columnSettings = $(".selector").igGridColumnMoving("option", "columnSettings");
+        var allowMoving = columnSettings[0].allowMoving;
+        ]]></codeSamples>
+        </option>
+        <option name="columnIndex" type="number" defValue="null">
+          <description>列インデックス。列キーの代わりに使用できます。列設定の生成には列を常に識別子として使用することを推奨します。</description>
+          <codeSamples><![CDATA[ 
+          //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "ColumnMoving",
+                    columnSettings: [
+                        { columnIndex: 0, allowMoving: true }
+                    ]
+                }
+            ]
+        });
+        
+		    //Get
+        var columnSettings = $(".selector").igGridColumnMoving("option", "columnSettings");
+        var columnIndex = columnSettings[0].columnIndex;
+          ]]></codeSamples>
+        </option>
+        <option name="columnKey" type="string" defValue="null">
+          <description>列キー。これは、columnIndex が設定されていない場合に各列設定で必要なプロパティです。</description>
+          <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "ColumnMoving",
+                    columnSettings: [
+                         { columnKey: "ProductID", allowMoving: true }
+                    ]
+                }
+            ]
+        });
+        
+		    //Get
+        var columnSettings = $(".selector").igGridColumnMoving("option", "columnSettings");
+        var columnKey = columnSettings[0].columnKey;
+          ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="dialogWidget" defValue="igGridModalDialog" type="string">
+      <description>使用するダイアログ ウィジェットの名前。 $.ui.igGridModalDialog から継承します。</description>
+      <codeSamples>
+        <![CDATA[ 
+        //create dialog widget that inherits from $.ui.igGridModalDialog
+          $.widget("ui.CustomDialog", $.ui.igGridModalDialog, {});
+           //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                   name : "ColumnMoving",
+                   dialogWidget: "CustomDialog"
+                }
+            ]
+        });
+        
+		    //Get
+        var dialogWidget = $(".selector").igGridColumnMoving("option", "dialogWidget");
+          ]]>
+      </codeSamples>
+    </option>
+    <option name="dragHelperOpacity" type="number" defValue="1.0">
+      <description>列ヘッダーがドラッグされている間の、ドラッグ マークアップの不透明性を指定します。<![CDATA[<br/>]]>			値は 0 と 1 の間である必要があります。GroupBy が有効な場合、GroupBy 構成の対応オプションは、 <![CDATA[<br/>]]>			これを優先して使用されます。</description>
+      <codeSamples><![CDATA[ 
+      //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "ColumnMoving",
+                    dragHelperOpacity: 0.5
+                }
+            ]
+        });
+        
+		    //Get
+        var dragHelperOpacity = $(".selector").igGridColumnMoving("option", "dragHelperOpacity"); 
+      ]]></codeSamples>
+    </option>
+    <option name="dropDownMoveFirstText" type="string" defValue="">
+      <description>「最初へ移動」ドロップダウン ボタンのキャプションのテキストを指定します。</description>
+      <codeSamples><![CDATA[ 
+      //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "ColumnMoving",
+                    dropDownMoveFirstText: "New Move First"
+                }
+            ]
+        });
+        
+		    //Get
+        var dropDownMoveFirstText = $(".selector").igGridColumnMoving("option", "dropDownMoveFirstText");
+      ]]></codeSamples>
+    </option>
+    <option name="dropDownMoveLastText" type="string" defValue="">
+      <description>「最後へ移動」ドロップダウン ボタンのキャプションのテキストを指定します。</description>
+      <codeSamples><![CDATA[ 
+      //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "ColumnMoving",
+                    dropDownMoveLastText: "New Move Last"
+                }
+            ]
+        });
+        
+		    //Get
+        var dropDownMoveLastText = $(".selector").igGridColumnMoving("option", "dropDownMoveLastText");      
+      ]]></codeSamples>
+    </option>
+    <option name="dropDownMoveLeftText" type="string" defValue="">
+      <description>「左へ移動」ドロップダウン ボタンのキャプションのテキストを指定します。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "ColumnMoving",
+                    dropDownMoveLeftText: "New Move Left"
+                }
+            ]
+        });
+        
+		    //Get
+        var dropDownMoveLeftText = $(".selector").igGridColumnMoving("option", "dropDownMoveLeftText");   
+      ]]></codeSamples>
+    </option>
+    <option name="dropDownMoveRightText" type="string" defValue="">
+      <description>「右へ移動」ドロップダウン ボタンのキャプションのテキストを指定します。</description>
+      <codeSamples><![CDATA[ 
+         //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "ColumnMoving",
+                    dropDownMoveRightText: "New Move Right"
+                }
+            ]
+        });
+        
+		    //Get
+        var dropDownMoveRightText = $(".selector").igGridColumnMoving("option", "dropDownMoveRightText");   
+      ]]></codeSamples>
+    </option>
+    <option name="featureChooserSubmenuText" type="string" defValue="">
+      <description>機能セレクターのサブメニュー ボタンのキャプションのテキストを指定します。</description>
+      <codeSamples><![CDATA[ 
+         //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "ColumnMoving",
+                    featureChooserSubmenuText: "Move to"
+                }
+            ]
+        });
+        
+		    //Get
+        var featureChooserSubmenuText = $(".selector").igGridColumnMoving("option", "featureChooserSubmenuText");
+            ]]></codeSamples>
+    </option>
+    <option name="hideHeaderContentsDuringDrag" type="bool" defValue="true">
+      <description>ドラッグされている列のコンテンツが非表示になるかどうかを指定します。このオプションは、<![CDATA[<br/>]]>			移動モードがイミディエイトの場合のみ関係します。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "ColumnMoving",
+                    hideHeaderContentsDuringDrag: false
+                }
+            ]
+        });
+        
+		    //Get
+        var hideHeaderContentsDuringDrag = $(".selector").igGridColumnMoving("option", "hideHeaderContentsDuringDrag"); 
+      ]]></codeSamples>
+    </option>
+    <option name="inherit" type="bool" defValue="false">
+      <description>子レイアウトで機能継承を有効または無効にします。注: igHierarchicalGrid のみに適用します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="mode" type="enumeration" defValue="immediate">
+      <choices>
+        <choice name="immediate" type="string">
+          <description>ヘッダーをドラッグしている間、列ヘッダーが並べ替え、カーソルの下でヘッダーをドロップするための空間が空けます。</description>
+        </choice>
+        <choice name="deferred" type="string">
+          <description>ドラッグされているヘッダーのクローンが作成され、ドロップの手助けとなるインジケーターが列の間に表示されます。</description>
+        </choice>
+      </choices>
+      <description>機能のドラッグ アンド ドロップ モードを指定します。</description>
+      <codeSamples><![CDATA[ 
+      //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "ColumnMoving",
+                    mode: "deferred"
+                }
+            ]
+        });
+        
+		    //Get
+        var mode = $(".selector").igGridColumnMoving("option", "mode"); 
+      ]]></codeSamples>
+    </option>
+    <option name="moveType" type="enumeration" defValue="dom">
+      <choices>
+        <choice name="dom" type="string">
+          <description>列を DOM 操作により並べ替えます。</description>
+        </choice>
+        <choice name="render" type="string">
+          <description>列を並べ替えず、新しい列の並べでグリッドを描画しなおします。注: このオプションは immediate 移動モードとの互換性はありません。</description>
+        </choice>
+      </choices>
+      <description>列の並べ替え方法を設定します。</description>
+      <codeSamples><![CDATA[ 
+      //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "ColumnMoving",
+                    moveType: "render"
+                }
+            ]
+        });
+        
+		    //Get
+        var moveType = $(".selector").igGridColumnMoving("option", "moveType");
+        
+        //Set        
+        $(".selector").igGridColumnMoving("option", "moveType", "render"); 
+      ]]></codeSamples>
+    </option>
+    <option name="movingAcceptanceTolerance" type="number" defValue="20">
+      <description>移動操作が許可されているドラッグされた列と下の列の端の間の長さ (ピクセル) を指定します。</description>
+      <codeSamples><![CDATA[ 
+       //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "ColumnMoving",
+                    movingAcceptanceTolerance: 10
+                }
+            ]
+        });
+        
+		    //Get
+        var movingAcceptanceTolerance = $(".selector").igGridColumnMoving("option", "movingAcceptanceTolerance"); 
+      ]]></codeSamples>
+    </option>
+    <option name="movingDialogAnimationDuration" type="number" defValue="200">
+      <description>モーダル ダイアログを表示または非表示にするアニメーション時間をミリ秒で指定します。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "ColumnMoving",
+                    movingDialogAnimationDuration: 100
+                }
+            ]
+        });
+        
+		    //Get
+        var movingDialogAnimationDuration = $(".selector").igGridColumnMoving("option", "movingDialogAnimationDuration");
+      ]]></codeSamples>
+    </option>
+    <option name="movingDialogCaptionButtonAsc" type="string" defValue="">
+      <description>列移動ダイアログの各 [上へ移動] ボタンのキャプションを指定します。</description>
+      <codeSamples><![CDATA[             
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "ColumnMoving",
+                    movingDialogCaptionButtonAsc: "Ascending"
+                }
+            ]
+        });
+        
+		    //Get
+        var movingDialogCaptionButtonAsc = $(".selector").igGridColumnMoving("option", "movingDialogCaptionButtonAsc"); 
+        ]]></codeSamples>
+    </option>
+    <option name="movingDialogCaptionButtonDesc" type="string" defValue="">
+      <description>列移動ダイアログの各 [下へ移動] ボタンのキャプションを指定します。</description>
+      <codeSamples><![CDATA[ 
+      //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "ColumnMoving",
+                    movingDialogCaptionButtonDesc: "Descending"
+                }
+            ]
+        });
+        
+		    //Get
+        var movingDialogCaptionButtonDesc = $(".selector").igGridColumnMoving("option", "movingDialogCaptionButtonDesc"); 
+      ]]></codeSamples>
+    </option>
+    <option name="movingDialogCaptionText" type="string" defValue="">
+      <description>[列移動] ダイアログのキャプションのテキストを指定します。</description>
+      <codeSamples><![CDATA[ 
+      //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "ColumnMoving",
+                    movingDialogCaptionText: "My Moving Dialog"
+                }
+            ]
+        });
+        
+		    //Get
+        var movingDialogCaptionText = $(".selector").igGridColumnMoving("option", "movingDialogCaptionText"); 
+      ]]></codeSamples>
+    </option>
+    <option name="movingDialogDisplayText" type="string" defValue="">
+      <description>[機能セレクター] エントリのキャプションのテキストを指定します。</description>
+      <codeSamples><![CDATA[ 
+      //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "ColumnMoving",
+                    movingDialogDisplayText: "My Dialog"
+                }
+            ]
+        });
+        
+		    //Get
+        var movingDialogDisplayText = $(".selector").igGridColumnMoving("option", "movingDialogDisplayText"); 
+      ]]></codeSamples>
+    </option>
+    <option name="movingDialogDropTooltipMarkup" type="string" defValue="&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;/span&gt;&lt;strong&gt;{text}&lt;/strong&gt;&lt;/p&gt;&lt;/div&gt;">
+      <description>列移動ダイアログでドロップ ツールチップのマークアップを指定します。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "ColumnMoving",
+                    movingDialogDropTooltipMarkup: "<div style='color:red'><p><span></span><strong>{text}</strong></p></div>"
+                }
+            ]
+        });
+        //Get
+        var movingDialogDropTooltipMarkup = $(".selector").igGridColumnMoving("option", "movingDialogDropTooltipMarkup"); 
+      ]]></codeSamples>
+    </option>
+    <option name="movingDialogDropTooltipText" type="string" defValue="">
+      <description>列移動ダイアログでドロップ ツールチップのテキストを指定します。</description>
+      <codeSamples>
+        <![CDATA[ 
+      //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "ColumnMoving",
+                    movingDialogDropTooltipText: "Set your tooltip text"
+                }
+            ]
+        });
+        
+		    //Get
+        var movingDialogDropTooltipText = $(".selector").igGridColumnMoving("option", "movingDialogDropTooltipText"); 
+      ]]></codeSamples>
+    </option>
+    <option name="movingDialogHeight" type="number" defValue="">
+      <description>列移動のダイアログの高さを指定します。</description>
+      <codeSamples><![CDATA[ 
+      //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "ColumnMoving",
+                    movingDialogHeight: "400px"
+                }
+            ]
+        });
+        
+		    //Get
+        var movingDialogHeight = $(".selector").igGridColumnMoving("option", "movingDialogHeight"); 
+      ]]></codeSamples>
+    </option>
+    <option name="movingDialogWidth" type="number" defValue="400">
+      <description>列移動ダイアログの幅を指定します。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "ColumnMoving",
+                    movingDialogWidth: "300px"
+                }
+            ]
+        });
+        
+		    //Get
+        var movingDialogWidth = $(".selector").igGridColumnMoving("option", "movingDialogWidth"); 
+      ]]></codeSamples>
+    </option>
+    <option name="movingScrollTolerance" type="number" defValue="20">
+      <description>水平スクロールが発生するドラッグされた列と下の列の端の間の長さ (ピクセル) を指定します。</description>
+      <codeSamples><![CDATA[ 
+             //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "ColumnMoving",
+                    movingScrollTolerance: 10
+                }
+            ]
+        });
+        
+		    //Get
+        var movingScrollTolerance = $(".selector").igGridColumnMoving("option", "movingScrollTolerance"); 
+      ]]></codeSamples>
+    </option>
+    <option name="movingToolTipMove" type="string" defValue="">
+      <description>移動インジケーターのツールチップ テキストを指定します。</description>
+      <codeSamples><![CDATA[ 
+       //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "ColumnMoving",
+                    movingToolTipMove: "My tooltip"
+                }
+            ]
+        });
+        
+		    //Get
+        var movingToolTipMove = $(".selector").igGridColumnMoving("option", "movingToolTipMove"); 
+      ]]></codeSamples>
+    </option>
+    <option name="scrollDelta" type="number" defValue="2">
+      <description>個々のスクロール操作の長さ (ピクセル) を指定します。</description>
+      <codeSamples><![CDATA[ 
+                   //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "ColumnMoving",
+                    scrollDelta: 4
+                }
+            ]
+        });
+        
+		    //Get
+        var scrollDelta = $(".selector").igGridColumnMoving("option", "scrollDelta"); 
+      ]]></codeSamples>
+    </option>
+    <option name="scrollSpeedMultiplier" type="number" defValue="2.0">
+      <description>後続のスクロール操作の間の遅延の乗数を指定します。この数値が大きくなると、スクロールが表示されるまでの時間が長くなります。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "ColumnMoving",
+                    scrollSpeedMultiplier: 4.0
+                }
+            ]
+        });
+        
+		    //Get
+        var scrollSpeedMultiplier = $(".selector").igGridColumnMoving("option", "scrollSpeedMultiplier");
+      ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="columnDragCanceled" cancel="false">
+      <description>ドラッグ操作がキャンセルされるときに、発生されるイベント。<![CDATA[<br/>]]>			ドラッグされた列の列キーを取得するには args.columnKey を使用します。<![CDATA[<br/>]]>			ドラッグされた列の列インデックスを取得するには args.columnIndex を使用します。<![CDATA[<br/>]]>			ウィジェットへの参照を取得するには args.owner を使用します。<![CDATA[<br/>]]>			ドラッグされた元の th への参照を取得するには args.header を使用します。<![CDATA[<br/>]]>			実際にドラッグされたクローンされた DOM 要素への参照を取得するには args.helper を使用します。</description>
+      <codeSamples><![CDATA[ 
+                //Bind after initialization    
+          $(document).delegate(".selector", "iggridcolumnmovingcolumndragcanceled", function (evt, args) {
+             //return the triggered event
+              evt;
+     
+              // reference to the igGridColumnMoving widget.
+              args.owner;
+     
+              // reference to the grid widget.
+              args.owner.grid;
+     
+              // the key of the column, which was being dragged
+              args.columnKey; 
+     
+              // the index of the column, which was being dragged
+              args.columnIndex;
+              
+              // the orginal th that was being dragged
+              args.header;
+              
+              // the cloned DOM element that was actually being dragged
+              args.helper;
+          });
+ 
+          //Initialize
+          $(".selector").igGrid({
+              features : [
+                  {
+                      name : "ColumnMoving",
+                      columnDragCanceled: function(evt, args){ ... }
+                  }
+              ]
+          });
+      ]]></codeSamples>
+    </event>
+    <event name="columnDragEnd" cancel="false">
+      <description>ドラッグ操作が列ヘッダーの上に終了するときに発生されるイベント。<![CDATA[<br/>]]>			ドラッグされた列の列キーを取得するには args.columnKey を使用します。<![CDATA[<br/>]]>			ドラッグされた列の列インデックスを取得するには args.columnIndex を使用します。<![CDATA[<br/>]]>			ウィジェットへの参照を取得するには args.owner を使用します。<![CDATA[<br/>]]>			ドラッグされた元の th への参照を取得するには args.header を使用します。<![CDATA[<br/>]]>			実際にドラッグされたクローンされた DOM 要素への参照を取得するには args.helper を使用します。</description>
+      <codeSamples><![CDATA[ 
+      //Bind after initialization    
+          $(document).delegate(".selector", "iggridcolumnmovingcolumndragend", function (evt, args) {
+              //return the triggered event
+              evt;
+     
+              // reference to the igGridColumnMoving widget.
+              args.owner;
+     
+              // reference to the grid widget.
+              args.owner.grid;
+     
+              // the key of the column, which was being dragged
+              args.columnKey; 
+     
+              // the index of the column, which was being dragged
+              args.columnIndex;
+              
+              // the orginal th that was being dragged
+              args.header;
+              
+              // the cloned DOM element that was actually being dragged
+              args.helper;
+          });
+ 
+          //Initialize
+          $(".selector").igGrid({
+              features : [
+                  {
+                      name : "ColumnMoving",
+                      columnDragEnd: function(evt, args){ ... }
+                  }
+              ]
+          });
+      ]]></codeSamples>
+    </event>
+    <event name="columnDragStart" cancel="true">
+      <description>ドラッグ操作が列ヘッダーの上に開始するときに発生されるイベント。<![CDATA[<br/>]]>			ドラッグされている列の列キーを取得するには args.columnKey を使用します。<![CDATA[<br/>]]>			ドラッグされている列の列インデックスを取得するには args.columnIndex を使用します。<![CDATA[<br/>]]>			ウィジェットへの参照を取得するには args.owner を使用します。<![CDATA[<br/>]]>			ドラッグされている元の th への参照を取得するには args.header を使用します。<![CDATA[<br/>]]>			実際にドラッグされているクローンされた DOM 要素への参照を取得するには args.helper を使用します。</description>
+      <codeSamples><![CDATA[ 
+      //Bind after initialization    
+          $(document).delegate(".selector", "iggridcolumnmovingcolumndragstart", function (evt, args) {
+              //return the triggered event
+              evt;
+     
+              // reference to the igGridColumnMoving widget.
+              args.owner;
+     
+              // reference to the grid widget.
+              args.owner.grid;
+     
+              // the key of the column, which was being dragged
+              args.columnKey; 
+     
+              // the index of the column, which was being dragged
+              args.columnIndex;
+              
+              // the orginal th that was being dragged
+              args.header;
+              
+              // the cloned DOM element that was actually being dragged
+              args.helper;
+          });
+ 
+          //Initialize
+          $(".selector").igGrid({
+              features : [
+                  {
+                      name : "ColumnMoving",
+                      columnDragStart: function(evt, args){ ... }
+                  }
+              ]
+          });
+      ]]></codeSamples>
+    </event>
+    <event name="columnMoved" cancel="false">
+      <description>列移動操作が完了されるときに発生されるイベント。<![CDATA[<br/>]]>			移動された列の列キーを取得するには args.columnKey を使用します。<![CDATA[<br/>]]>			移動された列の以前の列インデックスを取得するには args.oldIndex を使用します。<![CDATA[<br/>]]>			移動された列の新しい列インデックスを取得するには args.newIndex を使用します。<![CDATA[<br/>]]>			ウィジェットへの参照を取得するには args.owner を使用します。</description>
+      <codeSamples><![CDATA[ 
+       //Bind after initialization    
+          $(document).delegate(".selector", "iggridcolumnmovingcolumnmoved", function (evt, args) {
+              //return the triggered event
+              evt;
+     
+              // reference to the igGridColumnMoving widget.
+              args.owner;
+     
+              // reference to the grid widget.
+              args.owner.grid;
+     
+              // the key of the column, which was being moved
+              args.columnKey; 
+     
+              // the previous index of the column, which was being moved
+              args.oldIndex;
+              
+              // the new index of the column, which was being moved
+              args.newIndex;
+          });
+ 
+          //Initialize
+          $(".selector").igGrid({
+              features : [
+                  {
+                      name : "ColumnMoving",
+                      columnMoved: function(evt, args){ ... }
+                  }
+              ]
+          });
+      ]]></codeSamples>
+    </event>
+    <event name="columnMoving" cancel="true">
+      <description>列移動操作が開始されるときに発生されるイベント。<![CDATA[<br/>]]>			移動された列の列キーを取得するには args.columnKey を使用します。<![CDATA[<br/>]]>			移動された列の列インデックスを取得するには args.columnIndex を使用します。<![CDATA[<br/>]]>			移動された列の新しい列インデックスを取得するには args.targetIndex を使用します。<![CDATA[<br/>]]>			ウィジェットへの参照を取得するには args.owner を使用します。</description>
+      <codeSamples><![CDATA[ 
+      //Bind after initialization    
+          $(document).delegate(".selector", "iggridcolumnmovingcolumnmoving", function (evt, args) {
+              //return the triggered event
+              evt;
+     
+              // reference to the igGridColumnMoving widget.
+              args.owner;
+     
+              // reference to the grid widget.
+              args.owner.grid;
+     
+              // the key of the column, which was being moved
+              args.columnKey; 
+     
+              // the index of the column, which was being moved
+              args.columnIndex;
+              
+              // the new column index of the column that was being moved
+              args.targetIndex;
+          });
+ 
+          //Initialize
+          $(".selector").igGrid({
+              features : [
+                  {
+                      name : "ColumnMoving",
+                      columnMoving: function(evt, args){ ... }
+                  }
+              ]
+          });
+      ]]></codeSamples>
+    </event>
+    <event name="movingDialogClosed" cancel="false">
+      <description>移動ダイアログが閉じた後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridColumnMoving ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			移動ダイアログ要素への参照を取得するには ui.movingDialogElement を使用します。これは jQuery オブジェクトです。</description>
+      <codeSamples><![CDATA[ 
+      //Bind after initialization    
+          $(document).delegate(".selector", "iggridcolumnmovingmovingdialogclosed", function (evt, ui) {
+              //return the triggered event
+              evt;
+     
+              // reference to the igGridColumnMoving widget.
+              ui.owner;
+     
+              // reference to the grid widget.
+              ui.owner.grid;
+     
+              // he moving dialog element. This is a jQuery object.
+              ui.movingDialogElement;
+          });
+ 
+          //Initialize
+          $(".selector").igGrid({
+              features : [
+                  {
+                      name : "ColumnMoving",
+                      movingDialogClosed: function(evt, ui){ ... }
+                  }
+              ]
+          });
+      ]]></codeSamples>
+    </event>
+    <event name="movingDialogClosing" cancel="true">
+      <description>移動ダイアログが閉じる前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridColumnMoving ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			移動ダイアログ要素への参照を取得するには ui.movingDialogElement を使用します。これは jQuery オブジェクトです。</description>
+      <codeSamples><![CDATA[ 
+       //Bind after initialization    
+          $(document).delegate(".selector", "iggridcolumnmovingmovingdialogclosed", function (evt, ui) {
+              //return the triggered event
+              evt;
+     
+              // reference to the igGridColumnMoving widget.
+              ui.owner;
+     
+              // reference to the grid widget.
+              ui.owner.grid;
+     
+              // the moving dialog element. This is a jQuery object.
+              ui.movingDialogElement;
+          });
+ 
+          //Initialize
+          $(".selector").igGrid({
+              features : [
+                  {
+                      name : "ColumnMoving",
+                      movingDialogClosed: function(evt, ui){ ... }
+                  }
+              ]
+          });
+      ]]></codeSamples>
+    </event>
+    <event name="movingDialogContentsRendered" cancel="false">
+      <description>モーダル ダイアログのコンテンツが描画された後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridColumnMoving ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			移動ダイアログ要素への参照を取得するには ui.movingDialog を使用します。これは jQuery オブジェクトです。</description>
+      <codeSamples><![CDATA[ 
+       //Bind after initialization    
+          $(document).delegate(".selector", "iggridcolumnmovingmovingdialogcontentsrendered", function (evt, ui) {
+              //return the triggered event
+              evt;
+     
+              // reference to the igGridColumnMoving widget.
+              ui.owner;
+     
+              // reference to the grid widget.
+              ui.owner.grid;
+     
+              // the moving dialog element. This is a jQuery object.
+              ui.movingDialog;
+          });
+ 
+          //Initialize
+          $(".selector").igGrid({
+              features : [
+                  {
+                      name : "ColumnMoving",
+                      movingDialogContentsRendered: function(evt, ui){ ... }
+                  }
+              ]
+          });
+      ]]></codeSamples>
+    </event>
+    <event name="movingDialogContentsRendering" cancel="true">
+      <description>モーダル ダイアログのコンテンツが描画される前に発生するイベント<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridColumnMoving ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			移動ダイアログ要素への参照を取得するには ui.movingDialog を使用します。これは jQuery オブジェクトです。</description>
+      <codeSamples><![CDATA[ 
+       //Bind after initialization    
+          $(document).delegate(".selector", "iggridcolumnmovingmovingdialogcontentsrendering", function (evt, ui) {
+              //return the triggered event
+              evt;
+     
+              // reference to the igGridColumnMoving widget.
+              ui.owner;
+     
+              // reference to the grid widget.
+              ui.owner.grid;
+     
+              // the moving dialog element. This is a jQuery object.
+              ui.movingDialog;
+          });
+ 
+          //Initialize
+          $(".selector").igGrid({
+              features : [
+                  {
+                      name : "ColumnMoving",
+                      movingDialogContentsRendering: function(evt, ui){ ... }
+                  }
+              ]
+          });
+      ]]></codeSamples>
+    </event>
+    <event name="movingDialogDragColumnMoved" cancel="false">
+      <description>移動ダイアログのドラッグによって列移動が完了したときに発生されるイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridColumnMoving ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			移動ダイアログ要素への参照を取得するには ui.movingDialog を使用します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>			移動された列の列キーを取得するには ui.columnKey を使用します。<![CDATA[<br/>]]>			移動された列の列インデックスを取得するには ui.columnIndex を使用します。<![CDATA[<br/>]]>			移動された列の新しい列インデックスを取得するには ui.targetIndex を使用します。</description>
+      <codeSamples><![CDATA[ 
+      //Bind after initialization    
+          $(document).delegate(".selector", "iggridcolumnmovingmovingdialogdragcolumnmoved", function (evt, ui) {
+              //return the triggered event
+              evt;
+     
+              // reference to the igGridColumnMoving widget.
+              ui.owner;
+     
+              // reference to the grid widget.
+              ui.owner.grid;
+     
+              // the moving dialog element. This is a jQuery object.
+              ui.movingDialog;
+              
+              // the key of the column, which was being moved
+              ui.columnKey; 
+     
+              // the index of the column, which was being moved
+              ui.columnIndex;
+              
+              // the new column index of the column that was being moved
+              ui.targetIndex;
+          });
+ 
+          //Initialize
+          $(".selector").igGrid({
+              features : [
+                  {
+                      name : "ColumnMoving",
+                      movingDialogDragColumnMoved: function(evt, ui){ ... }
+                  }
+              ]
+          });
+      ]]></codeSamples>
+    </event>
+    <event name="movingDialogDragColumnMoving" cancel="true">
+      <description>移動ダイアログのドラッグによって列移動が開始したときに発生されるイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridColumnMoving ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			移動ダイアログ要素への参照を取得するには ui.movingDialog を使用します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>			移動された列の列キーを取得するには ui.columnKey を使用します。<![CDATA[<br/>]]>			移動された列の列インデックスを取得するには ui.columnIndex を使用します。<![CDATA[<br/>]]>			移動された列の新しい列インデックスを取得するには ui.targetIndex を使用します。</description>
+      <codeSamples><![CDATA[ 
+      //Bind after initialization    
+          $(document).delegate(".selector", "iggridcolumnmovingmovingdialogdragcolumnmoving", function (evt, ui) {
+              //return the triggered event
+              evt;
+     
+              // reference to the igGridColumnMoving widget.
+              ui.owner;
+     
+              // reference to the grid widget.
+              ui.owner.grid;
+     
+              // the moving dialog element. This is a jQuery object.
+              ui.movingDialog;
+              
+              // the key of the column, which was being moved
+              ui.columnKey; 
+     
+              // the index of the column, which was being moved
+              ui.columnIndex;
+              
+              // the new column index of the column that was being moved
+              ui.targetIndex;
+          });
+ 
+          //Initialize
+          $(".selector").igGrid({
+              features : [
+                  {
+                      name : "ColumnMoving",
+                      movingDialogDragColumnMoving: function(evt, ui){ ... }
+                  }
+              ]
+          });
+      ]]></codeSamples>
+    </event>
+    <event name="movingDialogDragged" cancel="false">
+      <description>移動ダイアログの位置が変わるたびに発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridMoving ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			移動ダイアログ要素への参照を取得するには ui.movingDialogElement を使用します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>			移動ダイアログ div の元の位置をページに相対して { top, left } オブジェクトとして取得するには ui.originalPosition を使用します。<![CDATA[<br/>]]>			移動ダイアログ div の現在の位置をページに相対して { top, left } オブジェクトとして取得するには ui.position を使用します。</description>
+      <codeSamples><![CDATA[ 
+      //Bind after initialization    
+          $(document).delegate(".selector", "iggridcolumnmovingmovingmovingdialogdragged", function (evt, ui) {
+              //return the triggered event
+              evt;
+     
+              // reference to the igGridColumnMoving widget.
+              ui.owner;
+     
+              // reference to the grid widget.
+              ui.owner.grid;
+     
+              // the moving dialog element. This is a jQuery object.
+              ui.movingDialogElement;
+              
+              // the original position of the moving dialog div as { top, left } object, relative to the page
+              ui.originalPosition; 
+     
+              // the current position of the moving dialog div as { top, left } object, relative to the page
+              ui.position;
+          });
+ 
+          //Initialize
+          $(".selector").igGrid({
+              features : [
+                  {
+                      name : "ColumnMoving",
+                      movingDialogDragged: function(evt, ui){ ... }
+                  }
+              ]
+          });
+      ]]></codeSamples>
+    </event>
+    <event name="movingDialogMoveDownButtonPressed" cancel="false">
+      <description>移動ダイアログで [下へ移動] ボタンが押したときに発生されるイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridColumnMoving ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			移動ダイアログ要素への参照を取得するには ui.movingDialog を使用します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>			移動された列の列キーを取得するには ui.columnKey を使用します。<![CDATA[<br/>]]>			移動された列の列インデックスを取得するには ui.columnIndex を使用します。<![CDATA[<br/>]]>			移動された列の新しい列インデックスを取得するには ui.targetIndex を使用します。</description>
+      <codeSamples><![CDATA[ 
+      //Bind after initialization    
+          $(document).delegate(".selector", "iggridcolumnmovingmovingdialogmovedownbuttonpressed", function (evt, ui) {
+              //return the triggered event
+              evt;
+     
+              // reference to the igGridColumnMoving widget.
+              ui.owner;
+     
+              // reference to the grid widget.
+              ui.owner.grid;
+     
+              // the moving dialog element. This is a jQuery object.
+              ui.movingDialog;
+              
+              // the key of the column, which was being moved
+              ui.columnKey; 
+     
+              // the index of the column, which was being moved
+              ui.columnIndex;
+              
+              // the new column index of the column that was being moved
+              ui.targetIndex;
+          });
+ 
+          //Initialize
+          $(".selector").igGrid({
+              features : [
+                  {
+                      name : "ColumnMoving",
+                      movingDialogMoveDownButtonPressed: function(evt, ui){ ... }
+                  }
+              ]
+          });
+      ]]></codeSamples>
+    </event>
+    <event name="movingDialogMoveUpButtonPressed" cancel="false">
+      <description>移動ダイアログで [上へ移動] ボタンが押したときに発生されるイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridColumnMoving ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			移動ダイアログ要素への参照を取得するには ui.movingDialog を使用します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>			移動された列の列キーを取得するには ui.columnKey を使用します。<![CDATA[<br/>]]>			移動された列の列インデックスを取得するには ui.columnIndex を使用します。<![CDATA[<br/>]]>			移動された列の新しい列インデックスを取得するには ui.targetIndex を使用します。</description>
+      <codeSamples><![CDATA[ 
+            //Bind after initialization    
+          $(document).delegate(".selector", "iggridcolumnmovingmovingdialogmoveupbuttonpressed", function (evt, ui) {
+              //return the triggered event
+              evt;
+     
+              // reference to the igGridColumnMoving widget.
+              ui.owner;
+     
+              // reference to the grid widget.
+              ui.owner.grid;
+     
+              // the moving dialog element. This is a jQuery object.
+              ui.movingDialog;
+              
+              // the key of the column, which was being moved
+              ui.columnKey; 
+     
+              // the index of the column, which was being moved
+              ui.columnIndex;
+              
+              // the new column index of the column that was being moved
+              ui.targetIndex;
+          });
+ 
+          //Initialize
+          $(".selector").igGrid({
+              features : [
+                  {
+                      name : "ColumnMoving",
+                      movingDialogMoveUpButtonPressed: function(evt, ui){ ... }
+                  }
+              ]
+          });
+      ]]></codeSamples>
+    </event>
+    <event name="movingDialogOpened" cancel="false">
+      <description>列選択が既に開いた後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridColumnMoving ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			移動ダイアログ要素への参照を取得するには ui.movingDialogElement を使用します。これは jQuery オブジェクトです。</description>
+      <codeSamples><![CDATA[ 
+                  //Bind after initialization    
+              $(document).delegate(".selector", "iggridcolumnmovingmovingdialogopened", function (evt, ui) {
+              //return the triggered event
+              evt;
+     
+              // reference to the igGridColumnMoving widget.
+              ui.owner;
+     
+              // reference to the grid widget.
+              ui.owner.grid;
+     
+              // the moving dialog element. This is a jQuery object.
+              ui.movingDialogElement;
+          });
+ 
+          //Initialize
+          $(".selector").igGrid({
+              features : [
+                  {
+                      name : "ColumnMoving",
+                      movingDialogOpened: function(evt, ui){ ... }
+                  }
+              ]
+          });
+      ]]></codeSamples>
+    </event>
+    <event name="movingDialogOpening" cancel="true">
+      <description>移動ダイアログが開く前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			igGridColumnMoving ウィジェットへの参照を取得するには ui.owner を使用します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			移動ダイアログ要素への参照を取得するには ui.movingDialogElement を使用します。これは jQuery オブジェクトです。</description>
+      <codeSamples><![CDATA[ 
+                        //Bind after initialization    
+              $(document).delegate(".selector", "iggridcolumnmovingmovingdialogopening", function (evt, ui) {
+              //return the triggered event
+              evt;
+     
+              // reference to the igGridColumnMoving widget.
+              ui.owner;
+     
+              // reference to the grid widget.
+              ui.owner.grid;
+     
+              // the moving dialog element. This is a jQuery object.
+              ui.movingDialogElement;
+          });
+ 
+          //Initialize
+          $(".selector").igGrid({
+              features : [
+                  {
+                      name : "ColumnMoving",
+                      movingDialogOpening: function(evt, ui){ ... }
+                  }
+              ]
+          });
+      ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="columnMovingDropDown" value="ui-iggrid-columnmoving-dropdown-dialog ui-widget ui-widget-content ui-corner-all">列移動のドロップダウン ダイアログに適用されるクラス。</class>
+    <class name="columnMovingDropDownItem" value="ui-iggrid-columnmoving-dropdown-ddlistitemicons ui-state-default">列移動のドロップダウン リストの各項目に適用されるクラス。</class>
+    <class name="columnMovingDropDownItemHover" value="ui-iggrid-columnmoving-dropdown-listitem-hover ui-state-active ui-state-hover">マウスが上にホバーされるときに列移動のドロップダウン リストの各項目に適用されるクラス。</class>
+    <class name="columnMovingDropDownItemText" value="ui-iggrid-columnmoving-dropdown-ddlistitemtext">マウスが上にホバーされるときに列移動のドロップダウン リストの各項目のテキストに適用されるクラス。</class>
+    <class name="columnMovingDropDownList" value="ui-iggrid-columnmoving-dropdown-list ui-menu">列移動のドロップダウン リストに適用されるクラス。</class>
+    <class name="columnMovingIndicatorSelected" value="ui-iggrid-hiding-indicator-selected">移動ドロップダウンの列インジケーターに適用されるクラス。</class>
+    <class name="dragIndicatorBottom" value="ui-iggrid-columnmoving-dragbottom ui-icon ui-icon-triangle-1-n">遅延モードで下の列移動インジケーターに適用されるクラス。</class>
+    <class name="dragIndicatorLeft" value="ui-iggrid-columnmoving-dragleft">遅延モードで左に傾斜した列移動インジケーターに適用されるクラス。</class>
+    <class name="dragIndicatorRight" value="ui-iggrid-columnmoving-dragright">遅延モードで右に傾斜した列移動インジケーターに適用されるクラス。</class>
+    <class name="dragIndicatorTop" value="ui-iggrid-columnmoving-dragtop ui-icon ui-icon-triangle-1-s">遅延モードで上の列移動インジケーターに適用されるクラス。</class>
+    <class name="dropDownButton" value="ui-iggrid-moving-indicator">移動ドロップダウンを展開するテーブル ヘッダー ボタンに適用されるクラス。</class>
+    <class name="dropDownIconContainer" value="ui-iggrid-columnmovingiconcontainer">機能選択アイコンのコンテナーに適用されるクラス。</class>
+    <class name="dropDownIndicatorContainer" value="ui-iggrid-indicatorcontainer">ドロップダウン ヘッダー ボタンのコンテナーに適用されるクラス。</class>
+    <class name="featureChooserFirstIcon" value="ui-iggrid-featurechooser-li-iconcontainer ui-icon ui-iggrid-icon-first">列移動ダイアログの [最初へ移動] アイコンに適用されるクラス。</class>
+    <class name="featureChooserLastIcon" value="ui-iggrid-featurechooser-li-iconcontainer ui-icon ui-iggrid-icon-last">列移動ダイアログの [最後へ移動] アイコンに適用されるクラス。</class>
+    <class name="featureChooserLeftIcon" value="ui-iggrid-featurechooser-li-iconcontainer ui-icon ui-iggrid-icon-left">列移動ダイアログの [左へ移動] アイコンに適用されるクラス。</class>
+    <class name="featureChooserMovingDialogIcon" value="ui-icon ui-iggrid-icon-move">列移動機能の機能選択アイコンに適用されるクラス。</class>
+    <class name="featureChooserRightIcon" value="ui-iggrid-featurechooser-li-iconcontainer ui-icon ui-iggrid-icon-right">列移動ダイアログの [右へ移動] アイコンに適用されるクラス。</class>
+    <class name="featureChooserSubmenu" value="ui-iggrid-featurechooser-list-submenu ui-menu ui-widget ui-widget-content ui-corner-all">移動項目を含む機能セレクターのサブメニューに適用されるクラス。</class>
+    <class name="featureChooserSubmenuItem" value="ui-iggrid-featurechooser-list-submenu-item ui-state-default">機能セレクターのサブメニューの移動項目に適用されるクラス。</class>
+    <class name="featureChooserSubmenuItemMouserOver" value="ui-state-hover">マウスによってホバーされる場合、機能セレクターのサブメニューの移動項目に適用されるクラス。</class>
+    <class name="headerCellMouseOver" value="ui-state-hover">マウスが上にホバーするときにテーブル ヘッダー セルに適用されるクラス。</class>
+    <class name="movingDialogCloseButton" value="ui-icon ui-icon-close">移動ダイアログの [閉じる] ボタンに適用されるクラス。</class>
+    <class name="movingDialogItemList" value="ui-iggrid-moving-dialog-columns">移動ダイアログの項目のリストに適用されるクラス。</class>
+    <class name="movingDialogListItem" value="ui-widget-content">移動ダイアログの項目のリストの項目に適用されるクラス。</class>
+    <class name="movingDialogListItemArrowButton" value="ui-button ui-corner-all ui-button-icon-only ig-sorting-indicator">移動ダイアログの矢印インジケーターの内部のボタン要素に適用されるクラス。</class>
+    <class name="movingDialogListItemArrowDown" value="ui-icon-arrowthick-1-s ui-button-icon-primary ui-icon">移動ダイアログの各リスト項目の下へ移動矢印に適用されるクラス。</class>
+    <class name="movingDialogListItemArrowUp" value="ui-icon-arrowthick-1-n ui-button-icon-primary ui-icon">移動ダイアログの各リスト項目の上へ移動矢印に適用されるクラス。</class>
+    <class name="movingDialogListItemText" value="ui-iggrid-dialog-text">移動ダイアログの各リスト項目のテキストに適用されるクラス。</class>
+  </classes>
+  <methods>
+    <method name="destroy">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ $(".selector").igGridColumnMoving("destroy"); ]]></codeSamples>
+    </method>
+    <method name="moveColumn">
+      <description>指定した位置にある表示列を、対象列の前または後に移動するか、対象のインデックスに移動します。<![CDATA[<br/>]]>注: このメソッドは非同期です。ただちに返し、以後のコードは並行して実行されます。ランタイム エラーを発生する場合があります。エラーを回避するには、メソッドによって提供されるコールバック パラメーターに以後のコードを挿入します。</description>
+      <codeSamples><![CDATA[ 
+        // calling method with column indexes
+      $(".selector").igGridColumnMoving("moveColumn", 0, 1, true, false);
+      
+        // calling method with column keys
+      $(".selector").igGridColumnMoving("moveColumn", "ProductId", "ProductName", true, true);
+      
+        // calling method with column keys and function callback
+      $(".selector").igGridColumnMoving("moveColumn", "ProductId", "ProductName", true, true, function () {
+        // Custom code executed after the move operation finishes
+      });
+      ]]></codeSamples>
+      <param name="column" type="object" optional="false">			移動される列の ID。キー、複数列ヘッダーの ID、または数値書式のインデックスです。グリッドが複数列ヘッダーを含む場合、数値書式のインデックスはサポートされません。</param>
+      <param name="target" type="object" optional="false">			列に移動する列の識別子、または列に移動するインデックス。列の識別子の場合、デフォルトでその列の後に移動されます。</param>
+      <param name="after" type="bool" optional="true">			列が対象の列の前または後に移動するかどうかを指定します。</param>
+      <param name="inDom" type="bool" optional="true">			列は DOM 操作またはグリッドの描画によって移動されるかどうかを指定します。</param>
+      <param name="callback" type="function" optional="true">			列を移動したときに呼び出すカスタム関数を指定します。</param>
+    </method>
+  </methods>
+</widget>

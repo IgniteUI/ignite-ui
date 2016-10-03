@@ -1,0 +1,663 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<widget name="ui.igHtmlEditor" version="">
+  <overview>
+    <description><![CDATA[
+        <p>igHtmlEditor コントロールは標準 HTML 編集機能が特長の jQuery HTML エディター コントロールです。書式設定オプションには、フォント フェイス、フォント サイズ、テキストおよび画像の配置、リンク、およびテーブル サポートもあります。この API のクラス、オプション、イベント、メソッド、およびテーマの詳細は、上記の関連するタブの下に表示されます。</p>
+        <p>次のコード スニペットは igHtmlEditor コントロールの初期化方法を示しています。</p>
+        igHtmlEditor コントロールに必要なスクリプトおよびテーマの参照方法についての詳細は、
+        <a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Ignite UI での JavaScript リソースの使用</a>および <a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Ignite UI のスタイルとテーマの設定</a>をお読みください。<p></p>
+      ]]></description>
+    <screenshot src="images/ightmlEditor.jpg" />
+    <codeSamples><![CDATA[  
+        <!doctype html>
+        <html>
+        <head>
+            <!-- Modernizr -->
+            <script src="js/modernizr.js"></script>
+            <!-- jQuery Core -->
+            <script src="js/jquery.js"></script>
+            <!-- jQuery UI -->
+            <script src="js/jquery-ui.js"></script>
+            <!-- Infragistics loader -->
+            <script src="js/infragistics.loader.js"></script>
+            <script>
+                $.ig.loader({
+                    scriptPath: "js",
+                    cssPath: "css",
+                    resources: "igHtmlEditor"
+                });
+
+                $.ig.loader(function () {
+                    $("#htmlEditor").igHtmlEditor({
+                        width: "100%"
+                    });
+                });
+            </script>
+        </head>
+        <body>
+            <div id="htmlEditor"></div>
+        </body>
+        </html>
+    ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      <link title="基本的な使用方法" src="http://jp.igniteui.com/html-editor/basic-usage" />
+      <link title="ASP.NET MVC ヘルパーの基本的な使用方法" src="http://jp.igniteui.com/html-editor/aspnet-mvc-helper" />
+      <link title="カスタム アイコンとスタイル設定" src="http://jp.igniteui.com/html-editor/custom-icons-and-styles" />
+      <link title="カスタム ツールバーおよびボタン" src="http://jp.igniteui.com/html-editor/custom-toolbars-and-buttons" />
+      <link title="内容を編集する" src="http://jp.igniteui.com/html-editor/edit-content" />
+      <link title="API およびイベント" src="http://jp.igniteui.com/html-editor/api-and-events" />
+    </relatedSamples>
+    <relatedTopics>
+      <link title="igHtmlEditor の概要" src="http://jp.igniteui.com/help/ightmleditor-overview" />
+      <link title="igHtmlEditor の追加" src="http://jp.igniteui.com/help/ightmleditor-adding-ightmleditor" />
+      <link title="igHtmlEditor の操作" src="http://jp.igniteui.com/help/ightmleditor-working-with-ightmleditor" />
+      <link title="アクセシビリティ準拠 (igHtmlEditor)" src="http://jp.igniteui.com/help/ightmleditor-accessibility-compliance" />
+      <link title="既知の問題点と制限事項 (igHtmlEditor)" src="http://jp.igniteui.com/help/ightmleditor-known-issues" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.ui.toolbarbutton.js</dependency>
+    <dependency>infragistics.ui.toolbar.js</dependency>
+    <dependency>infragistics.ui.popover.js</dependency>
+    <dependency>infragistics.ui.splitbutton.js</dependency>
+    <dependency>infragistics.ui.colorpicker.js</dependency>
+    <dependency>infragistics.ui.colorpickersplitbutton.js</dependency>
+    <dependency>infragistics.ui.combo.js</dependency>
+    <dependency>infragistics.ui.htmleditor-en.js</dependency>
+    <dependency>infragistics.ui.toolbar-en.js</dependency>
+  </dependencies>
+  <options>
+    <option name="customToolbars" type="array" elementType="object" defValue="[]">
+      <description>HTML エディター カスタム ツールバー リスト。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igHtmlEditor({
+                customToolbars: [
+                {
+                    name: "customToolbar",
+                    collapseButtonIcon: "ui-igbutton-collapse",
+                    expandButtonIcon: "ui-igbutton-expand",
+                    items: [{
+                        //Definition for custom button
+                        name: "customButton",
+                        type: "button",
+                        handler: function() { alert("Custom button clicked!");},
+                        scope: this,
+                        props: {
+                            isImage: {
+                                value: false,
+                                action: '_isSelectedAction'
+                            },
+                            imageButtonTooltip: {
+                                value: "Custom button tooltip",
+                                action: '_tooltipAction'
+                            },
+                            imageButtonIcon: {
+                                value: "ui-igbutton-bold",
+                                action: '_buttonIconAction'
+                            }
+                        }
+                    },
+                    {
+                        //Definition for custom combo
+                        name: "customCombo",
+                        type: "combo",
+                        handler: function(el, obj) {
+                            alert("Selected item is: " + obj.value);
+                        },
+                        scope: this,
+                        props: {
+                            customComboWidth: {
+                                value: 115,
+                                action: "_comboWidthAction"
+                            },
+                            customComboHeight: {
+                                value: "",
+                                action: "_comboHeightAction"
+                            },
+                            customComboItemsListWidth: {
+                                value: 115,
+                                action: "_comboDropDownListWidth"
+                            },
+                            customComboSource: {
+                                value: [{text: "Item 1", value: "Item 1"}, {text: "Item 2", value: "Item 2"}],
+                                action: "_comboDataSourceAction"
+                            },
+                            selectedCustomComboItem: {
+                                value: "Item 2",
+                                action: "_comboSelectedItem"
+                            }
+                        }
+                    }]
+                }]
+            });
+            
+            // Get
+            var customToolbar = $(".selector").igHtmlEditor("option", "customToolbars");
+      ]]></codeSamples>
+    </option>
+    <option name="height" type="enumeration" defValue="350">
+      <choices>
+        <type name="string">
+          <description>ウィジェットの高さはピクセル (px) およびパーセント (%) で設定できます (%)。</description>
+        </type>
+        <type name="number">
+          <description>ウィジェットの高さは数値として設定できます。</description>
+        </type>
+      </choices>
+      <description>HTML エディターの高さ。ピクセル、文字列 (px)、またはパーセンテージ (%) を数字で設定できます。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igHtmlEditor({
+                height: 100
+                // or
+                // height: "100%"
+            });
+            
+            // Get
+            var height = $(".selector").igHtmlEditor("option", "height");
+            
+            // Set
+            $(".selector").igHtmlEditor("option", "height", 300);
+      ]]></codeSamples>
+    </option>
+    <option name="inputName" type="string" defValue="source">
+      <description>HTML エディターのソース ビューの name 属性。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igHtmlEditor({
+                inputName: "blogContent"
+            });
+            
+            // Get
+            var inputName = $(".selector").igHtmlEditor("option", "inputName");
+      ]]></codeSamples>
+    </option>
+    <option name="showCopyPasteToolbar" type="bool" defValue="true">
+      <description>「コピー/貼り付け」ツールバーを表示/非表示にします。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igHtmlEditor({
+                showCopyPasteToolbar: false
+            });
+            
+            //Get
+            var showCopyPasteToolbar = $(".selector").igHtmlEditor("option", "showCopyPasteToolbar");
+            
+            //Set
+            $(".selector").igHtmlEditor("option", "showCopyPasteToolbar", true);
+      ]]></codeSamples>
+    </option>
+    <option name="showFormattingToolbar" type="bool" defValue="true">
+      <description>&quot;フォーマッティング&quot; ツールバーを表示/非表示にします。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igHtmlEditor({
+                showFormattingToolbar: false
+            });
+            
+            //Get
+            var showFormattingToolbar = $(".selector").igHtmlEditor("option", "showFormattingToolbar");
+            
+            //Set
+            $(".selector").igHtmlEditor("option", "showFormattingToolbar", true);
+      ]]></codeSamples>
+    </option>
+    <option name="showInsertObjectToolbar" type="bool" defValue="true">
+      <description>「オブジェクトの挿入」ツールバーを表示/非表示にします。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igHtmlEditor({
+                showInsertObjectToolbar: false
+            });
+            
+            //Get
+            var showInsertObjectToolbar = $(".selector").igHtmlEditor("option", "showInsertObjectToolbar");
+            
+            //Set
+            $(".selector").igHtmlEditor("option", "showInsertObjectToolbar", true);
+      ]]></codeSamples>
+    </option>
+    <option name="showTextToolbar" type="bool" defValue="true">
+      <description>「テキスト」ツールバーを表示/非表示にします。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igHtmlEditor({
+                showTextToolbar: false
+            });
+            
+            //Get
+            var showTextToolbar = $(".selector").igHtmlEditor("option", "showTextToolbar");
+            
+            //Set
+            $(".selector").igHtmlEditor("option", "showTextToolbar", true);
+      ]]></codeSamples>
+    </option>
+    <option name="toolbarSettings" type="array" elementType="object" defValue="[]">
+      <description>HTML エディター ツールバー リスト。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igHtmlEditor({
+                toolbarSettings: [
+                {
+                    name: "textToolbar",
+                    isExpanded: false
+                }]
+            });
+            
+            //Get
+            var toolbarSettings = $(".selector").igHtmlEditor("option", "toolbarSettings");
+      ]]></codeSamples>
+    </option>
+    <option name="value" type="string" defValue="">
+      <description>HTML エディター内に最初コンテンツとして描画するために使用されます。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igHtmlEditor({
+                value: "Hello World!"
+            });
+            
+            //Get
+            var value = $(".selector").igHtmlEditor("option", "value");
+            
+            //Set
+            $(".selector").igHtmlEditor("option", "value", "Hello World!1");
+      ]]></codeSamples>
+    </option>
+    <option name="width" type="enumeration" defValue="725">
+      <choices>
+        <type name="string">
+          <description>ウィジェットの幅をピクセル (px) またはパーセンテージ (%) に設定できます。</description>
+        </type>
+        <type name="number">
+          <description>ウィジェット幅は数値として設定できます。</description>
+        </type>
+      </choices>
+      <description>HTML エディターの幅。ピクセル、文字列 (px)、またはパーセンテージ (%) を数字で設定できます。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igHtmlEditor({
+                width: 700
+                //or
+                //width: "100%"
+            });
+            
+            // Get
+            var width = $(".selector").igHtmlEditor("option", "width");
+            
+            // Set
+            $(".selector").igHtmlEditor("option", "width", 300);
+      ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="actionExecuted" cancel="false">
+      <description>ツールバー項目がクリックされた後に発生するイベント。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igHtmlEditor({
+                actionExecuted: function (evt, ui) {...}
+            });
+            
+            //Delegate
+            $(document).delegate(".selector", "ightmleditoractionexecuted", function (evt, ui) {
+                //return reference to igHtmlEditor object
+                ui.owner
+                //return toolbar name
+                ui.toolbar;
+                //return action name
+                ui.actionName;
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="actionExecuting" cancel="true">
+      <description>ツールバー項目がクリックされる前に発生するイベント。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igHtmlEditor({
+                actionExecuting: function (evt, ui) {...}
+            });
+
+            //Delegate
+            $(document).delegate(".selector", "ightmleditoractionexecuting", function (evt, ui) {
+                //return reference to igHtmlEditor object
+                ui.owner
+                //return toolbar name
+                ui.toolbar;
+                //return action name
+                ui.actionName;
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="copy" cancel="false">
+      <description>キーボードのコピー アクションで発生するイベント。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igHtmlEditor({
+                copy: function (evt, ui) {...}
+            });
+            
+            //Delegate
+            $(document).delegate(".selector", "ightmleditorcopy", function (evt, ui) {
+                //return reference to igHtmlEditor object
+                ui.owner
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="cut" cancel="false">
+      <description>キーボードの切り取りアクションで発生するイベント。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igHtmlEditor({
+                cut: function (evt, ui) {...}
+            });
+            
+            //Delegate
+            $(document).delegate(".selector", "ightmleditorcut", function (evt, ui) {
+                //return reference to igHtmlEditor object
+                ui.owner
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="paste" cancel="false">
+      <description>キーボードの貼り付けアクションで発生するイベント。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igHtmlEditor({
+                paste: function (evt, ui) {...}
+            });
+
+            //Delegate
+            $(document).delegate(".selector", "ightmleditorpaste", function (evt, ui) {
+                //return reference to igHtmlEditor object
+                ui.owner
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="redo" cancel="false">
+      <description>キーボードのやり直しアクションで発生するイベント。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igHtmlEditor({
+                redo: function (evt, ui) {...}
+            });
+            
+            //Delegate
+            $(document).delegate(".selector", "ightmleditorredo", function (evt, ui) {
+                //return reference to igHtmlEditor object
+                ui.owner
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="rendered" cancel="false">
+      <description>HTML エディター ウィジェット全体がレンダリングされた後に発生するイベント。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igHtmlEditor({
+                rendered: function (evt, ui) {
+                    //return reference to igHtmlEditor object
+                    ui.owner
+                }
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="rendering" cancel="false">
+      <description>HTML エディター ウィジェットのレンダリングが完了する前に発生するイベント。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igHtmlEditor({
+                rendering: function (evt, ui) {
+                    //return reference to igHtmlEditor object
+                    ui.owner
+                }
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="toolbarCollapsed" cancel="false">
+      <description>ツールバーが縮小された後に発生するイベント。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igHtmlEditor({
+                toolbarCollapsed: function (evt, ui) {...}
+            });
+            
+            //Delegate
+            $(document).delegate(".selector", "ightmleditortoolbarcollapsed", function (evt, ui) {
+                //return reference to igHtmlEditor object
+                ui.owner
+                //return reference to toolbar object
+                ui.toolbar
+                //return reference to toolbar element object
+                ui.toolbarElement
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="toolbarCollapsing" cancel="true">
+      <description>ツールバーが縮小される前に発生するイベント。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igHtmlEditor({
+                toolbarCollapsing: function (evt, ui) {...}
+            });
+            
+            //Delegate
+            $(document).delegate(".selector", "ightmleditortoolbarcollapsing", function (evt, ui) {
+                //return reference to igHtmlEditor object
+                ui.owner
+                //return reference to toolbar object
+                ui.toolbar
+                //return reference to toolbar element object
+                ui.toolbarElement
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="toolbarExpanded" cancel="false">
+      <description>ツールバーが展開された後に発生するイベント。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igHtmlEditor({
+                toolbarExpanded: function (evt, ui) {...}
+            });
+            
+            //Delegate
+            $(document).delegate(".selector", "ightmleditortoolbarexpanded", function (evt, ui) {
+                //return reference to igHtmlEditor object
+                ui.owner
+                //return reference to toolbar object
+                ui.toolbar
+                //return reference to toolbar element object
+                ui.toolbarElement
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="toolbarExpanding" cancel="true">
+      <description>ツールバーが展開される前に発生するイベント。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igHtmlEditor({
+                toolbarExpanding: function (evt, ui) {...}
+            });
+            
+            //Delegate
+            $(document).delegate(".selector", "ightmleditortoolbarexpanding", function (evt, ui) {
+                //return reference to igHtmlEditor object
+                ui.owner
+                //return reference to toolbar object
+                ui.toolbar
+                //return reference to toolbar element object
+                ui.toolbarElement
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="undo" cancel="false">
+      <description>キーボードの取り消しアクションで発生するイベント。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igHtmlEditor({
+                undo: function (evt, ui) {...}
+            });
+            
+            //Delegate
+            $(document).delegate(".selector", "ightmleditorundo", function (evt, ui) {
+                //return reference to igHtmlEditor object
+                ui.owner
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="workspaceResized" cancel="false">
+      <description>Cancel = "false" イベントは、ワークスペースのサイズ変更の後に発生されます。</description>
+      <codeSamples>
+        <![CDATA[ 
+            //Initialize
+            $(".selector").igHtmlEditor({
+                workspaceResized: function (evt, ui) {...}
+            });
+            
+            //Delegate
+            $(document).delegate(".selector", "ightmleditorworkspaceresized", function (evt, ui) {
+                //return reference to igHtmlEditor object
+                ui.owner
+            });
+      ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="htmlEditor" value="ui-widget ui-widget-content ui-corner-all ui-ightmleditor ui-helper-clearfix">ウィジェット基本クラス css。</class>
+    <class name="htmlEditorContent" value="ui-ightmleditor-content">HTML エディター コンテンツ スタイル。</class>
+    <class name="pathFinder" value="ui-igpathfinder">HTML エディター DOM ナビゲーション ツールバー css。</class>
+    <class name="toolbarsContainer" value="ui-igtoolbars-holder">HTML エディター ツールバー スタイル。</class>
+    <class name="workspaceIframe" value="ui-widget-content">ワークスペース css。</class>
+  </classes>
+  <methods>
+    <method name="contentDocument">
+      <description>HTML エディターのコンテンツの編集可能な領域と関連されるドキュメント オブジェクトを返します。</description>
+      <codeSamples>
+        <![CDATA[
+            var htmlEditorDocument = $(".selector").igHtmlEditor("contentDocument");
+        ]]>
+      </codeSamples>
+      <returns returnType="object">HTML エディターのコンテンツの編集可能な領域と関連されるドキュメント オブジェクト。</returns>
+    </method>
+    <method name="contentEditable">
+      <description>この HTML エディターに関連する編集可能なコンテンツを返します。</description>
+      <codeSamples>
+        <![CDATA[
+            var htmlEditorContentEditable = $(".selector").igHtmlEditor("contentEditable");    
+        ]]>
+      </codeSamples>
+      <returns returnType="object">この HTML エディターに関連する編集可能なコンテンツ。</returns>
+    </method>
+    <method name="contentWindow">
+      <description>HTML エディターのコンテンツの編集可能な領域と関連されるウィンドウ オブジェクトを返します。</description>
+      <codeSamples>
+        <![CDATA[
+            var htmlEditorContentWindow = $(".selector").igHtmlEditor("contentWindow");
+        ]]>
+      </codeSamples>
+      <returns returnType="object">HTML エディターのコンテンツの編集可能な領域と関連されるウィンドウ オブジェクト。</returns>
+    </method>
+    <method name="destroy">
+      <description>ウィジェットを破棄します。</description>
+      <codeSamples><![CDATA[ 
+            $(".selector").igHtmlEditor("destroy");
+      ]]></codeSamples>
+    </method>
+    <method name="executeAction">
+      <description>htmleditor コマンドを実行します。</description>
+      <codeSamples><![CDATA[ 
+            $(".selector").igHtmlEditor("executeAction", "increasefontsize");
+            $(".selector").igHtmlEditor("executeAction", "bold");
+            $(".selector").igHtmlEditor("executeAction", "italic");
+            $(".selector").igHtmlEditor("executeAction", "underline");
+            $(".selector").igHtmlEditor("executeAction", "strikethrough");
+            $(".selector").igHtmlEditor("executeAction", "decreasefontsize");
+            $(".selector").igHtmlEditor("executeAction", "fontname", "Lucida Console");
+            $(".selector").igHtmlEditor("executeAction", "fontname", "Verdana");
+            $(".selector").igHtmlEditor("executeAction", "fontsize", "5");
+            $(".selector").igHtmlEditor("executeAction", "formatBlock", "h6");
+            $(".selector").igHtmlEditor("executeAction", "forecolor", "blue");
+            $(".selector").igHtmlEditor("executeAction", "backcolor", "red");
+            $(".selector").igHtmlEditor("executeAction", "justifyright");
+            $(".selector").igHtmlEditor("executeAction", "justifycenter");
+            $(".selector").igHtmlEditor("executeAction", "justifyleft");
+            $(".selector").igHtmlEditor("executeAction", "justifyfull");
+            $(".selector").igHtmlEditor("executeAction", "insertunorderedlist");
+            $(".selector").igHtmlEditor("executeAction", "insertorderedlist");
+            $(".selector").igHtmlEditor("executeAction", "outdent");
+            $(".selector").igHtmlEditor("executeAction", "indent");
+            
+            //Works on Internet Explorer only
+            $(".selector").igHtmlEditor("executeAction", "cut");
+            //Works on Internet Explorer only
+            $(".selector").igHtmlEditor("executeAction", "copy");
+            //Works on Internet Explorer only
+            $(".selector").igHtmlEditor("executeAction", "paste");
+      ]]></codeSamples>
+      <param name="actionName" type="string" optional="false">			コマンドの名前。</param>
+      <param name="args" type="object" optional="true">			コマンドの追加のパラメーター。</param>
+    </method>
+    <method name="getContent">
+      <description>HTML エディターのコンテンツを取得します。</description>
+      <codeSamples><![CDATA[ 
+            var plainContent = $(".selector").igHtmlEditor("getContent", "text");
+            var htmlContent = $(".selector").igHtmlEditor("getContent", "html");
+      ]]></codeSamples>
+      <param name="format" type="string" optional="false">				コンテンツを HTML またはプレーン テキストとして返します。値は「text」または「html」が可能です。</param>
+      <returns returnType="string">				エディターのコンテンツ。</returns>
+    </method>
+    <method name="insertAtCaret">
+      <description>提供したコンテンツをカレットの位置に挿入します。</description>
+      <codeSamples><![CDATA[
+			$(".selector").igHtmlEditor("insertAtCaret", "<div />");					
+	  ]]></codeSamples>
+      <param name="element" type="object" optional="false">HTML 文字列、DOM 要素、または jQuery オブジェクトを受けます。</param>
+    </method>
+    <method name="isDirty">
+      <description>エディター コンテンツが変更した場合に True を返します。変更なしの場合、False を返します。</description>
+      <codeSamples><![CDATA[ 
+            var isDirty = $(".selector").igHtmlEditor("isDirty");
+      ]]></codeSamples>
+    </method>
+    <method name="range">
+      <description>編集可能なコンテンツの現在範囲を表す Range オブジェクトを返します。</description>
+      <codeSamples><![CDATA[
+			var range = $(".selector").igHtmlEditor("range");
+	  ]]></codeSamples>
+      <returns returnType="object">編集可能なコンテンツの現在範囲を表す Range オブジェクトを返します。</returns>
+    </method>
+    <method name="resizeWorkspace">
+      <description>ワークスペースの高さをサイズ変更します。</description>
+      <codeSamples>
+        <![CDATA[ 
+        $(".selector").igHtmlEditor("resizeWorkspace");
+      ]]></codeSamples>
+    </method>
+    <method name="selection">
+      <description>編集可能なコンテンツの現在選択を表す Selection オブジェクトを返します。</description>
+      <codeSamples><![CDATA[
+			var selection = $(".selector").igHtmlEditor("selection");
+	  ]]></codeSamples>
+      <returns returnType="object">編集可能なコンテンツの現在選択を表す Selection オブジェクトを返します。</returns>
+    </method>
+    <method name="setContent">
+      <description>HTML エディターのコンテンツを設定します。</description>
+      <codeSamples><![CDATA[ 
+            $(".selector").igHtmlEditor("setContent", "Hello World!", "text");
+            $(".selector").igHtmlEditor("setContent", "<h1>Hello World!</h1>", "html");
+      ]]></codeSamples>
+      <param name="content" type="string" optional="false">			設定するコンテンツ。</param>
+      <param name="format" type="string" optional="false">			コンテンツ タイプ: 「text」または「html」。</param>
+    </method>
+    <method name="widget">
+      <description>ウィジェットがインスタンス化された要因を返します。</description>
+      <codeSamples><![CDATA[ 
+            var widget = $(".selector").igHtmlEditor("widget");
+      ]]></codeSamples>
+    </method>
+  </methods>
+</widget>

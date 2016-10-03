@@ -1,0 +1,173 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.OlapTableView" version="">
+  <overview>
+    <description>
+      A view that transforms the $.ig.OlapResult into a table. The view transforms the result during its creation and will not update if the result change. Everytime a new result is retrieved a new view should be created for it.
+    </description>
+    <screenshot src="images/clear.png" />
+    <codeSamples><![CDATA[
+<!doctype html>
+<html>
+<head>
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Combined Scripts -->
+    <script src="js/infragistics.core.js" type="text/javascript"></script>
+    <script src="js/infragistics.lob.js" type="text/javascript"></script>
+    <script type="text/javascript">
+        $.support.cors = true;                
+        $(function () {
+            var dataSource = new $.ig.OlapXmlaDataSource({
+                serverUrl: "http://sampledata.infragistics.com/olap/msmdpump.dll",
+                catalog: "Adventure Works DW Standard Edition",
+                cube: "Adventure Works",
+                rows: "[Date].[Calendar]",
+                measures: "[Measures].[Customer Count], [Measures].[Internet Order Count]"
+            });
+			
+            dataSource.initialize().done(function(metadataTree) {
+                // the result of the pre-loaded rows, columns, filters and measures is evaluated as part of initialization 
+                var result = dataSource.result();
+            
+                var viewSettings = {
+                    isParentInFrontForColumns: true,
+                    isParentInFrontForRows: true,
+                    compactRowHeaders: true,
+                    compactColumnHeaders: false
+                };
+            
+                var hasColumns = dataSource.columnAxis().length > 0;
+                var hasRows = dataSource.rowAxis().length > 0;
+
+                // create and initialize the table view
+                var tableView = new $.ig.OlapTableView(result, hasColumns, hasRows, viewSettings);
+                tableView.initialize();
+            
+                // obtain layout information about result's row and column headers and its data cells
+                var columnHeaders = this._tableView.columnHeaders();
+                var rowHeaders = this._tableView.rowHeaders();
+                var resultCells = tableView.resultCells();
+            });
+        });
+    </script>
+</head>
+<body>
+</body>
+</html>    
+    ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <link title="igOlapXmlaDataSource Overview" src="http://www.igniteui.com/help/igolapxmladatasource-overview" />
+      <link title="igOlapFlatDataSource Overview" src="http://www.igniteui.com/help/igolapflatdatasource-overview" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="options" type="object" defValue="{}">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <children>
+        <option name="hasColumns" type="bool" defValue="null">
+          <description>Optional="false" a value indicating whether the result has one or more hierarchies in the columns.</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="hasRows" type="bool" defValue="null">
+          <description>Optional="false" a value indicating whether the result has one or more hierarchies in the rows.</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="result" type="object" defValue="null">
+          <description>Optional="false" an object of type $.ig.OlapResult.</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="viewSettings" type="object" defValue="{}">
+          <description>Optional="false" an object containing the table view configuration options as properties.</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+          <children>
+            <option name="compactColumnHeaders" type="bool" defValue="false">
+              <description>Optional="false" value indicating wheter the column headers should be arranged for compact header layout - each hieararchy is in a single row.</description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+            </option>
+            <option name="compactRowHeaders" type="bool" defValue="true">
+              <description>Optional="false" value indicating wheter the row headers should be arranged for compact header layout - each hieararchy is in a single row.</description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+            </option>
+            <option name="isParentInFrontForColumns" type="bool" defValue="false">
+              <description>Optional="false" a value indicating whether parent for columns is in front of its children.<![CDATA[<br/>]]>                If set to true the query set sorts members in a level in their natural order. Their natural order is the default ordering of the members along the hierarchy when no other sort conditions are specified. <![CDATA[<br/>]]>                Child members immediately follow their parent members.<![CDATA[<br/>]]>                If set to false the query set sorts the members in a level using a post-natural order. In other words, child members precede their parents.</description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+            </option>
+            <option name="isParentInFrontForRows" type="bool" defValue="true">
+              <description>Optional="false" a value indicating whether parent for rows is in front of its children.<![CDATA[<br/>]]>                If set to true the query set sorts members in a level in their natural order. Their natural order is the default ordering of the members along the hierarchy when no other sort conditions are specified. <![CDATA[<br/>]]>                Child members immediately follow their parent members.<![CDATA[<br/>]]>                If set to false the query set sorts the members in a level using a post-natural order. In other words, child members precede their parents.</description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+            </option>
+          </children>
+        </option>
+      </children>
+    </option>
+  </options>
+  <methods>
+    <method name="appliedColumnSortDirections">
+      <description>Returns the column sort direction items, which were applied during the $.ig.OlapTableView initialization.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="array">An array of column sort direction items, which are applied to the sorted $.ig.OlapTableView result.</returns>
+    </method>
+    <method name="appliedLevelSortDirections">
+      <description>Returns the level sort direction items, which were applied during the $.ig.OlapTableView initialization.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="array">An array of level sort direction items, which are applied to the sorted $.ig.OlapTableView result.</returns>
+    </method>
+    <method name="appliedSortDirectionsMap">
+      <description>Returns a javascript object, which maps the applied level sort directions to the axis name, hierarchy index in the axis and the level depth.<![CDATA[<br/>]]>It is used internally to determine, which $.ig.OlapTableViewHeaderCell needs to display a sorting indicator in the user interface.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="object">An object, which maps the applied sort.</returns>
+    </method>
+    <method name="columnHeaders">
+      <description>Returns the table column headers.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="array">An array of objects of type $.ig.OlapTableViewHeaderCell.</returns>
+    </method>
+    <method name="columnSortDirections">
+      <description>Gets or sets the column sort direction items, which will be applied when the $.ig.OlapTableView is initialized.<![CDATA[<br/>]]>- tupleIndex (number): specifies the index of the tuple, which corresponds to a column in the column axis.<![CDATA[<br/>]]>- sortDirection (string: ascending|descending): indicates the sort direction for the column. The allowed values are 'ascending' (default) and 'descending'.<![CDATA[<br/>]]>- comparer (function): an optional function, which will be used to compare the cells from the column. The function should return a number:<![CDATA[<br/>]]>1. If Cell1 &amp;lt;  Cell2, return a value lower than 0.<![CDATA[<br/>]]>2. If Cell1 == Cell2, return 0.<![CDATA[<br/>]]>3. If Cell1 &amp;gt; Cell2, return a value greater than 0.<![CDATA[<br/>]]>.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="columnSortDirections" type="array" optional="true">An array of objects, which have the following properties:.</param>
+      <returns returnType="array">An array of objects, which hold information for the column sort directions that will be applied when the $.ig.OlapTableView is initialized.</returns>
+    </method>
+    <method name="initialize">
+      <description>Initializes the table view object as its rowHeaders, columnHeaders and resultCells are created for the result object the table view is related to.<![CDATA[<br/>]]>Applies the items from the columnSortDirections and levelDortDirections to produce the sorted result.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="levelSortDirections">
+      <description>Gets or sets the level sort direction items, which will be applied when the $.ig.OlapTableView is<![CDATA[<br/>]]>- levelUniqueName (string): the name of the level to be sorted.<![CDATA[<br/>]]>- sortDirection (string: ascending|descending): indicates the sort direction for the level. The allowed values are 'ascending' (default) and 'descending'.<![CDATA[<br/>]]>- sortBehavior (string:alphabetical|system): indicates the type of sorting to be applied. The allowed values are 'alphabetical' (default) and 'system'.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="levelSortDirections" type="array" optional="true">An array of objects, which have the following properties:.</param>
+      <returns returnType="array">An array of objects, which hold information for the level sort directions that will be applied when the $.ig.OlapTableView is initialized.</returns>
+    </method>
+    <method name="result">
+      <description>Returns the sorted $.ig.OlapResult object.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="object">An objects of type $.ig.OlapResult.</returns>
+    </method>
+    <method name="resultCells">
+      <description>Returns the table result cells ordered as if the grid is iterated row by row.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="array">An array of objects of type $.ig.OlapTableViewResultCell.</returns>
+    </method>
+    <method name="rowHeaders">
+      <description>Returns the table row headers.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="array">An array of objects of type $.ig.OlapTableViewHeaderCell.</returns>
+    </method>
+    <method name="viewSettings">
+      <description>Returns the configuration object this table view is created with.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="object">An object containing the table view configuration options as properties as decribed in table view constructor.</returns>
+    </method>
+  </methods>
+</class>

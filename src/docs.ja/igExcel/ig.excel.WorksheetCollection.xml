@@ -1,0 +1,115 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.WorksheetCollection" version="">
+  <overview>
+    <description>ワークブック内のワークシートのコレクション。</description>
+    <seealsos>
+      <seealso type="ig.excel.Worksheet" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="add" overloadId="0">
+      <description><![CDATA[新しい <a href="ig.excel.Worksheet.html">Worksheet</a> を作成してコレクションに追加します。]]></description>
+      <remarks><![CDATA[<p class="body">
+    ワークブックにワークシートが最初からない場合、新しく追加されたワークシートは、ワークブックの選択されたワークシートになります。これはワークブックの <a href="ig.excel.WindowOptions.html#methods:selectedWorksheet.0">WindowOptions.selectedWorksheet</a> を設定することでより多くのワークシートを追加後に変更できます。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">名前は null または空です。</exception>
+        <exception name="ig.ArgumentException">name は無効な文字を含みます:  ':'、'\'、'/'、'?'、'*'、'['、または ']'。</exception>
+        <exception name="ig.ArgumentException">name は 31 文字を超えています。</exception>
+        <exception name="ig.ArgumentException">name は、他のワークシートの名前として使用されます（ワークシート名は大文字と小文字を区別せずに比較されます）。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">新しいワークシートを指定するための名前。</param>
+      <returns returnType="ig.excel.Worksheet">指定した名前で作成したワークシート。</returns>
+    </method>
+    <method name="clear">
+      <description>このコレクションからすべてのワークシートをクリアします。</description>
+      <remarks><![CDATA[<p class="body">
+    <a href="ig.excel.Workbook.html#methods:namedReferences.0">Workbook.namedReferences</a> コレクションの <a href="ig.excel.NamedReference.html">NamedReference</a> インスタンスのなかに削除範囲に含まれるワークシートを持つインスタンスがある場合、そうしたインスタンスは <a href="ig.excel.Workbook.html">Workbook</a> から削除されます。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="contains">
+      <description>ワークシートがコレクションにあるかどうかを決定します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="worksheet" type="ig.excel.Worksheet" optional="false">このコレクションで見つけ出すワークシート。</param>
+      <returns returnType="boolean">ワークシートが見つかった場合は True、そうでなければ False。</returns>
+    </method>
+    <method name="count">
+      <description>このコレクション内のワークシートの数を取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">このコレクション内のワークシートの数。</returns>
+    </method>
+    <method name="exists">
+      <description>指定した名前がコレクション内に存在するかどうかを決定します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">検索するワークシートの名前名前は大文字と小文字を区別せずに比較されます。</param>
+      <returns returnType="boolean">指定された名前のワークシートが見つかった場合は True、そうでなければ False。</returns>
+    </method>
+    <method name="indexOf">
+      <description>コレクション内の指定したワークシートのインデックスを取得します。</description>
+      <seealsos>
+        <seealso type="ig.excel.Worksheet" method="index" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="worksheet" type="ig.excel.Worksheet" optional="false">インデックスを取得するためのワークシ―ト。</param>
+      <returns returnType="number">コレクション内の指定したワークシートのインデックス。</returns>
+    </method>
+    <method name="item">
+      <description>指定したインデックスでワークシートを取得します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[インデックスは 0 未満であるか、または、インデックスが <a href="ig.excel.WorksheetCollection.html#methods:count">WorksheetCollection.count</a> 以上です。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">取得するワークシートの 0 から始まるインデックス。</param>
+      <returns returnType="ig.excel.Worksheet">指定されたインデックスにあるワークシート。</returns>
+    </method>
+    <method name="item">
+      <description>指定した名前を持つワークシートを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    ワークシート名は大文字と小文字を区別せずに比較されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Worksheet" method="name" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">指定した名前のワークシートはコレクションに存在しません。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">取得するワークシートの名前。</param>
+      <returns returnType="ig.excel.Worksheet">指定した名前付きのワークシート。</returns>
+    </method>
+    <method name="remove">
+      <description>指定したワークシートをコレクションから削除します。</description>
+      <remarks><![CDATA[<p class="body">
+    <a href="ig.excel.Workbook.html#methods:namedReferences.0">Workbook.namedReferences</a> コレクションの <a href="ig.excel.NamedReference.html">NamedReference</a> インスタンスのなかにスコープとして削除するワークシートを持つインスタンスがある場合、そうしたインスタンスは <a href="ig.excel.Workbook.html">Workbook</a> から削除されます。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="worksheet" type="ig.excel.Worksheet" optional="false">コレクションから削除するワークシート。</param>
+      <returns returnType="boolean">ワークシートがコレクションから問題なく削除された場合は True、ワークシートがコレクションに存在しなかった場合は False。</returns>
+    </method>
+    <method name="removeAt">
+      <description>指定したインデックスにあるワークシートをコレクションから削除します。</description>
+      <remarks><![CDATA[<p class="body">
+    <a href="ig.excel.Workbook.html#methods:namedReferences.0">Workbook.namedReferences</a> コレクションの <a href="ig.excel.NamedReference.html">NamedReference</a> インスタンスのなかにスコープとして削除するワークシートを持つインスタンスがある場合、そうしたインスタンスは <a href="ig.excel.Workbook.html">Workbook</a> から削除されます。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[インデックスは 0 未満であるか、または、インデックスが <a href="ig.excel.WorksheetCollection.html#methods:count">WorksheetCollection.count</a> 以上です。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">コレクションから削除するワークシートのインデックス。</param>
+    </method>
+  </methods>
+</class>

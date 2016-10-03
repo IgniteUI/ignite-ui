@@ -1,0 +1,130 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.WorksheetProtection" version="">
+  <overview>
+    <description>関連付けられた Worksheet が保護される場合に無効になる変更のタイプについての情報を提供します。</description>
+    <remarks>
+      <![CDATA[<p class="body">Worksheet が保護される場合、保護されていないセルのコンテンツはエンド ユーザーによって編集可能です。セルの保護を解除するには、<a href="ig.excel.IWorksheetCellFormat.html#methods:locked.0">IWorksheetCellFormat.locked</a> プロパティを False に変更します。保護されていないセルはすべてのユーザーによって編集可能です。<a href="ig.excel.WorksheetProtection.html#methods:allowedEditRanges.0">WorksheetProtection.allowedEditRanges</a> を使用してセルの保護も解除できます。これは、オプションでその他のパスワードによって保護されるセルの範囲を定義する <a href="ig.excel.WorksheetProtectedRange.html">WorksheetProtectedRange</a> インスタンスのコレクションです。その他のセルの場合、最初に Worksheet の保護を解除する必要があります。 
+    <a href="ig.excel.Worksheet.html#methods:unprotect">Worksheet.unprotect</a> メソッドを使用してコードで Worksheet の保護を解除できます。</p>
+    <p class="body"><a href="ig.excel.WorksheetProtection.html#methods:selectionMode.0">WorksheetProtection.selectionMode</a> プロパティは、Worksheet が保護された場合、エンド ユーザーが選択可能なセルを制御します。このプロパティは、Worksheet を保護する前、または保護した後に設定できます。</p>
+    <p class="body">このクラスの複数のプロパティは読み取り専用です (<a href="ig.excel.WorksheetProtection.html#methods:allowDeletingColumns">WorksheetProtection.allowDeletingColumns</a> など)。このプロパティの状態は、Worksheet が保護されたときにオプションで設定されます (<a href="ig.excel.Worksheet.html#methods:protect">Worksheet.protect</a> メソッドの使用など)。 
+    返します。</p>]]></remarks>
+    <seealsos>
+      <seealso type="ig.excel.Worksheet" method="hasProtectionPassword" />
+      <seealso type="ig.excel.Worksheet" method="isProtected" />
+      <seealso type="ig.excel.Worksheet" method="protection" />
+      <seealso type="ig.excel.Worksheet" method="protect" />
+      <seealso type="ig.excel.Worksheet" method="unprotect" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="allowDeletingColumns">
+      <description>列の削除が保護されたワークシートで許可されるかどうかを示すブール値を返します。</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetProtection" method="allowDeletingRows" />
+        <seealso type="ig.excel.WorksheetProtection" method="allowInsertingColumns" />
+        <seealso type="ig.excel.WorksheetProtection" method="allowInsertingRows" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="allowDeletingRows">
+      <description>行の削除が保護されたワークシートで許可されるかどうかを示すブール値を返します。</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetProtection" method="allowDeletingColumns" />
+        <seealso type="ig.excel.WorksheetProtection" method="allowInsertingColumns" />
+        <seealso type="ig.excel.WorksheetProtection" method="allowInsertingRows" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="allowedEditRanges" overloadId="0">
+      <description><![CDATA[保護されたワークシートで編集可能なロックされたセルの範囲を定義する <a href="ig.excel.WorksheetProtectedRange.html">WorksheetProtectedRange</a> インスタンスのコレクションを返します。]]></description>
+      <remarks><![CDATA[<p class="body">Worksheet が保護される場合、<a href="ig.excel.IWorksheetCellFormat.html#methods:locked.0">IWorksheetCellFormat.locked</a> プロパティが False に設定されるセルのみは編集可能です。すべてのその他のセルはデフォルトで編集できません。このコレクションによってセルまたはセルの範囲を編集可能に設定できます。 
+    <a href="ig.excel.WorksheetProtectedRange.html">WorksheetProtectedRange</a> インスタンスは対象の範囲を指定し、オプションで範囲のロックを解除するパスワードも指定します。</p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="allowedEditRanges" overloadId="1">
+      <description>コレクション内の指定したインデックスにある範囲を取得します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[インデックスは 0 未満であるか、または、インデックスが <a href="ig.excel.WorksheetProtectedRangeCollection.html#methods:count">WorksheetProtectedRangeCollection.count</a> 以上です。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">取得する範囲の 0 から始まるインデックス。</param>
+      <returns returnType="ig.excel.WorksheetProtectedRange">指定されたインデックスにある範囲。</returns>
+    </method>
+    <method name="allowEditObjects">
+      <description>ワークシートが保護される場合、図形、コメント、チャート、コントロールなどのオブジェクトを作成するか、変更するかどうかを示すブール値を返します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="allowEditScenarios">
+      <description>ワークシートが保護される場合、既存のシナリオが保護されるかどうかを示すブール値を返します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="allowFiltering">
+      <description>ユーザーがワークシートが保護された前に作成された自動フィルターを使用するかどうかを示すブール値を返します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="allowFormattingCells">
+      <description>保護されたワークシートでセルの書式設定を変更できるかどうかを示すブール値を返します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="allowFormattingColumns">
+      <description>保護されたワークシートで幅または表示状態などの列情報を変更できるかどうかを示すブール値を返します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="allowFormattingRows">
+      <description>保護されたワークシートで高さまたは表示状態などの行情報を変更できるかどうかを示すブール値を返します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="allowInsertingColumns">
+      <description>保護されたワークシートで列を挿入できるかどうかを示すブール値を返します。</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetProtection" method="allowDeletingColumns" />
+        <seealso type="ig.excel.WorksheetProtection" method="allowDeletingRows" />
+        <seealso type="ig.excel.WorksheetProtection" method="allowInsertingRows" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="allowInsertingHyperlinks">
+      <description>保護されたワークシートでロックされていないセルにハイパーリンクを挿入できるかどうかを示すブール値を返します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="allowInsertingRows">
+      <description>保護されたワークシートで行を挿入できるかどうかを示すブール値を返します。</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetProtection" method="allowDeletingColumns" />
+        <seealso type="ig.excel.WorksheetProtection" method="allowInsertingColumns" />
+        <seealso type="ig.excel.WorksheetProtection" method="allowDeletingRows" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="allowSorting">
+      <description>並べ替えが保護されたワークシートで許可されるかどうかを示すブール値を返します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="allowUsingPivotTables">
+      <description>保護されたワークシートでピボット テーブルを変更できるかどうかを示すブール値を返します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="selectionMode" overloadId="0">
+      <description>関連付けられた Worksheet が保護された場合、セル選択が影響される方法を示す列挙体を返します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="selectionMode" overloadId="1">
+      <description>関連付けられた Worksheet が保護された場合、セル選択が影響される方法を示す列挙体を設定します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.WorksheetProtectedSelectionMode" optional="false">
+      </param>
+    </method>
+  </methods>
+</class>

@@ -1,0 +1,132 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8" />
+    <title>Infragistics jQuery Client Grid - igGridFiltering QUnit tests  </title>
+    <link id="Link1" type="text/css" href="../../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
+	
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/jquery/dist/jquery.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/jquery-tmpl/jquery.tmpl.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/jquery-ui/jquery-ui.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.js"></script>
+	
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.datasource-ja.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.editors-ja.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-ja.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.popover-ja.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.notifier-ja.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.editors-ja.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.shared.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.datasource.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.popover.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.notifier.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.editors.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.templating.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.framework.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.sorting.js"></script>
+    <script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.filtering.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.resizing.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.paging.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.hiding.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.shared.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.featurechooser.js"></script>
+    <style type="text/css">
+        body {
+            font-size: 0.75em;
+        }
+    </style>
+
+    <script type="text/javascript">
+        $(function () {
+            module("igGridFilteringJAResources", {
+                setup: function () {
+                    $("#grid1").igGrid({
+                        autoGenerateColumns: false,
+                        autoCommit: true,
+                        primaryKey: "_rowId",
+                        columns: [
+                            { "key": "_rowId", "headerText": "PK", "dataType": "number", "hidden": true },
+                            { "key": "colA", "headerText": "列A", "dataType": "string" },
+                            { "key": "colB", "headerText": "列B", "dataType": "string" },
+                            { "key": "colC", "headerText": "列C", "dataType": "string" },
+							{ "key": "colD", "headerText": "列D", "dataType": "bool", "format": "checkbox" },
+                            { "key": "button", "headerText": "レコード更新", "dataType": "string", unboud: true, "template": "<input type=\"button\" value=\"更新\" data-rowId=\"${_rowId}\" class=\"rx-button\"></input>" },
+                        ],
+                        dataSource: [
+							{ "_rowId": 1, "colA": "text1", "colB": "text2", "colC": "text3", "colD": false },
+							{ "_rowId": 2, "colA": "text1", "colB": "text2", "colC": "text3", "colD": false },
+							{ "_rowId": 3, "colA": "text1", "colB": "text2", "colC": "text3", "colD": true },
+							{ "_rowId": 4, "colA": "text1", "colB": "text2", "colC": "text3", "colD": true },
+							{ "_rowId": 5, "colA": "text1", "colB": "text2", "colC": "text3", "colD": true }
+                        ],
+                        features: [
+                            {
+                                name: "Filtering"
+                            }
+                        ]
+                    });
+                },
+                teardown: function () {
+                    $("#grid1").igGrid("destroy");
+                }
+            });
+
+            var testID_1 = "Test grid filtering with ja resources";
+            var testID_2 = "Test editors null text after clearing all filters";
+            var testID_3 = "Test title of filtering button for bool column";
+            var testID_4 = "Test text in filter row of boolean column";
+
+            test(testID_1, function () {
+                $("#grid1").igGridFiltering("filter", ([{ fieldName: "colB", expr: "t", cond: "contains", logic: "OR" }]));
+                equal($("#grid1_dd_colB_button").attr("title"), "適用済みのフィルター: ～を含む", "Tooltips are correct");
+            });
+
+            test(testID_2, function () {
+                var valueBeforeClearingAllFilters = $($(".ui-iggrid-filtereditor")[1]).val(), valueAfterClearingAllFilters;
+                // displaying filtering drop down menu in order to select Clear All option
+                $("#grid1_dd_colB").toggle();
+                $("#grid1_dd_colB ul li:visible").first().mousedown();
+                $("#grid1_dd_colB").toggle();
+                valueAfterClearingAllFilters = $($(".ui-iggrid-filtereditor")[1]).val();
+                equal(valueBeforeClearingAllFilters, valueAfterClearingAllFilters, "Null value text for the filtering editors is correct.");
+            });
+
+			test(testID_3, function () {
+				$("#grid1").igGridFiltering("filter", ([{ fieldName: "colD", cond: "false" }]));
+				equal($("#grid1_dd_colD_button").attr("title"), "適用済みのフィルター: False",
+					"The title of the filtering button for bool column should be correct");
+			});
+
+            //bug 219704 - Text in filter Row is not localized for bool values
+			test(testID_4, function () {
+			    $("#grid1").igGridFiltering("filter", ([{ fieldName: "colD", cond: "true" }]));
+			    equal($(".ui-igedit-input.ui-iggrid-filtereditor")[3].value, $.ig.GridFiltering.locale.trueLabel, "");
+			});
+        });
+    </script>
+    <script type="text/javascript" src="../../testswarm/inject.js"></script>
+</head>
+<body>
+    <div style="float:right;width:400px;overflow:auto;">
+        <h1 id="qunit-header">Test results</h1>
+        <h2 id="qunit-banner"></h2>
+        <h2 id="qunit-userAgent"></h2>
+        <ol id="qunit-tests"></ol>
+    </div>
+
+    Local Filtering with JA Resources
+   <table id="grid1"></table>
+
+
+   
+
+
+</body>
+</html>

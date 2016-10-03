@@ -1,0 +1,388 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.DisplayOptions" version="">
+  <overview>
+    <description>Abstract base class which exposes the various display options available for a worksheet which can be 
+    saved with both a worksheet and a custom view.</description>
+    <remarks><![CDATA[<p class="body">
+    This class provides a way to control how a worksheet is displayed when it is viewed in Microsoft Excel.
+    </p>]]></remarks>
+    <seealsos>
+      <seealso type="ig.excel.CustomViewDisplayOptions" />
+      <seealso type="ig.excel.WorksheetDisplayOptions" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="clearSelection">
+      <description>Removes any saved selection information.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="frozenPaneSettings">
+      <description>Gets the settings which control the frozen panes in the worksheet.</description>
+      <remarks><![CDATA[<p class="body">
+    For these settings to be saved in the workbook file, <a href="ig.excel.DisplayOptions.html#methods:panesAreFrozen.0">DisplayOptions.panesAreFrozen</a> must be True.
+    </p>
+    <p class="note">
+    <B>Note:</B> Frozen and unfrozen panes cannot be used simultaneously, so depending on whether the panes are 
+    frozen or unfrozen, these settings may not be used.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.DisplayOptions" method="panesAreFrozen" overloadId="0" />
+        <seealso type="ig.excel.DisplayOptions" method="unfrozenPaneSettings" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.FrozenPaneSettings">The settings which control the frozen panes in the worksheet..</returns>
+    </method>
+    <method name="gridlineColor" overloadId="0">
+      <description>Gets the color of the gridlines on the worksheet.</description>
+      <remarks><![CDATA[<p class="body">
+    If the workbook is using a standard palette, the color set may be changed if it is not in the palette.
+    In this case, the closest color in the standard palette will be used.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">The workbook is using a custom palette and setting this color would cause the custom palette to use 
+    too many colors.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">The color of the gridlines on the worksheet.</returns>
+    </method>
+    <method name="gridlineColor" overloadId="1">
+      <description>Sets the color of the gridlines on the worksheet.</description>
+      <remarks><![CDATA[<p class="body">
+    If the workbook is using a standard palette, the color set may be changed if it is not in the palette.
+    In this case, the closest color in the standard palette will be used.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">The workbook is using a custom palette and setting this color would cause the custom palette to use 
+    too many colors.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+      </param>
+      <returns returnType="string">The color of the gridlines on the worksheet.</returns>
+    </method>
+    <method name="panesAreFrozen" overloadId="0">
+      <description>Gets the value which indicates if the panes in the worksheet are frozen.</description>
+      <remarks><![CDATA[<p class="body">
+    Depending on the value of this property, either the <a href="ig.excel.DisplayOptions.html#methods:frozenPaneSettings">DisplayOptions.frozenPaneSettings</a> or the
+    <a href="ig.excel.DisplayOptions.html#methods:unfrozenPaneSettings">DisplayOptions.unfrozenPaneSettings</a> will be used for the worksheet. The unused settings are 
+    ignored and are not saved with the workbook stream.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.DisplayOptions" method="frozenPaneSettings" />
+        <seealso type="ig.excel.DisplayOptions" method="unfrozenPaneSettings" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">The value which indicates if the panes in the worksheet are frozen.</returns>
+    </method>
+    <method name="panesAreFrozen" overloadId="1">
+      <description>Sets the value which indicates if the panes in the worksheet are frozen.</description>
+      <remarks><![CDATA[<p class="body">
+    Depending on the value of this property, either the <a href="ig.excel.DisplayOptions.html#methods:frozenPaneSettings">DisplayOptions.frozenPaneSettings</a> or the
+    <a href="ig.excel.DisplayOptions.html#methods:unfrozenPaneSettings">DisplayOptions.unfrozenPaneSettings</a> will be used for the worksheet. The unused settings are 
+    ignored and are not saved with the workbook stream.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.DisplayOptions" method="frozenPaneSettings" />
+        <seealso type="ig.excel.DisplayOptions" method="unfrozenPaneSettings" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+      <returns returnType="boolean">The value which indicates if the panes in the worksheet are frozen.</returns>
+    </method>
+    <method name="reset">
+      <description>Resets the display options to their default settings.</description>
+      <remarks><![CDATA[<p class="body">
+    The defaults used for each setting are the same defaults with which Microsoft Excel creates a blank worksheet.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="resetCore">
+      <description>Resets the display options to their default settings.</description>
+      <remarks><![CDATA[<p class="body">
+    The defaults used for each setting are the same defaults with which Microsoft Excel creates a blank worksheet.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="showExpansionIndicatorBelowGroupedRows" overloadId="0">
+      <description>Gets the value which indicates whether the expansion indicators should be shown below grouped, 
+    or indented rows.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="showExpansionIndicatorBelowGroupedRows" overloadId="1">
+      <description>Sets the value which indicates whether the expansion indicators should be shown below grouped, 
+    or indented rows.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+    </method>
+    <method name="showExpansionIndicatorToRightOfGroupedColumns" overloadId="0">
+      <description>Gets the value which indicates whether the expansion indicators should be shown to the right of 
+    grouped, or indented rows.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="showExpansionIndicatorToRightOfGroupedColumns" overloadId="1">
+      <description>Sets the value which indicates whether the expansion indicators should be shown to the right of 
+    grouped, or indented rows.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+    </method>
+    <method name="showFormulasInCells" overloadId="0">
+      <description>Gets the value which indicates whether formulas are shown in cells.</description>
+      <remarks><![CDATA[<p class="body">
+    If this value is True, the formula string will be displayed in the cell. If the value is
+    False, the result of the formula will be displayed in the cell.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">The value which indicates whether formulas are shown in cells.</returns>
+    </method>
+    <method name="showFormulasInCells" overloadId="1">
+      <description>Sets the value which indicates whether formulas are shown in cells.</description>
+      <remarks><![CDATA[<p class="body">
+    If this value is True, the formula string will be displayed in the cell. If the value is
+    False, the result of the formula will be displayed in the cell.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+      <returns returnType="boolean">The value which indicates whether formulas are shown in cells.</returns>
+    </method>
+    <method name="showGridlines" overloadId="0">
+      <description>Gets the value which indicates whether gridlines are shown between cells.</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="printGridlines" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">The value which indicates whether gridlines are shown between cells.</returns>
+    </method>
+    <method name="showGridlines" overloadId="1">
+      <description>Sets the value which indicates whether gridlines are shown between cells.</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="printGridlines" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+      <returns returnType="boolean">The value which indicates whether gridlines are shown between cells.</returns>
+    </method>
+    <method name="showOutlineSymbols" overloadId="0">
+      <description>Gets the value which indicates whether outline symbols are shown for outlined columns and rows.</description>
+      <remarks><![CDATA[<p class="body">
+    If the outline symbols are displayed, they provide a visual representation of the outline levels or rows 
+    and columns in Microsoft Excel.  In addition, the outline symbols include the expansion indicators which
+    allow for the expanding and collapsing of outline groups.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.RowColumnBase" method="outlineLevel" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">The value which indicates whether outline symbols are shown for outlined columns and rows.</returns>
+    </method>
+    <method name="showOutlineSymbols" overloadId="1">
+      <description>Sets the value which indicates whether outline symbols are shown for outlined columns and rows.</description>
+      <remarks><![CDATA[<p class="body">
+    If the outline symbols are displayed, they provide a visual representation of the outline levels or rows 
+    and columns in Microsoft Excel.  In addition, the outline symbols include the expansion indicators which
+    allow for the expanding and collapsing of outline groups.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.RowColumnBase" method="outlineLevel" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+      <returns returnType="boolean">The value which indicates whether outline symbols are shown for outlined columns and rows.</returns>
+    </method>
+    <method name="showRowAndColumnHeaders" overloadId="0">
+      <description>Gets the value which indicates whether to display row and column headers.</description>
+      <remarks><![CDATA[<p class="body">
+    The row and column headers show the identifier of the row or column. They also allow the user to easily select
+    all cells in a row or column by clicking them.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="printRowAndColumnHeaders" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">The value which indicates whether to display row and column headers.</returns>
+    </method>
+    <method name="showRowAndColumnHeaders" overloadId="1">
+      <description>Sets the value which indicates whether to display row and column headers.</description>
+      <remarks><![CDATA[<p class="body">
+    The row and column headers show the identifier of the row or column. They also allow the user to easily select
+    all cells in a row or column by clicking them.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="printRowAndColumnHeaders" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+      <returns returnType="boolean">The value which indicates whether to display row and column headers.</returns>
+    </method>
+    <method name="showRulerInPageLayoutView" overloadId="0">
+      <description>Gets the value which indicates whether to show rulers in the page layout view.</description>
+      <remarks><![CDATA[<p class="body">
+    When this value is True, one ruler will display above the column headers of the active page
+    in page layout view. Another ruler will also display before the row headers of the active page.
+    </p>
+    <p class="note">
+    <b>Note:</b> This property will only affect the worksheet view if the <a href="ig.excel.DisplayOptions.html#methods:view.0">DisplayOptions.view</a> is 
+    PageLayout.
+    </p>
+    <p class="note">
+    <b>Note:</b> The <a href="ig.excel.WorksheetView.html">WorksheetView</a> value of PageLayout is only supported in Excel 2007. 
+    If a worksheet with that View is viewed in earlier versions of Microsoft Excel, the view will 
+    default to Normal view.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.DisplayOptions" method="view" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">The value which indicates whether to show rulers in the page layout view.</returns>
+    </method>
+    <method name="showRulerInPageLayoutView" overloadId="1">
+      <description>Sets the value which indicates whether to show rulers in the page layout view.</description>
+      <remarks><![CDATA[<p class="body">
+    When this value is True, one ruler will display above the column headers of the active page
+    in page layout view. Another ruler will also display before the row headers of the active page.
+    </p>
+    <p class="note">
+    <b>Note:</b> This property will only affect the worksheet view if the <a href="ig.excel.DisplayOptions.html#methods:view.0">DisplayOptions.view</a> is 
+    PageLayout.
+    </p>
+    <p class="note">
+    <b>Note:</b> The <a href="ig.excel.WorksheetView.html">WorksheetView</a> value of PageLayout is only supported in Excel 2007. 
+    If a worksheet with that View is viewed in earlier versions of Microsoft Excel, the view will 
+    default to Normal view.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.DisplayOptions" method="view" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+      <returns returnType="boolean">The value which indicates whether to show rulers in the page layout view.</returns>
+    </method>
+    <method name="showZeroValues" overloadId="0">
+      <description>Gets the value which indicates whether zero values are shown in cells.</description>
+      <remarks><![CDATA[<p class="body">
+    If this value is True, cells with a value of zero will display their values; otherwise,
+    those cells will display as blanks.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">The value which indicates whether zero values are shown in cells.</returns>
+    </method>
+    <method name="showZeroValues" overloadId="1">
+      <description>Sets the value which indicates whether zero values are shown in cells.</description>
+      <remarks><![CDATA[<p class="body">
+    If this value is True, cells with a value of zero will display their values; otherwise,
+    those cells will display as blanks.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+      <returns returnType="boolean">The value which indicates whether zero values are shown in cells.</returns>
+    </method>
+    <method name="unfrozenPaneSettings">
+      <description>Gets the settings which control the unfrozen panes in the worksheet.</description>
+      <remarks><![CDATA[<p class="body">
+    For these settings to be saved in the workbook file, <a href="ig.excel.DisplayOptions.html#methods:panesAreFrozen.0">DisplayOptions.panesAreFrozen</a> must be False.
+    </p>
+    <p class="note">
+    <B>Note:</B> Frozen and unfrozen panes cannot be used simultaneously, so depending on whether the panes are 
+    frozen or unfrozen, these settings may not be used.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.DisplayOptions" method="panesAreFrozen" overloadId="0" />
+        <seealso type="ig.excel.DisplayOptions" method="frozenPaneSettings" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.UnfrozenPaneSettings">The settings which control the unfrozen panes in the worksheet.</returns>
+    </method>
+    <method name="view" overloadId="0">
+      <description>Gets the current view of the worksheet.</description>
+      <remarks><![CDATA[<p class="body">
+    The view determines the overall display of the worksheet in Microsoft Excel.
+    </p>
+    <p class="note">
+    <b>Note:</b> The <a href="ig.excel.WorksheetView.html">WorksheetView</a> value of PageLayout is only supported in Excel 2007. 
+    If a worksheet with that View is viewed in earlier versions of Microsoft Excel, the view will 
+    default to Normal view.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.CustomViewDisplayOptions" method="magnificationInCurrentView" overloadId="0" />
+        <seealso type="ig.excel.WorksheetDisplayOptions" method="magnificationInNormalView" overloadId="0" />
+        <seealso type="ig.excel.WorksheetDisplayOptions" method="magnificationInPageBreakView" overloadId="0" />
+        <seealso type="ig.excel.WorksheetDisplayOptions" method="magnificationInPageLayoutView" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">The value assigned is not defined in the WorksheetView enumeration.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorksheetView">The current view of the worksheet.</returns>
+    </method>
+    <method name="view" overloadId="1">
+      <description>Sets the current view of the worksheet.</description>
+      <remarks><![CDATA[<p class="body">
+    The view determines the overall display of the worksheet in Microsoft Excel.
+    </p>
+    <p class="note">
+    <b>Note:</b> The <a href="ig.excel.WorksheetView.html">WorksheetView</a> value of PageLayout is only supported in Excel 2007. 
+    If a worksheet with that View is viewed in earlier versions of Microsoft Excel, the view will 
+    default to Normal view.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.CustomViewDisplayOptions" method="magnificationInCurrentView" overloadId="0" />
+        <seealso type="ig.excel.WorksheetDisplayOptions" method="magnificationInNormalView" overloadId="0" />
+        <seealso type="ig.excel.WorksheetDisplayOptions" method="magnificationInPageBreakView" overloadId="0" />
+        <seealso type="ig.excel.WorksheetDisplayOptions" method="magnificationInPageLayoutView" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">The value assigned is not defined in the WorksheetView enumeration.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.WorksheetView" optional="false">
+      </param>
+      <returns returnType="ig.excel.WorksheetView">The current view of the worksheet.</returns>
+    </method>
+    <method name="visibility" overloadId="0">
+      <description>Gets the visibility of the worksheet.</description>
+      <remarks><![CDATA[<p class="body">
+    The visibility determines whether the worksheet's tab will appear in the tab bar at the
+    bottom of Microsoft Excel. 
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[The value assigned is not defined in the <a href="ig.excel.WorksheetVisibility.html">WorksheetVisibility</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorksheetVisibility">The visibility of the worksheet.</returns>
+    </method>
+    <method name="visibility" overloadId="1">
+      <description>Sets the visibility of the worksheet.</description>
+      <remarks><![CDATA[<p class="body">
+    The visibility determines whether the worksheet's tab will appear in the tab bar at the
+    bottom of Microsoft Excel. 
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[The value assigned is not defined in the <a href="ig.excel.WorksheetVisibility.html">WorksheetVisibility</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.WorksheetVisibility" optional="false">
+      </param>
+      <returns returnType="ig.excel.WorksheetVisibility">The visibility of the worksheet.</returns>
+    </method>
+  </methods>
+</class>

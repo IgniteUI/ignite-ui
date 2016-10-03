@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.TopOrBottomFilter" version="">
+  <overview>
+    <description>並べ替えられた値リストの上位または下位にあるセルを表示できるフィルターです。</description>
+    <seealsos>
+      <seealso type="ig.excel.WorksheetTableColumn" method="filter" />
+      <seealso type="ig.excel.WorksheetTableColumn" method="applyTopOrBottomFilter" overloadId="0" />
+      <seealso type="ig.excel.WorksheetTableColumn" method="applyTopOrBottomFilter" overloadId="1" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="type" overloadId="0">
+      <description>フィルターのタイプを取得します。</description>
+      <seealsos>
+        <seealso type="ig.excel.TopOrBottomFilter" method="value" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[指定された値は、<a href="ig.excel.TopOrBottomFilterType.html">TopOrBottomFilterType</a> 列挙体で定義されません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.TopOrBottomFilterType">並べ替えられた値リストの上位または下位 N 個の値を表示する場合には TopValues または BottomValues を指定し、並べ替えられた値リストの上位または下位 N パーセントの値を表示する場合には TopPercentage または BottomPercentage を指定します。</returns>
+    </method>
+    <method name="type" overloadId="1">
+      <description>フィルターのタイプを設定します。</description>
+      <seealsos>
+        <seealso type="ig.excel.TopOrBottomFilter" method="value" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[指定された値は、<a href="ig.excel.TopOrBottomFilterType.html">TopOrBottomFilterType</a> 列挙体で定義されません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.TopOrBottomFilterType" optional="false">
+      </param>
+      <returns returnType="ig.excel.TopOrBottomFilterType">並べ替えられた値リストの上位または下位 N 個の値を表示する場合には TopValues または BottomValues を指定し、並べ替えられた値リストの上位または下位 N パーセントの値を表示する場合には TopPercentage または BottomPercentage を指定します。</returns>
+    </method>
+    <method name="value" overloadId="0">
+      <description>表示する値の数またはパーセンテージを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    <a href="ig.excel.TopOrBottomFilter.html#methods:type.0">TopOrBottomFilter.type</a> が TopValues または BottomValues である場合、Value は表示される値の数を示します。Type が TopPercentage または BottomPercentage である場合、Value は表示されるパーセンテージを示します。たとえば、Value を 15 にして Type を BottomPercentage に設定すると、下位 15 パーセントの値が表示されることになります。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">1 未満または 500 よりも大きな値が指定されました。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">表示する項目の数またはパーセンテージ。</returns>
+    </method>
+    <method name="value" overloadId="1">
+      <description>表示する値の数またはパーセンテージを設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    <a href="ig.excel.TopOrBottomFilter.html#methods:type.0">TopOrBottomFilter.type</a> が TopValues または BottomValues である場合、Value は表示される値の数を示します。Type が TopPercentage または BottomPercentage である場合、Value は表示されるパーセンテージを示します。たとえば、Value を 15 にして Type を BottomPercentage に設定すると、下位 15 パーセントの値が表示されることになります。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">1 未満または 500 よりも大きな値が指定されました。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">表示する項目の数またはパーセンテージ。</returns>
+    </method>
+  </methods>
+</class>

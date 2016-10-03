@@ -1,0 +1,94 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.CustomListSortCondition" version="">
+  <overview>
+    <description>Represents a sort condition which will sort cells based on a custom, ordered list of values.</description>
+    <remarks><![CDATA[<p class="body">
+    When the sort direction is ascending, the data range is sorted with the cells in the custom list appearing first, in the order they 
+    appear in the list, followed by the other cells in the same relative order they had to each other before the sort. When the sort direction 
+    is descending, the cells not in the list will appear first in the data region and they will appear in the same relative order they 
+    had before the sort. They will be followed by the other cells in the reverse order of the list.
+    </p>
+    <p class="body">
+    The list of values specified on this sort condition are string values. If a cell being sorted has a string value, that value is used to
+    sort the cell. Otherwise, the cell text is used. For example, if the cell's value is 0.01, but it is formatted as a percentage cell,
+    the text used to sort it with this sort condition will be "1%" and not "0.01". When using the cell text, if the format string for the 
+    cell includes padding characters which are repeated across the cells, they will not be included in the cell text used for comparison.
+    </p>
+    <p class="body">
+    When matching values from a cell to values in the custom list, strings are compared case-sensitively or case-insensitively based 
+    on the <a href="ig.excel.SortSettings`1.html#methods:caseSensitive.0">SortSettings`1.caseSensitive</a> setting.
+    </p>
+    <p class="body">
+    If the cell text contains any repeated padding characters, they are ignored when comparing strings.
+    </p>]]></remarks>
+    <seealsos>
+      <seealso type="ig.excel.SortSettings`1" method="caseSensitive" overloadId="0" />
+      <seealso type="ig.excel.SortSettings`1" method="sortConditions" overloadId="0" />
+      <seealso type="ig.excel.SortCondition" method="sortDirection" />
+      <seealso type="ig.excel.WorksheetCell" method="getText" overloadId="1" />
+      <seealso type="ig.excel.WorksheetRow" method="getCellText" overloadId="1" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.CustomListSortCondition" isConstructor="true">
+      <description><![CDATA[Creates a new <a href="ig.excel.CustomListSortCondition.html">CustomListSortCondition</a> instance.]]></description>
+      <remarks><![CDATA[<p class="body">
+    When the sort direction is ascending, the data range is sorted with the cells in the custom list appearing first, in the order they 
+    appear in the list, followed by the other cells in the same relative order they had to each other before the sort. When the sort direction 
+    is descending, the cells not in the list will appear first in the data region and they will appear in the same relative order they 
+    had before the sort. They will be followed by the other cells in the reverse order of the list.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[sortDirection is not defined in the <a href="ig.excel.SortDirection.html">SortDirection</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="sortDirection" type="ig.excel.SortDirection" optional="false">The direction with which to sort the data.</param>
+      <param name="list" type="string[]" optional="false" isParams="true">The list of values in the order in which they should be sorted.</param>
+    </method>
+    <method name="equals">
+      <description><![CDATA[Determines whether the <a href="ig.excel.CustomListSortCondition.html">CustomListSortCondition</a> is equal to the specified object.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="obj" type="object" optional="false">The object to test for equality.</param>
+      <returns returnType="boolean">True if the object is equal to this instance; False otherwise.</returns>
+    </method>
+    <method name="getHashCode">
+      <description><![CDATA[Gets the hash code for the <a href="ig.excel.CustomListSortCondition.html">CustomListSortCondition</a>.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">A number which can be used to hash this instance.</returns>
+    </method>
+    <method name="list">
+      <description>Gets the ordered list of values by which to sort.</description>
+      <remarks><![CDATA[<p class="body">
+    The list of values specified on this sort condition are string values. If a cell being sorted has a string value, that value is used to
+    sort the cell. Otherwise, the cell text is used. For example, if the cell's value is 0.01, but it is formatted as a percentage cell,
+    the text used to sort it with this sort condition will be "1%" and not "0.01". When using the cell text, if the format string for the 
+    cell includes padding characters which are repeated across the cells, they will not be included in the cell text used for comparison.
+    </p>
+    <p class="body">
+    When matching values from a cell to values in the custom list, strings are compared case-sensitively or case-insensitively based 
+    on the <a href="ig.excel.SortSettings`1.html#methods:caseSensitive.0">SortSettings`1.caseSensitive</a> setting.
+    </p>
+    <p class="body">
+    If the cell text contains any repeated padding characters, they are ignored when comparing strings.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.SortSettings`1" method="caseSensitive" overloadId="0" />
+        <seealso type="ig.excel.WorksheetCell" method="getText" overloadId="1" />
+        <seealso type="ig.excel.WorksheetRow" method="getCellText" overloadId="1" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+  </methods>
+</class>

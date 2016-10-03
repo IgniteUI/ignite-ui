@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.YearToDateFilter" version="">
+  <overview>
+    <description>Represents a filter which can filter in date cells if the dates occur between the start of the current year 
+    and the time when the filter is evaluated.</description>
+    <seealsos>
+      <seealso type="ig.excel.WorksheetTableColumn" method="filter" />
+      <seealso type="ig.excel.WorksheetTableColumn" method="applyYearToDateFilter" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods />
+</class>

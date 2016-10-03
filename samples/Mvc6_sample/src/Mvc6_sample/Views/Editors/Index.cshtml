@@ -1,0 +1,25 @@
+﻿@using Infragistics.Web.Mvc;
+@using SampleData;
+@model Product
+
+@{
+    ViewData["Title"] = "igEditors Sample";
+}
+
+@section scripts {
+}
+
+@(Html.Infragistics()
+    .Loader()
+    .ScriptPath(ViewData["igLoaderScriptPath"].ToString())
+    .CssPath(ViewData["igLoaderCssPath"].ToString())
+    .Render()
+)
+
+@Html.Infragistics().TextEditorFor(x => x.ProductName).Render()
+@Html.Infragistics().CheckBoxEditorFor(x => x.Discontinued).Render()
+@Html.Infragistics().CurrencyEditorFor(x => x.UnitPrice).Render()
+@Html.Infragistics().NumericEditorFor(x => x.UnitsInStock).Render()
+@Html.Infragistics().PercentEditorFor(x => x.UnitPrice).Render()
+@Html.Infragistics().MaskEditorFor(x => x.ProductName).Render()
+@Html.Infragistics().RatingFor(x => x.CategoryID).ValueAsPercent(false).Render()

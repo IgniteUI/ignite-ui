@@ -1,0 +1,836 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.IWorksheetCellFormat" version="">
+  <overview>
+    <description>Represents the format for the cell.</description>
+    <remarks><![CDATA[<p class="body">
+    Depending on where the format is exposed, it will have a different meaning. For example, a cell's format just applies to itself, 
+    but a row or column's format applies to all cells in that row or column. There are also style formats, which can be the parent of
+    other formats, meaning they provide defaults for values not set on the format. And finally, there are differential formats, such
+    as the format for areas in a table, which provide default values for cells which exist in the associated area.
+    </p>]]></remarks>
+    <seealsos>
+      <seealso type="ig.excel.WorksheetCell" method="cellFormat" />
+      <seealso type="ig.excel.RowColumnBase" method="cellFormat" />
+      <seealso type="ig.excel.WorksheetMergedCellsRegion" method="cellFormat" />
+      <seealso type="ig.excel.WorkbookStyle" method="styleFormat" />
+      <seealso type="ig.excel.WorksheetTable" method="areaFormats" overloadId="0" />
+      <seealso type="ig.excel.WorksheetTableColumn" method="areaFormats" overloadId="0" />
+      <seealso type="ig.excel.WorksheetTableStyle" method="areaFormats" overloadId="0" />
+      <seealso type="ig.excel.WorksheetCell" method="getResolvedCellFormat" />
+      <seealso type="ig.excel.RowColumnBase" method="getResolvedCellFormat" />
+      <seealso type="ig.excel.WorksheetMergedCellsRegion" method="getResolvedCellFormat" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="alignment" overloadId="0">
+      <description>Gets the horizontal alignment of the content in a cell.</description>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="verticalAlignment" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[The value assigned is not defined in the <a href="ig.excel.HorizontalCellAlignment.html">HorizontalCellAlignment</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.HorizontalCellAlignment">The horizontal alignment of the content in a cell.</returns>
+    </method>
+    <method name="alignment" overloadId="1">
+      <description>Sets the horizontal alignment of the content in a cell.</description>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="verticalAlignment" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[The value assigned is not defined in the <a href="ig.excel.HorizontalCellAlignment.html">HorizontalCellAlignment</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.HorizontalCellAlignment" optional="false">
+      </param>
+      <returns returnType="ig.excel.HorizontalCellAlignment">The horizontal alignment of the content in a cell.</returns>
+    </method>
+    <method name="bottomBorderColorInfo" overloadId="0">
+      <description>Gets the bottom border color.</description>
+      <remarks><![CDATA[<p class="body">
+    If the border color is set to a non-default value and the <a href="ig.excel.IWorksheetCellFormat.html#methods:bottomBorderStyle.0">IWorksheetCellFormat.bottomBorderStyle</a> is set to Default, 
+    it will be resolved to Thin.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorders" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderStyle" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorkbookColorInfo">The bottom border color.</returns>
+    </method>
+    <method name="bottomBorderColorInfo" overloadId="1">
+      <description>Sets the bottom border color.</description>
+      <remarks><![CDATA[<p class="body">
+    If the border color is set to a non-default value and the <a href="ig.excel.IWorksheetCellFormat.html#methods:bottomBorderStyle.0">IWorksheetCellFormat.bottomBorderStyle</a> is set to Default, 
+    it will be resolved to Thin.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorders" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderStyle" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.WorkbookColorInfo" optional="false">
+      </param>
+      <returns returnType="ig.excel.WorkbookColorInfo">The bottom border color.</returns>
+    </method>
+    <method name="bottomBorderStyle" overloadId="0">
+      <description>Gets the bottom border style.</description>
+      <remarks><![CDATA[<p class="body">
+    If the border style is set to a non-default value and the <a href="ig.excel.IWorksheetCellFormat.html#methods:bottomBorderColorInfo.0">IWorksheetCellFormat.bottomBorderColorInfo</a> is null,
+    it will be resolved to <a href="ig.excel.WorkbookColorInfo.html#methods:automatic">WorkbookColorInfo.automatic</a>.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorders" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderStyle" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[The value assigned is not defined in the <a href="ig.excel.CellBorderLineStyle.html">CellBorderLineStyle</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.CellBorderLineStyle">The bottom border style.</returns>
+    </method>
+    <method name="bottomBorderStyle" overloadId="1">
+      <description>Sets the bottom border style.</description>
+      <remarks><![CDATA[<p class="body">
+    If the border style is set to a non-default value and the <a href="ig.excel.IWorksheetCellFormat.html#methods:bottomBorderColorInfo.0">IWorksheetCellFormat.bottomBorderColorInfo</a> is null,
+    it will be resolved to <a href="ig.excel.WorkbookColorInfo.html#methods:automatic">WorkbookColorInfo.automatic</a>.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorders" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderStyle" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[The value assigned is not defined in the <a href="ig.excel.CellBorderLineStyle.html">CellBorderLineStyle</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.CellBorderLineStyle" optional="false">
+      </param>
+      <returns returnType="ig.excel.CellBorderLineStyle">The bottom border style.</returns>
+    </method>
+    <method name="diagonalBorderColorInfo" overloadId="0">
+      <description>Gets the diagonal border color.</description>
+      <remarks><![CDATA[<p class="body">
+    If the border color is set to a non-default value and the <a href="ig.excel.IWorksheetCellFormat.html#methods:diagonalBorderStyle.0">IWorksheetCellFormat.diagonalBorderStyle</a> is set to Default, 
+    it will be resolved to Thin.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorders" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderStyle" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorkbookColorInfo">The diagonal border color.</returns>
+    </method>
+    <method name="diagonalBorderColorInfo" overloadId="1">
+      <description>Sets the diagonal border color.</description>
+      <remarks><![CDATA[<p class="body">
+    If the border color is set to a non-default value and the <a href="ig.excel.IWorksheetCellFormat.html#methods:diagonalBorderStyle.0">IWorksheetCellFormat.diagonalBorderStyle</a> is set to Default, 
+    it will be resolved to Thin.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorders" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderStyle" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.WorkbookColorInfo" optional="false">
+      </param>
+      <returns returnType="ig.excel.WorkbookColorInfo">The diagonal border color.</returns>
+    </method>
+    <method name="diagonalBorders" overloadId="0">
+      <description>Gets the diagonal borders.</description>
+      <remarks><![CDATA[<p class="body">
+    If the diagonal borders are set to something other than None and the <a href="ig.excel.IWorksheetCellFormat.html#methods:diagonalBorderStyle.0">IWorksheetCellFormat.diagonalBorderStyle</a> is set to Default, 
+    it will be resolved to Thin. Similarly, if the <a href="ig.excel.IWorksheetCellFormat.html#methods:diagonalBorderColorInfo.0">IWorksheetCellFormat.diagonalBorderColorInfo</a> is null, it will be 
+    resolved to Color.Black.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderStyle" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[The value assigned is not defined in the <a href="ig.excel.CellBorderLineStyle.html">CellBorderLineStyle</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.DiagonalBorders">The diagonal border style.</returns>
+    </method>
+    <method name="diagonalBorders" overloadId="1">
+      <description>Sets the diagonal borders.</description>
+      <remarks><![CDATA[<p class="body">
+    If the diagonal borders are set to something other than None and the <a href="ig.excel.IWorksheetCellFormat.html#methods:diagonalBorderStyle.0">IWorksheetCellFormat.diagonalBorderStyle</a> is set to Default, 
+    it will be resolved to Thin. Similarly, if the <a href="ig.excel.IWorksheetCellFormat.html#methods:diagonalBorderColorInfo.0">IWorksheetCellFormat.diagonalBorderColorInfo</a> is null, it will be 
+    resolved to Color.Black.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderStyle" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[The value assigned is not defined in the <a href="ig.excel.CellBorderLineStyle.html">CellBorderLineStyle</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.DiagonalBorders" optional="false">
+      </param>
+      <returns returnType="ig.excel.DiagonalBorders">The diagonal border style.</returns>
+    </method>
+    <method name="diagonalBorderStyle" overloadId="0">
+      <description>Gets the diagonal border style.</description>
+      <remarks><![CDATA[<p class="body">
+    If the border style is set to a non-default value and the <a href="ig.excel.IWorksheetCellFormat.html#methods:diagonalBorderColorInfo.0">IWorksheetCellFormat.diagonalBorderColorInfo</a> is null, 
+    it will be resolved to <a href="ig.excel.WorkbookColorInfo.html#methods:automatic">WorkbookColorInfo.automatic</a>.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorders" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderStyle" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[The value assigned is not defined in the <a href="ig.excel.CellBorderLineStyle.html">CellBorderLineStyle</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.CellBorderLineStyle">The diagonal border style.</returns>
+    </method>
+    <method name="diagonalBorderStyle" overloadId="1">
+      <description>Sets the diagonal border style.</description>
+      <remarks><![CDATA[<p class="body">
+    If the border style is set to a non-default value and the <a href="ig.excel.IWorksheetCellFormat.html#methods:diagonalBorderColorInfo.0">IWorksheetCellFormat.diagonalBorderColorInfo</a> is null, 
+    it will be resolved to <a href="ig.excel.WorkbookColorInfo.html#methods:automatic">WorkbookColorInfo.automatic</a>.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorders" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderStyle" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[The value assigned is not defined in the <a href="ig.excel.CellBorderLineStyle.html">CellBorderLineStyle</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.CellBorderLineStyle" optional="false">
+      </param>
+      <returns returnType="ig.excel.CellBorderLineStyle">The diagonal border style.</returns>
+    </method>
+    <method name="fill" overloadId="0">
+      <description>Gets the fill of the cell.</description>
+      <seealsos>
+        <seealso type="ig.excel.CellFill" />
+        <seealso type="ig.excel.CellFillPattern" />
+        <seealso type="ig.excel.CellFillLinearGradient" />
+        <seealso type="ig.excel.CellFillRectangularGradient" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.CellFill">The fill of the cell.</returns>
+    </method>
+    <method name="fill" overloadId="1">
+      <description>Sets the fill of the cell.</description>
+      <seealsos>
+        <seealso type="ig.excel.CellFill" />
+        <seealso type="ig.excel.CellFillPattern" />
+        <seealso type="ig.excel.CellFillLinearGradient" />
+        <seealso type="ig.excel.CellFillRectangularGradient" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.CellFill" optional="false">
+      </param>
+      <returns returnType="ig.excel.CellFill">The fill of the cell.</returns>
+    </method>
+    <method name="font">
+      <description>Gets the default font formatting.</description>
+      <remarks><![CDATA[<p class="body">
+    This font formatting is just the default font used in the cell. This can be overridden by strings on a character by character basis by
+    using the <a href="ig.excel.FormattedString.html">FormattedString</a> class.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.IWorkbookFont">The default font formatting.</returns>
+    </method>
+    <method name="formatOptions" overloadId="0">
+      <description>Gets the groups of properties provided by the format.</description>
+      <remarks><![CDATA[<p class="body">
+    For style formats, this value indicates which properties should be used in the format when applying the style to 
+    a cell. All other groups of properties will return a default value.
+    </p>
+    <p class="body">
+    For cell and differential formats, this value indicates which properties should be resolved and returned by the 
+    format. All other properties should will be resolved and returned by the parent <a href="ig.excel.IWorksheetCellFormat.html#methods:style.0">IWorksheetCellFormat.style</a>.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="style" overloadId="0" />
+        <seealso type="ig.excel.WorkbookStyle" method="styleFormat" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="formatOptions" overloadId="1">
+      <description>Sets the groups of properties provided by the format.</description>
+      <remarks><![CDATA[<p class="body">
+    For style formats, this value indicates which properties should be used in the format when applying the style to 
+    a cell. All other groups of properties will return a default value.
+    </p>
+    <p class="body">
+    For cell and differential formats, this value indicates which properties should be resolved and returned by the 
+    format. All other properties should will be resolved and returned by the parent <a href="ig.excel.IWorksheetCellFormat.html#methods:style.0">IWorksheetCellFormat.style</a>.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="style" overloadId="0" />
+        <seealso type="ig.excel.WorkbookStyle" method="styleFormat" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.WorksheetCellFormatOptions" optional="false">
+      </param>
+    </method>
+    <method name="formatString" overloadId="0">
+      <description>Gets the number format string.</description>
+      <remarks><![CDATA[<p class="body">For more information on excel format strings, consult Microsoft Excel help.</p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="validateFormatStrings" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException"><![CDATA[The assigned value is an invalid format string and <a href="ig.excel.Workbook.html#methods:validateFormatStrings.0">Workbook.validateFormatStrings</a> is True.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">The number format string.</returns>
+    </method>
+    <method name="formatString" overloadId="1">
+      <description>Sets the number format string.</description>
+      <remarks><![CDATA[<p class="body">For more information on excel format strings, consult Microsoft Excel help.</p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="validateFormatStrings" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException"><![CDATA[The assigned value is an invalid format string and <a href="ig.excel.Workbook.html#methods:validateFormatStrings.0">Workbook.validateFormatStrings</a> is True.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+      </param>
+      <returns returnType="string">The number format string.</returns>
+    </method>
+    <method name="indent" overloadId="0">
+      <description>Gets the indent in units of average character widths.</description>
+      <remarks><![CDATA[<p class="body">
+    A value of -1 indicates that the default value should be used.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">The assigned value is not -1 and is outside the valid indent level range of 0 and 250.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The indent in units of average character widths or -1 to use the default indent.</returns>
+    </method>
+    <method name="indent" overloadId="1">
+      <description>Sets the indent in units of average character widths.</description>
+      <remarks><![CDATA[<p class="body">
+    A value of -1 indicates that the default value should be used.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">The assigned value is not -1 and is outside the valid indent level range of 0 and 250.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">The indent in units of average character widths or -1 to use the default indent.</returns>
+    </method>
+    <method name="leftBorderColorInfo" overloadId="0">
+      <description>Gets the left border color.</description>
+      <remarks><![CDATA[<p class="body">
+    If the border color is set to a non-default value and the <a href="ig.excel.IWorksheetCellFormat.html#methods:leftBorderStyle.0">IWorksheetCellFormat.leftBorderStyle</a> is set to Default, 
+    it will be resolved to Thin.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorders" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderStyle" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorkbookColorInfo">The left border color.</returns>
+    </method>
+    <method name="leftBorderColorInfo" overloadId="1">
+      <description>Sets the left border color.</description>
+      <remarks><![CDATA[<p class="body">
+    If the border color is set to a non-default value and the <a href="ig.excel.IWorksheetCellFormat.html#methods:leftBorderStyle.0">IWorksheetCellFormat.leftBorderStyle</a> is set to Default, 
+    it will be resolved to Thin.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorders" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderStyle" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.WorkbookColorInfo" optional="false">
+      </param>
+      <returns returnType="ig.excel.WorkbookColorInfo">The left border color.</returns>
+    </method>
+    <method name="leftBorderStyle" overloadId="0">
+      <description>Gets the left border style.</description>
+      <remarks><![CDATA[<p class="body">
+    If the border style is set to a non-default value and the <a href="ig.excel.IWorksheetCellFormat.html#methods:leftBorderColorInfo.0">IWorksheetCellFormat.leftBorderColorInfo</a> is null, 
+    it will be resolved to <a href="ig.excel.WorkbookColorInfo.html#methods:automatic">WorkbookColorInfo.automatic</a>.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorders" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderStyle" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[The value assigned is not defined in the <a href="ig.excel.CellBorderLineStyle.html">CellBorderLineStyle</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.CellBorderLineStyle">The left border style.</returns>
+    </method>
+    <method name="leftBorderStyle" overloadId="1">
+      <description>Sets the left border style.</description>
+      <remarks><![CDATA[<p class="body">
+    If the border style is set to a non-default value and the <a href="ig.excel.IWorksheetCellFormat.html#methods:leftBorderColorInfo.0">IWorksheetCellFormat.leftBorderColorInfo</a> is null, 
+    it will be resolved to <a href="ig.excel.WorkbookColorInfo.html#methods:automatic">WorkbookColorInfo.automatic</a>.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorders" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderStyle" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[The value assigned is not defined in the <a href="ig.excel.CellBorderLineStyle.html">CellBorderLineStyle</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.CellBorderLineStyle" optional="false">
+      </param>
+      <returns returnType="ig.excel.CellBorderLineStyle">The left border style.</returns>
+    </method>
+    <method name="locked" overloadId="0">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="locked" overloadId="1">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+    </method>
+    <method name="rightBorderColorInfo" overloadId="0">
+      <description>Gets the right border color.</description>
+      <remarks><![CDATA[<p class="body">
+    If the border color is set to a non-default value and the <a href="ig.excel.IWorksheetCellFormat.html#methods:rightBorderStyle.0">IWorksheetCellFormat.rightBorderStyle</a> is set to Default, 
+    it will be resolved to Thin.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorders" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderStyle" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorkbookColorInfo">The right border color.</returns>
+    </method>
+    <method name="rightBorderColorInfo" overloadId="1">
+      <description>Sets the right border color.</description>
+      <remarks><![CDATA[<p class="body">
+    If the border color is set to a non-default value and the <a href="ig.excel.IWorksheetCellFormat.html#methods:rightBorderStyle.0">IWorksheetCellFormat.rightBorderStyle</a> is set to Default, 
+    it will be resolved to Thin.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorders" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderStyle" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.WorkbookColorInfo" optional="false">
+      </param>
+      <returns returnType="ig.excel.WorkbookColorInfo">The right border color.</returns>
+    </method>
+    <method name="rightBorderStyle" overloadId="0">
+      <description>Gets the right border style.</description>
+      <remarks><![CDATA[<p class="body">
+    If the border style is set to a non-default value and the <a href="ig.excel.IWorksheetCellFormat.html#methods:rightBorderColorInfo.0">IWorksheetCellFormat.rightBorderColorInfo</a> is null, 
+    it will be resolved to <a href="ig.excel.WorkbookColorInfo.html#methods:automatic">WorkbookColorInfo.automatic</a>.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorders" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderStyle" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[The value assigned is not defined in the <a href="ig.excel.CellBorderLineStyle.html">CellBorderLineStyle</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.CellBorderLineStyle">The right border style.</returns>
+    </method>
+    <method name="rightBorderStyle" overloadId="1">
+      <description>Sets the right border style.</description>
+      <remarks><![CDATA[<p class="body">
+    If the border style is set to a non-default value and the <a href="ig.excel.IWorksheetCellFormat.html#methods:rightBorderColorInfo.0">IWorksheetCellFormat.rightBorderColorInfo</a> is null, 
+    it will be resolved to <a href="ig.excel.WorkbookColorInfo.html#methods:automatic">WorkbookColorInfo.automatic</a>.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorders" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderStyle" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[The value assigned is not defined in the <a href="ig.excel.CellBorderLineStyle.html">CellBorderLineStyle</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.CellBorderLineStyle" optional="false">
+      </param>
+      <returns returnType="ig.excel.CellBorderLineStyle">The right border style.</returns>
+    </method>
+    <method name="rotation" overloadId="0">
+      <description>Gets the rotation of the cell content in degrees.</description>
+      <remarks><![CDATA[<p class="body">
+    Cell text rotation, in degrees; 0 – 90 is up 0 – 90 degrees, 91 – 180 is down 1 – 90 degrees, and 255 is vertical.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The rotation of the cell content in degrees.</returns>
+    </method>
+    <method name="rotation" overloadId="1">
+      <description>Sets the rotation of the cell content in degrees.</description>
+      <remarks><![CDATA[<p class="body">
+    Cell text rotation, in degrees; 0 – 90 is up 0 – 90 degrees, 91 – 180 is down 1 – 90 degrees, and 255 is vertical.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">The rotation of the cell content in degrees.</returns>
+    </method>
+    <method name="setFormatting">
+      <description>Copies all cell format properties to from the specified cell format.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="source" type="ig.excel.IWorksheetCellFormat" optional="false">The cell format from which to copy the properties.</param>
+    </method>
+    <method name="shrinkToFit" overloadId="0">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="shrinkToFit" overloadId="1">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+    </method>
+    <method name="style" overloadId="0">
+      <description><![CDATA[Gets the parent <a href="ig.excel.WorkbookStyle.html">WorkbookStyle</a> of the format.]]></description>
+      <remarks><![CDATA[<p class="body">
+    The parent style of a cell or differential format provides default format values. Depending on which <a href="ig.excel.IWorksheetCellFormat.html#methods:formatOptions.0">IWorksheetCellFormat.formatOptions</a>
+    flags are present, only certain groups of format properties will be resolved from parent style. When any of the properties in a
+    group is set to a non-default value, the FormatOptions will automatically have that flag included so the format provides values
+    in that group rather than the style providing values in that group.
+    </p>
+    <p class="body">
+    By default, all cell and differential formats will have a parent style of the normal style, which is exposed by the 
+    <a href="ig.excel.WorkbookStyleCollection.html#methods:normalStyle">WorkbookStyleCollection.normalStyle</a> property. If a value of null is assigned as the Style for a cell or differential 
+    format, then NormalStyle will actually be set.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="formatOptions" overloadId="0" />
+        <seealso type="ig.excel.Workbook" method="styles" overloadId="0" />
+        <seealso type="ig.excel.WorkbookStyle" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">The value assigned is non-null and the format is a style format.</exception>
+        <exception name="ig.ArgumentException"><![CDATA[The value assigned is from a different <a href="ig.excel.Workbook.html">Workbook</a>.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorkbookStyle"><![CDATA[A <a href="ig.excel.WorkbookStyle.html">WorkbookStyle</a> instance if this is a cell or differential format, or null if this is a style format.]]></returns>
+    </method>
+    <method name="style" overloadId="1">
+      <description><![CDATA[Sets the parent <a href="ig.excel.WorkbookStyle.html">WorkbookStyle</a> of the format.]]></description>
+      <remarks><![CDATA[<p class="body">
+    The parent style of a cell or differential format provides default format values. Depending on which <a href="ig.excel.IWorksheetCellFormat.html#methods:formatOptions.0">IWorksheetCellFormat.formatOptions</a>
+    flags are present, only certain groups of format properties will be resolved from parent style. When any of the properties in a
+    group is set to a non-default value, the FormatOptions will automatically have that flag included so the format provides values
+    in that group rather than the style providing values in that group.
+    </p>
+    <p class="body">
+    By default, all cell and differential formats will have a parent style of the normal style, which is exposed by the 
+    <a href="ig.excel.WorkbookStyleCollection.html#methods:normalStyle">WorkbookStyleCollection.normalStyle</a> property. If a value of null is assigned as the Style for a cell or differential 
+    format, then NormalStyle will actually be set.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="formatOptions" overloadId="0" />
+        <seealso type="ig.excel.Workbook" method="styles" overloadId="0" />
+        <seealso type="ig.excel.WorkbookStyle" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">The value assigned is non-null and the format is a style format.</exception>
+        <exception name="ig.ArgumentException"><![CDATA[The value assigned is from a different <a href="ig.excel.Workbook.html">Workbook</a>.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.WorkbookStyle" optional="false">
+      </param>
+      <returns returnType="ig.excel.WorkbookStyle"><![CDATA[A <a href="ig.excel.WorkbookStyle.html">WorkbookStyle</a> instance if this is a cell or differential format, or null if this is a style format.]]></returns>
+    </method>
+    <method name="topBorderColorInfo" overloadId="0">
+      <description>Gets the top border color.</description>
+      <remarks><![CDATA[<p class="body">
+    If the border color is set to a non-default value and the <a href="ig.excel.IWorksheetCellFormat.html#methods:topBorderStyle.0">IWorksheetCellFormat.topBorderStyle</a> is set to Default, 
+    it will be resolved to Thin.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorders" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderStyle" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorkbookColorInfo">The top border color.</returns>
+    </method>
+    <method name="topBorderColorInfo" overloadId="1">
+      <description>Sets the top border color.</description>
+      <remarks><![CDATA[<p class="body">
+    If the border color is set to a non-default value and the <a href="ig.excel.IWorksheetCellFormat.html#methods:topBorderStyle.0">IWorksheetCellFormat.topBorderStyle</a> is set to Default, 
+    it will be resolved to Thin.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorders" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderStyle" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.WorkbookColorInfo" optional="false">
+      </param>
+      <returns returnType="ig.excel.WorkbookColorInfo">The top border color.</returns>
+    </method>
+    <method name="topBorderStyle" overloadId="0">
+      <description>Gets the top border style.</description>
+      <remarks><![CDATA[<p class="body">
+    If the border style is set to a non-default value and the <a href="ig.excel.IWorksheetCellFormat.html#methods:topBorderColorInfo.0">IWorksheetCellFormat.topBorderColorInfo</a> is null, 
+    it will be resolved to <a href="ig.excel.WorkbookColorInfo.html#methods:automatic">WorkbookColorInfo.automatic</a>.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorders" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderColorInfo" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[The value assigned is not defined in the <a href="ig.excel.CellBorderLineStyle.html">CellBorderLineStyle</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.CellBorderLineStyle">The top border style.</returns>
+    </method>
+    <method name="topBorderStyle" overloadId="1">
+      <description>Sets the top border style.</description>
+      <remarks><![CDATA[<p class="body">
+    If the border style is set to a non-default value and the <a href="ig.excel.IWorksheetCellFormat.html#methods:topBorderColorInfo.0">IWorksheetCellFormat.topBorderColorInfo</a> is null, 
+    it will be resolved to <a href="ig.excel.WorkbookColorInfo.html#methods:automatic">WorkbookColorInfo.automatic</a>.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorders" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderColorInfo" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderStyle" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderColorInfo" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[The value assigned is not defined in the <a href="ig.excel.CellBorderLineStyle.html">CellBorderLineStyle</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.CellBorderLineStyle" optional="false">
+      </param>
+      <returns returnType="ig.excel.CellBorderLineStyle">The top border style.</returns>
+    </method>
+    <method name="verticalAlignment" overloadId="0">
+      <description>Gets the vertical alignment of the content in a cell.</description>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="alignment" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[The value assigned is not defined in the <a href="ig.excel.VerticalCellAlignment.html">VerticalCellAlignment</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.VerticalCellAlignment">The vertical alignment of the content in a cell.</returns>
+    </method>
+    <method name="verticalAlignment" overloadId="1">
+      <description>Sets the vertical alignment of the content in a cell.</description>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="alignment" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[The value assigned is not defined in the <a href="ig.excel.VerticalCellAlignment.html">VerticalCellAlignment</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.VerticalCellAlignment" optional="false">
+      </param>
+      <returns returnType="ig.excel.VerticalCellAlignment">The vertical alignment of the content in a cell.</returns>
+    </method>
+    <method name="wrapText" overloadId="0">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="wrapText" overloadId="1">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+    </method>
+  </methods>
+</class>

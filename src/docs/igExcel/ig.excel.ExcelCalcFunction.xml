@@ -1,0 +1,97 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.ExcelCalcFunction" version="">
+  <overview>
+    <description>Base class for formula functions.</description>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.ExcelCalcFunction" isConstructor="true">
+      <description><![CDATA[Initializes a new <a href="ig.excel.ExcelCalcFunction.html">ExcelCalcFunction</a>]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="canParameterBeEnumerable">
+      <description>Determines whether the parameter at the specified index will accept an enumerable reference.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="parameterIndex" type="number" optional="false">In 0-based index of the parameter.</param>
+      <returns returnType="boolean">True if the parameter at the specified index can accept enumerable references; False otherwise or if the parameter is out of range for this function.</returns>
+    </method>
+    <method name="doesParameterAllowIntermediateResultArray">
+      <description>Determines whether the function accepts an intermediate result array created by evaluating a nested function
+    on a per-element basis of an array or region parameter when a single value is expected.</description>
+      <remarks><![CDATA[<p class="body">
+    An intermediate result array will be generated when multiple values are specified where a single value is expected.
+    For example, the following formula will generate the value 15: =SUM(10/{1,2}). This is because "10/{1,2}" will 
+    result in an intermediate result array of {10/1,10/2}, or {10,5}. Then each element is summed up to result in the 
+    value 15. However, the SUM function does not allow intermediate result arrays for region references. So a function
+    such as =SUM(10/D6:E7) will result in a #VALUE! error. Unlike the SUM function, the LOOKUP function allows intermediate 
+    result arrays from region references. So a formula like LOOKUP(10,D6:E7*2) will return a correct result if the value 10 
+    can be found in the following intermediate result array when using the normal LOOKUP function logic: {D6*2,E6*2; D7*2,E7*2}.
+    Therefore, SUM would return True from this method only when isCreatedFromRegionReference is False 
+    and LOOKUP would return True from this method always (for a parameterIndex value of 1 in this example).
+    </p>
+    <p class="note">
+    <b>Note:</b> if this function is being called in an array formula, the restrictions are relaxed in the following way: 
+    if the function supports intermediate result arrays created from constant array, it will also support intermediate 
+    result arrays created from region references, so the isCreatedFromRegionReference value will always 
+    be passed in as False.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="parameterIndex" type="number" optional="false">The 0-based index of parameter in which the intermediate array will be passed.</param>
+      <param name="isCreatedFromRegionReference" type="boolean" optional="false">True if the value which will generate the intermediate result array is a region reference; False if it is a constant array.</param>
+      <returns returnType="boolean">True to allow intermediate result arrays for the specified parameter; False otherwise.</returns>
+    </method>
+    <method name="evaluate">
+      <description>Evaluates the function against the arguments on the number stack.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="numberStack" type="ig.excel.ExcelCalcNumberStack" optional="false">Formula number stack containing function arguments.</param>
+      <param name="argumentCount" type="number" optional="false">Denotes the number of function arguments pushed onto the number stack.</param>
+      <returns returnType="ig.excel.ExcelCalcValue"><![CDATA[An <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a> that represents the result of the function evaluation.]]></returns>
+    </method>
+    <method name="getArguments" overloadId="0">
+      <description><![CDATA[A helper method for extracting the <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a> instances from the stack.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="numberStack" type="ig.excel.ExcelCalcNumberStack" optional="false">Number stack whose values should be popped.</param>
+      <param name="argumentCount" type="number" optional="false">Number of items to pop/evaluate from the number stack</param>
+      <param name="skipEmptyValues" type="boolean" optional="false">True to ignore values whose IsNull returns true; otherwise false to include empty items in the list.</param>
+      <returns returnType="ig.excel.ExcelCalcValue[]"><![CDATA[An array of <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a> instances removed from the number stack.]]></returns>
+    </method>
+    <method name="getArguments" overloadId="1">
+      <description><![CDATA[A helper method for extracting the <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a> instances from the stack.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="numberStack" type="ig.excel.ExcelCalcNumberStack" optional="false">Number stack whose values should be popped.</param>
+      <param name="argumentCount" type="number" optional="false">Number of items to pop/evaluate from the number stack</param>
+      <param name="skipEmptyValues" type="boolean" optional="false">True to ignore values whose IsNull returns true; otherwise false to include empty items in the list.</param>
+      <param name="skipHiddenCells" type="boolean" optional="false">True to ignore values from hidden cells.</param>
+      <returns returnType="ig.excel.ExcelCalcValue[]">An array of UltraCalcValue instances removed from the number stack.</returns>
+    </method>
+    <method name="maxArgs">
+      <description>Maximum number of arguments required for the function</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="minArgs">
+      <description>Minimum number of arguments required for the function</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="name">
+      <description>Function name used to reference the function in a formula</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="performEvaluation">
+      <description>Evaluates the function against the arguments on the number stack.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="numberStack" type="ig.excel.ExcelCalcNumberStack" optional="false">Formula number stack containing function arguments.</param>
+      <param name="argumentCount" type="number" optional="false">Denotes the number of function arguments pushed onto the number stack.</param>
+    </method>
+  </methods>
+</class>

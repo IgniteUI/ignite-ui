@@ -1,0 +1,2014 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta charset="UTF-8">
+	<title>Infragistics jQuery Client TreeGrid QUnit tests</title>
+
+	<link type="text/css" href="../../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.treegrid.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
+	
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/jquery/dist/jquery.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/jquery-tmpl/jquery.tmpl.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/jquery-ui/jquery-ui.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.js"></script>
+	
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.dataSource-en.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.treegrid-en.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.popover-en.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.notifier-en.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.editors-en.js"></script>
+
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.dataSource.js"></script>
+	<!--The control source is instrumented and used by the Istnabul to generated code coverage. 
+	To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instrument'. -->
+	<!-- <script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.datasource.js"></script> -->
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.templating.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.shared.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.framework.js"></script>
+	<!--The control source is instrumented and used by the Istnabul to generated code coverage. 
+	To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instrument'. -->
+	<!-- <script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.framework.js"></script> -->
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.popover.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.notifier.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.editors.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.featurechooser.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.filtering.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.sorting.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.multicolumnheaders.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.columnfixing.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.updating.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.tooltips.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.selection.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.rowselectors.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.hiding.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.paging.js"></script>
+
+	<!--The control source is instrumented and used by the Istnabul to generated code coverage. 
+	To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instrument'. -->
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.treegrid.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.treegrid.selection.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.treegrid.rowselectors.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.treegrid.paging.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.treegrid.columnfixing.js"></script>
+
+	<!--<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.selection.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.rowselectors.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.paging.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.columnfixing.js"></script>-->
+
+	<script type="text/javascript" src="../common.js"></script>
+
+	<script type="text/javascript">
+		$(document).ready(function() {
+			var treegrid = $("#treegrid"),
+				testName;
+
+			/*  igTreeGrid RowSelectors  */
+			module("igTreeGrid Row Selectors", {
+				teardown: function () {
+					//$("#treegrid").igTreeGrid("destroy");
+				}
+			});
+
+			testName = "test collapsing a row when numbering format of row selectors is sequential";
+			test(testName, function () {
+				stop();
+				createTreeGrid({
+					features: [
+							{ name: "RowSelectors" },
+							{ name: "Selection" }
+					]
+				}, true);
+
+				var flattData = [],
+					complexProp = treegrid.igTreeGrid("option", "childDataKey");
+				flatten(hierarchicalDS, complexProp, flattData);
+
+				ok($("#treegrid thead th.ui-iggrid-rowselector-header").length === 1,
+					"Row Selector header is rendered");
+				ok($("#treegrid thead span[name='hchk']").length === 0,
+					"Header checkbox is not rendered");
+				equal($("#treegrid tbody th.ui-iggrid-rowselector-class").length,
+					flattData.length,
+					"All row selector cells are rendered");
+				$("#treegrid tbody th.ui-iggrid-rowselector-class").each(
+					function (index, element) {
+						equal(parseInt($(element).find("span.ui-iggrid-rowselector-row-number")[0].innerHTML),
+							index + 1,
+							"Row index in the row selector is correct");
+						ok(verifyTriangleIcon($(element), true),
+							"Triangle icon is rendered correctly");
+					}
+				);
+				$("#treegrid").igTreeGrid("collapseRow", 5);
+				$("#treegrid tbody th.ui-iggrid-rowselector-class").each(
+					function (index, element) {
+						equal(parseInt($(element).find("span.ui-iggrid-rowselector-row-number")[0].innerHTML),
+							index + 1,
+							"Row index in the row selector is correct");
+						ok(verifyTriangleIcon($(element), true),
+							"Triangle icon is rendered correctly");
+					}
+				);
+				//compare the row selector from the first row to the row selector's header
+				equal($("#treegrid thead th.ui-iggrid-rowselector-header").outerWidth(),
+					$("#treegrid tbody th.ui-iggrid-rowselector-class:eq(0)").outerWidth(),
+					"The widths of the row selector header and column is the same");
+			});
+
+			testName = "test row selectors sequential numbering format and initialExpandDepth expanding a row";
+			test(testName, function() {
+				stop();
+				createTreeGrid({
+					initialExpandDepth: 0,
+					features: [
+						{ name: "Selection" },
+						{ name: "RowSelectors" }
+					]
+				});
+
+				$("#treegrid").igTreeGrid("expandRow", 0);
+				stop();
+				setTimeout(function () {
+					$("#treegrid tbody th.ui-iggrid-rowselector-class").each(
+						function (index, element) {
+							equal(parseInt($(element).find("span.ui-iggrid-rowselector-row-number")[0].innerHTML),
+								index + 1,
+								"Row index in the row selector is correct");
+							ok(verifyTriangleIcon($(element), true),
+								"Triangle icon is rendered correctly");
+						}
+					);
+					start();
+				}, 500);
+				
+			});
+			testName = "test selecting a row using selection API";
+			test(testName, function () {
+				stop();
+				createTreeGrid({
+					features: [
+						{ name: "Selection" },
+						{ name: "RowSelectors" }
+					]
+				});
+				$("#treegrid").igTreeGridSelection("selectRow", 0);
+				ok(verifyTriangleIcon($("#treegrid tbody tr:first th.ui-iggrid-rowselector-class"), false),
+					"Triangle icon is visible when the row is selected");
+				ok($("#treegrid tbody tr:first").hasClass("ui-state-focus"),
+					"The selected row has class for focused");
+				ok($("#treegrid tbody tr:first").hasClass("ui-iggrid-activerow"),
+					"The selected row is active row");
+				//each cell has selected cell class and active class (including the rowselectors)
+				verifyRowSelected($("#treegrid tbody tr:first"));
+			});
+
+			testName = "test selecting a row by clicking on the row selector";
+			test(testName, function () {
+				stop();
+				createTreeGrid({
+					features: [
+						{ name: "Selection" },
+						{ name: "RowSelectors" }
+					]
+				});
+				$("#treegrid tbody tr:first th.ui-iggrid-rowselector-class").click();
+				ok(verifyTriangleIcon($("#treegrid tbody tr:first th.ui-iggrid-rowselector-class"), false),
+					"Triangle icon is visible for the first row");
+				ok($("#treegrid tbody tr:first").hasClass("ui-state-focus"),
+					"The selected row has class for focused");
+				ok($("#treegrid tbody tr:first").hasClass("ui-iggrid-activerow"),
+					"The selected row is active row");
+				//each cell has selected cell class and active class (including the rowselectors)
+				verifyRowSelected($("#treegrid tbody tr:first"));
+				//verify the triangle of the next row is not visible
+				ok(verifyTriangleIcon($("#treegrid tbody tr:eq(1) th.ui-iggrid-rowselector-class"), true),
+					"Triangle icon is not visible for the second row");
+			});
+
+			testName = "test selecting a row by clicking some of its cell";
+			test(testName, function () {
+				stop();
+				createTreeGrid({
+					features: [
+						{ name: "Selection" },
+						{ name: "RowSelectors" }
+					]
+				});
+				clickElement($("#treegrid tbody tr:first td:eq(1)"), null, null, true);
+				ok(verifyTriangleIcon($("#treegrid tbody tr:first th.ui-iggrid-rowselector-class"), false),
+					"Triangle icon is visible for the first row");
+				ok($("#treegrid tbody tr:first").hasClass("ui-state-focus"),
+					"The selected row has class for focused");
+				ok($("#treegrid tbody tr:first").hasClass("ui-iggrid-activerow"),
+					"The selected row is active row");
+				//each cell has selected cell class and active class (including the rowselectors)
+				verifyRowSelected($("#treegrid tbody tr:first"));
+				//verify the triangle of the next row is not visible
+				ok(verifyTriangleIcon($("#treegrid tbody tr:eq(1) th.ui-iggrid-rowselector-class"), true),
+					"Triangle icon is not visible for the second row");
+			});
+
+			testName = "test data binding when there is a selected row";
+			test(testName, function () {
+				var tgrid, frow;
+				stop();
+				createTreeGrid({
+					features: [
+						{ name: "Selection" },
+						{ name: "RowSelectors" }
+					]
+				}, true);
+				tgrid = $("#treegrid");
+				tgrid.igTreeGridSelection("selectRow", 0);
+				tgrid.igTreeGrid("dataBind");
+
+				frow = $("#treegrid tbody tr:first");
+				ok(verifyTriangleIcon(frow.find("th.ui-iggrid-rowselector-class"), false),
+					"Triangle icon is visible for the first row");
+				//each cell has selected cell class and active class (including the rowselectors)
+				verifyRowSelected(frow);
+				//verify the triangle of the second row is not visible
+				ok(verifyTriangleIcon($("#treegrid tbody tr:eq(1) th.ui-iggrid-rowselector-class"), true),
+					"Triangle icon is not visible for the second row");
+			});
+
+			testName = "test hierarchical numbering format is applied correctly when initializing a treegrid";
+			test(testName, function () {
+				var rsNumberSelector = "th.ui-iggrid-rowselector-class span.ui-iggrid-rowselector-row-number";
+				stop();
+				createTreeGrid({
+					features: [
+						{ name: "Selection" },
+						{
+							name: "RowSelectors",
+							rowSelectorNumberingMode: "hierarchical"
+						}
+					]
+				});
+				equal($("#treegrid tbody tr:last " + rsNumberSelector).text(),
+					"4.2.3.2.1",
+					"The last numbers for the row selector of the last row are correct");
+				equal($("#treegrid tbody tr[data-id='13'] " + rsNumberSelector).text(),
+					"3.3",
+					"A row from the middle of the table has the correct row number");
+				//verify all the row selectors from first area level has one dot
+				$("#treegrid tbody tr[aria-level='1']").each(function (index, element) {
+					equal(($(element).find(rsNumberSelector).text().match(/\./g) || []).length,
+						1,
+						"There is one dot in the row selectors numbers");
+					ok(verifyTriangleIcon(($(element).find("th.ui-iggrid-rowselector-class")), true),
+						"The triangle icon is rendered and it is not visible");
+				});
+			});
+
+			testName = "test hierarchical numbering format is applied correctly when databinding a treegrid";
+			test(testName, function () {
+				var rsNumberSelector = "th.ui-iggrid-rowselector-class span.ui-iggrid-rowselector-row-number";
+				stop();
+				createTreeGrid({
+					features: [
+						{ name: "Selection" },
+						{
+							name: "RowSelectors",
+							rowSelectorNumberingMode: "hierarchical"
+						}
+					]
+				});
+				$("#treegrid").igTreeGrid("dataBind");
+				equal($("#treegrid tbody tr:last " + rsNumberSelector).text(),
+					"4.2.3.2.1",
+					"The last numbers for the row selector of the last row are correct");
+				equal($("#treegrid tbody tr[data-id='13'] " + rsNumberSelector).text(),
+					"3.3",
+					"A row from the middle of the table has the correct row number");
+				//verify all the row selectors from first area level has one dot
+				$("#treegrid tbody tr[aria-level='1']").each(function (index, element) {
+					equal(($(element).find(rsNumberSelector).text().match(/\./g) || []).length,
+						1,
+						"There is one dot in the row selectors numbers");
+					ok(verifyTriangleIcon(($(element).find("th.ui-iggrid-rowselector-class")), true),
+						"The triangle icon is rendered and it is not visible");
+				});
+			});
+
+			testName = "test hierarchical numbering format is applied correctly when collapsing a row";
+			test(testName, function () {
+				var rsNumberSelector = "th.ui-iggrid-rowselector-class span.ui-iggrid-rowselector-row-number";
+				stop();
+				createTreeGrid({
+					features: [
+						{ name: "Selection" },
+						{
+							name: "RowSelectors",
+							rowSelectorNumberingMode: "hierarchical"
+						}
+					]
+				}, true);
+
+				$(document).on("igtreegridrowcollapsed", "#treegrid", function () {
+					//get the next visible row after the collapsed one
+					var nextRow = $("#treegrid tbody tr[data-id='5']").nextAll(":visible:first");
+					//triangle icon is not visible for the collapsed row
+					ok(verifyTriangleIcon($("#treegrid tbody tr[data-id='5']").find("th.ui-iggrid-rowselector-class"), true),
+						"The triangle icon is rendered and it is not visible");
+					equal(nextRow.find(rsNumberSelector).text(),
+						"1.6",
+						"The row after collapsed one has correct row selector");
+					equal(nextRow.attr("aria-level"),
+						"1",
+						"The row after the collapsed one remain from the proper level");
+					equal(nextRow.next().find(rsNumberSelector).text(),
+						"1.6.1",
+						"The child of the next row selector");
+					ok(rowSelectorsHasValidValues("treegrid"), "Row selector values are valid");
+					$(document).off("igtreegridrowcollapsed", "#treegrid");
+					start();
+				});
+
+				$("#treegrid tbody tr[data-id='5'] td.ui-igtreegrid-expansion-indicator-cell span.ui-igtreegrid-expansion-indicator").mouseup();
+				stop();
+			});
+
+			testName = "test hierarchical numberig format is applied correctly when expanding rows";
+			test(testName, function () {
+				var expanderSelector = "#treegrid tbody tr[data-id='5'] td.ui-igtreegrid-expansion-indicator-cell span.ui-igtreegrid-expansion-indicator";
+				stop();
+				createTreeGrid({
+					features: [
+						{ name: "Selection" },
+						{
+							name: "RowSelectors",
+							rowSelectorNumberingMode: "hierarchical"
+						}
+					]
+				}, true);
+				$(document).on("igtreegridrowexpanded", "#treegrid", function () {
+					ok(rowSelectorsHasValidValues("treegrid"), "Row selector values are valid");
+					//verify expanded rows are with the correct row selectors
+					equal(rsNumberByRowId("treegrid", 5),
+						"1.5",
+						"Expanded row has correct row selectors value");
+					equal(rsNumberByRowId("treegrid", 8),
+						"1.5.1",
+						"Expanded child has correct row selectors value");
+					equal(rsNumberByRowId("treegrid", 9),
+						"1.5.2",
+						"Expanded child has correct row selectors value");
+					equal(rsNumberByRowId("treegrid", 10),
+						"1.5.3",
+						"Expanded child has correct row selectors value");
+					equal(rsNumberByRowId("treegrid", 6),
+						"1.6",
+						"The row after the expanded one has correct row selectors value");
+					$(document).off("igtreegridrowexpanded");
+					start();
+				});
+				//collapse and expand
+				$("#treegrid").igTreeGrid("collapseRow", 5, function () {
+					$(expanderSelector).mouseup();
+				});
+				stop();
+			});
+
+			testName = "test hierarchical numberig format is applied correctly when expanding rows";
+			test(testName, function () {
+				var expanderSelector = "#treegrid tbody tr[data-id='5'] td.ui-igtreegrid-expansion-indicator-cell span.ui-igtreegrid-expansion-indicator";
+				stop();
+				createTreeGrid({
+					features: [
+						{ name: "Selection" },
+						{
+							name: "RowSelectors",
+							rowSelectorNumberingMode: "hierarchical"
+						}
+					],
+					initialExpandDepth: 0
+				}, true);
+				$(document).on("igtreegridrowexpanded", "#treegrid", function () {
+					ok(rowSelectorsHasValidValues("treegrid"), "Row selector values are valid");
+					//verify expanded rows are with the correct row selectors
+					equal(rsNumberByRowId("treegrid", 5),
+						"1.5",
+						"Expanded row has correct row selectors value");
+					equal(rsNumberByRowId("treegrid", 8),
+						"1.5.1",
+						"Expanded child has correct row selectors value");
+					equal(rsNumberByRowId("treegrid", 9),
+						"1.5.2",
+						"Expanded child has correct row selectors value");
+					equal(rsNumberByRowId("treegrid", 10),
+						"1.5.3",
+						"Expanded child has correct row selectors value");
+					equal(rsNumberByRowId("treegrid", 6),
+						"1.6",
+						"The row after the expanded one has correct row selectors value");
+					$(document).off("igtreegridrowexpanded");
+					start();
+				});
+				//expand with API and click on the expander icon
+				$("#treegrid").igTreeGrid("expandRow", 0, function () {
+					$(expanderSelector).mouseup();
+				});
+				stop();
+			});
+
+			testName = "test disabling row numbering";
+			test(testName, function () {
+				stop();
+				createTreeGrid({
+					features: [
+						{ name: "Selection" },
+						{
+							name: "RowSelectors",
+							rowSelectorNumberingMode: "hierarchical",
+							enableRowNumbering: false
+						}
+					]
+				}, true);
+				equal($("#treegrid tbody tr th.ui-iggrid-rowselector-class").text(), "",
+					"Row selectors numbering is disabled");
+			});
+
+			testName = "test rendering all checkboxes";
+			test(testName, function () {
+				stop();
+				createTreeGrid({
+					features: [
+						{ name: "Selection" },
+						{
+							name: "RowSelectors",
+							rowSelectorNumberingMode: "hierarchical",
+							enableCheckBoxes: true
+						}
+					]
+				}, true);
+				//there are checkboxes and all of them are not checked
+				$("#treegrid tbody tr th.ui-iggrid-rowselector-class").each(function (index, element) {
+					equal($(element).find("span.ui-igcheckbox-normal-off").length, 1,
+						"There is a checkbox rendered for each row");
+				});
+				//no checkbox in header
+				equal($("#treegrid thead tr th.ui-iggrid-rowselector-header span.ui-igcheckbox-normal").length,
+					0,
+					"No checkbox is rendered in the header");
+				//click on the first row checkbox to select the row
+				$("#treegrid tbody tr:first th.ui-iggrid-rowselector-class span.ui-igcheckbox-normal-off").click();
+				//each cell has selected cell class and active class (including the rowselectors)
+				verifyRowSelected($("#treegrid tbody tr:first"));
+				ok(verifyTriangleIcon($("#treegrid tbody tr:first th.ui-iggrid-rowselector-class")),
+					"Triangle icon is visible");
+				//second row is not selected
+				verifyRowNotSelected($("#treegrid tbody tr:eq(1)"));
+				//click on the row to deselect it
+				$("#treegrid tbody tr:first th.ui-iggrid-rowselector-class span.ui-igcheckbox-normal-on").click();
+				//each cell doesn't have selected cell class and active class (including the rowselectors)
+				verifyRowNotSelected($("#treegrid tbody tr:first"));
+				ok(verifyTriangleIcon($("#treegrid tbody tr:first th.ui-iggrid-rowselector-class"), true),
+					"Triangle icon became not visible");
+			});
+
+			testName = "test rendering all checkboxes when the selection is multiple";
+			test(testName, function () {
+				var headerCheckboxSelector = "#treegrid thead tr th.ui-iggrid-rowselector-header span.ui-igcheckbox-normal";
+				stop();
+				createTreeGrid({
+					features: [
+						{
+							name: "Selection",
+							multipleSelection: true
+						},
+						{
+							name: "RowSelectors",
+							rowSelectorNumberingMode: "hierarchical",
+							enableCheckBoxes: true
+						}
+					]
+				}, true);
+				//there are checkboxes and all of them are not checked
+				$("#treegrid tbody tr th.ui-iggrid-rowselector-class").each(function (index, element) {
+					equal($(element).find("span.ui-igcheckbox-normal-off").length, 1,
+						"There is a checkbox rendered for each row");
+				});
+				//rendered checkbox in header
+				equal($(headerCheckboxSelector).length,
+					1,
+					"Checkbox is rendered in the header");
+				//click on header checkbox and verify all rows are selected
+				$(headerCheckboxSelector).click();
+				equal($("#treegrid tbody td:not(.ui-iggrid-selectedcell)").length,
+					0,
+					"There are no cells in the grid which does not have the selected cell class");
+				equal($(headerCheckboxSelector).find("span.ui-igcheckbox-normal-on").length, 1,
+					"The checkbox in heaeder is checked");
+				//click on a checkbox to uncheck row with id 3 (for example)
+				$("#treegrid tbody tr[data-id='3'] span.ui-igcheckbox-normal-on").click();
+				//verify row is unselected and the header is unchecked
+				verifyRowNotSelected($("#treegrid tbody tr[data-id='3']"));
+				equal($(headerCheckboxSelector).find("span.ui-igcheckbox-normal-off").length, 1,
+					"The checkbox in heaeder is not checked");
+			});
+
+			testName = "test selecting all checkboxes from a current page selects the checkbox";
+			test(testName, function () {
+				stop();
+				createTreeGrid({
+					features: [
+						{
+							name: "Selection"
+						},
+						{
+							name: "RowSelectors",
+							enableCheckBoxes: true,
+							checkBoxMode: "triState"
+						},
+						{
+							name: "Paging",
+							pageSize: 2
+						}
+					]
+				});
+				//click on all of the checkboxes of row from first level from the current page without the checkbox from the header
+				$("#treegrid tbody tr[aria-level='0'] .ui-igcheckbox-normal").each(function (index, element) {
+					$(element).click();
+				});
+				//verify the checkbox in header is also checked
+				equal($("#treegrid thead .ui-igcheckbox-normal").attr("data-chk"), "on",
+					"The attribute data-chk is on");
+				ok($("#treegrid thead .ui-igcheckbox-normal>span").hasClass("ui-igcheckbox-normal-on"),
+					"The attribute data-chk is on");
+				//make sure first row is not selected(all should not be, checking that one is selected should be enough)
+				verifyRowNotSelected($("#treegrid tbody tr:first"));
+				//go to the next page
+				$("#treegrid_container .ui-iggrid-nextpage").mousedown();
+				//ensure none of the checkcboxes is checked, including the one in the header
+				equal($("#treegrid .ui-igcheckbox-normal-on").length, 0,
+					"There are no checked checkboxes on the second page");
+				equal($("#treegrid .ui-iggrid-selectedcell").length, 0,
+					"No selected cells");
+				//verify the row selectors for the next page continue the counter
+				equal($("#treegrid tbody tr:first span.ui-iggrid-rowselector-row-number").text(), "10",
+					"The row selectors continue the count on the next pages");
+				//return to first page and verify that all rows are checked
+				$("#treegrid_container .ui-iggrid-prevpage").mousedown();
+				//row selector numbering for previous pages is not messed up
+				equal($("#treegrid tbody tr:first span.ui-iggrid-rowselector-row-number").text(), "1",
+					"The row selectors preserved the correct numbering");
+				//verify the checkbox in header is also checked
+				equal($("#treegrid thead .ui-igcheckbox-normal").attr("data-chk"), "on",
+					"The attribute data-chk is on");
+				ok($("#treegrid thead .ui-igcheckbox-normal>span").hasClass("ui-igcheckbox-normal-on"),
+					"The attribute data-chk is on");
+				//make sure first row is selected(all should be, checking that one is selected should be enough)
+				verifyRowNotSelected($("#treegrid tbody tr:first"));
+			});
+
+			testName = "test selecting records from all pages";
+			test(testName, function () {
+				stop();
+				createTreeGrid({
+					features: [
+						{
+							name: "Selection"
+						},
+						{
+							name: "RowSelectors",
+							enableCheckBoxes: true,
+							checkBoxMode: "triState"
+						},
+						{
+							name: "Paging",
+							pageSize: 2
+						}
+					]
+				});
+				//click header checkbox
+				$("#treegrid thead .ui-igcheckbox-normal").click();
+				ok($("#treegrid thead .ui-igcheckbox-normal>span").hasClass("ui-igcheckbox-normal-on"),
+					"The attribute data-chk is on");
+				$("#treegrid_container [data-rs-select-all]").mouseup();
+				equal($("#treegrid span.ui-igcheckbox-normal-off").length, 0,
+					"There are no unchecked checkboxes");
+				//go to the next page
+				$("#treegrid_container .ui-iggrid-nextpage").mousedown();
+				ok($("#treegrid thead .ui-igcheckbox-normal>span").hasClass("ui-igcheckbox-normal-on"),
+					"The attribute data-chk is on");
+				equal($("#treegrid span.ui-igcheckbox-normal-off").length, 0,
+					"There are no not checked checkboxes");
+			});
+
+			testName = "test having checkboxes with initial expand depth";
+			test(testName, function () {
+				var expanderSelector = "#treegrid tbody tr[data-id='0'] td.ui-igtreegrid-expansion-indicator-cell span.ui-igtreegrid-expansion-indicator";
+				stop();
+				createTreeGrid({
+					initialExpandDepth: 0,
+					features: [
+						{
+							name: "Selection",
+							multipleSelection: true
+						},
+						{
+							name: "RowSelectors",
+							enableCheckBoxes: true
+						}
+					]
+				});
+				//do verification when the row is expand a row
+				$(document).on("igtreegridrowexpanded", "#treegrid", function () {
+					//select an expanded child
+					$("#treegrid tbody tr[data-id='4'] span.ui-igcheckbox-normal").click();
+					verifyRowSelected($("#treegrid tbody tr[data-id='4']"));
+					ok($("#treegrid tbody tr[data-id='4'] span.ui-igcheckbox-normal>span").hasClass("ui-igcheckbox-normal-on"),
+						"The checkbox of the selected row is checked");
+					$(document).off("igtreegridrowexpanded", "#treegrid");
+					start();
+				});
+				//expand first row
+				$(expanderSelector).mouseup();
+				stop();
+			});
+
+			testName = "test hierarchical numbering mode with paging";
+			test(testName, function () {
+				stop();
+				createTreeGrid({
+					features: [
+						{
+							name: "Selection"
+						},
+						{
+							name: "RowSelectors",
+							rowSelectorNumberingMode: "hierarchical",
+							enableCheckBoxes: true,
+							checkBoxMode: "triState"
+						},
+						{
+							name: "Paging",
+							pageSize: 2,
+							mode: "allLevels"
+						}
+					]
+				});
+				//click header checkbox
+				$("#treegrid thead span.ui-igcheckbox-normal").click();
+				//verify all from page are selected
+				$("#treegrid tbody tr").each(function (index, element) {
+					verifyRowNotSelected($(element));
+					equal($(element).find("span.ui-igcheckbox-normal-on").length, 1,
+						"The checkboxes of the selected rows are checked");
+				});
+				equal($("#treegrid tbody tr:eq(0) span.ui-iggrid-rowselector-row-number").text(), "1",
+					"Text of row selector is correct for the first row from first page");
+				equal($("#treegrid tbody tr:eq(1) span.ui-iggrid-rowselector-row-number").text(), "1.1",
+					"Text of row selector is correct for the second row from first page");
+				//go to next page
+				$("#treegrid_container .ui-iggrid-nextpage").mousedown();
+				//no rows should be selected and header is not selected
+				$("#treegrid tbody tr").each(function (index, element) {
+					verifyRowNotSelected($(element));
+					equal($(element).find("span.ui-igcheckbox-normal-on").length, 1,
+						"The checkboxes of the non selected rows are checked");
+				});
+				ok($("#treegrid thead tr span.ui-igcheckbox-normal > span").hasClass("ui-igcheckbox-normal-on"),
+					"The header checkbox is checked");
+				equal($("#treegrid tbody tr:eq(0) span.ui-iggrid-rowselector-row-number").text(), "1.1.1",
+					"Text of row selector is correct for the first row from second page");
+				equal($("#treegrid tbody tr:eq(1) span.ui-iggrid-rowselector-row-number").text(), "1.1.2",
+					"Text of row selector is correct for the second row from second page");
+				//go back to prev page and verify the selection is preserved
+				$("#treegrid_container .ui-iggrid-prevpage").mousedown();
+				ok($("#treegrid thead tr span.ui-igcheckbox-normal > span").hasClass("ui-igcheckbox-normal-on"),
+					"The header checkbox is checked");
+				//verify all from page are selected
+				$("#treegrid tbody tr").each(function (index, element) {
+					verifyRowNotSelected($(element));
+					equal($(element).find("span.ui-igcheckbox-normal-on").length, 1,
+						"The checkboxes of the selected rows are checked");
+				});
+				equal($("#treegrid tbody tr:eq(0) span.ui-iggrid-rowselector-row-number").text(), "1",
+					"Text of row selector is correct for the first row from first page");
+				equal($("#treegrid tbody tr:eq(1) span.ui-iggrid-rowselector-row-number").text(), "1.1",
+					"Text of row selector is correct for the second row from first page");
+			});
+
+			testName = "selecting a parent row when the mode of the rowselectors checkboxes is tristate";
+			test(testName, function () {
+				stop();
+				createTreeGrid({
+					features: [
+						{
+							name: "Selection"
+						},
+						{
+							name: "RowSelectors",
+							enableCheckBoxes: true,
+							checkBoxMode: "triState"
+						}
+					]
+				}, true);
+				//select first row(parent of all other elements)
+				clickElement($("#treegrid tbody tr:first"), null, null, true);
+				verifyRowSelected($("#treegrid tbody tr:first"));
+				ok(verifyTriangleIcon($("#treegrid tbody tr:first").find("th.ui-iggrid-rowselector-class")),
+						"Triangle icon is visible for a row with index 0");
+				verifyRowNotSelected($("#treegrid tbody tr:eq(1)"));
+				verifyRowNotSelected($("#treegrid tbody tr:last"));
+				$("#treegrid tbody tr").each(function (index, element) {
+					equal($(element).find("span.ui-igcheckbox-normal-off").length, 1,
+						"The checkboxes of the row with index " + index + " is not checked");
+				});
+			});
+
+			testName = "selecting a child row when the mode of the rowselectors checkboxes is tristate";
+			test(testName, function () {
+				stop();
+				createTreeGrid({
+					features: [
+						{
+							name: "Selection"
+						},
+						{
+							name: "RowSelectors",
+							enableCheckBoxes: true,
+							checkBoxMode: "triState"
+						}
+					]
+				}, true);
+				//select first row(parent of all other elements)
+				clickElement($("#treegrid tbody tr[data-id='8']"), null, null, true);
+				verifyRowSelected($("#treegrid tbody tr[data-id='8']"));
+				verifyTriangleIcon($("#treegrid tbody tr[data-id='8'] th.ui-iggrid-rowselector-class"),
+						"Triangle icon is visible for a row with id 8");
+				equal($("#treegrid tbody tr[data-id='8'] span.ui-igcheckbox-normal-off").length, 1,
+						"The checkbox of the row with id 8 is not checked");
+				equal($("#treegrid tbody tr[data-id='5'] span.ui-igcheckbox-normal-off").length, 1,
+						"The checkbox of the row with id 5 is not checked");
+				equal($("#treegrid tbody tr[data-id='0'] span.ui-igcheckbox-normal-off").length, 1,
+						"The checkbox of the row with id 0 is not checked");
+				//click on row selector of the selected row to deselect the row
+				$("#treegrid tbody tr[data-id='8'] span.ui-igcheckbox-normal").click();
+				//parent of the selected row should be unchecked
+				equal($("#treegrid tbody tr[data-id='5'] span.ui-igcheckbox-normal-on.ui-icon-check-p").length, 1,
+						"The checkbox of the row with id 5 is partially checked");
+				equal($("#treegrid tbody tr[data-id='0'] span.ui-igcheckbox-normal-on.ui-icon-check-p").length, 1,
+						"The checkbox of the row with id 0 is partially checked");
+			});
+
+			testName = "Test checking all children makes the parent fully checked and deselecting one transfers the state of the parent to partially checked";
+			test(testName, function () {
+				stop();
+				createTreeGrid({
+					features: [
+						{
+							name: "Selection"
+						},
+						{
+							name: "RowSelectors",
+							enableCheckBoxes: true,
+							checkBoxMode: "triState"
+						}
+					]
+				}, false);
+				//select rows with id 8, 9, 10
+				$("#treegrid tbody tr[data-id='8'] span.ui-igcheckbox-normal").click();
+				$("#treegrid tbody tr[data-id='9'] span.ui-igcheckbox-normal").click();
+				$("#treegrid tbody tr[data-id='10'] span.ui-igcheckbox-normal").click();
+				//verify rows are not selected
+				verifyRowNotSelected($("#treegrid tbody tr[data-id='8']"));
+				verifyRowNotSelected($("#treegrid tbody tr[data-id='9']"));
+				verifyRowNotSelected($("#treegrid tbody tr[data-id='10']"));
+				equal($("#treegrid tbody tr[data-id='8'] span.ui-igcheckbox-normal-on").length, 1,
+						"The checkbox of the row with id 8 is checked");
+				equal($("#treegrid tbody tr[data-id='9'] span.ui-igcheckbox-normal-on").length, 1,
+						"The checkbox of the row with id 9 is checked");
+				equal($("#treegrid tbody tr[data-id='10'] span.ui-igcheckbox-normal-on").length, 1,
+						"The checkbox of the row with id 10 is checked");
+				//parent with id 4 should be fully checked and parent with id 0 is partially
+				equal($("#treegrid tbody tr[data-id='4'] span.ui-igcheckbox-normal-on.ui-icon-check-f").length, 1,
+						"The checkbox of the row with id 4 is checked");
+				equal($("#treegrid tbody tr[data-id='0'] span.ui-igcheckbox-normal-on.ui-icon-check-p").length, 1,
+						"The checkbox of the row with id 0 is checked");
+				//uncheck row with id 8
+				$("#treegrid tbody tr[data-id='8'] span.ui-igcheckbox-normal").click();
+				verifyRowNotSelected($("#treegrid tbody tr[data-id='8']"));
+				verifyRowNotSelected($("#treegrid tbody tr[data-id='9']"));
+				verifyRowNotSelected($("#treegrid tbody tr[data-id='10']"));
+				//all parents shuold be partially checked
+				equal($("#treegrid tbody tr[data-id='0'] span.ui-igcheckbox-normal-on.ui-icon-check-p").length, 1,
+						"The checkbox of the row with id 0 is checked");
+				equal($("#treegrid tbody tr[data-id='4'] span.ui-igcheckbox-normal-on.ui-icon-check-p").length, 1,
+						"The checkbox of the row with id 4 is checked");
+			});
+			
+			testName = "Test row selectors with virtualizaiton";
+			test(testName, function () {
+				stop();
+				createTreeGrid({
+					virtualization: true,
+					virtualizationMode: "continuous",
+					height: "800px",
+					features: [
+						{
+							name: "Selection"
+						},
+						{
+							name: "RowSelectors"
+						}
+					]
+				}, false, false, 50);
+
+				var doVerifications = function () {
+					//verify the last row selector has number value of 2449
+					equal($("#treegrid tbody tr:last span.ui-iggrid-rowselector-row-number").text(),
+						"2449",
+						"The value of the last row selector is correct");
+					//select the last row by clicking on the row selector
+					$("#treegrid tbody tr:last th.ui-iggrid-rowselector-class").click();
+					verifyRowSelected($("#treegrid tbody tr:last"));
+					//detach the handler
+					$("#treegrid_scrollContainer").off("scroll", doVerifications);
+					start();
+				};
+				//do verification after making sure the scrolling is done
+				$("#treegrid_scrollContainer").on("scroll", doVerifications);
+				//10 000 is enough to scroll at the bottom of the treegrid
+				$("#treegrid").igTreeGrid("virtualScrollTo", 10000);
+				stop();
+			});
+
+			testName = "Test row selectors checkboxes with virtualizaiton";
+			test(testName, function () {
+				stop();
+				createTreeGrid({
+					virtualization: true,
+					virtualizationMode: "continuous",
+					height: "800px",
+					features: [
+						{
+							name: "Selection"
+						},
+						{
+							name: "RowSelectors",
+							enableCheckBoxes: true
+						}
+					]
+				}, false, false, 50);
+
+				var doVerifications = function () {
+					//verify the last row selector has number value of 2449
+					equal($("#treegrid tbody tr:last span.ui-iggrid-rowselector-row-number").text(),
+						"2449",
+						"The value of the last row selector is correct");
+					//select the last row by clicking on the row selector
+					$("#treegrid tbody tr:last .ui-igcheckbox-normal").click();
+					verifyRowSelected($("#treegrid tbody tr:last"));
+					//detach the handler
+					$("#treegrid_scrollContainer").off("scroll", doVerifications);
+					start();
+				};
+				//do verification after making sure the scrolling is done
+				$("#treegrid_scrollContainer").on("scroll", doVerifications);
+				//10 000 is enough to scroll at the bottom of the treegrid
+				$("#treegrid").igTreeGrid("virtualScrollTo", 10000);
+				stop();
+			});
+
+			testName = "Test row selectors tri state checkboxes with virtualizaiton";
+			test(testName, function () {
+				stop();
+				createTreeGrid({
+					virtualization: true,
+					virtualizationMode: "continuous",
+					height: "800px",
+					features: [
+						{
+							name: "Selection"
+						},
+						{
+							name: "RowSelectors",
+							enableCheckBoxes: true,
+							checkBoxMode: "triState",
+							rowSelectorNumberingMode: "hierarchical"
+						}
+					]
+				}, false, false, 50);
+
+				var doVerifications = function () {
+					//verify the row with id 49 is in the view and its row selector is correct
+					equal($("#treegrid tbody tr[data-id='49'] span.ui-iggrid-rowselector-row-number").text(),
+						"1.48",
+						"The value of the rowselector for row with id 49 is correct");
+					//select the last row by clicking on the row selector
+					$("#treegrid tbody tr[data-id='49'] .ui-igcheckbox-normal").click();
+					//this row is the last parent so all tr after it in the dom should be selected since they are his children
+					$("#treegrid tbody tr[data-id='49']").nextAll(":not([data-id='2499'])").each(function (index, element) {
+						verifyRowNotSelected($(element));
+					});
+					verifyRowNotSelected($("#treegrid tbody tr[data-id='2499']"));
+					//select the last row only
+					clickElement($("#treegrid tbody tr:last"), null, null, true);
+					equal($("#treegrid tbody tr:last span.ui-iggrid-rowselector-row-number").text(),
+						"1.48.50",
+						"The value of the selector of the last row is correct");
+					//parent of the selected row is partially selected
+					verifyRowSelected($("#treegrid tbody tr[data-id='2499']"));
+					ok($("#treegrid tbody tr[data-id='2499'] span.ui-igcheckbox-normal > span").hasClass("ui-icon-check-f"),
+						"The parent should remain fully selected");
+					ok($("#treegrid tbody tr[data-id='2499'] span.ui-igcheckbox-normal > span").hasClass("ui-igcheckbox-normal-on"),
+						"The parent is fully selected");
+					//detach the handler
+					$("#treegrid_scrollContainer").off("scroll", doVerifications);
+					start();
+				};
+				//do verification after making sure the scrolling is done
+				$("#treegrid_scrollContainer").on("scroll", doVerifications);
+				//10 000 is enough to scroll at the bottom of the treegrid
+				$("#treegrid").igTreeGrid("virtualScrollTo", 2398);
+				stop();
+			});
+
+			testName = "Test selecting a row outside of the view when row selectors are with tri state checkboxes and virtualizaiton is enabled";
+			test(testName, function () {
+				var doVerifications;
+				stop();
+				createTreeGrid({
+					virtualization: true,
+					virtualizationMode: "continuous",
+					height: "400px",
+					features: [
+						{
+							name: "Selection"
+						},
+						{
+							name: "RowSelectors",
+							enableCheckBoxes: true,
+							checkBoxMode: "triState",
+							rowSelectorNumberingMode: "hierarchical"
+						}
+					]
+				}, false, false, 10);
+				$("#treegrid").igTreeGridSelection("selectRowById", 99);
+				//first row is partially checked
+				equal($("#treegrid tbody tr:first span.ui-igcheckbox-normal>span.ui-igcheckbox-normal-off").length,
+					1,
+					"First row is not checked");
+				doVerifications = function () {
+					//last row should be selected
+					verifyRowSelected($("#treegrid tbody tr:last"));
+					equal($("#treegrid tbody tr:last span.ui-iggrid-rowselector-row-number").text(),
+						"1.8.10",
+						"Row selector number is 1.8.10");
+					//selected row is not checked
+					equal($("#treegrid tbody tr:last span.ui-igcheckbox-normal-off").length,
+						1,
+						"Selected row is not checked");
+					//selected row parent is not checked
+					equal($("#treegrid tbody tr[data-id='9'] span.ui-igcheckbox-normal-off").length,
+						1,
+						"Selected row parent is not checked");
+					//detach the handler
+					$("#treegrid_scrollContainer").off("scroll", doVerifications);
+					start();
+				};
+				//do verification after making sure the scrolling is done
+				$("#treegrid_scrollContainer").on("scroll", doVerifications);
+				$("#treegrid").igTreeGrid("virtualScrollTo", 99);
+				stop();
+			});
+
+			//testName = "Test selecting and deselecting all rows after scrolling with biState checkboxes";
+			//test(testName, function () {
+			//	var doVerifications;
+			//	stop();
+			//	createTreeGrid({
+			//		virtualization: true,
+			//		virtualizationMode: "continuous",
+			//		height: "400px",
+			//		features: [
+			//			{
+			//				name: "Selection",
+			//				multipleSelection: true
+			//			},
+			//			{
+			//				name: "RowSelectors",
+			//				enableCheckBoxes: true
+			//			}
+			//		]
+			//	}, false, false, 10);
+			//	doVerifications = function () {
+			//		//click on the header checkbox to select all rows
+			//		$("#treegrid_container thead tr span.ui-igcheckbox-normal").click();
+			//		//verify all rows in the view are selected
+			//		$("#treegrid tbody tr").each(function (index, element) {
+			//			verifyRowSelected($(element));
+			//		});
+			//		//click on the header checkbox to deselect all rows
+			//		$("#treegrid_container thead tr span.ui-igcheckbox-normal").click();
+			//		verifyRowNotSelected($("#treegrid tbody tr:last"));
+			//		//detach the handler
+			//		$("#treegrid_scrollContainer").off("scroll", doVerifications);
+			//		start();
+			//	};
+			//	//do verification after making sure the scrolling is done
+			//	$("#treegrid_scrollContainer").on("scroll", doVerifications);
+			//	$("#treegrid").igTreeGrid("virtualScrollTo", 99);
+			//	stop();
+			//});
+
+			testName = "Test and deselecting deselecting all rows after scrolling with tri state checkboxes";
+			test(testName, function () {
+				var doVerifications;
+				stop();
+				createTreeGrid({
+					virtualization: true,
+					virtualizationMode: "continuous",
+					height: "400px",
+					features: [
+						{
+							name: "Selection"
+						},
+						{
+							name: "RowSelectors",
+							enableCheckBoxes: true,
+							checkBoxMode: "triState",
+							rowSelectorNumberingMode: "hierarchical"
+						}
+					]
+				}, false, false, 10);
+				doVerifications = function () {
+					//click on the header checkbox to select all rows
+					$("#treegrid_container thead tr span.ui-igcheckbox-normal").click();
+					//verify all rows in the view are not selected
+					$("#treegrid tbody tr").each(function (index, element) {
+						verifyRowNotSelected($(element));
+					});
+					//click on the header checkbox to deselect all rows
+					$("#treegrid_container thead tr span.ui-igcheckbox-normal").click();
+					verifyRowNotSelected($("#treegrid tbody tr:last"));
+					equal($("#treegrid tbody tr:last span.ui-igcheckbox-normal-off").length, 1,
+					"The checkbox of the last row is not checked");
+					//detach the handler
+					$("#treegrid_scrollContainer").off("scroll", doVerifications);
+					start();
+				};
+				//do verification after making sure the scrolling is done
+				$("#treegrid_scrollContainer").on("scroll", doVerifications);
+				$("#treegrid").igTreeGrid("virtualScrollTo", 99);
+				stop();
+			});
+
+			//testName = "test virtualization when there are no checkboxes";
+			//test(testName, function () {
+			//	var doVerifications;
+			//	stop();
+			//	createTreeGrid({
+			//		virtualization: true,
+			//		virtualizationMode: "continuous",
+			//		height: "400px",
+			//		features: [
+			//			{
+			//				name: "Selection"
+			//			},
+			//			{
+			//				name: "RowSelectors"
+			//			}
+			//		]
+			//	}, false, false, 10);
+			//	doVerifications = function () {
+			//		//collapse last parent row
+			//		$("#treegrid").igTreeGrid("collapseRow", 9, function () {
+			//			equal($("#treegrid tbody tr:last").attr("data-id"), "9",
+			//				"Last rendered row should be row with id 9");
+			//			//detach the handler
+			//			$("#treegrid_scrollContainer").off("scroll", doVerifications);
+			//			start();
+			//		});
+			//	};
+			//	//do verification after making sure the scrolling is done
+			//	$("#treegrid_scrollContainer").on("scroll", doVerifications);
+			//	$("#treegrid").igTreeGrid("virtualScrollTo", 78);
+			//	stop();
+			//});
+
+			testName = "test children gets unchecked after unchecking their parent when the mode of the checkboxes is tri state";
+			test(testName, function () {
+				stop();
+				createTreeGrid({
+					features: [
+						{
+							name: "Selection"
+						},
+						{
+							name: "RowSelectors",
+							enableCheckBoxes: true,
+							checkBoxMode: "triState",
+							rowSelectorNumberingMode: "hierarchical"
+						}
+					]
+				}, false, true);
+				//select first row - it should also select all of its children
+				$("#treegrid tbody tr:first span.ui-igcheckbox-normal").click();
+				//deselect first child(row with id 4) it has its own children which also should be deselected
+				$("#treegrid tbody tr[data-id='4'] span.ui-igcheckbox-normal").click();
+				//first row is selected and partially checked
+				verifyRowNotSelected($("#treegrid tbody tr:first"));
+				equal($("#treegrid tbody tr:first span.ui-igcheckbox-normal-on.ui-icon-check-p").length, 1,
+					"The checkbox of the first row is partially checked");
+				//rows with id 4, 8, 9, 10 are not selected and not checked
+				verifyRowNotSelected($("#treegrid tbody tr[data-id='4']"));
+				verifyRowNotSelected($("#treegrid tbody tr[data-id='8']"));
+				verifyRowNotSelected($("#treegrid tbody tr[data-id='9']"));
+				verifyRowNotSelected($("#treegrid tbody tr[data-id='10']"));
+				equal($("#treegrid tbody tr[data-id='4'] span.ui-igcheckbox-normal-off").length, 1,
+					"The checkbox of the row with id 4 is not checked");
+				equal($("#treegrid tbody tr[data-id='8'] span.ui-igcheckbox-normal-off").length, 1,
+					"The checkbox of the row with id 8 is not checked");
+				equal($("#treegrid tbody tr[data-id='9'] span.ui-igcheckbox-normal-off").length, 1,
+					"The checkbox of the row with id 9 is not checked");
+				equal($("#treegrid tbody tr[data-id='10'] span.ui-igcheckbox-normal-off").length, 1,
+					"The checkbox of the row with id 10 is not checked");
+				//rows with id 5, 6, 7 are not selected, but checked
+				verifyRowNotSelected($("#treegrid tbody tr[data-id='5']"));
+				verifyRowNotSelected($("#treegrid tbody tr[data-id='6']"));
+				verifyRowNotSelected($("#treegrid tbody tr[data-id='7']"));
+				equal($("#treegrid tbody tr[data-id='5'] span.ui-igcheckbox-normal-on:not(.ui-icon-check-p)").length, 1,
+					"The checkbox of the row with id 5 is checked");
+				equal($("#treegrid tbody tr[data-id='6'] span.ui-igcheckbox-normal-on:not(.ui-icon-check-p)").length, 1,
+					"The checkbox of the row with id 6 is checked");
+				equal($("#treegrid tbody tr[data-id='7'] span.ui-igcheckbox-normal-on:not(.ui-icon-check-p)").length, 1,
+					"The checkbox of the row with id 7 is checked");
+			});
+
+			testName = "test deselecting using ctrl";
+			test(testName, function () {
+				stop();
+				createTreeGrid({
+					features: [
+						{
+							name: "Selection"
+						},
+						{
+							name: "RowSelectors",
+							enableCheckBoxes: true,
+							checkBoxMode: "triState",
+							rowSelectorNumberingMode: "hierarchical"
+						}
+					]
+				}, false, true);
+				//select first row(it should also select all of its children) by clicking on the tr
+				clickElement($("#treegrid tbody tr:first"));
+				//select row with id 4
+				clickElement($("#treegrid tbody tr[data-id='4']"), true);
+				//deselect first child(row with id 4) it has its own children which also should be deselected using ctrl
+				clickElement($("#treegrid tbody tr[data-id='4']"), true);
+				//first row is not selected and not checked, because the selection is only single
+				verifyRowNotSelected($("#treegrid tbody tr:first"));
+				
+				equal($("#treegrid tbody tr:first span.ui-igcheckbox-normal-off").length, 1,
+					"The checkbox of the first row is not checked");
+				//rows with id 4, 8, 9, 10 are not selected and not checked
+				verifyRowNotSelected($("#treegrid tbody tr[data-id='4']"));
+				verifyRowNotSelected($("#treegrid tbody tr[data-id='8']"));
+				verifyRowNotSelected($("#treegrid tbody tr[data-id='9']"));
+				verifyRowNotSelected($("#treegrid tbody tr[data-id='10']"));
+				equal($("#treegrid tbody tr[data-id='4'] span.ui-igcheckbox-normal-off").length, 1,
+					"The checkbox of the row with id 4 is not checked");
+				equal($("#treegrid tbody tr[data-id='8'] span.ui-igcheckbox-normal-off").length, 1,
+					"The checkbox of the row with id 8 is not checked");
+				equal($("#treegrid tbody tr[data-id='9'] span.ui-igcheckbox-normal-off").length, 1,
+					"The checkbox of the row with id 9 is not checked");
+				equal($("#treegrid tbody tr[data-id='10'] span.ui-igcheckbox-normal-off").length, 1,
+					"The checkbox of the row with id 10 is not checked");
+				//rows with id 5, 6, 7 are selected and checked
+				verifyRowNotSelected($("#treegrid tbody tr[data-id='5']"));
+				verifyRowNotSelected($("#treegrid tbody tr[data-id='6']"));
+				verifyRowNotSelected($("#treegrid tbody tr[data-id='7']"));
+				equal($("#treegrid tbody tr[data-id='5'] span.ui-igcheckbox-normal-off").length, 1,
+					"The checkbox of the row with id 5 is not checked");
+				equal($("#treegrid tbody tr[data-id='6'] span.ui-igcheckbox-normal-off").length, 1,
+					"The checkbox of the row with id 6 is not checked");
+				equal($("#treegrid tbody tr[data-id='7'] span.ui-igcheckbox-normal-off").length, 1,
+					"The checkbox of the row with id 7 is not checked");
+			});
+
+			testName = "test virtualization and paging when there are row selectors";
+			test(testName, function () {
+				var doVerifications;
+				stop();
+				createTreeGrid({
+					virtualization: true,
+					virtualizationMode: "continuous",
+					height: "400px",
+					features: [
+						{
+							name: "Selection"
+						},
+						{
+							name: "RowSelectors",
+							enableCheckBoxes: true,
+							checkBoxMode: "triState",
+							rowSelectorNumberingMode: "hierarchical"
+						},
+						{
+							name: "Paging",
+							mode: "allLevels"
+						}
+					]
+				}, false, false, 10);
+				//go to last page
+				$('#treegrid_container .ui-iggrid-lastpage').mousedown();
+				equal($('#treegrid tbody tr:first').attr("data-id"), "87",
+					"The id of the first record from the last page is 87");
+				equal($('#treegrid tbody tr:first span.ui-iggrid-rowselector-row-number').text(),
+					"1.7.8",
+					"The row selector number of the first row from the last page is '1.7.8'");
+				//go to the first page
+				$('#treegrid_container .ui-iggrid-firstpage').mousedown();
+
+				equal($('#treegrid tbody tr:first').attr("data-id"), "1",
+					"The id of the first record from the first page is 1");
+				equal($('#treegrid tbody tr:first span.ui-iggrid-rowselector-row-number').text(),
+					"1",
+					"The row selector number of the first row from the first page is '1'");
+			});
+
+			testName = "test column fixing and basic row selectors";
+			test(testName, function () {
+				stop();
+				createTreeGrid({
+					width: "500px",
+					features: [
+						{ name: "Selection" },
+						{ name: "RowSelectors" },
+						{ name: "ColumnFixing" }
+					]
+				});
+				$(document).on("igtreegridrowcollapsed", "#treegrid", function () {
+					$("#treegrid_fixed tbody tr:visible").each(function (index, element) {
+						equal($(element).find("span.ui-iggrid-rowselector-row-number").text(),
+							(index + 1).toString(),
+							"Row with index has correct row selector number " + (index + 1) + "is correct");
+						//height of rows should be synced
+						equal($(element).outerHeight(),
+							$("#treegrid tbody tr[data-id='" + $(element).attr("data-id") + "']").outerHeight(),
+							"The height of fixed and unfixed part of row with id " + $(element).attr("data-id") + " are correct");
+					});
+					$(document).off("igtreegridrowcollapsed");
+					start();
+				});
+				$("#treegrid tbody tr:first td.ui-igtreegrid-expansion-indicator-cell span.ui-igtreegrid-expansion-indicator").mouseup();
+				stop();
+			});
+
+			testName = "test column fixing and row selectors with hierarchical numbering";
+			test(testName, function () {
+				stop();
+				createTreeGrid({
+					width: "500px",
+					height: "400px",
+					//virtualization: true,
+					//virtualizationMode: "continuous",
+					features: [
+						{
+							name: "Selection"
+						},
+						{
+							name: "RowSelectors",
+							enableCheckBoxes: true,
+							checkBoxMode: "triState",
+							rowSelectorNumberingMode: "hierarchical"
+						},
+						{ name: "ColumnFixing" }
+					]
+				});
+				//	stop();
+				$("#treegrid").igTreeGridColumnFixing("fixColumn", "employeeID");
+				$("#treegrid_fixed tbody tr:first span.ui-igcheckbox-normal").click();
+				verifyRowNotSelected($("#treegrid_fixed tbody tr:first"));
+				ok($("#treegrid_fixed tbody tr:first span.ui-igcheckbox-normal span").hasClass("ui-icon-check-f"),
+					"First row should be checked");
+				verifyRowNotSelected($("#treegrid tbody tr:first"));
+				//some of the selected children are rows with 4, 10, 7
+				//it is not nececery to verify all for being selected
+				verifyRowNotSelected($("#treegrid_fixed tbody tr[data-id='4']"));
+				verifyRowNotSelected($("#treegrid tbody tr[data-id='4']"));
+				ok($("#treegrid_fixed tbody tr[data-id='4'] span.ui-igcheckbox-normal span").hasClass("ui-icon-check-f"),
+					"Row with id 4 should be checked");
+				verifyRowNotSelected($("#treegrid_fixed tbody tr[data-id='10']"));
+				verifyRowNotSelected($("#treegrid tbody tr[data-id='10']"));
+				ok($("#treegrid_fixed tbody tr[data-id='10'] span.ui-igcheckbox-normal span").hasClass("ui-icon-check-f"),
+					"Row with id 10 should be checked");
+				verifyRowNotSelected($("#treegrid_fixed tbody tr[data-id='7']"));
+				verifyRowNotSelected($("#treegrid tbody tr[data-id='7']"));
+				ok($("#treegrid_fixed tbody tr[data-id='7'] span.ui-igcheckbox-normal span").hasClass("ui-icon-check-f"),
+					"Row with id 10 should be checked");
+				//The last row selector is correct
+				equal($("#treegrid_fixed tbody tr:last span.ui-iggrid-rowselector-row-number").text(),
+					"4.2.3.2.1",
+					"The last row selector number is '4.2.3.2.1'");
+				start();
+			});
+
+			testName = "test selecting a row does not mark its checkbox in tri state mode with paging";
+			test(testName, function () {
+				stop();
+				createTreeGrid({
+					features: [
+						{
+							name: "Selection"
+						},
+						{
+							name: "RowSelectors",
+							enableCheckBoxes: true,
+							checkBoxMode: "triState"
+						},
+						{
+							name: "Paging",
+							pageSize: 2
+						}
+					]
+				});
+				//select first row
+				clickElement($("#treegrid tbody tr:first td:eq(1)"), null, null, true);
+				//verify the row is selected and not checked
+				verifyRowSelected($("#treegrid tbody tr:first"));
+				//verift checkbox is not checked
+				equal($("#treegrid tbody tr:first span.ui-igcheckbox-normal-off").length, 1,
+					"The checkbox of the first row is not checked");
+				//go to the next page
+				$("#treegrid_container .ui-iggrid-nextpage").mousedown();
+				//return to previous page
+				$("#treegrid_container .ui-iggrid-prevpage").mousedown();
+				//verify the row is selected and not checked
+				verifyRowSelected($("#treegrid tbody tr:first"));
+				//verift checkbox is not checked
+				equal($("#treegrid tbody tr:first span.ui-igcheckbox-normal-off").length, 1,
+					"The checkbox of the first row is not checked");
+			});
+
+			testName = "test selecting another row is not clearing the check state when the checkbox mode is tri state";
+			test(testName, function () {
+				stop();
+				createTreeGrid({
+					features: [
+						{
+							name: "Selection"
+						},
+						{
+							name: "RowSelectors",
+							enableCheckBoxes: true,
+							checkBoxMode: "triState"
+						}
+					]
+				});
+				//check first row and its children
+				$("#treegrid tbody tr:first span.ui-igcheckbox-normal-off").click();
+				//select first row
+				clickElement($("#treegrid tbody tr:first td:eq(1)"));
+				//select second row
+				clickElement($("#treegrid tbody tr:eq(1) td:eq(1)"), null, null, true);
+				verifyRowNotSelected($("#treegrid tbody tr:first"));
+				verifyRowSelected($("#treegrid tbody tr:eq(1)"));
+				equal($("#treegrid tbody tr[data-id='0'] span.ui-igcheckbox-normal-on.ui-icon-check-f").length, 1,
+					"The checkbox of the row with id 0 is checked");
+				equal($("#treegrid tbody tr:eq(1) span.ui-igcheckbox-normal-on.ui-icon-check-f").length, 1,
+					"The checkbox of the row with index 1 is checked");
+			});
+
+			testName = "test clicking header checkbox in tri state mode and initial expand depth";
+			test(testName, function () {
+				stop();
+				createTreeGrid({
+					features: [
+						{
+							name: "Selection"
+						},
+						{
+							name: "RowSelectors",
+							enableCheckBoxes: true,
+							checkBoxMode: "triState"
+						}
+					],
+					initialExpandDepth: 0
+				});
+				//click header checkbox
+				$("#treegrid thead span.ui-igcheckbox-normal").click();
+				//all of the checkboxes in the view should be fully checked
+				$("#treegrid tbody tr").each(function (index, element) {
+					equal($(element).find("span.ui-igcheckbox-normal-on.ui-icon-check-f").length, 1,
+						"The checkbox of the row with ");
+				});
+			});
+
+			testName = "test checkStateById(), checkedRows() and uncheckedRows() APIs for bi state mode checkboxes and signle selection";
+			test(testName, function () {
+				var checkedRow, uncheckedRows;
+				stop();
+				createTreeGrid({
+					features: [
+						{
+							name: "Selection"
+						},
+						{
+							name: "RowSelectors",
+							enableCheckBoxes: true
+						}
+					]
+				});
+				equal($("#treegrid").igTreeGridRowSelectors("checkStateById", 0), "off",
+					"Row with id 0 is not checked");
+				//verify no checked row and all are unchecked
+				checkedRows = $("#treegrid").igTreeGridRowSelectors("checkedRows");
+				uncheckedRows = $("#treegrid").igTreeGridRowSelectors("uncheckedRows");
+				equal(checkedRows.length, 0, "There is one checked row");
+				equal(uncheckedRows.length, flatDS.length, "There are " + flatDS.length + " unchecked rows");
+				//click on first row checkbox
+				$("#treegrid tbody tr:first th.ui-iggrid-rowselector-class").click();
+				equal($("#treegrid").igTreeGridRowSelectors("checkStateById", 0), "on",
+					"Row with id 0 is checked");
+				equal($("#treegrid").igTreeGridRowSelectors("checkStateById", 1), "off",
+					"Row with id 1 is not checked");
+				//verify one checked row and the others are unchecked
+				checkedRows = $("#treegrid").igTreeGridRowSelectors("checkedRows");
+				uncheckedRows = $("#treegrid").igTreeGridRowSelectors("uncheckedRows");
+				equal(checkedRows.length, 1, "There is one checked row");
+				equal(uncheckedRows.length, flatDS.length - 1, "There are " + flatDS.length - 1 + " unchecked rows");
+				//make sure the checked row is the correct one
+				equal(checkedRows[0].id, 0, "The id of the checked row is 0");
+				notEqual(uncheckedRows[0].id, 0, "The id of the first unchecked row is not 0");
+			});
+
+			testName = "test checkStateById(), checkedRows() and uncheckedRows() APIs for bi state mode checkboxes and multiple selection";
+			test(testName, function () {
+				var checkedRow, uncheckedRows;
+				stop();
+				createTreeGrid({
+					features: [
+						{
+							name: "Selection",
+							multipleSelection: true
+						},
+						{
+							name: "RowSelectors",
+							enableCheckBoxes: true
+						}
+					]
+				});
+				equal($("#treegrid").igTreeGridRowSelectors("checkStateById", 0), "off",
+					"Row with id 0 is not checked");
+				//verify no checked row and all are unchecked
+				checkedRows = $("#treegrid").igTreeGridRowSelectors("checkedRows");
+				uncheckedRows = $("#treegrid").igTreeGridRowSelectors("uncheckedRows");
+				equal(checkedRows.length, 0, "There is one checked row");
+				equal(uncheckedRows.length, flatDS.length, "There are " + flatDS.length + " unchecked rows");
+				//click on first and second checkbox rows
+				$("#treegrid tbody tr:first th.ui-iggrid-rowselector-class span[data-role='checkbox']").click();
+				$("#treegrid tbody tr:eq(1) th.ui-iggrid-rowselector-class span[data-role='checkbox']").click();
+				equal($("#treegrid").igTreeGridRowSelectors("checkStateById", 0), "on",
+					"Row with id 0 is checked");
+				equal($("#treegrid").igTreeGridRowSelectors("checkStateById", 4), "on",
+					"Row with id 1 is checked");
+				//verify one checked row and the others are unchecked
+				checkedRows = $("#treegrid").igTreeGridRowSelectors("checkedRows");
+				uncheckedRows = $("#treegrid").igTreeGridRowSelectors("uncheckedRows");
+				equal(checkedRows.length, 2, "There are two checked row");
+				equal(uncheckedRows.length, flatDS.length - 2, "There are " + flatDS.length - 2 + " unchecked rows");
+				//make sure the checked row is the correct one
+				equal(checkedRows[0].id, 0, "The id of the first checked row is 0");
+				equal(checkedRows[1].id, 4, "The id of the second checked row is 0");
+				notEqual(uncheckedRows[0].id, 0, "The id of the first unchecked row is not 0");
+			});
+
+			testName = "test checkStateById(), checkedRows(), partiallyCheckedRows() and uncheckedRows() APIs for tri state mode checkboxes ";
+			test(testName, function () {
+				var checkedRow, uncheckedRows;
+				stop();
+				createTreeGrid({
+					features: [
+						{
+							name: "Selection"
+						},
+						{
+							name: "RowSelectors",
+							enableCheckBoxes: true,
+							checkBoxMode: "triState"
+						}
+					]
+				});
+				equal($("#treegrid").igTreeGridRowSelectors("checkStateById", 0), "off",
+					"Row with id 0 is not checked");
+				//verify no checked row and all are unchecked
+				checkedRows = $("#treegrid").igTreeGridRowSelectors("checkedRows");
+				uncheckedRows = $("#treegrid").igTreeGridRowSelectors("uncheckedRows");
+				equal(checkedRows.length, 0, "There is one checked row");
+				equal(uncheckedRows.length, flatDS.length, "There are " + flatDS.length + " unchecked rows");
+				//click on the checkbox of row with id 4
+				$("#treegrid tbody tr[data-id='4'] th.ui-iggrid-rowselector-class span[data-role='checkbox']").click();
+				equal($("#treegrid").igTreeGridRowSelectors("checkStateById", 0), "partial",
+					"Row with id 0 is partially checked");
+				equal($("#treegrid").igTreeGridRowSelectors("checkStateById", 4), "on",
+					"Row with id 0 is partially checked");
+				//child of row with id 4
+				equal($("#treegrid").igTreeGridRowSelectors("checkStateById", 8), "on",
+					"Row with id 0 is partially checked");
+				equal($("#treegrid").igTreeGridRowSelectors("checkStateById", 9), "on",
+					"Row with id 0 is partially checked");
+				equal($("#treegrid").igTreeGridRowSelectors("checkStateById", 10), "on",
+					"Row with id 0 is partially checked");
+				equal($("#treegrid").igTreeGridRowSelectors("checkStateById", 5), "off",
+					"Row with id 0 is partially checked");
+				//4 - checked, 1 - partially, the others are unchecked
+				equal($("#treegrid").igTreeGridRowSelectors("checkedRows").length, 4, "There are two checked row");
+				equal($("#treegrid").igTreeGridRowSelectors("partiallyCheckedRows").length, 1, "There are two checked row");
+				equal($("#treegrid").igTreeGridRowSelectors("uncheckedRows").length, flatDS.length - 5, "There are " + flatDS.length - 5 + " unchecked rows");
+			});
+
+			testName = "test changeCheckState() and changeCheckStateById() APIs for bi state mode checkboxes";
+			test(testName, function () {
+				var checkedRow, uncheckedRows;
+				stop();
+				createTreeGrid({
+					features: [
+						{
+							name: "Selection"
+						},
+						{
+							name: "RowSelectors",
+							enableCheckBoxes: true
+						}
+					]
+				});
+				equal($("#treegrid").igTreeGridRowSelectors("checkStateById", 0), "off",
+					"Row with id 0 is not checked");
+				//verify no checked row and all are unchecked
+				checkedRows = $("#treegrid").igTreeGridRowSelectors("checkedRows");
+				uncheckedRows = $("#treegrid").igTreeGridRowSelectors("uncheckedRows");
+				equal(checkedRows.length, 0, "There is one checked row");
+				equal(uncheckedRows.length, flatDS.length, "There are " + flatDS.length + " unchecked rows");
+				//click on the checkbox of row with id 4
+				$("#treegrid").igTreeGridRowSelectors("changeCheckStateById", 4, true);
+				equal($("#treegrid tbody tr:eq(1) th.ui-iggrid-rowselector-class span[data-role='checkbox']").attr("data-chk"),
+					"on",
+					"The checkbox attribute is applied");
+				equal($("#treegrid").igTreeGridRowSelectors("checkStateById", 4), "on",
+					"Row with id 0 is partially checked");
+				equal($("#treegrid").igTreeGridRowSelectors("checkStateById", 5), "off",
+					"Row with id 0 is partially checked");
+				//4 - checked, 1 - partially, the others are unchecked
+				equal($("#treegrid").igTreeGridRowSelectors("checkedRows").length, 1, "There are two checked row");
+				equal($("#treegrid").igTreeGridRowSelectors("uncheckedRows").length, flatDS.length - 1, "There are " + flatDS.length - 1 + " unchecked rows");
+				//second row
+				$("#treegrid").igTreeGridRowSelectors("changeCheckState", 1, false);
+				equal($("#treegrid tbody tr:eq(1) th.ui-iggrid-rowselector-class span[data-role='checkbox']").attr("data-chk"),
+					"off",
+					"The checkbox attribute is applied");
+				equal($("#treegrid").igTreeGridRowSelectors("checkedRows").length, 0, "There is one checked row");
+				equal($("#treegrid").igTreeGridRowSelectors("uncheckedRows").length, flatDS.length, "There are " + flatDS.length + " unchecked rows");
+			});
+			testName = "test toggleCheckState() and toggleCheckStateById() APIs for bi state mode checkboxes";
+			test(testName, function () {
+				var checkedRow, uncheckedRows;
+				stop();
+				createTreeGrid({
+					features: [
+						{
+							name: "Selection",
+							multipleSelection: true
+						},
+						{
+							name: "RowSelectors",
+							enableCheckBoxes: true
+						}
+					]
+				});
+				equal($("#treegrid").igTreeGridRowSelectors("checkStateById", 0), "off",
+					"Row with id 0 is not checked");
+				//verify no checked row and all are unchecked
+				checkedRows = $("#treegrid").igTreeGridRowSelectors("checkedRows");
+				uncheckedRows = $("#treegrid").igTreeGridRowSelectors("uncheckedRows");
+				equal(checkedRows.length, 0, "There is one checked row");
+				equal(uncheckedRows.length, flatDS.length, "There are " + flatDS.length + " unchecked rows");
+				//click on the checkbox of row with id 4
+				$("#treegrid").igTreeGridRowSelectors("toggleCheckStateById", 4);
+				equal($("#treegrid tbody tr:eq(1) th.ui-iggrid-rowselector-class span[data-role='checkbox']").attr("data-chk"),
+					"on",
+					"The checkbox attribute is applied");
+				equal($("#treegrid").igTreeGridRowSelectors("checkStateById", 4), "on",
+					"Row with id 0 is partially checked");
+				equal($("#treegrid").igTreeGridRowSelectors("checkStateById", 5), "off",
+					"Row with id 0 is partially checked");
+				//4 - checked, 1 - partially, the others are unchecked
+				equal($("#treegrid").igTreeGridRowSelectors("checkedRows").length, 1, "There are two checked row");
+				equal($("#treegrid").igTreeGridRowSelectors("uncheckedRows").length, flatDS.length - 1, "There are " + flatDS.length - 1 + " unchecked rows");
+				//second row
+				$("#treegrid").igTreeGridRowSelectors("toggleCheckState", 1);
+				equal($("#treegrid tbody tr:eq(1) th.ui-iggrid-rowselector-class span[data-role='checkbox']").attr("data-chk"),
+					"off",
+					"The checkbox attribute is applied");
+				equal($("#treegrid").igTreeGridRowSelectors("checkedRows").length, 0, "There is one checked row");
+				equal($("#treegrid").igTreeGridRowSelectors("uncheckedRows").length, flatDS.length, "There are " + flatDS.length + " unchecked rows");
+			});
+
+			testName = "test changeCheckState() and changeCheckStateById() APIs for tri state mode checkboxes";
+			test(testName, function () {
+				var checkedRow, uncheckedRows;
+				stop();
+				createTreeGrid({
+					features: [
+						{
+							name: "Selection"
+						},
+						{
+							name: "RowSelectors",
+							enableCheckBoxes: true,
+							checkBoxMode: "triState"
+						}
+					]
+				});
+				equal($("#treegrid").igTreeGridRowSelectors("checkStateById", 0), "off",
+					"Row with id 0 is not checked");
+				//verify no checked row and all are unchecked
+				checkedRows = $("#treegrid").igTreeGridRowSelectors("checkedRows");
+				uncheckedRows = $("#treegrid").igTreeGridRowSelectors("uncheckedRows");
+				equal(checkedRows.length, 0, "There is one checked row");
+				equal(uncheckedRows.length, flatDS.length, "There are " + flatDS.length + " unchecked rows");
+				//click on the checkbox of row with id 4
+				$("#treegrid").igTreeGridRowSelectors("changeCheckStateById", 4, true);
+				equal($("#treegrid tbody tr:eq(1) th.ui-iggrid-rowselector-class span[data-role='checkbox']").attr("data-chk"),
+					"on",
+					"The checkbox attribute is applied");
+				equal($("#treegrid").igTreeGridRowSelectors("checkStateById", 0), "partial",
+					"Row with id 0 is partially checked");
+				equal($("#treegrid").igTreeGridRowSelectors("checkStateById", 4), "on",
+					"Row with id 0 is partially checked");
+				//child of row with id 4
+				equal($("#treegrid").igTreeGridRowSelectors("checkStateById", 8), "on",
+					"Row with id 0 is partially checked");
+				equal($("#treegrid").igTreeGridRowSelectors("checkStateById", 9), "on",
+					"Row with id 0 is partially checked");
+				equal($("#treegrid").igTreeGridRowSelectors("checkStateById", 10), "on",
+					"Row with id 0 is partially checked");
+				equal($("#treegrid").igTreeGridRowSelectors("checkStateById", 5), "off",
+					"Row with id 0 is partially checked");
+				//4 - checked, 1 - partially, the others are unchecked
+				equal($("#treegrid").igTreeGridRowSelectors("checkedRows").length, 4, "There are two checked row");
+				equal($("#treegrid").igTreeGridRowSelectors("partiallyCheckedRows").length, 1, "There are two checked row");
+				equal($("#treegrid").igTreeGridRowSelectors("uncheckedRows").length, flatDS.length - 5, "There are " + flatDS.length - 5 + " unchecked rows");
+				//uncheck children of 4
+				$("#treegrid").igTreeGridRowSelectors("changeCheckState", 2, false);
+				$("#treegrid").igTreeGridRowSelectors("changeCheckState", 3, false);
+				$("#treegrid").igTreeGridRowSelectors("changeCheckState", 4, false);
+				equal($("#treegrid tbody tr:eq(1) th.ui-iggrid-rowselector-class span[data-role='checkbox']").attr("data-chk"),
+					"off",
+					"The checkbox attribute is applied");
+				//4 - checked, 1 - partially, the others are unchecked
+				equal($("#treegrid").igTreeGridRowSelectors("checkedRows").length, 0, "There are two checked row");
+				equal($("#treegrid").igTreeGridRowSelectors("partiallyCheckedRows").length, 0, "There are two checked row");
+				equal($("#treegrid").igTreeGridRowSelectors("uncheckedRows").length, flatDS.length, "There are " + flatDS.length + " unchecked rows");
+			});
+
+			testName = "test toggleCheckState() and toggleCheckStateById() APIs for tri state mode checkboxes";
+			test(testName, function () {
+				var checkedRow, uncheckedRows;
+				stop();
+				createTreeGrid({
+					features: [
+						{
+							name: "Selection"
+						},
+						{
+							name: "RowSelectors",
+							enableCheckBoxes: true,
+							checkBoxMode: "triState"
+						}
+					]
+				});
+				equal($("#treegrid").igTreeGridRowSelectors("checkStateById", 0), "off",
+					"Row with id 0 is not checked");
+				//verify no checked row and all are unchecked
+				checkedRows = $("#treegrid").igTreeGridRowSelectors("checkedRows");
+				uncheckedRows = $("#treegrid").igTreeGridRowSelectors("uncheckedRows");
+				equal(checkedRows.length, 0, "There is one checked row");
+				equal(uncheckedRows.length, flatDS.length, "There are " + flatDS.length + " unchecked rows");
+				//click on the checkbox of row with id 4
+				$("#treegrid").igTreeGridRowSelectors("toggleCheckStateById", 4, true);
+				equal($("#treegrid tbody tr:eq(1) th.ui-iggrid-rowselector-class span[data-role='checkbox']").attr("data-chk"),
+					"on",
+					"The checkbox attribute is applied");
+				equal($("#treegrid").igTreeGridRowSelectors("checkStateById", 0), "partial",
+					"Row with id 0 is partially checked");
+				equal($("#treegrid").igTreeGridRowSelectors("checkStateById", 4), "on",
+					"Row with id 0 is partially checked");
+				//child of row with id 4
+				equal($("#treegrid").igTreeGridRowSelectors("checkStateById", 8), "on",
+					"Row with id 0 is partially checked");
+				equal($("#treegrid").igTreeGridRowSelectors("checkStateById", 9), "on",
+					"Row with id 0 is partially checked");
+				equal($("#treegrid").igTreeGridRowSelectors("checkStateById", 10), "on",
+					"Row with id 0 is partially checked");
+				equal($("#treegrid").igTreeGridRowSelectors("checkStateById", 5), "off",
+					"Row with id 0 is partially checked");
+				//4 - checked, 1 - partially, the others are unchecked
+				equal($("#treegrid").igTreeGridRowSelectors("checkedRows").length, 4, "There are two checked row");
+				equal($("#treegrid").igTreeGridRowSelectors("partiallyCheckedRows").length, 1, "There are two checked row");
+				equal($("#treegrid").igTreeGridRowSelectors("uncheckedRows").length, flatDS.length - 5, "There are " + flatDS.length - 5 + " unchecked rows");
+				//uncheck children of 4
+				$("#treegrid").igTreeGridRowSelectors("toggleCheckState", 2, false);
+				$("#treegrid").igTreeGridRowSelectors("toggleCheckState", 3, false);
+				$("#treegrid").igTreeGridRowSelectors("toggleCheckState", 4, false);
+				equal($("#treegrid tbody tr:eq(1) th.ui-iggrid-rowselector-class span[data-role='checkbox']").attr("data-chk"),
+					"off",
+					"The checkbox attribute is applied");
+				//4 - checked, 1 - partially, the others are unchecked
+				equal($("#treegrid").igTreeGridRowSelectors("checkedRows").length, 0, "There are two checked row");
+				equal($("#treegrid").igTreeGridRowSelectors("partiallyCheckedRows").length, 0, "There are two checked row");
+				equal($("#treegrid").igTreeGridRowSelectors("uncheckedRows").length, flatDS.length, "There are " + flatDS.length + " unchecked rows");
+			});
+
+			testName = "test position of the select all overlay template";
+			test(testName, function () {
+				var overlay, tbody;
+				stop();
+				createTreeGrid({
+					features: [
+						{
+							name: "Paging",
+							pageSize: 2
+						},
+						{
+							name: "Selection",
+						},
+						{
+							name: "RowSelectors",
+							enableCheckBoxes: true,
+							checkBoxMode: "triState",
+							selectAllForPagingTemplate: "<div id='paging_overlay'><div>You have selected ${checked} records. <a data-rs-select-all>Select all ${totalRecordsCount} records</a><span data-rs-close-all></span></div></div>"
+						}
+					]
+				});
+				$("#treegrid thead th.ui-iggrid-rowselector-header span[data-role='checkbox']").click();
+				overlay = $("#treegrid_container #paging_overlay");
+				tbody = $("#treegrid tbody");
+				ok(Math.abs(overlay.position().top - tbody.position().top) <= 1);
+				equal(overlay.position().left, tbody.position().left);
+			});
+
+			// bug #211091 - Header checkbox for TreeGrid with RowSelectors in triState mode doesn't get checked/unchecked properly when all rows are selected.
+			testName = "test header checkbox is updated properly";
+			test(testName, function () {
+				var overlay, tbody;
+				stop();
+				createTreeGrid({
+					features: [
+						{
+							name: "Selection",
+						},
+						{
+							name: "RowSelectors",
+							enableCheckBoxes: true,
+							checkBoxMode: "triState"
+						}
+					]
+				});
+				//select row with id = 5, it is from the first level and it does not have children
+				clickElement($("#treegrid tbody tr[data-id='1'] td:eq(1)"), null, null, true);
+				//click on all of the checkboxes
+				$("#treegrid tbody tr[aria-level='0'] .ui-igcheckbox-normal").each(function (index, element) {
+					$(element).click();
+				});
+				//verify the header checkbox in header is checked
+				equal($("#treegrid thead .ui-igcheckbox-normal").attr("data-chk"), "on",
+					"The attribute data-chk is on");
+				ok($("#treegrid thead .ui-igcheckbox-normal>span").hasClass("ui-igcheckbox-normal-on"),
+					"The checkbox has correct class");
+				//uncheck the selected row checkbox
+				$("#treegrid tbody tr[data-id='1'] .ui-igcheckbox-normal").click();
+				//verify the header checkbox in header is not checked
+				equal($("#treegrid thead .ui-igcheckbox-normal").attr("data-chk"), "off",
+					"The attribute data-chk is off");
+				ok($("#treegrid thead .ui-igcheckbox-normal>span").hasClass("ui-igcheckbox-normal-off"),
+					"The checkbox has correct class");
+			});
+
+			// bug #209302 - Select all overlay cannot be tabbed using keyboard navigation
+			testName = "test overlay does not close when elements in it are blured";
+			test(testName, function () {
+				var overlay, tbody;
+				stop();
+				createTreeGrid({
+					features: [
+						{
+							name: "Selection",
+						},
+						{
+							name: "RowSelectors",
+							enableCheckBoxes: true,
+							checkBoxMode: "triState"
+						},
+						{
+							name: "Paging",
+							pageSize: 2
+						}
+					]
+				});
+				//click header checkbox
+				$("#treegrid thead .ui-igcheckbox-normal").click();
+				ok($("#treegrid thead .ui-igcheckbox-normal>span").hasClass("ui-igcheckbox-normal-on"),
+					"The attribute data-chk is on");
+				var event = jQuery.Event("blur");
+				event.target = $("#treegrid_select_all_overlay a[data-rs-select-all]")[0];
+				$("#treegrid_select_all_overlay").trigger(event);
+				ok($("#treegrid_select_all_overlay").is(":visible"),
+					"The select all overlay is visible");
+				clickElement($("#treegrid tbody tr:first td:eq(1)"), null, null, true);
+				ok($("#treegrid_select_all_overlay").not(":visible"),
+					"The select all overlay is not visible");
+			});
+
+			// bug #207232 - Rowheader for a selected row does not get applied ui-state-cheked when you change the page, select all and return back to the previous page
+			testName = "test selecting and checking the same row when it is not into view";
+			test(testName, function () {
+				var overlay, tbody;
+				stop();
+				createTreeGrid({
+					features: [
+						{
+							name: "Selection",
+						},
+						{
+							name: "RowSelectors",
+							enableCheckBoxes: true,
+							checkBoxMode: "triState"
+						},
+						{
+							name: "Paging",
+							pageSize: 2
+						}
+					]
+				});
+				$("#treegrid").igTreeGridSelection("selectRowById", 2);
+				$("#treegrid").igTreeGridRowSelectors("changeCheckStateById", 2, true);
+				$("#treegrid").igTreeGridPaging("pageIndex", 1);
+				$("#treegrid").igTreeGridSelection("deselectRowById", 2);
+				//verify row is unselected and the header is unchecked
+				verifyRowNotSelected($("#treegrid tbody tr[data-id='2']"));
+				ok($("#treegrid tbody tr[data-id='2'] th").hasClass("ui-state-checked"),
+					"The row with id 2 has ui-state-checked class");
+				equal($("#treegrid tbody tr[data-id='2'] span.ui-igcheckbox-normal-on.ui-icon-check-f").length, 1,
+						"The checkbox of the row with id 2 is checked");
+				equal($("#treegrid tbody tr[data-id='2'] span.ui-igcheckbox-normal-on").length, 1,
+						"The checkbox of the row with id 2 is checked");
+			});
+
+			//bug 219952
+			test("Test if expanding action is  consistent when there is selection and it applies activation to the expansion indicator cell when there is virtualization", function () {
+				stop();
+				createTreeGrid({
+					features: [
+						{
+							name: "Selection"
+						}
+					]
+				});
+			
+				//test if clicking on the expand indicator span triggeres selection
+				var row = $("#treegrid").igTreeGrid("rowById", 4);
+				var span = row.find("span[data-expandcell-indicator]");
+				clickElement(span,false, false);
+				
+				//check if row is selected
+				row.find("td").each(function () { 
+					ok(!$(this).hasClass("ui-iggrid-selectedcell") && !$(this).hasClass("ui-state-active"), "Cell should not have selected style");
+				});
+				
+				//select row by clicking on first cell
+				clickElement(row.find("td").first(), false, false);
+
+				$("#treegrid").igTreeGrid("expandRow", 4);
+				
+				//test if a new row is clicked all active/focus classes get removed from the previous one
+				var row2 = $("#treegrid").igTreeGrid("rowById", 8);
+				clickElement(row2, false, false);
+
+				row2.find("td").each(function () {
+					ok($(this).hasClass("ui-iggrid-selectedcell") && $(this).hasClass("ui-state-active"), "Cell should have selected style");
+				});
+
+				row.find("td").each(function () {
+					ok(!$(this).hasClass("ui-iggrid-selectedcell") && !$(this).hasClass("ui-state-active"), "Cell should not have selected/active style");
+				});
+			});
+
+		});
+
+		function verifyTriangleIcon(rs, isZeroOpacity) {
+			var expectedOpacity = isZeroOpacity ? "0" : "1",
+				triangleIcon = rs.find("span.ui-icon-triangle-1-e");
+			return triangleIcon.length === 1 &&
+				triangleIcon.css("opacity") === expectedOpacity;
+		}
+
+		function clickElement(element, ctrl, shift, callPointerEvents) {
+			var mouseDown = jQuery.Event("mousedown"), mouseUp = jQuery.Event("mouseup"),
+				pointerDown = jQuery.Event("pointerdown"),
+				pointerUp = jQuery.Event("pointerup");
+			if (!(element instanceof jQuery)) {
+				element = $(element);
+			}
+			mouseDown.which = mouseUp.which = pointerDown.which = pointerUp.which = 1;
+			mouseDown.originalEvent = {};
+			mouseUp.originalEvent = {};
+			mouseDown.originalEvent.preventDefault = function () { };
+			mouseUp.originalEvent.preventDefault = function () { };
+			mouseDown.originalEvent.originalTarget = mouseUp.originalEvent.originalTarget = element;
+			mouseDown.target = mouseUp.target = element;
+
+			pointerDown.target = element;
+			pointerUp.target = element;
+			pointerDown.originalEvent = {};
+			pointerUp.originalEvent = {};
+			pointerDown.originalEvent.originalTarget = pointerUp.originalEvent.originalTarget = element;
+
+
+			pointerDown.ctrlKey = mouseUp.ctrlKey = mouseDown.ctrlKey = ctrl === true;
+			pointerUp.ctrlKey = mouseUp.shiftKey = mouseDown.shiftKey = shift === true;
+
+
+
+			element.trigger(mouseDown);
+			element.focus();
+			element.trigger(mouseUp);
+			if (callPointerEvents) {
+				element.trigger(pointerDown);
+				element.trigger(pointerUp);
+			}
+		}
+
+		function rowSelectorsHasValidValues(tgridId) {
+			var rsVal;
+			$("#" + tgridId + " tbody tr:visible").each(function (index, element) {
+				rsVal = $(element).find("th.ui-iggrid-rowselector-class span.ui-iggrid-rowselector-row-number").text();
+				if (isNaN(parseInt(rsVal))) {
+					return false;
+				}
+			});
+			return true;
+		}
+
+		function rsNumberByRowId(tgridId, rowId) {
+			return $("#" + tgridId +
+				" tbody tr[data-id='" + rowId + "'] .ui-iggrid-rowselector-row-number")
+				.text();
+		}
+
+		function verifyRowSelected(row) {
+			row.children().each(
+				function (index, element) {
+					ok($(element).hasClass("ui-iggrid-selectedcell"),
+						"The cell with index " + index + " from the selected row has the class for selected cell");
+					ok($(element).hasClass("ui-state-active"),
+						"The cell with index " + index + " from the selected row has the class for active cell");
+				}
+			);
+			equal(row.attr("aria-selected"), "true",
+				"The row with data-id " + row.attr("data-id") + " has aria-selected='true' attribute");
+		}
+
+		function verifyRowNotSelected(row) {
+			row.children().each(
+				function (index, element) {
+					ok(!$(element).hasClass("ui-iggrid-selectedcell"),
+						"The cell with index " + index + " from the selected row doesn't have the class for selected cell");
+					ok(!$(element).hasClass("ui-state-active"),
+						"The cell with index " + index + " from the selected row doesn't have the class for active cell");
+				}
+			);
+			equal(row.attr("aria-selected"), "false",
+				"The row with data-id " + row.attr("data-id") + " has aria-selected='false' attribute");
+		}
+
+	</script>
+
+</head>
+<body>
+	<div style="float: right; width: 400px; overflow: auto; vertical-align: top;">
+		<h1 id="qunit-header">Test results</h1>
+		<h2 id="qunit-banner"></h2>
+		<h2 id="qunit-userAgent"></h2>
+		<ol id="qunit-tests"></ol>
+	</div>
+	<div id="container" style="float: left;">
+		<table id="treegrid"></table>
+	</div>
+</body>
+</html>

@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.CellBorderLineStyle" version="" isEnum="true">
+  <overview>
+    <description>Represents the different cell border line styles.</description>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="dashDot" type="ig.excel.CellBorderLineStyle" isStatic="true" defValue="9">
+      <description>Dash-dot border.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="dashDotDot" type="ig.excel.CellBorderLineStyle" isStatic="true" defValue="11">
+      <description>Dash-dot-dot border.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="dashed" type="ig.excel.CellBorderLineStyle" isStatic="true" defValue="3">
+      <description>Dashed border.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="default" type="ig.excel.CellBorderLineStyle" isStatic="true" defValue="-1">
+      <description>Use the default border line style.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="dotted" type="ig.excel.CellBorderLineStyle" isStatic="true" defValue="4">
+      <description>Dotted border.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="double" type="ig.excel.CellBorderLineStyle" isStatic="true" defValue="6">
+      <description>Double-line border.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="hair" type="ig.excel.CellBorderLineStyle" isStatic="true" defValue="7">
+      <description>Dotted border with small dots.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="medium" type="ig.excel.CellBorderLineStyle" isStatic="true" defValue="2">
+      <description>Medium border.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="mediumDashDot" type="ig.excel.CellBorderLineStyle" isStatic="true" defValue="10">
+      <description>Medium dash-dot border.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="mediumDashDotDot" type="ig.excel.CellBorderLineStyle" isStatic="true" defValue="12">
+      <description>Medium dash-dot-dot border.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="mediumDashed" type="ig.excel.CellBorderLineStyle" isStatic="true" defValue="8">
+      <description>Dotted border with big dots.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="none" type="ig.excel.CellBorderLineStyle" isStatic="true" defValue="0">
+      <description>No border.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="slantedDashDot" type="ig.excel.CellBorderLineStyle" isStatic="true" defValue="13">
+      <description>Slanted dash-dot border.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="thick" type="ig.excel.CellBorderLineStyle" isStatic="true" defValue="5">
+      <description>Thick border.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="thin" type="ig.excel.CellBorderLineStyle" isStatic="true" defValue="1">
+      <description>Thin border.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

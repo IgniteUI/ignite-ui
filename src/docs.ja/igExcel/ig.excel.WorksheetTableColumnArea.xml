@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.WorksheetTableColumnArea" version="" isEnum="true">
+  <overview>
+    <description>テーブルの列レベルで適用される書式を持つことができる様々な領域を表します。</description>
+    <seealsos>
+      <seealso type="ig.excel.WorksheetTableColumn" method="areaFormats" overloadId="0" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="dataArea" type="ig.excel.WorksheetTableColumnArea" isStatic="true" defValue="0">
+      <description>書式はテーブル列のデータ領域に適用されます。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="headerCell" type="ig.excel.WorksheetTableColumnArea" isStatic="true" defValue="1">
+      <description>書式はテーブル列のヘッダー セルに適用されます。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="totalCell" type="ig.excel.WorksheetTableColumnArea" isStatic="true" defValue="2">
+      <description>書式はテーブル列の合計列に適用されます。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

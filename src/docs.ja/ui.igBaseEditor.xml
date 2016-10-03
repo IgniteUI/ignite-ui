@@ -1,0 +1,573 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<widget name="ui.igBaseEditor" version="16.1.20161.156">
+  <overview>
+    <description>
+    </description>
+    <screenshot src="" />
+    <codeSamples><![CDATA[  ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>jquery.ui-1.9.0.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.ui.scroll.js</dependency>
+    <dependency>infragistics.ui.validator.js</dependency>
+  </dependencies>
+  <options>
+    <option name="allowNullValue" type="bool" defValue="false">
+      <description>null 値を回避する機能を取得または設定します。<![CDATA[<br/>]]>				このオプションが false で、エディターに値がない場合、値は空の文字列になります。</description>
+      <codeSamples>
+        <![CDATA[ 
+				//Initialize
+				$(".selector").igBaseEditor({
+					allowNullValue : false
+				});
+
+				//Get
+				var allowNullValue = $(".selector").igBaseEditor("option", "allowNullValue");
+
+				//Set
+				$(".selector").igBaseEditor("option", "allowNullValue", false);
+				 ]]>
+      </codeSamples>
+    </option>
+    <option name="disabled" type="bool" defValue="false">
+      <description>入力の disabled 属性を取得または設定します。True に設定される場合、入力が無効で、すべてのボタンおよび操作が無効です。エディターのフォームの送信で値が送信されません。</description>
+      <codeSamples>
+        <![CDATA[ 
+				//Initialize
+				$(".selector").igBaseEditor({
+					disabled : false
+				});
+
+				//Get
+				var disabled = $(".selector").igBaseEditor("option", "disabled");
+
+				//Set
+				$(".selector").igBaseEditor("option", "disabled", true);
+			 ]]>
+      </codeSamples>
+    </option>
+    <option name="height" type="enumeration" defValue="null">
+      <choices>
+        <type name="string">
+          <description>高さをピクセル (px) またはパーセンテージ (%) に設定できます。</description>
+        </type>
+        <type name="number">
+          <description>高さをピクセル単位の数値で設定できます。</description>
+        </type>
+        <choice name="null" type="object">
+          <description>他の高さが定義されていない場合、エディターは親コンテナーに収まります。</description>
+        </choice>
+      </choices>
+      <description>コントロールの高さを取得または設定します。</description>
+      <codeSamples>
+        <![CDATA[ 
+				//Initialize
+				$(".selector").igBaseEditor({
+					height : 25
+				});
+				//Get
+				var height = $(".selector").igBaseEditor("option", "height");
+				//Set
+				$(".selector").igBaseEditor("option", "height", 25);
+				 ]]>
+      </codeSamples>
+    </option>
+    <option name="inputName" type="string" defValue="null">
+      <description>値入力の名前属性を取得または設定します。入力はサーバーへ値を送信するために使用されます。ターゲット要素が入力で名前要素があり、開発者が inputName オプションに設定した場合、このオプションは値入力を上書きし要素の属性を削除します。</description>
+      <codeSamples>
+        <![CDATA[ 
+			//Initialize
+				$(".selector").igPercentEditor({
+				  inputName : "textField"
+				});
+
+				//Get
+				var inputName = $(".selector").igPercentEditor("option", "inputName");
+
+			//Set
+			$(".selector").igPercentEditor("option", "inputName", "textField");
+			 ]]>
+      </codeSamples>
+    </option>
+    <option name="nullValue" type="enumeration" defValue="null">
+      <choices>
+      </choices>
+      <description>エディター値が null 値になることが可能かどうかを取得または設定します。デフォルトの場合、入力の値は null に設定され、入力が空文字列を保持します。</description>
+      <codeSamples>
+        <![CDATA[ 
+				//Initialize
+				$(".selector").igBaseEditor({
+					nullValue : null
+				});
+				//Get
+				var nullValue = $(".selector").igBaseEditor("option", "nullValue");
+				//Set
+				$(".selector").igBaseEditor("option", "nullValue", null);
+				 ]]>
+      </codeSamples>
+    </option>
+    <option name="readOnly" type="bool" defValue="false">
+      <description>入力の readonly 属性を取得または設定します。True に設定される場合、入力が読み取り専用で、すべてのボタンおよび操作が無効です。エディターのフォームの送信で値が送信されます。</description>
+      <codeSamples>
+        <![CDATA[ 
+				//Initialize
+				$(".selector").igBaseEditor({
+					readOnly : true
+				});
+
+				//Get
+				var readOnly = $(".selector").igBaseEditor("option", "readOnly");
+
+				//Set
+				$(".selector").igBaseEditor("option", "readOnly", true);
+			 ]]>
+      </codeSamples>
+    </option>
+    <option name="tabIndex" type="number" defValue="null">
+      <description>エディター入力の tabIndex 属性を取得または設定します。</description>
+      <codeSamples>
+        <![CDATA[ 
+			  //Initialize
+			  $('.selector').igBaseEditor({
+				  tabIndex: 1
+			  });
+
+			  //Get
+			  var tabIndex = $(".selector").igBaseEditor("option", "tabIndex");
+
+			  //Set
+			  $(".selector").igBaseEditor("option", "tabIndex", 1);
+			   ]]>
+      </codeSamples>
+    </option>
+    <option name="validatorOptions" type="object" defValue="null">
+      <description>igValidator ウィジェットによってサポートされるオプションを取得または設定します。<![CDATA[<br/>]]>				注: エラーをトリガーした際にigValidator の検証ルールは最小値/長さおよび最大値/長さを別々に適用します。 <![CDATA[<br/>]]>                エディターの同様のオプションは、誤った値が入力されるのを防止します。</description>
+      <codeSamples>
+        <![CDATA[ 
+					//Initialize
+					$(".selector").igBaseEditor({
+						validatorOptions : {
+						   successMessage: "Success",
+									 required: true,
+									 onchange: true,
+						   notificationOptions: { mode: "popover" }
+						}
+					});
+
+					//Get
+					var validateOptions = $(".selector").igBaseEditor("option", "validatorOptions");
+
+					//Set
+					$(".selector").igBaseEditor("option", "validatorOptions", {onblur: true, onchange: true});
+				 ]]>
+      </codeSamples>
+    </option>
+    <option name="value" type="object" defValue="null">
+      <description>エディター内の値を取得または設定します。エディターのタイプおよび各エディター タイプの dataMode オプションに基づいたオプションを取得または設定する効果。</description>
+      <codeSamples>
+        <![CDATA[ 
+			//Initialize
+			$(".selector").igBaseEditor({
+				value : "Some text"
+			});
+
+			//Get
+			var value = $(".selector").igBaseEditor("option", "value");
+
+			//Set
+			$(".selector").igBaseEditor("option", "value", "Some text");
+
+			 ]]>
+      </codeSamples>
+    </option>
+    <option name="width" type="enumeration" defValue="null">
+      <choices>
+        <type name="string">
+          <description>ウィジェットの幅をピクセル (px) またはパーセンテージ (%) に設定できます。</description>
+        </type>
+        <type name="number">
+          <description>ウィジェットの幅は数値としてピクセルで設定できます。</description>
+        </type>
+        <choice name="null" type="object">
+          <description>他の幅が定義されていない場合、データに合わせて引き伸ばされます。</description>
+        </choice>
+      </choices>
+      <description>コントロールの幅を取得または設定します。</description>
+      <codeSamples>
+        <![CDATA[ 
+				//Initialize
+				$(".selector").igBaseEditor({
+					width : 200
+				});
+				//Get
+				var width = $(".selector").igBaseEditor("option", "width");
+				//Set
+				$(".selector").igBaseEditor("option", "width", 200);
+				 ]]>
+      </codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="blur" cancel="false">
+      <description>エディターの入力フィールドがフォーカスを失ったとき発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。</description>
+      <codeSamples>
+        <![CDATA[ 
+				$(".selector").on("igbaseeditorblur", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igBaseEditor({
+					blur: function (evt, ui) {
+						...
+					}
+				});
+				 ]]>
+      </codeSamples>
+    </event>
+    <event name="focus" cancel="false">
+      <description>エディターの入力フィールドがフォーカスを取得したとき発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。</description>
+      <codeSamples>
+        <![CDATA[ 
+				$(".selector").on("igbaseeditorfocus", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igBaseEditor({
+					focus: function (evt, ui) {
+						...
+					}
+				});
+				 ]]>
+      </codeSamples>
+    </event>
+    <event name="keydown" cancel="true">
+      <description>keydown イベントに対して発生するイベント。<![CDATA[<br/>]]>				キー操作をキャンセルするには、False を返します。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.key を使用して keyCode の値を取得します。</description>
+      <codeSamples>
+        <![CDATA[ 
+				$(".selector").on("igbaseeditorkeydown", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igBaseEditor({
+					keydown: function (evt, ui) {
+						...
+					}
+				});
+				 ]]>
+      </codeSamples>
+    </event>
+    <event name="keypress" cancel="true">
+      <description>keypress イベントに対して発生するイベント。<![CDATA[<br/>]]>				キー操作をキャンセルするには、False を返します。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.key を使用して keyCode の値を取得します。</description>
+      <codeSamples>
+        <![CDATA[ 
+				$(".selector").on("igbaseeditorkeypress", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igBaseEditor({
+					keypress: function (evt, ui) {
+						...
+					}
+				});
+				 ]]>
+      </codeSamples>
+    </event>
+    <event name="keyup" cancel="false">
+      <description>keyup イベントに対して発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.key を使用して keyCode の値を取得します。</description>
+      <codeSamples>
+        <![CDATA[ 
+				$(".selector").on("igbaseeditorkeyup", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igBaseEditor({
+					keyup: function (evt, ui) {
+						...
+					}
+				});
+				 ]]>
+      </codeSamples>
+    </event>
+    <event name="mousedown" cancel="false">
+      <description>ドロップダウン リストを含むエディターの任意の部分での mousedown に対して発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.elementType を使用して、マウス位置の HTML 要素のタイプ (field、button、spinUpper、spinLower、または item# など) を取得します。<![CDATA[<br/>]]>				ui.id および ui.elementType を使用して、マウス位置の HTML 要素を表すフラグを取得します。</description>
+      <codeSamples>
+        <![CDATA[ 
+				$(".selector").on("igbaseeditormousedown", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igBaseEditor({
+					mousedown: function (evt, ui) {
+						...
+					}
+				});
+				 ]]>
+      </codeSamples>
+    </event>
+    <event name="mousemove" cancel="false">
+      <description>ドロップダウン リストを含むエディターの任意の部分での mousemove に対して発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.elementType を使用して、マウス位置の HTML 要素のタイプ (field、button、spinUpper、spinLower、または item# など) を取得します。<![CDATA[<br/>]]>				ui.id および ui.elementType を使用して、マウス位置の HTML 要素を表すフラグを取得します。</description>
+      <codeSamples>
+        <![CDATA[ 
+				$(".selector").on("igbaseeditormousemove", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igBaseEditor({
+					mousemove: function (evt, ui) {
+						...
+					}
+				});
+				 ]]>
+      </codeSamples>
+    </event>
+    <event name="mouseout" cancel="false">
+      <description>ドロップダウン リストを含むエディターの任意の部分での mouseleave に対して発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.elementType を使用して、マウス位置の HTML 要素のタイプ (field、button、spinUpper、spinLower、または item# など) を取得します。<![CDATA[<br/>]]>				ui.id および ui.elementType を使用して、マウス位置の HTML 要素を表すフラグを取得します。</description>
+      <codeSamples>
+        <![CDATA[ 
+				$(".selector").on("igbaseeditormouseout", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igBaseEditor({
+					mouseout: function (evt, ui) {
+						...
+					}
+				});
+				 ]]>
+      </codeSamples>
+    </event>
+    <event name="mouseover" cancel="false">
+      <description>ドロップダウン リストを含むエディターの任意の部分での mouseover に対して発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.elementType を使用して、マウス位置の HTML 要素のタイプ (field、button、spinUpper、spinLower、または item# など) を取得します。<![CDATA[<br/>]]>				ui.id および ui.elementType を使用して、マウス位置の HTML 要素を表すフラグを取得します。</description>
+      <codeSamples>
+        <![CDATA[ 
+				$(".selector").on("igbaseeditormouseover", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igBaseEditor({
+					mouseover: function (evt, ui) {
+						...
+					}
+				});
+				 ]]>
+      </codeSamples>
+    </event>
+    <event name="mouseup" cancel="false">
+      <description>ドロップダウン リストを含むエディターの任意の部分での mouseup に対して発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				evt.originalEvent を使用して、ブラウザーのイベントへの参照を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.elementType を使用して、マウス位置の HTML 要素のタイプ (field、button、spinUpper、spinLower、または item# など) を取得します。<![CDATA[<br/>]]>				ui.id および ui.elementType を使用して、マウス位置の HTML 要素を表すフラグを取得します。</description>
+      <codeSamples>
+        <![CDATA[ 
+				$(".selector").on("igbaseeditormouseup", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igBaseEditor({
+					mouseup: function (evt, ui) {
+						...
+					}
+				});
+				 ]]>
+      </codeSamples>
+    </event>
+    <event name="rendered" cancel="false">
+      <description>エディターの描画が完了した後に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、レンダリングを実行するエディターへの参照を取得します。<![CDATA[<br/>]]>				ui.element を使用して、エディター要素への参照を取得します。</description>
+      <codeSamples>
+        <![CDATA[ 
+				$(".selector").on("igbaseeditorrendered", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igBaseEditor({
+					rendered: function (evt, ui) {
+						...
+					}
+				});
+				 ]]>
+      </codeSamples>
+    </event>
+    <event name="rendering" cancel="false">
+      <description>エディターの描画が完了する前に発生するイベント。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して、レンダリングを実行するエディターへの参照を取得します。<![CDATA[<br/>]]>				ui.element を使用して、エディター要素への参照を取得します。</description>
+      <codeSamples>
+        <![CDATA[ 
+				$(".selector").on("igbaseeditorrendering", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igBaseEditor({
+					rendering: function (evt, ui) {
+						...
+					}
+				});
+				 ]]>
+      </codeSamples>
+    </event>
+    <event name="valueChanged" cancel="false">
+      <description>エディター内の値が変更された後に発生するイベント。フォーカスの消失またはスピン イベントに対して発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.newValue を使用して新しい値を取得します。<![CDATA[<br/>]]>				ui.originalValue を使用して、元の値を取得します。<![CDATA[<br/>]]>				ui.editorInput を使用して、エディター入力への参照を取得します。</description>
+      <codeSamples>
+        <![CDATA[ 
+				$(".selector").on("igbaseeditorvaluechanged", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igBaseEditor({
+					valueChanged: function (evt, ui) {
+						...
+					}
+				});
+				 ]]>
+      </codeSamples>
+    </event>
+    <event name="valueChanging" cancel="true">
+      <description>エディター内の値が変更される前に発生するイベント。<![CDATA[<br/>]]>				変更をキャンセルするには、False を返します。<![CDATA[<br/>]]>				フォーカスの消失またはスピン イベントに対して発生します。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.newValue を使用して新しい値を取得します。<![CDATA[<br/>]]>				ui.originalValue を使用して、元の値を取得します。<![CDATA[<br/>]]>				ui.editorInput を使用して、エディター入力への参照を取得します。</description>
+      <codeSamples>
+        <![CDATA[ 
+				$(".selector").on("igbaseeditorvaluechanging", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igBaseEditor({
+					valueChanging: function (evt, ui) {
+						...
+					}
+				});
+				 ]]>
+      </codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="active" value="ui-state-active">エディターがアクティブなときに最上位の要素に適用されるクラス。デフォルト値は 'ui-state-active' です。</class>
+    <class name="container" value="ui-igedit ui-igedit-container ui-widget ui-corner-all ui-state-default">エディターがコンテナーに描画される場合に最上位の要素に適用されるクラス。デフォルト値は、'ui-igedit ui-igedit-container ui-widget ui-corner-all ui-state-default' です。</class>
+    <class name="disabled" value="ui-state-disabled">無効な状態の編集要素に適用されるクラス。デフォルト値は 'ui-igedit-disabled ui-state-disabled' です。</class>
+    <class name="editor" value="ui-igedit-input">メイン/最上位の要素に適用されるクラス。デフォルト値は 'ui-igedit-input' です。</class>
+    <class name="focus" value="ui-state-focus">エディターがフォーカスされるときに最上位の要素に適用されるクラス。デフォルト値は 'ui-state-focus' です。</class>
+    <class name="hover" value="ui-state-hover">エディターがホバーされるときに最上位の要素に適用されるクラス。デフォルト値は 'ui-state-hover' です。</class>
+  </classes>
+  <methods>
+    <method name="destroy">
+      <description>ウィジェットを破棄します。</description>
+      <codeSamples>
+        <![CDATA[ 
+					$(".selector").igBaseEditor("destroy");
+				 ]]>
+      </codeSamples>
+    </method>
+    <method name="editorContainer">
+      <description>エディターをラップする jQuery 要素への参照を取得します。</description>
+      <codeSamples>
+        <![CDATA[ 
+			$(".selector").igBaseEditor("editorContainer");
+			 ]]>
+      </codeSamples>
+      <returns returnType="object">			コンテナー エディター要素。</returns>
+    </method>
+    <method name="field">
+      <description>エディターの入力要素を取得します。<![CDATA[<br/>]]>returnType="$" 視覚エディター要素。</description>
+      <codeSamples>
+        <![CDATA[ 
+			$(".selector").igBaseEditor("field");
+			 ]]>
+      </codeSamples>
+    </method>
+    <method name="hasFocus">
+      <description>エディターがフォーカスを持つかどうかを取得します。</description>
+      <codeSamples>
+        <![CDATA[ 
+				$(".selector").igBaseEditor("hasFocus");
+			 ]]>
+      </codeSamples>
+      <returns returnType="bool">			エディターがフォーカスされるかどうかを返します。</returns>
+    </method>
+    <method name="hide">
+      <description>エディターを非表示にします。</description>
+      <codeSamples>
+        <![CDATA[ 
+			$(".selector").igBaseEditor("hide");
+			 ]]>
+      </codeSamples>
+    </method>
+    <method name="inputName">
+      <description>
+        エディター要素に適用される名前属性を取得または設定します。
+      </description>
+      <codeSamples>
+        <![CDATA[ 
+				$(".selector").igBaseEditor("inputName", "checkbox");
+				 ]]>
+      </codeSamples>
+      <param name="newValue" type="string" optional="true">新しい入力名。。</param>
+      <returns returnType="string">			現在の入力名。</returns>
+    </method>
+    <method name="isValid">
+      <description>エディター内の値が値かどうかチェックします。注: この機能は自動通知をトリガーしません。</description>
+      <codeSamples>
+        <![CDATA[ 
+				var isValid = $(".selector").igBaseEditor("isValid");
+				 ]]>
+      </codeSamples>
+      <returns returnType="bool">			編集値が有効化どうか。</returns>
+    </method>
+    <method name="setFocus">
+      <description>指定した遅延時間の後にフォーカスをエディターに設定します。</description>
+      <codeSamples>
+        <![CDATA[ 
+				$(".selector").igBaseEditor("setFocus", 200);
+				 ]]>
+      </codeSamples>
+      <param name="delay" type="number" optional="true">				エディターにフォーカスする前の遅延。</param>
+    </method>
+    <method name="show">
+      <description>エディターを表示します。</description>
+      <codeSamples>
+        <![CDATA[ 
+			$(".selector").igBaseEditor(("show");
+			 ]]>
+      </codeSamples>
+    </method>
+    <method name="validate">
+      <description>エディターの検証をトリガーします。 validatorOptions を設定すると igValidator で検証も呼び出されます。</description>
+      <codeSamples>
+        <![CDATA[ 
+				var valid = $(".selector").igBaseEditor("validate");
+				 ]]>
+      </codeSamples>
+      <returns returnType="bool">				編集値が有効化どうか。</returns>
+    </method>
+    <method name="validator">
+      <description>エディターで使用される igValidator への参照を取得します。</description>
+      <codeSamples>
+        <![CDATA[ 
+					var validator = $(".selector").igBaseEditor("validator");
+				 ]]>
+      </codeSamples>
+      <returns returnType="object">igValidator への参照または null を返します。</returns>
+    </method>
+    <method name="value">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="newValue" type="object" optional="false">
+      </param>
+    </method>
+  </methods>
+</widget>

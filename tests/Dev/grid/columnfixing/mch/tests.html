@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<title>Column Fixing with MCH - Basic Tests</title>
+	<link type="text/css" href="../../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery/dist/jquery.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery-tmpl/jquery.tmpl.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery-ui/jquery-ui.js"></script>
+
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.dataSource-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
+
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.dataSource.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.templating.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.shared.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.popover.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.editors.js"></script>
+
+	<!--<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.framework.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.featurechooser.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.paging.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.hiding.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.filtering.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.multicolumnheaders.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.columnfixing.js"></script>-->
+	
+	<!--The control source is instrumented and used by the Istnabul to generated code coverage.
+	To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instrument'. -->
+
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.framework.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.featurechooser.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.paging.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.hiding.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.filtering.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.multicolumnheaders.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.columnfixing.js"></script>
+	
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.js"></script>
+	<script type="text/javascript" src="../basicTest.js"></script>
+	<style>
+		body {
+			font-size: 0.75em;
+		}
+	</style>
+
+	<script type="text/javascript">
+		$(document).ready(function () {
+			module("MultiColumnHeaders + CF", {
+				setup: function () {
+				},
+				teardown: function () {
+				}
+			});
+			//bug #158504 - The topmost Multi-Column Headers columns can be fixed/unfixed with igGridColumnFixing.allowFixing set to false
+			test("Test disallow fixing of multi column header", function () {
+				var opts = {
+					autoGenerateColumns: false,
+					columns: $.extend(true, [], columnsMCH),
+					primaryKey: 'ProductID',
+					dataSource: $.extend(true, [], namedData),
+					width: '800px',
+					height: '300px',
+					fixedHeaders: false,
+					features: [
+						{
+							name: 'ColumnFixing',
+							columnSettings: [
+								{
+									columnKey: "Root",
+									allowFixing: false
+								},
+								{
+									columnKey: "ProductID",
+									allowFixing: false
+								}
+							]
+						},
+						{
+							name: "MultiColumnHeaders"
+						}
+					]
+				};
+				$.ig.testingCF.createGrid($("#grid1"), opts);
+				equal($('#grid1_Root').find('[data-fixing-indicator="true"]').length, 0, "Root header does not have fixing indicator");
+				equal($('#grid1_ProductID').find('[data-fixing-indicator="true"]').length, 0, "ProductID header does not have fixing indicator");
+				equal($('#grid1_UnitPrice').find('[data-fixing-indicator="true"]').length, 1, "UnitPrice header does not have fixing indicator");
+				// try to fix
+			});
+			test("Test fix/unfix MCH column(with 3 columns)", function () {
+				var gridId = 'grid1', $fHeader, $ufHeader, $th, cols, res,
+					opts = {
+					autoGenerateColumns: false,
+					columns: $.extend(true, [], columnsMCH),
+					primaryKey: 'ProductID',
+					dataSource: $.extend(true, [], namedData),
+					width: '800px',
+					height: '300px',
+					fixedHeaders: false,
+					features: [
+						{
+							name: 'ColumnFixing'
+						},
+						{
+							name: "MultiColumnHeaders"
+						}
+					]
+				};
+				$.ig.testingCF.createGrid($("#" + gridId), opts);
+				// try to fix column which is not at root level
+				res = $("#" + gridId).igGridColumnFixing('fixColumn', 'UnitsInStock');
+				ok(!res.result, "It should not be allowed to fix column which is NOT at root level");
+				$("#" + gridId).igGridColumnFixing('fixColumn', 'Root');
+				$.ig.testingCF.testFixedColumns(gridId, "", ['UnitsInStock', 'ProductDescription', 'ProductDescription2']);
+				// specific tests
+				$fHeader = $('#' + gridId + '_fixed').find('>thead');
+				$ufHeader = $('#' + gridId).find('>thead');
+				// test fixed THEAD
+				equal($fHeader.find('>tr').length, 2, "Test TR count of fixed headers");
+				$th = $fHeader.find('>tr:nth-child(1)>th');
+				equal(parseFloat($th.attr('colspan')), 3, "Test colspan of the fixed MCH header");
+				equal($th.length, 1, "Test count of THs of the first row of MCH FIXED header");
+				// test UNfixed THEAD
+				equal($ufHeader.find('>tr').length, 2, "Test TR count of fixed headers");
+				equal($ufHeader.find('>tr:nth-child(2)>th').length, 0, "Test TH count of second row of unfixed headers");
+
+				res = $("#" + gridId).igGridColumnFixing('unfixColumn', 'UnitsInStock');
+				ok(!res.result, "It should not be allowed to UNfix column which is NOT at root level");
+				//Unfixing ROOT column
+				$("#" + gridId).igGridColumnFixing('unfixColumn', 'Root');
+				cols = $.ig.testingCF.changeColumnsCollection(columnsMCH, 'Root', true);
+				cols = $.ig.testingCF.changeColumnsCollection(cols, 'Root', false);
+				cols = cols[0].group.concat(cols.slice(1));
+				$.ig.testingCF.testFixedColumns(gridId, 'All columns are unfixed', null, false, cols);
+			});
+			// Test bug 225889: Unfixing multi column header causes header cells render improperly
+			test("Unfixing multi column header causes header cells render improperly", function () {
+				var $trs, $ths,
+					funcGenerateColumns, funcGenerateRecords, opts;
+				funcGenerateColumns = function (isMCH) {
+					var number = 0, i, column = {}, columns = [];
+					if (isMCH) {
+						for (k = 0; k < 3; k++) {
+							column = { headerText: "Root" + number, group: [] };
+							for (j = 0; j < 3; j++) {
+								column.group.push({ headerText: "Group" + number, group: [] });
+								for (i = 0; i < 3; i++) {
+									column.group[j].group.push({ headerText: "Col " + number, key: "col" + number, width: "70px", dataType: "string" });
+									number++;
+								}
+							}
+							columns.push(column);
+						}
+					} else {
+						for (i = 0; i < 1000; i++) {
+							columns.push({ headerText: "Col " + number, key: "col" + number, width: "70px", dataType: "string" });
+							number++;
+						}
+					}
+					return columns;
+				};
+				funcGenerateRecords = function () {
+					var i, dataSource = [], data = [];
+					for (i = 0; i < 1000; i++) {
+						data["col" + i] = i;
+						if (i % 50 == 0) {
+							dataSource.push(data);
+						}
+					}
+					return dataSource;
+				};
+				// grid options
+				opts = {
+					autoGenerateColumns: false,
+					showHeader: true,
+					width: 1000,
+					height: "400px",
+					fixedHeaders: true,
+					features: [
+						{
+							name: "MultiColumnHeaders"
+						},
+						{
+							name: "ColumnFixing"
+						}
+					],
+					columns: funcGenerateColumns(true),
+					defaultColumnWidth: 100,
+					dataSourceType: 'json',
+					dataSource: funcGenerateRecords(),
+					tabIndex: 1
+				};
+				$.ig.testingCF.createGrid($("#grid1"), opts);
+				// fix column Root0
+				$("#grid1").igGridColumnFixing('fixColumn', '0');
+				$trs = $("#grid1_headers_fixed").find(">thead>tr");
+				$ths = {
+					0: $trs.eq(0).find(">th"),
+					1: $trs.eq(1).find(">th"),
+					2: $trs.eq(2).find(">th")
+				};
+				ok($trs.length === 3 &&
+					$ths[0].text() === "Root0" &&
+					$ths[1].length === 3 &&
+					$ths[1].eq(0).text() === "Group0" && $ths[1].eq(2).text() === "Group6" && 
+					$ths[2].length === 9 &&
+					$ths[2].eq(0).text() === "Col 0" && $ths[2].eq(8).text() === "Col 8",
+					"Test thead TRs and THs after fixing column with key Root0");
+				// unfix column with key Root0
+				$("#grid1").igGridColumnFixing('unfixColumn', '0');
+				$trs = $("#grid1_headers").find(">thead>tr");
+				$ths = {
+					0: $trs.eq(0).find(">th"),
+					1: $trs.eq(1).find(">th"),
+					2: $trs.eq(2).find(">th")
+				}
+				ok($trs.length === 3 &&
+					$ths[0].eq(0).text() === "Root0" &&
+					$ths[1].length === 9 &&
+					$ths[1].eq(0).text() === "Group0" && $ths[1].eq(2).text() === "Group6" && 
+					$ths[2].length === 27 &&
+					$ths[2].eq(0).text() === "Col 0" && $ths[2].eq(8).text() === "Col 8" && $ths[2].eq(9).text() === "Col 9",
+					"Test thead TRs and THs after unfixing column with key Root0");
+			});
+		});
+	</script>
+</head>
+<body>
+	<div style="float: right; width: 400px; overflow: auto;">
+		<h1 id="qunit-header">Test results</h1>
+		<h2 id="qunit-banner"></h2>
+		<h2 id="qunit-userAgent"></h2>
+		<ol id="qunit-tests"></ol>
+	</div>
+	<div style="float: left;">
+		<h2>MCH</h2>
+		<p>Flat Grid - Column Fixing with MCH</p>
+		<table id="grid1"></table>
+
+	</div>
+</body>
+</html>
+

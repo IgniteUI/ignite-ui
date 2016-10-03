@@ -1,0 +1,72 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.WorksheetProtectedRangeCollection" version="">
+  <overview>
+    <description><![CDATA[<a href="ig.excel.Worksheet.html">Worksheet</a> の <a href="ig.excel.WorksheetProtectedRange.html">WorksheetProtectedRange</a> インスタンスのコレクション。]]></description>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="add">
+      <description>指定した範囲をコレクションに追加します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="item" type="ig.excel.WorksheetProtectedRange" optional="false">追加する範囲。</param>
+    </method>
+    <method name="clear">
+      <description>このコレクションからすべての範囲をクリアします。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="contains">
+      <description>範囲がコレクションにあるかどうかを決定します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="range" type="ig.excel.WorksheetProtectedRange" optional="false">このコレクションで見つけ出す範囲。</param>
+      <returns returnType="boolean">範囲が見つかった場合は True、そうでなければ False。</returns>
+    </method>
+    <method name="count">
+      <description>このコレクション内の範囲の数を取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="getEnumerator">
+      <description>コレクション内のすべての範囲で繰り返す列挙子を取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="insert">
+      <description>指定された範囲をコレクションに挿入します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">コレクション内での範囲の挿入位置を表す 0 から始まるインデックス。</param>
+      <param name="range" type="ig.excel.WorksheetProtectedRange" optional="false">コレクションに挿入する範囲。</param>
+    </method>
+    <method name="item">
+      <description>コレクション内の指定したインデックスにある範囲を取得します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[インデックスは 0 未満であるか、または、インデックスが <a href="ig.excel.WorksheetProtectedRangeCollection.html#methods:count">WorksheetProtectedRangeCollection.count</a> 以上です。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">取得する範囲の 0 から始まるインデックス。</param>
+      <returns returnType="ig.excel.WorksheetProtectedRange">指定されたインデックスにある範囲。</returns>
+    </method>
+    <method name="remove">
+      <description>指定した範囲をコレクションから削除します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="range" type="ig.excel.WorksheetProtectedRange" optional="false">コレクションから削除する範囲。</param>
+      <returns returnType="boolean">範囲がコレクションから問題なく削除された場合は True、範囲がコレクションに存在しなかった場合は False。</returns>
+    </method>
+    <method name="removeAt">
+      <description>指定したインデックスにある範囲をコレクションから削除します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[インデックスは 0 未満であるか、または、インデックスが <a href="ig.excel.WorksheetProtectedRangeCollection.html#methods:count">WorksheetProtectedRangeCollection.count</a> 以上です。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">コレクションから削除する範囲のインデックス。</param>
+    </method>
+  </methods>
+</class>

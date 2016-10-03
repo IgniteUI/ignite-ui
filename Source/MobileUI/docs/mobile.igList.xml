@@ -1,0 +1,837 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<widget name="mobile.igList" version="">
+  <overview>
+    <description><![CDATA[
+    <p>The igList is a jQuery control that provides list functionality in a mobile environment. The control features 
+    templating, 
+    <a href="mobile.igListViewFiltering.html">filtering</a>, 
+    <a href="mobile.igListViewSorting.html">sorting/grouping</a> 
+    and <a href="mobile.igListViewLoadOnDemand.html">load on demand</a> capabilities. </p>
+    <p>The igList control represents a flat list and serves as a base for igListView control.</p>
+    <p>The following code snippet demonstrates how to initialize the igList control.</p>
+    <a href="http://www.igniteui.com/help/iglistview-overview" target="_blank">Click here for more information
+    on how to get started using this API</a>. For details on how to reference the required scripts and themes for the igList control read, 
+    <a href="http://www.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Using JavaScript Resources in IgniteUI</a> and <a href="http://www.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Styling and Theming IgniteUI</a>.
+    ]]></description>
+    <screenshot src="images/igList.jpg" />
+    <codeSamples><![CDATA[ 
+        <!doctype html>
+        <html>
+        <head>
+            <!-- jQuery Mobile Styles -->
+            <link rel="stylesheet" href="../content/jqm/jquery.mobile.structure.min.css" />
+            <!-- jQuery Core -->
+            <script type="text/javascript" src="js/jquery.js"></script>
+            <!-- jQuery Mobile Core -->
+            <script type="text/javascript" src="js/jquery.mobile.js"><script>
+            <!-- Infragistics mobile loader -->
+            <script type="text/javascript" src="js/infragistics.mobile.loader.js"></script>
+            <script type="text/javascript">
+                var northwindEmployees = [
+                    { "ID": 1, "Name": "Davolio, Nancy", "Title": "Sales Representative", "ImageUrl": "../content/images/nw/employees/1.png", "Phone": "(206) 555-9857", "PhoneUrl": "tel:(206) 555-9857" },
+                    { "ID": 2, "Name": "Fuller, Andrew", "Title": "Vice President, Sales", "ImageUrl": "../content/images/nw/employees/2.png", "Phone": "(206) 555-9482", "PhoneUrl": "tel:(206) 555-9482" },
+                    { "ID": 3, "Name": "Leverling, Janet", "Title": "Sales Representative", "ImageUrl": "../content/images/nw/employees/3.png", "Phone": "(206) 555-3412", "PhoneUrl": "tel:(206) 555-3412" },
+                    { "ID": 4, "Name": "Peacock, Margaret", "Title": "Sales Representative", "ImageUrl": "../content/images/nw/employees/4.png", "Phone": "(206) 555-8122", "PhoneUrl": "tel:(206) 555-8122" },
+                    { "ID": 5, "Name": "Buchanan, Steven", "Title": "Sales Manager", "ImageUrl": "../content/images/nw/employees/5.png", "Phone": "(71) 555-4848", "PhoneUrl": "tel:(71) 555-4848" },
+                    { "ID": 6, "Name": "Suyama, Michael", "Title": "Sales Representative", "ImageUrl": "../content/images/nw/employees/6.png", "Phone": "(71) 555-7773", "PhoneUrl": "tel:(71) 555-7773" },
+                    { "ID": 7, "Name": "King, Robert", "Title": "Sales Representative", "ImageUrl": "../content/images/nw/employees/7.png", "Phone": "(71) 555-5598", "PhoneUrl": "tel:(71) 555-5598" },
+                    { "ID": 8, "Name": "Callahan, Laura", "Title": "Inside Sales Coordinator", "ImageUrl": "../content/images/nw/employees/8.png", "Phone": "(206) 555-1189", "PhoneUrl": "tel:(206) 555-1189" },
+                    { "ID": 9, "Name": "Dodsworth, Anne", "Title": "Sales Representative", "ImageUrl": "../content/images/nw/employees/9.png", "Phone": "(71) 555-4444", "PhoneUrl": "tel:(71) 555-4444" }
+                ];
+            </script>
+            <script type="text/javascript">
+                $.ig.loader({
+                    scriptPath: "../../js/",
+                    cssPath: "../../css/",
+                    resources: "igmList",
+                    theme: "ios"
+                });
+                $.ig.loader(function() {
+                    $("#igList").igList({
+                        iconMode: "thumbnail",
+                        dataSource: northwindEmployees,
+                        bindings: {
+                            headerKey: "Name",
+                            primaryKey: "ID",
+                            textKey: "Phone",
+                            imageUrlKey: "ImageUrl"
+                        }
+                    });
+                });
+            </script>
+        </head>
+        <body>
+        <div id="igList"></div>
+        </body>
+        </html>
+    ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      <link title="JSON Binding" src="http://samples.infragistics.com/jquery/mobile-list-view/json-binding" />
+      <link title="Multi-Level Binding" src="http://samples.infragistics.com/jquery/mobile-list-view/multi-level-binding" />
+      <link title="Search Filtering" src="http://samples.infragistics.com/jquery/mobile-list-view/search-filtering" />
+      <link title="Load on Demand" src="http://samples.infragistics.com/jquery/mobile-list-view/load-on-demand" />
+      <link title="Sort and Group Presets" src="http://samples.infragistics.com/jquery/mobile-list-view/sort-and-group-presets" />
+      <link title="Templates" src="http://samples.infragistics.com/jquery/mobile-list-view/templates" />
+      <link title="Create Sub Pages On Init" src="http://samples.infragistics.com/jquery/mobile-list-view/create-sub-pages-on-init" />
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      <link title="igListView Overview" src="http://www.igniteui.com/help/iglistview-overview" />
+      <link title="Adding igListView to a Web Page" src="http://www.igniteui.com/help/iglistview-adding-iglistview-to-a-web-page" />
+      <link title="Configuring Sorting" src="http://www.igniteui.com/help/iglistview-configuring-sorting" />
+      <link title="Configuring Filtering" src="http://www.igniteui.com/help/iglistview-configuring-filtering" />
+      <link title="Configuring Grouping" src="http://www.igniteui.com/help/iglistview-configuring-grouping" />
+      <link title="Configuring Load on Demand" src="http://www.igniteui.com/help/iglistview-configuring-load-on-demand" />
+      <link title="Configuring Multi-Level Data Binding" src="http://www.igniteui.com/help/iglistview-configuring-multi-level-data-binding" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.7.2.js</dependency>
+    <dependency>jquery.mobile-1.2.0.js</dependency>
+    <dependency>infragistics.datasource.js</dependency>
+    <dependency>infragistics.ui.shared.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="bindings" type="object" defValue="{}">
+      <description>Specifies the data binding properties and keys.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                dataSource: northwindEmployees,
+                bindings: {
+                    countKey: "count",
+                    countXPath: "@count",
+                    descriptionKey: "description",
+                    descriptionXPath: "@description",
+                    detailsTitleKey: "title",
+                    detailsTitleXPath: "@title",
+                    headerKey: "header",
+                    headerXPath: "@header",
+                    imageUrlKey: "imageurl",
+                    imageUrlXPath: "@imageurl",
+                    isDividerKey: "isdivider",
+                    navigateUrlKey: "navigateurl",
+                    navigateUrlXPath: "@navigateurl",
+                    primaryKey: "ID",
+                    textKey: "text",
+                    textXPath: "@text",
+                    customBindings: [
+                        {
+                            fieldName: "CategoryName",
+                            dataType: "string"
+                        }
+                    ]
+                }
+            });
+            
+            //Get
+            var bindings = $(".selector").igListView("option", "bindings");
+      ]]></codeSamples>
+      <children>
+        <option name="countKey" type="string" defValue="count">
+          <description>Specifies the name of the data source property the value of which would be used as a count of the node.</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="countXPath" type="string" defValue="@count">
+          <description>Specifies the XPath to the node count. Used in client-only binding directly to XML.</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="customBindings" type="array" elementType="object" defValue="[]">
+          <description>A list of objects of custom bindings.  This will bring in extra data to be used in item or details templates.<![CDATA[<br/>]]>					Each item should be an object with key/value pairs of 'fieldName', 'dataType', and 'format'.</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="descriptionKey" type="string" defValue="description">
+          <description>Specifies the name of the data source property the value of which would be used as a count of the node.</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="descriptionXPath" type="string" defValue="@description">
+          <description>Specifies the XPath to the list item description Used in client-only binding directly to XML.</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="detailsTitleKey" type="string" defValue="title">
+          <description>Specifies the name of the data source property the value of which would be the Title of a sub page for a node.</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="detailsTitleXPath" type="string" defValue="@title">
+          <description>Specifies the XPath to the title attribute/node. Used in client-only binding directly to XML.</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="headerKey" type="string" defValue="header">
+          <description>Specifies the name of the data source property the value of which would be used as a count of the node.</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="headerXPath" type="string" defValue="@header">
+          <description>Specifies the XPath to the list item header. Used in client-only binding directly to XML.</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="imageUrlKey" type="string" defValue="imageurl">
+          <description>Specifies the name of the data source property the value of which would be used as a URL <![CDATA[<br/>]]>								for the node image.</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="imageUrlXPath" type="string" defValue="@imageurl">
+          <description>Specifies the XPath to the image URL attribute/node. Used in client-only binding directly to XML.</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="isDividerKey" type="string" defValue="isdivider">
+          <description>Specifies the name of the data source property which will be used to determine if an item represents a read-only list divider.</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="navigateUrlKey" type="string" defValue="navigateurl">
+          <description>Specifies the name of the data source property the value of which would be used as an href <![CDATA[<br/>]]>								attribute for the node anchor.</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="navigateUrlXPath" type="string" defValue="@navigateurl">
+          <description>Specifies the XPath to the navigate URL attribute/node. Used in client-only binding directly to XML.</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="primaryKey" type="string" defValue="null">
+          <description>Specifies the name of the data source property the value of which is the primary key attribute<![CDATA[<br/>]]>								for the data. This property is used when load on demand is enabled and if specified the node paths<![CDATA[<br/>]]>								would be generated using primary keys instead of indices.</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="textKey" type="string" defValue="text">
+          <description>Specifies the name of the data source property the value of which would be the node text.</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="textXPath" type="string" defValue="@text">
+          <description>Specifies the XPath to the text attribute/node. Used in client-only binding directly to XML.</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="countTheme" type="string" defValue="c">
+      <description>The swatch to apply to count bubbles (if present).</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                countTheme: "c"
+            });
+            
+            //Get
+            var countTheme = $(".selector").igListView("option", "countTheme");
+      ]]></codeSamples>
+    </option>
+    <option name="createSubPagesOnInit" type="bool" defValue="false">
+      <description>If this option is set to true, sub pages for local data are created the first time the list view is bound.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                createSubPagesOnInit: true
+            });
+            
+            //Get
+            var toCreateSubPagesOnInit = $(".selector").igListView("option", "createSubPagesOnInit"); 
+      ]]></codeSamples>
+    </option>
+    <option name="dataSource" type="object" defValue="null">
+      <description>Can be any valid data source accepted by $.ig.DataSource, or an instance of an $.ig.DataSource itself.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                dataSource: northwindEmployees
+            });
+            
+            //Get
+            var dataSource = $(".selector").igListView("option", "dataSource");
+      ]]></codeSamples>
+    </option>
+    <option name="dataSourceType" type="string" defValue="null">
+      <description>Explicitly set data source type (such as "json"). Please refer to the documentation of $.ig.DataSource and its type property.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                dataSourceType: "json"
+            });
+            
+            //Get
+            var dataSourceType = $(".selector").igListView("option", "dataSourceType");
+      ]]></codeSamples>
+    </option>
+    <option name="dataSourceUrl" type="string" defValue="null">
+      <description>Specifies a remote URL as a data source, from which data will be retrieved using an AJAX call ($.ajax).</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                dataSourceUrl: "/Products"
+            });
+            
+            //Get
+            var dataSourceUrl = $(".selector").igListView("option", "dataSourceUrl");
+      ]]></codeSamples>
+    </option>
+    <option name="enableUtcDates" type="bool" defValue="false">
+      <description>Enables formatting of the dates as UTC. Note that this may be desirable when the dates are coming from a backend, encoded as UTC. Otherwise, if dates are created on the client (in the browser), most probably keeping enableUTCDates to false is the desired behavior.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="features" type="object" elementType="object" defValue="[]">
+      <description>A list of list features definitions: sorting, filtering, etc. Each feature goes with its separate options that are documented for the feature accordingly.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "Sorting"
+                    }
+                ]
+            });
+            
+            //Get
+            var features = $(".selector").igListView("option", "features");
+      ]]></codeSamples>
+    </option>
+    <option name="imageMode" type="enumeration" defValue="thumbnail">
+      <choices>
+        <choice name="none" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="icon" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="thumbnail" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>Whether to show no image, an icon, or a thumbnail.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                imageMode: "icon"
+            });
+            
+            //Get
+            var imageMode = $(".selector").igListView("option", "imageMode");
+      ]]></codeSamples>
+    </option>
+    <option name="inset" type="bool" defValue="false">
+      <description>Whether the list view should appear inset in the page.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                inset: true
+            });
+            
+            //Get
+            var inset = $(".selector").igListView("option", "inset");
+      ]]></codeSamples>
+    </option>
+    <option name="itemDetailsTemplate" type="string" defValue="null">
+      <description>IG templating style template that will be used to render details about list items in a sub page.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                itemDetailsTemplate: "<div><h2>${Title}</h2><p>${Description}</p></div>"
+            });
+            
+            //Get
+            var itemDetailsTemplate = $(".selector").igListView("option", "itemDetailsTemplate");
+      ]]></codeSamples>
+    </option>
+    <option name="itemHeaderSize" type="enumeration" defValue="h2">
+      <choices>
+      </choices>
+      <description>Whether to show a heading tag in the LI.  Can be H1 to H6 depending upon value.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                itemHeaderSize: "h3"
+            });
+            
+            //Get
+            var itemHeaderSize = $(".selector").igListView("option", "itemHeaderSize");
+      ]]></codeSamples>
+    </option>
+    <option name="itemTemplate" type="string" defValue="null">
+      <description>IG templating style template that will be used to render list items.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                itemTemplate: "<div><h2>${Name}</h2><p>${Phone}</p></div>"
+            });
+            
+            //Get
+            var itemTemplate = $(".selector").igListView("option", "itemTemplate");
+      ]]></codeSamples>
+    </option>
+    <option name="itemTheme" type="string" defValue="null">
+      <description>The swatch applied to list items.  If null, it is determined from the parent(s) or defaults to 'c'.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                itemTheme: "c"
+            });
+            
+            //Get
+            var itemTheme = $(".selector").igListView("option", "itemTheme");
+      ]]></codeSamples>
+    </option>
+    <option name="listDividerTheme" type="string" defValue="b">
+      <description>The swatch to apply to list dividers.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                listDividerTheme: "b"
+            });
+            
+            //Get
+            var listDividerTheme = $(".selector").igListView("option", "listDividerTheme");
+      ]]></codeSamples>
+    </option>
+    <option name="localSchemaTransform" type="bool" defValue="true">
+      <description>If this option is set to false, the data to which the list is bound will be used "as is" with no additional transformations based on bindings.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                localSchemaTransform: true
+            });
+            
+            //Get
+            var localSchemaTransform = $(".selector").igListView("option", "localSchemaTransform");
+      ]]></codeSamples>
+    </option>
+    <option name="numberedList" type="bool" defValue="false">
+      <description>Indicates if an ol or ul should be used as the main element for a databound list.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                numberedList: false
+            });
+            
+            //Get
+            var numberedList = $(".selector").igListView("option", "numberedList");
+      ]]></codeSamples>
+    </option>
+    <option name="responseDataKey" type="string" defValue="null">
+      <description>See $.ig.DataSource. This is basically the property in the responses where data records are held, if the response is wrapped.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                responseDataKey: "Products"
+            });
+            
+            //Get
+            var responseDataKey = $(".selector").igListView("option", "responseDataKey");
+      ]]></codeSamples>
+    </option>
+    <option name="responseDataType" type="string" defValue="null">
+      <description>Explicitly set response type (such as "json"). Please refer to the documentation of $.ig.DataSource and its type property.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="responseTotalRecCountKey" type="string" defValue="null">
+      <description>See $.ig.DataSource. property in the response specifying the total number of records on the server.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                responseTotalRecCountKey: "totalCount"
+            });
+            
+            //Get
+            var responseTotalRecCountKey = $(".selector").igListView("option", "responseTotalRecCountKey");
+      ]]></codeSamples>
+    </option>
+    <option name="searchFooterTheme" type="string" defValue="d">
+      <description>The swatch to apply to the search (filter/sort) tray footer.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                searchFooterTheme: "d"
+            });
+            
+            //Get
+            var searchFooterTheme = $(".selector").igListView("option", "searchFooterTheme");
+      ]]></codeSamples>
+    </option>
+    <option name="searchTheme" type="string" defValue="c">
+      <description>The swatch to apply to the search (filter/sort) tray.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                searchTheme: "c"
+            });
+            
+            //Get
+            var searchTheme = $(".selector").igListView("option", "searchTheme");
+      ]]></codeSamples>
+    </option>
+    <option name="searchTrayExpandLabel" type="string" defValue="null">
+      <description>The text displayed in the search tray footer when it is collapsed and all the states are default.  <![CDATA[<br/>]]>				If null, uses $.ig.mobileListView.locale.searchTrayExpandLabel.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                searchTrayExpandLabel: "Expand/Collapse"
+            });
+            
+            //Get
+            var searchTrayExpandLabel = $(".selector").igListView("option", "searchTrayExpandLabel");
+      ]]></codeSamples>
+    </option>
+    <option name="showCount" type="bool" defValue="true">
+      <description>Whether to show a count bubble.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                showCount: true
+            });
+            
+            //Get
+            var showCount = $(".selector").igListView("option", "showCount");
+      ]]></codeSamples>
+    </option>
+    <option name="subPageHeaderTheme" type="string" defValue="b">
+      <description>The swatch applied to the headers of sub pages.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                subPageHeaderTheme: "b"
+            });
+            
+            //Get
+            var subPageHeaderTheme = $(".selector").igListView("option", "subPageHeaderTheme");
+      ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="dataBinding" cancel="true">
+      <description>Event fired before data binding takes place.<![CDATA[<br/>]]>			Return false in order to cancel data binding.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igList.</description>
+      <codeSamples><![CDATA[ 
+            //Delegate
+            $(document).delegate(".selector", "iglistdatabinding", function (evt, ui) {
+                //return reference to igListView object
+                ui.owner;
+            });
+
+            //Initialize
+            $(".selector").igListView({
+                dataBinding : function (evt, ui) {...}
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="dataBound" cancel="false">
+      <description>Event fired after data binding is complete.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igList.</description>
+      <codeSamples><![CDATA[ 
+            //Delegate
+            $(document).delegate(".selector", "iglistdatabound", function (evt, ui) {
+                //return reference to igListView object
+                ui.owner;
+            });
+
+            //Initialize
+            $(".selector").igListView({
+                dataBound : function (evt, ui) {...}
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="dataRendered" cancel="false">
+      <description>Event fired before after the list is completely rendered.<![CDATA[<br/>]]>			Use ui.owner to get reference to igList.</description>
+      <codeSamples><![CDATA[ 
+            //Delegate
+            $(document).delegate(".selector", "iglistdatarendered", function (evt, ui) {
+                //return reference to igListView object
+                ui.owner;
+            });
+
+            //Initialize
+            $(".selector").igListView({
+                dataRendered : function (evt, ui) {...}
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="dataRendering" cancel="true">
+      <description>Event fired before cleaning up the UL/OL and rendering new items.<![CDATA[<br/>]]>			Use ui.owner to get reference to igList.</description>
+      <codeSamples><![CDATA[ 
+            //Delegate
+            $(document).delegate(".selector", "iglistdatarendering", function (evt, ui) {
+                //return reference to igListView object
+                ui.owner;
+            });
+
+            //Initialize
+            $(".selector").igListView({
+                dataRendering : function (evt, ui) {...}
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="footerRendered" cancel="false">
+      <description>Event fired after list view footer has been rendered.<![CDATA[<br/>]]>			Use ui.owner to get reference to igList.</description>
+      <codeSamples><![CDATA[ 
+            //Delegate
+            $(document).delegate(".selector", "iglistfooterrendered", function (evt, ui) {
+                //return reference to igListView object
+                ui.owner;
+            });
+
+            //Initialize
+            $(".selector").igListView({
+                footerRendered : function (evt, ui) {...}
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="footerRendering" cancel="true">
+      <description>Event fired before footer is rendered to the list.  Use to add contents to footer.<![CDATA[<br/>]]>			Use ui.owner to get reference to igList.<![CDATA[<br/>]]>			Use ui.footerContents to get reference to the footerContents (initially empty).</description>
+      <codeSamples><![CDATA[ 
+            //Delegate
+            $(document).delegate(".selector", "iglistfooterrendering", function (evt, ui) {
+                //return reference to igListView object
+                ui.owner;
+                //return reference to footer contents
+                ui.footerContents;
+            });
+
+            //Initialize
+            $(".selector").igListView({
+                footerRendering : function (evt, ui) {...}
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="itemRendered" cancel="false">
+      <description>Event fired after html-string which represents list item was generated.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igList.<![CDATA[<br/>]]>			Use ui.item to get reference to list item defined by dataSource.<![CDATA[<br/>]]>			Use ui.index to get the index of item.<![CDATA[<br/>]]>			Use ui.bindings to get reference to bindings used by rendering.<![CDATA[<br/>]]>			Use ui.html to get the html of list item. That member can be modified and custom value will be used instead of original html.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="itemRendering" cancel="true">
+      <description>Event fired before new list item is rendered.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igList.<![CDATA[<br/>]]>			Use ui.item to get reference to list item defined by dataSource. Members of that object can be modified and rendering will use custom values.<![CDATA[<br/>]]>			Use ui.index to get the index of item.<![CDATA[<br/>]]>			Use ui.bindings to get reference to bindings used by rendering.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="itemsRendered" cancel="false">
+      <description>Event fired after list items have been created and added to the DOM.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igList.<![CDATA[<br/>]]>			Use ui.hasSubPages to get boolean indicating if any list item has sub pages.</description>
+      <codeSamples><![CDATA[ 
+            //Delegate
+            $(document).delegate(".selector", "iglistitemsrendered", function (evt, ui) {
+                //return reference to igListView object
+                ui.owner;
+                //return boolean indicating if any list item has sub pages
+                ui.hasSubPages;
+            });
+
+            //Initialize
+            $(".selector").igListView({
+                itemsRendered : function (evt, ui) {...}
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="itemsRendering" cancel="true">
+      <description>Event fired before new list items are rendered.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igList.<![CDATA[<br/>]]>			Use ui.items to get reference to string representing html that will be rendered at end.<![CDATA[<br/>]]>			Use ui.index to get/set the index in the data view where rendering should begin.<![CDATA[<br/>]]>			Use ui.dataView to get reference to the data view that is being used for rendering.</description>
+      <codeSamples><![CDATA[ 
+            //Delegate
+            $(document).delegate(".selector", "iglistitemsrendering", function (evt, ui) {
+                //return reference to igListView object
+                ui.owner;
+                //return reference to string representing html that will be rendered at end
+                ui.items;
+                //get or set the index in the data view where rendering should begin
+                ui.index;
+                //return reference to the data view that is being used for rendering
+                ui.dataView;
+            });
+
+            //Initialize
+            $(".selector").igListView({
+                itemsRendering: function (evt, ui) {...}
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="renderedTray" cancel="false">
+      <description>Event fired after the search tray is rendered for the list.<![CDATA[<br/>]]>			Use ui.owner to get reference to igList.<![CDATA[<br/>]]>			Use ui.tray to get reference to the actual tray .<![CDATA[<br/>]]>			Use ui.needTray to set whether a tray is needed. 1 for persestent tray.  2 for tray with footer to collapse/expand<![CDATA[<br/>]]>			Use ui.css to get/set the reference to the css class that will be assigned to the tray once rendered.</description>
+      <codeSamples><![CDATA[ 
+            //Delegate
+            $(document).delegate(".selector", "iglistrenderedtray", function (evt, ui) {
+                //return reference to igListView object
+                ui.owner;
+                //return reference to the actual tray
+                ui.tray;
+                //set whether a tray is needed
+                // 1 for persistent tray
+                // 2 for tray with footer to collapse/expand
+                ui.needTray;
+                // get or set the reference to the css class that will be assigned to the tray once rendered
+                ui.css;
+            });
+
+            //Initialize
+            $(".selector").igListView({
+                renderedTray: function (evt, ui) {...}
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="renderedTrayFooterBar" cancel="false">
+      <description>Event fired after the search tray footer bar is rendered for the list.<![CDATA[<br/>]]>			Use ui.owner to get reference to igList.</description>
+      <codeSamples><![CDATA[ 
+            //Delegate
+            $(document).delegate(".selector", "iglistrenderedtrayfooterbar", function (evt, ui) {
+                //return reference to igListView object
+                ui.owner;
+            });
+
+            //Initialize
+            $(".selector").igListView({
+                renderedTrayFooterBar: function (evt, ui) {...}
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="renderingTray" cancel="true">
+      <description>Event fired before the search tray is rendered for the list.<![CDATA[<br/>]]>			Use ui.owner to get reference to igList.<![CDATA[<br/>]]>			Use ui.tray to get reference to the actual tray (null initially and needs to be set).<![CDATA[<br/>]]>			Use ui.needTray to set whether a tray is needed. 1 for persestent tray.  2 for tray with footer to collapse/expand<![CDATA[<br/>]]>			Use ui.css to get/set the reference to the css class that will be assigned to the tray once rendered.</description>
+      <codeSamples><![CDATA[ 
+            //Delegate
+            $(document).delegate(".selector", "iglistrenderingtray", function (evt, ui) {
+                //return reference to igListView object
+                ui.owner;
+                //return reference to the actual tray
+                ui.tray;
+                //set whether a tray is needed
+                // 1 for persistent tray
+                // 2 for tray with footer to collapse/expand
+                ui.needTray;
+                // get or set the reference to the css class that will be assigned to the tray once rendered
+                ui.css;
+            });
+
+            //Initialize
+            $(".selector").igListView({
+                renderingTray: function (evt, ui) {...}
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="renderingTrayFooterBar" cancel="true">
+      <description>Event fired before the search tray footer bar is rendered for the list.<![CDATA[<br/>]]>			Use ui.owner to get reference to igList.<![CDATA[<br/>]]>			Use ui.trayFooter to get reference to the the div that will be the tray footer bar.</description>
+      <codeSamples><![CDATA[ 
+            //Delegate
+            $(document).delegate(".selector", "iglistrenderingtrayfooterbar", function (evt, ui) {
+                //return reference to igListView object
+                ui.owner;
+                //return reference to the div that will be the tray footer bar
+                ui.trayFooter;
+            });
+
+            //Initialize
+            $(".selector").igListView({
+                renderingTrayFooterBar: function (evt, ui) {...}
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="requestError" cancel="false">
+      <description>Event fired if there is an error in the request, when the list is doing a remote operation,<![CDATA[<br/>]]>				such as data binding, load on demand, sorting, etc. <![CDATA[<br/>]]>				use ui.owner to get a reference to the igList<![CDATA[<br/>]]>				use ui.message to get the error message coming from the server.</description>
+      <codeSamples><![CDATA[ 
+            //Delegate
+            $(document).delegate(".selector", "iglistrequesterror", function (evt, ui) {
+                //return reference to igListView object
+                ui.owner;
+                //return error message coming from the server
+                ui.message;
+            });
+
+            //Initialize
+            $(".selector").igListView({
+                requestError: function (evt, ui) {...}
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="schemaGenerated" cancel="false">
+      <description>Event fired after $.ig.DataSource schema has been generated, in case it needs to be modified.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igList.<![CDATA[<br/>]]>			Use ui.schema to get reference to data source schema.<![CDATA[<br/>]]>			Use ui.dataSource to get reference to data source.</description>
+      <codeSamples><![CDATA[ 
+            //Delegate
+            $(document).delegate(".selector", "iglistschemagenerated", function (evt, ui) {
+                //return reference to igListView object
+                ui.owner;
+                //return reference to the data source schema
+                ui.schema;
+                //return reference to the data source
+                ui.dataSource;
+            });
+
+            //Initialize
+            $(".selector").igListView({
+                schemaGenerated: function (evt, ui) {...}
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="subPageCreated" cancel="false">
+      <description>Event fired after page when child list and/or details is created.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igList that made a sub page.<![CDATA[<br/>]]>			Use ui.subPage to get refrerence to the new 'Page' object that will be navigated to.</description>
+      <codeSamples><![CDATA[ 
+            //Delegate
+            $(document).delegate(".selector", "iglistsubpagecreated", function (evt, ui) {
+                //return reference to igListView object
+                ui.owner;
+                //return reference to the new 'Page' object that will be navigated to
+                ui.subPage;
+            });
+
+            //Initialize
+            $(".selector").igListView({
+                subPageCreated: function (evt, ui) {...}
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="subPageCreating" cancel="true">
+      <description>Event fired before page for child list and/or details is created.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igList that is making a sub page.<![CDATA[<br/>]]>			Use ui.subPageTitle to get/set the title that will be displayed in the sub page.<![CDATA[<br/>]]>			Use ui.extraContents to get/set any extra contents that should be displayed after details and child list.</description>
+      <codeSamples><![CDATA[ 
+            //Delegate
+            $(document).delegate(".selector", "iglistsubpagecreating", function (evt, ui) {
+                //return reference to igListView object
+                ui.owner;
+                //get or set the title that will be displayed in the sub page
+                ui.subPageTitle;
+                //get or set any extra contents that should be displayed after details and child list
+                ui.extraContents;
+            });
+
+            //Initialize
+            $(".selector").igListView({
+                subPageCreating: function (evt, ui) {...}
+            });
+      ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="baseList" value="ui-listview ui-group-theme-{0}">Class assigned to the list element holding the items.</class>
+    <class name="baseListItem" value="ui-li">Class assigned to a list item element.</class>
+    <class name="count" value="ui-li-count ui-btn-up-{0} ui-btn-corner-all ui-btn">Class assigned to count bubbles in list items.</class>
+    <class name="detailsTemplate" value="ui-iglist-details">The class to apply to the container of the item details template.</class>
+    <class name="igList" value="ig-listview">Class assigned to the main element indicating its an igList.</class>
+    <class name="imageIcon" value="ui-li-icon ui-li-thumb">Class assigned to image element in a list item when it is an icon.</class>
+    <class name="imageThumb" value="ui-li-thumb">Class assigned to image element in a list item when it is a thumbnail.</class>
+    <class name="insetList" value="ui-listview-inset ui-corner-all ui-shadow">Class assigned to the list element when the list is inset.</class>
+    <class name="insetSearchArea" value="ui-listview-filter-inset">Class assigned to the search area form element when the list is inset.</class>
+    <class name="insetSearchTray" value="ui-listview-filter-inset">Class assigned to the div holding search options when the list is inset.</class>
+    <class name="insetSearchTrayFooter" value="ui-iglist-tray-footer-inset">Class assigned to search area footer when the list is inset.</class>
+    <class name="lastNonInsetItem" value="ui-li-last">The classes applied to the last li in a non-inset list.</class>
+    <class name="liHasCount" value="ui-li-has-count">Class assigned to a list item element when it has a count bubble.</class>
+    <class name="liHasIcon" value="ui-li-has-icon">Class assigned to a list item element when it has an icon image.</class>
+    <class name="liHasThumb" value="ui-li-has-thumb">Class assigned to a list item element when it has a thumbnail image.</class>
+    <class name="liIconRight" value="ui-btn-icon-right ui-li-has-arrow ui-icon-carat-r">Class assigned to a list item element when it has an icon to the right (a child or url).</class>
+    <class name="listDivider" value="ui-li ui-li-divider ui-bar-{0} ui-li-has-count">The classes applied to divider items.  {0} is replaced by listDividerTheme.</class>
+    <class name="readOnlyListItem" value="ui-li ui-li-static ui-body-{0}">Class assigned to a list item element when it is read only.</class>
+    <class name="searchArea" value="ui-listview-filter ui-bar-{0}">Class assigned to the form element holding the search area.  {0} is replaced by searchTheme.</class>
+    <class name="searchTray" value="ui-iglist-tray">Class assigned to the div in the search area holding presets and input for keyword search.</class>
+    <class name="searchTrayCollapse" value="ui-iglist-tray-collapse ui-bar-{0}">Class assigned to the collapse area of the search tray.  Holds a collapse button.</class>
+    <class name="searchTrayCollapsed" value="ui-iglist-tray-collapsed">Class assigned to the search area when it is collapsed.</class>
+    <class name="searchTrayCollapseIcon" value="ui-icon ui-icon-arrow-u">Class assigned to the icon to collapse the search tray.</class>
+    <class name="searchTrayCollapseOpen" value="ui-iglist-tray-collapse-open">Class assigned to the collapse area of the search tray when the tray is open.</class>
+    <class name="searchTrayExpandIcon" value="ui-icon ui-icon-arrow-d ui-iglist-tray-footer-empty-icon">Class assigned to the icon to expand the search tray.</class>
+    <class name="searchTrayExpandText" value="ui-iglist-tray-footer-empty">Class assigned to element holding text in the footer that is displayed when no sort/filter conditions are applied.</class>
+    <class name="searchTrayFooter" value="ui-iglist-tray-footer ui-bar-{0}">Class assigned to footer element of the search tray.  Displays text describing search conditions.<![CDATA[<br/>]]>				{0} is replaced by searchFooterTheme.</class>
+    <class name="searchTrayFooterCollapsed" value="ui-iglist-tray-footer-collapsed">Class assigned to footer element of the search tray when the tray is collapsed.</class>
+  </classes>
+  <methods>
+    <method name="container">
+      <description>Returns the DIV that is the topmost container of the list widget.</description>
+      <codeSamples><![CDATA[ 
+      var container = $(".selector").igListView("container");
+      ]]></codeSamples>
+      <returns returnType="domelement">				.</returns>
+    </method>
+    <method name="dataBind">
+      <description>Data binds the list.</description>
+      <codeSamples><![CDATA[ $(".selector").igListView("dataBind"); ]]></codeSamples>
+    </method>
+    <method name="destroy">
+      <description>Destroys the list by removing attributes and css class from the element, destroying features, and emptying the list element.</description>
+      <codeSamples><![CDATA[ $(".selector").igListView("destroy"); ]]></codeSamples>
+    </method>
+    <method name="toggleSearchArea">
+      <description>This will toggle the visibility of the search tray (if there is one), by triggering a click on it's footer.</description>
+      <codeSamples><![CDATA[ $(".selector").igListView("toggleSearchArea"); ]]></codeSamples>
+    </method>
+  </methods>
+</widget>

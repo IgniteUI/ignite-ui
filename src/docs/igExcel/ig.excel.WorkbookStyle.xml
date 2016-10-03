@@ -1,0 +1,82 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorkbookStyle" version="">
+  <overview>
+    <description>Represents a complex format which can be applied to a cell's format.</description>
+    <remarks><![CDATA[<p class="body">
+    When a style is applied to a cell by setting its CellFormat.Style property, the cell's format will pick up subsequent
+    changes to the format properties set by the style when it was applied. This will continue to happen until those format
+    properties are set to other values on the cell format.
+    </p>]]></remarks>
+    <seealsos>
+      <seealso type="ig.excel.IWorksheetCellFormat" method="style" overloadId="0" />
+      <seealso type="ig.excel.Workbook" method="styles" overloadId="0" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="isBuiltIn">
+      <description>Gets the value indicating whether the style is a built in style in Microsoft Excel.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="name" overloadId="0">
+      <description>Gets the name of the workbook style.</description>
+      <remarks><![CDATA[<p class="body">
+    The style names must be case-insensitively unique and the names for built in styles cannot be changed.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorkbookStyle" method="isBuiltIn" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">The value is assigned and the style is a built.</exception>
+        <exception name="ig.ArgumentException">The value assigned is null or empty.</exception>
+        <exception name="ig.ArgumentException">The value assigned is longer than 255 characters.</exception>
+        <exception name="ig.ArgumentException">The value assigned matches the name of another style in the collection.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">The name of the workbook style.</returns>
+    </method>
+    <method name="name" overloadId="1">
+      <description>Sets the name of the workbook style.</description>
+      <remarks><![CDATA[<p class="body">
+    The style names must be case-insensitively unique and the names for built in styles cannot be changed.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorkbookStyle" method="isBuiltIn" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">The value is assigned and the style is a built.</exception>
+        <exception name="ig.ArgumentException">The value assigned is null or empty.</exception>
+        <exception name="ig.ArgumentException">The value assigned is longer than 255 characters.</exception>
+        <exception name="ig.ArgumentException">The value assigned matches the name of another style in the collection.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+      </param>
+      <returns returnType="string">The name of the workbook style.</returns>
+    </method>
+    <method name="reset">
+      <description>Resets the style to its original state.</description>
+      <remarks><![CDATA[<p class="body">
+    If this is a user defined style, the format of the style will be reset so that it provides no formatting properties. 
+    If this is a built in style, this format will revert back to its preset state if it has previously been changed.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="styleFormat">
+      <description>Gets the cell format which applies to the workbook style.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.IWorksheetCellFormat">The cell format which applies to the workbook style.</returns>
+    </method>
+  </methods>
+</class>

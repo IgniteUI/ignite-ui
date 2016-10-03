@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.ArgumentOutOfRangeExceptionExtension" version="">
+  <overview>
+    <description>コンストラクターを追加するのに ArgumentOutOfRangeException クラスを拡張します。</description>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.ArgumentOutOfRangeExceptionExtension" isConstructor="true" overloadId="0">
+      <description><![CDATA[<a href="ig.excel.ArgumentOutOfRangeExceptionExtension.html">ArgumentOutOfRangeExceptionExtension</a> クラスの新しいインスタンスを初期化します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="paramName" type="string" optional="true">パラメーターの名。</param>
+      <param name="message" type="string" optional="true">例外の理由を説明するエラー メッセージ。</param>
+    </method>
+    <method name="ig.excel.ArgumentOutOfRangeExceptionExtension" isConstructor="true" overloadId="1">
+      <description><![CDATA[<a href="ig.excel.ArgumentOutOfRangeExceptionExtension.html">ArgumentOutOfRangeExceptionExtension</a> クラスの新しいインスタンスを初期化します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="paramName" type="string" optional="false">パラメーター名。</param>
+      <param name="value" type="object" optional="false">パラメーター値。</param>
+      <param name="message" type="string" optional="false">例外の理由を説明するエラー メッセージ。</param>
+    </method>
+    <method name="ig.excel.ArgumentOutOfRangeExceptionExtension" isConstructor="true" overloadId="2">
+      <description><![CDATA[<a href="ig.excel.ArgumentOutOfRangeExceptionExtension.html">ArgumentOutOfRangeExceptionExtension</a> クラスの新しいインスタンスを初期化します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="message" type="string" optional="false">例外の理由を説明するエラー メッセージ。</param>
+      <param name="innerException" type="ig.Error" optional="false">現在の例外の原因である例外。innerException パラメーターが null (Visual Basic では Nothing) 参照ではない場合、現在の例外は内部例外を処理する Catch ブロックで発生されます。</param>
+    </method>
+  </methods>
+</class>

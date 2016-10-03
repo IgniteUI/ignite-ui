@@ -1,0 +1,39 @@
+﻿@model IQueryable<SampleData.Product>
+@using Infragistics.Web.Mvc
+
+@{
+    ViewData["Title"] = "igDataChart Sample";
+}
+
+@section scripts {
+    <link href="http://localhost/ig_ui16.2/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+    <link href="http://localhost/ig_ui16.2/css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+    <script src="http://localhost/ig_ui16.2/js/infragistics.core.js" type="text/javascript"></script>
+    <script src="http://localhost/ig_ui16.2/js/infragistics.dv.js" type="text/javascript"></script>
+    <script type="text/javascript">
+    </script>
+}
+
+@(Html.Infragistics().DataChart(Model).ID("chart")
+    .Width("800px")
+    .Height("400px")
+    .VerticalZoomable(true)
+    .HorizontalZoomable(true)
+    .Title("Energy Production Per Country")
+    .Legend(legend => legend.ID("legend"))
+    .Axes(axes =>
+        {
+            axes.NumericX("xAxis").Title("Quantity");
+            axes.CategoryY("yAxis").Label("ProductName");
+        })
+    .Series(series => series
+        .Bar("stockBar")
+        .Title("Stock Series")
+        .XAxis("xAxis").YAxis("yAxis")
+        .ValueMemberPath("UnitsInStock")
+        .ShowTooltip(true))
+    .DataBind()
+    .Render()
+)
+
+@Html.Infragistics().Zoombar().Target("#chart").Render()

@@ -1,0 +1,1892 @@
+<!DOCTYPE html PUBLIC "//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+
+    <link type="text/css" href="../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
+    <link type="text/css" href="../../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
+    <link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.tree.css" rel="stylesheet" />
+    <link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" /> 
+    <link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
+
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/jquery/dist/jquery.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/jquery-tmpl/jquery.tmpl.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/jquery-ui/jquery-ui.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.dataSource-en.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.notifier-en.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.editors-en.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.validator-en.js"></script>
+
+	<!--JS Debug-->
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+    <script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.dataSource.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.shared.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.popover.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.notifier.js"></script>
+    <script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.framework.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.shared.js"></script>
+    <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.editors.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.validator.js"></script>
+    <script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.hierarchical.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.updating.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.tooltips.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.summaries.js"></script>
+    <script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.sorting.js"></script>
+    <script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.selection.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.rowselectors.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.resizing.js"></script>
+    <script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.paging.js"></script>
+    <script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.hiding.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.featurechooser.js"></script>
+    <script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.filtering.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.groupby.js"></script>
+	
+	<!--The control source is instrumented and used by the Istnabul to generated code coverage. 
+	To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instrument'. -->
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.appendrowsondemand.js"></script>
+	<!--<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.appendrowsondemand.js"></script>-->
+	
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.templating.js"></script>
+
+	<script type="text/javascript" src="../../common/data/AdventureWorks.js"></script>
+	
+	<script type="text/javascript">
+		function runBasicAppendRowsOnDemandTests() {
+			test("testLoadMoreDataButtonLocal", function () {
+				// load more data button is rendered
+				equal($("#grid1").data("igGrid").container().find(".ui-iggrid-loadmorebutton").length, 1);
+				equal($("#grid1").find("tr").length, 5);
+				equal($("#grid1").igGrid("allRows").length, 5);
+				equal($("#grid1").igGrid("rows").length, 5);
+				equal($("#grid1").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 0);
+				$(document).delegate("#grid1", "iggridappendrowsondemandrowsrequesting", function check1(evt, ui) {
+					equal(ui.chunkIndex, 1);
+					equal(ui.chunkSize, 5);
+					$(document).undelegate("#grid1", "iggridappendrowsondemandrowsrequesting");
+				});
+				$(document).delegate("#grid1", "iggridappendrowsondemandrowsrequested", function check2(evt, ui) {
+					equal(ui.chunkIndex, 1);
+					equal(ui.chunkSize, 5);
+					equal(ui.rows.length, 5);
+					equal(ui.rows[0]["ProductID"], 317);
+					$(document).undelegate("#grid1", "iggridappendrowsondemandrowsrequested");
+				});
+				// load data
+				$("#grid1_loadMoreButton").click();
+				equal($("#grid1").find("tr").length, 10);
+				equal($("#grid1").igGrid("allRows").length, 10);
+				equal($("#grid1").igGrid("rows").length, 10);
+				equal($("#grid1 > tbody > tr:eq(5) > td:eq(0)").text(), "317");
+				equal($("#grid1").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 1);
+				$(document).delegate("#grid1", "iggridappendrowsondemandrowsrequesting", function check1(evt, ui) {
+					equal(ui.chunkIndex, 2);
+					equal(ui.chunkSize, 5);
+					$(document).undelegate("#grid1", "iggridappendrowsondemandrowsrequesting");
+				});
+				$(document).delegate("#grid1", "iggridappendrowsondemandrowsrequested", function check2(evt, ui) {
+					equal(ui.chunkIndex, 2);
+					equal(ui.chunkSize, 5);
+					equal(ui.rows.length, 5);
+					equal(ui.rows[0]["ProductID"], 322);
+					$(document).undelegate("#grid1", "iggridappendrowsondemandrowsrequested");
+				});
+				// load data
+				$("#grid1_loadMoreButton").click();
+				equal($("#grid1").find("tr").length, 15);
+				equal($("#grid1").igGrid("allRows").length, 15);
+				equal($("#grid1").igGrid("rows").length, 15);
+				equal($("#grid1 > tbody > tr:eq(10) > td:eq(0)").text(), "322");
+				equal($("#grid1").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 2);
+				// data bind
+				$("#grid1").igGrid("dataBind");
+				// load more data button is rendered
+				equal($("#grid1").data("igGrid").container().find(".ui-iggrid-loadmorebutton").length, 1);
+				equal($("#grid1").find("tr").length, 5);
+				equal($("#grid1").igGrid("allRows").length, 5);
+				equal($("#grid1").igGrid("rows").length, 5);
+				equal($("#grid1").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 0);
+			});
+			test("testLoadMoreDataButtonRemote", function () {
+				// load more data button is rendered
+				equal($("#grid2").data("igGrid").container().find(".ui-iggrid-loadmorebutton").length, 1);
+				equal($("#grid2").find("tr").length, 5);
+				equal($("#grid2").igGrid("allRows").length, 5);
+				equal($("#grid2").igGrid("rows").length, 5);
+				equal($("#grid1").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 0);
+
+				$(document).delegate("#grid2", "iggridappendrowsondemandrowsrequested", function check1(evt, ui) {
+					equal($("#grid2").find("tr").length, 10);
+					equal($("#grid2").igGrid("allRows").length, 10);
+					equal($("#grid2").igGrid("rows").length, 10);
+					equal($("#grid2 > tbody > tr:eq(5) > td:eq(0)").text(), "6");
+					equal(ui.chunkIndex, 1);
+					equal(ui.chunkSize, 5);
+					equal(ui.rows.length, 5);
+					equal(ui.rows[0]["ID"], 6);
+					$(document).undelegate("#grid2", "iggridappendrowsondemandrowsrequested");
+					start();
+					$(document).delegate("#grid2", "iggridappendrowsondemandrowsrequested", function check2(evt, ui) {
+						// load data
+						equal($("#grid2").find("tr").length, 15);
+						equal($("#grid2").igGrid("allRows").length, 15);
+						equal($("#grid2").igGrid("rows").length, 15);
+						equal($("#grid2 > tbody > tr:eq(10) > td:eq(0)").text(), "11");
+						$(document).undelegate("#grid2", "iggridappendrowsondemandrowsrequested");
+						start();
+						// data bind
+						$(document).delegate("#grid2", "iggridrowsrendered", function (evt, ui) {
+							// load more data button is rendered
+							equal($("#grid2").data("igGrid").container().find(".ui-iggrid-loadmorebutton").length, 1);
+							equal($("#grid2").find("tr").length, 5);
+							equal($("#grid2").igGrid("allRows").length, 5);
+							equal($("#grid2").igGrid("rows").length, 5);
+							$(document).undelegate("#grid2", "iggridrowsrendered");
+							start();
+						});
+
+						$("#grid2").igGrid("dataBind");
+						stop();
+					});
+					// load data
+					$("#grid2_loadMoreButton").click();
+					stop();
+				});
+				// load data
+				$("#grid2_loadMoreButton").click();
+				stop();
+			});
+			test("testCancelRowsRequestingEvent", function () {
+				// load more data button is rendered
+				equal($("#grid1").data("igGrid").container().find(".ui-iggrid-loadmorebutton").length, 1);
+				equal($("#grid1").find("tr").length, 5);
+				equal($("#grid1").igGrid("allRows").length, 5);
+				equal($("#grid1").igGrid("rows").length, 5);
+				equal($("#grid1").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 0);
+				$(document).delegate("#grid1", "iggridappendrowsondemandrowsrequesting", function check1(evt, ui) {
+					equal(ui.chunkIndex, 1);
+					equal(ui.chunkSize, 5);
+					$(document).undelegate("#grid1", "iggridappendrowsondemandrowsrequesting");
+					return false;
+				});
+				// load data
+				$("#grid1_loadMoreButton").click();
+				equal($("#grid1").find("tr").length, 5);
+				equal($("#grid1").igGrid("allRows").length, 5);
+				equal($("#grid1").igGrid("rows").length, 5);
+				equal($("#grid1").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 0);
+				$("#grid1_loadMoreButton").click();
+				equal($("#grid1").find("tr").length, 10);
+				equal($("#grid1").igGrid("allRows").length, 10);
+				equal($("#grid1").igGrid("rows").length, 10);
+				equal($("#grid1 > tbody > tr:eq(5) > td:eq(0)").text(), "317");
+				equal($("#grid1").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 1);
+				// load data
+				$("#grid1_loadMoreButton").click();
+				equal($("#grid1").find("tr").length, 15);
+				equal($("#grid1").igGrid("allRows").length, 15);
+				equal($("#grid1").igGrid("rows").length, 15);
+				equal($("#grid1 > tbody > tr:eq(10) > td:eq(0)").text(), "322");
+				equal($("#grid1").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 2);
+			});
+
+			test("testAppendRowsOnDemandAutoBasicLocal", function () {
+				// load more data button is not rendered
+				equal($("#grid3").data("igGrid").container().find(".ui-iggrid-loadmorebutton").length, 0);
+				// the height of the grid will force three pages to be loaded at once
+				equal($("#grid3").find("tr").length, 15);
+				equal($("#grid3").igGrid("allRows").length, 15);
+				equal($("#grid3").igGrid("rows").length, 15);
+				equal($("#grid3").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 2);
+				$(document).delegate("#grid3", "iggridappendrowsondemandrowsrequesting", function check1(evt, ui) {
+					equal(ui.chunkIndex, 3);
+					equal(ui.chunkSize, 5);
+					$(document).undelegate("#grid3", "iggridappendrowsondemandrowsrequesting");
+				});
+				$(document).delegate("#grid3", "iggridappendrowsondemandrowsrequested", function check2(evt, ui) {
+					equal(ui.chunkIndex, 3);
+					equal(ui.chunkSize, 5);
+					equal(ui.rows.length, 5);
+					equal(ui.rows[0]["ProductID"], 327);
+					equal($("#grid3").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 3);
+					$(document).undelegate("#grid3", "iggridappendrowsondemandrowsrequested");
+					start();
+				});
+				$("#grid3").data("igGrid").scrollContainer().scrollTop($("#grid3").data("igGrid").scrollContainer().height());
+				stop();
+			});
+
+			test("testSetCurrentChunkIndexLocal", function () {
+				$("#grid1").igGridAppendRowsOnDemand("option", "currentChunkIndex", 3);
+				// load more data button is rendered
+				equal($("#grid1").data("igGrid").container().find(".ui-iggrid-loadmorebutton").length, 1);
+				equal($("#grid1").find("tr").length, 20);
+				equal($("#grid1").igGrid("allRows").length, 20);
+				equal($("#grid1").igGrid("rows").length, 20);
+				equal($("#grid1").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 3);
+				equal($("#grid1 > tbody > tr:eq(5) > td:eq(0)").text(), "317");
+				equal($("#grid1 > tbody > tr:eq(10) > td:eq(0)").text(), "322");
+				equal($("#grid1 > tbody > tr:eq(15) > td:eq(0)").text(), "327");
+				$("#grid1_loadMoreButton").click();
+				equal($("#grid1").find("tr").length, 25);
+				equal($("#grid1").igGrid("allRows").length, 25);
+				equal($("#grid1").igGrid("rows").length, 25);
+				equal($("#grid1").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 4);
+			});
+
+			test("testSetChunkSizeLocal", function () {
+				$("#grid1").igGridAppendRowsOnDemand("option", "chunkSize", 15);
+				// load more data button is rendered
+				equal($("#grid1").data("igGrid").container().find(".ui-iggrid-loadmorebutton").length, 1);
+				equal($("#grid1").find("tr").length, 15);
+				equal($("#grid1").igGrid("allRows").length, 15);
+				equal($("#grid1").igGrid("rows").length, 15);
+				equal($("#grid1").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 0);
+				equal($("#grid1 > tbody > tr:eq(5) > td:eq(0)").text(), "317");
+				equal($("#grid1 > tbody > tr:eq(10) > td:eq(0)").text(), "322");
+				$("#grid1_loadMoreButton").click();
+				equal($("#grid1").find("tr").length, 30);
+				equal($("#grid1").igGrid("allRows").length, 30);
+				equal($("#grid1").igGrid("rows").length, 30);
+				equal($("#grid1").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 1);
+				equal($("#grid1 > tbody > tr:eq(15) > td:eq(0)").text(), "327");
+				equal($("#grid1 > tbody > tr:eq(20) > td:eq(0)").text(), "332");
+			});
+
+			test("testLoadTriggerAutoAndHeightNotSet", function () {
+				try {
+					$('<table id="grid4"></table>').appendTo(document.body).igGrid({
+						dataSource: adventureWorks,
+						width: 600,
+						//height is not set
+						//height: 500,
+						autoGenerateColumns: false,
+						columns: [
+							{ headerText: "Product ID", key: "ProductID", dataType: "number" },
+							{ headerText: "Product Name", key: "Name", dataType: "string" },
+							{ headerText: "Product Number", key: "ProductNumber", dataType: "string" },
+							{ headerText: "Color", key: "Color", dataType: "string" },
+							{ headerText: "Safety Level", key: "SafetyStockLevel", dataType: "string" },
+							{ headerText: "Standard Cost", key: "StandardCost", dataType: "number" }
+						],
+						features: [
+							{
+								name: "AppendRowsOnDemand",
+								loadTrigger: "auto"
+							},
+							{
+								name: "GroupBy"
+							}
+						],
+						rendered: function () {
+							equal(false, true, "Integration loadTrigger: auto and no height throw an error");
+						}
+					});
+				} catch (e) {
+					equal(true, true, "Integration loadTrigger: auto and no height throws an error");
+				}
+				$("#grid4").remove();
+			});
+
+			test("testVirtualizationEnabled", function () {
+				try {
+					$('<table id="grid4"></table>').appendTo(document.body).igGrid({
+						dataSource: adventureWorks,
+						width: 600,
+						height: 500,
+						virtualization: true,
+						autoGenerateColumns: false,
+						columns: [
+							{ headerText: "Product ID", key: "ProductID", dataType: "number" },
+							{ headerText: "Product Name", key: "Name", dataType: "string" },
+							{ headerText: "Product Number", key: "ProductNumber", dataType: "string" },
+							{ headerText: "Color", key: "Color", dataType: "string" },
+							{ headerText: "Safety Level", key: "SafetyStockLevel", dataType: "string" },
+							{ headerText: "Standard Cost", key: "StandardCost", dataType: "number" }
+						],
+						features: [
+							{
+								name: "AppendRowsOnDemand",
+								loadTrigger: "button"
+							}
+						],
+						rendered: function () {
+							equal(false, true, "Integration with virtualization doesn't throw an error");
+						}
+					});
+				} catch (e) {
+					equal(true, true, "Integration with virtualization throws an error");
+				}
+				$("#grid4").remove();
+			});
+		}
+
+		function runBasicAppendRowsOnDemandTestsLoadTriggerAuto() {
+			test("testAppendRowsOnDemandAutoBasicRemote", function () {
+				var interval, timeout;
+				// load more data button is not rendered
+				equal($("#grid4").data("igGrid").container().find(".ui-iggrid-loadmorebutton").length, 0);
+				stop();
+				timeout = setTimeout(function () {
+					clearInterval(interval);
+					ok(false, "Timeout expired for AROD to load 3 chunks");
+					start();
+				}, 10000);
+				interval = setInterval(function () {
+					// make sure that 3 pages are loaded automatically due to the height of the grid
+					if ($("#grid4").igGridAppendRowsOnDemand("option", "currentChunkIndex") === 2) {
+						clearInterval(interval);
+						clearTimeout(timeout);
+						// the height of the grid will force two pages to be loaded at once
+						equal($("#grid4").find("tr").length, 15);
+						equal($("#grid4").igGrid("allRows").length, 15);
+						equal($("#grid4").igGrid("rows").length, 15);
+
+						$(document).delegate("#grid4", "iggridappendrowsondemandrowsrequesting", function check1(evt, ui) {
+							equal(ui.chunkIndex, 3);
+							equal(ui.chunkSize, 5);
+							$(document).undelegate("#grid4", "iggridappendrowsondemandrowsrequesting");
+						});
+						$(document).delegate("#grid4", "iggridappendrowsondemandrowsrequested", function check2(evt, ui) {
+							equal(ui.chunkIndex, 3);
+							equal(ui.chunkSize, 5);
+							equal(ui.rows.length, 5);
+							equal(ui.rows[0]["ID"], 16);
+							equal($("#grid4").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 3);
+							$(document).undelegate("#grid4", "iggridappendrowsondemandrowsrequested");
+							start();
+						});
+
+						$("#grid4").data("igGrid").scrollContainer().scrollTop($("#grid4").data("igGrid").scrollContainer().height());
+					}
+				}, 500);
+			});
+		}
+
+		function runAppendRowsOnDemandIntegarionWithRowSelectorsTests() {
+			test("testRowSelectorsAreClickable", function () {
+				$("#grid1_loadMoreButton").click();
+				$("#grid1 > tbody > tr:eq(5) > th:eq(0) > span[data-role='checkbox']").click();
+				equal($("#grid1 > tbody > tr:eq(5) > td.ui-iggrid-selectedcell").length, 6);
+			});
+
+			test("testRowSelectorsSelectionPersistence", function () {
+				$("#grid1").igGridSelection("clearSelection");
+				$("#grid1_loadMoreButton").click();
+				$("#grid1 > tbody > tr:eq(5) > th:eq(0) > span[data-role='checkbox']").click();
+				$("#grid1_loadMoreButton").click();
+				equal($("#grid1 > tbody > tr:eq(5) > td.ui-iggrid-selectedcell").length, 6);
+			});
+
+			test("testRowSelectorsRowNumbering", function () {
+				var rowNumber;
+				$("#grid2").igGridSelection("clearSelection");
+				$("#grid2_loadMoreButton").click();
+				rowNumber = $("#grid2 > tbody > tr:eq(5) > th.ui-iggrid-rowselector-class > span.ui-iggrid-rowselector-row-number").text();
+				equal("6", rowNumber, "Incorrect row number");
+				$("#grid2_loadMoreButton").click();
+				rowNumber = $("#grid2 > tbody > tr:eq(10) > th.ui-iggrid-rowselector-class > span.ui-iggrid-rowselector-row-number").text();
+				equal("11", rowNumber, "Incorrect row number");
+			});
+		}
+
+		function runAppendRowsOnDemandIntegarionWithSortingTests() {
+			test("testSortingBasicLocal", function () {
+				$("#grid1_loadMoreButton").click();
+				// sort the ProductID column
+				$("#grid1_ProductID").click();
+				equal($("#grid1").find("tr").length, 10);
+				equal($("#grid1").igGrid("allRows").length, 10);
+				equal($("#grid1").igGrid("rows").length, 10);
+				equal($("#grid1 > tbody > tr:eq(5) > td:eq(0)").text(), "317");
+				equal($("#grid1").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 1);
+				$("#grid1_loadMoreButton").click();
+				equal($("#grid1").find("tr").length, 15);
+				// bug 167372
+				equal($("#grid1 > tbody > tr:eq(11) > td:eq(0)").hasClass("ui-state-highlight"), true, "Row does have sorting style applied");
+				equal($("#grid1 > tbody > tr:eq(11) > td:eq(0)").hasClass("ui-iggrid-colasc"), true, "Row does have colasc style applied");
+				equal($("#grid1").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 2);
+				$("#grid1_ProductID").click();
+				equal($("#grid1").find("tr").length, 15);
+			});
+			test("testSortingBasicRemote", function () {
+				$(document).delegate("#grid2", "iggridsortingcolumnsorted", function check1(evt, ui) {
+					equal($("#grid2").find("tr").length, 5);
+					equal($("#grid2").igGrid("allRows").length, 5);
+					equal($("#grid2").igGrid("rows").length, 5);
+					$(document).undelegate("#grid2", "iggridsortingcolumnsorted");
+
+					$(document).delegate("#grid2", "iggridappendrowsondemandrowsrequested", function check2(evt, ui) {
+						equal($("#grid2").find("tr").length, 10);
+						equal($("#grid2").igGrid("allRows").length, 10);
+						equal($("#grid2").igGrid("rows").length, 10);
+						equal($("#grid2 > tbody > tr:eq(5) > td:eq(0)").text(), "6");
+						equal($("#grid2").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 1);
+						// bug 167372
+						equal($("#grid2 > tbody > tr:eq(6) > td:eq(0)").hasClass("ui-state-highlight"), true, "Row does have sorting style applied");
+						equal($("#grid2 > tbody > tr:eq(6) > td:eq(0)").hasClass("ui-iggrid-colasc"), true, "Row does have colasc style applied");
+						$(document).undelegate("#grid2", "iggridappendrowsondemandrowsrequested");
+						$(document).delegate("#grid2", "iggridsortingcolumnsorted", function check3(evt, ui) {
+							equal($("#grid2").find("tr").length, 10);
+							equal($("#grid2").igGrid("allRows").length, 10);
+							equal($("#grid2").igGrid("rows").length, 10);
+							equal($("#grid2 > tbody > tr:eq(5) > td:eq(0)").text(), "72");
+							equal($("#grid2").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 1);
+							$(document).undelegate("#grid2", "iggridsortingcolumnsorted");
+							start();
+						});
+						// sort the ProductID column
+						$("#grid2_ID").click();
+					});
+					$("#grid2_loadMoreButton").click();
+				});
+				// sort the ProductID column
+				$("#grid2_ID").click();
+				stop();
+			});
+			test("testSortingLocalARODRemote", function () {
+				$(document).delegate("#grid3", "iggridsortingcolumnsorted", function check1(evt, ui) {
+					equal($("#grid3").find("tr").length, 5);
+					equal($("#grid3").igGrid("allRows").length, 5);
+					equal($("#grid3").igGrid("rows").length, 5);
+					equal($("#grid3 > tbody > tr:eq(0) > td:eq(0)").text(), "5");
+					$(document).undelegate("#grid3", "iggridsortingcolumnsorted");
+
+					$(document).delegate("#grid3", "iggridappendrowsondemandrowsrequested", function check2(evt, ui) {
+						equal($("#grid3").find("tr").length, 10);
+						equal($("#grid3").igGrid("allRows").length, 10);
+						equal($("#grid3").igGrid("rows").length, 10);
+						equal($("#grid3 > tbody > tr:eq(0) > td:eq(0)").text(), "10");
+						equal($("#grid3").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 1);
+						equal($("#grid3 > tbody > tr:eq(6) > td:eq(0)").hasClass("ui-state-highlight"), true, "Row does have sorting style applied");
+						equal($("#grid3 > tbody > tr:eq(6) > td:eq(0)").hasClass("ui-iggrid-coldesc"), true, "Row does have coldesc style applied");
+						$(document).undelegate("#grid3", "iggridappendrowsondemandrowsrequested");
+						start();
+					});
+					$("#grid3_loadMoreButton").click();
+				});
+				// sort the ProductID column
+				$("#grid3_ID").click();
+				stop();
+			});
+			test("_persistLocalSorting", function () {
+				$("#grid3").data("igGridAppendRowsOnDemand")._persistLocalSorting = false;
+				$(document).delegate("#grid3", "iggridsortingcolumnsorted", function check1(evt, ui) {
+					equal($("#grid3").find("tr").length, 5);
+					equal($("#grid3").igGrid("allRows").length, 5);
+					equal($("#grid3").igGrid("rows").length, 5);
+					equal($("#grid3 > tbody > tr:eq(0) > td:eq(0)").text(), "5");
+					$(document).undelegate("#grid3", "iggridsortingcolumnsorted");
+
+					$(document).delegate("#grid3", "iggridappendrowsondemandrowsrequested", function check2(evt, ui) {
+						equal($("#grid3").find("tr").length, 10);
+						equal($("#grid3").igGrid("allRows").length, 10);
+						equal($("#grid3").igGrid("rows").length, 10);
+						equal($("#grid3 > tbody > tr:eq(0) > td:eq(0)").text(), "5");
+						equal($("#grid3").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 1);
+						equal($("#grid3 > tbody > tr:eq(6) > td:eq(0)").hasClass("ui-state-highlight"), false, "Row does not have sorting style applied");
+						equal($("#grid3 > tbody > tr:eq(6) > td:eq(0)").hasClass("ui-iggrid-coldesc"), false, "Row does not have coldesc style applied");
+						$(document).undelegate("#grid3", "iggridappendrowsondemandrowsrequested");
+						start();
+					});
+					$("#grid3_loadMoreButton").click();
+				});
+				// sort the ProductID column
+				$("#grid3_ID").click();
+				stop();
+			});
+		}
+
+		function runAppendRowsOnDemandIntegarionWithFilteringTests() {
+			function checkColumnValues(rows, colIndex, value) {
+				var i, allRowsAreTrue = true;
+				for (i = 0; i < rows.length; i++) {
+					if ($(rows[i]).find("td:eq(" + colIndex + ")").text() !== value) {
+						allRowsAreTrue = false;
+						break;
+					}
+				}
+				equal(allRowsAreTrue, true, "The row is not expected:" + $($("#grid1").igGrid("allRows")[i]).html());
+			}
+
+			test("testFilteringBasicLocal", function () {
+				var pageCount = $("#grid1").data("igGrid").dataSource.pageCount(), allRows;
+				equal(pageCount, 101);
+				$("#grid1").igGridFiltering("filter", [{ fieldName: "MakeFlag", expr: true, cond: "true" }]);
+				pageCount = $("#grid1").data("igGrid").dataSource.pageCount();
+				equal(pageCount, 48);
+				$("#grid1_loadMoreButton").click();
+				equal($("#grid1").find("tr").length, 10);
+				equal($("#grid1").igGrid("allRows").length, 10);
+				equal($("#grid1").igGrid("rows").length, 10);
+				allRows = $("#grid1").igGrid("allRows");
+				checkColumnValues(allRows, 4, "true");
+				$("#grid1_loadMoreButton").click();
+				equal($("#grid1").igGrid("allRows").length, 15);
+				allRows = $("#grid1").igGrid("allRows");
+				checkColumnValues(allRows, 4, "true");
+				// Filtering should reset the page index
+				$("#grid1").igGridFiltering("filter", [{ fieldName: "MakeFlag", expr: true, cond: "false" }]);
+				equal($("#grid1").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 0);
+				equal($("#grid1").find("tr").length, 5);
+				equal($("#grid1").igGrid("allRows").length, 5);
+				equal($("#grid1").igGrid("rows").length, 5);
+				$("#grid1_loadMoreButton").click();
+				equal($("#grid1").find("tr").length, 10);
+				equal($("#grid1").igGrid("allRows").length, 10);
+				equal($("#grid1").igGrid("rows").length, 10);
+				equal($("#grid1").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 1);
+			});
+
+			test("testFilteringBasicRemote", function () {
+				var pageCount = $("#grid2").data("igGrid").dataSource.pageCount(), allRows, interval;
+				equal(pageCount, 16);
+				$("#grid2").igGridFiltering("filter", [{ fieldName: "Discontinued", expr: false, cond: "false" }]);
+				stop();
+				interval = setInterval(function () {
+					if ($("#grid2").data("igGridFiltering")._loadingIndicator._indicator.css("visibility") === "hidden") {
+						clearInterval(interval);
+						$(document).delegate("#grid2", "iggridappendrowsondemandrowsrequested", function check1(evt, ui) {
+							equal($("#grid2").find("tr").length, 10);
+							equal($("#grid2").igGrid("allRows").length, 10);
+							equal($("#grid2").igGrid("rows").length, 10);
+							allRows = $("#grid2").igGrid("allRows");
+							checkColumnValues(allRows, 5, "false");
+							//MP: Server doesn't return correct record count
+							//pageCount = $("#grid2").data("igGrid").dataSource.pageCount();
+							//equal(pageCount, 14);
+							$(document).undelegate("#grid2", "iggridappendrowsondemandrowsrequested");
+							$(document).delegate("#grid2", "iggridappendrowsondemandrowsrequested", function check2(evt, ui) {
+								equal($("#grid2").find("tr").length, 15);
+								equal($("#grid2").igGrid("allRows").length, 15);
+								equal($("#grid2").igGrid("rows").length, 15);
+								allRows = $("#grid2").igGrid("allRows");
+								checkColumnValues(allRows, 5, "false");
+								$(document).undelegate("#grid2", "iggridappendrowsondemandrowsrequested");
+								$("#grid2").igGridFiltering("filter", [{ fieldName: "Discontinued", expr: true, cond: "true" }]);
+								interval = setInterval(function () {
+									if ($("#grid2").data("igGridFiltering")._loadingIndicator._indicator.css("visibility") === "hidden") {
+										clearInterval(interval);
+										equal($("#grid2").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 0);
+										equal($("#grid2").find("tr").length, 5);
+										equal($("#grid2").igGrid("allRows").length, 5);
+										equal($("#grid2").igGrid("rows").length, 5);
+										allRows = $("#grid2").igGrid("allRows");
+										checkColumnValues(allRows, 5, "true");
+										$(document).delegate("#grid2", "iggridappendrowsondemandrowsrequested", function check3(evt, ui) {
+											$(document).undelegate("#grid2", "iggridappendrowsondemandrowsrequested");
+											equal($("#grid2").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 1);
+											equal($("#grid2").find("tr").length, 8);
+											equal($("#grid2").igGrid("allRows").length, 8);
+											equal($("#grid2").igGrid("rows").length, 8);
+											allRows = $("#grid2").igGrid("allRows");
+											checkColumnValues(allRows, 5, "true");
+											start();
+										});
+										$("#grid2_loadMoreButton").click();
+									}
+								}, 500);
+							});
+							$("#grid2_loadMoreButton").click();
+						});
+						$("#grid2_loadMoreButton").click();
+					}
+				}, 500);
+			});
+
+			test("testFilteringLocalARODRemote", function () {
+				$("#grid3").igGridFiltering("filter", [{ fieldName: "Discontinued", expr: true, cond: "true" }]);
+				equal($("#grid3").find("tr").length, 1);
+				checkColumnValues($("#grid3").igGrid("allRows"), 5, "true");
+				$(document).delegate("#grid3", "iggridappendrowsondemandrowsrequested", function check1(evt, ui) {
+					equal($("#grid3").find("tr").length, 2);
+					equal($("#grid3").igGrid("allRows").length, 2);
+					equal($("#grid3").igGrid("rows").length, 2);
+					checkColumnValues($("#grid3").igGrid("allRows"), 5, "true");
+					//MP: Server doesn't regurn correct record count
+					$(document).undelegate("#grid3", "iggridappendrowsondemandrowsrequested");
+					$(document).delegate("#grid3", "iggridappendrowsondemandrowsrequested", function check2(evt, ui) {
+						equal($("#grid3").find("tr").length, 2);
+						equal($("#grid3").igGrid("allRows").length, 2);
+						equal($("#grid3").igGrid("rows").length, 2);
+						checkColumnValues($("#grid3").igGrid("allRows"), 5, "true");
+						$(document).undelegate("#grid3", "iggridappendrowsondemandrowsrequested");
+						start();
+					});
+					$("#grid3_loadMoreButton").click();
+				});
+				stop();
+				$("#grid3_loadMoreButton").click();
+			});
+
+			test("_persistLocalFiltering", function () {
+				$("#grid3").data("igGridAppendRowsOnDemand")._persistLocalFiltering = false;
+				$("#grid3").igGridFiltering("filter", [{ fieldName: "Discontinued", expr: true, cond: "true" }]);
+				equal($("#grid3").find("tr").length, 1);
+				checkColumnValues($("#grid3").igGrid("allRows"), 5, "true");
+				$(document).delegate("#grid3", "iggridappendrowsondemandrowsrequested", function check1(evt, ui) {
+					equal($("#grid3").find("tr").length, 10);
+					equal($("#grid3").igGrid("allRows").length, 10);
+					equal($("#grid3").igGrid("rows").length, 10);
+					//MP: Server doesn't regurn correct record count
+					$(document).undelegate("#grid3", "iggridappendrowsondemandrowsrequested");
+					$(document).delegate("#grid3", "iggridappendrowsondemandrowsrequested", function check2(evt, ui) {
+						equal($("#grid3").find("tr").length, 15);
+						equal($("#grid3").igGrid("allRows").length, 15);
+						equal($("#grid3").igGrid("rows").length, 15);
+						$(document).undelegate("#grid3", "iggridappendrowsondemandrowsrequested");
+						start();
+					});
+					$("#grid3_loadMoreButton").click();
+				});
+				stop();
+				$("#grid3_loadMoreButton").click();
+			});
+		}
+
+		function runAppendRowsOnDemandDefaultChunkIndexTests() {
+			test("testDefaultChunkIndexLocal", function () {
+				equal($("#grid1").igGridAppendRowsOnDemand("option", "type"), "local");
+				equal($("#grid1").find("tr").length, 20);
+				equal($("#grid1").igGrid("allRows").length, 20);
+				equal($("#grid1").igGrid("rows").length, 20);
+				equal($("#grid1 > tbody > tr:eq(5) > td:eq(0)").text(), "317");
+				equal($("#grid1 > tbody > tr:eq(10) > td:eq(0)").text(), "322");
+				equal($("#grid1 > tbody > tr:eq(15) > td:eq(0)").text(), "327");
+				equal($("#grid1").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 3);
+				$("#grid1_loadMoreButton").click();
+				equal($("#grid1").find("tr").length, 25);
+				equal($("#grid1 > tbody > tr:eq(20) > td:eq(0)").text(), "332");
+				equal($("#grid1").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 4);
+
+				//Changing defaultChunkIndex should throw an error
+				try {
+					$("#grid1").igGridAppendRowsOnDemand("option", "defaultChunkIndex", 3);
+					equal(true, false, "Setting defaultChunkIndex at runtime doesn't throw an error");
+				} catch (e) {
+					equal(true, true, "Setting defaultChunkIndex at runtime throws an error");
+				}
+			});
+			test("testDefaultChunkIndexRemote", function () {
+				equal($("#grid2").igGridAppendRowsOnDemand("option", "type"), "remote");
+				equal($("#grid2").find("tr").length, 20);
+				equal($("#grid2").igGrid("allRows").length, 20);
+				equal($("#grid2 > tbody > tr:eq(5) > td:eq(0)").text(), "6");
+				equal($("#grid2 > tbody > tr:eq(10) > td:eq(0)").text(), "11");
+				equal($("#grid2 > tbody > tr:eq(15) > td:eq(0)").text(), "16");
+				equal($("#grid2").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 3);
+
+				$(document).delegate("#grid2", "iggridappendrowsondemandrowsrequested", function check1(evt, ui) {
+					equal($("#grid2").find("tr").length, 25);
+					equal($("#grid2 > tbody > tr:eq(20) > td:eq(0)").text(), "21");
+					equal($("#grid2").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 4);
+					$(document).undelegate("#grid2", "iggridappendrowsondemandrowsrequested");
+					start();
+				});
+				$("#grid2_loadMoreButton").click();
+				stop();
+			});
+		}
+
+		function runAppendRowsOnDemandDestroyTests() {
+			test("testAppendRowsOnDemandDestroy", function () {
+				equal($("#grid1").data("igGrid").container().find(".ui-iggrid-loadmorebutton").length, 1);
+				equal($("#grid1").data("igGridAppendRowsOnDemand") !== null, true);
+				$("#grid1").igGridAppendRowsOnDemand("destroy");
+				equal($("#grid1").data("igGridAppendRowsOnDemand") === undefined, true);
+				equal($("#grid1").data("igGrid").container().find(".ui-iggrid-loadmorebutton").length, 0);
+			});
+		}
+
+		function runAppendRowsOnDemandNextChunkTests() {
+			test("testNextChunkLocal", function () {
+				// load more data button is rendered
+				equal($("#grid1").data("igGrid").container().find(".ui-iggrid-loadmorebutton").length, 1);
+				equal($("#grid1").find("tr").length, 5);
+				equal($("#grid1").igGrid("allRows").length, 5);
+				equal($("#grid1").igGrid("rows").length, 5);
+				equal($("#grid1").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 0);
+
+				$(document).delegate("#grid1", "iggridappendrowsondemandrowsrequesting", function check1(evt, ui) {
+					equal(true, false, "iggridappendrowsondemandrowsrequesting event should not trigger on API call");
+				});
+				$(document).delegate("#grid1", "iggridappendrowsondemandrowsrequested", function check2(evt, ui) {
+					equal(true, false, "iggridappendrowsondemandrowsrequested event should not trigger on API call");
+				});
+				//load data
+				$("#grid1").igGridAppendRowsOnDemand("nextChunk");
+
+				equal($("#grid1").find("tr").length, 10);
+				equal($("#grid1").igGrid("allRows").length, 10);
+				equal($("#grid1").igGrid("rows").length, 10);
+				equal($("#grid1 > tbody > tr:eq(5) > td:eq(0)").text(), "317");
+				equal($("#grid1").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 1);
+
+				// load data
+				$("#grid1").igGridAppendRowsOnDemand("nextChunk");
+				equal($("#grid1").find("tr").length, 15);
+				equal($("#grid1").igGrid("allRows").length, 15);
+				equal($("#grid1").igGrid("rows").length, 15);
+				equal($("#grid1 > tbody > tr:eq(10) > td:eq(0)").text(), "322");
+				equal($("#grid1").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 2);
+
+				$(document).undelegate("#grid1", "iggridappendrowsondemandrowsrequesting");
+				$(document).undelegate("#grid1", "iggridappendrowsondemandrowsrequested");
+			});
+		}
+
+		function runAppendRowsOnDemandIntegarionWithGroupByTests() {
+			test("testGroupByThrowsAnException", function () {
+				try {
+					$("#grid1").igGrid({
+						dataSource: adventureWorks,
+						width: 600,
+						height: 500,
+						autoGenerateColumns: false,
+						columns: [
+							{ headerText: "Product ID", key: "ProductID", dataType: "number" },
+							{ headerText: "Product Name", key: "Name", dataType: "string" },
+							{ headerText: "Product Number", key: "ProductNumber", dataType: "string" },
+							{ headerText: "Color", key: "Color", dataType: "string" },
+							{ headerText: "Safety Level", key: "SafetyStockLevel", dataType: "string" },
+							{ headerText: "Standard Cost", key: "StandardCost", dataType: "number" }
+						],
+						features: [
+							{
+								name: "AppendRowsOnDemand",
+								type: "local",
+								loadTrigger: "button",
+								chunkSize: 5
+							},
+							{
+								name: "GroupBy"
+							}
+						],
+						rendered: function () {
+							equal(false, true, "Integration with GroupBy doesn't throw an error");
+						}
+					});
+				} catch (e) {
+					equal(true, true, "Integration with GroupBy throws an error");
+				}
+			});
+		}
+
+		function runAppendRowsOnDemandIntegarionWithPagingTests() {
+			test("testPagingThrowsAnException", function () {
+				try {
+					$("#grid1").igGrid({
+						dataSource: adventureWorks,
+						width: 600,
+						height: 500,
+						autoGenerateColumns: false,
+						columns: [
+							{ headerText: "Product ID", key: "ProductID", dataType: "number" },
+							{ headerText: "Product Name", key: "Name", dataType: "string" },
+							{ headerText: "Product Number", key: "ProductNumber", dataType: "string" },
+							{ headerText: "Color", key: "Color", dataType: "string" },
+							{ headerText: "Safety Level", key: "SafetyStockLevel", dataType: "string" },
+							{ headerText: "Standard Cost", key: "StandardCost", dataType: "number" }
+						],
+						features: [
+							{
+								name: "AppendRowsOnDemand",
+								type: "local",
+								loadTrigger: "button",
+								chunkSize: 5
+							},
+							{
+								name: "Paging"
+							}
+						],
+						rendered: function () {
+							equal(false, true, "Integration with Paging doesn't throw an error");
+						}
+					});
+				} catch (e) {
+					equal(true, true, "Integration with Paging throws an error");
+				}
+			});
+		}
+
+		function runAppendRowsOnDemandIntegarionWithCellMergingTests() {
+			test("testCellMergingThrowsAnException", function () {
+				try {
+					$("#grid1").igGrid({
+						dataSource: adventureWorks,
+						width: 600,
+						height: 500,
+						autoGenerateColumns: false,
+						columns: [
+							{ headerText: "Product ID", key: "ProductID", dataType: "number" },
+							{ headerText: "Product Name", key: "Name", dataType: "string" },
+							{ headerText: "Product Number", key: "ProductNumber", dataType: "string" },
+							{ headerText: "Color", key: "Color", dataType: "string" },
+							{ headerText: "Safety Level", key: "SafetyStockLevel", dataType: "string" },
+							{ headerText: "Standard Cost", key: "StandardCost", dataType: "number" }
+						],
+						features: [
+							{
+								name: "AppendRowsOnDemand",
+								type: "local",
+								loadTrigger: "button",
+								chunkSize: 5
+							},
+							{
+								name: "CellMerging"
+							}
+						],
+						rendered: function () {
+							equal(false, true, "Integration with CellMerging doesn't throw an error");
+						}
+					});
+				} catch (e) {
+					equal(true, true, "Integration with CellMerging throws an error");
+				}
+			});
+		}
+
+		function runAppendRowsOnDemandIntegarionWithSummariesTests() {
+			test("testSummariesLocalARODRemote", function () {
+				// load more data button is rendered
+				equal($("#grid1").data("igGrid").container().find(".ui-iggrid-loadmorebutton").length, 1);
+				equal($("#grid1").find("tr").length, 5);
+				equal($("#grid1").igGrid("allRows").length, 5);
+				equal($("#grid1").igGrid("rows").length, 5);
+				equal($("#grid1").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 0);
+
+				$(document).delegate("#grid1", "iggridappendrowsondemandrowsrequested", function check1(evt, ui) {
+					equal($("#grid1").find("tr").length, 10);
+					equal($("#grid1").igGrid("allRows").length, 10);
+					equal($("#grid1").igGrid("rows").length, 10);
+					equal($("#grid1_summaries_footer_row_text_container_count_ID").text(), "Count = 10.00");
+					$(document).undelegate("#grid1", "iggridappendrowsondemandrowsrequested");
+					$(document).delegate("#grid1", "iggridappendrowsondemandrowsrequested", function check2(evt, ui) {
+						// load data
+						equal($("#grid1").find("tr").length, 15);
+						equal($("#grid1").igGrid("allRows").length, 15);
+						equal($("#grid1").igGrid("rows").length, 15);
+						equal($("#grid1_summaries_footer_row_text_container_count_ID").text(), "Count = 15.00");
+						$(document).undelegate("#grid1", "iggridappendrowsondemandrowsrequested");
+						start();
+					});
+					// load data
+					$("#grid1_loadMoreButton").click();
+				});
+				// load data
+				$("#grid1_loadMoreButton").click();
+				stop();
+			});
+		}
+
+		function runAppendRowsOnDemandIntegarionWithSortingAndFilteringTests() {
+			// bug 185524 - Changing the filter after sorting cause the AppendRowsOnDemand to stop functioning.
+			test("testSortingAndFilteringBasicLocalLoadTriggerButton", function () {
+				$("#grid1").igGridFiltering("filter", [{ fieldName: "Color", expr: "Black", cond: "equals" }]);
+				$("#grid1_loadMoreButton").click();
+				$("#grid1_loadMoreButton").click();
+				$("#grid1_loadMoreButton").click();
+				$("#grid1_loadMoreButton").click();
+				equal($("#grid1").find("tr").length, 25);
+				equal($("#grid1").igGrid("allRows").length, 25);
+				equal($("#grid1").igGrid("rows").length, 25);
+				equal($("#grid1").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 4);
+				// sort the ProductID column
+				$("#grid1_ProductID").click();
+				equal($("#grid1 > tbody > tr:eq(0) > td:eq(0)").text(), "317");
+				equal($("#grid1").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 4);
+				$("#grid1").igGridFiltering("filter", [{ fieldName: "Color", expr: "Silver", cond: "equals" }]);
+				equal($("#grid1").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 0);
+				equal($("#grid1").find("tr").length, 5);
+				$("#grid1_loadMoreButton").click();
+				equal($("#grid1").find("tr").length, 10);
+				equal($("#grid1").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 1);
+			});
+
+			// bug 185524 - Changing the filter after sorting cause the AppendRowsOnDemand to stop functioning.
+			test("testSortingAndFilteringBasicLocalLoadTriggerAuto", function () {
+				equal($("#grid3").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 2);
+				$("#grid3").igGridFiltering("filter", [{ fieldName: "Color", expr: "Black", cond: "equals" }]);
+				equal($("#grid3").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 2);
+				$("#grid3").igGridAppendRowsOnDemand("nextChunk");
+				$("#grid3").igGridAppendRowsOnDemand("nextChunk");
+				equal($("#grid3").find("tr").length, 25);
+				equal($("#grid3").igGrid("allRows").length, 25);
+				equal($("#grid3").igGrid("rows").length, 25);
+				equal($("#grid3").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 4);
+				// sort the ProductID column
+				$("#grid3_ProductID").click();
+				equal($("#grid3 > tbody > tr:eq(0) > td:eq(0)").text(), "317");
+				equal($("#grid3").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 4);
+				$("#grid3").igGridFiltering("filter", [{ fieldName: "Color", expr: "Silver", cond: "equals" }]);
+				equal($("#grid3").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 2);
+				equal($("#grid3").find("tr").length, 15);
+				$("#grid3").data("igGrid").scrollContainer().scrollTop($("#grid3").data("igGrid").scrollContainer().height());
+				stop();
+				setTimeout(function () {
+					equal($("#grid3").find("tr").length, 20);
+					equal($("#grid3").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 3);
+					start();
+				}, 1000);
+			});
+
+			// bug 185524 - Changing the filter after sorting cause the AppendRowsOnDemand to stop functioning.
+			test("testSortingAndFilteringBasicRemoteLoadTriggerButton", function () {
+				var interval, timeout;
+				$("#grid2").igGridFiltering("filter", [{ fieldName: "Discontinued", expr: false, cond: "false" }]);
+				stop();
+				interval = setInterval(function () {
+					if ($("#grid2").data("igGridFiltering")._loadingIndicator._indicator.css("visibility") === "hidden") {
+						clearInterval(interval);
+						$(document).delegate("#grid2", "iggridappendrowsondemandrowsrequested", function check1(evt, ui) {
+							equal($("#grid2").find("tr").length, 10);
+							equal($("#grid2").igGrid("allRows").length, 10);
+							equal($("#grid2").igGrid("rows").length, 10);
+							$(document).undelegate("#grid2", "iggridappendrowsondemandrowsrequested");
+							$(document).delegate("#grid2", "iggridsortingcolumnsorted", function check3(evt, ui) {
+								equal($("#grid2").find("tr").length, 10);
+								equal($("#grid2").igGrid("allRows").length, 10);
+								equal($("#grid2").igGrid("rows").length, 10);
+								equal($("#grid2 > tbody > tr:eq(0) > td:eq(0)").text(), "1");
+								equal($("#grid2").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 1);
+								$(document).undelegate("#grid2", "iggridsortingcolumnsorted");
+								$("#grid2").igGridFiltering("filter", [{ fieldName: "Discontinued", expr: true, cond: "true" }]);
+								timeout = setTimeout(function () {
+									clearInterval(interval);
+									ok(false, "Timeout expired for filtering to complete");
+									start();
+								}, 10000);
+								interval = setInterval(function () {
+									if ($("#grid2").find("tr").length === 5) {
+										clearInterval(interval);
+										clearTimeout(timeout);
+										equal($("#grid2").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 0);
+										equal($("#grid2").igGrid("allRows").length, 5);
+										equal($("#grid2").igGrid("rows").length, 5);
+										start();
+									}
+								}, 500);
+							});
+							// sort the ProductID column
+							$("#grid2_ID").click();
+						});
+						$("#grid2_loadMoreButton").click();
+					}
+				}, 500);
+			});
+		}
+
+		function runRemoteARODIntegarionWithLocalSortingAndFilteringTests() {
+			// bug 185828 - When the height is big enough to hold 2 chunks of data the grid starts making many requests and the rendered data is not correct.
+			test("testARODRemoteSortingAndFilteringBasicLocalLoadTriggerAuto", function () {
+				var interval;
+				stop();
+				interval = setInterval(function () {
+					if ($("#grid3").data("igGrid")._loadingIndicator._indicator.css("visibility") === "hidden") {
+						equal($("#grid3").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 2);
+						clearInterval(interval);
+						$("#grid3").igGridFiltering("filter", [{ fieldName: "Discontinued", expr: true, cond: "true" }]);
+						equal($("#grid3").find("tr").length, 2);
+						equal($("#grid3").igGrid("allRows").length, 2);
+						equal($("#grid3").igGrid("rows").length, 2);
+						equal($("#grid3").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 2);
+						$("#grid3").igGridFiltering("filter", []);
+						equal($("#grid3").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 2);
+						$("#grid3").igGridFiltering("filter", [{ fieldName: "Discontinued", expr: false, cond: "false" }]);
+						equal($("#grid3").find("tr").length, 13);
+						equal($("#grid3").igGrid("allRows").length, 13);
+						equal($("#grid3").igGrid("rows").length, 13);
+						interval = setInterval(function () {
+							if ($("#grid3").data("igGrid")._loadingIndicator._indicator.css("visibility") === "hidden") {
+								clearInterval(interval);
+								equal($("#grid3").igGridAppendRowsOnDemand("option", "currentChunkIndex"), 3);
+								equal($("#grid3").find("tr").length, 17);
+								equal($("#grid3").igGrid("allRows").length, 17);
+								equal($("#grid3").igGrid("rows").length, 17);
+								start();
+							}
+						}, 3000);
+						$("#grid3").data("igGrid").scrollContainer().scrollTop($("#grid3").data("igGrid").scrollContainer().height());
+					}
+				}, 3000);
+			});
+		}
+
+		function runAppendRowOnDemandBugAutomationTests() {
+			test("Bug #219915 - AppendRowsOnDeman on a grid that's initially not part of the DOM (Durandal/SPA scenario).", 7, function () {
+				var div = $("<div><table id='bugtest'></table><div>"), button, data = [], rendered;
+				for (var i = 0; i < 100; i++) {
+					data.push({ id: i, "Name": "John Smith", "Age": 45 });
+				}
+				div.children("table").igGrid({
+					autoCommit: true,
+					dataSource: data,
+					width: 500,
+					height: 400,
+					primaryKey: "id",
+					columns: [
+
+						{ headerText: "id", key: "id", dataType: "number", width: 200 },
+						{ headerText: "Name", key: "Name", dataType: "string", width: 200 },
+						{ headerText: "Age", key: "Age", dataType: "number", width: 200 }
+					],
+					features: [
+						{ name: "AppendRowsOnDemand", chunkSize: 5, loadTrigger: "button" }
+					]
+				});
+				div.appendTo(document.body);
+				button = $(".ui-iggrid-loadmorebutton").children("input");
+				// the load more button should be displayed and clickable
+				ok(button.attr("type") === "button", "The input's type is correct");
+				ok(button.attr("value") === "Load more data", "The input's value is correct");
+				ok(button.css("width") === "500px", "The width set for the input is correct.");
+				ok(button.attr("class") === "ui-button ui-igbutton ui-widget ui-widget-content ui-corner-all ui-state-default", "The classes for the input are correct.");
+				ok(button.attr("aria-disabled") === "false", "The aria-disabled property is correct.");
+				rendered = $("#bugtest").igGrid("rows").length;
+				equal(rendered, 5, "At first only 5 rows should be rendered");
+				button.click();
+				// check if the button works
+				ok($("#bugtest").igGrid("rows").length > rendered, "After clicking the load more button more records should be rendered.");
+			});
+		}
+
+		module("Basic AppendRowsOnDemand Tests", {
+			setup: function () {
+				//pause testing until grid is rendered 3 grids = 3 stops
+				stop(); stop(); stop();
+				$('<table id="grid1"></table>').appendTo(document.body).igGrid({
+					dataSource: adventureWorks,
+					width: 600,
+					height: 500,autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number" },
+						{ headerText: "Product Name", key: "Name", dataType: "string" },
+						{ headerText: "Product Number", key: "ProductNumber", dataType: "string" },
+						{ headerText: "Color", key: "Color", dataType: "string" },
+						{ headerText: "Safety Level", key: "SafetyStockLevel", dataType: "string" },
+						{ headerText: "Standard Cost", key: "StandardCost", dataType: "number" }
+					],
+					features: [
+						{
+							name: "AppendRowsOnDemand",
+							type: "local",
+							loadTrigger: "button",
+							chunkSize: 5
+
+						}
+					],
+					rendered: function () {
+						//resume testing
+						start();
+					}
+				});
+				$('<table id="grid2"></table>').appendTo(document.body).igGrid({
+					dataSource: "http://www.igniteui.com/api/products?callback=?",
+					width: 600,
+					height: 500,
+					autoGenerateColumns: false,
+					responseDataKey: "d.results.Results",
+					responseTotalRecCountKey: "d.results.Count",
+					columns: [
+						{ headerText: "Product ID", key: "ID", dataType: "number" },
+						{ headerText: "Product Name", key: "ProductName", dataType: "string" },
+						{ headerText: "QuantityPerUnit", key: "QuantityPerUnit", dataType: "string" },
+						{ headerText: "UnitsInStock", key: "UnitsInStock", dataType: "number" },
+						{ headerText: "UnitPrice", key: "UnitPrice", dataType: "number" }
+					],
+					features: [
+						{
+							name: "AppendRowsOnDemand",
+							type: "remote",
+							loadTrigger: "button",
+							chunkSize: 5
+						}
+					],
+					rendered: function () {
+						//resume testing
+						start();
+					}
+				});
+				$('<table id="grid3"></table>').appendTo(document.body).igGrid({
+					dataSource: adventureWorks,
+					width: 600,
+					height: 700,
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number" },
+						{ headerText: "Product Name", key: "Name", dataType: "string" },
+						{ headerText: "Product Number", key: "ProductNumber", dataType: "string" },
+						{ headerText: "Color", key: "Color", dataType: "string" },
+						{ headerText: "Safety Level", key: "SafetyStockLevel", dataType: "string" },
+						{ headerText: "Standard Cost", key: "StandardCost", dataType: "number" }
+					],
+					features: [
+						{
+							name: "AppendRowsOnDemand",
+							type: "local",
+							loadTrigger: "auto",
+							chunkSize: 5
+						}
+					],
+					rendered: function () {
+						//resume testing
+						start();
+					}
+				});
+			},
+			teardown: function () {
+				$("#grid1").igGrid('destroy').remove();
+				$("#grid2").igGrid('destroy').remove();
+				$("#grid3").igGrid('destroy').remove();
+			}
+		});
+		// run tests
+		runBasicAppendRowsOnDemandTests();
+
+		module("Basic AppendRowsOnDemand Tests LoadTrigger Auto", {
+			setup: function () {
+				stop();
+				$('<table id="grid4"></table>').appendTo(document.body).igGrid({
+					dataSource: "http://www.igniteui.com/api/products?callback=?",
+					width: 600,
+					height: 800,
+					autoGenerateColumns: false,
+					responseDataKey: "d.results.Results",
+					responseTotalRecCountKey: "d.results.Count",
+					columns: [
+						{ headerText: "Product ID", key: "ID", dataType: "number" },
+						{ headerText: "Product Name", key: "ProductName", dataType: "string" },
+						{ headerText: "QuantityPerUnit", key: "QuantityPerUnit", dataType: "string" },
+						{ headerText: "UnitsInStock", key: "UnitsInStock", dataType: "number" },
+						{ headerText: "UnitPrice", key: "UnitPrice", dataType: "number" }
+					],
+					features: [
+						{
+							name: "AppendRowsOnDemand",
+							type: "remote",
+							loadTrigger: "auto",
+							chunkSize: 5
+						},
+						{
+							name: "Sorting"
+						}
+					],
+					rendered: function () {
+						//resume testing
+						start();
+					}
+				});
+			},
+			teardown: function () {
+				$("#grid4").igGrid('destroy').remove();
+			}
+		});
+
+		runBasicAppendRowsOnDemandTestsLoadTriggerAuto();
+
+		module("AppendRowsOnDemand RowSelectors Integration Tests", {
+			setup: function () {
+				//pause testing until grid is rendered
+				stop();
+				$('<table id="grid1"></table>').appendTo(document.body).igGrid({
+					dataSource: adventureWorks,
+					width: 600,
+					height: 500,
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number" },
+						{ headerText: "Product Name", key: "Name", dataType: "string" },
+						{ headerText: "Product Number", key: "ProductNumber", dataType: "string" },
+						{ headerText: "Color", key: "Color", dataType: "string" },
+						{ headerText: "Safety Level", key: "SafetyStockLevel", dataType: "string" },
+						{ headerText: "Standard Cost", key: "StandardCost", dataType: "number" }
+					],
+					features: [
+						{
+							name: "AppendRowsOnDemand",
+							type: "local",
+							loadTrigger: "button",
+							chunkSize: 5
+						},
+						{
+							name: "Selection"
+						},
+						{
+							name: "RowSelectors",
+							enableCheckBoxes: true,
+							enableRowNumbering: false
+						}
+					],
+					rendered: function () {
+						//resume testing
+						//start();
+					}
+				});
+				$('<table id="grid2"></table>').appendTo(document.body).igGrid({
+					dataSource: adventureWorks,
+					width: 600,
+					height: 500,
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number" },
+						{ headerText: "Product Name", key: "Name", dataType: "string" },
+						{ headerText: "Product Number", key: "ProductNumber", dataType: "string" },
+						{ headerText: "Color", key: "Color", dataType: "string" },
+						{ headerText: "Safety Level", key: "SafetyStockLevel", dataType: "string" },
+						{ headerText: "Standard Cost", key: "StandardCost", dataType: "number" }
+					],
+					features: [
+						{
+							name: "AppendRowsOnDemand",
+							type: "local",
+							loadTrigger: "button",
+							chunkSize: 5
+						},
+						{
+							name: "Selection"
+						},
+						{
+							name: "RowSelectors",
+							enableCheckBoxes: true,
+							enableRowNumbering: true
+						}
+					],
+					rendered: function () {
+						//resume testing
+						start();
+					}
+				});
+			},
+			teardown: function () {
+				$("#grid1").igGrid('destroy').remove();
+				$("#grid2").igGrid('destroy').remove();
+			}
+		});
+
+		// run tests
+		runAppendRowsOnDemandIntegarionWithRowSelectorsTests();
+
+		module("AppendRowsOnDemand with Sorting Integration Tests", {
+			setup: function () {
+				//pause testing until grid is rendered
+				stop();
+				$('<table id="grid1"></table>').appendTo(document.body).igGrid({
+					dataSource: adventureWorks,
+					width: 600,
+					height: 500,
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number" },
+						{ headerText: "Product Name", key: "Name", dataType: "string" },
+						{ headerText: "Product Number", key: "ProductNumber", dataType: "string" },
+						{ headerText: "Color", key: "Color", dataType: "string" },
+						{ headerText: "Safety Level", key: "SafetyStockLevel", dataType: "string" },
+						{ headerText: "Standard Cost", key: "StandardCost", dataType: "number" }
+					],
+					features: [
+						{
+							name: "AppendRowsOnDemand",
+							type: "local",
+							loadTrigger: "button",
+							chunkSize: 5
+						},
+						{
+							name: "Sorting"
+						}
+					],
+					rendered: function () {
+						//resume testing
+						//start();
+					}
+				});
+				$('<table id="grid2"></table>').appendTo(document.body).igGrid({
+					dataSource: "http://www.igniteui.com/api/products?callback=?",
+					width: 600,
+					height: 500,
+					autoGenerateColumns: false,
+					responseDataKey: "d.results.Results",
+					responseTotalRecCountKey: "d.results.Count",
+					columns: [
+						{ headerText: "Product ID", key: "ID", dataType: "number" },
+						{ headerText: "Product Name", key: "ProductName", dataType: "string" },
+						{ headerText: "QuantityPerUnit", key: "QuantityPerUnit", dataType: "string" },
+						{ headerText: "UnitsInStock", key: "UnitsInStock", dataType: "number" },
+						{ headerText: "UnitPrice", key: "UnitPrice", dataType: "number" }
+					],
+					features: [
+						{
+							name: "AppendRowsOnDemand",
+							type: "remote",
+							loadTrigger: "button",
+							chunkSize: 5
+						},
+						{
+							name: "Sorting"
+						}
+					],
+					rendered: function () {
+						//resume testing
+						//start();
+					}
+				});
+				$('<table id="grid3"></table>').appendTo(document.body).igGrid({
+					dataSource: "http://www.igniteui.com/api/products?callback=?",
+					width: 600,
+					height: 500,
+					autoGenerateColumns: false,
+					responseDataKey: "d.results.Results",
+					responseTotalRecCountKey: "d.results.Count",
+					columns: [
+						{ headerText: "Product ID", key: "ID", dataType: "number" },
+						{ headerText: "Product Name", key: "ProductName", dataType: "string" },
+						{ headerText: "QuantityPerUnit", key: "QuantityPerUnit", dataType: "string" },
+						{ headerText: "UnitsInStock", key: "UnitsInStock", dataType: "number" },
+						{ headerText: "UnitPrice", key: "UnitPrice", dataType: "number" }
+					],
+					features: [
+						{
+							name: "AppendRowsOnDemand",
+							type: "remote",
+							loadTrigger: "button",
+							chunkSize: 5
+						},
+						{
+							name: "Sorting",
+							type: "local",
+							columnSettings: [
+								{
+									columnKey: "ID",
+									firstSortDirection: "desc"
+								}
+							]
+						}
+					],
+					rendered: function () {
+						//resume testing
+						start();
+					}
+				});
+			},
+			teardown: function () {
+				$("#grid1").igGrid('destroy').remove();
+				$("#grid2").igGrid('destroy').remove();
+				$("#grid3").igGrid('destroy').remove();
+			}
+		});
+
+		runAppendRowsOnDemandIntegarionWithSortingTests();
+
+		module("AppendRowsOnDemand with Filtering Integration Tests", {
+			setup: function () {
+				//pause testing until grid is rendered
+				stop();
+				$('<table id="grid1"></table>').appendTo(document.body).igGrid({
+					dataSource: adventureWorks,
+					width: 600,
+					height: 500,
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number" },
+						{ headerText: "Product Name", key: "Name", dataType: "string" },
+						{ headerText: "Product Number", key: "ProductNumber", dataType: "string" },
+						{ headerText: "Color", key: "Color", dataType: "string" },
+						{ headerText: "Make Flag", key: "MakeFlag", dataType: "bool" },
+						{ headerText: "Standard Cost", key: "StandardCost", dataType: "number" }
+					],
+					features: [
+						{
+							name: "AppendRowsOnDemand",
+							type: "local",
+							loadTrigger: "button",
+							chunkSize: 5
+						},
+						{
+							name: "Filtering"
+						}
+					],
+					rendered: function () {
+						//resume testing
+						//start();
+					}
+				});
+				$('<table id="grid2"></table>').appendTo(document.body).igGrid({
+					dataSource: "http://www.igniteui.com/api/products?callback=?",
+					width: 600,
+					height: 500,
+					autoGenerateColumns: false,
+					responseDataKey: "d.results.Results",
+					// M.P.: Server doesn't return correct count
+					responseTotalRecCountKey: "d.results.Count",
+					columns: [
+						{ headerText: "Product ID", key: "ID", dataType: "number" },
+						{ headerText: "Product Name", key: "ProductName", dataType: "string" },
+						{ headerText: "QuantityPerUnit", key: "QuantityPerUnit", dataType: "string" },
+						{ headerText: "UnitsInStock", key: "UnitsInStock", dataType: "number" },
+						{ headerText: "UnitPrice", key: "UnitPrice", dataType: "number" },
+						{ headerText: "Discontinued", key: "Discontinued", dataType: "bool" }
+					],
+					features: [
+						{
+							name: "AppendRowsOnDemand",
+							type: "remote",
+							loadTrigger: "button",
+							chunkSize: 5
+						},
+						{
+							name: "Filtering"
+						}
+					],
+					rendered: function () {
+						//resume testing
+						//start();
+					}
+				});
+				$('<table id="grid3"></table>').appendTo(document.body).igGrid({
+					dataSource: "http://www.igniteui.com/api/products?callback=?",
+					width: 600,
+					height: 500,
+					autoGenerateColumns: false,
+					responseDataKey: "d.results.Results",
+					// M.P.: Server doesn't return correct count
+					responseTotalRecCountKey: "d.results.Count",
+					columns: [
+						{ headerText: "Product ID", key: "ID", dataType: "number" },
+						{ headerText: "Product Name", key: "ProductName", dataType: "string" },
+						{ headerText: "QuantityPerUnit", key: "QuantityPerUnit", dataType: "string" },
+						{ headerText: "UnitsInStock", key: "UnitsInStock", dataType: "number" },
+						{ headerText: "UnitPrice", key: "UnitPrice", dataType: "number" },
+						{ headerText: "Discontinued", key: "Discontinued", dataType: "bool" }
+					],
+					features: [
+						{
+							name: "AppendRowsOnDemand",
+							type: "remote",
+							loadTrigger: "button",
+							chunkSize: 5
+						},
+						{
+							name: "Filtering",
+							type: "local"
+						}
+					],
+					rendered: function () {
+						//resume testing
+						start();
+					}
+				});
+			},
+			teardown: function () {
+				$("#grid1").igGrid('destroy').remove();
+				$("#grid2").igGrid('destroy').remove();
+				$("#grid3").igGrid('destroy').remove();
+			}
+		});
+
+		runAppendRowsOnDemandIntegarionWithFilteringTests();
+
+		module("AppendRowsOnDemand defaultChunkIndex Tests", {
+			setup: function () {
+				//pause testing until grid is rendered
+				stop();
+				$('<table id="grid1"></table>').appendTo(document.body).igGrid({
+					dataSource: adventureWorks,
+					width: 600,
+					height: 500,
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number" },
+						{ headerText: "Product Name", key: "Name", dataType: "string" },
+						{ headerText: "Product Number", key: "ProductNumber", dataType: "string" },
+						{ headerText: "Color", key: "Color", dataType: "string" },
+						{ headerText: "Safety Level", key: "SafetyStockLevel", dataType: "string" },
+						{ headerText: "Standard Cost", key: "StandardCost", dataType: "number" }
+					],
+					features: [
+						{
+							name: "AppendRowsOnDemand",
+							loadTrigger: "button",
+							chunkSize: 5,
+							defaultChunkIndex: 3
+						}
+					],
+					rendered: function () {
+						//resume testing
+						//start();
+					}
+				});
+				$('<table id="grid2"></table>').appendTo(document.body).igGrid({
+					dataSource: "http://www.igniteui.com/api/products?callback=?",
+					width: 600,
+					height: 500,
+					autoGenerateColumns: false,
+					responseDataKey: "d.results.Results",
+					responseTotalRecCountKey: "d.results.Count",
+					columns: [
+						{ headerText: "Product ID", key: "ID", dataType: "number" },
+						{ headerText: "Product Name", key: "ProductName", dataType: "string" },
+						{ headerText: "QuantityPerUnit", key: "QuantityPerUnit", dataType: "string" },
+						{ headerText: "UnitsInStock", key: "UnitsInStock", dataType: "number" },
+						{ headerText: "UnitPrice", key: "UnitPrice", dataType: "number" }
+					],
+					features: [
+						{
+							name: "AppendRowsOnDemand",
+							loadTrigger: "button",
+							chunkSize: 5,
+							defaultChunkIndex: 3
+						}
+					],
+					rendered: function () {
+						//resume testing
+						start();
+					}
+				});
+			},
+			teardown: function () {
+				$("#grid1").igGrid('destroy').remove();
+				$("#grid2").igGrid('destroy').remove();
+			}
+		});
+
+		runAppendRowsOnDemandDefaultChunkIndexTests();
+
+		module("AppendRowsOnDemand destroy Test", {
+			setup: function () {
+				//pause testing until grid is rendered
+				stop();
+				$('<table id="grid1"></table>').appendTo(document.body).igGrid({
+					dataSource: adventureWorks,
+					width: 600,
+					height: 500,
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number" },
+						{ headerText: "Product Name", key: "Name", dataType: "string" },
+						{ headerText: "Product Number", key: "ProductNumber", dataType: "string" },
+						{ headerText: "Color", key: "Color", dataType: "string" },
+						{ headerText: "Safety Level", key: "SafetyStockLevel", dataType: "string" },
+						{ headerText: "Standard Cost", key: "StandardCost", dataType: "number" }
+					],
+					features: [
+						{
+							name: "AppendRowsOnDemand",
+							type: "local",
+							loadTrigger: "button",
+							chunkSize: 5
+						},
+						{
+							name: "Selection"
+						},
+						{
+							name: "RowSelectors",
+							enableCheckBoxes: true,
+							enableRowNumbering: false
+						}
+					],
+					rendered: function () {
+						//resume testing
+						start();
+					}
+				});
+			},
+			teardown: function () {
+				$("#grid1").igGrid('destroy').remove();
+			}
+		});
+
+		runAppendRowsOnDemandDestroyTests();
+
+		module("AppendRowsOnDemand nextChunk Test", {
+			setup: function () {
+				//pause testing until grid is rendered
+				stop();
+				$('<table id="grid1"></table>').appendTo(document.body).igGrid({
+					dataSource: adventureWorks,
+					width: 600,
+					height: 500,
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number" },
+						{ headerText: "Product Name", key: "Name", dataType: "string" },
+						{ headerText: "Product Number", key: "ProductNumber", dataType: "string" },
+						{ headerText: "Color", key: "Color", dataType: "string" },
+						{ headerText: "Safety Level", key: "SafetyStockLevel", dataType: "string" },
+						{ headerText: "Standard Cost", key: "StandardCost", dataType: "number" }
+					],
+					features: [
+						{
+							name: "AppendRowsOnDemand",
+							type: "local",
+							loadTrigger: "button",
+							chunkSize: 5
+						}
+					],
+					rendered: function () {
+						//resume testing
+						start();
+					}
+				});
+			},
+			teardown: function () {
+				$("#grid1").igGrid('destroy').remove();
+			}
+		});
+
+		runAppendRowsOnDemandNextChunkTests();
+
+		module("AppendRowsOnDemand with GroupBy Integration Tests", {
+			setup: function () {
+				$('<table id="grid1"></table>').appendTo(document.body);
+			},
+			teardown: function () {
+				$("#grid1").remove();
+			}
+		});
+
+		runAppendRowsOnDemandIntegarionWithGroupByTests();
+
+
+		module("AppendRowsOnDemand with Paging Integration Tests", {
+			setup: function () {
+				$('<table id="grid1"></table>').appendTo(document.body);
+			},
+			teardown: function () {
+				$("#grid1").remove();
+			}
+		});
+
+		runAppendRowsOnDemandIntegarionWithPagingTests();
+
+		module("AppendRowsOnDemand with CellMerging Integration Tests", {
+			setup: function () {
+				$('<table id="grid1"></table>').appendTo(document.body);
+			},
+			teardown: function () {
+				$("#grid1").remove();
+			}
+		});
+
+		runAppendRowsOnDemandIntegarionWithCellMergingTests();
+
+		module("AppendRowsOnDemand with Summaries Integration Tests", {
+			setup: function () {
+				//pause testing until grid is rendered
+				stop();
+				$('<table id="grid1"></table>').appendTo(document.body).igGrid({
+					dataSource: "http://www.igniteui.com/api/products?callback=?",
+					width: 600,
+					height: 500,
+					autoGenerateColumns: false,
+					responseDataKey: "d.results.Results",
+					responseTotalRecCountKey: "d.results.Count",
+					columns: [
+						{ headerText: "Product ID", key: "ID", dataType: "number" },
+						{ headerText: "Product Name", key: "ProductName", dataType: "string" },
+						{ headerText: "QuantityPerUnit", key: "QuantityPerUnit", dataType: "string" },
+						{ headerText: "UnitsInStock", key: "UnitsInStock", dataType: "number" },
+						{ headerText: "UnitPrice", key: "UnitPrice", dataType: "number" },
+						{ headerText: "Discontinued", key: "Discontinued", dataType: "bool" }
+					],
+					features: [
+						{
+							name: "AppendRowsOnDemand",
+							type: "remote",
+							loadTrigger: "button",
+							chunkSize: 5
+						},
+						{
+							name: "Summaries",
+							type: "local"
+						}
+					],
+					rendered: function () {
+						//resume testing
+						start();
+					}
+				});
+			},
+			teardown: function () {
+				$("#grid1").igGrid('destroy').remove();
+			}
+		});
+
+		runAppendRowsOnDemandIntegarionWithSummariesTests();
+
+		module("AppendRowsOnDemand with Sorting and Filtering Integration Tests", {
+			setup: function () {
+				//pause testing until grid is rendered
+				stop(); stop(); stop();
+				$('<table id="grid1"></table>').appendTo(document.body).igGrid({
+					dataSource: adventureWorks,
+					width: 600,
+					height: 500,
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number" },
+						{ headerText: "Product Name", key: "Name", dataType: "string" },
+						{ headerText: "Product Number", key: "ProductNumber", dataType: "string" },
+						{ headerText: "Color", key: "Color", dataType: "string" },
+						{ headerText: "Safety Level", key: "SafetyStockLevel", dataType: "string" },
+						{ headerText: "Standard Cost", key: "StandardCost", dataType: "number" }
+					],
+					features: [
+						{
+							name: "AppendRowsOnDemand",
+							type: "local",
+							loadTrigger: "button",
+							chunkSize: 5
+						},
+						{
+							name: "Sorting"
+						},
+						{
+							name: "Filtering"
+						}
+					],
+					rendered: function () {
+						//resume testing
+						start();
+					}
+				});
+				$('<table id="grid2"></table>').appendTo(document.body).igGrid({
+					dataSource: "http://www.igniteui.com/api/products?callback=?",
+					width: 600,
+					height: 500,
+					autoGenerateColumns: false,
+					responseDataKey: "d.results.Results",
+					responseTotalRecCountKey: "d.results.Count",
+					columns: [
+						{ headerText: "Product ID", key: "ID", dataType: "number" },
+						{ headerText: "Product Name", key: "ProductName", dataType: "string" },
+						{ headerText: "QuantityPerUnit", key: "QuantityPerUnit", dataType: "string" },
+						{ headerText: "UnitsInStock", key: "UnitsInStock", dataType: "number" },
+						{ headerText: "UnitPrice", key: "UnitPrice", dataType: "number" },
+						{ headerText: "Discontinued", key: "Discontinued", dataType: "bool" }
+					],
+					features: [
+						{
+							name: "AppendRowsOnDemand",
+							type: "remote",
+							loadTrigger: "button",
+							chunkSize: 5
+						},
+						{
+							name: "Sorting",
+							type: "remote"
+						},
+						{
+							name: "Filtering",
+							type: "remote"
+						}
+					],
+					rendered: function () {
+						//resume testing
+						start();
+					}
+				});
+
+				$('<table id="grid3"></table>').appendTo(document.body).igGrid({
+					dataSource: adventureWorks,
+					width: 600,
+					height: 500,
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number" },
+						{ headerText: "Product Name", key: "Name", dataType: "string", width: "300px" },
+						{ headerText: "Product Number", key: "ProductNumber", dataType: "string", width: "150px" },
+						{ headerText: "Color", key: "Color", dataType: "string" }
+					],
+					features: [
+						{
+							name: "AppendRowsOnDemand",
+							type: "local",
+							loadTrigger: "auto",
+							chunkSize: 5
+						},
+						{
+							name: "Sorting"
+						},
+						{
+							name: "Filtering"
+						}
+					],
+					rendered: function () {
+						//resume testing
+						start();
+					}
+				});
+			},
+			teardown: function () {
+				$("#grid1").igGrid('destroy').remove();
+				$("#grid2").igGrid('destroy').remove();
+				$("#grid3").igGrid('destroy').remove();
+			}
+		});
+		runAppendRowsOnDemandIntegarionWithSortingAndFilteringTests();
+		// M. P.: this module is failing in the headles
+		module("Remote AppendRowsOnDemand with Local Sorting and Local Filtering Integration Tests", {
+			setup: function () {
+				//pause testing until grid is rendered
+				stop();
+				$('<table id="grid3"></table>').appendTo(document.body).igGrid({
+					dataSource: "http://www.igniteui.com/api/products?callback=?",
+					width: 600,
+					height: 900,
+					autoGenerateColumns: false,
+					responseDataKey: "d.results.Results",
+					responseTotalRecCountKey: "d.results.Count",
+					columns: [
+						{ headerText: "Product ID", key: "ID", dataType: "number" },
+						{ headerText: "Product Name", key: "ProductName", dataType: "string" },
+						{ headerText: "QuantityPerUnit", key: "QuantityPerUnit", dataType: "string" },
+						{ headerText: "UnitsInStock", key: "UnitsInStock", dataType: "number" },
+						{ headerText: "UnitPrice", key: "UnitPrice", dataType: "number" },
+						{ headerText: "Discontinued", key: "Discontinued", dataType: "bool" }
+					],
+					features: [
+						{
+							name: "AppendRowsOnDemand",
+							type: "remote",
+							loadTrigger: "auto",
+							chunkSize: 5
+						},
+						{
+							name: "Sorting",
+							type: "local"
+						},
+						{
+							name: "Filtering",
+							type: "local"
+						}
+					],
+					rendered: function () {
+						//resume testing
+						start();
+					}
+				});
+			},
+			teardown: function () {
+				$("#grid3").igGrid('destroy').remove();
+			}
+		});
+		runRemoteARODIntegarionWithLocalSortingAndFilteringTests();
+
+		module("AppendRowsOnDeman Bug Automation Tests", {
+			teardown: function () {
+				$("#bugtest").igGrid("destroy").remove();
+			}
+		});
+		runAppendRowOnDemandBugAutomationTests();
+	</script>
+</head>
+<body>
+	<div>
+		<h1 id="qunit-header">Test results</h1>
+		<h2 id="qunit-banner"></h2>
+		<h2 id="qunit-userAgent"></h2>
+		<ol id="qunit-tests"></ol>
+	</div>
+</body>
+</html>

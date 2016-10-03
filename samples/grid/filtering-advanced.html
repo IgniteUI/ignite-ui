@@ -1,0 +1,132 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta charset="UTF-8" />
+	<title>Infragistics jQuery Client Grid - Filtering </title>
+
+	<script type="text/javascript" src="http://code.jquery.com/jquery-1.4.4.js"></script>
+	<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.2/jquery-ui.js"></script>
+
+	<script type="text/javascript" src="../../../Source/ClientUI/js/infragistics.loader.js"></script>
+
+	<link type="text/css" href="../demos.css" rel="stylesheet" />
+	<script type="text/javascript">
+
+		// generate some test JSON data
+		var namedData = new Array();
+
+		namedData[0] = { "ProductID": "1", "UnitsInStock": "100", "ProductDescription": "Laptop", "UnitPrice": "$ 1000" , "DateAdded": new Date() };
+		namedData[1] = { "ProductID": "2", "UnitsInStock": "15", "ProductDescription": "Hamburger", "UnitPrice": "$ 10", "DateAdded": new Date() };
+		namedData[2] = { "ProductID": "3", "UnitsInStock": "4356", "ProductDescription": "Beer", "UnitPrice": "$ 1000", "DateAdded": new Date() };
+		namedData[3] = { "ProductID": "4", "UnitsInStock": "32", "ProductDescription": "mobile phone", "UnitPrice": "$ 1000", "DateAdded": new Date() };
+		namedData[4] = { "ProductID": "5", "UnitsInStock": "65", "ProductDescription": "trainers", "UnitPrice": "$ 1000", "DateAdded": new Date() };
+		namedData[5] = { "ProductID": "6", "UnitsInStock": "25", "ProductDescription": "coffee cup", "UnitPrice": "$ 1000", "DateAdded": new Date() };
+		namedData[6] = { "ProductID": "7", "UnitsInStock": "98", "ProductDescription": "BMW 323 CI", "UnitPrice": "$ 1000", "DateAdded": new Date() };
+		namedData[7] = { "ProductID": "8", "UnitsInStock": "998", "ProductDescription": "mouse", "UnitPrice": "$ 1000", "DateAdded": new Date() };
+		namedData[8] = { "ProductID": "9", "UnitsInStock": "43", "ProductDescription": "keyboard", "UnitPrice": "$ 1000", "DateAdded": new Date() };
+		namedData[9] = { "ProductID": "10", "UnitsInStock": "69", "ProductDescription": "fish", "UnitPrice": "$ 1000", "DateAdded": new Date() };
+
+		// define the ColumnSorting client-side event handler
+		function mySorting(grid, args) {
+			//alert('sorting column with index: ' + args.columnIndex);
+		}
+
+		$.ig.loader({
+			scriptPath: '../../../Source/ClientUI/js/',
+			cssPath: '../../../Source/ClientUI/css/',
+			resources: 'igGrid.Filtering',
+			ready: function () {
+
+				$("#grid1").igGrid({
+					virtualization: false,
+					autoGenerateColumns: false,
+					columns: [
+					{ headerText: "Product ID", dataKey: "ProductID", width: "100px", dataType: "number" },
+					{ headerText: "Units in Stock", dataKey: "UnitsInStock", width: "80px", dataType: "number" },
+					{ headerText: "Product Description", dataKey: "ProductDescription", width: "150px", dataType: "string" },
+					{ headerText: "Unit Price", dataKey: "UnitPrice", width: "100px", dataType: "string" },
+					{ headerText: "Date Added", dataKey: "DateAdded", width: "100px", dataType: "date" }
+				],
+					tabIndex: 1,
+					//accessibilityRendering: true,
+					features:
+				[
+					{
+						name: 'Filtering',
+						enabled: true,
+						type: "local",
+						mode: "advanced",
+						filterTimeout: 0,
+						renderFilterButton: true,
+						filterDropDownWidth: 200,
+						caseSensitive: false,
+						filterDropDownItemIcons: false,
+						//filterDropDownAnimations: $.ig.Constants.AnimationType.None,
+						//dropDownOpening: function () { console.log('opening'); },
+						//dropDownClosed: function () { console.log('closed'); },
+						//dropDownClosing: function () { console.log('closing'); },
+						//dropDownOpened: function () { console.log('opened'); },
+						columnSettings: [
+							{ columnKey: 'ProductDescription', type: "string", condition: "endsWith" }
+						]
+					}
+				],
+					dataSource: namedData
+				});
+
+				$("#grid2").igGrid({
+					virtualization: false,
+					autoGenerateColumns: false,
+					//tabIndex: 2,
+					columns: [
+					{ headerText: "Country Code", dataKey: "Code", width: "100px", dataType: "string" },
+					{ headerText: "Country Name", dataKey: "Name", width: "80px", dataType: "string" },
+					{ headerText: "Continent", dataKey: "Continent", width: "150px", dataType: "string" },
+					{ headerText: "Region", dataKey: "Region", width: "100px", dataType: "string" },
+					{ headerText: "Head of State", dataKey: "HeadOfState", width: "100px", dataType: "string" },
+					{ headerText: "GNP", dataKey: "GNP", width: "100px", dataType: "number" },
+					{ headerText: "Population", dataKey: "Population", width: "100px", dataType: "number" },
+					{ headerText: "LifeExpectancy", dataKey: "LifeExpectancy", width: "100px", dataType: "number" },
+				],
+					dataSource: '/Samples/demos.dev/server/server.php',
+					scrollbars: true,
+					//width: '600px',
+					height: '400px',
+					responseDataKey: 'records',
+					accessibilityRendering: true,
+					features: [
+					{
+						name: 'Filtering',
+						enabled: true,
+						filterExprUrlKey: 'filter', // we don't want to use OData
+						renderFilterButton: true,
+						filterDropDownWidth: 200,
+						caseSensitive: false,
+						mode: "advanced",
+						filterDropDownItemIcons: false,
+						//filterDropDownAnimations: $.ig.Constants.AnimationType.None,
+						columnSettings: [
+							{ columnKey: 'Code', filters: [
+									{}
+								]
+							}
+						]
+					}
+				]
+				});
+			}
+		});
+	</script>
+</head>
+<body>
+
+Local Filtering (Advanced)
+<table id="grid1"></table>
+
+Remote Filtering (Advanced)
+<table id="grid2"></table>
+
+
+</body>
+</html>
+

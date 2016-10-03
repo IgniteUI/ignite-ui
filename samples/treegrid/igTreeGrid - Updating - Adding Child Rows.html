@@ -1,0 +1,115 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+	<title></title>
+
+	<!-- Ignite UI Required Combined CSS Files -->
+	<link href="../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" />
+	<link href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.treegrid.css" rel="stylesheet" />
+	<link href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+	<link href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
+
+	<script src="http://modernizr.com/downloads/modernizr-latest.js"></script>
+	<script src="http://code.jquery.com/jquery-1.9.1.js"></script>
+	<script src="http://code.jquery.com/ui/1.10.3/jquery-ui.js"></script>
+    
+	<script src="../../../Source/ClientUI/js/modules/i18n/infragistics.util-en.js"></script>
+	<script src="../../../Source/ClientUI/js/modules/i18n/infragistics.datasource-en.js"></script>
+	<script src="../../../Source/ClientUI/js/modules/i18n/infragistics.shared-en.js"></script>
+	<script src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
+	<script src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.treegrid-en.js"></script>
+
+	<!-- Ignite UI Required Combined JavaScript Files -->
+	<script src="../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+	<script src="../../../Source/ClientUI/js/modules/infragistics.datasource.js"></script>
+	<script src="../../../Source/ClientUI/js/modules/infragistics.ui.shared.js"></script>
+	<script src="../../../Source/ClientUI/js/modules/infragistics.ui.editors.js"></script>
+	<script src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.framework.js"></script>
+	<script src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.shared.js"></script>
+	<script src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.paging.js"></script>
+	<script src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.selection.js"></script>
+	<script src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.rowselectors.js"></script>
+	<script src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.columnfixing.js"></script>
+	<script src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.updating.js"></script>
+	<script src="../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.js"></script>
+	<script src="../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.paging.js"></script>
+	<script src="../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.selection.js"></script>
+	<script src="../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.rowselectors.js"></script>
+	<script src="../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.columnfixing.js"></script>
+	<script src="../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.updating.js"></script>
+
+</head>
+<body>
+	<h3>Adding child rows</h3>
+	<table id="treegrid"></table>
+	<script>
+
+		$(function () {
+			var employees = [
+				{ "employeeId": 1, "supervisorId": -1, "firstName": "Jonathan", "lastName": "Smith" },
+				{ "employeeId": 2, "supervisorId": -1, "firstName": "Nancy", "lastName": "Davolio" },
+				{ "employeeId": 3, "supervisorId": -1, "firstName": "Steven", "lastName": "Buchanan" },
+	 
+				// Andrew Fuller's direct reports
+				{ "employeeId": 4, "supervisorId": 0, "firstName": "Janet", "lastName": "Leverling" },
+				{ "employeeId": 5, "supervisorId": 0, "firstName": "Laura", "lastName": "Callahan" },
+				{ "employeeId": 6, "supervisorId": 0, "firstName": "Margaret", "lastName": "Peacock" },
+				{ "employeeId": 7, "supervisorId": 0, "firstName": "Michael", "lastName": "Suyama" },
+	 
+				// Janet Leverling's direct reports
+				{ "employeeId": 8, "supervisorId": 4, "firstName": "Anne", "lastName": "Dodsworth" },
+				{ "employeeId": 9, "supervisorId": 4, "firstName": "Danielle", "lastName": "Davis" },
+				{ "employeeId": 10, "supervisorId": 4, "firstName": "Robert", "lastName": "King" },
+	 
+				// Nancy Davolio's direct reports
+				{ "employeeId": 11, "supervisorId": 2, "firstName": "Peter", "lastName": "Lewis" },
+				{ "employeeId": 12, "supervisorId": 2, "firstName": "Ryder", "lastName": "Zenaida" },
+				{ "employeeId": 13, "supervisorId": 2, "firstName": "Wang", "lastName": "Mercedes" },
+	 
+				// Steve Buchanan's direct reports
+				{ "employeeId": 14, "supervisorId": 3, "firstName": "Theodore", "lastName": "Zia" },
+				{ "employeeId": 15, "supervisorId": 3, "firstName": "Lacota", "lastName": "Mufutau" },
+	 
+				// Lacota Mufutau's direct reports
+				{ "employeeId": 16, "supervisorId": 15, "firstName": "Jin", "lastName": "Elliott" },
+				{ "employeeId": 17, "supervisorId": 15, "firstName": "Armand", "lastName": "Ross" },
+				{ "employeeId": 18, "supervisorId": 15, "firstName": "Dane", "lastName": "Rodriquez" },
+	 
+				// Dane Rodriquez's direct reports
+				{ "employeeId": 19, "supervisorId": 18, "firstName": "Declan", "lastName": "Lester" },
+				{ "employeeId": 20, "supervisorId": 18, "firstName": "Bernard", "lastName": "Jarvis" },
+				{ "employeeId": 0, "supervisorId": -1, "firstName": "Andrew", "lastName": "Fuller" },
+	 
+				// Bernard Jarvis' direct report
+				{ "employeeId": 21, "supervisorId": 20, "firstName": "Jeremy", "lastName": "Donaldson" }
+			];
+
+			$("#treegrid").igTreeGrid({
+				dataSource: employees,
+				primaryKey: "employeeId",
+				foreignKey: "supervisorId",
+				autoGenerateColumns: false,
+				autoCommit: true,
+				columns: [
+					{ headerText: "ID", key: "employeeId", width: "200px", dataType: "number" },
+					{ headerText: "First", key: "firstName", width: "150px", dataType: "string" },
+					{ headerText: "Last", key: "lastName", width: "150px", dataType: "string" }
+				],
+				features: [
+					{
+						name: "Updating",
+						enableAddRow: true
+					},
+					{
+						//name: "Paging",
+						pageSize: 5,
+						mode: 'allLevels'
+					}
+				]
+           });
+		});
+
+	</script>
+</body>
+</html>

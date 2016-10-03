@@ -1,0 +1,124 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorkbookStyleCollection" version="">
+  <overview>
+    <description>A collection of workbook styles, or complex formats which can be easily applied to cells in Microsoft Excel.</description>
+    <seealsos>
+      <seealso type="ig.excel.WorkbookStyle" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="addUserDefinedStyle" overloadId="0">
+      <description>Adds new user defined style to the workbook.</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">name is null or empty.</exception>
+        <exception name="ig.ArgumentNullException">name is longer than 255 characters.</exception>
+        <exception name="ig.ArgumentException">A style already exists with the a name of name. Names are compared case-insensitively.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="styleFormat" type="ig.excel.IWorksheetCellFormat" optional="false">A cell format of the style.</param>
+      <param name="name" type="string" optional="false">The name which will identify the style in Microsoft Excel.</param>
+      <returns returnType="ig.excel.WorkbookStyle"><![CDATA[The added user defined style as a <a href="ig.excel.WorkbookStyle.html">WorkbookStyle</a> instance.]]></returns>
+    </method>
+    <method name="addUserDefinedStyle" overloadId="1">
+      <description>Adds new user defined style to the workbook.</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">name is null or empty.</exception>
+        <exception name="ig.ArgumentNullException">name is longer than 255 characters.</exception>
+        <exception name="ig.ArgumentException">A style already exists with the a name of name. Names are compared case-insensitively.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">The name which will identify the style in Microsoft Excel.</param>
+      <returns returnType="ig.excel.WorkbookStyle"><![CDATA[The added user defined style as a <a href="ig.excel.WorkbookStyle.html">WorkbookStyle</a> instance.]]></returns>
+    </method>
+    <method name="clear">
+      <description>Clears all styles, other than the Normal style, from the collection.</description>
+      <seealsos>
+        <seealso type="ig.excel.WorkbookStyleCollection" method="normalStyle" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="contains">
+      <description>Determines whether a style is in the collection.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="style" type="ig.excel.WorkbookStyle" optional="false">The style to locate in the collection.</param>
+      <returns returnType="boolean">True if the style is found; False otherwise.</returns>
+    </method>
+    <method name="count">
+      <description>Gets the number of styles in the collection.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The number of styles in the collection.</returns>
+    </method>
+    <method name="item">
+      <description>Gets the style at the specified index.</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[index is less than zero or index is greater than or equal to <a href="ig.excel.WorkbookStyleCollection.html#methods:count">WorkbookStyleCollection.count</a>.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">The zero-based index of the style to get.</param>
+      <returns returnType="ig.excel.WorkbookStyle">The style at the specified index.</returns>
+    </method>
+    <method name="item">
+      <description>Gets the style with the specified name.</description>
+      <remarks><![CDATA[<p class="body">
+    Style names are compared case-insensitively.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">name is null.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">The name of the style to get.</param>
+      <returns returnType="ig.excel.WorkbookStyle">The style with the specified name or null if no style with that name exists.</returns>
+    </method>
+    <method name="normalStyle">
+      <description>Gets the default style for the workbook.</description>
+      <remarks><![CDATA[<p class="body">
+    The normal style is the parent style for all cell and differential formats in the workbook, unless another parent style is specified.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="style" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="remove">
+      <description>Removes the specified style from the collection.</description>
+      <seealsos>
+        <seealso type="ig.excel.WorkbookStyleCollection" method="normalStyle" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">style is the Normal style.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="style" type="ig.excel.WorkbookStyle" optional="false">The style to remove from the collection.</param>
+      <returns returnType="boolean">True if the style was successfully removed; False if the style was not 
+    in the collection.</returns>
+    </method>
+    <method name="removeAt" overloadId="0">
+      <description>Removes the style at the specified index from the collection.</description>
+      <seealsos>
+        <seealso type="ig.excel.WorkbookStyleCollection" method="normalStyle" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[index is less than zero or index is greater than or equal to <a href="ig.excel.WorkbookStyleCollection.html#methods:count">WorkbookStyleCollection.count</a>.]]></exception>
+        <exception name="ig.InvalidOperationException">The style to remove at index is the Normal style.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">The zero-based index of the style in the collection.</param>
+    </method>
+    <method name="reset" overloadId="0">
+      <description>Resets the collection to its original state by clearing all styles and adding in preset built in styles.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+  </methods>
+</class>

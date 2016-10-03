@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.OlapResultView" version="">
+  <overview>
+    <description>
+      A view that provides a methods to transform the source $.ig.OlapResult object into another $.ig.OlapResult object.
+    </description>
+    <screenshot src="images/clear.png" />
+    <codeSamples><![CDATA[  ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <link title="igOlapXmlaDataSource Overview" src="http://www.igniteui.com/help/igolapxmladatasource-overview" />
+      <link title="igOlapFlataDataSource Overview" src="http://www.igniteui.com/help/igolapflatdatasource-overview" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="options" type="object" defValue="{}">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <children>
+        <option name="hasColumns" type="bool" defValue="null">
+          <description>Optional="false" a value indicating whether the result has one or more hierarchies in the columns.</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="hasRows" type="bool" defValue="null">
+          <description>Optional="false" a value indicating whether the result has one or more hierarchies in the rows.</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="result" type="object" defValue="null">
+          <description>Optional="false" an object of type $.ig.OlapResult which represents the full cached result.</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="visibleResult" type="object" defValue="null">
+          <description>Optional="false" an object of type $.ig.OlapResult which represents the visible part of the result.</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+  </options>
+  <methods>
+    <method name="collapseTupleMember">
+      <description>Creates a new $.ig.OlapResultView object with result object having the same structure as the original one and new visibleResult where the tuples which appear as children under specified tuple and member index are no longer present.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="axisName" type="object" optional="false">
+      </param>
+      <param name="tupleIndex" type="object" optional="false">
+      </param>
+      <param name="memberIndex" type="object" optional="false">
+      </param>
+      <returns returnType="object">An object of type $.ig.OlapResultView.</returns>
+    </method>
+    <method name="expandTupleMember">
+      <description>Creates a $.ig.OlapResultView view object with result object having the same structure as the original one and new visibleResult where the tuples which appear as children under specified tuple and member index are accessible as part of the visibleResult.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="axisName" type="object" optional="false">
+      </param>
+      <param name="tupleIndex" type="object" optional="false">
+      </param>
+      <param name="memberIndex" type="object" optional="false">
+      </param>
+      <returns returnType="object">An object of type $.ig.OlapResultView or null when for the specified tuple and member index there is no cache created yet.</returns>
+    </method>
+    <method name="extend">
+      <description>Creates a new $.ig.OlapResultView object as the axis specified by axisName of the original result object is extended with the tuples of the same axis found into supplied partialResult object.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="partialResult" type="object" optional="false">
+      </param>
+      <param name="axisName" type="object" optional="false">
+      </param>
+      <returns returnType="object">An object of type $.ig.OlapResultView.</returns>
+    </method>
+  </methods>
+</class>

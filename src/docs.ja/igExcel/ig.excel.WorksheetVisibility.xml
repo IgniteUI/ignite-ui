@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.WorksheetVisibility" version="" isEnum="true">
+  <overview>
+    <description>ワークシートのさまざまな視覚性を表します。</description>
+    <remarks><![CDATA[<p class="body">
+    ワークシートの視覚性は、Microsoft Excel でワークブック ウィンドウの下のタブ バーでワークシートが表示される方法を示します。
+    </p>]]></remarks>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="hidden" type="ig.excel.WorksheetVisibility" isStatic="true" defValue="1">
+      <description>ワークシート タブは、タブ バーに存在しません。ワークシートは、Microsoft Excel の [表示] ダイアログから表示可能にできます。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="strongHidden" type="ig.excel.WorksheetVisibility" isStatic="true" defValue="2">
+      <description>ワークシート タブは、タブ バーに存在しません。ワークシートは、Microsoft Excel の Visual Basic プロシージャからのみ再び表示可能にできます。ワークシートは、ユーザー インターフェイスから表示可能にできません。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="visible" type="ig.excel.WorksheetVisibility" isStatic="true" defValue="0">
+      <description>ワークシート タブは、タブ バーに存在します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

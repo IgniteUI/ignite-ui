@@ -1,0 +1,93 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.WorkbookColorPalette" version="">
+  <overview>
+    <description>保存しておいたファイルを Microsoft Excel 2003 以前のバージョンで開いたときに使用されるカラー パレットです。</description>
+    <seealsos>
+      <seealso type="ig.excel.Workbook" method="palette" overloadId="0" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="contains">
+      <description>指定した値がカラー パレットにあるかどうかを調べます。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="color" type="string" optional="false">パレットにあるかどうかを調べたい色。</param>
+      <returns returnType="boolean">同等の色がカラー パレットにあるかどうかを調べます。</returns>
+    </method>
+    <method name="count">
+      <description>パレットにある色の数を取得します。この値は常に 56 です。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="getIndexOfNearestColor">
+      <description>カラー パレットにある最も近い色のインデックスを取得します。Microsoft Excel 2003 以前のバージョンでファイルを開いたときにはこの色が表示されることになります。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="color" type="string" optional="false">パレットにある同等の色。</param>
+      <returns returnType="number">パレットにある最も近い色を表すコレクション インデックス (ゼロを基準とした数値)。</returns>
+    </method>
+    <method name="isCustom">
+      <description>パレットがカスタマイズされたかどうかを示す値を取得します。</description>
+      <seealsos>
+        <seealso type="ig.excel.WorkbookColorPalette" method="reset" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="item" overloadId="0">
+      <description>パレットの色を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    パレットに色が設定されると、<a href="ig.excel.WorkbookColorPalette.html#methods:isCustom">WorkbookColorPalette.isCustom</a> は True を返します。パレットをリセットするには、<a href="ig.excel.WorkbookColorPalette.html#methods:reset">WorkbookColorPalette.reset</a> メソッドを使用します。
+    </p>
+    <p class="body">
+    パレットに追加される色は不透明でなければなりません。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorkbookColorPalette" method="isCustom" />
+        <seealso type="ig.excel.WorkbookColorPalette" method="reset" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">index が、0 未満、または 55 を超える値です。</exception>
+        <exception name="ig.ArgumentException">割り当てられた値は色がない状態かシステム カラーまたは不透明でない色です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">取得または設定したいパレットの色を表すインデックス。</param>
+    </method>
+    <method name="item" overloadId="1">
+      <description>パレットの色を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    パレットに色が設定されると、<a href="ig.excel.WorkbookColorPalette.html#methods:isCustom">WorkbookColorPalette.isCustom</a> は True を返します。パレットをリセットするには、<a href="ig.excel.WorkbookColorPalette.html#methods:reset">WorkbookColorPalette.reset</a> メソッドを使用します。
+    </p>
+    <p class="body">
+    パレットに追加される色は不透明でなければなりません。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorkbookColorPalette" method="isCustom" />
+        <seealso type="ig.excel.WorkbookColorPalette" method="reset" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">index が、0 未満、または 55 を超える値です。</exception>
+        <exception name="ig.ArgumentException">割り当てられた値は色がない状態かシステム カラーまたは不透明でない色です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">取得または設定したいパレットの色を表すインデックス。</param>
+      <param name="value" type="string" optional="false">
+      </param>
+    </method>
+    <method name="reset">
+      <description>パレットを Microsoft Excel の既定色にリセットします。</description>
+      <seealsos>
+        <seealso type="ig.excel.WorkbookColorPalette" method="isCustom" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+  </methods>
+</class>

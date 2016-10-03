@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.ArrayProxy" version="">
+  <overview>
+    <description><![CDATA[計算で使用される <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a> インスタンスの二次元配列を表します。]]></description>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.ArrayProxy" isConstructor="true">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="getLength">
+      <description>配列の指定された次元の要素数を取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="dimension" type="number" optional="false">次元の 0 から始まるインデックス。</param>
+      <returns returnType="number">指定した次元の要素数。</returns>
+    </method>
+    <method name="item">
+      <description><![CDATA[指定したインデックスにある <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a> を取得します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="x" type="number" optional="false">配列の最初の次元のインデックス。これは、ワークシート上のセル領域を表す配列の、相対列インデックスです。</param>
+      <param name="y" type="number" optional="false">配列の 2 番目の次元のインデックス。これは、ワークシート上のセル領域を表す配列の、相対行インデックスです。</param>
+      <returns returnType="ig.excel.ExcelCalcValue"><![CDATA[配列で指定された値を表す <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a>。]]></returns>
+    </method>
+  </methods>
+</class>

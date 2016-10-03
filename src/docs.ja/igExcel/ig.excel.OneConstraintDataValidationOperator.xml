@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.OneConstraintDataValidationOperator" version="" isEnum="true">
+  <overview>
+    <description>セル値を制約に対して検証するときに使用できるさまざまな演算を表します。</description>
+    <seealsos>
+      <seealso type="ig.excel.OneConstraintDataValidationRule" />
+      <seealso type="ig.excel.OneConstraintDataValidationRule" method="setConstraint" overloadId="1" />
+      <seealso type="ig.excel.OneConstraintDataValidationRule" method="setConstraint" overloadId="0" />
+      <seealso type="ig.excel.OneConstraintDataValidationRule" method="getConstraintFormula" overloadId="0" />
+      <seealso type="ig.excel.OneConstraintDataValidationRule" method="getConstraintFormula" overloadId="1" />
+      <seealso type="ig.excel.OneConstraintDataValidationRule" method="setConstraintFormula" overloadId="0" />
+      <seealso type="ig.excel.OneConstraintDataValidationRule" method="setConstraintFormula" overloadId="1" />
+      <seealso type="ig.excel.ValueConstraintDataValidationRule" method="validationCriteria" overloadId="0" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="equalTo" type="ig.excel.OneConstraintDataValidationOperator" isStatic="true" defValue="2">
+      <description>セル値またはそのテキスト長が、検証条件に基づいて、検証ルールに適用されている制約と等しい場合にのみ、セル値を許可します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="greaterThan" type="ig.excel.OneConstraintDataValidationOperator" isStatic="true" defValue="4">
+      <description>セル値またはそのテキスト長が、検証条件に基づいて、検証ルールに適用されている制約よりも大きい場合にのみ、セル値を許可します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="greaterThanOrEqualTo" type="ig.excel.OneConstraintDataValidationOperator" isStatic="true" defValue="6">
+      <description>セル値またはそのテキスト長が、検証条件に基づいて、検証ルールに適用されている制約よりも大きいか等しい場合にのみ、セル値を許可します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="lessThan" type="ig.excel.OneConstraintDataValidationOperator" isStatic="true" defValue="5">
+      <description>セル値またはそのテキスト長が、検証条件に基づいて、検証ルールに適用されている制約よりも小さい場合にのみ、セル値を許可します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="lessThanOrEqualTo" type="ig.excel.OneConstraintDataValidationOperator" isStatic="true" defValue="7">
+      <description>セル値またはそのテキスト長が、検証条件に基づいて、検証ルールに適用されている制約よりも小さいか等しい場合にのみ、セル値を許可します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="notEqualTo" type="ig.excel.OneConstraintDataValidationOperator" isStatic="true" defValue="3">
+      <description>セル値またはそのテキスト長が、検証条件に基づいて、検証ルールに適用されている制約と等しくない場合にのみ、セル値を許可します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

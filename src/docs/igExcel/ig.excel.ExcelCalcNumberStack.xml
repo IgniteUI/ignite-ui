@@ -1,0 +1,66 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.ExcelCalcNumberStack" version="">
+  <overview>
+    <description><![CDATA[Stack of <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a> instances used to evaluate formulas.]]></description>
+    <remarks><![CDATA[<p class="body">
+    The number stack is used for evaluating formulas.  When formulas are compiled, the formula tokens are 
+    placed in a collection in post-fix, or Reverse Polish Notation (RPN) format.  RPN format arranges the formula token list so each 
+    sub-expressions's terms are placed before their operator, and sub-expressions are ordered to enforce correct operator precedence.
+    This format allows the formula evaluate method to loop through the formula token collection front to back pushing an operator's terms onto 
+    the number stack until an operator is reached.  Each time an operator is reached, it's subexpression is computed and resulting value pushed 
+    onto the number stack.  Once the end of the end of the formula collection is reached, the formulas calculated value is at the top of the 
+    number stack.
+    </p>]]></remarks>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.ExcelCalcNumberStack" isConstructor="true" overloadId="1">
+      <description><![CDATA[Initializes a new <a href="ig.excel.ExcelCalcNumberStack.html">ExcelCalcNumberStack</a>]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="clear">
+      <description>Remove all values from number stack.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="count">
+      <description>Return the number of values on number stack</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">Number of stack values</returns>
+    </method>
+    <method name="owningCell">
+      <description><![CDATA[Gets the <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> instance whose formula is currently being solved.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="peek">
+      <description>Return value off top of the number stack.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.ExcelCalcValue"><![CDATA[<a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a> that is at the top of the number stack.]]></returns>
+    </method>
+    <method name="pop">
+      <description>Pop value off top of the number stack.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.ExcelCalcValue"><![CDATA[<a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a> that was at the top of the number stack.]]></returns>
+    </method>
+    <method name="push">
+      <description>Push a value onto number stack.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.ExcelCalcValue" optional="false">Value to push onto the number stack</param>
+    </method>
+    <method name="reset">
+      <description>Clear elements off top of number stack until it contains given number of elements</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="elements" type="number" optional="false">Denotes the desired stack level</param>
+    </method>
+  </methods>
+</class>

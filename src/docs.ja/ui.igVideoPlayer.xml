@@ -1,0 +1,2127 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<widget name="ui.igVideoPlayer" version="16.1.20161.156">
+  <overview>
+    <description><![CDATA[
+        <p>VideoPlayer は、HTML 5 ビデオ を表示する jQuery UI ウィジェットで、どのブラウザーでも UI の一貫性を確保し、フルセットのプレーヤー コントロールをエンドユーザーに提供するものです。この API のクラス、オプション、イベント、メソッド、およびテーマの詳細については、上記の各関連タブをご覧ください。</p>
+        <p>次のサンプル コードは、igVideoPlayer コントロールの初期方法を示すものです。</p>
+        この API を使用した作業方法の詳細については<a href="http://jp.igniteui.com/help/igvideoplayer-overview" target="_blank">ここ</a>をクリックしてください。igVideoPlayer コントロールの必要なスクリプトおよびテーマを参照する方法については、
+      <a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources">「Ignite UI で JavaScript リソースを使用する」</a>および <a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming">Ignite UI のスタイル設定とテーマ</a>を参照してください。<p></p>
+      ]]></description>
+    <screenshot src="images/igVideoPlayer.jpg" />
+    <codeSamples><![CDATA[  
+        <!doctype html>
+        <html>
+        <head>
+            <!-- Infragistics Combined CSS -->
+            <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+            <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+            <!-- jQuery Core -->
+            <script src="js/jquery.js" type="text/javascript"></script>
+            <!-- jQuery UI -->
+            <script src="js/jquery-ui.js" type="text/javascript"></script>
+            <!-- Infragistics Combined Scripts -->
+			<script src="js/infragistics.core.js" type="text/javascript"></script>
+			<script src="js/infragistics.lob.js" type="text/javascript"></script>
+            <script type="text/javascript">
+                $(function () {
+                    $("#videoPlayer").igVideoPlayer({
+                        height: "300px",
+                        width: "400px",
+                        title: "Sample",
+                        sources: ["http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/Infragistics_Presentation_lowRes_1.h264.mp4",
+						        "http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/Infragistics_Presentation_lowRes_1.webmvp8.webm",
+						        "http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/Infragistics_Presentation_lowRes_1.theora.ogv"
+                        ]
+                    });
+                });
+            </script>
+        </head>
+        <body>
+	        <div id="videoPlayer"></div>
+        </body>
+        </html>
+    ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      <link title="共通機能" src="http://jp.igniteui.com/video-player/common-features" />
+      <link title="バナー広告" src="http://jp.igniteui.com/video-player/banner-advertisements" />
+      <link title="コマーシャル サポート" src="http://jp.igniteui.com/video-player/commercials-support" />
+      <link title="ブックマーク" src="http://jp.igniteui.com/video-player/bookmarks" />
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      <link title="igVideoPlayer の概要" src="http://jp.igniteui.com/help/igvideoplayer-overview" />
+      <link title="igVideoPlayer のスタイル設定とテーマ設定" src="http://jp.igniteui.com/help/igvideoplayer-styling-and-theming" />
+      <link title="igVideoPlayer の HTML5 ビデオとの連携" src="http://jp.igniteui.com/help/igvideoplayer-working-with-html5-video" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.2.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.ui.shared.js</dependency>
+  </dependencies>
+  <options>
+    <option name="autohide" type="bool" defValue="true">
+      <description>ビデオの上でマウスをホバーしていないときに、プレーヤー コントロールを自動的に隠すかどうかを取得または設定します。Infragistics 再生コントロールを使用する場合のみの設定です。</description>
+      <codeSamples><![CDATA[
+        //Initialize
+        $(".selector").igVideoPlayer({
+				autohide:true
+        });
+        
+        //Get
+        var hide = $(".selector").igVideoPlayer("option", "autohide");
+
+        //Set
+        $(".selector").igVideoPlayer("option", "autohide", true);  
+        
+        ]]></codeSamples>
+    </option>
+    <option name="autoplay" type="bool" defValue="false">
+      <description>コントロールを読み込んだ後にビデオをすぐに再生するかどうかを取得または設定します。</description>
+      <codeSamples><![CDATA[
+        //Initialize
+        $(".selector").igVideoPlayer({
+			autoplay:true
+        });
+        
+        //Get
+        var autoPlay = $(".selector").igVideoPlayer("option", "autoplay");
+
+        //Set
+        $(".selector").igVideoPlayer("option", "autoplay", true);             
+        ]]></codeSamples>
+    </option>
+    <option name="banners" type="array" elementType="object" defValue="[]">
+      <description>ビデオ クリップが再生されるときにバナーを表示するバナー オブジェクトの配列を取得または設定します。</description>
+      <codeSamples>
+                <![CDATA[
+          //Initialize
+          $(".selector").igVideoPlayer({
+          		banners: [{
+				    imageUrl: "http://www.igniteui.com/images/samples/video-player/quince-intro-1.png",
+					link: "http://quince.infragistics.com/",
+					times: [5, 20, 60],
+					visible: false,
+					closeBanner: true,
+					animate: true,
+					autohide: true,
+					hidedelay: 10000,
+					width: "200px",
+					height: "67px"
+				}]
+            });
+                        
+            //Get
+            var banners = $(".selector").igVideoPlayer("option", "banners");
+            
+            //Set
+			var banners = [{
+                    imageUrl: 'http://www.igniteui.com/images/samples/video-player/quince-intro-1.png',
+                    link: 'http://quince.infragistics.com/',
+                    times: [5, 20, 60],
+                    visible: false,
+                    closeBanner: true,
+                    animate: true,
+                    autohide: true,
+                    hidedelay: 10000,
+                    width: "200px",
+                    height: "67px"
+                }];
+            $(".selector").igVideoPlayer("option", "banners", banners);
+          ]]></codeSamples>
+      <children>
+        <option name="animate" type="bool" defValue="true">
+          <description>バナーを表示/非表示するときにアニメーション結果を適用するかどうかを取得または設定します。true に設定する場合、アニメーションは banner.duration (ミリ秒) を再生します。</description>
+          <codeSamples>
+                <![CDATA[  
+          //Initialize
+          $(".selector").igVideoPlayer({
+          		banners: [{
+				    imageUrl: "http://www.igniteui.com/images/samples/video-player/quince-intro-1.png",
+					link: "http://quince.infragistics.com/",
+					times: [5, 20, 60],
+					visible: false,
+					closeBanner: true,
+					animate: true,
+					autohide: true,
+					hidedelay: 10000,
+					width: "200px",
+					height: "67px"
+				}]
+            });
+                        
+            //Get
+            var banners = $(".selector").igVideoPlayer("option", "banners");
+			var animate = banners[0].animate;
+            
+            //Set
+            var banners = $(".selector").igVideoPlayer("option", "banners");
+			banners[0].animate = true;
+          ]]></codeSamples>
+        </option>
+        <option name="autohide" type="bool" defValue="false">
+          <description>バナーを自動的に非表示するかどうかを取得または設定します。true に設定する場合、バナーは <![CDATA[<a href="ui.igvideoplayer#options:banners.hidedelay" target="_blank">hidedelay</a>]]> (ミリ秒) の後に非表示されます。</description>
+          <codeSamples>
+                <![CDATA[     
+          //Initialize
+          $(".selector").igVideoPlayer({
+          		banners: [{
+				    imageUrl: "http://www.igniteui.com/images/samples/video-player/quince-intro-1.png",
+					link: "http://quince.infragistics.com/",
+					times: [5, 20, 60],
+					visible: false,
+					closeBanner: true,
+					animate: true,
+					autohide: true,
+					hidedelay: 10000,
+					width: "200px",
+					height: "67px"
+				}]
+            });
+            
+            //Get
+            var banners = $(".selector").igVideoPlayer("option", "banners");
+			var autohide = banners[0].autohide;
+            
+            //Set
+            var banners = $(".selector").igVideoPlayer("option", "banners");
+			banners[0].autohide = true;
+          ]]></codeSamples>
+        </option>
+        <option name="closeBanner" type="bool" defValue="true">
+          <description>ユーザーがバナーを閉じることができるかどうかを取得または設定します。</description>
+          <codeSamples>
+                <![CDATA[  
+          //Initialize
+          $(".selector").igVideoPlayer({
+          		banners: [{
+				    imageUrl: "http://www.igniteui.com/images/samples/video-player/quince-intro-1.png",
+					link: "http://quince.infragistics.com/",
+					times: [5, 20, 60],
+					visible: false,
+					closeBanner: true,
+					animate: true,
+					autohide: true,
+					hidedelay: 10000,
+					width: "200px",
+					height: "67px"
+				}]
+            });
+            
+            //Get
+            var banners = $(".selector").igVideoPlayer("option", "banners");
+			var closeBanner = banners[0].closeBanner;
+            
+            //Set
+            var banners = $(".selector").igVideoPlayer("option", "banners");
+			banners[0].closeBanner = true;
+          ]]></codeSamples>
+        </option>
+        <option name="css" type="string" defValue="null">
+          <description>バナー グリッドに適用するバナー固有の css クラスを取得または設定します。</description>
+          <codeSamples>
+                <![CDATA[  
+          //Initialize
+          $(".selector").igVideoPlayer({
+          		banners: [{
+				    imageUrl: "http://www.igniteui.com/images/samples/video-player/quince-intro-1.png",
+					link: "http://quince.infragistics.com/",
+					times: [5, 20, 60],
+					visible: false,
+					closeBanner: true,
+					animate: true,
+					autohide: true,
+					hidedelay: 10000,
+					width: "200px",
+					height: "67px",
+                    css: "bannerCss"
+				}]
+            });
+            
+            //Get
+            var banners = $(".selector").igVideoPlayer("option", "banners");
+			var css = banners[0].css;
+            
+            //Set
+            var banners = $(".selector").igVideoPlayer("option", "banners");
+			banners[0].css = "bannerCss";
+          ]]></codeSamples>
+        </option>
+        <option name="duration" type="number" defValue="1000">
+          <description>バナー アニメーション期間を取得または設定します。</description>
+          <codeSamples>
+                <![CDATA[  
+          //Initialize
+          $(".selector").igVideoPlayer({
+          		banners: [{
+				    imageUrl: "http://www.igniteui.com/images/samples/video-player/quince-intro-1.png",
+					link: "http://quince.infragistics.com/",
+					times: [5, 20, 60],
+					visible: false,
+					closeBanner: true,
+					animate: true,
+					autohide: true,
+                    duration: 2000,
+					hidedelay: 10000,
+					width: "200px",
+					height: "67px"
+				}]
+            });
+            
+            //Get
+            var banners = $(".selector").igVideoPlayer("option", "banners");
+			var duration = banners[0].duration;
+            
+            //Set
+            var banners = $(".selector").igVideoPlayer("option", "banners");
+			banners[0].duration = 2000;
+          ]]></codeSamples>
+        </option>
+        <option name="height" type="enumeration" defValue="null">
+          <description>バナーの高さを取得または設定します。</description>
+          <codeSamples>
+                <![CDATA[  
+          //Initialize
+          $(".selector").igVideoPlayer({
+          		banners: [{
+				    imageUrl: "http://www.igniteui.com/images/samples/video-player/quince-intro-1.png",
+					link: "http://quince.infragistics.com/",
+					times: [5, 20, 60],
+					visible: false,
+					closeBanner: true,
+					animate: true,
+					autohide: true,
+					hidedelay: 10000,
+					width: "200px",
+					height: "67px"
+				}]
+            });
+            
+            //Get
+            var banners = $(".selector").igVideoPlayer("option", "banners");
+			var height = banners[0].height;
+            
+            //Set
+            var banners = $(".selector").igVideoPlayer("option", "banners");
+			banners[0].height = "67px";
+          ]]></codeSamples>
+        </option>
+        <option name="hidedelay" type="number" defValue="10000">
+          <description>バナーの autohide 遅延時間をミリ秒で取得または設定します。banner.autohide オプションが True に設定される場合のみに考慮されます。</description>
+          <codeSamples>
+                <![CDATA[  
+          //Initialize
+          $(".selector").igVideoPlayer({
+          		banners: [{
+				    imageUrl: "http://www.igniteui.com/images/samples/video-player/quince-intro-1.png",
+					link: "http://quince.infragistics.com/",
+					times: [5, 20, 60],
+					visible: false,
+					closeBanner: true,
+					animate: true,
+					autohide: true,
+					hidedelay: 10000,
+					width: "200px",
+					height: "67px"
+				}]
+            });
+            
+            //Get
+            var banners = $(".selector").igVideoPlayer("option", "banners");
+			var hidedelay = banners[0].hidedelay;
+            
+            //Set
+            var banners = $(".selector").igVideoPlayer("option", "banners");
+			banners[0].hidedelay = 10000;
+          ]]></codeSamples>
+        </option>
+        <option name="imageUrl" type="string" defValue="">
+          <description>バナー画像の URL を取得または設定します。</description>
+          <codeSamples>
+                <![CDATA[  
+            //Initialize
+            $(".selector").igVideoPlayer({
+          		banners: [{
+				    imageUrl: "http://www.igniteui.com/images/samples/video-player/quince-intro-1.png",
+					link: "http://quince.infragistics.com/",
+					times: [5, 20, 60],
+					visible: false,
+					closeBanner: true,
+					animate: true,
+					autohide: true,
+					hidedelay: 10000,
+					width: "200px",
+					height: "67px"
+				}]
+            });
+            
+            //Get
+            var banners = $(".selector").igVideoPlayer("option", "banners");
+			var imageUrl = banners[0].imageUrl;
+            
+            //Set
+            var banners = $(".selector").igVideoPlayer("option", "banners");
+			banners[0].imageUrl = "http://www.igniteui.com/images/samples/video-player/quince-intro-1.png";
+          ]]></codeSamples>
+        </option>
+        <option name="link" type="string" defValue="null">
+          <description>新しいウィンドウに開くバナー リンクを取得または設定します。</description>
+          <codeSamples>
+                <![CDATA[  
+          //Initialize
+          $(".selector").igVideoPlayer({
+          		banners: [{
+				    imageUrl: "http://www.igniteui.com/images/samples/video-player/quince-intro-1.png",
+					link: "http://quince.infragistics.com/",
+					times: [5, 20, 60],
+					visible: false,
+					closeBanner: true,
+					animate: true,
+					autohide: true,
+					hidedelay: 10000,
+					width: "200px",
+					height: "67px"
+				}]
+            });
+            
+            //Get
+            var banners = $(".selector").igVideoPlayer("option", "banners");
+			var link = banners[0].link;
+            
+            //Set
+            var banners = $(".selector").igVideoPlayer("option", "banners");
+			banners[0].link = "http://quince.infragistics.com/";
+          ]]></codeSamples>
+        </option>
+        <option name="times" type="array" elementType="object" defValue="[]">
+          <description>数値の配列を取得または設定します。それぞれの数は、ムービーにバナーがポップする秒を指定します。</description>
+          <codeSamples>
+                <![CDATA[  
+          //Initialize
+          $(".selector").igVideoPlayer({
+          		banners: [{
+				    imageUrl: "http://www.igniteui.com/images/samples/video-player/quince-intro-1.png",
+					link: "http://quince.infragistics.com/",
+					times: [5, 20, 60],
+					visible: false,
+					closeBanner: true,
+					animate: true,
+					autohide: true,
+					hidedelay: 10000,
+					width: "200px",
+					height: "67px"
+				}]
+            });
+            
+            //Get
+            var banners = $(".selector").igVideoPlayer("option", "banners");
+			var times = banners[0].times;
+            
+            //Set
+            var banners = $(".selector").igVideoPlayer("option", "banners");
+			banners[0].times = [5, 20, 60];
+          ]]></codeSamples>
+        </option>
+        <option name="visible" type="bool" defValue="true">
+          <description>バナーが表示されるかどうかを取得または設定します。</description>
+          <codeSamples>
+                <![CDATA[  
+          //Initialize
+          $(".selector").igVideoPlayer({
+          		banners: [{
+				    imageUrl: "http://www.igniteui.com/images/samples/video-player/quince-intro-1.png",
+					link: "http://quince.infragistics.com/",
+					times: [5, 20, 60],
+					visible: false,
+					closeBanner: true,
+					animate: true,
+					autohide: true,
+					hidedelay: 10000,
+					width: "200px",
+					height: "67px"
+				}]
+            });
+            
+            //Get
+            var banners = $(".selector").igVideoPlayer("option", "banners");
+			var visible = banners[0].visible;
+            
+            //Set
+            var banners = $(".selector").igVideoPlayer("option", "banners");
+			banners[0].visible = false;
+          ]]></codeSamples>
+        </option>
+        <option name="width" type="enumeration" defValue="null">
+          <description>バナーの幅を取得または設定します。</description>
+          <codeSamples>
+                <![CDATA[  
+          //Initialize
+          $(".selector").igVideoPlayer({
+          		banners: [{
+				    imageUrl: "http://www.igniteui.com/images/samples/video-player/quince-intro-1.png",
+					link: "http://quince.infragistics.com/",
+					times: [5, 20, 60],
+					visible: false,
+					closeBanner: true,
+					animate: true,
+					autohide: true,
+					hidedelay: 10000,
+					width: "200px",
+					height: "67px"
+				}]
+            });
+            
+            //Get
+            var banners = $(".selector").igVideoPlayer("option", "banners");
+			var width = banners[0].width;
+            
+            //Set
+            var banners = $(".selector").igVideoPlayer("option", "banners");
+			banners[0].width = "200px";
+          ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="bookmarks" type="array" elementType="object" defValue="[]">
+      <description>ビデオ プレーヤー コントロールに表示されるブックマークの配列を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igVideoPlayer({
+                bookmarks: [
+					{
+					    title: "Design",
+					    time: 14
+					},
+					{
+					    title: "Develop",
+					    time: 46
+					},
+					{
+					    title: "Experience",
+					    time: 74
+					}
+				]
+            });
+            
+                        
+            //Get
+            var bookmarks = $(".selector").igVideoPlayer("option", "bookmarks");
+
+            //Set
+            $(".selector").igVideoPlayer("option", "bookmarks", [{title: "Experience", time: 74 }]);         
+        ]]></codeSamples>
+      <children>
+        <option name="disabled" type="bool" defValue="false">
+          <description>ブックマークが無効かどうかを取得または設定します。</description>
+          <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igVideoPlayer({
+                bookmarks: [
+                    {
+                        title: "Experience",
+                        time: 74,
+                        disabled: true
+                    }
+                ]
+              });
+   
+            //Get
+            var bookmarks = $(".selector").igVideoPlayer("option", "bookmarks");
+            var disabled = bookmarks[0].disabled;
+            
+            //Set
+            var bookmarks = $(".selector").igVideoPlayer("option", "bookmarks");
+            bookmarks[0].disabled = false;
+              
+              ]]></codeSamples>
+        </option>
+        <option name="time" type="number" defValue="0">
+          <description>ブックマークの位置を取得または設定します。0 とムービーの期間 (秒単位) の間にある必要があります。</description>
+          <codeSamples><![CDATA[       
+            //Initialize
+            $(".selector").igVideoPlayer({
+                bookmarks: [
+					{
+					    title: "Experience",
+					    time: 74
+					}
+				]
+            });
+            
+            //Get
+            var bookmarks = $(".selector").igVideoPlayer("option", "bookmarks");
+            var time = bookmarks[0].time;
+            
+            //Set
+            var bookmarks = $(".selector").igVideoPlayer("option", "bookmarks");
+            bookmarks[0].time = 12;
+            ]]></codeSamples>
+        </option>
+        <option name="title" type="string" defValue="">
+          <description>ブックマークのタイトルを取得または設定します。ホバーするとツールチップとして表示されます。</description>
+          <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igVideoPlayer({
+                bookmarks: [
+					{
+					    title: "Experience",
+					    time: 74
+					}
+				]
+            });
+            
+            //Get
+            var bookmarks = $(".selector").igVideoPlayer("option", "bookmarks");
+            var title = bookmarks[0].title;
+            
+            //Set
+            var bookmarks = $(".selector").igVideoPlayer("option", "bookmarks");
+            bookmarks[0].title = "Infragistics Experience";
+              ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="browserControls" type="bool" defValue="false">
+      <description>組み込みブラウザー コントロールを使用するかどうかを取得または設定します。デフォルトで、プレーヤーは Infragistics の再生コントロールを使用します。ただし、組み込みブラウザー コントロールを使用する場合、ブラウザーによってルック アンド フィールが異なることがあります。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igVideoPlayer({
+				browserControls:true
+            });
+            
+            //Get
+            var controls = $(".selector").igVideoPlayer("option", "browserControls");
+
+            //Set
+            $(".selector").igVideoPlayer("option", "browserControls", true);                
+          ]]></codeSamples>
+    </option>
+    <option name="centerButtonHideDelay" type="number" defValue="1200">
+      <description>大きなボタンを非表示にするまでの遅延時間を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igVideoPlayer({
+				centerButtonHideDelay:2400
+            });
+            
+            //Get
+            var delay = $(".selector").igVideoPlayer("option", "centerButtonHideDelay");
+
+            //Set
+            $(".selector").igVideoPlayer("option", "centerButtonHideDelay", 2400);    
+          ]]></codeSamples>
+    </option>
+    <option name="commercials" type="object" defValue="{}">
+      <description>ビデオが再生しているときに表示されるコマーシャル オブジェクトの配列を取得または設定します。</description>
+      <codeSamples>
+            <![CDATA[ 
+            //Initialize
+            $(".selector").igVideoPlayer({
+            	commercials: {
+					linkedCommercials: [
+					{
+					    sources: [
+  							"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.h264.mp4",
+ 	  						"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.webmvp8.webm",
+ 		  					"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.theora.ogv"
+                ],
+						startTime: 20,
+						title: "Quince Presentation p1",
+						link: "http://quince.infragistics.com/"
+					},
+					{
+					    sources: [
+  							"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.h264.mp4",
+ 	  						"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.webmvp8.webm",
+ 		  					"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.theora.ogv"
+                ],
+						startTime: 100,
+						title: "Quince Presentation p3",
+						link: "http://quince.infragistics.com/"
+					}]
+				}
+            });
+            
+            //Get
+            var commercials = $(".selector").igVideoPlayer("option", "commercials");
+            
+            //Set
+			var commercials = {
+				linkedCommercials: [
+				{
+					sources: [
+  							"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.h264.mp4",
+ 	  						"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.webmvp8.webm",
+ 		  					"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.theora.ogv"
+                ],
+					startTime: 20,
+					title: 'Quince<br/>Presentation<br/>p1',
+					link: 'http://quince.infragistics.com/'
+				}],
+				adMessage: {
+					hideDelay: 3000
+				}
+			};
+            $(".selector").igVideoPlayer("option", "commercials", commercials);
+          ]]></codeSamples>
+      <children>
+        <option name="adMessage" type="object" defValue="{}">
+          <description>コマーシャルの広告メッセージの設定をカスタマイズします。広告メッセージはコマーシャルの期間を表示し、コマーシャルの再生が開始したときに表示されます。</description>
+          <codeSamples>
+            <![CDATA[  
+            //Initialize
+            $(".selector").igVideoPlayer({
+            	commercials: {
+					linkedCommercials: [
+					{
+					    sources: [
+ 									"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.h264.mp4",
+ 									"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.webmvp8.webm",
+ 									"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.theora.ogv"
+ 								],
+						startTime: 20,
+						title: "Quince Presentation p1",
+						link: "http://quince.infragistics.com/"
+					},
+					{
+					    sources: [
+ 									"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.h264.mp4",
+ 									"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.webmvp8.webm",
+ 									"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.theora.ogv"
+ 								],
+						startTime: 100,
+						title: "Quince Presentation p3",
+						link: "http://quince.infragistics.com/"
+					}],
+					adMessage: {
+						animate: true,
+						animationDuration: 1000,
+						autoHide: true,
+						hideDelay: 5000
+					}
+				}
+            });
+            
+            //Get
+            var commercials = $(".selector").igVideoPlayer("option", "commercials");
+            var adMessage = commercials.adMessage;
+            
+            //Set
+            var commercials = $(".selector").igVideoPlayer("option", "commercials");
+            var adMessage = {
+						animate: true,
+						animationDuration: 1000,
+						autoHide: true,
+						hideDelay: 5000
+					};
+            commercials.adMessage = adMessage;
+          ]]></codeSamples>
+          <children>
+            <option name="animate" type="bool" defValue="true">
+              <description>広告メッセージを表示/非表示するときにアニメーション結果を適用するかどうかを取得または設定します。true に設定する場合、アニメーションは <![CDATA[<a href="ui.igvideoplayer#options:commercials.adMessage.animationDuration" target="_blank">animationDuration</a>]]> (ミリ秒) を再生します。</description>
+              <codeSamples>
+            <![CDATA[  
+            //Initialize
+            $(".selector").igVideoPlayer({
+            	commercials: {
+					linkedCommercials: [
+					{
+					    sources: [
+ 									"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.h264.mp4",
+ 									"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.webmvp8.webm",
+ 									"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.theora.ogv"
+ 								],
+						startTime: 20,
+						title: "Quince Presentation p1",
+						link: "http://quince.infragistics.com/"
+					},
+					{
+					    sources: [
+ 									"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.h264.mp4",
+ 									"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.webmvp8.webm",
+ 									"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.theora.ogv"
+ 								],
+						startTime: 100,
+						title: "Quince Presentation p3",
+						link: "http://quince.infragistics.com/"
+					}],
+					adMessage: {
+						animate: true,
+						animationDuration: 1000,
+						autoHide: true,
+						hideDelay: 5000
+					}
+				}
+            });
+            
+            //Get
+            var commercials = $(".selector").igVideoPlayer("option", "commercials");
+            var animate = commercials.adMessage.animate;
+            
+            //Set
+            var commercials = $(".selector").igVideoPlayer("option", "commercials");
+            commercials.adMessage.animate = false;
+              ]]></codeSamples>
+            </option>
+            <option name="animationDuration" type="number" defValue="1000">
+              <description>コマーシャルの広告メッセージのアニメーション期間を取得または設定します。</description>
+              <codeSamples>
+            <![CDATA[  
+            //Initialize
+            $(".selector").igVideoPlayer({
+            	commercials: {
+					linkedCommercials: [
+					{
+					    sources: [
+ 									"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.h264.mp4",
+ 									"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.webmvp8.webm",
+ 									"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.theora.ogv"
+ 								],
+						startTime: 20,
+						title: "Quince Presentation p1",
+						link: "http://quince.infragistics.com/"
+					},
+					{
+					    sources: [
+ 									"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.h264.mp4",
+ 									"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.webmvp8.webm",
+ 									"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.theora.ogv"
+ 								],
+						startTime: 100,
+						title: "Quince Presentation p3",
+						link: "http://quince.infragistics.com/"
+					}],
+					adMessage: {
+						animationDuration: 2000
+					}
+				}
+            });
+            
+            //Get
+            var commercials = $(".selector").igVideoPlayer("option", "commercials");
+            var animationDuration = commercials.adMessage.animationDuration;
+            
+            //Set
+            var commercials = $(".selector").igVideoPlayer("option", "commercials");
+            commercials.adMessage.animationDuration = 1000;
+              ]]></codeSamples>
+            </option>
+            <option name="autoHide" type="bool" defValue="true">
+              <description>コマーシャルの広告メッセージの自動非表示を取得または設定します。</description>
+              <codeSamples>
+            <![CDATA[  
+            //Initialize
+            $(".selector").igVideoPlayer({
+            	commercials: {
+					linkedCommercials: [
+					{
+					    sources: [
+ 									"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.h264.mp4",
+ 									"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.webmvp8.webm",
+ 									"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.theora.ogv"
+ 								],
+						startTime: 20,
+						title: "Quince Presentation p1",
+						link: "http://quince.infragistics.com/"
+					},
+					{
+					    sources: [
+ 									"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.h264.mp4",
+ 									"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.webmvp8.webm",
+ 									"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.theora.ogv"
+ 								],
+						startTime: 100,
+						title: "Quince Presentation p3",
+						link: "http://quince.infragistics.com/"
+					}],
+					adMessage: {
+						autoHide: false
+					}
+				}
+            });
+            
+            //Get
+            var commercials = $(".selector").igVideoPlayer("option", "commercials");
+            var autoHide = commercials.adMessage.autoHide;
+            
+            //Set
+            var commercials = $(".selector").igVideoPlayer("option", "commercials");
+            commercials.adMessage.autoHide = true;
+              ]]></codeSamples>
+            </option>
+            <option name="hideDelay" type="number" defValue="20000">
+              <description>広告メッセージの非表示遅延時間を取得または設定します。</description>
+              <codeSamples>
+            <![CDATA[  
+            //Initialize
+            $(".selector").igVideoPlayer({
+            	commercials: {
+					linkedCommercials: [
+					{
+					    sources: [
+ 									"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.h264.mp4",
+ 									"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.webmvp8.webm",
+ 									"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.theora.ogv"
+ 								],
+						startTime: 20,
+						title: "Quince Presentation p1",
+						link: "http://quince.infragistics.com/"
+					},
+					{
+					    sources: [
+ 									"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.h264.mp4",
+ 									"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.webmvp8.webm",
+ 									"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.theora.ogv"
+ 								],
+						startTime: 100,
+						title: "Quince Presentation p3",
+						link: "http://quince.infragistics.com/"
+					}],
+					adMessage: {
+						hideDelay: 5000
+					}
+				}
+            });
+            
+            //Get
+            var commercials = $(".selector").igVideoPlayer("option", "commercials");
+            var hideDelay = commercials.adMessage.hideDelay;
+            
+            //Set
+            var commercials = $(".selector").igVideoPlayer("option", "commercials");
+            commercials.adMessage.hideDelay = 4000;
+              ]]></codeSamples>
+            </option>
+          </children>
+        </option>
+        <option name="alwaysPlayCommercials" type="bool" defValue="false">
+          <description>繰り返しの再生でコマーシャルを再生するかどうかを取得または設定します。</description>
+          <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igVideoPlayer({
+            	commercials: {
+                    alwaysPlayCommercials: true					
+				}
+            });          
+            
+            //Get
+            var commercials = $(".selector").igVideoPlayer("option", "commercials");
+            var alwaysPlayCommercials = commercials.alwaysPlayCommercials;
+            
+            //Set
+            var commercials = $(".selector").igVideoPlayer("option", "commercials");
+            commercials.alwaysPlayCommercials = true;
+            ]]></codeSamples>
+        </option>
+        <option name="embeddedCommercials" type="array" elementType="object" defValue="[]">
+          <description>埋め込んだコマーシャル オブジェクトの配列を取得または設定します。組み込みコマーシャルは、元のビデオファイルに含まれる広告です。ビデオのいくつかのセクションをコマーシャルとしてマークする場合に適しています。</description>
+          <codeSamples>
+                      <![CDATA[  
+            //Initialize
+            $(".selector").igVideoPlayer({
+                commercials: {
+                    embeddedCommercials: [
+                    {
+                        sources: [
+ 								"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.h264.mp4",
+  							"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.webmvp8.webm",
+  							"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.theora.ogv"
+ 							],
+                        startTime: 20,
+                        endTime: 30,
+                        title: "Quince Presentation p1",
+                        link: "http://quince.infragistics.com/"
+                    }]
+                }
+            });
+        
+            //Get
+            var commercials = $(".selector").igVideoPlayer("option", "commercials");
+            var embeddedCommercials = commercials.embeddedCommercials;
+            
+            //Set
+            var commercials = $(".selector").igVideoPlayer("option", "commercials");
+            var embeddedCommercials = [
+                    {
+                        sources: [
+ 									"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.h264.mp4",
+ 									"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.webmvp8.webm",
+ 									"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.theora.ogv"
+ 								],
+                        startTime: 20,
+                        endTime: 30,
+                        title: "Quince Presentation p1",
+                        link: "http://quince.infragistics.com/"
+                    }
+            ];
+            commercials.embeddedCommercials = embeddedCommercials;
+          ]]></codeSamples>
+          <children>
+            <option name="endTime" type="number" defValue="30">
+              <description>埋め込んだコマーシャルの終了秒数を取得または設定します。</description>
+              <codeSamples>
+                      <![CDATA[  
+            //Initialize
+            $(".selector").igVideoPlayer({
+                commercials: {
+                    embeddedCommercials: [
+                    {
+                        sources: [
+ 								"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.h264.mp4",
+  							"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.webmvp8.webm",
+  							"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.theora.ogv"
+ 							],
+                        startTime: 20,
+                        endTime: 30,
+                        title: "Quince Presentation p1",
+                        link: "http://quince.infragistics.com/"
+                    }]
+                }
+            });
+            
+            //Get
+            var commercials = $(".selector").igVideoPlayer("option", "commercials");
+            var endTime = commercials.embeddedCommercials[0].endTime;
+
+            //Set
+            var commercials = $(".selector").igVideoPlayer("option", "commercials");
+            commercials.embeddedCommercials[0].endTime = 30;
+              ]]></codeSamples>
+            </option>
+            <option name="link" type="string" defValue="">
+              <description>埋め込んだコマーシャルのスポンサーされたリンクを取得または設定します。</description>
+              <codeSamples>
+            <![CDATA[ 
+            //Initialize
+            $(".selector").igVideoPlayer({
+            	commercials: {
+					embeddedCommercials: [
+					{
+					    sources: [
+ 								"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.h264.mp4",
+  							"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.webmvp8.webm",
+  							"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.theora.ogv"
+ 							],
+						startTime: 20,
+						title: "Quince Presentation p1",
+						link: "http://quince.infragistics.com/"
+					}]
+				}
+            });
+            
+            //Get
+            var commercials = $(".selector").igVideoPlayer("option", "commercials");
+            var link = commercials.embeddedCommercials[0].link;
+
+            //Set
+            var commercials = $(".selector").igVideoPlayer("option", "commercials");
+            commercials.embeddedCommercials[0].link = "http://quince.infragistics.com/";
+            ]]></codeSamples>
+            </option>
+            <option name="startTime" type="number" defValue="20">
+              <description>埋め込んだコマーシャルの開始秒数を取得または設定します。</description>
+              <codeSamples>
+            <![CDATA[ 
+            //Initialize
+            $(".selector").igVideoPlayer({
+            	commercials: {
+					embeddedCommercials: [
+					{
+					    sources: [
+ 								"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.h264.mp4",
+  							"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.webmvp8.webm",
+  							"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.theora.ogv"
+ 							],
+						startTime: 20,
+						title: "Quince Presentation p1",
+						link: "http://quince.infragistics.com/"
+					}]
+				}
+            });
+            
+            //Get
+            var commercials = $(".selector").igVideoPlayer("option", "commercials");
+            var startTime = commercials.embeddedCommercials[0].startTime;
+
+            //Set
+            var commercials = $(".selector").igVideoPlayer("option", "commercials");
+            commercials.embeddedCommercials[0].startTime = 20;
+            ]]></codeSamples>
+            </option>
+            <option name="title" type="string" defValue="">
+              <description>埋め込んだコマーシャルのブックマークのツールチップを取得または設定します。</description>
+              <codeSamples>
+            <![CDATA[ 
+            //Initialize
+            $(".selector").igVideoPlayer({
+            	commercials: {
+					embeddedCommercials: [
+					{
+					    sources: [
+ 								"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.h264.mp4",
+  							"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.webmvp8.webm",
+  							"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.theora.ogv"
+ 							],
+						startTime: 20,
+						title: "Quince Presentation p1",
+						link: "http://quince.infragistics.com/"
+					}]
+				}
+            });
+            
+            //Get
+            var commercials = $(".selector").igVideoPlayer("option", "commercials");
+            var title = commercials.embeddedCommercials[0].title;
+
+            //Set
+            var commercials = $(".selector").igVideoPlayer("option", "commercials");
+            commercials.embeddedCommercials[0].title = "Quince Presentation p1";
+            ]]></codeSamples>
+            </option>
+          </children>
+        </option>
+        <option name="linkedCommercials" type="array" elementType="object" defValue="[]">
+          <description>リンクされたコマーシャル オブジェクトの配列を取得または設定します。リンク コマーシャルは、<![CDATA[<a href="ui.igvideoplayer#options:commercials.linkedCommercials.startTime" target="_blank">startTime</a>]]> プロパティのムービー クリップの指定した場所で再生されるコマーシャル ビデオ ファイルです。この機能は、コマーシャル ソース以外を頻繁に変更する場合に便利な機能です。</description>
+          <codeSamples>
+            <![CDATA[ 
+            //Initialize
+            $(".selector").igVideoPlayer({
+            	commercials: {
+					linkedCommercials: [
+					{
+					    sources: [
+ 								"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.h264.mp4",
+  							"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.webmvp8.webm",
+  							"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.theora.ogv"
+ 							],
+						startTime: 20,
+						title: "Quince Presentation p1",
+						link: "http://quince.infragistics.com/"
+					},
+					{
+					    sources: [
+ 								"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.h264.mp4",
+  							"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.webmvp8.webm",
+  							"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.theora.ogv"
+ 							],
+						startTime: 100,
+						title: "Quince Presentation p3",
+						link: "http://quince.infragistics.com/"
+					}]
+				}
+            });
+            
+            //Get
+            var commercials = $(".selector").igVideoPlayer("option", "commercials");
+            var linkedCommercials = commercials.linkedCommercials;
+            
+            //Set
+            var commercials = $(".selector").igVideoPlayer("option", "commercials");
+            var linkedCommercials = [
+					{
+					    sources: [
+ 								"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.h264.mp4",
+  							"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.webmvp8.webm",
+  							"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.theora.ogv"
+ 							],
+						startTime: 100,
+						title: "Quince Presentation p3",
+						link: "http://quince.infragistics.com/"
+					}
+            ];
+            commercials.linkedCommercials = linkedCommercials;
+              ]]></codeSamples>
+          <children>
+            <option name="link" type="string" defValue="">
+              <description>リンクされたコマーシャルをクリックしたときに開くリンクを取得または設定します。</description>
+              <codeSamples>
+            <![CDATA[ 
+            //Initialize
+            $(".selector").igVideoPlayer({
+            	commercials: {
+					linkedCommercials: [
+					{
+					    sources: [
+ 								"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.h264.mp4",
+  							"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.webmvp8.webm",
+  							"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.theora.ogv"
+ 							],
+						startTime: 20,
+						title: "Quince Presentation p1",
+						link: "http://quince.infragistics.com/"
+					}]
+				}
+            });
+            
+            //Get
+            var commercials = $(".selector").igVideoPlayer("option", "commercials");
+            var link = commercials.linkedCommercials[0].link;
+
+            //Set
+            var commercials = $(".selector").igVideoPlayer("option", "commercials");
+            commercials.linkedCommercials[0].link = "http://quince.infragistics.com/";
+                  ]]></codeSamples>
+            </option>
+            <option name="sources" type="array" elementType="object" defValue="[]">
+              <description>リンクされたコマーシャル ビデオのソースを取得または設定します。</description>
+              <codeSamples>
+            <![CDATA[ 
+            //Initialize
+            $(".selector").igVideoPlayer({
+            	commercials: {
+					linkedCommercials: [
+					{
+					    sources: [
+ 								"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.h264.mp4",
+  							"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.webmvp8.webm",
+  							"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.theora.ogv"
+ 							],
+						startTime: 20,
+						title: "Quince Presentation p1",
+						link: "http://quince.infragistics.com/"
+					}]
+				}
+            });
+            
+            //Get
+            var commercials = $(".selector").igVideoPlayer("option", "commercials");
+            var sources = commercials.linkedCommercials[0].sources;
+
+            //Set
+            var commercials = $(".selector").igVideoPlayer("option", "commercials");
+            commercials.linkedCommercials[0].sources = ["http://quince.infragistics.com/"];
+                    ]]></codeSamples>
+            </option>
+            <option name="startTime" type="number" defValue="10">
+              <description>リンクされたビデオ内でコマーシャルを再生する必要がある秒を取得または設定します。</description>
+              <codeSamples>
+            <![CDATA[ 
+            //Initialize
+            $(".selector").igVideoPlayer({
+            	commercials: {
+					linkedCommercials: [
+					{
+					    sources: [
+ 								"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.h264.mp4",
+  							"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.webmvp8.webm",
+  							"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.theora.ogv"
+ 							],
+						startTime: 20,
+						title: "Quince Presentation p1",
+						link: "http://quince.infragistics.com/"
+					}]
+				}
+            });
+            
+            //Get
+            var commercials = $(".selector").igVideoPlayer("option", "commercials");
+            var startTime = commercials.linkedCommercials[0].startTime;
+
+            //Set
+            var commercials = $(".selector").igVideoPlayer("option", "commercials");
+            commercials.linkedCommercials[0].startTime = 20;
+                  ]]></codeSamples>
+            </option>
+            <option name="title" type="string" defValue="">
+              <description>リンクされたコマーシャル ブックマークのツールチップを取得または設定します。</description>
+              <codeSamples>
+            <![CDATA[  
+            //Initialize
+            $(".selector").igVideoPlayer({
+            	commercials: {
+					linkedCommercials: [
+					{
+					    sources: [
+ 								"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.h264.mp4",
+  							"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.webmvp8.webm",
+  							"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.theora.ogv"
+ 							],
+						startTime: 20,
+						title: "Quince Presentation p1",
+						link: "http://quince.infragistics.com/"
+					}]
+				}
+            });
+
+            //Get
+            var commercials = $(".selector").igVideoPlayer("option", "commercials");
+            var title = commercials.linkedCommercials[0].title;
+
+            //Set
+            var commercials = $(".selector").igVideoPlayer("option", "commercials");
+            commercials.linkedCommercials[0].title = "Quince Presentation p1";
+                  ]]></codeSamples>
+            </option>
+          </children>
+        </option>
+        <option name="showBookmarks" type="bool" defValue="true">
+          <description>コマーシャルの場所を表示するかどうかを取得または設定します。</description>
+          <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igVideoPlayer({
+            	commercials: {
+                    showBookmarks: false					
+				}
+            });
+            
+            //Get
+            var commercials = $(".selector").igVideoPlayer("option", "commercials");
+            var showBookmarks = commercials.linkedCommercials.showBookmarks;          
+            
+            //Set
+            var commercials = $(".selector").igVideoPlayer("option", "commercials");
+            commercials.linkedCommercials.showBookmarks = false;
+            ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="fullscreen" type="bool" defValue="false">
+      <description>ビデオ プレーヤーを全画面表示にするかどうかを取得または設定します。これは純粋な全画面表示ではありません。ブラウザーがそれを許可しないためです。コントロールの幅と高さを 100% に設定するだけです。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igVideoPlayer({
+            	fullscreen:true
+            });
+            
+            //Get
+            var fullScreen = $(".selector").igVideoPlayer("option", "fullscreen");
+
+            //Set
+            $(".selector").igVideoPlayer("option", "fullscreen", true);               
+          ]]></codeSamples>
+    </option>
+    <option name="height" type="enumeration" defValue="null">
+      <description>コントロールの高さを取得または設定します。null の場合、他の高さが定義されていない場合 (デフォルト)、データがフィットするよう伸縮します。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igVideoPlayer({
+                width: 600,
+				height: 400
+            });
+            
+            //Get
+            var height = $(".selector").igVideoPlayer("option", "height");
+
+            //Set
+            $(".selector").igVideoPlayer("option", "height", 450);
+          ]]></codeSamples>
+    </option>
+    <option name="loop" type="bool" defValue="false">
+      <description>ビデオの終了後、ビデオを再度開始するかどうかを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igVideoPlayer({
+                loop: true
+            });
+            
+            //Get
+            var loop = $(".selector").igVideoPlayer("option", "loop");
+
+            //Set
+            $(".selector").igVideoPlayer("option", "loop", true);    
+      ]]></codeSamples>
+    </option>
+    <option name="muted" type="bool" defValue="false">
+      <description>ビデオの音量をミュートにするかどうかを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igVideoPlayer({
+                muted: true
+            });
+            
+            //Get
+            var muted = $(".selector").igVideoPlayer("option", "muted");
+
+            //Set
+            $(".selector").igVideoPlayer("option", "muted", true);              
+      ]]></codeSamples>
+    </option>
+    <option name="posterUrl" type="string" defValue="">
+      <description>ビデオ データがない場合、表示する画像への URL を取得または設定します。</description>
+      <codeSamples>
+                  <![CDATA[  
+                //Initialize
+                $(".selector").igVideoPlayer({
+				    posterUrl: "http://www.igniteui.com/images/samples/video-player/quince-intro-1.png"
+                });
+                
+                //Get
+                var url = $(".selector").igVideoPlayer("option", "posterUrl");
+
+                //Set
+                $(".selector").igVideoPlayer("option", "posterUrl", "http://www.igniteui.com/images/samples/video-player/quince-intro-1.png");                   
+      ]]></codeSamples>
+    </option>
+    <option name="preload" type="bool" defValue="false">
+      <description>ビデオ期間の読み込み初期データをプリロードするかどうかを取得または設定します。True の場合、ビデオのバッファリングを開始する場合もありますが、特定のブラウザーの実装によって異なります。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igVideoPlayer({
+                preload: true
+            });
+            
+            //Get
+            var preload = $(".selector").igVideoPlayer("option", "preload");
+
+            //Set
+            $(".selector").igVideoPlayer("option", "preload", true);            
+      ]]></codeSamples>
+    </option>
+    <option name="progressLabelFormat" type="string" defValue="${currentTime} / ${duration}">
+      <description>ビデオの進行状況ラベルの形式を取得または設定します。${currentTime} で現在の再生位置を表し、${duration} でビデオの期間を表す必要があります。</description>
+      <codeSamples><![CDATA[  
+            //Initialize
+            $(".selector").igVideoPlayer({
+                progressLabelFormat:"Time=${currentTime} / Total=${duration}"
+            });
+            
+            //Get
+            var labelFormat = $(".selector").igVideoPlayer("option", "progressLabelFormat");
+
+            //Set
+            $(".selector").igVideoPlayer("option", "progressLabelFormat", "Time=${currentTime} / Total=${duration}");
+          ]]></codeSamples>
+    </option>
+    <option name="relatedVideos" type="array" elementType="object" defValue="[]">
+      <description>ビデオ再生が終了したときに表示される関連ビデオの配列を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igVideoPlayer({
+      			relatedVideos: [
+					{
+						imageUrl: "http://www.soundbg.com/uploads/articles/d2b3270a_th.jpg",
+						title: "Some cool skype video.",
+						width: "80px",
+						height: "80px",
+						sources: ["http://medias.jilion.com/sublimevideo/dartmoor.mov", 
+                        "http://medias.jilion.com/sublimevideo/dartmoor.mp4",
+                        "http://medias.jilion.com/sublimevideo/dartmoor.webm",
+                        "http://medias.jilion.com/sublimevideo/dartmoor.ogv"
+						]
+					},
+					{
+						imageUrl: "http://tweetmeme.s3.amazonaws.com/thumbs/375968078.jpg",
+						title: "Bick buck bunny.",
+						width: "80px",
+						height: "80px",
+						sources: ["http://snapshot.opera.com/resources/BigBuckBunny.ogv", 
+                        "http://snapshot.opera.com/resources/BigBuckBunny.mp4",
+                        "http://snapshot.opera.com/resources/BigBuckBunny.webm"
+						]
+					}
+				]
+            });
+            
+            //Get
+            var relatedVids = $(".selector").igVideoPlayer("option", "relatedVideos");
+            
+            //Set
+            var relatedVids = [
+                {
+						imageUrl: "http://www.soundbg.com/uploads/articles/d2b3270a_th.jpg",
+						title: "Some cool skype video.",
+						width: "80px",
+						height: "80px",
+						sources: ["http://medias.jilion.com/sublimevideo/dartmoor.mov", 
+                        "http://medias.jilion.com/sublimevideo/dartmoor.mp4",
+                        "http://medias.jilion.com/sublimevideo/dartmoor.webm",
+                        "http://medias.jilion.com/sublimevideo/dartmoor.ogv"
+						]                
+                }
+            ];
+            
+            $(".selector").igVideoPlayer("option", "relatedVideos", relatedVids);
+      ]]></codeSamples>
+      <children>
+        <option name="css" type="string" defValue="null">
+          <description>関連するビデオ要素に適用されるカスタム CSS クラスを取得または設定します。</description>
+          <codeSamples><![CDATA[  
+            //Initialize
+            $(".selector").igVideoPlayer({
+      			relatedVideos: [
+					{
+						imageUrl: "http://www.soundbg.com/uploads/articles/d2b3270a_th.jpg",
+						title: "Some cool skype video.",
+						width: "80px",
+						height: "80px",
+                        css: "relatedVideosCss",
+						sources: ["http://medias.jilion.com/sublimevideo/dartmoor.mov", 
+                        "http://medias.jilion.com/sublimevideo/dartmoor.mp4",
+                        "http://medias.jilion.com/sublimevideo/dartmoor.webm",
+                        "http://medias.jilion.com/sublimevideo/dartmoor.ogv"
+						]
+					}
+				]
+            });
+          ]]></codeSamples>
+        </option>
+        <option name="height" type="number" defValue="null">
+          <description>関連するビデオ画像の高さを取得または設定します。</description>
+          <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igVideoPlayer({
+      			relatedVideos: [
+					{
+						imageUrl: "http://www.soundbg.com/uploads/articles/d2b3270a_th.jpg",
+						title: "Some cool skype video.",
+						width: "80px",
+						height: "80px",
+						sources: ["http://medias.jilion.com/sublimevideo/dartmoor.mov", 
+                        "http://medias.jilion.com/sublimevideo/dartmoor.mp4",
+                        "http://medias.jilion.com/sublimevideo/dartmoor.webm",
+                        "http://medias.jilion.com/sublimevideo/dartmoor.ogv"
+						]
+					}
+				]
+            });  
+            ]]></codeSamples>
+        </option>
+        <option name="imageUrl" type="string" defValue="">
+          <description>関連するビデオ画像の URL を取得または設定します。</description>
+          <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igVideoPlayer({
+      			relatedVideos: [
+					{
+						imageUrl: "http://www.soundbg.com/uploads/articles/d2b3270a_th.jpg",
+						title: "Some cool skype video.",
+						width: "80px",
+						height: "80px",
+						sources: ["http://medias.jilion.com/sublimevideo/dartmoor.mov", 
+                        "http://medias.jilion.com/sublimevideo/dartmoor.mp4",
+                        "http://medias.jilion.com/sublimevideo/dartmoor.webm",
+                        "http://medias.jilion.com/sublimevideo/dartmoor.ogv"
+						]
+					}
+				]
+            });
+            ]]></codeSamples>
+        </option>
+        <option name="link" type="string" defValue="">
+          <description>関連するビデオを再生するページへのリンクを取得または設定します。新しいウィンドウで開きます。ソースもある場合は、リンク プロパティが優先されます。</description>
+          <codeSamples><![CDATA[  
+            //Initialize
+            $(".selector").igVideoPlayer({
+      			relatedVideos: [
+					{
+						imageUrl: "http://www.soundbg.com/uploads/articles/d2b3270a_th.jpg",
+						title: "Some cool skype video.",
+						width: "80px",
+						height: "80px",
+                        link: "http://medias.jilion.com/sublimevideo/dartmoor.mp4"
+					}
+				]
+            });          
+          ]]></codeSamples>
+        </option>
+        <option name="sources" type="array" elementType="object" defValue="[]">
+          <description>関連するビデオのソースを取得または設定します。</description>
+          <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igVideoPlayer({
+      			relatedVideos: [
+					{
+						imageUrl: "http://www.soundbg.com/uploads/articles/d2b3270a_th.jpg",
+						title: "Some cool skype video.",
+						width: "80px",
+						height: "80px",
+						sources: ["http://medias.jilion.com/sublimevideo/dartmoor.mov", 
+                        "http://medias.jilion.com/sublimevideo/dartmoor.mp4",
+                        "http://medias.jilion.com/sublimevideo/dartmoor.webm",
+                        "http://medias.jilion.com/sublimevideo/dartmoor.ogv"
+						]
+					}
+				]
+            });  
+            ]]></codeSamples>
+        </option>
+        <option name="title" type="string" defValue="">
+          <description>ビデオのタイトルを取得または設定します。</description>
+          <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igVideoPlayer({
+      			relatedVideos: [
+					{
+						imageUrl: "http://www.soundbg.com/uploads/articles/d2b3270a_th.jpg",
+						title: "Some cool skype video.",
+						width: "80px",
+						height: "80px",
+						sources: ["http://medias.jilion.com/sublimevideo/dartmoor.mov", 
+                        "http://medias.jilion.com/sublimevideo/dartmoor.mp4",
+                        "http://medias.jilion.com/sublimevideo/dartmoor.webm",
+                        "http://medias.jilion.com/sublimevideo/dartmoor.ogv"
+						]
+					}
+				]
+            });  
+            ]]></codeSamples>
+        </option>
+        <option name="width" type="number" defValue="null">
+          <description>関連するビデオ画像の幅を取得または設定します。</description>
+          <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igVideoPlayer({
+      			relatedVideos: [
+					{
+						imageUrl: "http://www.soundbg.com/uploads/articles/d2b3270a_th.jpg",
+						title: "Some cool skype video.",
+						width: "80px",
+						height: "80px",
+						sources: ["http://medias.jilion.com/sublimevideo/dartmoor.mov", 
+                        "http://medias.jilion.com/sublimevideo/dartmoor.mp4",
+                        "http://medias.jilion.com/sublimevideo/dartmoor.webm",
+                        "http://medias.jilion.com/sublimevideo/dartmoor.ogv"
+						]
+					}
+				]
+            });  
+            ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="showSeekTime" type="bool" defValue="true">
+      <description>ビデオのプログレス バー上でマウスをホバーするときに、コントロール シーク ツール チップを表示するかどうかを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igVideoPlayer({
+			showSeekTime: false
+        });
+        
+        //Get
+        var showTime = $(".selector").igVideoPlayer("option", "showSeekTime");
+
+        //Set
+        $(".selector").igVideoPlayer("option", "showSeekTime", false);             
+        ]]></codeSamples>
+    </option>
+    <option name="sources" type="array" elementType="object" defValue="[]">
+      <description>選択するビデオ ソースのリストを取得または設定します。コントロールによって、最適なコーデック/フォーマットが自動的に検出されます。サポートされるタイプは、ブラウザーによって異なり、mov、mp4、webm、ogg のいずれかです。</description>
+      <codeSamples>
+                <![CDATA[ 
+            //Initialize
+            $(".selector").igVideoPlayer({
+            	sources: [
+                    "http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.h264.mp4",
+        						"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.webmvp8.webm",
+ 				        		"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.theora.ogv" 
+                ]                                    
+            });      
+            
+            //Get
+            var sources = $(".selector").igVideoPlayer("option", "sources");
+
+            //Set
+            $(".selector").igVideoPlayer("option", "sources", ["http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.h264.mp4",
+  					"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.webmvp8.webm",
+ 	  				"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.theora.ogv" ]);
+            ]]></codeSamples>
+    </option>
+    <option name="title" type="string" defValue="">
+      <description>ビデオのタイトルを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igVideoPlayer({
+				title: "Ignite UI"
+        });
+        
+        //Get
+        var title = $(".selector").igVideoPlayer("option", "title");
+
+        //Set
+        $(".selector").igVideoPlayer("option", "title", "Ignite UI");        
+        ]]></codeSamples>
+    </option>
+    <option name="volume" type="number" defValue="0.5">
+      <description>ビデオの音量を取得または設定します。0.0 から 1.0 の間で設定できます。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igVideoPlayer({
+				volume: 0.3
+        });
+        
+        //Get
+        var volLevel = $(".selector").igVideoPlayer("option", "volume");
+
+        //Set
+        $(".selector").igVideoPlayer("option", "volume", 0.3); 
+        ]]></codeSamples>
+    </option>
+    <option name="volumeAutohideDelay" type="number" defValue="1000">
+      <description>音量スライダーの自動非表示の遅延時間を取得または設定します。Infragistics 再生コントロールを使用する場合のみの設定です。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igVideoPlayer({
+				volumeAutohideDelay: 1500
+        });
+        
+        //Get
+        var delay = $(".selector").igVideoPlayer("option", "volumeAutohideDelay");
+
+        //Set
+        $(".selector").igVideoPlayer("option", "volumeAutohideDelay", 1500); 
+        ]]></codeSamples>
+    </option>
+    <option name="width" type="enumeration" defValue="null">
+      <description>コントロールの幅を取得または設定します。null の場合、他の高さが定義されていない場合 (デフォルト)、データがフィットするよう伸縮します。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igVideoPlayer({
+                width: 600,
+				height: 400
+            });
+            
+            //Get
+            var width = $(".selector").igVideoPlayer("option", "width");
+
+            //Set
+            $(".selector").igVideoPlayer("option", "width", 600);
+          ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="bannerClick" cancel="false">
+      <description>バナーがクリックされると発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.bannerElement を使用して、DOM から banner HTML 要素を取得します。</description>
+      <codeSamples><![CDATA[
+		    //Delegate
+		    $(document).delegate(".selector", "igvideoplayerbannerclick", function (evt, ui) {
+			    //return the clicked banner element
+			    ui.bannerElement;
+		    });
+			
+		    //Initialize
+            $(".selector").igVideoPlayer({
+                bannerClick: function (evt, ui) {...}
+            });
+          ]]></codeSamples>
+    </event>
+    <event name="bannerHidden" cancel="false">
+      <description>バナーが非表示にされると発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.index を使用して、banners 配列からバナー インデックスを取得します。<![CDATA[<br/>]]>			ui.banner を使用して、banners 配列からバナー オブジェクトを取得します。<![CDATA[<br/>]]>			ui.bannerElement を使用して、DOM から banner HTML 要素を取得します。</description>
+      <codeSamples><![CDATA[  
+		    //Delegate
+		    $(document).delegate(".selector", "igvideoplayerbannerhidden", function (evt, ui) {
+			    //return the banner index in the banners array
+			    ui.index;
+			    //return the banner object from the banners array
+			    ui.banner;
+			    //return the banner html element in the DOM
+			    ui.bannerElement;
+		    });
+			
+		    //Initialize
+            $(".selector").igVideoPlayer({
+                bannerHidden: function (evt, ui) {...}
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="bannerVisible" cancel="false">
+      <description>再生バナー表示イベントの名前を定義します。バナーが表示されるときに発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.index を使用して、banners 配列からバナー インデックスを取得します。<![CDATA[<br/>]]>			ui.banner を使用して、banners 配列からバナー オブジェクトを取得します。<![CDATA[<br/>]]>			ui.bannerElement を使用して、DOM から banner HTML 要素を取得します。</description>
+      <codeSamples><![CDATA[  
+			//Delegate
+			$(document).delegate(".selector", "igvideoplayerbannervisible", function (evt, ui) {
+				//return the banner index in the banners array
+				ui.index;
+				//return the banner object from the banners array
+				ui.banner;
+				//return the banner html element in the DOM
+				ui.bannerElement;
+			});
+			
+			//Initialize
+            $(".selector").igVideoPlayer({
+                bannerVisible: function (evt, ui) {...}
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="bookmarkClick" cancel="false">
+      <description>ブックマークがクリックされると発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.bookmark を使用して、bookmarks 配列からブックマーク オブジェクトを取得します。<![CDATA[<br/>]]>			ui.bookmarkElement を使用して、DOM から HTML 要素を取得します。</description>
+      <codeSamples><![CDATA[  
+			//Delegate
+			$(document).delegate(".selector", "igvideoplayerbookmarkclick", function (evt, ui) {
+				//return the bookmark object from the bookmarks array
+				ui.bookmark;
+				//return bookmark html element in the DOM
+				ui.bookmarkElement;
+			});
+			
+			//Initialize
+            $(".selector").igVideoPlayer({
+                bookmarkClick: function (evt, ui) {...}
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="bookmarkHit" cancel="false">
+      <description>ブックマークがクリックされると発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.source を使用して、再生ビデオの URL を取得します。<![CDATA[<br/>]]>			ui.bookmark を使用して、bookmarks 配列からブックマーク オブジェクトを取得します。<![CDATA[<br/>]]>			ui.bookmarkElement を使用して、DOM から HTML 要素を取得します。</description>
+      <codeSamples><![CDATA[  
+			//Delegate
+			$(document).delegate(".selector", "igvideoplayerbookmarkhit", function (evt, ui) {
+				//return the url of the playing video (the one that is used from the sources array)
+				ui.source;
+				//return the bookmark object from the bookmarks array
+				ui.bookmark;
+				//return bookmark html element in the DOM
+				ui.bookmarkElement;
+			});
+			
+			//Initialize
+            $(".selector").igVideoPlayer({
+                bookmarkHit: function (evt, ui) {...}
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="browserNotSupported" cancel="false">
+      <description>ブラウザーが HTML 5 ビデオをサポートしていない場合に発生します。</description>
+      <codeSamples><![CDATA[  
+			//Initialize
+            $(".selector").igVideoPlayer({
+                browserNotSupported: function (evt, ui) {...}
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="buffering" cancel="false">
+      <description>データのチャンクがバッファーされたときに発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.source を使用して、再生ビデオの URL を取得します。<![CDATA[<br/>]]>			ui.buffered を使用して、バファリングのパーセンテージを取得します。</description>
+      <codeSamples><![CDATA[  
+			//Delegate
+			$(document).delegate(".selector", "igvideoplayerbuffering", function (evt, ui) {
+				//return the url of the playing video (the one that is used from the sources array)
+				ui.source;
+				//return the buffering precentage
+				ui.buffered;
+			});
+
+			//Initialize
+            $(".selector").igVideoPlayer({
+                buffering: function (evt, ui) {...}
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="ended" cancel="false">
+      <description>ビデオの終了時に発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.source を使用して、再生ビデオの URL を取得します。<![CDATA[<br/>]]>			ui.duration を使用して、ビデオの期間 (秒) を取得します。</description>
+      <codeSamples><![CDATA[  
+			//Delegate
+			$(document).delegate(".selector", "igvideoplayerended", function (evt, ui) {
+				//return the url of the playing video (the one that is used from the sources array)
+				ui.source;
+				//return the duration of the video in seconds
+				ui.duration;
+			});
+
+			//Initialize
+            $(".selector").igVideoPlayer({
+                ended: function (evt, ui) {...}
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="enterFullScreen" cancel="true">
+      <description>igVideoPlayer が全画面表示モードに入るときに発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.source を使用して、再生ビデオの URL を取得します。</description>
+      <codeSamples><![CDATA[  
+			//Delegate
+			$(document).delegate(".selector", "igvideoplayerenterfullscreen", function (evt, ui) {
+				//return the url of the playing video (the one that is used from the sources array)
+				ui.source;
+			});
+
+			//Initialize
+            $(".selector").igVideoPlayer({
+                enterFullScreen: function (evt, ui) {...}
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="exitFullScreen" cancel="true">
+      <description>igVideoPlayer が全画面表示モードから終了するときに発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.source を使用して、再生ビデオの URL を取得します。</description>
+      <codeSamples><![CDATA[  
+	        //Delegate
+	        $(document).delegate(".selector", "igvideoplayerexitfullscreen", function (evt, ui) {
+		        //return the url of the playing video (the one that is used from the sources array)
+		        ui.source;
+	        });
+
+	        //Initialize
+            $(".selector").igVideoPlayer({
+                exitFullScreen: function (evt, ui) {...}
+            });
+
+      ]]></codeSamples>
+    </event>
+    <event name="paused" cancel="false">
+      <description>ビデオが一時停止されると発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.source を使用して、再生ビデオの URL を取得します。<![CDATA[<br/>]]>			ui.duration を使用して、ビデオの期間 (秒) を取得します。</description>
+      <codeSamples><![CDATA[  
+			//Delegate
+			$(document).delegate(".selector", "igvideoplayerpaused", function (evt, ui) {
+				//return the url of the playing video (the one that is used from the sources array)
+				ui.source;
+				//return the duration of the video
+				ui.duration;
+			});
+
+			//Initialize
+            $(".selector").igVideoPlayer({
+                paused: function (evt, ui) {...}
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="playing" cancel="false">
+      <description>ビデオが再生するときに発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.source を使用して、再生ビデオの URL を取得します。<![CDATA[<br/>]]>			ui.duration を使用して、ビデオの期間 (秒) を取得します。</description>
+      <codeSamples><![CDATA[  
+			//Delegate
+			$(document).delegate(".selector", "igvideoplayerplaying", function (evt, ui) {
+				//return the url of the playing video (the one that is used from the sources array)
+				ui.source;
+				//return the duration of the video
+				ui.duration;
+			});
+
+			//Initialize
+            $(".selector").igVideoPlayer({
+                playing: function (evt, ui) {...}
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="progress" cancel="false">
+      <description>ビデオが再生位置に進むと発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.source を使用して、再生ビデオの URL を取得します。<![CDATA[<br/>]]>			ui.currentTime を使用して、イベントが発生したビデオの現在の位置を取得します。<![CDATA[<br/>]]>			ui.duration を使用して、ビデオの期間 (秒) を取得します。</description>
+      <codeSamples><![CDATA[  
+			//Delegate
+			$(document).delegate(".selector", "igvideoplayerprogress", function (evt, ui) {
+				//return the url of the playing video (the one that is used from the sources array)
+				ui.source;
+				//return the current time(current position) in the video at which the event was fired
+				ui.currentTime;
+				//return the duration of the video
+				ui.duration;
+			});
+
+			//Initialize
+            $(".selector").igVideoPlayer({
+                progress: function (evt, ui) {...}
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="relatedVideoClick" cancel="true">
+      <description>関連ビデオがクリックされたときに発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.relatedVideo  を使用して、relatedVideos 配列から relatedVideo オブジェクトを取得します。<![CDATA[<br/>]]>			ui.relatedVideoElement を使用して、DOM から relatedVideo HTML 要素を取得します。</description>
+      <codeSamples><![CDATA[  
+			//Delegate
+			$(document).delegate(".selector", "igvideoplayerrelatedvideoclick", function (evt, ui) {
+				//return the relatedVideo object from the relatedVideos array
+				ui.relatedVideo;
+				//return relatedVideo html element in the DOM
+				ui.relatedVideoElement;
+			});
+
+			//Initialize
+            $(".selector").igVideoPlayer({
+                relatedVideoClick: function (evt, ui) {...}
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="waiting" cancel="false">
+      <description>igVideoPlayer がサーバーからのデータを待っているときに発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.source を使用して、再生ビデオの URL を取得します。<![CDATA[<br/>]]>			ui.currentTime を使用して、イベントが発生したビデオの現在の位置を取得します。<![CDATA[<br/>]]>			ui.duration を使用して、ビデオの期間 (秒) を取得します。</description>
+      <codeSamples><![CDATA[  
+			//Delegate
+			$(document).delegate(".selector", "igvideoplayerwaiting", function (evt, ui) {
+				//return the url of the playing video (the one that is used from the sources array)
+				ui.source;
+				//return the current time(current position) in the video at which the event was fired
+				ui.currentTime;
+				//return the duration of the video
+				ui.duration;
+			});
+
+			//Initialize
+            $(".selector").igVideoPlayer({
+                waiting: function (evt, ui) {...}
+            });
+      ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="activeVideoClass" value="ui-igplayer-active-video">コントロールが有効なときにメイン ビデオに適用される CSS クラスを取得または設定します。</class>
+    <class name="adBookmarkClass" value="ui-igplayer-ad-bookmark">組み込みコマーシャル ブックマークに適用される CSS クラスを取得または設定します。</class>
+    <class name="adMsgClass" value="ui-igplayer-ad-msg">再開ビデオ メッセージ範囲に適用される CSS クラスを取得または設定します。</class>
+    <class name="adMsgCloseClass" value="ui-igplayer-ad-msg-close">再開ビデオ メッセージ閉じるボタンに適用される CSS クラスを取得または設定します。</class>
+    <class name="adMsgCloseIconClass" value="ui-icon-close">再開ビデオ メッセージ閉じるボタンに適用される CSS クラスを取得または設定します。</class>
+    <class name="adMsgContainerClass" value="ui-igplayer-ad-msg-container">再開ビデオ メッセージ コンテナーに適用される CSS クラスを取得または設定します。</class>
+    <class name="bannerClass" value="ui-igplayer-banner ui-corner-all">バナー コンテナー dv に適用される CSS クラスを取得または設定します。</class>
+    <class name="bannerCloseClass" value="ui-igplayer-banner-close">バナー閉じるボタンに適用される CSS クラスを取得または設定します。</class>
+    <class name="bannerCloseIconClass" value="ui-icon-close">バナー閉じるアイコンに適用される CSS クラスを取得または設定します。</class>
+    <class name="bannerContainerClass" value="ui-igplayer-banner-container">バナー コンテナー dv に適用される CSS クラスを取得または設定します。</class>
+    <class name="baseClasses" value="ui-widget ui-igplayer">ウィジェット ベース CSS クラスを取得または設定します。</class>
+    <class name="bookmarkActiveItemClass" value="ui-igplayer-bookmark-active-item">ブックマーク領域にアクティブなブックマーク項目を表示する CSS クラスを取得または設定します。</class>
+    <class name="bookmarkContainerClass" value="ui-widget ui-igplayer-bookmark-container">ブックマーク コンテナー DIV に適用される CSS クラスを取得または設定します。</class>
+    <class name="bookmarkContainerHeaderClass" value="ui-widget-header ui-igplayer-bookmark-header">ブックマーク ヘッダー コンテナーに適用される CSS クラスを取得または設定します。</class>
+    <class name="bookmarkItemDisabledClass" value="ui-igplayer-bookmark-item-disabled">ブックマーク領域の項目が無効な場合にブックマーク リスト項目に適用される CSS クラスを取得または設定します。</class>
+    <class name="bookmarkItemTimeClass" value="ui-igplayer-bookmark-item-time">ブックマーク領域に日時を表示するブックマーク リスト項目に適用される CSS クラスを取得または設定します。</class>
+    <class name="bookmarkItemTitleClass" value="ui-igplayer-bookmark-item-title">ブックマーク領域に件名を表示するブックマーク リスト項目に適用される CSS クラスを取得または設定します。</class>
+    <class name="bookmarkListClass" value="ui-widget-content ui-igplayer-bookmark-list">ブックマーク領域のブックマーク リスト項目に適用される CSS クラスを取得または設定します。</class>
+    <class name="centerPauseButtonClass" value="ui-igplayer-centerplaybutton-pause">センター一時停止ボタンに適用される CSS クラスを取得または設定します。</class>
+    <class name="centerPlayButtonClass" value="ui-igplayer-centerplaybutton-play">センター再生停止ボタンに適用される CSS クラスを取得または設定します。</class>
+    <class name="centerPlayButtonIconClass" value="ui-igplayer-centerplaybutton-icon">センター再生ボタンに適用される CSS クラスを取得または設定します。</class>
+    <class name="controlsClass" value="ui-widget-header ui-igplayer-controls">プレーヤー コントロール CSS クラスを取得または設定します。</class>
+    <class name="controlsHideClass" value="ui-igplayer-controls-hide">コントロール非表示 CSS クラスを取得または設定します。コントロール自動非表示に適用されます。</class>
+    <class name="fullScreenClass" value="ui-igplayer-fullscreen-button">再生コントロールの全画面ボタンに適用される CSS クラスを取得または設定します。</class>
+    <class name="fullScreenIconClass" value="ui-icon ui-igbutton-icon ui-icon-arrow-4-diag">全画面ボタン アイコンに適用される CSS クラスを取得または設定します。</class>
+    <class name="linkedBookmarkClass" value="ui-igplayer-linked-bookmark">リンク コマーシャル ブックマークに適用される CSS クラスを取得または設定します。</class>
+    <class name="playButtonClass" value="ui-igplayer-playbutton">再生コントロールの再生ボタンに適用される CSS クラスを取得または設定します。</class>
+    <class name="progressBarClass" value="ui-igplayer-progressbar ui-corner-all">再生コントロールのスライダー ウィジェットに適用される CSS クラスを取得または設定します。</class>
+    <class name="progressLabelClass" value="ui-igplayer-progresslabel">再生コントロールの進行状況ラベルに適用される CSS クラスを取得または設定します。</class>
+    <class name="relatedVideoBarClass" value="ui-igplayer-related-video-bar">再生および全画面ボタンを含む関連ビデオボタン領域に適用される CSS クラスを取得または設定します。</class>
+    <class name="relatedVideoClass" value="ui-igplayer-related-video">関連ビデオ要素に適用される CSS クラスを取得または設定します。</class>
+    <class name="relatedVideoFirstClass" value="ui-igplayer-related-video-first">最初の関連ビデオ要素に適用される CSS クラスを取得または設定します。</class>
+    <class name="relatedVideoHoverClass" value="ui-igplayer-related-video-hover">関連ビデオ ホバーに適用される CSS クラスを取得または設定します。</class>
+    <class name="relatedVideoLastClass" value="ui-igplayer-related-video-last">最後の関連ビデオ要素に適用される CSS クラスを取得または設定します。</class>
+    <class name="relatedVideoReplayClass" value="ui-igplayer-related-video-replay">関連ビデオ領域の再生ボタンに適用される CSS クラスを取得または設定します。</class>
+    <class name="relatedVideoReplayIconClass" value="ui-icon-arrowrefresh-1-s">再生ボタン アイコンに適用される CSS クラスを取得または設定します。</class>
+    <class name="relatedVideosContainerClass" value="ui-igplayer-related-video-container">関連ビデオ コンテナー クラスに適用される CSS クラスを取得または設定します。</class>
+    <class name="relatedVideoScrollLeftClass" value="ui-igplayer-related-scroller-left">左スクロール ボタンに適用される CSS クラスを取得または設定します。</class>
+    <class name="relatedVideoScrollLeftIconClass" value="ui-icon-triangle-1-w">左スクロール ボタン アイコンに適用される CSS クラスを取得または設定します。</class>
+    <class name="relatedVideoScrollListClass" value="ui-igplayer-related-list">関連ビデオ リストに適用される CSS クラスを取得または設定します。</class>
+    <class name="relatedVideoScrollRightClass" value="ui-igplayer-related-scroller-right">関連ビデオの右スクロール ボタンに適用される CSS クラスを取得または設定します。</class>
+    <class name="relatedVideoScrollRightIconClass" value="ui-icon-triangle-1-e">スクロール ボタンの右アイコンに適用される CSS クラスを取得または設定します。</class>
+    <class name="relatedVideosHeaderClass" value="ui-igplayer-related-video-header">関連ビデオ ヘッダー クラスに適用される CSS クラスを取得または設定します。</class>
+    <class name="relatedVideosOuterContainerClass" value="ui-igplayer-related-video-outer-container">関連ビデオ コンテナー クラスに適用される CSS クラスを取得または設定します。</class>
+    <class name="seekTooltipClass" value="ui-igplayer-seektooltip">検索ツールチップに適用される CSS クラスを取得または設定します。</class>
+    <class name="unsupportedBrowserClass" value="ui-html5-non-html5-supported-message ui-helper-clearfix">プレーヤーがHTML 5 をサポートしていないブラウザーで開かれたときに表示されるスパン要素に適用されるクラスを取得または設定します。</class>
+    <class name="unsupportedVideoSourceClass" value="ui-igplayer-not-supported-video-source">ビデオ ソースがサポートされていないときに表示されるアンカー要素に適用される CSS クラスを取得または設定します。</class>
+    <class name="unsupportedVideoSourceIconClass" value="ui-igplayer-not-supported-video-source-icon">サポートされないビデオ ソース アイコンを表示するアンカー要素に適用される CSS クラスを取得または設定します。</class>
+    <class name="videoClass" value="ui-igplayer-video">メイン ビデオ要素に適用されるクラスを取得または設定します。</class>
+    <class name="volumeControlClass" value="ui-igplayer-volumecontrol">再生コントロールの音量コントロール ボタンに適用される CSS クラスを取得または設定します。</class>
+    <class name="volumeSliderClass" value="ui-igplayer-volumeslider">再生コントロールの音量スライダーに適用される CSS クラスを取得または設定します。</class>
+    <class name="waitingIndicatorClass" value="ui-igplayer-waiting">バッファー インジケーターに適用される CSS クラスを取得または設定します。</class>
+    <class name="waitingIndicatorIconClass" value="ui-igplayer-waiting-icon">バッファー インジケーター アイコンに適用される CSS クラスを取得または設定します。</class>
+  </classes>
+  <methods>
+    <method name="currentTime">
+      <description>再生中のビデオの現在の時間を取得または設定します。</description>
+      <codeSamples><![CDATA[
+          //Get
+          var currentTime = $(".selector").igVideoPlayer("currentTime");
+          
+          //Set
+          $(".selector").igVideoPlayer("currentTime", 60);
+          ]]></codeSamples>
+      <param name="val" type="number" optional="false">				移動したい再生位置を秒で指定します。</param>
+      <returns returnType="number">				現在の再生位置を返します。</returns>
+    </method>
+    <method name="destroy">
+      <description>ウィジェットを破棄します。</description>
+      <codeSamples><![CDATA[
+          $(".selector").igVideoPlayer("destroy");
+          ]]></codeSamples>
+    </method>
+    <method name="duration">
+      <description>再生中のビデオの現在の再生時間を取得または設定します。期間がロードされていないか、ビデオがライブ ストリームの場合、NaN になることがあります。</description>
+      <codeSamples><![CDATA[ 
+        var duration = $(".selector").igVideoPlayer("duration");      ]]></codeSamples>
+      <returns returnType="number">			.</returns>
+    </method>
+    <method name="ended">
+      <description>現在再生したビデオが終了したかどうかを取得します。</description>
+      <codeSamples><![CDATA[ 
+      var hasEnded = $(".selector").igVideoPlayer("ended"); ]]></codeSamples>
+      <returns returnType="bool">				.</returns>
+    </method>
+    <method name="hideAdMessage">
+      <description>広告メッセージが表示されている場合非表示にします。</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igVideoPlayer("hideAdMessage");]]></codeSamples>
+    </method>
+    <method name="hideBanner">
+      <description>広告バナーが表示されている場合非表示にします。</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igVideoPlayer("hideBanner", 1);]]></codeSamples>
+      <param name="index" type="number" optional="false">				バナー配列からのバナーのインデックスを指定します。</param>
+    </method>
+    <method name="pause">
+      <description>現在の再生中のビデオがある場合、一時停止します。</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igVideoPlayer("pause");]]></codeSamples>
+    </method>
+    <method name="paused">
+      <description>再生中のビデオが一時停止されているかどうかを返します。</description>
+      <codeSamples><![CDATA[ 
+      var isPaused = $(".selector").igVideoPlayer("paused");]]></codeSamples>
+      <returns returnType="bool">				.</returns>
+    </method>
+    <method name="play">
+      <description>現在読み込んでいるビデオがある場合再生します。</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igVideoPlayer("play");]]></codeSamples>
+    </method>
+    <method name="playCommercial">
+      <description>このビデオのリンク コマーシャルを再生します。</description>
+      <codeSamples>
+          <![CDATA[ 
+        var commercial = {
+			sources: [
+ 									"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.h264.mp4",
+ 									"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.webmvp8.webm",
+ 									"http://dl.infragistics.com/pg/2011-1/web/shared/videoplayer/videos/QuinceIntro_Part3_1.theora.ogv"
+ 								],
+			startTime: 20,
+			title: "Quince Presentation p1",
+			link: "http://quince.infragistics.com/"
+		};        
+        
+        $(".selector").igVideoPlayer("playCommercial", commercial);]]></codeSamples>
+      <param name="commercial" type="object" optional="false">				再生するリンク コマーシャル指定します。</param>
+    </method>
+    <method name="resetCommercialsShow">
+      <description>コマーシャルをサイド表示するためにリセットします。</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igVideoPlayer("resetCommercialsShow");]]></codeSamples>
+    </method>
+    <method name="screenshot">
+      <description>現在のビデオ フレームのスクリーンショットを取得します。ページに配置して表示させるキャンバス オブジェクトを返します。これはキャンバスのブラウザー サポートに依存します。</description>
+      <codeSamples><![CDATA[ 
+      var screen = $(".selector").igVideoPlayer("screenshot");]]></codeSamples>
+      <param name="scaleFactor" type="number" optional="true">				スケール係数を 0～1 の間で指定します。</param>
+    </method>
+    <method name="seeking">
+      <description>プレーヤーが新しく再生する場所を検索するかどうかを取得します。</description>
+      <codeSamples><![CDATA[  
+      var seeking = $(".selector").igVideoPlayer("seeking");
+      ]]></codeSamples>
+      <returns returnType="bool">			.</returns>
+    </method>
+    <method name="showBanner">
+      <description>広告バナーがある場合表示します。</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igVideoPlayer("showBanner", 1);
+      ]]></codeSamples>
+      <param name="index" type="number" optional="false">				バナー配列からのバナーのインデックスを指定します。</param>
+    </method>
+    <method name="supportsH264BaselineVideo">
+      <description>現在のブラウザーが H.264 codec をサポートするかどうかを取得します。</description>
+      <codeSamples><![CDATA[ var isSuppored = $(".selector").igVideoPlayer("supportsH264BaselineVideo");]]></codeSamples>
+      <returns returnType="bool">				.</returns>
+    </method>
+    <method name="supportsOggTheoraVideo">
+      <description>現在のブラウザーが Theora codec をサポートするかどうかを取得します。</description>
+      <codeSamples><![CDATA[ var isSuppored = $(".selector").igVideoPlayer("supportsOggTheoraVideo"); ]]></codeSamples>
+      <returns returnType="bool">				.</returns>
+    </method>
+    <method name="supportsVideo">
+      <description>現在のブラウザーがビデオ タグをサポートするかどうかを取得します。</description>
+      <codeSamples><![CDATA[ var isSuppored = $(".selector").igVideoPlayer("supportsVideo"); ]]></codeSamples>
+      <returns returnType="bool">				.</returns>
+    </method>
+    <method name="supportsWebmVideo">
+      <description>現在のブラウザーが WEBM codec をサポートするかどうかを取得します。</description>
+      <codeSamples><![CDATA[ var isSuppored = $(".selector").igVideoPlayer("supportsWebmVideo"); ]]></codeSamples>
+      <returns returnType="bool">				.</returns>
+    </method>
+    <method name="togglePlay">
+      <description>コントロールの再生状態を切り替えます。ビデオが再生中の場合は一時停止、一時停止中の場合は再生します。</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igVideoPlayer("togglePlay");
+      ]]></codeSamples>
+    </method>
+    <method name="widget">
+      <description>ウィジェットがインスタンス化された要因を返します。</description>
+      <codeSamples><![CDATA[
+          var videoPlayer = $(".selector").igVideoPlayer("widget");
+          ]]></codeSamples>
+    </method>
+  </methods>
+</widget>

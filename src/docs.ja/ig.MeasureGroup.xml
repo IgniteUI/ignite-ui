@@ -1,0 +1,92 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.MeasureGroup" version="">
+  <overview>
+    <description>キューブ内のメジャー グループを表します。</description>
+    <screenshot src="images/clear.png" />
+    <codeSamples><![CDATA[
+<!doctype html>
+<html>
+<head>
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Combined Scripts -->
+    <script src="js/infragistics.core.js" type="text/javascript"></script>
+    <script src="js/infragistics.lob.js" type="text/javascript"></script>
+    <script type="text/javascript">
+        $.support.cors = true;                
+        $(function () {
+            var dataSource = new $.ig.OlapXmlaDataSource({
+                serverUrl: "http://sampledata.infragistics.com/olap/msmdpump.dll",
+                catalog: "Adventure Works DW Standard Edition",
+                cube: "Adventure Works"
+            });
+			
+            dataSource.initialize().done(function(metadataTree) {
+                var measureGroup = dataSource.measureGroup();
+                var measureGroups = dataSource.measureGroups();
+                
+                dataSource
+                    .setMeasureGroup(measureGroups[0].uniqueName())
+                    .done(function (metadataTree){
+                        // metadata tree updated to reflect selected measure group structure
+                    });
+            });
+        });            
+    </script>
+</head>
+<body>
+</body>
+</html>
+    ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <link title="igOlapXmlaDataSource の概要" src="http://jp.igniteui.com/help/igolapxmladatasource-overview" />
+      <link title="igOlapFlatDataSource の概要" src="http://jp.igniteui.com/help/igolapflatdatasource-overview" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <methods>
+    <method name="caption">
+      <description>ユーザーにメジャー グループの名前を表示する際に使用されるメジャー グループのキャプションを返します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+      </param>
+      <returns returnType="string">メジャー グループのキャプション。</returns>
+    </method>
+    <method name="catalogName">
+      <description>このメジャー グループが属すカタログの名前を返します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+      </param>
+      <returns returnType="string">このメジャー グループが属すカタログの名前。</returns>
+    </method>
+    <method name="cubeName">
+      <description>このメジャー グループが属すキューブの名前を返します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+      </param>
+      <returns returnType="string">このメジャー グループが属すキューブの名前。</returns>
+    </method>
+    <method name="description">
+      <description>メジャー グループのユーザー フレンドリな説明を返します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+      </param>
+      <returns returnType="string">メジャー グループの説明。</returns>
+    </method>
+    <method name="name">
+      <description>メジャー グループの名前を返します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+      </param>
+      <returns returnType="string">メジャー グループの名前。</returns>
+    </method>
+  </methods>
+</class>

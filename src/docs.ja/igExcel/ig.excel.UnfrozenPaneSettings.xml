@@ -1,0 +1,134 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.UnfrozenPaneSettings" version="">
+  <overview>
+    <description>固定されていないペインがワークシートで整理および使用される方法を制御するクラス。</description>
+    <remarks><![CDATA[<p class="note">
+    <B>注:</B> 固定されたペインと固定されていないペインは同時に使用できないので、ペインが固定されているどうかによって、これらの設定が使用されない、または保存されない場合があります。
+    </p>]]></remarks>
+    <seealsos>
+      <seealso type="ig.excel.DisplayOptions" method="panesAreFrozen" overloadId="0" />
+      <seealso type="ig.excel.FrozenPaneSettings" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="firstColumnInLeftPane" overloadId="0">
+      <description>ワークシートの左ペインの最初の表示可能な列を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    これはワークシートの左ペインのスクロール位置に影響を及ぼし、ワークシートが垂直方向に分割されるかどうかに関係なく使用されます。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[指定した値は有効な列範囲の外です (ワークブックの <a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a> によって 0 から <a href="ig.excel.Workbook.html#options:maxExcelColumnCount">Workbook.maxExcelColumnCount</a> または <a href="ig.excel.Workbook.html#options:maxExcel2007ColumnCount">Workbook.maxExcel2007ColumnCount</a> よりも 1 つ小さい)。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">左ペインの最初の表示可能な列の 0 で始まるインデックス。</returns>
+    </method>
+    <method name="firstColumnInLeftPane" overloadId="1">
+      <description>ワークシートの左ペインの最初の表示可能な列を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    これはワークシートの左ペインのスクロール位置に影響を及ぼし、ワークシートが垂直方向に分割されるかどうかに関係なく使用されます。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[指定した値は有効な列範囲の外です (ワークブックの <a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a> によって 0 から <a href="ig.excel.Workbook.html#options:maxExcelColumnCount">Workbook.maxExcelColumnCount</a> または <a href="ig.excel.Workbook.html#options:maxExcel2007ColumnCount">Workbook.maxExcel2007ColumnCount</a> よりも 1 つ小さい)。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">左ペインの最初の表示可能な列の 0 で始まるインデックス。</returns>
+    </method>
+    <method name="firstRowInTopPane" overloadId="0">
+      <description>ワークシートの上ペインの最初の表示可能な行を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    これはワークシートの上ペインのスクロール位置に影響を及ぼし、ワークシートが水平方向に分割されるかどうかに関係なく使用されます。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[指定した値は有効な行範囲の外です (ワークブックの <a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a> によって 0 から <a href="ig.excel.Workbook.html#options:maxExcelRowCount">Workbook.maxExcelRowCount</a> または <a href="ig.excel.Workbook.html#options:maxExcel2007RowCount">Workbook.maxExcel2007RowCount</a> よりも 1 つ小さい)。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">上ペインの最初の表示可能な行の 0 で始まるインデックス。</returns>
+    </method>
+    <method name="firstRowInTopPane" overloadId="1">
+      <description>ワークシートの上ペインの最初の表示可能な行を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    これはワークシートの上ペインのスクロール位置に影響を及ぼし、ワークシートが水平方向に分割されるかどうかに関係なく使用されます。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[指定した値は有効な行範囲の外です (ワークブックの <a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a> によって 0 から <a href="ig.excel.Workbook.html#options:maxExcelRowCount">Workbook.maxExcelRowCount</a> または <a href="ig.excel.Workbook.html#options:maxExcel2007RowCount">Workbook.maxExcel2007RowCount</a> よりも 1 つ小さい)。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">上ペインの最初の表示可能な行の 0 で始まるインデックス。</returns>
+    </method>
+    <method name="leftPaneWidth" overloadId="0">
+      <description>左ペインの幅をトゥイップで取得します（ポイントの 1/20）。</description>
+      <remarks><![CDATA[<p class="body">
+    値がゼロの場合、左ペインはワークシートの表示可能なすべての領域を占有します。
+    そうでなければ、左ペインは指定した幅を占有し、右ペインはワークシートの残りの領域を占有します。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">指定した幅が有効な幅の範囲（0 から 65535）の外である場合はスローされます。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">左ペインの幅、または水平のペイン分割がなければゼロ。</returns>
+    </method>
+    <method name="leftPaneWidth" overloadId="1">
+      <description>左ペインの幅をトゥイップで設定します（ポイントの 1/20）。</description>
+      <remarks><![CDATA[<p class="body">
+    値がゼロの場合、左ペインはワークシートの表示可能なすべての領域を占有します。
+    そうでなければ、左ペインは指定した幅を占有し、右ペインはワークシートの残りの領域を占有します。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">指定した幅が有効な幅の範囲（0 から 65535）の外である場合はスローされます。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">左ペインの幅、または水平のペイン分割がなければゼロ。</returns>
+    </method>
+    <method name="resetCore">
+      <description>固定されていないペイン設定をデフォルトにリセットします。</description>
+      <remarks><![CDATA[<p class="body">
+    各設定で使用されるデフォルトは、Microsoft Excel が空のワークブックを作成するデフォルトと同じです。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="topPaneHeight" overloadId="0">
+      <description>上ペインの高さをトゥイップで取得します (ポイントの 1/20)。</description>
+      <remarks><![CDATA[<p class="body">
+    値がゼロの場合、上ペインはワークシートの表示可能なすべての領域を占有します。
+    そうでなければ、上ペインは指定した高さを占有し、下ペインはワークシートの残りの領域を占有します。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">指定した高さが有効な高さの範囲（0 から 65535）の外である場合はスローされます。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">上ペインの高さ、または垂直のペイン分割がなければゼロ。</returns>
+    </method>
+    <method name="topPaneHeight" overloadId="1">
+      <description>上ペインの高さをトゥイップで設定します (ポイントの 1/20)。</description>
+      <remarks><![CDATA[<p class="body">
+    値がゼロの場合、上ペインはワークシートの表示可能なすべての領域を占有します。
+    そうでなければ、上ペインは指定した高さを占有し、下ペインはワークシートの残りの領域を占有します。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">指定した高さが有効な高さの範囲（0 から 65535）の外である場合はスローされます。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">上ペインの高さ、または垂直のペイン分割がなければゼロ。</returns>
+    </method>
+  </methods>
+</class>

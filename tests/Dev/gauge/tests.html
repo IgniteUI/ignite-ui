@@ -1,0 +1,1033 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" style="height: 100%">
+<head>
+	<link type="text/css" href="../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.radialGauge.css" rel="stylesheet" />
+	
+	<script type="text/javascript" src="../../../Builds/JavaScript/bower_components/jquery/dist/jquery.js"></script>
+    <script type="text/javascript" src="../../../Builds/JavaScript/bower_components/jquery-ui/jquery-ui.js"></script>
+	<script type="text/javascript" src="../../../Builds/JavaScript/bower_components/jquery-tmpl/jquery.tmpl.js"></script>
+	<link type="text/css" href="../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
+	<script type="text/javascript" src="../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.js"></script>
+	
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.templating.js"></script>
+	
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ext_core.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ext_collections.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ext_ui.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.dv_core.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.dv_geometry.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.dv_opd.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.datachart_core.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.datachart_categorycore.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.datachart_extendedaxes.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.datachart_category.js"></script>
+
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.radialgauge.js"></script>
+	<!--The control source is instrumented and used by the Istnabul to generated code coverage. 
+	To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instrument'. -->
+	<!--<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.radialgauge.js"></script>-->
+	<script type="text/javascript" src="../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.radialgauge.js"></script>
+
+
+    <script type="text/javascript">
+        //Hard-coded initialization values
+        var formatLabelFiredCount = 0, alignLabelFiredCount = 0, maxValue = 10; minValue = 0, interval = 1, labelInterval = 1, width = 500, height = 600;
+        $(function () {
+            var gauge = $("#gauge").igRadialGauge({
+                width: width + "px",
+                height: height + "px",
+                interval: interval,
+                labelInterval: labelInterval,
+                value: 0,
+                centerX: 0.5,
+                centerY: 0.5,
+                minimumValue: minValue,
+                maximumValue: maxValue,
+                formatLabel: function (evt, ui) { formatLabelFiredCount++; },
+                alignLabel: function (evt, ui) { alignLabelFiredCount++; },
+                scaleOversweep: 0,
+                scaleBrush: "lightgrey",
+                scaleStartAngle: 165,
+                scaleEndAngle: 50,
+                scaleSweepDirection: "clockwise",
+                radiusMultiplier: 1
+                /*,
+                needleStartExtent: 0,
+                needleEndExtent: 0.7,
+                tickStartExtent: 0.6,
+                tickEndExtent: 0.65,
+                labelExtent: 0.72,
+                needleShape: "trapezoid",
+                needleBaseFeatureExtent: -0.25,
+                needlePointFeatureExtent: 0.75,
+                needlePivotWidthRatio: 0.01,
+                needlePivotShape: "circle",
+                needlePointFeatureWidthRatio: 0.07,
+                needleBaseFeatureWidthRatio: 0.07,
+                transitionDuration: 0*/
+            });
+
+
+            // Hard-coded expected values
+            var backingShapesOutput = ["fitted", "circular"];
+            var rangeValues = [
+                		[{
+                		    name: "range1",
+                		    startValue: 1,
+                		    endValue: 3,
+                		    outerStartExtent: .64,
+                		    outerEndExtent: .68,
+                		    innerStartExtent: 0.6,
+                		    innerEndExtent: 0.6,
+                		    strokeThickness: 0.8,
+                		    outline: "black",
+                		    brush: "pink"
+                		},
+                		{
+                		    name: "range2",
+                		    startValue: 3,
+                		    endValue: 6,
+                		    outerStartExtent: .68,
+                		    outerEndExtent: .72,
+                		    innerStartExtent: 0.6,
+                		    innerEndExtent: 0.6,
+                		    strokeThickness: 0,
+                		    outline: "black",
+                		    brush: "yellow"
+                		},
+                		{
+                		    name: "range3",
+                		    startValue: 6,
+                		    endValue: 10,
+                		    outerStartExtent: .72,
+                		    outerEndExtent: .76,
+                		    innerStartExtent: 0.6,
+                		    innerEndExtent: 0.6,
+                		    strokeThickness: 0,
+                		    outline: "black",
+                		    brush: "lightgreen"
+                		}
+                		],
+                        [{
+                            name: "range1",
+                            startValue: 2,
+                            endValue: 3,
+                            outerStartExtent: .64,
+                            outerEndExtent: .68,
+                            innerStartExtent: 0.6,
+                            innerEndExtent: 0.6,
+                            strokeThickness: 0.8,
+                            outline: "black",
+                            brush: "maroon"
+                        },
+                		{
+                		    name: "range2",
+                		    startValue: 3,
+                		    endValue: 8,
+                		    outerStartExtent: .68,
+                		    outerEndExtent: .72,
+                		    innerStartExtent: 0.6,
+                		    innerEndExtent: 0.6,
+                		    strokeThickness: 0,
+                		    outline: "black",
+                		    brush: "yellow"
+                		},
+                		{
+                		    name: "range3",
+                		    startValue: 8,
+                		    endValue: 10,
+                		    outerStartExtent: .72,
+                		    outerEndExtent: .76,
+                		    innerStartExtent: 0.6,
+                		    innerEndExtent: 0.6,
+                		    strokeThickness: 0,
+                		    outline: "black",
+                		    brush: "purple"
+                		}
+                        ]
+                ];
+
+            var newRange = {
+                name: "range4",
+                startValue: 9,
+                endValue: 10,
+                outerStartExtent: .76,
+                outerEndExtent: .8,
+                innerStartExtent: 0.6,
+                innerEndExtent: 0.6,
+                strokeThickness: 0,
+                outline: "black",
+                brush: "orange"
+            };
+                        
+            var backingProperties = { backingBrush: "BlanchedAlmond", backingOutline: "purple", backingStrokeThickness: 2, backingOuterExtent: 0.9, backingOversweep: 4, backingCornerRadius: 10, backingInnerExtent: 0.2 };
+            //var backingPropertyNames = ["backingBrush", "backingOutline", "backingStrokeThickness", "backingOuterExtent", "backingOversweep", "backingCornerRadius", "backingInnerExtent"];
+
+            var scaleProperties = { scaleBrush: "lightblue", scaleStartAngle: 140, scaleEndAngle: 30, scaleStartExtent: 0.59, scaleEndExtent: 0.82, scaleOversweep: 0 };
+            //var scalePropertyNames = ["scaleBrush", "scaleStartAngle", "scaleEndAngle", "scaleStartExtent", "scaleEndExtent", "scaleOversweep"];
+            var scaleSweepDirectionOutput = ["counterclockwise","clockwise"];
+
+            var needleProperties = {
+                needleBrush: "red", needleOutline: "blue", needleStartExtent: 0, needleEndExtent: 0.8, needleStartWidthRatio: 0.1, needleEndWidthRatio: 0.1,
+                needleBaseFeatureWidthRatio: 0, needleBaseFeatureExtent: 0, needlePointFeatureWidthRatio: 0, needlePointFeatureExtent: 0, needleStrokeThickness: 0.8,
+                needlePivotWidthRatio: 0, needlePivotInnerWidthRatio: 0, needlePivotBrush: "red", needlePivotOutline: "green", needlePivotStrokeThickness: 1, value: 0
+            };
+
+            var needleShapeProperties = [
+                {
+                    needleShape: "rectangle", needleBrush: "lightgreen", needleOutline: "blue", needleStartExtent: 0, needleEndExtent: 0.8, needleStartWidthRatio: 0.01, needleEndWidthRatio: 0.01,
+                    needleBaseFeatureWidthRatio: 0, needleBaseFeatureExtent: 0, needlePointFeatureWidthRatio: 0, needlePointFeatureExtent: 0, needleStrokeThickness: 0.8,
+                    needlePivotWidthRatio: 0, needlePivotInnerWidthRatio: 0, needlePivotBrush: "red", needlePivotOutline: "green", needlePivotStrokeThickness: 1, value: 0
+                },
+                {
+                    needleShape: "triangle", needleBrush: "lightgreen", needleOutline: "blue", needleStartExtent: 0, needleEndExtent: 0.8, needleStartWidthRatio: 0.01, needleEndWidthRatio: 0.01,
+                    needleBaseFeatureWidthRatio: 0, needleBaseFeatureExtent: 0, needlePointFeatureWidthRatio: 0, needlePointFeatureExtent: 0, needleStrokeThickness: 0.8,
+                    needlePivotWidthRatio: 0, needlePivotInnerWidthRatio: 0, needlePivotBrush: "red", needlePivotOutline: "green", needlePivotStrokeThickness: 1, value: 0
+                },
+                {
+                    needleShape: "needle", needleBrush: "lightgreen", needleOutline: "blue", needleStartExtent: 0, needleEndExtent: 0.8, needleStartWidthRatio: 0.01, needleEndWidthRatio: 0.01,
+                    needleBaseFeatureWidthRatio: 0, needleBaseFeatureExtent: 0, needlePointFeatureWidthRatio: .005, needlePointFeatureExtent: 0.6, needleStrokeThickness: 0.8,
+                    needlePivotWidthRatio: 0, needlePivotInnerWidthRatio: 0, needlePivotBrush: "red", needlePivotOutline: "green", needlePivotStrokeThickness: 1, value: 0
+                },
+                {
+                    needleShape: "trapezoid", needleBrush: "lightgreen", needleOutline: "blue", needleStartExtent: 0, needleEndExtent: 0.8, needleStartWidthRatio: 0.01, needleEndWidthRatio: .005,
+                    needleBaseFeatureWidthRatio: 0, needleBaseFeatureExtent: 0, needlePointFeatureWidthRatio: 0, needlePointFeatureExtent: 0, needleStrokeThickness: 0.8,
+                    needlePivotWidthRatio: 0, needlePivotInnerWidthRatio: 0, needlePivotBrush: "red", needlePivotOutline: "green", needlePivotStrokeThickness: 1, value: 0
+                },
+                {
+                    needleShape: "rectangleWithBulb", needleBrush: "lightgreen", needleOutline: "blue", needleStartExtent: -0.4, needleEndExtent: 0.8, needleStartWidthRatio: 0.01, needleEndWidthRatio: 0.01,
+                    needleBaseFeatureWidthRatio: 0.05, needleBaseFeatureExtent: -0.2, needlePointFeatureWidthRatio: 0, needlePointFeatureExtent: 0, needleStrokeThickness: 0.8,
+                    needlePivotWidthRatio: 0, needlePivotInnerWidthRatio: 0, needlePivotBrush: "red", needlePivotOutline: "green", needlePivotStrokeThickness: 1, value: 0
+                },
+                {
+                    needleShape: "triangleWithBulb", needleBrush: "lightgreen", needleOutline: "blue", needleStartExtent: -0.4, needleEndExtent: 0.8, needleStartWidthRatio: 0.01, needleEndWidthRatio: 0.01,
+                    needleBaseFeatureWidthRatio: 0.05, needleBaseFeatureExtent: -0.2, needlePointFeatureWidthRatio: 0, needlePointFeatureExtent: 0, needleStrokeThickness: 0.8,
+                    needlePivotWidthRatio: 0, needlePivotInnerWidthRatio: 0, needlePivotBrush: "red", needlePivotOutline: "green", needlePivotStrokeThickness: 1, value: 0
+                },
+                {
+                    needleShape: "needleWithBulb", needleBrush: "lightgreen", needleOutline: "blue", needleStartExtent: -0.4, needleEndExtent: 0.8, needleStartWidthRatio: 0.01, needleEndWidthRatio: 0.01,
+                    needleBaseFeatureWidthRatio: 0.05, needleBaseFeatureExtent: -0.2, needlePointFeatureWidthRatio: .005, needlePointFeatureExtent: 0.6, needleStrokeThickness: 0.8,
+                    needlePivotWidthRatio: 0, needlePivotInnerWidthRatio: 0, needlePivotBrush: "red", needlePivotOutline: "green", needlePivotStrokeThickness: 1, value: 0
+                },
+                {
+                    needleShape: "trapezoidWithBulb", needleBrush: "lightgreen", needleOutline: "blue", needleStartExtent: -0.4, needleEndExtent: 0.8, needleStartWidthRatio: 0.01, needleEndWidthRatio: .005,
+                    needleBaseFeatureWidthRatio: 0.05, needleBaseFeatureExtent: -0.2, needlePointFeatureWidthRatio: 0, needlePointFeatureExtent: 0, needleStrokeThickness: 0.8,
+                    needlePivotWidthRatio: 0, needlePivotInnerWidthRatio: 0, needlePivotBrush: "red", needlePivotOutline: "green", needlePivotStrokeThickness: 1, value: 0
+                }];
+            //var needlePropertyNames = ["needleBrush", "needleOutline", "needleStartExtent", "needleEndExtent", "needleStartWidthRatio", "needleEndWidthRatio",
+            //                           "needleBaseFeatureWidthRatio", "needleBaseFeatureExtent", "needlePointFeatureWidthRatio", "needlePointFeatureExtent", "needleStrokeThickness",
+            //                           "needlePivotWidthRatio", "needlePivotInnerWidthRatio", "needlePivotBrush", "needlePivotOutline", "needlePivotStrokeThickness", "value"];
+
+
+            var labelProperties = { labelExtent: 0.85, labelInterval: 2, fontBrush: "darkblue", font: "Verdana" };
+            //var labelPropertyNames = ["labelExtent", "labelInterval"];
+
+            var tickProperties = {
+                tickBrush: 1, tickStrokeThickness: 1, tickStartExtent: 0.6, tickEndExtent: 0.75,
+                minorTickBrush: 0.6, minorTickStrokeThickness: 0.6, minorTickStartExtent: 0.62,
+                minorTickEndExtent: 0.68, minorTickCount: 3
+            };
+            //var tickPropertyNames = ["tickBrush", "tickStrokeThickness", "tickStartExtent", "tickEndExtent",
+            //                         "minorTickBrush", "minorTickStrokeThickness", "minorTickStartExtent", "minorTickEndExtent", "minorTickCount"];
+
+            var fontProperties = { fontBrush: "red", font: "Verdana" };
+            //var fontPropertyNames = ["fontBrush", "font"];
+
+
+            module("radialGauge");
+            asyncTest("Initialization and events", function () {               
+                var gauge = $('#gauge');                
+
+                //init gauge
+                ok(gauge && gauge.igRadialGauge, 'Init gauge');
+
+                //events fired
+                var eventFireCount = getEventFireCount();
+                ok(formatLabelFiredCount == eventFireCount, 'FormatLabel event was raised for all labels');
+                ok(alignLabelFiredCount == eventFireCount, 'AlignLabel event was raised for all labels');
+
+                //check width and height of gauge canvas
+                var canvas = gauge.children('canvas');
+                ok(canvas && canvas.width() == width && canvas.height() == height, "Canvas width and height are set correctly.");
+
+                setTimeout(function () { start(); }, 100);
+            });
+
+            module("radialGauge");
+            asyncTest("Backing properties", function () {
+                var gauge = $('#gauge');
+
+                var backingShapesCount = backingShapesOutput.length;
+                for (var index = 0; index < backingShapesCount; index++) {
+                    setProperties({backingShape: backingShapesOutput[index]});
+                    ok(gauge.igRadialGauge("option", "backingShape") == backingShapesOutput[index], "Backing shape is set to " + backingShapesOutput[index]);
+
+                    //try to change backing properties
+                    setProperties(backingProperties);
+
+                    var backingPointsCount = 3;
+                    if (backingShapesOutput[index] == "fitted")
+                        backingPointsCount = 7;
+
+                    var visualData = gauge.igRadialGauge("exportVisualData");
+                    ok(visualData && visualData.backingPath(), "Backing path is set.");
+
+                    if (visualData && visualData.backingPath()) {
+                        var backingPoints = visualData.backingPath().getPoints(new $.ig.GetPointsSettings());
+                        var backingSet = backingPoints && backingPoints.__inner && backingPoints.__inner.length > 0 && backingPoints.__inner[0] && backingPoints.__inner[0].__inner && backingPoints.__inner[0].__inner.length == backingPointsCount;
+                        ok(backingSet, "Backing Points = " + backingPointsCount);
+                        
+
+                        ok(visualData.backingPath().appearance() && visualData.backingPath().appearance().fill() &&
+							visualData.backingPath().appearance().fill().toColor().r() == 255 &&
+							visualData.backingPath().appearance().fill().toColor().g() == 235 &&
+							visualData.backingPath().appearance().fill().toColor().b() == 205, "Backing brush is set properly");
+                        ok(visualData.backingPath().appearance() && visualData.backingPath().appearance().stroke() &&
+							visualData.backingPath().appearance().stroke().toColor().r() == 128 &&
+							visualData.backingPath().appearance().stroke().toColor().g() == 0 &&
+							visualData.backingPath().appearance().stroke().toColor().b() == 128, "Backing outline is set to properly");
+                        ok(visualData.backingPath().appearance() && visualData.backingPath().appearance().strokeThickness() == backingProperties.backingStrokeThickness, "Backing stroke thickness is set to " + backingProperties.backingStrokeThickness);
+                    }
+
+                }
+
+                setTimeout(function () { start(); }, 100);
+            });
+
+            asyncTest("Scale properties", function () {
+                var gauge = $('#gauge');
+            
+                var backingShapesCount = backingShapesOutput.length;
+                for (var index = 0; index < backingShapesCount; index++) {
+                    setProperties({backingShape: backingShapesOutput[index]});
+                    ok(gauge.igRadialGauge("option", "backingShape") == backingShapesOutput[index], "Backing shape is set to " + backingShapesOutput[index]);
+
+                    //try to change scale properties
+                    setProperties(scaleProperties);
+                    
+                    // try to set all the various options for scaleSweepDirection property of Scale
+                    var len = scaleSweepDirectionOutput.length;
+                    for (var sweep = 0; sweep < len; sweep++) {
+                        setProperties({ scaleSweepDirection: scaleSweepDirectionOutput[sweep] });
+                        var scaleSweepDir = gauge.igRadialGauge("option", "scaleSweepDirection");
+                        ok(scaleSweepDir, "ScaleSweepDirection is set to " + scaleSweepDir);
+
+                        var visualData = gauge.igRadialGauge("exportVisualData");
+                        ok(visualData && visualData.scalePath(), "Scale path is set.");
+
+                        // Compute expected values
+                        expectedScalePointsXY = [];
+                        var scaleStartExtent = gauge.igRadialGauge("option", "scaleStartExtent");
+                        var scaleEndExtent = gauge.igRadialGauge("option", "scaleEndExtent");
+                        var scaleStartAngle = gauge.igRadialGauge("option", "scaleStartAngle");
+                        var scaleEndAngle = gauge.igRadialGauge("option", "scaleEndAngle");
+                        var canvas = gauge.children('canvas');
+                        var radiusWidth = canvas.width() / 2;
+                        var radiusHeight = canvas.height() / 2;
+                        var radius = (radiusWidth < radiusHeight)? radiusWidth : radiusHeight;
+
+                        expectedScalePointsXY.push([parseFloat(((Math.cos(scaleStartAngle * (Math.PI / 180)) * scaleStartExtent * radius) + radiusWidth).toFixed(4)),
+                                                    parseFloat(((Math.sin(scaleStartAngle * (Math.PI / 180)) * scaleStartExtent * radius) + radiusHeight).toFixed(4))]);
+                        expectedScalePointsXY.push([parseFloat(((Math.cos(scaleStartAngle * (Math.PI / 180)) * scaleEndExtent * radius) + radiusWidth).toFixed(4)),
+                                                    parseFloat(((Math.sin(scaleStartAngle * (Math.PI / 180)) * scaleEndExtent * radius) + radiusHeight).toFixed(4))]);
+                        expectedScalePointsXY.push([parseFloat(((Math.cos(scaleEndAngle * (Math.PI / 180)) * scaleEndExtent * radius) + radiusWidth).toFixed(4)),
+                                                    parseFloat(((Math.sin(scaleEndAngle * (Math.PI / 180)) * scaleEndExtent * radius) + radiusHeight).toFixed(4))]);
+                        expectedScalePointsXY.push([parseFloat(((Math.cos(scaleEndAngle * (Math.PI / 180)) * scaleStartExtent * radius) + radiusWidth).toFixed(4)),
+                                                    parseFloat(((Math.sin(scaleEndAngle * (Math.PI / 180)) * scaleStartExtent * radius) + radiusHeight).toFixed(4))]);
+
+                        var scalePointsCount = expectedScalePointsXY.length + 1;
+
+                        var scalePointsXY = [], scalePointsHash = {};
+                        if (visualData && visualData.scalePath()) {
+                        	ok(visualData.scalePath().appearance() && visualData.scalePath().appearance().fill() &&
+								visualData.scalePath().appearance().fill().toColor().r() == 173 &&
+								visualData.scalePath().appearance().fill().toColor().g() == 216 &&
+								visualData.scalePath().appearance().fill().toColor().b() == 230, "Scale brush is set to properly");
+
+                            var scalePoints = visualData.scalePath().getPoints(new $.ig.GetPointsSettings());
+                            var scaleSet = scalePoints && scalePoints.__inner && scalePoints.__inner.length > 0 && scalePoints.__inner[0] && scalePoints.__inner[0].__inner && scalePoints.__inner[0].__inner.length == scalePointsCount;
+                            ok(scaleSet, "Scale Points = " + scalePointsCount);
+
+                            if (scaleSet) {
+                                for (var i = 0; i < scalePointsCount; i++) {
+                                    var startX = Number.NaN, startY = Number.NaN, endX = Number.NaN, endY = Number.NaN;
+
+                                    if (scalePoints.__inner[0].__inner[i]) {
+                                        var point = [parseFloat((scalePoints.__inner[0].__inner[i].x()).toFixed(4)),
+                                                            parseFloat((scalePoints.__inner[0].__inner[i].y()).toFixed(4))];
+                                        
+                                        if (!scalePointsHash.hasOwnProperty(point)) {
+                                            scalePointsXY.push(point);
+                                            scalePointsHash[point] = 1;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        ok(scalePointsXY && scalePointsXY.length == scalePointsCount - 1 && checkIfEqual(scalePointsXY.sort(), expectedScalePointsXY.sort()), "Scale points are verified.");
+                        
+                    }
+                }
+
+                setTimeout(function () { start(); }, 100);
+            });
+            
+                        asyncTest("Needle properties", function () {
+                            var gauge = $('#gauge');                            
+            
+                            var prevScaleStartAngle = gauge.igRadialGauge("option", "scaleStartAngle");
+                            var prevScaleEndAngle = gauge.igRadialGauge("option", "scaleEndAngle");
+
+                            var backingShapesCount = backingShapesOutput.length;
+                            for (var index = 0; index < backingShapesCount; index++) {
+                                setProperties({backingShape: backingShapesOutput[index]});
+                                ok(gauge.igRadialGauge("option", "backingShape") == backingShapesOutput[index], "Backing shape is set to " + backingShapesOutput[index]);
+
+                                var needleShapesCount = needleShapeProperties.length;
+                                for (var j = 0; j < needleShapesCount; j++) {
+                                    //try to change needle properties
+                                    setProperties(needleShapeProperties[j]);
+
+                                    var needleShape = gauge.igRadialGauge("option", "needleShape");
+                                    ok(needleShape, "NeedleShape is set to " + needleShape);
+
+                                    gauge.igRadialGauge("option", "scaleStartAngle", 0);
+                                    gauge.igRadialGauge("option", "scaleEndAngle", 180);
+                                    gauge.igRadialGauge("flush");
+                                    var canvas = gauge.children('canvas');
+                                    var radiusWidth = canvas.width() / 2;
+                                    var radiusHeight = canvas.height() / 2;
+                                    var radius = (radiusWidth < radiusHeight) ? radiusWidth : radiusHeight;
+
+                                    var needleStartWidth = gauge.igRadialGauge("option", "needleStartWidthRatio");
+                                    var needleEndExtent = gauge.igRadialGauge("option", "needleEndExtent");
+                                    var needleStartExtent = gauge.igRadialGauge("option", "needleStartExtent");
+                                    var needleWidth = radius * needleStartWidth;
+                                    var needleLength = radius * Math.abs(needleEndExtent - needleStartExtent);
+
+                                    var expectedNeedleValues = [];
+
+                                    switch (needleShapeProperties[j].needleShape) {
+                                        case "rectangle":
+                                        case "rectangleWithBulb":                                            
+                                            expectedNeedleValues.push([radiusWidth, radiusHeight + (needleWidth / 2)]);
+                                            expectedNeedleValues.push([radiusWidth + needleLength, radiusHeight + (needleWidth / 2)]);
+                                            expectedNeedleValues.push([radiusWidth + needleLength, radiusHeight - (needleWidth / 2)]);
+                                            expectedNeedleValues.push([radiusWidth, radiusHeight - (needleWidth / 2)]);
+                                            break;
+                                        case "triangle":
+                                        case "triangleWithBulb":
+                                            expectedNeedleValues.push([radiusWidth, radiusHeight + (needleWidth / 2)]);
+                                            expectedNeedleValues.push([radiusWidth + needleLength, radiusHeight]);
+                                            expectedNeedleValues.push([radiusWidth, radiusHeight - (needleWidth / 2)]);
+                                            break;
+                                        case "needle":
+                                        case "needleWithBulb":
+                                            var pointFeatureLength = radius * gauge.igRadialGauge("option", "needlePointFeatureExtent");
+                                            var pointFeatureWidth = radius * gauge.igRadialGauge("option", "needlePointFeatureWidthRatio");
+
+                                            expectedNeedleValues.push([radiusWidth, radiusHeight + (needleWidth / 2)]);
+                                            expectedNeedleValues.push([radiusWidth + pointFeatureLength, radiusHeight + (pointFeatureWidth / 2)]);
+                                            expectedNeedleValues.push([radiusWidth + needleLength, radiusHeight]);
+                                            expectedNeedleValues.push([radiusWidth + pointFeatureLength, radiusHeight - (pointFeatureWidth / 2)]);
+                                            expectedNeedleValues.push([radiusWidth, radiusHeight - (needleWidth / 2)]);
+                                            break;
+                                        case "trapezoid":
+                                        case "trapezoidWithBulb":
+                                            var needleEndWidth = radius * gauge.igRadialGauge("option", "needleEndWidthRatio");
+
+                                            expectedNeedleValues.push([radiusWidth, radiusHeight + (needleWidth / 2)]);
+                                            expectedNeedleValues.push([radiusWidth + needleLength, radiusHeight + (needleEndWidth / 2)]);
+                                            expectedNeedleValues.push([radiusWidth + needleLength, radiusHeight - (needleEndWidth / 2)]);
+                                            expectedNeedleValues.push([radiusWidth, radiusHeight - (needleWidth / 2)]);
+                                            break;
+                                    }
+
+                                    if (needleShape.indexOf("WithBulb") > -1) {
+                                        /*var needleBaseLength = radius * Math.abs(needleStartExtent);
+                                        expectedNeedleValues.push([radius - needleBaseLength, radius + (needleWidth / 2)]);
+                                        expectedNeedleValues.push([radius - needleBaseLength, radius - (needleWidth / 2)]);*/
+                                    }
+
+                                    var visualData = gauge.igRadialGauge("exportVisualData");
+                                    ok(visualData && visualData.needlePath(), "Needle path is set.");
+
+                                    var actualNeedleValues = [], needlePointsHash = {};
+                                    if (visualData.needlePath()) {
+                                        var needlePoints = visualData.needlePath().getPoints(new $.ig.GetPointsSettings());
+                                        if (needlePoints.__inner && needlePoints.__inner[0] && needlePoints.__inner[0].__inner) {
+                                            var pointsCount = needlePoints.__inner[0].__inner.length;
+                                            for (var i = 0; i < pointsCount; i++) {
+
+                                                if (needlePoints.__inner[0].__inner[i]) {
+                                                    var point = [needlePoints.__inner[0].__inner[i].x(), needlePoints.__inner[0].__inner[i].y()];
+                                                    if (!needlePointsHash.hasOwnProperty(point)) {
+                                                        actualNeedleValues.push(point);
+                                                        needlePointsHash[point] = 0;
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+
+                                    if (needleShape.indexOf("WithBulb") > -1) {
+                                        var pointsNum = 4;
+                                        if (needleShape.indexOf("triangle") > -1)
+                                            pointsNum = 3;
+
+                                        ok(actualNeedleValues && actualNeedleValues.length > pointsNum, "Needle points count is greater than " + pointsNum);
+                                    }
+                                    else
+                                        ok(checkIfEqual(actualNeedleValues.sort(), expectedNeedleValues.sort()), "Needle points are verified.");
+
+                                }
+                            }
+            
+                            gauge.igRadialGauge("option", "scaleStartAngle", prevScaleStartAngle);
+                            gauge.igRadialGauge("option", "scaleEndAngle", prevScaleEndAngle);
+                            gauge.igRadialGauge("flush");
+                            setProperties(needleProperties);
+                            setTimeout(function () { start(); }, 100);
+                        });
+            
+            asyncTest("Label properties", function () {
+                var gauge = $('#gauge');
+
+                var backingShapesCount = backingShapesOutput.length;
+                for (var index = 0; index < backingShapesCount; index++) {
+                    setProperties({backingShape: backingShapesOutput[index]});
+                    ok(gauge.igRadialGauge("option", "backingShape") == backingShapesOutput[index], "Backing shape is set to " + backingShapesOutput[index]);
+
+                    //try to change label properties
+                    formatLabelFiredCount = alignLabelFiredCount = 0;
+                    setProperties(labelProperties);
+
+                    //events fired
+                    var eventFireCount = getEventFireCount();
+                    ok(formatLabelFiredCount == eventFireCount, 'FormatLabel event was raised for all labels');
+                    ok(alignLabelFiredCount == eventFireCount, 'AlignLabel event was raised for all labels');
+
+                    //gauge.igRadialGauge("option", "Interval", 2);
+                    gauge.igRadialGauge("option", "minorTickCount", 3);
+                    //gauge.igRadialGauge("option", "tickStartExtent", 0.6);
+                    //gauge.igRadialGauge("option", "tickEndExtent", 0.65);
+                    //gauge.igRadialGauge("option", "scaleStartExtent", 0.6);
+                    //gauge.igRadialGauge("option", "scaleEndExtent", 0.9);
+                    gauge.igRadialGauge("flush");
+                    var visualData = gauge.igRadialGauge("exportVisualData");
+                    // Compute the expected values
+                    ticks = [];
+                    var startAngle = gauge.igRadialGauge("option", "scaleStartAngle");
+                    var endAngle = gauge.igRadialGauge("option", "scaleEndAngle");
+                    var tickEndExtent = gauge.igRadialGauge("option", "tickEndExtent");
+                    var labelInterval = gauge.igRadialGauge("option", "labelInterval");
+                    var minorTickCount = gauge.igRadialGauge("option", "minorTickCount");
+                    var labelExtent = gauge.igRadialGauge("option", "labelExtent");
+                    var canvas = gauge.children('canvas');
+                    var radiusWidth = canvas.width() / 2;
+                    var radiusHeight = canvas.height() / 2;
+                    var radius = (radiusWidth < radiusHeight) ? radiusWidth : radiusHeight;
+
+                    if (endAngle < startAngle)
+                        endAngle += 360;
+
+                    startAngle = startAngle * (Math.PI / 180);
+                    endAngle = endAngle * (Math.PI / 180);
+
+                    var scaleTickmarksCount = 0;
+                    if (visualData && visualData.scaleTickmarks() && visualData.scaleTickmarks().__inner)
+                        scaleTickmarksCount = visualData.scaleTickmarks().__inner.length;
+
+                    if (scaleTickmarksCount > 1) {
+                        var interval = Math.abs(endAngle - startAngle) / (scaleTickmarksCount - 1);
+
+                        var count = 0;
+                        var isMinorTick = false;
+                        var labelCount = 0, expectedLabelValue = gauge.igRadialGauge("option", "minimumValue"), expectedLabelValues = {};
+                        for (var angle = startAngle; parseFloat(angle.toFixed(4)) <= parseFloat(endAngle.toFixed(4)) ; angle += interval) {
+                            var expectedEndY = NaN, expectedEndY = NaN;
+
+                            if (minorTickCount == 0 || (minorTickCount > 0 && count % (minorTickCount + 1) == 0 && Math.abs(gauge.igRadialGauge("unscaleValue", angle) - expectedLabelValue) <= 0.0001)) {
+                                expectedEndX = (Math.cos(angle) * labelExtent * radius) + radiusWidth;
+                                expectedEndY = (Math.sin(angle) * labelExtent * radius) + radiusHeight;
+                                expectedLabelValues[expectedLabelValue] = [expectedEndX, expectedEndY];
+                                expectedLabelValue += labelInterval;
+                                labelCount++;
+                            }
+                            count++;
+                        }
+                    }
+                    
+                    ok(visualData && visualData.scaleLabels() && visualData.scaleLabels().__inner && visualData.scaleLabels().__inner.length == labelCount, "Labels count = " + labelCount);
+
+                    var actualLabelValues = {};
+                    if (visualData && visualData.scaleLabels() && visualData.scaleLabels().__inner && visualData.scaleLabels().__inner.length == labelCount) {
+                        for (var i = 0; i < labelCount; i++) {
+                            var labelX = Number.NaN, labelY = Number.NaN;
+                            if (visualData.scaleLabels().__inner[i] && visualData.scaleLabels().__inner[i] && visualData.scaleLabels().__inner[i].labelPosition()) {
+                                labelX = visualData.scaleLabels().__inner[i].labelPosition().x();
+                                labelY = visualData.scaleLabels().__inner[i].labelPosition().y();
+                                var labelWidth = visualData.scaleLabels().__inner[i].labelSize().width();
+                                var labelHeight = visualData.scaleLabels().__inner[i].labelSize().height();
+                                var labelValue = visualData.scaleLabels().__inner[i].labelValue();
+                                actualLabelValues[labelValue] = [parseFloat(labelX.toFixed(4)), parseFloat(labelY.toFixed(4))];
+
+                                if (expectedLabelValues && expectedLabelValues.hasOwnProperty(labelValue)) {
+                                    var labelPos = expectedLabelValues[labelValue];
+                                    if (labelPos && labelPos.length == 2)
+                                        expectedLabelValues[labelValue] = [parseFloat((labelPos[0] - labelWidth / 2).toFixed(4)), parseFloat((labelPos[1] - labelHeight / 2).toFixed(4))];
+                                }
+                            }
+                        }
+                    }
+
+                    var actualKeys = Object.keys(actualLabelValues);
+                    var expectedKeys = Object.keys(expectedLabelValues);
+                    ok(actualKeys.length == labelCount && checkIfEqual(actualKeys.sort(), expectedKeys.sort()), "Label values are verified for all " + labelCount + " labels");
+
+                    var valuesMatch = false;
+                    if(actualKeys.length == labelCount && actualKeys.length == expectedKeys.length){
+                        for (var key in actualLabelValues) {
+                            if(expectedLabelValues.hasOwnProperty(key)){                            
+                                valuesMatch = checkIfEqual(expectedLabelValues[key], actualLabelValues[key]);
+                                if(!valuesMatch) break;
+                            }
+                            else
+                            {
+                                valuesMatch = false; break;
+                            }
+                        }
+                    }
+
+                    ok(valuesMatch, "Label positions are verified for all " + labelCount + " labels");
+                }
+
+                setTimeout(function () { start(); }, 100);
+            });
+
+            asyncTest("Tickmark properties", function () {
+                var gauge = $('#gauge');
+
+                var backingShapesCount = backingShapesOutput.length;
+                for (var index = 0; index < backingShapesCount; index++) {
+                    setProperties({backingShape: backingShapesOutput[index]});
+                    ok(gauge.igRadialGauge("option", "backingShape") == backingShapesOutput[index], "Backing shape is set to " + backingShapesOutput[index]);
+
+                    //try to change tick properties
+                    setProperties(tickProperties);
+
+                    var scaleTickmarksCount = 41;
+                    var visualData = gauge.igRadialGauge("exportVisualData");
+                    ok(visualData && visualData.scaleTickmarks(), "Tick marks path is set.");
+                    ok(visualData && visualData.scaleTickmarks() && visualData.scaleTickmarks().__inner && visualData.scaleTickmarks().__inner.length == scaleTickmarksCount, "TickMarks count = " + scaleTickmarksCount);
+
+                    // verify start and end x,y co-ordinates of all the tick marks
+
+                    var tickProps = {};
+                    // Get the actual values
+                    var tickMarksXY = [];
+                    if (visualData && visualData.scaleTickmarks() && visualData.scaleTickmarks().__inner && visualData.scaleTickmarks().__inner.length == scaleTickmarksCount) {
+                        for (var i = 0; i < scaleTickmarksCount; i++) {
+                            var startX = Number.NaN, startY = Number.NaN, endX = Number.NaN, endY = Number.NaN;
+                            if (visualData.scaleTickmarks().__inner[i] && visualData.scaleTickmarks().__inner[i]._tickPath) {
+                                var tickPoints = visualData.scaleTickmarks().__inner[i]._tickPath.getPoints(new $.ig.GetPointsSettings());
+                                if (tickPoints.__inner && tickPoints.__inner[0] && tickPoints.__inner[0].__inner) {
+                                    var pointsCount = tickPoints.__inner[0].__inner.length;
+                                    if (pointsCount <= 0) break;
+
+                                    if (tickPoints.__inner[0].__inner[0]) {
+                                        startX = tickPoints.__inner[0].__inner[0].x();
+                                        startY = tickPoints.__inner[0].__inner[0].y();
+                                    }
+                                    if (pointsCount - 1 >= 0 && tickPoints.__inner[0].__inner[pointsCount - 1]) {
+                                        endX = tickPoints.__inner[0].__inner[pointsCount - 1].x();
+                                        endY = tickPoints.__inner[0].__inner[pointsCount - 1].y();
+                                    }
+                                    tickMarksXY.push([parseFloat(startX.toFixed(4)), parseFloat(startY.toFixed(4)), parseFloat(endX.toFixed(4)), parseFloat(endY.toFixed(4))]);
+
+                                    if (visualData.scaleTickmarks().__inner[i]._tickPath.appearance()) {
+                                        if (visualData.scaleTickmarks().__inner[i]._tickPath.appearance().stroke()
+                                            && visualData.scaleTickmarks().__inner[i]._tickPath.appearance().stroke().__colorString) {
+                                            var key = visualData.scaleTickmarks().__inner[i]._tickPath.appearance().stroke().__colorString;
+                                            if (tickProps.hasOwnProperty(key))
+                                                tickProps[key]++;
+                                            else
+                                                tickProps[key] = 1;
+                                        }
+                                        var strokeThickKey = visualData.scaleTickmarks().__inner[i]._tickPath.appearance().strokeThickness();
+                                        if (tickProps.hasOwnProperty(strokeThickKey))
+                                            tickProps[strokeThickKey]++;
+                                        else
+                                            tickProps[strokeThickKey] = 1;
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    // Compute the expected values
+                    ticks = [];
+                    var startAngle = gauge.igRadialGauge("option", "scaleStartAngle");
+                    var endAngle = gauge.igRadialGauge("option", "scaleEndAngle");
+                    var tickStartExtent = gauge.igRadialGauge("option", "tickStartExtent");
+                    var tickEndExtent = gauge.igRadialGauge("option", "tickEndExtent");
+                    var minorTickStartExtent = gauge.igRadialGauge("option", "minorTickStartExtent");
+                    var minorTickEndExtent = gauge.igRadialGauge("option", "minorTickEndExtent");
+                    var minorTickCount = gauge.igRadialGauge("option", "minorTickCount");
+                    var canvas = gauge.children('canvas');
+                    var radiusWidth = canvas.width() / 2;
+                    var radiusHeight = canvas.height() / 2;
+                    var radius = (radiusWidth < radiusHeight) ? radiusWidth : radiusHeight;
+
+                    if (endAngle < startAngle)
+                        endAngle += 360;
+
+                    startAngle = startAngle * (Math.PI / 180);
+                    endAngle = endAngle * (Math.PI / 180);
+
+                    if (scaleTickmarksCount > 1) {
+                        var interval = Math.abs(endAngle - startAngle) / (scaleTickmarksCount - 1);
+
+                        var count = 0;
+                        var isMinorTick = false;
+                        var tickNum = 0, minorTicksNum = 0;
+                        for (var angle = startAngle; parseFloat(angle.toFixed(4)) <= parseFloat(endAngle.toFixed(4)) ; angle += interval) {
+                            var expectedStartX = NaN, expectedStartY = NaN, expectedEndY = NaN, expectedEndY = NaN;
+
+                            if (minorTickCount > 0 && count % (minorTickCount + 1) != 0) {
+                                isMinorTick = true;
+                                minorTicksNum++;
+                            }
+                            else {
+                                isMinorTick = false;
+                                tickNum++;
+                            }
+
+                            if (isMinorTick) {                                
+                                expectedStartX = (Math.cos(angle) * minorTickStartExtent * radius) + radiusWidth;
+                                expectedStartY = (Math.sin(angle) * minorTickStartExtent * radius) + radiusHeight;
+                                
+                                expectedEndX = (Math.cos(angle) * minorTickEndExtent * radius) + radiusWidth;
+                                expectedEndY = (Math.sin(angle) * minorTickEndExtent * radius) + radiusHeight;
+                            }
+                            else {
+                                expectedStartX = (Math.cos(angle) * tickStartExtent * radius) + radiusWidth;
+                                expectedStartY = (Math.sin(angle) * tickStartExtent * radius) + radiusHeight;
+
+                                expectedEndX = (Math.cos(angle) * tickEndExtent * radius) + radiusWidth;
+                                expectedEndY = (Math.sin(angle) * tickEndExtent * radius) + radiusHeight;
+                            }
+
+                            count++;
+                            ticks.push([parseFloat(expectedStartX.toFixed(4)), parseFloat(expectedStartY.toFixed(4)), parseFloat(expectedEndX.toFixed(4)), parseFloat(expectedEndY.toFixed(4))]);
+                        }
+
+                        if (tickProperties.tickBrush == tickProperties.minorTickBrush)
+                        	ok(tickProps && tickProps.hasOwnProperty(tickProperties.tickBrush) && tickProps[tickProperties.tickBrush] == tickNum + minorTicksNum, "Tick brush for all " + tickNum + minorTicksNum + " ticks are set to " + tickProperties.tickBrush);
+                        else {
+                        	ok(tickProps && tickProps.hasOwnProperty(tickProperties.tickBrush) && tickProps[tickProperties.tickBrush] == tickNum, "Tick brush for all major " + tickNum + " ticks are set to " + tickProperties.tickBrush);
+                        	ok(tickProps && tickProps.hasOwnProperty(tickProperties.minorTickBrush) && tickProps[tickProperties.minorTickBrush] == minorTicksNum, "Tick brush for all minor " + minorTicksNum + " ticks are set to " + tickProperties.minorTickBrush);
+                        }
+
+                        if (tickProperties.tickStrokeThickness == tickProperties.minorTickStrokeThickness)
+                            ok(tickProps && tickProps.hasOwnProperty(tickProperties.tickStrokeThickness) && tickProps[tickProperties.tickStrokeThickness] == tickNum + minorTicksNum, "Stroke thickness for all " + tickNum + minorTicksNum + " ticks are set to " + tickProperties.tickStrokeThickness);
+                        else {
+                            ok(tickProps && tickProps.hasOwnProperty(tickProperties.tickStrokeThickness) && tickProps[tickProperties.tickStrokeThickness] == tickNum, "Stroke thickness for all major " + tickNum + " ticks are set to " + tickProperties.tickStrokeThickness);
+                            ok(tickProps && tickProps.hasOwnProperty(tickProperties.minorTickStrokeThickness) && tickProps[tickProperties.minorTickStrokeThickness] == minorTicksNum, "Stroke thickness for all minor " + minorTicksNum + " ticks are set to " + tickProperties.minorTickStrokeThickness);
+                        }
+                    }
+
+                    ok(checkIfEqual(tickMarksXY.sort(), ticks.sort()), "X,Y start and end locations are verified for all " + scaleTickmarksCount + " tick marks.");
+                }
+
+                setTimeout(function () { start(); }, 100);
+            });
+
+            /*
+            asyncTest("Font properties", function () {
+                var gauge = $('#gauge');
+
+                var backingShapesCount = backingShapesOutput.length;
+                for (var index = 0; index < backingShapesCount; index++) {
+                    setProperties({backingShape: backingShapesOutput[index]});
+
+                    //try to change font properties
+                    setProperties(fontProperties);
+                }
+
+                setTimeout(function () { start(); }, 100);
+            });*/
+
+
+            module("radialGauge");
+            asyncTest("Ranges properties", function () {
+                var gauge = $('#gauge');
+
+                var backingShapesCount = backingShapesOutput.length;
+                for (var index = 0; index < backingShapesCount; index++) {
+                    setProperties({ backingShape: backingShapesOutput[index] });
+                    ok(gauge.igRadialGauge("option", "backingShape") == backingShapesOutput[index], "Backing shape is set to " + backingShapesOutput[index]);
+
+                    setProperties({ ranges: [{ name: "range1", remove: true }, { name: "range2", remove: true }, { name: "range3", remove: true }, { name: "range1", remove: true }] });
+
+                    //Initialize ranges
+                    setCheckRanges({ ranges: rangeValues[index] }, "Initialized ranges.");
+
+                    //Add new range
+                    rangeValues[index].push(newRange);
+                    setCheckRanges({ ranges: rangeValues[index] }, "Added new range.");
+
+                    //Remove last range
+                    var removeRange = { name: "range4", remove: true };
+                    rangeValues[index].splice(rangeValues[index].length - 1, 1, removeRange);
+                    setCheckRanges({ ranges: rangeValues[index] }, "Removed last range.");
+
+                    //Updated a range
+                    var updateRange = {
+                        name: "range1",
+                        startValue: 0,
+                        endValue: 3,
+                        outerStartExtent: .64,
+                        outerEndExtent: .68,
+                        innerStartExtent: 0.6,
+                        innerEndExtent: 0.6,
+                        strokeThickness: 0.8,
+                        outline: "black",
+                        brush: "green"
+                    };
+                    rangeValues[index].splice(0, 1, updateRange);
+                    setCheckRanges({ ranges: rangeValues[index] }, "Updated range: " + updateRange.name + ".");
+                }
+
+                setTimeout(function () { start(); }, 100);
+            });
+
+            function getEventFireCount() {
+                if (!gauge || !gauge.igRadialGauge) return 0;
+
+                var visualData = gauge.igRadialGauge("exportVisualData");
+                if (visualData && visualData.scaleLabels() && visualData.scaleLabels().__inner)
+                    return visualData.scaleLabels().__inner.length;
+
+                var maximumValue = gauge.igRadialGauge("option", "maximumValue");
+                var minimumValue = gauge.igRadialGauge("option", "minimumValue");
+                var interval = gauge.igRadialGauge("option", "interval");
+                var labelInterval = gauge.igRadialGauge("option", "labelInterval");
+
+                if (!maximumValue) maximumValue = 0;
+                if (!minimumValue) minimumValue = 0;
+
+                if (!interval) {
+                    interval = (maximumValue - minimumValue) / 10.0;
+                }
+                if (!labelInterval) {
+                    labelInterval = interval;
+                }
+
+                return parseInt(((maximumValue - minimumValue) / labelInterval) + 1, 10);
+            }
+
+            function checkIfEqual(arr1, arr2) {
+                if (!arr1 || !arr2 || arr1.length != arr2.length) {
+                    return false;
+                }
+                //join them and just compare the strings
+                return arr1.join() == arr2.join();
+            }
+
+
+            function checkRanges(ranges, message) {
+                if (!ranges || !gauge || !gauge.igRadialGauge) return;
+
+                if (!message) message = "";
+
+                var propertiesNotSet = "";
+                var visualData = gauge.igRadialGauge("exportVisualData");
+
+                var rangeLength = 0;
+                var count = ranges.length;
+                for (var i = 0; i < count; i++) {
+                    if (!ranges[i].remove || ranges[i].remove != true)
+                        rangeLength++;
+                }
+
+                ok(visualData && visualData.ranges() && visualData.ranges().__inner && visualData.ranges().__inner.length == rangeLength, message + "(" + rangeLength + " ranges are set)");
+
+                // verify innerStart, outerStart, innerEnd and outerEnd x,y co-ordinates of all the ranges
+
+                //get the actual values
+                var rangesXY = [], actualRangeBrushes = [], actualRangeOutlines = [], actualRangeStrokeThickness = [];
+                if (visualData && visualData.ranges() && visualData.ranges().__inner && visualData.ranges().__inner.length == rangeLength) {
+                    for (var i = 0; i < rangeLength; i++) {
+                        var expectedInnerStartX = NaN, expectedInnerStartY = NaN,
+                        expectedOuterStartX = NaN, expectedOuterStartY = NaN,
+                        expectedInnerEndX = NaN, expectedInnerEndY = NaN,
+                        expectedOuterEndX = NaN, expectedOuterEndY = NaN;
+
+                        if (visualData.ranges().__inner[i] && visualData.ranges().__inner[i]._rangePath) {
+                            var rangePoints = visualData.ranges().__inner[i]._rangePath.getPoints(new $.ig.GetPointsSettings());
+                            if (rangePoints.__inner && rangePoints.__inner[0] && rangePoints.__inner[0].__inner) {
+                                var pointsCount = rangePoints.__inner[0].__inner.length;
+                                if (pointsCount <= 0) break;
+
+                                if (pointsCount - 1 >= 0 && rangePoints.__inner[0].__inner[pointsCount - 1]) {
+                                    expectedInnerStartX = rangePoints.__inner[0].__inner[pointsCount - 1].x();
+                                    expectedInnerStartY = rangePoints.__inner[0].__inner[pointsCount - 1].y();
+                                }
+                                if (rangePoints.__inner[0].__inner[0]) {
+                                    expectedOuterStartX = rangePoints.__inner[0].__inner[0].x();
+                                    expectedOuterStartY = rangePoints.__inner[0].__inner[0].y();
+                                }
+                                if (pointsCount - 2 >= 0 && rangePoints.__inner[0].__inner[pointsCount - 2]) {
+                                    expectedInnerEndX = rangePoints.__inner[0].__inner[pointsCount - 2].x();
+                                    expectedInnerEndY = rangePoints.__inner[0].__inner[pointsCount - 2].y();
+                                }
+                                if (pointsCount - 3 >= 0 && rangePoints.__inner[0].__inner[pointsCount - 3]) {
+                                    expectedOuterEndX = rangePoints.__inner[0].__inner[pointsCount - 3].x();
+                                    expectedOuterEndY = rangePoints.__inner[0].__inner[pointsCount - 3].y();
+                                }
+
+                                rangesXY.push([parseFloat(expectedInnerStartX.toFixed(4)), parseFloat(expectedInnerStartY.toFixed(4)), parseFloat(expectedOuterStartX.toFixed(4)), parseFloat(expectedOuterStartY.toFixed(4)),
+                                         parseFloat(expectedInnerEndX.toFixed(4)), parseFloat(expectedInnerEndY.toFixed(4)), parseFloat(expectedOuterEndX.toFixed(4)), parseFloat(expectedOuterEndY.toFixed(4))]);
+
+                                if (visualData.ranges().__inner[i]._rangePath.appearance() && visualData.ranges().__inner[i]._rangePath.appearance().fill())
+                                	actualRangeBrushes.push(toColorName(visualData.ranges().__inner[i]._rangePath.appearance().fill().toColor().r(),
+										visualData.ranges().__inner[i]._rangePath.appearance().fill().toColor().g(), 
+										visualData.ranges().__inner[i]._rangePath.appearance().fill().toColor().b()));
+                                if (visualData.ranges().__inner[i]._rangePath.appearance() && visualData.ranges().__inner[i]._rangePath.appearance().stroke())
+                                	actualRangeOutlines.push(toColorName(visualData.ranges().__inner[i]._rangePath.appearance().stroke().toColor().r(),
+										visualData.ranges().__inner[i]._rangePath.appearance().stroke().toColor().g(),
+										visualData.ranges().__inner[i]._rangePath.appearance().stroke().toColor().b()));
+                                if (visualData.ranges().__inner[i]._rangePath.appearance())
+                                    actualRangeStrokeThickness.push(visualData.ranges().__inner[i]._rangePath.appearance().strokeThickness());
+
+
+                                //ok(visualData.ranges().__inner[i]._rangePath.appearance() && visualData.ranges().__inner[i]._rangePath.appearance().fill()
+                                //        && visualData.ranges().__inner[i]._rangePath.appearance().fill().__colorString == ranges[i].brush, "Brush for range: " + ranges[i].name + " is set to " + ranges[i].brush);
+                                //ok(visualData.ranges().__inner[i]._rangePath.appearance() && visualData.ranges().__inner[i]._rangePath.appearance().stroke()
+                                //        && visualData.ranges().__inner[i]._rangePath.appearance().fill().__colorString == ranges[i].outline, "Outline for range: " + ranges[i].name + " is set to " + ranges[i].outline);
+                                //ok(visualData.ranges().__inner[i]._rangePath.appearance() && visualData.ranges().__inner[i]._rangePath.appearance().strokeThickness() == ranges[i].strokeThickness, "Stroke thickness for range: " + ranges[i].name + " is set to " + ranges[i].strokeThickness);
+
+                            }
+                        }
+                    }
+                }
+
+                // Compute the expected values
+                var expectedRanges = [], expectedRangeBrushes = [], expectedRangeOutlines = [], expectedRangeStrokeThickness = [];;
+                var canvas = gauge.children('canvas');
+                var radiusWidth = canvas.width() / 2;
+                var radiusHeight = canvas.height() / 2;
+                var radius = (radiusWidth < radiusHeight) ? radiusWidth : radiusHeight;
+
+                for (var index = 0; index < rangeLength ; index++) {
+                    var expectedInnerStartX = NaN, expectedInnerStartY = NaN,
+                        expectedOuterStartX = NaN, expectedOuterStartY = NaN,
+                        expectedInnerEndX = NaN, expectedInnerEndY = NaN,
+                        expectedOuterEndX = NaN, expectedOuterEndY = NaN;
+
+                    if (ranges[index].remove == true) continue;
+
+                    var innerStartExtent = 0, innerEndExtent = 0, outerStartExtent = 0, outerEndExtent = 0, startAngle = 0, endAngle = 0;
+                    if (!isNaN(ranges[index].innerStartExtent))
+                        innerStartExtent = ranges[index].innerStartExtent;
+                    if (!isNaN(ranges[index].innerEndExtent))
+                        innerEndExtent = ranges[index].innerEndExtent;
+                    if (!isNaN(ranges[index].outerStartExtent))
+                        outerStartExtent = ranges[index].outerStartExtent;
+                    if (!isNaN(ranges[index].outerEndExtent))
+                        outerEndExtent = ranges[index].outerEndExtent;
+                    if (!isNaN(ranges[index].startValue))
+                        startAngle = gauge.igRadialGauge("scaleValue", ranges[index].startValue);
+                    if (!isNaN(ranges[index].endValue))
+                        endAngle = gauge.igRadialGauge("scaleValue", ranges[index].endValue);
+
+                    expectedInnerStartX = (Math.cos(startAngle) * innerStartExtent * radius) + radiusWidth;
+                    expectedInnerStartY = (Math.sin(startAngle) * innerStartExtent * radius) + radiusHeight;
+
+                    expectedOuterStartX = (Math.cos(startAngle) * outerStartExtent * radius) + radiusWidth;
+                    expectedOuterStartY = (Math.sin(startAngle) * outerStartExtent * radius) + radiusHeight;
+
+                    expectedInnerEndX = (Math.cos(endAngle) * innerEndExtent * radius) + radiusWidth;
+                    expectedInnerEndY = (Math.sin(endAngle) * innerEndExtent * radius) + radiusHeight;
+
+                    expectedOuterEndX = (Math.cos(endAngle) * outerEndExtent * radius) + radiusWidth;
+                    expectedOuterEndY = (Math.sin(endAngle) * outerEndExtent * radius) + radiusHeight;
+
+                    count++;
+                    expectedRanges.push([parseFloat(expectedInnerStartX.toFixed(4)), parseFloat(expectedInnerStartY.toFixed(4)), parseFloat(expectedOuterStartX.toFixed(4)), parseFloat(expectedOuterStartY.toFixed(4)),
+                                         parseFloat(expectedInnerEndX.toFixed(4)), parseFloat(expectedInnerEndY.toFixed(4)), parseFloat(expectedOuterEndX.toFixed(4)), parseFloat(expectedOuterEndY.toFixed(4))]);
+
+                    expectedRangeBrushes.push(ranges[index].brush);
+                    expectedRangeOutlines.push(ranges[index].outline);
+                    expectedRangeStrokeThickness.push(ranges[index].strokeThickness);
+                }
+
+                ok(actualRangeBrushes.length == rangeLength && checkIfEqual(actualRangeBrushes.sort(), expectedRangeBrushes.sort()), "Range brushes are set for all ranges");
+                ok(actualRangeOutlines.length == rangeLength && checkIfEqual(actualRangeOutlines.sort(), expectedRangeOutlines.sort()), "Range outlines are set for all ranges");
+                ok(actualRangeStrokeThickness.length == rangeLength && checkIfEqual(actualRangeStrokeThickness.sort(), expectedRangeStrokeThickness.sort()), "Range stroke thicknesses are set for all ranges");
+                ok(checkIfEqual(rangesXY.sort(), expectedRanges.sort()), "InnerStart, outerStart, innerEnd and outerEnd X,Y locations are verified for all " + rangeLength + " ranges.");
+            }
+
+            function setCheckRanges(ranges, message) {
+                setProperties(ranges);
+
+                //check ranges once gauge is rendered with the new values
+                checkRanges(ranges["ranges"], message);
+            }
+
+            function setProperties(propObject) {
+                if (!propObject || !gauge || !gauge.igRadialGauge) return;
+
+                for (var propName in propObject) {
+                    gauge.igRadialGauge("option", propName, propObject[propName]);
+                }
+
+                gauge.igRadialGauge("flush");
+            }
+
+            function toColorName(r, g, b) {
+            	if (r === 255 && g === 192 && b === 203) {
+            		return "pink"
+            	} else if (r === 0 && g === 128 && b === 0) {
+            		return "green"
+            	} else if (r === 128 && g === 0 && b === 0) {
+            		return "maroon"
+            	} else if (r === 128 && g === 0 && b === 128) {
+            		return "purple"
+            	} else if (r === 255 && g === 255 && b === 0) {
+            		return "yellow";
+            	} else if (r === 144 && g === 238 && b === 144) {
+            		return "lightgreen";
+            	} else if (r === 255 && g === 165 && b === 0) {
+            		return "orange";
+            	} else if (r === 0 && g === 0 && b === 0) {
+            		return "black";
+            	}
+            }
+
+        });
+    </script>
+    <style type="text/css">
+        html, body, form {
+            height: 100%;
+        }
+    </style>
+</head>
+<body style="height: 100%">
+	<div style="float: right; width: 400px; overflow: auto;">
+		<h1 id="qunit-header">Test results</h1>
+		<h2 id="qunit-banner"></h2>
+		<h2 id="qunit-userAgent"></h2>
+		<ol id="qunit-tests"></ol>
+	</div>
+
+	    <div style="float: left; height:100%">
+		    <div id="gauge" style="width:50%;height:50%"></div>                
+	    </div>
+
+</body>
+</html>

@@ -1,0 +1,85 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+	<link type="text/css" href="../../../Source/ClientUI/css/themes/bootstrap/infragistics.theme.css" rel="stylesheet" />
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.combo.css" rel="stylesheet" />
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.validator.css" rel="stylesheet" />
+	
+	<script type="text/javascript" src="http://code.jquery.com/jquery-1.8.3.js"></script>
+	<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.9.2/jquery-ui.js"></script>
+	
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.templating.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.shared.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.dataSource.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.combo.js"></script>
+	
+	<style>
+		.input-row {
+			height: 50px;
+			margin-top: 10px;
+		}
+		
+		.input-text {
+			height: 28px;
+			width: 197px;
+			margin-left: 39px;
+		}
+		
+		.input-legend {
+			font-size: 22pt;
+		}
+		
+		.input-submit {
+			width: 95px;
+			height: 30px;
+		}
+	</style>
+</head>
+<body>
+	<form>
+		<fieldset>
+			<legend class="input-legend">Personal Information</legend>
+			<div class="input-row">
+				<label for="firstname">First Name: </label>
+				<input type="text" name="firstname" class="input-text" />
+			</div>
+			<div class="input-row">
+				<label for="lastname">Last Name: </label>
+				<input type="text" name="lastname" class="input-text" />
+			</div>
+			<div class="input-row">
+				<label for="country">Country Wishlist: </label>
+				<div id='combo'></div>
+			</div>
+			<div class="input-row">
+				<input type="submit" value="submit" class="input-submit" />
+			</div>
+		</fieldset>
+	</form>
+</body>
+<script type="text/javascript">
+	var data = [{ ID: "BG", Name: "Bulgaria", Code: 359 },
+		{ ID: "US", Name: "United States", Code: 1 },
+		{ ID: "DE", Name: "Germany", Code: 2 },
+		{ ID: "UK", Name: "United Kingdom", Code: 3 },
+		{ ID: "FI", Name: "Finland", Code: 4 },
+		{ ID: "DN", Name: "Denmark", Code: 5 },
+		{ ID: "SP", Name: "Spain", Code: 6 },
+		{ ID: "IT", Name: "Italy", Code: 7 },
+		{ ID: "SW", Name: "Switzerland", Code: 8 },
+		{ ID: "AU", Name: "Austria", Code: 9 },
+		{ ID: "JA", Name: "Japan", Code: 10 }];
+
+	$('#combo').igCombo({
+		width: 200,
+		inputName: "country",
+		dataSource: data,
+		textKey: 'Name',
+		valueKey: "ID",
+		multiSelection: true
+	});
+</script>
+</html>

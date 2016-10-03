@@ -1,0 +1,29 @@
+﻿@using Infragistics.Web.Mvc
+
+@{
+    ViewData["Title"] = "igDialogWindow Sample";
+}
+
+@section scripts {
+}
+
+@(Html.Infragistics()
+    .Loader()
+    .ScriptPath(ViewData["igLoaderScriptPath"].ToString())
+    .CssPath(ViewData["igLoaderCssPath"].ToString())
+    .Render()
+)
+
+<div id="dialog">
+    <p>
+        <img style="width: 100%" src="http://www.igniteui.com/images/samples/dialog-window/content.jpg" />
+    </p>
+</div>
+
+@(Html.Infragistics()
+    .Dialog()
+    .ContentID("dialog")
+    .Height("300px")
+    .Width("280px")
+    .Render()
+)

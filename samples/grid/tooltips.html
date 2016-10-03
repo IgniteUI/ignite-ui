@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta charset="UTF-8" />
+	<title>Infragistics jQuery Client Grid - Tooltips example </title>
+	
+	<script type="text/javascript" src="http://code.jquery.com/jquery-1.4.3.js"></script>
+	<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.2/jquery-ui.js"></script>
+
+	<script type="text/javascript" src="../../../Source/ClientUI/js/infragistics.loader.js"></script>
+	
+	<style type="text/css">
+		body {
+			font-size: 12px;
+		}
+		
+		table {
+			white-space: nowrap;
+		}
+		
+		#controlPanel {
+			background-color: #CCCCCC;
+			width: 400px;
+			margin-bottom: 15px;
+			font-family: Verdana;
+		}
+		
+		#eventsViewer {
+			background-color: #CCFFD2;
+			width: 394px;
+			height: 100px;
+			overflow-y: auto;
+			overflow-x: hidden;
+			font-family: Verdana;
+			margin-bottom: 15px;
+			padding: 3px;
+		}
+		
+		.control {
+			width: 190px;
+			float: left;
+			padding-left: 3px;
+			padding-top: 3px;
+		}
+		
+		input {
+			float: left;
+		}
+	</style>
+	
+	<script type="text/javascript">
+		function checkBoxChecked(idx) {
+			var chkb = document.getElementById("chk" + idx);
+			var cSettings = $("#grid1").igGridTooltips('option', 'columnSettings');			
+			
+			cSettings[idx].allowTooltips = chkb.checked;
+			$("#grid1").igGridTooltips('option', 'columnSettings', cSettings);
+		}
+		
+		function drpChanged() {
+			var drpd = document.getElementById("drp0");
+			$("#grid1").igGridTooltips('option', 'visibility', drpd.value);
+		}
+		
+		function shdClick() {
+			var shdt = document.getElementById("shdt");
+			$("#grid1").igGridTooltips('option', 'showDelay', shdt.value);
+		}
+		
+		function hhdClick() {
+			var hhdt = document.getElementById("hhdt");
+			$("#grid1").igGridTooltips('option', 'hideDelay', hhdt.value);
+		}
+		
+		function tlShowing(event, args) {
+			var cont = $("#eventsViewer");
+			
+			cont.append("<p>Tooltip Showing for td with value: " + args.element.textContent + "</p>");
+			
+			cont[0].scrollTop = cont[0].scrollHeight;
+			
+			args.tooltip += " modified by handler!";
+		}
+		
+		function tlShown(event, args) {
+			var cont = $("#eventsViewer");
+			
+			cont.append("<p>Tooltip Shown</p>");
+			
+			cont[0].scrollTop = cont[0].scrollHeight;
+		}
+		
+		function tlHiding(event, args) {
+			var cont = $("#eventsViewer");
+			
+			cont.append("<p>Tooltip Hiding for td with value: " + args.element.textContent + "</p>");
+			
+			cont[0].scrollTop = cont[0].scrollHeight;
+		}
+		
+		function tlHidden(event, args) {
+			var cont = $("#eventsViewer");
+			
+			cont.append("<p>Tooltip Hidden</p>");
+			
+			cont[0].scrollTop = cont[0].scrollHeight;
+		}
+	</script>
+	
+	<script type="text/javascript">
+		var namedData = new Array();
+		namedData[0] = { "ProductID": 1, "UnitsInStock": 100,	"ProductDescription": "Quite a long long long long long long long long long long long long long long long long long content to be tested against" 		};
+		namedData[1] = { "ProductID": 2, "UnitsInStock": 15, 	"ProductDescription": "Hamburger" 	};
+		namedData[2] = { "ProductID": 3, "UnitsInStock": 4.356, "ProductDescription": "Beer"		};
+		namedData[3] = { "ProductID": 4, "UnitsInStock": 7, 	"ProductDescription": "Quite a long content to be tested with" };
+		namedData[4] = { "ProductID": 5, "UnitsInStock": 799, 	"ProductDescription": "Lemon Juice" };
+
+		$.ig.loader({
+			scriptPath: '../../../Source/ClientUI/js/',
+			cssPath: '../../../Source/ClientUI/css/',
+			resources: 'igGrid.Tooltips',
+			ready: function () {
+
+				$("#grid1").igGrid({
+					autoGenerateColumns: false,
+					width: 1000,
+					dataSource: namedData,
+					fixedHeaders: false,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", width: "20%" },
+						{ headerText: "Units in Stock", key: "UnitsInStock", width: "20%", dataType: "number" },
+						{ headerText: "Product Description", key: "ProductDescription", width: "*", dataType: "string" }
+					],
+					features: [
+						{
+							name: "Tooltips",
+							columnSettings: [
+								{ columnKey: "ProductID", allowTooltips: false },
+								{ columnKey: "UnitsInStock", allowTooltips: false },
+								{ columnKey: "ProductDescription", allowTooltips: true }
+							],
+							visibility: "always",
+							showDelay: 1000,
+							hideDelay: 500,
+							tooltipShowing: tlShowing,
+							tooltipShown: tlShown,
+							tooltipHiding: tlHiding,
+							tooltipHidden: tlHidden
+						}
+					]
+				});
+			}
+		});
+	</script>
+</head>
+<body>
+	<div style="margin: 10px;">
+		<div id="controlPanel">
+			<div>
+				<div class="control">
+					Column Setting
+				</div>
+				<div class="control">
+					<input id="chk0" type="checkbox" onClick="checkBoxChecked(0);" />
+					<input id="chk1" type="checkbox" onClick="checkBoxChecked(1);" />
+					<input id="chk2" type="checkbox" onClick="checkBoxChecked(2);" checked />
+				</div>
+				<div style="clear: both;"></div>
+			</div>
+			<div>
+				<div class="control">
+					Visibility
+				</div>
+				<div class="control">
+					<select id="drp0" onchange="drpChanged();">
+						<option value="never">Never</option>
+						<option value="always" selected="true">Always</option>
+						<option value="overflow">Overflow</option>
+					</select>
+				</div>
+				<div style="clear: both;"></div>
+			</div>
+			<div>
+				<div class="control">
+					Show Delay
+				</div>
+				<div class="control">
+					<input id="shdt" type="text" value="1000" size="10" />
+					<input type="button" value="Submit" onClick="shdClick();" />
+				</div>
+				<div style="clear: both;"></div>
+			</div>
+			<div>
+				<div class="control">
+					Hide Delay
+				</div>
+				<div class="control">
+					<input id="hhdt" type="text" value="500" size="10" />
+					<input type="button" value="Submit" onClick="hhdClick();" />
+				</div>
+				<div style="clear: both;"></div>
+			</div>
+		</div>
+		<div id="eventsViewer">
+		</div>
+		<table id="grid1"></table>
+	</div>
+</body>

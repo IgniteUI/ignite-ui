@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.FontColorFilter" version="">
+  <overview>
+    <description>Represents a filter which will filter cells based on their font colors.</description>
+    <remarks><![CDATA[<p class="body">
+    This filter specifies a single color. Cells with this color font will be visible in the data range. All other cells 
+    will be hidden.
+    </p>]]></remarks>
+    <seealsos>
+      <seealso type="ig.excel.WorksheetTableColumn" method="filter" />
+      <seealso type="ig.excel.WorksheetTableColumn" method="applyFontColorFilter" overloadId="0" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="fontColorInfo" overloadId="0">
+      <description><![CDATA[Gets the <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a> which describes the font color by which the cells should be filtered.]]></description>
+      <remarks><![CDATA[<p class="body">
+    Cells of this font color will be visible in the the data range. All other cells will be hidden.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="cellFormat" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="font" />
+        <seealso type="ig.excel.IWorkbookFont" method="colorInfo" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">The value assigned is null.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorkbookColorInfo">The WorkbookColorInfo which describes the color by which the cells should be filtered.</returns>
+    </method>
+    <method name="fontColorInfo" overloadId="1">
+      <description><![CDATA[Sets the <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a> which describes the font color by which the cells should be filtered.]]></description>
+      <remarks><![CDATA[<p class="body">
+    Cells of this font color will be visible in the the data range. All other cells will be hidden.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="cellFormat" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="font" />
+        <seealso type="ig.excel.IWorkbookFont" method="colorInfo" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">The value assigned is null.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.WorkbookColorInfo" optional="false">
+      </param>
+      <returns returnType="ig.excel.WorkbookColorInfo">The WorkbookColorInfo which describes the color by which the cells should be filtered.</returns>
+    </method>
+  </methods>
+</class>

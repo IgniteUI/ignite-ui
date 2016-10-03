@@ -1,0 +1,1492 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.PrintOptions" version="">
+  <overview>
+    <description>ワークシートとカスタム表示の両方で保存できるワークシートで使用可能なさまざまな印刷オプションを公開するクラス。</description>
+    <remarks><![CDATA[<p class="body">
+    このクラスは、ワークシートがどのように印刷されるかを制御する方法を提供します。
+    </p>]]></remarks>
+    <seealsos>
+      <seealso type="ig.excel.Worksheet" method="printOptions" />
+      <seealso type="ig.excel.CustomView" method="getPrintOptions" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="alignHeadersAndFootersWithMargins" overloadId="0">
+      <description>ヘッダーおよびフッター マージンをページ マージンと配置するかどうかを示す値を取得します。</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="header" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="footer" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="headerMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="footerMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="leftMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="rightMargin" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="alignHeadersAndFootersWithMargins" overloadId="1">
+      <description>ヘッダーおよびフッター マージンをページ マージンと配置するかどうかを示す値を設定します。</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="header" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="footer" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="headerMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="footerMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="leftMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="rightMargin" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+    </method>
+    <method name="bottomMargin" overloadId="0">
+      <description>ワークシートの各印刷したページの下側のマージン (インチ) を取得します。</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="footerMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="headerMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="leftMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="rightMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="topMargin" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">設定した値は 0 ~ 100 インチの有効なマージン範囲以外です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">ワークシートの各印刷したページの下側のマージン (インチ)。</returns>
+    </method>
+    <method name="bottomMargin" overloadId="1">
+      <description>ワークシートの各印刷したページの下側のマージン (インチ) を設定します。</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="footerMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="headerMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="leftMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="rightMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="topMargin" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">設定した値は 0 ~ 100 インチの有効なマージン範囲以外です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">ワークシートの各印刷したページの下側のマージン (インチ)。</returns>
+    </method>
+    <method name="centerHorizontally" overloadId="0">
+      <description>印刷ページが水平方向にセンタリングされるかどうかを示す値を取得します。</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="centerVertically" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">印刷ページが水平方向にセンタリングされるかどうかを示す値。</returns>
+    </method>
+    <method name="centerHorizontally" overloadId="1">
+      <description>印刷ページが水平方向にセンタリングされるかどうかを示す値を設定します。</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="centerVertically" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+      <returns returnType="boolean">印刷ページが水平方向にセンタリングされるかどうかを示す値。</returns>
+    </method>
+    <method name="centerVertically" overloadId="0">
+      <description>印刷ページが垂直方向にセンタリングされるかどうかを示す値を取得します。</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="centerHorizontally" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">印刷ページが垂直方向にセンタリングされるかどうかを示す値。</returns>
+    </method>
+    <method name="centerVertically" overloadId="1">
+      <description>印刷ページが垂直方向にセンタリングされるかどうかを示す値を設定します。</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="centerHorizontally" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+      <returns returnType="boolean">印刷ページが垂直方向にセンタリングされるかどうかを示す値。</returns>
+    </method>
+    <method name="clearPageBreaks">
+      <description><![CDATA[<a href="ig.excel.PrintOptions.html">PrintOptions</a> からすべての改ページをクリアします。]]></description>
+      <seealsos>
+        <seealso type="ig.excel.PageBreakCollection`1" method="clear" />
+        <seealso type="ig.excel.PageBreakCollection`1" method="remove" />
+        <seealso type="ig.excel.PageBreakCollection`1" method="removeAt" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="columnsToRepeatAtLeft" overloadId="0">
+      <description>すべてのページに印刷する列の範囲を取得します。</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="rowsToRepeatAtTop" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException"><![CDATA[指定した値が null でなく、その <seealso cref="P:Infragistics.Documents.Excel.RepeatTitleRange.EndIndex"/> 値が <a href="ig.excel.Worksheet.html">Worksheet</a> 内の列数以上の場合に発生します。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="columnsToRepeatAtLeft" overloadId="1">
+      <description>すべてのページに印刷する列の範囲を設定します。</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="rowsToRepeatAtTop" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException"><![CDATA[指定した値が null でなく、その <seealso cref="P:Infragistics.Documents.Excel.RepeatTitleRange.EndIndex"/> 値が <a href="ig.excel.Worksheet.html">Worksheet</a> 内の列数以上の場合に発生します。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.RepeatTitleRange" optional="false">
+      </param>
+    </method>
+    <method name="draftQuality" overloadId="0">
+      <description>印刷ページがドラフト品質を使用して印刷されるかどうかを示す値を取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">印刷ページがドラフト品質を使用して印刷されるかどうかを示す値。</returns>
+    </method>
+    <method name="draftQuality" overloadId="1">
+      <description>印刷ページがドラフト品質を使用して印刷されるかどうかを示す値を設定します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+      <returns returnType="boolean">印刷ページがドラフト品質を使用して印刷されるかどうかを示す値。</returns>
+    </method>
+    <method name="footer" overloadId="0">
+      <description>印刷されるワークシートの各ページのフッターを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    ヘッダおよびフッタの '&' 文字は特別な文字です。その後に何がくるかによって、テキストの書式は制御されたり、動的テキストを挿入できます。使用可能なコマンドのリストを以下に示します:
+<list type="table">
+    	<listheader>
+    		<term>セクション コマンド</term>
+    	</listheader>
+    	<item>
+    		<term>&L</term>
+    		<description>
+後続のテキストを左のセクションに表示します。新しいセクションの書式は、以前のセクションの書式に関係なく、常にデフォルト書式となります。
+    		</description>
+    	</item>
+    	<item>
+    		<term>&C</term>
+    		<description>
+後続のテキストを中央のセクションに表示します。新しいセクションの書式は、以前のセクションの書式に関係なく、常にデフォルト書式となります。
+    		</description>
+    	</item>
+    	<item>
+    		<term>&R</term>
+    		<description>
+後続のテキストを右のセクションに表示します。新しいセクションの書式は、以前のセクションの書式に関係なく、常にデフォルト書式となります。
+    		</description>
+    	</item>
+    </list>
+    <list type="table">
+    	<listheader>
+    		<term>代用コマンド</term>
+    	</listheader>
+    	<item>
+    		<term>&&</term>
+    		<description>'&' 文字を挿入します。</description>
+    	</item>
+    	<item>
+    		<term>&A</term>
+    		<description>現在のワークシート名を挿入します。</description>
+    	</item>
+    	<item>
+    		<term>&D</term>
+    		<description>現在の日付を挿入します。</description>
+    	</item>
+    	<item>
+    		<term>&F</term>
+    		<description>現在のファイル名を挿入します。</description>
+    	</item>
+    	<item>
+    		<term>&G</term>
+    		<description>画像を挿入します (<b>注:</b> このコマンドは現在サポートされていません)。</description>
+    	</item>
+    	<item>
+    		<term>&N</term>
+    		<description>印刷する必要があるワークシートのページ番号を挿入します。</description>
+    	</item>
+    	<item>
+    		<term>&P</term>
+    		<description>現在のページ番号を挿入します。</description>
+    	</item>
+    	<item>
+    		<term>&T</term>
+    		<description>現在の時刻を挿入します。</description>
+    	</item>
+    	<item>
+    		<term>&Z</term>
+    		<description>現在のファイル パスを挿入します (ファイル名なし)。</description>
+    	</item>
+    </list>
+    <list type="table">
+    	<listheader>
+    		<term>書式コマンド</term>
+    	</listheader>
+    	<item>
+    		<term>&B</term>
+    		<description>ボールドを切り替えます。</description>
+    	</item>
+    	<item>
+    		<term>&E</term>
+    		<description>二重下線を切り替えます。</description>
+    	</item>
+    	<item>
+    		<term>&I</term>
+    		<description>イタリックを切り替えます。</description>
+    	</item>
+    	<item>
+    		<term>&S</term>
+    		<description>打ち消し線を切り替えます。</description>
+    	</item>
+    	<item>
+    		<term>&U</term>
+    		<description>下線を切り替えます。</description>
+    	</item>
+    	<item>
+    		<term>&X</term>
+    		<description>上付を切り替えます。</description>
+    	</item>
+    	<item>
+    		<term>&Y</term>
+    		<description>下付を切り替えます。</description>
+    	</item>
+    	<item>
+    		<term>&<FontSize></term>
+    		<description>
+    			以下のテキストに新しいフォント サイズを設定します。サイズは正の整数として表されます。 
+    			ヘッダで数値をこのコマンドに続ける場合、スペースで分割する必要があります。
+    		</description>
+    	</item>
+    	<item>
+    		<term>&"<FontName>"</term>
+    		<description>
+    			以下のテキストに新しいフォントを設定します。フォント名が認識されない場合、デフォルト フォントが使用されます。
+    		</description>
+    	</item>
+    	<item>
+    		<term>&"<FontName>,<FontStyle>"</term>
+    		<description>
+    			以下のテキストの新しいフォントとフォント スタイルを設定します。フォント スタイルは、「標準」、「ボールド」、「イタリック」または「ボールド イタリック」ですが、フォントによって他のスタイルになる可能性があります。使用できるフォント スタイルは、フォントを選択した状態でフォント ダイアログで確認できます。
+    		</description>
+    	</item>
+    </list>
+    </p>
+    <p class="body">ヘッダー/フッター文字列は次のようになります。&L&"Arial,Bold"&D&CPage &P of &N on &A&R&14&F。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="header" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="footerMargin" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">ワークシートの各ペ―ジのフッタ。</returns>
+    </method>
+    <method name="footer" overloadId="1">
+      <description>印刷されるワークシートの各ページのフッターを設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    ヘッダおよびフッタの '&' 文字は特別な文字です。その後に何がくるかによって、テキストの書式は制御されたり、動的テキストを挿入できます。使用可能なコマンドのリストを以下に示します:
+<list type="table">
+    	<listheader>
+    		<term>セクション コマンド</term>
+    	</listheader>
+    	<item>
+    		<term>&L</term>
+    		<description>
+後続のテキストを左のセクションに表示します。新しいセクションの書式は、以前のセクションの書式に関係なく、常にデフォルト書式となります。
+    		</description>
+    	</item>
+    	<item>
+    		<term>&C</term>
+    		<description>
+後続のテキストを中央のセクションに表示します。新しいセクションの書式は、以前のセクションの書式に関係なく、常にデフォルト書式となります。
+    		</description>
+    	</item>
+    	<item>
+    		<term>&R</term>
+    		<description>
+後続のテキストを右のセクションに表示します。新しいセクションの書式は、以前のセクションの書式に関係なく、常にデフォルト書式となります。
+    		</description>
+    	</item>
+    </list>
+    <list type="table">
+    	<listheader>
+    		<term>代用コマンド</term>
+    	</listheader>
+    	<item>
+    		<term>&&</term>
+    		<description>'&' 文字を挿入します。</description>
+    	</item>
+    	<item>
+    		<term>&A</term>
+    		<description>現在のワークシート名を挿入します。</description>
+    	</item>
+    	<item>
+    		<term>&D</term>
+    		<description>現在の日付を挿入します。</description>
+    	</item>
+    	<item>
+    		<term>&F</term>
+    		<description>現在のファイル名を挿入します。</description>
+    	</item>
+    	<item>
+    		<term>&G</term>
+    		<description>画像を挿入します (<b>注:</b> このコマンドは現在サポートされていません)。</description>
+    	</item>
+    	<item>
+    		<term>&N</term>
+    		<description>印刷する必要があるワークシートのページ番号を挿入します。</description>
+    	</item>
+    	<item>
+    		<term>&P</term>
+    		<description>現在のページ番号を挿入します。</description>
+    	</item>
+    	<item>
+    		<term>&T</term>
+    		<description>現在の時刻を挿入します。</description>
+    	</item>
+    	<item>
+    		<term>&Z</term>
+    		<description>現在のファイル パスを挿入します (ファイル名なし)。</description>
+    	</item>
+    </list>
+    <list type="table">
+    	<listheader>
+    		<term>書式コマンド</term>
+    	</listheader>
+    	<item>
+    		<term>&B</term>
+    		<description>ボールドを切り替えます。</description>
+    	</item>
+    	<item>
+    		<term>&E</term>
+    		<description>二重下線を切り替えます。</description>
+    	</item>
+    	<item>
+    		<term>&I</term>
+    		<description>イタリックを切り替えます。</description>
+    	</item>
+    	<item>
+    		<term>&S</term>
+    		<description>打ち消し線を切り替えます。</description>
+    	</item>
+    	<item>
+    		<term>&U</term>
+    		<description>下線を切り替えます。</description>
+    	</item>
+    	<item>
+    		<term>&X</term>
+    		<description>上付を切り替えます。</description>
+    	</item>
+    	<item>
+    		<term>&Y</term>
+    		<description>下付を切り替えます。</description>
+    	</item>
+    	<item>
+    		<term>&<FontSize></term>
+    		<description>
+    			以下のテキストに新しいフォント サイズを設定します。サイズは正の整数として表されます。 
+    			ヘッダで数値をこのコマンドに続ける場合、スペースで分割する必要があります。
+    		</description>
+    	</item>
+    	<item>
+    		<term>&"<FontName>"</term>
+    		<description>
+    			以下のテキストに新しいフォントを設定します。フォント名が認識されない場合、デフォルト フォントが使用されます。
+    		</description>
+    	</item>
+    	<item>
+    		<term>&"<FontName>,<FontStyle>"</term>
+    		<description>
+    			以下のテキストの新しいフォントとフォント スタイルを設定します。フォント スタイルは、「標準」、「ボールド」、「イタリック」または「ボールド イタリック」ですが、フォントによって他のスタイルになる可能性があります。使用できるフォント スタイルは、フォントを選択した状態でフォント ダイアログで確認できます。
+    		</description>
+    	</item>
+    </list>
+    </p>
+    <p class="body">ヘッダー/フッター文字列は次のようになります。&L&"Arial,Bold"&D&CPage &P of &N on &A&R&14&F。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="header" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="footerMargin" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+      </param>
+      <returns returnType="string">ワークシートの各ペ―ジのフッタ。</returns>
+    </method>
+    <method name="footerMargin" overloadId="0">
+      <description>ワークシートの各印刷したページのフッター マージン (インチ) を取得します。</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="footer" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="bottomMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="headerMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="leftMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="rightMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="topMargin" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">設定した値は 0 ~ 100 インチの有効なマージン範囲以外です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">ワークシートの各印刷したページのフッター マージン (インチ)。</returns>
+    </method>
+    <method name="footerMargin" overloadId="1">
+      <description>ワークシートの各印刷したページのフッター マージン (インチ) を設定します。</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="footer" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="bottomMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="headerMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="leftMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="rightMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="topMargin" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">設定した値は 0 ~ 100 インチの有効なマージン範囲以外です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">ワークシートの各印刷したページのフッター マージン (インチ)。</returns>
+    </method>
+    <method name="header" overloadId="0">
+      <description>印刷されるワークシートの各ページのヘッダーを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    ヘッダおよびフッタの '&' 文字は特別な文字です。その後に何がくるかによって、テキストの書式は制御されたり、動的テキストを挿入できます。使用可能なコマンドのリストを以下に示します:
+<list type="table">
+    	<listheader>
+    		<term>セクション コマンド</term>
+    	</listheader>
+    	<item>
+    		<term>&L</term>
+    		<description>
+後続のテキストを左のセクションに表示します。新しいセクションの書式は、以前のセクションの書式に関係なく、常にデフォルト書式となります。
+    		</description>
+    	</item>
+    	<item>
+    		<term>&C</term>
+    		<description>
+後続のテキストを中央のセクションに表示します。新しいセクションの書式は、以前のセクションの書式に関係なく、常にデフォルト書式となります。
+    		</description>
+    	</item>
+    	<item>
+    		<term>&R</term>
+    		<description>
+後続のテキストを右のセクションに表示します。新しいセクションの書式は、以前のセクションの書式に関係なく、常にデフォルト書式となります。
+    		</description>
+    	</item>
+    </list>
+    <list type="table">
+    	<listheader>
+    		<term>代用コマンド</term>
+    	</listheader>
+    	<item>
+    		<term>&&</term>
+    		<description>'&' 文字を挿入します。</description>
+    	</item>
+    	<item>
+    		<term>&A</term>
+    		<description>現在のワークシート名を挿入します。</description>
+    	</item>
+    	<item>
+    		<term>&D</term>
+    		<description>現在の日付を挿入します。</description>
+    	</item>
+    	<item>
+    		<term>&F</term>
+    		<description>現在のファイル名を挿入します。</description>
+    	</item>
+    	<item>
+    		<term>&G</term>
+    		<description>画像を挿入します (<b>注:</b> このコマンドは現在サポートされていません)。</description>
+    	</item>
+    	<item>
+    		<term>&N</term>
+    		<description>印刷する必要があるワークシートのページ番号を挿入します。</description>
+    	</item>
+    	<item>
+    		<term>&P</term>
+    		<description>現在のページ番号を挿入します。</description>
+    	</item>
+    	<item>
+    		<term>&T</term>
+    		<description>現在の時刻を挿入します。</description>
+    	</item>
+    	<item>
+    		<term>&Z</term>
+    		<description>現在のファイル パスを挿入します (ファイル名なし)。</description>
+    	</item>
+    </list>
+    <list type="table">
+    	<listheader>
+    		<term>書式コマンド</term>
+    	</listheader>
+    	<item>
+    		<term>&B</term>
+    		<description>ボールドを切り替えます。</description>
+    	</item>
+    	<item>
+    		<term>&E</term>
+    		<description>二重下線を切り替えます。</description>
+    	</item>
+    	<item>
+    		<term>&I</term>
+    		<description>イタリックを切り替えます。</description>
+    	</item>
+    	<item>
+    		<term>&S</term>
+    		<description>打ち消し線を切り替えます。</description>
+    	</item>
+    	<item>
+    		<term>&U</term>
+    		<description>下線を切り替えます。</description>
+    	</item>
+    	<item>
+    		<term>&X</term>
+    		<description>上付を切り替えます。</description>
+    	</item>
+    	<item>
+    		<term>&Y</term>
+    		<description>下付を切り替えます。</description>
+    	</item>
+    	<item>
+    		<term>&<FontSize></term>
+    		<description>
+    			以下のテキストに新しいフォント サイズを設定します。サイズは正の整数として表されます。 
+    			ヘッダで数値をこのコマンドに続ける場合、スペースで分割する必要があります。
+    		</description>
+    	</item>
+    	<item>
+    		<term>&"<FontName>"</term>
+    		<description>
+    			以下のテキストに新しいフォントを設定します。フォント名が認識されない場合、デフォルト フォントが使用されます。
+    		</description>
+    	</item>
+    	<item>
+    		<term>&"<FontName>,<FontStyle>"</term>
+    		<description>
+    			以下のテキストの新しいフォントとフォント スタイルを設定します。フォント スタイルは、「標準」、「ボールド」、「イタリック」または「ボールド イタリック」ですが、フォントによって他のスタイルになる可能性があります。使用できるフォント スタイルは、フォントを選択した状態でフォント ダイアログで確認できます。
+    		</description>
+    	</item>
+    </list>
+    </p>
+    <p class="body">ヘッダー/フッター文字列は次のようになります。&L&"Arial,Bold"&D&CPage &P of &N on &A&R&14&F。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="footer" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="headerMargin" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">ワークシートの各ペ―ジのヘッダ。</returns>
+    </method>
+    <method name="header" overloadId="1">
+      <description>印刷されるワークシートの各ページのヘッダーを設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    ヘッダおよびフッタの '&' 文字は特別な文字です。その後に何がくるかによって、テキストの書式は制御されたり、動的テキストを挿入できます。使用可能なコマンドのリストを以下に示します:
+<list type="table">
+    	<listheader>
+    		<term>セクション コマンド</term>
+    	</listheader>
+    	<item>
+    		<term>&L</term>
+    		<description>
+後続のテキストを左のセクションに表示します。新しいセクションの書式は、以前のセクションの書式に関係なく、常にデフォルト書式となります。
+    		</description>
+    	</item>
+    	<item>
+    		<term>&C</term>
+    		<description>
+後続のテキストを中央のセクションに表示します。新しいセクションの書式は、以前のセクションの書式に関係なく、常にデフォルト書式となります。
+    		</description>
+    	</item>
+    	<item>
+    		<term>&R</term>
+    		<description>
+後続のテキストを右のセクションに表示します。新しいセクションの書式は、以前のセクションの書式に関係なく、常にデフォルト書式となります。
+    		</description>
+    	</item>
+    </list>
+    <list type="table">
+    	<listheader>
+    		<term>代用コマンド</term>
+    	</listheader>
+    	<item>
+    		<term>&&</term>
+    		<description>'&' 文字を挿入します。</description>
+    	</item>
+    	<item>
+    		<term>&A</term>
+    		<description>現在のワークシート名を挿入します。</description>
+    	</item>
+    	<item>
+    		<term>&D</term>
+    		<description>現在の日付を挿入します。</description>
+    	</item>
+    	<item>
+    		<term>&F</term>
+    		<description>現在のファイル名を挿入します。</description>
+    	</item>
+    	<item>
+    		<term>&G</term>
+    		<description>画像を挿入します (<b>注:</b> このコマンドは現在サポートされていません)。</description>
+    	</item>
+    	<item>
+    		<term>&N</term>
+    		<description>印刷する必要があるワークシートのページ番号を挿入します。</description>
+    	</item>
+    	<item>
+    		<term>&P</term>
+    		<description>現在のページ番号を挿入します。</description>
+    	</item>
+    	<item>
+    		<term>&T</term>
+    		<description>現在の時刻を挿入します。</description>
+    	</item>
+    	<item>
+    		<term>&Z</term>
+    		<description>現在のファイル パスを挿入します (ファイル名なし)。</description>
+    	</item>
+    </list>
+    <list type="table">
+    	<listheader>
+    		<term>書式コマンド</term>
+    	</listheader>
+    	<item>
+    		<term>&B</term>
+    		<description>ボールドを切り替えます。</description>
+    	</item>
+    	<item>
+    		<term>&E</term>
+    		<description>二重下線を切り替えます。</description>
+    	</item>
+    	<item>
+    		<term>&I</term>
+    		<description>イタリックを切り替えます。</description>
+    	</item>
+    	<item>
+    		<term>&S</term>
+    		<description>打ち消し線を切り替えます。</description>
+    	</item>
+    	<item>
+    		<term>&U</term>
+    		<description>下線を切り替えます。</description>
+    	</item>
+    	<item>
+    		<term>&X</term>
+    		<description>上付を切り替えます。</description>
+    	</item>
+    	<item>
+    		<term>&Y</term>
+    		<description>下付を切り替えます。</description>
+    	</item>
+    	<item>
+    		<term>&<FontSize></term>
+    		<description>
+    			以下のテキストに新しいフォント サイズを設定します。サイズは正の整数として表されます。 
+    			ヘッダで数値をこのコマンドに続ける場合、スペースで分割する必要があります。
+    		</description>
+    	</item>
+    	<item>
+    		<term>&"<FontName>"</term>
+    		<description>
+    			以下のテキストに新しいフォントを設定します。フォント名が認識されない場合、デフォルト フォントが使用されます。
+    		</description>
+    	</item>
+    	<item>
+    		<term>&"<FontName>,<FontStyle>"</term>
+    		<description>
+    			以下のテキストの新しいフォントとフォント スタイルを設定します。フォント スタイルは、「標準」、「ボールド」、「イタリック」または「ボールド イタリック」ですが、フォントによって他のスタイルになる可能性があります。使用できるフォント スタイルは、フォントを選択した状態でフォント ダイアログで確認できます。
+    		</description>
+    	</item>
+    </list>
+    </p>
+    <p class="body">ヘッダー/フッター文字列は次のようになります。&L&"Arial,Bold"&D&CPage &P of &N on &A&R&14&F。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="footer" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="headerMargin" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+      </param>
+      <returns returnType="string">ワークシートの各ペ―ジのヘッダ。</returns>
+    </method>
+    <method name="headerMargin" overloadId="0">
+      <description>ワークシートの各印刷したページのヘッダー マージン (インチ) を取得します。</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="header" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="bottomMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="footerMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="leftMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="rightMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="topMargin" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">設定した値は 0 ~ 100 インチの有効なマージン範囲以外です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">ワークシートの各印刷したページのヘッダー マージン (インチ)。</returns>
+    </method>
+    <method name="headerMargin" overloadId="1">
+      <description>ワークシートの各印刷したページのヘッダー マージン (インチ) を設定します。</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="header" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="bottomMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="footerMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="leftMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="rightMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="topMargin" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">設定した値は 0 ~ 100 インチの有効なマージン範囲以外です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">ワークシートの各印刷したページのヘッダー マージン (インチ)。</returns>
+    </method>
+    <method name="horizontalPageBreaks" overloadId="0">
+      <description><![CDATA[<a href="ig.excel.Worksheet.html">Worksheet</a> 内の水平改ページのコレクションを取得します。]]></description>
+      <seealsos>
+        <seealso type="ig.excel.HorizontalPageBreak" />
+        <seealso type="ig.excel.PrintOptions" method="clearPageBreaks" />
+        <seealso type="ig.excel.PrintOptions" method="insertPageBreak" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="insertPageBreak" overloadId="1" />
+        <seealso type="ig.excel.PrintOptions" method="insertPageBreak" overloadId="2" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="horizontalPageBreaks" overloadId="1">
+      <description>指定したインデックスにある改ページを取得します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[index が 0 よりも小さいか <a href="ig.excel.PageBreakCollection`1.html#methods:count">PageBreakCollection`1.count</a> 以上の場合に発生します。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">取得する改ページのインデックス。</param>
+      <returns returnType="ig.excel.HorizontalPageBreak"><![CDATA[<a href="ig.excel.PageBreak.html">PageBreak</a> から派生したインスタンス。]]></returns>
+    </method>
+    <method name="insertPageBreak" overloadId="0">
+      <description>指定したセルの前に水平または垂直の改ページを挿入します。</description>
+      <remarks><![CDATA[<p class="body">
+    セルが <a href="ig.excel.PrintOptions.html#methods:printAreas.0">PrintOptions.printAreas</a> コレクション中のいずれかの印刷範囲に含まれていない場合、追加される改ページは次のようになります。セルが <a href="ig.excel.Worksheet.html">Worksheet</a> の左上の隅にある場合、例外がスローされます。セルがワークシートの左端にある場合、水平改ページがセルの上に挿入されます。セルがワークシートの上端にある場合、垂直改ページがセルの左に挿入されます。セルがワークシートの別の場所にある場合、水平改ページがセルの上に挿入され、垂直改ページがセルの左に挿入されます。
+    </p>
+    <p class="body">
+    セルが <a href="ig.excel.PrintOptions.html#methods:printAreas.0">PrintOptions.printAreas</a> コレクション中のいずれかの印刷範囲に含まれている場合、追加される改ページは次のようになります。セルが印刷範囲の左上の隅にある場合、改ページは挿入されません。セルが印刷範囲の左端にある場合、水平改ページがセルの上に挿入されます。セルが印刷範囲の上端にある場合、垂直改ページがセルの左に挿入されます。セルが印刷範囲の別の場所にある場合、水平改ページがセルの上に挿入され、垂直改ページがセルの左に挿入されます。
+    </p>
+    <p class="body">
+    改ページが印刷範囲に挿入されるとき、印刷範囲の端までしか拡張されません。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="horizontalPageBreaks" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="verticalPageBreaks" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="clearPageBreaks" />
+        <seealso type="ig.excel.PrintOptions" method="insertPageBreak" overloadId="1" />
+        <seealso type="ig.excel.PrintOptions" method="insertPageBreak" overloadId="2" />
+        <seealso type="ig.excel.PrintOptions" method="printAreas" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">セルが null の場合に発生します。</exception>
+        <exception name="ig.ArgumentException"><![CDATA[セルが <a href="ig.excel.Worksheet.html">Worksheet</a> の左上隅にある場合に発生します。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="cell" type="ig.excel.WorksheetCell" optional="false">改ページを挿入するセル。</param>
+    </method>
+    <method name="insertPageBreak" overloadId="1">
+      <description>垂直改ページを指定した列の左に挿入します。</description>
+      <remarks><![CDATA[<p class="body">
+    列が <a href="ig.excel.PrintOptions.html#methods:printAreas.0">PrintOptions.printAreas</a> コレクション中のいずれかの印刷範囲に含まれていない場合、追加される改ページは次のようになります。列が <a href="ig.excel.Worksheet.html">Worksheet</a> の左端にある場合、例外がスローされます。列がワークシートの他の場所にある場合、垂直改ページが列の左に挿入されます。
+    </p>
+    <p class="body">
+    列が <a href="ig.excel.PrintOptions.html#methods:printAreas.0">PrintOptions.printAreas</a> コレクション中のいずれかの印刷範囲に含まれている場合、追加される改ページは次のようになります。列が印刷範囲の左端にある場合、改ページは挿入されません。列が印刷範囲の他の場所にある場合、垂直改ページが列の左に挿入されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="verticalPageBreaks" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="clearPageBreaks" />
+        <seealso type="ig.excel.PrintOptions" method="insertPageBreak" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="insertPageBreak" overloadId="2" />
+        <seealso type="ig.excel.PrintOptions" method="printAreas" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">column が null の場合に発生します。</exception>
+        <exception name="ig.ArgumentException"><![CDATA[column が <a href="ig.excel.Worksheet.html">Worksheet</a> の左端にある場合に発生します。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="column" type="ig.excel.WorksheetColumn" optional="false">改ページを挿入する列。</param>
+    </method>
+    <method name="insertPageBreak" overloadId="2">
+      <description>水平改ページを指定した行の上に挿入します。</description>
+      <remarks><![CDATA[<p class="body">
+    行が <a href="ig.excel.PrintOptions.html#methods:printAreas.0">PrintOptions.printAreas</a> コレクション中のいずれかの印刷範囲に含まれていない場合、追加される改ページは次のようになります。行が <a href="ig.excel.Worksheet.html">Worksheet</a> の上端にある場合、例外がスローされます。行がワークシートの他の場所にある場合、水平改ページが行の上に挿入されます。
+    </p>
+    <p class="body">
+    行が <a href="ig.excel.PrintOptions.html#methods:printAreas.0">PrintOptions.printAreas</a> コレクション中のいずれかの印刷範囲に含まれている場合、追加される改ページは次のようになります。行が印刷範囲の上端にある場合、改ページは挿入されません。行が印刷範囲の他の場所にある場合、水平改ページが行の上に挿入されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="horizontalPageBreaks" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="clearPageBreaks" />
+        <seealso type="ig.excel.PrintOptions" method="insertPageBreak" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="insertPageBreak" overloadId="1" />
+        <seealso type="ig.excel.PrintOptions" method="printAreas" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">row が null の場合に発生します。</exception>
+        <exception name="ig.ArgumentException"><![CDATA[row が <a href="ig.excel.Worksheet.html">Worksheet</a> の上端にある場合に発生します。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="row" type="ig.excel.WorksheetRow" optional="false">改ページを挿入する行。</param>
+    </method>
+    <method name="leftMargin" overloadId="0">
+      <description>ワークシートの各印刷したページの左側のマージン (インチ) を取得します。</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="bottomMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="footerMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="headerMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="rightMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="topMargin" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">設定した値は 0 ~ 100 インチの有効なマージン範囲以外です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">ワークシートの各印刷したページの左側のマージン (インチ)。</returns>
+    </method>
+    <method name="leftMargin" overloadId="1">
+      <description>ワークシートの各印刷したページの左側のマージン (インチ) を設定します。</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="bottomMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="footerMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="headerMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="rightMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="topMargin" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">設定した値は 0 ~ 100 インチの有効なマージン範囲以外です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">ワークシートの各印刷したページの左側のマージン (インチ)。</returns>
+    </method>
+    <method name="maxPagesHorizontally" overloadId="0">
+      <description>ワークシートを印刷するために水平方向で許可される最大ページ数を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    ゼロの値は、水平方向で最大値が使用されないことを示します。必要に応じたページを使用します。
+    </p>
+    <p class="note">
+    <B>注:</B> ワークシートを印刷する方法に影響を与える MaxPagesHorizontally および <a href="ig.excel.PrintOptions.html#methods:maxPagesVertically.0">PrintOptions.maxPagesVertically</a> では、<a href="ig.excel.PrintOptions.html#methods:scalingType.0">PrintOptions.scalingType</a> は FitToPages の値に設定する必要があります。ただし、ScalingType は異なり、これらの値は使用されず、ワークシートで保存されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="maxPagesVertically" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="scalingType" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">指定される値は、0 および 32767 の有効範囲の外です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">ワークシートを印刷するために水平方向で許可される最大ページ数。</returns>
+    </method>
+    <method name="maxPagesHorizontally" overloadId="1">
+      <description>ワークシートを印刷するために水平方向で許可される最大ページ数を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    ゼロの値は、水平方向で最大値が使用されないことを示します。必要に応じたページを使用します。
+    </p>
+    <p class="note">
+    <B>注:</B> ワークシートを印刷する方法に影響を与える MaxPagesHorizontally および <a href="ig.excel.PrintOptions.html#methods:maxPagesVertically.0">PrintOptions.maxPagesVertically</a> では、<a href="ig.excel.PrintOptions.html#methods:scalingType.0">PrintOptions.scalingType</a> は FitToPages の値に設定する必要があります。ただし、ScalingType は異なり、これらの値は使用されず、ワークシートで保存されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="maxPagesVertically" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="scalingType" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">指定される値は、0 および 32767 の有効範囲の外です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">ワークシートを印刷するために水平方向で許可される最大ページ数。</returns>
+    </method>
+    <method name="maxPagesVertically" overloadId="0">
+      <description>ワークシートを印刷するために垂直方向で許可される最大ページ数を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    ゼロの値は、垂直方向で最大値が使用されないことを示します。必要に応じたページを使用します。
+    </p>
+    <p class="note">
+    <B>注:</B> ワークシートを印刷する方法に影響を与える <a href="ig.excel.PrintOptions.html#methods:maxPagesHorizontally.0">PrintOptions.maxPagesHorizontally</a> および MaxPagesVertically では、<a href="ig.excel.PrintOptions.html#methods:scalingType.0">PrintOptions.scalingType</a> は FitToPages の値に設定する必要があります。ただし、ScalingType は異なり、これらの値は使用されず、ワークシートで保存されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="maxPagesHorizontally" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="scalingType" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">指定される値は、0 および 32767 の有効範囲の外です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">ワークシートを印刷するために垂直方向で許可される最大ページ数。</returns>
+    </method>
+    <method name="maxPagesVertically" overloadId="1">
+      <description>ワークシートを印刷するために垂直方向で許可される最大ページ数を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    ゼロの値は、垂直方向で最大値が使用されないことを示します。必要に応じたページを使用します。
+    </p>
+    <p class="note">
+    <B>注:</B> ワークシートを印刷する方法に影響を与える <a href="ig.excel.PrintOptions.html#methods:maxPagesHorizontally.0">PrintOptions.maxPagesHorizontally</a> および MaxPagesVertically では、<a href="ig.excel.PrintOptions.html#methods:scalingType.0">PrintOptions.scalingType</a> は FitToPages の値に設定する必要があります。ただし、ScalingType は異なり、これらの値は使用されず、ワークシートで保存されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="maxPagesHorizontally" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="scalingType" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">指定される値は、0 および 32767 の有効範囲の外です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">ワークシートを印刷するために垂直方向で許可される最大ページ数。</returns>
+    </method>
+    <method name="numberOfCopies" overloadId="0">
+      <description>印刷するコピー数を取得します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">指定される値は、1 および 65535 の有効範囲の外です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">印刷するコピー数。</returns>
+    </method>
+    <method name="numberOfCopies" overloadId="1">
+      <description>印刷するコピー数を設定します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">指定される値は、1 および 65535 の有効範囲の外です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">印刷するコピー数。</returns>
+    </method>
+    <method name="orientation" overloadId="0">
+      <description>印刷されるワークシートの各ページの方向を取得します。</description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[割り当てた値が <a href="ig.excel.PrintOptions.html#methods:orientation.0">PrintOptions.orientation</a> 列挙体で定義されていません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.Orientation">印刷されるワークシートの各ペ―ジの方向。</returns>
+    </method>
+    <method name="orientation" overloadId="1">
+      <description>印刷されるワークシートの各ページの方向を設定します。</description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[割り当てた値が <a href="ig.excel.PrintOptions.html#methods:orientation.0">PrintOptions.orientation</a> 列挙体で定義されていません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.Orientation" optional="false">
+      </param>
+      <returns returnType="ig.excel.Orientation">印刷されるワークシートの各ペ―ジの方向。</returns>
+    </method>
+    <method name="orientationResolved">
+      <description>印刷されるワークシートの各ペ―ジの解決された方向を返します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="pageNumbering" overloadId="0">
+      <description>ページが付けられる方法を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    これが UseStartPageNumber の値に設定される場合、最初のページは <a href="ig.excel.PrintOptions.html#methods:startPageNumber.0">PrintOptions.startPageNumber</a> を使用して番号が付けられます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="startPageNumber" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[割り当てた値が <a href="ig.excel.PrintOptions.html#methods:pageNumbering.0">PrintOptions.pageNumbering</a> 列挙体で定義されていません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.PageNumbering">ページが付けられる方法。</returns>
+    </method>
+    <method name="pageNumbering" overloadId="1">
+      <description>ページが付けられる方法を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    これが UseStartPageNumber の値に設定される場合、最初のページは <a href="ig.excel.PrintOptions.html#methods:startPageNumber.0">PrintOptions.startPageNumber</a> を使用して番号が付けられます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="startPageNumber" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[割り当てた値が <a href="ig.excel.PrintOptions.html#methods:pageNumbering.0">PrintOptions.pageNumbering</a> 列挙体で定義されていません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.PageNumbering" optional="false">
+      </param>
+      <returns returnType="ig.excel.PageNumbering">ページが付けられる方法。</returns>
+    </method>
+    <method name="pageOrder" overloadId="0">
+      <description>複数ページのワークシートのページ数を印刷する順序を取得します。</description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[割り当てた値が <a href="ig.excel.PrintOptions.html#methods:pageOrder.0">PrintOptions.pageOrder</a> 列挙体で定義されていません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.PageOrder">複数ページのワークシートのページ数を印刷する順序。</returns>
+    </method>
+    <method name="pageOrder" overloadId="1">
+      <description>複数ページのワークシートのページ数を印刷する順序を設定します。</description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[割り当てた値が <a href="ig.excel.PrintOptions.html#methods:pageOrder.0">PrintOptions.pageOrder</a> 列挙体で定義されていません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.PageOrder" optional="false">
+      </param>
+      <returns returnType="ig.excel.PageOrder">複数ページのワークシートのページ数を印刷する順序。</returns>
+    </method>
+    <method name="paperSize" overloadId="0">
+      <description>ワークシートの印刷される各ペ―ジの用紙サイズを取得します。</description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[割り当てた値が <a href="ig.excel.PrintOptions.html#methods:paperSize.0">PrintOptions.paperSize</a> 列挙体で定義されていません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.PaperSize">ワークシートの印刷される各ペ―ジの用紙サイズ。</returns>
+    </method>
+    <method name="paperSize" overloadId="1">
+      <description>ワークシートの印刷される各ペ―ジの用紙サイズを設定します。</description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[割り当てた値が <a href="ig.excel.PrintOptions.html#methods:paperSize.0">PrintOptions.paperSize</a> 列挙体で定義されていません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.PaperSize" optional="false">
+      </param>
+      <returns returnType="ig.excel.PaperSize">ワークシートの印刷される各ペ―ジの用紙サイズ。</returns>
+    </method>
+    <method name="printAreas" overloadId="0">
+      <description><![CDATA[<a href="ig.excel.Worksheet.html">Worksheet</a> 内の印刷範囲のコレクションを取得します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="printAreas" overloadId="1">
+      <description>指定したインデックスにある印刷範囲を取得します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">index が、0 よりも小さいか、コレクションのサイズ数以上の場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">取得する印刷範囲のインデックス。</param>
+      <returns returnType="ig.excel.WorksheetRegion"><![CDATA[<a href="ig.excel.Worksheet.html">Worksheet</a> 内の印刷範囲を表す <a href="ig.excel.WorksheetRegion.html">WorksheetRegion</a> インスタンス。]]></returns>
+    </method>
+    <method name="printErrors" overloadId="0">
+      <description>セルのエラー値が印刷される方法を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    <a href="ig.excel.WorksheetCell.html#methods:value.0">WorksheetCell.value</a> が直接 <a href="ig.excel.ErrorValue.html">ErrorValue</a> に設定されている場合、またはエラーを評価する <a href="ig.excel.Formula.html">Formula</a> に設定されている場合、セルはエラー値を持つことができます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.ErrorValue" />
+        <seealso type="ig.excel.Formula" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[割り当てた値が <a href="ig.excel.PrintOptions.html#methods:printErrors.0">PrintOptions.printErrors</a> 列挙体で定義されていません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.PrintErrors">セルのエラー値が印刷される方法。</returns>
+    </method>
+    <method name="printErrors" overloadId="1">
+      <description>セルのエラー値が印刷される方法を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    <a href="ig.excel.WorksheetCell.html#methods:value.0">WorksheetCell.value</a> が直接 <a href="ig.excel.ErrorValue.html">ErrorValue</a> に設定されている場合、またはエラーを評価する <a href="ig.excel.Formula.html">Formula</a> に設定されている場合、セルはエラー値を持つことができます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.ErrorValue" />
+        <seealso type="ig.excel.Formula" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[割り当てた値が <a href="ig.excel.PrintOptions.html#methods:printErrors.0">PrintOptions.printErrors</a> 列挙体で定義されていません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.PrintErrors" optional="false">
+      </param>
+      <returns returnType="ig.excel.PrintErrors">セルのエラー値が印刷される方法。</returns>
+    </method>
+    <method name="printGridlines" overloadId="0">
+      <description>ワークシートのガイドラインを印刷するかどうかを示す値を取得します。</description>
+      <seealsos>
+        <seealso type="ig.excel.DisplayOptions" method="showGridlines" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">ワークシートのガイドラインを印刷するかどうかを示す値。</returns>
+    </method>
+    <method name="printGridlines" overloadId="1">
+      <description>ワークシートのガイドラインを印刷するかどうかを示す値を設定します。</description>
+      <seealsos>
+        <seealso type="ig.excel.DisplayOptions" method="showGridlines" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+      <returns returnType="boolean">ワークシートのガイドラインを印刷するかどうかを示す値。</returns>
+    </method>
+    <method name="printInBlackAndWhite" overloadId="0">
+      <description>ワークシートを白黒で印刷するかどうかを示す値を取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">ワークシートを白黒で印刷するかどうかを示す値。</returns>
+    </method>
+    <method name="printInBlackAndWhite" overloadId="1">
+      <description>ワークシートを白黒で印刷するかどうかを示す値を設定します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+      <returns returnType="boolean">ワークシートを白黒で印刷するかどうかを示す値。</returns>
+    </method>
+    <method name="printNotes" overloadId="0">
+      <description>セルのコメントを印刷する方法を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    これを PrintAsDisplayed の値に設定すると、ワークシートに表示される場合、コメントが印刷されます。
+    コメントが非表示でインジケーターが表示される場合、インジケーターとコメントは印刷されません。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="comment" overloadId="0" />
+        <seealso type="ig.excel.WorksheetCellComment" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[割り当てた値が <a href="ig.excel.PrintOptions.html#methods:printNotes.0">PrintOptions.printNotes</a> 列挙体で定義されていません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.PrintNotes">セル メモが印刷される方法。</returns>
+    </method>
+    <method name="printNotes" overloadId="1">
+      <description>セルのコメントを印刷する方法を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    これを PrintAsDisplayed の値に設定すると、ワークシートに表示される場合、コメントが印刷されます。
+    コメントが非表示でインジケーターが表示される場合、インジケーターとコメントは印刷されません。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="comment" overloadId="0" />
+        <seealso type="ig.excel.WorksheetCellComment" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[割り当てた値が <a href="ig.excel.PrintOptions.html#methods:printNotes.0">PrintOptions.printNotes</a> 列挙体で定義されていません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.PrintNotes" optional="false">
+      </param>
+      <returns returnType="ig.excel.PrintNotes">セル メモが印刷される方法。</returns>
+    </method>
+    <method name="printRowAndColumnHeaders" overloadId="0">
+      <description>行と列ヘッダを印刷するかどうかを示す値を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    行および列ヘッダは、行または列の識別子を表示します。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.DisplayOptions" method="showRowAndColumnHeaders" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">行と列ヘッダを印刷するかどうかを示す値。</returns>
+    </method>
+    <method name="printRowAndColumnHeaders" overloadId="1">
+      <description>行と列ヘッダを印刷するかどうかを示す値を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    行および列ヘッダは、行または列の識別子を表示します。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.DisplayOptions" method="showRowAndColumnHeaders" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+      <returns returnType="boolean">行と列ヘッダを印刷するかどうかを示す値。</returns>
+    </method>
+    <method name="reset">
+      <description>印刷オプションをデフォルト設定にリセットします。</description>
+      <remarks><![CDATA[<p class="body">
+    各設定で使用されるデフォルトは、Microsoft Excel が空のワークブックを作成するデフォルトと同じです。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="resolution" overloadId="0">
+      <description>DPI での水平方向の印刷解像度を取得します。</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="verticalResolution" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">指定される値は、0 および 65535 の有効範囲の外です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">DPI での水平方向の印刷解像度。</returns>
+    </method>
+    <method name="resolution" overloadId="1">
+      <description>DPI での水平方向の印刷解像度を設定します。</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="verticalResolution" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">指定される値は、0 および 65535 の有効範囲の外です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">DPI での水平方向の印刷解像度。</returns>
+    </method>
+    <method name="rightMargin" overloadId="0">
+      <description>ワークシートの各印刷したページの右側のマージン (インチ) を取得します。</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="bottomMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="footerMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="headerMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="leftMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="topMargin" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">設定した値は 0 ~ 100 インチの有効なマージン範囲以外です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">ワークシートの各印刷したページの右側のマージン (インチ)。</returns>
+    </method>
+    <method name="rightMargin" overloadId="1">
+      <description>ワークシートの各印刷したページの右側のマージン (インチ) を設定します。</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="bottomMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="footerMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="headerMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="leftMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="topMargin" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">設定した値は 0 ~ 100 インチの有効なマージン範囲以外です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">ワークシートの各印刷したページの右側のマージン (インチ)。</returns>
+    </method>
+    <method name="rowsToRepeatAtTop" overloadId="0">
+      <description>すべてのページに印刷する行の範囲を取得します。</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="columnsToRepeatAtLeft" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException"><![CDATA[指定した値が null でなく、その <seealso cref="P:Infragistics.Documents.Excel.RepeatTitleRange.EndIndex"/> 値が <a href="ig.excel.Worksheet.html">Worksheet</a> 内の行数以上の場合に発生します。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="rowsToRepeatAtTop" overloadId="1">
+      <description>すべてのページに印刷する行の範囲を設定します。</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="columnsToRepeatAtLeft" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException"><![CDATA[指定した値が null でなく、その <seealso cref="P:Infragistics.Documents.Excel.RepeatTitleRange.EndIndex"/> 値が <a href="ig.excel.Worksheet.html">Worksheet</a> 内の行数以上の場合に発生します。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.RepeatTitleRange" optional="false">
+      </param>
+    </method>
+    <method name="scaleHeadersAndFootersWithDocument" overloadId="0">
+      <description>ヘッダーおよびフッターをドキュメント スケールと拡大縮小するかどうかを示す値を取得します。</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="header" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="footer" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="scalingFactor" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="scalingType" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="scaleHeadersAndFootersWithDocument" overloadId="1">
+      <description>ヘッダーおよびフッターをドキュメント スケールと拡大縮小するかどうかを示す値を設定します。</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="header" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="footer" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="scalingFactor" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="scalingType" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+    </method>
+    <method name="scalingFactor" overloadId="0">
+      <description>ワークシートを印刷する時に使用するためのスケール率を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    スケール率は、通常のスケールのパーセントとして保存される拡大率と似ています。 
+    100 の値は通常のスケールを示し、200 の値はワークシートを通常のサイズの 2 倍にスケールすることを示します。
+    </p>
+    <p class="note">
+    <B>注:</B> ワークシートを印刷する方法に影響を与える ScalingFactor では、<a href="ig.excel.PrintOptions.html#methods:scalingType.0">PrintOptions.scalingType</a> は UseScalingFactor の値に設定する必要があります。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="scalingType" overloadId="0" />
+        <seealso type="ig.excel.WorksheetDisplayOptions" method="magnificationInNormalView" overloadId="0" />
+        <seealso type="ig.excel.WorksheetDisplayOptions" method="magnificationInPageBreakView" overloadId="0" />
+        <seealso type="ig.excel.WorksheetDisplayOptions" method="magnificationInPageLayoutView" overloadId="0" />
+        <seealso type="ig.excel.CustomViewDisplayOptions" method="magnificationInCurrentView" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">指定される値は、10 および 400 の有効範囲の外です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">ワークシートを印刷する時に使用するためのスケール率。</returns>
+    </method>
+    <method name="scalingFactor" overloadId="1">
+      <description>ワークシートを印刷する時に使用するためのスケール率を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    スケール率は、通常のスケールのパーセントとして保存される拡大率と似ています。 
+    100 の値は通常のスケールを示し、200 の値はワークシートを通常のサイズの 2 倍にスケールすることを示します。
+    </p>
+    <p class="note">
+    <B>注:</B> ワークシートを印刷する方法に影響を与える ScalingFactor では、<a href="ig.excel.PrintOptions.html#methods:scalingType.0">PrintOptions.scalingType</a> は UseScalingFactor の値に設定する必要があります。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="scalingType" overloadId="0" />
+        <seealso type="ig.excel.WorksheetDisplayOptions" method="magnificationInNormalView" overloadId="0" />
+        <seealso type="ig.excel.WorksheetDisplayOptions" method="magnificationInPageBreakView" overloadId="0" />
+        <seealso type="ig.excel.WorksheetDisplayOptions" method="magnificationInPageLayoutView" overloadId="0" />
+        <seealso type="ig.excel.CustomViewDisplayOptions" method="magnificationInCurrentView" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">指定される値は、10 および 400 の有効範囲の外です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">ワークシートを印刷する時に使用するためのスケール率。</returns>
+    </method>
+    <method name="scalingType" overloadId="0">
+      <description>印刷する時にワークシートをスケールするための方法を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    これが UseScalingFactor の値に設定されている場合、<a href="ig.excel.PrintOptions.html#methods:scalingFactor.0">PrintOptions.scalingFactor</a> は印刷されるページでワークシートを統一してスケールするために使用されます。
+    </p>
+    <p class="body">
+    これが FitToPages の値に設定されている場合、<a href="ig.excel.PrintOptions.html#methods:maxPagesHorizontally.0">PrintOptions.maxPagesHorizontally</a> および <a href="ig.excel.PrintOptions.html#methods:maxPagesVertically.0">PrintOptions.maxPagesVertically</a> は、両方向で印刷されるワークシートを収めるために最大ページ数を設定するために使用されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="maxPagesHorizontally" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="maxPagesVertically" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="scalingFactor" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[割り当てた値が <a href="ig.excel.PrintOptions.html#methods:scalingType.0">PrintOptions.scalingType</a> 列挙体で定義されていません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.ScalingType">印刷する時にワークシートをスケールするための方法。</returns>
+    </method>
+    <method name="scalingType" overloadId="1">
+      <description>印刷する時にワークシートをスケールするための方法を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    これが UseScalingFactor の値に設定されている場合、<a href="ig.excel.PrintOptions.html#methods:scalingFactor.0">PrintOptions.scalingFactor</a> は印刷されるページでワークシートを統一してスケールするために使用されます。
+    </p>
+    <p class="body">
+    これが FitToPages の値に設定されている場合、<a href="ig.excel.PrintOptions.html#methods:maxPagesHorizontally.0">PrintOptions.maxPagesHorizontally</a> および <a href="ig.excel.PrintOptions.html#methods:maxPagesVertically.0">PrintOptions.maxPagesVertically</a> は、両方向で印刷されるワークシートを収めるために最大ページ数を設定するために使用されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="maxPagesHorizontally" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="maxPagesVertically" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="scalingFactor" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[割り当てた値が <a href="ig.excel.PrintOptions.html#methods:scalingType.0">PrintOptions.scalingType</a> 列挙体で定義されていません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.ScalingType" optional="false">
+      </param>
+      <returns returnType="ig.excel.ScalingType">印刷する時にワークシートをスケールするための方法。</returns>
+    </method>
+    <method name="startPageNumber" overloadId="0">
+      <description>ワークシートの最初の印刷されるページのページ数を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    使用されるこの値については、<a href="ig.excel.PrintOptions.html#methods:pageNumbering.0">PrintOptions.pageNumbering</a> は UseStartPageNumberの値に設定する必要があります。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="pageNumbering" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">指定される値は、-32765 および 32767 の有効範囲の外です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">ワークシートの最初の印刷されるページのページ数。</returns>
+    </method>
+    <method name="startPageNumber" overloadId="1">
+      <description>ワークシートの最初の印刷されるページのページ数を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    使用されるこの値については、<a href="ig.excel.PrintOptions.html#methods:pageNumbering.0">PrintOptions.pageNumbering</a> は UseStartPageNumberの値に設定する必要があります。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="pageNumbering" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">指定される値は、-32765 および 32767 の有効範囲の外です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">ワークシートの最初の印刷されるページのページ数。</returns>
+    </method>
+    <method name="topMargin" overloadId="0">
+      <description>ワークシートの各印刷したページの上側のマージン (インチ) を取得します。</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="bottomMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="footerMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="headerMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="leftMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="rightMargin" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">設定した値は 0 ~ 100 インチの有効なマージン範囲以外です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">ワークシートの各印刷したページの上側のマージン (インチ)。</returns>
+    </method>
+    <method name="topMargin" overloadId="1">
+      <description>ワークシートの各印刷したページの上側のマージン (インチ) を設定します。</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="bottomMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="footerMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="headerMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="leftMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="rightMargin" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">設定した値は 0 ~ 100 インチの有効なマージン範囲以外です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">ワークシートの各印刷したページの上側のマージン (インチ)。</returns>
+    </method>
+    <method name="verticalPageBreaks" overloadId="0">
+      <description><![CDATA[<a href="ig.excel.Worksheet.html">Worksheet</a> 内の垂直改ページのコレクションを取得します。]]></description>
+      <seealsos>
+        <seealso type="ig.excel.VerticalPageBreak" />
+        <seealso type="ig.excel.PrintOptions" method="clearPageBreaks" />
+        <seealso type="ig.excel.PrintOptions" method="insertPageBreak" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="insertPageBreak" overloadId="1" />
+        <seealso type="ig.excel.PrintOptions" method="insertPageBreak" overloadId="2" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="verticalPageBreaks" overloadId="1">
+      <description>指定したインデックスにある改ページを取得します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[index が 0 よりも小さいか <a href="ig.excel.PageBreakCollection`1.html#methods:count">PageBreakCollection`1.count</a> 以上の場合に発生します。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">取得する改ページのインデックス。</param>
+      <returns returnType="ig.excel.VerticalPageBreak"><![CDATA[<a href="ig.excel.PageBreak.html">PageBreak</a> から派生したインスタンス。]]></returns>
+    </method>
+    <method name="verticalResolution" overloadId="0">
+      <description>DPI での垂直方向の印刷解像度を取得します。</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="resolution" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">指定される値は、0 および 65535 の有効範囲の外です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">DPI での垂直方向の印刷解像度。</returns>
+    </method>
+    <method name="verticalResolution" overloadId="1">
+      <description>DPI での垂直方向の印刷解像度を設定します。</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="resolution" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">指定される値は、0 および 65535 の有効範囲の外です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">DPI での垂直方向の印刷解像度。</returns>
+    </method>
+  </methods>
+</class>

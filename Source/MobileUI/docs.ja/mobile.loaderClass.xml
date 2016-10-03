@@ -1,0 +1,188 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="mobile.loaderClass" version="">
+  <overview>
+    <description><![CDATA[
+                <p>Mobile Loader はページで JavaScript およびカスケード スタイル シート ファイルを非同期で読み込むクラス コンポーネントです。ローダー API は、リソースの設定、JavaScript パス、カスケード スタイル シート パス、テーマを提供します。コントロールは、ロケールを自動検出します。あるいは、手動でロケールおよび地域を設定することもできます。すべての必要とされるスクリプトが読み込まれ使用する準備が整った後で、コールバック関数が呼び出されます。これによってリソースがページで使用可能となった時をスクリプトは確実に知ることができます。</p>
+                <p>以下のコード スニペットは Mobile Loader コントロールを初期化する方法を示します。</p>
+                <p>この API を使用して開始する方法の詳細を表示するには、ここをクリックしてください。Mobile Loader コントロールのために必要とされるスクリプトを参照する方法の詳細は、<a href="http://jp.igniteui.com/help/using-infragistics-loader" target="_blank">Infragistics Loader の使用</a>をお読みください。</p>
+            ]]></description>
+    <screenshot src="images/mobile.loader.png" />
+    <codeSamples><![CDATA[  
+        <!doctype html>
+        <html>
+        <head>
+                <!-- jQuery Core -->
+                <script src="js/jquery.js" type="text/javascript"></script>
+	            <!-- jQuery Mobile -->
+                <script src="js/jquery.mobile.js" type="text/javascript"></script>
+	            <!-- Moderznizr -->
+                <script src="js/modernizr.js" type="text/javascript"></script>
+                <!-- Infragistics Loader Script -->
+                <script src="js/infragistics.loader.js" type="text/javascript"></script>    
+                <!-- Infragistics Loader Initialization -->
+                <script type="text/javascript">
+                    $.ig.loader({
+                        scriptPath: "js/",
+                        cssPath: "css/",
+                        resources: "igmRating"
+                    });
+                </script>
+            </head>
+            <body>
+                <div id="igRating1" 
+		            data-role="igrating"
+		            data-value="2">
+	            </div>
+            </body>
+        </html>
+        ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      <link title="リスト ビュー - ロード オン デマンド" src="http://jp.igniteui.com/mobile-list-view/load-on-demand" />
+      <link title="カスタム項目" src="http://jp.igniteui.com/mobile-rating/custom-items" />
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      <link title="Infragistics Loader の使用" src="http://jp.igniteui.com/help/using-infragistics-loader" />
+      <link title="IgniteUI でのモバイル リソースの参照" src="http://jp.igniteui.com/help/referencing-mobile-resources-in-netadvantage-for-jquery" />
+    </relatedTopics>
+  </overview>
+  <options>
+    <option name="settings" type="object" defValue="{}">
+      <description>Infragistics リソース ローダーをクラスとして実装しますウィジェットの名前に基づいて各ウィジェットの必要なリソースを読み込みます。<![CDATA[<br/>]]>	Java Script および CSS ファイルを読み込みます。</description>
+      <codeSamples><![CDATA[  
+            $.ig.loader({
+                scriptPath: "js/", 
+                cssPath: "css/", 
+                resources: "igmList", 
+                ready: function () { onReady(); } 
+            });
+      ]]></codeSamples>
+      <children>
+        <option name="autoDetectLocale" type="bool" defValue="false">
+          <description>ローダーがブラウザーのロケールを自動的に検出するかどうかを示します。デフォルトは False です。</description>
+          <codeSamples><![CDATA[ 
+            // Initialize
+            $.ig.loader({
+			    autoDetectLocale: true
+		    });
+          ]]></codeSamples>
+        </option>
+        <option name="cssPath" type="string" defValue="css">
+          <description>ローダーのインスタンスを作成するページに相対する CSS パス。</description>
+          <codeSamples><![CDATA[ 
+                // Initialize
+                $.ig.loader({
+			        cssPath: "css/"
+		        });
+          ]]></codeSamples>
+        </option>
+        <option name="locale" type="string" defValue="null">
+          <description>現在のロケールの 2 つのレター コード。デフォルトは &apos;en&apos; です。</description>
+          <codeSamples><![CDATA[ 
+            // Initialize
+            $.ig.loader({
+			    locale: "ru"
+		    });
+          ]]></codeSamples>
+        </option>
+        <option name="localePath" type="string" defValue="$path$/modules/i18n">
+          <description>ローカライズ リソースを含むフォルダー名。</description>
+          <codeSamples><![CDATA[ 
+            // Initialize
+            $.ig.loader({
+			    localePath: "scripts/modules/i18n"
+		    });
+          ]]></codeSamples>
+        </option>
+        <option name="preinit" type="function" defValue="null">
+          <description>すべてのリソースが読み込まれる時、ただし「ready」の通知が送信される前に呼び出す関数。</description>
+          <codeSamples><![CDATA[ 
+            // Initialize
+            $.ig.loader({
+			    preinit: function () { onPreInit(); }
+		    });
+          ]]></codeSamples>
+        </option>
+        <option name="ready" type="function" defValue="null">
+          <description>すべてのリソースが読み込まれ使用する準備が整った時に呼び出す関数。</description>
+          <codeSamples><![CDATA[ 
+            // Initialize
+            $.ig.loader({
+			    ready: function () { onReady(); }
+		    });
+          ]]></codeSamples>
+        </option>
+        <option name="regional" type="string" defValue="null">
+          <description>領域コード。2 文字長または 5 文字長にすることができます (&apos;en&apos;、&apos;en-GB&apos;)。デフォルトは &apos;en&apos; です。</description>
+          <codeSamples><![CDATA[ 
+            // Initialize
+            $.ig.loader({
+			    regional: "bg"
+		    });
+          ]]></codeSamples>
+        </option>
+        <option name="resources" type="string" defValue="null">
+          <description>読み込むリソースのコンマで区切られたリスト。例: &apos;igTree,igVideoPlayer,igGrid.Paging&apos;。<![CDATA[<br/>]]>		igGrid などのモジュラー ウィジェットは、&apos;.&apos;(ドット) で機能をリンクできます。ウィジェットのすべてのモジュールを読み込む場合、&apos;*&apos; 。例: igGrid.*。</description>
+          <codeSamples><![CDATA[ 
+            // Initialize
+            $.ig.loader({
+			    resources: "igmList"
+		    });
+          ]]></codeSamples>
+        </option>
+        <option name="scriptPath" type="string" defValue="js">
+          <description>ローダーのインスタンスを作成するページに相対するスクリプト パス。</description>
+          <codeSamples><![CDATA[ 
+            // Initialize
+            $.ig.loader({
+                scriptPath: "js/"
+            });
+          ]]></codeSamples>
+        </option>
+        <option name="theme" type="string" defValue="">
+          <description>テーマの名前。cssPath の下の CSS テーマ フォルダーと対応する必要があります。</description>
+          <codeSamples><![CDATA[ 
+            // Initialize
+            $.ig.loader({
+                theme: "metro"
+            });
+          ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+  </options>
+  <methods>
+    <method name="load">
+      <description>読み込むリソースをキュー内に置きます。オプションでコールバック関数を提供できます。</description>
+      <codeSamples><![CDATA[ 
+            // Initialize
+            $.ig.loader().load("igmList", 
+                function() { 
+                    onReady();
+                },
+                function() { 
+                    onPreInit();
+                }
+            );
+      ]]></codeSamples>
+      <param name="resources" type="string" optional="false">		読み込むリソースのコンマで区切られたリスト。例: &apos;igTree,igVideoPlayer,igGrid.Paging&apos;。igGrid などのモジュラー ウィジェットは、&apos;.&apos;(ドット) で機能をリンクできます。</param>
+      <param name="callback" type="function" optional="true">		すべてのリソースが読み込まれ使用する準備が整った時に呼び出すコールバック関数。</param>
+      <param name="preinit" type="object" optional="true">		ローダー クラス実装のこのインスタンスを返します。</param>
+    </method>
+    <method name="log">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ 
+      console.log($.ig.loader().log());
+      ]]></codeSamples>
+    </method>
+    <method name="preinit">
+      <description>すべてのリソースが読み込まれたら、ただし準備ができたことを通知する前に、呼び出されるコールバック関数を設定します。</description>
+      <codeSamples><![CDATA[ 
+      $.ig.loader().preinit(function() { onPreInit(); });
+      ]]></codeSamples>
+      <param name="callback" type="object" optional="false">		ローダー クラス実装のこのインスタンスを返します。</param>
+    </method>
+  </methods>
+</class>

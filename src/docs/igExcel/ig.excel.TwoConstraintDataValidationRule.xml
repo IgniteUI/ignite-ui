@@ -1,0 +1,655 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.TwoConstraintDataValidationRule" version="">
+  <overview>
+    <description>Represents a data validation rule which can validate the cell value against two constraint values or formulas.</description>
+    <seealsos>
+      <seealso type="ig.excel.Worksheet" method="dataValidationRules" overloadId="0" />
+      <seealso type="ig.excel.DataValidationRuleCollection" method="add" overloadId="10" />
+      <seealso type="ig.excel.DataValidationRuleCollection" method="add" overloadId="11" />
+      <seealso type="ig.excel.TwoConstraintDataValidationOperator" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.TwoConstraintDataValidationRule" isConstructor="true" overloadId="0">
+      <description><![CDATA[Creates a new <a href="ig.excel.TwoConstraintDataValidationRule.html">TwoConstraintDataValidationRule</a> instance.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="ig.excel.TwoConstraintDataValidationRule" isConstructor="true" overloadId="1">
+      <description><![CDATA[Creates a new <a href="ig.excel.TwoConstraintDataValidationRule.html">TwoConstraintDataValidationRule</a> instance.]]></description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[Occurs when the validationCriteria is not a member of the <a href="ig.excel.DataValidationCriteria.html">DataValidationCriteria</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="validationOperator" type="ig.excel.TwoConstraintDataValidationOperator" optional="false">The operator to use when comparing the cell value to the constraint values.</param>
+      <param name="validationCriteria" type="ig.excel.DataValidationCriteria" optional="false">The criteria to use when validating the cell value.</param>
+    </method>
+    <method name="getLowerConstraintFormula" overloadId="0">
+      <description>Gets the lower constraint formula used to validate the cell value.</description>
+      <remarks><![CDATA[<p class="body">
+    The way in which the cell value is compared to the lower constraint formula's value is determined by the <a href="ig.excel.TwoConstraintDataValidationRule.html#methods:validationOperator.0">TwoConstraintDataValidationRule.validationOperator</a>
+    as well as the <a href="ig.excel.ValueConstraintDataValidationRule.html#methods:validationCriteria.0">ValueConstraintDataValidationRule.validationCriteria</a>.
+    </p>
+    <p class="body">
+    Depending on the ValidationCriteria of the rule, either the cell value itself or the length of the cell value's text equivalent 
+    is compared to the lower constraint formula's value.
+    </p>
+    <p class="body">
+    When the <a href="ig.excel.TwoConstraintDataValidationRule.html#methods:validationOperator.0">TwoConstraintDataValidationRule.validationOperator</a> is Between, the value must be greater than or equal to the lower constraint and less 
+    than or equal to the upper constraint. When the ValidationOperator is NotBetween, the value must be less than the lower constraint
+    or greater than the upper constraint.
+    </p>
+    <p class="body">
+    The address passed in is only needed if relative addresses are used in the the formula. For example, consider the formula 
+    applied is =B1, and the data validation rule is applied to the region A1:A5. If you get the formula for A1, the formula
+    =B1 will be returned. If you get the formula for A2, =B2 will be returned. Similarly, for cell A5, =B5 will be returned.
+    However, if the formula contains no references or all absolute references, the address is ignored. So
+    in the previous example, if the original formula was =$B$1, the same formula will be returned regardless of the specified 
+    address.
+    </p>
+    <p class="body">
+    address can be any valid cell or region reference on a worksheet. If a region address is specified, the
+    top-left cell or the region is used. The cell or region specified does not need to have the data validation rule applied to it. 
+    Any reference is allowed.
+    </p>
+    <p class="body">
+    The cell reference mode with which to parse address will be assumed to be A1, unless the data validation 
+    rule is applied to a worksheet which is in a workbook, in which case the <a href="ig.excel.Workbook.html#methods:cellReferenceMode.0">Workbook.cellReferenceMode</a> will be used.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="getLowerConstraintFormula" overloadId="1" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="getUpperConstraintFormula" overloadId="0" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="getUpperConstraintFormula" overloadId="1" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setLowerConstraintFormula" overloadId="0" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setLowerConstraintFormula" overloadId="1" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="validationOperator" overloadId="0" />
+        <seealso type="ig.excel.ValueConstraintDataValidationRule" method="validationCriteria" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">Occurs when address is not a valid cell or regions address.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="address" type="string" optional="false">The address of the cell or region that serves as the basis for relative references, or null to use the top-left cell of 
+    the worksheet.</param>
+      <returns returnType="string">A formula used to validate the value applied to a cell.</returns>
+    </method>
+    <method name="getLowerConstraintFormula" overloadId="1">
+      <description>Gets the lower constraint formula used to validate the cell value.</description>
+      <remarks><![CDATA[<p class="body">
+    The way in which the cell value is compared to the lower constraint formula's value is determined by the <a href="ig.excel.TwoConstraintDataValidationRule.html#methods:validationOperator.0">TwoConstraintDataValidationRule.validationOperator</a>
+    as well as the <a href="ig.excel.ValueConstraintDataValidationRule.html#methods:validationCriteria.0">ValueConstraintDataValidationRule.validationCriteria</a>.
+    </p>
+    <p class="body">
+    Depending on the ValidationCriteria of the rule, either the cell value itself or the length of the cell value's text equivalent 
+    is compared to the lower constraint formula's value.
+    </p>
+    <p class="body">
+    When the <a href="ig.excel.TwoConstraintDataValidationRule.html#methods:validationOperator.0">TwoConstraintDataValidationRule.validationOperator</a> is Between, the value must be greater than or equal to the lower constraint and less 
+    than or equal to the upper constraint. When the ValidationOperator is NotBetween, the value must be less than the lower constraint
+    or greater than the upper constraint.
+    </p>
+    <p class="body">
+    The address passed in is only needed if relative addresses are used in the the formula. For example, consider the formula 
+    applied is =B1, and the data validation rule is applied to the region A1:A5. If you get the formula for A1, the formula
+    =B1 will be returned. If you get the formula for A2, =B2 will be returned. Similarly, for cell A5, =B5 will be returned.
+    However, if the formula contains no references or all absolute references, the address is ignored. So
+    in the previous example, if the original formula was =$B$1, the same formula will be returned regardless of the specified 
+    address.
+    </p>
+    <p class="body">
+    address can be any valid cell or region reference on a worksheet. If a region address is specified, the
+    top-left cell or the region is used. The cell or region specified does not need to have the data validation rule applied to it. 
+    Any reference is allowed.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="getLowerConstraintFormula" overloadId="0" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="getUpperConstraintFormula" overloadId="0" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="getUpperConstraintFormula" overloadId="1" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setLowerConstraintFormula" overloadId="0" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setLowerConstraintFormula" overloadId="1" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="validationOperator" overloadId="0" />
+        <seealso type="ig.excel.ValueConstraintDataValidationRule" method="validationCriteria" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">Occurs when address is not a valid cell or regions address.</exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[Occurs when format is not defined in the <a href="ig.excel.WorkbookFormat.html">WorkbookFormat</a> enumeration.]]></exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[Occurs when cellReferenceMode is not defined in the <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="address" type="string" optional="false">The address of the cell or region that serves as the basis for relative references, or null to use the top-left cell of 
+    the worksheet.</param>
+      <param name="format" type="ig.excel.WorkbookFormat" optional="false">The workbook format with which to parse address.</param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">The cell reference mode with which to parse address.</param>
+      <param name="culture" type="string" optional="false">The culture to use when generating the formula string.</param>
+      <returns returnType="string">A formula used to validate the value applied to a cell.</returns>
+    </method>
+    <method name="getUpperConstraintFormula" overloadId="0">
+      <description>Gets the upper constraint formula used to validate the cell value.</description>
+      <remarks><![CDATA[<p class="body">
+    The way in which the cell value is compared to the upper constraint formula's value is determined by the <a href="ig.excel.TwoConstraintDataValidationRule.html#methods:validationOperator.0">TwoConstraintDataValidationRule.validationOperator</a>
+    as well as the <a href="ig.excel.ValueConstraintDataValidationRule.html#methods:validationCriteria.0">ValueConstraintDataValidationRule.validationCriteria</a>.
+    </p>
+    <p class="body">
+    Depending on the ValidationCriteria of the rule, either the cell value itself or the length of the cell value's text equivalent 
+    is compared to the upper constraint formula's value.
+    </p>
+    <p class="body">
+    When the <a href="ig.excel.TwoConstraintDataValidationRule.html#methods:validationOperator.0">TwoConstraintDataValidationRule.validationOperator</a> is Between, the value must be greater than or equal to the lower constraint and less 
+    than or equal to the upper constraint. When the ValidationOperator is NotBetween, the value must be less than the lower constraint
+    or greater than the upper constraint.
+    </p>
+    <p class="body">
+    The address passed in is only needed if relative addresses are used in the the formula. For example, consider the formula 
+    applied is =B1, and the data validation rule is applied to the region A1:A5. If you get the formula for A1, the formula
+    =B1 will be returned. If you get the formula for A2, =B2 will be returned. Similarly, for cell A5, =B5 will be returned.
+    However, if the formula contains no references or all absolute references, the address is ignored. So
+    in the previous example, if the original formula was =$B$1, the same formula will be returned regardless of the specified 
+    address.
+    </p>
+    <p class="body">
+    address can be any valid cell or region reference on a worksheet. If a region address is specified, the
+    top-left cell or the region is used. The cell or region specified does not need to have the data validation rule applied to it. 
+    Any reference is allowed.
+    </p>
+    <p class="body">
+    The cell reference mode with which to parse address will be assumed to be A1, unless the data validation 
+    rule is applied to a worksheet which is in a workbook, in which case the <a href="ig.excel.Workbook.html#methods:cellReferenceMode.0">Workbook.cellReferenceMode</a> will be used.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="getLowerConstraintFormula" overloadId="0" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="getLowerConstraintFormula" overloadId="1" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="getUpperConstraintFormula" overloadId="1" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setUpperConstraintFormula" overloadId="0" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setUpperConstraintFormula" overloadId="1" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="validationOperator" overloadId="0" />
+        <seealso type="ig.excel.ValueConstraintDataValidationRule" method="validationCriteria" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">Occurs when address is not a valid cell or regions address.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="address" type="string" optional="false">The address of the cell or region that serves as the basis for relative references, or null to use the top-left cell of 
+    the worksheet.</param>
+      <returns returnType="string">A formula used to validate the value applied to a cell.</returns>
+    </method>
+    <method name="getUpperConstraintFormula" overloadId="1">
+      <description>Gets the upper constraint formula used to validate the cell value.</description>
+      <remarks><![CDATA[<p class="body">
+    The way in which the cell value is compared to the upper constraint formula's value is determined by the <a href="ig.excel.TwoConstraintDataValidationRule.html#methods:validationOperator.0">TwoConstraintDataValidationRule.validationOperator</a>
+    as well as the <a href="ig.excel.ValueConstraintDataValidationRule.html#methods:validationCriteria.0">ValueConstraintDataValidationRule.validationCriteria</a>.
+    </p>
+    <p class="body">
+    Depending on the ValidationCriteria of the rule, either the cell value itself or the length of the cell value's text equivalent 
+    is compared to the upper constraint formula's value.
+    </p>
+    <p class="body">
+    When the <a href="ig.excel.TwoConstraintDataValidationRule.html#methods:validationOperator.0">TwoConstraintDataValidationRule.validationOperator</a> is Between, the value must be greater than or equal to the lower constraint and less 
+    than or equal to the upper constraint. When the ValidationOperator is NotBetween, the value must be less than the lower constraint
+    or greater than the upper constraint.
+    </p>
+    <p class="body">
+    The address passed in is only needed if relative addresses are used in the the formula. For example, consider the formula 
+    applied is =B1, and the data validation rule is applied to the region A1:A5. If you get the formula for A1, the formula
+    =B1 will be returned. If you get the formula for A2, =B2 will be returned. Similarly, for cell A5, =B5 will be returned.
+    However, if the formula contains no references or all absolute references, the address is ignored. So
+    in the previous example, if the original formula was =$B$1, the same formula will be returned regardless of the specified 
+    address.
+    </p>
+    <p class="body">
+    address can be any valid cell or region reference on a worksheet. If a region address is specified, the
+    top-left cell or the region is used. The cell or region specified does not need to have the data validation rule applied to it. 
+    Any reference is allowed.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="getLowerConstraintFormula" overloadId="0" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="getLowerConstraintFormula" overloadId="1" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="getUpperConstraintFormula" overloadId="0" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setUpperConstraintFormula" overloadId="0" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setUpperConstraintFormula" overloadId="1" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="validationOperator" overloadId="0" />
+        <seealso type="ig.excel.ValueConstraintDataValidationRule" method="validationCriteria" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">Occurs when address is not a valid cell or regions address.</exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[Occurs when format is not defined in the <a href="ig.excel.WorkbookFormat.html">WorkbookFormat</a> enumeration.]]></exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[Occurs when cellReferenceMode is not defined in the <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="address" type="string" optional="false">The address of the cell or region that serves as the basis for relative references, or null to use the top-left cell of 
+    the worksheet.</param>
+      <param name="format" type="ig.excel.WorkbookFormat" optional="false">The workbook format with which to parse address.</param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">The cell reference mode with which to parse address.</param>
+      <param name="culture" type="string" optional="false">The culture to use when generating the formula string.</param>
+      <returns returnType="string">A formula used to validate the value applied to a cell.</returns>
+    </method>
+    <method name="setLowerConstraint" overloadId="0">
+      <description>Sets the lower constraint value used to validate the cell value.</description>
+      <remarks><![CDATA[<p class="body">
+    The way in which the cell value is compared to the lower constraint value is determined by the <a href="ig.excel.TwoConstraintDataValidationRule.html#methods:validationOperator.0">TwoConstraintDataValidationRule.validationOperator</a>
+    as well as the <a href="ig.excel.ValueConstraintDataValidationRule.html#methods:validationCriteria.0">ValueConstraintDataValidationRule.validationCriteria</a>.
+    </p>
+    <p class="body">
+    Depending on the ValidationCriteria of the rule, either the cell value itself or the length of the cell value's text equivalent 
+    is compared to the lower constraint value.
+    </p>
+    <p class="body">
+    When the <a href="ig.excel.TwoConstraintDataValidationRule.html#methods:validationOperator.0">TwoConstraintDataValidationRule.validationOperator</a> is Between, the value must be greater than or equal to the lower constraint and less 
+    than or equal to the upper constraint. When the ValidationOperator is NotBetween, the value must be less than the lower constraint
+    or greater than the upper constraint.
+    </p>
+    <p class="body">
+    This overload is preferred when the ValidationCriteria is Date. When the ValidationCriteria is WholeNumber, Decimal, Time, or TextLength, 
+    the <a href="ig.excel.TwoConstraintDataValidationRule.html#methods:setLowerConstraint.1">TwoConstraintDataValidationRule.setLowerConstraint</a> overload is preferred.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setLowerConstraint" overloadId="1" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setLowerConstraintFormula" overloadId="0" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setLowerConstraintFormula" overloadId="1" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setUpperConstraint" overloadId="0" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="validationOperator" overloadId="0" />
+        <seealso type="ig.excel.ValueConstraintDataValidationRule" method="validationCriteria" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">Occurs when value cannot be represented as a date in Excel.</exception>
+        <exception name="ig.ArgumentException">Occurs when the specified value is greater than the upper constraint value. If the upper constraint formula does not equal 
+    a constant, this verification is not performed.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.Date" optional="false">The lower constraint value used to compare against the cell value.</param>
+    </method>
+    <method name="setLowerConstraint" overloadId="1">
+      <description>Sets the lower constraint value used to validate the cell value.</description>
+      <remarks><![CDATA[<p class="body">
+    The way in which the cell value is compared to the lower constraint value is determined by the <a href="ig.excel.TwoConstraintDataValidationRule.html#methods:validationOperator.0">TwoConstraintDataValidationRule.validationOperator</a>
+    as well as the <a href="ig.excel.ValueConstraintDataValidationRule.html#methods:validationCriteria.0">ValueConstraintDataValidationRule.validationCriteria</a>.
+    </p>
+    <p class="body">
+    Depending on the ValidationCriteria of the rule, either the cell value itself or the length of the cell value's text equivalent 
+    is compared to the lower constraint value.
+    </p>
+    <p class="body">
+    When the <a href="ig.excel.TwoConstraintDataValidationRule.html#methods:validationOperator.0">TwoConstraintDataValidationRule.validationOperator</a> is Between, the value must be greater than or equal to the lower constraint and less 
+    than or equal to the upper constraint. When the ValidationOperator is NotBetween, the value must be less than the lower constraint
+    or greater than the upper constraint.
+    </p>
+    <p class="body">
+    This overload is preferred when the ValidationCriteria is WholeNumber, Decimal, Time, or TextLength. When the ValidationCriteria is Date, the 
+    <a href="ig.excel.TwoConstraintDataValidationRule.html#methods:setLowerConstraint.0">TwoConstraintDataValidationRule.setLowerConstraint</a> overload is preferred.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setLowerConstraint" overloadId="0" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setLowerConstraintFormula" overloadId="0" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setLowerConstraintFormula" overloadId="1" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setUpperConstraint" overloadId="1" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="validationOperator" overloadId="0" />
+        <seealso type="ig.excel.ValueConstraintDataValidationRule" method="validationCriteria" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">Occurs when the specified value is greater than the upper constraint value. If the upper constraint formula does not equal 
+    a constant, this verification is not performed.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">The lower constraint value used to compare against the cell value.</param>
+    </method>
+    <method name="setLowerConstraintFormula" overloadId="0">
+      <description>Gets the lower constraint formula used to validate the cell value.</description>
+      <remarks><![CDATA[<p class="body">
+    The way in which the cell value is compared to the lower constraint formula's value is determined by the <a href="ig.excel.TwoConstraintDataValidationRule.html#methods:validationOperator.0">TwoConstraintDataValidationRule.validationOperator</a>
+    as well as the <a href="ig.excel.ValueConstraintDataValidationRule.html#methods:validationCriteria.0">ValueConstraintDataValidationRule.validationCriteria</a>.
+    </p>
+    <p class="body">
+    Depending on the ValidationCriteria of the rule, either the cell value itself or the length of the cell value's text equivalent 
+    is compared to the lower constraint formula's value.
+    </p>
+    <p class="body">
+    When the <a href="ig.excel.TwoConstraintDataValidationRule.html#methods:validationOperator.0">TwoConstraintDataValidationRule.validationOperator</a> is Between, the value must be greater than or equal to the lower constraint and less 
+    than or equal to the upper constraint. When the ValidationOperator is NotBetween, the value must be less than the lower constraint
+    or greater than the upper constraint.
+    </p>
+    <p class="body">
+    The address passed in is only needed if relative addresses are used in the the formula. When the data validation rule is 
+    applied to cells or regions, the references in the formula used by each individual cell will be shifted by the offset of
+    the cell to the passed in address. For example, consider the formula specified is =B1 and the specified 
+    address is A1. If the data validation rule is then applied to the A5 cell, the formula is will use is =B5. However, if the
+    references in the formula are absolute, such as =$B$1, the same formula will be applied regardless of the specified address.
+    </p>
+    <p class="body">
+    address can be any valid cell or region reference on a worksheet. If a region address is specified, the
+    top-left cell or the region is used. The cell or region specified does not need to have the data validation rule applied to it. 
+    Any reference is allowed.
+    </p>
+    <p class="body">
+    The cell reference mode with which to parse address will be assumed to be A1, unless the data validation 
+    rule is applied to a worksheet which is in a workbook, in which case the <a href="ig.excel.Workbook.html#methods:cellReferenceMode.0">Workbook.cellReferenceMode</a> will be used.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setLowerConstraint" overloadId="1" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setLowerConstraint" overloadId="0" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="getLowerConstraintFormula" overloadId="0" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="getLowerConstraintFormula" overloadId="1" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setLowerConstraintFormula" overloadId="1" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setUpperConstraintFormula" overloadId="0" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setUpperConstraintFormula" overloadId="1" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="validationOperator" overloadId="0" />
+        <seealso type="ig.excel.ValueConstraintDataValidationRule" method="validationCriteria" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException"><![CDATA[Occurs when lowerConstraintFormula is null and the rule is currently applied to a <a href="ig.excel.Worksheet.html">Worksheet</a>.]]></exception>
+        <exception name="ig.ArgumentNullException"><![CDATA[Occurs when the specified value is null and the rule is currently applied to a <a href="ig.excel.Worksheet.html">Worksheet</a>.]]></exception>
+        <exception name="ig.ArgumentException"><![CDATA[Occurs when lowerConstraintFormula is an <a href="ig.excel.ArrayFormula.html">ArrayFormula</a>.]]></exception>
+        <exception name="ig.ArgumentException">Occurs when address is not a valid cell or regions address.</exception>
+        <exception name="ig.ArgumentException">Occurs when the specified value equals a constant, such as =5, and the constant value is greater than the upper constraint value.
+    If the upper constraint formula does not equal a constant, this verification is not performed.</exception>
+        <exception name="ig.excel.FormulaParseException">Occurs when lowerConstraintFormula is not a valid formula.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="lowerConstraintFormula" type="string" optional="false">The lower constraint formula to use for the rule.</param>
+      <param name="address" type="string" optional="false">The address of the cell or region that serves as the basis for relative references, or null to use the top-left cell of 
+    the worksheet.</param>
+    </method>
+    <method name="setLowerConstraintFormula" overloadId="1">
+      <description>Gets the lower constraint formula used to validate the cell value.</description>
+      <remarks><![CDATA[<p class="body">
+    The way in which the cell value is compared to the lower constraint formula's value is determined by the <a href="ig.excel.TwoConstraintDataValidationRule.html#methods:validationOperator.0">TwoConstraintDataValidationRule.validationOperator</a>
+    as well as the <a href="ig.excel.ValueConstraintDataValidationRule.html#methods:validationCriteria.0">ValueConstraintDataValidationRule.validationCriteria</a>.
+    </p>
+    <p class="body">
+    Depending on the ValidationCriteria of the rule, either the cell value itself or the length of the cell value's text equivalent 
+    is compared to the lower constraint formula's value.
+    </p>
+    <p class="body">
+    When the <a href="ig.excel.TwoConstraintDataValidationRule.html#methods:validationOperator.0">TwoConstraintDataValidationRule.validationOperator</a> is Between, the value must be greater than or equal to the lower constraint and less 
+    than or equal to the upper constraint. When the ValidationOperator is NotBetween, the value must be less than the lower constraint
+    or greater than the upper constraint.
+    </p>
+    <p class="body">
+    The address passed in is only needed if relative addresses are used in the the formula. When the data validation rule is 
+    applied to cells or regions, the references in the formula used by each individual cell will be shifted by the offset of
+    the cell to the passed in address. For example, consider the formula specified is =B1 and the specified 
+    address is A1. If the data validation rule is then applied to the A5 cell, the formula is will use is =B5. However, if the
+    references in the formula are absolute, such as =$B$1, the same formula will be applied regardless of the specified address.
+    </p>
+    <p class="body">
+    address can be any valid cell or region reference on a worksheet. If a region address is specified, the
+    top-left cell or the region is used. The cell or region specified does not need to have the data validation rule applied to it. 
+    Any reference is allowed.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setLowerConstraint" overloadId="1" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setLowerConstraint" overloadId="0" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="getLowerConstraintFormula" overloadId="0" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="getLowerConstraintFormula" overloadId="1" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setLowerConstraintFormula" overloadId="1" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setUpperConstraintFormula" overloadId="0" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setUpperConstraintFormula" overloadId="1" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="validationOperator" overloadId="0" />
+        <seealso type="ig.excel.ValueConstraintDataValidationRule" method="validationCriteria" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException"><![CDATA[Occurs when lowerConstraintFormula is null and the rule is currently applied to a <a href="ig.excel.Worksheet.html">Worksheet</a>.]]></exception>
+        <exception name="ig.ArgumentNullException"><![CDATA[Occurs when the specified value is null and the rule is currently applied to a <a href="ig.excel.Worksheet.html">Worksheet</a>.]]></exception>
+        <exception name="ig.ArgumentException"><![CDATA[Occurs when lowerConstraintFormula is an <a href="ig.excel.ArrayFormula.html">ArrayFormula</a>.]]></exception>
+        <exception name="ig.ArgumentException">Occurs when address is not a valid cell or regions address.</exception>
+        <exception name="ig.ArgumentException">Occurs when the specified value equals a constant, such as =5, and the constant value is greater than the upper constraint value.
+    If the upper constraint formula does not equal a constant, this verification is not performed.</exception>
+        <exception name="ig.excel.FormulaParseException">Occurs when lowerConstraintFormula is not a valid formula.</exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[Occurs when format is not defined in the <a href="ig.excel.WorkbookFormat.html">WorkbookFormat</a> enumeration.]]></exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[Occurs when cellReferenceMode is not defined in the <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="lowerConstraintFormula" type="string" optional="false">The lower constraint formula to use for the rule.</param>
+      <param name="address" type="string" optional="false">The address of the cell or region that serves as the basis for relative references, or null to use the top-left cell of 
+    the worksheet.</param>
+      <param name="format" type="ig.excel.WorkbookFormat" optional="false">The workbook format with which to parse address.</param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">The cell reference mode with which to parse address.</param>
+      <param name="culture" type="string" optional="false">The culture to use when parsing the formula string.</param>
+    </method>
+    <method name="setUpperConstraint" overloadId="0">
+      <description>Sets the upper constraint value used to validate the cell value.</description>
+      <remarks><![CDATA[<p class="body">
+    The way in which the cell value is compared to the upper constraint value is determined by the <a href="ig.excel.TwoConstraintDataValidationRule.html#methods:validationOperator.0">TwoConstraintDataValidationRule.validationOperator</a>
+    as well as the <a href="ig.excel.ValueConstraintDataValidationRule.html#methods:validationCriteria.0">ValueConstraintDataValidationRule.validationCriteria</a>.
+    </p>
+    <p class="body">
+    Depending on the ValidationCriteria of the rule, either the cell value itself or the length of the cell value's text equivalent 
+    is compared to the upper constraint value.
+    </p>
+    <p class="body">
+    When the <a href="ig.excel.TwoConstraintDataValidationRule.html#methods:validationOperator.0">TwoConstraintDataValidationRule.validationOperator</a> is Between, the value must be greater than or equal to the lower constraint and less 
+    than or equal to the upper constraint. When the ValidationOperator is NotBetween, the value must be less than the lower constraint
+    or greater than the upper constraint.
+    </p>
+    <p class="body">
+    This overload is preferred when the ValidationCriteria is Date. When the ValidationCriteria is WholeNumber, Decimal, Time, or TextLength, 
+    the <a href="ig.excel.TwoConstraintDataValidationRule.html#methods:setUpperConstraint.1">TwoConstraintDataValidationRule.setUpperConstraint</a> overload is preferred.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setLowerConstraint" overloadId="0" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setUpperConstraint" overloadId="1" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setUpperConstraintFormula" overloadId="0" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setUpperConstraintFormula" overloadId="1" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="validationOperator" overloadId="0" />
+        <seealso type="ig.excel.ValueConstraintDataValidationRule" method="validationCriteria" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">Occurs when value cannot be represented as a date in Excel.</exception>
+        <exception name="ig.ArgumentException">Occurs when the specified value is less than the lower constraint value. If the lower constraint formula does not equal 
+    a constant, this verification is not performed.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.Date" optional="false">The lower constraint value used to compare against the cell value.</param>
+    </method>
+    <method name="setUpperConstraint" overloadId="1">
+      <description>Sets the upper constraint value used to validate the cell value.</description>
+      <remarks><![CDATA[<p class="body">
+    The way in which the cell value is compared to the upper constraint value is determined by the <a href="ig.excel.TwoConstraintDataValidationRule.html#methods:validationOperator.0">TwoConstraintDataValidationRule.validationOperator</a>
+    as well as the <a href="ig.excel.ValueConstraintDataValidationRule.html#methods:validationCriteria.0">ValueConstraintDataValidationRule.validationCriteria</a>.
+    </p>
+    <p class="body">
+    Depending on the ValidationCriteria of the rule, either the cell value itself or the length of the cell value's text equivalent 
+    is compared to the upper constraint value.
+    </p>
+    <p class="body">
+    When the <a href="ig.excel.TwoConstraintDataValidationRule.html#methods:validationOperator.0">TwoConstraintDataValidationRule.validationOperator</a> is Between, the value must be greater than or equal to the lower constraint and less 
+    than or equal to the upper constraint. When the ValidationOperator is NotBetween, the value must be less than the lower constraint
+    or greater than the upper constraint.
+    </p>
+    <p class="body">
+    This overload is preferred when the ValidationCriteria is WholeNumber, Decimal, Time, or TextLength. When the ValidationCriteria is Date, the 
+    <a href="ig.excel.TwoConstraintDataValidationRule.html#methods:setUpperConstraint.0">TwoConstraintDataValidationRule.setUpperConstraint</a> overload is preferred.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setLowerConstraint" overloadId="1" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setUpperConstraint" overloadId="0" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setUpperConstraintFormula" overloadId="0" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setUpperConstraintFormula" overloadId="1" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="validationOperator" overloadId="0" />
+        <seealso type="ig.excel.ValueConstraintDataValidationRule" method="validationCriteria" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">Occurs when the specified value is less than the lower constraint value. If the lower constraint formula does not equal 
+    a constant, this verification is not performed.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">The lower constraint value used to compare against the cell value.</param>
+    </method>
+    <method name="setUpperConstraintFormula" overloadId="0">
+      <description>Gets the upper constraint formula used to validate the cell value.</description>
+      <remarks><![CDATA[<p class="body">
+    The way in which the cell value is compared to the upper constraint formula's value is determined by the <a href="ig.excel.TwoConstraintDataValidationRule.html#methods:validationOperator.0">TwoConstraintDataValidationRule.validationOperator</a>
+    as well as the <a href="ig.excel.ValueConstraintDataValidationRule.html#methods:validationCriteria.0">ValueConstraintDataValidationRule.validationCriteria</a>.
+    </p>
+    <p class="body">
+    Depending on the ValidationCriteria of the rule, either the cell value itself or the length of the cell value's text equivalent 
+    is compared to the upper constraint formula's value.
+    </p>
+    <p class="body">
+    When the <a href="ig.excel.TwoConstraintDataValidationRule.html#methods:validationOperator.0">TwoConstraintDataValidationRule.validationOperator</a> is Between, the value must be greater than or equal to the lower constraint and less 
+    than or equal to the upper constraint. When the ValidationOperator is NotBetween, the value must be less than the lower constraint
+    or greater than the upper constraint.
+    </p>
+    <p class="body">
+    The address passed in is only needed if relative addresses are used in the the formula. When the data validation rule is 
+    applied to cells or regions, the references in the formula used by each individual cell will be shifted by the offset of
+    the cell to the passed in address. For example, consider the formula specified is =B1 and the specified 
+    address is A1. If the data validation rule is then applied to the A5 cell, the formula is will use is =B5. However, if the
+    references in the formula are absolute, such as =$B$1, the same formula will be applied regardless of the specified address.
+    </p>
+    <p class="body">
+    address can be any valid cell or region reference on a worksheet. If a region address is specified, the
+    top-left cell or the region is used. The cell or region specified does not need to have the data validation rule applied to it. 
+    Any reference is allowed.
+    </p>
+    <p class="body">
+    The cell reference mode with which to parse address will be assumed to be A1, unless the data validation 
+    rule is applied to a worksheet which is in a workbook, in which case the <a href="ig.excel.Workbook.html#methods:cellReferenceMode.0">Workbook.cellReferenceMode</a> will be used.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setUpperConstraint" overloadId="1" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setUpperConstraint" overloadId="0" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="getUpperConstraintFormula" overloadId="0" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="getUpperConstraintFormula" overloadId="1" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setLowerConstraintFormula" overloadId="0" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setLowerConstraintFormula" overloadId="1" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setUpperConstraintFormula" overloadId="1" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="validationOperator" overloadId="0" />
+        <seealso type="ig.excel.ValueConstraintDataValidationRule" method="validationCriteria" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException"><![CDATA[Occurs when upperConstraintFormula is null and the rule is currently applied to a <a href="ig.excel.Worksheet.html">Worksheet</a>.]]></exception>
+        <exception name="ig.ArgumentNullException"><![CDATA[Occurs when the specified value is null and the rule is currently applied to a <a href="ig.excel.Worksheet.html">Worksheet</a>.]]></exception>
+        <exception name="ig.ArgumentException"><![CDATA[Occurs when upperConstraintFormula is an <a href="ig.excel.ArrayFormula.html">ArrayFormula</a>.]]></exception>
+        <exception name="ig.ArgumentException">Occurs when address is not a valid cell or regions address.</exception>
+        <exception name="ig.ArgumentException">Occurs when the specified value equals a constant, such as =5, and the constant value is greater than the upper constraint value.
+    If the upper constraint formula does not equal a constant, this verification is not performed.</exception>
+        <exception name="ig.excel.FormulaParseException">Occurs when upperConstraintFormula is not a valid formula.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="upperConstraintFormula" type="string" optional="false">The upper constraint formula to use for the rule.</param>
+      <param name="address" type="string" optional="false">The address of the cell or region that serves as the basis for relative references, or null to use the top-left cell of 
+    the worksheet.</param>
+    </method>
+    <method name="setUpperConstraintFormula" overloadId="1">
+      <description>Gets the upper constraint formula used to validate the cell value.</description>
+      <remarks><![CDATA[<p class="body">
+    The way in which the cell value is compared to the upper constraint formula's value is determined by the <a href="ig.excel.TwoConstraintDataValidationRule.html#methods:validationOperator.0">TwoConstraintDataValidationRule.validationOperator</a>
+    as well as the <a href="ig.excel.ValueConstraintDataValidationRule.html#methods:validationCriteria.0">ValueConstraintDataValidationRule.validationCriteria</a>.
+    </p>
+    <p class="body">
+    Depending on the ValidationCriteria of the rule, either the cell value itself or the length of the cell value's text equivalent 
+    is compared to the upper constraint formula's value.
+    </p>
+    <p class="body">
+    When the <a href="ig.excel.TwoConstraintDataValidationRule.html#methods:validationOperator.0">TwoConstraintDataValidationRule.validationOperator</a> is Between, the value must be greater than or equal to the lower constraint and less 
+    than or equal to the upper constraint. When the ValidationOperator is NotBetween, the value must be less than the lower constraint
+    or greater than the upper constraint.
+    </p>
+    <p class="body">
+    The address passed in is only needed if relative addresses are used in the the formula. When the data validation rule is 
+    applied to cells or regions, the references in the formula used by each individual cell will be shifted by the offset of
+    the cell to the passed in address. For example, consider the formula specified is =B1 and the specified 
+    address is A1. If the data validation rule is then applied to the A5 cell, the formula is will use is =B5. However, if the
+    references in the formula are absolute, such as =$B$1, the same formula will be applied regardless of the specified address.
+    </p>
+    <p class="body">
+    address can be any valid cell or region reference on a worksheet. If a region address is specified, the
+    top-left cell or the region is used. The cell or region specified does not need to have the data validation rule applied to it. 
+    Any reference is allowed.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setUpperConstraint" overloadId="1" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setUpperConstraint" overloadId="0" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="getUpperConstraintFormula" overloadId="0" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="getUpperConstraintFormula" overloadId="1" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setLowerConstraintFormula" overloadId="0" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setLowerConstraintFormula" overloadId="1" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setUpperConstraintFormula" overloadId="0" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="validationOperator" overloadId="0" />
+        <seealso type="ig.excel.ValueConstraintDataValidationRule" method="validationCriteria" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException"><![CDATA[Occurs when upperConstraintFormula is null and the rule is currently applied to a <a href="ig.excel.Worksheet.html">Worksheet</a>.]]></exception>
+        <exception name="ig.ArgumentNullException"><![CDATA[Occurs when the specified value is null and the rule is currently applied to a <a href="ig.excel.Worksheet.html">Worksheet</a>.]]></exception>
+        <exception name="ig.ArgumentException"><![CDATA[Occurs when upperConstraintFormula is an <a href="ig.excel.ArrayFormula.html">ArrayFormula</a>.]]></exception>
+        <exception name="ig.ArgumentException">Occurs when address is not a valid cell or regions address.</exception>
+        <exception name="ig.ArgumentException">Occurs when the specified value equals a constant, such as =5, and the constant value is greater than the upper constraint value.
+    If the upper constraint formula does not equal a constant, this verification is not performed.</exception>
+        <exception name="ig.excel.FormulaParseException">Occurs when upperConstraintFormula is not a valid formula.</exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[Occurs when format is not defined in the <a href="ig.excel.WorkbookFormat.html">WorkbookFormat</a> enumeration.]]></exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[Occurs when cellReferenceMode is not defined in the <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="upperConstraintFormula" type="string" optional="false">The upper constraint formula to use for the rule.</param>
+      <param name="address" type="string" optional="false">The address of the cell or region that serves as the basis for relative references, or null to use the top-left cell of 
+    the worksheet.</param>
+      <param name="format" type="ig.excel.WorkbookFormat" optional="false">The workbook format with which to parse address.</param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">The cell reference mode with which to parse address.</param>
+      <param name="culture" type="string" optional="false">The culture to use when parsing the formula string.</param>
+    </method>
+    <method name="validationOperator" overloadId="0">
+      <description>Gets the validation operator to use when comparing the cell value against the constraint values or formulas.</description>
+      <remarks><![CDATA[<p class="body">
+    Depending on the <a href="ig.excel.ValueConstraintDataValidationRule.html#methods:validationCriteria.0">ValueConstraintDataValidationRule.validationCriteria</a> of the rule, either the cell value itself or the 
+    length of the cell value's text equivalent is compared to the constraint values or formulas.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setLowerConstraint" overloadId="1" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setLowerConstraint" overloadId="0" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setUpperConstraint" overloadId="1" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setUpperConstraint" overloadId="0" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="getLowerConstraintFormula" overloadId="0" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="getLowerConstraintFormula" overloadId="1" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="getUpperConstraintFormula" overloadId="0" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="getUpperConstraintFormula" overloadId="1" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setLowerConstraintFormula" overloadId="0" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setLowerConstraintFormula" overloadId="1" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setUpperConstraintFormula" overloadId="0" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setUpperConstraintFormula" overloadId="1" />
+        <seealso type="ig.excel.ValueConstraintDataValidationRule" method="validationCriteria" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[Occurs when the value is not a member of the <a href="ig.excel.TwoConstraintDataValidationOperator.html">TwoConstraintDataValidationOperator</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="validationOperator" overloadId="1">
+      <description>Sets the validation operator to use when comparing the cell value against the constraint values or formulas.</description>
+      <remarks><![CDATA[<p class="body">
+    Depending on the <a href="ig.excel.ValueConstraintDataValidationRule.html#methods:validationCriteria.0">ValueConstraintDataValidationRule.validationCriteria</a> of the rule, either the cell value itself or the 
+    length of the cell value's text equivalent is compared to the constraint values or formulas.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setLowerConstraint" overloadId="1" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setLowerConstraint" overloadId="0" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setUpperConstraint" overloadId="1" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setUpperConstraint" overloadId="0" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="getLowerConstraintFormula" overloadId="0" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="getLowerConstraintFormula" overloadId="1" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="getUpperConstraintFormula" overloadId="0" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="getUpperConstraintFormula" overloadId="1" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setLowerConstraintFormula" overloadId="0" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setLowerConstraintFormula" overloadId="1" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setUpperConstraintFormula" overloadId="0" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setUpperConstraintFormula" overloadId="1" />
+        <seealso type="ig.excel.ValueConstraintDataValidationRule" method="validationCriteria" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[Occurs when the value is not a member of the <a href="ig.excel.TwoConstraintDataValidationOperator.html">TwoConstraintDataValidationOperator</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.TwoConstraintDataValidationOperator" optional="false">
+      </param>
+    </method>
+  </methods>
+</class>

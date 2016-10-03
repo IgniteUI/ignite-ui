@@ -1,0 +1,660 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorksheetTable" version="">
+  <overview>
+    <description>Represents a region of cells formatted as a table.</description>
+    <remarks><![CDATA[<p class="body">
+    Tables assist in managing and analyzing a range of related data. This management can be done separately from the rest of the
+    data in the worksheet.
+    </p>
+    <p class="body">
+    A table can have one or more columns sorted and filtered. There are various sorting and filtering criteria that can be applied 
+    to the columns. The types pertaining to filtering can be found in the Infragistics.Documents.Excel.Filtering namespace and a filter
+    can be applied to a column by setting the <a href="ig.excel.WorksheetTableColumn.html#methods:filter">WorksheetTableColumn.filter</a> property. The types pertaining to sorting can
+    be found in the Infragistics.Documents.Excel.Sorting namespace and a column can be sorted by setting the 
+    <a href="ig.excel.WorksheetTableColumn.html#methods:sortCondition.0">WorksheetTableColumn.sortCondition</a> or by populating the 
+    <a href="ig.excel.SortSettings`1.html#methods:sortConditions.0">SortSettings`1.sortConditions</a> collection on the <a href="ig.excel.WorksheetTable.html#methods:sortSettings">WorksheetTable.sortSettings</a>.
+    </p>
+    <p class="body">
+    A table can contain calculated columns which dynamically determine their value based on a formula. A 
+    <a href="ig.excel.WorksheetTableColumn.html">WorksheetTableColumn</a> can be made a calculated column by setting the <a href="ig.excel.WorksheetTableColumn.html#methods:columnFormula">WorksheetTableColumn.columnFormula</a>.
+    </p>
+    <p class="body">
+    A table can also contain a totals row which display total information about the table. This can be shown by setting 
+    <a href="ig.excel.WorksheetTable.html#methods:isTotalsRowVisible.0">WorksheetTable.isTotalsRowVisible</a> to True. When the totals row is displayed, each column can display text or a calculated value in the
+    totals row, by setting either the <a href="ig.excel.WorksheetTableColumn.html#methods:totalLabel.0">WorksheetTableColumn.totalLabel</a> or <a href="ig.excel.WorksheetTableColumn.html#methods:totalFormula.0">WorksheetTableColumn.totalFormula</a>,
+    respectively.
+    </p>]]></remarks>
+    <seealsos>
+      <seealso type="ig.excel.Worksheet" method="tables" overloadId="0" />
+      <seealso type="ig.excel.WorksheetRegion" method="formatAsTable" overloadId="0" />
+      <seealso type="ig.excel.WorksheetRegion" method="formatAsTable" overloadId="1" />
+      <seealso type="ig.excel.WorksheetCell" method="associatedTable" />
+      <seealso type="ig.excel.WorksheetRow" method="getCellAssociatedTable" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="areaFormats" overloadId="0">
+      <description><![CDATA[Gets the collection of formats used for each area of the <a href="ig.excel.WorksheetTable.html">WorksheetTable</a>.]]></description>
+      <remarks><![CDATA[<p class="body">
+    The available areas of the table which can have a format set are the whole table, header, data, and totals areas.
+    </p>
+    <p class="body">
+    Applying a format to an area will apply the format to all cells in that area.
+    </p>
+    <p class="body">
+    If any area formats on the tables are set when the table is resized to give it more columns, the area formats of the new columns 
+    will be initialized with the area formats from the table.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableColumn" method="filter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="areaFormats" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableStyle" />
+        <seealso type="ig.excel.WorksheetTable" method="resize" overloadId="1" />
+        <seealso type="ig.excel.WorksheetTable" method="resize" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="areaFormats" overloadId="1">
+      <description>Gets the format for the specified area.</description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">area is not defined.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="area" type="ig.excel.WorksheetTableArea" optional="false">The area for which to get the format.</param>
+      <returns returnType="ig.excel.IWorksheetCellFormat"><![CDATA[An <a href="ig.excel.IWorksheetCellFormat.html">IWorksheetCellFormat</a> instance describing the appearance of the specified area.]]></returns>
+    </method>
+    <method name="clearFilters">
+      <description>Clears all filters from the columns in the table.</description>
+      <remarks><![CDATA[<p class="body">
+    If any filters are present and removed when this is called, all hidden rows in the data area of the table will be unhidden.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="reapplyFilters" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="filter" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="clearSortConditions">
+      <description>Clears all sort conditions from the columns in the table.</description>
+      <remarks><![CDATA[<p class="note">
+    <b>Note:</b> Just as in Microsoft Excel, clearing the sort conditions will not revert the table back to its original unsorted 
+    state. The table will remain in its last sorted order.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="sortSettings" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="sortCondition" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="columns" overloadId="0">
+      <description>Gets the collection of columns in the table.</description>
+      <remarks><![CDATA[<p class="body">
+    Each column is represented by a <a href="ig.excel.WorksheetTableColumn.html">WorksheetTableColumn</a> instance and contains various settings for controlling 
+    the contents, formatting, sorting, and filtering of the column.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableColumn" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="columns" overloadId="1">
+      <description><![CDATA[Gets the <a href="ig.excel.WorksheetTableColumn.html">WorksheetTableColumn</a> at the specified index.]]></description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">index is less than 0 or greater than or equal to the number of columns in the collection.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">The 0-based index of the column to get.</param>
+      <returns returnType="ig.excel.WorksheetTableColumn">The WorksheetTableColumn at the specified index.</returns>
+    </method>
+    <method name="columns" overloadId="2">
+      <description><![CDATA[Gets the <a href="ig.excel.WorksheetTableColumn.html">WorksheetTableColumn</a> with the specified name or null if it doesn't exist.]]></description>
+      <remarks><![CDATA[<p class="body">
+    Column names are compared case-insensitively.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableColumn" method="name" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">The name of the column to get.</param>
+      <returns returnType="ig.excel.WorksheetTableColumn">The WorksheetTableColumn with the specified name or null a column with the specified name doesn't exist.</returns>
+    </method>
+    <method name="dataAreaRegion">
+      <description><![CDATA[Gets the <a href="ig.excel.WorksheetRegion.html">WorksheetRegion</a> which represents the region of cells in the data area of the table.]]></description>
+      <remarks><![CDATA[<p class="body">
+    The data area of the table can be changed by using one of the Resize overloads.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="resize" overloadId="1" />
+        <seealso type="ig.excel.WorksheetTable" method="resize" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="deleteColumns">
+      <description>Deletes one or more columns from the table</description>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">If the operation is not allowed, e.g. if it would cause data to be shifted off the worksheet.</exception>
+        <exception name="ig.IndexOutOfRangeException">If index is negative.</exception>
+        <exception name="ig.ArgumentOutOfRangeException">If count is less than 1 or greater than or equal all the columns in the table.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="tableColumnIndex" type="number" optional="false">The deletion start relative to the first column in the table.</param>
+      <param name="count" type="number" optional="true">The number of columns to delete.</param>
+    </method>
+    <method name="deleteDataRows">
+      <description>Deletes one or more data rows from the table</description>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">If the operation is not allowed, e.g. if it would cause data to be shifted off the worksheet.</exception>
+        <exception name="ig.IndexOutOfRangeException">If index is negative.</exception>
+        <exception name="ig.ArgumentOutOfRangeException">If count is less than 1 or greater than or equal all the rows (excluding header and total rows) in the table.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="dataRowIndex" type="number" optional="false"><![CDATA[The deletion start relative to the first row in the <a href="ig.excel.WorksheetTable.html#methods:dataAreaRegion">WorksheetTable.dataAreaRegion</a>.]]></param>
+      <param name="count" type="number" optional="true">The number of rows to delete.</param>
+    </method>
+    <method name="displayBandedColumns" overloadId="0">
+      <description><![CDATA[Gets the value which indicates whether the alternate column format should be applied to the appropriate columns of the 
+    <a href="ig.excel.WorksheetTable.html">WorksheetTable</a>.]]></description>
+      <remarks><![CDATA[<p class="body">
+    The column formats are defined by the <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> applied to the WorksheetTable. These are stored in the
+    <a href="ig.excel.WorksheetTableStyle.html#methods:areaFormats.0">WorksheetTableStyle.areaFormats</a> collection and keyed by the <a href="ig.excel.WorksheetTableStyleArea.html">WorksheetTableStyleArea</a>.ColumnStripe and
+    WorksheetTableStyleArea.AlternateColumnStripe values. If there is no area format applied for the AlternateColumnStripe value,
+    this property has no effect on the display of the table.
+    </p>
+    <p class="body">
+    If this value is True and there is an area format for the alternate column stripe, the stripe widths are defined by the 
+    <a href="ig.excel.WorksheetTableStyle.html#methods:columnStripeWidth.0">WorksheetTableStyle.columnStripeWidth</a> and <a href="ig.excel.WorksheetTableStyle.html#methods:alternateColumnStripeWidth.0">WorksheetTableStyle.alternateColumnStripeWidth</a> values.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="style" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableStyle" method="areaFormats" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableStyleArea" />
+        <seealso type="ig.excel.WorksheetTableStyle" method="columnStripeWidth" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableStyle" method="alternateColumnStripeWidth" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="displayBandedColumns" overloadId="1">
+      <description><![CDATA[Sets the value which indicates whether the alternate column format should be applied to the appropriate columns of the 
+    <a href="ig.excel.WorksheetTable.html">WorksheetTable</a>.]]></description>
+      <remarks><![CDATA[<p class="body">
+    The column formats are defined by the <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> applied to the WorksheetTable. These are stored in the
+    <a href="ig.excel.WorksheetTableStyle.html#methods:areaFormats.0">WorksheetTableStyle.areaFormats</a> collection and keyed by the <a href="ig.excel.WorksheetTableStyleArea.html">WorksheetTableStyleArea</a>.ColumnStripe and
+    WorksheetTableStyleArea.AlternateColumnStripe values. If there is no area format applied for the AlternateColumnStripe value,
+    this property has no effect on the display of the table.
+    </p>
+    <p class="body">
+    If this value is True and there is an area format for the alternate column stripe, the stripe widths are defined by the 
+    <a href="ig.excel.WorksheetTableStyle.html#methods:columnStripeWidth.0">WorksheetTableStyle.columnStripeWidth</a> and <a href="ig.excel.WorksheetTableStyle.html#methods:alternateColumnStripeWidth.0">WorksheetTableStyle.alternateColumnStripeWidth</a> values.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="style" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableStyle" method="areaFormats" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableStyleArea" />
+        <seealso type="ig.excel.WorksheetTableStyle" method="columnStripeWidth" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableStyle" method="alternateColumnStripeWidth" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+    </method>
+    <method name="displayBandedRows" overloadId="0">
+      <description><![CDATA[Gets the value which indicates whether the alternate row format should be applied to the appropriate rows of the 
+    <a href="ig.excel.WorksheetTable.html">WorksheetTable</a>.]]></description>
+      <remarks><![CDATA[<p class="body">
+    The row formats are defined by the <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> applied to the WorksheetTable. These are stored in the
+    <a href="ig.excel.WorksheetTableStyle.html#methods:areaFormats.0">WorksheetTableStyle.areaFormats</a> collection and keyed by the <a href="ig.excel.WorksheetTableStyleArea.html">WorksheetTableStyleArea</a>.RowStripe and
+    WorksheetTableStyleArea.AlternateRowStripe values. If there is no area format applied for the AlternateRowStripe value,
+    this property has no effect on the display of the table.
+    </p>
+    <p class="body">
+    If this value is True and there is an area format for the alternate row stripe, the stripe widths are defined by the 
+    <a href="ig.excel.WorksheetTableStyle.html#methods:rowStripeHeight.0">WorksheetTableStyle.rowStripeHeight</a> and <a href="ig.excel.WorksheetTableStyle.html#methods:alternateRowStripeHeight.0">WorksheetTableStyle.alternateRowStripeHeight</a> values.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="style" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableStyle" method="areaFormats" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableStyleArea" />
+        <seealso type="ig.excel.WorksheetTableStyle" method="rowStripeHeight" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableStyle" method="alternateRowStripeHeight" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="displayBandedRows" overloadId="1">
+      <description><![CDATA[Sets the value which indicates whether the alternate row format should be applied to the appropriate rows of the 
+    <a href="ig.excel.WorksheetTable.html">WorksheetTable</a>.]]></description>
+      <remarks><![CDATA[<p class="body">
+    The row formats are defined by the <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> applied to the WorksheetTable. These are stored in the
+    <a href="ig.excel.WorksheetTableStyle.html#methods:areaFormats.0">WorksheetTableStyle.areaFormats</a> collection and keyed by the <a href="ig.excel.WorksheetTableStyleArea.html">WorksheetTableStyleArea</a>.RowStripe and
+    WorksheetTableStyleArea.AlternateRowStripe values. If there is no area format applied for the AlternateRowStripe value,
+    this property has no effect on the display of the table.
+    </p>
+    <p class="body">
+    If this value is True and there is an area format for the alternate row stripe, the stripe widths are defined by the 
+    <a href="ig.excel.WorksheetTableStyle.html#methods:rowStripeHeight.0">WorksheetTableStyle.rowStripeHeight</a> and <a href="ig.excel.WorksheetTableStyle.html#methods:alternateRowStripeHeight.0">WorksheetTableStyle.alternateRowStripeHeight</a> values.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="style" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableStyle" method="areaFormats" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableStyleArea" />
+        <seealso type="ig.excel.WorksheetTableStyle" method="rowStripeHeight" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableStyle" method="alternateRowStripeHeight" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+    </method>
+    <method name="displayFirstColumnFormatting" overloadId="0">
+      <description><![CDATA[Gets the value which indicates whether the first column format should be applied to the appropriate column of the 
+    <a href="ig.excel.WorksheetTable.html">WorksheetTable</a>.]]></description>
+      <remarks><![CDATA[<p class="body">
+    The first column format is defined by the <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> applied to the WorksheetTable. It is stored in the
+    <a href="ig.excel.WorksheetTableStyle.html#methods:areaFormats.0">WorksheetTableStyle.areaFormats</a> collection and keyed by the <a href="ig.excel.WorksheetTableStyleArea.html">WorksheetTableStyleArea</a>.FirstColumn 
+    value. If there is no area format applied for the FirstColumn value, this property has no effect on the display of the table.
+    </p>
+    <p class="body">
+    If there is only one column in the table and both the first and last column formatting should be applied, the last column format
+    will take precedence.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="displayLastColumnFormatting" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTable" method="style" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableStyle" method="areaFormats" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableStyleArea" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="displayFirstColumnFormatting" overloadId="1">
+      <description><![CDATA[Sets the value which indicates whether the first column format should be applied to the appropriate column of the 
+    <a href="ig.excel.WorksheetTable.html">WorksheetTable</a>.]]></description>
+      <remarks><![CDATA[<p class="body">
+    The first column format is defined by the <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> applied to the WorksheetTable. It is stored in the
+    <a href="ig.excel.WorksheetTableStyle.html#methods:areaFormats.0">WorksheetTableStyle.areaFormats</a> collection and keyed by the <a href="ig.excel.WorksheetTableStyleArea.html">WorksheetTableStyleArea</a>.FirstColumn 
+    value. If there is no area format applied for the FirstColumn value, this property has no effect on the display of the table.
+    </p>
+    <p class="body">
+    If there is only one column in the table and both the first and last column formatting should be applied, the last column format
+    will take precedence.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="displayLastColumnFormatting" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTable" method="style" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableStyle" method="areaFormats" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableStyleArea" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+    </method>
+    <method name="displayLastColumnFormatting" overloadId="0">
+      <description><![CDATA[Gets the value which indicates whether the last column format should be applied to the appropriate column of the 
+    <a href="ig.excel.WorksheetTable.html">WorksheetTable</a>.]]></description>
+      <remarks><![CDATA[<p class="body">
+    The last column format is defined by the <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> applied to the WorksheetTable. It is stored in the
+    <a href="ig.excel.WorksheetTableStyle.html#methods:areaFormats.0">WorksheetTableStyle.areaFormats</a> collection and keyed by the <a href="ig.excel.WorksheetTableStyleArea.html">WorksheetTableStyleArea</a>.LastColumn 
+    value. If there is no area format applied for the LastColumn value, this property has no effect on the display of the table.
+    </p>
+    <p class="body">
+    If there is only one column in the table and both the first and last column formatting should be applied, the last column format
+    will take precedence.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="displayFirstColumnFormatting" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTable" method="style" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableStyle" method="areaFormats" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableStyleArea" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="displayLastColumnFormatting" overloadId="1">
+      <description><![CDATA[Sets the value which indicates whether the last column format should be applied to the appropriate column of the 
+    <a href="ig.excel.WorksheetTable.html">WorksheetTable</a>.]]></description>
+      <remarks><![CDATA[<p class="body">
+    The last column format is defined by the <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> applied to the WorksheetTable. It is stored in the
+    <a href="ig.excel.WorksheetTableStyle.html#methods:areaFormats.0">WorksheetTableStyle.areaFormats</a> collection and keyed by the <a href="ig.excel.WorksheetTableStyleArea.html">WorksheetTableStyleArea</a>.LastColumn 
+    value. If there is no area format applied for the LastColumn value, this property has no effect on the display of the table.
+    </p>
+    <p class="body">
+    If there is only one column in the table and both the first and last column formatting should be applied, the last column format
+    will take precedence.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="displayFirstColumnFormatting" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTable" method="style" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableStyle" method="areaFormats" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableStyleArea" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+    </method>
+    <method name="headerRowRegion">
+      <description><![CDATA[Gets the <a href="ig.excel.WorksheetRegion.html">WorksheetRegion</a> which represents the region of cells in the header row of the table.]]></description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="isHeaderRowVisible" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTable" method="resize" overloadId="1" />
+        <seealso type="ig.excel.WorksheetTable" method="resize" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorksheetRegion">A WorksheetRegion which represents the region of cells in the header row of the table or null if the header row is not visible.</returns>
+    </method>
+    <method name="insertColumns" overloadId="0">
+      <description>Inserts one or more columns into the table</description>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">If the operation is not allowed, e.g. if it would cause data to be shifted off the worksheet.</exception>
+        <exception name="ig.IndexOutOfRangeException">If index is negative.</exception>
+        <exception name="ig.ArgumentOutOfRangeException">If count is less than 1.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="tableColumnIndex" type="number" optional="false">The insertion point relative to the first column in the table.</param>
+      <param name="count" type="number" optional="true">The number of columns to insert</param>
+    </method>
+    <method name="insertDataRows">
+      <description>Inserts one or more data rows into the table</description>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">If the operation is not allowed, e.g. if it would cause data to be shifted off the worksheet.</exception>
+        <exception name="ig.IndexOutOfRangeException">If index is negative.</exception>
+        <exception name="ig.ArgumentOutOfRangeException">If count is less than 1.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="dataRowIndex" type="number" optional="false"><![CDATA[The insertion point relative to the first row in the <a href="ig.excel.WorksheetTable.html#methods:dataAreaRegion">WorksheetTable.dataAreaRegion</a>.]]></param>
+      <param name="count" type="number" optional="true">The number of columns to insert</param>
+    </method>
+    <method name="isFilterUIVisible" overloadId="0">
+      <description>Gets the value indicating whether to allow filtering and show filter buttons in the table headers.</description>
+      <remarks><![CDATA[<p class="body">
+    If <a href="ig.excel.WorksheetTable.html#methods:isHeaderRowVisible.0">WorksheetTable.isHeaderRowVisible</a> is False, this property must be False and setting it to True will cause an error.
+    If <a href="ig.excel.WorksheetTable.html#methods:isHeaderRowVisible.0">WorksheetTable.isHeaderRowVisible</a> is set to True, this property will also be set to True automatically.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="isHeaderRowVisible" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[The value assigned is True and <a href="ig.excel.WorksheetTable.html#methods:isHeaderRowVisible.0">WorksheetTable.isHeaderRowVisible</a> is False.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="isFilterUIVisible" overloadId="1">
+      <description>Sets the value indicating whether to allow filtering and show filter buttons in the table headers.</description>
+      <remarks><![CDATA[<p class="body">
+    If <a href="ig.excel.WorksheetTable.html#methods:isHeaderRowVisible.0">WorksheetTable.isHeaderRowVisible</a> is False, this property must be False and setting it to True will cause an error.
+    If <a href="ig.excel.WorksheetTable.html#methods:isHeaderRowVisible.0">WorksheetTable.isHeaderRowVisible</a> is set to True, this property will also be set to True automatically.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="isHeaderRowVisible" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[The value assigned is True and <a href="ig.excel.WorksheetTable.html#methods:isHeaderRowVisible.0">WorksheetTable.isHeaderRowVisible</a> is False.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+    </method>
+    <method name="isHeaderRowVisible" overloadId="0">
+      <description>Gets the value which indicates whether the row containing column headers should be displayed.</description>
+      <remarks><![CDATA[<p class="body">
+    When the header row is visible, the cell above each column of data will contain the <a href="ig.excel.WorksheetTableColumn.html#methods:name.0">WorksheetTableColumn.name</a>
+    value. Therefore, all header cells always contain a string value. Additionally, they will all be unique.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableColumn" method="name" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">True if the row containing column headers is visible; False if it is hidden.</returns>
+    </method>
+    <method name="isHeaderRowVisible" overloadId="1">
+      <description>Sets the value which indicates whether the row containing column headers should be displayed.</description>
+      <remarks><![CDATA[<p class="body">
+    When the header row is visible, the cell above each column of data will contain the <a href="ig.excel.WorksheetTableColumn.html#methods:name.0">WorksheetTableColumn.name</a>
+    value. Therefore, all header cells always contain a string value. Additionally, they will all be unique.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableColumn" method="name" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+      <returns returnType="boolean">True if the row containing column headers is visible; False if it is hidden.</returns>
+    </method>
+    <method name="isTotalsRowVisible" overloadId="0">
+      <description>Gets the value which indicates whether the row containing column totals should be displayed.</description>
+      <remarks><![CDATA[<p class="body">
+    When the totals row is visible, the cell below each column of data will contain either a calculated value, a text value, or nothing.
+    To display a calculated value in the cell, set the <a href="ig.excel.WorksheetTableColumn.html#methods:totalFormula.0">WorksheetTableColumn.totalFormula</a>. To display a text label, set the
+    <a href="ig.excel.WorksheetTableColumn.html#methods:totalLabel.0">WorksheetTableColumn.totalLabel</a>. If both are set, the calculated value takes precedence.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableColumn" method="totalFormula" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="totalLabel" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">The value is set to True and the table occupies the last row of the worksheet.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">True if the row containing column totals is visible; False if it is hidden.</returns>
+    </method>
+    <method name="isTotalsRowVisible" overloadId="1">
+      <description>Sets the value which indicates whether the row containing column totals should be displayed.</description>
+      <remarks><![CDATA[<p class="body">
+    When the totals row is visible, the cell below each column of data will contain either a calculated value, a text value, or nothing.
+    To display a calculated value in the cell, set the <a href="ig.excel.WorksheetTableColumn.html#methods:totalFormula.0">WorksheetTableColumn.totalFormula</a>. To display a text label, set the
+    <a href="ig.excel.WorksheetTableColumn.html#methods:totalLabel.0">WorksheetTableColumn.totalLabel</a>. If both are set, the calculated value takes precedence.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableColumn" method="totalFormula" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="totalLabel" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">The value is set to True and the table occupies the last row of the worksheet.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+      <returns returnType="boolean">True if the row containing column totals is visible; False if it is hidden.</returns>
+    </method>
+    <method name="reapplyFilters">
+      <description>Re-filters all data cells in the table based on the filters from the columns in the table.</description>
+      <remarks><![CDATA[<p class="body">
+    Filters are not constantly evaluated as data within the table changes. Filters are applied to the table only when they are 
+    added or removed on a column in the table or when the ReapplyFilters method is called.
+    </p>
+    <p class="body">
+    If no columns in the table have filters set, this method will not do anything to the data.
+    </p>
+    <p class="note">
+    <B>Note:</B> When the filters are reevaluated, the rows of any cells which don't meet the filter criteria of their column will 
+    be hidden. When a row is filtered out, the entire row is hidden from the worksheet, so any data outside the table but in the 
+    same row will also be hidden.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="clearFilters" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="filter" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="reapplySortConditions">
+      <description>Re-sorts all data cells in the table based on the sort conditions from the columns in the table.</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="sortSettings" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="sortCondition" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="resize" overloadId="0">
+      <description>Resizes the table to a new range of data on the worksheet.</description>
+      <remarks><![CDATA[<p class="body">
+    If the totals row is visible, it will be placed below the last data row automatically. If the totals row is currently inside
+    the new table region, it will be moved out to below the new data rows, which will be shifted up by one row. 
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[Occurs when the <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> has previously been removed from the worksheet.]]></exception>
+        <exception name="ig.InvalidOperationException">Occurs when the there is a merged cell, array formula, data table, or another table in the new region.</exception>
+        <exception name="ig.ArgumentNullException">Occurs when headerAndDataRegion is null.</exception>
+        <exception name="ig.ArgumentException">Occurs when headerAndDataRegion from a different worksheet or has been previously shifted off the table's worksheet.</exception>
+        <exception name="ig.ArgumentException">Occurs when the top of the headerAndDataRegion does is not the same as the top of the table.</exception>
+        <exception name="ig.ArgumentException">Occurs when the headerAndDataRegion does not contain at least one data row for the table.</exception>
+        <exception name="ig.ArgumentException">Occurs when the headerAndDataRegion does not overlap the current table region.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="headerAndDataRegion" type="ig.excel.WorksheetRegion" optional="false">The new region of headers (if currently visible) and data for the table, which must contain at least one data row, and overlap 
+    and have the same top as the current table region.</param>
+    </method>
+    <method name="resize" overloadId="1">
+      <description>Resizes the table to a new range of data on the worksheet.</description>
+      <remarks><![CDATA[<p class="body">
+    If the totals row is visible, it will be placed below the last data row automatically. If the totals row is currently inside
+    the new table region, it will be moved out to below the new data rows, which will be shifted up by one row. 
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[Occurs when the <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> has previously been removed from the worksheet.]]></exception>
+        <exception name="ig.InvalidOperationException">Occurs when headerAndDataRegionAddress is a relative R1C1 address. The overload taking an origin cell must 
+    be used to resolve relative R1C1 references.</exception>
+        <exception name="ig.InvalidOperationException">Occurs when the there is a merged cell, array formula, data table, or another table in the new region.</exception>
+        <exception name="ig.ArgumentNullException">Occurs when headerAndDataRegionAddress is null.</exception>
+        <exception name="ig.ArgumentException">Occurs when headerAndDataRegionAddress is not a valid name or a valid cell or region address in the 
+    workbook's cell reference mode.</exception>
+        <exception name="ig.ArgumentException">Occurs when the top of the headerAndDataRegionAddress does is not the same as the top of the table.</exception>
+        <exception name="ig.ArgumentException">Occurs when the headerAndDataRegionAddress does not contain at least one data row for the table.</exception>
+        <exception name="ig.ArgumentException">Occurs when the headerAndDataRegionAddress does not overlap the current table region.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="headerAndDataRegionAddress" type="string" optional="false">The address of the new region of headers (if currently visible) and data for the table, which must contain at least one data row, 
+    and overlap and have the same top as the current table region.</param>
+    </method>
+    <method name="resize" overloadId="2">
+      <description>Resizes the table to a new range of data on the worksheet.</description>
+      <remarks><![CDATA[<p class="body">
+    If the totals row is visible, it will be placed below the last data row automatically. If the totals row is currently inside
+    the new table region, it will be moved out to below the new data rows, which will be shifted up by one row. 
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[Occurs when the <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> has previously been removed from the worksheet.]]></exception>
+        <exception name="ig.InvalidOperationException">Occurs when headerAndDataRegionAddress is a relative R1C1 address. The overload taking an origin cell must 
+    be used to resolve relative R1C1 references.</exception>
+        <exception name="ig.InvalidOperationException">Occurs when the there is a merged cell, array formula, data table, or another table in the new region.</exception>
+        <exception name="ig.ArgumentNullException">Occurs when headerAndDataRegionAddress is null.</exception>
+        <exception name="ig.ArgumentException">Occurs when headerAndDataRegionAddress is not a valid name or a valid cell or region address in the 
+    workbook's cell reference mode.</exception>
+        <exception name="ig.ArgumentException">Occurs when the top of the headerAndDataRegionAddress does is not the same as the top of the table.</exception>
+        <exception name="ig.ArgumentException">Occurs when the headerAndDataRegionAddress does not contain at least one data row for the table.</exception>
+        <exception name="ig.ArgumentException">Occurs when the headerAndDataRegionAddress does not overlap the current table region.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="headerAndDataRegionAddress" type="string" optional="false">The address of the new region of headers (if currently visible) and data for the table, which must contain at least one data row,
+    and overlap and have the same top as the current table region.</param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">The cell reference mode to use to parse the region address.</param>
+    </method>
+    <method name="sortSettings">
+      <description>Gets the settings which determine how the data within the table should be sorted.</description>
+      <remarks><![CDATA[<p class="note">
+    <B>Note:</B> Sort conditions are not constantly evaluated as data within the table changes. Sort conditions are applied to the table 
+    only when they are are added or removed on a column in the table or when the <a href="ig.excel.WorksheetTable.html#methods:reapplySortConditions">WorksheetTable.reapplySortConditions</a> method is called.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="reapplySortConditions" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="sortCondition" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="style" overloadId="0">
+      <description><![CDATA[Gets the style to use on the <a href="ig.excel.WorksheetTable.html">WorksheetTable</a>.]]></description>
+      <remarks><![CDATA[<p class="body">
+    The <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> defines formats to use in various areas of the table. These formats are used as defaults
+    for cells which don't have their formatting properties already set.
+    </p>
+    <p class="body">
+    The area formats specified in the WorksheetTableStyle are differential formats. In other words, only the properties that are set 
+    to non-default values will be applied to the appropriate cells. An area format can define only a background color or only font 
+    information and that format will be applied to the cells while all other formatting properties on the cells will be maintained.
+    </p>
+    <p class="body">
+    If this value is set to null, the Style will be set to the <a href="ig.excel.Workbook.html#methods:defaultTableStyle.0">Workbook.defaultTableStyle</a>.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="defaultTableStyle" overloadId="0" />
+        <seealso type="ig.excel.Workbook" method="customTableStyles" overloadId="0" />
+        <seealso type="ig.excel.Workbook" method="standardTableStyles" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException"><![CDATA[The value specified is not in the <a href="ig.excel.Workbook.html#methods:customTableStyles.0">Workbook.customTableStyles</a> or <a href="ig.excel.Workbook.html#methods:standardTableStyles.0">Workbook.standardTableStyles</a> 
+    collections.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorksheetTableStyle"><![CDATA[The <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> instance which defines the various default table area formats.]]></returns>
+    </method>
+    <method name="style" overloadId="1">
+      <description><![CDATA[Sets the style to use on the <a href="ig.excel.WorksheetTable.html">WorksheetTable</a>.]]></description>
+      <remarks><![CDATA[<p class="body">
+    The <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> defines formats to use in various areas of the table. These formats are used as defaults
+    for cells which don't have their formatting properties already set.
+    </p>
+    <p class="body">
+    The area formats specified in the WorksheetTableStyle are differential formats. In other words, only the properties that are set 
+    to non-default values will be applied to the appropriate cells. An area format can define only a background color or only font 
+    information and that format will be applied to the cells while all other formatting properties on the cells will be maintained.
+    </p>
+    <p class="body">
+    If this value is set to null, the Style will be set to the <a href="ig.excel.Workbook.html#methods:defaultTableStyle.0">Workbook.defaultTableStyle</a>.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="defaultTableStyle" overloadId="0" />
+        <seealso type="ig.excel.Workbook" method="customTableStyles" overloadId="0" />
+        <seealso type="ig.excel.Workbook" method="standardTableStyles" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException"><![CDATA[The value specified is not in the <a href="ig.excel.Workbook.html#methods:customTableStyles.0">Workbook.customTableStyles</a> or <a href="ig.excel.Workbook.html#methods:standardTableStyles.0">Workbook.standardTableStyles</a> 
+    collections.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.WorksheetTableStyle" optional="false">
+      </param>
+      <returns returnType="ig.excel.WorksheetTableStyle"><![CDATA[The <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> instance which defines the various default table area formats.]]></returns>
+    </method>
+    <method name="toString" overloadId="0">
+      <description>Gets the string representation of the table.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">The string representation of the table.</returns>
+    </method>
+    <method name="totalsRowRegion">
+      <description><![CDATA[Gets the <a href="ig.excel.WorksheetRegion.html">WorksheetRegion</a> which represents the region of cells in the totals row of the table.]]></description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="isTotalsRowVisible" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTable" method="resize" overloadId="1" />
+        <seealso type="ig.excel.WorksheetTable" method="resize" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorksheetRegion">A WorksheetRegion which represents the region of cells in the totals row of the table or null if the totals row is not visible.</returns>
+    </method>
+    <method name="wholeTableRegion">
+      <description><![CDATA[Gets the <a href="ig.excel.WorksheetRegion.html">WorksheetRegion</a> which represents the region of cells in the whole table, including the header and totals rows, 
+    if visible.]]></description>
+      <remarks><![CDATA[<p class="body">
+    The table region can be changed by using one of the Resize overloads.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="resize" overloadId="1" />
+        <seealso type="ig.excel.WorksheetTable" method="resize" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="worksheet">
+      <description><![CDATA[Gets the <a href="ig.excel.WorksheetTable.html#methods:worksheet">WorksheetTable.worksheet</a> to which the table belongs.]]></description>
+      <seealsos>
+        <seealso type="ig.excel.Worksheet" method="tables" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.Worksheet">The Worksheet to which the table belongs or null if the table has been removed from the Worksheet.</returns>
+    </method>
+  </methods>
+</class>

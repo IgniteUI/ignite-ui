@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8" />
+	<title>Ignite UI Layout Manager - grid layout with absolute positioning </title>
+	<link type="text/css" href="../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.layout.css" rel="stylesheet" />
+	<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.9.0/jquery.min.js"></script>
+	<script type="text/javascript" src="http://code.jquery.com/ui/1.9.2/jquery-ui.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.layoutmanager.js"></script>
+	<style type="text/css">
+		.ig-layout-item {
+			border: 1px solid black;
+		}
+	</style>
+	<script type="text/javascript">
+		$(document).ready(function () {
+			$('#layout').on("iglayoutmanageritemrendered", function (event, args) {
+				// get the element
+				if (args.itemData.colSpan == 2 && args.itemData.rowSpan == 2) {
+					args.item.css("background-color", "lightgray");
+				} else if (args.itemData.rowSpan == 1 && args.itemData.colSpan == 1) {
+					if (args.itemData.rowIndex == 0) {
+						args.item.css("background-color", "#2CBDF9");
+					} else {
+						args.item.css("background-color", "#FFA72D");
+					}
+				} else {
+					args.item.css("background-color", "#2CBDF9");
+				}
+			});
+			
+			$('#layout').igLayoutManager({
+				layoutMode: "grid",
+				width: "500px",
+				height: "500px",
+				gridLayout: {
+					cols: 3,
+					rows: 3,
+					overrideConfigOnSetOption: false
+				},
+				items: [
+					{
+
+					},
+					{
+
+					},
+					{
+
+					},
+					{
+
+					}
+				]
+			});
+			
+			$('.clickMe').click(function(){
+				$('#layout').igLayoutManager('option', 'items', [
+				{}, {}, {}, {}, {}]);
+			});
+		});
+		
+	</script>
+</head>
+<body>
+	<p> This sample demonstrates a grid layout where items can have arbitrary row and col spans and arbitrary location in the "grid" </p>
+	<div id="layout"></div>
+	<input type="button" class='clickMe' value='change config'/>
+</body>
+</html>

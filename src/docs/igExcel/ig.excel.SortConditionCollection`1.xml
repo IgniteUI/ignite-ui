@@ -1,0 +1,165 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.SortConditionCollection`1" version="">
+  <overview>
+    <description>An ordered collection of sort conditions which are applied to a sort-able regions in a worksheet.</description>
+    <remarks><![CDATA[<p class="body">
+    The sort conditions in the collection are applied in order to the data.
+    </p>
+    <p class="note">
+    <B>Note:</B> The collection can hold a maximum of 64 sort condition.
+    </p>]]></remarks>
+    <seealsos>
+      <seealso type="ig.excel.SortSettings`1" method="sortConditions" overloadId="0" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="add">
+      <description>Adds a sort condition to the collection.</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">sortableItem is null.</exception>
+        <exception name="ig.ArgumentNullException">sortCondition is null.</exception>
+        <exception name="ig.ArgumentException">sortableItem is already has a sort condition applied to it in the collection.</exception>
+        <exception name="ig.InvalidOperationException">There are already 64 sort conditions in the collection.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="sortableItem" type="ig.excel.T" optional="false">The sort-able item over which the sort condition will be applied.</param>
+      <param name="sortCondition" type="ig.excel.SortCondition" optional="false">The sort condition to apply to the sort-able item.</param>
+    </method>
+    <method name="clear">
+      <description>Clears the collection.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="contains" overloadId="0">
+      <description>Determines whether the specified sort condition is in the collection.</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">sortCondition is null.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="sortCondition" type="ig.excel.SortCondition" optional="false">The sort condition to find in the collection.</param>
+      <returns returnType="boolean">True if the sort condition is in the collection; False otherwise.</returns>
+    </method>
+    <method name="contains" overloadId="1">
+      <description>Determines whether the specified sort-able item is in the collection.</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">sortableItem is null.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="sortableItem" type="ig.excel.T" optional="false">The sort-able item to find in the collection.</param>
+      <returns returnType="boolean">True if the sort-able item is in the collection; False otherwise.</returns>
+    </method>
+    <method name="count">
+      <description>Gets the number of sort conditions in the collection.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="indexOf" overloadId="0">
+      <description>Gets the index of the specified sort condition in the collection.</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">sortCondition is null.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="sortCondition" type="ig.excel.SortCondition" optional="false">The sort condition to find in the collection.</param>
+      <returns returnType="number">The 0-based index of the specified sort condition in the collection or -1 if the item is not in the collection.</returns>
+    </method>
+    <method name="indexOf" overloadId="1">
+      <description>Gets the index of the specified sort-able item in the collection.</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">sortableItem is null.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="sortableItem" type="ig.excel.T" optional="false">The sort-able item to find in the collection.</param>
+      <returns returnType="number">The 0-based index of the specified sort-able item in the collection or -1 if the item is not in the collection.</returns>
+    </method>
+    <method name="insert">
+      <description>Inserts a sort condition into the collection.</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[index is less than 0 or greater than <a href="ig.excel.SortConditionCollection`1.html#methods:count">SortConditionCollection`1.count</a>.]]></exception>
+        <exception name="ig.ArgumentNullException">sortableItem is null.</exception>
+        <exception name="ig.ArgumentNullException">sortCondition is null.</exception>
+        <exception name="ig.ArgumentException">sortableItem is already has a sort condition applied to it in the collection.</exception>
+        <exception name="ig.InvalidOperationException">There are already 64 sort conditions in the collection.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">The 0-based index where the sort condition should be inserted.</param>
+      <param name="sortableItem" type="ig.excel.T" optional="false">The sort-able item over which the sort condition will be applied.</param>
+      <param name="sortCondition" type="ig.excel.SortCondition" optional="false">The sort condition to apply to the sort-able item.</param>
+    </method>
+    <method name="item" overloadId="0">
+      <description>Gets the sort condition for the specified sort-able item.</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">sortableItem is null.</exception>
+        <exception name="ig.InvalidOperationException">The sort-able item is not already in the collection and there are already 64 sort conditions in the collection.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="sortableItem" type="ig.excel.T" optional="false">The sort-able item for which to get or set the sort condition.</param>
+    </method>
+    <method name="item" overloadId="1">
+      <description>Sets the sort condition for the specified sort-able item.</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">sortableItem is null.</exception>
+        <exception name="ig.InvalidOperationException">The sort-able item is not already in the collection and there are already 64 sort conditions in the collection.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="sortableItem" type="ig.excel.T" optional="false">The sort-able item for which to get or set the sort condition.</param>
+      <param name="value" type="ig.excel.SortCondition" optional="false">
+      </param>
+    </method>
+    <method name="item" overloadId="0">
+      <description>Gets the pair of item and sort condition at the specified index.</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">The Key or Value of the assigned value is null.</exception>
+        <exception name="ig.InvalidOperationException">The Key of the assigned value already in the collection at a different index.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">The index at which to get the pair of item and sort condition.</param>
+    </method>
+    <method name="item" overloadId="1">
+      <description>Sets the pair of item and sort condition at the specified index.</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">The Key or Value of the assigned value is null.</exception>
+        <exception name="ig.InvalidOperationException">The Key of the assigned value already in the collection at a different index.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">The index at which to get the pair of item and sort condition.</param>
+      <param name="value" type="ig.KeyValuePair`2" optional="false">
+      </param>
+    </method>
+    <method name="remove" overloadId="0">
+      <description>Removes a sort-able item from the collection.</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">sortableItem is null.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="sortableItem" type="ig.excel.T" optional="false">The sort-able item to remove from the collection.</param>
+      <returns returnType="boolean">True if the sort-able item was found and removed; False otherwise.</returns>
+    </method>
+    <method name="remove" overloadId="1">
+      <description>Removes a sort condition from the collection.</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">sortCondition is null.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="sortCondition" type="ig.excel.SortCondition" optional="false">The sort condition to remove from the collection.</param>
+      <returns returnType="boolean">True if the sort condition was found and removed; False otherwise.</returns>
+    </method>
+    <method name="removeAt">
+      <description>Removes the sort condition at the specified index.</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[index is less than 0 or greater than or equal to <a href="ig.excel.SortConditionCollection`1.html#methods:count">SortConditionCollection`1.count</a>.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">The 0-based index of the sort condition to remove.</param>
+    </method>
+  </methods>
+</class>

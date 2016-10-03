@@ -1,0 +1,208 @@
+﻿<!DOCTYPE>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta charset="UTF-8" />
+	<title>Infragistics jQuery Client Grid - checkboxes QUnit tests </title>
+	<link type="text/css" href="../../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<!--
+		<link type="text/css" href="../../../../Source/ClientUI/themes/ig/jquery.ui.custom.css" rel="stylesheet" />
+	-->
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/jquery/dist/jquery.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/jquery-ui/jquery-ui.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.templating.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.dataSource-en.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.validator-en.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.editors-en.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.popover-en.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.notifier-en.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.dataSource.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.shared.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.framework.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.shared.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.validator.js"></script>
+	<!--The control source is instrumented and used by the Istnabul to generated code coverage.
+	To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instrument'. -->
+	<!--<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.updating.js"></script>-->
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.updating.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.popover.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.notifier.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.editors.js"></script>
+	<link type="text/css" href="../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.js"></script>
+
+	<script type="text/javascript">
+		var data = [
+			{ "ID": 1, "Units": true, "Description": "Laptop", "Bool1": false, "Bool2": true },
+			{ "ID": 2, "Units": true, "Description": "Hamburger" },
+			{ "ID": 3, "Units": false, "Description": "Beer", "Bool1": true, "Bool2": false },
+			{ "ID": 4, "Description": null, "Bool1": null },
+			{ "ID": 5, "Units": null, "Description": "trainers", "Bool1": true, "Bool2": false },
+			{ "ID": 6, "Units": false, "Description": "none", "Bool1": false, "Bool2": false }
+		];
+
+		$(document).ready(function () {
+			$('#grid1').igGrid({
+				virtualization: false,
+				jQueryTemplating: false,
+				autoGenerateColumns: false,
+				primaryKey: "ID",
+				columns: [
+					{ headerText: "ID", key: "ID", width: "80px" },
+					{ headerText: "Units", key: "Units", width: "80px", format: "checkbox", dataType: "string" },
+					{ headerText: "Description", key: "Description", width: "150px", dataType: "string" },
+					{ headerText: "Bool1", key: "Bool1", width: "70px", dataType: "bool" },
+					{ headerText: "Bool2", key: "Bool2", width: "80px", dataType: "bool" }
+				],
+				dataSource: data,
+				scrollbars: true,
+				renderCheckboxes: true,
+				width: '480px',
+				height: '300px',
+				features: [{
+					name: 'Updating'
+				}]
+			});
+			$('#grid2').igGrid({
+				virtualization: false,
+				jQueryTemplating: false,
+				autoGenerateColumns: false,
+				primaryKey: "ID",
+				columns: [
+					{ headerText: "ID", key: "ID", width: "80px" },
+					{ headerText: "Units", key: "Units", width: "80px", format: "checkbox", dataType: "string" },
+					{ headerText: "Description", key: "Description", width: "150px", dataType: "string" },
+					{ headerText: "Bool1", key: "Bool1", width: "70px", dataType: "bool" },
+					{ headerText: "Bool2", key: "Bool2", width: "80px", dataType: "bool" }
+				],
+				dataSource: data,
+				scrollbars: true,
+				renderCheckboxes: false,
+				width: '480px',
+				height: '300px',
+				features: [{
+					name: 'Updating'
+				}]
+			});
+			// start tests
+			module('igGrid checkboxes');
+			var val, testId = 'igGrid render grid1';
+			test(testId, function () {
+				var ok, check, checks, tr, td, tbl = $('#grid1');
+				tr = tbl.find('[data-id="1"]');
+				checks = tr.find('.ui-icon-check');
+				equal(checks.length, 2, 'Checkboxes in 2nd row are found');
+				tr = tbl.find('[data-id="4"]');
+				checks = tr.find('.ui-icon-check');
+				check = checks[0];
+				ok = check.className.indexOf('-off') > 0;
+				equal(ok, true, 'Checkbox in 2nd row 4th column is unchecked');
+				check = checks[1];
+				ok = check.className.indexOf('-off') > 0;
+				equal(ok, true, 'Checkbox in 2nd row 5th column is unchecked');
+				check = checks[0].parentNode;
+				ok = check.nodeName === 'SPAN' && check.className === "";
+				equal(ok, true, 'Parent of checkbox icon is correct');
+				check = check.parentNode;
+				ok = check.nodeName === 'SPAN';
+				equal(ok, true, 'Parent of parent of checkbox icon is correct');
+				td = check.parentNode;
+				ok = td.nodeName === 'TD';
+				equal(ok, true, 'Parent of parent of parent of checkbox icon is correct');
+				// there are can be 4px padding of TD in grid
+				// new theme introduces new paddings -> may need to be changed again once new theme is complete
+				ok = Math.abs(td.offsetWidth - check.offsetWidth) <= 20;
+				equal(ok, true, 'Width of checkbox is correct:' + td.offsetWidth + ':' + check.offsetWidth);
+				tr = tbl.find('[data-id="5"]');
+				checks = tr.find('.ui-icon-check');
+				equal(checks.length, 2, 'Checkboxes in 5th row are found');
+				check = checks[0];
+				ok = check.className.indexOf('-off') < 0;
+				equal(ok, true, 'Checkbox in 5th row 4th column is checked');
+				check = checks[1];
+				ok = check.className.indexOf('-off') > 0;
+				equal(ok, true, 'Checkbox in 5th row 5th column is unchecked');
+			});
+			testId = 'igGrid render grid2';
+			test(testId, function () {
+				var ok, check, checks, tr, td, tbl = $('#grid2');
+				tr = tbl.find('[data-id="0"]');
+				checks = tr.find('.ui-icon-check');
+				equal(checks.length, 0, 'No checkbox in 1st row is found');
+			});
+			testId = 'igGrid edit grid1';
+			test(testId, function () {
+				var updating, bool, check, checks, td, elem, main, tbl = $('#grid1');
+				//
+				updating = $('#grid1').data('igGridUpdating');
+				tbl = updating.element;
+				main = tbl.parent().parent();
+				equal(main.length, 1, 'Grid element found');
+				bool = updating.startEdit(2, 0);
+				equal(bool, true, '2nd row editing started');
+				bool = updating.isEditing();
+				equal(bool, true, 'Editing started');
+				elem = tbl.find('.ui-iggrid-editingcell');
+				equal(elem.length === 5, true, '5 editing cells on start editing');
+				td = $(elem[3]);
+				checks = td.find('.ui-icon-check');
+				equal(checks.length, 2, '2 checkboxes for cell and editor are found in 2nd row 4th column on start editing');
+				check = td.find('.ui-iggrid-editor');
+				bool = check.find('.ui-icon-check')[0].className.indexOf('-off') > 0;
+				equal(bool, true, 'Checkbox in 2nd row 4th column is unchecked on start editing');
+				check.find("input").trigger('click');
+				bool = check.find('.ui-icon-check')[0].className.indexOf('-off') < 0;
+				equal(bool, true, 'Checkbox in 2nd row 4th column was checked by mouse click');
+				updating.endEdit(true);
+				td = $(tbl.find('[data-id="1"]')[0].childNodes[3]);
+				checks = td.find('.ui-icon-check');
+				equal(checks.length, 1, '1 checkbox is found in 2nd row 4th column after end editing');
+				tr = tbl.find('[data-id="2"]');
+				checks = tr.find('.ui-icon-check');
+				bool = checks[0].className.indexOf('-off') < 0;
+				equal(bool, true, 'Checkbox in 2nd row 4th column was checked after end editing');
+				bool = updating.startEdit(5, 0);
+				equal(bool, true, '5th row editing started');
+				td = $(tbl.find('.ui-iggrid-editingcell')[3]);
+				checks = td.find('.ui-icon-check');
+				equal(checks.length, 2, '2 checkboxes are found in 5th row 4th column on start editing');
+				updating.endEdit();
+			});
+			//160198
+			testId = 'igGrid checkbox is centered grid1';
+			test(testId, function () {
+				var tbl = $('#grid1'),
+				cell = tbl.find("tbody tr:first td:last"),
+				cellHorizontalMiddle = cell.position().left + cell.outerWidth() / 2.0,
+				cellVerticalMiddle = cell.position().top + cell.outerHeight() / 2.0,
+				checkbox = cell.find("span.ui-igcheckbox-container>span"),
+				checkboxHorizontalMiddle = checkbox.position().left + checkbox.outerWidth() / 2.0,
+				checkboxVerticalMiddle = checkbox.position().top + checkbox.outerHeight() / 2.0;
+
+				//small delta of 2 pixels
+				ok(Math.abs(cellHorizontalMiddle - checkboxHorizontalMiddle) < 2,
+					"The mid point of the cell should be the same with the mid point of the checkbox");
+
+				ok(Math.abs(cellVerticalMiddle - checkboxVerticalMiddle) < 2,
+					"The mid point of the cell should be the same with the mid point of the checkbox");
+			});
+		});
+	</script>
+	<script type="text/javascript" src="../../../testswarm/inject.js"></script>
+</head>
+<body>
+	<div style="float:right;width:400px;overflow:auto;">
+		<h1 id="qunit-header">Test results</h1>
+		<h2 id="qunit-banner"></h2>
+		<h2 id="qunit-userAgent"></h2>
+		<ol id="qunit-tests"></ol>
+	</div>
+	<table id="grid1"></table>
+	<table id="grid2"></table>
+</body>
+</html>

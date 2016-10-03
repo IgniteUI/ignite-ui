@@ -1,0 +1,366 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<widget name="ui.igGridResizing" version="16.1.20161.156">
+  <overview>
+    <description><![CDATA[
+        <p>igGrid コントロールおよび igHierarchicalGrid コントロールはどちらも、列のサイズ変更機能を備えています。ユーザーは、
+            列の幅を任意に調整するかまたは列の右境界線をダブルクリックして
+            列内の最も長い文字列の幅に展開するかを選択できます。この API のクラス、オプション、イベント、メソッド、およびテーマに関するさらに詳しい情報は上の関連するタブの下で入手可能です。</p>
+            
+        <p>次のコード スニペットは、igGrid コントロールを初期化する方法を示します。</p>
+        この API を使用した作業方法の詳細については<a href="http://jp.igniteui.com/help/iggrid-column-resizing" target="_blank">ここ</a>をクリックしてください。igGrid コントロールの必要なスクリプトおよびテーマを参照する方法については、
+      <a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources">「Ignite UI で JavaScript リソースを使用する」</a>および <a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming">Ignite UI のスタイル設定とテーマ</a>を参照してください。<p></p>
+      ]]></description>
+    <screenshot src="images/igGridResizing.jpg" />
+    <codeSamples><![CDATA[
+        
+<!doctype html>
+<html>
+<head>
+    <!-- Infragistics Combined CSS -->
+    <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+    <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <script src="js/infragistics.core.js" type="text/javascript"></script>
+	  <script src="js/infragistics.lob.js" type="text/javascript"></script>
+    <script type="text/javascript">
+    $(function () {
+        var ds = [
+    	    { "ProductID": 1, "Name": "Adjustable Race", "ProductNumber": "AR-5381" },
+    	    { "ProductID": 2, "Name": "Bearing Ball", "ProductNumber": "BA-8327" },
+    	    { "ProductID": 3, "Name": "BB Ball Bearing", "ProductNumber": "BE-2349" },
+    	    { "ProductID": 4, "Name": "Headset Ball Bearings", "ProductNumber": "BE-2908" },
+    	    { "ProductID": 316, "Name": "Blade", "ProductNumber": "BL-2036" },
+    	    { "ProductID": 317, "Name": "LL Crankarm", "ProductNumber": "CA-5965" },
+    	    { "ProductID": 318, "Name": "ML Crankarm", "ProductNumber": "CA-6738" },
+    	    { "ProductID": 319, "Name": "HL Crankarm", "ProductNumber": "CA-7457" },
+    	    { "ProductID": 320, "Name": "Chainring Bolts", "ProductNumber": "CB-2903" }
+        ];
+    
+        $("#gridResizing").igGrid({
+	    autoGenerateColumns: false,
+	    columns: [
+	        { headerText: "Product ID", key: "ProductID", dataType: "number", width: "200px" },
+	        { headerText: "Product Name", key: "Name", dataType: "string", width: "200px" },
+	        { headerText: "Product Number", key: "ProductNumber", dataType: "string", width: "200px" }
+	    ],
+	    dataSource: ds,
+	    features: [
+	    {
+		    name: "Resizing",
+		    deferredResizing: false,
+		    allowDoubleClickToResize: true,
+		    columnSettings: [
+			    { columnKey: "ProductID", allowResizing: false },
+			    { columnKey: "Name", minimumWidth: 40 }
+		    ]
+	    }]
+        });
+    });
+    </script>
+</head>
+<body>
+	<table id="gridResizing"></table>
+</body>
+</html>   
+ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      <link title="列のサイズ変更 (igGrid)" src="http://jp.igniteui.com/grid/column-resizing" />
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      <link title="igGrid 列のサイズ変更" src="http://jp.igniteui.com/help/iggrid-column-resizing" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.ui.grid.framework.js</dependency>
+    <dependency>infragistics.ui.shared.js</dependency>
+    <dependency>infragistics.datasource.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.ui.grid.shared.js</dependency>
+    <dependency>infragistics.ui.grid.featurechooser.js</dependency>
+  </dependencies>
+  <options>
+    <option name="allowDoubleClickToResize" type="bool" defValue="true">
+      <description>列のサイズを、現在可視の最長セル値のサイズに変更します。</description>
+      <codeSamples><![CDATA[ 
+		//Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Resizing",
+                    allowDoubleClickToResize: true
+                }
+            ]
+        });
+	  ]]></codeSamples>
+    </option>
+    <option name="columnSettings" type="array" elementType="object" defValue="[]">
+      <description>サイズ変更オプションを列ごとに指定する列設定のリスト。</description>
+      <codeSamples><![CDATA[
+        //Initialize
+        $(".selector").igGrid({
+            features: [
+                {
+                    name: "Resizing",
+                    columnSettings: [
+                        { columnKey: "ProductID", allowResizing: true },
+                    ]
+                }
+            ]
+        });
+	  ]]></codeSamples>
+      <children>
+        <option name="allowResizing" type="bool" defValue="true">
+          <description>列のサイズ変更を有効/有効にします。</description>
+          <codeSamples><![CDATA[ 
+			//Initialize
+			$(".selector").igGrid({
+				features: [
+					{
+						name: "Resizing",
+						columnSettings: [
+							{ columnIndex: 0, allowResizing: true },
+						]
+					}
+				]
+			});
+		  ]]></codeSamples>
+        </option>
+        <option name="columnIndex" type="number" defValue="null">
+          <description>列インデックス。列キーの代わりに使用できます。列設定の生成には列を常に識別子として使用することを推奨します。</description>
+          <codeSamples><![CDATA[
+		   //Initialize
+			$(".selector").igGrid({
+				features: [
+					{
+						name: "Resizing",
+						columnSettings: [
+							{ columnIndex: 0, allowResizing: true },
+						]
+					}
+				]
+			});	
+		]]></codeSamples>
+        </option>
+        <option name="columnKey" type="string" defValue="null">
+          <description>列キー。これは、columnIndex が設定されていない場合に各列設定で必要なプロパティです。</description>
+          <codeSamples><![CDATA[ 
+		   //Initialize
+			$(".selector").igGrid({
+				features: [
+					{
+						name: "Resizing",
+						columnSettings: [
+							{ columnKey: "ProductID", allowResizing: true },
+						]
+					}
+				]
+			});	
+		  ]]></codeSamples>
+        </option>
+        <option name="maximumWidth" type="enumeration" defValue="null">
+          <choices>
+          </choices>
+          <description>最大列幅 (ピクセル単位またはパーセント)。</description>
+          <codeSamples><![CDATA[
+		   //Initialize
+			$(".selector").igGrid({
+				features: [
+					{
+						name: "Resizing",
+						columnSettings: [
+							{ columnIndex: 0, maximumWidth: 100 },
+						]
+					}
+				]
+			});
+		  ]]></codeSamples>
+        </option>
+        <option name="minimumWidth" type="enumeration" defValue="20">
+          <choices>
+          </choices>
+          <description>最小列幅 (ピクセル単位またはパーセント)。</description>
+          <codeSamples><![CDATA[
+		   //Initialize
+			$(".selector").igGrid({
+				features: [
+					{
+						name: "Resizing",
+						columnSettings: [
+							{ columnIndex: 0, minimumWidth: 30 },
+						]
+					}
+				]
+			});
+		  ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="deferredResizing" type="bool" defValue="false">
+      <description>ユーザーがサイズ変更を終了するか、または直ちに適用するまでサイズ変更を保留するかどうかを指定します。</description>
+      <codeSamples><![CDATA[
+		//Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Resizing",
+                    deferredResizing: true
+                }
+            ]
+        });
+	  ]]></codeSamples>
+    </option>
+    <option name="handleThreshold" type="number" defValue="5">
+      <description>サイズ変更可能な列ヘッダーそれぞれの右側に配置される、サイズ変更ハンドルの幅 (ピクセル単位)。</description>
+      <codeSamples><![CDATA[
+		//Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Resizing",
+                    handleThreshold: 10
+                }
+            ]
+        });
+	  ]]></codeSamples>
+    </option>
+    <option name="inherit" type="bool" defValue="false">
+      <description>子レイアウトで機能継承を有効または無効にします。注: igHierarchicalGrid のみに適用します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="columnResized" cancel="false">
+      <description>サイズ変更が実行され結果が描画された後に発生するイベント。 <![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridResizing ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用してサイズ変更されている列インデックスを取得します。<![CDATA[<br/>]]>			ui.columnKey を使用してサイズ変更されている列キーを取得します。<![CDATA[<br/>]]>			ui.originalWidth を使用して元の列幅を取得します。<![CDATA[<br/>]]>			ui.newWidth を使用して、サイズ変更後の最終的な列幅を取得します。</description>
+      <codeSamples><![CDATA[     
+        //Bind after initialization		
+		$(document).delegate(".selector", "iggridresizingcolumnresized", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // the index of the column that is resized
+            ui.columnIndex;
+            
+            // the key of the column that is resized
+            ui.columnKey;
+            
+            // the width of the column before resizing is done
+            ui.originalWidth;
+            
+            // the width of the column after resizing is done
+            ui.newWidth;
+            
+            // reference to the igGridResizing widget
+            ui.owner;
+        
+        });
+        
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Resizing",
+					columnResized: function(evt, ui){ ... }
+                }
+            ]
+        });
+	  ]]></codeSamples>
+    </event>
+    <event name="columnResizing" cancel="true">
+      <description>サイズ変更操作が実行される前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridResizing ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用してサイズ変更されている列インデックスを取得します。<![CDATA[<br/>]]>			ui.columnKey を使用してサイズ変更されている列キーを取得します。<![CDATA[<br/>]]>			ui.desiredWidth を使用して、サイズ変更された列の必要な幅 (最小/最大を強制する前の) を取得します。</description>
+      <codeSamples><![CDATA[
+        //Bind after initialization		
+		$(document).delegate(".selector", "iggridresizingcolumnresizing", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // the index of the column that is resized
+            ui.columnIndex;
+            
+            // the key of the column that is resized
+            ui.columnKey;
+            
+            // the current column width, during resizing
+            ui.desiredWidth;
+            
+            // reference to the igGridResizing widget
+            ui.owner;
+        
+        });
+        
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Resizing",
+					columnResizing: function(evt, ui){ ... }
+                }
+            ]
+        });
+	  ]]></codeSamples>
+    </event>
+    <event name="columnResizingRefused" cancel="false">
+      <description>columnFixing が有効な場合、固定されていない領域の幅が minimalVisibleAreaWidth (columnFixing で定義されるオプション) より小さくなるために固定領域で列をサイズ変更するときに発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridResizing ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用してサイズ変更されている列インデックスを取得します。<![CDATA[<br/>]]>			ui.columnKey を使用してサイズ変更されている列キーを取得します。<![CDATA[<br/>]]>			ui.desiredWidth を使用して、サイズ変更された列の必要な幅 (最小/最大を強制する前の) を取得します。</description>
+      <codeSamples><![CDATA[ 
+        //Bind after initialization
+        $(document).delegate(".selector", "iggridresizingcolumnresizingrefused", function (evt, ui) {
+            //return the triggered event
+            evt;
+
+            // the index of the column that is resized
+            ui.columnIndex;
+
+            // the key of the column that is resized
+            ui.columnKey;
+
+            // get the desired width(before min/max coercion) for the resized column
+            ui.desiredWidth;
+
+            // reference to the igGridResizing widget
+            ui.owner;
+
+            // get the reference to the igGrid widget
+            ui.owner.grid
+        });
+
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Resizing",
+                    columnResizingRefused: function(evt, ui){ ... }
+                }
+            ]
+        });
+            ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="columnResizeLine" value="ui-iggrid-resize-line">サイズ変更中に可視の、サイズ変更行に適用されるクラス。</class>
+    <class name="resizingHandle" value="ui-iggrid-resizing-handle">サイズ変更ハンドルに適用されるクラス。</class>
+    <class name="resizingHandleCursor" value="ui-iggrid-resizing-handle-cursor">カーソルを変更するためのサイズ変更ハンドルおよび本体に適用されるクラス。</class>
+  </classes>
+  <methods>
+    <method name="destroy">
+      <description>サイズ変更のウィジェットを破棄します。</description>
+      <codeSamples><![CDATA[
+		$("#grid1").igGridResizing("destroy");
+	  ]]></codeSamples>
+    </method>
+    <method name="resize">
+      <description>ピクセル単位で指定した幅に列をサイズ変更します。幅が指定されていない場合は自動的にサイズ変更します。</description>
+      <codeSamples><![CDATA[
+		$(".selector").igGridResizing("resize", 0, 50);
+	  ]]></codeSamples>
+      <param name="column" type="object" optional="false">			列の識別子。数が与えられた場合、columnIndex として使用され、文字列が与えられた場合、columnKey として使用されます。</param>
+      <param name="width" type="object" optional="true">			列幅 (ピクセルまたはパーセント)。幅が指定されていない場合、列はその中にあるデータの幅に自動調整されます。</param>
+    </method>
+  </methods>
+</widget>

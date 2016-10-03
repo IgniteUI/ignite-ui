@@ -1,0 +1,428 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<title>Column Fixing with Hiding - Basic Tests</title>
+	<link type="text/css" href="../../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery/dist/jquery.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery-tmpl/jquery.tmpl.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery-ui/jquery-ui.js"></script>
+
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.dataSource-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
+
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.dataSource.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.templating.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.shared.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.popover.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.editors.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.shared.js"></script>
+
+	<!--<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.framework.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.featurechooser.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.paging.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.hiding.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.filtering.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.resizing.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.columnfixing.js"></script>
+	-->
+	<!--The control source is instrumented and used by the Istnabul to generated code coverage.
+	To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instrument'. -->
+
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.framework.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.featurechooser.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.paging.js"></script>
+    <script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.multicolumnheaders.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.hiding.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.filtering.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.resizing.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.columnfixing.js"></script>
+	
+	
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.js"></script>
+	<script type="text/javascript" src="../basicTest.js"></script>
+	<style>
+		body {
+			font-size: 0.75em;
+		}
+	</style>
+
+	<script type="text/javascript">
+		$(document).ready(function () {
+			var initialized = false;
+			$.ui.igPopover.prototype.options.animationDuration = 0;
+			$.ui.igGridFeatureChooserPopover.prototype.options.animationDuration = 0;
+			testHidingIndicator = function (gridId, columnKey, direction, testDescription) {
+				var _gridId = $.ig.testingCF.getGridId(gridId),
+					$th = $('#' + _gridId + '_' + columnKey),
+					$span = $th.find('[data-nonpaddedindicator]');
+				// because of the QUnit headless indicators span is not visible - locally if you run the test the span is rendered properly
+				if ($span.length === 0) {
+					return;
+				}
+				equal($span.attr('data-nonpaddedindicator'), direction, "Test direction of hiding indicator. " + testDescription);
+			};
+
+			module("Unfix all with rowVirtualization", {
+				setup: function () {
+				},
+				teardown: function () {
+					$("#grid1").igGrid("destroy");
+				}
+			});
+			//bug #158504 - The topmost Multi-Column Headers columns can be fixed/unfixed with igGridColumnFixing.allowFixing set to false
+			test("Test unfixAll for igGrid with rowVirtualization", function () {
+				var gridId = 'grid1', $grid = $("#" + gridId), cols, res;
+				stop();
+				$grid.igGrid({
+					autoGenerateColumns: false,
+					columns: $.extend(true, [], gridColumns),
+					primaryKey: 'ProductID',
+					dataSource: $.extend(true, [], namedData),
+					width: '800px',
+					height: '300px',
+					rowVirtualization: true,
+					virtualizationMode: 'continuous',
+					features: [
+						{
+							name: 'ColumnFixing',
+							columnSettings: [
+								{
+									columnKey: gridColumns[1].key,
+									isFixed: true
+								},
+								{
+									columnKey: gridColumns[2].key,
+									isFixed: true
+								}
+							]
+						},
+						{
+							name: "Hiding"
+						},
+						{
+							name: "Resizing"
+						}
+					],
+					rendered: function () {
+						start();
+					}
+				});
+				$grid.igGridResizing('resize', gridColumns[1].key, 50);
+				$.ig.testingCF.fixColumns(gridId, [gridColumns[1].key, gridColumns[2].key]);
+				//$grid.igGridHiding('hideColumn', gridColumns[2].key);
+				$.ig.testingCF.hideColumn(gridId, gridColumns[2].key);
+				stop();
+				setTimeout(function () {
+					res = $grid.igGridColumnFixing('unfixColumn', gridColumns[2].key);
+					ok(!res.result, "Unfixing hidden column should NOT be allowed");
+					$.ig.testingCF.testFixedColumns(gridId, '');
+					start();
+				}, 350);
+			});
+
+			function loadTestbeds() {
+				// Grid with fixed headers
+				$("#grid1").igGrid({
+					autoGenerateColumns: false,
+					columns: $.extend(true, [], gridColumns),
+					primaryKey: 'ProductID',
+					dataSource: $.extend(true, [], namedData),
+					width: '800px',
+					height: '300px',
+					fixedHeaders: false,
+					features: [
+					    {
+					    	name: 'ColumnFixing'
+					    },
+                        {
+                        	name: 'Hiding'
+                        }
+					]
+				});
+				// grid unfixed headers
+				$("#grid2").igGrid({
+					virtualization: false,
+					autoGenerateColumns: false,
+					columns: $.extend(true, [], gridColumns),
+					dataSource: $.extend(true, [], namedData),
+					width: '800px',
+					height: '300px',
+					features: [
+					    {
+					    	name: 'ColumnFixing',
+					    	fixNondataColumns: false
+					    },
+                        {
+                        	name: 'Hiding'
+                        }
+					]
+				});
+
+				$("#grid3").igGrid({
+					autoGenerateColumns: false,
+					dataSource: $.extend(true, [], namedData),
+					columns: [
+						{ headerText: "ProductID", key: "ProductID", dataType: "number", width: "120px" },
+						{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", width: "120px" },
+						{ headerText: "Group", group:[
+						{ headerText: "Product Description", key: "ProductDescription", dataType: "string", width: "150px" },
+						{ headerText: "Unit Price", key: "UnitPrice", dataType: "string", width: "250px" }
+						]
+					}],
+					width: '800px',
+					height: '300px',
+					features: [
+						{
+							name: 'MultiColumnHeaders'
+						},
+					    {
+					    	name: 'ColumnFixing',
+					    	columnSettings: [{
+					    		columnKey: "ProductID",
+					    		allowFixing: true,
+					    		isFixed: true
+					    	}]
+					    },
+                        {
+                        	name: 'Hiding',
+                        	columnSettings: [{
+                        		columnKey: "UnitPrice",
+                        		hidden: true
+                        	}]
+                        }
+					]
+				});
+			}
+
+			module("Fixed rowVirtualization + CF + Hiding", {
+				setup: function () {
+					//start when treegrid is rendered
+					//in this module the creation of the tree grid is in every test, because the options are different it is not possible to combine them
+				},
+				teardown: function () {
+					//$('#virtGrid').igGrid('destroy');
+				}
+			});
+			
+
+			module("ColumnFixing with Hiding", {
+				setup: function () {
+					//pause testing until grids are initialized
+					if (!initialized) {
+						stop();
+						loadTestbeds();
+						setTimeout(function () { start(); }, 100);
+						initialized = true;
+					}
+				},
+				teardown: function () {
+				}
+			});
+			var testId_1 = "Grid1 test basic hiding";
+			var testId_Basic_1 = "Hide fixed column";
+			var testId_Basic_2 = "Hide unfixed column";
+			var testId_Basic_3 = "Show fixed column";
+			var testId_Basic_4 = "Show unfixed column";
+
+			var testId_2 = "Grid2 test hiding with fixedHeaders: true";
+			var testId_3 = "Grid1 try to unfix column only one fixed column(and with 1 hidden fixed column)";
+            var testId_4 = "Grid1 test unfixing columns";
+            var testId_5 = "Grid1 test showing all fixed columns and unfix them";
+            var testId_6 = "Test columns visibility with column fixing and multicolumn headers";
+			test(testId_1, function () {
+				var id = 'grid1';
+				stop();
+				$.ig.testingCF.test(id, 'Basic test - fix 2 columns(ProductID and Units in Stock) and after that unfix these 2 columns.', function () {
+					start();
+				});
+			});
+			test(testId_2, function () {
+				var id = 'grid1';
+				$.ig.testingCF.fixColumns(id, ['UnitsInStock', 'ProductID']);
+				stop();
+				setTimeout(function () {
+					$.ig.testingCF.hideColumn(id, 'ProductID');
+					setTimeout(function () {
+						$.ig.testingCF.testFixedColumns(id, 'Test after filtering ProductID with 1.');
+						start();
+					}, 200);
+				}, 200);
+			});
+			test(testId_3, function () {
+				var id = 'grid1';
+				stop();
+				$.ig.testingCF.hideColumn(id, 'ProductDescription2');
+				setTimeout(function () {
+					$.ig.testingCF.testFixedColumns(id, 'Test after filtering ProductID with 1.');
+					testHidingIndicator(id, 'UnitsInStock', 'right');
+					testHidingIndicator(id, 'UnitPrice', 'left');
+					start();
+				}, 400);
+			});
+			test(testId_3, function () {
+				var id = 'grid1';
+				stop();
+				// try to hide (the only one) fixed column
+				$.ig.testingCF.hideColumn(id, 'UnitsInStock');
+				setTimeout(function () {
+					$.ig.testingCF.testFixedColumns(id, 'Test after filtering ProductID with 1.');
+					testHidingIndicator(id, 'UnitsInStock', 'right');
+					testHidingIndicator(id, 'UnitPrice', 'left');
+					start();
+				}, 400);
+			});
+			test(testId_4, function () {
+				var id = 'grid1';
+				stop();
+				// try to hide (the only one) fixed column
+				$.ig.testingCF.showColumn(id, 'ProductID');
+				$.ig.testingCF.showColumn(id, 'ProductDescription2');
+				setTimeout(function () {
+					$.ig.testingCF.unfixColumns(id, ['UnitsInStock', 'ProductID']);
+					setTimeout(function () {
+						$.ig.testingCF.testFixedColumns(id, 'Test after filtering ProductID with 1.');
+						start();
+					}, 400);
+				}, 400);
+			});
+
+			//bug 218150
+			test("Hide a column in the unfixed area and check if the widths in the fixed area remain the same", function () {
+				stop();
+				$("#gridContainer").append("<table id='grid_hiding'></table>");
+
+				var i, ds = [];
+				// generate datasource
+				for (i = 0; i < 20; i++) {
+					ds.push({
+						"ID": i,
+						"CompanyName": "Name " + i,
+						"ContactName": "Maria Anders " + i 
+					});
+				}
+
+				$("#grid_hiding").igGrid({
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Customer ID", key: "ID", dataType: "string", width: "100px" },
+						{ headerText: "Company Name", key: "CompanyName", dataType: "string", width: "200px" },
+						{ headerText: "Contact Name", key: "ContactName", dataType: "string", width: "100px" }
+					],
+					dataSource: ds,
+					width: "800px",
+					height: "400px",
+					autofitLastColumn: true,
+					features: [
+				{
+					name: "ColumnFixing",
+					columnSettings: [
+						{
+							columnKey: "ContactName",
+							isFixed: true,
+						}
+					]
+				},
+				{
+					name: "Resizing"
+				},
+				{
+					name: "Hiding"
+				}
+					]
+				});
+
+				setTimeout(function () {
+					//check fixed column width
+					var initialWidth = $("#grid_hiding_fixed > colgroup").children().first().width();
+					//hide col
+					$.ig.testingCF.showColumn("grid_hiding", 'CompanyName');
+					setTimeout(function () {
+						start();
+						equal($("#grid_hiding_fixed > colgroup").children().first().width(), initialWidth, "The width of the fixed column should be the same.");
+					}, 100);
+				}, 100);
+			});
+			//T.B. - Bug 218799("Setting a column as hidden in grid with column fixing with columns fixed and multi column header enabled, when unhiding columns causes column to not render properly")
+			test(testId_6, function () {
+				var id = 'grid3';
+				stop();
+				$.ig.testingCF.showColumn(id, "UnitPrice");
+				setTimeout(function () {
+				    start();
+				    equal($("#" + id + "_headers thead th#grid3_UnitPrice").is(":visible"), true, "UnitPrice column should be visible");
+				    equal($("#" + id + "_headers thead th#grid3_UnitPrice")[0].style.display != "none", true, "Display property of UnitPrice column should not be 'none'");
+				}, 100);
+			});
+
+			//Bug 218851(Hiding when having a fixed column, autofitLastColumn: false and the columns are smaller than the grid width autofits the headers)
+			test( "Test fixing a column and after that hiding a column with autofitLastColumn: false", function () {
+				stop();
+				$('<table id="grid_fixHide"></table>').appendTo($("#gridContainer")).igGrid({
+					dataSource: namedData,
+					height: "400px",
+					width: "50%",
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "ProductID", key: "ProductID", dataType: "number", width: "50px" },
+						{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", width: "100px" },
+						{ headerText: "Unit Price", key: "UnitPrice", dataType: "string", width: "200px" },
+						{ headerText: "Seller", key: "Seller", dataType: "string", width: "200px" },
+					],
+					autoCommit: true,
+					rowVirtualization: true,
+					virtualizationMode: "continuous",
+					autofitLastColumn: false,
+					features: [
+						{
+							name: "ColumnFixing",
+						},
+						{
+							name: "Hiding"
+						}
+					]
+				});
+
+				var initialWidthSeller = $("#grid_fixHide_Seller").outerWidth();
+				//1. Fix column
+				$.ig.testingCF.fixColumns( "grid_fixHide", ['ProductID'] );
+				setTimeout(function () {
+					//2. Hide column
+					$.ig.testingCF.hideColumn("grid_fixHide", 'UnitPrice');
+					setTimeout(function () {
+						start();
+						equal($("#grid_fixHide_Seller").outerWidth(), initialWidthSeller, "The width of the last column header shouldn't change.");
+						equal($("[aria-describedby=grid_fixHide_Seller]").outerWidth(), initialWidthSeller, "The width of the last column header and cells shouldn't be different.");
+						$("#grid_fixHide").igGrid("destroy").remove()
+					}, 100);
+				}, 100);
+			});
+		});
+	</script>
+</head>
+<body>
+	<div style="float: right; width: 400px; overflow: auto;">
+		<h1 id="qunit-header">Test results</h1>
+		<h2 id="qunit-banner"></h2>
+		<h2 id="qunit-userAgent"></h2>
+		<ol id="qunit-tests"></ol>
+	</div>
+	<div style="float: left;" id="gridContainer">
+		<h2>Hiding</h2>
+		<p>Flat Grid - Column Fixing with fixedHeaders: false</p>
+		<table id="grid1"></table>
+		<p>Flat Grid - Column Fixing with fixedHeaders: true</p>
+		<table id="grid2"></table>
+		<p>Fixed rowVirtualization + CF + Hiding</p>
+		<table id="virtGrid"></table>
+		<p>Flat Grid - Column Fixing with multicolumn headers</p>
+		<table id="grid3"></table>
+	</div>
+</body>
+</html>

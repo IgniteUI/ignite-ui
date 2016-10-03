@@ -1,0 +1,203 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.DocumentProperties" version="">
+  <overview>
+    <description>Microsoft Excel ファイルのドキュメント レベル プロパティを公開するクラス。</description>
+    <remarks><![CDATA[<p class="body">
+    このクラスによって公開されるプロパティは、Windows Explorer を右クリックして [集計] タブのプロパティを編集することで Microsoft Excel ファイルで変更できます。
+    </p>]]></remarks>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="author" overloadId="0">
+      <description>文書の作成者を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    このプロパティの値は、ホスト アプリケーションで開いている時、コンテンツに影響を与えません。
+    これは単にドキュメントに関連する補足データです。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">ドキュメントの作者を指定する文字列。</returns>
+    </method>
+    <method name="author" overloadId="1">
+      <description>文書の作成者を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    このプロパティの値は、ホスト アプリケーションで開いている時、コンテンツに影響を与えません。
+    これは単にドキュメントに関連する補足データです。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+      </param>
+      <returns returnType="string">ドキュメントの作者を指定する文字列。</returns>
+    </method>
+    <method name="category" overloadId="0">
+      <description>文書のカテゴリーを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    このプロパティの値は、ホスト アプリケーションで開いている時、コンテンツに影響を与えません。
+    これは単にドキュメントに関連する補足データです。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">ドキュメントのカテゴリを指定する文字列。</returns>
+    </method>
+    <method name="category" overloadId="1">
+      <description>文書のカテゴリーを設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    このプロパティの値は、ホスト アプリケーションで開いている時、コンテンツに影響を与えません。
+    これは単にドキュメントに関連する補足データです。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+      </param>
+      <returns returnType="string">ドキュメントのカテゴリを指定する文字列。</returns>
+    </method>
+    <method name="comments" overloadId="0">
+      <description>文書に関連付けられたコメントを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    このプロパティの値は、ホスト アプリケーションで開いている時、コンテンツに影響を与えません。
+    これは単にドキュメントに関連する補足データです。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">ドキュメントに関連するコメントを指定する文字列。</returns>
+    </method>
+    <method name="comments" overloadId="1">
+      <description>文書に関連付けられたコメントを設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    このプロパティの値は、ホスト アプリケーションで開いている時、コンテンツに影響を与えません。
+    これは単にドキュメントに関連する補足データです。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+      </param>
+      <returns returnType="string">ドキュメントに関連するコメントを指定する文字列。</returns>
+    </method>
+    <method name="company" overloadId="0">
+      <description>文書が属す会社を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    このプロパティの値は、ホスト アプリケーションで開いている時、コンテンツに影響を与えません。
+    これは単にドキュメントに関連する補足データです。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">ドキュメントが属する会社を指定する文字列。</returns>
+    </method>
+    <method name="company" overloadId="1">
+      <description>文書が属す会社を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    このプロパティの値は、ホスト アプリケーションで開いている時、コンテンツに影響を与えません。
+    これは単にドキュメントに関連する補足データです。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+      </param>
+      <returns returnType="string">ドキュメントが属する会社を指定する文字列。</returns>
+    </method>
+    <method name="keywords" overloadId="0">
+      <description>文書を説明するキーワードを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    このプロパティの値は、ホスト アプリケーションで開いている時、コンテンツに影響を与えません。
+    これは単にドキュメントに関連する補足データです。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">ドキュメントを説明するキーワードを指定する文字列。</returns>
+    </method>
+    <method name="keywords" overloadId="1">
+      <description>文書を説明するキーワードを設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    このプロパティの値は、ホスト アプリケーションで開いている時、コンテンツに影響を与えません。
+    これは単にドキュメントに関連する補足データです。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+      </param>
+      <returns returnType="string">ドキュメントを説明するキーワードを指定する文字列。</returns>
+    </method>
+    <method name="manager" overloadId="0">
+      <description>文書に関連付けられたマネージャーを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    このプロパティの値は、ホスト アプリケーションで開いている時、コンテンツに影響を与えません。
+    これは単にドキュメントに関連する補足データです。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">ドキュメントに関連する管理者を指定する文字列。</returns>
+    </method>
+    <method name="manager" overloadId="1">
+      <description>文書に関連付けられたマネージャーを設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    このプロパティの値は、ホスト アプリケーションで開いている時、コンテンツに影響を与えません。
+    これは単にドキュメントに関連する補足データです。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+      </param>
+      <returns returnType="string">ドキュメントに関連する管理者を指定する文字列。</returns>
+    </method>
+    <method name="status" overloadId="0">
+      <description>文書の現在の状態を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    このプロパティの値は、ホスト アプリケーションで開いている時、コンテンツに影響を与えません。
+    これは単にドキュメントに関連する補足データです。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">ドキュメントの現在の状態を表す文字列。</returns>
+    </method>
+    <method name="status" overloadId="1">
+      <description>文書の現在の状態を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    このプロパティの値は、ホスト アプリケーションで開いている時、コンテンツに影響を与えません。
+    これは単にドキュメントに関連する補足データです。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+      </param>
+      <returns returnType="string">ドキュメントの現在の状態を表す文字列。</returns>
+    </method>
+    <method name="subject" overloadId="0">
+      <description>文書のコンテンツの件名を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    このプロパティの値は、ホスト アプリケーションで開いている時、コンテンツに影響を与えません。
+    これは単にドキュメントに関連する補足データです。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">ドキュメントのコンテンツの題名を指定する文字列。</returns>
+    </method>
+    <method name="subject" overloadId="1">
+      <description>文書のコンテンツの件名を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    このプロパティの値は、ホスト アプリケーションで開いている時、コンテンツに影響を与えません。
+    これは単にドキュメントに関連する補足データです。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+      </param>
+      <returns returnType="string">ドキュメントのコンテンツの題名を指定する文字列。</returns>
+    </method>
+    <method name="title" overloadId="0">
+      <description>文書のタイトルを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    このプロパティの値は、ホスト アプリケーションで開いている時、コンテンツに影響を与えません。
+    これは単にドキュメントに関連する補足データです。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">ドキュメントのタイトルを指定する文字列。</returns>
+    </method>
+    <method name="title" overloadId="1">
+      <description>文書のタイトルを設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    このプロパティの値は、ホスト アプリケーションで開いている時、コンテンツに影響を与えません。
+    これは単にドキュメントに関連する補足データです。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+      </param>
+      <returns returnType="string">ドキュメントのタイトルを指定する文字列。</returns>
+    </method>
+  </methods>
+</class>

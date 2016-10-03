@@ -1,0 +1,615 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorksheetCell" version="">
+  <overview>
+    <description>Represents a cell in a Microsoft Excel worksheet.</description>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="applyFormula">
+      <description>Applies a formula to the cell.</description>
+      <remarks><![CDATA[<p class="body">
+    value is parsed based on the <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> of the <a href="ig.excel.Workbook.html">Workbook</a>
+    to which the cell belongs. If the cell's <a href="ig.excel.WorksheetCell.html#methods:worksheet">WorksheetCell.worksheet</a> has been removed from its parent collection,
+    the A1 CellReferenceMode will be used to parse the formula.
+    </p>
+    <p class="note">
+    <B>Note:</B> it is slightly faster to use the <a href="ig.excel.WorksheetRow.html#methods:applyCellFormula">WorksheetRow.applyCellFormula</a> method, which does not 
+    create a <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> instance internally. However, if a reference to the WorksheetCell instance 
+    already exists, using this method is equivalent to using the WorksheetRow.ApplyCellFormula method.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="formula" />
+        <seealso type="ig.excel.WorksheetRow" method="applyCellFormula" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">value is null or empty.</exception>
+        <exception name="ig.excel.FormulaParseException">value is not a valid formula.</exception>
+        <exception name="ig.InvalidOperationException">The cell is part of an array formula or data table which is not confined to just the cell.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">The formula to parse and apply to the cell.</param>
+    </method>
+    <method name="associatedDataTable">
+      <description>Gets the data table to which the cell belongs.</description>
+      <remarks><![CDATA[<p class="body">
+    The cells in the left-most column and top-most row of the data table will return null for the associated data table.
+    </p>
+    <p class="body">
+    If a data table is associated with the cell, getting the <a href="ig.excel.WorksheetCell.html#methods:value.0">WorksheetCell.value</a> will return the calculated value for the cell.
+    </p>
+    <p class="note">
+    <B>Note:</B> it is slightly faster to use the <a href="ig.excel.WorksheetRow.html#methods:getCellAssociatedDataTable">WorksheetRow.getCellAssociatedDataTable</a> method, which does not 
+    create a <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> instance internally. However, if a reference to the WorksheetCell instance 
+    already exists, using this property is equivalent to using the WorksheetRow.GetCellAssociatedDataTable method.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Worksheet" method="dataTables" overloadId="0" />
+        <seealso type="ig.excel.WorksheetDataTableCollection" method="add" />
+        <seealso type="ig.excel.WorksheetRow" method="getCellAssociatedDataTable" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorksheetDataTable">The data table to which the cell belongs or null if the cell does not belong to a data table.</returns>
+    </method>
+    <method name="associatedMergedCellsRegion">
+      <description>Gets the merged cells region which contains the cell, or null if the cell is not merged.</description>
+      <remarks><![CDATA[<p class="note">
+    <B>Note:</B> it is slightly faster to use the <a href="ig.excel.WorksheetRow.html#methods:getCellAssociatedMergedCellsRegion">WorksheetRow.getCellAssociatedMergedCellsRegion</a> method, which does not 
+    create a <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> instance internally. However, if a reference to the WorksheetCell instance 
+    already exists, using this property is equivalent to using the WorksheetRow.GetCellAssociatedMergedCellsRegion method.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetRow" method="getCellAssociatedMergedCellsRegion" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorksheetMergedCellsRegion">The merged cells region which contains the cell, or null if the cell is not merged.</returns>
+    </method>
+    <method name="associatedTable">
+      <description><![CDATA[Gets the <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> to which this cell belongs.]]></description>
+      <remarks><![CDATA[<p class="body">
+    A cell belongs to a table if it exists in any area of the table. It can be a header cell, total cell, or a cell in the data area.
+    </p>
+    <p class="note">
+    <B>Note:</B> it is slightly faster to use the <a href="ig.excel.WorksheetRow.html#methods:getCellAssociatedTable">WorksheetRow.getCellAssociatedTable</a> method, which does not 
+    create a <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> instance internally. However, if a reference to the WorksheetCell instance 
+    already exists, using this property is equivalent to using the WorksheetRow.GetCellAssociatedTable method.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" />
+        <seealso type="ig.excel.Worksheet" method="tables" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="cellFormat">
+      <description>Gets the cell formatting for this cell.</description>
+      <remarks><![CDATA[<p class="body">
+    Use this property to set cell formatting specific to the cell. If you will be applying the format to numerous cells, 
+    see the <a href="ig.excel.Workbook.html#methods:createNewWorksheetCellFormat">Workbook.createNewWorksheetCellFormat</a> method for performance considerations.
+    </p>
+    <p class="body">
+    If this cell belongs to a merged cell region, getting the CellFormat will get the CellFormat of the associated merged 
+    cell region.
+    </p>
+    <p class="note">
+    <B>Note:</B> it is slightly faster to use the <a href="ig.excel.WorksheetRow.html#methods:getCellFormat">WorksheetRow.getCellFormat</a> method, which does not 
+    create a <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> instance internally. However, if a reference to the WorksheetCell instance 
+    already exists, using this property is equivalent to using the WorksheetRow.GetCellFormat method.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="getResolvedCellFormat" />
+        <seealso type="ig.excel.WorksheetRow" method="getCellFormat" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.IWorksheetCellFormat">The cell formatting for this cell.</returns>
+    </method>
+    <method name="clearComment">
+      <description>Removes the comment associated with the cell.</description>
+      <remarks><![CDATA[<p class="note">
+    <B>Note:</B> it is slightly faster to use the <a href="ig.excel.WorksheetRow.html#methods:setCellComment">WorksheetRow.setCellComment</a> method and pass in null as the 
+    comment parameter, which does not create a <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> instance internally. However, if a reference to the 
+    WorksheetCell instance already exists, using this method is equivalent to using the WorksheetRow.SetCellComment method and
+    passing in null as the comment parameter.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="comment" overloadId="0" />
+        <seealso type="ig.excel.WorksheetCell" method="hasComment" />
+        <seealso type="ig.excel.WorksheetRow" method="setCellComment" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="columnIndex">
+      <description>Gets the column index of the cell.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The column index of the cell.</returns>
+    </method>
+    <method name="comment" overloadId="0">
+      <description>Gets the comment applied to the cell.</description>
+      <remarks><![CDATA[<p class="note">
+    <B>Note:</B> it is slightly faster to use the <a href="ig.excel.WorksheetRow.html#methods:getCellComment">WorksheetRow.getCellComment</a> or 
+    <a href="ig.excel.WorksheetRow.html#methods:setCellComment">WorksheetRow.setCellComment</a> methods, which do not create <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> instances internally. However, 
+    if a reference to the WorksheetCell instance already exists, using this property is equivalent to using the 
+    WorksheetRow.GetCellComment or WorksheetRow.SetCellComment methods.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetRow" method="getCellComment" />
+        <seealso type="ig.excel.WorksheetRow" method="setCellComment" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">The value applied only has only one anchor cell set. It should have both or neither anchor cells set.</exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[The value has its <a href="ig.excel.WorksheetShape.html#methods:topLeftCornerCell.0">WorksheetShape.topLeftCornerCell</a> and <a href="ig.excel.WorksheetShape.html#methods:bottomRightCornerCell.0">WorksheetShape.bottomRightCornerCell</a> 
+    anchors set but they are from different worksheets.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorksheetCellComment">The comment applied to the cell.</returns>
+    </method>
+    <method name="comment" overloadId="1">
+      <description>Sets the comment applied to the cell.</description>
+      <remarks><![CDATA[<p class="note">
+    <B>Note:</B> it is slightly faster to use the <a href="ig.excel.WorksheetRow.html#methods:getCellComment">WorksheetRow.getCellComment</a> or 
+    <a href="ig.excel.WorksheetRow.html#methods:setCellComment">WorksheetRow.setCellComment</a> methods, which do not create <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> instances internally. However, 
+    if a reference to the WorksheetCell instance already exists, using this property is equivalent to using the 
+    WorksheetRow.GetCellComment or WorksheetRow.SetCellComment methods.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetRow" method="getCellComment" />
+        <seealso type="ig.excel.WorksheetRow" method="setCellComment" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">The value applied only has only one anchor cell set. It should have both or neither anchor cells set.</exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[The value has its <a href="ig.excel.WorksheetShape.html#methods:topLeftCornerCell.0">WorksheetShape.topLeftCornerCell</a> and <a href="ig.excel.WorksheetShape.html#methods:bottomRightCornerCell.0">WorksheetShape.bottomRightCornerCell</a> 
+    anchors set but they are from different worksheets.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.WorksheetCellComment" optional="false">
+      </param>
+      <returns returnType="ig.excel.WorksheetCellComment">The comment applied to the cell.</returns>
+    </method>
+    <method name="dataValidationRule" overloadId="0">
+      <description><![CDATA[Gets the data validation rule for the <a href="ig.excel.WorksheetCell.html">WorksheetCell</a>.]]></description>
+      <seealsos>
+        <seealso type="ig.excel.Worksheet" method="dataValidationRules" overloadId="0" />
+        <seealso type="ig.excel.AnyValueDataValidationRule" />
+        <seealso type="ig.excel.ListDataValidationRule" />
+        <seealso type="ig.excel.CustomDataValidationRule" />
+        <seealso type="ig.excel.OneConstraintDataValidationRule" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">Occurs when the value specified is already applied to cells in another worksheet.</exception>
+        <exception name="ig.ArgumentException">Occurs when the value specified is invalid based on its rule type's requirements.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="dataValidationRule" overloadId="1">
+      <description><![CDATA[Sets the data validation rule for the <a href="ig.excel.WorksheetCell.html">WorksheetCell</a>.]]></description>
+      <seealsos>
+        <seealso type="ig.excel.Worksheet" method="dataValidationRules" overloadId="0" />
+        <seealso type="ig.excel.AnyValueDataValidationRule" />
+        <seealso type="ig.excel.ListDataValidationRule" />
+        <seealso type="ig.excel.CustomDataValidationRule" />
+        <seealso type="ig.excel.OneConstraintDataValidationRule" />
+        <seealso type="ig.excel.TwoConstraintDataValidationRule" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">Occurs when the value specified is already applied to cells in another worksheet.</exception>
+        <exception name="ig.ArgumentException">Occurs when the value specified is invalid based on its rule type's requirements.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.DataValidationRule" optional="false">
+      </param>
+    </method>
+    <method name="equals">
+      <description><![CDATA[Determines whether the specified object is another <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> instance which refers 
+    to the same location on the same worksheet as this cell.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="obj" type="object" optional="false">The instance to check for equality.</param>
+      <returns returnType="boolean">True if the cells refer to the same location on the same worksheet; False otherwise.</returns>
+    </method>
+    <method name="formula">
+      <description>Gets the formula which has been applied to the cell.</description>
+      <remarks><![CDATA[<p class="body">
+    If a formula has been applied to the cell, getting the <a href="ig.excel.WorksheetCell.html#methods:value.0">WorksheetCell.value</a> will return the calculated value of the formula.
+    </p>
+    <p class="note">
+    <B>Note:</B> it is slightly faster to use the <a href="ig.excel.WorksheetRow.html#methods:getCellFormula">WorksheetRow.getCellFormula</a> method, which does not 
+    create a <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> instance internally. However, if a reference to the WorksheetCell instance 
+    already exists, using this property is equivalent to using the WorksheetRow.GetCellFormula method.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Formula" method="applyTo" overloadId="2" />
+        <seealso type="ig.excel.Formula" method="applyTo" overloadId="3" />
+        <seealso type="ig.excel.Formula" method="applyTo" overloadId="0" />
+        <seealso type="ig.excel.WorksheetCell" method="applyFormula" />
+        <seealso type="ig.excel.WorksheetRegion" method="applyFormula" />
+        <seealso type="ig.excel.WorksheetRegion" method="applyArrayFormula" />
+        <seealso type="ig.excel.WorksheetRow" method="getCellFormula" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.Formula">The formula which has been applied to the cell or null if no formula has been applied.</returns>
+    </method>
+    <method name="getBoundsInTwips" overloadId="0">
+      <description>Gets the bounds of the cell in twips (1/20th of a point).</description>
+      <remarks><![CDATA[<p class="body">
+    The bounds returned by this method are only valid with the current configuration of the worksheet.
+    If any rows or columns before the cell are resized, these bounds will no longer reflect the 
+    position of the cell.
+    </p>
+    <p class="note">
+    <B>Note:</B> it is slightly faster to use the <a href="ig.excel.WorksheetRow.html#methods:getCellBoundsInTwips.0">WorksheetRow.getCellBoundsInTwips</a> method, which 
+    does not create a <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> instance internally. However, if a reference to the WorksheetCell instance 
+    already exists, using this method is equivalent to using the WorksheetRow.GetBoundsInTwips method.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetRow" method="getCellBoundsInTwips" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="object">The bounds of the cell on its worksheet. This will be an object with numeric values for properties 'x', 'y', 'width', 'height', 'left', 'top', 'right', and 'bottom'.</returns>
+    </method>
+    <method name="getBoundsInTwips" overloadId="1">
+      <description>Gets the bounds of the cell in twips (1/20th of a point).</description>
+      <remarks><![CDATA[<p class="body">
+    The bounds returned by this method are only valid with the current configuration of the worksheet.
+    If any rows or columns before the cell are resized, these bounds will no longer reflect the 
+    position of the cell.
+    </p>
+    <p class="note">
+    <B>Note:</B> it is slightly faster to use the <a href="ig.excel.WorksheetRow.html#methods:getCellBoundsInTwips.1">WorksheetRow.getCellBoundsInTwips</a> method, 
+    which does not create a <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> instance internally. However, if a reference to the WorksheetCell instance 
+    already exists, using this method is equivalent to using the WorksheetRow.GetBoundsInTwips method.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetRow" method="getCellBoundsInTwips" overloadId="1" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="options" type="ig.excel.PositioningOptions" optional="false">The options to use when getting the bounds of the cell.</param>
+      <returns returnType="object">The bounds of the cell on its worksheet. This will be an object with numeric values for properties 'x', 'y', 'width', 'height', 'left', 'top', 'right', and 'bottom'.</returns>
+    </method>
+    <method name="getCellAddressString" isStatic="true" overloadId="0">
+      <description>Gets the string representation of the address of the cell.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="worksheetRow" type="ig.excel.WorksheetRow" optional="false">The WorksheetRow of the cell.</param>
+      <param name="columnIndex" type="number" optional="false">The index of the column of the cell.</param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">The mode used to generate cell references.</param>
+      <param name="includeWorksheetName" type="boolean" optional="false">The value indicating whether to include the worksheet name in the cell address.</param>
+      <returns returnType="string">The string representation of the address of the cell.</returns>
+    </method>
+    <method name="getCellAddressString" isStatic="true" overloadId="1">
+      <description>Gets the string representation of the address of the cell.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="worksheetRow" type="ig.excel.WorksheetRow" optional="false">The WorksheetRow of the cell.</param>
+      <param name="columnIndex" type="number" optional="false">The index of the column of the cell.</param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">The mode used to generate cell references.</param>
+      <param name="includeWorksheetName" type="boolean" optional="false">The value indicating whether to include the worksheet name in the cell address.</param>
+      <param name="useRelativeColumn" type="boolean" optional="false">The value indicating whether to use a relative column address.</param>
+      <param name="useRelativeRow" type="boolean" optional="false">The value indicating whether to use a relative row address.</param>
+      <returns returnType="string">The string representation of the address of the cell.</returns>
+    </method>
+    <method name="getHashCode">
+      <description><![CDATA[Gets the hash code of the <a href="ig.excel.WorksheetCell.html">WorksheetCell</a>.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number"><![CDATA[The hash code of the <a href="ig.excel.WorksheetCell.html">WorksheetCell</a>.]]></returns>
+    </method>
+    <method name="getHyperlink">
+      <description>Gets the effective hyperlink on the cell.</description>
+      <remarks><![CDATA[<p class="body">
+    If multiple hyperlinks are applied to the cell, the last one in the <a href="ig.excel.Worksheet.html#methods:hyperlinks.0">Worksheet.hyperlinks</a> 
+    collection will be used.
+    </p>
+    <p class="body">
+    If the cell has one or more hyperlinks in the <a href="ig.excel.Worksheet.html#methods:hyperlinks.0">Worksheet.hyperlinks</a> collection as well 
+    as a formula containing a HYPERLINK function, the last hyperlink from the collection will be used.
+    </p>
+    <p class="body">
+    If the cell has a hyperlink due to the HYPERLINK function being used in a formula, the returned value will be sealed.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Worksheet" method="hyperlinks" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="isSealed" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="getResolvedCellFormat">
+      <description>Gets the resolved cell formatting for this cell.</description>
+      <remarks><![CDATA[<p class="body">
+    If any cell format properties are the default values on the cell, the values from the owning row's cell format will be used.
+    If those are default, then the values from the owning column's cell format will be used. Otherwise, the workbook default values
+    will be used.
+    </p>
+    <p class="note">
+    <B>Note:</B> it is slightly faster to use the <a href="ig.excel.WorksheetRow.html#methods:getResolvedCellFormat.1">WorksheetRow.getResolvedCellFormat</a> method, which does not 
+    create a <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> instance internally. However, if a reference to the WorksheetCell instance 
+    already exists, using this method is equivalent to using the WorksheetRow.GetResolvedCellFormat method.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="cellFormat" />
+        <seealso type="ig.excel.RowColumnBase" method="cellFormat" />
+        <seealso type="ig.excel.WorksheetRow" method="getResolvedCellFormat" overloadId="1" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.IWorksheetCellFormat">A format object describing the actual formatting that will be used when displayed this cell in Microsoft Excel.</returns>
+    </method>
+    <method name="getText" overloadId="0">
+      <description>Gets the text displayed in the cell.</description>
+      <remarks><![CDATA[<p class="body">
+    The display text is based on the value of the cell and the format string applied to the cell.
+    </p>
+    <p class="note">
+    <B>Note:</B> it is slightly faster to use the <a href="ig.excel.WorksheetRow.html#methods:getCellText.0">WorksheetRow.getCellText</a> method, which does not 
+    create a <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> instance internally. However, if a reference to the WorksheetCell instance 
+    already exists, using this property is equivalent to using the WorksheetRow.GetText method.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="value" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="formatString" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="getText" overloadId="1">
+      <description>Gets the text of the cell.</description>
+      <remarks><![CDATA[<p class="body">
+    The text is based on the value of the cell and the format string applied to the cell.
+    </p>
+    <p class="note">
+    <B>Note:</B> it is slightly faster to use the <a href="ig.excel.WorksheetRow.html#methods:getCellText.1">WorksheetRow.getCellText</a> method, which does not 
+    create a <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> instance internally. However, if a reference to the WorksheetCell instance 
+    already exists, using this property is equivalent to using the WorksheetRow.GetText method.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="value" overloadId="0" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="formatString" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[textFormatMode is not defined in the <a href="ig.excel.TextFormatMode.html">TextFormatMode</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="textFormatMode" type="ig.excel.TextFormatMode" optional="false">The format mode to use when getting the cell text.</param>
+    </method>
+    <method name="hasCellFormat">
+      <description>Gets the value which indicates whether the cell's format has been initialized yet.</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="cellFormat" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="hasComment">
+      <description>Get the value indicating whether the cell has an associated comment.</description>
+      <remarks><![CDATA[<p class="note">
+    <B>Note:</B> it is slightly faster to use the <a href="ig.excel.WorksheetRow.html#methods:getCellComment">WorksheetRow.getCellComment</a> method and check for a non null 
+    return value, which does not create a <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> instance internally. However, if a reference to the 
+    WorksheetCell instance already exists, using this property is equivalent to using the WorksheetRow.GetCellComment method 
+    and checking for a non null return value.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="comment" overloadId="0" />
+        <seealso type="ig.excel.WorksheetRow" method="getCellComment" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">True if the cell has an associated comment; False otherwise.</returns>
+    </method>
+    <method name="isCellTypeSupported" isStatic="true">
+      <description>Returns True if a particular type of value can be exported to excel.</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">cellType is null.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="cellType" type="ig.Type" optional="false">The type to test.</param>
+      <returns returnType="boolean">True if the type is supported as a cell value, False otherwise.</returns>
+    </method>
+    <method name="l_op_Equality" isStatic="true">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="a" type="ig.excel.WorksheetCell" optional="false">
+      </param>
+      <param name="b" type="ig.excel.WorksheetCell" optional="false">
+      </param>
+    </method>
+    <method name="l_op_Inequality" isStatic="true">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="a" type="ig.excel.WorksheetCell" optional="false">
+      </param>
+      <param name="b" type="ig.excel.WorksheetCell" optional="false">
+      </param>
+    </method>
+    <method name="op_Equality" isStatic="true">
+      <description>Determines whether two cell instances are equivalent.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="a" type="ig.excel.WorksheetCell" optional="false">
+      </param>
+      <param name="b" type="ig.excel.WorksheetCell" optional="false">
+      </param>
+      <returns returnType="boolean">True if the cells refer to the same location on the same worksheet; False otherwise.</returns>
+    </method>
+    <method name="op_Inequality" isStatic="true">
+      <description>Determines whether two cell instances are not equivalent.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="a" type="ig.excel.WorksheetCell" optional="false">
+      </param>
+      <param name="b" type="ig.excel.WorksheetCell" optional="false">
+      </param>
+      <returns returnType="boolean">False if the cells refer to the same location on the same worksheet; True otherwise.</returns>
+    </method>
+    <method name="rowIndex">
+      <description>Gets the row index of the cell.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The row index of the cell.</returns>
+    </method>
+    <method name="toString" overloadId="0">
+      <description>Gets the string representation of the address of the cell.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">The string representation of the address of the cell.</returns>
+    </method>
+    <method name="toString" overloadId="1">
+      <description>Gets the string representation of the address of the cell.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">The mode used to generate cell references.</param>
+      <param name="includeWorksheetName" type="boolean" optional="false">The value indicating whether to include the worksheet name in the cell address.</param>
+      <returns returnType="string">The string representation of the address of the cell.</returns>
+    </method>
+    <method name="toString" overloadId="2">
+      <description>Gets the string representation of the address of the cell.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">The mode used to generate cell references.</param>
+      <param name="includeWorksheetName" type="boolean" optional="false">The value indicating whether to include the worksheet name in the cell address.</param>
+      <param name="useRelativeColumn" type="boolean" optional="false">The value indicating whether to use a relative column address.</param>
+      <param name="useRelativeRow" type="boolean" optional="false">The value indicating whether to use a relative row address.</param>
+      <returns returnType="string">The string representation of the address of the cell.</returns>
+    </method>
+    <method name="validateValue">
+      <description><![CDATA[Returns a boolean indicating if the value of the cell is valid considering the associated <a href="ig.excel.WorksheetCell.html#methods:dataValidationRule.0">WorksheetCell.dataValidationRule</a>]]></description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="value" overloadId="0" />
+        <seealso type="ig.excel.WorksheetCell" method="dataValidationRule" overloadId="0" />
+        <seealso type="ig.excel.Worksheet" method="dataValidationRules" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean"><![CDATA[Returns false if the cell has an associated <a href="ig.excel.WorksheetCell.html#methods:dataValidationRule.0">WorksheetCell.dataValidationRule</a> and the current <a href="ig.excel.WorksheetCell.html#methods:value.0">WorksheetCell.value</a> does not pass the validation defined by that rule; otherwise true is returned.]]></returns>
+    </method>
+    <method name="value" overloadId="0">
+      <description>Gets the value of the cell.</description>
+      <remarks><![CDATA[<p class="body">
+    If this cell belongs to a merged cell region and it is the top-left cell of the region, getting and setting the value 
+    will get and set the value of the associated merged cell region. Getting the value of other cells in a merged cell region
+    will always return null. Setting the value of other cells in a merged cell region will have no effect.
+    </p>
+    <p class="body">
+    If a formula has been applied to the cell or a data table is associated with the cell, getting the Value will return the 
+    calculated value of the cell.
+    </p>
+    <p class="body">
+    The types supported for the value are:
+    <BR/>
+    <ul>
+    <li class="taskitem"><span class="taskitemtext">System.Byte</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.SByte</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int16</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int64</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt16</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt64</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt32</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int32</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Single</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Double</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Boolean</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Char</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Enum</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Decimal</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.DateTime</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.String</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Text.StringBuilder</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.DBNull</span></li>
+    <li class="taskitem"><span class="taskitemtext"><a href="ig.excel.ErrorValue.html">ErrorValue</a></span></li>
+    <li class="taskitem"><span class="taskitemtext"><a href="ig.excel.FormattedString.html">FormattedString</a></span></li>
+    </ul>
+    </p>
+    <p class="note">
+    <B>Note:</B> it is slightly faster to use the <a href="ig.excel.WorksheetRow.html#methods:getCellValue.1">WorksheetRow.getCellValue</a> or <a href="ig.excel.WorksheetRow.html#methods:setCellValue">WorksheetRow.setCellValue</a> 
+    methods, which do not create <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> instances internally. However, if a reference to the WorksheetCell instance 
+    already exists, using this property is equivalent to using the WorksheetRow.GetCellComment or WorksheetRow.SetCellComment methods.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="associatedMergedCellsRegion" />
+        <seealso type="ig.excel.WorksheetCell" method="isCellTypeSupported" />
+        <seealso type="ig.excel.WorksheetMergedCellsRegion" method="value" overloadId="0" />
+        <seealso type="ig.excel.WorksheetCell" method="formula" />
+        <seealso type="ig.excel.WorksheetCell" method="associatedDataTable" />
+        <seealso type="ig.excel.WorksheetRow" method="getCellValue" overloadId="1" />
+        <seealso type="ig.excel.WorksheetRow" method="setCellValue" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.NotSupportedException">The assigned value's type is not supported and can't be exported to Excel.</exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[The value assigned is a <a href="ig.excel.WorksheetCell.html#methods:formula">WorksheetCell.formula</a>. Instead, <a href="ig.excel.Formula.html#methods:applyTo.2">Formula.applyTo</a> 
+    should be called on the Formula, passing in the cell.]]></exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[The value assigned is a <a href="ig.excel.WorksheetDataTable.html">WorksheetDataTable</a>. Instead, the <a href="ig.excel.WorksheetDataTable.html#methods:cellsInTable.0">WorksheetDataTable.cellsInTable</a>
+    should be set to a region containing the cell.]]></exception>
+        <exception name="ig.InvalidOperationException">The value assigned is a FormattedString which is the value another cell or merged cell region.</exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[The value is assigned and this cell is part of an <a href="ig.excel.ArrayFormula.html">ArrayFormula</a> or WorksheetDataTable.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="object">The value of the cell.</returns>
+    </method>
+    <method name="value" overloadId="1">
+      <description>Sets the value of the cell.</description>
+      <remarks><![CDATA[<p class="body">
+    If this cell belongs to a merged cell region and it is the top-left cell of the region, getting and setting the value 
+    will get and set the value of the associated merged cell region. Getting the value of other cells in a merged cell region
+    will always return null. Setting the value of other cells in a merged cell region will have no effect.
+    </p>
+    <p class="body">
+    If a formula has been applied to the cell or a data table is associated with the cell, getting the Value will return the 
+    calculated value of the cell.
+    </p>
+    <p class="body">
+    The types supported for the value are:
+    <BR/>
+    <ul>
+    <li class="taskitem"><span class="taskitemtext">System.Byte</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.SByte</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int16</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int64</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt16</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt64</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt32</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int32</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Single</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Double</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Boolean</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Char</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Enum</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Decimal</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.DateTime</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.String</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Text.StringBuilder</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.DBNull</span></li>
+    <li class="taskitem"><span class="taskitemtext"><a href="ig.excel.ErrorValue.html">ErrorValue</a></span></li>
+    <li class="taskitem"><span class="taskitemtext"><a href="ig.excel.FormattedString.html">FormattedString</a></span></li>
+    </ul>
+    </p>
+    <p class="note">
+    <B>Note:</B> it is slightly faster to use the <a href="ig.excel.WorksheetRow.html#methods:getCellValue.1">WorksheetRow.getCellValue</a> or <a href="ig.excel.WorksheetRow.html#methods:setCellValue">WorksheetRow.setCellValue</a> 
+    methods, which do not create <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> instances internally. However, if a reference to the WorksheetCell instance 
+    already exists, using this property is equivalent to using the WorksheetRow.GetCellComment or WorksheetRow.SetCellComment methods.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="associatedMergedCellsRegion" />
+        <seealso type="ig.excel.WorksheetCell" method="isCellTypeSupported" />
+        <seealso type="ig.excel.WorksheetMergedCellsRegion" method="value" overloadId="0" />
+        <seealso type="ig.excel.WorksheetCell" method="formula" />
+        <seealso type="ig.excel.WorksheetCell" method="associatedDataTable" />
+        <seealso type="ig.excel.WorksheetRow" method="getCellValue" overloadId="1" />
+        <seealso type="ig.excel.WorksheetRow" method="setCellValue" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.NotSupportedException">The assigned value's type is not supported and can't be exported to Excel.</exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[The value assigned is a <a href="ig.excel.WorksheetCell.html#methods:formula">WorksheetCell.formula</a>. Instead, <a href="ig.excel.Formula.html#methods:applyTo.2">Formula.applyTo</a> 
+    should be called on the Formula, passing in the cell.]]></exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[The value assigned is a <a href="ig.excel.WorksheetDataTable.html">WorksheetDataTable</a>. Instead, the <a href="ig.excel.WorksheetDataTable.html#methods:cellsInTable.0">WorksheetDataTable.cellsInTable</a>
+    should be set to a region containing the cell.]]></exception>
+        <exception name="ig.InvalidOperationException">The value assigned is a FormattedString which is the value another cell or merged cell region.</exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[The value is assigned and this cell is part of an <a href="ig.excel.ArrayFormula.html">ArrayFormula</a> or WorksheetDataTable.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+      </param>
+      <returns returnType="object">The value of the cell.</returns>
+    </method>
+    <method name="worksheet">
+      <description>Gets the worksheet to which the cell belongs.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.Worksheet">The worksheet to which the cell belongs.</returns>
+    </method>
+  </methods>
+</class>

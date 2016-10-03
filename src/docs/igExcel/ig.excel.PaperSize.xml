@@ -1,0 +1,343 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.PaperSize" version="" isEnum="true">
+  <overview>
+    <description>Represents the various paper sizes available for printing.</description>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="a2" type="ig.excel.PaperSize" isStatic="true" defValue="66">
+      <description>A2 420mm x 594mm</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="a3" type="ig.excel.PaperSize" isStatic="true" defValue="8">
+      <description>A3 297mm x 420mm</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="a3Extra" type="ig.excel.PaperSize" isStatic="true" defValue="63">
+      <description>A3 Extra 322mm x 445mm</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="a3ExtraTransverse" type="ig.excel.PaperSize" isStatic="true" defValue="68">
+      <description>A3 Extra Transverse 322mm x 445mm</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="a3Rotated" type="ig.excel.PaperSize" isStatic="true" defValue="76">
+      <description>A3 Rotated 420mm x 297mm</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="a3Transverse" type="ig.excel.PaperSize" isStatic="true" defValue="67">
+      <description>A3 Transverse 297mm x 420mm</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="a4" type="ig.excel.PaperSize" isStatic="true" defValue="9">
+      <description>A4 210mm x 297mm</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="a4Extra" type="ig.excel.PaperSize" isStatic="true" defValue="53">
+      <description>A4 Extra 235mm x 322mm</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="a4Plus" type="ig.excel.PaperSize" isStatic="true" defValue="60">
+      <description>A4 Plus 210mm x 330mm</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="a4Rotated" type="ig.excel.PaperSize" isStatic="true" defValue="77">
+      <description>A4 Rotated 297mm x 210mm</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="a4Small" type="ig.excel.PaperSize" isStatic="true" defValue="10">
+      <description>A4 small 210mm x 297mm</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="a4Transverse" type="ig.excel.PaperSize" isStatic="true" defValue="55">
+      <description>A4 Transverse 210mm x 297mm</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="a5" type="ig.excel.PaperSize" isStatic="true" defValue="11">
+      <description>A5 148mm x 210mm</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="a5Extra" type="ig.excel.PaperSize" isStatic="true" defValue="64">
+      <description>A5 Extra 174mm x 235mm</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="a5Rotated" type="ig.excel.PaperSize" isStatic="true" defValue="78">
+      <description>A5 Rotated 210mm x 148mm</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="a5Transverse" type="ig.excel.PaperSize" isStatic="true" defValue="61">
+      <description>A5 Transverse 148mm x 210mm</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="a6" type="ig.excel.PaperSize" isStatic="true" defValue="70">
+      <description>A6 105mm x 148mm</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="a6Rotated" type="ig.excel.PaperSize" isStatic="true" defValue="83">
+      <description>A6 Rotated 148mm x 105mm</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="b4ISO_1" type="ig.excel.PaperSize" isStatic="true" defValue="33">
+      <description>B4 (ISO) 250mm x 353mm</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="b4ISO_2" type="ig.excel.PaperSize" isStatic="true" defValue="42">
+      <description>B4 (ISO) 250mm x 353mm</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="b4JIS" type="ig.excel.PaperSize" isStatic="true" defValue="12">
+      <description>B4 (JIS) 257mm x 364mm</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="b4JISRotated" type="ig.excel.PaperSize" isStatic="true" defValue="79">
+      <description>B4 (JIS) Rotated 364mm x 257mm</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="b5ISO" type="ig.excel.PaperSize" isStatic="true" defValue="34">
+      <description>B5 (ISO) 176mm x 250mm</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="b5ISOExtra" type="ig.excel.PaperSize" isStatic="true" defValue="65">
+      <description>B5 (ISO) Extra 201mm x 276mm</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="b5JIS" type="ig.excel.PaperSize" isStatic="true" defValue="13">
+      <description>B5 (JIS) 182mm x 257mm</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="b5JISRotated" type="ig.excel.PaperSize" isStatic="true" defValue="80">
+      <description>B5 (JIS) Rotated 257mm x 182mm</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="b5JISTransverse" type="ig.excel.PaperSize" isStatic="true" defValue="62">
+      <description>B5 (JIS) Transverse 182mm x 257mm</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="b6ISO" type="ig.excel.PaperSize" isStatic="true" defValue="35">
+      <description>B6 (ISO) 125mm x 176mm</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="b6JIS" type="ig.excel.PaperSize" isStatic="true" defValue="88">
+      <description>B6 (JIS) 128mm x 182mm</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="b6JISRotated" type="ig.excel.PaperSize" isStatic="true" defValue="89">
+      <description>B6 (JIS) Rotated 182mm x 128mm</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="c" type="ig.excel.PaperSize" isStatic="true" defValue="24">
+      <description>C 17\" x 22\"</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="d" type="ig.excel.PaperSize" isStatic="true" defValue="25">
+      <description>D 22\" x 34\"</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="dblJapanesePostcard" type="ig.excel.PaperSize" isStatic="true" defValue="69">
+      <description>Dbl. Japanese Postcard 200mm x 148mm</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="dblJapanesePostcardRotated" type="ig.excel.PaperSize" isStatic="true" defValue="82">
+      <description>Dbl. Jap. Postcard Rot. 148mm x 200mm</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="e" type="ig.excel.PaperSize" isStatic="true" defValue="26">
+      <description>E 34\" x 44\"</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="envelope10" type="ig.excel.PaperSize" isStatic="true" defValue="20">
+      <description>Envelope #10 4 1/8\" x 9 1/2\"</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="envelope11" type="ig.excel.PaperSize" isStatic="true" defValue="21">
+      <description>Envelope #11 4 1/2\" x 10 3/8\"</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="envelope12" type="ig.excel.PaperSize" isStatic="true" defValue="22">
+      <description>Envelope #12 4 3/4\" x 11\"</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="envelope14" type="ig.excel.PaperSize" isStatic="true" defValue="23">
+      <description>Envelope #14 5\" x 11 1/2\"</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="envelope9" type="ig.excel.PaperSize" isStatic="true" defValue="19">
+      <description>Envelope #9 3 7/8\" x 8 7/8\"</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="envelopeC3" type="ig.excel.PaperSize" isStatic="true" defValue="29">
+      <description>Envelope C3 324mm x 458mm</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="envelopeC4" type="ig.excel.PaperSize" isStatic="true" defValue="30">
+      <description>Envelope C4 229mm x 324mm</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="envelopeC5" type="ig.excel.PaperSize" isStatic="true" defValue="28">
+      <description>Envelope C5 162mm x 229mm</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="envelopeC6" type="ig.excel.PaperSize" isStatic="true" defValue="31">
+      <description>Envelope C6 114mm x 162mm</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="envelopeC6C5" type="ig.excel.PaperSize" isStatic="true" defValue="32">
+      <description>Envelope C6/C5 114mm x 229mm</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="envelopeDL" type="ig.excel.PaperSize" isStatic="true" defValue="27">
+      <description>Envelope DL 110mm x 220mm</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="envelopeInvite" type="ig.excel.PaperSize" isStatic="true" defValue="47">
+      <description>Envelope Invite 220mm x 220mm</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="envelopeItaly" type="ig.excel.PaperSize" isStatic="true" defValue="36">
+      <description>Envelope Italy 110mm x 230mm</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="envelopeMonarch" type="ig.excel.PaperSize" isStatic="true" defValue="37">
+      <description>Envelope Monarch 3 7/8\" x 7 1/2\"</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="executive" type="ig.excel.PaperSize" isStatic="true" defValue="7">
+      <description>Executive 7 1/4\" x 10 1/2\"</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="folio" type="ig.excel.PaperSize" isStatic="true" defValue="14">
+      <description>Folio 8 1/2\" x 13\"</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="germanLegalFanfold" type="ig.excel.PaperSize" isStatic="true" defValue="41">
+      <description>German Legal Fanfold 8 1/2\" x 13\"</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="germanStandardFanfold" type="ig.excel.PaperSize" isStatic="true" defValue="40">
+      <description>German Std. Fanfold 8 1/2\" x 12\"</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="japanesePostcard" type="ig.excel.PaperSize" isStatic="true" defValue="43">
+      <description>Japanese Postcard 100mm x 148mm</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="japanesePostcardRotated" type="ig.excel.PaperSize" isStatic="true" defValue="81">
+      <description>Japanese Postcard Rot. 148mm x 100mm</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="ledger" type="ig.excel.PaperSize" isStatic="true" defValue="4">
+      <description>Ledger 17\" x 11\"</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="legal" type="ig.excel.PaperSize" isStatic="true" defValue="5">
+      <description>Legal 8 1/2\" x 14\"</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="legalExtra" type="ig.excel.PaperSize" isStatic="true" defValue="51">
+      <description>Legal Extra 9 1/2\" x 15\"</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="letter" type="ig.excel.PaperSize" isStatic="true" defValue="1">
+      <description>Letter 8 1/2\" x 11\"</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="letterExtra" type="ig.excel.PaperSize" isStatic="true" defValue="50">
+      <description>Letter Extra 9 1/2\" x 12\"</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="letterExtraTransverse" type="ig.excel.PaperSize" isStatic="true" defValue="56">
+      <description>Letter Extra Transv. 9 1/2\" x 12\"</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="letterPlus" type="ig.excel.PaperSize" isStatic="true" defValue="59">
+      <description>Letter Plus 8 1/2\" x 12 11/16\"</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="letterRotated" type="ig.excel.PaperSize" isStatic="true" defValue="75">
+      <description>Letter Rotated 11\" x 8 1/2\"</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="letterSmall" type="ig.excel.PaperSize" isStatic="true" defValue="2">
+      <description>Letter small 8 1/2\" x 11\"</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="letterTransverse" type="ig.excel.PaperSize" isStatic="true" defValue="54">
+      <description>Letter Transverse 8 1/2\" x 11\"</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="note" type="ig.excel.PaperSize" isStatic="true" defValue="18">
+      <description>Note 8 1/2\" x 11\"</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="quarto" type="ig.excel.PaperSize" isStatic="true" defValue="15">
+      <description>Quarto 215mm x 275mm</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="size10x11" type="ig.excel.PaperSize" isStatic="true" defValue="45">
+      <description>10x11 10\" x 11\"</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="size10x14" type="ig.excel.PaperSize" isStatic="true" defValue="16">
+      <description>10x14 10\" x 14\"</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="size11x17" type="ig.excel.PaperSize" isStatic="true" defValue="17">
+      <description>11x17 11\" x 17\"</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="size12x11" type="ig.excel.PaperSize" isStatic="true" defValue="90">
+      <description>12x11 12\" x 11\"</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="size15x11" type="ig.excel.PaperSize" isStatic="true" defValue="46">
+      <description>15x11 15\" x 11\"</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="size634Envelope" type="ig.excel.PaperSize" isStatic="true" defValue="38">
+      <description>6 3/4 Envelope 3 5/8\" x 6 1/2\"</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="size9x11" type="ig.excel.PaperSize" isStatic="true" defValue="44">
+      <description>9x11 9\" x 11\"</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="statement" type="ig.excel.PaperSize" isStatic="true" defValue="6">
+      <description>Statement 5 1/2\" x 8 1/2\"</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="superAA4" type="ig.excel.PaperSize" isStatic="true" defValue="57">
+      <description>Super A/A4 227mm x 356mm</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="superBA3" type="ig.excel.PaperSize" isStatic="true" defValue="58">
+      <description>Super B/A3 305mm x 487mm</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="tabloid" type="ig.excel.PaperSize" isStatic="true" defValue="3">
+      <description>Tabloid 11\" x 17\"</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="tabloidExtra" type="ig.excel.PaperSize" isStatic="true" defValue="52">
+      <description>Tabloid Extra 11 11/16\" x 18\"</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="undefined" type="ig.excel.PaperSize" isStatic="true" defValue="0">
+      <description>Undefined</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="uSStandardFanfold" type="ig.excel.PaperSize" isStatic="true" defValue="39">
+      <description>US Standard Fanfold 14 7/8\" x 11\"</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

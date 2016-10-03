@@ -1,0 +1,87 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta charset="UTF-8" />
+	<title>Infragistics jQuery igUpload</title>
+	
+    <link id="lnkThemeCSS" href="/ig_ui13.1/css/themes/infragistics/infragistics.theme.css"     rel="stylesheet" type="text/css" />
+    <link type="text/css"  href="/ig_ui13.1/css/structure/modules/infragistics.ui.shared.css"      rel="stylesheet" />
+    <link type="text/css"  href="/ig_ui13.1/css/structure/modules/infragistics.ui.upload.css"   rel="stylesheet" />
+    
+    
+    
+    <script type="text/javascript" src="http://code.jquery.com/jquery-1.4.4.js"></script>
+    <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.7/jquery-ui.js"></script>	
+    <script type="text/javascript" src="/ig_ui13.1/js/modules/infragistics.util.js"></script>
+    <script type="text/javascript" src="/ig_ui13.1/js/modules/infragistics.ui.shared.js"></script>
+    <script type="text/javascript" src="/ig_ui13.1/js/modules/i18n/infragistics.ui.upload-en.js"></script>
+    <script type="text/javascript" src="/ig_ui13.1/js/modules/infragistics.ui.upload.js"></script>
+
+    <script type="text/javascript">
+
+    	$(function () {
+    		$("#fileuploaderMiro").igUpload({
+    			//allowedExtensions: ['pdf', 'mp3'],
+    			width: '713px',
+    			//disabled: true,
+    			//progressUrl: 'asdfasf',
+    			//fileSizeMetric: 'bytes',
+    			mode: 'multiple', //multiple   single
+    			showDropbox: true,
+    			multiplefiles: true,
+    			maxSimultaneousFilesUploads: 12,
+    			showFileExtensionIcon: true,
+    			autostartupload: true,
+    			onError: function (event, args) {
+    				alert('errorCode: ' + args.errorCode + ', errorMessage: ' + args.errorMessage + ', errorType: ' + args.errorType);
+    			},
+    			maxUploadedFiles: -1,
+    			onError: function (event, args) {
+    				alert('errorCode: ' + args.errorCode + ', errorMessage: ' + args.errorMessage + ', errorType: ' + args.errorType);
+    			}, fileUploading: function (event, args) {
+    				var text = 'FileName: ' + args.filePath + '<br />';
+    				text += 'uploadedBytes/totalSize: ' + args.uploadedBytes + '/' + args.totalSize;
+    				TrackEventLog(text, "fileUploading");
+    			},
+    			fileUploaded: function (event, args) {
+    				TrackEventLog("FileName: " + args.filePath, "fileUploaded");
+    			},
+    			fileUploadAborted: function (event, args) {
+    				TrackEventLog("FileName: " + args.filePath, "fileUploadAborted");
+    			},
+    			cancelAllClicked: function (event, args) {
+    				TrackEventLog("", "cancelAllClicked");
+    			},
+				fileSelected: function (e, args) { TrackEventLog("FileName: " + args.filePath, "fileSelected"); }
+    		});
+    		function TrackEventLog(text, eventName) {
+    			if (eventName) {
+    				text = 'Event: <b>' + eventName + '</b> <br />' + text;
+    			}
+    			$("#eventsLog").html(text + ' <br /><br />' + $("#eventsLog").html());
+    		}
+    		//            $("#fileuploaderMiro").bind('iguploadfileuploading', function (event, ui) {                    
+    		//                }
+    		//            );
+    		$("#fileuploaderMiro").igUpload('option', 'showSummaryProgress', true);
+    		$("#fileuploaderMiro").igUpload('option', 'showFileExtensionIcon', true);
+    		// END OF CODE
+    	});
+
+        
+	</script>
+
+    <style type="text/css">
+        /*input['type=file']:hover{display:none}*/        
+   </style>
+</head>
+<body>
+	<div id="fileuploaderMiro"></div>
+
+	<div style="margin: 15px 0 0 0;">
+		Events log:
+		<div style="border: solid 1px green;" id="eventsLog"></div>
+	</div>
+</body>
+</html>
+

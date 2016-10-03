@@ -1,0 +1,98 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.PaneSettingsBase" version="">
+  <overview>
+    <description>Abstract base class for classes which control pane settings.</description>
+    <seealsos>
+      <seealso type="ig.excel.FrozenPaneSettings" />
+      <seealso type="ig.excel.UnfrozenPaneSettings" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="firstColumnInRightPane" overloadId="0">
+      <description>Gets the first visible column in the right pane(s) of the worksheet.</description>
+      <remarks><![CDATA[<p class="body">
+    This affects the scroll position for the right pane(s) of the worksheet and 
+    is only used if the worksheet is split vertically.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[The assigned value is outside the valid column range (0 to one less than <a href="ig.excel.Workbook.html#options:maxExcelColumnCount">Workbook.maxExcelColumnCount</a> or 
+    <a href="ig.excel.Workbook.html#options:maxExcel2007ColumnCount">Workbook.maxExcel2007ColumnCount</a>, depending on the workbook's 
+    <a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a>).]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The zero-based index of the first visible column in the right pane(s).</returns>
+    </method>
+    <method name="firstColumnInRightPane" overloadId="1">
+      <description>Sets the first visible column in the right pane(s) of the worksheet.</description>
+      <remarks><![CDATA[<p class="body">
+    This affects the scroll position for the right pane(s) of the worksheet and 
+    is only used if the worksheet is split vertically.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[The assigned value is outside the valid column range (0 to one less than <a href="ig.excel.Workbook.html#options:maxExcelColumnCount">Workbook.maxExcelColumnCount</a> or 
+    <a href="ig.excel.Workbook.html#options:maxExcel2007ColumnCount">Workbook.maxExcel2007ColumnCount</a>, depending on the workbook's 
+    <a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a>).]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">The zero-based index of the first visible column in the right pane(s).</returns>
+    </method>
+    <method name="firstRowInBottomPane" overloadId="0">
+      <description>Gets the first visible row in the bottom pane(s) of the worksheet.</description>
+      <remarks><![CDATA[<p class="body">
+    This affects the scroll position for the bottom pane(s) of the worksheet and 
+    is only used if the worksheet is split horizontally.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[The assigned value is outside the valid row range (0 to one less than <a href="ig.excel.Workbook.html#options:maxExcelRowCount">Workbook.maxExcelRowCount</a> or 
+    <a href="ig.excel.Workbook.html#options:maxExcel2007RowCount">Workbook.maxExcel2007RowCount</a>, depending on the workbook's 
+    <a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a>).]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The zero-based index of the first visible row in the bottom pane(s).</returns>
+    </method>
+    <method name="firstRowInBottomPane" overloadId="1">
+      <description>Sets the first visible row in the bottom pane(s) of the worksheet.</description>
+      <remarks><![CDATA[<p class="body">
+    This affects the scroll position for the bottom pane(s) of the worksheet and 
+    is only used if the worksheet is split horizontally.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[The assigned value is outside the valid row range (0 to one less than <a href="ig.excel.Workbook.html#options:maxExcelRowCount">Workbook.maxExcelRowCount</a> or 
+    <a href="ig.excel.Workbook.html#options:maxExcel2007RowCount">Workbook.maxExcel2007RowCount</a>, depending on the workbook's 
+    <a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a>).]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">The zero-based index of the first visible row in the bottom pane(s).</returns>
+    </method>
+    <method name="reset">
+      <description>Resets the pane settings to their defaults.</description>
+      <remarks><![CDATA[<p class="body">
+    The defaults used for each setting are the same defaults with which Microsoft Excel creates a blank worksheet.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="resetCore">
+      <description>Resets the pane settings to their defaults.</description>
+      <remarks><![CDATA[<p class="body">
+    The defaults used for each setting are the same defaults with which Microsoft Excel creates a blank worksheet.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+  </methods>
+</class>

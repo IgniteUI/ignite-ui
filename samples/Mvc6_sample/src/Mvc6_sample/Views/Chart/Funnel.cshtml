@@ -1,0 +1,33 @@
+﻿@using Infragistics.Web.Mvc;
+@model IQueryable<BudgetData>
+
+@{
+    ViewData["Title"] = "igFunnelChart Sample";
+}
+
+@section scripts {
+    <link href="http://localhost/ig_ui16.2/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+    <link href="http://localhost/ig_ui16.2/css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+    <script src="http://localhost/ig_ui16.2/js/infragistics.core.js" type="text/javascript"></script>
+    <script src="http://localhost/ig_ui16.2/js/infragistics.dv.js" type="text/javascript"></script>
+}
+
+@*@(Html.Infragistics()
+        .Loader()
+        .ScriptPath(ViewData["igLoaderScriptPath"].ToString())
+        .CssPath(ViewData["igLoaderCssPath"].ToString())
+        .Render()
+    )*@
+
+@(Html.Infragistics().FunnelChart<BudgetData>(Model)
+     .ID("funnel")
+     .Height("450px")
+     .Width("325px")
+     .ValueMemberPath("Budget")
+     .InnerLabelMemberPath("Budget")
+     .OuterLabelMemberPath("Department")
+     .InnerLabelVisibility(Visibility.Visible)
+     .OuterLabelVisibility(Visibility.Visible)
+     .DataBind()
+     .Render()
+)

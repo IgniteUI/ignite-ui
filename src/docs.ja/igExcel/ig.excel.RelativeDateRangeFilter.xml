@@ -1,0 +1,78 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.RelativeDateRangeFilter" version="">
+  <overview>
+    <description>フィルターの適用日を基点とした相対日付によって日付セルの範囲を絞り込むことのできるフィルターです。</description>
+    <remarks><![CDATA[<p class="body">
+    RelativeDateRangeFilter では、フィルターの適用日を基点として、1 つ前、現在、または次の期間に含まれる日付に絞り込むことができます。指定できる期間は、日、週、月、四半期、および年です。
+    したがって、期間に day を指定して previous というフィルター タイプを使用すると、「yesterday」というフィルターが作成されます。あるいは、期間に year を指定して current というフィルター タイプを使用すると、「this year」というフィルターが作成されます。ただし、こうしたフィルターは、フィルターの作成日を基準日としてデータを評価します。したがって、1999 年に作成された「this year」というフィルターを使用すると、たとえ 2012 年にワークブックを開いたとしても、1999 年の日付を含むセルがすべて表示されることになります。
+    </p>]]></remarks>
+    <seealsos>
+      <seealso type="ig.excel.WorksheetTableColumn" method="filter" />
+      <seealso type="ig.excel.WorksheetTableColumn" method="applyRelativeDateRangeFilter" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="duration" overloadId="0">
+      <description>許容される全日付範囲の期間を取得します。</description>
+      <seealsos>
+        <seealso type="ig.excel.RelativeDateRangeFilter" method="offset" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[指定された値は、<a href="ig.excel.RelativeDateRangeDuration.html">RelativeDateRangeDuration</a> 列挙体で定義されません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="duration" overloadId="1">
+      <description>許容される全日付範囲の期間を設定します。</description>
+      <seealsos>
+        <seealso type="ig.excel.RelativeDateRangeFilter" method="offset" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[指定された値は、<a href="ig.excel.RelativeDateRangeDuration.html">RelativeDateRangeDuration</a> 列挙体で定義されません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.RelativeDateRangeDuration" optional="false">
+      </param>
+    </method>
+    <method name="offset" overloadId="0">
+      <description>相対フィルターのオフセット (previous、current、または next) を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    このタイプのフィルターを <a href="ig.excel.RelativeDateRangeFilter.html#methods:duration.0">RelativeDateRangeFilter.duration</a> と組み合わせて使用すると、絞り込む相対日付範囲が決定されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.RelativeDateRangeFilter" method="duration" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[指定された値は、<a href="ig.excel.RelativeDateRangeOffset.html">RelativeDateRangeOffset</a> 列挙体で定義されません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="offset" overloadId="1">
+      <description>相対フィルターのオフセット (previous、current、または next) を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    このタイプのフィルターを <a href="ig.excel.RelativeDateRangeFilter.html#methods:duration.0">RelativeDateRangeFilter.duration</a> と組み合わせて使用すると、絞り込む相対日付範囲が決定されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.RelativeDateRangeFilter" method="duration" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[指定された値は、<a href="ig.excel.RelativeDateRangeOffset.html">RelativeDateRangeOffset</a> 列挙体で定義されません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.RelativeDateRangeOffset" optional="false">
+      </param>
+    </method>
+  </methods>
+</class>

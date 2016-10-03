@@ -1,0 +1,512 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta charset="UTF-8" />
+	<title>Infragistics jQueryMobile Client ListView - Framework QUnit tests  </title>
+    
+    <link type="text/css" href="http://code.jquery.com/mobile/1.4.3/jquery.mobile-1.4.3.css" rel="Stylesheet" />
+	<link type="text/css" href="../../../../../Source/MobileUI/css/structure/modules/infragistics.mobile.list.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
+
+	<!--<script type="text/javascript" src="../../../qunit/jquery.js"></script>-->
+	<!--<script type="text/javascript" src="../../../qunit/jquery-ui.js"></script>-->
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery/dist/jquery.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery-ui/jquery-ui.js"></script>
+	<script type="text/javascript" src="http://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.js"></script>
+
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+	<!--<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.shared.js"></script>	-->
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.dataSource-en.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.dataSource.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.templating.js"></script>
+	
+	<script type="text/javascript" src="../../../../../Source/MobileUI/js/modules/i18n/infragistics.mobileui.list-en.js"></script> 
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.mobileui.list.js"></script>	
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.mobileui.list.loadondemand.js"></script>	
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.mobileui.list.filtering.js"></script>	
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.mobileui.list.sorting.js"></script>
+	
+        <style type="text/css">
+        body
+        {
+            font-size: 0.75em;
+        }
+    </style>
+	<script type="text/javascript">
+		var names = [ "Bob", "Charlie", "Dude"]
+        var jsonData = [];
+        for (var x = 0; x < 25; ++x)
+        {
+            jsonData[x] = new Object();
+            jsonData[x].id = x;
+            jsonData[x].name = names[x % names.length];
+            jsonData[x].nameNum = names[x % names.length] + x;
+            jsonData[x].altNum = x % 7;
+            jsonData[x].bool = x % 2 === 1;
+        }
+		
+		function byFirstLetter(val1, val2) {
+			if (val1 === null && val2 === null)
+				return true;
+			if (val1 === null || val2 === null)
+				return false;
+			return typeof val1 === "string" && typeof val2 === "string" && val1.toUpperCase().charCodeAt(0) === val2.toUpperCase().charCodeAt(0);
+		}
+		function returnFirstLetter(val) {
+			if (!val || val.length === 0)
+				return "Empty";
+			return val.toUpperCase()[0];
+		}
+	</script>
+	<script type="text/javascript">
+		
+		var rendered1 = false;
+		
+		var presetChanging = false, presetChanged = false, scopeChanging = false, scopeChanged = false, keywordChanging = false, keywordChanged = false;
+		
+		var testId_1 = "igListView test 1: test html markup instantiation";
+		var testId_2 = "igListView test 2: test default filtered fields";
+		var testId_3 = "igListView test 3: test keyword changing events";
+		var testId_4 = "igListView test 4: test preset changing events";
+		var testId_5 = "igListView test 5: test that tray footer text is all empty at start";
+		var testId_6 = "igListView test 6: test that tray footer text has just the preset now";
+		var testId_7 = "igListView test 7: test footer tray text with bullet needed";
+		var testId_8 = "igListView test 8: test bullet hides when necessary";
+		var testId_9 = "igListView test 9: test that presets are generated";
+		var testId_10 = "igListView test 10: test that scope options are generated";
+		var testId_11 = "igListView test 11: test that scope changing events are fired and refilter";
+		var testId_12 = "igListView test 12: test the public filter method ";
+		var testId_13 = "igListView test 13: test clearing the filter input ";
+		var testId_14 = "igListView test 14: test destroying the filtering feature ";
+		var testId_15 = "igListView test 15: test filtering with dividers";
+		var testId_16 = "igListView test 16: test filtering with dividers and sorting";
+		var testId_17 = "igListView test 17: test clicking the cancel button in the form";
+		var testId_18 = "igListView test 18: ";
+		
+		
+			var url = "http://odata.netflix.com/Catalog/Titles?$format=json&$callback=?";
+			var jsonp = new $.ig.JSONPDataSource({dataSource: url, responseDataKey: "d.results"});
+			
+			var nurl = "http://services.odata.org/Northwind/Northwind.svc/Products?$format=json&$callback=?";
+			var njsonp = new $.ig.JSONPDataSource({dataSource: nurl, responseDataKey: "d.results"});
+			var njsonp2 = new $.ig.JSONPDataSource({dataSource: nurl, responseDataKey: "d.results"});
+			var njsonp3 = new $.ig.JSONPDataSource({dataSource: nurl, responseDataKey: "d.results"});
+		
+       // startTesting();
+	   module("htmlList: filtering", {});
+		
+				// test html instantiation
+				test(testId_1, function() {
+					var list = $("#htmlList"), listObj = list.data('igFlatList'), options = listObj.options, dataSource = listObj.dataSource, good, i;
+					good = options.features !== null && options.features !== undefined && options.features.length === 1;
+					ok(good, "Features should be an array on options.  ");
+					equal(options.features[0].name, "Filtering", "First feature should be filtering.  ");
+					equal(options.features[0].searchBarCondition, "greaterThan", "Filtering has wrong condition.  ");
+					equal(options.features[0].filterExprUrlKey, "filt", "Filtering has wrong filterExprUrlKey.  ");
+					equal(options.features[0].presets.length, 1, "Should be one preset.  ");
+					equal(options.features[0].presets[0].text, "A preset", "Preset text is wrong.  ");
+					equal(options.features[0].filteredFields.length, 1, "Should be one filtered field.  ");
+					//ok(dataSource.settings.filtering.enabled, "Filtering should be enabled in the dataSource.  ");
+					equal(dataSource.settings.filtering.filterExprUrlKey, "filt", "Sorting in the dataSource has wrong filter url key.  ");
+					good = options.features[0].fakeProp === undefined || options.features[0].fakeProp === null;
+					ok(good, "The fake property should not be read from html.  ");
+					equal(dataSource.dataView().length, 1, "Should only have read one item into the data view.  ");
+					equal(list.children().length, 1, "Should only have one item in the list.  ");
+				});
+		
+		module("jsonList: filtering", {
+			setup: function() {
+				$("#jsonList").igListView({
+					bindings: {
+						textKey: "name",
+						countKey: "altNum",
+						customBindings: [{"fieldName": "id", "dataType": "number"}, {"fieldName": "nameNum", "dataType": "string"}, {"fieldName": "bool", "dataType": "boolean"}]
+					},
+					itemTemplate: "Name: ${name}, Id: ${id}, Num: ${altNum}, Bool: ${bool}, NameNum: ${nameNum}",
+					dataSource: jsonData,
+					features: [
+						{
+							name: "Filtering",
+							searchBarFieldName: "name",
+							filteredFields: [
+								{
+									fieldName: "id",
+									searchValue: 12,
+									condition: "lessThan",
+									logic: "AND"
+								},
+								{
+									fieldName: "altNum",
+									searchValue: 5,
+									condition: "lessThan",
+									logic: "AND"
+								}
+							],
+							presets : [
+								{
+									text: 'Has "b"',
+									filteredFields: [
+										{
+											fieldName: "name",
+											searchValue: "b",
+											condition: "contains",
+											logic: "AND"
+										}
+									]
+								}
+							],
+							scopeChanging: function () { scopeChanging = true; },
+							scopeChanged: function () {  scopeChanged = true; },
+							presetChanging: function () { presetChanging = true; },
+							presetChanged: function () { presetChanged = true; },
+							keywordChanging: function () { keywordChanging = true; },
+							keywordChanged: function () { keywordChanged = true; },
+						}
+					]
+				});
+				$("#jsonList2").igListView({
+					bindings: {
+						textKey: "name",
+						countKey: "altNum",
+						customBindings: [{"fieldName": "id", "dataType": "number"}, {"fieldName": "nameNum", "dataType": "string"}, {"fieldName": "bool", "dataType": "boolean"}]
+					},
+					itemTemplate: "Name: ${name}, Id: ${id}, Num: ${altNum}, Bool: ${bool}, NameNum: ${nameNum}",
+					dataSource: jsonData,
+					features: [
+						{
+							name: "Filtering",
+							searchBarFieldName: "name",
+							searchBarFields: [{ text: 'name', fieldName: 'name' }, { text: 'nameNum', fieldName: 'nameNum' }],
+							filterState: 0,
+							scopeChanging: function () { scopeChanging = true; },
+							scopeChanged: function () { scopeChanged = true; },
+							presets : [
+								{
+									text: 'id > 13',
+									filteredFields: [
+										{
+											fieldName: "id",
+											searchValue: 13,
+											condition: "greaterThan",
+											logic: "AND"
+										}
+									]
+								}
+							]
+						}
+					]
+				});
+				
+				
+				$("#jsonList3").igListView({
+					bindings: {
+						textKey: "name",
+						countKey: "altNum",
+						isDividerKey: "bool",
+						//primaryKey: "id",
+						customBindings: [{"fieldName": "id", "dataType": "number"}, {"fieldName": "nameNum", "dataType": "string"}]
+					},
+					dataSource: jsonData,
+					features: [
+						{
+							name: "Filtering",
+							searchBarFieldName: "name",
+							searchBarFields: [{ text: 'ID <', fieldName: 'id', condition: 'lessThan' }]
+						},
+						{
+							name: "Sorting",
+							presets: [
+								{
+									text: "Id desc",
+									sortedFields: [{fieldName: "id", direction: "desc"}]
+								}
+							],
+							autoGenerateSortPresets: false
+						}
+					]
+				});
+				
+			},
+		
+		});
+		
+				// test that tray footer text is all empty at start
+				test(testId_5, function() {
+					var list = $("#jsonList").parent();
+					equal(list.find("[data-trayRole='keyword']").text(), "", "Keyword span should be empty.  ");
+					equal(list.find('.ui-iglist-tray-footer-sep').length, 2, "Should be four separator spans.  ");
+					equal(list.find('.ui-iglist-tray-footer-sep:visible').length, 0, "Should be zero separator spans visible.  ");
+				});
+				
+				// test default filtered fields
+				test(testId_2, function() {
+					var list = $("#jsonList"), listObj = list.data('igFlatList'), dataSource = listObj.dataSource;
+					equal(dataSource._data.length, 25, "Should be 25 items in data.  ");
+					equal(dataSource.dataView().length, 10, "Should be only 10 items in dataView.  ");
+					equal(list.children().length, 10, "Should be 10 items in the list.  ");
+					var filtering = list.data('igListViewFiltering');
+					keywordChanging = false;
+					keywordChanged = false;
+					filtering._filterInput.val('d').trigger('change');
+					equal(dataSource.dataView().length, 3, "Should be only 3 items in dataView.  ");
+					var children = list.children();
+					equal(children.length, 3, "Should be 3 items in the list.  ");
+					for (var x = 0; x < dataSource.dataView().length; ++x)
+						ok(dataSource.dataView()[x].name.indexOf('d') > -1, "Item doesn't contain d.  ");
+					filtering._filterInput.val('').trigger('change');
+					presetChanging = false;
+					presetChanged = false;
+					list.parent().find(".ui-iglist-filter-presets").find("[idx='0']").click();
+					//list.parent().find(".ui-iglist-filter-presets").find("[idx='0']").trigger('click');
+					equal(dataSource.dataView().length, 3, "Should be only 3 items in dataView.  ");
+					children = list.children();
+					equal(children.length, 3, "Should be 3 items in the list.  ");
+					for (var x = 0; x < dataSource.dataView().length; ++x)
+						ok(dataSource.dataView()[x].name.indexOf('b') > -1, "Item doesn't contain d.  ");
+				});
+				
+				// test keyword changing events
+				test(testId_3, function() {
+					ok(keywordChanging, "Keyword changing event didn't fire.  ");
+					ok(keywordChanging, "Keyword changing event didn't fire.  ");
+				});
+				
+				// test preset changing events
+				test(testId_4, function() {
+					ok(presetChanging, "Preset changing event didn't fire.  ");
+					ok(presetChanged, "Preset changing event didn't fire.  ");
+				});
+				
+				// test that tray footer text has just the preset now
+				test(testId_6, function() {
+					var list = $("#jsonList").parent();
+					var keywordSpans = list.find("[data-trayRole='keyword']");
+					equal(keywordSpans.first().text(), "", "Keyword span should be empty.  ");
+					equal(keywordSpans.last().text(), 'Has "b"', "Filter preset span has wrong text.  ");
+					equal(list.find('.ui-iglist-tray-footer-sep').length, 2, "Should be four separator spans.  ");
+					equal(list.find('.ui-iglist-tray-footer-sep:visible').length, 1, "Should be one separator spans visible.  ");
+					equal(list.find('.ui-iglist-tray-footer-sep:visible').text(), " Show  ", "Visible separator should say 'Show'.  ");
+				});
+				
+				// test footer tray text with bullet needed
+				test(testId_7, function() {
+					var list = $("#jsonList").parent(), filtering = $("#jsonList").data("igListViewFiltering");
+					filtering._filterInput.val('o').trigger('change');
+					var keywordSpans = list.find("[data-trayRole='keyword']");
+					equal(keywordSpans.first().text(), '"o"', 'Keyword span should be "o".  ');
+					equal(keywordSpans.last().text(), 'Has "b"', "Filter preset span has wrong text.  ");
+					equal(list.find('.ui-iglist-tray-footer-sep').length, 2, "Should be four separator spans.  ");
+					equal(list.find('.ui-iglist-tray-footer-sep:visible').length, 2, "Should be one separator spans visible.  ");
+					equal(list.find('.ui-iglist-tray-footer-sep:visible').first().text(), $("<span>").html(" &bull; ").text(), "Visible separator should be bullet.  ");
+					equal(list.find('.ui-iglist-tray-footer-sep:visible').last().text(), " Show  ", "Visible separator should say 'Show'.  ");
+				});
+				
+				// test bullet hides when necessary
+				test(testId_8, function() {
+					var list = $("#jsonList").parent();
+					list.find(".ui-iglist-filter-presets").find("[idx='default']").click();
+					var keywordSpans = list.find("[data-trayRole='keyword']");
+					equal(keywordSpans.first().text(), '"o"', 'Keyword span should be "o".  ');
+					equal(keywordSpans.last().text(), '', "Filter preset span has wrong text.  ");
+					equal(list.find('.ui-iglist-tray-footer-sep').length, 2, "Should be four separator spans.  ");
+					equal(list.find('.ui-iglist-tray-footer-sep:visible').length, 0, "Should be one separator spans visible.  ");
+				});
+				
+				// test that presets are generated
+				test(testId_9, function() {
+					var list = $("#jsonList2"), presets = list.parent().find(".ui-iglist-filter-presets").find("li"), good, filtering = list.data('igListViewFiltering');
+					equal(presets.first().text(), "All", "First preset should be all.  ");
+					good = !presets.first().hasClass(filtering.css.presetSelected);
+					ok(good, "The all preset shouldn't be selected.  ");
+					equal(presets.eq(1).text(), "id > 13", "Second preset should be 'id > 13'.  ");
+					good = presets.eq(1).hasClass(filtering.css.presetSelected);
+					ok(good, "The second preset should be selected.  ");
+				});
+				
+				// test that scope options are generated
+				test(testId_10, function() {
+					var list = $("#jsonList2"), presets = list.parent().find(".ui-iglist-filter-key-word-area").find("li"), good, filtering = list.data('igListViewFiltering');
+					equal(presets.first().text(), "All Fields", "First preset should be all.  ");
+					good = !presets.first().hasClass(filtering.css.presetSelected);
+					ok(good, "The all preset shouldn't be selected.  ");
+					equal(presets.eq(1).text(), "name", "Second preset should be 'name'.  ");
+					good = presets.eq(1).hasClass(filtering.css.presetSelected);
+					ok(good, "The second preset should be selected.  ");
+					equal(presets.eq(2).text(), "nameNum", "Second preset should be 'nameNum'.  ");
+					good = !presets.eq(2).hasClass(filtering.css.presetSelected);
+					ok(good, "The second preset should be selected.  ");
+				});
+				
+				// test that scope changing events are fired and refilter
+				test(testId_11, function() {
+					var list = $("#jsonList2"), presets = list.parent().find(".ui-iglist-filter-key-word-area").find("li"), good, filtering = list.data('igListViewFiltering'), dataSource = list.data('igFlatList').dataSource;
+					filtering._filterInput.val('2').trigger('change');
+					equal(dataSource.dataView().length, 0, "Should have 0 items in data view.  ");
+					equal(list.children().length, 1, "Should have 1 item saying No items.  ");
+					equal(list.children().text(), "There are no list items!", "'empty' item has wrong text.  ");
+					scopeChanging = false;
+					scopeChanged = false;
+					list.igList('toggleSearchArea');
+					list.bind("iglistviewfilteringscopechanging", function () { scopeChanging = true; });
+					list.bind("iglistviewfilteringscopechanged", function () { scopeChanged = true; });
+					list.parent().find(".ui-iglist-filter-key-word-area").find("[idx='1']").mousedown();
+					list.parent().find(".ui-iglist-filter-key-word-area").find("[idx='1']").mouseup();
+					list.parent().find(".ui-iglist-filter-key-word-area").find("[idx='1']").click();
+					ok(scopeChanging, "Scope changing event should fire.  ");
+					ok(scopeChanged, "Scope changed event should fire.  ");
+					equal(dataSource.dataView().length, 5, "Should have 5 items in data view.  ");
+					equal(list.children().length, 5, "Should have 5 items in list view.  ");
+				});
+				
+				// test the public filter method
+				test(testId_12, function() {
+					var list = $("#jsonList2");
+					list.igListViewFiltering('filter', [{'fieldName': 'bool', 'searchValue': 'true', 'condition': 'true'}], 'Filter by a bool!');
+					var dataSource = list.data('igFlatList').dataSource, filterPresetLabel = list.parent().find('.ig-tray-filter-preset');
+					equal(dataSource._data.length, 25, "Should be 25 items in data.  ");
+					equal(dataSource.dataView().length, 2, "Should be only 2 items in dataView.  ");
+					equal(list.children().length, 2, "Should be 2 items in the list.  ");
+					equal(filterPresetLabel.html(), "Filter by a bool!", "Wrong tray text is inserted by filter method.  ");
+				});
+				
+				// test clearing the filter input
+				test(testId_13, function() {
+					var list = $("#jsonList2"), filtering = $("#jsonList2").data("igListViewFiltering");
+					var scopeOptions = list.parent().find('.ui-iglist-keyword-scope-options');
+					ok(!scopeOptions.find('ul').hasClass('ui-iglist-search-scope-hidden'), "Scope options should be visible when they have a value.  ");
+					filtering._filterInput.val('').trigger('change');
+					ok(scopeOptions.find('ul').hasClass('ui-iglist-search-scope-hidden'), "Scope options should now be hidden.  ");
+				});
+				
+				// test destroying the filtering feature
+				test(testId_14, function() {
+					var list = $("#jsonList2"), good;
+					list.igListViewFiltering('destroy');
+					var filtering = list.data('igListViewFiltering');
+					good = filtering === undefined || filtering === null;
+					ok(good, "Filtering object should be destroyed.  ");
+					equal(list.parent().find('.ui-iglist-filter-presets').length, 0, "Shouldn't find filter presets.  ");
+					equal(list.parent().find('.ig-tray-filter-preset').length, 0, "Shouldn't find filter preset label.  ");
+					equal(list.parent().find('.ig-tray-keyword').length, 0, "Shouldn't find filter keyword label.  ");
+				});
+				
+				
+				// test filtering with dividers
+				test(testId_15, function() {
+					var list = $("#jsonList3"), listObj = list.data('igFlatList'), filtering = list.data('igListViewFiltering');
+					equal(list.children('.ui-li-divider').length, 12, "Should be twelve dividers.  ");
+					filtering._filterInput.val('5').change();
+					equal(list.children('.ui-li-divider').length, 0, "Should be zero dividers.  ");
+					equal(listObj.dataSource.dataView().length, 12, "Should still have 12 items in data view.  ");
+					list.parent().find(".ui-iglist-filter-key-word-area").find("[idx='0']").mousedown();
+					list.parent().find(".ui-iglist-filter-key-word-area").find("[idx='0']").mouseup();
+					list.parent().find(".ui-iglist-filter-key-word-area").find("[idx='0']").click();
+					equal(list.children().length, 5, "Should be five items.  ");
+					equal(list.children('.ui-li-divider').length, 2, "Should be three dividers.  ");
+					equal(listObj.dataSource.dataView().length, 15, "Should have 15 items in data view.  ");
+					
+				});
+				
+				// test filtering with dividers and sorting
+				test(testId_16, function() {
+					var list = $("#jsonList3"), listObj = list.data('igFlatList');
+					list.parent().find(".ui-iglist-sort-presets").find("[idx='0']").mousedown();
+					list.parent().find(".ui-iglist-sort-presets").find("[idx='0']").mouseup();
+					list.parent().find(".ui-iglist-sort-presets").find("[idx='0']").click();
+					equal(list.children().length, 3, "Should be three items.  ");
+					equal(list.children('.ui-li-divider').length, 0, "Should be zero dividers.  ");
+					equal(listObj.dataSource.dataView().length, 3, "Should have 3 items in data view.  ");
+				});
+				
+				// test clicking the cancel button in the form
+				test(testId_17, function() {
+					var list = $("#jsonList"), listObj = list.data('igFlatList'), good, filtering = list.data('igListViewFiltering'), filterPreset = list.parent().find('.ui-iglist-filter-presets').find("[idx='0']");
+					// open the tray
+					list.igList('toggleSearchArea');
+					filterPreset.mousedown();
+					filterPreset.mouseup();
+					filterPreset.click();
+					ok(list.parent().find('.ui-iglist-tray-collapse').hasClass('ui-iglist-tray-collapse-open'), "Search tray should be open.  ");
+					var cancelBtn = filtering._filterInput.parent().parent().next().children();
+					cancelBtn.mousedown();
+					cancelBtn.mouseup();
+					cancelBtn.click();
+					ok(!list.parent().find('.ui-iglist-tray-collapse').hasClass('ui-iglist-tray-collapse-open'), "Search tray should be closed now.  ");
+					equal(filtering._filterInput.val(), "", "Filter input should be empty.  ");
+					equal(filtering.options.filterState, "default", "Filter state should be default.  ")
+					ok(!filterPreset.hasClass('ui-iglist-preset-selected'), "Real filter preset shouldn't have selected css.  ");
+					filterPreset = list.parent().find('.ui-iglist-filter-presets').find("[idx='default']");
+					ok(filterPreset.hasClass('ui-iglist-preset-selected'), "'All' filter preset should have selected css.  ");
+				});
+				
+				
+				
+	   	/*module("netflixGrid", {
+			setup: function() {
+				if(!rendered1 && !rendered2 && !rendered3 && !rendered4)
+				{
+					stop(); stop(); stop(); stop();
+					$("#netflixGrid").igListView({
+						virtualization: false,
+						jQueryTemplating: true,
+						autoGenerateColumns: false,
+						rowTemplate: "<tr><td> ${Name} </td> <td> <img width='110' height='150' src='${BoxArt.LargeUrl}'></img></td><td> <p> {{html Synopsis}} </p> </td></tr>",
+						columns: [
+							{headerText:"Movie Name", key:"Name", width: "150px"},
+							{headerText:"Image", key:"BoxArt", width: "300px"},
+							{headerText:"Movie Synopsis", key:"Synopsis", width: "400px"}
+						],
+						responseDataKey: "d.results",
+						dataSource: jsonp,
+						rendered: function() { start(); rendered1  = true; },
+						caption: "NetFlix OData , JSONP, paging, sorting",
+						height:'400px',
+						features: [
+							{
+								name: 'Paging',
+								pageSize: 10
+							}
+						]
+					});
+					
+					
+				}
+			},
+		
+		});
+				// test width and height
+				test(testId_1, function() {
+					equals( $("#netflixGrid_container").height(), 400 , "The expected height is 400px" );
+				});
+				
+*/
+	</script>
+    <script type="text/javascript" src="../../../testswarm/inject.js"></script>
+</head>
+<body>
+<table>
+<tbody>
+<tr><td>
+<div>
+<ul id="netflixList"></ul>
+<ul id="jsonList"></ul>
+<ul id="jsonList2"></ul>
+<ul id="jsonList3"></ul>
+<ul id="htmlList" data-role="iglistview" data-filtering="true" data-filtering-filter-expr-url-key="filt" data-filtering-search-bar-condition="greaterThan" data-filtering-fake-prop="5" data-filtering-presets='[{"text":"A preset", "filteredFields":[{"fieldName":"Count", "condition": "greaterThan", "searchValue": 5}]}]' data-filtering-filtered-fields='[{"fieldName":"Text", "condition": "startsWith", "searchValue": "I"}]'>
+	<li>Item 1<span class="ul-li-count">3</span></li>
+	<li data-role="dividerTemplate"><span>${calculatedName}:${count}</span>Grouping</li>
+</ul>
+</div>
+</td>
+<td>
+<div style="width:400px;overflow:auto;">
+     <h1 id="qunit-header">Test results</h1>
+     <h2 id="qunit-banner"></h2>
+     <h2 id="qunit-userAgent"></h2>
+     <ol id="qunit-tests"></ol>
+</div>
+</td></tr></tbody></table>
+</body>
+</html>
+

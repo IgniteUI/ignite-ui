@@ -1,0 +1,950 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta charset="UTF-8" />
+	<title>Infragistics jQuery Client Grid - igGridUpdating QUnit tests </title>
+	<link type="text/css" href="../../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.validator.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.combo.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
+
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery/dist/jquery.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery-tmpl/jquery.tmpl.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery-ui/jquery-ui.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.dataSource-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.validator-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.editors-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.popover-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.notifier-en.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.dataSource.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.framework.js"></script>
+	<!--<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.framework.js"></script>-->
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.templating.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.shared.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.validator.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.popover.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.notifier.js"></script>
+	<!--The control source is instrumented and used by the Istnabul to generated code coverage.
+	To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instrument'. -->
+	<!--<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.updating.js"></script>-->
+	<!--<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.shared.js"></script>-->
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.updating.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.shared.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.selection.js"></script>
+	<!--<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.selection.js"></script>-->
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.editors.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.combo.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.js"></script>
+	<script src="http://www.igniteui.com/data-files/northwind.js"></script>
+	<script type="text/javascript">
+		var data = [
+			{ "ID": 1, "Units": 100, "Description": "Laptop", "Price": "$1000", "DateCol": "1/1/3333", "Discontinued": false },
+			{ "ID": 2, "Units": 15, "Description": "Hamburger", "Discontinued": false },
+			{ "ID": 3, "Units": 4.356, "Description": "Beer", "Price": "$1000", "Discontinued": false },
+			{ "ID": null, "Units": null, "Description": null, "Price": null, "Discontinued": false },
+			{ "ID": null, "Units": "65", "Description": "trainers", "Price": "$1000", "DateCol": "1/1/2222", "Discontinued": false }
+		];
+
+		$(document).ready(function () {
+			var initialized = false;
+			function loadTestbeds() {
+				$('<table id="grid1"></table>').appendTo(document.body).igGrid({
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "ID", key: "ID", width: "80px" },
+						{ headerText: "Units", key: "Units", width: "80px", dataType: "number" },
+						{ headerText: "Description", key: "Description", width: "150px", dataType: "string" },
+						{ headerText: "Date", key: "DateCol", width: "80px", dataType: "date" },
+						{ headerText: "Price", key: "Price", width: "70px", dataType0: "integer" }
+					],
+					dataSource: data,
+					width: "480px",
+					height: "300px",
+					primaryKey: "ID",
+					features: [
+						{
+							name: "Updating",
+							editMode: "cell",
+							columnSettings: [
+								{ columnKey: "ID", editorType: "numeric", validation: true, defaultValue: 12, editorOptions: { buttonType: "spin", maxValue: 99, required: true } },
+								{ columnKey: "Description", readOnly: true },
+								{ columnKey: "DateCol", editorType: "datepicker", validation: true, editorOptions: { required: true } },
+								{ columnKey: "Price", editorType: "currency", validation: true, editorOptions: { buttonType: "spin", required: true } }
+							]
+						}
+					]
+				});
+				$('<table id="grid2"></table>').appendTo(document.body).igGrid({
+					autoGenerateColumns: false,
+					autoCommit: true,
+					columns: [
+						{ headerText: "ID", key: "ID" },
+						{ headerText: "Units", key: "Units", dataType: "number" },
+						{ headerText: "Discontinued", key: "Discontinued", dataType: "bool", format: "checkbox" },
+					],
+					dataSource: data,
+					width: 600,
+					primaryKey: "ID",
+					features: [
+						{
+							name: "Updating",
+							"enableAddRow": false,
+							"enableDeleteRow": false,
+							"showDoneCancelButtons": false,
+							"editMode": "cell"
+						},
+						{
+							"name": "Selection",
+							"mode": "cell",
+							"multipleSelection": false
+						}
+					]
+				});
+
+				var dsArray = [
+					{ "ID": 0, "Name": "Bread", "Description": "Whole grain bread", "ReleaseDate": "\/Date(694224000000)\/", "DiscontinuedDate": null, "Rating": 4, "Price": "2.5", "Category": [{ "ID": 0, "Name": "Food" }, { "ID": 2, "Name": "Electronics" }] },
+					{ "ID": 1, "Name": "Milk", "Description": "Low fat milk", "ReleaseDate": "\/Date(812505600000)\/", "DiscontinuedDate": null, "Rating": 3, "Price": "3.5", "Category": [{ "ID": 1, "Name": "Beverages" }] },
+					{ "ID": 2, "Name": "Vint Soda", "Description": "Americana Variety - Mix of 6 flavors", "ReleaseDate": "\/Date(970358400000)\/", "DiscontinuedDate": null, "Rating": 3, "Price": "20.9", "Category": [{ "ID": 1, "Name": "Beverages" }] },
+					{ "ID": 3, "Name": "Havina Cola", "Description": "The Original Key Lime Cola", "ReleaseDate": "\/Date(1128124800000)\/", "DiscontinuedDate": "\/Date(1159660800000)\/", "Rating": 3, "Price": "19.9", "Category": [{ "ID": 1, "Name": "Beverages" }] },
+					{ "ID": 4, "Name": "Fruit Punch", "Description": "Mango flavor, 8.3 Ounce Cans (Pack of 24)", "ReleaseDate": "\/Date(1041724800000)\/", "DiscontinuedDate": null, "Rating": 3, "Price": "22.99", "Category": [{ "ID": 1, "Name": "Beverages" }] },
+					{ "ID": 5, "Name": "Cranberry Juice", "Description": "16-Ounce Plastic Bottles (Pack of 12)", "ReleaseDate": "\/Date(1154649600000)\/", "DiscontinuedDate": null, "Rating": 3, "Price": "22.8", "Category": [{ "ID": 1, "Name": "Beverages" }] },
+					{ "ID": 6, "Name": "Pink Lemonade", "Description": "36 Ounce Cans (Pack of 3)", "ReleaseDate": "\/Date(1162684800000)\/", "DiscontinuedDate": null, "Rating": 3, "Price": "18.8", "Category": [{ "ID": 1, "Name": "Beverages" }] },
+					{ "ID": 7, "Name": "DVD Player", "Description": "1080P Upconversion DVD Player", "ReleaseDate": "\/Date(1163548800000)\/", "DiscontinuedDate": null, "Rating": 3, "Price": "35.88", "Category": [{ "ID": 2, "Name": "Electronics" }] },
+					{ "ID": 8, "Name": "LCD HDTV", "Description": "42 inch 1080p LCD with Built-in Blu-ray Disc Player", "ReleaseDate": "\/Date(1210204800000)\/", "DiscontinuedDate": null, "Rating": 3, "Price": "1088.8", "Category": [{ "ID": 2, "Name": "Electronics" }] }
+				];
+
+				var northwindProductsJSON = [
+					{ "ID": 0, "Name": "Bread", "Description": "Whole grain bread", "ReleaseDate": "\/Date(694224000000)\/", "DiscontinuedDate": null, "Rating": 4, "Price": "2.5", "Category": { "ID": 0, "Name": "Food" } },
+					{ "ID": 1, "Name": "Milk", "Description": "Low fat milk", "ReleaseDate": "\/Date(812505600000)\/", "DiscontinuedDate": null, "Rating": 3, "Price": "3.5", "Category": { "ID": 1, "Name": "Beverages" } },
+					{ "ID": 2, "Name": "Vint Soda", "Description": "Americana Variety - Mix of 6 flavors", "ReleaseDate": "\/Date(970358400000)\/", "DiscontinuedDate": null, "Rating": 3, "Price": "20.9", "Category": { "ID": 1, "Name": "Beverages" } },
+					{ "ID": 3, "Name": "Havina Cola", "Description": "The Original Key Lime Cola", "ReleaseDate": "\/Date(1128124800000)\/", "DiscontinuedDate": "\/Date(1159660800000)\/", "Rating": 3, "Price": "19.9", "Category": { "ID": 1, "Name": "Beverages" } },
+					{ "ID": 4, "Name": "Fruit Punch", "Description": "Mango flavor, 8.3 Ounce Cans (Pack of 24)", "ReleaseDate": "\/Date(1041724800000)\/", "DiscontinuedDate": null, "Rating": 3, "Price": "22.99", "Category": { "ID": 1, "Name": "Beverages" } },
+					{ "ID": 5, "Name": "Cranberry Juice", "Description": "16-Ounce Plastic Bottles (Pack of 12)", "ReleaseDate": "\/Date(1154649600000)\/", "DiscontinuedDate": null, "Rating": 3, "Price": "22.8", "Category": { "ID": 1, "Name": "Beverages" }, },
+					{ "ID": 6, "Name": "Pink Lemonade", "Description": "36 Ounce Cans (Pack of 3)", "ReleaseDate": "\/Date(1162684800000)\/", "DiscontinuedDate": null, "Rating": 3, "Price": "18.8", "Category": { "ID": 1, "Name": "Beverages" }, },
+					{ "ID": 7, "Name": "DVD Player", "Description": "1080P Upconversion DVD Player", "ReleaseDate": "\/Date(1163548800000)\/", "DiscontinuedDate": null, "Rating": 3, "Price": "35.88", "Category": { "ID": 2, "Name": "Electronics" } },
+					{ "ID": 8, "Name": "LCD HDTV", "Description": "42 inch 1080p LCD with Built-in Blu-ray Disc Player", "ReleaseDate": "\/Date(1210204800000)\/", "DiscontinuedDate": null, "Rating": 3, "Price": "1088.8", "Category": { "ID": 2, "Name": "Electronics" } }
+				];
+				var northWindCategoriesJSON = [
+					{ "ID": 0, "Name": "Food" },
+					{ "ID": 1, "Name": "Beverages" },
+					{ "ID": 2, "Name": "Electronics" }
+				];
+
+				$('<table id="mappedGrid"></table>').appendTo(document.body).igGrid({
+					autoCommit: false,
+					height: "800px",
+					primaryKey: "ID",
+					width: '800px',
+					columns: [
+						 { headerText: "", key: "ID", dataType: "number", width: "200px" },
+						 { headerText: "Name", key: "Name", dataType: "string", width: "200px" },
+						 { headerText: "Description", key: "Description", dataType: "string", width: "200px" },
+						 {
+						 	headerText: "Category", key: "Category", dataType: "object", width: "200px", mapper: function (record) {
+						 		return record.Category.Name;
+						 	}
+						 }
+					],
+					autoGenerateColumns: false,
+					dataSource: northwindProductsJSON,
+					features: [
+						{
+							name: "Updating",
+							editMode: "cell",
+							columnSettings: [
+								{
+									columnKey: "Category",
+									editorType: "combo",
+									editorOptions: {
+										dataSource: northWindCategoriesJSON,
+										textKey: "Name",
+										valueKey: "ID",
+										mode: "dropdown"
+									}
+								}
+							]
+						}
+					]
+				});
+
+				$('<table id="mappedGrid2"></table>').appendTo(document.body).igGrid({
+					primaryKey: "ID",
+					columns: [
+						 { headerText: "", key: "ID", dataType: "number", width: "200px" },
+						 { headerText: "Name", key: "Name", dataType: "string", width: "200px" },
+						 { headerText: "Description", key: "Description", dataType: "string", width: "200px" },
+						 {
+						 	headerText: "Category", key: "Category", dataType: "object", width: "200px", mapper: function (record) {
+						 		var array = record.Category;
+						 		var result = "";
+						 		$(array).each(function () {
+						 			result += this.Name + ", ";
+						 		});
+						 		return result;
+						 	}
+						 }
+					],
+					autoGenerateColumns: false,
+					dataSource: dsArray,
+					features: [{
+						name: "Updating",
+						editMode: "cell",
+						columnSettings: [
+							{
+								columnKey: "Category",
+								editorType: "combo",
+								editorOptions: {
+									dataSource: northWindCategoriesJSON,
+									textKey: "Name",
+									valueKey: "ID",
+									multiSelection: {
+										enabled: true
+									}
+								}
+							}
+						]
+					}]
+				});
+			}
+			// start tests
+			module("igGridUpdating EditCell", {
+				setup: function () {
+					//pause testing until grids are initialized
+					if (!initialized) {
+						stop();
+						loadTestbeds();
+						setTimeout(function () { start(); }, 100);
+						initialized = true;
+					}
+				},
+				teardown: function () {
+					$("#grid1").igGrid('destroy').remove();
+					$("#grid2").igGrid('destroy').remove();
+					initialized = false;
+				}
+			});
+			var val,
+				testId1 = "igGridUpdating cell editing",
+				testId2 = "igGridUpdating cell editing rollback";
+
+			test(testId1, 16, function () {
+				var updating, bool, elem$, main$, tbl$;
+				updating = $("#grid1").data("igGridUpdating");
+				tbl$ = updating.element;
+				main$ = tbl$.parent().parent();
+				equal(main$.length, 1, "Grid element found");
+				elem$ = tbl$.find(".ui-iggrid-editingcell");
+				equal(elem$.length === 0, true, "No edit cell on start");
+				bool = updating.isEditing();
+				equal(bool, false, "No editing on start");
+				elem$ = tbl$.find(".ui-iggrid-editingcell");
+				equal(elem$.length === 0, true, "No editing cells on start");
+				bool = updating.startEdit(1, 0);
+				equal(bool, true, "Cell editing started");
+				bool = updating.isEditing();
+				equal(bool, true, "Editing started");
+				elem$ = tbl$.find(".ui-iggrid-editingcell");
+				equal(elem$.length === 1, true, "1 editing cell on start editing");
+				if (elem$.length === 1) {
+					equal(elem$[0].offsetWidth > 10, true, "Grid has visible editing cell in 1st column");
+				}
+				elem$ = tbl$.find(".ui-igedit");
+				equal(elem$.length === 1, true, "Grid has 1 igEditor");
+				if (elem$.length === 1) {
+					equal(elem$[0].offsetWidth > 10, true, "Grid has visible igEditor");
+				}
+				elem$ = tbl$.find(".ui-igedit-spinupperimage");
+				equal(elem$.length === 1, true, "Grid has igEditor with spin buttons");
+				elem$ = main$.find(".ui-iggrid-cancelicon");
+				equal(elem$.length === 0, true, "Cancel button not found");
+				updating.endEdit();
+				elem$ = tbl$.find(".ui-iggrid-editingcell");
+				equal(elem$.length === 0, true, "Editing cell removed after end editing");
+				elem$ = tbl$.find(".ui-igedit-field");
+				equal(elem$.length === 0, true, "After end editing grid does not have igEditors");
+				elem$ = updating.editorForKey("ID");
+				equal(!!elem$, true, "Updating still has reference to igEditor for 1st column");
+				equal(elem$ !== null && elem$.length === 1 && elem$[0].offsetWidth === 0, true, "igEditor in 1st column invisible");
+			});
+			test(testId2, 7, function () {
+				var pendingTrans;
+				$("#grid1").igGrid("rollback", null, true);
+				// add two new rows
+				$("#grid1").igGridUpdating("setCellValue", 2, "Units", 999);
+				$("#grid1").igGridUpdating("setCellValue", 2, "Description", "DESC");
+				$("#grid1").igGridUpdating("setCellValue", 3, "Description", "DESC");
+				// test roll back for first
+				pendingTrans = $("#grid1").igGrid("pendingTransactions");
+				// ensure three transactions
+				strictEqual(pendingTrans.length, 3, "Test the number of pending transacations against the expected one after 3 setCellValue calls");
+				// rollback the first one
+				$("#grid1").igGrid("rollback", pendingTrans[0].rowId, true);
+				// test the new cell value
+				strictEqual($("#grid1").igGrid("rows").eq(1).children().eq(1).text(), "15", "Test that rollback will correctly change the cell value");
+				strictEqual($("#grid1").igGrid("rows").eq(1).children().eq(2).text(), "Hamburger", "Test that rollback will change the values of other modified cells on the same row");
+				// test that the modified record is cleared
+				ok(!$("#grid1").igGrid("rows").eq(1).hasClass("ui-iggrid-modifiedrecord"), "Test that rollback correctly clears the modified record style.");
+				// remove the last transaction
+				$("#grid1").igGrid("rollback", pendingTrans[0].rowId, true);
+				// double check the transaction size
+				strictEqual(pendingTrans.length, 0, "Test the number of pending transacations against the expected one after 3 setCellValue calls and 3 rollbacks");
+				// test the cell value and modified style
+				strictEqual($("#grid1").igGrid("rows").eq(2).children().eq(2).text(), "Beer", "Test that rollback will correctly change the cell value");
+				ok(!$("#grid1").igGrid("rows").eq(2).hasClass("ui-iggrid-modifiedrecord"), "Test that rollback detects the row doesn't have another pending transaction and should remove the style");
+			});
+			//bug 184732
+			var testId3 = "igGridUpdating: checking a checkbox on a cell of a column with format 'checkbox'.";
+			test(testId3, function () {
+			    var cell = $("#grid2").igGrid("cellAt", 2, 0), e = $.Event("keydown", { keyCode: 13 });
+			    //clickElement(cell);
+			    $(cell).trigger(e);
+				$(cell).find(".ui-icon").trigger("click");
+				$(cell).find(".ui-icon").trigger("click");
+				stop();
+				setTimeout(function () {
+					start();
+					var cell = $("#grid2").igGrid("cellAt", 2, 0);
+					var cellWidth = $(cell).outerWidth();
+					var inputWidth = $(cell).find(".ui-igedit").width() + parseInt($(cell).find(".ui-igedit").css("marginLeft"), 10);
+					ok(cellWidth >= inputWidth, "The content width should not exeed the container and no scrollbar should be generated");
+				}, 100);
+			});
+			//bug 185386
+			var testId4 = "igGridUpdating: Test updateRow method on a row which has an edit mode checkbox cell";
+			test(testId4, function () {
+			    var mousemove = jQuery.Event("mousemove"), keydown = $.Event("keydown", { keyCode: 13 }), cell = $("#grid2").igGrid("cellAt", 1, 0);
+			    mousemove.pageX = cell.offsetTop;
+			    mousemove.pageY = cell.offsetLeft;
+			    mousemove.target = cell;
+				//enter edit mode for the checkbox
+				$("#grid2").igGridUpdating("startEdit", 1, 2);
+				//update the row
+				$("#grid2").igGridUpdating("updateRow", 1, { "Units": 110 });
+				var errorCount = 0;
+				stop();
+				try {
+				    clickElement($("#grid2").igGrid("cellAt", 1, 0));
+				    //$(cell).trigger(e);
+				    //$("#grid2").trigger(mousemove);
+				    //$(cell).trigger(keydown);
+				} catch (e) {
+					ok(false, "An error was thrown:" + e.message);
+				}
+				setTimeout(function () {
+					start();
+					var isSelected = $($("#grid2").igGrid("cellAt", 1, 0)).hasClass("ui-iggrid-selectedcell");
+					ok(isSelected, "Clicked cell should be selected.");
+					ok(errorCount === 0, "There should be no errors on the page.");
+				}, 100);
+			});
+
+			test("Test editing cell from column with mapper via combo editor", function () {
+				$("#mappedGrid").igGridUpdating("startEdit", 0, "Category");
+
+				var comboEditor = $("#mappedGrid").igGridUpdating("editorForKey", "Category");
+
+				comboEditor.igCombo("value", 2)
+
+				$("#mappedGrid").igGridUpdating("endEdit", true);
+
+				//check transaction
+				var transactionVal = $("#mappedGrid").igGrid("allTransactions")[0].value;
+				equal(transactionVal.Name, "Electronics", "Ensure value in transaction is correct.");
+				equal(transactionVal.ID, 2, "Ensure value in transaction is correct.");
+
+				//Verify Rendered values
+				equal($("#mappedGrid").find("tr").first().find("td[aria-describedby='mappedGrid_Category']").text(), "Electronics", "Check if rendered cell contains the value returned by the mapper");
+
+				//Commit
+				$("#mappedGrid").igGrid("commit");
+
+				//Verify Rendered values after commit
+				equal($("#mappedGrid").find("tr").first().find("td[aria-describedby='mappedGrid_Category']").text(), "Electronics", "Check if rendered cell contains the value returned by the mapper.");
+			});
+			test("Test editing cell from column with mapper via multi-select combo editor", function () {
+
+				$("#mappedGrid2").igGridUpdating("startEdit", 0, "Category");
+				var comboEditor = $("#mappedGrid2").igGridUpdating("editorForKey", "Category");
+
+				comboEditor.igCombo("value", [1, 2]);
+
+				$("#mappedGrid2").igGridUpdating("endEdit", true);
+
+				//check transaction
+				var transactionVal = $("#mappedGrid2").igGrid("allTransactions")[0].value;
+				equal(transactionVal.length, 2, "Ensure value in transaction contains correct count of array items.");
+				equal(transactionVal[0].Name, "Beverages", "Ensure value in transaction is correct.");
+				equal(transactionVal[0].ID, 1, "Ensure value in transaction is correct.");
+				equal(transactionVal[1].Name, "Electronics", "Ensure value in transaction is correct.");
+				equal(transactionVal[1].ID, 2, "Ensure value in transaction is correct.");
+
+
+				//Verify Rendered values
+				equal($("#mappedGrid2 > tbody").find("tr").find("td[aria-describedby='mappedGrid2_Category']").first().text(), "Beverages, Electronics, ", "Check if rendered cell contains the value returned by the mapper");
+
+				//Commit
+				$("#mappedGrid2").igGrid("commit");
+
+				//Verify Rendered values after commit
+				equal($("#mappedGrid2 > tbody").find("tr").find("td[aria-describedby='mappedGrid2_Category']").first().text(), "Beverages, Electronics, ", "Check if rendered cell contains the value returned by the mapper.");
+
+			});
+
+			module("igGridUpdating Bug Automation", {
+				setup: function () {
+					//pause testing until grids are initialized
+					if (!initialized) {
+						stop();
+						$('<table id="grid1"></table>').appendTo(document.body).igGrid({
+							autoGenerateColumns: false,
+							columns: [
+								{ headerText: "ID", key: "ID", width: "80px", dataType: "string", hidden: true },
+								{ headerText: "Units", key: "Units", width: "80px", dataType: "number" },
+								{ headerText: "Description", key: "Description", width: "150px", dataType: "string" }
+							],
+							dataSource: [],
+							width: "480px",
+							height: "300px",
+							primaryKey: "ID",
+							features: [
+								{
+									name: "Updating",
+									columnSettings: [
+										{ columnKey: "Units", defaultValue: 123 },
+										{ columnKey: "Description", defaultValue: "123" }
+									]
+								}
+							]
+						});
+					var productList = [{ Name: "NA for ASP.NET", Number: "NA001" }, { Name: "NA for jQuery", Number: "NA002" }, { Name: "NA for Windows Forms", Number: "NA003" }, { Name: "NA for Silverlight", Number: "NA004" }, { Name: "NA for WPF", Number: "NA005" }, { Name: "NA for iOS", Number: "NA006" }, { Name: "NA for Windows Phone", Number: "NA007" }];
+						$('<table id="grid2"></table>').appendTo(document.body).igGrid({
+						autoGenerateColumns: false,
+						columns: [
+							{ headerText: "ID", key: "ID", width: "80px", dataType: "string", hidden: true },
+							{ headerText: "Units", key: "Units", width: "80px", dataType: "number" },
+							{ headerText: "Description", key: "Description", width: "150px", dataType: "string" }
+						],
+						dataSource: [],
+						width: "480px",
+						height: "300px",
+						primaryKey: "ID",
+						features: [
+							{
+								name: "Updating",
+									editMode: "dialog",
+								columnSettings: [{
+									columnKey: "Description",
+									required: true,
+									validatorOptions: {
+										keepFocus: true
+									},
+									editorType: "combo",
+									editorOptions: {
+										dataSource: productList,
+										textKey: "Name",
+										valueKey: "Number"
+									}
+								}]
+							}
+						]
+					});
+						$('<table id="grid3"></table>').appendTo(document.body).igGrid({
+							autoGenerateColumns: false,
+							autoCommit: true,
+							columns: [
+								{ headerText: "ID", key: "ID" },
+								{ headerText: "Units", key: "Units", dataType: "number" },
+								{ headerText: "Discontinued", key: "Discontinued", dataType: "bool", format: "checkbox" }
+							],
+							dataSource: data,
+							width: 600,
+							primaryKey: "ID",
+							features: [
+								{
+									name: "Updating",
+									"editMode": "cell"
+								}
+							]
+						});
+						$('<table id="grid4"></table>').appendTo(document.body).igGrid({
+							autoGenerateColumns: false,
+							autoCommit: true,
+							columns: [
+								{ headerText: "ID", key: "ID" },
+								{ headerText: "Units", key: "Units", dataType: "number" },
+								{ headerText: "Discontinued", key: "Discontinued", dataType: "bool", format: "checkbox" }
+							],
+							dataSource: data,
+							width: 600,
+							primaryKey: "ID",
+							features: [
+								{
+									name: "Updating",
+									editMode: "cell"
+								},
+								{
+									name: "Selection",
+									mode: "cell",
+									multipleSelection: false,
+								}
+							]
+						});
+						$('<table id="grid5"></table>').appendTo(document.body).igGrid({
+							autoGenerateColumns: false,
+							autoCommit: true,
+							columns: [
+								{ headerText: "ID", key: "ID", dataType: "number" },
+								{ headerText: "Units", key: "Units", dataType: "number" },
+								{ headerText: "Discontinued", key: "Discontinued", dataType: "bool", format: "checkbox" }
+							],
+							dataSource: data,
+							width: 600,
+							primaryKey: "ID",
+							features: [
+								{
+									name: "Updating",
+									editMode: "dialog"
+								},
+								{
+									name: "Selection",
+									mode: "cell",
+									multipleSelection: false,
+								}
+							]
+						});
+					setTimeout(function () { start(); }, 100);
+						initialized = true;
+					}
+				},
+				teardown: function () {
+					$("#grid1").igGrid('destroy').remove();
+					$("#grid2").igGrid('destroy').remove();
+					$("#grid3").igGrid('destroy').remove();
+					$("#grid4").igGrid('destroy').remove();
+					$("#grid5").igGrid('destroy').remove();
+					initialized = false;
+				}
+			});
+			//bug 213285
+			test("Cell is updated when row virtualization is enabled", function () {
+				$('<table id="grid6"></table>').appendTo(document.body).igGrid({
+					autoGenerateColumns: false,
+					rowVirtualization: true,
+					virtualizationMode: "continuous",
+					height: "400px",
+					autoCommit: true,
+					columns: [
+						{ headerText: "ID", key: "ID", dataType: "number" },
+						{ headerText: "Units", key: "Units", dataType: "number" },
+						{ headerText: "Description", key: "Description", dataType: "string", format: "checkbox" }
+					],
+					dataSource: data,
+					width: 600,
+					primaryKey: "ID",
+					features: [
+						{
+							name: "Updating"
+						}
+					]
+				});
+				$("#grid6").igGridUpdating("updateRow", 1, { Description: "tuna" });
+				equal($("#grid6").igGrid("getCellValue", 1, "Description"), 'tuna', 'The cell value should be updated');
+				$("#grid6").igGrid('destroy').remove();
+			});
+			//bug 178106
+			var testId3 = "igGridUpdating Hidden Primary Key Column";
+			test(testId3, 4, function () {
+				var updating, bool, oldRows, tbl$, elem$, cols;
+				updating = $("#grid1").data("igGridUpdating");
+				tbl$ = updating.element;
+				oldRows = tbl$.find("tr").length;
+				//
+				bool = updating.startAddRowEdit();
+				equal(bool, true, "Add new row editing started");
+				elem$ = $(".ui-iggrid-editingcell").find("span");
+				updating.endEdit(true);
+				//
+				bool = updating.startEdit("1", 0);
+				start();
+				strictEqual(bool && updating.isEditing(), true, "Editing started for a row added with hidden string primary key.");
+				cols = updating.grid.options.columns;
+				for (i = 0; i < cols.length; i++) {
+					if (cols[i].hidden) {
+						continue;
+				}
+					strictEqual(String(updating.element
+						.data("igGridUpdating")._providerForKey(cols[i].key)
+						.igEditorFilter("option", "provider").getValue()),
+						"123",
+						"Value for col with key: " + cols[i].key + " is correct");
+				}
+			});
+			//bug 186490
+			test("Add a new row via RET with validation enabled", function () {
+				//open add row RET
+				$("#grid2").igGridUpdating("startAddRowEdit");
+				stop();
+				setTimeout(function () {
+					//Change selected value from combo
+					var combo = $("#grid2").igGridUpdating("editorForKey", "Description");
+					$(combo).igCombo("openDropDown");
+					setTimeout(function () {
+						clickElement($(combo).igCombo("dropDown").find(".ui-igcombo-listitem").first());
+						setTimeout(function () {
+							start();
+							//Check if Done button is enabled
+							ok(!$(".ui-dialog-buttonset > button").first().hasClass("ui-igButton-disabled"), "The Done button should be enabled.");
+							//Click Done buton
+							$($(".ui-dialog-buttonset > button")[0]).trigger("click");
+							//Check if value is available in grid
+							equal($("#grid2").igGrid("allRows").length, 1, "A new row should be added.");
+						}, 100);
+					}, 100);
+				}, 100);
+			});
+			//bug 187701
+			test("Test ui.KeepEditing when editMode is set to RET", function () {
+				//open add row RET
+				$("#grid2").igGridUpdating("startAddRowEdit");
+				$("#grid2").bind("iggridupdatingeditrowending", function (evt, ui) {
+					return false;
+				});
+				stop();
+				setTimeout(function () {
+					//Change selected value from combo
+					$(".ui-igcombo").find(".ui-igcombo-buttonicon").trigger("mousedown");
+					$(".ui-igcombo").find(".ui-igcombo-buttonicon").trigger("mouseup");
+					$(".ui-igcombo-listitem").first().trigger("mousedown");
+					$(".ui-igcombo-listitem").first().trigger("mouseup");
+					$(".ui-dialog-buttonset > button").last().trigger("click");
+					//wait for the dialog to react
+					setTimeout(function () {
+						start();
+						// The row should not be added
+						equal($("#grid2").igGrid("allRows").length, 0, "The row should not be added.");
+						//The dialog should still be open
+						ok($("#grid2_updating_dialog_container").is(':visible'), "Dialog should be visible.");
+					}, 1500);
+				}, 500);
+			});
+			//bug 186806
+			test("UpdateRow throws error when the id is not found", function () {
+				var errorMessage;
+				try {
+					$("#grid2").igGridUpdating("updateRow", "Petko", { Units: 5, Discontinued: true });
+				} catch (e) {
+					errorMessage = e.message;
+				}
+				ok(errorMessage === "The specified record or property was not found. Verify the criteria for your search and adjust them if necessary.", "The error message is not correct.");
+			});
+			//bug 212570
+			asyncTest("Subsequent openings of the row edit dialog result in errors caused by the dialog not properly reusing editors", function () {
+				var intitalEditorID, currentEditorID, isFirstTimeREDOpened = true;
+				$("#grid5").on("iggridupdatingroweditdialogafteropen", function (evt, ui) {
+					//setFocus of the editor in the RED is with delay 50 and destroying the grid before the focus is applied causes js error
+					//we need to wait focusing of the editor in RED
+					if (isFirstTimeREDOpened) {
+						intitalEditorID = $("#grid5").igGridUpdating("editorForKey", "ID");
+						isFirstTimeREDOpened = false;
+					}
+					currentEditorID = $("#grid5").igGridUpdating("editorForKey", "ID");
+					deepEqual(intitalEditorID, currentEditorID, "Dialog is correctly reusing editors.");
+					deepEqual(intitalEditorID.data(), currentEditorID.data(), "Dialog is correctly reusing editors.");
+				});
+				$("#grid5").igGridUpdating("startEdit", 1, "Units");
+				setTimeout(function () {
+					$("#grid5").igGridUpdating("endEdit");
+					$("#grid5").igGridUpdating("startEdit", 1, "Units");
+					setTimeout(function () {
+						start();
+						$("#grid5").igGridUpdating("endEdit");
+					}, 500);
+				}, 500);
+			});
+			//bug 212250
+			test("The editorForKey API is not returning the editor DOM element", function () {
+				$("#grid3").igGridUpdating("startEdit", 1, "Units");
+				var editor = $("#grid3").igGridUpdating("editorForKey", "Units").data("igNumericEditor");
+				notEqual(editor, null, "Editor is returning correct DOM element");
+			});
+			//bug 171306
+			test("ig_pk should not be in added rows", function () {
+				var ds;
+				$("#grid2").igGridUpdating("addRow", { ID: 123, Units: 5, Discontinued: true });
+				$("#grid2").igGrid("commit");
+				ds = $("#grid2").igGrid("option", "dataSource");
+				equal(ds[ds.length - 1].ig_pk, undefined, "The ig_pk is in the added row.");
+			});
+			//bug 211219
+			var testId_211219 = "211219: changing ui.value in 'starting' event gets committed.";
+			test(testId_211219, function () {
+				$("#grid3").on("iggridupdatingeditcellstarting", function (evt, ui) {
+					if (ui.columnKey === "Discontinued") {
+						ui.value = true;
+					}
+				});
+				var cell = $("#grid3").igGrid("cellById", 1, "Discontinued"), transactions;
+				$(cell).click();
+				stop();
+				setTimeout(function () {
+					start();
+					ok($("#grid3").igGridUpdating("isEditing"));
+					equal($($("#grid3").data("igGridUpdating")._providerForKey("Discontinued")).data("igEditorFilter").options.provider.getValue(), true);
+					cell = $("#grid3").igGrid("cellById", 2, "Units");
+					$(cell).click();
+					transactions = $("#grid3").igGrid("allTransactions");
+					equal(transactions.length, 1);
+					equal(transactions[0].col, "Discontinued");
+					equal(transactions[0].rowId, 1);
+					equal(transactions[0].type, "cell");
+					equal(transactions[0].value, true);
+				}, 100);
+			});
+			// bug 212031
+			test("bug #212031 - test that ui.value is not undefined when cancelling updating", function () {
+				$("#grid3").on("iggridupdatingeditcellending", function (evt, ui) {
+					ok(ui.value !== undefined, "ui.value is not undefined");
+				});
+				$("#grid3").igGridUpdating("startEdit", 1, "Units");
+				$("#grid3").igGridUpdating("endEdit", false, true);
+			});
+			//T.B. - Bug 212193("Cannot modify cell value in editCellEnding event")
+			test("bug #212193 - test modifying cell value in editCellEnding event", function () {
+				$('<table id="testModifyingCellValue"></table>').appendTo(document.body).igGrid({
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "ID", key: "ID", width: "80px" },
+						{ headerText: "Units", key: "Units", width: "80px", dataType: "number" },
+						{ headerText: "Description", key: "Description", width: "150px", dataType: "string" },
+						{ headerText: "Date", key: "DateCol", width: "80px", dataType: "date" },
+						{ headerText: "Price", key: "Price", width: "70px", dataType0: "integer" }
+					],
+					dataSource: data,
+					width: "480px",
+					height: "300px",
+					primaryKey: "ID",
+					features: [
+						{
+							name: "Updating",
+							editMode: "cell",
+							editCellEnding: function (evt, ui) {
+								ui.value = 5;
+							}
+						}
+					]
+				});
+				$("#testModifyingCellValue").igGridUpdating("startEdit", 1, 0);
+				$("#testModifyingCellValue").igGridUpdating("setCellValue", 1, "ID", 12);
+				$("#testModifyingCellValue").igGridUpdating("endEdit", true, true);
+				equal($("#testModifyingCellValue").igGrid("cellAt", 0, 0).innerHTML, "5", "Cell value should be updated");
+				$("#testModifyingCellValue").remove();
+			});
+			// T.B. bug 212661
+			test("Test for bug #212661 - Value changes in the editCellEnding event arguments only work if the editor value has changed during edit mode.", function () {
+				var grid = $("#grid4");
+				$(document).delegate("#grid4", "iggridupdatingeditcellending", function (evt, ui) {
+					if (ui.columnKey === "Units") {
+						ui.value = -1;
+						ui.update = true;
+					}
+				});
+				$("#grid4").igGridUpdating("startEdit", 2, "Units");
+				//var e = jQuery.Event('keydown', { which: $.ui.keyCode.ENTER });
+				var keyDown = jQuery.Event("keydown");
+				keyDown.keyCode = 13;
+				$("td[aria-describedby=grid4_Units]").find("input.ui-igedit-input").trigger(keyDown);
+				equal($("td[aria-describedby='grid4_Units']").eq(1).text(), "-1");
+			});
+			// bugs #210986, #212089, #212045
+			test("Selection and Updating integration test", function () {
+				var fCell = $("#grid4").igGrid("cellAt", 1, 0);
+				var newCell = $("#grid4").igGrid("cellAt", 0, 0);
+
+				//select cell
+				clickElement(fCell);
+				//enter edit mode
+				$("#grid4").data("igGridUpdating").startEdit(1, 1);
+
+				var element = newCell;
+				var mouseDown = jQuery.Event("mousedown"), mouseUp = jQuery.Event("mouseup"), click = jQuery.Event("click");
+				if (!(element instanceof jQuery)) {
+					element = $(element);
+				}
+				mouseDown.which = mouseUp.which = click .which= 1;
+				mouseDown.originalEvent = {};
+				mouseDown.originalEvent.preventDefault = function () { };
+				mouseUp.originalEvent = {};
+				mouseUp.originalEvent.preventDefault = function () { };
+				mouseDown.originalEvent.originalTarget = mouseUp.originalEvent.originalTarget = element;
+				click.originalEvent = {};
+				click.originalEvent.preventDefault = function () { };
+
+
+				element.trigger(mouseDown);
+				element.trigger(click);
+				element.trigger(mouseUp);
+
+				//cell should be selected
+				ok($(element).hasClass("ui-iggrid-selectedcell") && $(element).hasClass("ui-state-active"), "Cell should be selected.");
+
+				element.trigger(mouseDown);
+				element.trigger(click);
+				element.trigger(mouseUp);
+
+				//cell should be in edit mode
+				ok($(element).hasClass("ui-iggrid-editingcell"), "Cell should be in edit mode.");
+
+			});
+			//bug 208214
+			test("Test for bug #208214 - cell updating transaction issues", function () {
+				var table = $("<table></table>").attr("id", "cellupd").appendTo(document.body), t;
+				table.igGrid({
+					width: "600px",
+					primaryKey: "ID",
+					dataSource: [
+						{ ID: 0, A: 0, B: 0 }
+					],
+					features: [
+						{ name: "Updating", editMode: "cell" }
+					]
+				});
+				table.igGridUpdating("setCellValue", 0, "A", 1);
+				table.igGridUpdating("setCellValue", 0, "B", 2);
+				table.igGridUpdating("setCellValue", 0, "A", 3);
+				table.igGridUpdating("setCellValue", 0, "B", 4);
+				t = table.igGrid("pendingTransactions");
+				strictEqual(t.length, 2, "There should be 2 transactions.");
+				strictEqual(t[0].value, 3, "The transaction value of the first cell should be 3.");
+				strictEqual(t[1].value, 4, "The transaction value of the second cell should be 4.");
+				table.igGrid("destroy");
+				table.remove();
+			});
+			// T.B. bug 205956
+			test("Test for bug #205956 - When opening the dialog for a row the editor of the clicked cell should be focused", function () {
+				$('<table id="testColumnEditorFocus"></table>').appendTo(document.body).igGrid({
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "ID", key: "ID", width: "80px" },
+						{ headerText: "Units", key: "Units", width: "80px", dataType: "number" },
+						{ headerText: "Description", key: "Description", width: "150px", dataType: "string" },
+						{ headerText: "Date", key: "DateCol", width: "80px", dataType: "date" },
+						{ headerText: "Price", key: "Price", width: "70px", dataType0: "integer" }
+					],
+					dataSource: data,
+					width: "480px",
+					height: "300px",
+					primaryKey: "ID",
+					features: [
+						{
+							name: "Updating",
+							editMode: "dialog"
+						}
+					]
+				});
+				stop();
+				$("#testColumnEditorFocus").igGridUpdating("startEdit", 1, 2);
+				setTimeout(function () {
+					start();
+					equal(document.activeElement, $("#testColumnEditorFocus_updating_dialog_container").find("input[data-editor-for-description]")[0], "'Description' column editor should be focused");
+					$("#testColumnEditorFocus").remove();
+				}, 250);
+			});
+			// T.B. bug 204060
+			test("Test for bug #204060 - In igGrid Updating with row editing when a part of a cell value (or the whole value) is removed with Delete/Backspace keys the Done button stays disabled", function () {
+				$('<table id="testEditingButtons"></table>').appendTo(document.body).igGrid({
+					autoGenerateColumns: false,
+					primaryKey: "EmployeeID",
+					autoCommit: true,
+					width: "100%",
+					columns: [
+						{ headerText: "Employee ID", key: "EmployeeID", dataType: "number", width: "200px" },
+						{ headerText: "First Name", key: "FirstName", dataType: "string", width: "200px" },
+						{ headerText: "Last Name", key: "LastName", dataType: "string", width: "200px" },
+						{ headerText: "City", key: "City", dataType: "string", width: "200px" },
+						{ headerText: "Postal Code", key: "PostalCode", dataType: "string", width: "200px" }
+					],
+					dataSource: northwind,
+					responseDataKey: "results",
+					features: [
+						{
+							name: "Updating"
+						}
+					]
+				});
+				$("#testEditingButtons").igGridUpdating("startEdit", 1, 1);
+				$("#testEditingButtons").igGridUpdating("setCellValue", 1, "FirstName", "");
+				equal($("#testEditingButtons_updating_done").attr("class").contains("ui-iggrid-buttondisabled ui-state-disabled"), false, "Done button should not be disabled");
+				equal(parseInt($("#testEditingButtons_updating_done").attr("tabindex"), 10) > -1, true, "Done button should have positive tabindex");
+				$("#testEditingButtons").igGridUpdating("endEdit");
+				$("#testEditingButtons").remove();
+			});
+
+			//bug 209571
+			test("Test checkbox editor appearance in the row edit dialog", function () {
+				stop();
+				$('<table id="gridCheckboxTest"></table>').appendTo(document.body).igGrid({
+					autoGenerateColumns: false,
+					height: "400px",
+					autoCommit: true,
+					renderCheckboxes: true,
+					columns: [
+						{ headerText: "ID", key: "ID", dataType: "number" },
+						{ headerText: "Units", key: "Units", dataType: "number" },
+						{ headerText: "Discontinued", key: "Discontinued", dataType: "bool" }
+					],
+					dataSource: data,
+					width: 600,
+					primaryKey: "ID",
+					features: [
+						{
+							name: "Updating",
+							editMode: "dialog"
+						}
+					]
+				});
+				$("#gridCheckboxTest").igGridUpdating("startEdit", 1, "Units", true);
+				setTimeout(function () {
+					ok($("#gridCheckboxTest_updating_dialog_container").find(".ui-dialog-content table td").eq(5).children().length > 0, true);
+					ok($("#gridCheckboxTest_updating_dialog_container").find(".ui-dialog-content table td").eq(5).find("span").length > 0, true);
+					ok($("#gridCheckboxTest_updating_dialog_container").find(".ui-dialog-content table td").eq(5).find("input").length > 0, true);
+					$("#gridCheckboxTest").igGrid('destroy').remove();
+					start();
+				}, 400);
+			});
+
+			function clickElement(element, ctrl, shift) {
+				var mouseDown = jQuery.Event("mousedown"), mouseUp = jQuery.Event("mouseup");
+				if (!(element instanceof jQuery)) {
+					element = $(element);
+				}
+				mouseDown.which = mouseUp.which = 1;
+				mouseDown.originalEvent = {};
+				mouseDown.originalEvent.preventDefault = function () { };
+				mouseUp.originalEvent = {};
+				mouseUp.originalEvent.preventDefault = function () { };
+				mouseDown.originalEvent.originalTarget = mouseUp.originalEvent.originalTarget = element;
+				mouseUp.ctrlKey = mouseDown.ctrlKey = ctrl === true;
+				mouseUp.shiftKey = mouseDown.shiftKey = shift === true;
+				element.trigger(mouseDown);
+				element.trigger(mouseUp);
+			}
+		});
+	</script>
+	<script type="text/javascript" src="../../../testswarm/inject.js"></script>
+</head>
+<body>
+	<div style="float: right; width: 400px; overflow: auto;">
+		<h1 id="qunit-header">Test results</h1>
+		<h2 id="qunit-banner"></h2>
+		<h2 id="qunit-userAgent"></h2>
+		<ol id="qunit-tests"></ol>
+	</div>
+</body>
+</html>

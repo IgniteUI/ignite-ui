@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.TextFormatMode" version="" isEnum="true">
+  <overview>
+    <description>セルの値と書式文字列を結合してテキストを取得するためのさまざまな方法を表します。</description>
+    <seealsos>
+      <seealso type="ig.excel.WorksheetCell" method="getText" overloadId="0" />
+      <seealso type="ig.excel.WorksheetCell" method="getText" overloadId="1" />
+      <seealso type="ig.excel.WorksheetRow" method="getCellText" overloadId="0" />
+      <seealso type="ig.excel.WorksheetRow" method="getCellText" overloadId="1" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="asDisplayed" type="ig.excel.TextFormatMode" isStatic="true" defValue="0">
+      <description>Microsoft Excel UI に表示されるようにセルのテキストをフォーマットします。これはテキストをフォーマットする時にセル幅を考慮します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="ignoreCellWidth" type="ig.excel.TextFormatMode" isStatic="true" defValue="1">
+      <description>セルでスペースが制限されていないかのようにセルのテキストをフォーマットします。ただし、これは書式文字列からの埋め込み文字を含みません。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

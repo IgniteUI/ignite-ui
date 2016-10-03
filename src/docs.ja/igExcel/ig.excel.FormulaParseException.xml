@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.FormulaParseException" version="">
+  <overview>
+    <description>数式解析エラーが発生した時にスローされる例外。</description>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.FormulaParseException" isConstructor="true" overloadId="0">
+      <description><![CDATA[<a href="ig.excel.FormulaParseException.html">FormulaParseException</a> クラスの新しいインスタンスを初期化します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="ig.excel.FormulaParseException" isConstructor="true" overloadId="1">
+      <description><![CDATA[エラー メッセージを指定して <a href="ig.excel.FormulaParseException.html">FormulaParseException</a> クラスのインスタンスを新規作成します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="message" type="string" optional="false">エラーを説明するメッセージ。</param>
+    </method>
+    <method name="ig.excel.FormulaParseException" isConstructor="true" overloadId="2">
+      <description><![CDATA[エラー メッセージを指定して <a href="ig.excel.FormulaParseException.html">FormulaParseException</a> クラスのインスタンスを新規作成します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="message" type="string" optional="false">エラーを説明するメッセージ。</param>
+      <param name="innerException" type="ig.Error" optional="false">この例外を引き起こす例外。</param>
+    </method>
+    <method name="ig.excel.FormulaParseException" isConstructor="true" overloadId="3">
+      <description><![CDATA[数式の解析エラーの場所を決定する手助けとなる指定されたエラー メッセージおよび情報で <a href="ig.excel.FormulaParseException.html">FormulaParseException</a> クラスの新しいインスタンスを初期化します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="charIndexOfError" type="number" optional="false">解析エラーが発生した formulaValue パラメーターの文字インデックス。</param>
+      <param name="formulaValue" type="string" optional="false">エラーが解析された数式。</param>
+      <param name="message" type="string" optional="false">エラーを説明するメッセージ。</param>
+      <param name="portionWithError" type="string" optional="false">エラーが解析された数式の一部。</param>
+    </method>
+    <method name="charIndexOfError">
+      <description><![CDATA[解析エラーが発生した <a href="ig.excel.FormulaParseException.html#methods:formulaValue">FormulaParseException.formulaValue</a> の文字インデックスを取得します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">解析エラーが発生した FormulaValue の文字インデックス。</returns>
+    </method>
+    <method name="formulaValue">
+      <description>エラーが解析された数式文字列を取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">エラーが解析された数式文字列。</returns>
+    </method>
+    <method name="message">
+      <description>エラー メッセージおよびエラーのある数式の一部を取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="portionWithError">
+      <description>エラーを含む数式の一部を取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+  </methods>
+</class>

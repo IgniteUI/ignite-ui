@@ -1,0 +1,132 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.FormattedText" version="">
+  <overview>
+    <description>Represents text with multiple paragraphs and mixed formatting in a shape.</description>
+    <remarks><![CDATA[<p class="body">
+    The formatting of the string is controlled in a similar fashion as it would be in Microsoft Excel. In Excel, the user
+    must select a portion of the text and set the various formatting properties of that selected text. 
+    </p>
+    <p class="body">
+    With the FormattedText, a portion of the text is "selected" by calling either <a href="ig.excel.FormattedText.html#methods:getFont.0">FormattedText.getFont</a> 
+    or <a href="ig.excel.FormattedText.html#methods:getFont.1">FormattedText.getFont</a>. Formatting properties are then set on the returned 
+    <a href="ig.excel.FormattedTextFont.html">FormattedTextFont</a> and all characters in the font's selection range are given these properties.
+    </p>
+    <p class="body">
+    Getting the formatting properties of a <a href="ig.excel.FormattedTextFont.html">FormattedTextFont</a> will return the formatting of the first 
+    character in font's selection range.
+    </p>]]></remarks>
+    <seealsos>
+      <seealso type="ig.excel.WorksheetShapeWithText" method="text" overloadId="0" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.FormattedText" isConstructor="true" overloadId="1">
+      <description><![CDATA[Creates a new instance of the <a href="ig.excel.FormattedText.html">FormattedText</a> class.]]></description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">unformattedString is null.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="unformattedString" type="string" optional="false"><![CDATA[The string that will be displayed in the shape. Each line of the string will be placed in a separate paragraph of the 
+    <a href="ig.excel.FormattedText.html#methods:paragraphs.0">FormattedText.paragraphs</a> collection.]]></param>
+    </method>
+    <method name="clone">
+      <description><![CDATA[Creates a new <a href="ig.excel.FormattedText.html">FormattedText</a> that is a copy of this one.]]></description>
+      <remarks><![CDATA[<p class="body">
+    This should be used if the same formatted text needs to be used in multiple shapes.
+    The FormattedText class can only exist as the <a href="ig.excel.WorksheetShapeWithText.html#methods:text.0">WorksheetShapeWithText.text</a>
+    of one shape at a time. If the FormattedText is already the text of a shape, and needs
+    to be set as the text of another shape, clone the FormattedText and set the returned
+    clone as text of the shape.
+    </p>
+    <p class="body">
+    The cloned FormattedText only takes its original configuration for this instance.
+    If this instance is cloned and than changed, the clone will not be changed as well; it will
+    remain as it was when it was cloned.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.FormattedText">A new FormattedText that is a copy of this one.</returns>
+    </method>
+    <method name="getFont" overloadId="0">
+      <description>Gets the font which controls the formatting properties in the string from the specified start index to 
+    the end of the string.</description>
+      <remarks><![CDATA[<p class="body">
+    If the start index is greater than or equal to the length of the unformatted string, no exception 
+    will be thrown. It will be thrown later when one of the formatting properties of the returned
+    <a href="ig.excel.FormattedTextFont.html">FormattedTextFont</a> is set.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">startIndex is less than zero.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="startIndex" type="number" optional="false">The index of the first character the returned font controls.</param>
+      <returns returnType="ig.excel.FormattedTextFont">A FormattedTextFont instance which controls the formatting of the end portion of the string.</returns>
+    </method>
+    <method name="getFont" overloadId="1">
+      <description>Gets the font which controls the formatting properties in the string from the specified start index for
+    the specified number of characters.</description>
+      <remarks><![CDATA[<p class="body">
+    If the start index is greater than or equal to the length of the unformatted string, no exception 
+    will be thrown. It will be thrown later when one of the formatting properties of the returned
+    <a href="ig.excel.FormattedTextFont.html">FormattedTextFont</a> is set.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">startIndex is less than zero.</exception>
+        <exception name="ig.ArgumentOutOfRangeException">length is less than one. A zero length string cannot be controlled by a formatting font.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="startIndex" type="number" optional="false">The index of the first character the returned font controls.</param>
+      <param name="length" type="number" optional="false">The number of characters after the start index controlled by the returned font.</param>
+      <returns returnType="ig.excel.FormattedTextFont">A FormattedTextFont instance which controls the formatting of a portion of the string.</returns>
+    </method>
+    <method name="getFormattingRuns">
+      <description>Gets the collection of formatting runs representing contiguous blocks of similar formatting starting at the beginning of the string.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="paragraphs" overloadId="0">
+      <description>Gets the paragraphs in the formatted text.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="paragraphs" overloadId="1">
+      <description>Gets the paragraph at the specified zero-based index.</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">index is less than zero or greater than or equal to the number of paragraphs in the collection.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">The zero-based index of the paragraph to get.</param>
+      <returns returnType="ig.excel.FormattedTextParagraph"><![CDATA[The <a href="ig.excel.FormattedTextParagraph.html">FormattedTextParagraph</a> representing the paragraph at the specified index.]]></returns>
+    </method>
+    <method name="toString">
+      <description><![CDATA[Returns the string that represents the <a href="ig.excel.FormattedText.html">FormattedText</a>, which is the unformatted string.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">The string that represents the FormattedText.</returns>
+    </method>
+    <method name="verticalAlignment" overloadId="0">
+      <description>Gets the vertical alignment of the formatted text in the owning shape.</description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[The specified value is not defined in the <a href="ig.excel.VerticalTextAlignment.html">VerticalTextAlignment</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="verticalAlignment" overloadId="1">
+      <description>Sets the vertical alignment of the formatted text in the owning shape.</description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[The specified value is not defined in the <a href="ig.excel.VerticalTextAlignment.html">VerticalTextAlignment</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.VerticalTextAlignment" optional="false">
+      </param>
+    </method>
+  </methods>
+</class>

@@ -1,0 +1,132 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.WorksheetTableCollection" version="">
+  <overview>
+    <description><![CDATA[<a href="ig.excel.Worksheet.html">Worksheet</a> の <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> インスタンスのコレクション。]]></description>
+    <seealsos>
+      <seealso type="ig.excel.Worksheet" method="tables" overloadId="0" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="add" overloadId="1">
+      <description><![CDATA[特定の領域をテーブルとして書式設定し、関連する <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> をこのコレクションに追加します。]]></description>
+      <remarks><![CDATA[<p class="body">
+    このテーブルを作成すると、指定した tableStyle は <seealso cref="P:Infragistics.Documents.Excel.WorksheetTable.Style"/> の値に適用されます。
+    </p>
+    <p class="body">
+    tableHasHeaders が True である場合、このテーブルを作成すると、列名はヘッダー行のセルから取り込まれます。False の場合、列名が生成されてヘッダー行のセルがワークシートに挿入されます。
+    </p>
+    <p class="body">
+    列の名前は、親 WorksheetTable 内における一意の名前です。テーブルの作成時に同名の列が 2 つ以上存在する場合、各列を一意に識別できるように 2 番目以降の重複列名の末尾に番号が振られていきます。ヘッダー行のセルのなかに文字列以外の値を持つものがある場合、その値は文字列 (そのセルの現在の表示テキスト) に変換されます。ヘッダー行のセルに値を持たないものがある場合、それらのセルには生成された列名が与えられます。
+    </p>
+    <p class="body">
+    この領域に収めきれない結合セル領域がある場合、そうしたセル領域はワークシートから除外され、結合領域のセルがすべて収まるようにテーブル領域が拡張されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" />
+        <seealso type="ig.excel.Worksheet" method="tables" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="name" overloadId="0" />
+        <seealso type="ig.excel.Workbook" method="customTableStyles" overloadId="0" />
+        <seealso type="ig.excel.Workbook" method="standardTableStyles" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTable" method="style" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTable" method="isHeaderRowVisible" overloadId="0" />
+        <seealso type="ig.excel.WorksheetRegion" method="formatAsTable" overloadId="1" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">親ワークシートは子ワークブックから削除されています。</exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[この領域には、別の <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> のセルが 1 つ以上含まれています。]]></exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[この領域には、マルチセルの <a href="ig.excel.ArrayFormula.html">ArrayFormula</a> が適用されるセルが 1 つ以上含まれています。]]></exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[この領域には、<a href="ig.excel.WorksheetDataTable.html">WorksheetDataTable</a> の一部であるセルが 1 つ以上含まれています。]]></exception>
+        <exception name="ig.ArgumentNullException">領域は null または空です。</exception>
+        <exception name="ig.ArgumentException">region はワークブックのセル参照モードで無効な領域アドレスです。</exception>
+        <exception name="ig.ArgumentException"><![CDATA[指定した tableStyle が、<a href="ig.excel.Workbook.html#methods:customTableStyles.0">Workbook.customTableStyles</a> または <a href="ig.excel.Workbook.html#methods:standardTableStyles.0">Workbook.standardTableStyles</a> コレクションに存在しません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="region" type="string" optional="false">テーブルとして書式設定する領域。</param>
+      <param name="tableHasHeaders" type="boolean" optional="false">この領域の一番上の行にテーブルのヘッダーが含まれているかどうかを示す値です。</param>
+      <param name="tableStyle" type="ig.excel.WorksheetTableStyle" optional="true"><![CDATA[このテーブルに適用する <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a>、または <a href="ig.excel.Workbook.html#methods:defaultTableStyle.0">Workbook.defaultTableStyle</a> を使用する場合は null 値になります。]]></param>
+      <returns returnType="ig.excel.WorksheetTable"><![CDATA[作成された <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> は、この領域の書式設定付きテーブルを表します。]]></returns>
+    </method>
+    <method name="clear">
+      <description>このコレクションを消去し、ワークシートからテーブルをすべて削除します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="contains">
+      <description><![CDATA[指定した <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> がこのコレクションに含まれているかどうかを調べます。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="table" type="ig.excel.WorksheetTable" optional="false">コレクションに含まれているかどうかを調べたい WorksheetTable。</param>
+      <returns returnType="boolean">この WorksheetTable がコレクションに含まれている場合は True、そうでない場合は False。</returns>
+    </method>
+    <method name="count">
+      <description>このコレクションにあるテーブルの数を取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">このコレクションにあるテーブルの数。</returns>
+    </method>
+    <method name="exists">
+      <description><![CDATA[指定した名前の <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> がコレクションに含まれているかどうかを調べます。]]></description>
+      <remarks><![CDATA[<p class="body">
+    テーブル名は大文字と小文字を区別せずに比較されます。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">調べたい WorksheetTable の名前。</param>
+      <returns returnType="boolean">指定した名前の WorksheetTable があった場合は True、なかった場合は False。</returns>
+    </method>
+    <method name="indexOf">
+      <description><![CDATA[コレクション内の指定した <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> のインデックスを取得します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="table" type="ig.excel.WorksheetTable" optional="false">コレクションに含まれているかどうかを調べたい WorksheetTable。</param>
+      <returns returnType="number">コレクション内における指定した WorksheetTable のインデックス (ゼロを基準とした数値) が返されます。指定した WorksheetTable がこのコレクションに含まれていない場合は -1 が返されます。</returns>
+    </method>
+    <method name="item">
+      <description><![CDATA[指定したインデックスにある <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> を取得します。]]></description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[インデックスは 0 未満であるか、または、インデックスが <a href="ig.excel.WorksheetTableCollection.html#methods:count">WorksheetTableCollection.count</a> 以上です。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">取得したい WorksheetTable のインデックス (ゼロを基準とした数値)。</param>
+      <returns returnType="ig.excel.WorksheetTable">指定したインデックスにある WorksheetTable。</returns>
+    </method>
+    <method name="item">
+      <description><![CDATA[指定した名前を持つ <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> を取得します。]]></description>
+      <remarks><![CDATA[<p class="body">
+    ワークシート名は大文字と小文字を区別せずに比較されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.NamedReferenceBase" method="name" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">指定した名前の WorksheetTable はコレクションに存在しません。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">取得したい WorksheetTable の名前。</param>
+      <returns returnType="ig.excel.WorksheetTable">指定した名前の WorksheetTable。</returns>
+    </method>
+    <method name="remove">
+      <description><![CDATA[<a href="ig.excel.WorksheetTable.html">WorksheetTable</a> をコレクションから削除します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="table" type="ig.excel.WorksheetTable" optional="false">コレクションから削除したい WorksheetTable。</param>
+      <param name="convertToRange" type="boolean" optional="true">テーブル スタイルの書式設定をセルに適用するには True。</param>
+      <returns returnType="boolean">指定した WorksheetTable が見つかって削除された場合は True、そうでない場合は False。</returns>
+    </method>
+    <method name="removeAt">
+      <description><![CDATA[指定したインデックスにある <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> を削除します。]]></description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[インデックスが 0 未満、または <a href="ig.excel.WorksheetTableCollection.html#methods:count">WorksheetTableCollection.count</a> 以上の値です。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">削除したい WorksheetTable のインデックス (ゼロを基準とした数値)。</param>
+      <param name="convertToRange" type="boolean" optional="true">テーブル スタイルの書式設定をセルに適用するには True。</param>
+    </method>
+  </methods>
+</class>

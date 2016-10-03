@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html style="height:100%;">
+<head>
+	<title>Area Series</title>
+	<meta http-equiv="X-UA-Compatible" content="IE=9" >
+	<script type="text/javascript" src="http://code.jquery.com/jquery-1.4.3.js"></script>
+	<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.2/jquery-ui.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/infragistics.loader.js"></script>
+
+	<script type="text/javascript">
+	var counter = 0, data = [
+		{ Value: 5, Val2: 10, id: 0, ALabel: "label1" },
+		{ Value: 7, Val2: -10, id: 1, ALabel: "label2" },
+		{ Value: 2, Val2: 5, id: 2, ALabel: "label3" },
+		{ Value: 9, Val2: 0, id: 3, ALabel: "label4" },
+		{ Value: -1, Val2: -5, id: 4, ALabel: "label5" },
+		{ Value: -2.5, Val2: -7, id: 5, ALabel: "label6" },
+		{ Value: -1, Val2: 7, id: 6, ALabel: "label7" },
+		{ Value: 3, Val2: 5, id: 7, ALabel: "label8" },
+		{ Value: -2, Val2: 9, id: 8, ALabel: "label9" },
+		{ Value: 7, Val2: 2, id: 9, ALabel: "label10" },
+		{ Value: 2, Val2: -2, id: 10, ALabel: "label11" },
+		{ Value: 8, Val2: 0, id: 11, ALabel: "label12" }
+	];
+	function addEvent(txt) {
+		var events = $("#events"), old = events.val();
+		counter++;
+		if (old.length > 1) {
+			old += "\n";
+		}
+		old += counter + ". ";
+		events.val(old + txt);
+	}
+  	$.ig.loader({
+  		scriptPath: "../../../Source/ClientUI/js/",
+  		cssPath: "../../../Source/ClientUI/css/",
+  		resources: "igSparkline",
+  		ready: function () {
+			$("#chart").igSparkline({
+				dataBinding: function (evt, ui) {
+					addEvent("dataBinding. Owner id: " + ui.owner.element[0].id + ", DataSource: " + ui.dataSource);
+				},
+				dataBound: function (evt, ui) {
+					addEvent("dataBound. Owner id: " + ui.owner.element[0].id + ", Actual Data Length: " + ui.data.length);
+				},
+				updateTooltip: function (evt, ui) {
+					if ($("#tooltipShow").attr("checked")) {
+						addEvent("updateTooltip. Owner id: " + ui.owner.element[0].id + ", item.Low: " + ui.item.Low + ", x:" + ui.x + ", y:" + ui.y);
+					}
+					if ($("#tooltipFixed").attr("checked")) {
+						ui.x = 0;
+						ui.y = 0;
+					}
+					if ($("#tooltipText").attr("checked")) {
+						ui.text = "Custom Value: " + ui.item.Low;
+					}
+					if ($("#tooltipElem").attr("checked")) {
+						ui.element = $("#customTooltip");
+					}
+					if ($("#tooltipDisable").attr("checked")) {
+						return false;
+					}
+				},
+				hideTooltip: function (evt, ui) {
+					if ($("#tooltipHide").attr("checked")) {
+						addEvent("hideTooltip. Owner id: " + ui.owner.element[0].id + ", item.Low: " + ui.item.Low);
+					}
+					if ($("#tooltipNoHide").attr("checked")) {
+						return false;
+					}
+				},
+				dataSource: data,
+				displayType: "line",
+				valueMemberPath: "Value",
+				labelMemberPath: "ALabel",
+				trendLineType: "cubicFit",
+				trendLineVisibility: "visible",
+				tooltipTemplate: "${First}, ${Last}, ${Low}, ${High}",
+				markerVisibility: "visible",
+				horizontalAxisVisibility: "visible",
+				verticalAxisVisibility: "visible",
+				normalRangeVisibility: "visible",
+				normalRangeMinimum: 2,
+				normalRangeMaximum: 7
+			});
+			$("#clear").click(function (e, ui) {
+				$("#events").val("");
+				counter = 0;
+			});
+		}
+	});
+	</script>
+</head>
+<body>
+	<table>
+		<tr>
+			<td>
+				<div id="chart" style="width:500px; height: 300px;"></div>
+			</td>
+			<td valign="top">
+				<input type="checkbox" id="tooltipShow" />show tooltip update events<br />
+				<input type="checkbox" id="tooltipHide" />show tooltip hide events<br />
+				<br />
+				<input type="checkbox" id="tooltipDisable" />disable tooltip<br />
+				<input type="checkbox" id="tooltipFixed" />fixed-corner tooltip<br />
+				<input type="checkbox" id="tooltipText" />custom tooltip-text<br />
+				<input type="checkbox" id="tooltipNoHide" />do not hide tooltip<br />
+				<input type="checkbox" id="tooltipElem" />use custom tooltip-element<br />
+				<br />
+				<span id="customTooltip" style="background:cyan;width:250px;border:1px solid red;"></span>
+			</td>
+		</tr>
+	</table>
+	<br />
+	<input type="button" value="Clear events" id="clear" />
+	<br />
+	<textarea cols="2" id="events" style="width:700px;height:200px;font-size:12px; font-family:Arial;"></textarea>
+</body>
+</html>

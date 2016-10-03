@@ -1,0 +1,66 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.InfragisticsMode" version="">
+  <overview>
+    <description>
+    </description>
+    <screenshot src="" />
+    <codeSamples><![CDATA[  ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.ui.grid.framework.js</dependency>
+    <dependency>infragistics.ui.tree.js</dependency>
+    <dependency>infragistics.ui.shared.js</dependency>
+    <dependency>infragistics.datasource.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="settings" type="object" defValue="{}">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <children>
+        <option name="key" type="string" defValue="">
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="maxHeight" type="object" defValue="" inherited="true">
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="maxWidth" type="object" defValue="" inherited="true">
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="minHeight" type="number" defValue="-1" inherited="true">
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="minWidth" type="number" defValue="-1" inherited="true">
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="visibilityTester" type="object" defValue="null">
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+  </options>
+  <methods>
+    <method name="ig.InfragisticsMode" isConstructor="true">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="options" type="object" optional="false">
+      </param>
+    </method>
+    <method name="isActive">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+  </methods>
+</class>

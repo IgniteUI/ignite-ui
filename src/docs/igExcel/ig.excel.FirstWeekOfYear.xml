@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.FirstWeekOfYear" version="" isEnum="true">
+  <overview>
+    <description>Indicates the first week of the year to use when calling date-related functions.</description>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="firstFourDays" type="ig.excel.FirstWeekOfYear" isStatic="true" defValue="2">
+      <description>The first week that has at least four days in the new year This member is
+        equivalent to the Visual Basic constant vbFirstFourDays.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="firstFullWeek" type="ig.excel.FirstWeekOfYear" isStatic="true" defValue="3">
+      <description>The first full week of the year This member is equivalent to the Visual Basic
+        constant vbFirstFullWeek.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="jan1" type="ig.excel.FirstWeekOfYear" isStatic="true" defValue="1">
+      <description>The week in which January 1 occurs (default) This member is equivalent to
+        the Visual Basic constant vbFirstJan1.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="system" type="ig.excel.FirstWeekOfYear" isStatic="true" defValue="0">
+      <description>The day of the week specified in your system settings as the first day of
+        the week This member is equivalent to the Visual Basic constant vbUseSystem.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

@@ -1,0 +1,110 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.WorksheetShapeCollection" version="">
+  <overview>
+    <description><![CDATA[<a href="ig.excel.WorksheetShapeCollection.html#methods:worksheet">WorksheetShapeCollection.worksheet</a> 
+    または <a href="ig.excel.WorksheetShapeGroup.html">WorksheetShapeGroup</a>  に含まれる <a href="ig.excel.WorksheetShape.html">WorksheetShape</a> インスタンスのコレクション。]]></description>
+    <seealsos />
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="add" overloadId="0">
+      <description>定義済みの形状を、指定した境界線を持つコレクションに追加します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">ワークシートは null です。</exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[shapeType が <a href="ig.excel.PredefinedShapeType.html">PredefinedShapeType</a> 列挙体で定義されていないです。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="shapeType" type="ig.excel.PredefinedShapeType" optional="false">コレクションに追加する形状のタイプ。</param>
+      <param name="worksheet" type="ig.excel.Worksheet" optional="false"><![CDATA[boundsInTwips の関連先の <a href="ig.excel.WorksheetShapeCollection.html#methods:worksheet">WorksheetShapeCollection.worksheet</a>。]]></param>
+      <param name="boundsInTwips" type="object" optional="false">トゥイップ (ポイントの 1/20) 単位の、 ワークシートの形状の境界。 数値を持つ 'x'、'y'、'width'、および 'height'、または 'left'、'top'、'right'、および 'bottom' プロパティがあるオブジェクトです。例: { x: 1, y: 2, width: 100, height: 200 }。</param>
+      <returns returnType="ig.excel.WorksheetShape"><![CDATA[定義済みの図形を表す、<a href="ig.excel.WorksheetShape.html">WorksheetShape</a> から派生したインスタンス。]]></returns>
+    </method>
+    <method name="add" overloadId="1">
+      <description>定義済みの形状を、指定したアンカーを持つコレクションに追加します。</description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[shapeType が <a href="ig.excel.PredefinedShapeType.html">PredefinedShapeType</a> 列挙体で定義されていないです。]]></exception>
+        <exception name="ig.InvalidOperationException">topLeftCornerCell または bottomRightCornerCell は null です。</exception>
+        <exception name="ig.InvalidOperationException">topLeftCornerCell および bottomRightCornerCell は、異なるワークシートか、このコレクションが属するワークシートとは別のワークシートに属しています。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="shapeType" type="ig.excel.PredefinedShapeType" optional="false">コレクションに追加する形状のタイプ。</param>
+      <param name="topLeftCornerCell" type="ig.excel.WorksheetCell" optional="false">形状の左上角の置かれるセル。</param>
+      <param name="topLeftCornerPosition" type="object" optional="false">パーセントで表される、形状の左上隅の topLeftCornerCell での位置。 これは、'x' および 'y' プロパティで数値があるオブジェクトです。例: { x: 1, y: 2 }。</param>
+      <param name="bottomRightCornerCell" type="ig.excel.WorksheetCell" optional="false">形状の右下角の置かれるセル。</param>
+      <param name="bottomRightCornerPosition" type="object" optional="false">パーセントで表される、形状の右下隅の bottomRightCornerCell での位置。 これは、'x' および 'y' プロパティで数値があるオブジェクトです。例: { x: 1, y: 2 }。</param>
+      <returns returnType="ig.excel.WorksheetShape"><![CDATA[定義済みの図形を表す、<a href="ig.excel.WorksheetShape.html">WorksheetShape</a> から派生したインスタンス。]]></returns>
+    </method>
+    <method name="add" overloadId="2">
+      <description>定義済みの形状を、指定した境界線を持つコレクションに追加します。</description>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[この形状コレクションは、まだワークシートに配置されていない <a href="ig.excel.WorksheetShapeGroup.html">WorksheetShapeGroup</a> に属します。この場合、代わりに <a href="ig.excel.WorksheetShapeCollection.html#methods:add.0">WorksheetShapeCollection.add</a> を呼び出し、グループが追加されるワークシートを指定します。]]></exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[shapeType が <a href="ig.excel.PredefinedShapeType.html">PredefinedShapeType</a> 列挙体で定義されていないです。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="shapeType" type="ig.excel.PredefinedShapeType" optional="false">コレクションに追加する形状のタイプ。</param>
+      <param name="boundsInTwips" type="object" optional="false"><![CDATA[トゥイップ (ポイントの 1/20) 単位の、<a href="ig.excel.WorksheetShapeCollection.html#methods:worksheet">WorksheetShapeCollection.worksheet</a> の形状の境界。 数値を持つ 'x'、'y'、'width'、および 'height'、または 'left'、'top'、'right'、および 'bottom' プロパティがあるオブジェクトです。例: { x: 1, y: 2, width: 100, height: 200 }。]]></param>
+      <returns returnType="ig.excel.WorksheetShape"><![CDATA[定義済みの図形を表す、<a href="ig.excel.WorksheetShape.html">WorksheetShape</a> から派生したインスタンス。]]></returns>
+    </method>
+    <method name="add" overloadId="3">
+      <description>コレクションに形状を追加します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">図形は null。</exception>
+        <exception name="ig.InvalidOperationException">図形は、ワークシートまたはグループにすでに追加されています。</exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[図形に <a href="ig.excel.WorksheetShape.html#methods:topLeftCornerCell.0">WorksheetShape.topLeftCornerCell</a> または <a href="ig.excel.WorksheetShape.html#methods:bottomRightCornerCell.0">WorksheetShape.bottomRightCornerCell</a> が設定されていません。]]></exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[このコレクションに図形を追加すると、異なるワークシートに配置され、TopLeftCornerCell または BottomRightCornerCell または図形が <a href="ig.excel.WorksheetShapeGroup.html">WorksheetShapeGroup</a> となり、コレクションにこれを追加すると子孫形状のひとつと同様の状況を作ります。]]></exception>
+        <exception name="ig.InvalidOperationException">図形は WorksheetShapeGroup で、これはグループの形状コレクションです。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="shape" type="ig.excel.WorksheetShape" optional="false">コレクションに追加する形状。</param>
+    </method>
+    <method name="clear">
+      <description>このコレクションからすべての形状をクリアします。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="contains">
+      <description>形状がコレクションにあるかどうかを決定します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="shape" type="ig.excel.WorksheetShape" optional="false">このコレクションで見つけ出す形状。</param>
+      <returns returnType="boolean">形状が見つかった場合は True、そうでなければ False。</returns>
+    </method>
+    <method name="count">
+      <description>このコレクション内の形状の数を取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">このコレクション内の形状の数。</returns>
+    </method>
+    <method name="item">
+      <description>指定したインデックスにある、コレクション内の形状を取得します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[インデックスは 0 未満であるか、または、インデックスが <a href="ig.excel.WorksheetShapeCollection.html#methods:count">WorksheetShapeCollection.count</a> 以上です。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">取得する形状の 0 から始まるインデックス。</param>
+      <returns returnType="ig.excel.WorksheetShape">指定されたインデックスにある形状。</returns>
+    </method>
+    <method name="remove">
+      <description>指定した形状をコレクションから削除します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="shape" type="ig.excel.WorksheetShape" optional="false">コレクションから削除する形状。</param>
+      <returns returnType="boolean">形状がコレクションから問題なく削除された場合は True、形状がコレクションに存在しなかった場合は False。</returns>
+    </method>
+    <method name="removeAt">
+      <description>指定したインデックスにある形状をコレクションから削除します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[インデックスは 0 未満であるか、または、インデックスが <a href="ig.excel.WorksheetShapeCollection.html#methods:count">WorksheetShapeCollection.count</a> 以上です。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">コレクションから削除する形状のインデックス。</param>
+    </method>
+  </methods>
+</class>

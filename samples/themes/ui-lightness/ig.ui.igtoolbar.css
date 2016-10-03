@@ -1,0 +1,84 @@
+.ui-igtoolbar ul
+{
+	list-style: none outside none;
+	margin: 0;
+	padding: 3px;
+}
+
+.ui-igtoolbar ul li
+{
+	/*display: inline;*/
+	float: left;
+	margin-left: 2px;
+}
+
+.ui-igtoolbar .ig-toolbar-separator
+{
+	width: 2px;
+	background-color: blue;
+}
+
+/* Buttons*/
+.ui-igbutton .ui-igbutton-bold 
+{
+	background-image: url(images/icons/text_bold.png);
+}
+
+.ui-igbutton .ui-igbutton-italic 
+{
+	background-image: url(images/icons/text_italic.png);
+}
+
+.ui-igbutton .ui-igbutton-underline 
+{
+	background-image: url(images/icons/text_underline.png);
+}
+
+.ui-igbutton .ui-igbutton-justifyleft 
+{
+	background-image: url(images/icons/text_align_left.png);
+}
+
+.ui-igbutton .ui-igbutton-justifycenter
+{
+	background-image: url(images/icons/text_align_center.png);
+}
+
+.ui-igbutton .ui-igbutton-justifyright
+{
+	background-image: url(images/icons/text_align_right.png);
+}
+
+.ui-igbutton .ui-igbutton-justifyfull 
+{
+	background-image: url(images/icons/text_align_justify.png);
+}
+.ui-igbutton .ui-igbutton-strikethrough
+{
+	background-image: url(images/icons/text_strikethrough.png);
+}
+
+.ui-igbutton .ui-igbutton-orderedlist
+{
+	background-image: url(images/icons/text_list_numbers.png);
+}
+
+.ui-igbutton .ui-igbutton-unorderedlist
+{
+	background-image: url(images/icons/text_list_bullets.png);
+}
+
+.ui-igbutton .ui-igbutton-horizontalrule
+{
+	background-image: url(images/icons/text_horizontalrule.png);
+}
+
+.ui-igbutton .ui-igbutton-viewsource
+{
+	background-image: url(images/icons/html_go.png);
+}
+
+.ui-igbutton .ui-igbutton-addimage
+{
+	background-image: url(images/icons/image_add.png);
+}

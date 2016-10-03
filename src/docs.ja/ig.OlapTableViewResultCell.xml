@@ -1,0 +1,92 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.OlapTableViewResultCell" version="">
+  <overview>
+    <description>データ セルのコンテンツおよび $.ig.Cell オブジェクトに関連する方法についての情報を提供します。</description>
+    <screenshot src="images/clear.png" />
+    <codeSamples><![CDATA[
+<!doctype html>
+<html>
+<head>
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Combined Scripts -->
+    <script src="js/infragistics.core.js" type="text/javascript"></script>
+    <script src="js/infragistics.lob.js" type="text/javascript"></script>
+    <script type="text/javascript">
+        $.support.cors = true;                
+        $(function () {
+            var dataSource = new $.ig.OlapXmlaDataSource({
+                serverUrl: "http://sampledata.infragistics.com/olap/msmdpump.dll",
+                catalog: "Adventure Works DW Standard Edition",
+                cube: "Adventure Works",
+                rows: "[Date].[Calendar]",
+                measures: "[Measures].[Customer Count], [Measures].[Internet Order Count]"
+            });
+			
+            dataSource.initialize().done(function(metadataTree) {
+                // the result of the pre-loaded rows, columns, filters and measures is evaluated as part of initialization 
+                var result = dataSource.result();
+            
+                var viewSettings = {
+                    isParentInFrontForColumns: true,
+                    isParentInFrontForRows: true,
+                    compactRowHeaders: true,
+                    compactColumnHeaders: false
+                };
+            
+                var hasColumns = dataSource.columnAxis().length > 0;
+                var hasRows = dataSource.rowAxis().length > 0;
+
+                // create and initialize the table view
+                var tableView = new $.ig.OlapTableView(result, hasColumns, hasRows, viewSettings);
+                tableView.initialize();
+            
+                // obtain layout information about result's row and column headers and its data cells
+                var columnHeaders = this._tableView.columnHeaders();
+                var rowHeaders = this._tableView.rowHeaders();
+                var resultCells = tableView.resultCells();
+            });
+        });            
+    </script>
+</head>
+<body>
+</body>
+</html>    
+    ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <link title="igOlapXmlaDataSource の概要" src="http://jp.igniteui.com/help/igolapxmladatasource-overview" />
+      <link title="igOlapFlatDataSource の概要" src="http://jp.igniteui.com/help/igolapflatdatasource-overview" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <methods>
+    <method name="cellOrdinal">
+      <description>データ セルのグリッドに配置を決定するために使用されるこのセルのインデックスを返します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="number">セルのインデックス。</returns>
+    </method>
+    <method name="formattedValue">
+      <description>データ セルに表示される書式設定付きの値を返します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="string">データ セルに表示される書式設定付きの値。</returns>
+    </method>
+    <method name="resultCellIndex">
+      <description>$.ig.OlapResult オブジェクトの $.ig.Cell オブジェクトのインデックスを返します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="number">この結果セルが関連付ける $.ig.Cell オブジェクトのインデックス。</returns>
+    </method>
+    <method name="value">
+      <description>$.ig.Cell オブジェクトによって提供される値を返します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="object">データ セルの値。</returns>
+    </method>
+  </methods>
+</class>

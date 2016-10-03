@@ -1,0 +1,184 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.OpenPackagingNonConformanceReason" version="" isEnum="true">
+  <overview>
+    <description>Constants which identify the reason a IPackagePart was deemed
+    non-conformant during the conformance verification process.</description>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="conformant" type="ig.excel.OpenPackagingNonConformanceReason" isStatic="true" defValue="0">
+      <description>The IPackagePart conforms fully to the ECMA TC45 Open Packaging Conventions.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="contentTypeHasComments" type="ig.excel.OpenPackagingNonConformanceReason" isStatic="true" defValue="15">
+      <description>The package implementer shall require a content type that does not include comments
+    and the format designer shall specify such a content type. [M1.15]</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="contentTypeHasInvalidSyntax" type="ig.excel.OpenPackagingNonConformanceReason" isStatic="true" defValue="13">
+      <description>IPackage implementers shall only create and only recognize parts with a content type;
+    format designers shall specify a content type for each part included in the format.
+    Content types for package parts shall fit the definition and syntax for media types
+    as specified in RFC 2616, §3.7. [M1.13]</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="contentTypeHasInvalidWhitespace" type="ig.excel.OpenPackagingNonConformanceReason" isStatic="true" defValue="14">
+      <description>Content types shall not use linear white space either between the type and subtype or
+    between an attribute and its value. Content types also shall not have leading or
+    trailing white spaces. IPackage implementers shall create only such content types
+    and shall require such content types when retrieving a part from a package;
+    format designers shall specify only such content types for inclusion in the format. [M1.14]</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="contentTypeHasParameters" type="ig.excel.OpenPackagingNonConformanceReason" isStatic="true" defValue="16">
+      <description>IPackage implementers and format designers shall not create content types
+    with parameters for the package specific parts defined in this Open Packaging
+    specification and shall treat the presence of parameters in these content types
+    as an error. [M1.22]</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="contentTypeMissing" type="ig.excel.OpenPackagingNonConformanceReason" isStatic="true" defValue="2">
+      <description>The package implementer shall require a content type and
+    the format designer shall specify the content type. [M1.2], [M1.13]</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="couldNotGetPackagePart" type="ig.excel.OpenPackagingNonConformanceReason" isStatic="true" defValue="-1">
+      <description>The IPackage.GetPart method threw an exception.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="duplicateName" type="ig.excel.OpenPackagingNonConformanceReason" isStatic="true" defValue="12">
+      <description>Part name equivalence is determined by comparing part names as
+    case-insensitive ASCII strings. Packages shall not contain equivalent
+    part names and package implementers shall neither create nor recognize
+    packages with equivalent part names. [M1.12]</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="growthHintChanged" type="ig.excel.OpenPackagingNonConformanceReason" isStatic="true" defValue="17">
+      <description>If the package implementer specifies a growth hint, it is set when a
+    part is created and the package implementer shall not change the growth
+    hint after the part has been created. [M1.16]</description>
+      <remarks><![CDATA[<p class="body">The PackageConformanceManager does not verify this convention.</p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="nameDerivesFromExistingPartName" type="ig.excel.OpenPackagingNonConformanceReason" isStatic="true" defValue="11">
+      <description>A package implementer shall neither create nor recognize
+    a part with a part name derived from another part name by
+    appending segments to it. [M1.11]</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="nameDoesNotStartWithForwardSlash" type="ig.excel.OpenPackagingNonConformanceReason" isStatic="true" defValue="4">
+      <description>A part name shall start with a forward slash (“/”) character. [M1.4]</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="nameEndsWithForwardSlash" type="ig.excel.OpenPackagingNonConformanceReason" isStatic="true" defValue="5">
+      <description>A part name shall not have a forward slash as the last character. [M1.5]</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="nameMissing" type="ig.excel.OpenPackagingNonConformanceReason" isStatic="true" defValue="1">
+      <description>The package implementer shall require a part name. [M1.1]</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="relationshipIdInvalid" type="ig.excel.OpenPackagingNonConformanceReason" isStatic="true" defValue="22">
+      <description>The package implementer shall require that every Relationship element
+    has an Id attribute, the value of which is unique within the Relationships
+    part, and that the Id type is xsd:ID, the value of which conforms to the naming
+    restrictions for xsd:IDas described in the W3C Recommendation “XML Schema Part 2:
+    Datatypes.” [M1.26]</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="relationshipNameInvalid" type="ig.excel.OpenPackagingNonConformanceReason" isStatic="true" defValue="26">
+      <description>The package implementer shall name relationship parts according to the special
+    relationships part naming convention and require that parts with names that
+    conform to this naming convention have the content type for a Relationships
+    part. [M1.30]</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="relationshipTargetInvalid" type="ig.excel.OpenPackagingNonConformanceReason" isStatic="true" defValue="24">
+      <description>The package implementer shall require the Target attribute to be a URI
+    reference pointing to a target resource. The URI reference shall be a URI
+    or a relative reference. [M1.28]</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="relationshipTargetNotRelativeReference" type="ig.excel.OpenPackagingNonConformanceReason" isStatic="true" defValue="25">
+      <description>When set to Internal, the Target attribute shall be a relative reference and
+    that reference is interpreted relative to the “parent” part. For package
+    relationships, the package implementer shallresolve relative references in
+    the Target attribute against the pack URI that identifies the entire package
+    resource. [M1.29]</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="relationshipTargetsOtherRelationship" type="ig.excel.OpenPackagingNonConformanceReason" isStatic="true" defValue="21">
+      <description>The Relationships part shall not have relationships to any other part. IPackage
+    implementers shall enforce this requirement upon the attempt to create such a
+    relationship and shall treat any such relationship as invalid. [M1.25]</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="relationshipTypeInvalid" type="ig.excel.OpenPackagingNonConformanceReason" isStatic="true" defValue="23">
+      <description>The package implementer shall require the Type attribute to be a URI
+    that defines the role of the relationship and the format designer shall
+    specify such a Type. [M1.27]</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="segmentEmpty" type="ig.excel.OpenPackagingNonConformanceReason" isStatic="true" defValue="3">
+      <description>A part name shall not have empty segments. [M1.3]</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="segmentEndsWithDotCharacter" type="ig.excel.OpenPackagingNonConformanceReason" isStatic="true" defValue="9">
+      <description>A segment shall not end with a dot (“.”) character. [M1.9]</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="segmentHasNonPCharCharacters" type="ig.excel.OpenPackagingNonConformanceReason" isStatic="true" defValue="6">
+      <description>A segment shall not hold any characters other than pchar characters. [M1.6]</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="segmentHasPercentEncodedSlashCharacters" type="ig.excel.OpenPackagingNonConformanceReason" isStatic="true" defValue="7">
+      <description>A segment shall not contain percent-encoded forward slash (“/”),
+    or backward slash (“\”) characters. [M1.7]</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="segmentHasPercentEncodedUnreservedCharacters" type="ig.excel.OpenPackagingNonConformanceReason" isStatic="true" defValue="8">
+      <description>A segment shall not contain percent-encoded unreserved characters. [M1.8]</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="segmentMissingNonDotCharacter" type="ig.excel.OpenPackagingNonConformanceReason" isStatic="true" defValue="10">
+      <description>A segment shall include at least one non-dot character. [M1.10]</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="xmlContentDrawsOnUndefinedNamespace" type="ig.excel.OpenPackagingNonConformanceReason" isStatic="true" defValue="20">
+      <description>XML content shall not contain elements or attributes drawn from “xml” or “xsi”
+    namespaces unless they are explicitly defined in the XSD schema or by other means
+    described in this Open Packaging specification. IPackage implementers shall enforce
+    this requirement upon creation and retrieval of the XML content. [M1.21]</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="xmlContentInvalidForSchema" type="ig.excel.OpenPackagingNonConformanceReason" isStatic="true" defValue="19">
+      <description>XML content shall be valid against the corresponding XSD schema defined
+    in this Open Packaging specification. In particular, the XML content shall
+    not contain elements or attributes drawn from namespaces that are not explicitly
+    defined in the corresponding XSD unless the XSD allows elements or attributes drawn
+    from any namespace to be present in particular locations in the XML markup. IPackage
+    implementers  shall enforce this requirement upon creation and retrieval of the
+    XML content. [M1.20]</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="xmlEncodingUnsupported" type="ig.excel.OpenPackagingNonConformanceReason" isStatic="true" defValue="18">
+      <description>XML content shall be encoded using either UTF-8 or UTF-16.
+    If any part includes an encoding declaration, as defined in
+    §4.3.3 of the XML 1.0 specification, that declaration shall
+    not name any encoding other than UTF-8 or UTF-16. IPackage
+    implementers shall enforce this requirement upon creation
+    and retrieval of the XML content. [M1.17]</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

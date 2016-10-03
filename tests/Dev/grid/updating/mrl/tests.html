@@ -1,0 +1,882 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<link type="text/css" href="../../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.validator.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
+
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery/dist/jquery.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery-tmpl/jquery.tmpl.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery-ui/jquery-ui.js"></script>
+
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.dataSource-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.validator-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.editors-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.popover-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.notifier-en.js"></script>
+
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.templating.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.shared.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.popover.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.notifier.js"></script>
+
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.dataSource.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.framework.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.shared.js"></script>
+	<!--<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.updating.js"></script>-->
+	<!--<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.editors.js"></script>-->
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.updating.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.editors.js"></script>
+
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.js"></script>
+
+	<style type="text/css">
+		body {
+			font-size: 0.75em;
+		}
+	</style>
+
+	<script type="text/javascript">
+		var sourceData = {
+			"Products": [
+				{ "ProductID": 1, "UnitsInStock": 385, "ProductDescription": "hcupquwaf oh", "UnitPrice": 358.74353459046387, "DateAdded": "2004-06-20T20:18:20.469", InStock: true },
+				{ "ProductID": 2, "UnitsInStock": 602, "ProductDescription": "eliyoqfqfei", "UnitPrice": 140.2894189303226, "DateAdded": "2000-02-21T22:56:16.331", InStock: true },
+				{ "ProductID": 3, "UnitsInStock": 608, "ProductDescription": "vduejuievck", "UnitPrice": 567.43131092164253, "DateAdded": "2002-04-21T09:06:07.142", InStock: true },
+				{ "ProductID": 4, "UnitsInStock": 402, "ProductDescription": "kdargy", "UnitPrice": 785.99307722691128, "DateAdded": "2001-03-27T03:57:27.373", InStock: true },
+				{ "ProductID": 5, "UnitsInStock": 338, "ProductDescription": "wdilltsp", "UnitPrice": 157.42114473014192, "DateAdded": "2006-02-28T21:22:04.059", InStock: true }
+			]
+		};
+	</script>
+
+	<script type="text/javascript">
+		$(document).ready(function () {
+
+			function init() {
+				$("#grid1").igGrid({
+					dataSource: sourceData,
+					responseDataKey: "Products",
+					primaryKey: "ProductID",
+					autoCommit: true,
+					width: "700px",
+					height: "250px",
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "ID", key: "ProductID", dataType: "number", rowIndex: 0, columnIndex: 0, navigationIndex: 4 },
+						{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", rowIndex: 1, columnIndex: 0 },
+						{ headerText: "Product Description", key: "ProductDescription", dataType: "string", rowIndex: 1, columnIndex: 1, colSpan: 2, navigationIndex: 0 },
+						{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##", rowIndex: 0, columnIndex: 1 },
+						{ headerText: "Date Added", key: "DateAdded", dataType: "date", rowIndex: 0, columnIndex: 2, navigationIndex: 1 },
+						{ headerText: "In Stock", key: "InStock", dataType: "bool", rowIndex: 0, columnIndex: 3, rowSpan: 2 }
+					],
+					features: [
+						{
+							name: "Updating",
+							editMode: "dialog",
+							columnSettings: [
+								{
+									columnKey: "ProductID",
+									readOnly: true
+								}
+							]
+						}
+					]
+				});
+
+				$("#grid2").igGrid({
+					dataSource: sourceData,
+					responseDataKey: "Products",
+					primaryKey: "ProductID",
+					autoCommit: true,
+					width: "700px",
+					height: "250px",
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "ID", key: "ProductID", dataType: "number", rowIndex: 0, columnIndex: 0, navigationIndex: 5 },
+						{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", rowIndex: 1, columnIndex: 0, colSpan: 2, navigationIndex: 4 },
+						{ headerText: "Product Description", key: "ProductDescription", dataType: "string", rowIndex: 2, columnIndex: 0, colSpan: 3, navigationIndex: 3 },
+						{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##", rowIndex: 0, columnIndex: 1, colSpan: 3, navigationIndex: 2 },
+						{ headerText: "Date Added", key: "DateAdded", dataType: "date", rowIndex: 1, columnIndex: 2, colSpan: 2, navigationIndex: 1 },
+						{ headerText: "In Stock", key: "InStock", dataType: "bool", rowIndex: 2, columnIndex: 3, navigationIndex: 0 }
+					],
+					features: [
+						{
+							name: "Updating",
+							editMode: "dialog",
+							columnSettings: [
+								{
+									columnKey: "DateAdded",
+									readOnly: true
+								},
+								{
+									columnKey: "ProductDescription",
+									readOnly: true
+								}
+							]
+						}
+					]
+				});
+
+				$("#grid3").igGrid({
+					dataSource: sourceData,
+					responseDataKey: "Products",
+					primaryKey: "ProductID",
+					autoCommit: true,
+					width: "700px",
+					height: "500px",
+					autoGenerateColumns: false,
+					renderCheckboxes: true,
+					columns: [
+						{ headerText: "ID", key: "ProductID", dataType: "number", rowIndex: 0, columnIndex: 0, navigationIndex: 2 },
+						{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", rowIndex: 1, columnIndex: 0, navigationIndex: 4 },
+						{ headerText: "Product Description", key: "ProductDescription", dataType: "string", rowIndex: 2, columnIndex: 0, navigationIndex: 0 },
+						{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##", rowIndex: 3, columnIndex: 0 },
+						{ headerText: "Date Added", key: "DateAdded", dataType: "date", rowIndex: 4, columnIndex: 0 },
+						{ headerText: "In Stock", key: "InStock", dataType: "bool", rowIndex: 0, columnIndex: 1, rowSpan: 5 }
+					],
+					features: [
+						{
+							name: "Updating",
+							editMode: "dialog"
+						}
+					]
+				});
+			}
+
+			module("igGridUpdating Multi-Row-Layout", {
+				setup: function () {
+					init();
+				},
+				teardown: function () {
+					$("#grid1").igGrid("destroy");
+					$("#grid2").igGrid("destroy");
+					$("#grid3").igGrid("destroy");
+				}
+			});
+
+			var testId_1 = "Test 1 - Add row correct rendering (dom, colspan)";
+			var testId_2 = "Test 2 - New row correct rendering (dom)";
+			var testId_3 = "Test 3 - Delete row button position";
+			var testId_41 = "Test 4.1 - Updating mode 'dialog' add row";
+			var testId_42 = "Test 4.2 - Updating mode 'dialog' edit row";
+			var testId_51 = "Test 5.1 - API tests setCellValue";
+			var testId_52 = "Test 5.2 - API tests updateRow";
+			var testId_53 = "Test 5.3 - API tests addRow";
+			var testId_54 = "Test 5.4 - API tests deleteRow";
+			// 16.2 + only
+			var testId_61 = "Test 6.1 - Edit mode row update test";
+			var testId_62 = "Test 6.2 - Edit mode row add row test";
+			var testId_63 = "Test 6.3 - Edit mode cell update row test";
+			var testId_64 = "Test 6.4 - Edit mode cell add row test";
+			var testId_71 = "Test 7.1 - Edit mode row add row navigation test";
+			var testId_72 = "Test 7.2 - Edit mode row update row navigation test";
+			var testId_73 = "Test 7.3 - Edit mode cell update cell navigation test";
+
+			// helper vars for layout checks
+			var rm1 = [
+				[
+					{ key: "ProductID", ro: true },
+					{ key: "UnitPrice", ro: false },
+					{ key: "DateAdded", ro: false },
+					{ key: "InStock", ro: false, rowSpan: 2 }
+				],
+				[
+					{ key: "UnitsInStock", ro: false },
+					{ key: "ProductDescription", ro: false, colSpan: 2 }
+				]
+			], rm2 = [
+				[
+					{ key: "ProductID", ro: false },
+					{ key: "UnitPrice", ro: false, colSpan: 3 }
+				],
+				[
+					{ key: "UnitsInStock", ro: false, colSpan: 2 },
+					{ key: "DateAdded", ro: true, colSpan: 2 }
+				],
+				[
+					{ key: "ProductDescription", ro: true, colSpan: 3 },
+					{ key: "InStock", ro: false }
+				]
+			], rm3 = [
+				[
+					{ key: "ProductID", ro: false },
+					{ key: "InStock", ro: false, rowSpan: 5 }
+				],
+				[
+					{ key: "UnitsInStock", ro: false }
+				],
+				[
+					{ key: "ProductDescription", ro: false }
+				],
+				[
+					{ key: "UnitPrice", ro: false }
+				],
+				[
+					{ key: "DateAdded", ro: false }
+				]
+			];
+
+			// Test 1: Add row correct rendering (dom, colspan)
+			test(testId_1, 18, function () {
+				var ar1 = $("#grid1").igGrid("headersTable").find("[data-add-row]"),
+					ar2 = $("#grid2").igGrid("headersTable").find("[data-add-row]"),
+					ar3 = $("#grid3").igGrid("headersTable").find("[data-add-row]");
+				// check for correct colspan which is 4 for grid1, 4 for grid2 and 2 for grid3
+				equal(ar1.children().first().attr("colspan"), "4", "The colspan for grid1 is correct.");
+				equal(ar2.children().first().attr("colspan"), "4", "The colspan for grid2 is correct.");
+				equal(ar3.children().first().attr("colspan"), "2", "The colspan for grid3 is correct.");
+				// ensure the basic integrity of the add row rendering (mostly redundant but w/e)
+				ok(ar1.children().length === 1, "The add new row has only one child.");
+				ok(ar2.children().length === 1, "The add new row has only one child.");
+				ok(ar3.children().length === 1, "The add new row has only one child.");
+				ok(ar1.children().first().hasClass("ui-iggrid-addrow"), "The add new row has only one child.");
+				ok(ar2.children().first().hasClass("ui-iggrid-addrow"), "The add new row has only one child.");
+				ok(ar3.children().first().hasClass("ui-iggrid-addrow"), "The add new row has only one child.");
+				ok(ar1.children().first().find("span").length === 2, "The add new row td has two spans.");
+				ok(ar2.children().first().find("span").length === 2, "The add new row td has two spans.");
+				ok(ar3.children().first().find("span").length === 2, "The add new row td has two spans.");
+				ok(ar1.children().first().find("span").eq(0).hasClass("ui-iggrid-addrowicon"), "The add new row has the plus icon.");
+				ok(ar2.children().first().find("span").eq(0).hasClass("ui-iggrid-addrowicon"), "The add new row has the plus icon.");
+				ok(ar3.children().first().find("span").eq(0).hasClass("ui-iggrid-addrowicon"), "The add new row has the plus icon.");
+				ok(ar1.children().first().find("span").eq(1).text() === "Add new row", "The add new row has the correct label.");
+				ok(ar2.children().first().find("span").eq(1).text() === "Add new row", "The add new row has the correct label.");
+				ok(ar3.children().first().find("span").eq(1).text() === "Add new row", "The add new row has the correct label.");
+			});
+
+			// Test 2: New row correct rendering (dom)
+			test(testId_2, 85, function () {
+				var nr1 = $("#grid1").igGrid("headersTable").find("[data-new-row]"),
+					nr2 = $("#grid2").igGrid("headersTable").find("[data-new-row]"),
+					nr3 = $("#grid3").igGrid("headersTable").find("[data-new-row]");
+				// based on the layout of described in the rm variables we'll compare the position and
+				// size of each cell in the new row and the count of rows
+				compareLayout(nr1, rm1);
+				compareLayout(nr2, rm2);
+				compareLayout(nr3, rm3);
+			});
+
+			// Test 3: Delete row button position
+			test(testId_3, 6, function () {
+				var db1 = $("#grid1_container").find(".ui-iggrid-deletebutton"),
+					db2 = $("#grid2_container").find(".ui-iggrid-deletebutton"),
+					db3 = $("#grid3_container").find(".ui-iggrid-deletebutton"),
+					c1 = $("td[aria-describedby='grid1_UnitPrice']").eq(1),
+					c2 = $("td[aria-describedby='grid2_UnitsInStock']").eq(2),
+					c3 = $("td[aria-describedby='grid3_UnitPrice']").eq(3),
+					rowGrp1, rowGrp2, rowGrp3, y;
+				// first check for positioning - has to be in the middle of the record grp - we'll give it some pixels leeway
+				// grid1
+				c1.mouseenter();
+				// visibility
+				ok(db1.is(":visible"), "After mouseover the delete button shows");
+				// position
+				rowGrp1 = $("#grid1").igGrid("rowById", 1);
+				y = rowGrp1.first().position().top +
+					((rowGrp1.last().position().top + rowGrp1.last().outerHeight() - rowGrp1.first().position().top) / 2) -
+					db1.outerHeight() / 2;
+				ok(Math.abs(db1.position().top - y) < 2, "The delete button is positioned correctly");
+				// grid2
+				c2.mouseenter();
+				// visibility
+				ok(db2.is(":visible"), "After mouseover the delete button shows");
+				// position
+				rowGrp2 = $("#grid2").igGrid("rowById", 2);
+				y = rowGrp2.first().position().top +
+					((rowGrp2.last().position().top + rowGrp2.last().outerHeight() - rowGrp2.first().position().top) / 2) -
+					db2.outerHeight() / 2;
+				ok(Math.abs(db2.position().top - y) < 2, "The delete button is positioned correctly");
+				// grid3
+				c3.mouseenter();
+				// visibility
+				ok(db3.is(":visible"), "After mouseover the delete button shows");
+				// position
+				rowGrp3 = $("#grid3").igGrid("rowById", 3);
+				y = rowGrp3.first().position().top +
+					((rowGrp3.last().position().top + rowGrp3.last().outerHeight() - rowGrp3.first().position().top) / 2) -
+					db3.outerHeight() / 2;
+				ok(Math.abs(db3.position().top - y) < 2, "The delete button is positioned correctly");
+			});
+
+			// Test 4.1: Updating mode 'dialog' add row
+			asyncTest(testId_41, 108, function () {
+				var nr1, nr2, nr3;
+				// grid 1
+				$("#grid1").igGridUpdating("startAddRowEdit");
+				setTimeout(function () {
+					// check if editing started
+					ok($("#grid1").igGridUpdating("isEditing"), "Editing started after API call.");
+					ok($("#grid1_container div[role='dialog']").is(":visible"), "The dialog is shown after API start edit call for add new row.");
+					// change state
+					$("#grid1").igGridUpdating("editorForKey", "UnitsInStock").igNumericEditor("value", 1111);
+					$("#grid1").igGridUpdating("endEdit", true);
+					nr1 = $("#grid1").igGrid("rowById", 6);
+					compareLayout(nr1, rm1);
+					compareVals({
+						"ProductID": 6,
+						"UnitsInStock": 1111,
+						"ProductDescription": null,
+						"UnitPrice": null,
+						"DateAdded": null,
+						"InStock": false
+					}, nr1, "grid1");
+					// grid 2
+					$("#grid2").igGridUpdating("startAddRowEdit");
+					setTimeout(function () {
+						// check if editing started
+						ok($("#grid2").igGridUpdating("isEditing"), "Editing started after API call.");
+						ok($("#grid2_container div[role='dialog']").is(":visible"), "The dialog is shown after API start edit call for add new row.");
+						// change state
+						$("#grid2").igGridUpdating("editorForKey", "UnitsInStock").igNumericEditor("value", 1111);
+						$("#grid2").igGridUpdating("endEdit", true);
+						nr2 = $("#grid2").igGrid("rowById", 6);
+						compareLayout(nr2, rm2);
+						compareVals({
+							"ProductID": 6,
+							"UnitsInStock": 1111,
+							"ProductDescription": null,
+							"UnitPrice": null,
+							"DateAdded": null,
+							"InStock": false
+						}, nr2, "grid2");
+						// grid 3
+						$("#grid3").igGridUpdating("startAddRowEdit");
+						setTimeout(function () {
+							// check if editing started
+							start();
+							ok($("#grid3").igGridUpdating("isEditing"), "Editing started after API call.");
+							ok($("#grid3_container div[role='dialog']").is(":visible"), "The dialog is shown after API start edit call for add new row.");
+							// change state
+							$("#grid3").igGridUpdating("editorForKey", "UnitsInStock").igNumericEditor("value", 1111);
+							$("#grid3").igGridUpdating("endEdit", true);
+							nr3 = $("#grid3").igGrid("rowById", 6);
+							compareLayout(nr3, rm3);
+							compareVals({
+								"ProductID": 6,
+								"UnitsInStock": 1111,
+								"ProductDescription": null,
+								"UnitPrice": null,
+								"DateAdded": null,
+								"InStock": false
+							}, nr3, "grid3");
+						}, 500);
+					}, 500);
+				}, 500);
+			});
+
+			// Test 4.2: Updating mode 'dialog' edit row
+			asyncTest(testId_42, 108, function () {
+				var nr1, nr2, nr3;
+				// grid 1
+				$("#grid1").igGridUpdating("startEdit", 1);
+				setTimeout(function () {
+					// check if editing started
+					ok($("#grid1").igGridUpdating("isEditing"), "Editing started after API call.");
+					ok($("#grid1_container div[role='dialog']").is(":visible"), "The dialog is shown after API start edit call for add new row.");
+					// change state
+					$("#grid1").igGridUpdating("editorForKey", "UnitsInStock").igNumericEditor("value", 1111);
+					$("#grid1").igGridUpdating("endEdit", true);
+					nr1 = $("#grid1").igGrid("rowById", 1);
+					compareLayout(nr1, rm1);
+					compareVals({
+						"ProductID": 1,
+						"UnitsInStock": 1111,
+						"ProductDescription": "hcupquwaf oh",
+						"UnitPrice": 358.74,
+						"DateAdded": "6/20/2004",
+						InStock: true
+					}, nr1, "grid1");
+					// grid 2
+					$("#grid2").igGridUpdating("startEdit", 2);
+					setTimeout(function () {
+						// check if editing started
+						ok($("#grid2").igGridUpdating("isEditing"), "Editing started after API call.");
+						ok($("#grid2_container div[role='dialog']").is(":visible"), "The dialog is shown after API start edit call for add new row.");
+						// change state
+						$("#grid2").igGridUpdating("editorForKey", "UnitsInStock").igNumericEditor("value", 1111);
+						$("#grid2").igGridUpdating("endEdit", true);
+						nr2 = $("#grid2").igGrid("rowById", 2);
+						compareLayout(nr2, rm2);
+						compareVals({
+							"ProductID": 2,
+							"UnitsInStock": 1111,
+							"ProductDescription": "eliyoqfqfei",
+							"UnitPrice": 140.28,
+							"DateAdded": "2/22/2000",
+							InStock: true
+						}, nr2, "grid2");
+						// grid 3
+						$("#grid3").igGridUpdating("startEdit", 5);
+						setTimeout(function () {
+							// check if editing started
+							start();
+							ok($("#grid3").igGridUpdating("isEditing"), "Editing started after API call.");
+							ok($("#grid3_container div[role='dialog']").is(":visible"), "The dialog is shown after API start edit call for add new row.");
+							// change state
+							$("#grid3").igGridUpdating("editorForKey", "UnitsInStock").igNumericEditor("value", 1111);
+							$("#grid3").igGridUpdating("endEdit", true);
+							nr3 = $("#grid3").igGrid("rowById", 5);
+							compareLayout(nr3, rm3);
+							compareVals({
+								"ProductID": 5,
+								"UnitsInStock": 1111,
+								"ProductDescription": "wdilltsp",
+								"UnitPrice": 157.42,
+								"DateAdded": "2/28/2006",
+								InStock: true
+							}, nr3, "grid3");
+						}, 500);
+					}, 500);
+				}, 500);
+			});
+
+			// Test 5.1: API tests setCellValue
+			test(testId_51, 112, function () {
+				var i, nr1, nr2, nr3;
+				$("#grid1").igGrid("option", "autoCommit", false);
+				$("#grid2").igGrid("option", "autoCommit", false);
+				$("#grid3").igGrid("option", "autoCommit", false);
+				// test setCellValue - (rowId, colKey, value)
+				$("#grid1").igGridUpdating("setCellValue", 1, "UnitsInStock", 1111);
+				$("#grid2").igGridUpdating("setCellValue", 2, "UnitsInStock", 1111);
+				$("#grid3").igGridUpdating("setCellValue", 5, "ProductDescription", "changed");
+				// we'll check if the layout remains, the modified styles and the values
+				nr1 = $("#grid1").igGrid("rowById", 1);
+				compareLayout(nr1, rm1);
+				compareVals({
+					"ProductID": 1,
+					"UnitsInStock": 1111,
+					"ProductDescription": "hcupquwaf oh",
+					"UnitPrice": 358.74,
+					"DateAdded": "6/20/2004",
+					InStock: true
+				}, nr1, "grid1");
+				for (i = 0; i < nr1.length; i++) {
+					ok(nr1.eq(i).hasClass("ui-iggrid-modifiedrecord"), "The row has applied modified record style.");
+				}
+				nr2 = $("#grid2").igGrid("rowById", 2);
+				compareLayout(nr2, rm2);
+				compareVals({
+					"ProductID": 2,
+					"UnitsInStock": 1111,
+					"ProductDescription": "eliyoqfqfei",
+					"UnitPrice": 140.29,
+					"DateAdded": "2/22/2000",
+					InStock: true
+				}, nr2, "grid2");
+				for (i = 0; i < nr2.length; i++) {
+					ok(nr2.eq(i).hasClass("ui-iggrid-modifiedrecord"), "The row has applied modified record style.");
+				}
+				nr3 = $("#grid3").igGrid("rowById", 5);
+				compareLayout(nr3, rm3);
+				compareVals({
+					"ProductID": 5,
+					"UnitsInStock": 338,
+					"ProductDescription": "changed",
+					"UnitPrice": 157.42,
+					"DateAdded": "2/28/2006",
+					InStock: true
+				}, nr3, "grid3");
+				for (i = 0; i < nr3.length; i++) {
+					ok(nr3.eq(i).hasClass("ui-iggrid-modifiedrecord"), "The row has applied modified record style.");
+				}
+			});
+
+			// Test 5.2 - API tests updateRow
+			test(testId_52, 112, function () {
+				var i, nr1, nr2, nr3;
+				$("#grid1").igGrid("option", "autoCommit", false);
+				$("#grid2").igGrid("option", "autoCommit", false);
+				$("#grid3").igGrid("option", "autoCommit", false);
+				// test updateRow - (rowId, values)
+				$("#grid1").igGridUpdating("updateRow", 1, { "UnitsInStock": 1111, "ProductDescription": "changed" });
+				$("#grid2").igGridUpdating("updateRow", 2, { "UnitsInStock": 1111, "ProductDescription": "changed" });
+				$("#grid3").igGridUpdating("updateRow", 5, { "UnitsInStock": 1111, "ProductDescription": "changed" });
+				// we'll check if the layout remains, the modified styles and the values
+				nr1 = $("#grid1").igGrid("rowById", 1);
+				compareLayout(nr1, rm1);
+				compareVals({
+					"ProductID": 1,
+					"UnitsInStock": 1111,
+					"ProductDescription": "changed",
+					"UnitPrice": 358.74,
+					"DateAdded": "6/20/2004",
+					InStock: true
+				}, nr1, "grid1");
+				for (i = 0; i < nr1.length; i++) {
+					ok(nr1.eq(i).hasClass("ui-iggrid-modifiedrecord"), "The row has applied modified record style.");
+				}
+				nr2 = $("#grid2").igGrid("rowById", 2);
+				compareLayout(nr2, rm2);
+				compareVals({
+					"ProductID": 2,
+					"UnitsInStock": 1111,
+					"ProductDescription": "changed",
+					"UnitPrice": 140.29,
+					"DateAdded": "2/22/2000",
+					InStock: true
+				}, nr2, "grid2");
+				for (i = 0; i < nr2.length; i++) {
+					ok(nr2.eq(i).hasClass("ui-iggrid-modifiedrecord"), "The row has applied modified record style.");
+				}
+				nr3 = $("#grid3").igGrid("rowById", 5);
+				compareLayout(nr3, rm3);
+				compareVals({
+					"ProductID": 5,
+					"UnitsInStock": 1111,
+					"ProductDescription": "changed",
+					"UnitPrice": 157.42,
+					"DateAdded": "2/28/2006",
+					InStock: true
+				}, nr3, "grid3");
+				for (i = 0; i < nr3.length; i++) {
+					ok(nr3.eq(i).hasClass("ui-iggrid-modifiedrecord"), "The row has applied modified record style.");
+				}
+			});
+
+			// Test 5.3 - API tests addRow
+			test(testId_53, 112, function () {
+				var i, nr1, nr2, nr3, rec;
+				$("#grid1").igGrid("option", "autoCommit", false);
+				$("#grid2").igGrid("option", "autoCommit", false);
+				$("#grid3").igGrid("option", "autoCommit", false);
+				// new rec
+				rec = {
+					"ProductID": 10,
+					"UnitsInStock": 1000,
+					"ProductDescription": "new",
+					"UnitPrice": 140.29,
+					"DateAdded": new Date(2010, 11, 12, 12, 0, 0, 0),
+					InStock: false
+				};
+				cr = {
+					"ProductID": 10,
+					"UnitsInStock": 1000,
+					"ProductDescription": "new",
+					"UnitPrice": 140.29,
+					"DateAdded": "12/12/2010",
+					InStock: false
+				}
+				// test addRow - (values)
+				$("#grid1").igGridUpdating("addRow", rec);
+				$("#grid2").igGridUpdating("addRow", rec);
+				$("#grid3").igGridUpdating("addRow", rec);
+				// we'll check if the layout remains, the modified styles and the values
+				nr1 = $("#grid1").igGrid("rowById", 10);
+				compareLayout(nr1, rm1);
+				compareVals(cr, nr1, "grid1");
+				for (i = 0; i < nr1.length; i++) {
+					ok(nr1.eq(i).hasClass("ui-iggrid-modifiedrecord"), "The row has applied modified record style.");
+				}
+				nr2 = $("#grid2").igGrid("rowById", 10);
+				compareLayout(nr2, rm2);
+				compareVals(cr, nr2, "grid2");
+				for (i = 0; i < nr2.length; i++) {
+					ok(nr2.eq(i).hasClass("ui-iggrid-modifiedrecord"), "The row has applied modified record style.");
+				}
+				nr3 = $("#grid3").igGrid("rowById", 10);
+				compareLayout(nr3, rm3);
+				compareVals(cr, nr3, "grid3");
+				for (i = 0; i < nr3.length; i++) {
+					ok(nr3.eq(i).hasClass("ui-iggrid-modifiedrecord"), "The row has applied modified record style.");
+				}
+			});
+
+			// Test 5.4 - API tests deleteRow
+			test(testId_54, 94, function () {
+				var i, nr1, nr2, nr3;
+				$("#grid1").igGrid("option", "autoCommit", false);
+				$("#grid2").igGrid("option", "autoCommit", false);
+				$("#grid3").igGrid("option", "autoCommit", false);
+				// test deleteRow - (rowId)
+				$("#grid1").igGridUpdating("deleteRow", 1);
+				$("#grid2").igGridUpdating("deleteRow", 2);
+				$("#grid3").igGridUpdating("deleteRow", 5);
+				nr1 = $("#grid1").igGrid("rowById", 1);
+				compareLayout(nr1, rm1);
+				for (i = 0; i < nr1.length; i++) {
+					ok(nr1.eq(i).hasClass("ui-iggrid-deletedrecord"), "The row has applied deleted record style.");
+				}
+				nr2 = $("#grid2").igGrid("rowById", 2);
+				compareLayout(nr2, rm2);
+				for (i = 0; i < nr1.length; i++) {
+					ok(nr2.eq(i).hasClass("ui-iggrid-deletedrecord"), "The row has applied deleted record style.");
+				}
+				nr3 = $("#grid3").igGrid("rowById", 5);
+				compareLayout(nr3, rm3);
+				for (i = 0; i < nr3.length; i++) {
+					ok(nr3.eq(i).hasClass("ui-iggrid-deletedrecord"), "The row has applied deleted record style.");
+				}
+			});
+
+			// Test 6.1 - Interaction edit mode row (update)
+			test(testId_61, 27, function () {
+				var grids = [ $("#grid1"), $("#grid2"), $("#grid3") ], grid, i, row;
+				for (i = 0; i < grids.length; i++) {
+					grid = grids[i];
+					grid.igGridUpdating("option", "editMode", "row");
+					// start edit
+					grid.igGridUpdating("startEdit", 1);
+					row = grid.igGrid("rowById", 1);
+					ok(grid.igGridUpdating("isEditing"), "The grid should be in edit mode");
+					// ensure the edit mode by checking all cells for edit-mode classes
+					checkRowInEditMode(row);
+					// update a value
+					grid.igGridUpdating("editorForKey", "UnitPrice").igNumericEditor("value", 1000000);
+					grid.igGridUpdating("endEdit", true, true);
+					// ui updated
+					equal(row.children("[aria-describedby$='UnitPrice']").text(), "1,000,000", "The value of the correct cell is rerendered with the correct value");
+					// ds updated
+					equal(grid.data("igGrid").dataSource.findRecordByKey(1)["UnitPrice"], 1000000, "The value of the correct property is updated with the correct value");
+				}
+			});
+
+			// Test 6.2 - Interaction edit mode row (add row)
+			test(testId_62, 30, function () {
+				var grids = [ $("#grid1"), $("#grid2"), $("#grid3") ], grid, i, row;
+				for (i = 0; i < grids.length; i++) {
+					grid = grids[i];
+					grid.igGridUpdating("option", "editMode", "row");
+					// start edit
+					grid.igGridUpdating("startAddRowEdit", 1);
+					row = grid.igGrid("headersTable").find("[data-new-row]");
+					ok(grid.igGridUpdating("isEditing"), "The grid should be in edit mode");
+					ok(row.is(":visible"), "The new row should be visible");
+					// ensure the edit mode by checking all cells for edit-mode classes
+					checkRowInEditMode(row);
+					// update a value
+					grid.igGridUpdating("editorForKey", "UnitPrice").igNumericEditor("value", 1000000);
+					grid.igGridUpdating("endEdit", true, true);
+					// ui updated
+					row = grid.igGrid("rowById", 6);
+					equal(row.children("[aria-describedby$='UnitPrice']").text(), "1,000,000", "The value of the correct cell is rerendered with the correct value");
+					// ds updated
+					equal(grid.data("igGrid").dataSource.findRecordByKey(6)["UnitPrice"], 1000000, "The value of the correct property is updated with the correct value");
+				}
+			});
+
+			// Test 6.3 - Interaction edit mode cell (update)
+			test(testId_63, 12, function () {
+				var grids = [ $("#grid1"), $("#grid2"), $("#grid3") ], grid, i, cell;
+				for (i = 0; i < grids.length; i++) {
+					grid = grids[i];
+					grid.igGridUpdating("option", "editMode", "cell");
+					// start edit
+					grid.igGridUpdating("startEdit", 1, "UnitPrice");
+					cell = grid.igGrid("cellById", 1, "UnitPrice");
+					ok(grid.igGridUpdating("isEditing"), "The grid should be in edit mode");
+					// ensure the edit mode by checking the cell
+					ok(cell.hasClass("ui-iggrid-editingcell"), "The cell is in edit mode."); 
+					// update a value
+					grid.igGridUpdating("editorForKey", "UnitPrice").igNumericEditor("value", 1000000);
+					grid.igGridUpdating("endEdit", true, true);
+					// ui updated
+					equal(cell.text(), "1,000,000", "The value of the correct cell is rerendered with the correct value");
+					// ds updated
+					equal(grid.data("igGrid").dataSource.findRecordByKey(1)["UnitPrice"], 1000000, "The value of the correct property is updated with the correct value");
+				}
+			});
+
+			// Test 6.4 - Interaction edit mode cell (add row)
+			test(testId_64, 30, function () {
+				var grids = [ $("#grid1"), $("#grid2"), $("#grid3") ], grid, i, row;
+				for (i = 0; i < grids.length; i++) {
+					grid = grids[i];
+					grid.igGridUpdating("option", "editMode", "cell");
+					// start edit
+					grid.igGridUpdating("startAddRowEdit", 1);
+					row = grid.igGrid("headersTable").find("[data-new-row]");
+					ok(grid.igGridUpdating("isEditing"), "The grid should be in edit mode");
+					ok(row.is(":visible"), "The new row should be visible");
+					// ensure the edit mode by checking all cells for edit-mode classes
+					checkRowInEditMode(row);
+					// update a value
+					grid.igGridUpdating("editorForKey", "UnitPrice").igNumericEditor("value", 1000000);
+					grid.igGridUpdating("endEdit", true, true);
+					// ui updated
+					row = grid.igGrid("rowById", 6);
+					equal(row.children("[aria-describedby$='UnitPrice']").text(), "1,000,000", "The value of the correct cell is rerendered with the correct value");
+					// ds updated
+					equal(grid.data("igGrid").dataSource.findRecordByKey(6)["UnitPrice"], 1000000, "The value of the correct property is updated with the correct value");
+				}
+			});
+
+			// Test 7.1 - Navigation test for add row
+			asyncTest(testId_71, 3, function () {
+				var grid = $("#grid1"), editor;
+				grid.igGridUpdating("option", "editMode", "row");
+				grid.igGridUpdating("startAddRowEdit");
+				setTimeout(function () {
+					// check initial focus to be the navIndex 0
+					editor = grid.igGridUpdating("editorForKey", "ProductDescription");
+					ok(editor.igTextEditor("hasFocus"), "The correct cell has focus.");
+					// tab right once
+					emulateNavigation(editor, "tab", false);
+					setTimeout(function () {
+						// check next focus
+						editor = grid.igGridUpdating("editorForKey", "DateAdded");
+						ok(editor.igDateEditor("hasFocus"), "The correct cell has focus.");
+						emulateNavigation(editor, "enter", false);
+						// just check if a row is added
+						setTimeout(function () {
+							start();
+							equal(grid.igGrid("rows").length, 12, "The row is added on Enter");
+						}, 100);
+					}, 100);
+				}, 100);
+			});
+
+			// Test 7.2 - Navigation test for update row
+			asyncTest(testId_72, 5, function () {
+				var grid = $("#grid1"), editor;
+				grid.igGridUpdating("option", "editMode", "row");
+				grid.igGridUpdating("option", "showDoneCancelButtons", false);
+				grid.igGridUpdating("startEdit", 1, "ProductDescription");
+				setTimeout(function () {
+					// check initial focus to be the navIndex 0
+					editor = grid.igGridUpdating("editorForKey", "ProductDescription");
+					ok(editor.igTextEditor("hasFocus"), "The correct cell has focus.");
+					// tab right once
+					emulateNavigation(editor, "tab", false);
+					setTimeout(function () {
+						// check next focus
+						editor = grid.igGridUpdating("editorForKey", "DateAdded");
+						ok(editor.igDateEditor("hasFocus"), "The correct cell has focus.");
+						// enter down once
+						emulateNavigation(editor, "enter", false);
+						setTimeout(function () {
+							// editor should still have focus
+							ok(editor.igDateEditor("hasFocus"), "The correct cell has focus.");
+							equal(editor.closest("tr").attr("data-id"), "2", "The edited row has changed correctly.");
+							// tab left once
+							emulateNavigation(editor, "tab", true);
+							setTimeout(function () {
+								start();
+								editor = grid.igGridUpdating("editorForKey", "ProductDescription");
+								ok(editor.igTextEditor("hasFocus"), "The correct cell has focus.");
+							}, 100);
+						}, 100);
+					}, 100);
+				}, 100);
+			});
+
+			// Test 7.3 - Navigation test for update cell
+			asyncTest(testId_73, 5, function () {
+				var grid = $("#grid1"), editor;
+				grid.igGridUpdating("option", "editMode", "cell");
+				grid.igGridUpdating("startEdit", 1, "ProductDescription");
+				setTimeout(function () {
+					// check initial focus to be the navIndex 0
+					editor = grid.igGridUpdating("editorForKey", "ProductDescription");
+					ok(editor.igTextEditor("hasFocus"), "The correct cell has focus.");
+					// tab right once
+					emulateNavigation(editor, "tab", false);
+					setTimeout(function () {
+						// check next focus
+						editor = grid.igGridUpdating("editorForKey", "DateAdded");
+						ok(editor.igDateEditor("hasFocus"), "The correct cell has focus.");
+						// enter down once
+						emulateNavigation(editor, "enter", false);
+						setTimeout(function () {
+							// editor should still have focus
+							ok(editor.igDateEditor("hasFocus"), "The correct cell has focus.");
+							equal(editor.closest("tr").attr("data-id"), "2", "The edited row has changed correctly.");
+							// tab left once
+							emulateNavigation(editor, "tab", true);
+							setTimeout(function () {
+								start();
+								editor = grid.igGridUpdating("editorForKey", "ProductDescription");
+								ok(editor.igTextEditor("hasFocus"), "The correct cell has focus.");
+							}, 100);
+						}, 100);
+					}, 100);
+				}, 100);
+			});
+
+			function compareLayout(rows, layout) {
+				var i, cell, lc;
+				// check rows count
+				equal(rows.length, layout.length, "The layout has the same length as the the rows rendered.");
+				// for each row start checking cells
+				for (i = 0; i < layout.length; i++) {
+					// check cells count
+					equal(rows.eq(i).children().length, layout[i].length, "The layout for row " + i + " has the same length as the cells rendered.");
+					for (j = 0; j < layout[i].length; j++) {
+						cell = rows.eq(i).children().eq(j);
+						lc = layout[i][j];
+						// for each cell we check rowspan, colspan and readonly ARIA attr and
+						// describedby since this will most likely be needed anyway
+						ok(cell.attr("aria-describedby").endsWith(lc.key), "ARIA-describedby attr set properly for col " + lc.key);
+						equal(cell.attr("colspan"), lc.colSpan ? String(lc.colSpan) : "1", "colspan attr set properly for col " + lc.key);
+						equal(cell.attr("rowspan"), lc.rowSpan ? String(lc.rowSpan) : "1", "rowspan attr set properly for col " + lc.key);
+						equal(cell.attr("aria-readonly"), String(lc.ro), "readOnly attr set properly for col " + lc.key);
+					}
+				}
+			}
+
+			function compareVals(vals, rowGrp, gridId) {
+				var sr;
+				for (key in vals) {
+					if (vals.hasOwnProperty(key)) {
+						if ($.type(vals[key]) === "boolean" && $("#" + gridId).igGrid("option", "renderCheckboxes")) {
+							// checkboxes are a bit harder to check, we can skip them
+							continue;
+						} else if (vals[key] === null) {
+							sr = "&nbsp;";
+						} else {
+							sr = String(vals[key]);
+						}
+						equal(sr, rowGrp.find("[aria-describedby='" + gridId + "_" + key + "']").html(),
+							"The correct value " + vals[key] + " is rendered for the correct cell " + key);
+					}
+				}
+
+			}
+
+			function checkRowInEditMode(row) {
+				var i, j, cell;
+				for (i = 0; i < row.length; i++) {
+					for (j = 0; j < row.eq(i).children().length; j++) {
+						cell = row.eq(i).children().eq(j);
+						ok(cell.hasClass("ui-iggrid-editingcell") || cell.attr("aria-readOnly") === "true", "The cell is either in edit mode or is read-only."); 
+					}
+				}
+			}
+
+			function emulateNavigation(editor, button, shift) {
+				var keyDown = jQuery.Event("keydown"), data = editor.data();
+				keyDown.shiftKey = shift;
+				keyDown.keyCode = button === "enter" ? $.ui.keyCode.ENTER : $.ui.keyCode.TAB;
+				for (key in data) {
+					if (data.hasOwnProperty(key)) {
+						if (data[key]._editorInput) {
+							data[key]._editorInput.trigger(keyDown);
+						}
+					}
+				}
+			}
+		});
+	</script>
+</head>
+<body>
+	<div style="float: right; width: 400px; overflow: auto;">
+		<h1 id="qunit-header">Test results</h1>
+		<h2 id="qunit-banner"></h2>
+		<h2 id="qunit-userAgent"></h2>
+		<ol id="qunit-tests"></ol>
+	</div>
+	<div style="float: left;">
+		<p>MRL Style 1</p>
+		<table id="grid1"></table>
+		<p>MRL Style 2</p>
+		<table id="grid2"></table>
+		<p>MRL Style 3</p>
+		<table id="grid3"></table>
+	</div>
+</body>
+</html>

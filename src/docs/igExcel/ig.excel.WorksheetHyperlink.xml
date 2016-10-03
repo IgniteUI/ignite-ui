@@ -1,0 +1,390 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorksheetHyperlink" version="">
+  <overview>
+    <description>Represents a hyperlink for a cell or region.</description>
+    <seealsos>
+      <seealso type="ig.excel.Worksheet" method="hyperlinks" overloadId="0" />
+      <seealso type="ig.excel.WorksheetCell" method="getHyperlink" />
+      <seealso type="ig.excel.WorksheetRow" method="getCellHyperlink" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.WorksheetHyperlink" isConstructor="true" overloadId="0">
+      <description><![CDATA[Creates a new <a href="ig.excel.WorksheetHyperlink.html">WorksheetHyperlink</a> instance.]]></description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">Occurs when sourceAddress is null.</exception>
+        <exception name="ig.ArgumentException">Occurs when target is not a string, WorksheetCell, WorksheetRegion, or NamedReference instance.</exception>
+        <exception name="ig.ArgumentException">Occurs when target is a string longer than 256 characters.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="sourceAddress" type="string" optional="false">The address of the cell or region on which the hyperlink should reside.</param>
+      <param name="target" type="object" optional="false"><![CDATA[The target of the hyperlink, which can be a string, <a href="ig.excel.WorksheetCell.html">WorksheetCell</a>, <a href="ig.excel.WorksheetRegion.html">WorksheetRegion</a>, or 
+    <a href="ig.excel.NamedReference.html">NamedReference</a> instance. For bookmarks in an external document, separate the sub-address with a #, 
+    such as "File.xlsx#Sheet1!C3". For email addresses, use a target string with the format "mailto:joe@company.com" or 
+    "mailto:joe@company.com?subject=Email%20Subject".]]></param>
+      <param name="displayText" type="string" optional="true">The text to display in the cell when the hyperlink is added to a worksheet, or null to use the target text.</param>
+      <param name="toolTip" type="string" optional="true">The text to use in a tool tip when hovering over the source cell or region, or null to use the default tool tip.</param>
+    </method>
+    <method name="ig.excel.WorksheetHyperlink" isConstructor="true" overloadId="1">
+      <description><![CDATA[Creates a new <a href="ig.excel.WorksheetHyperlink.html">WorksheetHyperlink</a> instance.]]></description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">Occurs when sourceCell is null.</exception>
+        <exception name="ig.ArgumentException">Occurs when target is not a string, WorksheetCell, WorksheetRegion, or NamedReference instance.</exception>
+        <exception name="ig.ArgumentException">Occurs when target is a string longer than 256 characters.</exception>
+        <exception name="ig.ArgumentException">Occurs when target is a cell, region, or named reference which is not from the same workbook as sourceCell.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="sourceCell" type="ig.excel.WorksheetCell" optional="false">The cell on which the hyperlink should reside.</param>
+      <param name="target" type="object" optional="false"><![CDATA[The target of the hyperlink, which can be a string, <a href="ig.excel.WorksheetCell.html">WorksheetCell</a>, <a href="ig.excel.WorksheetRegion.html">WorksheetRegion</a>, or 
+    <a href="ig.excel.NamedReference.html">NamedReference</a> instance. For bookmarks in an external document, separate the sub-address with a #, 
+    such as "File.xlsx#Sheet1!C3". For email addresses, use a target string with the format "mailto:joe@company.com" or 
+    "mailto:joe@company.com?subject=Email%20Subject".]]></param>
+      <param name="displayText" type="string" optional="true">The text to display in the cell when the hyperlink is added to a worksheet, or null to use the target text.</param>
+      <param name="toolTip" type="string" optional="true">The text to use in a tool tip when hovering over the source cell or region, or null to use the default tool tip.</param>
+    </method>
+    <method name="ig.excel.WorksheetHyperlink" isConstructor="true" overloadId="2">
+      <description><![CDATA[Creates a new <a href="ig.excel.WorksheetHyperlink.html">WorksheetHyperlink</a> instance.]]></description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">Occurs when sourceRegion is null.</exception>
+        <exception name="ig.ArgumentException">Occurs when target is not a string, WorksheetCell, WorksheetRegion, or NamedReference instance.</exception>
+        <exception name="ig.ArgumentException">Occurs when target is a string longer than 256 characters.</exception>
+        <exception name="ig.ArgumentException">Occurs when target is a cell, region, or named reference which is not from the same workbook as sourceRegion.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="sourceRegion" type="ig.excel.WorksheetRegion" optional="false">The region on which the hyperlink should reside.</param>
+      <param name="target" type="object" optional="false"><![CDATA[The target of the hyperlink, which can be a string, <a href="ig.excel.WorksheetCell.html">WorksheetCell</a>, <a href="ig.excel.WorksheetRegion.html">WorksheetRegion</a>, or 
+    <a href="ig.excel.NamedReference.html">NamedReference</a> instance. For bookmarks in an external document, separate the sub-address with a #, 
+    such as "File.xlsx#Sheet1!C3". For email addresses, use a target string with the format "mailto:joe@company.com" or 
+    "mailto:joe@company.com?subject=Email%20Subject".]]></param>
+      <param name="displayText" type="string" optional="true">The text to display in the cell when the hyperlink is added to a worksheet, or null to use the target text.</param>
+      <param name="toolTip" type="string" optional="true">The text to use in a tool tip when hovering over the source cell or region, or null to use the default tool tip.</param>
+    </method>
+    <method name="displayText" overloadId="0">
+      <description>Gets the text to display in the cell when the hyperlink is added to a worksheet, or null to use the target text.</description>
+      <remarks><![CDATA[<p class="note">
+    <b>Note: the display text will only get applied if the target cell has no value or a string value.</b>
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[Occurs when <a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> is True.]]></exception>
+        <exception name="ig.ArgumentException">Occurs when the specified value is longer than 2084 characters.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="displayText" overloadId="1">
+      <description>Sets the text to display in the cell when the hyperlink is added to a worksheet, or null to use the target text.</description>
+      <remarks><![CDATA[<p class="note">
+    <b>Note: the display text will only get applied if the target cell has no value or a string value.</b>
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[Occurs when <a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> is True.]]></exception>
+        <exception name="ig.ArgumentException">Occurs when the specified value is longer than 2084 characters.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+      </param>
+    </method>
+    <method name="isSealed">
+      <description>Gets the value indicating whether the hyperlink is sealed and cannot be modified.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="sourceAddress" overloadId="0">
+      <description>Gets the address of the cell or region on which the hyperlink resides.</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetHyperlink" method="sourceCell" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="sourceRegion" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[Occurs when <a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> is True.]]></exception>
+        <exception name="ig.ArgumentNullException">Occurs when the value assigned is null.</exception>
+        <exception name="ig.ArgumentException">Occurs when the value assigned cannot be parsed as a cell or region address in the owning workbook's current 
+    cell reference mode.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="sourceAddress" overloadId="1">
+      <description>Sets the address of the cell or region on which the hyperlink resides.</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetHyperlink" method="sourceCell" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="sourceRegion" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[Occurs when <a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> is True.]]></exception>
+        <exception name="ig.ArgumentNullException">Occurs when the value assigned is null.</exception>
+        <exception name="ig.ArgumentException">Occurs when the value assigned cannot be parsed as a cell or region address in the owning workbook's current 
+    cell reference mode.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+      </param>
+    </method>
+    <method name="sourceCell" overloadId="0">
+      <description>Gets the cell on which the hyperlink resides.</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetHyperlink" method="sourceAddress" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="sourceRegion" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[Occurs when <a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> is True.]]></exception>
+        <exception name="ig.ArgumentNullException">Occurs when the value assigned is null.</exception>
+        <exception name="ig.ArgumentException">Occurs when the value assigned is not on the same worksheet as the hyperlink.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="sourceCell" overloadId="1">
+      <description>Sets the cell on which the hyperlink resides.</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetHyperlink" method="sourceAddress" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="sourceRegion" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[Occurs when <a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> is True.]]></exception>
+        <exception name="ig.ArgumentNullException">Occurs when the value assigned is null.</exception>
+        <exception name="ig.ArgumentException">Occurs when the value assigned is not on the same worksheet as the hyperlink.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.WorksheetCell" optional="false">
+      </param>
+    </method>
+    <method name="sourceRegion" overloadId="0">
+      <description>Gets the region on which the hyperlink resides.</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetHyperlink" method="sourceCell" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="sourceRegion" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[Occurs when <a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> is True.]]></exception>
+        <exception name="ig.ArgumentNullException">Occurs when the value assigned is null.</exception>
+        <exception name="ig.ArgumentException">Occurs when the value assigned is not on the same worksheet as the hyperlink.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="sourceRegion" overloadId="1">
+      <description>Sets the region on which the hyperlink resides.</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetHyperlink" method="sourceCell" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="sourceRegion" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[Occurs when <a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> is True.]]></exception>
+        <exception name="ig.ArgumentNullException">Occurs when the value assigned is null.</exception>
+        <exception name="ig.ArgumentException">Occurs when the value assigned is not on the same worksheet as the hyperlink.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.WorksheetRegion" optional="false">
+      </param>
+    </method>
+    <method name="target" overloadId="0">
+      <description><![CDATA[Gets the target of the hyperlink, which can be a string, <a href="ig.excel.WorksheetCell.html">WorksheetCell</a>, <a href="ig.excel.WorksheetRegion.html">WorksheetRegion</a>, or 
+    <a href="ig.excel.NamedReference.html">NamedReference</a> instance. For bookmarks in an external document, separate the sub-address with a #, 
+    such as "File.xlsx#Sheet1!C3". For email addresses, use a target string with the format "mailto:joe@company.com" or 
+    "mailto:joe@company.com?subject=Email%20Subject".]]></description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetAddress" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetCell" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetRegion" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetNamedReference" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[Occurs when <a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> is True.]]></exception>
+        <exception name="ig.ArgumentNullException">Occurs when the value assigned is null.</exception>
+        <exception name="ig.ArgumentException">Occurs when the value assigned is not a string, WorksheetCell, WorksheetRegion, or NamedReference instance.</exception>
+        <exception name="ig.ArgumentException">Occurs when the specified value is a string longer than 256 characters.</exception>
+        <exception name="ig.ArgumentException">Occurs when the value assigned is a cell or region which is not from the same workbook as the owning workbook of the hyperlink.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="target" overloadId="1">
+      <description><![CDATA[Sets the target of the hyperlink, which can be a string, <a href="ig.excel.WorksheetCell.html">WorksheetCell</a>, <a href="ig.excel.WorksheetRegion.html">WorksheetRegion</a>, or 
+    <a href="ig.excel.NamedReference.html">NamedReference</a> instance. For bookmarks in an external document, separate the sub-address with a #, 
+    such as "File.xlsx#Sheet1!C3". For email addresses, use a target string with the format "mailto:joe@company.com" or 
+    "mailto:joe@company.com?subject=Email%20Subject".]]></description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetAddress" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetCell" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetRegion" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetNamedReference" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[Occurs when <a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> is True.]]></exception>
+        <exception name="ig.ArgumentNullException">Occurs when the value assigned is null.</exception>
+        <exception name="ig.ArgumentException">Occurs when the value assigned is not a string, WorksheetCell, WorksheetRegion, or NamedReference instance.</exception>
+        <exception name="ig.ArgumentException">Occurs when the specified value is a string longer than 256 characters.</exception>
+        <exception name="ig.ArgumentException">Occurs when the value assigned is a cell or region which is not from the same workbook as the owning workbook of the hyperlink.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+      </param>
+    </method>
+    <method name="targetAddress" overloadId="0">
+      <description>Gets the target address of the hyperlink. For bookmarks in an external document, separate the sub-address with a #, 
+    such as "File.xlsx#Sheet1!C3". For email addresses, use a target string with the format "mailto:joe@company.com" or 
+    "mailto:joe@company.com?subject=Email%20Subject".</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetHyperlink" method="target" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetCell" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetRegion" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetNamedReference" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[Occurs when <a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> is True.]]></exception>
+        <exception name="ig.ArgumentNullException">Occurs when the value assigned is null.</exception>
+        <exception name="ig.ArgumentException">Occurs when the specified value is longer than 256 characters.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="targetAddress" overloadId="1">
+      <description>Sets the target address of the hyperlink. For bookmarks in an external document, separate the sub-address with a #, 
+    such as "File.xlsx#Sheet1!C3". For email addresses, use a target string with the format "mailto:joe@company.com" or 
+    "mailto:joe@company.com?subject=Email%20Subject".</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetHyperlink" method="target" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetCell" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetRegion" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetNamedReference" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[Occurs when <a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> is True.]]></exception>
+        <exception name="ig.ArgumentNullException">Occurs when the value assigned is null.</exception>
+        <exception name="ig.ArgumentException">Occurs when the specified value is longer than 256 characters.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+      </param>
+    </method>
+    <method name="targetCell" overloadId="0">
+      <description>Gets the target cell of the hyperlink.</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetHyperlink" method="target" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetAddress" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetRegion" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetNamedReference" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[Occurs when <a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> is True.]]></exception>
+        <exception name="ig.ArgumentNullException">Occurs when the value assigned is null.</exception>
+        <exception name="ig.ArgumentException">Occurs when the value assigned is a cell which is not from the same workbook as the owning workbook of the hyperlink.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="targetCell" overloadId="1">
+      <description>Sets the target cell of the hyperlink.</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetHyperlink" method="target" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetAddress" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetRegion" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetNamedReference" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[Occurs when <a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> is True.]]></exception>
+        <exception name="ig.ArgumentNullException">Occurs when the value assigned is null.</exception>
+        <exception name="ig.ArgumentException">Occurs when the value assigned is a cell which is not from the same workbook as the owning workbook of the hyperlink.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.WorksheetCell" optional="false">
+      </param>
+    </method>
+    <method name="targetNamedReference" overloadId="0">
+      <description>Gets the target named reference of the hyperlink.</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetHyperlink" method="target" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetAddress" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetCell" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetRegion" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[Occurs when <a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> is True.]]></exception>
+        <exception name="ig.ArgumentNullException">Occurs when the value assigned is null.</exception>
+        <exception name="ig.ArgumentException">Occurs when the value assigned is a named reference which is not from the same workbook as the owning workbook of the hyperlink.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="targetNamedReference" overloadId="1">
+      <description>Sets the target named reference of the hyperlink.</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetHyperlink" method="target" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetAddress" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetCell" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetRegion" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[Occurs when <a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> is True.]]></exception>
+        <exception name="ig.ArgumentNullException">Occurs when the value assigned is null.</exception>
+        <exception name="ig.ArgumentException">Occurs when the value assigned is a named reference which is not from the same workbook as the owning workbook of the hyperlink.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.NamedReference" optional="false">
+      </param>
+    </method>
+    <method name="targetRegion" overloadId="0">
+      <description>Gets the target region of the hyperlink.</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetHyperlink" method="target" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetAddress" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetCell" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetNamedReference" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[Occurs when <a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> is True.]]></exception>
+        <exception name="ig.ArgumentNullException">Occurs when the value assigned is null.</exception>
+        <exception name="ig.ArgumentException">Occurs when the value assigned is a region which is not from the same workbook as the owning workbook of the hyperlink.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="targetRegion" overloadId="1">
+      <description>Sets the target region of the hyperlink.</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetHyperlink" method="target" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetAddress" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetCell" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="targetNamedReference" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[Occurs when <a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> is True.]]></exception>
+        <exception name="ig.ArgumentNullException">Occurs when the value assigned is null.</exception>
+        <exception name="ig.ArgumentException">Occurs when the value assigned is a region which is not from the same workbook as the owning workbook of the hyperlink.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.WorksheetRegion" optional="false">
+      </param>
+    </method>
+    <method name="toolTip" overloadId="0">
+      <description>Gets the text to use in a tool tip when hovering over the source cell or region, or null to use the default tool tip.</description>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[Occurs when <a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> is True.]]></exception>
+        <exception name="ig.ArgumentException">Occurs when the specified value is longer than 256 characters.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="toolTip" overloadId="1">
+      <description>Sets the text to use in a tool tip when hovering over the source cell or region, or null to use the default tool tip.</description>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[Occurs when <a href="ig.excel.WorksheetHyperlink.html#methods:isSealed">WorksheetHyperlink.isSealed</a> is True.]]></exception>
+        <exception name="ig.ArgumentException">Occurs when the specified value is longer than 256 characters.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+      </param>
+    </method>
+    <method name="toString">
+      <description>Gets the string representation of the hyperlink.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">The string representation of the hyperlink.</returns>
+    </method>
+    <method name="worksheet">
+      <description>Gets the worksheet to which the hyperlink belongs.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+  </methods>
+</class>

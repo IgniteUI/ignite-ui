@@ -1,0 +1,434 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.OlapXmlaDataSource" version="">
+  <overview>
+    <description>igOlapXmlaDataSource コンポーネントは、JavaScript クライアントアプリケーションと msmdpump.dll HTTP データプロバイダーで構成された Microsoft® SQL Server Analysis Services (SSAS) サーバー間の通信を処理します。Microsoft SQL Server Analysis Services (MS SASS) のデータを簡単に取得できる方法を提供します。SSAS サーバーからデータを取得するために Multidimensional Expressions (MDX) や XML for Analysis (XMLA) に関する特別な知識は必要ありません。igOlapXmlaDataSource は、指定したコマンドに基づいて必要な MDX クエリを生成します。igOlapXmlaDataSource は、OLAP データを視覚化および対話が可能な 1 つ以上の Ignite UI ウィジェットと通常使用されます (igPivotView™ または igPivotGrid™)。</description>
+    <screenshot src="images/igOlapXmlaDataSource.png" />
+    <codeSamples><![CDATA[
+<!doctype html>
+<html>
+<head>
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Combined Scripts -->
+    <script src="js/infragistics.core.js" type="text/javascript"></script>
+    <script src="js/infragistics.lob.js" type="text/javascript"></script>
+    <script type="text/javascript">
+        $.support.cors = true;                
+        $(function () {
+            var dataSource = new $.ig.OlapXmlaDataSource({
+                serverUrl: "http://sampledata.infragistics.com/olap/msmdpump.dll",
+                catalog: "Adventure Works DW Standard Edition",
+                cube: "Adventure Works",
+                rows: "[Date].[Calendar]",
+                measures: "[Measures].[Customer Count], [Measures].[Internet Order Count]"
+            });
+			
+            dataSource.initialize().done(function(metadataTree) {
+                // do anything with dataSource once it's initialized
+                // the result of the pre-loaded rows, columns, filters and measures is evaluated as part of initialization 
+                var result = dataSource.result();
+            });
+        });            
+    </script>
+</head>
+<body>
+</body>
+</html>    
+    ]]></codeSamples>
+    <relatedSamples>
+      <link title="XMLA データ ソースにバインド" src="http://jp.igniteui.com/pivot-view/binding-to-xmla-data-source" />
+    </relatedSamples>
+    <relatedTopics>
+      <link title="igOlapXmlaDataSource の概要" src="http://jp.igniteui.com/help/igolapxmladatasource-overview" />
+      <link title="igPivotView 概要" src="http://jp.igniteui.com/help/igpivotview-overview" />
+      <link title="igPivotGrid 概要" src="http://jp.igniteui.com/help/igpivotgrid-overview" />
+      <link title="igPivotDataSelector 概要" src="http://jp.igniteui.com/help/igpivotdataselector-overview" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="options" type="object" defValue="{}">
+      <description>プロパティとしてデータソース構成オプションを含む javascript オブジェクト。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <children>
+        <option name="catalog" type="string" defValue="null">
+          <description>カタログ名。</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="columns" type="string" defValue="null">
+          <description>コンマ (,) で区切られた階層名のリスト。データ ソースの列に階層ができます。</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="cube" type="string" defValue="null">
+          <description>データ ソース内のキューブの名前。</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="discoverProperties" type="object" defValue="null">
+          <description>追加のプロパティは各ディスカバー要求と送信されます。<![CDATA[<br/>]]>            オブジェクトはキー/値ストアとして保存されます。各プロパティ名はキーで、プロパティ値は値です。</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="enableResultCache" type="bool" defValue="true">
+          <description>XMLA 結果オブジェクトのキャッシュを有効/無効にします。</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="executeProperties" type="object" defValue="null">
+          <description>追加のプロパティは各実行要求と共に送信されます。<![CDATA[<br/>]]>            オブジェクトはキー/値ストアとして保存されます。各プロパティ名はキーで、プロパティ値は値です。</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="filters" type="string" defValue="null">
+          <description>コンマ (,) で区切られた階層名のリスト。データ ソースのフィルターに階層ができます。</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="mdxSettings" type="object" defValue="{}">
+          <description>Optional=&quot;true&quot; XMLA サーバーへの要求を処理する方法についての情報を含む javascript オブジェクト。</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+          <children>
+            <option name="addCalculatedMembersOnColumns" type="bool" defValue="true">
+              <description>Optional=&quot;true&quot; COLUMNS 軸に対するメンバーのセットの式を AddCalculatedMembers MDX メソッドでラップするどうかを示す値。デフォルト値は true です。</description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+            </option>
+            <option name="addCalculatedMembersOnRows" type="bool" defValue="true">
+              <description>Optional=&quot;true&quot; ROWS 軸に対するメンバーのセットの式を AddCalculatedMembers MDX メソッドでラップするどうかを示す値。デフォルト値は true です。</description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+            </option>
+            <option name="dimensionPropertiesOnColumns" type="array" elementType="object" defValue="[]">
+              <description>Optional=&quot;true&quot; COLUMNS 軸に適用される非コンテキスト機密メンバー プロパティの名前を持つ文字列配列。デフォルトでは、CHILDREN_CARDINALITY および PARENT_UNIQUE_NAME プロパティは常に次元プロパティに適用されます。</description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+            </option>
+            <option name="dimensionPropertiesOnRows" type="array" elementType="object" defValue="[]">
+              <description>Optional=&quot;true&quot; ROWS 軸に適用される非コンテキスト機密メンバー プロパティの名前を持つ文字列配列。デフォルトでは、CHILDREN_CARDINALITY および PARENT_UNIQUE_NAME プロパティは常に次元プロパティに適用されます。</description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+            </option>
+            <option name="nonEmptyOnColumns" type="bool" defValue="true">
+              <description>Optional=&quot;true&quot; NON EMPTY 句が COLUMNS 軸にあるかどうかを示す値。デフォルト値は true です。</description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+            </option>
+            <option name="nonEmptyOnRows" type="bool" defValue="true">
+              <description>Optional=&quot;true&quot; NON EMPTY 句が ROWS 軸にあるかどうかを示す値。デフォルト値は true です。</description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+            </option>
+          </children>
+        </option>
+        <option name="measureGroup" type="string" defValue="null">
+          <description>データ ソース内のメジャー グループの名前。</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="measures" type="string" defValue="null">
+          <description>コンマ (,) で区切られたメジャー名のリスト。データ ソースのメジャーになります。</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="requestOptions" type="object" defValue="{}">
+          <description>XMLA サーバーへの要求を処理する方法についての情報を含むオブジェクト。</description>
+          <codeSamples>
+            <![CDATA[ 
+// Initialize
+$.ig.OlapXmlaDataSource({
+    requestOptions: {
+        // example for setting the credentials for basic authentication
+        withCredentials: true,
+        beforeSend: function (jqXHR, options, requestOptions) {
+            var xhr = options.xhr();
+            if (requestOptions.withCredentials && "withCredentials" in xhr) {
+                // if the user name is "user123" and the passord is "password123" the value set for the
+                // Authorization header will be "Basic dXNlcjEyMzpwYXNzd29yZDEyMw==" where "dXNlcjEyMzpwYXNzd29yZDEyMw=="
+                // is the Base64 encoded string "user123:password123"
+                jqXHR.setRequestHeader("Authorization", "Basic UserName:PasswordEncodedInBase64");
+            }
+        }
+    }
+});
+
+          ]]>
+          </codeSamples>
+          <children>
+            <option name="beforeSend" type="function" defValue="null">
+              <description>サーバーに要求が送信される直前に呼び出されるコールバック。jQuery.ajax の options オブジェクトの beforeSend コールバックを拡張します。</description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+            </option>
+            <option name="withCredentials" type="bool" defValue="false">
+              <description>ユーザー エージェントによってサポートされる場合、値は XmlHttpRequest.withCredentials に適用されます。<![CDATA[<br/>]]>                このプロパティを true に設定すると、IE8/IE9 が、XDomainRequest ではなく XmlHttpRequest を使用して認証済みの同一発信元要求を信頼されるドメインに対して実行できるように、<![CDATA[<br/>]]>                ユーザーに資格情報を入力するよう求めるプロンプトを出します。</description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+            </option>
+          </children>
+        </option>
+        <option name="rows" type="string" defValue="null">
+          <description>コンマ (,) で区切られた階層名のリスト。データ ソースの行に階層ができます。</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="serverUrl" type="string" defValue="null">
+          <description>Optional=&quot;false&quot; XMLA サーバーの URL。</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+  </options>
+  <methods>
+    <method name="addColumnItem">
+      <description>ピボット グリッドの列に階層を追加します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="columnItem" type="object" optional="false">ピボットグリッド列に追加するための階層であるオブジェクト タイプ $.ig.Hierarchy。</param>
+    </method>
+    <method name="addFilterItem">
+      <description>ピボット グリッドのフィルター軸に階層を追加します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="filterItem" type="object" optional="false">追加する階層であるタイプ $.ig.Hierarchy のオブジェクト。</param>
+    </method>
+    <method name="addFilterMember">
+      <description>結果のフィルター メンバーのリストにメンバーを追加します。<![CDATA[<br/>]]>特定の階層のメンバーがこのフィルター リストに追加される場合、このフィルター リストにあるメンバーのみは結果の階層にあります。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="hierarchyUniqueName" type="string" optional="false">このメンバーが属する階層の一意の名前。</param>
+      <param name="memberUniqueName" type="string" optional="false">追加するメンバーの一意の名前。</param>
+    </method>
+    <method name="addMeasureItem">
+      <description>ピボット グリッドのメジャーにメジャーを追加します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="measureItem" type="object" optional="false">追加する階層であるタイプ $.ig.Measure のオブジェクト。</param>
+    </method>
+    <method name="addRowItem">
+      <description>ピボット グリッドの行に階層を追加します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="rowItem" type="object" optional="false">ピボットグリッド行に追加するための階層であるオブジェクト タイプ $.ig.Hierarchy。</param>
+    </method>
+    <method name="catalog">
+      <description>データ ソース内の現在のカタログを取得します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="object">現在のカタログである $.ig.Catalog タイプのオブジェクト。</returns>
+    </method>
+    <method name="catalogs">
+      <description>データ ソース内の現在読み込まれているカタログを取得します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="array">$.ig.Catalog オブジェクトの配列。</returns>
+    </method>
+    <method name="clearPendingChanges">
+      <description>最後に update() メソッドが呼び出された後のすべての保留中の変更をクリアします。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="collapseTupleMember">
+      <description>次回 update() メソッドが呼び出されると、縮小されるタプル メンバーを設定します。<![CDATA[<br/>]]>すでに縮小されるメンバーでこのメソッドを呼び出しても何もしません。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="axisName" type="string" optional="false">タプルの軸の名前。</param>
+      <param name="tupleIndex" type="number" optional="false">軸のタプルのインデックス。</param>
+      <param name="memberIndex" type="number" optional="false">タプルのメンバーのインデックス。</param>
+    </method>
+    <method name="columnAxis">
+      <description>列軸の項目を返します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="array">$.ig.Hierarchy または $.ig.MeasureList タイプのオブジェクトの配列。</returns>
+    </method>
+    <method name="cube">
+      <description>データ ソース内の現在のキューブを取得します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="object">現在のキューブである $.ig.Cube タイプのオブジェクト。</returns>
+    </method>
+    <method name="cubes">
+      <description>データ ソース内の現在読み込まれているキューブを取得します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="array">$.ig.Cube オブジェクトの配列。</returns>
+    </method>
+    <method name="expandTupleMember">
+      <description>次回 update() メソッドが呼び出されると、展開されるタプル メンバーを設定します。<![CDATA[<br/>]]>すでに展開されるメンバーでこのメソッドを呼び出しても何もしません。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="axisName" type="string" optional="false">タプルの軸の名前。</param>
+      <param name="tupleIndex" type="number" optional="false">軸のタプルのインデックス。</param>
+      <param name="memberIndex" type="number" optional="false">タプルのメンバーのインデックス。</param>
+    </method>
+    <method name="filters">
+      <description>フィルター軸の項目を返します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="array">$.ig.Hierarchy タイプのオブジェクトの配列。</returns>
+    </method>
+    <method name="getCoreElement">
+      <description>指定した述語と一致する指定した elementType の最初の要素を取得します。そのような要素が見つからない場合 null。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="predicate" type="function" optional="false">指定したタイプの各コア要素に呼び出した述語コールバック。要素が検索条件と一致する場合 true を返します。そうでない場合は false。</param>
+      <param name="elementType" type="object" optional="false">$.ig.ICoreOlapElement.prototype.$type で指定されたオブジェクトは。プロトタイプが検証できる有効なタイプは、$.ig.Dimension、$.ig.Hierarchy、$.ig.Level、$.ig.Measure、$.ig.MeasureList です。</param>
+      <returns returnType="object">指定された型の $.ig.ICoreOlapElement、または null。</returns>
+    </method>
+    <method name="getCoreElements">
+      <description>指定した述語と一致する指定した elementType の要素のある配列を取得します。そのような要素が見つからない場合空の配列を取得します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="predicate" type="function" optional="false">指定したタイプの各コア要素に呼び出した述語コールバック。要素が検索条件と一致する場合 true を返します。そうでない場合は false。</param>
+      <param name="elementType" type="object" optional="false">$.ig.ICoreOlapElement.prototype.$type で指定されたオブジェクトは。プロトタイプが検証できる有効なタイプは、$.ig.Dimension、$.ig.Hierarchy、$.ig.Level、$.ig.Measure、$.ig.MeasureList です。</param>
+      <returns returnType="object">指定したタイプの $.ig.ICoreOlapElement オブジェクトの配列、または空の配列。</returns>
+    </method>
+    <method name="getDimension">
+      <description>指定した一意の名前の $.ig.Dimension オブジェクトを返します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="dimensionUniqueName" type="string" optional="false">検索済みのディメンション オブジェクトの一意の名前。</param>
+      <returns returnType="object">$.ig.Dimension オブジェクトまたは null。</returns>
+    </method>
+    <method name="getFilterMemberNames">
+      <description>特定の階層の選択したフィルター メンバーの一意名前を持つ文字列の配列を返します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="hierarchyUniqueName" type="string" optional="false">アクティブなフィルター メンバーが返された階層の一意の名前。</param>
+      <returns returnType="array">文字列オブジェクトの配列。</returns>
+    </method>
+    <method name="getHierarchy">
+      <description>指定した一意の名前の $.ig.Hierarchy オブジェクトを返します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="hierarchyUniqueName" type="string" optional="false">検索済み階層オブジェクトの一意の名前。</param>
+      <returns returnType="object">$.ig.Hierarchy オブジェクトまたは null。</returns>
+    </method>
+    <method name="getLevel">
+      <description>指定した一意の名前の $.ig.Level オブジェクトを返します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="levelUniqueName" type="string" optional="false">検索済みレベル オブジェクト一意の名前。</param>
+      <returns returnType="object">$.ig.Level オブジェクトまたは null。</returns>
+    </method>
+    <method name="getMeasure">
+      <description>指定した一意の名前の$.ig.Measure オブジェクトを返します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="measureUniqueName" type="string" optional="false">検索済みメジャー オブジェクト一意の名前。</param>
+      <returns returnType="object">$.ig.Measure オブジェクトまたは null。</returns>
+    </method>
+    <method name="getMeasureList">
+      <description>1 つ以上の $.ig.Measure object で処理する際に使用できる $.ig.MeasureList オブジェクトを返します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="object">$.ig.MeasureList オブジェクトまたは null。</returns>
+    </method>
+    <method name="getMembersOfHierarchy">
+      <description>既定階層フィルター メンバーに選択された $.ig.OlapResultAxisMember オブジェクトの配列の提供完了時に Promise を返します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="hierarchyUniqueName" type="string" optional="false">アクティブなフィルター メンバーが返された階層の一意の名前。</param>
+    </method>
+    <method name="getMembersOfLevel">
+      <description>既定のレベル フィルター メンバーに選択された $.ig.OlapResultAxisMember オブジェクトの配列の提供完了時に Promise を返します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="levelUniqueName" type="string" optional="false">アクティブなフィルター メンバーが返されたレベルの一意の名前。</param>
+    </method>
+    <method name="getMembersOfMember">
+      <description>現在のメンバーの子である $.ig.OlapResultAxisMember オブジェクトの配列の提供完了時に Promise を返します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="memberUniqueName" type="string" optional="false">アクティブなフィルター メンバーが返されたメンバーの一意の名前。</param>
+    </method>
+    <method name="initialize">
+      <description>データ ソースをを初期化し、データ ソースが初期化されると解決される約束を返します。<![CDATA[<br/>]]>期待される結果は、設定で指定された catalog/cube/measureGroup のメタデータ ツリーです。設定が有効なキューブ初期化データを提供しない場合、 null。<![CDATA[<br/>]]>データ ソースが初期化されるまで有効になりません。isInitialized が false を返した場合、initialize() 以外すべてのメソッドはエラーを発生します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="isInitialized">
+      <description>データ ソースの初期化状態を取得します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="bool">データ ソースが初期化された場合 true を返します。そうでない場合は false。</returns>
+    </method>
+    <method name="isModified">
+      <description>データ ソースが変更されるかどうかを示します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="bool">データ ソースは update() メソッドが呼び出したときまで変更された場合は true。それ以外の場合は false。</returns>
+    </method>
+    <method name="isUpdating">
+      <description>update() メソッドの実行が処理中かどうかを示します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="bool">update() メソッドが実行中の場合は true。それ以外の場合は false。</returns>
+    </method>
+    <method name="measureGroup">
+      <description>データ ソース内の現在の measureGroup を取得します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="object">現在のメジャー グループである $.ig.MeasureGroup タイプのオブジェクト。</returns>
+    </method>
+    <method name="measureGroups">
+      <description>データ ソース内の現在読み込まれているメジャー グループを取得します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="array">$.ig.MeasureGroup オブジェクトの配列。</returns>
+    </method>
+    <method name="measures">
+      <description>メジャー軸の項目を返します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="array">$.ig.Measure タイプのオブジェクトの配列。</returns>
+    </method>
+    <method name="metadataTree">
+      <description>完全に読み込まれたメタデータ ツリーを返します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="object">メタデータ ツリーのルート ノードである $.ig.OlapMetadataTreeItem タイプのオブジェクト。</returns>
+    </method>
+    <method name="removeAllFilterMembers">
+      <description>フィルター メンバーのリストからすべてのメンバーを削除し、指定した階層のフィルターをクリアします。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="hierarchyUniqueName" type="string" optional="false">フィルター メンバーをクリアする階層の一意の名前。</param>
+    </method>
+    <method name="removeColumnItem">
+      <description>ピボット グリッドの列の階層またはメジャーリストを削除します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="columnItem" type="object" optional="false">解除する階層である $.ig.Hierarchy または $.ig.MeasureList タイプのオブジェクト。2 つ以上のメジャーが追加され、メジャー リストの位置が &quot;columns&quot; に設定された場合、メジャー リストになります。</param>
+    </method>
+    <method name="removeFilterItem">
+      <description>ピボット グリッドのフィルター軸から階層を削除します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="filterItem" type="object" optional="false">階層であるタイプ $.ig.Hierarchy のオブジェクトは削除されます。</param>
+    </method>
+    <method name="removeFilterMember">
+      <description>結果のフィルター メンバーのリストからメンバーを削除します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="hierarchyUniqueName" type="string" optional="false">このメンバーが属する階層の一意の名前。</param>
+      <param name="memberUniqueName" type="string" optional="false">削除するメンバーの一意の名前。</param>
+    </method>
+    <method name="removeMeasureItem">
+      <description>ピボット グリッドのメジャーからメジャーを削除します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="measureItem" type="object" optional="false">メジャーであるタイプ $.ig.Measure のオブジェクトは削除されます。</param>
+    </method>
+    <method name="removeRowItem">
+      <description>ピボット グリッドの行の階層またはメジャー リストを削除します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="rowItem" type="object" optional="false">タイプ $.ig.Hierarchy または $.ig.MeasureList のオブジェクトは、削除される階層です。または、1 つ以上のメジャーが追加された場合、メジャー リストの場所は &quot;rows&quot; に設定されます。</param>
+    </method>
+    <method name="result">
+      <description>最近の更新の結果を返します。最近の更新が失敗した場合は null。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="object">XMLA サービスから返された結果を表す $.ig.OlapResult タイプのオブジェクト。</returns>
+    </method>
+    <method name="rowAxis">
+      <description>行軸の項目を返します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="array">$.ig.Hierarchy または $.ig.MeasureList タイプのオブジェクトの配列。</returns>
+    </method>
+    <method name="setCatalog">
+      <description>データ ソースの現在のカタログを設定し、cubes() および catalog() プロパティを更新します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="catalogName" type="string" optional="false">カタログの名前。</param>
+    </method>
+    <method name="setCube">
+      <description>データ ソースの現在のキューブを設定し、cube()、measureGroup()、 metadataTree() properties プロパティを更新します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="cubeName" type="string" optional="false">キューブの名前。</param>
+    </method>
+    <method name="setMeasureGroup">
+      <description>データ ソースの現在のメジャー グループを設定し、measureGroup() および metadataTree() プロパティを更新します。<![CDATA[<br/>]]>catalogs/cubes/measureGroups 項目はカスケード (キューブを読み込むためにカタログを設定する必要がある) されますが、メタデータ ツリーを構築するために、結果のメタデータをフィルターするメジャー グループの必要がありません。<![CDATA[<br/>]]>setCube(cubeName) を呼び出した後、メタデータ ツリーを読み込んで、measureGroup() プロパティがデフォルトの「(すべて)」メジャー グループに設定されます。選択されているメジャー グループがないことを示します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="measureGroupName" type="string" optional="false">メジャー グループの名前。</param>
+    </method>
+    <method name="setMeasureListIndex">
+      <description>メジャー リストが行/列に配置されるインデックスを設定します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="index" type="number" optional="false">メジャー リストが表示される位置のインデックス。</param>
+    </method>
+    <method name="setMeasureListLocation">
+      <description>メジャー リストの位置を設定します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="location" type="object" optional="false">受け入れられる値は &apos;rows&apos; と &apos;columns&apos; です。</param>
+    </method>
+    <method name="update">
+      <description>保留の変更のリストで更新を実行し、データ ソース結果を更新します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="getMembersOfLevel">
+      <description>既定のレベル フィルター メンバーに選択された $.ig.OlapResultAxisMember オブジェクトの配列の提供完了時に Promise を返します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="levelUniqueName" type="string" optional="false">アクティブなフィルター メンバーが返されたレベルの一意の名前。</param>
+    </method>
+    <method name="getMembersOfHierarchy">
+      <description>既定階層フィルター メンバーに選択された $.ig.OlapResultAxisMember オブジェクトの配列の提供完了時に Promise を返します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="hierarchyUniqueName" type="string" optional="false">アクティブなフィルター メンバーが返された階層の一意の名前。</param>
+    </method>
+    <method name="getMembersOfMember">
+      <description>現在のメンバーの子である $.ig.OlapResultAxisMember オブジェクトの配列の提供完了時に Promise を返します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="memberUniqueName" type="string" optional="false">アクティブなフィルター メンバーが返されたメンバーの一意の名前。</param>
+    </method>
+  </methods>
+</class>

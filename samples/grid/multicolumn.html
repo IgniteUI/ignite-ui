@@ -1,0 +1,458 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta charset="UTF-8" />
+	<title>Infragistics jQuery Client Grid - Filtering </title>
+	
+	<script type="text/javascript" src="http://code.jquery.com/jquery-1.4.4.js"></script>
+	<script type="text/javascript" src="http://ajax.microsoft.com/ajax/jquery.templates/beta1/jquery.tmpl.js"></script>
+	<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.7/jquery-ui.js"></script>
+	<script type="text/javascript" src="http://www.modernizr.com/downloads/modernizr-latest.js"></script>
+
+	<script type="text/javascript" src="../../../Source/ClientUI/js/infragistics.loader.js"></script>
+
+	<link type="text/css" href="../demos.css" rel="stylesheet" />
+	
+		
+	<script type="text/javascript">
+
+		// generate some test JSON data
+		var namedData = new Array();
+
+		namedData[0] = { "ProductID": "1", "UnitsInStock": "100", "ProductDescription": "Laptop", "UnitPrice": "$ 1000" , "DateAdded": null };
+		namedData[1] = { "ProductID": "2", "UnitsInStock": "15", "ProductDescription": "Hamburger", "UnitPrice": "$ 10", "DateAdded": new Date() };
+		namedData[2] = { "ProductID": "3", "UnitsInStock": "4356", "ProductDescription": "Beer", "UnitPrice": "$ 1000", "DateAdded": new Date() };
+		namedData[3] = { "ProductID": "4", "UnitsInStock": "32", "ProductDescription": "mobile phone", "UnitPrice": "$ 1000", "DateAdded": new Date() };
+		namedData[4] = { "ProductID": "5", "UnitsInStock": "65", "ProductDescription": "trainers", "UnitPrice": "$ 1000", "DateAdded": new Date() };
+		namedData[5] = { "ProductID": "6", "UnitsInStock": "25", "ProductDescription": "coffee cup", "UnitPrice": "$ 1000", "DateAdded": new Date() };
+		namedData[6] = { "ProductID": "7", "UnitsInStock": "98", "ProductDescription": "BMW 323 CI", "UnitPrice": "$ 1000", "DateAdded": new Date() };
+		namedData[7] = { "ProductID": "8", "UnitsInStock": "998", "ProductDescription": "mouse", "UnitPrice": "$ 1000", "DateAdded": new Date() };
+		namedData[8] = { "ProductID": "9", "UnitsInStock": "43", "ProductDescription": "keyboard", "UnitPrice": "$ 1000", "DateAdded": new Date() };
+		namedData[9] = { "ProductID": "10", "UnitsInStock": "69", "ProductDescription": "fish", "UnitPrice": "$ 1000", "DateAdded": new Date() };
+        namedData[10] = { "ProductID": "11", "UnitsInStock": "100", "ProductDescription": "Laptop", "UnitPrice": "$ 1000" , "DateAdded": new Date() };
+		namedData[11] = { "ProductID": "12", "UnitsInStock": "15", "ProductDescription": "Hamburger", "UnitPrice": "$ 10", "DateAdded": new Date() };
+		namedData[12] = { "ProductID": "13", "UnitsInStock": "4356", "ProductDescription": "Beer", "UnitPrice": "$ 1000", "DateAdded": new Date() };
+		namedData[13] = { "ProductID": "14", "UnitsInStock": "32", "ProductDescription": "mobile phone", "UnitPrice": "$ 1000", "DateAdded": new Date() };
+		namedData[14] = { "ProductID": "15", "UnitsInStock": "65", "ProductDescription": "trainers", "UnitPrice": "$ 1000", "DateAdded": new Date() };
+		namedData[15] = { "ProductID": "16", "UnitsInStock": "25", "ProductDescription": "coffee cup", "UnitPrice": "$ 1000", "DateAdded": new Date() };
+		namedData[16] = { "ProductID": "17", "UnitsInStock": "98", "ProductDescription": "BMW 323 CI", "UnitPrice": "$ 1000", "DateAdded": new Date() };
+		namedData[17] = { "ProductID": "18", "UnitsInStock": "998", "ProductDescription": "mouse", "UnitPrice": "$ 1000", "DateAdded": new Date() };
+		namedData[18] = { "ProductID": "19", "UnitsInStock": "43", "ProductDescription": "keyboard", "UnitPrice": "$ 1000", "DateAdded": new Date() };
+		namedData[19] = { "ProductID": "20", "UnitsInStock": "69", "ProductDescription": "fish", "UnitPrice": "$ 1000", "DateAdded": new Date() };
+
+		var loader = new $.ig.loader({
+			scriptPath: '../../../Source/ClientUI/js/',
+			cssPath: '../../../Source/ClientUI/css/',
+			resources: 'igGrid.MultiColumnHeaders.Filtering.Sorting.Paging.Resizing.Summaries.GroupBy.Hiding.Selection.RowSelectors',
+            locale: 'en',
+			ready: function () {
+				function processResponse(arr) {
+					return arr;
+				}
+                /*
+                $("#grid1").igGrid({
+				virtualization: false,
+				autoGenerateColumns: false,
+				width: 900,
+				columns: [
+                {
+                    headerText: "root", group: [
+				        { headerText: "Product ID", key: "ProductID", dataType: "number"},
+				        { headerText: "Units in Stock", key: "UnitsInStock", dataType: "number" }
+                    ]
+                },
+				{ headerText: "Product Description", key: "ProductDescription", dataType: "string"},
+				{ headerText: "Unit Price", key: "UnitPrice", dataType: "string" },
+                { headerText: "DateAdded", key: "DateAdded", dataType: "date" }
+				],
+				cellClick: function (a, b, c) { alert ('djoni'); },
+				tabIndex: 1,
+				//accessibilityRendering: true,
+				features:
+				[
+                    {
+				        name: 'MultiColumnHeaders'
+				    },
+				    {
+				        name: 'Filtering',
+                        mode: 'advanced'
+				    },
+                    {
+				        name: 'Sorting',
+				        enabled: true,
+				        columnSorting: function (event, ui) { },
+				        columnSorted: function (event, ui) { },
+				        type: "local"
+				    }, 
+				    {
+				        name : 'Paging',
+				        enabled: true,
+				        recordCountKey: 'totalCount',
+				        pageSizeUrlKey: 'psize',
+				        pageIndexUrlKey: 'page',
+				        type: "local",
+				        pageSizeList: [5, 10, 25, 50, 75, 100, 200, 500],
+				        pageSize : 5
+				    }, 
+				    {
+				        name : 'Resizing',
+				        enabled: true,
+				        columnSettings: [
+				        { 
+				        columnKey: "ProductID", 
+				        summaryOperands:[
+				        {'rowDisplayLabel': 'AVG1', 'type': 'AVG', 'allowed': ['number', 'date', 'numeric'], 'active': true}
+				        ],
+				    }
+				//                    { columnIndex: 0},
+				,{ columnKey: "UnitsInStock"}
+				//                            ,{ columnIndex: 2}
+				]
+				} 
+                    
+				],
+				dataSource: namedData
+				});
+				*/
+				var jsonp = new $.ig.JSONPDataSource({
+					//responseDataType: "jsonp", 
+					type: 'remoteUrl',
+					dataSource: 'http://localhost:18180/datagrid/server.php?_callback=?',
+					responseDataKey: "records"
+				});
+                var isModalDialogGroupByOnClick = true;
+                var cols1Instantiated = false;
+				$('#button').igButton({
+                    labelText: "changeOption",
+					click: function (e) {
+                        //isModalDialogGroupByOnClick = !isModalDialogGroupByOnClick;
+                        //$('#grid2').igGridGroupBy('option', 'dialogButtonCancelText', 'Cancel1');
+
+                        var cols1 = [
+                            {
+                                headerText: "root", group: [
+                                    { headerText: "Country Code", key: "Code", width: "100px", dataType: "string" }
+					                , { headerText: "Country Name", key: "Name", width: "150px", dataType: "string" }
+                                ]
+                            }
+                            , { headerText: "Continent", key: "Continent", width: "150px", dataType: "string", currentSortDirection: 'asc' }
+                        ];
+
+                        var cols2 = [
+                            {
+                                headerText: "root", group: [
+                                    { headerText: "Country Code", key: "Code", width: "100px", dataType: "string" }
+					                , { headerText: "Country Name", key: "Name", width: "150px", dataType: "string" }
+                                ]
+                            }
+                        ];
+
+                        if (cols1Instantiated === false) {
+                            cols = cols1;
+                        } else {
+                            cols = cols2;
+                        }
+                        cols1Instantiated = !cols1Instantiated;
+                        //$('#grid2').igGrid('renderMultiColumnHeader', cols);
+						//$('#grid2').igGridFiltering('destroy');
+						$('#grid2').igGridMultiColumnHeaders('destroy');
+						//e.stopPropagation();
+					},
+					focus: function (e) {
+						//alert('focused');
+					},
+					blur: function (e) {
+						//alert('blurred');
+					}
+				})
+
+				$("#grid2").igGrid({
+					virtualization: false,
+					autoGenerateColumns: true,
+                    //fixedHeaders: false,
+					//tabIndex: 2,
+                    /*
+					columns: [
+					{ headerText: "Country Code", key: "Code", width: "100px", dataType: "string" }
+					, { headerText: "Country Name", key: "Name", width: "150px", dataType: "string" }
+					, { headerText: "Continent", key: "Continent", width: "150px", dataType: "string", currentSortDirection: 'asc' }
+					, { headerText: "Region", key: "Region", width: "100px", dataType: "string" }
+					//					,{headerText:"Head of State", key:"HeadOfState", width: "100px", dataType:"string" }
+					//					,{headerText:"GNP", key:"GNP", width: "100px", dataType:"number" }
+					//					,{headerText:"Population", key:"Population", width: "100px", dataType:"number" }
+					//					,{headerText:"LifeExpectancy", key:"LifeExpectancy", width: "100px", dataType:"number" }
+				],*/
+
+                columns: [
+                    {
+                        headerText: "Root",
+                        //hidden: true,
+                        group: [
+                            {
+                                headerText: "Level2",
+                                group: [
+                                    {
+                                        headerText: "Country", group: [
+					                        { headerText: "Country Code", key: "Code", width: "100px", dataType: "string"}
+					                        , { headerText: "Country Name", key: "Name", width: "150px", dataType: "string" }
+                                        ]
+                                    }
+                                    , { headerText: "Continent", key: "Continent", width: "150px", dataType: "string", currentSortDirection: 'asc' }
+                                ]
+                            },
+                            { headerText: 'TestRegion + SurfaceArea', 
+                                group: [
+                                    { headerText: 'TestRegion', 
+                                        group: [
+                                            { headerText: "Region", key: "Region", width: "100px", dataType: "string" }
+                                        ]
+                                    }, 
+                                    {
+                                        headerText: 'SurfaceArea', key: 'SurfaceArea'
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        headerText: "Root2",
+                        key: "Root2",
+                        //hidden: true,
+                        group: [
+                            { headerText: "Population + Group", group: [
+                                    {
+                                        headerText: 'Population', key: 'Population'
+                                    },
+                                    {
+                                        headerText: 'Group2', group: [
+                                            {
+                                                headerText: 'LocalName', key: 'LocalName'
+                                            },
+                                            {
+                                                headerText: 'HeadOfState', key: 'HeadOfState'
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                headerText: 'Capital', 
+                                key: 'Capital'
+                            }
+                        ]
+                    }
+					//					,{headerText:"Head of State", key:"HeadOfState", width: "100px", dataType:"string" }
+					//					,{headerText:"GNP", key:"GNP", width: "100px", dataType:"number" }
+					//					,{headerText:"Population", key:"Population", width: "100px", dataType:"number" }
+					//					,{headerText:"LifeExpectancy", key:"LifeExpectancy", width: "100px", dataType:"number" }
+				],
+
+					dataSource: jsonp,
+					responseDataKey: "records",
+					scrollbars: true,
+					width: '1500px',
+					height: '600px',
+					accessibilityRendering: true,
+					features: [
+					{
+						name: 'Filtering',
+                        type: 'local'
+                        //,mode: 'advanced'
+						//						,enabled: true,
+						//                        advancedModeEditorsVisible: true,
+						//						filterExprUrlKey: 'filter', // we don't want to use OData
+						//						renderFilterButton: true,
+						//						filterDropDownWidth: 200,
+						//                        filterDropDownAnimationDuration: 400,
+						//						caseSensitive: false,
+						//						mode: "advanced",
+						//						filterDropDownItemIcons: true
+					},
+                    {
+                        name: 'Resizing',
+                        //deferredResizing: true, 
+                        columnSettings: [
+                            { headerText: "Country Code", columnKey: "Code", allowResizing: false },
+                            { headerText: "Country Name", columnKey: "Name", allowResizing: false },
+                            { headerText: "Country Name", columnKey: "Continent", allowResizing: false }
+                        ]
+                    },
+                    {
+                        name: 'Selection'
+                    },
+                    {
+                        name: 'RowSelectors'
+                    }
+                    , 
+                    {
+                        name: 'MultiColumnHeaders'
+                    }
+                    , {
+                    	name: 'Sorting',
+                    	enabled: false,
+                    	columnSorting: function (event, ui) { },
+                    	columnSorted: function (event, ui) { },
+                    	type: "local",
+                    	//mode: "multi",
+                    	columnSettings: [
+                            //{ columnKey: "Continent", currentSortDirection: 'asc' }
+                        ]
+                    }
+                    , {
+                    	name: 'Paging',
+                    	enabled: true,
+                    	recordCountKey: 'totalCount',
+                    	pageSizeUrlKey: 'psize',
+                    	pageIndexUrlKey: 'page',
+                    	type: "remote",
+                    	pageSizeList: [5, 10, 25, 50, 75, 100, 200, 500],
+                    	pageSize: 5
+                    },
+                    {
+                    	name: 'Summaries'
+                    }
+                    , {
+                    	name: 'GroupBy',
+                        modalDialogGroupByOnClick: false,
+                        modalDialogGroupColumn: function (e, args) {
+                            
+                        }
+                        //,modalDialogGroupByButtonText: 'group by test 1 asdf l;jasdlk;fj asl;kdfj;l asjdf;ljas;ldfj;laskjdf;lkajsfd '
+                    }
+                    ,
+                    {
+                    	name: 'Hiding',
+                        columnSettings: [
+                            { headerText: "Country Code", columnKey: "Code", hidden: true },
+                            { headerText: "Country Name", columnKey: "Root2", hidden: true },
+                            { headerText: "Country Name", columnKey: "Continent", allowResizing: false }
+                        ]
+                    }
+				]
+				});
+
+
+                
+
+
+
+
+				$ul = $('#ul');
+				listItems = $ul.children('li[order]');
+				var elem0 = $(listItems[0]);
+				//alert(elem0.prev().prev().attr('id'))
+
+				function GetLastElement(order) {
+					var $item = null;
+
+					for (i = 0; i < listItems.length; i++) {
+						$item = $(listItems[i]);
+						var itemOrder = parseInt($item.attr('order'), 10);
+						if (itemOrder > order) {
+							return { item: $item, position: 'before' };
+							break;
+						}
+					}
+
+					return { item: $item, position: 'after' }; ;
+				}
+
+				var elems = listItems.filter(function () {
+					var $item = $(this);
+					var order = parseInt($item.attr('order'), 10);
+
+					return order > 3;
+				});
+
+				var $elem1 = $('<li>6</li>');
+				$elem1.appendTo($ul);
+				//alert($('#ul li[order]').length)
+				//alert($elem1.prev().attr('id'));
+				//alert($(GetLastElement(5).item).attr('id'));
+
+				//alert($($('#ul li:not([order])')[0]).attr('id'));
+				//alert($('#ul li[data-fc-group="test"]').length);
+			}
+		});
+
+	</script>
+</head>
+<body>
+    <button id="button"></button>
+    <br /><br />
+        
+    <table id="grid1"></table>
+
+    <table id="grid2" ></table>
+
+    <table id="grid3" ></table>
+
+    <div style="margin: 10px; border: solid 1px red; padding: 10px;" id="info">
+    </div>
+
+    <ul id="ul">
+        <li id="li-1">-1</li>
+        <li id="li0" order="0">0</li>
+        <li id="li1" order="1" data-fc-group="test">1</li>
+        <li id="li2" order="2" data-fc-group="test">2</li>
+        <li id="li4" order="4">4</li>
+        <li id="li5">5</li>
+    </ul>
+
+
+
+
+
+
+    <table style="border: solid 1px black;border-collapse:collapse;" border="1"> 
+
+        <tr>
+            <td colspan=8>Level 7: main root</td>
+        </tr>
+
+        <tr>
+            <td rowspan=4>
+                Level 6-3
+            </td>
+            <td colspan=7> Level 6: root</td>
+        </tr>
+
+        <tr>
+            <td colspan="3"> Level 5</td>
+            <td  colspan="3" rowspan="3">Level 5-3</td>
+            <td rowspan="4"> Level 5-2</td>
+        </tr>
+
+        <tr>
+            <td colspan="3"> Level 4</td>
+        </tr>
+
+        <tr>
+            <td colspan="3"> Level 3</td>
+        </tr>
+
+        <tr>
+            <td>Level 2</td>
+            <td>2</td>
+            <td>3</td>
+            <td>4</td>
+
+            <td colspan="3">5</td>
+        </tr>
+
+        <tr>
+            <td>Level 1</td>
+            <td>2</td>
+            <td>3</td>
+            <td>4</td>
+            <td>5</td>
+            <td>6</td>
+            <td>7</td>
+            <td>8</td>
+        </tr>
+
+    </table>
+
+</body>
+</html>
+

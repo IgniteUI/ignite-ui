@@ -1,0 +1,320 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/jquery.ui.all.css" rel="stylesheet" />
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+
+	<style type="text/css">
+	td { vertical-align:top; border:1px solid #d0d0d0; }
+	.title { font-family:Verdana; font-size:1.5em; font-weight:bold; }
+	.fonts { font-family:Verdana; font-size: 0.8em; }
+	</style>
+
+	<script type="text/javascript" src="http://code.jquery.com/jquery-1.4.2.js"></script>
+	<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.2/jquery-ui.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.editors.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/i18n/regional/infragistics.ui.regional-i18n.js"></script>
+	<script type="text/javascript" src="jquery-ui-i18n.js"></script>
+
+	<script type="text/javascript">
+	$(function () {
+		// undo "friendly" automatic calls to $.datepicker.regional['xx'] for each value of xx
+		if ($.datepicker) {
+			$.datepicker.setDefaults($.datepicker.regional['']);
+		}
+		// create editors
+		$('#numeric').igNumericEditor({
+			width: 230,
+			button: 'spin'
+		});
+		$('#numeric2').igNumericEditor({
+			width: 230,
+			button: 'spin'
+		});
+		$('#currency').igCurrencyEditor({
+			width: 230,
+			button: 'spin'
+		});
+		$('#currency2').igCurrencyEditor({
+			width: 230,
+			button: 'spin'
+		});
+		$('#percent').igPercentEditor({
+			width: 230,
+			button: 'spin'
+		});
+		$('#percent2').igPercentEditor({
+			width: 230,
+			button: 'spin'
+		});
+		$('#date1').igDateEditor({
+			width: 230,
+			button: 'spin'
+		});
+		$('#date2').igDateEditor({
+			width: 230,
+			dateInputFormat: 'dateLong',
+			button: 'spin'
+		});
+		$('#datepicker1').igDatePicker({
+			width: 230,
+			dateInputFormat: 'dateLong'
+		});
+		$('#date3').igDateEditor({
+			width: 230,
+			dateInputFormat: 'dateTime',
+			button: 'spin'
+		});
+		$('#datepicker2').igDatePicker({
+			width: 230,
+			dateInputFormat: 'dateTime'
+		});
+		$('#date4').igDateEditor({
+			width: 230,
+			dateInputFormat: 'time',
+			button: 'spin'
+		});
+		$('#date5').igDateEditor({
+			width: 230,
+			dateInputFormat: 'timeLong',
+			button: 'spin'
+		});
+		$('#date6').igDateEditor({
+			width: 230,
+			dateInputFormat: 'ddd, d MMM yy, HH:mm:ss tt, fff'
+		});
+		// change options:
+		$('#regional').change(function () {
+			var end, regional = $(this).val();
+			end = regional.indexOf(' ');
+			if (end > 1) {
+				regional = regional.substring(0, end);
+			}
+			$('#numeric').igNumericEditor('option', 'regional', regional);
+			$('#numeric2').igNumericEditor('option', 'regional', regional);
+			$('#currency').igCurrencyEditor('option', 'regional', regional);
+			$('#currency2').igCurrencyEditor('option', 'regional', regional);
+			$('#percent').igPercentEditor('option', 'regional', regional);
+			$('#percent2').igPercentEditor('option', 'regional', regional);
+			$('#date1').igDateEditor('option', 'regional', regional);
+			$('#date2').igDateEditor('option', 'regional', regional);
+			$('#date3').igDateEditor('option', 'regional', regional);
+			$('#date4').igDateEditor('option', 'regional', regional);
+			$('#date5').igDateEditor('option', 'regional', regional);
+			$('#date6').igDateEditor('option', 'regional', regional);
+			$('#datepicker1').igDatePicker('option', 'regional', regional);
+			$('#datepicker2').igDatePicker('option', 'regional', regional);
+		});
+		$.ig.regional.custom = {
+			monthNames: ['Month1', 'Month2', 'Month3', 'Month4', 'Month5', 'Month6', 'Month7', 'Month8', 'Month9', 'Month10', 'Month11', 'Month12'],
+			monthNamesShort: ['Ja', 'Fe', 'Ma', 'Ap', 'Ma', 'Jn', 'Jl', 'Au', 'Se', 'Oc', 'No', 'De'],
+			dayNames: ['sund', 'mond', 'tues', 'wedn', 'thur', 'frid', 'satu'],
+			dayNamesShort: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
+			am: 'am',
+			pm: 'pm',
+			datePattern: 'd-MMM-yyyy',
+			dateLongPattern: 'dd MMMM, yyyy, dddd',
+			dateTimePattern: 'ddd, d MMM yyyy, h.mm.ss tt, \\m\\s:fff',
+			timePattern: 't H.mm',
+			timeLongPattern: 't H.mm.ss.fff',
+			//
+			spinUpperTitle: 'increase',
+			spinLowerTitle: 'decrease',
+			buttonTitle: 'Drop down',
+			datePickerButtonTitle: 'Date picker',
+			//
+			numericPositivePattern: '$ n',
+			numericNegativePattern: '$-n',
+			numericSymbol: '#',
+			numericDecimalSeparator: '.',
+			numericGroupSeparator: ' ',
+			numericGroups: [3, 2, 1],
+			numericMaxDecimals: 4,
+			numericMinDecimals: 1,
+			currencyPositivePattern: '$ n',
+			currencyNegativePattern: '-$ n',
+			currencySymbol: 'US$',
+			currencyDecimalSeparator: '.',
+			currencyGroupSeparator: ' ',
+			currencyGroups: [3, 2, 1, 3],
+			currencyMaxDecimals: 4,
+			currencyMinDecimals: 4,
+			percentPositivePattern: 'n $',
+			percentNegativePattern: '-n $',
+			percentSymbol: '%%',
+			percentDecimalSeparator: '.',
+			percentGroupSeparator: ' ',
+			percentGroups: [2],
+			percentMaxDecimals: 3,
+			percentMinDecimals: 3
+		};
+		if ($.datepicker) {
+			$.datepicker.regional.custom = {
+				monthNames: ['Month1', 'Month2', 'Month3', 'Month4', 'Month5', 'Month6', 'Month7', 'Month8', 'Month9', 'Month10', 'Month11', 'Month12'],
+				monthNamesShort: ['Ja', 'Fe', 'Ma', 'Ap', 'Ma', 'Jn', 'Jl', 'Au', 'Se', 'Oc', 'No', 'De'],
+				dayNames: ['SUNDAY', 'MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'],
+				dayNamesShort: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
+				dayNamesMin: ['S', 'M', 'T', 'W', 'T', 'F', 'S'],
+				weekHeader: 'Wk',
+				dateFormat: 'dd/mm/yy',
+				firstDay: 1,
+				isRTL: false,
+				showMonthAfterYear: false,
+				yearSuffix: ''
+			};
+		}
+	});
+	</script>
+</head>
+<body>
+	<span class="title">Localization options of igEditor</span>
+	<br />
+	<br />
+	<span class="fonts">Culture/country:</span>
+	<select id="regional">
+		<option selected="selected">defaults</option>
+		<option>custom</option>
+		<option>en-US (English, United States)</option>
+		<option>af (South Africa)</option>
+		<option>ar (Arabic)</option>
+		<option>az (Azerbaijan, Latin)</option>
+		<option>bg (Bulgaria)</option>
+		<option>bs (Bosnia)</option>
+		<option>ca (Catalan)</option>
+		<option>cs (Czech)</option>
+		<option>da (Denmark)</option>
+		<option>de (Germany)</option>
+		<option>el (Greece)</option>
+		<option>en-GB (English, United Kingdom)</option>
+		<option>es (Spain)</option>
+		<option>et (Estonia)</option>
+		<option>fa (Farsi, Iran)</option>
+		<option>fi (Finland)</option>
+		<option>fo (Faroe)</option>
+		<option>fr-CH (French, Switzerland)</option>
+		<option>fr (France)</option>
+		<option>he (Hebrew, Israel)</option>
+		<option>hr (Croatia)</option>
+		<option>hu (Hungary)</option>
+		<option>hy (Armenia)</option>
+		<option>id (Indonesia)</option>
+		<option>is (Iceland)</option>
+		<option>it (Italy)</option>
+		<option>ja (Japan)</option>
+		<option>ko (Korea)</option>
+		<option>lt (Lithuania)</option>
+		<option>lv (Latvia)</option>
+		<option>ms (Malaysia)</option>
+		<option>nl (Dutch, Netherlands)</option>
+		<option>no (Norway)</option>
+		<option>pl (Poland)</option>
+		<option>pt-BR (Brazil)</option>
+		<option>ro (Romania)</option>
+		<option>ru (Russia)</option>
+		<option>sk (Slovakia)</option>
+		<option>sl (Slovenia)</option>
+		<option>sq (Albania)</option>
+		<option>sr (Cyrillic, Serbia)</option>
+		<option>sr-SR (Latin, Serbia)</option>
+		<option>sv (Sweden)</option>
+		<option>ta (Tamil, India)</option>
+		<option>th (Thailand)</option>
+		<option>tr (Turkey)</option>
+		<option>uk (Ukraine)</option>
+		<option>vi (Vietnam)</option>
+		<option>zh-CN (PRC, China)</option>
+		<option>zh-HK (Hong Kong SAR PRC, China)</option>
+		<option>zh-TW (Taiwan, China)</option>
+		<option>zh-CN (PRC, China)</option>
+	</select>
+	<br />
+	<table cellpadding="10" cellspacing="0" style="border-collapse:collapse;margin-top:20px;">
+		<tr>
+			<td>
+				<span class="fonts">Numeric</span>
+			</td>
+			<td style="width:250px;">
+				<input id="numeric" type="text" value="12345678.987654321" style="margin-bottom:5px;" />
+				<br />
+				<input id="numeric2" type="text" value="-12345678.987654321" />
+			</td>
+		</tr>
+		<tr>
+			<td>
+				<span class="fonts">Currency</span>
+			</td>
+			<td>
+				<input id="currency" type="text" value="12345678.987654321" style="margin-bottom:5px;" />
+				<br />
+				<input id="currency2" type="text" value="-12345678.987654321" />
+			</td>
+		</tr>
+		<tr>
+			<td>
+				<span class="fonts">Percent</span>
+			</td>
+			<td>
+				<input id="percent" type="text" value="12345678.987654321" style="margin-bottom:5px;" />
+				<br />
+				<input id="percent2" type="text" value="-12345678.987654321" />
+			</td>
+		</tr>
+		<tr>
+			<td>
+				<span class="fonts">Date (short date)</span>
+			</td>
+			<td>
+				<input id="date1" type="text" value="2010-9-8-7-6-5-4" />
+			</td>
+		</tr>
+		<tr>
+			<td>
+				<span class="fonts">Date (long date)</span>
+			</td>
+			<td>
+				<input id="date2" type="text" value="2010-9-8-7-6-5-4" style="margin-bottom:5px;" />
+				<br />
+				<input id="datepicker1" type="text" value="2010-9-8-19-6-5-4" />
+			</td>
+		</tr>
+		<tr>
+			<td>
+				<span class="fonts">Date (short date time)</span>
+			</td>
+			<td>
+				<input id="date3" type="text" value="2010-9-8-7-6-5-4" style="margin-bottom:5px;" />
+				<br />
+				<input id="datepicker2" type="text" value="2010-9-8-19-6-5-4" />
+			</td>
+		</tr>
+		<tr>
+			<td>
+				<span class="fonts">Date (short time)</span>
+			</td>
+			<td>
+				<input id="date4" type="text" value="2010-9-8-7-6-5-4" />
+			</td>
+		</tr>
+		<tr>
+			<td>
+				<span class="fonts">Date (long time)</span>
+			</td>
+			<td>
+				<input id="date5" type="text" value="2010-9-8-19-6-5-4" />
+			</td>
+		</tr>
+		<tr>
+			<td>
+				<span class="fonts">Date (ddd, d MMM yy, HH:mm:ss tt, fff)</span>
+			</td>
+			<td>
+				<input id="date6" type="text" value="2010-9-8-19-6-5-4" />
+			</td>
+		</tr>
+	</table>
+</body>
+</html>

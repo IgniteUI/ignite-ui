@@ -1,0 +1,393 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.ExcelCalcValue" version="">
+  <overview>
+    <description>値を表す複合データ型を管理するメソッドを提供します。</description>
+    <remarks><![CDATA[<p class="body">
+    このクラスのインスタンスは、いくつかの基本データ型 (倍精度、単精度、整数、ブール、文字列、エラーの各値) の 1 つを含むことができます。  
+    <p></p>
+    このクラスは、基本データ型間の変換を実行するメソッドを提供する IConvertible インタフェースを実装します。  
+    <p></p>
+    また、このクラスは、基本算術演算や <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a> オブジェクトの比較を実行するメソッドも提供します。
+    </p>]]></remarks>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.ExcelCalcValue" isConstructor="true" overloadId="0">
+      <description><![CDATA[新しい <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a> を初期化します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="object" optional="false"><![CDATA[<a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a> で表わされるオブジェクト。]]></param>
+    </method>
+    <method name="ig.excel.ExcelCalcValue" isConstructor="true" overloadId="1">
+      <description>デフォルト コンストラクター</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="areValuesEqual" isStatic="true">
+      <description><![CDATA[指定した <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a> の値が <a href="ig.excel.ExcelCalcValue.html#methods:value">ExcelCalcValue.value</a> と等しいかどうかを示します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="x" type="ig.excel.ExcelCalcValue" optional="false"><![CDATA[比較する最初の <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a>。]]></param>
+      <param name="y" type="ig.excel.ExcelCalcValue" optional="false"><![CDATA[比較する 2 番目の <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a>。]]></param>
+      <returns returnType="boolean">値が同じである場合は True。そうでない場合は False が返されます。</returns>
+    </method>
+    <method name="compareTo" overloadId="0">
+      <description><![CDATA[渡された <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a> インスタンスと現在のインスタンスを比較します。現在のインスタンスが渡されたインスタンスより小さい場合は -１、大きい場合は１、両者が等しい場合は０を返します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.ExcelCalcValue" optional="false">このインスタンスが比較されるオブジェクト。</param>
+      <returns returnType="number">現在のインスタンスが渡されたインスタンスより小さい場合は -１、大きい場合は１、両者が等しい場合は０を返します。</returns>
+    </method>
+    <method name="compareTo" isStatic="true" overloadId="1">
+      <description><![CDATA[x と y の <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a> インスタンスを比較して、x が y より小さい場合は -１、x が y より大きい場合は 1、x と y が等しい場合は 0 を返します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="x" type="ig.excel.ExcelCalcValue" optional="false">比較する１つ目の値。</param>
+      <param name="y" type="ig.excel.ExcelCalcValue" optional="false">最初の値と比較する値。</param>
+      <returns returnType="number">現在のインスタンスが渡されたインスタンスより小さい場合は -１、大きい場合は１、両者が等しい場合は０を返します。</returns>
+    </method>
+    <method name="dateTimeToExcelDate" isStatic="true" overloadId="0">
+      <description>DateTime を Excel の日付の数値表現へ変換します。</description>
+      <remarks><![CDATA[<p class="body">
+    Excel で 1900 日付システムを使用する場合、3/1/1900 以前の日付は、Excel が 1900 をうるう年として扱うために修正する必要があります。このオーバー読み込みは、1900 日付システムが使用されていることを仮定して、日付値を修正しています。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="workbook" type="ig.excel.Workbook" optional="false">
+      </param>
+      <param name="dateValue" type="ig.Date" optional="false">Microsoft Excel の日付形式に変換する DateTime 値。</param>
+    </method>
+    <method name="dateTimeToExcelDate" isStatic="true" overloadId="1">
+      <description>DateTime を Excel の日付の数値表現へ変換します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="workbook" type="ig.excel.Workbook" optional="false">
+      </param>
+      <param name="dateValue" type="ig.Date" optional="false">Microsoft Excel の日付形式に変換する DateTime 値。</param>
+      <param name="shouldCorrect1900Dates" type="boolean" optional="false">Excel で 1900 日付システムを使用する場合、3/1/1900 以前の日付は、Excel が 1900 をうるう年として扱うために修正する必要があります。この修正を無効にするために False を渡します。</param>
+    </method>
+    <method name="excelDateToDateTime" isStatic="true" overloadId="0">
+      <description>Excel の日付の数値表示を DateTime に変換します。</description>
+      <remarks><![CDATA[<p class="body">
+    Excel で 1900 日付システムを使用する場合、3/1/1900 以前の日付は、Excel が 1900 をうるう年として扱うために修正する必要があります。このオーバー読み込みは、1900 日付システムが使用されていることを仮定して、日付値を修正しています。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="workbook" type="ig.excel.Workbook" optional="false">
+      </param>
+      <param name="excelDate" type="number" optional="false">DateTime に変換する必要のある Microsoft Excel の日付形式</param>
+    </method>
+    <method name="excelDateToDateTime" isStatic="true" overloadId="1">
+      <description>Excel の日付の数値表示を DateTime に変換します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="workbook" type="ig.excel.Workbook" optional="false">
+      </param>
+      <param name="excelDate" type="number" optional="false">DateTime に変換する必要のある Microsoft Excel の日付形式</param>
+      <param name="shouldCorrect1900Dates" type="boolean" optional="false">Excel で 1900 日付システムを使用する場合、3/1/1900 以前の日付は、Excel が 1900 をうるう年として扱うために修正する必要があります。この修正を無効にするために False を渡します。</param>
+    </method>
+    <method name="getResolvedValue" overloadId="0">
+      <description>参照の解決された値を取得します。このメソッドは参照チェーンを繰り返し下って、単なる別の参照でない参照の解決された値を取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="object">
+      </returns>
+    </method>
+    <method name="getResolvedValue" overloadId="3">
+      <description>参照の解決された値を取得します。このメソッドは参照チェーンを繰り返し下って、単なる別の参照でない参照の解決された値を取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="willUseValueInCalculations" type="boolean" optional="false">返された値が計算で実際に使用される場合 True。値がタイプなどを検証するために要求されている場合 False。</param>
+    </method>
+    <method name="isArray">
+      <description>このクラス インスタンスが配列値を含むかどうかを返します。</description>
+      <seealsos>
+        <seealso type="ig.excel.ExcelCalcValue" method="toArrayProxy" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">このインスタンス クラスが配列を含む場合は true、それ以外の場合は false。</returns>
+    </method>
+    <method name="isArrayGroup">
+      <description>このクラス インスタンスが配列値のグループを含むかどうかを返します。</description>
+      <seealsos>
+        <seealso type="ig.excel.ExcelCalcValue" method="toArrayProxyGroup" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">このインスタンス クラスが配列のグループを含む場合は true、それ以外の場合は false。</returns>
+    </method>
+    <method name="isBoolean">
+      <description>このクラス インスタンスがブール値を含むかどうかを返します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">このインスタンス クラスがブール値を含む場合は True、それ以外の場合は False。</returns>
+    </method>
+    <method name="isDateTime">
+      <description>このクラス インスタンスが DateTime 値を含むかどうかを返します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">このインスタンス クラスがDateTime値を含む場合は True、それ以外の場合は False。</returns>
+    </method>
+    <method name="isDBNull">
+      <description>このクラス インスタンスが DBNull 値を含むかどうかを返します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">このインスタンス クラスが null 値を含む場合は True、それ以外の場合は False。</returns>
+    </method>
+    <method name="isError">
+      <description>このクラス インスタンスがエラー値を含むかどうかを返します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">このクラス インスタンスがエラーを含む場合は True、それ以外の場合は False。</returns>
+    </method>
+    <method name="isNull">
+      <description>このクラス インスタンスが null 値を含むかどうかを返します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">このインスタンス クラスが null 値を含む場合は True、それ以外の場合は False。</returns>
+    </method>
+    <method name="isReference">
+      <description><![CDATA[このクラス インスタンスが <a href="ig.excel.IExcelCalcReference.html">IExcelCalcReference</a> 値を含むかどうかを返します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">このインスタンス クラスが参照を含む場合は True、それ以外の場合は False。</returns>
+    </method>
+    <method name="isSameValue">
+      <description><![CDATA[指定した <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a> がこのインスタンスと同じ <a href="ig.excel.ExcelCalcValue.html#methods:value">ExcelCalcValue.value</a> を持つかどうかを示します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.ExcelCalcValue" optional="false"><![CDATA[比較する <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a>。]]></param>
+      <returns returnType="boolean"><![CDATA[双方のインスタンスの <a href="ig.excel.ExcelCalcValue.html#methods:value">ExcelCalcValue.value</a> が等しい場合は true、それ以外の場合は false。]]></returns>
+    </method>
+    <method name="isString">
+      <description>このクラス インスタンスが文字列値を含むかどうかを返します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">このインスタンス クラスが文字列を含む場合は True、それ以外の場合は False。</returns>
+    </method>
+    <method name="toArrayProxy" overloadId="0">
+      <description><![CDATA[このクラスインスタンスの値を <a href="ig.excel.ArrayProxy.html">ArrayProxy</a> のデータ型に変換します。]]></description>
+      <seealsos>
+        <seealso type="ig.excel.ArrayProxy" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.ArrayProxy">このインスタンスの値に相当する配列。</returns>
+    </method>
+    <method name="toArrayProxyGroup" overloadId="0">
+      <description>このクラス インスタンスの値を配列のグループ データ型に変換します。</description>
+      <seealsos>
+        <seealso type="ig.excel.ArrayProxy" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.ArrayProxy[]">このインスタンスの値に相当する配列グループ。</returns>
+    </method>
+    <method name="toBoolean" overloadId="0">
+      <description>このクラスインスタンスの値を Boolean データ型に変換します。</description>
+      <remarks><![CDATA[<p class="body">
+    意味のある変換ができない場合、このメソッドは <b>InvalidCastException</b> をスローします。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="provider" type="ig.IFormatProvider" optional="false"><![CDATA[カルチャー固有の書式設定情報を提供する <b>IFormatProvider</b> インターフェイス実装。]]></param>
+      <returns returnType="boolean">このインスタンスの値に対応するブール値。</returns>
+    </method>
+    <method name="toBoolean" overloadId="1">
+      <description>このクラスインスタンスの値を Boolean データ型に変換します。</description>
+      <seealsos>
+        <seealso type="ig.excel.ExcelCalcValue" method="toBoolean" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">このインスタンスの値に対応するブール値。</returns>
+    </method>
+    <method name="toByte" overloadId="0">
+      <description>このクラスインスタンスの値を Byte データ型に変換します。</description>
+      <remarks><![CDATA[<p class="body">
+    意味のある変換ができない場合、このメソッドは <b>InvalidCastException</b> をスローします。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="provider" type="ig.IFormatProvider" optional="false"><![CDATA[カルチャー固有の書式設定情報を提供する <b>IFormatProvider</b> インターフェイス実装。]]></param>
+      <returns returnType="number">このインスタンスの値に相当する 8 ビットの符号なし整数。</returns>
+    </method>
+    <method name="toByte" overloadId="1">
+      <description>このクラスインスタンスの値を Byte データ型に変換します。</description>
+      <seealsos>
+        <seealso type="ig.excel.ExcelCalcValue" method="toByte" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="toChar" overloadId="0">
+      <description>このクラスインスタンスの値を Char 型に変換します。</description>
+      <remarks><![CDATA[<p class="body">
+    意味のある変換ができない場合、このメソッドは <b>InvalidCastException</b> をスローします。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="provider" type="ig.IFormatProvider" optional="false"><![CDATA[カルチャー固有の書式設定情報を提供する <b>IFormatProvider</b> インターフェイス実装。]]></param>
+      <returns returnType="ig.String">このインスタンスの値に等しい Unicode 文字。</returns>
+    </method>
+    <method name="toChar" overloadId="1">
+      <description>このクラスインスタンスの値を Char データ型に変換します。</description>
+      <seealsos>
+        <seealso type="ig.excel.ExcelCalcValue" method="toChar" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.String">このインスタンスの値に等しい Unicode 文字。</returns>
+    </method>
+    <method name="toDateTime" overloadId="0">
+      <description>このクラスインスタンスの値を DateTime データ型に変換します。</description>
+      <remarks><![CDATA[<p class="body">
+    意味のある変換ができない場合、このメソッドは <b>InvalidCastException</b> をスローします。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="provider" type="ig.IFormatProvider" optional="false"><![CDATA[カルチャー固有の書式設定情報を提供する <b>IFormatProvider</b> インターフェイス実装。]]></param>
+      <returns returnType="ig.Date"><![CDATA[このインスタンスの値に等しい <b>DateTime</b>。]]></returns>
+    </method>
+    <method name="toDateTime" overloadId="1">
+      <description>このクラスインスタンスの値を DateTime データ型に変換します。</description>
+      <seealsos>
+        <seealso type="ig.excel.ExcelCalcValue" method="toDateTime" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="toDecimal" overloadId="0">
+      <description>このクラスインスタンスの値を Decimal データ型に変換します。</description>
+      <remarks><![CDATA[<p class="body">
+    意味のある変換ができない場合、このメソッドは <b>InvalidCastException</b> をスローします。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="provider" type="ig.IFormatProvider" optional="false"><![CDATA[カルチャー固有の書式設定情報を提供する <b>IFormatProvider</b> インターフェイス実装。]]></param>
+      <returns returnType="number"><![CDATA[このインスタンスの値に等しい <b>Decimal</b>。]]></returns>
+    </method>
+    <method name="toDecimal" overloadId="2">
+      <description>このクラスインスタンスの値を Decimal データ型に変換します。</description>
+      <seealsos>
+        <seealso type="ig.excel.ExcelCalcValue" method="toDecimal" overloadId="0" />
+        <seealso type="ig.excel.ExcelCalcValue" method="toDecimal" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number"><![CDATA[このインスタンスの値に等しい <b>Decimal</b>。]]></returns>
+    </method>
+    <method name="toDouble" overloadId="0">
+      <description>このクラスインスタンスの値を Double データ型に変換します。</description>
+      <remarks><![CDATA[<p class="body">
+    意味のある変換ができない場合、このメソッドは <b>InvalidCastException</b> をスローします。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="provider" type="ig.IFormatProvider" optional="false"><![CDATA[カルチャー固有の書式設定情報を提供する <b>IFormatProvider</b> インターフェイス実装。]]></param>
+      <returns returnType="number">このインスタンスの値に対応する倍精度浮動小数点。</returns>
+    </method>
+    <method name="toDouble" overloadId="3">
+      <description>このクラスインスタンスの値を Double データ型に変換します。</description>
+      <seealsos>
+        <seealso type="ig.excel.ExcelCalcValue" method="toDouble" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="toErrorValue">
+      <description><![CDATA[このインスタンスの値を <a href="ig.excel.ExcelCalcErrorValue.html">ExcelCalcErrorValue</a> に変換します。]]></description>
+      <remarks><![CDATA[<p class="body">
+    このメソッドは、エラー コードがこのインスタンスのエラー コードに設定される <a href="ig.excel.ExcelCalcErrorValue.html">ExcelCalcErrorValue</a> を返します。
+    <p></p>
+    カルチャ固有の書式設定情報を提供する <a href="ig.excel.ExcelCalcErrorValue.html">ExcelCalcErrorValue</a> インターフェイス実装。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.ExcelCalcErrorValue"><![CDATA[このインスタンスの値に相当するエラー コードを含む <a href="ig.excel.ExcelCalcErrorValue.html">ExcelCalcErrorValue</a> です。]]></returns>
+    </method>
+    <method name="toInt" overloadId="0">
+      <description>このクラス インスタンスの値を int に変換します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">このインスタンスの値に対応する 32 ビット符号付き整数インスタンス。</returns>
+    </method>
+    <method name="toInt" overloadId="1">
+      <description>このクラス インスタンスの値を int に変換します。</description>
+      <remarks><![CDATA[<p class="body">
+    整数値への意味のある変換がない場合、このメソッドは <b>InvalidCastException</b> をスローします。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="provider" type="ig.IFormatProvider" optional="false"><![CDATA[カルチャー固有の書式設定情報を提供する <b>IFormatProvider</b> インターフェイス実装。]]></param>
+      <returns returnType="number">このインスタンスの値に対応する 32 ビット符号付き整数インスタンス。</returns>
+    </method>
+    <method name="toInt16" overloadId="0">
+      <description>このクラスインスタンスの値を Short データ型に変換します。</description>
+      <remarks><![CDATA[<p class="body">
+    意味のある変換ができない場合、このメソッドは <b>InvalidCastException</b> をスローします。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="provider" type="ig.IFormatProvider" optional="false"><![CDATA[カルチャー固有の書式設定情報を提供する <b>IFormatProvider</b> インターフェイス実装。]]></param>
+      <returns returnType="number">このインスタンスの値に対応する 16 ビットの符号付き整数。</returns>
+    </method>
+    <method name="toInt16" overloadId="1">
+      <description>このクラスインスタンスの値を Short データ型に変換します。</description>
+      <seealsos>
+        <seealso type="ig.excel.ExcelCalcValue" method="toInt16" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="toInt32" overloadId="0">
+      <description>このクラスインスタンスの値を Integer データ型に変換します。</description>
+      <remarks><![CDATA[<p class="body">
+    意味のある変換ができない場合、このメソッドは <b>InvalidCastException</b> をスローします。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="provider" type="ig.IFormatProvider" optional="false"><![CDATA[カルチャー固有の書式設定情報を提供する <b>IFormatProvider</b> インターフェイス実装。]]></param>
+      <returns returnType="number">このインスタンスの値に対応する 32 ビットの符号付き整数。</returns>
+    </method>
+    <method name="toInt32" overloadId="1">
+      <description>このクラスインスタンスの値を Integer データ型に変換します。</description>
+      <seealsos>
+        <seealso type="ig.excel.ExcelCalcValue" method="toInt32" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">このインスタンスの値に対応する 32 ビットの符号付き整数。</returns>
+    </method>
+    <method name="toInt64" overloadId="0">
+      <description>このクラスインスタンスの値を Long データ型に変換します。</description>
+      <remarks><![CDATA[<p class="body">
+    意味のある変換ができない場合、このメソッドは <b>InvalidCastException</b> をスローします。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="provider" type="ig.IFormatProvider" optional="false"><![CDATA[カルチャー固有の書式設定情報を提供する <b>IFormatProvider</b> インターフェイス実装。]]></param>
+      <returns returnType="number">このインスタンスの値に等しい 64 ビット符号付き整数。</returns>
+    </method>
+    <method name="toInt64" overloadId="1">
+      <description>このクラスインスタンスの値を Long データ型に変換します。</description>
+      <seealsos>
+        <seealso type="ig.excel.ExcelCalcValue" method="toInt64" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="toReference" overloadId="0">
+      <description><![CDATA[このインスタンスの値を <a href="ig.excel.IExcelCalcReference.html">IExcelCalcReference</a> に変換する。]]></description>
+      <remarks><![CDATA[<p class="body">
+    インスタンス値の基本データ型が参照の場合、参照を返します。それ以外の場合、エラー参照が返されます。
+    <p></p>
+    参照への意味のある変換ができない場合、このメソッドは <b>InvalidCastException</b> をスローします。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.IExcelCalcReference"><![CDATA[このインスタンスが <a href="ig.excel.IExcelCalcReference.html">IExcelCalcReference</a> インターフェイスを実装するオブジェクトを含む場合、このメソッドはオブジェクト インスタンスを返します。それ以外の場合、エラー参照が返されます。]]></returns>
+    </method>
+    <method name="toSingle" overloadId="0">
+      <description>このクラスインスタンスの値を Float データ型に変換します。</description>
+      <remarks><![CDATA[<p class="body">
+    意味のある変換ができない場合、このメソッドは <b>InvalidCastException</b> をスローします。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="provider" type="ig.IFormatProvider" optional="false"><![CDATA[カルチャー固有の書式設定情報を提供する <b>IFormatProvider</b> インターフェイス実装。]]></param>
+      <returns returnType="number">このクラスインスタンスにブール値が含まれる場合はTrue、それ以外の場合はFalse。</returns>
+    </method>
+    <method name="toSingle" overloadId="1">
+      <description>このクラスインスタンスの値を Float データ型に変換します。</description>
+      <seealsos>
+        <seealso type="ig.excel.ExcelCalcValue" method="toSingle" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="toString" overloadId="0">
+      <description>このインスタンスの文字列表現を返します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">このインスタンスの文字列表現を返します。</returns>
+    </method>
+    <method name="toString1">
+      <description>このクラス インスタンスの値を string データ型に変換します。</description>
+      <remarks><![CDATA[<p class="body">
+    意味のある変換ができない場合、このメソッドは <b>InvalidCastException</b> をスローします。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="provider" type="ig.IFormatProvider" optional="false"><![CDATA[カルチャー固有の書式設定情報を提供する <b>IFormatProvider</b> インターフェイス実装。]]></param>
+      <returns returnType="string">このインスタンスの値に等しい string インスタンス。</returns>
+    </method>
+    <method name="value">
+      <description>基になる値を返します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+  </methods>
+</class>

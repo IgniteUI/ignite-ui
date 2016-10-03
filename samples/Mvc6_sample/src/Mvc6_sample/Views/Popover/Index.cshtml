@@ -1,0 +1,23 @@
+﻿@using Infragistics.Web.Mvc;
+@model IQueryable<Invoice>
+
+@{
+    ViewData["Title"] = "igSparkline Sample";
+}
+
+@section scripts {
+}
+
+@(Html.Infragistics()
+    .Loader()
+    .ScriptPath(ViewData["igLoaderScriptPath"].ToString())
+    .CssPath(ViewData["igLoaderCssPath"].ToString())
+    .Render()
+)
+
+<input id="firstName" type="text" title="Please enter your first name" value="">
+
+@(Html.Infragistics().Popover()
+    .ID("firstName")
+    .Render()
+)

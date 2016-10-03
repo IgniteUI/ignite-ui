@@ -1,0 +1,42 @@
+﻿@using Infragistics.Web.Mvc
+
+@{
+    ViewData["Title"] = "igVideoPlayer Sample";
+}
+
+@section scripts {
+}
+
+@(Html.Infragistics()
+    .Loader()
+    .ScriptPath(ViewData["igLoaderScriptPath"].ToString())
+    .CssPath(ViewData["igLoaderCssPath"].ToString())
+    .Render()
+)
+
+@(Html.Infragistics().VideoPlayer().ID("player1")
+    .Sources(ViewData["videoSources"] as List<string>)
+    .Width("100%")
+    .Fullscreen(false)
+    .BrowserControls(false)
+    .Autohide(false)
+    .Autoplay(false)
+    .VolumeAutohideDelay(2000)
+    .Title("Infragistics Presentation")
+    .Banners(c =>
+        {
+            c.AddBanner()
+                .ImageUrl(Url.Content("http://www.igniteui.com/images/samples/video-player/banner.png"))
+                .Link("http://quince.infragistics.com/")
+                .Times(new List<int>() { 5, 20, 60 })
+                .Visible(false)
+                .CloseBanner(true)
+                .Animate(true)
+                .Autohide(true)
+                .Hidedelay(10000)
+                .Width("200px")
+                .Height("67px");
+        })
+    .PosterUrl(ViewData["posterUrl"] as string)
+    .Render()
+)

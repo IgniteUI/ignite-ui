@@ -1,0 +1,1321 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<widget name="ui.igBulletGraph" version="16.2.20162.105">
+  <overview>
+    <description><![CDATA[
+      The igBulletGraph control is an Ignite UI control which allows for visualizing data in the form of a bullet graph. Linear by design, it provides a simple and concise view of a primary measure compared against a scale and, optionally, some other measure.
+       ]]></description>
+    <screenshot src="images/igBulletGraph.png" />
+    <codeSamples><![CDATA[ 
+<!DOCTYPE html>
+<html>
+<head> 
+
+    <!-- Ignite UI Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <!-- Used to style the API Viewer and Explorer UI -->
+    <link href="../../css/apiviewer.css" rel="stylesheet" type="text/css" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
+
+</head>
+<body>   
+    <div id="bulletgraph" ></div>
+
+    <script type="text/javascript">
+        $(function () {
+            $("#bulletgraph").igBulletGraph({
+                height: "80px",
+                width: "100%",
+                minimumValue: 0,  
+                maximumValue: 30,  
+                value: 26,
+                targetValue: 22,
+                ranges: [
+                    {
+                        name: 'bad',
+                        startValue: 0,
+                        endValue: 14
+                    },
+                    {
+                        name: 'acceptable',
+                        startValue: 14,
+                        endValue: 25
+                    },
+                    {
+                        name: 'good',
+                        startValue: 25,
+                        endValue: 30
+                    }],
+                transitionDuration: 1000,
+                formatLabel: function (evt, ui) {
+                        ui.label = ui.label+"K";
+                    }
+            });
+        });
+    </script>
+</body>
+</html>
+    ]]></codeSamples>
+    <relatedSamples>
+      <link title="Basic Configuration" src="http://igniteui.com/bullet-graph/basic-configuration" />
+      <link title="Vertical Orientation" src="http://igniteui.com/bullet-graph/vertical-orientation" />
+    </relatedSamples>
+    <relatedTopics>
+      <link title="igBulletGraph Overview" src="http://www.igniteui.com/help/igbulletgraph-overview" />
+      <link title="Adding igBulletGraph to an HTML Page" src="http://www.igniteui.com/help/igbulletgraph-adding-to-an-html-page" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.8.3.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.dv.simple.core.js</dependency>
+    <dependency>infragistics.gauge_bulletgraph.js</dependency>
+  </dependencies>
+  <options>
+    <option name="backingBrush" type="string" defValue="null">
+      <description>Gets or sets the brush to use to fill the backing of the bullet graph.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    backingBrush: "#164F6D"
+});
+
+// Get
+var backingBrush = $(".selector").igBulletGraph("option", "backingBrush");
+
+// Set
+$(".selector").igBulletGraph("option", "backingBrush", "#164F6D");
+      ]]></codeSamples>
+    </option>
+    <option name="backingInnerExtent" type="number" defValue="0">
+      <description>Gets or sets the inner extent of the bullet graph backing.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    backingInnerExtent: 0.3
+});
+
+// Get
+var backingInnerExtent = $(".selector").igBulletGraph("option", "backingInnerExtent");
+
+// Set
+$(".selector").igBulletGraph("option", "backingInnerExtent", 0.3); 
+      ]]></codeSamples>
+    </option>
+    <option name="backingOuterExtent" type="number" defValue="1">
+      <description>Gets or sets the outer extent of the bullet graph backing.</description>
+      <codeSamples><![CDATA[
+// Initialize
+$(".selector").igBulletGraph({
+    backingOuterExtent: 0.65
+});
+
+// Get
+var backingOuterExtent = $(".selector").igBulletGraph("option", "backingOuterExtent");
+
+// Set
+$(".selector").igBulletGraph("option", "backingOuterExtent", 0.65);
+      ]]></codeSamples>
+    </option>
+    <option name="backingOutline" type="string" defValue="null">
+      <description>Gets or sets the brush to use for the outline of the backing.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    backingOutline: "#164F6D"
+});
+
+// Get
+var backingOutline = $(".selector").igBulletGraph("option", "backingOutline");
+
+// Set
+$(".selector").igBulletGraph("option", "backingOutline", "#164F6D");
+       ]]></codeSamples>
+    </option>
+    <option name="backingStrokeThickness" type="number" defValue="2">
+      <description>Gets or sets the stroke thickness of the backing outline.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    backingStrokeThickness: 3
+});
+
+// Get
+var backingStrokeThickness = $(".selector").igBulletGraph("option", "backingStrokeThickness");
+
+// Set
+$(".selector").igBulletGraph("option", "backingStrokeThickness", 3);
+      ]]></codeSamples>
+    </option>
+    <option name="font" type="string" defValue="null">
+      <description>Gets or sets the font.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    font: "20px Georgia"
+});
+
+// Get
+var font = $(".selector").igBulletGraph("option", "font");
+
+// Set
+$(".selector").igBulletGraph("option", "font", "20px Georgia");
+      ]]></codeSamples>
+    </option>
+    <option name="fontBrush" type="string" defValue="null">
+      <description>Gets or sets the brush to use for the label font.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    fontBrush: "#164F6D"
+});
+
+// Get
+var fontBrush = $(".selector").igBulletGraph("option", "fontBrush");
+
+// Set
+$(".selector").igBulletGraph("option", "fontBrush", "#164F6D"); 
+      ]]></codeSamples>
+    </option>
+    <option name="height" type="enumeration" defValue="null">
+      <choices>
+        <type name="string">
+          <description>The widget height can be set in pixels (px) and percentage (%).</description>
+        </type>
+        <type name="number">
+          <description>The widget height can be set as a number.</description>
+        </type>
+      </choices>
+      <description>The height of the gauge. It can be set as a number in pixels, string (px) or percentage (%).</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    height: "150px"
+});
+
+// Get
+var height = $(".selector").igBulletGraph("option", "height");
+
+// Set
+$(".selector").igBulletGraph("option", "height", "150px");
+      ]]></codeSamples>
+    </option>
+    <option name="interval" type="number" defValue="0">
+      <description>Gets or sets the interval to use for the scale.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    interval: 15
+});
+
+// Get
+var interval = $(".selector").igBulletGraph("option", "interval");
+
+// Set
+$(".selector").igBulletGraph("option", "interval", 15);
+      ]]></codeSamples>
+    </option>
+    <option name="isScaleInverted" type="bool" defValue="false">
+      <description>Gets or sets a value indicating whether the scale is inverted.<![CDATA[<br/>]]>	When the scale is inverted the direction in which the scale values increase is right to left.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    isScaleInverted: true
+});
+
+// Get
+var isScaleInverted = $(".selector").igBulletGraph("option", "isScaleInverted");
+
+// Set
+$(".selector").igBulletGraph("option", "isScaleInverted", true);
+      ]]></codeSamples>
+    </option>
+    <option name="labelExtent" type="number" defValue="0">
+      <description>Gets or sets the position at which to put the labels as a value from 0 to 1, measured from the bottom of the scale.<![CDATA[<br/>]]>	Values further from zero than 1 can be used to hide the labels of the bullet graph.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    labelExtent: 0.65
+});
+
+// Get
+var labelExtent = $(".selector").igBulletGraph("option", "labelExtent");
+
+// Set
+$(".selector").igBulletGraph("option", "labelExtent", 0.65);
+      ]]></codeSamples>
+    </option>
+    <option name="labelInterval" type="number" defValue="0">
+      <description>Gets or sets the interval to use for rendering labels. This defaults to be the same interval as the tickmarks on the scale.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    labelInterval: 15
+});
+
+// Get
+var labelInterval = $(".selector").igBulletGraph("option", "labelInterval");
+
+// Set
+$(".selector").igBulletGraph("option", "labelInterval", 15);
+      ]]></codeSamples>
+    </option>
+    <option name="labelsPostInitial" type="number" defValue="0">
+      <description>A value to start adding labels, added to the scale's MinimumValue.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    labelsPostInitial: 5000
+});
+
+// Get
+var labelsPostInitial = $(".selector").igBulletGraph("option", "labelsPostInitial");
+
+// Set
+$(".selector").igBulletGraph("option", "labelsPostInitial", 5000);
+      ]]></codeSamples>
+    </option>
+    <option name="labelsPreTerminal" type="number" defValue="0">
+      <description>A value to stop adding labels, subtracted from the scale's MaximumValue.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    labelsPreTerminal: 5000
+});
+
+// Get
+var labelsPreTerminal = $(".selector").igBulletGraph("option", "labelsPreTerminal");
+
+// Set
+$(".selector").igBulletGraph("option", "labelsPreTerminal", 5000);
+      ]]></codeSamples>
+    </option>
+    <option name="maximumValue" type="number" defValue="100">
+      <description>Gets or sets the maximum value of the scale.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    maximumValue: 5000
+});
+
+// Get
+var maximumValue = $(".selector").igBulletGraph("option", "maximumValue");
+
+// Set
+$(".selector").igBulletGraph("option", "maximumValue", 5000);
+      ]]></codeSamples>
+    </option>
+    <option name="minimumValue" type="number" defValue="0">
+      <description>Gets or sets the minimum value of the scale.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    minimumValue: 500
+});
+
+// Get
+var minimumValue = $(".selector").igBulletGraph("option", "minimumValue");
+
+// Set
+$(".selector").igBulletGraph("option", "minimumValue", 500);
+      ]]></codeSamples>
+    </option>
+    <option name="minorTickBrush" type="string" defValue="null">
+      <description>Gets or sets the brush to use for the minor tickmarks.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    minorTickBrush: "blue"
+});
+
+// Get
+var minorTickBrush = $(".selector").igBulletGraph("option", "minorTickBrush");
+
+// Set
+$(".selector").igBulletGraph("option", "minorTickBrush", "blue");
+      ]]></codeSamples>
+    </option>
+    <option name="minorTickCount" type="number" defValue="3">
+      <description>Gets or sets the number of minor tickmarks to place between major tickmarks.</description>
+      <codeSamples><![CDATA[
+// Initialize
+$(".selector").igBulletGraph({
+    minorTickCount: 5
+});
+
+// Get
+var minorTickCount = $(".selector").igBulletGraph("option", "minorTickCount");
+
+// Set
+$(".selector").igBulletGraph("option", "minorTickCount", 5);
+      ]]></codeSamples>
+    </option>
+    <option name="minorTickEndExtent" type="number" defValue="0.2">
+      <description>Gets or sets the position at which to stop rendering the minor tickmarks as a value from 0 to 1, measured from the front/bottom of the bullet graph.<![CDATA[<br/>]]>	Values further from zero than 1 can be used to make this extend further than the normal size of the bullet graph.</description>
+      <codeSamples><![CDATA[
+// Initialize
+$(".selector").igBulletGraph({
+    minorTickEndExtent: .5
+});
+
+// Get
+var minorTickEndExtent = $(".selector").igBulletGraph("option", "minorTickEndExtent");
+
+// Set
+$(".selector").igBulletGraph("option", "minorTickEndExtent", .5);
+      ]]></codeSamples>
+    </option>
+    <option name="minorTickStartExtent" type="number" defValue="0.06">
+      <description>Gets or sets the position at which to start rendering the minor tickmarks as a value from 0 to 1, measured from the front/bottom of the bullet graph.<![CDATA[<br/>]]>	Values further from zero than 1 can be used to make this extend further than the normal size of the bullet graph.</description>
+      <codeSamples><![CDATA[
+// Initialize
+$(".selector").igBulletGraph({
+    minorTickStartExtent: .05
+});
+
+// Get
+var minorTickStartExtent = $(".selector").igBulletGraph("option", "minorTickStartExtent");
+
+// Set
+$(".selector").igBulletGraph("option", "minorTickStartExtent", .05);
+       ]]></codeSamples>
+    </option>
+    <option name="minorTickStrokeThickness" type="number" defValue="1">
+      <description>Gets or sets the stroke thickness to use when rendering minor ticks.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    minorTickStrokeThickness: 4
+});
+
+// Get
+var minorTickStrokeThickness = $(".selector").igBulletGraph("option", "minorTickStrokeThickness");
+
+// Set
+$(".selector").igBulletGraph("option", "minorTickStrokeThickness", 4);
+      ]]></codeSamples>
+    </option>
+    <option name="orientation" type="enumeration" defValue="horizontal">
+      <choices>
+        <choice name="horizontal" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="vertical" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>Gets or sets the orientation of the scale.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    orientation: "vertical"
+});
+
+// Get
+var orientation = $(".selector").igBulletGraph("option", "orientation");
+
+// Set
+$(".selector").igBulletGraph("option", "orientation", "vertical");
+      ]]></codeSamples>
+    </option>
+    <option name="pixelScalingRatio" type="number" defValue="0">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="rangeBrushes" type="object" defValue="null">
+      <description>Gets or sets a collection of brushes to be used as the palette for bullet graph ranges.<![CDATA[<br/>]]>	The value provided should be an array of css color strings or JavaScript objects defining gradients. Optionally the first element can be a string reading "RGB" or "HSV" to specify the interpolation mode of the collection.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    rangeBrushes: ["#164F6D", "green", "#AF3", "yellow"],
+});
+
+// Get
+var rangeBrushes = $(".selector").igBulletGraph("option", "rangeBrushes");
+
+// Set
+$(".selector").igBulletGraph("option", "rangeBrushes", ["#164F6D", "green", "#AF3", "yellow"]);
+      ]]></codeSamples>
+    </option>
+    <option name="rangeInnerExtent" type="number" defValue="0.2">
+      <description>Gets or sets the position at which to start rendering the ranges, measured from the front/bottom of the control as a value from 0 to 1.<![CDATA[<br/>]]>	Values further from zero than 1 can be used to make this extend further than the normal size of the bullet graph.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    rangeInnerExtent: 0.4,
+});
+
+// Get
+var rangeInnerExtent = $(".selector").igBulletGraph("option", "rangeInnerExtent");
+
+// Set
+$(".selector").igBulletGraph("option", "rangeInnerExtent", 0.4);
+      ]]></codeSamples>
+    </option>
+    <option name="rangeOuterExtent" type="number" defValue="0.95">
+      <description>Gets or sets the position at which to stop rendering the range as a value from 0 to 1 measured from the front/bottom of the bullet graph.<![CDATA[<br/>]]>	Values further from zero than 1 can be used to make this extend further than the normal size of the bullet graph.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    rangeOuterExtent: 0.4,
+});
+
+// Get
+var rangeOuterExtent = $(".selector").igBulletGraph("option", "rangeOuterExtent");
+
+// Set
+$(".selector").igBulletGraph("option", "rangeOuterExtent", 0.4);
+      ]]></codeSamples>
+    </option>
+    <option name="rangeOutlines" type="object" defValue="null">
+      <description>Gets or sets a collection of brushes to be used as the palette for bullet graph outlines.<![CDATA[<br/>]]>	The value provided should be an array of css color strings or JavaScript objects defining gradients. Optionally the first element can be a string reading "RGB" or "HSV" to specify the interpolation mode of the collection.</description>
+      <codeSamples><![CDATA[
+// Initialize
+$(".selector").igBulletGraph({
+    rangeOutlines: ["#164F6D", "green", "#AF3", "yellow"],
+});
+
+// Get
+var rangeOutlines = $(".selector").igBulletGraph("option", "rangeOutlines");
+
+// Set
+$(".selector").igBulletGraph("option", "rangeOutlines", ["#164F6D", "green", "#AF3", "yellow"]);
+      ]]></codeSamples>
+    </option>
+    <option name="ranges" type="array" elementType="object" defValue="[]">
+      <description>Gets or sets the scale ranges to render on the bullet graph.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    ranges: [
+                    {
+                        name: 'bad',
+                        startValue: 0,
+                        endValue: 50
+                    },
+                    {
+                        name: 'acceptable',
+                        startValue: 50,
+                        endValue: 80
+                    },
+                    {
+                        name: 'good',
+                        startValue: 80,
+                        endValue: 100
+                    }
+    ]
+});
+
+// Get
+var ranges = $(".selector").igBulletGraph("option", "ranges");
+
+// Set
+$(".selector").igBulletGraph("option", "ranges", [
+                    {
+                        name: 'bad',
+                        startValue: 0,
+                        endValue: 50
+                    },
+                    {
+                        name: 'acceptable',
+                        startValue: 50,
+                        endValue: 80
+                    },
+                    {
+                        name: 'good',
+                        startValue: 80,
+                        endValue: 100
+                    }
+]);
+      ]]></codeSamples>
+      <children>
+        <option name="brush" type="string" defValue="null">
+          <description>Gets or sets the brush to use to fill the range.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igBulletGraph({
+    ranges: [
+        { name: "range1", brush: "rgba(164, 189, 41, 1)" }
+    ]
+});
+
+//Get
+var ranges = $(".selector").igBulletGraph("option", "ranges");
+var brush = ranges[0].brush;
+
+//Set
+$(".selector").igBulletGraph("option", "ranges", [{name: "range1", brush:"red" }]);
+          ]]></codeSamples>
+        </option>
+        <option name="endValue" type="number" defValue="0">
+          <description>Gets or sets the value at which the range ends along the scale.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igBulletGraph({
+    ranges: [
+        { name: "range1", endValue: 50 }
+    ]
+});
+
+//Get
+var ranges = $(".selector").igBulletGraph("option", "ranges");
+var endValue = ranges[0].endValue;
+
+//Set
+$(".selector").igBulletGraph("option", "ranges", [{name: "range1", endValue: 50 }]);
+          ]]></codeSamples>
+        </option>
+        <option name="innerEndExtent" type="number" defValue="0">
+          <description>Gets or sets the distance measured from the front/bottom of the bullet graph (from 0 to 1) at which to end rendering the inner edge of the range.<![CDATA[<br/>]]>	Values further from zero than 1 can be used to make this extend further than the normal width/height of the bullet graph.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igBulletGraph({
+    ranges: [
+        { name: "range1", innerEndExtent: 0.2 }
+    ]
+});
+
+//Get
+var ranges = $(".selector").igBulletGraph("option", "ranges");
+var innerEndExtent = ranges[0].innerEndExtent;
+
+//Set
+$(".selector").igBulletGraph("option", "ranges", [{name: "range1", innerEndExtent: 0.2 }]);
+          ]]></codeSamples>
+        </option>
+        <option name="innerStartExtent" type="number" defValue="0">
+          <description>Gets or sets the distance measured from the front/bottom of the bullet graph (from 0 to 1) at which to start rendering the inner edge of the range.<![CDATA[<br/>]]>	Values further from zero than 1 can be used to make this extend further than the normal width/height of the bullet graph.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igBulletGraph({
+    ranges: [
+        { name: "range1", innerStartExtent: 0.2 }
+    ]
+});
+
+//Get
+var ranges = $(".selector").igBulletGraph("option", "ranges");
+var innerStartExtent = ranges[0].innerStartExtent;
+
+//Set
+$(".selector").igBulletGraph("option", "ranges", [{name: "range1", innerStartExtent: 0.2 }]);
+          ]]></codeSamples>
+        </option>
+        <option name="name" type="string" defValue="null">
+          <description>Gets or sets the name of the range.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igBulletGraph({
+    ranges: [
+        { name: "range1" }
+    ]
+});
+
+//Get
+var ranges = $(".selector").igBulletGraph("option", "ranges");
+var name = ranges[0].name;
+          ]]></codeSamples>
+        </option>
+        <option name="outerEndExtent" type="number" defValue="0">
+          <description>Gets or sets the distance measured from the front/bottom of the bullet graph (from 0 to 1) at which to end rendering the outer edge of the range.<![CDATA[<br/>]]>	Values further from zero than 1 can be used to make this extend further than the normal width/height of the bullet graph.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igBulletGraph({
+    ranges: [
+        { name: "range1", outerEndExtent: 0.8 }
+    ]
+});
+
+//Get
+var ranges = $(".selector").igBulletGraph("option", "ranges");
+var outerEndExtent = ranges[0].outerEndExtent;
+
+//Set
+$(".selector").igBulletGraph("option", "ranges", [{name: "range1", outerEndExtent: 0.8 }]);
+          ]]></codeSamples>
+        </option>
+        <option name="outerStartExtent" type="number" defValue="0">
+          <description>Gets or sets the distance measured from the front/bottom of the bullet graph (from 0 to 1) at which to start rendering the outer edge of the range.<![CDATA[<br/>]]>	Values further from zero than 1 can be used to make this extend further than the normal width/height of the bullet graph.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igBulletGraph({
+    ranges: [
+        { name: "range1", outerStartExtent: 0.8 }
+    ]
+});
+
+//Get
+var ranges = $(".selector").igBulletGraph("option", "ranges");
+var outerStartExtent = ranges[0].outerStartExtent;
+
+//Set
+$(".selector").igBulletGraph("option", "ranges", [{name: "range1", outerStartExtent: 0.8 }]);
+          ]]></codeSamples>
+        </option>
+        <option name="outline" type="string" defValue="null">
+          <description>Gets or sets the outline to use when rendering the range.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igBulletGraph({
+    ranges: [
+        { name: "range1", outline: "green" }
+    ]
+});
+
+//Get
+var ranges = $(".selector").igBulletGraph("option", "ranges");
+var outline = ranges[0].outline;
+
+//Set
+$(".selector").igBulletGraph("option", "ranges", [{ name: "range1", outline: "green" }]);
+          ]]></codeSamples>
+        </option>
+        <option name="startValue" type="number" defValue="0">
+          <description>Gets or sets the value at which the range starts along the scale.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igBulletGraph({
+    ranges: [
+        { name: "range1", startValue: 20 }
+    ]
+});
+
+//Get
+var ranges = $(".selector").igBulletGraph("option", "ranges");
+var startValue = ranges[0].startValue;
+
+//Set
+$(".selector").igBulletGraph("option", "ranges", [{name: "range1", startValue: 20 }]);
+          ]]></codeSamples>
+        </option>
+        <option name="strokeThickness" type="number" defValue="1">
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igBulletGraph({
+    ranges: [
+        { name: "range1", strokeThickness: 3 }
+    ]
+});
+
+//Get
+var ranges = $(".selector").igBulletGraph("option", "ranges");
+var strokeThickness = ranges[0].strokeThickness;
+
+//Set
+$(".selector").igBulletGraph("option", "ranges", [{ name: "range1", strokeThickness: 3 }]);
+          ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="rangeToolTipTemplate" type="string" defValue="null">
+      <description>Gets or sets the ranges' tooltip template.</description>
+      <codeSamples><![CDATA[ 
+<script id="myRangeToolTipTemplateScript" type="text/x-jquery-tmpl">
+	<div class='ui-bulletgraph-range-tooltip'  > 
+        <font color='${itemBrush}'>
+            ${item.name} : ${item.startValue}% - ${item.endValue}%
+        </font> 
+    </div>
+</script>
+      
+// Initialize
+$(".selector").igBulletGraph({
+    showToolTip: true,
+    rangeTooltipTemplate: "myRangeToolTipTemplateScript"
+});
+
+// Get
+var rangeToolTipTemplate = $(".selector").igBulletGraph("option", "rangeToolTipTemplate");
+
+// Set
+$(".selector").igBulletGraph("option", "rangeToolTipTemplate", "myRangeToolTipTemplateScript");
+      ]]></codeSamples>
+    </option>
+    <option name="scaleEndExtent" type="number" defValue="0.95">
+      <description>Gets or sets the position at which to stop rendering the scale as a value from 0 to 1, measured from the front/bottom of the bullet graph.<![CDATA[<br/>]]>	Values further from zero than 1 can be used to make this extend further than the normal size of the bullet graph.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    scaleEndExtent: .7
+});
+
+// Get
+var scaleEndExtent = $(".selector").igBulletGraph("option", "scaleEndExtent");
+
+// Set
+$(".selector").igBulletGraph("option", "scaleEndExtent", .7);
+      ]]></codeSamples>
+    </option>
+    <option name="scaleStartExtent" type="number" defValue="0.05">
+      <description>Gets or sets the position at which to start rendering the scale, measured from the front/bottom of the bullet graph as a value from 0 to 1.<![CDATA[<br/>]]>	Values further from zero than 1 can be used to make this extend further than the normal size of the bullet graph.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    scaleStartExtent: .1
+});
+
+// Get
+var scaleStartExtent = $(".selector").igBulletGraph("option", "scaleStartExtent");
+
+// Set
+$(".selector").igBulletGraph("option", "scaleStartExtent", .1);
+      ]]></codeSamples>
+    </option>
+    <option name="showToolTip" type="bool" defValue="false">
+      <description>Gets or sets a value indicating whether tooltips are enabled.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    showToolTip: true
+});
+
+// Get
+var showToolTip = $(".selector").igBulletGraph("option", "showToolTip");
+
+// Set
+$(".selector").igBulletGraph("option", "showToolTip", true);
+      ]]></codeSamples>
+    </option>
+    <option name="showToolTipTimeout" type="number" defValue="0">
+      <description>Gets or sets the time in milliseconds that tooltip appearance is delayed with.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    showToolTipTimeout: 2000
+});
+
+// Get
+var showToolTipTimeout = $(".selector").igBulletGraph("option", "showToolTipTimeout");
+
+// Set
+$(".selector").igBulletGraph("option", "showToolTipTimeout", 2000);
+      ]]></codeSamples>
+    </option>
+    <option name="targetValue" type="number" defValue="0">
+      <description>Gets or sets the value indicated by the target value bar.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    targetValue: 30
+});
+
+// Get
+var targetValue = $(".selector").igBulletGraph("option", "targetValue");
+
+// Set
+$(".selector").igBulletGraph("option", "targetValue", 30);
+      ]]></codeSamples>
+    </option>
+    <option name="targetValueBreadth" type="number" defValue="3">
+      <description>Get or sets the breadth of the target value element.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    targetValueBreadth: 5
+});
+
+// Get
+var targetValueBreadth = $(".selector").igBulletGraph("option", "targetValueBreadth");
+
+// Set
+$(".selector").igBulletGraph("option", "targetValueBreadth", 5);
+      ]]></codeSamples>
+    </option>
+    <option name="targetValueBrush" type="string" defValue="null">
+      <description>Gets or sets the brush to use when rendering the fill of the comparative marker.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    targetValueBrush: "white"
+});
+
+// Get
+var targetValueBrush = $(".selector").igBulletGraph("option", "targetValueBrush");
+
+// Set
+$(".selector").igBulletGraph("option", "targetValueBrush", "white");
+      ]]></codeSamples>
+    </option>
+    <option name="targetValueInnerExtent" type="number" defValue="0.3">
+      <description>Gets or sets the position at which to start rendering the target value, measured from the front/bottom of the control as a value from 0 to 1.<![CDATA[<br/>]]>	Values further from zero than 1 can be used to make this extend further than the normal size of the bullet graph.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    targetValueInnerExtent: 0.4
+});
+
+// Get
+var targetValueInnerExtent = $(".selector").igBulletGraph("option", "targetValueInnerExtent");
+
+// Set
+$(".selector").igBulletGraph("option", "targetValueInnerExtent", 0.4);
+      ]]></codeSamples>
+    </option>
+    <option name="targetValueName" type="string" defValue="null">
+      <description>Gets or sets the name used for the target value. The name is displayed in the default target value tooltip.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    targetValueName: "myGoal"
+});
+
+// Get
+var targetValueName = $(".selector").igBulletGraph("option", "targetValueName");
+
+// Set
+$(".selector").igBulletGraph("option", "targetValueName", "myGoal");
+      ]]></codeSamples>
+    </option>
+    <option name="targetValueOuterExtent" type="number" defValue="0.85">
+      <description>Gets or sets the position at which to start rendering the target value, measured from the front/bottom of the control as a value from 0 to 1.<![CDATA[<br/>]]>	Values further from zero than 1 can be used to make this extend further than the normal size of the bullet graph.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    targetValueOuterExtent: 0.1
+});
+
+// Get
+var targetValueOuterExtent = $(".selector").igBulletGraph("option", "targetValueOuterExtent");
+
+// Set
+$(".selector").igBulletGraph("option", "targetValueOuterExtent", 0.1);
+      ]]></codeSamples>
+    </option>
+    <option name="targetValueOutline" type="string" defValue="null">
+      <description>Gets or sets the brush to use when rendering the outline of the target value.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    targetValueOutline: "white"
+});
+
+// Get
+var targetValueOutline = $(".selector").igBulletGraph("option", "targetValueOutline");
+
+// Set
+$(".selector").igBulletGraph("option", "targetValueOutline", "white");
+      ]]></codeSamples>
+    </option>
+    <option name="targetValueStrokeThickness" type="number" defValue="1">
+      <description>Gets or sets the stroke thickness of the outline of the target value bar.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    targetValueStrokeThickness: 3
+});
+
+// Get
+var targetValueStrokeThickness = $(".selector").igBulletGraph("option", "targetValueStrokeThickness");
+
+// Set
+$(".selector").igBulletGraph("option", "targetValueStrokeThickness", 3);
+      ]]></codeSamples>
+    </option>
+    <option name="targetValueToolTipTemplate" type="string" defValue="null">
+      <description>Gets or sets the target value's tooltip template.</description>
+      <codeSamples><![CDATA[ 
+<script id="myTargetValueToolTipTemplateScript" type="text/x-jquery-tmpl">
+    <div class='ui-bulletgraph-targetValue-tooltip'>
+        ${item.name}: ${item.value}%
+    </div>
+</script>
+// Initialize
+$(".selector").igBulletGraph({
+    showToolTip: true,
+    targetValueTooltipTemplate: "myTargetValueToolTipTemplateScript"
+});
+// Get
+var targetValueToolTipTemplate = $(".selector").igBulletGraph("option", "targetValueToolTipTemplate");
+
+// Set
+$(".selector").igBulletGraph("option", "targetValueToolTipTemplate", "myTargetValueToolTipTemplateScript");
+    ]]></codeSamples>
+    </option>
+    <option name="tickBrush" type="string" defValue="null">
+      <description>Gets or sets the brush to use for the major tickmarks.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    tickBrush: "blue"
+});
+
+// Get
+var tickBrush = $(".selector").igBulletGraph("option", "tickBrush");
+
+// Set
+$(".selector").igBulletGraph("option", "tickBrush", "blue");
+      ]]></codeSamples>
+    </option>
+    <option name="tickEndExtent" type="number" defValue="0.2">
+      <description>Gets or sets the position at which to stop rendering the major tickmarks as a value from 0 to 1, measured from the front/bottom of the bullet graph.<![CDATA[<br/>]]>	Values further from zero than 1 can be used to make this extend further than the normal size of the bullet graph.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    tickEndExtent: .5
+});
+
+// Get
+var tickEndExtent = $(".selector").igBulletGraph("option", "tickEndExtent");
+
+// Set
+$(".selector").igBulletGraph("option", "tickEndExtent", .5);
+      ]]></codeSamples>
+    </option>
+    <option name="ticksPostInitial" type="number" defValue="0">
+      <description>A value to start adding tickmarks, added to the scale's MinimumValue.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    ticksPostInitial: 50
+});
+
+// Get
+var ticksPostInitial = $(".selector").igBulletGraph("option", "ticksPostInitial");
+
+// Set
+$(".selector").igBulletGraph("option", "ticksPostInitial", 50);
+      ]]></codeSamples>
+    </option>
+    <option name="ticksPreTerminal" type="number" defValue="0">
+      <description>A value to stop adding tickmarks, subtracted from the scale's MaximumValue.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    ticksPreTerminal: 50
+});
+
+// Get
+var ticksPreTerminal = $(".selector").igBulletGraph("option", "ticksPreTerminal");
+
+// Set
+$(".selector").igBulletGraph("option", "ticksPreTerminal", 50);
+      ]]></codeSamples>
+    </option>
+    <option name="tickStartExtent" type="number" defValue="0.1">
+      <description>Gets or sets the position at which to start rendering the major tickmarks as a value from 0 to 1, measured from the front/bottom of the bullet graph.<![CDATA[<br/>]]>	Values further from zero than 1 can be used to make this extend further than the normal size of the bullet graph.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    tickStartExtent: .05
+});
+
+// Get
+var tickStartExtent = $(".selector").igBulletGraph("option", "tickStartExtent");
+
+// Set
+$(".selector").igBulletGraph("option", "tickStartExtent", .05);]]></codeSamples>
+    </option>
+    <option name="tickStrokeThickness" type="number" defValue="2">
+      <description>Gets or sets the stroke thickness to use when rendering ticks.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    tickStrokeThickness: 4
+});
+
+// Get
+var tickStrokeThickness = $(".selector").igBulletGraph("option", "tickStrokeThickness");
+
+// Set
+$(".selector").igBulletGraph("option", "tickStrokeThickness", 4);
+      ]]></codeSamples>
+    </option>
+    <option name="transitionDuration" type="number" defValue="0">
+      <description>Gets or sets the number of milliseconds over which changes to the bullet graph should be animated.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    transitionDuration: 2000
+});
+
+// Get
+var transitionDuration = $(".selector").igBulletGraph("option", "transitionDuration");
+
+// Set
+$(".selector").igBulletGraph("option", "transitionDuration", 2000);
+      ]]></codeSamples>
+    </option>
+    <option name="value" type="number" defValue="0">
+      <description>Gets or sets the value at which the bar ends.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    value: 50
+});
+
+// Get
+var value = $(".selector").igBulletGraph("option", "value");
+
+// Set
+$(".selector").igBulletGraph("option", "value", 50);
+      ]]></codeSamples>
+    </option>
+    <option name="valueBrush" type="string" defValue="null">
+      <description>Gets or sets the brush to use for the actual value element.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    valueBrush: "white"
+});
+
+// Get
+var valueBrush = $(".selector").igBulletGraph("option", "valueBrush");
+
+// Set
+$(".selector").igBulletGraph("option", "valueBrush", "white");
+      ]]></codeSamples>
+    </option>
+    <option name="valueInnerExtent" type="number" defValue="0.5">
+      <description>Gets or sets the position at which to start rendering the actual value geometries, measured from the front/bottom of the bullet graph as a value from 0 to 1.<![CDATA[<br/>]]>	Values further from zero than 1 can be used to make this extend further than the normal size of the bullet graph.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    valueInnerExtent: .6
+});
+
+// Get
+var valueInnerExtent = $(".selector").igBulletGraph("option", "valueInnerExtent");
+
+// Set
+$(".selector").igBulletGraph("option", "valueInnerExtent", .6);
+      ]]></codeSamples>
+    </option>
+    <option name="valueName" type="string" defValue="null">
+      <description>Gets or sets the name used for actual value.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    valueName: "myProgress"
+});
+
+// Get
+var valueName = $(".selector").igBulletGraph("option", "valueName");
+
+// Set
+$(".selector").igBulletGraph("option", "valueName", "myProgress");
+      ]]></codeSamples>
+    </option>
+    <option name="valueOuterExtent" type="number" defValue="0.65">
+      <description>Gets or sets the position at which to stop rendering the actual value geometries as a value from 0 to 1 measured from the front/bottom of the bullet graph.<![CDATA[<br/>]]>	Values further from zero than 1 can be used to make this extend further than the normal size of the bullet graph.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    valueOuterExtent: .6
+});
+
+// Get
+var valueOuterExtent = $(".selector").igBulletGraph("option", "valueOuterExtent");
+
+// Set
+$(".selector").igBulletGraph("option", "valueOuterExtent", .6);
+      ]]></codeSamples>
+    </option>
+    <option name="valueOutline" type="string" defValue="null">
+      <description>Gets or sets the brush to use for the outline of actual value element.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    valueOutline: "white"
+});
+
+// Get
+var valueOutline = $(".selector").igBulletGraph("option", "valueOutline");
+
+// Set
+$(".selector").igBulletGraph("option", "valueOutline", "white");
+      ]]></codeSamples>
+    </option>
+    <option name="valueStrokeThickness" type="number" defValue="1">
+      <description>Gets or sets the stroke thickness to use when rendering single actual value element.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    valueStrokeThickness: 3
+});
+
+// Get
+var valueStrokeThickness = $(".selector").igBulletGraph("option", "valueStrokeThickness");
+
+// Set
+$(".selector").igBulletGraph("option", "valueStrokeThickness", 3);
+      ]]></codeSamples>
+    </option>
+    <option name="valueToolTipTemplate" type="string" defValue="null">
+      <description>Gets or sets the value's tooltip template.</description>
+      <codeSamples><![CDATA[ 
+<script id="myValueToolTipTemplateScript" type="text/x-jquery-tmpl">
+	<div class='ui-bulletgraph-value-tooltip'>
+        ${item.name} : ${item.value}
+    </div>
+</script>
+      
+// Initialize
+$(".selector").igBulletGraph({
+    showToolTip: true,
+    valueTooltipTemplate: "myValueToolTipTemplateScript"
+});
+
+// Get
+var valueToolTipTemplate = $(".selector").igBulletGraph("option", "valueToolTipTemplate");
+
+// Set
+$(".selector").igBulletGraph("option", "valueToolTipTemplate", "myValueToolTipTemplateScript");
+      ]]></codeSamples>
+    </option>
+    <option name="width" type="enumeration" defValue="null">
+      <choices>
+        <type name="string">
+          <description>The widget width can be set in pixels (px) and percentage (%).</description>
+        </type>
+        <type name="number">
+          <description>The widget width can be set as a number.</description>
+        </type>
+      </choices>
+      <description>The width of the gauge. It can be set as a number in pixels, string (px) or percentage (%).</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igBulletGraph({
+    width: "400px"
+});
+
+// Get
+var width = $(".selector").igBulletGraph("option", "width");
+
+// Set
+$(".selector").igBulletGraph("option", "width", "400px");
+      ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="alignLabel" cancel="false">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ 
+//Bind
+$(document).delegate(".selector", "igbulletgraphalignlabel", function (evt, ui) {
+    // Get reference to igBulletGraph.
+    ui.owner;
+   
+    // Get the mimimum value of the bullet graph scale
+    ui.actualMinimumValue;
+     
+    // Get the maximum value of the bullet graph scale
+    ui.actualMaximumValue;
+ 
+    // Get the value on the the bullet graph scale associated with the label.
+    ui.value; 
+            
+    // Get whether the string value of the label.    
+    ui.label;
+            
+    //Get the width of the label.
+    ui.width;
+            
+    // Get the height of the label.
+    ui.height;
+            
+    // Get the X offset of the label on the the bullet graph scale.
+    ui.offsetX;
+            
+    // Get the Y offset of the label on the the bullet graph scale.
+    ui.offsetY;
+});
+  
+// Initialize
+$(".selector").igBulletGraph({
+    alignLabel: function(evt, ui) {...}
+});
+      ]]></codeSamples>
+    </event>
+    <event name="formatLabel" cancel="false">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ 
+//Bind
+$(document).delegate(".selector", "igbulletgraphformatlabel", function (evt, ui) {
+    // Get reference to igBulletGraph.
+    ui.owner;
+   
+    // Get the mimimum value of the bullet graph scale
+    ui.actualMinimumValue;
+     
+    // Get the maximum value of the bullet graph scale
+    ui.actualMaximumValue;  
+            
+    // Get the value on the the bullet graph scale associated with the label.
+    ui.value;
+            
+    // Get whether the string value of the label.    
+    ui.label;
+});
+  
+// Initialize
+$(".selector").igBulletGraph({
+    formatLabel: function(evt, ui) {...}
+});
+      ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="bulletGraph" value="ui-bulletgraph">Class applied to main element: ui-bulletGraph ui-corner-all ui-widget-content.</class>
+    <class name="bulletGraphBacking" value="ui-bulletgraph-backing">Class applying background-color and border-color to the backing element.</class>
+    <class name="bulletGraphFillPalette" value="ui-bulletgraph-range-fill-palette-n">Class applying background-image to the fill of the n-th range of the bullet graph. Only gradient colors are accepted. As many palettes can be defined as neccessary.</class>
+    <class name="bulletGraphLabel" value="ui-bulletgraph-label">Class applying background-color to the text elements.</class>
+    <class name="bulletGraphMinorTick" value="ui-bulletgraph-minortick">Class applying background-color to the minor tick elements.</class>
+    <class name="bulletGraphOutlinePalette" value="ui-bulletgraph-range-outline-palette-n">Class applying background-image to the outline of the n-th range of the bullet graph. Only gradient colors are accepted. As many palettes can be defined as neccessary.</class>
+    <class name="bulletGraphPalette" value="ui-bulletgraph-range-palette-n">Class applying background-color and border-color to the n-th range of the bullet graph. As many palettes can be defined as neccessary.</class>
+    <class name="bulletGraphTargetValue" value="ui-bulletgraph-targetvalue">Class applying background-color and border-color to the target value element.</class>
+    <class name="bulletGraphTick" value="ui-bulletgraph-tick">Class applying background-color to the tick elements.</class>
+    <class name="bulletGraphValue" value="ui-bulletgraph-value">Class applying background-color and border-color to the value element.</class>
+    <class name="tooltip" value="ui-bulletgraph-tooltip ui-corner-all">Class applied to the tooltip element: ui-bulletgraph-tooltip ui-corner-all.</class>
+    <class name="unsupportedBrowserClass" value="ui-html5-non-html5-supported-message ui-helper-clearfix ui-html5-non-html5">Class applied to main element, shown when the bulletGraph is opened in a non HTML5 compatible browser.</class>
+  </classes>
+  <methods>
+    <method name="addRange">
+      <description>Adds a new range to the bullet graph.</description>
+      <codeSamples><![CDATA[ $(".selector").igBulletGraph("addRange", { name: "Range1", value: 10, endValue: 40, brush: "red" }); ]]></codeSamples>
+      <param name="value" type="object" optional="false">				The range object to be added.</param>
+    </method>
+    <method name="destroy">
+      <description>Destroys widget.</description>
+      <codeSamples><![CDATA[ $(".selector").igBulletGraph("destroy"); ]]></codeSamples>
+    </method>
+    <method name="exportVisualData">
+      <description>Returns information about how the bullet graph is rendered.</description>
+      <codeSamples><![CDATA[ $(".selector").igBulletGraph("exportVisualData"); ]]></codeSamples>
+      <returns returnType="object">			a JavaScript object containing the visual data.</returns>
+    </method>
+    <method name="flush">
+      <description>Causes all pending changes of the bullet graph e.g. by changed property values to be rendered immediately.</description>
+      <codeSamples><![CDATA[ $(".selector").igBulletGraph("flush"); ]]></codeSamples>
+    </method>
+    <method name="getRangeNames">
+      <description>Returns a string containing the names of all the ranges delimited with a \n symbol.</description>
+      <codeSamples><![CDATA[ $(".selector").igBulletGraph("getRangeNames"); ]]></codeSamples>
+    </method>
+    <method name="removeRange">
+      <description>Removes a range from the bullet graph.</description>
+      <codeSamples><![CDATA[ $(".selector").igBulletGraph("removeRange", { name: 'range1', remove: true }); ]]></codeSamples>
+      <param name="value" type="object" optional="false">				A JS object with properties set as follows: name: nameOfTheRangeToRemove, remove: true.</param>
+    </method>
+    <method name="styleUpdated">
+      <description>Re-polls the css styles for the widget. Use this method when the css styles have been modified.</description>
+      <codeSamples><![CDATA[ $(".selector").igBulletGraph("styleUpdated"); ]]></codeSamples>
+    </method>
+    <method name="updateRange">
+      <description>Updates the specified range of the bullet graph.</description>
+      <codeSamples><![CDATA[ $(".selector").igBulletGraph("updateRange", "range1"); ]]></codeSamples>
+      <param name="value" type="object" optional="false">				The range object to be updated.</param>
+    </method>
+  </methods>
+</widget>

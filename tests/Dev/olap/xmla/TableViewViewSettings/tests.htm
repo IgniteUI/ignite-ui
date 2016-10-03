@@ -1,0 +1,152 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <link type="text/css" href="../../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
+	
+    <script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery/dist/jquery.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery-mockjax/src/jquery.mockjax.js"></script>
+    
+    <script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+    <!--The control source is instrumented and used by the Istnabul to generated code coverage. 
+	To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instr'. -->
+    <!--<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.olapxmladatasource.js"></script>-->
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.olapxmladatasource.js"></script>
+	
+    <style>
+        body {
+            font-size: 0.90em;
+        }
+    </style>
+    
+    <script type="text/javascript">
+        QUnit.config.testTimeout = 15000;
+        QUnit.config.requireExpects = true;
+
+        function getXmlaResultXmlNode(xmlString) {
+            var resultDocument = $.ig.XDocument.prototype.parse(xmlString);
+            var envelope = resultDocument.element($.ig.XName.prototype.get("Envelope", "http://schemas.xmlsoap.org/soap/envelope/"));
+            var body = envelope.element($.ig.XName.prototype.get("Body", "http://schemas.xmlsoap.org/soap/envelope/"));
+            var response = body.element($.ig.XName.prototype.get("ExecuteResponse", $.ig.XmlaNamespace.prototype.analysis));
+            var returnElement = response.element($.ig.XName.prototype.get("return", $.ig.XmlaNamespace.prototype.analysis));
+            var root = returnElement.element($.ig.XName.prototype.get("root", $.ig.XmlaNamespace.prototype.mdDataset));
+            
+            return root;
+        }
+
+
+        test("Set parentInFrontForRows", 3, function () {
+            var ser = new $.ig.ResultXmlTypeSerializer();
+            var xmlNode = getXmlaResultXmlNode(TableViewViewSettingsResponses.resp1_1);
+            var olapResult = ser.deserialize(xmlNode);
+
+            var tableView = new $.ig.OlapTableView(olapResult, false, true, { isParentInFrontForRows: true });
+            tableView.initialize();
+
+            var rowHeadersCount = tableView.rowHeaders().count();
+            equal(rowHeadersCount, 6, "Row headers should be 6!");
+
+            var parentFormattedValue = tableView.resultCells()[tableView.rowHeaders().indexOf("All Periods")].formattedValue();
+            equal(parentFormattedValue, "31,455", "Parent value should be 31,455");
+
+            var parentCellOrdinal = tableView.resultCells()[tableView.rowHeaders().indexOf("All Periods")].cellOrdinal();
+            equal(parentCellOrdinal, 0, "Parent cellOrdinal should be 0 as is set parent in front for rows");
+        });
+
+        test("parentInFrontForRows NOT set", 3, function () {
+            var ser = new $.ig.ResultXmlTypeSerializer();
+            var xmlNode = getXmlaResultXmlNode(TableViewViewSettingsResponses.resp1_1);
+            var olapResult = ser.deserialize(xmlNode);
+
+            var tableView = new $.ig.OlapTableView(olapResult, false, true, { isParentInFrontForRows: false });
+            tableView.initialize();
+
+            var rowHeadersCount = tableView.rowHeaders().count();
+            equal(rowHeadersCount, 6, "Row headers should be 6!");
+
+            var parentFormattedValue = tableView.resultCells()[tableView.rowHeaders().indexOf("All Periods")].formattedValue();
+            equal(parentFormattedValue, "31,455", "Parent value should be 31,455");
+
+            var parentCellOrdinal = tableView.resultCells()[tableView.rowHeaders().indexOf("All Periods")].cellOrdinal();
+            equal(parentCellOrdinal, 4, "Parent cellOrdinal should be 0 as is set parent in front for rows");
+        });
+
+        test("Set parentInFrontForColumns", 3, function () {
+            var ser = new $.ig.ResultXmlTypeSerializer();
+            var xmlNode = getXmlaResultXmlNode(TableViewViewSettingsResponses.resp1_1);
+            var olapResult = ser.deserialize(xmlNode);
+
+            var tableView = new $.ig.OlapTableView(olapResult, true, false, { isParentInFrontForColumns: true });
+            tableView.initialize();
+
+            var columnHeadersCount = tableView.columnHeaders().count();
+            equal(columnHeadersCount, 6, "Column headers should be 6!");
+
+            var parentFormattedValue = tableView.resultCells()[tableView.columnHeaders().indexOf("All Periods")].formattedValue();
+            equal(parentFormattedValue, "31,455", "Parent value should be 31,455");
+
+            var parentCellOrdinal = tableView.resultCells()[tableView.columnHeaders().indexOf("All Periods")].cellOrdinal();
+            equal(parentCellOrdinal, 0, "Parent cellOrdinal should be 0 as is set parent in front for rows");
+        });
+
+        test("parentInFrontForColumns NOT set", 3, function () {
+            var ser = new $.ig.ResultXmlTypeSerializer();
+            var xmlNode = getXmlaResultXmlNode(TableViewViewSettingsResponses.resp1_1);
+            var olapResult = ser.deserialize(xmlNode);
+
+            var tableView = new $.ig.OlapTableView(olapResult, true, false, { isParentInFrontForColumns: false });
+            tableView.initialize();
+
+            var columnHeadersCount = tableView.columnHeaders().count();
+            equal(columnHeadersCount, 6, "Column headers should be 6!");
+
+            var parentFormattedValue = tableView.resultCells()[tableView.columnHeaders().indexOf("All Periods")].formattedValue();
+            equal(parentFormattedValue, "31,455", "Parent value should be 31,455");
+
+            var parentCellOrdinal = tableView.resultCells()[tableView.columnHeaders().indexOf("All Periods")].cellOrdinal();
+            equal(parentCellOrdinal, 4, "Parent cellOrdinal should be 0 as is set parent in front for rows");
+        });
+
+        test("Set compactRowHeaders", 2, function () {
+            var ser = new $.ig.ResultXmlTypeSerializer();
+            var xmlNode = getXmlaResultXmlNode(TableViewViewSettingsResponses.resp1_1);
+            var olapResult = ser.deserialize(xmlNode);
+
+            var tableView = new $.ig.OlapTableView(olapResult, false, true, { compactRowHeaders: true });
+            tableView.initialize();
+
+            var rowHeadersCount = tableView.rowHeaders().count();
+            equal(rowHeadersCount, 5, "Row headers should be 5!");
+
+            var childCellColumnIndex = tableView.rowHeaders()[tableView.rowHeaders().indexOf("CY 2002")].columnIndex();
+            equal(childCellColumnIndex, 0, "Row headers are not alighned in one column");
+        });
+
+        test("Set compactColumnHeaders", 2, function () {
+            var ser = new $.ig.ResultXmlTypeSerializer();
+            var xmlNode = getXmlaResultXmlNode(TableViewViewSettingsResponses.resp1_1);
+            var olapResult = ser.deserialize(xmlNode);
+
+            var tableView = new $.ig.OlapTableView(olapResult, true, false, { compactColumnHeaders: true });
+            tableView.initialize();
+
+            var rowHeadersCount = tableView.columnHeaders().count();
+            equal(rowHeadersCount, 5, "Row headers should be 5!");
+
+            var childCellRowIndex = tableView.columnHeaders()[tableView.columnHeaders().indexOf("CY 2002")].rowIndex();
+            equal(childCellRowIndex, 0, "Column headers are not alighned in one row");
+        });
+      
+
+    </script>
+</head>
+<body>
+    <div>
+        <h1 id="qunit-header">Test results</h1>
+        <h2 id="qunit-banner"></h2>
+        <h2 id="qunit-userAgent"></h2>
+        <ol id="qunit-tests"></ol>
+    </div>
+    <script src="TableViewViewSettingsResponses.js"></script>
+</body>
+</html>

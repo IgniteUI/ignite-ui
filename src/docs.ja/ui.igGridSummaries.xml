@@ -1,0 +1,1357 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<widget name="ui.igGridSummaries" version="16.1.20161.156">
+  <overview>
+    <description><![CDATA[
+        <p>igGrid コントロールおよび igHierarchicalGrid コントロールはどちらも、グリッド内の列の集計機能を備えています。列の集計を
+            使用すると、最小値、最大値、平均値、合計値などの多数の集計を公開できます。この API のクラス、オプション、イベント、メソッド、およびテーマに関するさらに詳しい情報は上の関連するタブの下で入手可能です。</p>
+            
+        <p>次のコード スニペットは、igGrid コントロールを初期化する方法を示します。</p>
+       この API を使用した作業方法の詳細については<a href="http://jp.igniteui.com/help/iggrid-configuring-column-summaries" target="_blank">ここ</a>をクリックしてください。igGrid コントロールの必要なスクリプトおよびテーマを参照する方法については、
+      <a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources">「Ignite UI で JavaScript リソースを使用する」</a>および <a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming">Ignite UI のスタイル設定とテーマ</a>を参照してください。<p></p>
+      ]]></description>
+    <screenshot src="images/igGridSummaries.jpg" />
+    <codeSamples><![CDATA[ 
+<!doctype html>
+<html>
+<head>
+    <!-- Infragistics Combined CSS -->
+    <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+    <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Combined Scripts -->
+    <script src="js/infragistics.core.js" type="text/javascript"></script>
+	  <script src="js/infragistics.lob.js" type="text/javascript"></script>
+    <script type="text/javascript">
+        $(function () {
+            var ds = [
+    	        { "ProductID": 1, "Name": "Adjustable Race", "ProductNumber": "AR-5381" },
+    	        { "ProductID": 2, "Name": "Bearing Ball", "ProductNumber": "BA-8327" },
+    	        { "ProductID": 3, "Name": "BB Ball Bearing", "ProductNumber": "BE-2349" },
+    	        { "ProductID": 4, "Name": "Headset Ball Bearings", "ProductNumber": "BE-2908" },
+    	        { "ProductID": 316, "Name": "Blade", "ProductNumber": "BL-2036" },
+    	        { "ProductID": 317, "Name": "LL Crankarm", "ProductNumber": "CA-5965" },
+    	        { "ProductID": 318, "Name": "ML Crankarm", "ProductNumber": "CA-6738" },
+    	        { "ProductID": 319, "Name": "HL Crankarm", "ProductNumber": "CA-7457" },
+    	        { "ProductID": 320, "Name": "Chainring Bolts", "ProductNumber": "CB-2903" }
+            ];
+
+            $("#gridSummaries").igGrid({
+                autoGenerateColumns: false,
+                columns: [
+			        { headerText: "Product ID", key: "ProductID", dataType: "number" },
+			        { headerText: "Product Name", key: "Name", dataType: "string" },
+			        { headerText: "Product Number", key: "ProductNumber", dataType: "string" }
+		        ],
+                dataSource: ds,
+                features: [
+		        {
+		            name: "Summaries",
+		            columnSettings: [
+				        { columnKey: "ProductID", allowSummaries: true },
+				        { columnKey: "Name", allowSummaries: true },
+                        { columnKey: "ProductNumber", allowSummaries: false }
+			        ]
+		        }
+	            ]
+            });
+        });
+    </script>
+</head>
+<body>
+	<table id="gridSummaries"></table>
+</body>
+</html>
+    ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      <link title="集計 (igGrid)" src="http://jp.igniteui.com/grid/summaries" />
+      <link title="集計のリモート計算 (igGrid)" src="http://jp.igniteui.com/grid/summaries-remote" />
+      <link title="カスタム集計 (igGrid)" src="http://jp.igniteui.com/grid/summaries-custom" />
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      <link title="列集計を有効にする" src="http://jp.igniteui.com/help/iggrid-enabling--column-summaries" />
+      <link title="列集計 - igGrid イベント" src="http://jp.igniteui.com/help/iggrid-column-summaries-events" />
+      <link title="列集計を構成する" src="http://jp.igniteui.com/help/iggrid-configuring-column-summaries" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.ui.grid.framework.js</dependency>
+    <dependency>infragistics.ui.shared.js</dependency>
+    <dependency>infragistics.datasource.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.ui.grid.shared.js</dependency>
+    <dependency>infragistics.ui.grid.featurechooser.js</dependency>
+  </dependencies>
+  <options>
+    <option name="calculateRenderMode" type="enumeration" defValue="okcancelbuttons">
+      <choices>
+        <choice name="onselect" type="string">
+          <description>チェックボックスが選択または選択解除されると、集計は更新されます。</description>
+        </choice>
+        <choice name="okcancelbuttons" type="string">
+          <description>[OK] ボタンをクリックしたときのみ集計は更新されます。</description>
+        </choice>
+      </choices>
+      <description>計算が行われる時を指定します。</description>
+      <codeSamples><![CDATA[
+		//Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Summaries",
+                    calculateRenderMode: "onselect"
+                }
+            ]
+        });
+        //Get
+        var calculateRenderMode = $(".selector").igGridSummaries("option", "calculateRenderMode");
+		//Set
+		$(".selector").igGridSummaries("option", "calculateRenderMode", "onselect");
+		]]></codeSamples>
+    </option>
+    <option name="callee" type="function" defValue="null">
+      <description>機能の参照 - データがデータ ソースから検索されるときに呼び出されます。</description>
+      <codeSamples><![CDATA[
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Summaries",
+                    callee: function() {...}
+                }
+            ]
+        });
+	  ]]></codeSamples>
+    </option>
+    <option name="columnSettings" type="array" elementType="object" defValue="[]">
+      <description>カスタム集計オプションを列ごとに指定する列設定のリスト。</description>
+      <codeSamples><![CDATA[
+        //Initialize
+        $(".selector").igGrid({
+            features: [
+                {
+                    name: "Summaries",
+                    columnSettings: [
+                        { columnKey: "ProductID", allowSummaries: true  },
+                    ]
+                }
+            ]
+        });
+        
+        //Get
+        var accessibility = $(".selector").igGridSummaries("option", "columnSettings");
+	  ]]></codeSamples>
+      <children>
+        <option name="allowSummaries" type="bool" defValue="true">
+          <description>列の集計を有効または無効にします。</description>
+          <codeSamples><![CDATA[
+		   //Initialize
+			$(".selector").igGrid({
+				features: [
+					{
+						name: "Summaries",
+						columnSettings: [
+							{ columnIndex: 0, allowSummaries: false },
+						]
+					}
+				]
+			});	
+			//Get
+				var accessibility = $(".selector").igGridSummaries("option", "columnSettings");
+				var allowSummaries = accessibility[0].allowSummaries;
+				
+			//Set
+				//get the array of column settings
+				var arrayOfColumnSettings = $(".selector").igGridSummaries("option", "columnSettings");	
+				//set new value to the column with index 0
+				arrayOfColumnSettings[0].allowSummaries = false;
+				$(".selector").igGridSummaries("option", "columnSettings", arrayOfColumnSettings);
+		  ]]></codeSamples>
+        </option>
+        <option name="columnIndex" type="number" defValue="-1">
+          <description>列インデックス。列キーの代わりに使用できます。列設定の生成には列を常に識別子として使用することを推奨します。</description>
+          <codeSamples><![CDATA[
+		   //Initialize
+			$(".selector").igGrid({
+				features: [
+					{
+						name: "Summaries",
+						columnSettings: [
+							{ columnIndex: 0, allowSummaries: false },
+						]
+					}
+				]
+			});	
+		  ]]></codeSamples>
+        </option>
+        <option name="columnKey" type="string" defValue="null">
+          <description>列キー。これは、columnIndex が設定されていない場合に各列設定で必要なプロパティです。</description>
+          <codeSamples><![CDATA[
+		   //Initialize
+			$(".selector").igGrid({
+				features: [
+					{
+						name: "Summaries",
+						columnSettings: [
+							{ columnKey: "ProductID", allowSummaries: false },
+						]
+					}
+				]
+			});	
+		  ]]></codeSamples>
+        </option>
+        <option name="summaryOperands" type="array" elementType="object" defValue="[]">
+          <description>defaultSummaryOperands をチェックします。</description>
+          <codeSamples><![CDATA[
+		   //Initialize
+			$(".selector").igGrid({
+				features: [
+					{
+						name: "Summaries",
+						columnSettings: [
+							{ columnKey: "ProductID", allowSummaries: false, summaryOperands:
+								[{ "rowDisplayLabel": "Count", "type": "count", "active": count, "order": 0, decimalDisplay: 3 }]
+								}
+						]
+					}
+				]
+			});
+			//Get
+				var arrayOfColumnSettings = $(".selector").igGridSummaries("option", "columnSettings");
+				var firstColumn = arrayOfColumnSettings[0].summaryOperands;
+			//Set
+				$(".selector").igGridSummaries("option", "columnSettings", [{ columnKey: "ReorderPoint", allowSummaries: true, summaryOperands:
+				[{ "rowDisplayLabel": "Count", "type": "count", "active": count, "order": 0, decimalDisplay: 3 }]
+				}]);
+		  ]]></codeSamples>
+          <children>
+            <option name="active" type="bool" defValue="true">
+              <description>false の場合、集計オペランドがドロップダウンに表示されますが計算は実行されません。</description>
+              <codeSamples><![CDATA[
+                  //Initialize
+			          $(".selector").igGrid({
+				          features: [
+					          {
+						          name: "Summaries",
+						          columnSettings: [
+							          { columnKey: "ProductID", allowSummaries: false, summaryOperands:
+								          [{ "rowDisplayLabel": "Count", "type": "count", "active": count, "order": 0, decimalDisplay: 3 }]
+								          }
+						          ]
+					          }
+				          ]
+			          });
+			          //Get
+				          var arrayOfColumnSettings = $(".selector").igGridSummaries("option", "columnSettings");
+				          var firstColumn = arrayOfColumnSettings[0].summaryOperands;
+				          var decimalDisplay = firstColumn[0].active;
+			          //Set
+				          var arrayOfColumnSettings = $(".selector").igGridSummaries("option", "columnSettings");
+				          //Set new value
+				          arrayOfColumnSettings[0].summaryOperands[0].active = true;
+				          $(".selector").igGridSummaries("option", "columnSettings", arrayOfColumnSettings);  ]]></codeSamples>
+            </option>
+            <option name="decimalDisplay" type="number" defValue="2">
+              <description>現在の集計オペランドの結果に対して小数点以降の桁数を指定します。isGridFormatter が true のとき、このプロパティは無視されます。</description>
+              <codeSamples><![CDATA[
+		             //Initialize
+			          $(".selector").igGrid({
+				          features: [
+					          {
+						          name: "Summaries",
+						          columnSettings: [
+							          { columnKey: "ProductID", allowSummaries: false, summaryOperands:
+								          [{ "rowDisplayLabel": "Count", "type": "count", "active": count, "order": 0, decimalDisplay: 3 }]
+								          }
+						          ]
+					          }
+				          ]
+			          });
+			          //Get
+				          var arrayOfColumnSettings = $(".selector").igGridSummaries("option", "columnSettings");
+				          var firstColumn = arrayOfColumnSettings[0].summaryOperands;
+				          var decimalDisplay = firstColumn[0].decimalDisplay;
+			          //Set
+				          var arrayOfColumnSettings = $(".selector").igGridSummaries("option", "columnSettings");
+				          //Set new value
+				          arrayOfColumnSettings[0].summaryOperands[0].decimalDisplay = 4;
+				          $(".selector").igGridSummaries("option", "columnSettings", arrayOfColumnSettings);
+			      ]]></codeSamples>
+            </option>
+            <option name="isGridFormatter" type="bool" defValue="">
+              <description>現在の集計オペランドの結果に対してグリッド フォーマッターを使用するかどうかを指定します。</description>
+              <codeSamples><![CDATA[
+			          //Initialize
+			          $(".selector").igGrid({
+				          features: [
+					          {
+						          name: "Summaries",
+						          columnSettings: [
+							          { columnKey: "ProductID", allowSummaries: false, summaryOperands:
+								          [{ "rowDisplayLabel": "Count", "type": "count", "active": count, "order": 0, decimalDisplay: 2, 
+								          isGridFormatter: true }]
+								          }
+						          ]
+					          }
+				          ]
+			          });
+			          //Get
+				          var arrayOfColumnSettings = $(".selector").igGridSummaries("option", "columnSettings");
+				          var firstColumn = arrayOfColumnSettings[0].summaryOperands;
+				          var isGridFormatter = firstColumn[0].isGridFormatter;
+			          //Set
+				          var arrayOfColumnSettings = $(".selector").igGridSummaries("option", "columnSettings");
+				          //Set new value
+				          arrayOfColumnSettings[0].summaryOperands[0].isGridFormatter = true;
+				          $(".selector").igGridSummaries("option", "columnSettings", arrayOfColumnSettings);
+			            ]]></codeSamples>
+            </option>
+            <option name="order" type="number" defValue="5">
+              <description>ドロップダウン内の要素の順序を指定します。カスタム オペランドの順序を設定し、5 以上にすることを推奨します。</description>
+              <codeSamples><![CDATA[
+				      //Initialize
+					      $(".selector").igGrid({
+						      features: [
+							      {
+								      name: "Summaries",
+								      columnSettings: [
+									      { columnKey: "ProductID", allowSummaries: false, summaryOperands:
+										      [{ "rowDisplayLabel": "Count", "type": "count", "active": count, "order": 0, decimalDisplay: 2, 
+										      order: 6 }]
+										      }
+								      ]
+							      }
+						      ]
+					      });
+				      //Get
+					      var arrayOfColumnSettings = $(".selector").igGridSummaries("option", "columnSettings");
+					      var firstColumn = arrayOfColumnSettings[0].summaryOperands;
+					      var order = firstColumn[0].order;
+				      //Set
+					      var arrayOfColumnSettings = $(".selector").igGridSummaries("option", "columnSettings");
+					      //Set new value
+					      arrayOfColumnSettings[0].summaryOperands[0].order = 6;
+					      $(".selector").igGridSummaries("option", "columnSettings", arrayOfColumnSettings);
+			        ]]></codeSamples>
+            </option>
+            <option name="rowDisplayLabel" type="string" defValue="">
+              <description>集計セルに表示される集計メソッドのテキスト。</description>
+              <codeSamples><![CDATA[
+				          //Initialize
+					          $(".selector").igGrid({
+						          features: [
+							          {
+								          name: "Summaries",
+								          columnSettings: [
+									          { columnKey: "ProductID", allowSummaries: false, summaryOperands:
+										          [{ "rowDisplayLabel": "Count", "type": "count", "active": count, "order": 0, decimalDisplay: 2
+										          }]
+										          }
+								          ]
+							          }
+						          ]
+					          });
+				          //Get
+					          var arrayOfColumnSettings = $(".selector").igGridSummaries("option", "columnSettings");
+					          var firstColumn = arrayOfColumnSettings[0].summaryOperands;
+					          var rowDisplayLabel = firstColumn[0].rowDisplayLabel;
+				          //Set
+					          var arrayOfColumnSettings = $(".selector").igGridSummaries("option", "columnSettings");
+					          //Set new value
+					          arrayOfColumnSettings[0].summaryOperands[0].rowDisplayLabel = "New Label";
+					          $(".selector").igGridSummaries("option", "columnSettings", arrayOfColumnSettings);
+          .			  ]]></codeSamples>
+            </option>
+            <option name="summaryCalculator" type="string" defValue="null">
+              <description>タイプがカスタムのときに実行されるカスタム集計関数の名前。</description>
+              <codeSamples><![CDATA[ 
+$("#grid1").igGrid({
+    autoGenerateColumns: false,
+    columns: [
+		{ headerText: "Product ID", key: "ProductID", dataType: "number", width: 230 },
+		{ headerText: "Product Name", key: "Name", dataType: "string", width: 120 },
+		{ headerText: "Reorder Point", key: "ReorderPoint", dataType: "number", width: 230 },
+		{ headerText: "Product Number", key: "ProductNumber", dataType: "string", width: 120 }
+	],
+    dataSource: ds,
+    responseDataKey: "responseKey",
+    features: [
+	{
+		name: "Summaries",
+		showHeaderButton: false,
+		showDropDownButton: true,
+        compactRenderingMode: false,
+		columnSettings: [
+			{ columnKey: "ProductID", allowSummaries: true , 
+                            summaryOperands: 
+                            [
+                                { "rowDisplayLabel": "Avg", "type": "AVG", "active": true},
+                                { "rowDisplayLabel": "Count", "type": "COUNT", "active": true},
+                                { "rowDisplayLabel": "Min", "type": "MIN", "active": true},
+                                { "rowDisplayLabel": "Sum of even numbers", "type": "custom1", "active": true, summaryCalculator: $.proxy(CalculateEvenSum, this), "order": 5},
+                                { "rowDisplayLabel": "Sum of odd numbers", "type": "custom2", "active": true, summaryCalculator: $.proxy(CalculateOddSum, this), "order": 6}
+                            ]
+            },
+            { columnKey: "ReorderPoint", allowSummaries: true , 
+                            summaryOperands: 
+                            [
+                                { "rowDisplayLabel": "Avg", "type": "AVG", "active": true },
+                                { "rowDisplayLabel": "Count", "type": "COUNT", "active": true },
+                                { "rowDisplayLabel": "Min", "type": "MIN", "active": true },
+                                { "rowDisplayLabel": "Sum of even numbers", "type": "custom1", "active": true, summaryCalculator: $.proxy(CalculateEvenSum, this), "order": 5},
+                                { "rowDisplayLabel": "Sum of odd numbers", "type": "custom2", "active": true, summaryCalculator: $.proxy(CalculateOddSum, this), "order": 6}
+                            ]
+                            },
+			{ columnKey: "ProductNumber", allowSummaries: true }
+		]
+	}
+    ]
+});
+
+function CalculateEvenSum (data) {
+    var i, l = data.length, sum = 0;
+
+    for (i = 0; i < l; i++) {
+        elem = data[i];
+        if (elem % 2 === 0) {
+            sum += elem;
+        }
+    }
+    return sum;
+}
+
+function CalculateOddSum (data) {
+    var i, l = data.length, sum = 0;
+                
+    for (i = 0; i < l; i++) {
+        elem = data[i];
+        if (elem % 2 !== 0) {
+            sum += elem;
+        }
+    }
+    return sum;
+}
+]]></codeSamples>
+            </option>
+            <option name="type" type="enumeration" defValue="custom">
+              <choices>
+                <choice name="count" type="string">
+                  <description>指定された列の結果行の数を計算します。</description>
+                </choice>
+                <choice name="min" type="string">
+                  <description>指定された列の結果行の最小値を計算します。</description>
+                </choice>
+                <choice name="max" type="string">
+                  <description>指定された列の結果行の最大値を計算します。</description>
+                </choice>
+                <choice name="sum" type="string">
+                  <description>指定された列の結果行の合計値を計算します。</description>
+                </choice>
+                <choice name="avg" type="string">
+                  <description>指定された列の結果行の平均値を計算します。</description>
+                </choice>
+                <choice name="custom" type="string">
+                  <description>指定された列の結果行の (summaryCalculator プロパティで指定された) カスタム関数を計算します。</description>
+                </choice>
+              </choices>
+              <description>集計オペランドを設定します。</description>
+              <codeSamples><![CDATA[ 
+$("#grid1").igGrid({
+    autoGenerateColumns: false,
+    columns: [
+		{ headerText: "Product ID", key: "ProductID", dataType: "number", width: 230 },
+		{ headerText: "Product Name", key: "Name", dataType: "string", width: 120 },
+		{ headerText: "Reorder Point", key: "ReorderPoint", dataType: "number", width: 230 },
+		{ headerText: "Product Number", key: "ProductNumber", dataType: "string", width: 120 }
+	],
+    dataSource: ds,
+    responseDataKey: "responseKey",
+    features: [
+	{
+		name: "Summaries",
+		showHeaderButton: false,
+		showDropDownButton: true,
+        compactRenderingMode: false,
+		columnSettings: [
+			{ columnKey: "ProductID", allowSummaries: true , 
+                            summaryOperands: 
+                            [
+                                { "rowDisplayLabel": "Avg", "type": "AVG", "active": true},
+                                { "rowDisplayLabel": "Count", "type": "COUNT", "active": true},
+                                { "rowDisplayLabel": "Min", "type": "MIN", "active": true},
+                                { "rowDisplayLabel": "Sum of even numbers", "type": "custom1", "active": true, summaryCalculator: $.proxy(CalculateEvenSum, this), "order": 5},
+                                { "rowDisplayLabel": "Sum of odd numbers", "type": "custom2", "active": true, summaryCalculator: $.proxy(CalculateOddSum, this), "order": 6}
+                            ]
+            },
+            { columnKey: "ReorderPoint", allowSummaries: true , 
+                            summaryOperands: 
+                            [
+                                { "rowDisplayLabel": "Avg", "type": "AVG", "active": true },
+                                { "rowDisplayLabel": "Count", "type": "COUNT", "active": true },
+                                { "rowDisplayLabel": "Min", "type": "MIN", "active": true },
+                                { "rowDisplayLabel": "Sum of even numbers", "type": "custom1", "active": true, summaryCalculator: $.proxy(CalculateEvenSum, this), "order": 5},
+                                { "rowDisplayLabel": "Sum of odd numbers", "type": "custom2", "active": true, summaryCalculator: $.proxy(CalculateOddSum, this), "order": 6}
+                            ]
+                            },
+			{ columnKey: "ProductNumber", allowSummaries: true }
+		]
+	}
+    ]
+});
+
+function CalculateEvenSum (data) {
+    var i, l = data.length, sum = 0;
+
+    for (i = 0; i < l; i++) {
+        elem = data[i];
+        if (elem % 2 === 0) {
+            sum += elem;
+        }
+    }
+    return sum;
+}
+
+function CalculateOddSum (data) {
+    var i, l = data.length, sum = 0;
+                
+    for (i = 0; i < l; i++) {
+        elem = data[i];
+        if (elem % 2 !== 0) {
+            sum += elem;
+        }
+    }
+    return sum;
+} ]]></codeSamples>
+            </option>
+          </children>
+        </option>
+      </children>
+    </option>
+    <option name="compactRenderingMode" type="enumeration" defValue="true">
+      <choices>
+      </choices>
+      <description>集計を描画する際のサイズを指定します。true の場合、集計のコンパクトな表示が可能になり、異なる集計を同じ行に混在表示させることもできます。 			false の場合、集計はタイプごとに行を変えて表示されます。</description>
+      <codeSamples><![CDATA[
+		 //Initialize
+			$(".selector").igGrid({
+				features: [
+					{
+						name: "Summaries",
+						compactRenderingMode: false
+					}
+				]
+			});
+		//Get
+        var compactRenderingMode = $(".selector").igGridSummaries("option", "compactRenderingMode");
+		//Set
+		$(".selector").igGridSummaries("option", "compactRenderingMode", "auto");
+	  ]]></codeSamples>
+    </option>
+    <option name="defaultDecimalDisplay" type="number" defValue="2">
+      <description>小数点の後の桁数。gridFormatter が True の場合、このオプションは無視されます。</description>
+      <codeSamples><![CDATA[
+	   //Initialize
+		$(".selector").igGrid({
+			features: [
+				{
+					name: "Summaries",
+					defaultDecimalDisplay: 3
+				}
+			]
+		});
+		//Get
+        var defaultDecimalDisplay = $(".selector").igGridSummaries("option", "defaultDecimalDisplay");
+		//Set
+		$(".selector").igGridSummaries("option", "defaultDecimalDisplay", 3);
+	  ]]></codeSamples>
+    </option>
+    <option name="dialogButtonCancelText" type="string" defValue="">
+      <description>集計ドロップダウンの [キャンセル] ボタンのテキスト。</description>
+      <codeSamples><![CDATA[
+	   //Initialize
+		$(".selector").igGrid({
+			features: [
+				{
+					name: "Summaries",
+					dialogButtonCancelText: "New Value"
+				}
+			]
+		});
+		//Get
+        var dialogButtonCancelText = $(".selector").igGridSummaries("option", "dialogButtonCancelText");
+		//Set
+		$(".selector").igGridSummaries("option", "dialogButtonCancelText", "New Value");
+	  ]]></codeSamples>
+    </option>
+    <option name="dialogButtonOKText" type="string" defValue="">
+      <description>集計ドロップダウンの [OK] ボタンのテキスト。</description>
+      <codeSamples><![CDATA[
+	   //Initialize
+		$(".selector").igGrid({
+			features: [
+				{
+					name: "Summaries",
+					dialogButtonOKText: "New Value"
+				}
+			]
+		});
+		//Get
+        var dialogButtonOKText = $(".selector").igGridSummaries("option", "dialogButtonOKText");
+		//Set
+		$(".selector").igGridSummaries("option", "dialogButtonOKText", "New Value");	  
+		]]></codeSamples>
+    </option>
+    <option name="dropDownDialogAnimationDuration" type="number" defValue="400">
+      <description>ドロップダウンのアニメーションの時間。</description>
+      <codeSamples><![CDATA[
+	   //Initialize
+		$(".selector").igGrid({
+			features: [
+				{
+					name: "Summaries",
+					dropDownDialogAnimationDuration: 1000
+				}
+			]
+		});
+		//Get
+        var dropDownDialogAnimationDuration = $(".selector").igGridSummaries("option", "dropDownDialogAnimationDuration");
+		//Set
+		$(".selector").igGridSummaries("option", "dropDownDialogAnimationDuration", 1500);	
+	  ]]></codeSamples>
+    </option>
+    <option name="dropDownHeight" type="number" defValue="">
+      <description>ドロップダウンの高さ (ピクセル)。</description>
+      <codeSamples><![CDATA[
+	   //Initialize
+		$(".selector").igGrid({
+			features: [
+				{
+					name: "Summaries",
+					dropDownHeight: 250
+				}
+			]
+		});
+		//Get
+        var dropDownHeight = $(".selector").igGridSummaries("option", "dropDownHeight");
+		//Set
+		$(".selector").igGridSummaries("option", "dropDownHeight", 350);
+	  ]]></codeSamples>
+    </option>
+    <option name="dropDownWidth" type="number" defValue="">
+      <description>ドロップダウンの幅 (ピクセル)。</description>
+      <codeSamples><![CDATA[
+	   //Initialize
+		$(".selector").igGrid({
+			features: [
+				{
+					name: "Summaries",
+					dropDownWidth: 250
+				}
+			]
+		});
+		//Get
+        var dropDownWidth = $(".selector").igGridSummaries("option", "dropDownWidth");
+		//Set
+		$(".selector").igGridSummaries("option", "dropDownWidth", 350);
+	  ]]></codeSamples>
+    </option>
+    <option name="emptyCellText" type="string" defValue="">
+      <description>空のセルに表示される空のテキスト テンプレート。</description>
+      <codeSamples><![CDATA[
+	   //Initialize
+		$(".selector").igGrid({
+			features: [
+				{
+					name: "Summaries",
+					emptyCellText: "empty cell"
+				}
+			]
+		});
+		//Get
+        var emptyCellText = $(".selector").igGridSummaries("option", "emptyCellText");
+		//Set
+		$(".selector").igGridSummaries("option", "emptyCellText", "empty cell");
+	  ]]></codeSamples>
+    </option>
+    <option name="featureChooserText" type="string" defValue="">
+      <description>集計が非表示される場合、機能セレクターのドロップダウンで表示されるテキストを取得または設定します。</description>
+      <codeSamples><![CDATA[
+	   //Initialize
+		$(".selector").igGrid({
+			features: [
+				{
+					name: "Summaries",
+					featureChooserText: "New Value"
+				}
+			]
+		});
+		//Get
+        var featureChooserText = $(".selector").igGridSummaries("option", "featureChooserText");
+		//Set
+		$(".selector").igGridSummaries("option", "featureChooserText", "New Value");
+	  ]]></codeSamples>
+    </option>
+    <option name="featureChooserTextHide" type="string" defValue="">
+      <description>集計が表示される場合、機能セレクターのドロップダウンで表示されるテキストを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+      	//Initialize
+		$(".selector").igGrid({
+			features: [
+				{
+					name: "Summaries",
+					featureChooserTextHide: "Summaries"
+				}
+			]
+		});
+		//Get
+        var text = $(".selector").igGridSummaries("option", "featureChooserTextHide");
+        
+		//Set
+		$(".selector").igGridSummaries("option", "featureChooserTextHide", "Summaries");
+      ]]></codeSamples>
+    </option>
+    <option name="inherit" type="bool" defValue="false">
+      <description>子レイアウトで機能継承を有効または無効にします。注: igHierarchicalGrid のみに適用します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="isGridFormatter" type="bool" defValue="true">
+      <description>このプロパティが有効であり、summaryOperand isGridFormatter が未定義の場合、セルのグリッドの書式設定を使用します。</description>
+      <codeSamples><![CDATA[
+	   //Initialize
+		$(".selector").igGrid({
+			features: [
+				{
+					name: "Summaries",
+					isGridFormatter: false
+				}
+			]
+		});
+		//Get
+        var isGridFormatter = $(".selector").igGridSummaries("option", "isGridFormatter");
+		//Set
+		$(".selector").igGridSummaries("option", "isGridFormatter", false);
+	  ]]></codeSamples>
+    </option>
+    <option name="renderSummaryCellFunc" type="enumeration" defValue="null">
+      <choices>
+      </choices>
+      <description>javascript 関数の参照または名前。集計セルをグリッド フッターに描画します。設定されない場合、デフォルトの描画関数を使用します。3 つのパラメーターを受信します - methodName(summary method)、columnKey、data(描画する集計データ)。</description>
+      <codeSamples><![CDATA[
+        <script type="text/javascript">
+            function renderSummaryCell(methodName, columnKey, data) {
+                var res = data.rowDisplayLabel + " - " + data.result,
+                    sContainerId = "#" + this.grid.element[0].id + "_summaries_footer_row_text_container_";
+                this.grid.container()
+                    .find(sContainerId + methodName + "_" + columnKey)
+                    .html(res);
+            }
+        </script>
+
+        //Initialize
+        $(".selector").igGrid({
+            features: [
+                {
+                    name: "Summaries",
+                    renderSummaryCellFunc: renderSummaryCell
+                    }
+                }
+            ]
+        });
+        //Get
+        var showDropDownButton = $(".selector").igGridSummaries("option", "renderSummaryCellFunc");
+        //Set
+        $(".selector").igGridSummaries("option", "renderSummaryCellFunc", renderSummaryCell);
+      ]]></codeSamples>
+    </option>
+    <option name="resultTemplate" type="string" defValue="{0} = {1}">
+      <description>集計結果の結果テンプレート (テーブル セル内に表示される)。</description>
+      <codeSamples><![CDATA[
+	   //Initialize
+		$(".selector").igGrid({
+			features: [
+				{
+					name: "Summaries",
+					resultTemplate: "{0} is {1}"
+				}
+			]
+		});
+		//Get
+        var resultTemplate = $(".selector").igGridSummaries("option", "resultTemplate");
+		//Set
+		$(".selector").igGridSummaries("option", "resultTemplate", "{0} is {1}");
+	  ]]></codeSamples>
+    </option>
+    <option name="showDropDownButton" type="bool" defValue="true">
+      <description>フッター ボタンの表示/非表示 (表示/非表示ドロップダウンのクリック時)。</description>
+      <codeSamples><![CDATA[
+	   //Initialize
+		$(".selector").igGrid({
+			features: [
+				{
+					name: "Summaries",
+					showDropDownButton: false
+				}
+			]
+		});
+		//Get
+        var showDropDownButton = $(".selector").igGridSummaries("option", "showDropDownButton");
+		//Set
+		$(".selector").igGridSummaries("option", "showDropDownButton", false);
+	  ]]></codeSamples>
+    </option>
+    <option name="showSummariesButton" type="bool" defValue="true">
+      <description>ヘッダーのセルにヘッダー ボタン アイコンを表示します。クリック時 - 集計を表示/非表示します。 false の場合、集計アイコンは機能セレクターに表示されません。</description>
+      <codeSamples><![CDATA[
+	   //Initialize
+		$(".selector").igGrid({
+			features: [
+				{
+					name: "Summaries",
+					showSummariesButton: false
+				}
+			]
+		});
+		//Get
+        var showSummariesButton = $(".selector").igGridSummaries("option", "showSummariesButton");
+		//Set
+		$(".selector").igGridSummaries("option", "showSummariesButton", false);
+	  ]]></codeSamples>
+    </option>
+    <option name="summariesHeaderButtonTooltip" type="string" defValue="">
+      <description>ヘッダー セル ボタンのツールチップ テキスト。</description>
+      <codeSamples><![CDATA[
+	   //Initialize
+		$(".selector").igGrid({
+			features: [
+				{
+					name: "Summaries",
+					summariesHeaderButtonTooltip: "New ToolTip Text"
+				}
+			]
+		});
+		//Get
+        var summariesHeaderButtonTooltip = $(".selector").igGridSummaries("option", "summariesHeaderButtonTooltip");
+		//Set
+		$(".selector").igGridSummaries("option", "summariesHeaderButtonTooltip", "New ToolTip Text");
+	  ]]></codeSamples>
+    </option>
+    <option name="summariesResponseKey" type="string" defValue="summaries">
+      <description>リモート データ ソースによって返された結果からデータを取得する結果キー。</description>
+      <codeSamples><![CDATA[
+	   //Initialize
+		$(".selector").igGrid({
+			features: [
+				{
+					name: "Summaries",
+					summariesResponseKey: "summaries"
+				}
+			]
+		});
+		//Get
+        var summariesResponseKey = $(".selector").igGridSummaries("option", "summariesResponseKey");
+		//Set
+		$(".selector").igGridSummaries("option", "summariesResponseKey", "summaries");
+	  ]]></codeSamples>
+    </option>
+    <option name="summaryExecution" type="enumeration" defValue="afterfilteringbeforepaging">
+      <choices>
+        <choice name="priortofilteringandpaging" type="string">
+          <description>集計は、フィルタリングとページングの前に計算されます。</description>
+        </choice>
+        <choice name="afterfilteringbeforepaging" type="string">
+          <description>集計は、フィルタリングの後、ページングの前に計算されます。</description>
+        </choice>
+        <choice name="afterfilteringandpaging" type="string">
+          <description>集計は、フィルタリングとページングの後に計算されます。</description>
+        </choice>
+      </choices>
+      <description>タイプがローカルのとき集計値をいつ計算するかを決定します。</description>
+      <codeSamples><![CDATA[
+	   //Initialize
+		$(".selector").igGrid({
+			features: [
+				{
+					name: "Summaries",
+					summaryExecution: "priortofilteringandpaging"
+				}
+			]
+		});
+		//Get
+        var summaryExecution = $(".selector").igGridSummaries("option", "summaryExecution");
+		//Set
+		$(".selector").igGridSummaries("option", "summaryExecution", "priortofilteringandpaging");
+	  ]]></codeSamples>
+    </option>
+    <option name="summaryExprUrlKey" type="string" defValue="summaries">
+      <description>集計の GET 要求にキーを設定します (タイプがリモートの場合にのみ使用)。</description>
+      <codeSamples><![CDATA[
+	   //Initialize
+		$(".selector").igGrid({
+			features: [
+				{
+					name: "Summaries",
+					summaryExprUrlKey: "summaries"
+				}
+			]
+		});
+		//Get
+        var summaryExprUrlKey = $(".selector").igGridSummaries("option", "summaryExprUrlKey");
+		//Set
+		$(".selector").igGridSummaries("option", "summaryExprUrlKey", "summaries");
+	  ]]></codeSamples>
+    </option>
+    <option name="type" type="enumeration" defValue="null">
+      <choices>
+        <choice name="remote" type="string">
+          <description>リモートのときは、集計計算はサーバーで実行されます。</description>
+        </choice>
+        <choice name="local" type="string">
+          <description>	ローカルのときは、計算はクライアントで実行されます。</description>
+        </choice>
+      </choices>
+      <description>集計計算のタイプ。</description>
+      <codeSamples><![CDATA[
+	   //Initialize
+		$(".selector").igGrid({
+			features: [
+				{
+					name: "Summaries",
+					type: "remote"
+				}
+			]
+		});
+		//Get
+        var type = $(".selector").igGridSummaries("option", "type");
+		//Set
+		$(".selector").igGridSummaries("option", "type", "remote");
+	  ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="dropDownCancelClicked" cancel="false">
+      <description>ドロップダウンで [キャンセル] ボタンがクリックされたときに発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.columnKey を使用して、[キャンセル] ボタンがクリックされた列キーを取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSummaries ウィジェット オブジェクトにアクセスします。</description>
+      <codeSamples><![CDATA[
+        //Bind after initialization		
+		$(document).delegate(".selector", "iggridsummariesdropdowncancelclicked", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // get the column key, for which Cancel button is clicked
+            ui.columnKey;
+                     
+            // access the igGridSummaries widget object
+            ui.owner;
+        
+        });
+        
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Summaries",
+					dropDownCancelClicked: function(evt, ui){ ... }
+                }
+            ]
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="dropDownClosed" cancel="false">
+      <description>集計列のドロップダウンを閉じた後に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.columnKey を使用して、ドロップダウンを閉じる列の列キーを取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSummaries ウィジェット オブジェクトにアクセスします。</description>
+      <codeSamples><![CDATA[
+        //Bind after initialization		
+		$(document).delegate(".selector", "iggridsummariesdropdownclosed", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // get the column key, for which Cancel button is clicked
+            ui.columnKey;
+                     
+            // access the igGridSummaries widget object
+            ui.owner;
+        
+        });
+        
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Summaries",
+					dropDownClosed: function(evt, ui){ ... }
+                }
+            ]
+        });
+		 ]]></codeSamples>
+    </event>
+    <event name="dropDownClosing" cancel="true">
+      <description>集計列のドロップダウンが閉じ始める前に発生するイベント。 <![CDATA[<br/>]]>			ドロップダウンを閉じるのをキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.columnKey を使用して、ドロップダウンを閉じる列の列キーを取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSummaries ウィジェット オブジェクトにアクセスします。</description>
+      <codeSamples><![CDATA[
+        //Bind after initialization		
+		$(document).delegate(".selector", "iggridsummariesdropdownclosing", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // get the column key, for which Cancel button is clicked
+            ui.columnKey;
+                     
+            // access the igGridSummaries widget object
+            ui.owner;
+        
+        });
+        
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Summaries",
+					dropDownClosing: function(evt, ui){ ... }
+                }
+            ]
+        });
+	  ]]></codeSamples>
+    </event>
+    <event name="dropDownOKClicked" cancel="false">
+      <description>ドロップダウンで [OK] ボタンがクリックされたときに発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.columnKey を使用して、[OK] ボタンがクリックされた列キーを取得します。<![CDATA[<br/>]]>			ui.eventData を使用して、どの集計メソッドが選択されているか (いないか) のデータを取得します。イベント データの書式は {type = &quot;min&quot;; active: false}; です。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSummaries ウィジェット オブジェクトにアクセスします。</description>
+      <codeSamples><![CDATA[
+        //Bind after initialization		
+		$(document).delegate(".selector", "iggridsummariesdropdownokclicked", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // get the column key, for which Cancel button is clicked
+            ui.columnKey;
+            
+            // get data about which summary methods are(not) selected. Format of event data is {type: "min", active: false};
+            ui.eventData;
+                     
+            // access the igGridSummaries widget object
+            ui.owner;
+        
+        });
+        
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Summaries",
+					dropDownOKClicked: function(evt, ui){ ... }
+                }
+            ]
+        });
+	  ]]></codeSamples>
+    </event>
+    <event name="dropDownOpened" cancel="false">
+      <description>特定の列の集計ドロップダウンが開いた後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.columnKey を使用して、ドロップダウンを表示する列の列キーを取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSummaries ウィジェット オブジェクトにアクセスします。</description>
+      <codeSamples><![CDATA[
+        //Bind after initialization		
+		$(document).delegate(".selector", "iggridsummariesdropdownopened", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // get the column key, for which Cancel button is clicked
+            ui.columnKey;
+                     
+            // access the igGridSummaries widget object
+            ui.owner;
+        
+        });
+        
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Summaries",
+					dropDownOpened: function(evt, ui){ ... }
+                }
+            ]
+        });
+	  ]]></codeSamples>
+    </event>
+    <event name="dropDownOpening" cancel="true">
+      <description>特定の列の集計に対してドロップダウンが開く前に発生するイベント。 <![CDATA[<br/>]]>			ドロップダウンを開くのをキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.columnKey を使用して、ドロップダウンを閉じる列の列キーを取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSummaries ウィジェット オブジェクトにアクセスします。</description>
+      <codeSamples><![CDATA[
+        //Bind after initialization		
+		$(document).delegate(".selector", "iggridsummariesdropdownopening", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // get the column key, for which Cancel button is clicked
+            ui.columnKey;
+                     
+            // access the igGridSummaries widget object
+            ui.owner;
+        
+        });
+        
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Summaries",
+					dropDownOpening: function(evt, ui){ ... }
+                }
+            ]
+        });
+	  ]]></codeSamples>
+    </event>
+    <event name="summariesCalculated" cancel="false">
+      <description>集計の計算が完了した後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.data を使用して、計算された集計値のデータを取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSummaries ウィジェット オブジェクトにアクセスします。</description>
+      <codeSamples><![CDATA[
+        //Bind after initialization		
+		$(document).delegate(".selector", "iggridsummariessummariescalculated", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // get data for calculated summaries
+            ui.data;
+                     
+            // access the igGridSummaries widget object
+            ui.owner;
+        
+        });
+        
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Summaries",
+					summariesCalculated: function(evt, ui){ ... }
+                }
+            ]
+        });
+	  ]]></codeSamples>
+    </event>
+    <event name="summariesCalculating" cancel="true">
+      <description>集計の計算が行われる前に発生するイベント。<![CDATA[<br/>]]>			集計の計算をキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSummaries ウィジェット オブジェクトにアクセスします。</description>
+      <codeSamples><![CDATA[
+        //Bind after initialization		
+		$(document).delegate(".selector", "iggridsummariessummariescalculating", function (evt, ui) { 
+            //return the triggered event
+            evt;
+                     
+            // access the igGridSummaries widget object
+            ui.owner;
+        
+        });
+        
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Summaries",
+					summariesCalculating: function(evt, ui){ ... }
+                }
+            ]
+        });
+	  ]]></codeSamples>
+    </event>
+    <event name="summariesMethodSelectionChanged" cancel="false">
+      <description>ユーザーがチェックボックスから集計メソッドを選択/選択解除するときに発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.columnKey を使用して、集計メソッドの選択を変更した列の列キーを取得します。<![CDATA[<br/>]]>			ui.isSelected を使用して、メソッドを選択したかどうかを取得します。<![CDATA[<br/>]]>			ui.methodName を使用して、集計メソッドの名前を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSummaries ウィジェット オブジェクトにアクセスします。</description>
+      <codeSamples><![CDATA[
+        //Bind after initialization		
+		$(document).delegate(".selector", "iggridsummariessummariesmethodselectionchanged", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // get the column key, for which Cancel button is clicked
+            ui.columnKey;
+                     
+            // get whether method is selected or not
+            ui.isSelected;
+             
+            // get summary method name
+            ui.methodName;
+             
+            // access the igGridSummaries widget object
+            ui.owner;
+        
+        });
+        
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Summaries",
+					summariesMethodSelectionChanged: function(evt, ui){ ... }
+                }
+            ]
+        });
+	  ]]></codeSamples>
+    </event>
+    <event name="summariesToggled" cancel="false">
+      <description>集計行が切り替えられた後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.isToShow を使用して、集計を表示したかどうかを取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSummaries ウィジェット オブジェクトにアクセスします。</description>
+      <codeSamples><![CDATA[
+        //Bind after initialization		
+		$(document).delegate(".selector", "iggridsummariessummariestoggled", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // get whether summaries are shown or not
+            ui.isToShow;
+                     
+            // access the igGridSummaries widget object
+            ui.owner;
+        
+        });
+        
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Summaries",
+					summariesToggled: function(evt, ui){ ... }
+                }
+            ]
+        });
+	  ]]></codeSamples>
+    </event>
+    <event name="summariesToggling" cancel="true">
+      <description>集計行の切り替えが開始する前に発生するイベント。 <![CDATA[<br/>]]>			集計の表示/非表示をキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.isToShow を使用して、集計を表示したかどうかを取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridSummaries ウィジェット オブジェクトにアクセスします。</description>
+      <codeSamples><![CDATA[
+        //Bind after initialization		
+		$(document).delegate(".selector", "iggridsummariessummariestoggling", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // get whether summaries are shown or not
+            ui.isToShow;
+                     
+            // access the igGridSummaries widget object
+            ui.owner;
+        
+        });
+        
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Summaries",
+					summariesToggling: function(evt, ui){ ... }
+                }
+            ]
+        });
+	  ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="baseClassIE7" value="ui-ie7">IE7 のクラス。</class>
+    <class name="checkbox" value="ui-state-default ui-corner-all ui-igcheckbox-normal">チェックボックス コンテナーに適用されるクラス。</class>
+    <class name="checkboxHovered" value="ui-state-hover">チェックボックスのホバー状態のスタイルを定義するクラス。</class>
+    <class name="checkboxOff" value="ui-icon ui-icon-check ui-igcheckbox-normal-off">チェックボックスのチェックされていない状態を定義するクラス。</class>
+    <class name="checkboxOn" value="ui-icon ui-icon-check ui-igcheckbox-normal-on">チェックボックスのチェックされた状態を定義するクラス。</class>
+    <class name="columnSummariesDropdown" value="ui-iggrid-summaries-dialog">ドロップダウンに適用されるクラス。</class>
+    <class name="dropDownListContainer" value="ui-iggrid-summaries-dropdown-listcontainer ui-widget">ドロップダウンの全てのチェックボックスを保持するコンテナーに適用されるクラス。</class>
+    <class name="dropDownListItem" value="ui-iggrid-summaries-dialog-listitem">ドロップダウンのリスト項目に適用されるクラス。</class>
+    <class name="featureChooserIconClass" value="ui-icon ui-iggrid-icon-summaries">機能チューザーに表示されるアイコンのクラス。</class>
+    <class name="footerButtonIcon" value="ui-icon ui-icon-calculator ui-iggrid-icon-summaries">(ドロップダウンを表示/非表示にする) フッター ボタン アイコンに適用されるクラス。</class>
+    <class name="footerButtonIconActive" value="ui-iggrid-filterbuttonactive ui-state-active">選択された (ドロップダウンが開いた) ときにフッター ボタン アイコンに適用されるクラス.。</class>
+    <class name="footerButtonIconHover" value="ui-iggrid-filterbuttonhover ui-state-hover">(ボタンの表示/非表示ドロップダウンで) ホバーされたときにフッター ボタン アイコンに適用されるクラス。</class>
+    <class name="footerDropdownButtonsContainer" value="ui-iggrid-summaries-footer-dialog-buttons-container">ドロップダウンの [OK]/[キャンセル] ボタンのコンテナーに適用されるクラス。</class>
+    <class name="footerRowCell" value="ui-widget-footer ui-state-default">フッター行のセルに適用されるクラス。</class>
+    <class name="footerRowCellHover" value="ui-state-hover">ホバー状態のときに、フッター行のセルに適用されるクラス。</class>
+    <class name="footerRowIconContainer" value="ui-corner-all ui-iggrid-summaries-footer-icon-container">集計セル内のアイコンのテキストを含む DOM 要素に適用されるクラス。</class>
+    <class name="footerRowIconContainerEmpty" value="ui-iggrid-summaries-footer-icon-container-empty">showSummariesButton が false の場合に DOM 要素に適用されるクラス。</class>
+    <class name="footerRowTextContainer" value="ui-iggrid-summaries-footer-text-container">集計結果のテキストを含む集計セル内の DOM 要素に適用されるクラス。</class>
+    <class name="footerRowTextContainerEmpty" value="ui-iggrid-summaries-footer-text-container-empty">showSummariesButton が false の場合、集計結果のテキストを含む集計セル内の DOM 要素に適用されるクラス。</class>
+    <class name="headerButtonContainer" value="ui-iggrid-summaries-headerbuttoncontainer ui-corner-all">(集計を表示/非表示にする) ヘッダー ボタンのコンテナー div に適用されるクラス。</class>
+    <class name="headerButtonIcon" value="ui-iggrid-summaries-header-icon ui-corner-all ui-icon ui-icon-calculator ui-icon-summaries">(集計を表示/非表示にする) ヘッダー ボタンに適用されるクラス。</class>
+    <class name="headerButtonIconHover" value="ui-iggrid-summaries-header-icon-hover ui-state-hover">ホバー状態のときに (集計を表示/非表示にする) ヘッダー ボタンに適用されるクラス。</class>
+  </classes>
+  <methods>
+    <method name="calculateSummaries">
+      <description>集計を計算します。</description>
+      <codeSamples><![CDATA[ 
+		$("#grid1").igGridSummaries("calculateSummaries");
+	  ]]></codeSamples>
+    </method>
+    <method name="calculateSummaryColumn">
+      <description>集計は、指定した列キー、columnMethods および dataType のデータ全体を計算します (データソースがリモートであり、dataType が日付のときに使用される)。</description>
+      <codeSamples><![CDATA[
+		
+		$("#grid1").igGridSummaries("calculateSummaryColumn", "ProductID", [{type: "min", active: true, rowDisplayLabel: "Min", decimalDisplay: 2, isGridFormatter: true}], [{"ProductID": 1}, {"ProductID": 2}], "number");
+	  ]]></codeSamples>
+      <param name="ck" type="string" optional="false">			ColumnKey。</param>
+      <param name="columnMethods" type="array" optional="false">			列メソッド オブジェクトの配列。</param>
+      <param name="data" type="object" optional="false">			結果を表すオブジェクト。 <![CDATA[<br/>]]>			現在の列の dataType を表します。</param>
+      <param name="dataType" type="object" optional="false">
+      </param>
+    </method>
+    <method name="clearAllFooterIcons">
+      <description>すべての集計ドロップダウン ボタンを削除します。</description>
+      <codeSamples><![CDATA[
+		$("#grid1").igGridSummaries("clearAllFooterIcons");
+	  ]]></codeSamples>
+    </method>
+    <method name="destroy">
+      <description>
+      </description>
+      <codeSamples><![CDATA[
+		$("#grid1").igGridSummaries("destroy");
+	  ]]></codeSamples>
+    </method>
+    <method name="isSummariesRowsHidden">
+      <description>集計行が非表示かどうかを返します。</description>
+      <codeSamples><![CDATA[
+		$("#grid1").igGridSummaries("isSummariesRowsHidden");
+	  ]]></codeSamples>
+    </method>
+    <method name="selectCheckBox">
+      <description>指定されたチェックボックスを選択/選択解除します。</description>
+      <codeSamples><![CDATA[
+		$("#grid1").igGridSummaries("selectCheckBox", $("#checkboxSelector"), true);
+	  ]]></codeSamples>
+      <param name="$checkbox" type="object" optional="false">				チェックボックスの jQuery オブジェクトを指定します。</param>
+      <param name="isToSelect" type="bool" optional="false">				チェックボックスを選択するかどうかを指定します。</param>
+    </method>
+    <method name="showHideDialog">
+      <description>ダイアログを表示/非表示します。</description>
+      <codeSamples><![CDATA[
+		$("#grid1").igGridSummaries("showHideDialog", $("#dialogSelector"));	
+	  ]]></codeSamples>
+      <param name="$dialog" type="object" optional="false">				ドロップダウン DIV 要素の jQuery オブジェクト表現。</param>
+    </method>
+    <method name="summariesFor">
+      <description>指定された列キーを持つ列の全ての集計を保持する JQUERY オブジェクトを返します。</description>
+      <codeSamples><![CDATA[
+		var summariesResiltByKey = $("#grid1").igGridSummaries("summariesFor", "ProductID");
+	  ]]></codeSamples>
+      <param name="columnKey" type="object" optional="false">
+      </param>
+    </method>
+    <method name="summaryCollection">
+      <description>すべての列の全集計を保持する JQUERY オブジェクトを返します。</description>
+      <codeSamples><![CDATA[
+		var collection = $("#grid1").igGridSummaries("summaryCollection");
+	  ]]></codeSamples>
+    </method>
+    <method name="toggleCheckstate">
+      <description>checkboxMode が off に設定されていない場合に、チェックボックスのチェック状態を切り替えます。それ以外の場合は何も行いません。</description>
+      <codeSamples><![CDATA[
+		$("#grid1").igGridSummaries("toggleCheckstate", $("#checkboxSelector"));
+	  ]]></codeSamples>
+      <param name="$checkbox" type="object" optional="false">				チェックボックスの jQuery オブジェクトを指定します。</param>
+    </method>
+    <method name="toggleDropDown">
+      <description>ドロップダウンを切り替えます。</description>
+      <codeSamples><![CDATA[
+		$("#grid1").igGridSummaries("toggleDropDown", null);
+	  ]]></codeSamples>
+      <param name="columnKey" type="string" optional="false">			指定したキーのある列でドロップダウンを切り替えます。</param>
+      <param name="event" type="object" optional="false">			イベント オブジェクト。そのデータは、現在の columnKey、isAnimating、および buttonId を含む必要があります。</param>
+    </method>
+    <method name="toggleSummariesRows">
+      <description>集計行を切り替えます。</description>
+      <codeSamples><![CDATA[
+		$("#grid1").igGridSummaries("toggleSummariesRows", true, null);
+	  ]]></codeSamples>
+      <param name="isToShow" type="bool" optional="false">			集計を表示するかどうかを指定します。</param>
+      <param name="isInternalCall" type="bool" optional="false">			オプションのパラメーター。この関数がウィジェットで内部に呼び出されるかどうかを指定します。</param>
+    </method>
+  </methods>
+</widget>

@@ -1,0 +1,121 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorksheetCollection" version="">
+  <overview>
+    <description>A collection of worksheets in a workbook.</description>
+    <seealsos>
+      <seealso type="ig.excel.Worksheet" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="add" overloadId="0">
+      <description><![CDATA[Creates a new <a href="ig.excel.Worksheet.html">Worksheet</a> and adds it to the collection.]]></description>
+      <remarks><![CDATA[<p class="body">
+    If the workbook originally had no worksheets, the newly added worksheet will become the selected worksheet of 
+    the workbook.  This can be changed after more worksheets are added by setting the <a href="ig.excel.WindowOptions.html#methods:selectedWorksheet.0">WindowOptions.selectedWorksheet</a> 
+    of the Workbook.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">name is null or empty.</exception>
+        <exception name="ig.ArgumentException">name contains the invalid characters: ':', '\', '/', '?', '*', '[', or ']'.</exception>
+        <exception name="ig.ArgumentException">name exceeds 31 characters in length.</exception>
+        <exception name="ig.ArgumentException">name is being used as the name of another worksheet (worksheet names are case-insensitively compared).</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">The name to give the new Worksheet.</param>
+      <returns returnType="ig.excel.Worksheet">The Worksheet created with the specified name.</returns>
+    </method>
+    <method name="clear">
+      <description>Clears all worksheets from the collection.</description>
+      <remarks><![CDATA[<p class="body">
+    If there are any <a href="ig.excel.NamedReference.html">NamedReference</a> instances in the <a href="ig.excel.Workbook.html#methods:namedReferences.0">Workbook.namedReferences</a> collection
+    with a worksheet for a scope, they will be removed from the <a href="ig.excel.Workbook.html">Workbook</a>.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="contains">
+      <description>Determines whether a worksheet is in the collection.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="worksheet" type="ig.excel.Worksheet" optional="false">The worksheet to locate in the collection.</param>
+      <returns returnType="boolean">True if the worksheet is found; False otherwise.</returns>
+    </method>
+    <method name="count">
+      <description>Gets the number of worksheets in the collection.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The number of worksheets in the collection.</returns>
+    </method>
+    <method name="exists">
+      <description>Determines whether a worksheet with the specified name exists in the collection.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">The name of the worksheet to search for. The name is compared case-insensitively.</param>
+      <returns returnType="boolean">True if a worksheet with the specified name is found; False otherwise.</returns>
+    </method>
+    <method name="indexOf">
+      <description>Gets the index of the specified worksheet in the collection.</description>
+      <seealsos>
+        <seealso type="ig.excel.Worksheet" method="index" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="worksheet" type="ig.excel.Worksheet" optional="false">The worksheet of which to get the index.</param>
+      <returns returnType="number">The index of the specified worksheet in the collection.</returns>
+    </method>
+    <method name="item">
+      <description>Gets the worksheet at the specified index.</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[index is less than zero or index is greater than or equal to <a href="ig.excel.WorksheetCollection.html#methods:count">WorksheetCollection.count</a>.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">The zero-based index of the worksheet to get.</param>
+      <returns returnType="ig.excel.Worksheet">The worksheet at the specified index.</returns>
+    </method>
+    <method name="item">
+      <description>Gets the worksheet with the specified name.</description>
+      <remarks><![CDATA[<p class="body">
+    Worksheet names are compared case-insensitively.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Worksheet" method="name" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">A worksheet with the specified name does not exist in the collection.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">The name of the worksheet to get.</param>
+      <returns returnType="ig.excel.Worksheet">The worksheet with the specified name.</returns>
+    </method>
+    <method name="remove">
+      <description>Removes the specified worksheet from the collection.</description>
+      <remarks><![CDATA[<p class="body">
+    If there are any <a href="ig.excel.NamedReference.html">NamedReference</a> instances in the <a href="ig.excel.Workbook.html#methods:namedReferences.0">Workbook.namedReferences</a> collection
+    with the worksheet to remove as their scope, they will be removed from the <a href="ig.excel.Workbook.html">Workbook</a>.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="worksheet" type="ig.excel.Worksheet" optional="false">The worksheet to remove from the collection.</param>
+      <returns returnType="boolean">True if the worksheet was successfully removed from the collection; 
+    False if the worksheet did not exist in the collection.</returns>
+    </method>
+    <method name="removeAt">
+      <description>Removes the worksheet at the specified index from the collection.</description>
+      <remarks><![CDATA[<p class="body">
+    If there are any <a href="ig.excel.NamedReference.html">NamedReference</a> instances in the <a href="ig.excel.Workbook.html#methods:namedReferences.0">Workbook.namedReferences</a> collection
+    with the worksheet to remove as their scope, they will be removed from the <a href="ig.excel.Workbook.html">Workbook</a>.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[index is less than zero or index is greater than or equal to <a href="ig.excel.WorksheetCollection.html#methods:count">WorksheetCollection.count</a>.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">The index of the worksheet to remove from the collection.</param>
+    </method>
+  </methods>
+</class>

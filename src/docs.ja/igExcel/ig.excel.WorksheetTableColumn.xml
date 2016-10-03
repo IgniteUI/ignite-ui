@@ -1,0 +1,560 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.WorksheetTableColumn" version="">
+  <overview>
+    <description><![CDATA[<a href="ig.excel.WorksheetTable.html">WorksheetTable</a> の列を表します。]]></description>
+    <remarks><![CDATA[<p class="body">
+    各列は、コンテンツの制御や、列内の書式/並べ替え/フィルター処理に関する各種設定値を備えています。
+    </p>]]></remarks>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="applyAverageFilter">
+      <description><![CDATA[列に <a href="ig.excel.AverageFilter.html">AverageFilter</a> を適用します。]]></description>
+      <seealsos>
+        <seealso type="ig.excel.AverageFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="filter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="clearFilter" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[タイプが <a href="ig.excel.AverageFilterType.html">AverageFilterType</a> 列挙体で定義されていないです。]]></exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[所有テーブルの <a href="ig.excel.WorksheetTable.html#methods:isFilterUIVisible.0">WorksheetTable.isFilterUIVisible</a> 値は False です。 
+    ヘッダー行またはフィルター ボタンが非表示の時にフィルターを適用できません。]]></exception>
+        <exception name="ig.InvalidOperationException">列がテーブルから削除された場合。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="type" type="ig.excel.AverageFilterType" optional="false">データ範囲の平均を下回るデータに絞り込むか、平均を上回るデータに絞り込むかを示す値。</param>
+    </method>
+    <method name="applyCustomFilter" overloadId="0">
+      <description><![CDATA[列に <a href="ig.excel.CustomFilter.html">CustomFilter</a> を適用します。]]></description>
+      <remarks><![CDATA[<p class="note">
+    <b>注:</b> フィルター条件値の長さ 255 文字よりも長く、ワークブックが 2003 フォーマットの 1 つで保存される場合、保存されたファイルで正しい行は非表示になりますが、フィルターは列からなくなります。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.CustomFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="filter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="clearFilter" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">条件は null です。</exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[所有テーブルの <a href="ig.excel.WorksheetTable.html#methods:isFilterUIVisible.0">WorksheetTable.isFilterUIVisible</a> 値は False です。 
+    ヘッダー行またはフィルター ボタンが非表示の時にフィルターを適用できません。]]></exception>
+        <exception name="ig.InvalidOperationException">列がテーブルから削除された場合。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="condition" type="ig.excel.CustomFilterCondition" optional="false">データを表示するために一致する必要のある条件。</param>
+    </method>
+    <method name="applyCustomFilter" overloadId="1">
+      <description><![CDATA[列に <a href="ig.excel.CustomFilter.html">CustomFilter</a> を適用します。]]></description>
+      <remarks><![CDATA[<p class="body">
+    condition2 値が null 値である場合、conditionalOperator の値は無視されます。
+    </p>
+    <p class="note">
+    <b>注:</b> フィルター条件値の 1 つの長さ 255 文字よりも長く、ワークブックが 2003 フォーマットの 1 つで保存される場合、保存されたファイルで正しい行は非表示になりますが、フィルターは列からなくなります。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.CustomFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="filter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="clearFilter" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">condition1 は null です。</exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[conditionalOperator が <a href="ig.excel.ConditionalOperator.html">ConditionalOperator</a> 列挙体で定義されていないです。]]></exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[所有テーブルの <a href="ig.excel.WorksheetTable.html#methods:isFilterUIVisible.0">WorksheetTable.isFilterUIVisible</a> 値は False です。 
+    ヘッダー行またはフィルター ボタンが非表示の時にフィルターを適用できません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="condition1" type="ig.excel.CustomFilterCondition" optional="false">データの絞り込みに使用される第 1 条件。</param>
+      <param name="condition2" type="ig.excel.CustomFilterCondition" optional="false">データの絞り込みに使用される第 2 条件。</param>
+      <param name="conditionalOperator" type="ig.excel.ConditionalOperator" optional="false">condition1 および condition2 との論理的な連結を定義する演算子。</param>
+    </method>
+    <method name="applyDatePeriodFilter">
+      <description><![CDATA[列に <a href="ig.excel.DatePeriodFilter.html">DatePeriodFilter</a> を適用します。]]></description>
+      <remarks><![CDATA[<p class="body">
+    タイプが Month である場合、この値に 1 を指定すると January に、2 を指定すると February に日付が絞り込まれるという具合になります。 
+    タイプが Quarter の場合、この値に 1 を指定すると Quarter 1 に日付が絞り込まれるという形になります。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.DatePeriodFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="filter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="clearFilter" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[タイプが <a href="ig.excel.DatePeriodFilterType.html">DatePeriodFilterType</a> 列挙体で定義されていません。]]></exception>
+        <exception name="ig.ArgumentException">タイプが Quarter であり、値が 1 未満または 4 を超える値であるか、もしくはタイプが Month で、値が 1 未満または 12 を超える値です。</exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[所有テーブルの <a href="ig.excel.WorksheetTable.html#methods:isFilterUIVisible.0">WorksheetTable.isFilterUIVisible</a> 値は False です。 
+    ヘッダー行またはフィルター ボタンが非表示の時にフィルターを適用できません。]]></exception>
+        <exception name="ig.InvalidOperationException">列がテーブルから削除された場合。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="type" type="ig.excel.DatePeriodFilterType" optional="false">表示する日付期間のタイプ。</param>
+      <param name="value" type="number" optional="false">表示する月または四半期の 1 から始まる値。</param>
+    </method>
+    <method name="applyFillFilter">
+      <description><![CDATA[列に <a href="ig.excel.FillFilter.html">FillFilter</a> を適用します。]]></description>
+      <seealsos>
+        <seealso type="ig.excel.FillFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="filter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="clearFilter" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">塗りつぶしは null です。</exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[所有テーブルの <a href="ig.excel.WorksheetTable.html#methods:isFilterUIVisible.0">WorksheetTable.isFilterUIVisible</a> 値は False です。 
+    ヘッダー行またはフィルター ボタンが非表示の時にフィルターを適用できません。]]></exception>
+        <exception name="ig.InvalidOperationException">列がテーブルから削除された場合。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="fill" type="ig.excel.CellFill" optional="false"><![CDATA[セルのフィルタリングに使用する <a href="ig.excel.CellFill.html">CellFill</a>。]]></param>
+    </method>
+    <method name="applyFixedValuesFilter" overloadId="1">
+      <description><![CDATA[列に <a href="ig.excel.FixedValuesFilter.html">FixedValuesFilter</a> を適用します。]]></description>
+      <seealsos>
+        <seealso type="ig.excel.FixedValuesFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="filter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="clearFilter" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">dateGroups が null です。</exception>
+        <exception name="ig.ArgumentNullException">dateGroups コレクションの FixedDateGroup は null 値です。</exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[calendarType が <a href="ig.excel.CalendarType.html">CalendarType</a> 列挙体で定義されていません。]]></exception>
+        <exception name="ig.ArgumentException">dateGroups の複数項目は互いに等しいです。</exception>
+        <exception name="ig.InvalidOperationException">includeBlanks が False で dateGroups に項目はありません。少なくとも 1 つの値を許可する必要があります。</exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[所有テーブルの <a href="ig.excel.WorksheetTable.html#methods:isFilterUIVisible.0">WorksheetTable.isFilterUIVisible</a> 値は False です。 
+    ヘッダー行またはフィルター ボタンが非表示の時にフィルターを適用できません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="includeBlanks" type="boolean" optional="false">空のセルを表示するかどうかを示す値。</param>
+      <param name="calendarType" type="ig.excel.CalendarType" optional="false">dateGroups コレクションに含まれる値の解釈に使用されるカレンダー タイプ。</param>
+      <param name="dateGroups" type="ig.excel.FixedDateGroup[]" optional="false" isParams="true">表示される固定日付グループのコレクション。</param>
+    </method>
+    <method name="applyFontColorFilter" overloadId="0">
+      <description><![CDATA[列に <a href="ig.excel.FontColorFilter.html">FontColorFilter</a> を適用します。]]></description>
+      <seealsos>
+        <seealso type="ig.excel.FontColorFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="filter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="clearFilter" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">fontColorInfo は null です。</exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[所有テーブルの <a href="ig.excel.WorksheetTable.html#methods:isFilterUIVisible.0">WorksheetTable.isFilterUIVisible</a> 値は False です。 
+    ヘッダー行またはフィルター ボタンが非表示の時にフィルターを適用できません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="fontColorInfo" type="ig.excel.WorkbookColorInfo" optional="false"><![CDATA[フィルターされるセルに使用するフォントの色を説明する <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a>。]]></param>
+    </method>
+    <method name="applyFontColorFilter" overloadId="1">
+      <description><![CDATA[列に <a href="ig.excel.FontColorFilter.html">FontColorFilter</a> を適用します。]]></description>
+      <seealsos>
+        <seealso type="ig.excel.FontColorFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="filter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="clearFilter" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">fontColor は空です。</exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[所有テーブルの <a href="ig.excel.WorksheetTable.html#methods:isFilterUIVisible.0">WorksheetTable.isFilterUIVisible</a> 値は False です。 
+    ヘッダー行またはフィルター ボタンが非表示の時にフィルターを適用できません。]]></exception>
+        <exception name="ig.InvalidOperationException">列がテーブルから削除された場合。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="fontColor" type="string" optional="false">セルの絞り込みに使用するフォントの色。</param>
+    </method>
+    <method name="applyRelativeDateRangeFilter">
+      <description><![CDATA[列に <a href="ig.excel.RelativeDateRangeFilter.html">RelativeDateRangeFilter</a> を適用します。]]></description>
+      <remarks><![CDATA[<p class="body">
+    RelativeDateRangeFilter では、フィルターの適用日を基点として、1 つ前、現在、または次の期間に含まれる日付に絞り込むことができます。指定できる期間は、日、週、月、四半期、および年です。
+    したがって、期間に day を指定して previous というフィルター タイプを使用すると、「yesterday」というフィルターが作成されます。あるいは、期間に year を指定して current というフィルター タイプを使用すると、「this year」というフィルターが作成されます。ただし、こうしたフィルターは、フィルターの作成日を基準日としてデータを評価します。したがって、1999 年に作成された「this year」というフィルターを使用すると、たとえ 2012 年にワークブックを開いたとしても、1999 年の日付を含むセルがすべて表示されることになります。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.RelativeDateRangeFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="filter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="clearFilter" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[オフセットは <a href="ig.excel.RelativeDateRangeOffset.html">RelativeDateRangeOffset</a> 列挙体で定義されていません。]]></exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[期間は <a href="ig.excel.RelativeDateRangeDuration.html">RelativeDateRangeDuration</a> 列挙体で定義されていません。]]></exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[所有テーブルの <a href="ig.excel.WorksheetTable.html#methods:isFilterUIVisible.0">WorksheetTable.isFilterUIVisible</a> 値は False です。 
+    ヘッダー行またはフィルター ボタンが非表示の時にフィルターを適用できません。]]></exception>
+        <exception name="ig.InvalidOperationException">列がテーブルから削除された場合。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="offset" type="ig.excel.RelativeDateRangeOffset" optional="false">相対フィルターのオフセット。このタイプのフィルターを期間と組み合わせて使用すると、許容される全日付範囲が決定されます。</param>
+      <param name="duration" type="ig.excel.RelativeDateRangeDuration" optional="false">許容される全日付範囲の期間です。</param>
+    </method>
+    <method name="applyTopOrBottomFilter" overloadId="0">
+      <description><![CDATA[<a href="ig.excel.TopOrBottomFilter.html">TopOrBottomFilter</a> に並べ替えられた値リストで上位 10 番目までに入る値を絞り込む列に <a href="ig.excel.TopOrBottomFilter.html">TopOrBottomFilter</a> を適用します。]]></description>
+      <seealsos>
+        <seealso type="ig.excel.TopOrBottomFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="filter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="clearFilter" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[所有テーブルの <a href="ig.excel.WorksheetTable.html#methods:isFilterUIVisible.0">WorksheetTable.isFilterUIVisible</a> 値は False です。 
+    ヘッダー行またはフィルター ボタンが非表示の時にフィルターを適用できません。]]></exception>
+        <exception name="ig.InvalidOperationException">列がテーブルから削除された場合。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="applyTopOrBottomFilter" overloadId="1">
+      <description><![CDATA[列に <a href="ig.excel.TopOrBottomFilter.html">TopOrBottomFilter</a> を適用します。]]></description>
+      <seealsos>
+        <seealso type="ig.excel.TopOrBottomFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="filter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="clearFilter" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[タイプが <a href="ig.excel.TopOrBottomFilterType.html">TopOrBottomFilterType</a> 列挙体で定義されていません。]]></exception>
+        <exception name="ig.ArgumentOutOfRangeException">ataiata値が、1 未満、または 500 を超える値です。</exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[所有テーブルの <a href="ig.excel.WorksheetTable.html#methods:isFilterUIVisible.0">WorksheetTable.isFilterUIVisible</a> 値は False です。 
+    ヘッダー行またはフィルター ボタンが非表示の時にフィルターを適用できません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="type" type="ig.excel.TopOrBottomFilterType" optional="false">このフィルターのタイプ。</param>
+      <param name="value" type="number" optional="false">表示する値の数またはパーセンテージ。</param>
+    </method>
+    <method name="applyYearToDateFilter">
+      <description><![CDATA[列に <a href="ig.excel.YearToDateFilter.html">YearToDateFilter</a> を適用します。]]></description>
+      <seealsos>
+        <seealso type="ig.excel.YearToDateFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="filter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="clearFilter" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[所有テーブルの <a href="ig.excel.WorksheetTable.html#methods:isFilterUIVisible.0">WorksheetTable.isFilterUIVisible</a> 値は False です。 
+    ヘッダー行またはフィルター ボタンが非表示の時にフィルターを適用できません。]]></exception>
+        <exception name="ig.InvalidOperationException">列がテーブルから削除された場合。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="areaFormats" overloadId="0">
+      <description>列の各領域で使用される書式のコレクションを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    書式設定の対象として選択できる列の領域は、ヘッダー、データ、および集計領域です。
+    </p>
+    <p class="body">
+    ある領域に書式を適用すると、その領域内のすべてのセルに同じ書式が適用されます。
+    </p>
+    <p class="body">
+    テーブルのサイズを変更して行の数を増やすときに特定の列領域に関する書式を設定した場合、当該の列内の新しいセルにはその新しい書式が適用されることになります。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableColumn" method="filter" />
+        <seealso type="ig.excel.WorksheetTable" method="areaFormats" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableStyle" method="areaFormats" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTable" method="resize" overloadId="1" />
+        <seealso type="ig.excel.WorksheetTable" method="resize" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="areaFormats" overloadId="1">
+      <description>特定の領域に関する書式を取得します。</description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">領域は定義されていません。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="area" type="ig.excel.WorksheetTableColumnArea" optional="false">書式を取得したい領域。</param>
+      <returns returnType="ig.excel.IWorksheetCellFormat"><![CDATA[指定した領域の外観を説明する <a href="ig.excel.IWorksheetCellFormat.html">IWorksheetCellFormat</a> インスタンス。]]></returns>
+    </method>
+    <method name="clearFilter">
+      <description>適用される場合、列からフィルターを削除します。</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyAverageFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyCustomFilter" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyCustomFilter" overloadId="1" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyDatePeriodFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyFillFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyFixedValuesFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyFixedValuesFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyFixedValuesFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyFixedValuesFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyFontColorFilter" overloadId="1" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyFontColorFilter" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyRelativeDateRangeFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyTopOrBottomFilter" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyTopOrBottomFilter" overloadId="1" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyYearToDateFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="filter" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">列がテーブルから削除された場合。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="columnFormula">
+      <description>この列のデータ領域に関連付けられている数式を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    列の数式を設定し、テーブルのサイズを変更して列の数を増やした場合、その列内の新しいセルには、その列の数式が適用されることになります。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableColumn" method="setColumnFormula" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.Formula"><![CDATA[この列のデータ領域に適用されている数式を表す <a href="ig.excel.Formula.html">Formula</a> インスタンスが返されます。適用されている数式がない場合は null 値が返されます。]]></returns>
+    </method>
+    <method name="dataAreaRegion">
+      <description><![CDATA[テーブルのデータ領域内にあるセル領域を表す <a href="ig.excel.WorksheetRegion.html">WorksheetRegion</a> を取得します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="filter">
+      <description>この列に適用されるフィルターを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    フィルターは、テーブル データの変更に伴って絶えず評価しなおされるというわけではありません。フィルターがテーブルに適用されるのは、テーブル列のフィルターが追加または削除されたときや、<a href="ig.excel.WorksheetTable.html#methods:reapplyFilters">WorksheetTable.reapplyFilters</a> メソッドが呼び出されたときだけです。
+    </p>
+    <p class="note">
+    <B>注:</B>  フィルターを評価しなおした場合、テーブル列のフィルター条件を満たしていないセルがあると、そうしたセルの行は表示されなくなります。フィルター アウトされた行がある場合、その行全体がワークシートで非表示になるため、同じ行のデータは、テーブルの外側にあっても表示されなくなります。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyAverageFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyCustomFilter" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyCustomFilter" overloadId="1" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyDatePeriodFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyFontColorFilter" overloadId="1" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyFontColorFilter" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyFixedValuesFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyFixedValuesFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyFixedValuesFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyFixedValuesFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyRelativeDateRangeFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyTopOrBottomFilter" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyTopOrBottomFilter" overloadId="1" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="applyYearToDateFilter" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="clearFilter" />
+        <seealso type="ig.excel.WorksheetTable" method="clearFilters" />
+        <seealso type="ig.excel.WorksheetTable" method="reapplyFilters" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.Filter"><![CDATA[フィルターが適用されている場合は <a href="ig.excel.WorksheetTableColumn.html#methods:filter">WorksheetTableColumn.filter</a> 派生インスタンスが返されます。この列にフィルターが適用されていない場合は null 値が返されます。]]></returns>
+    </method>
+    <method name="headerCell">
+      <description><![CDATA[この列のヘッダー セルを表す <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> を取得します。]]></description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="isHeaderRowVisible" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorksheetCell">この列のヘッダー セルを表す WorksheetCell が返されます。ヘッダー行がテーブルに表示されない場合は null 値が返されます。</returns>
+    </method>
+    <method name="index">
+      <description><![CDATA[所属する <a href="ig.excel.WorksheetTable.html#methods:columns.0">WorksheetTable.columns</a> コレクション内におけるこの列のインデックス (ゼロを基準とした数値) を取得します。]]></description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="columns" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">コレクション内における列のインデックス (ゼロを基準とした数値) が返されます。その列がテーブルから削除されている場合は -1 が返されます。</returns>
+    </method>
+    <method name="name" overloadId="0">
+      <description>列の名前を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> にヘッダー行が表示される場合、この列の名前がヘッダー行の列セルに表示されます。
+    </p>
+    <p class="body">
+    WorksheetTable を作成すると、列の名前はヘッダー行のセルから取り込まれることになります。テーブルにヘッダー行が含まれていない場合、列の名前は自動的に生成されます。
+    </p>
+    <p class="body">
+    列の名前は、親 WorksheetTable 内における一意の名前です。テーブルの作成時に同名の列が 2 つ以上存在する場合、各列を一意に識別できるように 2 番目以降の重複列名の末尾に番号が振られていきます。ヘッダー行のセルのなかに文字列以外の値を持つものがある場合、その値は文字列 (そのセルの現在の表示テキスト) に変換されます。ヘッダー行のセルに値を持たないものがある場合、それらのセルには生成された列名が与えられます。
+    </p>
+    <p class="body">
+    Name プロパティを null 値または空の文字列に設定した場合、列の名前は自動的に生成されます。指定した列名がすでにテーブル内に存在する場合、すべての列を一意に識別できるよう、インデックス値の大きな列には列名の末尾に番号が付けられることになります。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="isHeaderRowVisible" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">セッターで列がテーブルから削除された場合、エラーは発生されます。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">所属する WorksheetTable 内における一意の列名。</returns>
+    </method>
+    <method name="name" overloadId="1">
+      <description>列の名前を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> にヘッダー行が表示される場合、この列の名前がヘッダー行の列セルに表示されます。
+    </p>
+    <p class="body">
+    WorksheetTable を作成すると、列の名前はヘッダー行のセルから取り込まれることになります。テーブルにヘッダー行が含まれていない場合、列の名前は自動的に生成されます。
+    </p>
+    <p class="body">
+    列の名前は、親 WorksheetTable 内における一意の名前です。テーブルの作成時に同名の列が 2 つ以上存在する場合、各列を一意に識別できるように 2 番目以降の重複列名の末尾に番号が振られていきます。ヘッダー行のセルのなかに文字列以外の値を持つものがある場合、その値は文字列 (そのセルの現在の表示テキスト) に変換されます。ヘッダー行のセルに値を持たないものがある場合、それらのセルには生成された列名が与えられます。
+    </p>
+    <p class="body">
+    Name プロパティを null 値または空の文字列に設定した場合、列の名前は自動的に生成されます。指定した列名がすでにテーブル内に存在する場合、すべての列を一意に識別できるよう、インデックス値の大きな列には列名の末尾に番号が付けられることになります。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="isHeaderRowVisible" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">セッターで列がテーブルから削除された場合、エラーは発生されます。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+      </param>
+      <returns returnType="string">所属する WorksheetTable 内における一意の列名。</returns>
+    </method>
+    <method name="setColumnFormula" overloadId="1">
+      <description>この列のデータ セルで使用する数式を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    指定した数式に相対セル参照や相対領域参照が含まれている場合、実際の数式は当該の列にある最初のデータ セルに適用するものとみなされます。この数式が列内の他のセルに適用される場合、相対参照値が適切な量だけずらされます。
+    </p>
+    <p class="body">
+    列の数式を設定し、テーブルのサイズを変更して列の数を増やした場合、その列内の新しいセルには、その列の数式が適用されることになります。
+    </p>
+    <p class="body">
+    以前に適用された別の列数式があって、列内のいずれかのセルにその数式が適用されている場合、その数式を別の数式に変更すると、セルに適用されていた以前の数式は、overwriteExistingValues の値に関係なく上書きされることになります。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableColumn" method="columnFormula" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException"><![CDATA[<exception cref="T:System.InvalidOperationException">列がテーブルから削除された場合</exception>
+    数式は、セルやテーブル列など他のものに適用されます。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="formula" type="ig.excel.Formula" optional="false">この列のデータ セルで使用したい数式を指定します。null 値を指定すると、現在の列に設定されている数式が削除されます。</param>
+      <param name="overwriteExistingValues" type="boolean" optional="false">既存のセル値を上書きして、この列の全データ セルに数式を適用したい場合は true に設定します。 
+    値が設定されていないセルにのみ数式を適用したい場合は False に設定します。</param>
+    </method>
+    <method name="sortCondition" overloadId="0">
+      <description>テーブル内での列の並べ替えに使用される並べ替え条件を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    並べ替え条件を列に設定すると、<a href="ig.excel.WorksheetTable.html#methods:sortSettings">WorksheetTable.sortSettings</a> の SortConditions コレクションがクリアされ、新しい並べ替え条件が追加されます。複数列で並べ替えるには、列で設定する代わりに並べ替え条件を SortConditions コレクションに追加する必要があります。ただし、並べ替え条件をこのプロパティでクリアすると、その列の並べ替え条件は SortConditions コレクションから削除されます。その他すべての SortConditions はコレクションに残ります。
+    </p>
+    <p class="note">
+    注: 並べ替え条件は、テーブル データの変更に伴って常に評価されるというわけではありません。並べ替え条件がテーブルに適用されるのは、テーブル列のフィルターが追加または削除されたときや、<a href="ig.excel.WorksheetTable.html#methods:reapplySortConditions">WorksheetTable.reapplySortConditions</a> メソッドが呼び出されたときだけです。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="sortSettings" />
+        <seealso type="ig.excel.SortSettings`1" method="sortConditions" overloadId="0" />
+        <seealso type="ig.excel.SortConditionCollection`1" />
+        <seealso type="ig.excel.WorksheetTable" method="clearSortConditions" />
+        <seealso type="ig.excel.WorksheetTable" method="reapplySortConditions" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">セッターで列がテーブルから削除された場合、エラーは発生されます。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.SortCondition"><![CDATA[列の並べ替えに使用される <a href="ig.excel.WorksheetTableColumn.html#methods:sortCondition.0">WorksheetTableColumn.sortCondition</a> 派生インスタンスが返されます。列の並べ替えが行われない場合は null 値が返されます。]]></returns>
+    </method>
+    <method name="sortCondition" overloadId="1">
+      <description>テーブル内での列の並べ替えに使用される並べ替え条件を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    並べ替え条件を列に設定すると、<a href="ig.excel.WorksheetTable.html#methods:sortSettings">WorksheetTable.sortSettings</a> の SortConditions コレクションがクリアされ、新しい並べ替え条件が追加されます。複数列で並べ替えるには、列で設定する代わりに並べ替え条件を SortConditions コレクションに追加する必要があります。ただし、並べ替え条件をこのプロパティでクリアすると、その列の並べ替え条件は SortConditions コレクションから削除されます。その他すべての SortConditions はコレクションに残ります。
+    </p>
+    <p class="note">
+    注: 並べ替え条件は、テーブル データの変更に伴って常に評価されるというわけではありません。並べ替え条件がテーブルに適用されるのは、テーブル列のフィルターが追加または削除されたときや、<a href="ig.excel.WorksheetTable.html#methods:reapplySortConditions">WorksheetTable.reapplySortConditions</a> メソッドが呼び出されたときだけです。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="sortSettings" />
+        <seealso type="ig.excel.SortSettings`1" method="sortConditions" overloadId="0" />
+        <seealso type="ig.excel.SortConditionCollection`1" />
+        <seealso type="ig.excel.WorksheetTable" method="clearSortConditions" />
+        <seealso type="ig.excel.WorksheetTable" method="reapplySortConditions" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">セッターで列がテーブルから削除された場合、エラーは発生されます。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.SortCondition" optional="false">
+      </param>
+      <returns returnType="ig.excel.SortCondition"><![CDATA[列の並べ替えに使用される <a href="ig.excel.WorksheetTableColumn.html#methods:sortCondition.0">WorksheetTableColumn.sortCondition</a> 派生インスタンスが返されます。列の並べ替えが行われない場合は null 値が返されます。]]></returns>
+    </method>
+    <method name="table">
+      <description><![CDATA[この列の所属する <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> を取得します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorksheetTable">この列の所属する WorksheetTable が返されます。この列がテーブルから削除されている場合は null 値が返されます。</returns>
+    </method>
+    <method name="totalCell">
+      <description><![CDATA[この列のすべてのセルを表す <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> を取得します。]]></description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="isTotalsRowVisible" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorksheetCell">この列の集計セルを表す WorksheetCell が返されます。集計行がテーブルに表示されない場合は null 値が返されます。</returns>
+    </method>
+    <method name="totalFormula" overloadId="0">
+      <description>この列のすべてのセルで使用する数式を取得または設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    集計式は、集計行の表示/非表示に関係なく設定できます。集計行が非表示になっている場合、集計式はどこにも適用されません。集計行が表示される場合は、この列の集計セルに集計行が適用されることになります。
+    </p>
+    <p class="body">
+    TotalFormula を null 以外の値に設定すると、<a href="ig.excel.WorksheetTableColumn.html#methods:totalLabel.0">WorksheetTableColumn.totalLabel</a> がクリアされ、逆に設定しても同様にクリアされます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableColumn" method="totalLabel" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTable" method="isTotalsRowVisible" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">この値は、セルやテーブル列といった他の領域にすでに適用されています。</exception>
+        <exception name="ig.InvalidOperationException">セッターで列がテーブルから削除された場合、エラーは発生されます。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="totalFormula" overloadId="1">
+      <description>この列のすべてのセルで使用する数式を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    集計式は、集計行の表示/非表示に関係なく設定できます。集計行が非表示になっている場合、集計式はどこにも適用されません。集計行が表示される場合は、この列の集計セルに集計行が適用されることになります。
+    </p>
+    <p class="body">
+    TotalFormula を null 以外の値に設定すると、<a href="ig.excel.WorksheetTableColumn.html#methods:totalLabel.0">WorksheetTableColumn.totalLabel</a> がクリアされ、逆に設定しても同様にクリアされます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableColumn" method="totalLabel" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTable" method="isTotalsRowVisible" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">この値は、セルやテーブル列といった他の領域にすでに適用されています。</exception>
+        <exception name="ig.InvalidOperationException">セッターで列がテーブルから削除された場合、エラーは発生されます。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.Formula" optional="false">
+      </param>
+    </method>
+    <method name="totalLabel" overloadId="0">
+      <description>この列の集計セルで使用するテキスト ラベルを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    集計ラベルは、集計行の表示/非表示に関係なく設定できます。集計行が非表示になっている場合、ラベルはどこにも適用されません。集計行が表示される場合は、ラベルがこの列の集計セルの値として設定されることになります。
+    </p>
+    <p class="body">
+    <a href="ig.excel.WorksheetTableColumn.html#methods:totalFormula.0">WorksheetTableColumn.totalFormula</a> を null 以外の値に設定すると、TotalLabel がクリアされ、逆に設定しても同様にクリアされます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableColumn" method="totalFormula" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTable" method="isTotalsRowVisible" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">セッターで列がテーブルから削除された場合、エラーは発生されます。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="totalLabel" overloadId="1">
+      <description>この列の集計セルで使用するテキスト ラベルを設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    集計ラベルは、集計行の表示/非表示に関係なく設定できます。集計行が非表示になっている場合、ラベルはどこにも適用されません。集計行が表示される場合は、ラベルがこの列の集計セルの値として設定されることになります。
+    </p>
+    <p class="body">
+    <a href="ig.excel.WorksheetTableColumn.html#methods:totalFormula.0">WorksheetTableColumn.totalFormula</a> を null 以外の値に設定すると、TotalLabel がクリアされ、逆に設定しても同様にクリアされます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableColumn" method="totalFormula" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTable" method="isTotalsRowVisible" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">セッターで列がテーブルから削除された場合、エラーは発生されます。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+      </param>
+    </method>
+    <method name="wholeColumnRegion">
+      <description><![CDATA[列全体に含まれるセル領域 (ヘッダーや合計セルが表示される場合にはそれらを含めた全表示領域) を表す <a href="ig.excel.WorksheetRegion.html">WorksheetRegion</a> を取得します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+  </methods>
+</class>

@@ -1,0 +1,274 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.WorksheetTableStyle" version="">
+  <overview>
+    <description><![CDATA[<a href="ig.excel.WorksheetTable.html">WorksheetTable</a> に適用できるスタイルを表します。]]></description>
+    <seealsos>
+      <seealso type="ig.excel.WorksheetTable" method="style" overloadId="0" />
+      <seealso type="ig.excel.Workbook" method="defaultTableStyle" overloadId="0" />
+      <seealso type="ig.excel.Workbook" method="customTableStyles" overloadId="0" />
+      <seealso type="ig.excel.Workbook" method="standardTableStyles" overloadId="0" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.WorksheetTableStyle" isConstructor="true" overloadId="0">
+      <description><![CDATA[カスタムの <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> インスタンスを作成します。]]></description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">名前は null または空です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">新しいスタイルの名前。</param>
+    </method>
+    <method name="alternateColumnStripeWidth" overloadId="0">
+      <description>各隔列ストライプに収められる列の数を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    ストライプのサイズに指定できる値の範囲は 1 から 9 までです。
+    </p>
+    <p class="body">
+    列ストライプは、テーブルの左から右に向かって、最初に列ストライプ、次に隔列ストライプという順番で交互に割り当てられていきます。
+    </p>
+    <p class="body">
+    隔列ストライプの書式は、<a href="ig.excel.WorksheetTableStyle.html#methods:areaFormats.0">WorksheetTableStyle.areaFormats</a> コレクションで定義され、<a href="ig.excel.WorksheetTableStyleArea.html">WorksheetTableStyleArea</a>.AlternateColumnStripe 値の参照キーが付けられます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableStyle" method="columnStripeWidth" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[この値は設定されていて、<a href="ig.excel.WorksheetTableStyle.html#methods:isCustom">WorksheetTableStyle.isCustom</a> は False です。つまり、指定したスタイルは読み取り専用の標準テーブル スタイルです。]]></exception>
+        <exception name="ig.ArgumentOutOfRangeException">1 未満または 9 よりも大きな値が指定されました。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">各隔列ストライプに収められる列の数。</returns>
+    </method>
+    <method name="alternateColumnStripeWidth" overloadId="1">
+      <description>各隔列ストライプに収められる列の数を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    ストライプのサイズに指定できる値の範囲は 1 から 9 までです。
+    </p>
+    <p class="body">
+    列ストライプは、テーブルの左から右に向かって、最初に列ストライプ、次に隔列ストライプという順番で交互に割り当てられていきます。
+    </p>
+    <p class="body">
+    隔列ストライプの書式は、<a href="ig.excel.WorksheetTableStyle.html#methods:areaFormats.0">WorksheetTableStyle.areaFormats</a> コレクションで定義され、<a href="ig.excel.WorksheetTableStyleArea.html">WorksheetTableStyleArea</a>.AlternateColumnStripe 値の参照キーが付けられます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableStyle" method="columnStripeWidth" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[この値は設定されていて、<a href="ig.excel.WorksheetTableStyle.html#methods:isCustom">WorksheetTableStyle.isCustom</a> は False です。つまり、指定したスタイルは読み取り専用の標準テーブル スタイルです。]]></exception>
+        <exception name="ig.ArgumentOutOfRangeException">1 未満または 9 よりも大きな値が指定されました。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">各隔列ストライプに及ぶ列数。</returns>
+    </method>
+    <method name="alternateRowStripeHeight" overloadId="0">
+      <description>各隔行ストライプに及ぶ行数。</description>
+      <remarks><![CDATA[<p class="body">
+    ストライプのサイズに指定できる値の範囲は 1 から 9 までです。
+    </p>
+    <p class="body">
+    行ストライプは、テーブルの上から下に向かって、最初に行ストライプ、次に隔行ストライプという順番で交互に割り当てられていきます。
+    </p>
+    <p class="body">
+    隔行ストライプの書式は、<a href="ig.excel.WorksheetTableStyle.html#methods:areaFormats.0">WorksheetTableStyle.areaFormats</a> コレクションで定義され、<a href="ig.excel.WorksheetTableStyleArea.html">WorksheetTableStyleArea</a>.AlternateRowStripe 値の参照キーが付けられます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableStyle" method="rowStripeHeight" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[この値は設定されていて、<a href="ig.excel.WorksheetTableStyle.html#methods:isCustom">WorksheetTableStyle.isCustom</a> は False です。つまり、指定したスタイルは読み取り専用の標準テーブル スタイルです。]]></exception>
+        <exception name="ig.ArgumentOutOfRangeException">1 未満または 9 よりも大きな値が指定されました。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">各隔行ストライプに収められる行の数。</returns>
+    </method>
+    <method name="alternateRowStripeHeight" overloadId="1">
+      <description>各隔行ストライプに及ぶ行数を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    ストライプのサイズに指定できる値の範囲は 1 から 9 までです。
+    </p>
+    <p class="body">
+    行ストライプは、テーブルの上から下に向かって、最初に行ストライプ、次に隔行ストライプという順番で交互に割り当てられていきます。
+    </p>
+    <p class="body">
+    隔行ストライプの書式は、<a href="ig.excel.WorksheetTableStyle.html#methods:areaFormats.0">WorksheetTableStyle.areaFormats</a> コレクションで定義され、<a href="ig.excel.WorksheetTableStyleArea.html">WorksheetTableStyleArea</a>.AlternateRowStripe 値の参照キーが付けられます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableStyle" method="rowStripeHeight" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[この値は設定されていて、<a href="ig.excel.WorksheetTableStyle.html#methods:isCustom">WorksheetTableStyle.isCustom</a> は False です。つまり、指定したスタイルは読み取り専用の標準テーブル スタイルです。]]></exception>
+        <exception name="ig.ArgumentOutOfRangeException">1 未満または 9 よりも大きな値が指定されました。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">各隔行ストライプに収められる行の数。</returns>
+    </method>
+    <method name="areaFormats" overloadId="0">
+      <description><![CDATA[このスタイルが適用される <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> の各領域で使用される書式のコレクションを取得します。]]></description>
+      <remarks><![CDATA[<p class="body">
+    指定した領域書式は差分書式です。つまり、デフォルト以外の値に設定されているプロパティのみが該当セルに適用されます。領域書式で定義できるは、背景色またはフォント情報のみで、その書式はセルに適用されることになりますが、他の書式プロパティはすべて保持されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" method="areaFormats" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="areaFormats" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="areaFormats" overloadId="1">
+      <description>特定の領域に関する書式を取得します。</description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">領域は定義されていません。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="area" type="ig.excel.WorksheetTableStyleArea" optional="false">書式を取得したい領域。</param>
+      <returns returnType="ig.excel.IWorksheetCellFormat"><![CDATA[指定した領域の外観を説明する <a href="ig.excel.IWorksheetCellFormat.html">IWorksheetCellFormat</a> インスタンス。]]></returns>
+    </method>
+    <method name="clone">
+      <description>このスタイルを複製してディープ コピーを返します。</description>
+      <remarks><![CDATA[<p class="body">
+    複製したスタイルは、<a href="ig.excel.Workbook.html#methods:customTableStyles.0">Workbook.customTableStyles</a> コレクションに追加しないと、<a href="ig.excel.WorksheetTable.html">WorksheetTable</a> に適用できません。
+    </p>
+    <p class="body">
+    <a href="ig.excel.WorksheetTableStyle.html#methods:isCustom">WorksheetTableStyle.isCustom</a> 値だけは元のスタイルからクローンされません。標準スタイルを複製すると、同じスタイル設定値を備えたカスタムのスタイルが作成されます。スタイル設定値はあとで変更できます。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">名前は null または空です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">クローンされたスタイルに指定するための名前。</param>
+      <returns returnType="ig.excel.WorksheetTableStyle">スタイルの複製。</returns>
+    </method>
+    <method name="columnStripeWidth" overloadId="0">
+      <description>各隔列ストライプに及ぶ列の数を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    ストライプのサイズに指定できる値の範囲は 1 から 9 までです。
+    </p>
+    <p class="body">
+    列ストライプは、テーブルの左から右に向かって、最初に列ストライプ、次に隔列ストライプという順番で交互に割り当てられていきます。
+    </p>
+    <p class="body">
+    列ストライプの書式は、<a href="ig.excel.WorksheetTableStyle.html#methods:areaFormats.0">WorksheetTableStyle.areaFormats</a> コレクションで定義され、<a href="ig.excel.WorksheetTableStyleArea.html">WorksheetTableStyleArea</a>.ColumnStripe  値の参照キーが付けられます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableStyle" method="alternateColumnStripeWidth" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[この値は設定されていて、<a href="ig.excel.WorksheetTableStyle.html#methods:isCustom">WorksheetTableStyle.isCustom</a> は False です。つまり、指定したスタイルは読み取り専用の標準テーブル スタイルです。]]></exception>
+        <exception name="ig.ArgumentOutOfRangeException">1 未満または 9 よりも大きな値が指定されました。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">各列ストライプに収められる列の数。</returns>
+    </method>
+    <method name="columnStripeWidth" overloadId="1">
+      <description>各隔列ストライプに及ぶ列の数を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    ストライプのサイズに指定できる値の範囲は 1 から 9 までです。
+    </p>
+    <p class="body">
+    列ストライプは、テーブルの左から右に向かって、最初に列ストライプ、次に隔列ストライプという順番で交互に割り当てられていきます。
+    </p>
+    <p class="body">
+    列ストライプの書式は、<a href="ig.excel.WorksheetTableStyle.html#methods:areaFormats.0">WorksheetTableStyle.areaFormats</a> コレクションで定義され、<a href="ig.excel.WorksheetTableStyleArea.html">WorksheetTableStyleArea</a>.ColumnStripe  値の参照キーが付けられます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableStyle" method="alternateColumnStripeWidth" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[この値は設定されていて、<a href="ig.excel.WorksheetTableStyle.html#methods:isCustom">WorksheetTableStyle.isCustom</a> は False です。つまり、指定したスタイルは読み取り専用の標準テーブル スタイルです。]]></exception>
+        <exception name="ig.ArgumentOutOfRangeException">1 未満または 9 よりも大きな値が指定されました。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">各列ストライプに収められる列の数。</returns>
+    </method>
+    <method name="isCustom">
+      <description>このスタイルがカスタム スタイルであるかどうかを示す値を取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">このスタイルがカスタム テーブル スタイルである場合は True、このスタイルが読み取り専用の標準テーブル スタイルである場合は False。</returns>
+    </method>
+    <method name="name" overloadId="0">
+      <description>スタイルの名前を取得します。</description>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[この値は設定されていて、<a href="ig.excel.WorksheetTableStyle.html#methods:isCustom">WorksheetTableStyle.isCustom</a> は False です。つまり、指定したスタイルは読み取り専用の標準テーブル スタイルです。]]></exception>
+        <exception name="ig.ArgumentException">null、空の値、もしくは 255 文字を超える長さの値が指定されました。</exception>
+        <exception name="ig.ArgumentException"><![CDATA[所有する <a href="ig.excel.Workbook.html#methods:customTableStyles.0">Workbook.customTableStyles</a> コレクションに含まれる別のカスタム スタイルに付けられている名前が指定されました。
+    テーブル名は大文字と小文字を区別せずに比較されます。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">スタイルの名前です。</returns>
+    </method>
+    <method name="name" overloadId="1">
+      <description>スタイルの名前を設定します。</description>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[この値は設定されていて、<a href="ig.excel.WorksheetTableStyle.html#methods:isCustom">WorksheetTableStyle.isCustom</a> は False です。つまり、指定したスタイルは読み取り専用の標準テーブル スタイルです。]]></exception>
+        <exception name="ig.ArgumentException">null、空の値、もしくは 255 文字を超える長さの値が指定されました。</exception>
+        <exception name="ig.ArgumentException"><![CDATA[所有する <a href="ig.excel.Workbook.html#methods:customTableStyles.0">Workbook.customTableStyles</a> コレクションに含まれる別のカスタム スタイルに付けられている名前が指定されました。
+    テーブル名は大文字と小文字を区別せずに比較されます。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+      </param>
+      <returns returnType="string">スタイルの名前です。</returns>
+    </method>
+    <method name="rowStripeHeight" overloadId="0">
+      <description>各隔行ストライプに及ぶ行数を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    ストライプのサイズに指定できる値の範囲は 1 から 9 までです。
+    </p>
+    <p class="body">
+    行ストライプは、テーブルの上から下に向かって、最初に行ストライプ、次に隔行ストライプという順番で交互に割り当てられていきます。
+    </p>
+    <p class="body">
+    行ストライプの書式は、<a href="ig.excel.WorksheetTableStyle.html#methods:areaFormats.0">WorksheetTableStyle.areaFormats</a> コレクションで定義され、<a href="ig.excel.WorksheetTableStyleArea.html">WorksheetTableStyleArea</a>.RowStripe  値の参照キーが付けられます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableStyle" method="alternateRowStripeHeight" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[この値は設定されていて、<a href="ig.excel.WorksheetTableStyle.html#methods:isCustom">WorksheetTableStyle.isCustom</a> は False です。つまり、指定したスタイルは読み取り専用の標準テーブル スタイルです。]]></exception>
+        <exception name="ig.ArgumentOutOfRangeException">1 未満または 9 よりも大きな値が指定されました。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">各行ストライプに収められる行の数。</returns>
+    </method>
+    <method name="rowStripeHeight" overloadId="1">
+      <description>各隔行ストライプに及ぶ行数を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    ストライプのサイズに指定できる値の範囲は 1 から 9 までです。
+    </p>
+    <p class="body">
+    行ストライプは、テーブルの上から下に向かって、最初に行ストライプ、次に隔行ストライプという順番で交互に割り当てられていきます。
+    </p>
+    <p class="body">
+    行ストライプの書式は、<a href="ig.excel.WorksheetTableStyle.html#methods:areaFormats.0">WorksheetTableStyle.areaFormats</a> コレクションで定義され、<a href="ig.excel.WorksheetTableStyleArea.html">WorksheetTableStyleArea</a>.RowStripe  値の参照キーが付けられます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableStyle" method="alternateRowStripeHeight" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[この値は設定されていて、<a href="ig.excel.WorksheetTableStyle.html#methods:isCustom">WorksheetTableStyle.isCustom</a> は False です。つまり、指定したスタイルは読み取り専用の標準テーブル スタイルです。]]></exception>
+        <exception name="ig.ArgumentOutOfRangeException">1 未満または 9 よりも大きな値が指定されました。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">各行ストライプに収められる行の数。</returns>
+    </method>
+  </methods>
+</class>

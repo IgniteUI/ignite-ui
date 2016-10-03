@@ -1,0 +1,40 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8" />
+    <title>Infragistics jQuery Pivot View - Basic XMLA example </title>
+    <script type="text/javascript" src="http://code.jquery.com/jquery-1.4.3.js"></script>
+    <script type="text/javascript" src="http://ajax.microsoft.com/ajax/jquery.templates/beta1/jquery.tmpl.js"></script>
+    <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.2/jquery-ui.js"></script>
+    <script type="text/javascript" src="../../../Source/ClientUI/js/infragistics.loader.js"></script>
+    <link type="text/css" href="../demos.css" rel="stylesheet" />
+
+    <script type="text/javascript">
+
+        $.ig.loader({
+            scriptPath: '../../../Source/ClientUI/js/',
+            cssPath: '../../../Source/ClientUI/css/',
+            resources: 'igOlapXmlaDataSource,igPivotView'
+        });
+
+        $.ig.loader(function () {
+            $("#pivotView").igPivotView({
+                dataSourceOptions: {
+                    xmlaOptions: {
+                        serverUrl: "http://igbgsofsltest/olap/msmdpump.dll",
+                        catalog: "Adventure Works DW 2008",
+                        cube: "Adventure Works",
+                        measureGroup: "Internet Sales",
+                    },
+                    rows: "[Product].[Product Categories]",
+                    columns: "[Date].[Calendar]",
+                    measures: "[Measures].[Internet Order Count]"
+                }
+            });
+        });
+    </script>
+</head>
+<body>
+    <div id="pivotView"></div>
+</body>
+</html>

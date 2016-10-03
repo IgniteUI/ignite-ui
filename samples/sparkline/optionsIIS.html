@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Sparkline</title>
+	<meta http-equiv="X-UA-Compatible" content="IE=9" >
+
+	<script type="text/javascript" src="http://code.jquery.com/jquery-1.4.3.js"></script>
+	<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.2/jquery-ui.js"></script>
+	
+	<script type="text/javascript" src="http://localhost/ig_ui13.1/js/infragistics.loader.js"></script>
+	
+	<script type="text/javascript">
+		var sparkline, sparkData = [
+			{ Value: 5, Val2: 10, id: 0, ALabel: "label1" },
+			{ Value: 7, Val2: -10, id: 1, ALabel: "label2" },
+			{ Value: 2, Val2: 5, id: 2, ALabel: "label3" },
+			{ Value: 9, Val2: 0, id: 3, ALabel: "label4" },
+			{ Value: -1, Val2: -5, id: 4, ALabel: "label5" },
+			{ Value: -2.5, Val2: -7, id: 5, ALabel: "label6" },
+			{ Value: -1, Val2: 7, id: 6, ALabel: "label7" },
+			{ Value: 3, Val2: 5, id: 7, ALabel: "label8" },
+			{ Value: -2, Val2: 9, id: 8, ALabel: "label9" },
+			{ Value: 7, Val2: 2, id: 9, ALabel: "label10" },
+			{ Value: 2, Val2: -2, id: 10, ALabel: "label11" },
+			{ Value: 8, Val2: 0, id: 11, ALabel: "label12" }
+		];
+
+		$.ig.loader({
+			scriptPath: "http://localhost/ig_ui13.1/js/",
+			cssPath: "http://localhost/ig_ui13.1/css/",
+			resources: "igSparkline",
+			ready: function () {
+				sparkline = $("#sparkline1").igSparkline({
+					width: "500px",
+					height: "200px",
+					dataSource: sparkData,
+					displayType: "line",
+					valueMemberPath: "Value",
+					labelMemberPath: "ALabel",
+					trendLineType: "cubicFit",
+					tooltipTemplate: "<div>First: ${First}</div><div>Last: ${Last}</div>",
+					normalRangeMinimum: 2,
+					normalRangeMaximum: 7
+
+				});
+				$("#width").change(function (e, ui) {
+					sparkline.igSparkline("option", "width", $(this).val());
+				});
+				$("#height").change(function (e, ui) {
+					sparkline.igSparkline("option", "height", $(this).val());
+				});
+				
+				$("#displayType").change(function () {
+					sparkline.igSparkline("option", "displayType", $(this).val());
+				});
+				$("#trendLineType").change(function () {
+					sparkline.igSparkline("option", "trendLineType", $(this).val());
+				});
+				$("#trendLinePeriod").change(function () {
+					sparkline.igSparkline("option", "trendLinePeriod", parseInt($(this).val(), 10));
+				});
+
+				$("#valueMemberPath").change(function (e, ui) {
+					sparkline.igSparkline("option", "valueMemberPath", $(this).val());
+				});
+				$("#labelMemberPath").change(function (e, ui) {
+					sparkline.igSparkline("option", "labelMemberPath", $(this).val());
+				});
+
+				$("#normalRangeVisibility").change(function () {
+					sparkline.igSparkline("option", "normalRangeVisibility", this.checked ? "visible" : "collapsed");
+				});
+				$("#normalRangeMinimum").change(function () {
+					sparkline.igSparkline("option", "normalRangeMinimum", parseFloat($(this).val()));
+				});
+				$("#normalRangeMaximum").change(function () {
+					sparkline.igSparkline("option", "normalRangeMaximum", parseFloat($(this).val()));
+				});
+				$("#normalRangeFill").change(function () {
+					sparkline.igSparkline("option", "normalRangeFill", $(this).val() || null);
+				});
+
+
+				$("#markerVisibility").change(function () {
+					sparkline.igSparkline("option", "markerVisibility", this.checked ? "visible" : "collapsed");
+				});
+				$("#negativeMarkerVisibility").change(function () {
+					sparkline.igSparkline("option", "negativeMarkerVisibility", this.checked ? "visible" : "collapsed");
+				});
+				$("#firstMarkerVisibility").change(function () {
+					sparkline.igSparkline("option", "firstMarkerVisibility", this.checked ? "visible" : "collapsed");
+				});
+				$("#lastMarkerVisibility").change(function () {
+					sparkline.igSparkline("option", "lastMarkerVisibility", this.checked ? "visible" : "collapsed");
+				});
+				$("#lowMarkerVisibility").change(function () {
+					sparkline.igSparkline("option", "lowMarkerVisibility", this.checked ? "visible" : "collapsed");
+				});
+				$("#highMarkerVisibility").change(function () {
+					sparkline.igSparkline("option", "highMarkerVisibility", this.checked ? "visible" : "collapsed");
+				});
+				$("#negativeMarkerVisibility").change(function () {
+					sparkline.igSparkline("option", "negativeMarkerVisibility", this.checked ? "visible" : "collapsed");
+				});
+				$("#horizontalAxisVisibility").change(function () {
+					sparkline.igSparkline("option", "horizontalAxisVisibility", this.checked ? "visible" : "collapsed");
+				});
+				$("#verticalAxisVisibility").change(function () {
+					sparkline.igSparkline("option", "verticalAxisVisibility", this.checked ? "visible" : "collapsed");
+				});
+
+				$("#markerSize").change(function () {
+					sparkline.igSparkline("option", "markerSize", parseFloat($(this).val()));
+				});
+				$("#firstMarkerSize").change(function () {
+					sparkline.igSparkline("option", "firstMarkerSize", parseFloat($(this).val()));
+				});
+				$("#lastMarkerSize").change(function () {
+					sparkline.igSparkline("option", "lastMarkerSize", parseFloat($(this).val()));
+				});
+				$("#lowMarkerSize").change(function () {
+					sparkline.igSparkline("option", "lowMarkerSize", parseFloat($(this).val()));
+				});
+				$("#highMarkerSize").change(function () {
+					sparkline.igSparkline("option", "highMarkerSize", parseFloat($(this).val()));
+				});
+				$("#negativeMarkerSize").change(function () {
+					sparkline.igSparkline("option", "negativeMarkerSize", parseFloat($(this).val()));
+				});
+				$("#trendLineThickness").change(function () {
+					sparkline.igSparkline("option", "trendLineThickness", parseFloat($(this).val()));
+				});
+				$("#lineThickness").change(function () {
+					sparkline.igSparkline("option", "lineThickness", parseFloat($(this).val()));
+				});
+
+				$("#markerBrush").change(function () {
+					sparkline.igSparkline("option", "markerBrush", $(this).val() || null);
+				});
+				$("#firstMarkerBrush").change(function () {
+					sparkline.igSparkline("option", "firstMarkerBrush", $(this).val() || null);
+				});
+				$("#lastMarkerBrush").change(function () {
+					sparkline.igSparkline("option", "lastMarkerBrush", $(this).val() || null);
+				});
+				$("#highMarkerBrush").change(function () {
+					sparkline.igSparkline("option", "highMarkerBrush", $(this).val() || null);
+				});
+				$("#lowMarkerBrush").change(function () {
+					sparkline.igSparkline("option", "lowMarkerBrush", $(this).val() || null);
+				});
+				$("#negativeMarkerBrush").change(function () {
+					sparkline.igSparkline("option", "negativeMarkerBrush", $(this).val() || null);
+				});
+				$("#trendLineBrush").change(function () {
+					sparkline.igSparkline("option", "trendLineBrush", $(this).val() || null);
+				});
+				$("#brush").change(function () {
+					sparkline.igSparkline("option", "brush", $(this).val() || null);
+				});
+				$("#horizontalAxisBrush").change(function () {
+					sparkline.igSparkline("option", "horizontalAxisBrush", $(this).val() || null);
+				});
+				$("#verticalAxisBrush").change(function () {
+					sparkline.igSparkline("option", "verticalAxisBrush", $(this).val() || null);
+				});
+				$("#tooltipTemplate").change(function () {
+					sparkline.igSparkline("option", "tooltipTemplate", $(this).val() || null);
+				});
+			}
+		});
+	</script>
+</head>
+<body>
+<div class="page">
+	<div style="width: 500px; height: 500px;" id="sparkline1"></div>
+	<br />
+	<table border="1" cellpadding="5" style="border-collapse:collapse;">
+		<tr>
+			<td valign="top">
+				<select id="displayType">
+					<option selected="selected">line</option>
+					<option>area</option>
+					<option>column</option>
+					<option>winLoss</option>
+				</select> displayType
+				<br />
+				<select id="trendLineType">
+					<option>none</option>
+					<option>simpleAverage</option>
+					<option>exponentialAverage</option>
+					<option>modifiedAverage</option>
+					<option>cumulativeAverage</option>
+					<option>weightedAverage</option>
+					<option>quadraticFit</option>
+					<option>quarticFit</option>
+					<option>quinticFit</option>
+					<option>exponentialFit</option>
+					<option>logarithmicFit</option>
+					<option>powerLawFit</option>
+					<option selected="selected">cubicFit</option>
+				</select> trendLineType
+				<br />
+				<select id="trendLinePeriod">
+					<option>2</option>
+					<option>4</option>
+					<option selected="selected">7</option>
+					<option>10</option>
+					<option>15</option>
+				</select> trendLinePeriod
+				<br />
+				<br />
+				<select id="valueMemberPath">
+					<option selected="selected">Value</option>
+					<option>Val2</option>
+					<option>id</option>
+				</select> valueMemberPath
+				<br />
+				<select id="labelMemberPath">
+					<option>Value</option>
+					<option>Val2</option>
+					<option>id</option>
+					<option selected="selected">ALabel</option>
+				</select> labelMemberPath
+				<br />
+				<br />
+				<input type="checkbox" id="normalRangeVisibility" />normalRangeVisibility<label for="normalRangeVisibility"></label>
+				<br />
+				<select id="normalRangeMinimum">
+					<option>2.5</option>
+					<option selected="selected">2</option>
+					<option>1</option>
+					<option>0</option>
+					<option>-1</option>
+					<option>-2</option>
+					<option>-3</option>
+				</select> normalRangeMinimum
+				<br />
+				<select id="normalRangeMaximum">
+					<option>9</option>
+					<option selected="selected">7</option>
+					<option>5</option>
+					<option>4</option>
+					<option>3</option>
+					<option>2.8</option>
+				</select> normalRangeMaximum
+				<br />
+				<select id="normalRangeFill">
+					<option></option>
+					<option>red</option>
+					<option>blue</option>
+					<option>orange</option>
+					<option>pink</option>
+					<option>magenta</option>
+					<option>black</option>
+					<option>white</option>
+					<option>yellow</option>
+					<option>gray</option>
+					<option>green</option>
+				</select> normalRangeFill
+			</td>
+			<td valign="top">
+				<input type="checkbox" id="markerVisibility" />markerVisibility<label for="markerVisibility"></label>
+				<br />
+				<input type="checkbox" id="negativeMarkerVisibility" />negativeMarkerVisibility<label for="negativeMarkerVisibility"></label>
+				<br />
+				<input type="checkbox" id="firstMarkerVisibility" />firstMarkerVisibility<label for="firstMarkerVisibility"></label>
+				<br />
+				<input type="checkbox" id="lastMarkerVisibility" />lastMarkerVisibility<label for="lastMarkerVisibility"></label>
+				<br />
+				<input type="checkbox" id="lowMarkerVisibility" />lowMarkerVisibility<label for="lowMarkerVisibility"></label>
+				<br />
+				<input type="checkbox" id="highMarkerVisibility" />highMarkerVisibility<label for="highMarkerVisibility"></label>
+				<br />
+				<br />
+				<input type="checkbox" id="horizontalAxisVisibility" />horizontalAxisVisibility<label for="horizontalAxisVisibility"></label>
+				<br />
+				<input type="checkbox" id="verticalAxisVisibility" />verticalAxisVisibility<label for="verticalAxisVisibility"></label>
+				<br />
+				<br />
+				<select id="width">
+					<option></option>
+					<option>500</option>
+					<option>200px</option>
+					<option>100px</option>
+					<option>10cm</option>
+					<option>20em</option>
+					<option>20%</option>
+					<option>50%</option>
+					<option>90%</option>
+				</select> width
+			</td>
+			<td valign="top">
+				<select id="markerSize">
+					<option>1</option>
+					<option>2</option>
+					<option selected="selected">3</option>
+					<option>5</option>
+					<option>8</option>
+					<option>12</option>
+					<option>20</option>
+				</select> markerSize
+				<br />
+				<select id="firstMarkerSize">
+					<option>1</option>
+					<option>2</option>
+					<option selected="selected">3</option>
+					<option>5</option>
+					<option>8</option>
+					<option>12</option>
+					<option>20</option>
+				</select> firstMarkerSize
+				<br />
+				<select id="lastMarkerSize">
+					<option>1</option>
+					<option>2</option>
+					<option selected="selected">3</option>
+					<option>5</option>
+					<option>8</option>
+					<option>12</option>
+					<option>20</option>
+				</select> lastMarkerSize
+				<br />
+				<select id="lowMarkerSize">
+					<option>1</option>
+					<option>2</option>
+					<option selected="selected">3</option>
+					<option>5</option>
+					<option>8</option>
+					<option>12</option>
+					<option>20</option>
+				</select> lowMarkerSize
+				<br />
+				<select id="highMarkerSize">
+					<option>1</option>
+					<option>2</option>
+					<option selected="selected">3</option>
+					<option>5</option>
+					<option>8</option>
+					<option>12</option>
+					<option>20</option>
+				</select> highMarkerSize
+				<br />
+				<select id="negativeMarkerSize">
+					<option>1</option>
+					<option>2</option>
+					<option selected="selected">3</option>
+					<option>5</option>
+					<option>8</option>
+					<option>12</option>
+					<option>20</option>
+				</select> negativeMarkerSize
+				<br />
+				<br />
+				<select id="trendLineThickness">
+					<option>1</option>
+					<option selected="selected">2</option>
+					<option>3</option>
+					<option>5</option>
+					<option>8</option>
+					<option>12</option>
+					<option>20</option>
+				</select> trendLineThickness
+				<br />
+				<select id="lineThickness">
+					<option selected="selected">1</option>
+					<option>2</option>
+					<option>3</option>
+					<option>5</option>
+					<option>8</option>
+					<option>12</option>
+					<option>20</option>
+				</select> lineThickness
+				<br />
+				<br />
+				<select id="height">
+					<option></option>
+					<option>500</option>
+					<option>200px</option>
+					<option>100px</option>
+					<option>10cm</option>
+					<option>20em</option>
+					<option>20%</option>
+					<option>50%</option>
+					<option>80%</option>
+				</select> height
+			</td>
+			<td valign="top">
+				<select id="markerBrush">
+					<option></option>
+					<option>red</option>
+					<option>blue</option>
+					<option>orange</option>
+					<option>pink</option>
+					<option>magenta</option>
+					<option>black</option>
+					<option>white</option>
+					<option>yellow</option>
+					<option>gray</option>
+					<option>green</option>
+				</select> markerBrush
+				<br />
+				<select id="firstMarkerBrush">
+					<option></option>
+					<option>red</option>
+					<option>blue</option>
+					<option>orange</option>
+					<option>pink</option>
+					<option>magenta</option>
+					<option>black</option>
+					<option>white</option>
+					<option>yellow</option>
+					<option>gray</option>
+					<option>green</option>
+				</select> firstMarkerBrush
+				<br />
+				<select id="lastMarkerBrush">
+					<option></option>
+					<option>red</option>
+					<option>blue</option>
+					<option>orange</option>
+					<option>pink</option>
+					<option>magenta</option>
+					<option>black</option>
+					<option>white</option>
+					<option>yellow</option>
+					<option>gray</option>
+					<option>green</option>
+				</select> lastMarkerBrush
+				<br />
+				<select id="lowMarkerBrush">
+					<option></option>
+					<option>red</option>
+					<option>blue</option>
+					<option>orange</option>
+					<option>pink</option>
+					<option>magenta</option>
+					<option>black</option>
+					<option>white</option>
+					<option>yellow</option>
+					<option>gray</option>
+					<option>green</option>
+				</select> lowMarkerBrush
+				<br />
+				<select id="highMarkerBrush">
+					<option></option>
+					<option>red</option>
+					<option>blue</option>
+					<option>orange</option>
+					<option>pink</option>
+					<option>magenta</option>
+					<option>black</option>
+					<option>white</option>
+					<option>yellow</option>
+					<option>gray</option>
+					<option>green</option>
+				</select> highMarkerBrush
+				<br />
+				<select id="negativeMarkerBrush">
+					<option></option>
+					<option>red</option>
+					<option>blue</option>
+					<option>orange</option>
+					<option>pink</option>
+					<option>magenta</option>
+					<option>black</option>
+					<option>white</option>
+					<option>yellow</option>
+					<option>gray</option>
+					<option>green</option>
+				</select> negativeMarkerBrush
+				<br />
+				<br />
+				<select id="trendLineBrush">
+					<option></option>
+					<option>red</option>
+					<option>blue</option>
+					<option>orange</option>
+					<option>pink</option>
+					<option>magenta</option>
+					<option>black</option>
+					<option>white</option>
+					<option>yellow</option>
+					<option>gray</option>
+					<option>green</option>
+				</select> trendLineBrush
+				<br />
+				<select id="brush">
+					<option></option>
+					<option>red</option>
+					<option>blue</option>
+					<option>orange</option>
+					<option>pink</option>
+					<option>magenta</option>
+					<option>black</option>
+					<option>white</option>
+					<option>yellow</option>
+					<option>gray</option>
+					<option>green</option>
+				</select> brush
+				<br />
+				<br />
+				<select id="horizontalAxisBrush">
+					<option></option>
+					<option>red</option>
+					<option>blue</option>
+					<option>orange</option>
+					<option>pink</option>
+					<option>magenta</option>
+					<option>black</option>
+					<option>white</option>
+					<option>yellow</option>
+					<option>gray</option>
+					<option>green</option>
+				</select> horizontalAxisBrush
+				<br />
+				<select id="verticalAxisBrush">
+					<option></option>
+					<option>red</option>
+					<option>blue</option>
+					<option>orange</option>
+					<option>pink</option>
+					<option>magenta</option>
+					<option>black</option>
+					<option>white</option>
+					<option>yellow</option>
+					<option>gray</option>
+					<option>green</option>
+				</select> verticalAxisBrush
+			</td>
+		</tr>
+	</table>
+	<select id="tooltipTemplate">
+		<option>&lt;div&gt;First: ${First}&lt;/div&gt;&lt;div&gt;Last: ${Last}&lt;/div&gt;</option>
+		<option>First:${First}, Last:${Last}, Low:${Low}, High:${High}</option>
+		<option>&lt;span style="background:cyan"&gt; High: ${High} &lt;/span&gt; &lt;span style="background:yellow"&gt; Low: ${Low} &lt;/span&gt;</option>
+	</select> tooltipTemplate
+</div>
+</body>
+</html>

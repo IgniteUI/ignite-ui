@@ -1,0 +1,26 @@
+﻿@using Infragistics.Web.Mvc
+
+@{
+    ViewData["Title"] = "igCombo Sample";
+}
+
+@section scripts {
+    <script type="text/javascript">
+    </script>
+}
+
+@(Html.Infragistics()
+    .Loader()
+    .ScriptPath(ViewData["igLoaderScriptPath"].ToString())
+    .CssPath(ViewData["igLoaderCssPath"].ToString())
+    .Render()
+)
+
+@(Html.Infragistics().Combo("combo1")
+    .TextKey("ProductName")
+    .ValueKey("ProductName")
+    .Width("270px")
+    .DataSource(Url.Action("GetData"))
+    .DataBind()
+    .Render()
+)

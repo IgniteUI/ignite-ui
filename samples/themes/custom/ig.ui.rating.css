@@ -1,0 +1,8 @@
+﻿.custom .ui-igrating{ border:1px solid #90a0c0; background: #a0c0d0; }
+.custom .ui-igrating-active{ border-color:#2040c0; background: #d0e0f0; }
+.custom .ui-igrating-hover{ border-color:#1010c0; background: #d0f0ff; }
+.custom .ui-igrating-vote{ width: 20px;height:20px;background:transparent url(images/ui-igrating.png) no-repeat; background-position:0 0; }
+.custom .ui-igrating-voteselected{ background:transparent url(images/ui-igrating.png) no-repeat; background-position:-50px 0; }
+.custom .ui-igrating-votehover{ background:transparent url(images/ui-igrating.png) no-repeat; background-position:-25px 0; filter:alpha(opacity=60); opacity:0.6; }
+.custom .ui-igrating-votedisabled{ background:transparent url(images/ui-igrating.png) no-repeat; background-position:-75px 0; }
+.custom .ui-igrating-votedisabledselected{ background:transparent url(images/ui-igrating.png) no-repeat; background-position:-100px 0; }

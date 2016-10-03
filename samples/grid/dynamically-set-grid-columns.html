@@ -1,0 +1,108 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta charset="UTF-8" />
+	<title>Infragistics jQuery Dynamically Set Grid Columns</title>
+
+	<script type="text/javascript" src="http://code.jquery.com/jquery-1.10.1.js"></script>
+	<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.11.1/jquery-ui.js"></script>
+
+	<script type="text/javascript" src="../../../Source/ClientUI/js/infragistics.loader.js"></script>
+
+	<script type="text/javascript">
+		$.ig.loader({
+			scriptPath: '../../../Source/ClientUI/js/',
+			cssPath: '../../../Source/ClientUI/css/',
+			resources: 'igHierarchicalGrid.Hiding.Filtering.Summaries',
+			ready: function () {
+				// create data source
+				var i, namedData = [], unitsInStock, j = 0, cols;
+				for (i = 0; i < 100; i++) {
+					unitsInStock = 'unitsInStock ' + j;
+					if (i % 3 === 0) {
+						j++;
+					}
+					namedData.push(
+						{
+							"ProductID": i,
+							"UnitsInStock": unitsInStock,
+							"ProductDescription": "beer" + i + ((i % 2 === 0) ? "<br /> a" : ""),
+							"ProductDescription2": "test" + i + ((i % 3 === 0) ? "<br /> b" : ""),
+							"UnitPrice": "$ " + i,
+							"Office": "IG Bulgaria " + i,
+							"Seller": "Krisi" + i,
+							"Country": "BG" + i,
+							"City": "Sofia" + i,
+							"Address": "kv. Vitosha" + i,
+							"Manager": "Didka" + i,
+							"Floor": i,
+							"Salary": i,
+							"Gender": "Male" + i,
+							"Language": "Bulgarian " + i,
+							"EmployeeManager": "Ivan" + i,
+							"Department": "Engeneering " + i,
+							"Team": "ASP.NET/jQuery QE" + i,
+							"FeatureCrew": "jQ Grid" + i,
+							"Position": "QE" + i,
+							"PositionLevel": "Intern" + i,
+							"BirthDate": new Date(1110677202000) + i,
+							"IsActive": (i % 2 === 0)
+						}
+					);
+				}
+				cols = [
+					{ headerText: "ProductID", key: "ProductID", dataType: "string", width: "220px" },
+					{ headerText: "City", key: "City", dataType: "string", width: "250px" },
+					{ headerText: "Country", key: "Country", dataType: "string", width: "250px" },
+					{ headerText: "Salary", key: "Salary", dataType: "number", width: "350px" },
+				];
+				// initialize grid
+				$("#grid").igGrid({
+					rowVirtualization: true,
+					virtualization: false,
+					virtualizationMode: "continuous",
+					autoGenerateColumns: false,
+					columns: cols,
+					primaryKey: 'ProductID',
+					dataSource: namedData,
+					width: '640px',
+					height: '500px',
+
+					//fixedHeaders: false,
+					//fixedFooters: false,
+
+					features: [
+						{
+							name: "Filtering"
+						},
+						{
+							name: "Summaries"
+						},
+						{
+							name: "Hiding"
+						}
+					]
+				});
+				// bind to click event for button that changes dynamically grid columns
+				$("#btnSetColumns").on({
+					click: function () {
+						var cols = [
+							{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "string", width: "120px" },
+							{ headerText: "Product Description", key: "ProductDescription", dataType: "string", width: "150px" },
+							{ headerText: "ProductID", key: "ProductID", dataType: "number", width: "120px" },
+							{ headerText: "Country", key: "Country", dataType: "string", width: "150px" },
+							{ headerText: "City", key: "City", dataType: "string", width: "150px" }
+						];
+						$("#grid").igGrid("option", "columns", cols);
+					}
+				});
+			}
+		});
+	</script>
+</head>
+<body>
+	<button id="btnSetColumns">Set colums</button>
+	<div id="grid"></div>
+</body>
+</html>
+

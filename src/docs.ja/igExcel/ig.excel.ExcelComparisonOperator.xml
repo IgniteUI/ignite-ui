@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.ExcelComparisonOperator" version="" isEnum="true">
+  <overview>
+    <description><![CDATA[<a href="ig.excel.CustomFilterCondition.html">CustomFilterCondition</a> で使用できる各種比較を表します。]]></description>
+    <seealsos>
+      <seealso type="ig.excel.CustomFilterCondition" method="comparisonOperator" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="beginsWith" type="ig.excel.ExcelComparisonOperator" isStatic="true" defValue="6">
+      <description>比較値で始まる文字列値に絞り込みます。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="contains" type="ig.excel.ExcelComparisonOperator" isStatic="true" defValue="10">
+      <description>比較値を含む文字列値に絞り込みます。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="doesNotBeginWith" type="ig.excel.ExcelComparisonOperator" isStatic="true" defValue="7">
+      <description>比較値以外の値で始まる文字列値に絞り込みます。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="doesNotContain" type="ig.excel.ExcelComparisonOperator" isStatic="true" defValue="11">
+      <description>比較値を含まない文字列値に絞り込みます。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="doesNotEndWith" type="ig.excel.ExcelComparisonOperator" isStatic="true" defValue="9">
+      <description>比較値以外の値で終わる文字列値に絞り込みます。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="endsWith" type="ig.excel.ExcelComparisonOperator" isStatic="true" defValue="8">
+      <description>比較値で終わる文字列値に絞り込みます。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="equals" type="ig.excel.ExcelComparisonOperator" isStatic="true" defValue="0">
+      <description>比較値と等しい値に絞り込みます。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="greaterThan" type="ig.excel.ExcelComparisonOperator" isStatic="true" defValue="2">
+      <description>比較値よりも大きな値に絞り込みます。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="greaterThanOrEqual" type="ig.excel.ExcelComparisonOperator" isStatic="true" defValue="3">
+      <description>比較値以上の値に絞り込みます。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="lessThan" type="ig.excel.ExcelComparisonOperator" isStatic="true" defValue="4">
+      <description>比較値未満の値に絞り込みます。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="lessThanOrEqual" type="ig.excel.ExcelComparisonOperator" isStatic="true" defValue="5">
+      <description>比較値以下の値に絞り込みます。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="notEqual" type="ig.excel.ExcelComparisonOperator" isStatic="true" defValue="1">
+      <description>比較値と等しくない値に絞り込みます。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

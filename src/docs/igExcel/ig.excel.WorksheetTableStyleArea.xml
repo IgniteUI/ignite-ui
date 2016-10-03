@@ -1,0 +1,94 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorksheetTableStyleArea" version="" isEnum="true">
+  <overview>
+    <description>Represents the various areas which can have a format applied at the table style level.</description>
+    <remarks><![CDATA[<p class="note">
+    <b>Note:</b> Only certain properties can be set on the table style are formats. The are as follows:
+    <list type="bullet">
+    <item><a href="ig.excel.IWorksheetCellFormat.html#methods:bottomBorderColorInfo.0">IWorksheetCellFormat.bottomBorderColorInfo</a></item>
+    <item><a href="ig.excel.IWorksheetCellFormat.html#methods:bottomBorderStyle.0">IWorksheetCellFormat.bottomBorderStyle</a></item>
+    <item><a href="ig.excel.IWorksheetCellFormat.html#methods:fill.0">IWorksheetCellFormat.fill</a></item>
+    <item><a href="ig.excel.IWorksheetCellFormat.html#methods:leftBorderColorInfo.0">IWorksheetCellFormat.leftBorderColorInfo</a></item>
+    <item><a href="ig.excel.IWorksheetCellFormat.html#methods:leftBorderStyle.0">IWorksheetCellFormat.leftBorderStyle</a></item>
+    <item><a href="ig.excel.IWorksheetCellFormat.html#methods:rightBorderColorInfo.0">IWorksheetCellFormat.rightBorderColorInfo</a></item>
+    <item><a href="ig.excel.IWorksheetCellFormat.html#methods:rightBorderStyle.0">IWorksheetCellFormat.rightBorderStyle</a></item>
+    <item><a href="ig.excel.IWorksheetCellFormat.html#methods:topBorderColorInfo.0">IWorksheetCellFormat.topBorderColorInfo</a></item>
+    <item><a href="ig.excel.IWorksheetCellFormat.html#methods:topBorderStyle.0">IWorksheetCellFormat.topBorderStyle</a></item>
+    <item><a href="ig.excel.IWorkbookFont.html#methods:bold.0">Font.Bold</a></item>
+    <item><a href="ig.excel.IWorkbookFont.html#methods:colorInfo.0">Font.ColorInfo</a></item>
+    <item><a href="ig.excel.IWorkbookFont.html#methods:italic.0">Font.Italic</a></item>
+    <item><a href="ig.excel.IWorkbookFont.html#methods:strikeout.0">Font.Strikeout</a></item>
+    <item><a href="ig.excel.IWorkbookFont.html#methods:underlineStyle.0">Font.UnderlineStyle</a></item>
+    </list>
+    Setting any other format or font properties on the table style areas will cause an exception.
+    </p>]]></remarks>
+    <seealsos>
+      <seealso type="ig.excel.WorksheetTableStyle" method="areaFormats" overloadId="0" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="alternateColumnStripe" type="ig.excel.WorksheetTableStyleArea" isStatic="true" defValue="8">
+      <description>The format is applied to the even numbered column stripes in the table.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="alternateRowStripe" type="ig.excel.WorksheetTableStyleArea" isStatic="true" defValue="6">
+      <description>The format is applied to the even numbered row stripes in the table.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="columnStripe" type="ig.excel.WorksheetTableStyleArea" isStatic="true" defValue="7">
+      <description>The format is applied to the odd numbered column stripes in the table.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="firstColumn" type="ig.excel.WorksheetTableStyleArea" isStatic="true" defValue="3">
+      <description>The format is applied to the first column in the table.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="firstHeaderCell" type="ig.excel.WorksheetTableStyleArea" isStatic="true" defValue="9">
+      <description>The format is applied to the first header cell in the table.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="firstTotalCell" type="ig.excel.WorksheetTableStyleArea" isStatic="true" defValue="11">
+      <description>The format is applied to the first total cell in the table.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="headerRow" type="ig.excel.WorksheetTableStyleArea" isStatic="true" defValue="1">
+      <description>The format is applied to the header row in the table.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="lastColumn" type="ig.excel.WorksheetTableStyleArea" isStatic="true" defValue="4">
+      <description>The format is applied to the last column in the table.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="lastHeaderCell" type="ig.excel.WorksheetTableStyleArea" isStatic="true" defValue="10">
+      <description>The format is applied to the last header cell in the table.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="lastTotalCell" type="ig.excel.WorksheetTableStyleArea" isStatic="true" defValue="12">
+      <description>The format is applied to the last total cell in the table.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="rowStripe" type="ig.excel.WorksheetTableStyleArea" isStatic="true" defValue="5">
+      <description>The format is applied to the odd numbered row stripes in the table.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="totalRow" type="ig.excel.WorksheetTableStyleArea" isStatic="true" defValue="2">
+      <description>The format is applied to the totals row in the table.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="wholeTable" type="ig.excel.WorksheetTableStyleArea" isStatic="true" defValue="0">
+      <description>The format is applied to the entire table.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

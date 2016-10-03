@@ -1,0 +1,246 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta charset="UTF-8" />
+	<title>Infragistics jQuery Tree Client Grid - Basic examples </title>
+	<script type="text/javascript" src="http://code.jquery.com/jquery-1.10.1.min.js"></script>
+    <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.9.2/jquery-ui.min.js"></script>
+	<script type="text/javascript" src="http://localhost/modernizr.custom.js"></script>
+	
+	<!--CSS Debug-->
+    <link type="text/css" href="../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" /> 
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" /> 
+    <link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" /> 
+    <link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.validator.css" rel="stylesheet" />
+    <link type="text/css" href="../../../Source/ClientUI/css/structure/jquery.ui.datepicker.css" rel="stylesheet" />
+    
+ 	
+	<!--EN Localization-->
+
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/i18n/infragistics.dataSource-en.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.editors-en.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.validator-en.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.tree-en.js"></script>
+
+	<!--/EN Localization-->
+	
+	<!--JS Debug-->
+    <script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+    <script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.dataSource.js"></script>
+    <script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.shared.js"></script>
+    <script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.framework.js"></script>
+    <script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.editors.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.hiding.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.columnmoving.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.summaries.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.popover.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.featurechooser.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.sorting.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.tooltips.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.updating.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.selection.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.rowselectors.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.paging.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.hierarchical.js"></script>
+    <script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.columnfixing.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.resizing.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.tree.js"></script>
+	
+    <script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.filtering.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.groupby.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.treeview.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.js"></script>
+	
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.templating.js"></script>
+	
+	<script type="text/javascript">
+		var i = 0;
+		var flatDS = [
+			{"ID": (i++), "PID": -1, "Name": "Item" + i, "Price": "1"},
+			{"ID": (i++), "PID": -1, "Name": "Item" + i, "Price": "2"},
+			{"ID": (i++), "PID": -1, "Name": "Item" + i, "Price": "3"},
+			{"ID": (i++), "PID": -1, "Name": "Item" + i, "Price": "4"},
+			// sub of ID 0
+			{"ID": (i++), "PID": 0, "Name": "Item" + i, "Price": "5"},
+			{"ID": (i++), "PID": 0, "Name": "Item" + i, "Price": "6"},
+			{"ID": (i++), "PID": 0, "Name": "Item" + i, "Price": "7"},
+			{"ID": (i++), "PID": 0, "Name": "Item" + i, "Price": "8"},
+			// sub of ID4
+			{"ID": (i++), "PID": 4, "Name": "Item" + i, "Price": "9"},
+			{"ID": (i++), "PID": 4, "Name": "Item" + i, "Price": "10"},
+			{"ID": (i++), "PID": 4, "Name": "Item" + i, "Price": "11"},
+			// sub of ID 2
+			{"ID": (i++), "PID": 2, "Name": "Item" + i, "Price": "12"},
+			{"ID": (i++), "PID": 2, "Name": "Item" + i, "Price": "13"},
+			{"ID": (i++), "PID": 2, "Name": "Item" + i, "Price": "14"},
+			// sub of ID 3
+			{"ID": (i++), "PID": 3, "Name": "Item" + i, "Price": "15"},
+			{"ID": (i++), "PID": 3, "Name": "Item" + i, "Price": "16"},
+			{"ID": (i++), "PID": 3, "Name": "Item" + i, "Price": "17"},// ID16
+			// sub of ID 16
+			{"ID": (i++), "PID": 16, "Name": "Item" + i, "Price": "18"},
+			{"ID": (i++), "PID": 16, "Name": "Item" + i, "Price": "19"},
+			{"ID": (i++), "PID": 16, "Name": "Item" + i, "Price": "20"},
+			// sub of ID 19
+			{"ID": (i++), "PID": 19, "Name": "Item" + i, "Price": "21"},
+			{"ID": (i++), "PID": 19, "Name": "Item" + i, "Price": "22"},
+			{"ID": (i++), "PID": 19, "Name": "Item" + i, "Price": "23"},
+			// sub of ID 20
+			{"ID": (i++), "PID": 20, "Name": "Item" + i, "Price": "24"}
+		];
+		var hierarchicalDS  = [
+			{ "ID": 0, "Name": "Food", "Price": "-", "Products": [
+				{ "ID": 15, "Name": "Milk00", "Price": "3.5", "Products": [
+					{ "ID": 16, "Name": "Milk001", "Price": "3.5"}
+				] }
+			]},
+			{ "ID": 1, "Name": "Beverages", "Price": "-", "Products": [
+				{ "ID": 2, "Name": "Milk10", "Price": "3.5" },
+				{ "ID": 3, "Name": "Vint soda", "Price": "20.9" },
+				{ "ID": 4, "Name": "Havina Cola", "Price": "19.9" },
+				{ "ID": 5, "Name": "Fruit Punch", "Price": "22.99" },
+				{ "ID": 6, "Name": "Cranberry Juice", "Price": "22.8" },
+				{ "ID": 7, "Name": "Pink Lemonade", "Price": "18.8" }
+			]},
+			{ "ID": 18, "Name": "Food", "Price": "-"},
+			{ "ID": 8, "Name": "Electronics", "Price": "", "Products": [
+				{ "ID": 9, "Name": "DVD Player", "Price": "35.88", "Products": [
+					{ "ID": 10, "Name": "DVD Player 270", "Price": "3.5", "Products": [
+						{ "ID": 11, "Name": "DVD Player 2700", "Price": "3.5"}
+					] }
+				] },
+				{ "ID": 12, "Name": "LCD HDTV", "Price": "1088.8", "Products": [
+					{ "ID": 13, "Name": "Milk3", "Price": "3.5", "Products": [
+						{ "ID": 14, "Name": "Milk4", "Price": "3.5" },
+						{ "ID": 24, "Name": "Milk24", "Price": "12.3" }
+					]
+					},
+					{ "ID": 23, "Name": "Milk3", "Price": "7.5" }
+				] }
+			]},
+			{ "ID": 17, "Name": "Food", "Price": "-" },
+			{
+				"ID": 19, "Name": "Food", "Price": "-", "Products": [
+				  { "ID": 20, "Name": "Product20", "Price": "3.5" }
+				]
+			}
+		];
+		// generate additional rows to the Hierarhical DS
+		var _id = 30;
+		for (i = 0; i < 10; i++) {
+			hierarchicalDS.push({
+				"ID": _id++, "Name": "Food" + _id, "Price": _id, "Products": [
+				  { "ID": _id++, "Name": "Product" + _id, "Price":  (_id * 10).toString()},
+					{
+						"ID": _id++, "Name": "Product" + _id, "Price": (_id * 10).toString()
+					},
+					{ "ID": _id++, "Name": "Product" + _id, "Price":  (_id * 10).toString(), "Products": [
+						{ "ID": _id++, "Name": "Product" + _id, "Price":  (_id * 10).toString()},
+						{ "ID": _id++, "Name": "Product" + _id, "Price":  (_id * 10).toString()}
+					]}
+				]
+			});
+		}
+		$(document).ready(function () {
+			// render grid with self-referencing DataSource
+			$("#treegrid1").igTreeGrid({
+				width: "800px",
+				height: "600px",
+				//initialDataBindDepth: 2,
+				hierarchicalDataSource: false,
+				initialExpandDepth: 1,
+				dataSource: flatDS, //categoriesWithProducts,
+				dataSourceType: "json",
+				responseDataKey: 'Records',
+				autoGenerateColumns: false,
+				columns: [
+					{ headerText: "ID", key: "ID", width: "250px", dataType: "number" },
+					{ headerText: "Name", key: "Name", width: "130px", dataType: "string" }
+					//{ headerText: "Tel", key: "Tel", width: "130px", dataType: "number" }
+				],
+				dataSourceLayoutKey: null,
+				renderExpandColumn: false
+			});
+			// render grid with hierarchical data source
+			$("#treegrid2").igTreeGrid({
+				width: "800px",
+				height: "600px",
+				autoCommit: true,
+				//initialDataBindDepth: 2,
+				initialExpandDepth: 200,
+				dataSource: hierarchicalDS, //categoriesWithProducts,
+				autoGenerateColumns: false,
+				primaryKey: "ID",
+				columns: [
+					{ headerText: "ID", key: "ID", width: "250px", dataType: "number" },
+					{ headerText: "Name", key: "Name", width: "130px", dataType: "string" },
+					{ headerText: "Price", key: "Price", width: "130px", dataType: "number" }
+				],
+				autoGenerateLayouts: false,
+				key: "ID",
+				foreignKey: "PID",
+				dataSourceLayoutKey: "Products",
+				childrenAsDataSourceInstances: false,
+				hierarchicalDataSource: true,
+				expandAllLayouts: true,
+				renderExpandColumn: false,
+				features: [
+					{
+						//name: "Selection"
+					},
+					{
+						//name: "RowSelectors"
+					},
+					{
+						name: "Updating"
+					},
+					{
+						name: "Resizing"
+					},
+					{
+						//name: "Hiding"
+					},
+					{
+						//name: "ColumnFixing"
+					},
+					{
+						name: "Sorting"
+					},
+					{
+						name: "Filtering"
+					},
+					{
+						name: "Paging"
+					}
+				]
+			});
+		});
+	</script>
+	<style>
+		.ui-igtreegrid-expandcell
+		{
+			display: inline-block;
+			margin: 0 15px 0 0px;
+			min-width: 15px;
+			cursor: pointer;
+		}
+		
+	</style>
+</head>
+<body>
+	<div>
+		<h1>TreeGrid1 - Flat DS with self-referencing data</h1>
+		Enabled ColumnFixing + Updating + Tooltips + Filtering(for the root level)
+		<table id="treegrid1"></table>
+	</div>
+	<hr />
+	<div>
+		<h1>TreeGrid2 - Hierarchical DS</h1>
+		<div id="treegrid2"></div>
+	</div>
+</body>
+</html>
+

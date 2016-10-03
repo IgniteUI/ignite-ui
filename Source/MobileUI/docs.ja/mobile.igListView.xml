@@ -1,0 +1,260 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<widget name="mobile.igListView" version="&lt;build_number&gt;">
+  <overview>
+    <description><![CDATA[
+        <p>igListView は、モバイル環境でリスト機能を提供する jQuery コントロールです。このコントロールには、テンプレート化、フィルタリング、並べ替え、グループ化、ロード オン デマンド、および階層ナビゲーション機能があります。</p>
+        <p>igListView コントロールは igList コントロールを拡張し、階層機能を追加します。</p>
+        <p>igListView コントロールは、標準 jQuery 初期化とともにマークアップ ベース初期化と構成を使用する jQuery Mobile アプローチを順守します。igListView コントロールの HTML data-* 属性の詳細については、igListView データ属性リファレンスを参照してください。</p>
+<p>以下のコードは、igListView コントロールの初期化方法を示します。</p>
+この API を使用した作業方法の詳細については<a href="http://jp.igniteui.com/help/iglistview-overview" target="_blank">ここ</a>をクリックしてください。igListView コントロールに必要なスクリプトおよびテーマの参照方法については、 
+        <a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Ignite UI での JavaScript リソースの使用</a>および <a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Ignite UI のスタイルとテーマの設定</a>を参照してください。
+        ]]></description>
+    <screenshot src="images/igListView.jpg" />
+    <codeSamples><![CDATA[ 
+        <!doctype html>
+        <html>
+        <head>
+            <!-- jQuery Mobile Styles -->
+            <link rel="stylesheet" href="../content/jqm/jquery.mobile.structure.min.css" />
+            <!-- jQuery Core -->
+            <script type="text/javascript" src="js/jquery.js"></script>
+            <!-- jQuery Mobile Core -->
+            <script type="text/javascript" src="js/jquery.mobile.js"><script>
+            <!-- Infragistics mobile loader -->
+            <script type="text/javascript" src="js/infragistics.mobile.loader.js"></script>
+            <script type="text/javascript">
+                var northwindEmployees = [
+                    { "ID": 1, "Name": "Davolio, Nancy", "Title": "Sales Representative", "ImageUrl": "../content/images/nw/employees/1.png", "Phone": "(206) 555-9857", "PhoneUrl": "tel:(206) 555-9857" },
+                    { "ID": 2, "Name": "Fuller, Andrew", "Title": "Vice President, Sales", "ImageUrl": "../content/images/nw/employees/2.png", "Phone": "(206) 555-9482", "PhoneUrl": "tel:(206) 555-9482" },
+                    { "ID": 3, "Name": "Leverling, Janet", "Title": "Sales Representative", "ImageUrl": "../content/images/nw/employees/3.png", "Phone": "(206) 555-3412", "PhoneUrl": "tel:(206) 555-3412" },
+                    { "ID": 4, "Name": "Peacock, Margaret", "Title": "Sales Representative", "ImageUrl": "../content/images/nw/employees/4.png", "Phone": "(206) 555-8122", "PhoneUrl": "tel:(206) 555-8122" },
+                    { "ID": 5, "Name": "Buchanan, Steven", "Title": "Sales Manager", "ImageUrl": "../content/images/nw/employees/5.png", "Phone": "(71) 555-4848", "PhoneUrl": "tel:(71) 555-4848" },
+                    { "ID": 6, "Name": "Suyama, Michael", "Title": "Sales Representative", "ImageUrl": "../content/images/nw/employees/6.png", "Phone": "(71) 555-7773", "PhoneUrl": "tel:(71) 555-7773" },
+                    { "ID": 7, "Name": "King, Robert", "Title": "Sales Representative", "ImageUrl": "../content/images/nw/employees/7.png", "Phone": "(71) 555-5598", "PhoneUrl": "tel:(71) 555-5598" },
+                    { "ID": 8, "Name": "Callahan, Laura", "Title": "Inside Sales Coordinator", "ImageUrl": "../content/images/nw/employees/8.png", "Phone": "(206) 555-1189", "PhoneUrl": "tel:(206) 555-1189" },
+                    { "ID": 9, "Name": "Dodsworth, Anne", "Title": "Sales Representative", "ImageUrl": "../content/images/nw/employees/9.png", "Phone": "(71) 555-4444", "PhoneUrl": "tel:(71) 555-4444" }
+                ];
+            </script>
+            <script type="text/javascript">
+                $.ig.loader({
+                    scriptPath: "js",
+                    cssPath: "css",
+                    resources: "igmList",
+                    theme: "ios"
+                });
+            </script>
+        </head>
+        <body>
+            <ul id="contactsListView"
+                data-role="iglistview"
+                data-icon-mode="thumbnail"
+                data-data-source="northwindEmployees" 
+                data-bindings-header-key="Name"
+                data-bindings-primary-key="ID"
+                data-bindings-text-key="Phone"
+                data-bindings-image-url-key="ImageUrl">
+            </ul>
+        </body>
+        </html>
+    ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      <link title="JSON のバインド" src="http://jp.igniteui.com/mobile-list-view/json-binding" />
+      <link title="Collection にバインド" src="http://jp.igniteui.com/mobile-list-view/bind-collection" />
+      <link title="検索" src="http://jp.igniteui.com/mobile-list-view/search" />
+      <link title="ロードオンデマンド" src="http://jp.igniteui.com/mobile-list-view/load-on-demand" />
+      <link title="並べ替えとグループ化のプリセット" src="http://jp.igniteui.com/mobile-list-view/sort-group-presets" />
+      <link title="テンプレート" src="http://jp.igniteui.com/mobile-list-view/templates" />
+      <link title="概要" src="http://jp.igniteui.com/mobile-list-view/overview" />
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      <link title="igListView の概要" src="http://jp.igniteui.com/help/iglistview-overview" />
+      <link title="igListView の Web ページへの追加" src="http://jp.igniteui.com/help/iglistview-adding-iglistview-to-a-web-page" />
+      <link title="並べ替えの構成" src="http://jp.igniteui.com/help/iglistview-configuring-sorting" />
+      <link title="フィルタリングの構成" src="http://jp.igniteui.com/help/iglistview-configuring-filtering" />
+      <link title="グループ化の構成" src="http://jp.igniteui.com/help/iglistview-configuring-grouping" />
+      <link title="ロード オン デマンドの構成" src="http://jp.igniteui.com/help/iglistview-configuring-load-on-demand" />
+      <link title="マルチレベル データ バインドの構成" src="http://jp.igniteui.com/help/iglistview-configuring-multi-level-data-binding" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.7.2.js</dependency>
+    <dependency>jquery.mobile-1.2.0.js</dependency>
+    <dependency>infragistics.datasource.js</dependency>
+    <dependency>infragistics.ui.shared.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="autoGenerateLayouts" type="bool" defValue="false">
+      <description>true の場合、「key」のデフォルト値として見なされるすべてのレイアウトが自動生成されます。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igListView({
+            autoGenerateLayouts: true
+        });
+        
+        //Get
+        var autoLayouts = $(".selector").igListView("option", "autoGenerateLayouts");
+      ]]></codeSamples>
+    </option>
+    <option name="childLayout" type="object" defValue="{}">
+      <description>子リストのオプションを定義するオブジェクト。フラット リストに適用されるすべてのオプションが、ここでも適用されます。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                childLayout: {
+                    key: "Products"
+                }
+            });
+            
+            //Get
+            var autoLayouts = $(".selector").igListView("option", "childLayout");
+      ]]></codeSamples>
+      <children>
+        <option name="key" type="string" defValue="null">
+          <description>columnLayout キーを指定します。これは、子レイアウトのデータ レコードを保持するプロパティになります。</description>
+          <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                childLayout: {
+                    key: "Products"
+                }
+            });
+            
+            //Get
+            var autoLayouts = $(".selector").igListView("option", "childLayout");
+          ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="defaultChildrenDataProperty" type="string" defValue="children">
+      <description>子供が位置する応答内にデフォルトのプロパティを指定します。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                defaultChildrenDataProperty : "Products"
+            });
+            
+            //Get
+            var childrenProperty = $(".selector").igListView("option", "defaultChildrenDataProperty");
+      ]]></codeSamples>
+    </option>
+    <option name="initialDataBindDepth" type="number" defValue="-1">
+      <description>最初は先頭のレベルだけがデータ バウンドになります。また「描画」の深さとしての機能を果たします。つまり、このプロパティによって、リストは機能します。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                initialDataBindDepth : -1
+            });
+            
+            //Get
+            var bindDepth = $(".selector").igListView("option", "initialDataBindDepth");
+      ]]></codeSamples>
+    </option>
+    <option name="initSelector" type="string" defValue=":jqmdata(role=iglistview)">
+      <description>このウィジェットに変換される html 要素を見つけるためにデフォルトで使用されるセレクターです。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                initSelector: ":jqmdata(role=iglistview)"
+            });
+            
+            //Get
+            var initSelector = $(".selector").igListView("option", "initSelector");
+      ]]></codeSamples>
+    </option>
+    <option name="odata" type="bool" defValue="false">
+      <description>true の場合、OData 変換と $expand 構文を使ってすべての要求をエンコードします。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                odata: "true"
+            });
+            
+            //Get
+            var odata = $(".selector").igListView("option", "odata");
+      ]]></codeSamples>
+    </option>
+    <option name="pathSeparator" type="string" defValue="/">
+      <description>データの階層型検索用の、パスを構成するための区切り文字を指定します。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                pathSeparator: "/"
+            });
+            
+            //Get
+            var pathSeparator = $(".selector").igListView("option", "pathSeparator");
+      ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="childrenPopulated" cancel="false">
+      <description>子が生成されたときに発生するイベント (要求に応じて読み込み)。 <![CDATA[<br/>]]>				args.owner を使用して、階層型リスト オブジェクトにアクセスします。<![CDATA[<br/>]]>				args.parentItem を使用して、生成された項目の li 要素にアクセスします。<![CDATA[<br/>]]>				args.id を使用して、リスト項目のデータ ID を取得します。</description>
+      <codeSamples><![CDATA[ 
+        //Delegate
+        $(document).delegate(".selector", "iglistviewchildrenpopulated", function (evt, ui) {
+            //return data-id attribute of the list item
+            ui.id;
+            //return LI element for the item that was populated
+            ui.parentitem;
+            //return reference to igListView
+            ui.owner;
+        });
+        
+        //Initialize
+        $(".selector").igListView({
+            childrenPopulated: function(evt, ui) {...}
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="childrenPopulating" cancel="true">
+      <description>子が生成されようとしているときに発生するイベント (要求に応じて読み込み)。<![CDATA[<br/>]]>				args.owner を使用して、階層型リスト オブジェクトにアクセスします。<![CDATA[<br/>]]>				args.parentitem を使用して、生成されようとしている項目の li 要素にアクセスします。<![CDATA[<br/>]]>				args.id を使用して、リスト項目のデータ ID を取得します。</description>
+      <codeSamples><![CDATA[ 
+        //Delegate
+        $(document).delegate(".selector", "iglistviewchildrenpopulating", function (evt, ui) {
+            //return data-id attribute of the list item
+            ui.id;
+            //return LI element for the item that was populated
+            ui.parentitem;
+            //return reference to igListView
+            ui.owner;
+        });
+        
+        //Initialize
+        $(".selector").igListView({
+            childrenPopulating: function(evt, ui) {...}
+        });
+      ]]></codeSamples>
+    </event>
+  </events>
+  <methods>
+    <method name="dataBind">
+      <description>階層型リストをデータ バインドします。initialExpandDepth &gt;= 0 が設定されていない場合は、デフォルトでは子リストは作成または描画されません。</description>
+      <codeSamples><![CDATA[ 
+        $(".selector").igListView("dataBind");
+      ]]></codeSamples>
+    </method>
+    <method name="destroy">
+      <description>すべての子リストを再帰的に破棄して、階層型リストを破棄します。</description>
+      <codeSamples><![CDATA[ 
+        $(".selector").igListView("destroy");
+      ]]></codeSamples>
+    </method>
+    <method name="root">
+      <description>ルート リスト (igList) の要素を返します。</description>
+      <codeSamples><![CDATA[ 
+        var root = $(".selector").igListView("root");
+      ]]></codeSamples>
+      <returns returnType="object">			ルート リストの jQuery によってラップされた要素。</returns>
+    </method>
+    <method name="rootWidget">
+      <description>ルート リスト (igList) のウィジェット オブジェクトを返します。</description>
+      <codeSamples><![CDATA[ 
+        var root = $(".selector").igListView("rootWidget");
+      ]]></codeSamples>
+      <returns returnType="object">			ルート igList (igListView ではない) のウィジェット オブジェクト。</returns>
+    </method>
+  </methods>
+</widget>

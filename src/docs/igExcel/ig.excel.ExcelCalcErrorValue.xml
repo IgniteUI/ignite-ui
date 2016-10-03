@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.ExcelCalcErrorValue" version="">
+  <overview>
+    <description>Provides methods and properties used to define and manage a calculation error value.</description>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.ExcelCalcErrorValue" isConstructor="true" overloadId="0">
+      <description><![CDATA[Initializes a new <a href="ig.excel.ExcelCalcErrorValue.html">ExcelCalcErrorValue</a> with the specified error code.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="code" type="ig.excel.ExcelCalcErrorCode" optional="false"><![CDATA[<a href="ig.excel.ExcelCalcErrorCode.html">ExcelCalcErrorCode</a> value to assign this instance]]></param>
+    </method>
+    <method name="ig.excel.ExcelCalcErrorValue" isConstructor="true" overloadId="1">
+      <description><![CDATA[Initializes a new <a href="ig.excel.ExcelCalcErrorValue.html">ExcelCalcErrorValue</a> with the specified error code and error message]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="code" type="ig.excel.ExcelCalcErrorCode" optional="false"><![CDATA[<a href="ig.excel.ExcelCalcErrorCode.html">ExcelCalcErrorCode</a> value]]></param>
+      <param name="message" type="string" optional="false">Localized Message indicating reason for error</param>
+    </method>
+    <method name="ig.excel.ExcelCalcErrorValue" isConstructor="true" overloadId="2">
+      <description><![CDATA[Initializes a new <a href="ig.excel.ExcelCalcErrorValue.html">ExcelCalcErrorValue</a> with the specified error code, message and error value.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="code" type="ig.excel.ExcelCalcErrorCode" optional="false"><![CDATA[<a href="ig.excel.ExcelCalcErrorCode.html">ExcelCalcErrorCode</a> value]]></param>
+      <param name="message" type="string" optional="false">Localized Message indicating reason for error</param>
+      <param name="value" type="object" optional="false">Value associated with error</param>
+    </method>
+    <method name="code">
+      <description>Gets the error code for this class instance</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="errorValue">
+      <description>Gets the error object for this class instance</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="message">
+      <description>Gets error message for this class instance. Note that when setting this property the 
+    message is assumed to be localized.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="toString">
+      <description>Return a string message that denotes reason for error</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">String containing error message</returns>
+    </method>
+  </methods>
+</class>

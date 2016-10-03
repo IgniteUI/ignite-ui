@@ -1,0 +1,33 @@
+﻿@using Infragistics.Web.Mvc
+
+@{
+    ViewData["Title"] = "igPivotGrid Sample";
+}
+
+@section scripts {
+    <link href="http://cdn-na.infragistics.com/igniteui/2015.1/latest/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+    <link href="http://cdn-na.infragistics.com/igniteui/2015.1/latest/css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+
+    <script src="http://cdn-na.infragistics.com/igniteui/2015.1/latest/js/infragistics.core.js"></script>
+    <script src="http://cdn-na.infragistics.com/igniteui/2015.1/latest/js/infragistics.lob.js"></script>
+    <script type="text/javascript">
+        // neccessary for older IE browsers
+        $.support.cors = true;
+    </script>
+}
+
+@(Html.Infragistics().PivotView()
+    .DataSourceOptions(
+        dataSourceOptions => dataSourceOptions
+            .Columns("[Product].[Product Categories]")
+            .Rows("[Sales Territory].[Sales Territory]")
+            .Measures("[Measures].[Internet Order Count]")
+            .XmlaOptions(
+            xmlaOptions => xmlaOptions
+                .ServerUrl("http://sampledata.infragistics.com/olap/msmdpump.dll")
+                .Catalog("Adventure Works DW Standard Edition")
+                .Cube("Adventure Works")
+                .MeasureGroup("Internet Sales")))
+    .ID("pivotView")
+    .Render()
+)

@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.TwoConstraintDataValidationOperator" version="" isEnum="true">
+  <overview>
+    <description>Represents the various operators which can be used when validating the cell value against two constraints.</description>
+    <seealsos>
+      <seealso type="ig.excel.TwoConstraintDataValidationRule" />
+      <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setLowerConstraint" overloadId="1" />
+      <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setLowerConstraint" overloadId="0" />
+      <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setUpperConstraint" overloadId="1" />
+      <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setUpperConstraint" overloadId="0" />
+      <seealso type="ig.excel.TwoConstraintDataValidationRule" method="getLowerConstraintFormula" overloadId="0" />
+      <seealso type="ig.excel.TwoConstraintDataValidationRule" method="getLowerConstraintFormula" overloadId="1" />
+      <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setLowerConstraintFormula" overloadId="0" />
+      <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setLowerConstraintFormula" overloadId="1" />
+      <seealso type="ig.excel.TwoConstraintDataValidationRule" method="getUpperConstraintFormula" overloadId="0" />
+      <seealso type="ig.excel.TwoConstraintDataValidationRule" method="getUpperConstraintFormula" overloadId="1" />
+      <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setUpperConstraintFormula" overloadId="0" />
+      <seealso type="ig.excel.TwoConstraintDataValidationRule" method="setUpperConstraintFormula" overloadId="1" />
+      <seealso type="ig.excel.ValueConstraintDataValidationRule" method="validationCriteria" overloadId="0" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="between" type="ig.excel.TwoConstraintDataValidationOperator" isStatic="true" defValue="0">
+      <description>Only allows the cell value if it or its text length, depending on the validation criteria, is between the 
+    constraints applied to the validation rule. The constraints are inclusive.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="notBetween" type="ig.excel.TwoConstraintDataValidationOperator" isStatic="true" defValue="1">
+      <description>Only allows the cell value if it or its text length, depending on the validation criteria, is not between the 
+    constraints applied to the validation rule. The constraints are exclusive.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

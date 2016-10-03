@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.FormattedStringFont" version="">
+  <overview>
+    <description><![CDATA[Controls the formatting of a range of characters in a <a href="ig.excel.FormattedStringFont.html#methods:formattedString">FormattedStringFont.formattedString</a>.]]></description>
+    <remarks><![CDATA[<p class="body">
+    The formatting of the string is controlled in a similar fashion as it would be in Microsoft Excel. In Excel, the user
+    must select a portion of the text and set the various formatting properties of that selected text. 
+    </p>
+    <p class="body">
+    With the <a href="ig.excel.FormattedStringFont.html#methods:formattedString">FormattedStringFont.formattedString</a>, a portion of the string is "selected" by calling either 
+    <a href="ig.excel.FormattedString.html#methods:getFont.0">GetFont(int)</a> or 
+    <a href="ig.excel.FormattedString.html#methods:getFont.1">GetFont(int,int)</a>. Formatting properties 
+    are then set on the returned FormattedStringFont and all characters in the font's selection range are given these 
+    properties.
+    </p>
+    <p class="body">
+    Getting the formatting properties of a FormattedStringFont will return the formatting of the first character in font's 
+    selection range. This is similar to Excel, which will update the formatting interface to reflect the formatting of the 
+    first character in a selection range when a cell's text is selected.
+    </p>]]></remarks>
+    <seealsos />
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="formattedString">
+      <description>Gets the formatted string which is controlled by this font.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.FormattedString">The formatted string which is controlled by this font.</returns>
+    </method>
+  </methods>
+</class>

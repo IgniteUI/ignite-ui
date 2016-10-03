@@ -1,0 +1,72 @@
+﻿(function ($) {
+
+	$.ig = $.ig || {};
+	$.ig.GridFiltering = $.ig.GridFiltering || {};
+	
+	$.extend( $.ig.GridFiltering , {
+	
+		locale : {
+			startsWithNullText: "～で始まる",
+			endsWithNullText: "～で終わる",
+			containsNullText: "含む",
+			doesNotContainNullText: "含まない",
+			equalsNullText: "等しい",
+			doesNotEqualNullText: "等しくない",
+			greaterThanNullText: "～より大きい",
+			lessThanNullText: "～より小さい",
+			greaterThanOrEqualToNullText: "以上",
+			lessThanOrEqualToNullText: "以下",
+			onNullText: "指定日",
+			notOnNullText: "指定日以外",
+			emptyNullText: "空",
+			notEmptyNullText: "空以外",
+			nullNullText: "null 値",
+			notNullNullText: "null 値以外",
+			startsWithLabel: "～で始まる",
+			endsWithLabel: "～で終わる",
+			containsLabel: "含む",
+			doesNotContainLabel: "含まない",
+			equalsLabel: "等しい",
+			doesNotEqualLabel: "等しくない",
+			greaterThanLabel: "～より大きい",
+			lessThanLabel: "～より小さい",
+			greaterThanOrEqualToLabel: "以上",
+			lessThanOrEqualToLabel: "以下",
+			trueLabel: "True",
+			falseLabel: "False",
+			afterLabel: "～の後",
+			beforeLabel: "～の前",
+			todayLabel: "今日",
+			yesterdayLabel: "昨日",
+			thisMonthLabel: "今月",
+			lastMonthLabel: "先月",
+			nextMonthLabel: "翌月",
+			thisYearLabel: "今年",
+			lastYearLabel: "昨年",
+			nextYearLabel: "来年",
+			clearLabel: "フィルターをクリア",
+			noFilterLabel: "なし",
+			onLabel: "指定日",
+			notOnLabel: "指定日以外",
+			advancedButtonLabel: "詳細",
+			filterDialogCaptionLabel: "詳細検索",
+			filterDialogConditionLabel1: "以下の条件の",
+			filterDialogConditionLabel2: "と一致するレコードを表示",
+			filterDialogOkLabel: "検索",
+			filterDialogCancelLabel: "キャンセル",
+			filterDialogAnyLabel: "いずれか",
+			filterDialogAllLabel: "すべて",
+			filterDialogAddLabel: "追加",
+			filterDialogErrorLabel: "最大フィルター数を超えました。",
+			filterSummaryTitleLabel: "検索結果",
+			filterSummaryTemplate: "一致するレコード: ${matches}",
+			filterDialogClearAllLabel: "すべてクリア",
+			tooltipTemplate: "${condition} フィルターを適用しています",
+			featureChooserText: "フィルター",
+			featureChooserTextAdvancedFilter: "詳細フィルター",
+			virtualizationSimpleFilteringNotAllowed: "水平方向の仮想化が有効な場合、簡易のフィルタリング (フィルター行) はサポートされません。モードを「advanced」に設定するか、advancedModeEditorsVisible を無効にしてください。",
+			featureChooserNotReferenced: "機能選択スクリプトは参照されていません。このエラー メッセージを回避するには、ig.ui.grid.featurechooser.js ファイルを含むか、結合されたスクリプト ファイルを使用してください。"
+		}
+	});
+
+}(jQuery));

@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorkbookFormat" version="" isEnum="true">
+  <overview>
+    <description>Represents the various file formats in which a workbook can be saved.</description>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="excel2007" type="ig.excel.WorkbookFormat" isStatic="true" defValue="2">
+      <description>The Excel 2007 XML file format.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="excel2007MacroEnabled" type="ig.excel.WorkbookFormat" isStatic="true" defValue="3">
+      <description>The Excel 2007 Macro-Enabled XML file format.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="excel2007MacroEnabledTemplate" type="ig.excel.WorkbookFormat" isStatic="true" defValue="4">
+      <description>The Excel 2007 Macro-Enabled Template XML file format.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="excel2007Template" type="ig.excel.WorkbookFormat" isStatic="true" defValue="5">
+      <description>The Excel 2007 Template XML file format.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="excel97To2003" type="ig.excel.WorkbookFormat" isStatic="true" defValue="0">
+      <description>The Excel 97-2003 BIFF8 file format.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="excel97To2003Template" type="ig.excel.WorkbookFormat" isStatic="true" defValue="1">
+      <description>The Excel 97-2003 Template BIFF8 file format.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="strictOpenXml" type="ig.excel.WorkbookFormat" isStatic="true" defValue="6">
+      <description>The Strict Open XML file format (ISO/IEC 29500 Strict).</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

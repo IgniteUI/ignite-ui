@@ -1,0 +1,33 @@
+﻿@using Infragistics.Web.Mvc
+
+@{
+    ViewData["Title"] = "igLayoutManager Sample";
+}
+
+@section scripts {
+    <script>
+        $(function () {
+            $('#LayoutManager1').on("iglayoutmanageritemrendered", function (e, args) {
+                args.item.text(args.index);
+                args.item.css("background-color", "#2CBDF9");
+                args.item.css("color", "#FFF");
+                args.item.css("font-size", "20px");
+                args.item.css("padding", "5px 0 0 5px");
+            });
+        });
+    </script>
+}
+
+@(Html.Infragistics()
+    .Loader()
+    .ScriptPath(ViewData["igLoaderScriptPath"].ToString())
+    .CssPath(ViewData["igLoaderCssPath"].ToString())
+    .Render()
+)
+
+@(Html.Infragistics()
+    .LayoutManager()
+    .LayoutMode("flow")
+    .ItemCount(5)
+    .Render()
+)

@@ -1,0 +1,94 @@
+﻿<!DOCTYPE html> 
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Sample</title>
+	<script type="text/javascript" src="http://code.jquery.com/jquery-1.6.4.min.js"></script>
+    <script type="text/javascript" src="http://ajax.microsoft.com/ajax/jquery.templates/beta1/jquery.tmpl.js"></script>
+    <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.16/jquery-ui.min.js"></script>
+	
+	<!--CSS Debug-->
+    <link type="text/css" href="http://10.14.0.49/ig_ui11.2/themes/ig/jquery.ui.custom.css" rel="stylesheet" />
+    <link type="text/css" href="http://10.14.0.49/ig_ui11.2/themes/base/ig.ui.grid.css" rel="stylesheet" /> 
+	  <link type="text/css" href="http://10.14.0.49/ig_ui11.2/themes/base/ig.ui.combo.css" rel="stylesheet" /> 
+    <link type="text/css" href="http://10.14.0.49/ig_ui11.2/themes/base/ig.ui.shared.css" rel="stylesheet" /> 
+    <link type="text/css" href="http://10.14.0.49/ig_ui11.2/themes/base/ig.ui.editors.css" rel="stylesheet" />
+    <link type="text/css" href="http://10.14.0.49/ig_ui11.2/themes/base/jquery.ui.datepicker.css" rel="stylesheet" />
+    <link type="text/css" href="http://10.14.0.49/ig_ui11.2/themes/base/ig.ui.validator.css" rel="stylesheet" />
+	<!--JS Debug-->
+    <script type="text/javascript" src="http://10.14.0.49/ig_ui11.2/js/ig.util.js"></script>
+    <script type="text/javascript" src="http://10.14.0.49/ig_ui11.2/js/ig.dataSource.js"></script>
+    <script type="text/javascript" src="http://10.14.0.49/ig_ui11.2/js/i18n/igDataSource/ig.dataSource-en.js"></script>
+    <script type="text/javascript" src="http://10.14.0.49/ig_ui11.2/js/ig.ui.shared.js"></script>
+    <script type="text/javascript" src="http://10.14.0.49/ig_ui11.2/js/i18n/igGrid/ig.ui.grid-en.js"></script>
+    <script type="text/javascript" src="http://10.14.0.49/ig_ui11.2/js/ig.ui.grid.framework.js"></script>
+    <script type="text/javascript" src="http://10.14.0.49/ig_ui11.2/js/ig.ui.editors.js"></script>
+	<script type="text/javascript" src="http://10.14.0.49/ig_ui11.2/js/i18n/igGrid/ig.ui.grid.updating-en.js"></script>
+	<script type="text/javascript" src="http://10.14.0.49/ig_ui11.2/js/ig.ui.grid.updating.js"></script>
+	<script type="text/javascript" src="http://10.14.0.49/ig_ui11.2/js/ig.ui.grid.tooltips.js"></script>
+	<script type="text/javascript" src="http://10.14.0.49/ig_ui11.2/js/i18n/igGrid/ig.ui.grid.summaries-en.js"></script>
+	<script type="text/javascript" src="http://10.14.0.49/ig_ui11.2/js/ig.ui.grid.summaries.js"></script>
+	<script type="text/javascript" src="http://10.14.0.49/ig_ui11.2/js/i18n/igGrid/ig.ui.grid.sorting-en.js"></script>
+    <script type="text/javascript" src="http://10.14.0.49/ig_ui11.2/js/ig.ui.grid.sorting.js"></script>
+    <script type="text/javascript" src="http://10.14.0.49/ig_ui11.2/js/i18n/igGrid/ig.ui.grid.selection-en.js"></script>
+    <script type="text/javascript" src="http://10.14.0.49/ig_ui11.2/js/ig.ui.grid.selection.js"></script>
+	<script type="text/javascript" src="http://10.14.0.49/ig_ui11.2/js/ig.ui.grid.rowselectors.js"></script>
+	<script type="text/javascript" src="http://10.14.0.49/ig_ui11.2/js/ig.ui.grid.resizing.js"></script>
+	<script type="text/javascript" src="http://10.14.0.49/ig_ui11.2/js/i18n/igGrid/ig.ui.grid.paging-en.js"></script>
+    <script type="text/javascript" src="http://10.14.0.49/ig_ui11.2/js/ig.ui.grid.paging.js"></script>
+	<script type="text/javascript" src="http://10.14.0.49/ig_ui11.2/js/i18n/igGrid/ig.ui.grid.hiding-en.js"></script>
+    <script type="text/javascript" src="http://10.14.0.49/ig_ui11.2/js/ig.ui.grid.hiding.js"></script>
+	<script type="text/javascript" src="http://10.14.0.49/ig_ui11.2/js/ig.ui.grid.featurechooser.js"></script>
+	<script type="text/javascript" src="http://10.14.0.49/ig_ui11.2/js/i18n/igGrid/ig.ui.grid.filtering-en.js"></script>
+    <script type="text/javascript" src="http://10.14.0.49/ig_ui11.2/js/ig.ui.grid.filtering.js"></script>
+	<script type="text/javascript" src="http://10.14.0.49/ig_ui11.2/js/ig.ui.combo.js"></script>
+	
+	<script type="text/javascript" src="http://code.jquery.com/mobile/1.0/jquery.mobile-1.0.min.js"></script>
+	<script type="text/javascript" src="./jquery.mobile.scrollview.js"></script>
+	<script type="text/javascript" src="./modernizr.js"></script>
+	<link type="text/css" href="./jquery.mobile.scrollview.css" rel="stylesheet"></link>
+
+	<!--Data source-->
+	<script type="text/javascript" src="dataSource.js"></script>
+	
+    <script type="text/javascript">
+         $(document).ready(function() {
+			$("#div1").igGrid({
+				width: "500px",
+				autoGenerateColumns: true,
+				defaultColumnWidth: 200,
+				//height: "500px",
+				dataSource: namedData
+            });
+			
+			$("#combo1").igCombo({
+				dataSource: namedData,
+				textKey: "NationalIDNumber",
+				valueKey: "EmployeeID",
+				dropDownOpened: function (event, args) {
+					$(".ui-igcombo-list").scrollview();
+				}
+			});
+			// this is how we get transparent desktop & mobile support with different scrolling "UI" based on the platform
+			if (Modernizr.touch) {
+				$(document).find("[data-scroll]").each(function () {
+					var $this = $(this), scroll = $this.attr("data-scroll");
+					if (scroll === "true") {
+						$this.scrollview();
+					} else if (scroll === "x") {
+						$this.scrollview({direction: "x"});
+					} else {
+						$this.scrollview({direction: "y"});
+					}
+				});
+			}
+        });
+    </script>
+	<style type="text/css">
+
+	</style>
+</head>
+<body>
+	<table id="div1"></table>
+	<div id="combo1"></div>
+</body>
+</html>

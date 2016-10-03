@@ -1,0 +1,86 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.FormattedTextParagraphCollection" version="">
+  <overview>
+    <description><![CDATA[FormattedText の <a href="ig.excel.FormattedTextParagraph.html">FormattedTextParagraph</a> インスタンスのコレクション。]]></description>
+    <seealsos>
+      <seealso type="ig.excel.FormattedText" method="paragraphs" overloadId="0" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="add">
+      <description><![CDATA[指定されたテキストからなる段落を追加し、新たに追加された段落を表す <a href="ig.excel.FormattedTextParagraph.html">FormattedTextParagraph</a> を返します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="paragraphText" type="string" optional="false">この段落に含まれるテキスト。</param>
+      <returns returnType="ig.excel.FormattedTextParagraph">新たに追加された段落を表す FormattedTextParagraph。</returns>
+    </method>
+    <method name="clear">
+      <description>この書式付きテキストから段落をすべて削除します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="contains">
+      <description>指定した段落がコレクションに含まれているかどうかを調べます。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="paragraph" type="ig.excel.FormattedTextParagraph" optional="false">コレクションに含まれているかどうかを調べたい段落。</param>
+      <returns returnType="boolean">指定した段落がコレクションに含まれている場合は True、そうでない場合は False。</returns>
+    </method>
+    <method name="count">
+      <description>このコレクションに含まれる段落の数を取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="getEnumerator">
+      <description>すべての段落を繰り返し走査する列挙体を取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="indexOf">
+      <description>コレクション内における指定した段落の 0 から始まるインデックスを取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="paragraph" type="ig.excel.FormattedTextParagraph" optional="false">コレクションに含まれているかどうかを調べたい段落。</param>
+      <returns returnType="number">コレクション内における指定した段落の位置が 0 から始まるインデックスとして返されます。指定した段落がコレクション内に存在しない場合は -1 が返されます。</returns>
+    </method>
+    <method name="insert">
+      <description><![CDATA[指定されたテキストからなる段落を挿入し、新たに追加された段落を表す <a href="ig.excel.FormattedTextParagraph.html">FormattedTextParagraph</a> を返します。]]></description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">index が 0 未満、またはこのコレクションに含まれる段落の数を超える値です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">コレクション内での段落の挿入位置を表す 0 から始まるインデックス。</param>
+      <param name="paragraphText" type="string" optional="false">この段落に含まれるテキスト。</param>
+      <returns returnType="ig.excel.FormattedTextParagraph">新たに追加された段落を表す FormattedTextParagraph。</returns>
+    </method>
+    <method name="item">
+      <description>0 から始まるインデックスを指定して段落を取得します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">index が 0 未満、またはコレクションに含まれる段落数以上の値です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">取得する段落の 0 から始まるインデックス。</param>
+      <returns returnType="ig.excel.FormattedTextParagraph"><![CDATA[指定されたインデックスにある段落を表す <a href="ig.excel.FormattedTextParagraph.html">FormattedTextParagraph</a>。]]></returns>
+    </method>
+    <method name="remove">
+      <description>指定した段落をコレクションから削除します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="paragraph" type="ig.excel.FormattedTextParagraph" optional="false">コレクションから削除する段落。</param>
+      <returns returnType="boolean">指定した段落がコレクションに含まれている、あるいは削除された場合は True、そうでない場合は False。</returns>
+    </method>
+    <method name="removeAt">
+      <description>0 から始まるインデックス値によって段落の位置を指定し、その段落をコレクションから削除します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">index が 0 未満、またはコレクションに含まれる段落数以上の値です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">削除する段落の 0 から始まるインデックス。</param>
+    </method>
+  </methods>
+</class>

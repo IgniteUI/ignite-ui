@@ -1,0 +1,1446 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<widget name="ui.igRadialGauge" version="16.1.20161.156">
+  <overview>
+    <description><![CDATA[
+      <p>データの視覚化やダッシュボードにラジアルゲージを使用し、リッチなスタイルと対話機能を KPI で実現できます。パワフルな円形および半円形のゲージは、時計を使用したダッシュボード、自動車ダッシュボード、航空機コックピットなどを表示することが可能です。Ignite UI ラジアル ゲージは、NucliOS (ネイティブ iOS) および XAML (WPF および Silverlight) のゲージと互換性があり、複数プラットフォームでのビジュアルおよび機能のパリティを提供します。</p>
+      <p>以下のコード スニペットは、igRadialGauge を初期化する方法を示します。</p>
+
+     igRadialGauge コントロールの必要なスクリプトおよびテーマを参照する方法については、
+      <a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources">「Ignite UI で JavaScript リソースを使用する」</a> および <a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming">Ignite UI のスタイル設定とテーマ</a>を参照してください。<p></p>
+
+      ]]></description>
+    <screenshot src="images/radial-api1.png" />
+    <codeSamples><![CDATA[
+    <!doctype html>
+<html>
+<head>
+    <!-- Infragistics Combined CSS -->
+    <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+    <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Combined Scripts -->
+    <script src="js/infragistics.core.js" type="text/javascript"></script>
+    <script src="js/infragistics.dv.js" type="text/javascript"></script>
+</head>
+<body>
+<div id="radialgauge"></div>
+
+    <script>
+
+        $(function () {
+            $("#radialgauge").igRadialGauge({
+                    height: "500px",
+                    width: "500px",
+                    minimumValue: "0",
+                    maximumValue: "10",
+                    value: "10",
+
+                    //Scale Settings
+                    scaleStartAngle: "180",
+                    scaleEndAngle: "0",
+                    scaleBrush: "transparent",
+                    
+                    //Backing Settings
+                    backingShape: "fitted",
+                    backingOutline: "rgba(22, 169, 231, 1)",
+                    backingBrush: "rgba(224, 224, 224, 1)",
+                   
+                    transitionDuration: "3000",
+
+                    //Needle Settings
+                    needleShape: "needle",
+                    needlePivotShape: "circleOverlay",
+                    needleEndExtent: "0.55",
+                    needlePointFeatureExtent: "0.3",
+                    needlePivotWidthRatio: "0.2",
+
+                    //TickMark Settings
+                    tickBrush: "rgba(160, 160, 160, 1)",
+                    minorTickBrush: "gray",
+
+                    //Label Settings
+                    labelExtent: "0.7"
+                    
+                });
+
+                $("#radialgauge").igRadialGauge("option", "ranges", [{ name: "range1", remove: true }]);
+                $("#radialgauge").igRadialGauge("option", "ranges", [{ name: "range2", remove: true }]);
+                $("#radialgauge").igRadialGauge("option", "ranges", [{ name: "range3", remove: true }]);
+
+                $("#radialgauge").igRadialGauge("option", "ranges", [{
+                    name: "range1",
+                    brush: "rgba(164, 189, 41, 1)",
+                    startValue: "0",
+                    endValue: "3",
+                    outerStartExtent: "0.6",
+                    outerEndExtent: "0.63"
+                }, {
+                    name: "range2",
+                    brush: "rgba(253, 189, 72, 1)",
+                    startValue: "3",
+                    endValue: "7",
+                    outerStartExtent: "0.63",
+                    outerEndExtent: "0.66"
+                }, {
+                    name: "range3",
+                    brush: "rgba(211, 64, 75, 1)",
+                    startValue: "7",
+                    endValue: "10",
+                    outerStartExtent: "0.66",
+                    outerEndExtent: "0.69"
+                }]);
+            }
+                ]                
+            });
+        });
+    </script>
+</body>
+</html>
+
+    ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      <link title="API の使用" src="http://jp.igniteui.com/radial-gauge/api-usage" />
+      <link title="針のドラッグ" src="http://jp.igniteui.com/radial-gauge/drag-needle" />
+      <link title="ゲージ針" src="http://jp.igniteui.com/radial-gauge/gauge-needle" />
+      <link title="ラベル設定" src="http://jp.igniteui.com/radial-gauge/label-settings" />
+      <link title="Motion Framework" src="http://jp.igniteui.com/radial-gauge/motion-framework" />
+      <link title="範囲" src="http://jp.igniteui.com/radial-gauge/range" />
+      <link title="スケールの設定" src="http://jp.igniteui.com/radial-gauge/scale-settings" />
+      <link title="目盛り" src="http://jp.igniteui.com/radial-gauge/tickmarks" />
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      <link title="ラジアル ゲージの概要" src="http://jp.igniteui.com/help/igradialgauge-igradialgauge-overview" />
+      <link title="ラジアル ゲージを使用した作業の開始" src="http://jp.igniteui.com/help/igradialgauge-getting-started-with-xamradialgauge" />
+      <link title="背景の構成" src="http://jp.igniteui.com/help/igradialgauge-configuring-the-backing" />
+      <link title="ラベルの構成" src="http://jp.igniteui.com/help/igradialgauge-configuring-labels" />
+      <link title="針の構成" src="http://jp.igniteui.com/help/igradialgauge-configuring-needles" />
+      <link title="範囲の構成" src="http://jp.igniteui.com/help/igradialgauge-configuring-ranges" />
+      <link title="スケールの構成" src="http://jp.igniteui.com/help/igradialgauge-configuring-the-scales" />
+      <link title="目盛りの構成" src="http://jp.igniteui.com/help/igradialgauge-configuring-tick-marks" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.8.3.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.dv.simple.core.js</dependency>
+    <dependency>infragistics.gauge_radialgauge.js</dependency>
+  </dependencies>
+  <options>
+    <option name="backingBrush" type="string" defValue="null">
+      <description>ゲージのバッキングを塗りつぶすために使用するブラシを取得または設定します。</description>
+      <codeSamples><![CDATA[  //Initialize
+        $(".selector").igRadialGauge({
+            backingBrush: "rgba(236, 237, 239, 1)"
+        });
+        
+        //Get
+        var backBrush = $(".selector").igRadialGauge("option", "backingBrush");
+
+        //Set
+        $(".selector").igRadialGauge("option", "backingBrush", [ "#ff0000", "#ffff00", "#00ffff" ]); ]]></codeSamples>
+    </option>
+    <option name="backingCornerRadius" type="number" defValue="4">
+      <description>フィット スケール バッキングに使用する角丸の半径を取得または設定します。</description>
+      <codeSamples><![CDATA[  //Initialize
+        $(".selector").igRadialGauge({
+            backingCornerRadius: "0.4"
+        });
+        
+        //Get
+        var backCornerRadius = $(".selector").igRadialGauge("option", "backingCornerRadius");
+
+        //Set
+        $(".selector").igRadialGauge("option", "backingCornerRadius", "0.4"); ]]></codeSamples>
+    </option>
+    <option name="backingInnerExtent" type="number" defValue="0.12">
+      <description>ゲージ バッキングの内部範囲を取得または設定します。</description>
+      <codeSamples><![CDATA[ //Initialize
+        $(".selector").igRadialGauge({
+            backingInnerExtent: "0.4"
+        });
+        
+        //Get
+        var backInnerExtent = $(".selector").igRadialGauge("option", "backingInnerExtent");
+
+        //Set
+        $(".selector").igRadialGauge("option", "backingInnerExtent", "0.4"); ]]></codeSamples>
+    </option>
+    <option name="backingOuterExtent" type="number" defValue="0.82">
+      <description>ゲージ バッキングの外側の範囲を取得または設定します。</description>
+      <codeSamples><![CDATA[  //Initialize
+        $(".selector").igRadialGauge({
+            backingOuterExtent: "0.4"
+        });
+        
+        //Get
+        var backOuterExtent = $(".selector").igRadialGauge("option", "backingOuterExtent");
+
+        //Set
+        $(".selector").igRadialGauge("option", "backingOuterExtent", "0.4");]]></codeSamples>
+    </option>
+    <option name="backingOutline" type="string" defValue="null">
+      <description>バッキングのアウトラインを使用するブラシを取得または設定します。</description>
+      <codeSamples><![CDATA[  //Initialize
+        $(".selector").igRadialGauge({
+            backingOutline: "rgba(236, 237, 239, 1)"
+        });
+        
+        //Get
+        var backOutline = $(".selector").igRadialGauge("option", "backingOutline");
+
+        //Set
+        $(".selector").igRadialGauge("option", "backingOutline", [ "#ff0000", "#ffff00", "#00ffff" ]); ]]></codeSamples>
+    </option>
+    <option name="backingOversweep" type="number" defValue="3">
+      <description>フィットで表示する場合にバッキングに適用するオーバースィープ度数を取得または設定します。0 以上の値でなければなりません。</description>
+      <codeSamples><![CDATA[ //Initialize
+        $(".selector").igRadialGauge({
+            backingOversweep: "20"
+        });
+        
+        //Get
+        var backOversweep = $(".selector").igRadialGauge("option", "backingOversweep");
+
+        //Set
+        $(".selector").igRadialGauge("option", "backingOversweep", "20"); ]]></codeSamples>
+    </option>
+    <option name="backingShape" type="enumeration" defValue="circular">
+      <choices>
+        <choice name="circular" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="fitted" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>ゲージのバッキングに使用する図形のタイプを取得または設定します。</description>
+      <codeSamples><![CDATA[ //Initialize
+        $(".selector").igRadialGauge({
+            backingShape: "fitted"
+        });
+        
+        //Get
+        var backShape = $(".selector").igRadialGauge("option", "backingShape");
+
+        //Set
+        $(".selector").igRadialGauge("option", "backingShape", "20"); ]]></codeSamples>
+    </option>
+    <option name="backingStrokeThickness" type="number" defValue="12">
+      <description>バッキング アウトラインのストロークの太さを取得または設定します。</description>
+      <codeSamples><![CDATA[ //Initialize
+        $(".selector").igRadialGauge({
+            backingStrokeThickness: "1"
+        });
+        
+        //Get
+        var backStrokeThickness = $(".selector").igRadialGauge("option", "backingStrokeThickness");
+
+        //Set
+        $(".selector").igRadialGauge("option", "backingStrokeThickness", "1"); ]]></codeSamples>
+    </option>
+    <option name="centerX" type="number" defValue="0.5">
+      <description>値範囲 0 から 1 でゲージの中心の x 位置を取得または設定します。</description>
+      <codeSamples><![CDATA[ //Initialize
+        $(".selector").igRadialGauge({
+            centerX: "0.5"
+        });
+        
+        //Get
+        var cenX = $(".selector").igRadialGauge("option", "centerX");
+
+        //Set
+        $(".selector").igRadialGauge("option", "centerX", "0.5"); ]]></codeSamples>
+    </option>
+    <option name="centerY" type="number" defValue="0.5">
+      <description>値範囲 0 から 1 でゲージの中心の y 位置を取得または設定します。</description>
+      <codeSamples><![CDATA[//Initialize
+        $(".selector").igRadialGauge({
+            centerY: "0.8"
+        });
+        
+        //Get
+        var cenY = $(".selector").igRadialGauge("option", "centerY");
+
+        //Set
+        $(".selector").igRadialGauge("option", "centerY", "0.8");  ]]></codeSamples>
+    </option>
+    <option name="duplicateLabelOmissionStrategy" type="enumeration" defValue="omitLast">
+      <choices>
+        <choice name="omitLast" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="omitFirst" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="omitNeither" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="omitBoth" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>最初と最後のラベルが同じ値の場合、ラベルを省いて使用する方法を取得または設定します。</description>
+      <codeSamples><![CDATA[ //Initialize
+        $(".selector").igRadialGauge({
+            duplicateLabelOmissionStrategy: "omitLast"
+        });
+        
+        //Get
+        var dupLabelOmissionStrategy = $(".selector").igRadialGauge("option", "duplicateLabelOmissionStrategy");
+
+        //Set
+        $(".selector").igRadialGauge("option", "duplicateLabelOmissionStrategy", "omitLast"); ]]></codeSamples>
+    </option>
+    <option name="font" type="object" defValue="null">
+      <codeSamples><![CDATA[ //Initialize
+        $(".selector").igRadialGauge({
+            font: "rgba(236, 237, 239, 1)"
+        });
+        
+        //Get
+        var gaugeFont = $(".selector").igRadialGauge("option", "font");
+
+        //Set
+        $(".selector").igRadialGauge("option", "font", [ "#ff0000", "#ffff00", "#00ffff" ]);  ]]></codeSamples>
+    </option>
+    <option name="fontBrush" type="string" defValue="null">
+      <description>ラベル フォントを使用するためのブラシを取得または設定します。</description>
+      <codeSamples><![CDATA[ //Initialize
+        $(".selector").igRadialGauge({
+            fontBrush: "rgba(236, 237, 239, 1)"
+        });
+        
+        //Get
+        var gaugeFontBrush = $(".selector").igRadialGauge("option", "fontBrush");
+
+        //Set
+        $(".selector").igRadialGauge("option", "fontBrush", [ "#ff0000", "#ffff00", "#00ffff" ]);  ]]></codeSamples>
+    </option>
+    <option name="height" type="enumeration" defValue="null">
+      <choices>
+        <type name="string">
+          <description>ウィジェットの高さはピクセル (px) およびパーセント (%) で設定できます (%)。</description>
+        </type>
+        <type name="number">
+          <description>ウィジェットの高さは数値として設定できます。</description>
+        </type>
+      </choices>
+      <description>ゲージの高さ。ピクセル、文字列 (px)、またはパーセンテージ (%) で数字として設定できます。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="interval" type="number" defValue="0">
+      <description>スケールに使用する間隔を取得または設定します。</description>
+      <codeSamples><![CDATA[ //Initialize
+        $(".selector").igRadialGauge({
+            interval: "1"
+        });
+        
+        //Get
+        var gaugeInterval = $(".selector").igRadialGauge("option", "gaugeInterval");
+
+        //Set
+        $(".selector").igRadialGauge("option", "gaugeInterval", "1"); ]]></codeSamples>
+    </option>
+    <option name="isNeedleDraggingConstrained" type="bool" defValue="true">
+      <description>ドラッグ操作で針が最小値と最大値の間の範囲に制約されるかどうかを取得または設定します。</description>
+      <codeSamples>
+        <![CDATA[ // Initialize
+        $(".selector").igRadialGauge({
+            isNeedleDraggingConstrained: true
+        });
+
+        // Get
+        var isDraggingEnabled = $(".selector").igRadialGauge("option", "isNeedleDraggingConstrained");
+
+        // Set
+        $(".selector").igRadialGauge("option", "isNeedleDraggingConstrained", true);
+      ]]>
+      </codeSamples>
+    </option>
+    <option name="isNeedleDraggingEnabled" type="bool" defValue="false">
+      <description>針のドラッグが有効かどうかを取得または設定します。</description>
+      <codeSamples>
+        <![CDATA[ // Initialize
+        $(".selector").igRadialGauge({
+            isNeedleDraggingEnabled: true
+        });
+
+        // Get
+        var isDraggingEnabled = $(".selector").igRadialGauge("option", "isNeedleDraggingEnabled");
+
+        // Set
+        $(".selector").igRadialGauge("option", "isNeedleDraggingEnabled", true); ]]>
+      </codeSamples>
+    </option>
+    <option name="labelExtent" type="number" defValue="0.65">
+      <description>ゲージの中心から計測される、0 から 1 の値でラベルを置く位置を取得または設定します。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、標準のゲージの半径より拡張できます。</description>
+      <codeSamples><![CDATA[ //Initialize
+        $(".selector").igRadialGauge({
+            labelExtent: "0.5"
+        });
+        
+        //Get
+        var gaugeLabelExtent = $(".selector").igRadialGauge("option", "labelExtent");
+
+        //Set
+        $(".selector").igRadialGauge("option", "labelExtent", "0.5"); ]]></codeSamples>
+    </option>
+    <option name="labelInterval" type="number" defValue="0">
+      <description>ラベルの描画に使用する間隔を取得または設定します。このデフォルトは、スケールの目盛と同じ間隔です。</description>
+      <codeSamples><![CDATA[//Initialize
+        $(".selector").igRadialGauge({
+            labelInterval: "1"
+        });
+        
+        //Get
+        var gaugeLabelInterval = $(".selector").igRadialGauge("option", "labelInterval");
+
+        //Set
+        $(".selector").igRadialGauge("option", "backingShape", "20");  ]]></codeSamples>
+    </option>
+    <option name="maximumValue" type="number" defValue="100">
+      <description>スケールの最大値を取得または設定します。</description>
+      <codeSamples><![CDATA[ //Initialize
+        $(".selector").igRadialGauge({
+            maximumValue: "100"
+        });
+        
+        //Get
+        var maxValue = $(".selector").igRadialGauge("option", "maximumValue");
+
+        //Set
+        $(".selector").igRadialGauge("option", "maximumValue", "100"); ]]></codeSamples>
+    </option>
+    <option name="minimumValue" type="number" defValue="0">
+      <description>スケールの最小値を取得または設定します。</description>
+      <codeSamples><![CDATA[ //Initialize
+        $(".selector").igRadialGauge({
+            minimumValue: "0"
+        });
+        
+        //Get
+        var minValue = $(".selector").igRadialGauge("option", "minimumValue");
+
+        //Set
+        $(".selector").igRadialGauge("option", "minimumValue", "0"); ]]></codeSamples>
+    </option>
+    <option name="minorTickBrush" type="string" defValue="null">
+      <description>副目盛に使用するブラシを取得または設定します。</description>
+      <codeSamples><![CDATA[ //Initialize
+        $(".selector").igRadialGauge({
+            minorTickBrush: "rgba(236, 237, 239, 1)"
+        });
+        
+        //Get
+        var minTickBrush = $(".selector").igRadialGauge("option", "minorTickBrush");
+
+        //Set
+        $(".selector").igRadialGauge("option", "minorTickBrush", [ "#ff0000", "#ffff00", "#00ffff" ]);  ]]></codeSamples>
+    </option>
+    <option name="minorTickCount" type="number" defValue="3">
+      <description>2 つの主要目盛間の補助目盛の数を取得または設定します。</description>
+      <codeSamples><![CDATA[//Initialize
+        $(".selector").igRadialGauge({
+            minorTickCount: "1"
+        });
+        
+        //Get
+        var minTickCount = $(".selector").igRadialGauge("option", "minorTickCount");
+
+        //Set
+        $(".selector").igRadialGauge("option", "minorTickCount", "1");  ]]></codeSamples>
+    </option>
+    <option name="minorTickEndExtent" type="number" defValue="0.57">
+      <description>ゲージの中心から計測される、0 から 1 の値で副目盛の描画を終了する位置を取得または設定します。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、標準のゲージの半径より拡張できます。</description>
+      <codeSamples><![CDATA[ //Initialize
+        $(".selector").igRadialGauge({
+            minorTickEndExtent: "0.5"
+        });
+        
+        //Get
+        var minTickEndExtent = $(".selector").igRadialGauge("option", "minorTickEndExtent");
+
+        //Set
+        $(".selector").igRadialGauge("option", "minorTickEndExtent", "0.5"); ]]></codeSamples>
+    </option>
+    <option name="minorTickStartExtent" type="number" defValue="0.54">
+      <description>ゲージの中心から計測される、0 から 1 の値で副目盛の描画を開始する位置を取得または設定します。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、標準のゲージの半径より拡張できます。</description>
+      <codeSamples><![CDATA[ //Initialize
+        $(".selector").igRadialGauge({
+            minorTickStartExtent: "0.5"
+        });
+        
+        //Get
+        var minTickStartExtent = $(".selector").igRadialGauge("option", "minorTickStartExtent");
+
+        //Set
+        $(".selector").igRadialGauge("option", "minorTickStartExtent", "0.5"); ]]></codeSamples>
+    </option>
+    <option name="minorTickStrokeThickness" type="number" defValue="2">
+      <description>副メモリを描画がする際に使用するストロークの太さを取得または設定します。</description>
+      <codeSamples><![CDATA[ //Initialize
+        $(".selector").igRadialGauge({
+            minorTickStrokeThickness: "1"
+        });
+        
+        //Get
+        var minTickStrokeThickness = $(".selector").igRadialGauge("option", "minorTickStrokeThickness");
+
+        //Set
+        $(".selector").igRadialGauge("option", "minorTickStrokeThickness", "1"); ]]></codeSamples>
+    </option>
+    <option name="needleBaseFeatureExtent" type="number" defValue="0">
+      <description>0 から 1 の値でベース (bulb など) に最も近い機能の範囲を取得または設定します。注: このプロパティでは、一部の針の形のみ優先されます。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、標準のゲージの半径より拡張できます。</description>
+      <codeSamples><![CDATA[ //Initialize
+        $(".selector").igRadialGauge({
+            needleBaseFeatureExtent: "0.5"
+        });
+        
+        //Get
+        var gaugeNeedleBaseFeatureExtent = $(".selector").igRadialGauge("option", "needleBaseFeatureExtent");
+
+        //Set
+        $(".selector").igRadialGauge("option", "needleBaseFeatureExtent", "0.5"); ]]></codeSamples>
+    </option>
+    <option name="needleBaseFeatureWidthRatio" type="number" defValue="0">
+      <description>0 から 1 の値でベース (bulb など) に最も近い機能で針の幅を取得または設定します。注: このプロパティでは、一部の針の形のみ優先されます。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、標準のゲージの半径より拡張できます。</description>
+      <codeSamples><![CDATA[ //Initialize
+        $(".selector").igRadialGauge({
+            needleBaseFeatureWidthRatio: "0.5"
+        });
+        
+        //Get
+        var gaugeNeedleBaseFeatureWidthRatio = $(".selector").igRadialGauge("option", "needleBaseFeatureWidthRatio");
+
+        //Set
+        $(".selector").igRadialGauge("option", "needleBaseFeatureWidthRatio", "0.5"); ]]></codeSamples>
+    </option>
+    <option name="needleBrush" type="string" defValue="null">
+      <description>針の塗りつぶしを描画する際に使用するブラシを取得または設定します。</description>
+      <codeSamples><![CDATA[ //Initialize
+        $(".selector").igRadialGauge({
+            needleBrush: "rgba(236, 237, 239, 1)"
+        });
+        
+        //Get
+        var gaugeNeedleBrush = $(".selector").igRadialGauge("option", "needleBrush");
+
+        //Set
+        $(".selector").igRadialGauge("option", "needleBrush", [ "#ff0000", "#ffff00", "#00ffff" ]);  ]]></codeSamples>
+    </option>
+    <option name="needleEndExtent" type="number" defValue="0">
+      <description>ゲージの中心から測定される、針の描画を終了する範囲 ( -1 から 1) を取得または設定します。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、標準のゲージの半径より拡張できます。</description>
+      <codeSamples><![CDATA[ //Initialize
+        $(".selector").igRadialGauge({
+            needleEndExtent: "0.5"
+        });
+        
+        //Get
+        var gaugeNeedleEndExtent = $(".selector").igRadialGauge("option", "needleEndExtent");
+
+        //Set
+        $(".selector").igRadialGauge("option", "needleEndExtent", "0.5"); ]]></codeSamples>
+    </option>
+    <option name="needleEndWidthRatio" type="number" defValue="0">
+      <description>(0 から 1) 値を使用するそのポイントの針の幅を取得または設定します。注: このプロパティでは、一部の針の形のみ優先されます。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、標準のゲージの半径より拡張できます。</description>
+      <codeSamples><![CDATA[ //Initialize
+        $(".selector").igRadialGauge({
+            needleEndWidthRatio: "0.5"
+        });
+        
+        //Get
+        var gaugeNeedleEndWidthRatio = $(".selector").igRadialGauge("option", "needleEndWidthRatio");
+
+        //Set
+        $(".selector").igRadialGauge("option", "needleEndWidthRatio", "0.5"); ]]></codeSamples>
+    </option>
+    <option name="needleOutline" type="string" defValue="null">
+      <description>針のアウトラインを描画する際に使用するブラシを取得または設定します。</description>
+      <codeSamples><![CDATA[ //Initialize
+        $(".selector").igRadialGauge({
+            needleOutline: "rgba(236, 237, 239, 1)"
+        });
+        
+        //Get
+        var gaugeNeedleOutline = $(".selector").igRadialGauge("option", "needleOutline");
+
+        //Set
+        $(".selector").igRadialGauge("option", "needleOutline", [ "#ff0000", "#ffff00", "#00ffff" ]);  ]]></codeSamples>
+    </option>
+    <option name="needlePivotBrush" type="string" defValue="null">
+      <description>針キャップを塗りつぶすために使用するブラシを取得または設定します。注: 特定のキャップの形のみに適用されます。</description>
+      <codeSamples><![CDATA[ //Initialize
+        $(".selector").igRadialGauge({
+            needlePivotBrush: "rgba(236, 237, 239, 1)"
+        });
+        
+        //Get
+        var gaugeNeedlePivotBrush = $(".selector").igRadialGauge("option", "needlePivotBrush");
+
+        //Set
+        $(".selector").igRadialGauge("option", "needlePivotBrush", [ "#ff0000", "#ffff00", "#00ffff" ]);  ]]></codeSamples>
+    </option>
+    <option name="needlePivotInnerWidthRatio" type="number" defValue="0">
+      <description>0 から 1 の値で針キャップ内側の切り抜きセクションの幅を取得または設定します。注: 切抜きセクションのある針にキャップを設定した場合のみ効果があります。</description>
+      <codeSamples><![CDATA[ //Initialize
+        $(".selector").igRadialGauge({
+            needlePivotInnerWidthRatio: "0.5"
+        });
+        
+        //Get
+        var gaugeNeedlePivotInnerWidthRatio = $(".selector").igRadialGauge("option", "needlePivotInnerWidthRatio");
+
+        //Set
+        $(".selector").igRadialGauge("option", "needlePivotInnerWidthRatio", "0.5"); ]]></codeSamples>
+    </option>
+    <option name="needlePivotOutline" type="string" defValue="null">
+      <description>針キャップのアウトラインに使用するブラシを取得または設定します。</description>
+      <codeSamples><![CDATA[  //Initialize
+        $(".selector").igRadialGauge({
+            needlePivotOutline: "rgba(236, 237, 239, 1)"
+        });
+        
+        //Get
+        var gaugeNeedlePivotOutline = $(".selector").igRadialGauge("option", "needlePivotOutline");
+
+        //Set
+        $(".selector").igRadialGauge("option", "needlePivotOutline", [ "#ff0000", "#ffff00", "#00ffff" ]); ]]></codeSamples>
+    </option>
+    <option name="needlePivotShape" type="enumeration" defValue="circleOverlay">
+      <choices>
+        <choice name="none" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="circle" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="circleWithHole" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="circleOverlay" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="circleOverlayWithHole" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="circleUnderlay" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="circleUnderlayWithHole" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>針キャップに使用する図形を取得または設定します。</description>
+      <codeSamples><![CDATA[ //Initialize
+        $(".selector").igRadialGauge({
+            needlePivotShape: "circle"
+        });
+        
+        //Get
+        var gaugeNeedlePivotShape = $(".selector").igRadialGauge("option", "needlePivotShape");
+
+        //Set
+        $(".selector").igRadialGauge("option", "needlePivotShape", "circle"); ]]></codeSamples>
+    </option>
+    <option name="needlePivotStrokeThickness" type="number" defValue="1">
+      <description>針キャップのアウトラインに使用するストロークの太さを取得または設定します。</description>
+      <codeSamples><![CDATA[ //Initialize
+        $(".selector").igRadialGauge({
+            needlePivotStrokeThickness: "2"
+        });
+        
+        //Get
+        var gaugeNeedlePivotStrokeThicknesso = $(".selector").igRadialGauge("option", "needlePivotStrokeThickness");
+
+        //Set
+        $(".selector").igRadialGauge("option", "needlePivotStrokeThickness", "2"); ]]></codeSamples>
+    </option>
+    <option name="needlePivotWidthRatio" type="number" defValue="0">
+      <description>0 から 1 の値を使用する針のキャップ幅を取得または設定します。注: 針にキャップを設定する場合のみ効果があります。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、標準のゲージの半径より拡張できます。</description>
+      <codeSamples><![CDATA[//Initialize
+        $(".selector").igRadialGauge({
+            needlePivotWidthRatio: "0.5"
+        });
+        
+        //Get
+        var gaugeNeedlePivotWidthRatio = $(".selector").igRadialGauge("option", "needlePivotWidthRatio");
+
+        //Set
+        $(".selector").igRadialGauge("option", "needlePivotWidthRatio", "0.5");  ]]></codeSamples>
+    </option>
+    <option name="needlePointFeatureExtent" type="number" defValue="0">
+      <description>-1 から 1 の値でポイント (針のテーパリング ポイントなど) に最も近い機能の範囲を取得または設定します。注: このプロパティでは、一部の針の形のみ優先されます。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、標準のゲージの半径より拡張できます。</description>
+      <codeSamples><![CDATA[ //Initialize
+        $(".selector").igRadialGauge({
+            needlePointFeatureExtent: "0.5"
+        });
+        
+        //Get
+        var gaugeNeedlePointFeatureExtent = $(".selector").igRadialGauge("option", "needlePointFeatureExtent");
+
+        //Set
+        $(".selector").igRadialGauge("option", "needlePointFeatureExtent", "0.5"); ]]></codeSamples>
+    </option>
+    <option name="needlePointFeatureWidthRatio" type="number" defValue="0">
+      <description>0 から 1 の値でポイント (針のテーパリング ポイントなど) に最も近い機能で針の幅を取得または設定します。注: このプロパティでは、一部の針の形のみ優先されます。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、標準のゲージの半径より拡張できます。</description>
+      <codeSamples><![CDATA[ //Initialize
+        $(".selector").igRadialGauge({
+            needlePointFeatureWidthRatio: "0.5"
+        });
+        
+        //Get
+        var gaugeNeedlePointFeatureWidthRatio = $(".selector").igRadialGauge("option", "needlePointFeatureWidthRatio");
+
+        //Set
+        $(".selector").igRadialGauge("option", "needlePointFeatureWidthRatio", "0.5"); ]]></codeSamples>
+    </option>
+    <option name="needleShape" type="enumeration" defValue="needle">
+      <choices>
+        <choice name="none" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="rectangle" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="triangle" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="needle" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="trapezoid" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="rectangleWithBulb" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="triangleWithBulb" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="needleWithBulb" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="trapezoidWithBulb" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>オプション数から針を描画する際に使用するための図形を取得または設定します。</description>
+      <codeSamples><![CDATA[ //Initialize
+        $(".selector").igRadialGauge({
+            needleShape: "trapezoidWithBulb"
+        });
+        
+        //Get
+        var gaugeNeedleShape = $(".selector").igRadialGauge("option", "needleShape");
+
+        //Set
+        $(".selector").igRadialGauge("option", "needleShape", "trapezoidWithBulb"); ]]></codeSamples>
+    </option>
+    <option name="needleStartExtent" type="number" defValue="0">
+      <description>ゲージの中心から測定される、針の描画を開始する範囲 ( -1 から 1) を取得または設定します。 <![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、標準のゲージの半径より拡張できます。</description>
+      <codeSamples><![CDATA[ //Initialize
+        $(".selector").igRadialGauge({
+            needleStartExtent: "0.5"
+        });
+        
+        //Get
+        var gaugeNeedleStartExtent = $(".selector").igRadialGauge("option", "needleStartExtent");
+
+        //Set
+        $(".selector").igRadialGauge("option", "needleStartExtent", "0.5"); ]]></codeSamples>
+    </option>
+    <option name="needleStartWidthRatio" type="number" defValue="0">
+      <description>(0 から 1) 値を使用するそのポイントの針の幅を取得または設定します。注: このプロパティでは、一部の針の形のみ優先されます。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、標準のゲージの半径より拡張できます。</description>
+      <codeSamples><![CDATA[ //Initialize
+        $(".selector").igRadialGauge({
+            needleStartWidthRatio: "0.5"
+        });
+        
+        //Get
+        var gaugeNeedleStartWidthRatio = $(".selector").igRadialGauge("option", "needleStartWidthRatio");
+
+        //Set
+        $(".selector").igRadialGauge("option", "needleStartWidthRatio", "0.5"); ]]></codeSamples>
+    </option>
+    <option name="needleStrokeThickness" type="number" defValue="1">
+      <description>針のアウトラインのストロークの太さを取得または設定します。</description>
+      <codeSamples><![CDATA[ //Initialize
+        $(".selector").igRadialGauge({
+            needleStrokeThickness: "2"
+        });
+        
+        //Get
+        var gaugeNeedleStrokeThickness = $(".selector").igRadialGauge("option", "needleStrokeThickness");
+
+        //Set
+        $(".selector").igRadialGauge("option", "needleStrokeThickness", "2"); ]]></codeSamples>
+    </option>
+    <option name="pixelScalingRatio" type="number" defValue="0">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="radiusMultiplier" type="number" defValue="1">
+      <description>ゲージの標準範囲に適用する倍数因子を取得または設定します。 <![CDATA[<br/>]]>	このゲージの半径は、コントロールの最小の幅と高さを 2.0 で割った値によって定義されます。 <![CDATA[<br/>]]>	値に倍数因子を取り入れます。</description>
+      <codeSamples><![CDATA[ //Initialize
+        $(".selector").igRadialGauge({
+            radiusMultiplier: "0.5"
+        });
+        
+        //Get
+        var gaugeRadiusMultiplier = $(".selector").igRadialGauge("option", "radiusMultiplier");
+
+        //Set
+        $(".selector").igRadialGauge("option", "radiusMultiplier", "0.5"); ]]></codeSamples>
+    </option>
+    <option name="rangeBrushes" type="object" defValue="null">
+      <description>ゲージ範囲のパレットとして使用されるブラシのコレクションを取得または設定します。<![CDATA[<br/>]]>	提供された値は、css 色文字列またはグラデーションを定義する JavaScript オブジェクトの配列である必要があります。最初の要素は、コレクションの補間モードを指定する RGB または HSV の文字列に設定するオプションがあります。</description>
+      <codeSamples><![CDATA[ 
+     // Initialize
+     $(".selector").igRadialGauge({
+        rangeBrushes: ["#164F6D", "green", "#AF3", "yellow"],
+     });
+ 
+     // Get
+     var rangeBrushes = $(".selector").igRadialGauge("option", "rangeBrushes");
+ 
+     // Set
+     $(".selector").igRadialGauge("option", "rangeBrushes", ["#164F6D", "green", "#AF3", "yellow"]);
+
+      ]]></codeSamples>
+    </option>
+    <option name="rangeOutlines" type="object" defValue="null">
+      <description>ゲージ アウトラインのパレットとして使用されるブラシのコレクションを取得または設定します。<![CDATA[<br/>]]>	提供された値は、css 色文字列またはグラデーションを定義する JavaScript オブジェクトの配列である必要があります。最初の要素は、コレクションの補間モードを指定する RGB または HSV の文字列に設定するオプションがあります。</description>
+      <codeSamples><![CDATA[ 
+      // Initialize
+      $(".selector").igRadialGauge({
+         rangeOutlines: ["#164F6D", "green", "#AF3", "yellow"],
+      });
+ 
+      // Get
+      var rangeOutlines = $(".selector").igRadialGauge("option", "rangeOutlines");
+ 
+      // Set
+     $(".selector").igRadialGauge("option", "rangeOutlines", ["#164F6D", "green", "#AF3", "yellow"]);
+
+]]></codeSamples>
+    </option>
+    <option name="ranges" type="array" elementType="object" defValue="[]">
+      <description>リニア ゲージで描画するためのスケールの範囲を取得または設定します。</description>
+      <codeSamples><![CDATA[//Initialize
+        $(".selector").igRadialGauge({
+            ranges: [
+              { name: "range1", brush: "rgba(164, 189, 41, 1)", startValue: "0", endValue: "3", outerStartExtent: "0.6", outerEndExtent: "0.63" },
+              { name: "range2", brush: "rgba(253, 189, 72, 1)", startValue: "3", endValue: "7", outerStartExtent: "0.63", outerEndExtent: "0.66" },
+              { name: "range3", brush: "rgba(211, 64, 75, 1)",  startValue: "7", endValue: "10", outerStartExtent: "0.66", outerEndExtent: "0.69" }
+          ]            
+      });
+ 
+      //Get
+      var gaugeRanges = $(".selector").igRadialGauge("option", "ranges");
+      
+      //Set
+      $(".selector").igRadialGauge("option", "ranges", [{ name: "range1", startValue: "0" }]); ]]></codeSamples>
+      <children>
+        <option name="brush" type="string" defValue="null">
+          <description>範囲の全体のブラシを取得または設定します。</description>
+          <codeSamples><![CDATA[ //Initialize
+        $(".selector").igRadialGauge({
+            ranges: [
+              { name: "range1", brush: "rgba(164, 189, 41, 1)"},
+              { name: "range3", brush: "rgba(211, 64, 75, 1)" }
+          ]            
+      });
+ 
+      //Get
+      var gaugeRanges = $(".selector").igRadialGauge("option", "ranges");
+      var rangeBrush = gaugeRanges[0].brush; ]]></codeSamples>
+        </option>
+        <option name="endValue" type="number" defValue="0">
+          <description>範囲の終了値を取得または設定します。</description>
+          <codeSamples><![CDATA[ //Initialize
+              $(".selector").igRadialGauge({
+                ranges: [
+                  { name: "range1", brush: "rgba(164, 189, 41, 1)", startValue: "0", endValue: "3", outerStartExtent: "0.6", outerEndExtent: "0.63" },
+                  { name: "range2", brush: "rgba(253, 189, 72, 1)", startValue: "3", endValue: "7", outerStartExtent: "0.63", outerEndExtent: "0.66" },
+                  { name: "range3", brush: "rgba(211, 64, 75, 1)",  startValue: "7", endValue: "10", outerStartExtent: "0.66", outerEndExtent: "0.69" }
+                ]            
+              });
+    
+              //Get
+              var gaugeRanges = $(".selector").igRadialGauge("option", "ranges");
+              var rangeEndValue = gaugeRanges[0].endValue; ]]></codeSamples>
+        </option>
+        <option name="innerEndExtent" type="number" defValue="0">
+          <description>範囲の内部範囲の終了値を取得または設定します。</description>
+          <codeSamples><![CDATA[ //Initialize
+              $(".selector").igRadialGauge({
+                ranges: [
+                  { name: "range1", brush: "rgba(164, 189, 41, 1)", startValue: "0", endValue: "3", innerStartExtent: "0.6", innerEndExtent: "0.63" },
+                  { name: "range2", brush: "rgba(253, 189, 72, 1)", startValue: "3", endValue: "7", innerStartExtent: "0.63", innerEndExtent: "0.66" },
+                  { name: "range3", brush: "rgba(211, 64, 75, 1)",  startValue: "7", endValue: "10", innerStartExtent: "0.66", innerEndExtent: "0.69" }
+                ]            
+              });
+    
+              //Get
+              var gaugeRanges = $(".selector").igRadialGauge("option", "ranges");
+              var rangeInnerEndExtent = gaugeRanges[0].innerEndExtent;  ]]></codeSamples>
+        </option>
+        <option name="innerStartExtent" type="number" defValue="0">
+          <description>範囲の内部範囲の開始値を取得または設定します。</description>
+          <codeSamples><![CDATA[ //Initialize
+              $(".selector").igRadialGauge({
+                ranges: [
+                  { name: "range1", brush: "rgba(164, 189, 41, 1)", startValue: "0", endValue: "3", innerStartExtent: "0.6", innerEndExtent: "0.63" },
+                  { name: "range2", brush: "rgba(253, 189, 72, 1)", startValue: "3", endValue: "7", innerStartExtent: "0.63", innerEndExtent: "0.66" },
+                  { name: "range3", brush: "rgba(211, 64, 75, 1)",  startValue: "7", endValue: "10", innerStartExtent: "0.66", innerEndExtent: "0.69" }
+                ]            
+              });
+    
+              //Get
+              var gaugeRanges = $(".selector").igRadialGauge("option", "ranges");
+              var rangeInnerStartExtent = gaugeRanges[0].innerStartExtent;  ]]></codeSamples>
+        </option>
+        <option name="name" type="string" defValue="null">
+          <description>範囲の名前を取得または設定します。</description>
+          <codeSamples><![CDATA[ //Initialize
+              $(".selector").igRadialGauge({
+                ranges: [
+                  { name: "range1", brush: "rgba(164, 189, 41, 1)", startValue: "0", endValue: "3", innerStartExtent: "0.6", innerEndExtent: "0.63" },
+                  { name: "range2", brush: "rgba(253, 189, 72, 1)", startValue: "3", endValue: "7", innerStartExtent: "0.63", innerEndExtent: "0.66" },
+                  { name: "range3", brush: "rgba(211, 64, 75, 1)",  startValue: "7", endValue: "10", innerStartExtent: "0.66", innerEndExtent: "0.69" }
+                ]            
+              });
+    
+              //Get
+              var gaugeRanges = $(".selector").igRadialGauge("option", "ranges");
+              var rangeName = gaugeRanges[0].name;  ]]></codeSamples>
+        </option>
+        <option name="outerEndExtent" type="number" defValue="0">
+          <description>範囲の外部範囲の終了値を取得または設定します。</description>
+          <codeSamples><![CDATA[ //Initialize
+              $(".selector").igRadialGauge({
+                ranges: [
+                  { name: "range1", brush: "rgba(164, 189, 41, 1)", startValue: "0", endValue: "3", outerStartExtent: "0.6", outerEndExtent: "0.63" },
+                  { name: "range2", brush: "rgba(253, 189, 72, 1)", startValue: "3", endValue: "7", outerStartExtent: "0.63", outerEndExtent: "0.66" },
+                  { name: "range3", brush: "rgba(211, 64, 75, 1)",  startValue: "7", endValue: "10", outerStartExtent: "0.66", outerEndExtent: "0.69" }
+                ]            
+              });
+    
+              //Get
+              var gaugeRanges = $(".selector").igRadialGauge("option", "ranges");
+              var rangeOuterEndExtent = gaugeRanges[0].outerEndExtent; ]]></codeSamples>
+        </option>
+        <option name="outerStartExtent" type="number" defValue="0">
+          <description>範囲の外部範囲の開始値を取得または設定します。</description>
+          <codeSamples><![CDATA[  //Initialize
+              $(".selector").igRadialGauge({
+                ranges: [
+                  { name: "range1", brush: "rgba(164, 189, 41, 1)", startValue: "0", endValue: "3", outerStartExtent: "0.6", outerEndExtent: "0.63" },
+                  { name: "range2", brush: "rgba(253, 189, 72, 1)", startValue: "3", endValue: "7", outerStartExtent: "0.63", outerEndExtent: "0.66" },
+                  { name: "range3", brush: "rgba(211, 64, 75, 1)",  startValue: "7", endValue: "10", outerStartExtent: "0.66", outerEndExtent: "0.69" }
+                ]            
+              });
+    
+              //Get
+              var gaugeRanges = $(".selector").igRadialGauge("option", "ranges");
+              var rangeOuterStartExtent = gaugeRanges[0].outerStartExtent; ]]></codeSamples>
+        </option>
+        <option name="outline" type="string" defValue="null">
+          <description>範囲のアウトラインのブラシを取得または設定します。</description>
+          <codeSamples><![CDATA[ //Initialize
+              $(".selector").igRadialGauge({
+                ranges: [
+                  { name: "range1", brush: "rgba(164, 189, 41, 1)", outline: "rgba(164, 189, 41, 1)",  startValue: "0", endValue: "3", outerStartExtent: "0.6", outerEndExtent: "0.63" },
+                  { name: "range2", brush: "rgba(253, 189, 72, 1)", outline: "rgba(164, 189, 41, 1)", startValue: "3", endValue: "7", outerStartExtent: "0.63", outerEndExtent: "0.66" },
+                  { name: "range3", brush: "rgba(211, 64, 75, 1)",  outline: "rgba(164, 189, 41, 1)", startValue: "7", endValue: "10", outerStartExtent: "0.66", outerEndExtent: "0.69" }
+                ]            
+              });
+    
+              //Get
+              var gaugeRanges = $(".selector").igRadialGauge("option", "ranges");
+              var rangeOutline = gaugeRanges[0].outline;  ]]></codeSamples>
+        </option>
+        <option name="remove" type="bool" defValue="false">
+          <description>範囲を削除するかどうかを決定するフラッグを取得または設定します。true の場合、依存の範囲を削除します。</description>
+          <codeSamples><![CDATA[ 
+              $("#radialgauge").igRadialGauge("option", "ranges", [{ name: "range1", remove: true }]);
+            ]]></codeSamples>
+        </option>
+        <option name="startValue" type="number" defValue="0">
+          <description>範囲の開始値を取得または設定します。</description>
+          <codeSamples><![CDATA[ //Initialize
+        $(".selector").igRadialGauge({
+            needlePivotInnerWidthRatio: "0.5"
+        });
+        
+        //Get
+        var gaugeNeedlePivotInnerWidthRatio = $(".selector").igRadialGauge("option", "needlePivotInnerWidthRatio");
+
+        //Set
+        $(".selector").igRadialGauge("option", "needlePivotInnerWidthRatio", "0.5"); ]]></codeSamples>
+        </option>
+        <option name="strokeThickness" type="number" defValue="0">
+          <description>範囲のアウトラインの太さを取得または設定します。</description>
+          <codeSamples><![CDATA[ //Initialize
+        $(".selector").igRadialGauge({
+            needlePivotInnerWidthRatio: "0.5"
+        });
+        
+        //Get
+        var gaugeNeedlePivotInnerWidthRatio = $(".selector").igRadialGauge("option", "needlePivotInnerWidthRatio");
+
+        //Set
+        $(".selector").igRadialGauge("option", "needlePivotInnerWidthRatio", "0.5"); ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="scaleBrush" type="string" defValue="null">
+      <description>スケールの背景を塗りつぶすために使用するブラシを取得または設定します。</description>
+      <codeSamples><![CDATA[ //Initialize
+        $(".selector").igRadialGauge({
+            scaleBrush: "rgba(236, 237, 239, 1)"
+        });
+        
+        //Get
+        var rangeScaleBrush = $(".selector").igRadialGauge("option", "scaleBrush");
+
+        //Set
+        $(".selector").igRadialGauge("option", "scaleBrush", [ "#ff0000", "#ffff00", "#00ffff" ]); 
+]]></codeSamples>
+    </option>
+    <option name="scaleEndAngle" type="number" defValue="45">
+      <description>スケールの終了角度を度数で取得または設定します。</description>
+      <codeSamples><![CDATA[ //Initialize
+        $(".selector").igRadialGauge({
+            scaleEndAngle: "75"
+        });
+        
+        //Get
+        var gaugeScaleEndAngle = $(".selector").igRadialGauge("option", "scaleEndAngle");
+
+        //Set
+        $(".selector").igRadialGauge("option", "scaleEndAngle", "75"); ]]></codeSamples>
+    </option>
+    <option name="scaleEndExtent" type="number" defValue="0.57">
+      <description>ゲージの中心から計測される、0 から 1 の値でスケールの描画を停止する位置を取得または設定します。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、標準のゲージの半径より拡張できます。</description>
+      <codeSamples><![CDATA[ //Initialize
+        $(".selector").igRadialGauge({
+            scaleEndExtent: "0.5"
+        });
+        
+        //Get
+        var gaugeScaleEndExtent = $(".selector").igRadialGauge("option", "scaleEndExtent");
+
+        //Set
+        $(".selector").igRadialGauge("option", "scaleEndExtent", "0.5");]]></codeSamples>
+    </option>
+    <option name="scaleOversweep" type="number" defValue="2.8">
+      <description>スケール背景に適用するスイープの追加角度を取得または設定します。0 以上の値でなければなりません。</description>
+      <codeSamples><![CDATA[ //Initialize
+        $(".selector").igRadialGauge({
+            scaleOversweep: "75"
+        });
+        
+        //Get
+        var gaugeScaleOversweep = $(".selector").igRadialGauge("option", "scaleOversweep");
+
+        //Set
+        $(".selector").igRadialGauge("option", "scaleOversweep", "75"); ]]></codeSamples>
+    </option>
+    <option name="scaleOversweepShape" type="enumeration" defValue="auto">
+      <choices>
+        <choice name="auto" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="circular" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="fitted" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>スケールの超過塗りつぶし領域に使用する図形を取得または設定します。</description>
+      <codeSamples><![CDATA[ //Initialize
+        $(".selector").igRadialGauge({
+            scaleOversweepShape: "circular"
+        });
+        
+        //Get
+        var gaugeScaleOversweepShape = $(".selector").igRadialGauge("option", "scaleOversweepShape");
+
+        //Set
+        $(".selector").igRadialGauge("option", "scaleOversweepShape", "circular"); ]]></codeSamples>
+    </option>
+    <option name="scaleStartAngle" type="number" defValue="135">
+      <description>スケールの開始角度を度数で取得または設定します。</description>
+      <codeSamples><![CDATA[ //Initialize
+        $(".selector").igRadialGauge({
+            scaleStartAngle: "75"
+        });
+        
+        //Get
+        var gaugeScaleStartAngle = $(".selector").igRadialGauge("option", "scaleStartAngle");
+
+        //Set
+        $(".selector").igRadialGauge("option", "scaleStartAngle", "75"); ]]></codeSamples>
+    </option>
+    <option name="scaleStartExtent" type="number" defValue="0.5">
+      <description>0 から 1 の値でゲージの中心から計測される、スケールの描画を開始する位置を取得または設定します。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、標準のゲージの半径より拡張できます。</description>
+      <codeSamples><![CDATA[  //Initialize
+        $(".selector").igRadialGauge({
+            scaleStartExtent: "0.5"
+        });
+        
+        //Get
+        var gaugeScaleStartExtent = $(".selector").igRadialGauge("option", "scaleStartExtent");
+
+        //Set
+        $(".selector").igRadialGauge("option", "scaleStartExtent", "0.5");]]></codeSamples>
+    </option>
+    <option name="scaleSweepDirection" type="enumeration" defValue="clockwise">
+      <choices>
+        <choice name="counterclockwise" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="clockwise" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>スケールが開始角度から終了角度へ軸周辺を移動する方向を取得または設定します。</description>
+      <codeSamples><![CDATA[ //Initialize
+        $(".selector").igRadialGauge({
+            scaleSweepDirection: "counterclockwise"
+        });
+        
+        //Get
+        var gaugeScaleSweepDirection = $(".selector").igRadialGauge("option", "scaleSweepDirection");
+
+        //Set
+        $(".selector").igRadialGauge("option", "scaleSweepDirection", "counterclockwise"); ]]></codeSamples>
+    </option>
+    <option name="tickBrush" type="string" defValue="null">
+      <description>主目盛に使用するブラシを取得または設定します。</description>
+      <codeSamples><![CDATA[ //Initialize
+        $(".selector").igRadialGauge({
+            tickBrush: "rgba(236, 237, 239, 1)"
+        });
+        
+        //Get
+        var gaugeTickBrush = $(".selector").igRadialGauge("option", "tickBrush");
+
+        //Set
+        $(".selector").igRadialGauge("option", "tickBrush", [ "#ff0000", "#ffff00", "#00ffff" ]); 
+ ]]></codeSamples>
+    </option>
+    <option name="tickEndExtent" type="number" defValue="0.57">
+      <description>ゲージの中心から計測される、0 から 1 の値で主目盛の描画を停止する位置を取得または設定します。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、標準のゲージの半径より拡張できます。</description>
+      <codeSamples><![CDATA[ //Initialize
+        $(".selector").igRadialGauge({
+            tickEndExtent: "0.5"
+        });
+        
+        //Get
+        var gaugeTickEndExtent = $(".selector").igRadialGauge("option", "tickEndExtent");
+
+        //Set
+        $(".selector").igRadialGauge("option", "tickEndExtent", "0.5"); ]]></codeSamples>
+    </option>
+    <option name="tickStartExtent" type="number" defValue="0.5">
+      <description>ゲージの中心から計測される、0 から 1 の値で主目盛の描画を開始する位置を取得または設定します。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、標準のゲージの半径より拡張できます。</description>
+      <codeSamples><![CDATA[//Initialize
+        $(".selector").igRadialGauge({
+            tickStartExtent: "0.5"
+        });
+        
+        //Get
+        var gaugeTickStartExtent = $(".selector").igRadialGauge("option", "tickStartExtent");
+
+        //Set
+        $(".selector").igRadialGauge("option", "tickStartExtent", "0.5");  ]]></codeSamples>
+    </option>
+    <option name="tickStrokeThickness" type="number" defValue="3">
+      <description>メモリを描画する際に使用するストロークの太さを取得または設定します。</description>
+      <codeSamples><![CDATA[ //Initialize
+        $(".selector").igRadialGauge({
+            tickStrokeThickness: "2"
+        });
+        
+        //Get
+        var gaugeTickStrokeThickness = $(".selector").igRadialGauge("option", "tickStrokeThickness");
+
+        //Set
+        $(".selector").igRadialGauge("option", "tickStrokeThickness", "2"); ]]></codeSamples>
+    </option>
+    <option name="transitionDuration" type="number" defValue="0">
+      <description>ゲージがアニメーション化する変更をミリ秒数を取得または設定します。</description>
+      <codeSamples><![CDATA[ //Initialize
+        $(".selector").igRadialGauge({
+            transitionDuration: "3000"
+        });
+        
+        //Get
+        var gaugeTransitionDuration: "3000" = $(".selector").igRadialGauge("option", "transitionDuration");
+
+        //Set
+        $(".selector").igRadialGauge("option", "transitionDuration", "3000"); ]]></codeSamples>
+    </option>
+    <option name="transitionEasingFunction" type="object" defValue="null">
+      <description>現在のシリーズをモーフィングするために使用するイージング関数を取得または設定します。</description>
+      <codeSamples><![CDATA[  //Initialize
+        $(".selector").igRadialGauge({
+            transitionEasingFunction: "cubic"
+        });
+        
+        //Get
+        var gaugeTransitionEasingFunction = $(".selector").igRadialGauge("option", "transitionEasingFunction");
+
+        //Set
+        $(".selector").igRadialGauge("option", "transitionEasingFunction", "cubic");  ]]></codeSamples>
+    </option>
+    <option name="transitionProgress" type="number" defValue="0">
+      <description>コントロールがアニメーションを再生されているときのトランジション進行状況を取得します。</description>
+      <codeSamples><![CDATA[ //Initialize
+        $(".selector").igRadialGauge({
+            transitionProgress: "0.5"
+        });
+        
+        //Get
+        var gaugeTransitionProgress = $(".selector").igRadialGauge("option", "transitionProgress");
+
+        //Set
+        $(".selector").igRadialGauge("option", "transitionProgress", "0.5"); ]]></codeSamples>
+    </option>
+    <option name="value" type="number" defValue="0">
+      <description>ゲージの針がポイントする値を取得または設定します。</description>
+      <codeSamples><![CDATA[ //Initialize
+        $(".selector").igRadialGauge({
+            value: "10"
+        });
+        
+        //Get
+        var gaugeValue = $(".selector").igRadialGauge("option", "value");
+
+        //Set
+        $(".selector").igRadialGauge("option", "value", "10"); ]]></codeSamples>
+    </option>
+    <option name="width" type="enumeration" defValue="null">
+      <choices>
+        <type name="string">
+          <description>ウィジェットの幅をピクセル (px) またはパーセンテージ (%) に設定できます。</description>
+        </type>
+        <type name="number">
+          <description>ウィジェット幅は数値として設定できます。</description>
+        </type>
+      </choices>
+      <description>ゲージの幅。ピクセル、文字列 (px)、またはパーセンテージ (%) で数字として設定できます。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="alignLabel" cancel="false">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ //Bind
+          $(document).delegate(".selector", "igradialgaugealignlabel", function (evt, ui) {
+            // Get reference to igRadialGauge.
+            ui.owner;
+   
+            // Get the mimimum value of gauge scale
+            ui.actualMinimumValue;
+     
+            // Get the maximum value of gauge scale
+            ui.actualMaximumValue;
+     
+            // Get the startAngle of gauge scale
+            ui.startAngle;
+            
+            // Get the the ending angle of gauge scale.
+            ui.endAngle;
+            
+            // Get the angle on the gauge scale at which the label will be located
+            ui.angle;
+            
+            // Get the value on the gauge scale associated with the label.
+            ui.value;
+            
+            // Get whether the string value of the label.    
+            ui.label;
+            
+            //Get the width of the label.
+            ui.width;
+            
+	          // Get the height of the label.
+            ui.height;
+            
+	          // Get the X offset of the label on the gauge scale.
+            ui.offsetX;
+            
+	          // Get the Y offset of the label on the gauge scale.
+            ui.offsetY;
+          });
+  
+          // Initialize
+          $(".selector").igRadialGauge({
+              alignLabel: function(evt, ui) {...}
+          }); ]]></codeSamples>
+    </event>
+    <event name="formatLabel" cancel="false">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ //Bind
+          $(document).delegate(".selector", "igradialgaugeformatlabel", function (evt, ui) {
+            // Get reference to igRadialGauge.
+            ui.owner;
+   
+            // Get the mimimum value of gauge scale
+            ui.actualMinimumValue;
+     
+            // Get the maximum value of gauge scale
+            ui.actualMaximumValue;
+     
+            // Get the startAngle of gauge scale
+            ui.startAngle;
+            
+            // Get the the ending angle of gauge scale.
+            ui.endAngle;
+            
+            // Get the angle on the gauge scale at which the label will be located
+            ui.angle;
+            
+            // Get the value on the gauge scale associated with the label.
+            ui.value;
+            
+            // Get whether the string value of the label.    
+            ui.label;
+          });
+  
+          // Initialize
+          $(".selector").igRadialGauge({
+              formatLabel: function(evt, ui) {...}
+          });]]></codeSamples>
+    </event>
+    <event name="valueChanged" cancel="false">
+      <description>
+        Value プロパティが変更されたときに発生します。
+      </description>
+      <codeSamples>
+        <![CDATA[ 
+//Bind
+$(document).delegate(".selector", "igradialgaugevaluechanged", function (evt, ui) {
+    // Get reference to igRadialGauge.
+    ui.owner;
+
+    // Get the previous value before the change.
+    ui.oldValue;
+
+    // Get the new value after the change.
+    ui.newValue;
+});
+  
+// Initialize
+$(".selector").igRadialGauge({
+    valueChanged: function(evt, ui) {...}
+});
+        ]]>
+      </codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="radialGauge" value="ui-radialgauge">メイン要素に適用されるクラスを取得します: ui-radialGauge ui-corner-all ui-widget-content。</class>
+    <class name="unsupportedBrowserClass" value="ui-html5-non-html5-supported-message ui-helper-clearfix ui-html5-non-html5">radialGauge を HTML5 と互換性のないブラウザーで開いたときに表示されるメイン要素に適用されるクラスを取得します。</class>
+  </classes>
+  <methods>
+    <method name="addRange">
+      <description>新しい範囲をラジアル ゲージに追加します。</description>
+      <codeSamples><![CDATA[ $(".selector").igRadialGauge("addRange", {"Range1": 10} ); ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+      </param>
+    </method>
+    <method name="clearRanges">
+      <description>ラジアル ゲージ内の範囲をクリアします。</description>
+      <codeSamples><![CDATA[ $(".selector").igRadialGauge("clearRanges" ); ]]></codeSamples>
+    </method>
+    <method name="destroy">
+      <description>ウィジェットを破棄します。</description>
+      <codeSamples><![CDATA[ $(".selector").igRadialGauge("destroy" ); ]]></codeSamples>
+    </method>
+    <method name="exportVisualData">
+      <description>ラジアル ゲージのビジュアル データをエクスポートします。</description>
+      <codeSamples><![CDATA[ $(".selector").igRadialGauge("exportVisualData" ); ]]></codeSamples>
+    </method>
+    <method name="flush">
+      <description>ゲージをリセットします。</description>
+      <codeSamples><![CDATA[ $(".selector").igRadialGauge("flush" ); ]]></codeSamples>
+    </method>
+    <method name="getPointForValue">
+      <description>特定のスケール値および範囲でゲージのポイントを取得します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+      </param>
+      <param name="extent" type="object" optional="false">
+      </param>
+    </method>
+    <method name="getRangeNames">
+      <description>「\n」記号で区切られたすべての範囲の名前を含む文字列を返します。</description>
+      <codeSamples><![CDATA[ $(".selector").igRadialGauge("getRangeNames" ); ]]></codeSamples>
+      <returns returnType="string">						.</returns>
+    </method>
+    <method name="getValueForPoint">
+      <description>ゲージ内の境界線に特定のポイントのゲージのメイン スケールの値を取得します。</description>
+      <codeSamples><![CDATA[ $(".selector").igRadialGauge("getValueForPoint", "4", "5" ); ]]></codeSamples>
+      <param name="x" type="object" optional="false">
+      </param>
+      <param name="y" type="object" optional="false">
+      </param>
+      <returns returnType="number">				ゲージのメイン スケールの値。</returns>
+    </method>
+    <method name="needleContainsPoint">
+      <description>メイン ゲージの針境界ボックスが指定したポイントを含む場合に True を返します。それ以外の場合 False を返します。</description>
+      <codeSamples><![CDATA[ $(".selector").igRadialGauge("needleContainsPoint", "4", "5" ); ]]></codeSamples>
+      <param name="x" type="object" optional="false">
+      </param>
+      <param name="y" type="object" optional="false">
+      </param>
+    </method>
+    <method name="removeRange">
+      <description>指定した範囲を削除します。</description>
+      <codeSamples><![CDATA[ $(".selector").igRadialGauge("removeRange", "range1" ); ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+      </param>
+    </method>
+    <method name="scaleValue">
+      <description>ゲージのメイン スケールの値をゲージの中心点の周りのラジアン角度に変換します。</description>
+      <codeSamples><![CDATA[ $(".selector").igRadialGauge("scaleValue", "1" ); ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+      </param>
+    </method>
+    <method name="styleUpdated">
+      <description>ラジアル ゲージのスタイル設定が更新した場合に True を返します。</description>
+      <codeSamples><![CDATA[ $(".selector").igRadialGauge("styleUpdated"); ]]></codeSamples>
+    </method>
+    <method name="unscaleValue">
+      <description>ラジアン角度の値をゲージのメイン スケールとともに表される値に変換します。</description>
+      <codeSamples><![CDATA[ $(".selector").igRadialGauge("unscaleValue", "1" ); ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+      </param>
+    </method>
+    <method name="updateRange">
+      <description>範囲を更新します。</description>
+      <codeSamples><![CDATA[ $(".selector").igRadialGauge("updateRange", "range1" ); ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+      </param>
+    </method>
+  </methods>
+</widget>

@@ -1,0 +1,50 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+    <title>Color Picker Split Button Demo</title>
+
+    <script type="text/javascript" src="http://code.jquery.com/jquery-1.9.1.js"></script>
+    <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.10.1/jquery-ui.js"></script>
+    <script type="text/javascript" src="../../../Source/ClientUI/js/infragistics.loader.js"></script>
+
+    <script type="text/javascript">
+        $.ig.loader({
+            scriptPath: '../../../Source/ClientUI/js/',
+            cssPath: '../../../Source/ClientUI/css/',
+            //theme: 'infragistics2012',
+            resources: 'igColorPickerSplitButton',
+            ready: function () {
+                $("#color-picker-split-forecolor").igColorPickerSplitButton({
+                    items: [{
+                        name: "textColor",
+                        label: "Font Color",
+                        iconClass: "ui-igbutton-forecolor"
+                    }],
+                    defaultItemName: "textColor",
+                    selectedTextColor: "red"
+                });
+
+                $("#color-picker-split-backcolor").igColorPickerSplitButton({
+                    items: [{
+                        name: "backgroundColor",
+                        label: "Background Color",
+                        iconClass: "ui-igbutton-backcolor"
+                    }],
+                    defaultItemName: "backgroundColor",
+                    selectedTextColor: "red"
+                });
+            }
+        });
+    </script>
+    <style>
+        body {
+            margin-left: 150px;
+        }
+    </style>
+</head>
+<body>
+    <div id="color-picker-split-forecolor"></div>
+    <div id="color-picker-split-backcolor"></div>
+</body>
+</html>
+

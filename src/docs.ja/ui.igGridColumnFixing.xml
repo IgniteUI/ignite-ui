@@ -1,0 +1,676 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<widget name="ui.igGridColumnFixing" version="16.1.20161.156">
+  <overview>
+    <description><![CDATA[ 
+    <p>igGrid コントロールは、グリッドの列固定機能があります。列固定機能はグリッドの右または左に列を固定し、常に列を表示することができます。</p>
+    <p>この API のクラス、オプション、イベント、メソッド、テーマの詳細については, 上記関連タブを参照してください。</p>
+    <p>以下のコード スニペットは、igGrid コントロールの列機能機能を初期化する方法を示します。</p>
+<p>この API を使用して開始する方法の詳細を表示するには、<a href="http://jp.igniteui.com/help/iggrid-columnfixing-overview" target="_blank">ここ</a>をクリックしてください。</p>
+     <p>igGrid コントロールの必要なスクリプトおよびテーマを参照する方法については、
+        <a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Ignite UI で JavaScript リソースを使用する</a>および <a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Ignite UI のスタイル設定とテーマ</a>.</p>
+        ]]></description>
+    <screenshot src="images/igGridColumnFixing.jpg" />
+    <codeSamples><![CDATA[ 
+<!doctype html>
+<html>
+<head>
+    <!-- Infragistics Combined CSS -->
+    <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+    <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Combined Scripts -->
+    <script src="js/infragistics.core.js" type="text/javascript"></script>
+    <script src="js/infragistics.lob.js" type="text/javascript"></script>
+    <script type="text/javascript">
+        var products = [
+            { "ProductID": 1, "Name": "Adjustable Race", "ProductNumber": "AR-5381" },
+            { "ProductID": 2, "Name": "Bearing Ball", "ProductNumber": "BA-8327" },
+            { "ProductID": 3, "Name": "BB Ball Bearing", "ProductNumber": "BE-2349" },
+            { "ProductID": 4, "Name": "Headset Ball Bearings", "ProductNumber": "BE-2908" },
+            { "ProductID": 316, "Name": "Blade", "ProductNumber": "BL-2036" },
+            { "ProductID": 317, "Name": "LL Crankarm", "ProductNumber": "CA-5965" },
+            { "ProductID": 318, "Name": "ML Crankarm", "ProductNumber": "CA-6738" },
+            { "ProductID": 319, "Name": "HL Crankarm", "ProductNumber": "CA-7457" },
+            { "ProductID": 320, "Name": "Chainring Bolts", "ProductNumber": "CB-2903" }
+        ];
+ 
+        $(function () {
+            $("#gridColumnFixing").igGrid({
+                columns: [
+                    { headerText: "Product ID", key: "ProductID", dataType: "number", width: "200px" },
+                    { headerText: "Product Name", key: "Name", dataType: "string", width: "250px" },
+                    { headerText: "Product Number", key: "ProductNumber", dataType: "string", width: "250px" }
+                ],
+                features:[
+                    {
+                        name: "ColumnFixing",
+                        columnSettings: [
+                            {
+                                columnKey: "Name",
+                                isFixed: true
+                            }
+                        ]
+                    }
+                ],
+                width: "500px",
+                dataSource: products
+            });
+        });
+    </script>
+</head>
+<body>
+    <table id="gridColumnFixing"></table>
+</body>
+</html>
+    ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      <link title="列の固定 (igGrid)" src="http://jp.igniteui.com/grid/column-fixing" />
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      <link title="列固定の概要 (igGrid) " src="http://jp.igniteui.com/help/iggrid-columnfixing-overview" />
+      <link title="列固定の有効化 (igGrid)" src="http://jp.igniteui.com/help/iggrid-columnfixing-enabling" />
+      <link title="列固定の構成 (igGrid)" src="http://jp.igniteui.com/help/iggrid-columnfixing-configuring" />
+      <link title="メソッドの参照 (列固定、igGrid)" src="http://jp.igniteui.com/help/iggrid-columnfixing-method-reference" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.ui.grid.framework.js</dependency>
+    <dependency>infragistics.ui.shared.js</dependency>
+    <dependency>infragistics.datasource.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="columnSettings" type="array" elementType="object" defValue="[]">
+      <description>列固定毎にカスタム列固定オプションを指定する列設定のリスト。</description>
+      <codeSamples><![CDATA[ 
+       //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "ColumnFixing",
+                    columnSettings: [
+                        {
+                            columnKey: "Name",
+                            allowFixing: false,
+                            isFixed: true
+                        }
+                    ]
+                }
+            ]
+        });
+        
+        //Get
+        var columnSettings = $(".selector").igGridColumnFixing("option", "columnSettings");
+            ]]></codeSamples>
+      <children>
+        <option name="allowFixing" type="bool" defValue="true">
+          <description>列で固定を許可するかどうかを指定します。</description>
+          <codeSamples><![CDATA[ 
+       //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "ColumnFixing",
+                    columnSettings: [
+                        {
+                            columnKey: "Name",
+                            allowFixing: false,
+                            isFixed: true
+                        }
+                    ]
+                }
+            ]
+        });
+        
+        //Get
+        var columnSettings = $(".selector").igGridColumnFixing("option", "columnSettings");
+                    ]]></codeSamples>
+        </option>
+        <option name="columnIndex" type="number" defValue="null">
+          <description>列インデックスを指定します。すべての列設定にキーまたはインデックスのどちらかを設定する必要があります。</description>
+          <codeSamples><![CDATA[ 
+       //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "ColumnFixing",
+                    columnSettings: [
+                        {
+                            columnIndex: 2,
+                            allowFixing: false,
+                            isFixed: true
+                        }
+                    ]
+                }
+            ]
+        });
+        
+        //Get
+        var columnSettings = $(".selector").igGridColumnFixing("option", "columnSettings");
+                    ]]></codeSamples>
+        </option>
+        <option name="columnKey" type="string" defValue="null">
+          <description>列キーを指定します。すべての列設定にキーまたはインデックスのどちらかを設定する必要があります。</description>
+          <codeSamples><![CDATA[ 
+       //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "ColumnFixing",
+                    columnSettings: [
+                        {
+                            columnKey: "Name",
+                            allowFixing: false,
+                            isFixed: true
+                        }
+                    ]
+                }
+            ]
+        });
+        
+        //Get
+        var columnSettings = $(".selector").igGridColumnFixing("option", "columnSettings");
+                    ]]></codeSamples>
+        </option>
+        <option name="isFixed" type="bool" defValue="false">
+          <description>列を固定するかどうかを指定します。</description>
+          <codeSamples><![CDATA[ 
+       //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "ColumnFixing",
+                    columnSettings: [
+                        {
+                            columnKey: "Name",
+                            allowFixing: false,
+                            isFixed: true
+                        }
+                    ]
+                }
+            ]
+        });
+        
+        //Get
+        var columnSettings = $(".selector").igGridColumnFixing("option", "columnSettings");
+                    ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="featureChooserTextFixedColumn" type="string" defValue="">
+      <description>固定列の機能セレクター テキスト。</description>
+      <codeSamples><![CDATA[ 
+       //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "ColumnFixing",
+                    featureChooserTextFixedColumn: "Fix column"
+                }
+            ]
+        });
+        
+        //Get
+        var featureChooserTextFixedColumn = $(".selector").igGridColumnFixing("option", "featureChooserTextFixedColumn");
+            ]]></codeSamples>
+    </option>
+    <option name="featureChooserTextUnfixedColumn" type="string" defValue="">
+      <description>固定されていない列の機能セレクター テキスト。</description>
+      <codeSamples><![CDATA[ 
+       //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "ColumnFixing",
+                    featureChooserTextUnfixedColumn: "Unfix column"
+                }
+            ]
+        });
+        
+        //Get
+        var featureChooserTextUnfixedColumn = $(".selector").igGridColumnFixing("option", "featureChooserTextUnfixedColumn");
+            ]]></codeSamples>
+    </option>
+    <option name="fixingDirection" type="enumeration" defValue="left">
+      <choices>
+        <choice name="left" type="string">
+          <description>固定列は主グリッドの左端に描画されます。</description>
+        </choice>
+        <choice name="right" type="string">
+          <description>固定列は主グリッドの右端に描画されます。</description>
+        </choice>
+      </choices>
+      <description>固定領域がどちら側に描画されるかを構成します。</description>
+      <codeSamples><![CDATA[ 
+       //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "ColumnFixing",
+                    fixingDirection: "right"
+                }
+            ]
+        });
+        
+        //Get
+        var fixingDirection = $(".selector").igGridColumnFixing("option", "fixingDirection");
+            ]]></codeSamples>
+    </option>
+    <option name="fixNondataColumns" type="bool" defValue="true">
+      <description>fixingDirection が left の場合、(グリッドの左側で特定の rowSelectors 列などの) 非データ列の最初固定を指定します。</description>
+      <codeSamples><![CDATA[ 
+       //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "ColumnFixing",
+                    fixNondataColumns: true
+                }
+            ]
+        });
+        
+        //Get
+        var fixNondataColumns = $(".selector").igGridColumnFixing("option", "fixNondataColumns");
+            ]]></codeSamples>
+    </option>
+    <option name="headerFixButtonText" type="string" defValue="">
+      <description>列が固定されていないときに列固定ヘッダー アイコンに表示する代替テキストを指定します。</description>
+      <codeSamples><![CDATA[ 
+       //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "ColumnFixing",
+                    headerFixButtonText: "Click to fix this column"
+                }
+            ]
+        });
+        
+        //Get
+        var headerFixButtonText = $(".selector").igGridColumnFixing("option", "headerFixButtonText");
+            ]]></codeSamples>
+    </option>
+    <option name="headerUnfixButtonText" type="string" defValue="">
+      <description>列が固定されているときに列固定ヘッダー アイコンに表示する代替テキストを指定します。</description>
+      <codeSamples><![CDATA[ 
+       //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "ColumnFixing",
+                    headerUnfixButtonText: "Click to unfix this column"
+                }
+            ]
+        });
+        
+        //Get
+        var headerUnfixButtonText = $(".selector").igGridColumnFixing("option", "headerUnfixButtonText");
+            ]]></codeSamples>
+    </option>
+    <option name="minimalVisibleAreaWidth" type="enumeration" defValue="30">
+      <choices>
+        <type name="string">
+          <description>幅をピクセル (px) またはパーセンテージ (%) に設定できます。</description>
+        </type>
+        <type name="number">
+          <description>幅を数字で設定できます。</description>
+        </type>
+      </choices>
+      <description>固定されていない列の最小表示領域。たとえば、列を固定し、固定されていない列の表示領域の幅がこのオプションの値より小さい場合、固定操作をキャンセルします。</description>
+      <codeSamples><![CDATA[ 
+       //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "ColumnFixing",
+                    minimalVisibleAreaWidth: 100
+                }
+            ]
+        });
+        
+        //Get
+        var minimalVisibleAreaWidth = $(".selector").igGridColumnFixing("option", "minimalVisibleAreaWidth");
+            ]]></codeSamples>
+    </option>
+    <option name="populateDataRowsAttributes" type="bool" defValue="true">
+      <description>True の場合、テーブル行を作成するときに、列固定で固定されていない行のすべての行属性は固定行にも設定されます。パフォーマンスを向上するには、このオプションを false に設定できます。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="scrollDelta" type="number" defValue="40">
+      <description>固定列領域でマウス ホイールまたはキーボードを使用してスクロールする際のスクロール デルタを構成するためのオプション。</description>
+      <codeSamples><![CDATA[ 
+       //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "ColumnFixing",
+                    scrollDelta: 100
+                }
+            ]
+        });
+        
+        //Get
+        var scrollDelta = $(".selector").igGridColumnFixing("option", "scrollDelta");
+            ]]></codeSamples>
+    </option>
+    <option name="showFixButtons" type="bool" defValue="true">
+      <description>ヘッダー セル/機能セレクターに列固定ボタンを表示するためのオプション。</description>
+      <codeSamples><![CDATA[ 
+       //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "ColumnFixing",
+                    showFixButtons: false
+                }
+            ]
+        });
+        
+        //Get
+        var showFixButtons = $(".selector").igGridColumnFixing("option", "showFixButtons");
+            ]]></codeSamples>
+    </option>
+    <method name="syncHeights">
+      <description>'check' 引数が true に設定される場合、固定と非固定の表の高さが等しいかどうかを確認します。そうでない場合は同期します。表の行の高さを同様に確認します。clearRowHeights 引数が true に設定される場合、同期する前に行の高さをクリアします。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="check" type="bool" optional="true">			true に設定される場合、固定/非固定の表の高さが等しいかどうかを確認します。そうでない場合は高さを同期します。この引数を false に設定した場合、確認は実行されません。行および表の高さが同期されます。</param>
+      <param name="clearRowsHeights" type="bool" optional="true">			すべての表示可能な行の高さをクリアします。</param>
+    </method>
+    <option name="syncRowHeights" type="bool" defValue="true">
+      <description>固定/固定解除された行の間での行の高さの同期を有効にするためのオプション。</description>
+      <codeSamples><![CDATA[ 
+       //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "ColumnFixing",
+                    syncRowHeights: true
+                }
+            ]
+        });
+        
+        //Get
+        var syncRowHeights = $(".selector").igGridColumnFixing("option", "syncRowHeights");
+            ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="columnFixed" cancel="false">
+      <description>列固定操作の終了時に発生されるイベント。<![CDATA[<br/>]]>			関数は引数 evt および args を取ります。<![CDATA[<br/>]]>			args.columnIdentifier を使用して、columnKey または columnIndex を取得します。<![CDATA[<br/>]]>			args.isGroupHeader を使用して、ヘッダー セルに子があるかどうかを取得します。この引数は、複数列ヘッダーが有効な場合のみに適用されます。<![CDATA[<br/>]]>			ウィジェットへの参照を取得するには args.owner を使用します。</description>
+      <codeSamples><![CDATA[ 
+        //Bind after initialization
+        $(document).delegate(".selector", "iggridcolumnfixingcolumnfixed", function (evt, args) {
+            //Get the column key of the fixed column
+            args.columnKey
+            //Get the column index of the fixed column
+            args.columnIndex
+            //Get a reference to the widget
+            args.owner
+        });
+        
+        //Initialize
+        $(".selector").igGrid({
+            features: [
+                {
+                    name: "ColumnFixing",
+                    columnFixed: function (evt, args) { ... }
+                }
+            ]
+        });
+            ]]></codeSamples>
+    </event>
+    <event name="columnFixing" cancel="true">
+      <description>列固定操作の開始時に発生されるイベント。<![CDATA[<br/>]]>			関数は引数 evt および args を取ります。<![CDATA[<br/>]]>			args.columnIdentifier を使用して、columnKey または columnIndex を取得します。<![CDATA[<br/>]]>			args.isGroupHeader を使用して、ヘッダー セルに子があるかどうかを取得します。この引数は、複数列ヘッダーが有効な場合のみに適用されます。<![CDATA[<br/>]]>			ウィジェットへの参照を取得するには args.owner を使用します。</description>
+      <codeSamples><![CDATA[ 
+        //Bind after initialization
+        $(document).delegate(".selector", "iggridcolumnfixingcolumnfixing", function (evt, args) {
+            //Get the column key of the fixed column
+            args.columnKey
+            //Get the column index of the fixed column
+            args.columnIndex
+            //Get a reference to the widget
+            args.owner
+        });
+        
+        //Initialize
+        $(".selector").igGrid({
+            features: [
+                {
+                    name: "ColumnFixing",
+                    columnFixing: function (evt, args) { ... }
+                }
+            ]
+        });
+            ]]></codeSamples>
+    </event>
+    <event name="columnFixingRefused" cancel="false">
+      <description>列で固定操作が失敗した場合に発生されるイベント。つまり、固定列コンテナーと固定列の幅の合計はグリッド幅を超過します。<![CDATA[<br/>]]>			関数は引数 evt および args を取ります。<![CDATA[<br/>]]>			args.columnIdentifier を使用して、columnKey または columnIndex を取得します。<![CDATA[<br/>]]>			args.isGroupHeader を使用して、ヘッダー セルに子があるかどうかを取得します。この引数は、複数列ヘッダーが有効な場合のみに適用されます。<![CDATA[<br/>]]>			args.errorMessage を使用して、固定の失敗の理由を説明するエラー メッセージを取得します。<![CDATA[<br/>]]>			グリッド ウィジェットへの参照を取得するには args.owner を使用します。</description>
+      <codeSamples><![CDATA[ 
+        //Bind after initialization
+        $(document).delegate(".selector", "iggridcolumnfixingcolumnfixingrefused", function (evt, args) {
+            //Get the column key of the column to be fixed
+            args.columnKey
+            //Get whether header cell is of type multi-column (when multi-column headers are defined)
+            args.isGroupHeader
+             //Get error message describing the reason fixing has failed
+            args.errorMessage
+            //Get a reference to the widget
+            args.owner
+        });
+        
+        //Initialize
+        $(".selector").igGrid({
+            features: [
+                {
+                    name: "ColumnFixing",
+                    columnFixingRefused: function (evt, args) { ... }
+                }
+            ]
+        });
+            ]]></codeSamples>
+    </event>
+    <event name="columnUnfixed" cancel="false">
+      <description>列固定解除操作の終了時に発生されるイベント。<![CDATA[<br/>]]>			関数は引数 evt および args を取ります。<![CDATA[<br/>]]>			args.columnIdentifier を使用して、columnKey または columnIndex を取得します。<![CDATA[<br/>]]>			args.isGroupHeader を使用して、ヘッダー セルに子があるかどうかを取得します。この引数は、複数列ヘッダーが有効な場合のみに適用されます。<![CDATA[<br/>]]>			ウィジェットへの参照を取得するには args.owner を使用します。</description>
+      <codeSamples><![CDATA[ 
+        //Bind after initialization
+        $(document).delegate(".selector", "iggridcolumnfixingcolumnunfixed", function (evt, args) {
+            //Get the column key of the column to be fixed
+            args.columnKey
+            //Get the column index of the unfixed column
+            args.columnIndex
+            //Get a reference to the widget
+            args.owner
+        });
+        
+        //Initialize
+        $(".selector").igGrid({
+            features: [
+                {
+                    name: "ColumnFixing",
+                    columnUnfixed: function (evt, args) { ... }
+                }
+            ]
+        });
+            ]]></codeSamples>
+    </event>
+    <event name="columnUnfixing" cancel="true">
+      <description>列固定解除操作の終了時に発生されるイベント。<![CDATA[<br/>]]>			関数は引数 evt および args を取ります。<![CDATA[<br/>]]>			args.columnIdentifier を使用して、columnKey または columnIndex を取得します。<![CDATA[<br/>]]>			args.isGroupHeader を使用して、ヘッダー セルに子があるかどうかを取得します。この引数は、複数列ヘッダーが有効な場合のみに適用されます。<![CDATA[<br/>]]>			ウィジェットへの参照を取得するには args.owner を使用します。</description>
+      <codeSamples><![CDATA[ 
+        //Bind after initialization
+        $(document).delegate(".selector", "iggridcolumnfixingcolumnunfixing", function (evt, args) {
+            //Get the column key of the column to be fixed
+            args.columnKey
+            //Get the column index of the unfixed column
+            args.columnIndex
+            //Get a reference to the widget
+            args.owner
+        });
+        
+        //Initialize
+        $(".selector").igGrid({
+            features: [
+                {
+                    name: "ColumnFixing",
+                    columnUnfixing: function (evt, args) { ... }
+                }
+            ]
+        });
+            ]]></codeSamples>
+    </event>
+    <event name="columnUnfixingRefused" cancel="false">
+      <description>列の固定解除操作の失敗で発生されるイベント。つまり、固定解除するための単一の固定される表示可能な列があり、固定される非表示列が 1 つ以上あります。<![CDATA[<br/>]]>			関数は引数 evt および args を取ります。<![CDATA[<br/>]]>			args.columnIdentifier を使用して、columnKey または columnIndex を取得します。<![CDATA[<br/>]]>			args.isGroupHeader を使用して、ヘッダー セルに子があるかどうかを取得します。この引数は、複数列ヘッダーが有効な場合のみに適用されます。<![CDATA[<br/>]]>			args.errorMessage を使用して、固定解除の失敗の理由を説明するエラー メッセージを取得します。<![CDATA[<br/>]]>			グリッド ウィジェットへの参照を取得するには args.owner を使用します。</description>
+      <codeSamples>
+        <![CDATA[ 
+      //Bind after initialization
+        $(document).delegate(".selector", "iggridcolumnfixingcolumnunfixingrefused", function (evt, args) {
+            //Get a reference to the grid widget
+            args.owner
+            //Get the columnKey or columnIndex
+            args.columnIdentifier
+            //Get whether header cell has children
+            args.isGroupHeader
+            //Get error message describing the reason unfixing has failed
+            args.errorMessage
+        });
+        
+        //Initialize
+        $(".selector").igGrid({
+            features: [
+                {
+                    name: "ColumnFixing",
+                    columnUnfixingRefused: function (evt, args) { ... }
+                }
+            ]
+        });
+      ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="featureChooserIconClassFixed" value="ui-icon ui-iggrid-icon-unfix">列が固定されていない場合、機能セレクター アイコンに適用されるクラス。</class>
+    <class name="featureChooserIconClassUnfixed" value="ui-icon ui-iggrid-icon-fix">列が固定されている場合、機能セレクター アイコンに適用されるクラス。</class>
+    <class name="fixedContainer" value="ui-iggrid-fixedcontainer">メインの固定コンテナーに適用するクラス。</class>
+    <class name="headerButtonIcon" value="ui-icon ui-corner-all ui-icon-pin-w">固定列のヘッダー セル ボタンに適用するクラス。</class>
+    <class name="headerButtonIconContainer" value="ui-iggrid-fixcolumn-headerbuttoncontainer">(固定/固定解除ボタンを含む) ヘッダー ボタンのコンテナー div に適用するクラス。</class>
+    <class name="headerButtonIconHover" value="">固定列のヘッダー セル ボタンに適用するクラス。</class>
+    <class name="headerButtonUnfixIcon" value="ui-icon ui-corner-all ui-icon-pin-s">非固定列のヘッダー セル ボタンに適用するクラス。</class>
+    <class name="leftFixedContainer" value="ui-iggrid-fixedcontainer-left">左側コンテナーに適用するクラス。</class>
+    <class name="rightFixedContainer" value="ui-iggrid-fixedcontainer-right">右側固定コンテナーに適用するクラス。</class>
+    <class name="unfixedTableLeft" value="ui-iggrid-unfixed-table-left">固定方向は左の場合、固定されていないテーブルに適用されるクラス。</class>
+    <class name="unfixedTableRight" value="ui-iggrid-unfixed-table-right">固定方向は右の場合、固定されていないテーブルに適用されるクラス。</class>
+  </classes>
+  <methods>
+    <method name="checkAndSyncHeights">
+      <description>固定と非固定の表の高さが等しいかどうかを確認します。そうでない場合は同期します。同様の確認が表の行の高さに行われます。</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igGridColumnFixing("checkAndSyncHeights");
+      ]]></codeSamples>
+    </method>
+    <method name="checkFixingAllowed">
+      <description>渡された列引数で固定が許可されるかどうかを確認します。固定解除の領域で単一の表示列があり、非表示される固定解除の列がある場合、許可しません。</description>
+      <codeSamples><![CDATA[ 
+                $(".selector").igGridColumnFixing("checkFixingAllowed", [0]);
+                ]]></codeSamples>
+      <param name="columns" type="array" optional="false">			列の配列 - 列のインデックス、列のキー、列オブジェクトを使用できます。</param>
+      <returns returnType="bool">			指定した列に固定が許可されるかどうかを返します。</returns>
+    </method>
+    <method name="checkUnfixingAllowed">
+      <description>渡された列引数で固定解除が許可されるかどうかを確認します。固定の領域で単一の表示列があり、非表示される固定の列がある場合、許可しません。</description>
+      <codeSamples><![CDATA[ 
+                $(".selector").igGridColumnFixing("checkUnfixingAllowed", [0]);
+                ]]></codeSamples>
+      <param name="columns" type="array" optional="false">			列の配列 - 列のインデックス、列のキー、列オブジェクトを使用できます。</param>
+      <returns returnType="bool">			指定した列に固定解除が許可されるかどうかを返します。</returns>
+    </method>
+    <method name="destroy">
+      <description>columnfixing ウィジェットを破棄します。</description>
+      <codeSamples><![CDATA[ 
+            $(".selector").igGridColumnFixing("destroy");
+            ]]></codeSamples>
+    </method>
+    <method name="fixColumn">
+      <description>指定した列識別子による固定列 - 列インデックスまたは列キー。</description>
+      <codeSamples><![CDATA[ 
+            $(".selector").igGridColumnFixing("fixColumn", "Name", false);
+            ]]></codeSamples>
+      <param name="colIdentifier" type="object" optional="false">			固定列の識別子 - 列インデックスまたは列キー。</param>
+      <param name="target" type="string" optional="true">			固定列の移動先の列のキー。</param>
+      <param name="after" type="bool" optional="true">			固定列が対象の列の前または後に移動するかどうかを指定します。指定したターゲット列がない場合、このパラメーターは使用されません。</param>
+      <returns returnType="object">			オブジェクトの説明: { result: 固定が成功したかどうかを示します。error: 固定の失敗の理由を説明するエラー メッセージ。col: 列オブジェクトへの参照 (列の識別子が無効な場合、値は null 値です。) }。</returns>
+    </method>
+    <method name="fixDataSkippedColumns">
+      <description>*** 重要な注意: メソッドは非推奨です ***<![CDATA[<br/>]]>			この関数は非推奨です。関数 fixNonDataColumns を使用してください。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="fixNonDataColumns">
+      <description>固定方向が左の場合、非データ列 (行セレクターの列など) を固定します。固定されている場合、その他の処理はありません。</description>
+      <codeSamples><![CDATA[ 
+            $(".selector").igGridColumnFixing("fixNonDataColumns");
+      ]]></codeSamples>
+    </method>
+    <method name="getWidthOfFixedColumns">
+      <description>固定列の幅を計算します。</description>
+      <codeSamples>
+        <![CDATA[ 
+       $(".selector").igGridColumnFixing("getWidthOfFixedColumns", [$(".selector").igGrid("option", "columns")[1]], true, false);
+      ]]>
+      </codeSamples>
+      <param name="fCols" type="array" optional="true">			グリッド列の配列。設定されない場合、グリッドの固定列が取得されます。</param>
+      <param name="excludeNonDataColumns" type="bool" optional="true">			True に設定される場合、行セレクターなどのデータ以外の固定列の幅を計算しません。</param>
+      <param name="includeHidden" type="bool" optional="true">			True に設定される場合、非表示の固定列の (最初の) 幅を計算します。</param>
+      <returns returnType="number">			固定列の幅を返します。</returns>
+    </method>
+    <method name="isGroupHeader">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igGridColumnFixing("isGroupHeader", "Name");
+      ]]></codeSamples>
+      <param name="colKey" type="object" optional="false">
+      </param>
+    </method>
+    <method name="syncRowsHeights">
+      <description>行の高さを $rows および $anotherRows の間に同期します。</description>
+      <codeSamples><![CDATA[ 
+        var $fixedRows = $(".selector").igGrid("fixedRows");
+        var $unfixedRows = $(".selector").igGrid("rows");
+        $(".selector").igGridColumnFixing("syncRowsHeights", $fixedRows, $unfixedRows);
+      ]]></codeSamples>
+      <param name="$trs" type="array" optional="false">			最初のコンテナー (固定状態に関係なし) の行オブジェクトの配列。</param>
+      <param name="$anotherRows" type="array" optional="false">			最初のコンテナー (固定状態に関係なし) の行の配列。</param>
+    </method>
+    <method name="unfixAllColumns">
+      <description>すべての列の固定解除 (ある場合)。</description>
+      <codeSamples><![CDATA[ 
+            $(".selector").igGridColumnFixing("unfixAllColumns");
+            ]]></codeSamples>
+    </method>
+    <method name="unfixColumn">
+      <description>指定した列識別子による固定列解除 - 列キーまたは列インデックス。</description>
+      <codeSamples><![CDATA[ 
+            $(".selector").igGridColumnFixing("unfixColumn", "Name", false);
+            ]]></codeSamples>
+      <param name="colIdentifier" type="object" optional="false">			固定解除する列の識別子 - 列インデックスまたは列キー。</param>
+      <param name="target" type="string" optional="true">			固定されていない列の移動先の列のキー。</param>
+      <param name="after" type="bool" optional="true">			固定されていない列が対象の列の前または後に移動するかどうかを指定します。指定したターゲット列がない場合、このパラメーターは使用されません。</param>
+      <returns returnType="object">			オブジェクトの説明: { result: 固定解除が成功したかどうかを示します。error: 固定解除の失敗の理由を説明するエラー メッセージ。col: 列オブジェクトへの参照 (列の識別子が無効な場合、値は null 値です。) }。</returns>
+    </method>
+    <method name="unfixDataSkippedColumns">
+      <description>*** 重要な注意: メソッドは非推奨です ***<![CDATA[<br/>]]>			この関数は非推奨です。関数 unfixNonDataColumns を使用してください。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="unfixNonDataColumns">
+      <description>fixingDirection が左の場合、非固定のデータ スキップされた列 (行セレクター機能の非データ列など) を固定解除します。</description>
+      <codeSamples><![CDATA[ 
+            $(".selector").igGridColumnFixing("unfixNonDataColumns");
+      ]]></codeSamples>
+    </method>
+  </methods>
+</widget>

@@ -1,0 +1,59 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.SelectionWrapper" version="&lt;build_number&gt;">
+  <overview>
+  </overview>
+  <options>
+    <option name="_document" type="object" defValue="null">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="_isIeOld" type="bool" defValue="false">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="_range" type="object" defValue="null">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="_selection" type="object" defValue="null">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+  </options>
+  <methods>
+    <method name="ig.SelectionWrapper" isConstructor="true">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="window" type="object" optional="false">
+      </param>
+    </method>
+    <method name="getSelectedItem">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="getSelectionAsText">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="insertElement">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="element" type="object" optional="false">
+      </param>
+    </method>
+    <method name="select">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="element" type="object" optional="false">
+      </param>
+    </method>
+    <method name="surroundContents">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="element" type="object" optional="false">
+      </param>
+    </method>
+  </methods>
+</class>

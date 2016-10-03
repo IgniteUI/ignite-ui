@@ -1,0 +1,156 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{0A267AE3-AA7E-41CF-8C63-9D52B7325DAE}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>ClientUI</RootNamespace>
+    <AssemblyName>ClientUI</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ProgramFiles64>$(ProgramW6432)</ProgramFiles64>
+    <ProgramFiles64 Condition="$(ProgramFiles64) == ''">$(ProgramFiles)</ProgramFiles64>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject />
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="..\Tests\QE\bdd\ext_scripts\jquery-1.7.2.js">
+      <Link>ClientUI\js\modules\jquery-1.7.2.js</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\Tests\QE\bdd\ext_scripts\jquery-1.8.1.js">
+      <Link>ClientUI\js\modules\jquery-1.8.1.js</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\Tests\QE\bdd\ext_scripts\jquery-ui.min.js">
+      <Link>ClientUI\js\modules\jquery-ui.min.js</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\Tests\QE\bdd\testUtils\FileUpload\testUtilsUpload.js">
+      <Link>testUtils\FileUpload\testUtilsUpload.js</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\Tests\QE\bdd\testUtils\Grid\testUtilsGrid.js">
+      <Link>testUtils\Grid\testUtilsGrid.js</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\Tests\QE\bdd\testUtils\TreeGrid\testUtilsTreeGrid.js">
+      <Link>testUtils\TreeGrid\testUtilsTreeGrid.js</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\Tests\QE\bdd\testUtils\Splitter\jquery.simulate.js">
+      <Link>testUtils\Splitter\jquery.simulate.js</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\Tests\QE\bdd\testUtils\TileManager\testUtilsTileManager.js">
+      <Link>testUtils\TileManager\testUtilsTileManager.js</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\Tests\QE\bdd\testUtils\Zoombar\testUtilsZoombar.js">
+      <Link>testUtils\Zoombar\testUtilsZoombar.js</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="ClientUI\**">
+      <Link>ClientUI\%(RecursiveDir)%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="ClientUI\docs.ja\ui.igCombo.xml" />
+    <Content Include="ClientUI\docs\ui.igCombo.xml" />
+    <Content Include="ClientUI\js\modules\infragistics.ui.combo.js" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="ClientUI\css\structure\images\igCheckbox\" />
+    <Folder Include="ClientUI\css\structure\images\igGrid\" />
+    <Folder Include="ClientUI\css\structure\images\igHtmlEditor\" />
+    <Folder Include="ClientUI\css\structure\images\igPivot\" />
+    <Folder Include="ClientUI\css\structure\images\igPopover\" />
+    <Folder Include="ClientUI\css\structure\images\igRating\" />
+    <Folder Include="ClientUI\css\structure\images\igVideoPlayer\" />
+    <Folder Include="ClientUI\css\structure\modules\" />
+    <Folder Include="ClientUI\css\themes\bootstrap\images\igGrid\" />
+    <Folder Include="ClientUI\css\themes\bootstrap\images\igRating\" />
+    <Folder Include="ClientUI\css\themes\bootstrap\images\igVideoPlayer\" />
+    <Folder Include="ClientUI\css\themes\bootstrap\LESS\" />
+    <Folder Include="ClientUI\css\themes\flatly\images\igGrid\" />
+    <Folder Include="ClientUI\css\themes\flatly\images\igRating\" />
+    <Folder Include="ClientUI\css\themes\flatly\images\igVideoPlayer\" />
+    <Folder Include="ClientUI\css\themes\infragistics2012\images\igRating\" />
+    <Folder Include="ClientUI\css\themes\infragistics2012\images\igVideoPlayer\" />
+    <Folder Include="ClientUI\css\themes\infragistics\images\igRating\" />
+    <Folder Include="ClientUI\css\themes\infragistics\images\igVideoPlayer\" />
+    <Folder Include="ClientUI\css\themes\ios\images\igGrid\" />
+    <Folder Include="ClientUI\css\themes\ios\images\igRating\" />
+    <Folder Include="ClientUI\css\themes\ios\images\igVideoPlayer\" />
+    <Folder Include="ClientUI\css\themes\metro\images\igGrid\" />
+    <Folder Include="ClientUI\css\themes\metro\images\igHtmlEditor\" />
+    <Folder Include="ClientUI\css\themes\metro\images\igRating\" />
+    <Folder Include="ClientUI\css\themes\metro\images\igTooltip\" />
+    <Folder Include="ClientUI\css\themes\metro\images\igVideoPlayer\" />
+    <Folder Include="ClientUI\css\themes\superhero\images\igGrid\" />
+    <Folder Include="ClientUI\css\themes\superhero\images\igRating\" />
+    <Folder Include="ClientUI\css\themes\superhero\images\igVideoPlayer\" />
+    <Folder Include="ClientUI\css\themes\yeti\images\igGrid\" />
+    <Folder Include="ClientUI\css\themes\yeti\images\igRating\" />
+    <Folder Include="ClientUI\css\themes\yeti\images\igVideoPlayer\" />
+    <Folder Include="ClientUI\docs.ja\igExcel\" />
+    <Folder Include="ClientUI\docs.ja\images\" />
+    <Folder Include="ClientUI\docs\igExcel\" />
+    <Folder Include="ClientUI\docs\images\" />
+    <Folder Include="ClientUI\js\extensions\" />
+    <Folder Include="ClientUI\js\modules\i18n\regional\" />
+    <Folder Include="ClientUI\typings\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PostBuildEvent>"$(ProgramFiles64)\7-Zip\7z.exe" a "$(TargetDir)ClientUI.zip" "$(TargetDir)ClientUI\*"
+"$(ProgramFiles64)\7-Zip\7z.exe" a "$(TargetDir)testUtils.zip" "$(TargetDir)testUtils\*"</PostBuildEvent>
+  </PropertyGroup>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">                       
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

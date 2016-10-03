@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8" />
+    <title>Infragistics jQuery Client Grid - Datasource REST support</title>
+    <script type="text/javascript" src="http://code.jquery.com/jquery-1.7.1.js"></script>
+    <script type="text/javascript" src="http://ajax.microsoft.com/ajax/jquery.templates/beta1/jquery.tmpl.js"></script>
+    <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.2/jquery-ui.js"></script>
+    <script type="text/javascript" src="http://IGBGSOFASP21:8080/ig_ui12.2/js/infragistics.loader.js"></script>
+    <style type="text/css">
+        body
+        {
+            font-size: 12px;
+        }
+
+        input
+        {
+            float: left;
+        }
+
+        p
+        {
+            width: 150px;
+            font-family: Verdana;
+        }
+
+        .panel
+        {
+            padding: 10px;
+            float: left;
+            margin-top: 15px;
+            border-width: 1px;
+            border-color: black;
+            border-style: solid;
+            width: 48%;
+            background-color: #DDDDDD;
+        }
+
+        .separator
+        {
+            border-bottom-width: 1px;
+            border-bottom-style: dotted;
+            border-bottom-color: #555555;
+            width: 100%;
+            height: 2px;
+            clear: both;
+        }
+
+        .log
+        {
+            background-color: white;
+            width: 99%;
+            height: 200px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            font-family: courier-new;
+            margin-bottom: 15px;
+            padding: 3px;
+            font-family: Verdana;
+        }
+    </style>
+    <!-- REST OPERATIONS -->
+    <script type="text/javascript">
+        function success(response, textStatus, xhr) {
+            var log;
+            log = "SUCCESS " + xhr.status + " " + xhr.statusText + "<br/>";
+            log += JSON.stringify(response);
+            logInformation(log, "green");
+        }
+
+        function complete(response, textStatus, xhr) {
+            var log;
+            log = "COMPLETE " + response.status + " " + response.statusText + "<br/>";
+            logInformation(log, "blue");
+        }
+
+        function error(response, textStatus, xhr) {
+            var log;
+            log = "ERROR " + response.status + " " + response.statusText + "<br/>";
+            log += JSON.stringify(response);
+            logInformation(log, "red");
+        }
+
+        function logInformation(text, color) {
+            var log = $("#log");
+            $("<span style='color:" + color + "; display: block;'>" + text + "</span>").appendTo(log);
+            log[0].scrollTop = log[0].scrollHeight;
+        }
+
+        function create(batch) {
+            var url = $("#url").val(), param = $("#crPrm").val(), data = {};
+
+            if (batch === true) {
+                data = [getRndObj(), getRndObj()];
+            } else {
+                data = [getRndObj()];
+            }
+            $.ajax({
+                type: 'POST',
+                url: url,
+                data: JSON.stringify(data),
+                success: success,
+                complete: complete,
+                error: error,
+                contentType: 'application/json;charset=utf-8',
+                cache: false,
+                processData: true
+            });
+            // refresh global
+            getAllObj();
+        }
+
+        function retrieve(batch) {
+            var url = $("#url").val(), urlParam = "", all = window.allData;
+
+            if (batch === false) {
+                urlParam += all[getRndInt(all.length - 1)].ID;
+            }
+            $.ajax({
+                type: 'GET',
+                url: url + urlParam,
+                success: success,
+                complete: complete,
+                error: error,
+                contentType: 'application/json;charset=utf-8',
+                cache: false,
+                processData: true
+            });
+        }
+
+        function update(batch) {
+            var url = $("#url").val(), param = $("#upPrm").val(), urlParam = "", data = {}, all = window.allData,
+                id1, id2;
+
+            if (batch === true) {
+                id1 = all[getRndInt(all.length - 1)].ID;
+                id2 = all[getRndInt(all.length - 1)].ID;
+                urlParam += "?index=" + id1 + "&index=" + id2;
+                data = [getRndObj(id1), getRndObj(id2)];
+            } else {
+                id1 = all[getRndInt(all.length - 1)].ID;
+                urlParam += id1;
+                data = getRndObj(id1);
+            }
+            $.ajax({
+                type: 'PUT',
+                url: url + urlParam,
+                data: JSON.stringify(data),
+                success: success,
+                complete: complete,
+                error: error,
+                contentType: 'application/json;charset=utf-8',
+                cache: false,
+                processData: true
+            });
+            // refresh global
+            getAllObj();
+        }
+
+        function del(batch) {
+            var url = $("#url").val(), urlParam = "", all = window.allData;
+
+            if (batch === true) {
+                urlParam += "?index=" + all[getRndInt(all.length - 1)].ID + "&index=" + all[getRndInt(all.length - 1)].ID;
+            } else {
+                urlParam += all[getRndInt(all.length - 1)].ID;
+            }
+            $.ajax({
+                type: 'DELETE',
+                url: url + urlParam,
+                success: success,
+                complete: complete,
+                error: error,
+                contentType: 'application/json;charset=utf-8',
+                cache: false,
+                processData: true
+            });
+            // refresh global
+            getAllObj();
+        }
+
+        function rebind() {
+            $("#grid1").igGrid("dataBind");
+            $("#grid2").igHierarchicalGrid("dataBind");
+        }
+
+        function saveChanges() {
+            $("#grid1").igGrid("saveChanges");
+            $("table[id^=grid2]").igGrid("saveChanges");
+        }
+
+        function getAllObj() {
+            var url = $("#url").val(), response;
+            $.ajax({
+                type: 'GET',
+                url: url,
+                contentType: 'application/json;charset=utf-8',
+                cache: false,
+                processData: true,
+                success: function (response) {
+                    window.allData = response;
+                }
+            });
+        }
+
+        function getRndObj(id) {
+            var objID = id ? id : getRndInt(10000);
+            objToCreate = {
+                ID: objID,
+                Name: "Product Name " + objID,
+                Price: getRndDouble(1000),
+                Quantity: getRndInt(50),
+                ReleaseDate: getRndDate().toISOString()
+            };
+            return objToCreate;
+        }
+
+        function getRndInt(max) {
+            return Math.floor(Math.random() * max + 1);
+        }
+
+        function getRndDouble(max) {
+            return Math.random() * max + 1;
+        }
+
+        function getRndDate() {
+            var minDate = new Date(1998, 0, 1).getTime(),
+                    maxDate = new Date(2012, 0, 1).getTime();
+            return new Date(minDate + Math.random() * (maxDate - minDate));
+        }
+    </script>
+    <script type="text/javascript">
+        $.ig.loader({
+            scriptPath: 'http://IGBGSOFASP21:8080/ig_ui12.2/js/',
+            cssPath: 'http://IGBGSOFASP21:8080/ig_ui12.2/css/',
+            resources: 'igGrid.igHierarchicalGrid.Updating.Sorting',
+            ready: function () {
+                $("#grid1").igGrid({
+                    dataSource: $("#url").val(),
+                    primaryKey: "ID",
+                    restSettings: {
+                        update: { url: $("#url").val() },
+                        remove: { url: $("#url").val() },
+                        create: { url: $("#url").val(), batch: true }
+                    },
+                    fixedFooters: false,
+                    fixedHeaders: true,
+                    virtualization: false,
+                    autoGenerateColumns: false,
+                    height: "350px",
+                    width: "100%",
+                    defaultColumnWidth: "140px",
+                    responseContentType: "application/xml; charset=utf-8",
+                    columns: [
+                            { headerText: "ID", key: "ID", dataType: "number", width: "12%" },
+                            { headerText: "Name", key: "Name", dataType: "string", width: "22%" },
+                            { headerText: "Price", key: "Price", dataType: "number", width: "22%" },
+                            { headerText: "Quantity", key: "Quantity", dataType: "number", width: "22%" },
+                            { headerText: "Release Date", key: "ReleaseDate", dataType: "date", width: "22%" }
+                    ],
+                    features: [
+                            {
+                                name: "Updating",
+                                editMode: 'cell',
+                                columnSettings: [{
+                                    columnKey: 'ID',
+                                    readOnly: true
+                                }]
+                            },
+                            {
+                                name: "Sorting",
+                                type: "remote"
+                            }
+                    ]
+                });
+                $("#grid2").igHierarchicalGrid({
+                    dataSource: $("#hUrl").val(),
+                    primaryKey: "ID",
+                    restSettings: {
+                        update: { url: $("#hUrl").val() },
+                        remove: { url: $("#hUrl").val() },
+                        create: { url: $("#hUrl").val(), batch: true }
+                    },
+                    virtualization: false,
+                	expandColWidth: "5%",
+                    autoGenerateColumns: false,
+                    width: "100%",
+                    height: "350px",
+                    initialDataBindDepth: 0,
+                    rest: true,
+                    columns: [
+                        { headerText: "ID", key: "ID", width: "5%", dataType: "number" },
+                        { headerText: "Name", key: "Name", width: "45%", dataType: "string" },
+                        { headerText: "Age", key: "Age", width: "45%", dataType: "number" }
+                    ],
+                    columnLayouts: [
+                        {
+                            key: "Vacations",
+                            foreignKey: "EmployeeID",
+                            primaryKey: "ID",
+                            height: "130px",
+                            width: "100%",
+                            columns: [
+                                { headerText: "ID", key: "ID", width: "10%", dataType: "number" },
+                                { headerText: "From", key: "From", width: "45%", dataType: "date" },
+                                { headerText: "To", key: "To", width: "45%", dataType: "date" }
+                            ],
+                            features: [
+                                {
+                                    name: "Updating",
+                                    editMode: 'row',
+                                    columnSettings: [{
+                                        columnKey: 'ID',
+                                        readOnly: true
+                                    }]
+                                }
+                            ]
+                        }
+                    ]
+                });
+            }
+        });
+    </script>
+</head>
+<body onload="getAllObj();">
+    <div class="panel">
+        <table id="grid1"></table>
+        <table id="grid2"></table>
+    </div>
+    <div class="panel">
+        <p style="float: left; margin: 3px;">WebAPI URL</p>
+        <input id="url" type="text" value="/api/products/" size="50" />
+        <div style="clear: both;"></div>
+        <p style="float: left; margin: 3px;">H WebAPI URL</p>
+        <input id="hUrl" type="text" value="/api/employees/" size="50" />
+        <div class="separator"></div>
+        <p>Grid Rebind and Update</p>
+        <input type="button" value="Rebind" title="Rebind the igGrid" onclick="rebind();" />
+        <input type="button" value="Save Changes" title="Save Changes" onclick="saveChanges();" />
+        <div class="separator"></div>
+        <p>Single Operations</p>
+        <input type="button" value="Create" title="Create a Resource" onclick="create(false);" />
+        <input type="button" value="Retrieve" title="Retrieve a Resource" onclick="retrieve(false);" />
+        <input type="button" value="Update" title="Update a Resource" onclick="update(false);" />
+        <input type="button" value="Delete" title="Delete a Resource" onclick="del(false);" />
+        <div class="separator"></div>
+        <p>Batch Operations</p>
+        <input type="button" value="Create" title="Create Resources" onclick="create(true);" />
+        <input type="button" value="Retrieve" title="Retrieve Resources" onclick="retrieve(true);" />
+        <input type="button" value="Update" title="Update Resources" onclick="update(true);" />
+        <input type="button" value="Delete" title="Delete Resources" onclick="del(true);" />
+        <div class="separator"></div>
+        <p>Log</p>
+        <div id="log" class="log"></div>
+    </div>
+</body>
+</html>

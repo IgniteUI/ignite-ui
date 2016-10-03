@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Category Series demo</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=9">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+	<script type="text/javascript" src="http://code.jquery.com/jquery-1.4.3.js"></script>
+	<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.2/jquery-ui.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/infragistics.loader.js"></script>
+
+    <script id="tooltip" type="text/x-jquery-tmpl">
+			<span>Values: ${item.Value1}, ${item.Label}</span>
+    </script>
+    <script type="text/javascript">
+  	$.ig.loader({
+  		scriptPath: "../../../Source/ClientUI/js/",
+  		cssPath: "../../../Source/ClientUI/css/",
+  		resources: "igDataChart.Category",
+  		ready: function () {
+           var data = [];
+            for (var i = 0; i < 10; i++) {
+                data[i] = { Label: i.toString(), Value1: Math.round(Math.random() * 100), Value2: Math.round(Math.random() * 100), Value3: Math.round(Math.random() * 100) };
+            }
+            $("#chart").igDataChart({
+                width: "500px",
+                height: "500px",
+					 dataSource: data,
+					 legend: { element: "legend" },
+                axes: [{
+                    name: "xAxis",
+                    type: "categoryX",
+                    label: "Label"
+                },
+                {
+                    name: "yAxis",
+                    type: "numericY"
+                }],
+                series: [{
+						name: "series1",
+						xAxis: "xAxis",
+						yAxis: "yAxis",
+						type: "point",
+					  showTooltip: true,
+					  tooltipTemplate: "tooltip",
+					  valueMemberPath: "Value1"
+					 }],
+                horizontalZoomable: true,
+                verticalZoomable: true,
+                windowResponse: "immediate"
+            });
+		}
+	});
+    </script>
+
+</head>
+<body>
+   <table>
+		<tr>
+			<td>
+			   <div id="chart"></div>
+			</td>
+			<td>
+				<div id="legend" style="width: 100px; height: 200px;"></div>
+			</td>
+		</tr>
+   </table>
+</body>
+</html>

@@ -1,0 +1,215 @@
+﻿<!DOCTYPE html>
+<html style="height: 100%">
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=9">
+    <script type="text/javascript" src="http://code.jquery.com/jquery-1.4.4.js"></script>	
+    
+	<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.2/jquery-ui.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/infragistics.loader.js"></script>
+
+
+     <script id="template" type="text/x-ig-tmpl">        
+        <div >
+        <span id="tooltipValue" style="font-family: Arial; font-size: 11px;">${item.Label}</span>    
+        </div>       
+     </script>
+     <script id="template2" type="text/x-ig-tmpl">        
+        <div >
+        <span id="tooltipValue" style="font-family: Arial; font-size: 11px;">Diff ${item.Label}</span>    
+        </div>       
+     </script>
+
+    <script>
+        $(function ()
+        {
+            var data = [
+            { Label: "Item 1", Value: 5, NewField: "New 1", Date: "new DateTime(2000, 12, 13)" },
+            { Label: "Item 2", Value: 6, NewField: "New 2", Date: "new DateTime(2001, 1, 6)" },
+            { Label: "Item 3", Value: 3, NewField: "New 3", Date: "new DateTime(1995, 8, 7)" },
+            { Label: "Item 4", Value: 7, NewField: "New 4", Date: "new DateTime(1997, 3, 9)" },
+            { Label: "Item 5", Value: 1, NewField: "New 5", Date: "new DateTime(2003, 7, 16)" },
+            { Label: "Item 6", Value: 1, NewField: "New 6", Date: "new DateTime(2001, 3, 5)" },
+            { Label: "Item 7", Value: 1, NewField: "New 7", Date: "new DateTime(1998, 3, 2)" },
+            { Label: "Item 8", Value: 1, NewField: "New 8", Date: "new DateTime(2012, 2, 2)" },
+            { Label: "Item 9", Value: 1, NewField: "New 9", Date: "new DateTime(2013, 9, 9)"}];
+
+            var data2 = [
+            { Label: "Item 1", Value: 8, NewField: "New 1", Date: "new DateTime(2000, 12, 13)" },
+            { Label: "Item 2", Value: 3, NewField: "New 2", Date: "new DateTime(2001, 1, 6)" },
+            { Label: "Item 3", Value: 4, NewField: "New 3", Date: "new DateTime(1995, 8, 7)" },
+            { Label: "Item 4", Value: 5, NewField: "New 4", Date: "new DateTime(1997, 3, 9)" },
+            { Label: "Item 5", Value: 8, NewField: "New 5", Date: "new DateTime(2003, 7, 16)" },
+            { Label: "Item 6", Value: 9, NewField: "New 6", Date: "new DateTime(2001, 3, 5)" },
+            { Label: "Item 7", Value: 5, NewField: "New 7", Date: "new DateTime(1998, 3, 2)" },
+            { Label: "Item 8", Value: 1, NewField: "New 8", Date: "new DateTime(2012, 2, 2)" },
+            { Label: "Item 9", Value: 1, NewField: "New 9", Date: "new DateTime(2013, 9, 9)"}];
+
+            var data3 = [
+            { Label: "Data 1", Value: 8, NewField: "New 1", Date: "new DateTime(2000, 12, 13)" },
+            { Label: "Data 2", Value: 3, NewField: "New 2", Date: "new DateTime(2001, 1, 6)" },
+            { Label: "Data 3", Value: 4, NewField: "New 3", Date: "new DateTime(1995, 8, 7)" },
+            { Label: "Data 4", Value: 5, NewField: "New 4", Date: "new DateTime(1997, 3, 9)" },
+            { Label: "Data 5", Value: 8, NewField: "New 5", Date: "new DateTime(2003, 7, 16)" },
+            { Label: "Data 6", Value: 9, NewField: "New 6", Date: "new DateTime(2001, 3, 5)" },
+            { Label: "Data 7", Value: 5, NewField: "New 7", Date: "new DateTime(1998, 3, 2)" },
+            { Label: "Data 8", Value: 1, NewField: "New 8", Date: "new DateTime(2012, 2, 2)" },
+            { Label: "Data 9", Value: 1, NewField: "New 9", Date: "new DateTime(2013, 9, 9)"}];
+
+            $.ig.loader({
+                scriptPath: "../../../Source/ClientUI/js/",
+                cssPath: "../../../Source/ClientUI/css/",
+                resources: "igDoughnutChart",
+                ready: function ()
+                {
+                    /* widget */
+                    $("#container").igDoughnutChart({
+                        allowSliceSelection: true,
+                        innerExtent: 30,
+                        selectedStyle: { fill: "green" },
+
+                        series: [{
+                            name: "series1",
+                            labelMemberPath: "Label",
+                            valueMemberPath: "Value",
+                            tooltipTemplate: "template",
+                            showTooltip: true,
+                            brushes: ["blue", "red", "green", "purple", "violet", "teal", "orange", "ivory", "tan", "brown"],
+                            leaderLineVisibility: "visible", // don't know what this does
+                            itemsSource: data,
+                            othersCategoryThreshold: 5,
+                            selectedStyle: { strokeThickness: 3.0 }
+                        },
+                    {
+                        name: "series2",
+                        itemsSource: data2,
+                        selectedStyle: { strokeThickness: 3.0, fill: "red" },
+                        labelMemberPath: "Label",
+                        valueMemberPath: "Value",
+                        tooltipTemplate: "template2",
+                        showTooltip: true,
+                        labelsPosition: "center",
+                        leaderLineVisibility: "visible",
+
+                        othersCategoryThreshold: 3.0,
+                        othersCategoryType: "percent",
+                        othersCategoryText: "OtherText",
+                        labelExtent: 5,
+                        startAngle: 50
+                        //                        outlines: ""                       
+                        //                        legendItemTemplate
+                        //                        legendItemBadgeTemplate
+                        //                        isSurfaceInteractionDisabled
+
+                        //selectedStyleResolved: "",
+                        //childrenMemberPath
+
+                    }
+
+                    ],
+                        sliceClick: function (e, ui)
+                        {
+                            ui.slice.isSelected = !ui.slice.isSelected;
+                        }
+                    });
+
+                    $("#slider").slider({
+                        slide: function (event, ui)
+                        {
+                            var seriesName = $("#seriesName").val();
+                            if (seriesName == "series1")
+                                $("#container").igDoughnutChart("option", "series", [{ name: seriesName, startAngle: ui.value}]);
+                            else
+                                $("#container").igDoughnutChart("updateSeries", { name: seriesName, startAngle: ui.value });
+                        },
+                        min: 0,
+                        max: 360
+                    });
+
+                    $("#innerExtent").slider({
+                        slide: function (event, ui)
+                        {
+                            $("#container").igDoughnutChart("option", "innerExtent", ui.value);
+                        },
+                        min: 0,
+                        max: 100,
+                        value: 30
+                    });
+
+
+                    $("#seriesName").change(function (e)
+                    {
+
+                        var seriesName = $("#seriesName").val();
+                        if (seriesName == "series1")
+                            $("#container").igDoughnutChart("option", "series", [{ name: seriesName, labelsPosition: $("#labelPosition").val()}]);
+                        else
+                            $("#container").igDoughnutChart("updateSeries", { name: seriesName, labelsPosition: $("#labelPosition").val() });
+
+                    });
+                    $("#labelPosition").change(function (e)
+                    {
+
+                        var seriesName = $("#seriesName").val();
+                        if (seriesName == "series1")
+                            $("#container").igDoughnutChart("option", "series", [{ name: seriesName, labelsPosition: $(this).val()}]);
+                        else
+                            $("#container").igDoughnutChart("updateSeries", { name: seriesName, labelsPosition: $(this).val() });
+
+                    });
+
+
+                    $("#removeSeries").click(function ()
+                    {
+                        $("#container").igDoughnutChart("option", "series", [{ name: "series1", remove: true}]);
+                    });
+
+                    $("#addSeries").click(function ()
+                    {
+                        $("#container").igDoughnutChart("addSeries",
+                        {
+                            name: "series3",
+                            itemsSource: data3,
+                            selectedStyle: { strokeThickness: 3.0, fill: "red" },
+                            labelMemberPath: "Label",
+                            valueMemberPath: "Value"
+                        });
+                    });
+                }
+            });                    
+                
+        });
+    </script>
+</head>
+<body style="height: 100%">
+ <div id="container" style="width: 50%; height: 50%;">
+                            </div>
+  
+    <div>
+        <b>  <label>
+               Some option/method tests</label></b>
+            <label>
+                Changes the start angel</label>
+            <div id="slider" style="width: 200px; height: 10px; margin: 10px">
+            </div>
+            <div id="innerExtent" style="width: 200px; height: 10px; margin: 10px">
+            </div>
+            <div>
+                <select id="seriesName">
+                    <option value="series1" selected="selected">series1</option>
+                    <option value="series2">series2</option>                    
+                </select>
+            </div>
+            <div>
+                <select id="labelPosition">
+                    <option value="none">None</option>
+                    <option value="center" selected="selected">Center</option>
+                    <option value="insideEnd">InsideEnd</option>
+                    <option value="outsideEnd">OutsideEnd</option>
+                    <option value="bestFit">BestFit</option>
+                </select>
+            </div>
+            <input type="button" id="removeSeries" value="remove 'series1'" />
+            <input type="button" id="addSeries" value="add series 3" />
+    </div>
+</body>
+</html>

@@ -1,0 +1,692 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<widget name="ui.igGridResponsive" version="16.2.20162.105">
+  <overview>
+    <description><![CDATA[ 
+<p>The Responsive Web Design (RWD) Mode feature of the igGrid control adopts the concepts of Responsive Web Design in order to improve user experience on different devices. Responsive Web Design mode allows you to support multiple screen sizes and form factors with single code base and design. 
+In RWD mode, the grid’s adaptation to the devices’ screen can be configured to be either:</p>
+<ul>
+<li>Auto-hiding of columns (This is configured through the RWD mode feature’s column hiding functionality.)</li>
+<li>Any structural and formatting change that can be implemented through a grid template</li>
+</ul>
+<p>To this end, the RWD Mode feature supports a set of pre-defined grid templates which replace the igGrid template once the RWD mode sets in. Using templates allows for a wide scope of adaptations, including row hiding, using different fonts and font sizes, merging several rows/columns in one row/column, and many others.
+The RWD mode supports having different grid adaptations for different device screen sizes. A set of pre-defined adaptations to which a unique name is assigned is called “RWD mode profile”. Each profile has a range of screen sizes for which it is activated. As different screen sizes are, in practice, associated with different types of devices, the RWD mode profiles are essentially associated with device types.</p>
+<p>The igGrid control comes with three pre-defined RWD mode profiles based on the device’s screen width. Those profiles are activated using CSS3 media queries:</p>
+<ul>
+<li>Phone – for screen widths up to 767 pixels. Default available CSS classes are: ui-visible-phone and ui-hidden-phone. The name of the profile is “phone”.</li>
+<li>Tablet – for screen widths between 768 pixels and 979 pixels. Default available CSS classes are: ui-visible-tablet and ui-hidden-tablet. The name of the profile is “tablet”.</li>
+<li>Desktop –for screen widths larger than 980 pixels. Default available CSS classes are: ui-visible-desktop and ui-hidden-desktop. The name of the profile is “desktop”. </li>
+</ul>
+<p>Further information regarding the classes, options, events, methods and themes of this API are available under the associated tabs above.</p>
+<p>The following code snippet demonstrates how to initialize the igGrid control with Responsive Web Design Mode feature.</p>
+<p><a href="http://www.igniteui.com/help/iggrid-responsive-web-design-mode-overview" target="_blank">Click here for more information
+        on how to get started using this API</a>. For details on how to reference the required scripts and themes for the igGrid control read, 
+        <a href="http://www.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Using JavaScript Resources in Ignite UI</a> and <a href="http://www.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Styling and Theming Ignite UI</a>.</p>
+        ]]></description>
+    <screenshot src="images/igGridResponsive.jpg" />
+    <codeSamples><![CDATA[ 
+<!doctype html>
+<html>
+<head>
+    <!-- Infragistics Combined CSS -->
+    <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+    <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Combined Scripts -->
+    <script src="js/infragistics.core.js" type="text/javascript"></script>
+    <script src="js/infragistics.lob.js" type="text/javascript"></script>
+    <script type="text/javascript">
+        var products = [
+            { "ProductID": 1, "Name": "Adjustable Race", "ProductNumber": "AR-5381" },
+            { "ProductID": 2, "Name": "Bearing Ball", "ProductNumber": "BA-8327" },
+            { "ProductID": 3, "Name": "BB Ball Bearing", "ProductNumber": "BE-2349" },
+            { "ProductID": 4, "Name": "Headset Ball Bearings", "ProductNumber": "BE-2908" },
+            { "ProductID": 316, "Name": "Blade", "ProductNumber": "BL-2036" },
+            { "ProductID": 317, "Name": "LL Crankarm", "ProductNumber": "CA-5965" },
+            { "ProductID": 318, "Name": "ML Crankarm", "ProductNumber": "CA-6738" },
+            { "ProductID": 319, "Name": "HL Crankarm", "ProductNumber": "CA-7457" },
+            { "ProductID": 320, "Name": "Chainring Bolts", "ProductNumber": "CB-2903" }
+        ];
+ 
+        $(function () {
+            $("#gridResponsive").igGrid({
+                columns: [
+                    { headerText: "Product ID", key: "ProductID", dataType: "number" },
+                    { headerText: "Product Name", key: "Name", dataType: "string" },
+                    { headerText: "Product Number", key: "ProductNumber", dataType: "string" }
+                ],
+                features:[
+                    {
+                        name: "Responsive",
+                        columnSettings: [
+                            {
+                                columnKey: "ProductID",
+                                classes: "ui-hidden-phone"
+                            }
+                        ]
+                    }
+                ],
+                width: "100%",
+                dataSource: products
+            });
+        });
+    </script>
+</head>
+<body>
+    <div id="gridColumnMoving"></div>
+</body>
+</html>
+    ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      <link title="Responsive Web Design Mode (igGrid)" src="http://www.igniteui.com/grid/responsive-web-design-mode" />
+      <link title="Responsive Vertical Rendering (igGrid)" src="http://www.igniteui.com/grid/responsive-vertical-rendering" />
+      <link title="Responsive Single Column Template (igGrid)" src="http://www.igniteui.com/grid/responsive-single-column-template" />
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      <link title="Responsive Web Design (RWD) Mode Overview (igGrid)" src="http://www.igniteui.com/help/iggrid-responsive-web-design-mode-overview" />
+      <link title="Enabling Responsive Web Design (RWD) Mode (igGrid)" src="http://www.igniteui.com/help/iggrid-enabling-responsive-web-design-mode" />
+      <link title="Configuring Bootstrap Support (igGrid, RWD Mode)" src="http://www.igniteui.com/help/iggrid-responsive-web-design-mode-configuring-bootstrap-support" />
+      <link title="Configuring Column Hiding (igGrid, RWD Mode)" src="http://www.igniteui.com/help/iggrid-responsive-web-design-mode-configuring-column-hiding" />
+      <link title="Configuring Row and Column Templates (igGrid, RWD Mode)" src="http://www.igniteui.com/help/iggrid-responsive-web-design-mode-configuring-row-and-column-templates" />
+      <link title="Creating Custom Responsive Web Design (RWD) Mode Profiles (igGrid, RWD Mode)" src="http://www.igniteui.com/help/iggrid-responsive-web-design-mode-creating-custom-profile" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.ui.grid.framework.js</dependency>
+    <dependency>infragistics.ui.tree.js</dependency>
+    <dependency>infragistics.ui.shared.js</dependency>
+    <dependency>infragistics.datasource.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="allowedColumnWidthPerType" type="object" defValue="{}">
+      <description>When windowWidthToRenderVertically is null, determine minimal widths columns can take before<![CDATA[<br/>]]>				forcing vertical rendering for the grid.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Responsive",
+                    allowedColumnWidthPerType : {
+                        string: 120,
+                        number: 50,
+                        bool: 50,
+                        date: 80,
+                        object: 150
+                    }
+                }
+            ]
+        });
+
+        //Get
+        var allowedColumnWidthPerType = $(".selector").igGridResponsive("option", "allowedColumnWidthPerType");
+            ]]></codeSamples>
+      <children>
+        <option name="bool" type="number" defValue="50">
+          <description>Minimal width in pixels bool columns can take before forcing vertical rendering.</description>
+          <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Responsive",
+                    allowedColumnWidthPerType : {
+                        bool: 50
+                    }
+                }
+            ]
+        });
+
+        //Get
+        var allowedBoolColumnWidth = $(".selector").igGridResponsive("option", "allowedColumnWidthPerType").bool;
+                    ]]></codeSamples>
+        </option>
+        <option name="date" type="number" defValue="80">
+          <description>Minimal width in pixels date columns can take before forcing vertical rendering.</description>
+          <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Responsive",
+                    allowedColumnWidthPerType : {
+                        date: 50
+                    }
+                }
+            ]
+        });
+
+        //Get
+        var allowedDateColumnWidth = $(".selector").igGridResponsive("option", "allowedColumnWidthPerType").date;
+                    ]]></codeSamples>
+        </option>
+        <option name="number" type="number" defValue="50">
+          <description>Minimal width in pixels number columns can take before forcing vertical rendering.</description>
+          <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Responsive",
+                    allowedColumnWidthPerType : {
+                        number: 50
+                    }
+                }
+            ]
+        });
+
+        //Get
+        var allowedNumberColumnWidth = $(".selector").igGridResponsive("option", "allowedColumnWidthPerType").number;
+                    ]]></codeSamples>
+        </option>
+        <option name="object" type="number" defValue="150">
+          <description>Minimal width in pixels object columns can take before forcing vertical rendering.</description>
+          <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Responsive",
+                    allowedColumnWidthPerType : {
+                        object: 50
+                    }
+                }
+            ]
+        });
+
+        //Get
+        var allowedObjectColumnWidth = $(".selector").igGridResponsive("option", "allowedColumnWidthPerType").object;
+                    ]]></codeSamples>
+        </option>
+        <option name="string" type="number" defValue="120">
+          <description>Minimal width in pixels string columns can take before forcing vertical rendering.</description>
+          <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Responsive",
+                    allowedColumnWidthPerType : {
+                        string: 50
+                    }
+                }
+            ]
+        });
+
+        //Get
+        var allowedStringColumnWidth = $(".selector").igGridResponsive("option", "allowedColumnWidthPerType").string;
+                    ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="columnSettings" type="array" elementType="object" defValue="[]">
+      <description>A list of column settings that specifies how columns will react based on the environment the grid is run on.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Responsive",
+                    columnSettings : [
+				        {
+                            columnIndex: 0, 
+                            classes: "ui-hidden-phone"
+                        }
+			        ]
+                }
+            ]
+        });
+
+        //Get
+        var colSettings = $(".selector").igGridResponsive("option", "columnSettings");
+      ]]></codeSamples>
+      <children>
+        <option name="classes" type="string" defValue="">
+          <description>A list of predefined classes to decide element's visibility on.</description>
+          <codeSamples><![CDATA[  
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Responsive",
+                    columnSettings : [
+                        {
+                            columnIndex: 0, 
+                            classes: "ui-hidden-tablet"
+                        }
+                    ]
+                }
+            ]
+        });
+          ]]></codeSamples>
+        </option>
+        <option name="columnIndex" type="number" defValue="null">
+          <description>Column index. Can be used in place of column key. The preferred way of populating a column setting is to always use the column keys as identifiers.</description>
+          <codeSamples><![CDATA[  
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Responsive",
+                    columnSettings : [
+                        {
+                            columnIndex: 0, 
+                            classes: "ui-hidden-tablet"
+                        }
+                    ]
+                }
+            ]
+        });
+          ]]></codeSamples>
+        </option>
+        <option name="columnKey" type="string" defValue="null">
+          <description>Column key. This is a required property in every column setting if columnIndex is not set.</description>
+          <codeSamples><![CDATA[  
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Responsive",
+                    columnSettings : [
+                        {
+                            columnKey: "ProductId",
+                            classes: "ui-hidden-tablet"
+                        }
+                    ]
+                }
+            ]
+        });
+          ]]></codeSamples>
+        </option>
+        <option name="configuration" type="object" defValue="null">
+          <description>A configuration object to use for the responsive functionality. Uses the keys defined in the widget's responsiveModes object. The classes property is not used if this one is set.</description>
+          <codeSamples><![CDATA[  
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Responsive",
+                    columnSettings : [
+                        {
+                            columnKey: "ProductDescription", 
+                            configuration: {
+								phone: {
+									hidden: true
+								},
+								tablet: {
+									template: "<span style='color:green;'>${ProductDescription}</span>"
+								}
+							}
+                        }
+                    ]
+                }
+            ]
+        });
+          ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="enableVerticalRendering" type="bool" defValue="true">
+      <description>Enable or disable the responsive vertical rendering for the grid.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Responsive",
+                    enableVerticalRendering : false
+                }
+            ]
+        });
+		
+        //Get
+        var enableVerticalRendering = $(".selector").igGridResponsive("option", "enableVerticalRendering");
+            ]]></codeSamples>
+    </option>
+    <option name="forceResponsiveGridWidth" type="bool" defValue="true">
+      <description>If this option is set to true the widget will ensure the grid's width is always set to 100%.</description>
+      <codeSamples><![CDATA[     
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Responsive",
+                    forceResponsiveGridWidth : true
+                }
+            ]
+        });
+		
+        //Get
+        var text = $(".selector").igGridResponsive("option", "forceResponsiveGridWidth");
+        ]]></codeSamples>
+    </option>
+    <option name="inherit" type="bool" defValue="false">
+      <description>Enables/disables feature inheritance for the child layouts. NOTE: It only applies for igHierarchicalGrid.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="propertiesColumnWidth" type="enumeration" defValue="50%">
+      <choices>
+        <type name="string">
+          <description>The width in a (%) string.</description>
+        </type>
+        <type name="number">
+          <description>The width as a number in percents.</description>
+        </type>
+      </choices>
+      <description>The width of the properties column when vertical rendering is enabled.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Responsive",
+                    propertiesColumnWidth : "30%"
+                }
+            ]
+        });
+		
+        //Get
+        var propertiesColumnWidth = $(".selector").igGridResponsive("option", "propertiesColumnWidth");
+            ]]></codeSamples>
+    </option>
+    <option name="reactOnContainerWidthChanges" type="bool" defValue="true">
+      <description>If this option is set to true an igResponsiveContainer widget will be attached to the igGrid control which will notify the feature when changes in the width of the container occur.</description>
+      <codeSamples><![CDATA[     
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Responsive",
+                    reactOnContainerWidthChanges : true
+                }
+            ]
+        });
+		
+        //Get
+        var text = $(".selector").igGridResponsive("option", "reactOnContainerWidthChanges");
+		
+		//Set
+        $(".selector").igGridResponsive("option", "reactOnContainerWidthChanges", true); 
+        ]]></codeSamples>
+    </option>
+    <option name="responsiveModes" type="object" defValue="null">
+      <description>The recognized types of environments and their configuration.</description>
+      <codeSamples><![CDATA[     
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Responsive",
+                    responsiveModes : {
+						phone: "infragistics",
+						tablet: "infragistics",
+						desktop: "infragistics"
+					}
+                }
+            ]
+        });
+		
+        //Get
+        var text = $(".selector").igGridResponsive("option", "responsiveModes");
+		
+		//Set
+		var responsiveModes = {
+			phone: "infragistics",
+			tablet: "infragistics",
+			desktop: "infragistics"
+		};
+            
+        $(".selector").igGridResponsive("option", "responsiveModes", responsiveModes); 
+        ]]></codeSamples>
+    </option>
+    <option name="responsiveSensitivity" type="number" defValue="20">
+      <description>The amount of pixels the window needs to resize with for the grid to respond.</description>
+      <codeSamples><![CDATA[     
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Responsive",
+                    responsiveSensitivity : 20
+                }
+            ]
+        });
+		
+        //Get
+        var text = $(".selector").igGridResponsive("option", "responsiveSensitivity");
+        ]]></codeSamples>
+    </option>
+    <option name="singleColumnTemplate" type="object" defValue="null">
+      <description>Specifies a template to render a record with in a list-view style layout per mode.</description>
+      <codeSamples><![CDATA[ 
+         //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Responsive",
+                    	singleColumnTemplate: {
+                      phone:
+                      "<div class='right' style='float: left; font-size: 1.1em;'>" +
+                      "<span>Name:&nbsp;</span><span>${Name}</span><br/>" + 
+                      "<span>Phone:&nbsp;</span><span><a href='${PhoneUrl}'>${Phone}</a></span><br/>" + 
+                      "<span>HireDate:&nbsp;</span><span>${HireDate}</span><br/>" +
+                      "</div>"
+                      ,
+                      
+                      tablet:
+                        "<div class='right' style='float: left; font-size: 1.1em;'>" +
+                      	"<span>Name:&nbsp;</span><span>${Name}</span><br/>" +
+                        "<span>Phone:&nbsp;</span><span><a href='${PhoneUrl}'>${Phone}</a></span><br/>" + 
+                        "<span>HireDate:&nbsp;</span><span>${HireDate}</span><br/>" +
+                        "</div>"
+                      }
+                }
+            ]
+        });
+        
+        //Get
+      $(".selector").igGridResponsive("option", "singleColumnTemplate")
+      
+      ]]></codeSamples>
+    </option>
+    <option name="valuesColumnWidth" type="enumeration" defValue="50%">
+      <choices>
+        <type name="string">
+          <description>The width in a (%) string.</description>
+        </type>
+        <type name="number">
+          <description>The width as a number in percents.</description>
+        </type>
+      </choices>
+      <description>The width of the values column when vertical rendering is enabled.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Responsive",
+                    valuesColumnWidth: "60%"
+                }
+            ]
+        });
+
+        //Get
+        var valuesColumnWidth = $(".selector").igGridResponsive("option", "valuesColumnWidth");
+            ]]></codeSamples>
+    </option>
+    <option name="windowWidthToRenderVertically" type="enumeration" defValue="null">
+      <choices>
+        <type name="string">
+          <description>The width in a (px) string.</description>
+        </type>
+        <type name="number">
+          <description>The width as a number.</description>
+        </type>
+        <choice name="null" type="object">
+          <description>The grid will determine when to render this mode automatically.</description>
+        </choice>
+      </choices>
+      <description>The window's width under which the grid will render its contents vertically.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "Responsive",
+                    windowWidthToRenderVertically: "60%"
+                }
+            ]
+        });
+
+        //Get
+        var windowWidthToRenderVertically = $(".selector").igGridResponsive("option", "windowWidthToRenderVertically");
+            ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="responsiveColumnHidden" cancel="false">
+      <description>Event fired after a hiding operation is executed on the collection of columns.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridResponsive widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.columnIndex to get the hidden column index. Has a value only if the column's key is a number.<![CDATA[<br/>]]>			Use ui.columnKey to get the hidden column key. Has a value only if the column's key is a string.</description>
+      <codeSamples><![CDATA[ 
+			//Delegate
+			$(document).delegate(".selector", "iggridresponsiveresponsivecolumnhidden", function (evt, ui) {
+				//return reference to igGridResponsive object
+				ui.owner;
+				//return reference igGrid object
+				ui.owner.grid;
+				//return column key
+				ui.columnKey;
+				//return column index
+				ui.columnIndex;
+			});
+
+			//Initialize
+            $(".selector").igGrid({
+				features: [{
+					name: "Responsive",
+					responsiveColumnHidden: function (evt, ui) {...}
+				}]
+			});
+      ]]></codeSamples>
+    </event>
+    <event name="responsiveColumnHiding" cancel="true">
+      <description>Event fired before a hiding operation is executed on a collection of columns.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridResponsive widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.columnIndex to get the hidden column index. Has a value only if the column's key is a number.<![CDATA[<br/>]]>			Use ui.columnKey to get the hidden column key. Has a value only if the column's key is a string.</description>
+      <codeSamples><![CDATA[ 
+			//Delegate
+			$(document).delegate(".selector", "iggridresponsiveresponsivecolumnhiding", function (evt, ui) {
+				//return reference to igGridResponsive object
+				ui.owner;
+				//return reference igGrid object
+				ui.owner.grid;
+				//return column key
+				ui.columnKey;
+				//return column index
+				ui.columnIndex;
+			});
+
+			//Initialize
+            $(".selector").igGrid({
+				features: [{
+					name: "Responsive",
+					responsiveColumnHiding: function (evt, ui) {...}
+				}]
+			});
+      ]]></codeSamples>
+    </event>
+    <event name="responsiveColumnShowing" cancel="true">
+      <description>Event fired before a showing operation is executed on a collection of columns.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridResponsive widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.columnIndex to get the shown column index. Has a value only if the column's key is a number.<![CDATA[<br/>]]>			Use ui.columnKey to get the shown column key. Has a value only if the column's key is a string.</description>
+      <codeSamples><![CDATA[ 
+			//Delegate
+			$(document).delegate(".selector", "iggridresponsiveresponsivecolumnshowing", function (evt, ui) {
+				//return reference to igGridResponsive object
+				ui.owner;
+				//return reference igGrid object
+				ui.owner.grid;
+				//return column key
+				ui.columnKey;
+				//return column index
+				ui.columnIndex;
+			});
+
+			//Initialize
+            $(".selector").igGrid({
+				features: [{
+					name: "Responsive",
+					responsiveColumnShowing: function (evt, ui) {...}
+				}]
+			});
+      ]]></codeSamples>
+    </event>
+    <event name="responsiveColumnShown" cancel="false">
+      <description>Event fired after a showing operation is executed on the collection of columns.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridResponsive widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.columnIndex to get the shown column index. Has a value only if the column's key is a number.<![CDATA[<br/>]]>			Use ui.columnKey to get the shown column key. Has a value only if the column's key is a string.</description>
+      <codeSamples><![CDATA[ 
+			//Delegate
+			$(document).delegate(".selector", "iggridresponsiveresponsivecolumnshown", function (evt, ui) {
+				//return reference to igGridResponsive object
+				ui.owner;
+				//return reference igGrid object
+				ui.owner.grid;
+				//return column key
+				ui.columnKey;
+				//return column index
+				ui.columnIndex;
+			});
+
+			//Initialize
+            $(".selector").igGrid({
+				features: [{
+					name: "Responsive",
+					responsiveColumnShown: function (evt, ui) {...}
+				}]
+			});
+      ]]></codeSamples>
+    </event>
+    <event name="responsiveModeChanged" cancel="false">
+      <description>Event which is fired when the widget detects an environment change.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridResponsive widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.previousMode to get the previously assumed mode.<![CDATA[<br/>]]>			Use ui.mode to get the newly assumed mode.</description>
+      <codeSamples><![CDATA[ 
+			//Delegate
+			$(document).delegate(".selector", "iggridresponsiveresponsivemodechanged", function (evt, ui) {
+				//return reference to igGridResponsive object
+				ui.owner;
+				//return reference igGrid object
+				ui.owner.grid;
+				//return the previous responsive mode
+				ui.previousMode;
+				//return the current responsive mode
+				ui.mode;
+			});
+
+			//Initialize
+            $(".selector").igGrid({
+				features: [{
+					name: "Responsive",
+					responsiveModeChanged: function (evt, ui) {...}
+				}]
+			});
+      ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="verticalContainerCssClass" value="ui-iggrid-responsive-vertical">Classes applied to the grid table when vertical rendering is enabled.</class>
+  </classes>
+  <methods>
+    <method name="destroy">
+      <description>Destroys the responsive widget.</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igGridResponsive("destroy");
+      ]]></codeSamples>
+    </method>
+    <method name="getCurrentResponsiveMode">
+      <description>Returns the currently active responsive mode.</description>
+      <codeSamples><![CDATA[ 
+      var mode = $(".selector").igGridResponsive("getCurrentResponsiveMode");
+      ]]></codeSamples>
+    </method>
+  </methods>
+</widget>

@@ -1,0 +1,1368 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<widget name="ui.igTreeGridPaging" version="16.1.20161.156">
+  <overview>
+    <description>
+      <![CDATA[
+      <p>igTreeGrid のページングを使用するとグリッドは、データの基本セットの制限された数の行を一度にユーザーに描画できます。グリッドの構成に基づいて、データのサブセットまたはすべてをクライアントに送信できます。ルート レベル行またはすべてのレコードをページングに含むことができます。この API のクラス、オプション、イベント、メソッドおよびテーマに関する詳細は、上記の関連するタブを参照してください。</p>
+      <p>
+          <a href="http://jp.igniteui.com/help/igtreegrid-overview" target="_blank">この API を使用して作業を開始するための情報はここをクリックしてください</a>。igGrid コントロールの必要なスクリプトおよびテーマを参照する方法については、
+          <a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">「Ignite UI で JavaScript リソースを使用する」</a>および<a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">「Ignite UI のスタイル設定とテーマ」</a>を参照してください。
+      </p>
+    ]]>
+    </description>
+    <screenshot src="images/igTreeGridPaging.png" />
+    <codeSamples>
+      <![CDATA[ 
+      <!DOCTYPE html>
+      <html>
+      <head>
+          <!-- Infragistics Combined CSS -->
+          <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+          <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+
+          <!-- jQuery Core -->
+          <script src="js/jquery.js" type="text/javascript"></script>
+
+          <!-- jQuery UI -->
+          <script src="js/jquery-ui.js" type="text/javascript"></script>
+
+          <!-- Infragistics Combined Scripts -->
+          <script src="js/infragistics.core.js" type="text/javascript"></script>
+          <script src="js/infragistics.lob.js" type="text/javascript"></script>
+
+          <script type="text/javascript">
+              var employees = [
+                  { "employeeId": 0, "supervisorId": -1, "firstName": "Andrew", "lastName": "Fuller" },
+                  { "employeeId": 1, "supervisorId": -1, "firstName": "Jonathan", "lastName": "Smith" },
+                  { "employeeId": 2, "supervisorId": -1, "firstName": "Nancy", "lastName": "Davolio" },
+                  { "employeeId": 3, "supervisorId": -1, "firstName": "Steven", "lastName": "Buchanan" },
+
+                  // Andrew Fuller's direct reports
+                  { "employeeId": 4, "supervisorId": 0, "firstName": "Janet", "lastName": "Leverling" },
+                  { "employeeId": 5, "supervisorId": 0, "firstName": "Laura", "lastName": "Callahan" },
+                  { "employeeId": 6, "supervisorId": 0, "firstName": "Margaret", "lastName": "Peacock" },
+                  { "employeeId": 7, "supervisorId": 0, "firstName": "Michael", "lastName": "Suyama" },
+
+                  // Janet Leverling's direct reports
+                  { "employeeId": 8, "supervisorId": 4, "firstName": "Anne", "lastName": "Dodsworth" },
+                  { "employeeId": 9, "supervisorId": 4, "firstName": "Danielle", "lastName": "Davis" },
+                  { "employeeId": 10, "supervisorId": 4, "firstName": "Robert", "lastName": "King" },
+
+                  // Nancy Davolio's direct reports
+                  { "employeeId": 11, "supervisorId": 2, "firstName": "Peter", "lastName": "Lewis" },
+                  { "employeeId": 12, "supervisorId": 2, "firstName": "Ryder", "lastName": "Zenaida" },
+                  { "employeeId": 13, "supervisorId": 2, "firstName": "Wang", "lastName": "Mercedes" },
+
+                  // Steve Buchanan's direct reports
+                  { "employeeId": 14, "supervisorId": 3, "firstName": "Theodore", "lastName": "Zia" },
+                  { "employeeId": 15, "supervisorId": 3, "firstName": "Lacota", "lastName": "Mufutau" },
+
+                  // Lacota Mufutau's direct reports
+                  { "employeeId": 16, "supervisorId": 15, "firstName": "Jin", "lastName": "Elliott" },
+                  { "employeeId": 17, "supervisorId": 15, "firstName": "Armand", "lastName": "Ross" },
+                  { "employeeId": 18, "supervisorId": 15, "firstName": "Dane", "lastName": "Rodriquez" },
+
+                  // Dane Rodriquez's direct reports
+                  { "employeeId": 19, "supervisorId": 18, "firstName": "Declan", "lastName": "Lester" },
+                  { "employeeId": 20, "supervisorId": 18, "firstName": "Bernard", "lastName": "Jarvis" },
+
+                  // Bernard Jarvis' direct report
+                  { "employeeId": 21, "supervisorId": 20, "firstName": "Jeremy", "lastName": "Donaldson" }
+              ];
+
+             $(function () {
+                 $("#treegrid").igTreeGrid({
+                     dataSource: employees,
+                     primaryKey: "employeeId",
+                     foreignKey: "supervisorId",
+                     autoGenerateColumns: false,
+                     columns: [
+                         { headerText: "ID", key: "employeeId", width: "150px", dataType: "number" },
+                         { headerText: "First", key: "firstName", width: "150px", dataType: "string" },
+                         { headerText: "Last", key: "lastName", width: "150px", dataType: "string" }
+                     ],
+                     features: [
+                         {
+                             name: "Paging",
+                             mode: "allLevels",
+                             //mode: "rootLevelOnly",
+                             pageSize: 10
+                         }
+                     ]
+                 });
+             });
+          </script>
+      </head>
+      <body>
+          <div id="treegrid"></div>
+      </body>
+      </html>
+    ]]>
+    </codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      <link title="概要" src="http://jp.igniteui.com/tree-grid/overview" />
+      <link title="ファイル エクスプローラー" src="http://jp.igniteui.com/tree-grid/file-explorer" />
+      <link title="リモート機能" src="http://jp.igniteui.com/tree-grid/remote-features" />
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      <link title="igTreeGrid の概要" src="http://jp.igniteui.com/help/igtreegrid-overview" />
+      <link title="機能の概要 (igTreeGrid)" src="http://jp.igniteui.com/help/igtreegrid-features-overview" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.datasource.js</dependency>
+    <dependency>infragistics.ui.shared.js</dependency>
+    <dependency>infragistics.ui.treegrid.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.ui.grid.framework.js</dependency>
+    <dependency>infragistics.ui.grid.paging.js</dependency>
+  </dependencies>
+  <options>
+    <option name="breadcrumbDelimiter" type="string" defValue="&amp;gt; ">
+      <description>ブレッドクラム トレイルで先祖の間の区切り記号を取得または設定します。$.html() によって設定されます。contextRowMode が breadcrumb の場合のみに使用されます。</description>
+      <codeSamples>
+        <![CDATA[ 
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Paging",
+                    contextRowMode: "breadcrumb",
+                    breadcrumbDelimiter:">>" 
+                }
+            ]
+        });
+        
+        //Get
+        var delimiter = $(".selector").igTreeGridPaging("option", "breadcrumbDelimiter");
+
+        //Set
+        $(".selector").igTreeGridPaging("option", "breadcrumbDelimiter", ">>"); ]]></codeSamples>
+    </option>
+    <option name="breadcrumbKey" type="string" defValue="null">
+      <description>ブレッドクラム トレイルに表示する先祖の列キーを取得または設定します。contextRowMode が breadcrumb の場合のみに使用されます。</description>
+      <codeSamples>
+        <![CDATA[
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Paging",
+                    contextRowMode: "breadcrumb",
+                    breadcrumbKey:"firstName" 
+                }
+            ]
+        });
+        
+        //Get
+        var breadcrumbKey = $(".selector").igTreeGridPaging("option", "breadcrumbKey");
+
+        //Set
+        $(".selector").igTreeGridPaging("option", "breadcrumbKey", "firstName");  ]]></codeSamples>
+    </option>
+    <option name="contextRowLoadingText" type="string" defValue="">
+      <description>ブレッドクラム/親行の処理でコンテキスト行のコンテンツを読み込んでいるときに表示されるテキスト メッセージを取得または設定します。$.html() によって設定されます。null に設定される場合、読み込みメッセージは表示されません。</description>
+      <codeSamples>
+        <![CDATA[ 
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Paging",
+                    contextRowMode: "breadcrumb",
+                    contextRowLoadingText:"Loading context row" 
+                }
+            ]
+        });
+        
+        //Get
+        var loadingText = $(".selector").igTreeGridPaging("option", "contextRowLoadingText");
+
+        //Set
+        $(".selector").igTreeGridPaging("option", "contextRowLoadingText", "Loading context row"); ]]></codeSamples>
+    </option>
+    <option name="contextRowMode" type="enumeration" defValue="none">
+      <choices>
+        <choice name="none" type="string">
+          <description>コンテキスト行を描画しません。</description>
+        </choice>
+        <choice name="parent" type="string">
+          <description>直接の親行の読み取り専用表現を描画します。</description>
+        </choice>
+        <choice name="breadcrumb" type="string">
+          <description>すべての先祖のフル パスを表す読み取り専用ブレッドクラム トレイルを描画します。</description>
+        </choice>
+      </choices>
+      <description>データが次のページにオーバーフローする場合、リーフ レベル行のコンテキストを説明するモードが複数あります。mode オプションが rootLevelOnly の場合、コンテキスト行は常に contextRowRootText オプションの値を表示します。</description>
+      <codeSamples>
+        <![CDATA[ 
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Paging",
+                    contextRowMode: 'breadcrumb'
+                }
+            ]
+        });
+        
+        //Get
+        var mode = $(".selector").igTreeGridPaging("option", "contextRowMode");
+
+        //Set
+        $(".selector").igTreeGridPaging("option", "contextRowMode", "parent"); ]]></codeSamples>
+    </option>
+    <option name="contextRowRootText" type="string" defValue="">
+      <description>ページの最初のレコードがルート レコード (先祖がない) の場合、コンテキスト行のコンテンツを取得または設定します。$.html() によって設定されます。</description>
+      <codeSamples>
+        <![CDATA[ 
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Paging",
+                    contextRowMode: 'breadcrumb',
+                    contextRowRootText: "First page"
+                }
+            ]
+        });
+        
+        //Get
+        var rootText = $(".selector").igTreeGridPaging("option", "contextRowRootText");
+
+        //Set
+        $(".selector").igTreeGridPaging("option", "contextRowRootText", "First page"); ]]></codeSamples>
+    </option>
+    <option name="currentPageDropDownLeadingLabel" type="string" defValue="" inherited="true">
+      <description>ページ インデックスを切り替えることができる、ドロップダウンの先頭ラベル。</description>
+      <codeSamples>
+        <![CDATA[ 
+      //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Paging",
+                    currentPageDropDownLeadingLabel : "Current Page"
+                }
+            ]
+        });
+        
+        //Get
+        var label = $(".selector").igTreeGridPaging("option", "currentPageDropDownLeadingLabel");
+
+        //Set
+        $(".selector").igTreeGridPaging("option", "currentPageDropDownLeadingLabel", "Current Page");
+      ]]></codeSamples>
+    </option>
+    <option name="currentPageDropDownTooltip" type="string" defValue="" inherited="true">
+      <description>ページ インデックス ドロップダウン用のカスタムのローカライズ済みツールチップ。</description>
+      <codeSamples>
+        <![CDATA[ 
+      //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Paging",
+                    currentPageDropDownTooltip : "Choose Page"
+                }
+            ]
+        });
+        
+        //Get
+        var tooltip = $(".selector").igTreeGridPaging("option", "currentPageDropDownTooltip");
+
+        //Set
+        $(".selector").igTreeGridPaging("option", "currentPageDropDownTooltip", "Choose Page");
+      ]]></codeSamples>
+    </option>
+    <option name="currentPageDropDownTrailingLabel" type="string" defValue="" inherited="true">
+      <description>ページ インデックスを切り替えることができる、ドロップダウンのローカライズ済み後続ラベル。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Paging",
+                    currentPageDropDownTrailingLabel : "Pages"
+                }
+            ]
+        });
+
+        //Get
+        var label = $(".selector").igTreeGridPaging("option", "currentPageDropDownTrailingLabel");
+
+        //Set
+        $(".selector").igTreeGridPaging("option", "currentPageDropDownTrailingLabel", "Pages");
+      ]]></codeSamples>
+    </option>
+    <option name="currentPageIndex" type="number" defValue="0" inherited="true">
+      <description>バインドされ、UI に描画される現在のページ インデックス。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Paging",
+                    currentPageIndex : 5
+                 }
+            ]
+        });
+
+        //Get
+        var page = $(".selector").igTreeGridPaging("option", "currentPageIndex");
+
+        //Set
+        $(".selector").igTreeGridPaging("option", "currentPageIndex", 5);
+      ]]></codeSamples>
+    </option>
+    <option name="defaultDropDownWidth" type="number" defValue="70" inherited="true">
+      <description>ページ サイズおよびページ インデックス ドロップダウン用のドロップダウンの幅。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Paging",
+                    defaultDropDownWidth : 100
+                 }
+            ]
+        });
+
+        //Get
+        var width = $(".selector").igTreeGridPaging("option", "defaultDropDownWidth");
+
+        //Set
+        $(".selector").igTreeGridPaging("option", "defaultDropDownWidth", 100); 
+      ]]></codeSamples>
+    </option>
+    <option name="delayOnPageChanged" type="number" defValue="350" inherited="true">
+      <description>ページを変更する前に、キー入力までのページ ドロップダウンの待機時間 (ミリ秒)。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Paging",
+                    delayOnPageChanged : 500
+                 }
+            ]
+        });
+
+        //Get
+        var delayOnPageChanged = $(".selector").igTreeGridPaging("option", "delayOnPageChanged");
+      ]]></codeSamples>
+    </option>
+    <option name="firstPageLabelText" type="string" defValue="" inherited="true">
+      <description>最初のページ ラベルのローカライズ済みテキスト。</description>
+      <codeSamples>
+        <![CDATA[
+       //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Paging",
+                    firstPageLabelText : "First"
+                 }
+            ]
+        });
+
+        //Get
+        var label = $(".selector").igTreeGridPaging("option", "firstPageLabelText");
+
+        //Set
+        $(".selector").igTreeGridPaging("option", "firstPageLabelText", "First");
+      ]]></codeSamples>
+    </option>
+    <option name="firstPageTooltip" type="string" defValue="" inherited="true">
+      <description>最初のページ ボタン用のカスタムのローカライズ済みツールチップ。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Paging",
+                    firstPageTooltip : "Go to first page"
+                 }
+            ]
+        });
+
+        //Get
+        var tooltip = $(".selector").igTreeGridPaging("option", "firstPageTooltip");
+
+        //Set
+        $(".selector").igTreeGridPaging("option", "firstPageTooltip", "Go to first page");
+      ]]></codeSamples>
+    </option>
+    <option name="inherit" type="bool" defValue="false" inherited="true">
+      <description>子レイアウトで機能継承を有効または無効にします。注: igHierarchicalGrid のみに適用します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="lastPageLabelText" type="string" defValue="" inherited="true">
+      <description>最後のページ ラベルのローカライズ済みテキスト。</description>
+      <codeSamples>
+        <![CDATA[ 
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Paging",
+                    lastPageLabelText : "Last"
+                 }
+            ]
+        });
+
+        //Get
+        var label = $(".selector").igTreeGridPaging("option", "lastPageLabelText");
+
+        //Set
+        $(".selector").igTreeGridPaging("option", "lastPageLabelText", "Last");
+      ]]></codeSamples>
+    </option>
+    <option name="lastPageTooltip" type="string" defValue="" inherited="true">
+      <description>最後のページ ボタン用のカスタムのローカライズ済みツールチップ。</description>
+      <codeSamples>
+        <![CDATA[ 
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Paging",
+                    lastPageTooltip : "Go to last page"
+                 }
+            ]
+        });
+
+        //Get
+        var tooltip = $(".selector").igTreeGridPaging("option", "lastPageTooltip");
+
+        //Set
+        $(".selector").igTreeGridPaging("option", "lastPageTooltip", "Go to last page");
+      ]]></codeSamples>
+    </option>
+    <option name="mode" type="enumeration" defValue="rootLevelOnly">
+      <choices>
+        <choice name="rootLevelOnly" type="string">
+          <description>ツリー グリッドのルートのレコードのみページで表示されます。</description>
+        </choice>
+        <choice name="allLevels" type="string">
+          <description>ページングですべての表示されているレコードを含みます。</description>
+        </choice>
+      </choices>
+      <description>ページング モードを取得または設定します。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Paging",
+                    mode : "allLevels"
+                 }
+            ]
+        });
+
+        //Get
+        var mode = $(".selector").igTreeGridPaging("option", "mode");
+      ]]></codeSamples>
+    </option>
+    <option name="nextPageLabelText" type="string" defValue="" inherited="true">
+      <description>次のページ ラベルのローカライズ済みテキスト。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Paging",
+                    nextPageLabelText : "Next"
+                 }
+            ]
+        });
+
+        //Get
+        var label = $(".selector").igTreeGridPaging("option", "nextPageLabelText");
+
+        //Set
+        $(".selector").igTreeGridPaging("option", "nextPageLabelText", "Next");
+      ]]></codeSamples>
+    </option>
+    <option name="nextPageTooltip" type="string" defValue="" inherited="true">
+      <description>次のページ ボタン用のカスタムのローカライズ済みツールチップ。</description>
+      <codeSamples>
+        <![CDATA[ 
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Paging",
+                    nextPageTooltip : "Go to next page"
+                 }
+            ]
+        });
+
+        //Get
+        var tooltip = $(".selector").igTreeGridPaging("option", "nextPageTooltip");
+
+        //Set
+        $(".selector").igTreeGridPaging("option", "nextPageTooltip", "Go to next page");
+      ]]></codeSamples>
+    </option>
+    <option name="pageCountLimit" type="number" defValue="10" inherited="true">
+      <description>ページ インデックスのドロップダウン リストを表示するためのページの最小数を取得または設定します。このオプション以下の場合、ページの数はページ ボタンが表示されます。</description>
+      <codeSamples>
+        <![CDATA[  
+       //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Paging",
+                    pageCountLimit : 5
+                 }
+            ]
+        });
+
+        //Get
+        var count = $(".selector").igTreeGridPaging("option", "pageCountLimit");
+
+        //Set
+        $(".selector").igTreeGridPaging("option", "pageCountLimit", 5);
+      ]]></codeSamples>
+    </option>
+    <option name="pageIndexUrlKey" type="string" defValue="null" inherited="true">
+      <description>現在要求されているページ インデックスを説明するエンコードされた URL パラメーターの名前を示します。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Paging",
+                    pageIndexUrlKey : "page"
+                 }
+            ]
+        });
+
+        //Get
+        var key = $(".selector").igTreeGridPaging("option", "pageIndexUrlKey");
+
+        //Set
+        $(".selector").igTreeGridPaging("option", "pageIndexUrlKey", "page");
+      ]]></codeSamples>
+    </option>
+    <option name="pagerRecordsLabelTemplate" type="string" defValue="" inherited="true">
+      <description>jQuery テンプレート化のスタイルおよび構文でのカスタム ページャー レコード ラベル テンプレート。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Paging",
+                    pagerRecordsLabelTemplate : "From ${startRecord} to ${endRecord} of ${recordCount}"
+                }
+            ]
+        });
+
+        //Get
+        var labelTemplate = $(".selector").igTreeGridPaging("option", "pagerRecordsLabelTemplate");
+
+        //Set
+        $(".selector").igTreeGridPaging("option", "pagerRecordsLabelTemplate", "From ${startRecord} to ${endRecord} of ${recordCount}");
+      ]]></codeSamples>
+    </option>
+    <option name="pagerRecordsLabelTooltip" type="string" defValue="" inherited="true">
+      <description>ページャー レコード ラベルのローカライズされたカスタム ツールチップ。</description>
+      <codeSamples>
+        <![CDATA[ 
+      //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Paging",
+                    pagerRecordsLabelTooltip : "Current records"
+                }
+            ]
+        });
+
+        //Get
+        var labelTemplate = $(".selector").igTreeGridPaging("option", "pagerRecordsLabelTooltip");
+
+        //Set
+        $(".selector").igTreeGridPaging("option", "pagerRecordsLabelTooltip", "Current records");
+      ]]></codeSamples>
+    </option>
+    <option name="pageSize" type="number" defValue="25" inherited="true">
+      <description>1 ページあたりのデフォルトのレコード数。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Paging",
+                    pageSize : 10
+                }
+            ]
+        });
+        
+        //Get
+        var pageSize = $(".selector").igTreeGridPaging("option", "pageSize");
+        
+        //Set
+        $(".selector").igTreeGridPaging("option", "pageSize", 10);
+      ]]></codeSamples>
+    </option>
+    <option name="pageSizeDropDownLabel" type="string" defValue="" inherited="true">
+      <description>ページ サイズ ドロップダウンの前に描画されるラベル。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Paging",
+                    pageSizeDropDownLabel : "Rows"
+                }
+            ]
+        });
+
+        //Get
+        var label = $(".selector").igTreeGridPaging("option", "pageSizeDropDownLabel");
+
+        //Set
+        $(".selector").igTreeGridPaging("option", "pageSizeDropDownLabel", "Rows");
+      ]]></codeSamples>
+    </option>
+    <option name="pageSizeDropDownLocation" type="enumeration" defValue="above" inherited="true">
+      <choices>
+        <choice name="above" type="string">
+          <description>グリッド ヘッダーの上に描画されます。</description>
+        </choice>
+        <choice name="inpager" type="string">
+          <description>ページ リンクの隣に描画されます。</description>
+        </choice>
+      </choices>
+      <description>ページ サイズ ドロップダウンの場所。グリッド ヘッダー上、ページャー内、またはページリンクの隣に描画できます。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Paging",
+                    pageSizeDropDownLocation : "inpager"
+                }
+            ]
+        });
+
+        //Get
+        var location = $(".selector").igTreeGridPaging("option", "pageSizeDropDownLocation");
+
+        //Set
+        $(".selector").igTreeGridPaging("option", "pageSizeDropDownLocation", "inpager");
+      ]]></codeSamples>
+    </option>
+    <option name="pageSizeDropDownTooltip" type="string" defValue="" inherited="true">
+      <description>ページ サイズ ドロップダウン用のカスタムのローカライズ済みツールチップ。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Paging",
+                    pageSizeDropDownTooltip : "Choose page size"
+                }
+            ]
+        });
+
+        //Get
+        var tooltip = $(".selector").igTreeGridPaging("option", "pageSizeDropDownTooltip");
+
+        //Set
+        $(".selector").igTreeGridPaging("option", "pageSizeDropDownTooltip", "Choose page size");
+      ]]></codeSamples>
+    </option>
+    <option name="pageSizeDropDownTrailingLabel" type="string" defValue="" inherited="true">
+      <description>ページ サイズ ドロップダウン用の後続ラベル。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Paging",
+                    pageSizeDropDownTrailingLabel : "Rows"
+                }
+            ]
+        });
+
+        //Get
+        var label = $(".selector").igTreeGridPaging("option", "pageSizeDropDownTrailingLabel");
+
+        //Set
+        $(".selector").igTreeGridPaging("option", "pageSizeDropDownTrailingLabel", "Rows");
+      ]]></codeSamples>
+    </option>
+    <option name="pageSizeList" type="array" elementType="object" defValue="[]" inherited="true">
+      <description>デフォルト: [5, 10, 20, 25, 50, 75, 100]。事前に設定されたどのページ サイズをエンドユーザーが使用可能かを示す、ページ サイズ ドロップダウンのコンテンツ。</description>
+      <codeSamples>
+        <![CDATA[
+       //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Paging",
+                    pageSizeList : [10, 20, 30]
+                }
+            ]
+        });
+
+        //Get
+        var pagesList = $(".selector").igTreeGridPaging("option", "pageSizeList");
+
+        //Set
+        $(".selector").igTreeGridPaging("option", "pageSizeList", [10, 20, 30]);
+      ]]></codeSamples>
+    </option>
+    <option name="pageSizeUrlKey" type="string" defValue="null" inherited="true">
+      <description>現在要求されているページ サイズを説明するエンコードされた URL パラメーターの名前を示します。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Paging",
+                    pageSizeUrlKey : "psize"
+                }
+            ]
+        });
+
+        //Get
+        var key = $(".selector").igTreeGridPaging("option", "pageSizeUrlKey");
+
+        //Set
+        $(".selector").igTreeGridPaging("option", "pageSizeUrlKey", "psize");
+      ]]></codeSamples>
+    </option>
+    <option name="pageTooltipFormat" type="string" defValue="" inherited="true">
+      <description>特定のページに移動するボタンのツールチップのカスタム ローカライズされた書式文字列。書式文字列は以下の jQuery テンプレート スタイルおよび構文が必要です。pageCountLimit オプションも参照してください。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Paging",
+                    pageTooltipFormat : "Open page"
+                }
+            ]
+        });
+
+        //Get
+        var key = $(".selector").igTreeGridPaging("option", "pageTooltipFormat");
+
+        //Set
+        $(".selector").igTreeGridPaging("option", "pageTooltipFormat", "Open page");
+      ]]></codeSamples>
+    </option>
+    <option name="persist" type="bool" defValue="true" inherited="true">
+      <description>状態間でページングの永続化を有効/無効にします。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Initialize
+      $(".selector").igTreeGrid({
+      features : [
+        {
+            name : "Paging",
+            persist : false
+        }
+       ]
+    });
+ 
+    //Get
+    var persist = $(".selector").igTreeGridPaging("option", "persist");
+ 
+    //Set
+    $(".selector").igTreeGridPaging("option", "persist", true);
+      ]]></codeSamples>
+    </option>
+    <option name="prevPageLabelText" type="string" defValue="" inherited="true">
+      <description>前のページ ラベルのローカライズ済みテキスト。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Paging",
+                    prevPageLabelText : "Previous"           
+                }
+            ]
+        });
+
+        //Get
+        var label = $(".selector").igTreeGridPaging("option", "prevPageLabelText");
+
+        //Set
+        $(".selector").igTreeGridPaging("option", "prevPageLabelText", "Previous");
+      ]]></codeSamples>
+    </option>
+    <option name="prevPageTooltip" type="string" defValue="" inherited="true">
+      <description>前のページ ボタン用のカスタムのローカライズ済みツールチップ。</description>
+      <codeSamples>
+        <![CDATA[ 
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Paging",
+                    prevPageTooltip : "Go to previous page"
+                }
+            ]
+        });
+
+        //Get
+        var tooltip = $(".selector").igTreeGridPaging("option", "prevPageTooltip");
+
+        //Set
+        $(".selector").igTreeGridPaging("option", "prevPageTooltip", "Go to previous page");
+      ]]></codeSamples>
+    </option>
+    <option name="recordCountKey" type="string" defValue="null" inherited="true">
+      <description>データ ソース内のレコードの総数を保持する応答内のプロパティ。</description>
+      <codeSamples>
+        <![CDATA[
+      //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Paging",
+                    recordCountKey : "totalCount"
+                }
+            ]
+        });
+
+        //Get
+        var totalCount = $(".selector").igTreeGridPaging("option", "recordCountKey");
+
+        //Set
+        $(".selector").igTreeGridPaging("option", "recordCountKey", "totalCount");
+      ]]></codeSamples>
+    </option>
+    <option name="renderContextRowFunc" type="enumeration" defValue="null">
+      <choices>
+      </choices>
+      <description>コンテキスト行のコンテンツ (読み込みメッセージ、ブレッドクラム、親行) を描画する前に呼び出された関数への参照 (または名前)。関数は 4 つの引数を取得します。dataRow、$textArea - コンテキスト行のテキスト領域の jQuery 表現 (モードが loading または breadcrumb の場合は &amp;lt;span /&amp;gt;、それ以外の場合は &amp;lt;tr /&amp;gt;)、親行の配置、およびコンテキスト モード ("loading"|"breadcrumb"|"parent")。関数が文字列を返す場合、その文字列は $textArea に設定される HTML として使用されます。関数が結果を返さないか、false または空の文字列を返す場合、コンテキスト行のコンテンツの描画をキャンセルする場合のように、コンテキスト行のコンテンツの描画は開発者が処理する必要があります。</description>
+      <codeSamples>
+        <![CDATA[ 
+        var contextRowFunc = function(dataRow, $textArea, parents, mode) {
+            var contextRowText = "<div>";
+            $(parents).each(function(index) {
+                contextRowText += "<div> Parent " + index + " :" + this.row["firstName"] + " " + this.row["lastName"] + "</div>";
+            });
+            contextRowText += "</div>";
+            return contextRowText;
+         } 
+      //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Paging",
+                    contextRowMode: 'breadcrumb',
+                    renderContextRowFunc: contextRowFunc
+                }
+            ]
+        });
+        
+        //Get
+        var contextRowFunc = $(".selector").igTreeGridPaging("option", "renderContextRowFunc");
+
+        //Set
+        $(".selector").igTreeGridPaging("option", "renderContextRowFunc", contextRowFunc); ]]></codeSamples>
+    </option>
+    <option name="showFirstLastPages" type="bool" defValue="true" inherited="true">
+      <description>最初のページ ボタンと最後のページ ボタンを描画するかどうかを指定するオプション。</description>
+      <codeSamples>
+        <![CDATA[ 
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Paging",
+                    showFirstLastPages : false
+                }
+            ]
+        });
+        
+        //Get
+        var showFirstLast = $(".selector").igTreeGridPaging("option", "showFirstLastPages");
+
+        //Set
+        $(".selector").igTreeGridPaging("option", "showFirstLastPages", false);
+      ]]></codeSamples>
+    </option>
+    <option name="showPagerRecordsLabel" type="bool" defValue="true" inherited="true">
+      <description>現在描画されているレコードのサマリー ラベルを表示するかどうかを指定するオプション。</description>
+      <codeSamples>
+        <![CDATA[ 
+      //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Paging",
+                    showPagerRecordsLabel : false
+                }
+            ]
+        });
+        
+        //Get
+        var showRecordsLabel = $(".selector").igTreeGridPaging("option", "showPagerRecordsLabel");
+
+        //Set
+        $(".selector").igTreeGridPaging("option", "showPagerRecordsLabel", false);
+      ]]></codeSamples>
+    </option>
+    <option name="showPageSizeDropDown" type="bool" defValue="true" inherited="true">
+      <description>False の場合、ページ サイズの変更を許すドロップダウンは UI に描画されません。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Paging",
+                    showPageSizeDropDown : false
+                }
+            ]
+        });
+
+        //Get
+        var showDropDown = $(".selector").igTreeGridPaging("option", "showPageSizeDropDown");
+
+        //Set
+        $(".selector").igTreeGridPaging("option", "showPageSizeDropDown", false);
+      ]]></codeSamples>
+    </option>
+    <option name="showPrevNextPages" type="bool" defValue="true" inherited="true">
+      <description>前のページ ボタンと次のページ ボタンを描画するかどうかを指定するオプション。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Paging",
+                    showPrevNextPages : false
+                }
+            ]
+        });
+
+        //Get
+        var showPages = $(".selector").igTreeGridPaging("option", "showPrevNextPages");
+
+        //Set
+        $(".selector").igTreeGridPaging("option", "showPrevNextPages", false);
+      ]]></codeSamples>
+    </option>
+    <option name="type" type="enumeration" defValue="null" inherited="true">
+      <choices>
+        <choice name="remote" type="string">
+          <description>要求。</description>
+        </choice>
+        <choice name="local" type="string">
+          <description>クライアント側でページング。</description>
+        </choice>
+      </choices>
+      <codeSamples>
+        <![CDATA[ 
+       //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Paging",
+                    type : "local"
+                }
+            ]
+        });
+
+        //Get
+        var type = $(".selector").igTreeGridPaging("option", "type");
+
+        //Set
+        $(".selector").igTreeGridPaging("option", "type", "local"); 
+      ]]></codeSamples>
+    </option>
+    <option name="visiblePageCount" type="number" defValue="5" inherited="true">
+      <description>常に表示されているページ数。非表示のページの場合、前ボタンおよび次ボタンを使用します。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Paging",
+                    visiblePageCount : 10
+                }
+            ]
+        });
+
+        //Get
+        var visCount = $(".selector").igTreeGridPaging("option", "visiblePageCount");
+
+        //Set
+        $(".selector").igTreeGridPaging("option", "visiblePageCount", 10);
+      ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="contextRowRendered" cancel="false">
+      <description>コンテキスト行のコンテンツが描画されるときに発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igTreeGridPaging への参照を取得します。<![CDATA[<br/>]]>			ui.dataRow を使用して、最初のデータ行への参照を取得します。レコードがない場合は null 値。<![CDATA[<br/>]]>			ui.currentPageIndex を使用して、現在のページ インデックスを取得します。<![CDATA[<br/>]]>			ui.parentRows を使用して、ui.dataRow の親行の配列を取得します。dataRow が null、またはインスタンス フィルターが適用し、表示されるレコードがない場合、空の配列です。それ以外の場合、レベルによって並べ替えた現在の dataRow を含むすべての先祖を含みます。最初の項目はルート レベルで、最後の配列項目は現在の ui.dataRow です。<![CDATA[<br/>]]>			ui.contextRowMode を使用して、現在のコンテキスト行モードを取得します。</description>
+      <codeSamples>
+        <![CDATA[
+       //Bind after initialization
+        $(document).delegate(".selector", "igtreegridpagingcontextrowrendered", function (evt, ui) {
+           //return the triggered event
+            evt;
+
+            //	Get a reference to the igTreeGridPaging widget that fired the event
+            ui.owner;
+
+            //	Get a reference to the first data row
+            ui.dataRow;
+            
+             //	Get array of the parent rows(of the ui.dataRow)
+            ui.parentRows;
+            
+            
+            //	Get current page index
+            ui.currentPageIndex;
+
+            //	Get the current context row mode.
+            ui.owner.contextRowMode;
+
+        });
+
+        //Initialize
+        $(".selector").igTreeGrid({
+            features: [{
+                name: "Paging",
+                contextRowRendered: function (evt, ui) { ... }
+            }]
+        }); ]]></codeSamples>
+    </event>
+    <event name="contextRowRendering" cancel="true">
+      <description>コンテキスト行のコンテンツを描画する前に発生するイベント。<![CDATA[<br/>]]>			このイベントをキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igTreeGridPaging への参照を取得します。<![CDATA[<br/>]]>			ui.dataRow を使用して、最初のデータ行への参照を取得します。レコードがない場合は null 値。<![CDATA[<br/>]]>			ui.currentPageIndex を使用して、現在のページ インデックスを取得します。<![CDATA[<br/>]]>			ui.contextRowMode を使用して、現在のコンテキスト行モードを取得します。</description>
+      <codeSamples>
+        <![CDATA[
+      //Bind after initialization
+        $(document).delegate(".selector", "igtreegridpagingcontextrowrendering", function (evt, ui) {
+           //return the triggered event
+            evt;
+
+            //	Get a reference to the igTreeGridPaging widget that fired the event
+            ui.owner;
+
+            //	Get a reference to the first data row
+            ui.dataRow;
+            
+            //	Get current page index
+            ui.currentPageIndex;
+
+            //	Get the current context row mode.
+            ui.owner.contextRowMode;
+
+        });
+
+        //Initialize
+        $(".selector").igTreeGrid({
+            features: [{
+                name: "Paging",
+                contextRowRendering: function (evt, ui) { ... }
+            }]
+        });]]></codeSamples>
+    </event>
+    <event name="pageIndexChanged" cancel="false" inherited="true">
+      <description>ページ インデックスが変更された後、ただしグリッド データの再バインドの前に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridPaging への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.pageIndex を使用して、現在のページ インデックスを取得します。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Bind after initialization
+        $(document).delegate(".selector", "igtreegridpagingpageindexchanged", function (evt, ui) {
+            //return browser event
+            evt.originalEvent;
+
+            //	Get a reference to the igTreeGridPaging widget that fired the event
+            ui.owner;
+
+            //	Get a reference to the igTreeGrid widget to which the idTreeGridPaging is bound
+            ui.owner.grid;
+
+            //	Get the current page index
+            ui.pageIndex;
+        });
+
+        //Initialize
+        $(".selector").igTreeGrid({
+            features: [{
+                name: "Paging",
+                pageIndexChanged: function (evt, ui) { ... }
+            }]
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="pageIndexChanging" cancel="true" inherited="true">
+      <description>ページ インデックスが変更される前に発生するイベント。<![CDATA[<br/>]]>			ページ インデックスの変更をキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridPaging への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.currentPageIndex を使用して、現在のページ インデックスを取得します。<![CDATA[<br/>]]>			ui.newPageIndex を使用して、新しいページ インデックスを取得します。</description>
+      <codeSamples>
+        <![CDATA[ 
+      //Bind after initialization
+        $(document).delegate(".selector", "igtreegridpagingpageindexchanging", function (evt, ui) {
+            //return browser event
+            evt.originalEvent;
+
+            //	Get a reference to the igTreeGridPaging widget that fired the event
+            ui.owner;
+
+            //	Get a reference to the igTreeGrid widget to which the idTreeGridPaging is bound
+            ui.owner.grid;
+
+            //	Get the current page index
+            ui.currentPageIndex;
+
+            //	Get the index of the page that is about to be opened
+            ui.newPageIndex;
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features: [{
+                name: "Paging",
+                pageIndexChanging: function (evt, ui) { ... }
+            }]
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="pagerRendered" cancel="false" inherited="true">
+      <description>ページャーのフッターが描画された後に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridPaging への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.dataSource を使用して、グリッドのデータ ソースへの参照を取得します。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Bind after initialization
+        $(document).delegate(".selector", "igtreegridpagingpagerrendered", function (evt, ui) {
+            //return browser event
+            evt.originalEvent;
+
+            //	Get a reference to the igTreeGridPaging widget that fired the event
+            ui.owner;
+
+            //	Get a reference to the igTreeGrid widget to which the idTreeGridPaging is bound
+            ui.owner.grid;
+
+            //	Get the data source of the grid
+            ui.dataSource;
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features: [{
+                name: "Paging",
+                pagerRendered: function (evt, ui) { ... }
+            }]
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="pagerRendering" cancel="true" inherited="true">
+      <description>ページャー フッター (グリッド レコードの下の領域全体) が描画される前に発生するイベント。 <![CDATA[<br/>]]>			ページャーのフッターの描画をキャンセルするには、false を返します。			<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridPaging への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.dataSource を使用して、グリッドのデータ ソースへの参照を取得します。</description>
+      <codeSamples>
+        <![CDATA[
+       //Bind after initialization
+        $(document).delegate(".selector", "igtreegridpagingpagerrendering", function (evt, ui) {
+            //return browser event
+            evt.originalEvent;
+
+            //	Get a reference to the igTreeGridPaging widget that fired the event
+            ui.owner;
+
+            //	Get a reference to the igTreeGrid widget to which the idTreeGridPaging is bound
+            ui.owner.grid;
+
+            //	Get the data source of the grid
+            ui.dataSource;
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features: [{
+                name: "Paging",
+                pagerRendering: function (evt, ui) { ... }
+            }]
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="pageSizeChanged" cancel="false" inherited="true">
+      <description>ページ サイズ ドロップダウンからページ サイズが変更された後に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridPaging への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.pageSize を使用して、現在のページ サイズを取得します。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Bind after initialization
+        $(document).delegate(".selector", "igtreegridpagingpagesizechanged", function (evt, ui) {
+            //return browser event
+            evt.originalEvent;
+
+            //	Get a reference to the igTreeGridPaging widget that fired the event
+            ui.owner;
+
+            //	Get a reference to the igTreeGrid widget to which the idTreeGridPaging is bound
+            ui.owner.grid;
+
+            //	Get the current page size in the grid
+            ui.pageSize;
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features: [{
+                name: "Paging",
+                pageSizeChanged: function (evt, ui) { ... }
+            }]
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="pageSizeChanging" cancel="true" inherited="true">
+      <description>ページ サイズ ドロップダウンからページ サイズが変更されようとしているときに発生するイベント。<![CDATA[<br/>]]>			ページ サイズの変更をキャンセルするには、false を返します。			<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridPaging への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.currentPageSize を使用して、現在のページ サイズを取得します。<![CDATA[<br/>]]>			ui.newPageSize を使用して、新しいページ サイズを取得します。</description>
+      <codeSamples>
+        <![CDATA[
+       //Bind after initialization
+        $(document).delegate(".selector", "igtreegridpagingpagesizechanging", function (evt, ui) {
+            //return browser event
+            evt.originalEvent;
+
+            //	Get a reference to the igTreeGridPaging widget that fired the event
+            ui.owner;
+
+            //	Get a reference to the igTreeGrid widget to which the idTreeGridPaging is bound
+            ui.owner.grid;
+
+            //	Get the current page size in the grid
+            ui.currentPageSize;
+
+            //	Get the new page size in the grid that is about to be set
+            ui.newPageSize;
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features: [{
+                name: "Paging",
+                pageSizeChanging: function (evt, ui) { ... }
+            }]
+        });
+      ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="contextRow" value="ui-igtreegrid-contextrow">ページング コンテキスト行 (&amp;lt;TR&amp;gt;) に適用されるクラス。</class>
+    <class name="contextRowContent" value="ui-igtreegrid-contextrow-content">コンテキスト行のコンテンツを表示する要素に適用されるクラス。</class>
+    <class name="contextRowIcon" value="ui-igtreegrid-contextrow-icon ui-icon ui-icon-bookmark">コンテキスト行のアイコンを表示する要素に適用されるクラス。</class>
+    <class name="contextRowTextContainer" value="ui-igtreegrid-contextrow-container">コンテキスト行の SPAN およびコンテキスト行アイコンの SPAN を含むコンテキスト行コンテナー を持つ要素に適用されるクラス。</class>
+    <class name="firstPage" value="ui-iggrid-firstpage ui-iggrid-paging-item ui-state-default ui-corner-left">最初のページ ボタンおよびラベルが描画される領域に適用されるクラス。</class>
+    <class name="firstPageImage" value="ui-iggrid-pageimg ui-iggrid-firstpageimg ui-icon ui-icon-arrowstop-1-w">アイコンのスパンを保持する最初のページ領域に適用されるクラス。</class>
+    <class name="firstPageImageDisabled" value="ui-iggrid-pageimg ui-iggrid-firstpageimgdisabled ui-icon ui-state-disabled ui-icon-arrowstop-1-w">アイコンが無効のときにそのスパンを保持する最初のページ領域に適用されるクラス。</class>
+    <class name="firstPageLabel" value="ui-iggrid-firstpagelabel">最初のページのラベル (スパン) に適用されるクラス。</class>
+    <class name="firstPageLabelDisabled" value="ui-iggrid-firstpagelabeldisabled ui-state-disabled">最初のページが無効のときにそのラベル (スパン) に適用されるクラス。</class>
+    <class name="lastPage" value="ui-iggrid-lastpage ui-iggrid-paging-item ui-state-default ui-corner-right">最後のページ ボタンおよびラベルが描画される領域に適用されるクラス。</class>
+    <class name="lastPageImage" value="ui-iggrid-pageimg ui-iggrid-lastpageimg ui-icon ui-icon-arrowstop-1-e">アイコンのスパンを保持する最後のページ領域に適用されるクラス。</class>
+    <class name="lastPageImageDisabled" value="ui-iggrid-pageimg ui-iggrid-lastpageimgdisabled ui-icon ui-state-disabled ui-icon-arrowstop-1-e">アイコンが無効のときにそのスパンを保持する最後のページ領域に適用されるクラス。</class>
+    <class name="lastPageLabel" value="ui-iggrid-lastpagelabel">最後のページのラベル (span) に適用されるクラス。</class>
+    <class name="lastPageLabelDisabled" value="ui-iggrid-lastpagelabeldisabled ui-state-disabled">最後のページが無効のときにそのラベル (スパン) に適用されるクラス。</class>
+    <class name="nextPage" value="ui-iggrid-nextpage ui-iggrid-paging-item ui-state-default">次のページ ボタンおよびラベルが描画される領域に適用されるクラス。</class>
+    <class name="nextPageImage" value="ui-iggrid-pageimg ui-iggrid-nextpageimg ui-icon ui-icon-triangle-1-e">アイコンのスパンを保持する次のページ領域に適用されるクラス。</class>
+    <class name="nextPageImageDisabled" value="ui-iggrid-pageimg ui-iggrid-nextpageimgdisabled ui-icon ui-state-disabled ui-icon-triangle-1-e">アイコンが無効のときにそのスパンを保持する次のページ領域に適用されるクラス。</class>
+    <class name="nextPageLabel" value="ui-iggrid-nextpagelabel">次のページのラベル (span) に適用されるクラス。</class>
+    <class name="nextPageLabelDisabled" value="ui-iggrid-nextpagelabeldisabled ui-state-disabled">次のページが無効のときにそのラベル (スパン) に適用されるクラス。</class>
+    <class name="page" value="ui-iggrid-page ui-state-default ui-corner-all">ページ コンテナー要素 (リスト項目) に適用されるクラス。</class>
+    <class name="pageCurrent" value="ui-iggrid-pagecurrent ui-state-active ui-corner-all">現在のページ (現在のページ インデックスに対応する) に適用されるクラス。</class>
+    <class name="pageDropDown" value="ui-iggrid-pagedropdown">そこからページ インデックスを変更できるエディター ドロップダウンに適用されるクラス。</class>
+    <class name="pageDropDownContainer" value="ui-iggrid-pagedropdowncontainer">そこからページ インデックスを変更できるエディター ドロップダウンを保持する要素に適用されるクラス。</class>
+    <class name="pageDropDownLabels" value="ui-iggrid-pagedropdownlabels">そこからページ インデックスを変更できるエディター ドロップダウンの前後のスパンに適用されるクラス。</class>
+    <class name="pageFocused" value="ui-iggrid-pagefocused ui-state-focus">(キーボードでのナビゲーションを使用するときに) フォーカスのある現在のページに適用されるクラス。</class>
+    <class name="pageHover" value="ui-iggrid-page-hover ui-state-hover">ページ リスト項目がホバー状態のときに、その項目に適用されるクラス。</class>
+    <class name="pageLink" value="ui-iggrid-pagelink ui-helper-reset">マウスでクリックできるページ リンクに適用されるクラス。</class>
+    <class name="pageLinkCurrent" value="ui-iggrid-pagelinkcurrent">現在のページ項目のアンカーに適用されるクラス。</class>
+    <class name="pageList" value="ui-helper-reset ui-iggrid-pagelist ui-iggrid-paging-item">すべてのページを保持する UL リストに適用されるクラス。</class>
+    <class name="pagerClass" value="ui-widget ui-iggrid-pager ui-helper-clearfix ui-corner-bottom ui-widget-header ui-iggrid-footer">ページャー領域に適用されるクラス。</class>
+    <class name="pagerRecordsLabel" value="ui-iggrid-pagerrecordslabel ui-iggrid-results">あるレコード総数のうち描画されるレコード数を表示するラベルに適用されるクラス。</class>
+    <class name="pagerRightAreaContainer" value="ui-iggrid-paging">最初、最後、前、次の各ボタン、ページ リンク、およびページ インデックス ドロップダウンが描画されるフッターの右側の領域に適用されるクラス。</class>
+    <class name="pageSizeDropDown" value="ui-iggrid-pagesizedropdown">そこからページ サイズを変更できるエディター ドロップダウンに適用されるクラス。</class>
+    <class name="pageSizeDropDownContainer" value="ui-helper-clearfix ui-iggrid-pagesizedropdowncontainer">ページ サイズ ドロップダウンを保持する要素に適用されるクラス。</class>
+    <class name="pageSizeDropDownContainerAbove" value="ui-widget ui-helper-clearfix ui-iggrid-pagesizedropdowncontainerabove ui-iggrid-toolbar ui-widget-header and ui-corner-top">ページ サイズ ドロップダウン エディターのコンテナーがヘッダーの上に描画されるときに、そのコンテナーに適用されるクラス。</class>
+    <class name="pageSizeLabel" value="ui-iggrid-pagesizelabel">そこからページ サイズを変更できるエディター ドロップダウン ラベルに適用されるクラス。</class>
+    <class name="pagingResults" value="ui-iggrid-results">ある合計値から現在描画されるレコード インデックスを表示するラベルに適用されるクラス。</class>
+    <class name="prevPage" value="ui-iggrid-prevpage ui-iggrid-paging-item ui-state-default">前のページ ボタンおよびラベルが描画される領域に適用されるクラス。</class>
+    <class name="prevPageImage" value="ui-iggrid-pageimg ui-iggrid-prevpageimg ui-icon ui-icon-triangle-1-w">アイコンのスパンを保持する前のページ領域に適用されるクラス。</class>
+    <class name="prevPageImageDisabled" value="ui-iggrid-pageimg ui-iggrid-prevpageimgdisabled ui-icon ui-state-disabled ui-icon-triangle-1-w">アイコンが無効のときにそのスパンを保持する前のページ領域に適用されるクラス。</class>
+    <class name="prevPageLabel" value="ui-iggrid-prevpagelabel">前のページのラベル (span) に適用されるクラス。</class>
+    <class name="prevPageLabelDisabled" value="ui-iggrid-prevpagelabeldisabled ui-state-disabled">前のページが無効のときにそのラベル (スパン) に適用されるクラス。</class>
+  </classes>
+  <methods>
+    <method name="destroy">
+      <description>ページャー領域のすべての要素を削除、イベントのバインドを解除、およびページングのデータ フィルタリングを破棄してデータをリセットして igTreeGridPaging 機能を破棄します。</description>
+      <codeSamples>
+        <![CDATA[ 
+       $(".selector").igTreeGridPaging("destroy");
+      ]]></codeSamples>
+    </method>
+    <method name="getContextRow">
+      <description>コンテキスト行の jQuery 表現を取得します。ヘッダーで描画されます。その要素がない場合、作成されます。</description>
+      <codeSamples>
+        <![CDATA[ 
+       $(".selector").igTreeGridPaging("getContextRow");
+      ]]>
+      </codeSamples>
+      <returns returnType="object">			コンテキスト行の jQuery 表現。</returns>
+    </method>
+    <method name="getContextRowTextArea">
+      <description>コンテキスト行のテキスト領域を持つ要素の jQuery 表現を取得します。その要素がない場合、作成されます。</description>
+      <codeSamples>
+        <![CDATA[ 
+       $(".selector").igTreeGridPaging("getContextRowTextArea");
+      ]]>
+      </codeSamples>
+      <returns returnType="object">			コンテキスト行のテキスト領域の jQuery 表現。</returns>
+    </method>
+    <method name="pageIndex" inherited="true">
+      <description>現在のページ インデックスを取得または設定し、データ バインドとページングを $.ig.DataSource にデリゲートします。</description>
+      <codeSamples>
+        <![CDATA[ 
+      //Get
+        var index = $(".selector").igTreeGridPaging("pageIndex");
+        
+        //Set
+        $(".selector").igTreeGridPaging("pageIndex", 4);
+      ]]></codeSamples>
+      <param name="index" type="number" optional="true">				移動先のページ インデックス。</param>
+      <returns returnType="number">				パラメーターが指定していない場合、現在のページ インデックスを返します。</returns>
+    </method>
+    <method name="pageSize" inherited="true">
+      <description>ページ サイズを取得または設定します。パラメーターを指定しない場合、単に現在のページ サイズを返します。</description>
+      <codeSamples>
+        <![CDATA[
+       //Get
+        var size = $(".selector").igTreeGridPaging("pageSize");
+
+        //Set
+        $(".selector").igTreeGridPaging("pageSize", 16);
+      ]]></codeSamples>
+      <param name="size" type="number" optional="true">				ページ サイズ。</param>
+      <returns returnType="number">				パラメーターが指定していない場合、現在のページ サイズを返します。</returns>
+    </method>
+  </methods>
+</widget>

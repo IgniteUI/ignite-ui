@@ -1,0 +1,1049 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<widget name="ui.igSparkline" version="16.2.20162.105">
+  <overview>
+    <description><![CDATA[
+			<p>The Sparkline control is a data-intense, design-simple graphic that allows end users to spot trends, variations and patterns in data in a clear and compact representation. It supports the following chart types: line, column, area, and win-loss, and displays more details using markers, tooltips, normal ranges, and trend lines.</p>
+			
+				<p>Further information regarding the classes, options, events, methods and themes of this API are available under the associated tabs above.</p>
+				<p>The following code snippet demonstrates how to initialize the igSparkline control.</p>
+				<p>
+						For details on how to reference the required scripts and themes for the igSparkline control read, <a href="http://www.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Using  JavaScript Resources in Ignite UI</a> and <a href="http://www.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Styling  and Theming Ignite UI</a>.
+				</p>
+			]]></description>
+    <screenshot src="images/igSparkline.png" />
+    <codeSamples><![CDATA[ 
+<!DOCTYPE html>
+<html>
+<head>
+		<title></title>
+
+		<!-- Ignite UI Required Combined CSS Files -->
+		<link href="/infragistics/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+		<link href="/infragistics/css/structure/infragistics.css" rel="stylesheet" />
+
+		<script src="/js/modernizr.min.js"></script>
+		<script src="/js/jquery.min.js"></script>
+		<script src="/js/jquery-ui.min.js"></script>
+
+		<!-- Ignite UI Required Combined JavaScript Files -->
+		<script src="/infragistics/js/infragistics.core.js"></script>
+		<script src="/infragistics/js/infragistics.dv.js"></script>
+
+</head>
+<body>
+
+		<!-- Target element for the igSparkline -->
+		<div id="sparkline"></div>
+
+		<script>
+
+				$(function () {
+
+						var invoiceData = [
+								{ "OrderDate": "\/Date(836452800000)\/", "ExtendedPrice": 168.0000, "Freight": 32.3800 },
+								{ "OrderDate": "\/Date(836452800000)\/", "ExtendedPrice": 98.0000, "Freight": 32.3800 },
+								{ "OrderDate": "\/Date(836452800000)\/", "ExtendedPrice": 174.0000, "Freight": 32.3800 },
+								{ "OrderDate": "\/Date(836539200000)\/", "ExtendedPrice": 167.4000, "Freight": 11.6100 },
+								{ "OrderDate": "\/Date(836539200000)\/", "ExtendedPrice": 1696.0000, "Freight": 11.6100 },
+								{ "OrderDate": "\/Date(836798400000)\/", "ExtendedPrice": 77.0000, "Freight": 65.8300 },
+								{ "OrderDate": "\/Date(836798400000)\/", "ExtendedPrice": 1261.4000, "Freight": 65.8300 },
+								{ "OrderDate": "\/Date(836798400000)\/", "ExtendedPrice": 214.2000, "Freight": 65.8300 },
+								{ "OrderDate": "\/Date(836798400000)\/", "ExtendedPrice": 95.7600, "Freight": 41.3400 },
+								{ "OrderDate": "\/Date(836798400000)\/", "ExtendedPrice": 222.3000, "Freight": 41.3400 },
+								{ "OrderDate": "\/Date(836798400000)\/", "ExtendedPrice": 336.0000, "Freight": 41.3400 },
+								{ "OrderDate": "\/Date(836884800000)\/", "ExtendedPrice": 2462.4000, "Freight": 51.3000 },
+								{ "OrderDate": "\/Date(836884800000)\/", "ExtendedPrice": 47.5000, "Freight": 51.3000 },
+								{ "OrderDate": "\/Date(836884800000)\/", "ExtendedPrice": 1088.0000, "Freight": 51.3000 },
+								{ "OrderDate": "\/Date(836971200000)\/", "ExtendedPrice": 200.0000, "Freight": 58.1700 },
+								{ "OrderDate": "\/Date(836971200000)\/", "ExtendedPrice": 604.8000, "Freight": 58.1700 },
+								{ "OrderDate": "\/Date(836971200000)\/", "ExtendedPrice": 640.0000, "Freight": 58.1700 },
+								{ "OrderDate": "\/Date(837057600000)\/", "ExtendedPrice": 45.9000, "Freight": 22.9800 },
+								{ "OrderDate": "\/Date(837057600000)\/", "ExtendedPrice": 342.7200, "Freight": 22.9800 },
+								{ "OrderDate": "\/Date(837057600000)\/", "ExtendedPrice": 168.0000, "Freight": 22.9800 },
+								{ "OrderDate": "\/Date(837144000000)\/", "ExtendedPrice": 304.0000, "Freight": 148.3300 },
+						];
+
+						$("#sparkline").igSparkline({
+								dataSource: invoiceData,
+								height: "100px",
+								width: "300px",
+								valueMemberPath: 'ExtendedPrice',
+								labelMemberPath: 'OrderDate'
+						});
+
+				});
+		</script>  
+
+</body>
+</html>
+		]]></codeSamples>
+    <relatedSamples>
+      <link title="Bind to JSON Data" src="http://www.infragistics.com/products/jquery/sample/sparkline/bind-to-json-data" />
+      <link title="Chart Types" src="http://www.infragistics.com/products/jquery/sample/sparkline/chart-types" />
+      <link title="Sparkline in Grid" src="http://www.infragistics.com/products/jquery/sample/sparkline/sparkline-in-grid" />
+    </relatedSamples>
+    <relatedTopics>
+      <link title="igSparkline Overview" src="http://www.igniteui.com/help/igsparkline-overview" />
+      <link title="Adding igSparkline" src="http://www.igniteui.com/help/igsparkline-adding-igsparkline" />
+      <link title="jQuery and ASP.NET MVC Helper API Links (igSparkline)" src="http://www.igniteui.com/help/igsparkline-jquery-and-aspnet-mvc-api" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.ui.basechart.js</dependency>
+  </dependencies>
+  <options>
+    <option name="brush" type="string" defValue="null">
+      <description>Gets or sets the sparkline brush.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+		brush : "#00FF00"
+});
+ 
+// Get
+var brush = $(".selector").igSparkline("option", "brush");
+
+// Set
+$(".selector").igSparkline("option", "brush", "#00FF00");      ]]></codeSamples>
+    </option>
+    <option name="dataSource" type="object" defValue="null" inherited="true">
+      <description>Gets sets a valid data source.<![CDATA[<br/>]]>				That can be instance of array or primitives, array of objects, instance of $.ig.DataSource, or any other data accepted by $.ig.DataSource.<![CDATA[<br/>]]>				Note: if it is set to string and "dataSourceType" option is not set, then $.ig.JSONPDataSource is used.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="dataSourceType" type="string" defValue="null" inherited="true">
+      <description>Gets sets data source type (such as "json", "xml", etc). Please refer to the documentation of $.ig.DataSource and its type property.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="dataSourceUrl" type="string" defValue="null" inherited="true">
+      <description>Gets sets url which is used for sending JSON on request for remote data.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="displayNormalRangeInFront" type="bool" defValue="true">
+      <description>Gets or sets the position of the normal range on the sparkline.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+		displayNormalRangeInFront : true
+});
+ 
+// Get
+var display = $(".selector").igSparkline("option", "displayNormalRangeInFront");
+
+// Set
+$(".selector").igSparkline("option", "displayNormalRangeInFront", true);         ]]></codeSamples>
+    </option>
+    <option name="displayType" type="enumeration" defValue="line">
+      <choices>
+        <choice name="line" type="string">
+          <description>Display the sparkline as a line.</description>
+        </choice>
+        <choice name="area" type="string">
+          <description>Display the sparkline as a filled polygon.</description>
+        </choice>
+        <choice name="column" type="string">
+          <description>Display the sparkline as a set of columns.</description>
+        </choice>
+        <choice name="winLoss" type="string">
+          <description>Display the sparkline as a set of columns on a boolean scale.</description>
+        </choice>
+      </choices>
+      <description>Gets or sets the display type of the sparkline.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+		displayType : "area"
+});
+ 
+// Get
+var type = $(".selector").igSparkline("option", "displayType");
+
+// Set
+$(".selector").igSparkline("option", "displayType", "area");        ]]></codeSamples>
+    </option>
+    <option name="firstMarkerBrush" type="string" defValue="null">
+      <description>Gets or sets the first marker brush of the sparkline.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+		firstMarkerBrush : "#00FF00"
+});
+ 
+// Get
+var brush = $(".selector").igSparkline("option", "firstMarkerBrush");
+
+// Set
+$(".selector").igSparkline("option", "firstMarkerBrush", "#00FF00");        ]]></codeSamples>
+    </option>
+    <option name="firstMarkerSize" type="number" defValue="-1">
+      <description>Gets or sets the first marker size of the sparkline.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+		firstMarkerSize : 1
+});
+ 
+// Get
+var size = $(".selector").igSparkline("option", "firstMarkerSize");
+
+// Set
+$(".selector").igSparkline("option", "firstMarkerSize", 1);        ]]></codeSamples>
+    </option>
+    <option name="firstMarkerVisibility" type="enumeration" defValue="collapsed">
+      <choices>
+        <choice name="visible" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="collapsed" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>Gets or sets the first marker visibility of the sparkline.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+		firstMarkerVisibility : "visible"
+});
+ 
+// Get
+var visibility = $(".selector").igSparkline("option", "firstMarkerVisibility");
+
+// Set
+$(".selector").igSparkline("option", "firstMarkerVisibility", "visible");         ]]></codeSamples>
+    </option>
+    <option name="formatLabel" type="object" defValue="null">
+      <description>Sets or gets a function which takes an object that produces a formatted label for displaying in the chart.</description>
+      <codeSamples><![CDATA[ 
+function formatFunction(val) {
+		return "Label: " + val;
+};      
+
+// Initialize
+$(".selector").igSparkline({
+		formatLabel : formatFunction
+});
+ 
+// Get
+var func = $(".selector").igSparkline("option", "formatLabel");
+
+// Set
+$(".selector").igSparkline("option", "formatLabel", formatFunction);  
+
+]]></codeSamples>
+    </option>
+    <option name="height" type="enumeration" defValue="null">
+      <choices>
+        <type name="string">
+          <description>The widget height can be set in pixels (px) and percentage (%).</description>
+        </type>
+        <type name="number">
+          <description>The widget height can be set as a number.</description>
+        </type>
+      </choices>
+      <description>The height of the sparkline. It can be set as a number in pixels, string (px) or percentage (%).</description>
+      <codeSamples><![CDATA[
+				// Initialize
+					$(".selector").igSparkline({
+							height : "100px"
+					});
+ 
+					// Get
+					var height = $(".selector").igSparkline("option", "height");
+
+					// Set
+					$(".selector").igSparkline("option", "height", "200px"); 
+			]]></codeSamples>
+    </option>
+    <option name="highMarkerBrush" type="string" defValue="null">
+      <description>Gets or sets the high marker brush of the sparkline.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+		highMarkerBrush : "#00FF00"
+});
+ 
+// Get
+var brush = $(".selector").igSparkline("option", "highMarkerBrush");
+
+// Set
+$(".selector").igSparkline("option", "highMarkerBrush", "#00FF00");        ]]></codeSamples>
+    </option>
+    <option name="highMarkerSize" type="number" defValue="-1">
+      <description>Gets or sets the high marker size of the sparkline.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+		highMarkerSize : 1
+});
+ 
+// Get
+var size = $(".selector").igSparkline("option", "highMarkerSize");
+
+// Set
+$(".selector").igSparkline("option", "highMarkerSize", 1);         ]]></codeSamples>
+    </option>
+    <option name="highMarkerVisibility" type="enumeration" defValue="collapsed">
+      <choices>
+        <choice name="visible" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="collapsed" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>Gets or sets the high marker visibility of the sparkline.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+		highMarkerVisibility : "visible"
+});
+ 
+// Get
+var visibility = $(".selector").igSparkline("option", "highMarkerVisibility");
+
+// Set
+$(".selector").igSparkline("option", "highMarkerVisibility", "visible");        ]]></codeSamples>
+    </option>
+    <option name="horizontalAxisBrush" type="string" defValue="null">
+      <description>Gets or sets the horizontal axis line brush of the sparkline.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+		horizontalAxisBrush : "#00FF00"
+});
+ 
+// Get
+var brush = $(".selector").igSparkline("option", "horizontalAxisBrush");
+
+// Set
+$(".selector").igSparkline("option", "horizontalAxisBrush", "#00FF00");        ]]></codeSamples>
+    </option>
+    <option name="horizontalAxisLabel" type="object" defValue="null">
+      <description>The value or content to display on the horizontal axis.<![CDATA[<br/>]]>	This can be set to a formatted string, such as "{0}", or it can be set to a DataTemplate.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+		horizontalAxisLabel : "Label"
+});
+ 
+// Get
+var label = $(".selector").igSparkline("option", "horizontalAxisLabel");
+
+// Set
+$(".selector").igSparkline("option", "horizontalAxisLabel", "Label");        ]]></codeSamples>
+    </option>
+    <option name="horizontalAxisVisibility" type="enumeration" defValue="collapsed">
+      <choices>
+        <choice name="visible" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="collapsed" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>Gets or sets the display state of the horizontal axis.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+		horizontalAxisVisibility : "visible"
+});
+ 
+// Get
+var visibility = $(".selector").igSparkline("option", "horizontalAxisVisibility");
+
+// Set
+$(".selector").igSparkline("option", "horizontalAxisVisibility", "visible");        ]]></codeSamples>
+    </option>
+    <option name="labelMemberPath" type="string" defValue="null">
+      <description>String identifier of a column or property name to get labels from on each item in the data source.  These labels will be retrieved from the first and last item, and displayed by the horizontal axis.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+		labelMemberPath : "label"
+});
+ 
+// Get
+var path = $(".selector").igSparkline("option", "labelMemberPath");
+
+// Set
+$(".selector").igSparkline("option", "labelMemberPath", "label");         ]]></codeSamples>
+    </option>
+    <option name="lastMarkerBrush" type="string" defValue="null">
+      <description>Gets or sets the last marker brush of the sparkline.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+		lastMarkerBrush : "#00FF00"
+});
+ 
+// Get
+var brush = $(".selector").igSparkline("option", "lastMarkerBrush");
+
+// Set
+$(".selector").igSparkline("option", "lastMarkerBrush", "#00FF00");        ]]></codeSamples>
+    </option>
+    <option name="lastMarkerSize" type="number" defValue="-1">
+      <description>Gets or sets the last marker size of the sparkline.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+		lastMarkerSize : 1
+});
+ 
+// Get
+var size = $(".selector").igSparkline("option", "lastMarkerSize");
+
+// Set
+$(".selector").igSparkline("option", "lastMarkerSize", 1);         ]]></codeSamples>
+    </option>
+    <option name="lastMarkerVisibility" type="enumeration" defValue="collapsed">
+      <choices>
+        <choice name="visible" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="collapsed" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>Gets or sets the last marker visibility of the sparkline.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+		lastMarkerVisibility : "visible"
+});
+ 
+// Get
+var visibility = $(".selector").igSparkline("option", "lastMarkerVisibility");
+
+// Set
+$(".selector").igSparkline("option", "lastMarkerVisibility", "visible");        ]]></codeSamples>
+    </option>
+    <option name="lineThickness" type="number" defValue="-1">
+      <description>Gets or sets the line thickness of the sparkline.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+		lineThickness : 1
+});
+ 
+// Get
+var size = $(".selector").igSparkline("option", "lineThickness");
+
+// Set
+$(".selector").igSparkline("option", "lineThickness", 1);         ]]></codeSamples>
+    </option>
+    <option name="lowMarkerBrush" type="string" defValue="null">
+      <description>Gets or sets the low marker brush of the sparkline.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+		lowMarkerBrush : "#00FF00"
+});
+ 
+// Get
+var brush = $(".selector").igSparkline("option", "lowMarkerBrush");
+
+// Set
+$(".selector").igSparkline("option", "lowMarkerBrush", "#00FF00");        ]]></codeSamples>
+    </option>
+    <option name="lowMarkerSize" type="number" defValue="-1">
+      <description>Gets or sets the low marker size of the sparkline.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+		lowMarkerSize : 1
+});
+ 
+// Get
+var size = $(".selector").igSparkline("option", "lowMarkerSize");
+
+// Set
+$(".selector").igSparkline("option", "lowMarkerSize", 1);        ]]></codeSamples>
+    </option>
+    <option name="lowMarkerVisibility" type="enumeration" defValue="collapsed">
+      <choices>
+        <choice name="visible" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="collapsed" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>Gets or sets the low marker visibility of the sparkline.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+		lowMarkerVisibility : "visible"
+});
+ 
+// Get
+var visibility = $(".selector").igSparkline("option", "lowMarkerVisibility");
+
+// Set
+$(".selector").igSparkline("option", "lowMarkerVisibility", "visible");        ]]></codeSamples>
+    </option>
+    <option name="markerBrush" type="string" defValue="null">
+      <description>Gets or sets the marker brush of the sparkline.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+		markerBrush : "#00FF00"
+});
+ 
+// Get
+var brush = $(".selector").igSparkline("option", "markerBrush");
+
+// Set
+$(".selector").igSparkline("option", "markerBrush", "#00FF00");        ]]></codeSamples>
+    </option>
+    <option name="markerSize" type="number" defValue="-1">
+      <description>Gets or sets the marker size of the sparkline.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+		markerSize : 1
+});
+ 
+// Get
+var size = $(".selector").igSparkline("option", "markerSize");
+
+// Set
+$(".selector").igSparkline("option", "markerSize", 1);         ]]></codeSamples>
+    </option>
+    <option name="markerVisibility" type="enumeration" defValue="collapsed">
+      <choices>
+        <choice name="visible" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="collapsed" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>Gets or sets the marker visibility of the sparkline.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+		markerVisibility : "visible"
+});
+ 
+// Get
+var visibility = $(".selector").igSparkline("option", "markerVisibility");
+
+// Set
+$(".selector").igSparkline("option", "markerVisibility", "visible");        ]]></codeSamples>
+    </option>
+    <option name="maxRecCount" type="number" defValue="null" inherited="true">
+      <description>Gets sets maximum number of displayed records in chart.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="negativeBrush" type="string" defValue="null">
+      <description>Gets or sets the negative brush of the sparkline.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+		negativeBrush : "#00FF00"
+});
+ 
+// Get
+var brush = $(".selector").igSparkline("option", "negativeBrush");
+
+// Set
+$(".selector").igSparkline("option", "negativeBrush", "#00FF00");        ]]></codeSamples>
+    </option>
+    <option name="negativeMarkerBrush" type="string" defValue="null">
+      <description>Gets or sets the negative marker brush of the sparkline.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+		negativeMarkerBrush : "#00FF00"
+});
+ 
+// Get
+var brush = $(".selector").igSparkline("option", "negativeMarkerBrush");
+
+// Set
+$(".selector").igSparkline("option", "negativeMarkerBrush", "#00FF00");        ]]></codeSamples>
+    </option>
+    <option name="negativeMarkerSize" type="number" defValue="-1">
+      <description>Gets or sets the negative marker size of the sparkline.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+		negativeMarkerSize : 1
+});
+ 
+// Get
+var size = $(".selector").igSparkline("option", "negativeMarkerSize");
+
+// Set
+$(".selector").igSparkline("option", "negativeMarkerSize", 1);        ]]></codeSamples>
+    </option>
+    <option name="negativeMarkerVisibility" type="enumeration" defValue="collapsed">
+      <choices>
+        <choice name="visible" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="collapsed" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>Gets or sets the negative marker visibility of the sparkline.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+		negativeMarkerVisibility : "visible"
+});
+ 
+// Get
+var visibility = $(".selector").igSparkline("option", "negativeMarkerVisibility");
+
+// Set
+$(".selector").igSparkline("option", "negativeMarkerVisibility", "visible");        ]]></codeSamples>
+    </option>
+    <option name="normalRangeFill" type="string" defValue="null">
+      <description>Gets or sets the normal range brush of the sparkline.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+		normalRangeFill : "#00FF00"
+});
+ 
+// Get
+var brush = $(".selector").igSparkline("option", "normalRangeFill");
+
+// Set
+$(".selector").igSparkline("option", "normalRangeFill", "#00FF00");          ]]></codeSamples>
+    </option>
+    <option name="normalRangeMaximum" type="number" defValue="0">
+      <description>Gets or sets the maximum value of the normal range.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+		normalRangeMaximum : 100
+});
+ 
+// Get
+var max = $(".selector").igSparkline("option", "normalRangeMaximum");
+
+// Set
+$(".selector").igSparkline("option", "normalRangeMaximum", 100);       ]]></codeSamples>
+    </option>
+    <option name="normalRangeMinimum" type="number" defValue="0">
+      <description>Gets or sets the minimum value of the normal range.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+		normalRangeMinimum : 10
+});
+ 
+// Get
+var min = $(".selector").igSparkline("option", "normalRangeMinimum");
+
+// Set
+$(".selector").igSparkline("option", "normalRangeMinimum", 10);        ]]></codeSamples>
+    </option>
+    <option name="normalRangeVisibility" type="enumeration" defValue="collapsed">
+      <choices>
+        <choice name="visible" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="collapsed" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>Gets or sets the normal range visibility of the sparkline.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+		normalRangeVisibility : "visible"
+});
+ 
+// Get
+var visibility = $(".selector").igSparkline("option", "normalRangeVisibility");
+
+// Set
+$(".selector").igSparkline("option", "normalRangeVisibility", "visible");        ]]></codeSamples>
+    </option>
+    <option name="pixelScalingRatio" type="number" defValue="0">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="responseDataKey" type="string" defValue="null" inherited="true">
+      <description>See $.ig.DataSource. This is basically the property in the responses where data records are held, if the response is wrapped.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="responseTotalRecCountKey" type="string" defValue="null" inherited="true">
+      <description>See $.ig.DataSource. property in the response specifying the total number of records on the server.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="tooltipTemplate" type="string" defValue="null" inherited="true">
+      <description>Gets sets template for tooltip associated with chart item.<![CDATA[<br/>]]>				Example: "Value: $(ValueMemberPathInDataSource)".</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="trendLineBrush" type="string" defValue="null">
+      <description>Gets or sets the trendline brush of the sparkline.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+		trendLineBrush : "#00FF00"
+});
+ 
+// Get
+var brush = $(".selector").igSparkline("option", "trendLineBrush");
+
+// Set
+$(".selector").igSparkline("option", "trendLineBrush", "#00FF00");        ]]></codeSamples>
+    </option>
+    <option name="trendLinePeriod" type="number" defValue="7">
+      <description>Gets or sets the trendline period used by the sparkline.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+		trendLinePeriod : 10
+});
+ 
+// Get
+var period = $(".selector").igSparkline("option", "trendLinePeriod");
+
+// Set
+$(".selector").igSparkline("option", "trendLinePeriod", 10);          ]]></codeSamples>
+    </option>
+    <option name="trendLineThickness" type="number" defValue="-1">
+      <description>Gets or sets the thickness of the sparkline's trendline.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+		trendLineThickness : 1
+});
+ 
+// Get
+var size = $(".selector").igSparkline("option", "trendLineThickness");
+
+// Set
+$(".selector").igSparkline("option", "trendLineThickness", 1);         ]]></codeSamples>
+    </option>
+    <option name="trendLineType" type="enumeration" defValue="none">
+      <choices>
+        <choice name="none" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="linearFit" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="quadraticFit" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="cubicFit" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="quarticFit" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="quinticFit" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="logarithmicFit" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="exponentialFit" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="powerLawFit" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="simpleAverage" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="exponentialAverage" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="modifiedAverage" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="cumulativeAverage" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="weightedAverage" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>Gets or sets the type of trendline used by the sparkline.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+		trendLineType : "linearFit"
+});
+ 
+// Get
+var type = $(".selector").igSparkline("option", "trendLineType");
+
+// Set
+$(".selector").igSparkline("option", "trendLineType", "linearFit");        ]]></codeSamples>
+    </option>
+    <option name="unknownValuePlotting" type="enumeration" defValue="dontPlot">
+      <choices>
+        <choice name="linearInterpolate" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="dontPlot" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>Gets or sets the way null values are interpreted.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+		unknownValuePlotting : "linearInterpolate"
+});
+ 
+// Get
+var type = $(".selector").igSparkline("option", "unknownValuePlotting");
+
+// Set
+$(".selector").igSparkline("option", "unknownValuePlotting", "linearInterpolate");        ]]></codeSamples>
+    </option>
+    <option name="valueMemberPath" type="string" defValue="null">
+      <description>Gets or sets the string path to the value column.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+		valueMemberPath : "value"
+});
+ 
+// Get
+var path = $(".selector").igSparkline("option", "valueMemberPath");
+
+// Set
+$(".selector").igSparkline("option", "valueMemberPath", "value");      ]]></codeSamples>
+    </option>
+    <option name="verticalAxisBrush" type="string" defValue="null">
+      <description>Gets or sets the vertical axis line brush of the sparkline.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+		verticalAxisBrush : "#00FF00"
+});
+ 
+// Get
+var brush = $(".selector").igSparkline("option", "verticalAxisBrush");
+
+// Set
+$(".selector").igSparkline("option", "verticalAxisBrush", "#00FF00");        ]]></codeSamples>
+    </option>
+    <option name="verticalAxisLabel" type="object" defValue="null">
+      <description>The value or content to display on the vertical axis.<![CDATA[<br/>]]>	This can be set to a formatted string, such as "{0:n}", or it can be set to a DataTemplate.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+		verticalAxisLabel : "Label"
+});
+ 
+// Get
+var label = $(".selector").igSparkline("option", "verticalAxisLabel");
+
+// Set
+$(".selector").igSparkline("option", "verticalAxisLabel", "Label");      ]]></codeSamples>
+    </option>
+    <option name="verticalAxisVisibility" type="enumeration" defValue="collapsed">
+      <choices>
+        <choice name="visible" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="collapsed" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>Gets or sets the display state of the vertical axis.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+		verticalAxisVisibility : "visible"
+});
+ 
+// Get
+var visibility = $(".selector").igSparkline("option", "verticalAxisVisibility");
+
+// Set
+$(".selector").igSparkline("option", "verticalAxisVisibility", "visible");        ]]></codeSamples>
+    </option>
+    <option name="width" type="enumeration" defValue="null">
+      <choices>
+        <type name="string">
+          <description>The widget width can be set in pixels (px) and percentage (%).</description>
+        </type>
+        <type name="number">
+          <description>The widget width can be set as a number.</description>
+        </type>
+      </choices>
+      <description>The width of the sparkline. It can be set as a number in pixels, string (px) or percentage (%).</description>
+      <codeSamples><![CDATA[
+			// Initialize
+				$(".selector").igSparkline({
+						width : "300px"
+				});
+ 
+				// Get
+				var width = $(".selector").igSparkline("option", "width");
+
+				// Set
+				$(".selector").igSparkline("option", "width", "500px"); 
+			]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="dataBinding" cancel="true">
+      <description>Event which is raised before data binding.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igSparkline.<![CDATA[<br/>]]>				Use ui.dataSource to obtain reference to instance of $.ig.DataSource.</description>
+      <codeSamples><![CDATA[ 
+//Delegate
+$(document).delegate(".selector", "igsparklinedatabinding", function (evt, ui) {
+		// Get reference to igSparkline.
+		ui.owner;
+		
+		// Get reference to instance of $.ig.DataSource.
+		ui.dataSource;
+});
+ 
+// Initialize
+$(".selector").igSparkline({
+		dataBinding: function(evt, ui) {...}
+});      ]]></codeSamples>
+    </event>
+    <event name="dataBound" cancel="false">
+      <description>Event which is raised after data binding.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igSparkline.<![CDATA[<br/>]]>				Use ui.data to obtain reference to array actual data which is displayed by chart.<![CDATA[<br/>]]>				Use ui.dataSource to obtain reference to instance of $.ig.DataSource.</description>
+      <codeSamples><![CDATA[ 
+//Delegate
+$(document).delegate(".selector", "igsparklinedatabound", function (evt, ui) {
+		// Get reference to igBaseChart.
+		ui.owner;
+		
+		// Get reference to igSparkline's array data.
+		ui.data;
+		
+		// Get reference to instance of $.ig.DataSource.
+		ui.dataSource;
+});
+ 
+// Initialize
+$(".selector").igSparkline({
+		dataBound: function(evt, ui) {...}
+});       ]]></codeSamples>
+    </event>
+    <event name="hideTooltip" cancel="true" inherited="true">
+      <description>Event which is raised before tooltip is hidden.<![CDATA[<br/>]]>				Return false in order to cancel hiding and keep tooltip visible.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.item to obtain reference to item.<![CDATA[<br/>]]>				Use ui.element to obtain reference to jquery object which represents tooltip or value of ui.element from last updateTooltip event. Value of that member can be replaced by custom element.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="updateTooltip" cancel="true" inherited="true">
+      <description>Event which is raised before tooltip is updated.<![CDATA[<br/>]]>				Return false in order to cancel updating and hide tooltip.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.text to obtain html of tooltip. Value of that member can be modified. If modified value is null or empty string, then current content of tooltip keeps old value.<![CDATA[<br/>]]>				Use ui.item to obtain reference to item. Value of that member can be modified or replaced by custom item.<![CDATA[<br/>]]>				Use ui.x to obtain left position of tooltip in pixels relative to widget. Value of that member can be modified.<![CDATA[<br/>]]>				Use ui.y to obtain top position of tooltip in pixels relative to widget. Value of that member can be modified.<![CDATA[<br/>]]>				Use ui.element to obtain reference to jquery object which represents tooltip. Value of that member can be replaced by custom element.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="chart" value="ui-sparkline ui-corner-all ui-widget-content">Get the class applied to main element: ui-sparkline ui-corner-all ui-widget-content.</class>
+    <class name="tooltip" value="ui-sparkline-tooltip ui-widget-content ui-corner-all">Get the class applied to the tooltip element: ui-sparkline-tooltip ui-widget-content ui-corner-all.</class>
+    <class name="unsupportedBrowserClass" value="ui-html5-non-html5-supported-message ui-helper-clearfix ui-html5-non-html5">Get the class applied to main element, shown when the chart is opened in a non HTML5 compatible browser.</class>
+  </classes>
+  <methods>
+    <method name="addItem" inherited="true">
+      <description>Adds a new item to the data source and notifies the chart.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="item" type="object" optional="false">				The item that we want to add to the data source.</param>
+      <returns returnType="object">				Returns a reference to this chart.</returns>
+    </method>
+    <method name="chart" inherited="true">
+      <description>Get reference to chart object.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="object">				Returns reference to chart.</returns>
+    </method>
+    <method name="dataBind" inherited="true">
+      <description>Binds data to the chart.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="destroy">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ 
+$(".selector").igSparkline("destroy");       ]]></codeSamples>
+    </method>
+    <method name="findIndexOfItem" inherited="true">
+      <description>Find index of item within actual data used by chart.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="item" type="object" optional="false">				The reference to item.</param>
+      <returns returnType="number">				Returns -1 or index of item.</returns>
+    </method>
+    <method name="getData" inherited="true">
+      <description>Get reference of actual data used by chart.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="array">				Returns null or reference to data.</returns>
+    </method>
+    <method name="getDataItem" inherited="true">
+      <description>Get item within actual data used by chart. That is similar to this.getData()[ index ].</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="index" type="object" optional="false">				Index of data item.</param>
+      <returns returnType="object">				Returns null or reference to data item.</returns>
+    </method>
+    <method name="insertItem" inherited="true">
+      <description>Inserts a new item to the data source and notifies the chart.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="item" type="object" optional="false">				the new item that we want to insert in the data source.</param>
+      <param name="index" type="number" optional="false">				The index in the data source where the new item will be inserted.</param>
+      <returns returnType="object">				Returns a reference to this chart.</returns>
+    </method>
+    <method name="notifyClearItems" inherited="true">
+      <description>Notifies the chart that the items have been cleared from an associated data source.<![CDATA[<br/>]]>It's not necessary to notify more than one target of a change if they share the same items source.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="dataSource" type="object" optional="false">				The data source in which the change happened.</param>
+      <returns returnType="object">				Returns a reference to this chart.</returns>
+    </method>
+    <method name="notifyInsertItem" inherited="true">
+      <description>Notifies the target axis or series that an item has been inserted at the specified index in its data source.<![CDATA[<br/>]]>It's not necessary to notify more than one target of a change if they share the same items source.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="dataSource" type="object" optional="false">				The data source in which the change happened.</param>
+      <param name="index" type="number" optional="false">				The index in the items source where the new item has been inserted.</param>
+      <param name="newItem" type="object" optional="false">				the new item that has been set in the collection.</param>
+      <returns returnType="object">				Returns a reference to this chart.</returns>
+    </method>
+    <method name="notifyRemoveItem" inherited="true">
+      <description>Notifies the target axis or series that an item has been removed from the specified index in its data source.<![CDATA[<br/>]]>It's not necessary to notify more than one target of a change if they share the same items source.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="dataSource" type="object" optional="false">				The data source in which the change happened.</param>
+      <param name="index" type="number" optional="false">				The index in the items source from where the old item has been removed.</param>
+      <param name="oldItem" type="object" optional="false">				the old item that has been removed from the collection.</param>
+      <returns returnType="object">				Returns a reference to this chart.</returns>
+    </method>
+    <method name="notifySetItem" inherited="true">
+      <description>Notifies the chart that an item has been set in an associated data source.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="dataSource" type="object" optional="false">				The data source in which the change happened.</param>
+      <param name="index" type="number" optional="false">				The index in the items source that has been changed.</param>
+      <param name="newItem" type="object" optional="false">				the new item that has been set in the collection.</param>
+      <param name="oldItem" type="object" optional="false">				the old item that has been overwritten in the collection.</param>
+      <returns returnType="object">				Returns a reference to this chart.</returns>
+    </method>
+    <method name="removeItem" inherited="true">
+      <description>Deletes an item from the data source and notifies the chart.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="index" type="number" optional="false">				The index in the data source from where the item will be been removed.</param>
+      <returns returnType="object">				Returns a reference to this chart.</returns>
+    </method>
+    <method name="setItem" inherited="true">
+      <description>Updates an item in the data source and notifies the chart.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="index" type="number" optional="false">				The index of the item in the data source that we want to change.</param>
+      <param name="item" type="object" optional="false">				The new item object that will be set in the data source.</param>
+      <returns returnType="object">				Returns a reference to this chart.</returns>
+    </method>
+  </methods>
+</widget>

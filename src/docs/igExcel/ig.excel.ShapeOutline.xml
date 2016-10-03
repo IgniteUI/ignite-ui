@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.ShapeOutline" version="">
+  <overview>
+    <description>Abstract base class for the outline of a shape.</description>
+    <seealsos>
+      <seealso type="ig.excel.WorksheetShape" method="outline" overloadId="0" />
+      <seealso type="ig.excel.ShapeOutlineSolid" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.ShapeOutline" isConstructor="true">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="fromColor" isStatic="true">
+      <description>Creates an instance to describe a solid color outline.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="solidColor" type="string" optional="false">The color of the outline to create.</param>
+      <returns returnType="ig.excel.ShapeOutline"><![CDATA[A <a href="ig.excel.ShapeOutlineSolid.html">ShapeOutlineSolid</a> instance with the specified color.]]></returns>
+    </method>
+    <method name="fromColorInfo" isStatic="true">
+      <description>Creates an instance to describe a solid color outline.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="solidColorInfo" type="ig.excel.WorkbookColorInfo" optional="false"><![CDATA[The <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a> describing the color of the outline to create.]]></param>
+      <returns returnType="ig.excel.ShapeOutline"><![CDATA[A <a href="ig.excel.ShapeOutlineSolid.html">ShapeOutlineSolid</a> instance with the specified color.]]></returns>
+    </method>
+  </methods>
+</class>

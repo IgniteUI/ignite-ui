@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.TextFormatMode" version="" isEnum="true">
+  <overview>
+    <description>Represents the various way to combine a cell's value and format string to get its text.</description>
+    <seealsos>
+      <seealso type="ig.excel.WorksheetCell" method="getText" overloadId="0" />
+      <seealso type="ig.excel.WorksheetCell" method="getText" overloadId="1" />
+      <seealso type="ig.excel.WorksheetRow" method="getCellText" overloadId="0" />
+      <seealso type="ig.excel.WorksheetRow" method="getCellText" overloadId="1" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="asDisplayed" type="ig.excel.TextFormatMode" isStatic="true" defValue="0">
+      <description>Format the cell text as it is displayed in the Microsoft Excel UI. This takes into account the cell width when 
+    formatting the text.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="ignoreCellWidth" type="ig.excel.TextFormatMode" isStatic="true" defValue="1">
+      <description>Format the cell text as if it had unlimited space in the cell. However, this will not include padding characters 
+    from the format string.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

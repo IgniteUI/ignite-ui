@@ -1,0 +1,76 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.CellFillRectangularGradient" version="">
+  <overview>
+    <description>An immutable object which represents a rectangular gradient fill for a cell.</description>
+    <seealsos>
+      <seealso type="ig.excel.IWorksheetCellFormat" method="fill" overloadId="0" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.CellFillRectangularGradient" isConstructor="true">
+      <description><![CDATA[Creates a new <a href="ig.excel.CellFillRectangularGradient.html">CellFillRectangularGradient</a> instance.]]></description>
+      <remarks><![CDATA[<p class="body">
+    The rectangular gradient is defined by specifying an inner rectangle and a set of gradient stops. The gradient goes from the 
+    edges of the inner rectangle to the edges of the cell. If the inner rectangle does not have a height or width of 0, the color
+    of the first gradient stop will be filled in the center of the inner rectangle.
+    </p>
+    <p class="body">
+    The inner rectangle is defined by the left, top, right, and 
+    bottom parameters. They are relative values ranging from 0.0 to 1.0 and they go from the top/left to the
+    bottom/right. So, for example, to specify a gradient that goes out from the center, all values would be 0.5. Or to specify a
+    gradient which goes out from the bottom-left corner of the cell, the following values would be used: left = 0.0, top = 1.0, 
+    right = 0.0, bottom = 1.0.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">left, top, right, or bottom are less than 0.0 or 
+    greater than 1.0.</exception>
+        <exception name="ig.ArgumentException">stops contains less than two gradient stops. There must be at least two stops to define the gradient.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="left" type="number" optional="false">The left edge of the inner rectangle of the gradient, ranging from 0.0 (the left of the cell) to 1.0 (the right of the cell).</param>
+      <param name="top" type="number" optional="false">The top edge of the inner rectangle of the gradient, ranging from 0.0 (the top of the cell) to 1.0 (the bottom of the cell).</param>
+      <param name="right" type="number" optional="false">The right edge of the inner rectangle of the gradient, ranging from 0.0 (the left of the cell) to 1.0 (the right of the cell).</param>
+      <param name="bottom" type="number" optional="false">The bottom edge of the inner rectangle of the gradient, ranging from 0.0 (the top of the cell) to 1.0 (the bottom of the cell).</param>
+      <param name="stops" type="ig.excel.CellFillGradientStop[]" optional="false" isParams="true">Two or more gradient stops which describe the color transitions and their positions within the gradient.</param>
+    </method>
+    <method name="bottom">
+      <description>Gets the bottom edge of the inner rectangle of the gradient, ranging from 0.0 (the top of the cell) to 1.0 (the bottom of the cell).</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="equals">
+      <description><![CDATA[Determines whether the <a href="ig.excel.CellFillRectangularGradient.html">CellFillRectangularGradient</a> is equal to the specified object.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="obj" type="object" optional="false">The object to test for equality.</param>
+      <returns returnType="boolean">True if the object is equal to this instance; False otherwise.</returns>
+    </method>
+    <method name="getHashCode">
+      <description><![CDATA[Gets the hash code for the <a href="ig.excel.CellFillRectangularGradient.html">CellFillRectangularGradient</a>.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">A number which can be used to hash this instance.</returns>
+    </method>
+    <method name="left">
+      <description>Gets the left edge of the inner rectangle of the gradient, ranging from 0.0 (the left of the cell) to 1.0 (the right of the cell).</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="right">
+      <description>Gets the right edge of the inner rectangle of the gradient, ranging from 0.0 (the left of the cell) to 1.0 (the right of the cell).</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="top">
+      <description>Gets the top edge of the inner rectangle of the gradient, ranging from 0.0 (the top of the cell) to 1.0 (the bottom of the cell).</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+  </methods>
+</class>

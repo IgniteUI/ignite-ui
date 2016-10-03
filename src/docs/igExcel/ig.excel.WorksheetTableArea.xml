@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorksheetTableArea" version="" isEnum="true">
+  <overview>
+    <description>Represents the various areas which can have a format applied at the table level.</description>
+    <seealsos>
+      <seealso type="ig.excel.WorksheetTable" method="areaFormats" overloadId="0" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="dataArea" type="ig.excel.WorksheetTableArea" isStatic="true" defValue="1">
+      <description>The format is applied to the data area of the table.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="headerRow" type="ig.excel.WorksheetTableArea" isStatic="true" defValue="2">
+      <description>The format is applied to the header row of the table. All but the top border properties can be set on this 
+    area format. Setting the top border properties will cause an exception.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="totalsRow" type="ig.excel.WorksheetTableArea" isStatic="true" defValue="3">
+      <description>The format is applied to the totals row of the table. All but the bottom border properties can be set on this 
+    area format. Setting the bottom border properties will cause an exception.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="wholeTable" type="ig.excel.WorksheetTableArea" isStatic="true" defValue="0">
+      <description>The format is applied to the entire table. Only the outer border properties can be set on this area format.
+    Setting any other will cause an exception.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

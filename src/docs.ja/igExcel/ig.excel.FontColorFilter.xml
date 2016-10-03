@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.FontColorFilter" version="">
+  <overview>
+    <description>フォントの色に基づいてセルを絞り込むフィルターを表します。</description>
+    <remarks><![CDATA[<p class="body">
+    このフィルターには 1 つの色を指定します。この色のフォントのセルがデータ範囲に表示されることになります。その他のすべてのセルは非表示になります。
+    </p>]]></remarks>
+    <seealsos>
+      <seealso type="ig.excel.WorksheetTableColumn" method="filter" />
+      <seealso type="ig.excel.WorksheetTableColumn" method="applyFontColorFilter" overloadId="0" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="fontColorInfo" overloadId="0">
+      <description><![CDATA[セルの絞り込みに使用するフォント色を説明する <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a> を取得します。]]></description>
+      <remarks><![CDATA[<p class="body">
+    このフォントの色のセルがデータ範囲に表示されることになります。他のセルはすべて非表示になります。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="cellFormat" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="font" />
+        <seealso type="ig.excel.IWorkbookFont" method="colorInfo" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">指定された値は null です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorkbookColorInfo">セルの絞り込みに使用する色を説明する WorkbookColorInfo。</returns>
+    </method>
+    <method name="fontColorInfo" overloadId="1">
+      <description><![CDATA[セルの絞り込みに使用するフォント色を説明する <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a> を設定します。]]></description>
+      <remarks><![CDATA[<p class="body">
+    このフォントの色のセルがデータ範囲に表示されることになります。他のセルはすべて非表示になります。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="cellFormat" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="font" />
+        <seealso type="ig.excel.IWorkbookFont" method="colorInfo" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">指定された値は null です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.WorkbookColorInfo" optional="false">
+      </param>
+      <returns returnType="ig.excel.WorkbookColorInfo">セルの絞り込みに使用する色を説明する WorkbookColorInfo。</returns>
+    </method>
+  </methods>
+</class>

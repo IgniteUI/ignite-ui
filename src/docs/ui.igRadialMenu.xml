@@ -1,0 +1,1557 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<widget name="ui.igRadialMenu" version="16.2.20162.105">
+  <overview>
+    <description><![CDATA[
+      Inspired by the Microsoft OneNote radial menu, the igRadialMenu provides a circular menu that orients the commands around the user, rather than requiring the user to negotiate a nested hierarchy of drop downs. Most commonly used as a context menu, the igRadialMenu allows you to drill down into related sub-menu items with the ability to navigate back to the main level menu item.
+      ]]></description>
+    <screenshot src="images/igRadialMenu.png" />
+    <codeSamples><![CDATA[
+<!doctype html>
+<html>
+<head>
+    <!-- Infragistics Combined CSS -->
+    <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+    <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>    
+    <!-- Infragistics Combined Scripts -->
+	  <script src="js/infragistics.core.js" type="text/javascript"></script>
+	  <script src="js/infragistics.dv.js" type="text/javascript"></script>
+	  <script type="text/javascript">
+		    $("#radialMenu").igRadialMenu({
+            width: "300px",
+            height: "300px",
+            items:
+            [
+                {
+                    name: "button1",
+                    header: "Bold",
+                    click: function () { alert("Bold pressed"); }
+                },
+
+                {
+                    name: "button2",
+                    header: "Italic",
+                    click: function () { alert("Italic pressed"); }
+                },
+
+                {
+                    type: "coloritem",
+                    header: "Color",
+                    items:
+                    [
+                        {
+                            type: "colorwell",
+                            color: "#FFFF00"
+                        },
+                        {
+                            type: "colorwell",
+                            color: "#C00000"
+                        },
+                        {
+                            type: "colorwell",
+                            color: "#008000"
+                        },
+                        {
+                            type: "colorwell",
+                            color: "#002060"
+                        },
+                        {
+                            type: "colorwell",
+                            color: "#000000"
+                        }
+                    ]
+                },
+                {
+                    type: "numericgauge",
+                    wedgeSpan: "5",
+                    ticks: "8,9,10,11,12,13,14,16,18,20,22,24,26,28,36,48",
+                    value: "16"
+                }
+            ]
+        });
+    </script>
+</head>
+<body>
+	<div id="radialMenu"></div>
+</body>
+</html>
+    ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.8.3.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.dv.simple.core.js</dependency>
+    <dependency>infragistics.radialmenu_core.js</dependency>
+  </dependencies>
+  <options>
+    <option name="centerButtonClosedFill" type="string" defValue="null">
+      <description>Returns or sets the background of the center button of the menu when the IsOpen property is false.</description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igRadialMenu({
+    centerButtonClosedFill : "#FF0000"
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("option", "centerButtonClosedFill");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "centerButtonClosedFill", "#FF0000");
+      ]]></codeSamples>
+    </option>
+    <option name="centerButtonClosedStroke" type="string" defValue="null">
+      <description>Returns or sets the brush used for the outline of the ring of the center button when the IsOpen property is false.</description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igRadialMenu({
+    centerButtonClosedStroke : "#FF0000"
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("option", "centerButtonClosedStroke");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "centerButtonClosedStroke", "#FF0000");
+      ]]></codeSamples>
+    </option>
+    <option name="centerButtonContentHeight" type="number" defValue="28">
+      <description>Returns or sets the height of the center button content.</description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igRadialMenu({
+    centerButtonContentHeight : 30
+});  
+ 
+//Get 
+var height = $(".selector").igRadialMenu("option", "centerButtonContentHeight");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "centerButtonContentHeight", 30);
+      ]]></codeSamples>
+    </option>
+    <option name="centerButtonContentWidth" type="number" defValue="28">
+      <description>Returns or sets the width of the center button content.</description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igRadialMenu({
+    centerButtonContentWidth : 30
+});  
+ 
+//Get 
+var width = $(".selector").igRadialMenu("option", "centerButtonContentWidth");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "centerButtonContentWidth", 30);
+      ]]></codeSamples>
+    </option>
+    <option name="centerButtonFill" type="string" defValue="null">
+      <description>Returns or sets the background of the center button of the menu when the IsOpen property is true.</description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igRadialMenu({
+    centerButtonFill : "#FF0000"
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("option", "centerButtonFill");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "centerButtonFill", "#FF0000");
+      ]]></codeSamples>
+    </option>
+    <option name="centerButtonHotTrackFill" type="string" defValue="null">
+      <description>Returns or sets the background of the center button of the menu when under the pointer.</description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igRadialMenu({
+    centerButtonHotTrackFill : "#FF0000"
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("option", "centerButtonHotTrackFill");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "centerButtonHotTrackFill", "#FF0000");
+      ]]></codeSamples>
+    </option>
+    <option name="centerButtonHotTrackStroke" type="string" defValue="null">
+      <description>Returns or sets the brush used for the outline of the ring of the center button when under the pointer.</description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igRadialMenu({
+    centerButtonHotTrackStroke : "#FF0000"
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("option", "centerButtonHotTrackStroke");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "centerButtonHotTrackStroke", "#FF0000");
+      ]]></codeSamples>
+    </option>
+    <option name="centerButtonStroke" type="string" defValue="null">
+      <description>Returns or sets the brush used for the outline of the ring of the center button when the IsOpen is true.</description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igRadialMenu({
+    centerButtonStroke : "#FF0000"
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("option", "centerButtonStroke");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "centerButtonStroke", "#FF0000");
+      ]]></codeSamples>
+    </option>
+    <option name="centerButtonStrokeThickness" type="number" defValue="0">
+      <description>Returns or sets the width of the outline of the inner rings of the menu.</description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igRadialMenu({
+    centerButtonStrokeThickness : 3
+});  
+ 
+//Get 
+var thickness = $(".selector").igRadialMenu("option", "centerButtonStrokeThickness");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "centerButtonStrokeThickness", 3);      
+      ]]></codeSamples>
+    </option>
+    <option name="currentOpenMenuItemName" type="string" defValue="null">
+      <description>Gets or sets the name of the item within the menu whose children are currently displayed.</description>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    currentOpenMenuItemName : "button1"
+});  
+ 
+//Get 
+var currentItem = $(".selector").igRadialMenu("option", "currentOpenMenuItemName");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "currentOpenMenuItemName", "button1");       
+      ]]></codeSamples>
+    </option>
+    <option name="font" type="string" defValue="null">
+      <description>The font for the control.</description>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    font : "Arial"
+});  
+ 
+//Get 
+var f = $(".selector").igRadialMenu("option", "font");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "font", "Arial");     
+      ]]></codeSamples>
+    </option>
+    <option name="isOpen" type="bool" defValue="false">
+      <description>Returns or sets a boolean indicating whether the items of the menu are currently displayed. When closed, only the center button is rendered.</description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igRadialMenu({
+    isOpen : true
+});  
+ 
+//Get 
+var is_open = $(".selector").igRadialMenu("option", "isOpen");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "isOpen", true);      
+      ]]></codeSamples>
+    </option>
+    <option name="items" type="array" elementType="object" defValue="[]">
+      <description>Gets or sets the items in the menu.</description>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+      {
+        name: "button1",
+        header: "Button 1"
+      },
+      {
+        name: "button2",
+        header: "Button 2"
+      }
+    ]
+});  
+ 
+//Get 
+var items = $(".selector").igRadialMenu("option", "items");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "items", [
+  {
+    name: "button1", header: "Button 1"
+  },
+  {
+    name: "button2", header: "Button 2"
+  }
+]);
+      ]]></codeSamples>
+      <children>
+        <option name="autoRotateChildren" type="bool" defValue="true">
+          <description>Returns or sets a boolean indicating if the children should be rotated to align with the location of this element.</description>
+          <codeSamples><![CDATA[
+//Initialize
+$(".selector").igRadialMenu({
+    autoRotateChildren : true
+});  
+ 
+//Get 
+var auto_rotate = $(".selector").igRadialMenu("option", "autoRotateChildren");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "autoRotateChildren", true);      
+          ]]></codeSamples>
+        </option>
+        <option name="autoUpdateRecentItem" type="bool" defValue="null">
+          <description>Returns or sets a boolean indicating if the RecentItem property is updated when a child item is clicked.</description>
+          <codeSamples><![CDATA[
+//Initialize
+$(".selector").igRadialMenu({
+    autoUpdateRecentItem : true
+});  
+ 
+//Get 
+var auto_update = $(".selector").igRadialMenu("option", "autoUpdateRecentItem");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "autoUpdateRecentItem", true);      
+          ]]></codeSamples>
+        </option>
+        <option name="checkBehavior" type="enumeration" defValue="none">
+          <choices>
+            <choice name="none" type="string">
+              <description>The item is not checkable.</description>
+            </choice>
+            <choice name="checkBox" type="string">
+              <description>The item is checkable and may be independantly checked or unchecked without affecting other items.</description>
+            </choice>
+            <choice name="radioButton" type="string">
+              <description>The item is checkable. Only 1 item from the items with the same GroupName may be checked at a time and the checked item may not be unchecked.</description>
+            </choice>
+            <choice name="radioButtonAllowAllUp" type="string">
+              <description>The item is checkable. Only 1 item from the items with the same GroupName may be checked at a time and the checked item may not be checked allowing all items to be unchecked.</description>
+            </choice>
+          </choices>
+          <description>Returns or sets a value indicating how the IsChecked property may be changed.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+      {
+        name: "item1",
+        checkBehavior: "checkBox"
+      }
+    ]
+});  
+ 
+//Get 
+var value = $(".selector").igRadialMenu("itemOption", "item1", "checkBehavior");  
+ 
+//Set 
+$(".selector").igRadialMenu("itemOption", "item1", "checkBehavior", "checkBox");          
+          ]]></codeSamples>
+        </option>
+        <option name="checked" type="object" defValue="null">
+          <description>Cancel="false" Occurs when the IsChecked is changed to true.<![CDATA[<br/>]]>	Function takes a first argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain reference to menu widget.<![CDATA[<br/>]]>	Use ui.item to obtain reference to the item.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+        {
+            name: "button1",
+            checked: function (evt) {
+                // Get reference to the menu item object
+                evt.item;
+            }
+        }
+    ]
+});  
+          ]]></codeSamples>
+        </option>
+        <option name="checkedHighlightBrush" type="string" defValue="null">
+          <description>Returns or sets the brush used for the arc displayed within the tool when checked.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    checkedHighlightBrush : "#FF0000"
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("option", "checkedHighlightBrush");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "checkedHighlightBrush", "#FF0000");          
+          ]]></codeSamples>
+        </option>
+        <option name="childItemPlacement" type="enumeration" defValue="asChildren">
+          <choices>
+            <choice name="asChildren" type="string">
+              <description>The Items are displayed within a separate level that is accessed by clicking on the button in the outer ring of the xamRadialMenu for the parent.</description>
+            </choice>
+            <choice name="asSiblingsWhenChecked" type="string">
+              <description>The items are displayed as siblings of the parent as long as the IsChecked is set to true.</description>
+            </choice>
+            <choice name="none" type="string">
+              <description>The child items are not displayed.</description>
+            </choice>
+          </choices>
+          <description>Returns or sets an enumeration indicating where the child items are displayed.</description>
+          <codeSamples><![CDATA[
+//Initialize
+$(".selector").igRadialMenu({
+    childItemPlacement : "asChildren"
+});  
+ 
+//Get 
+var placement = $(".selector").igRadialMenu("option", "childItemPlacement");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "childItemPlacement", "asChildren");            
+          ]]></codeSamples>
+        </option>
+        <option name="click" type="object" defValue="null">
+          <description>Cancel="false" Occurs when the item area is clicked.<![CDATA[<br/>]]>	Function takes a first argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain reference to menu widget.<![CDATA[<br/>]]>	Use ui.item to obtain reference to the item.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+        {
+            name: "button1",
+            click: function (evt) {
+                // Get reference to the menu item object
+                evt.item;
+            }
+        }
+    ]
+});
+          ]]></codeSamples>
+        </option>
+        <option name="closed" type="object" defValue="null">
+          <description>Cancel="false" Invoked when one navigates back to the item after viewing the child items.<![CDATA[<br/>]]>	Function takes a first argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain reference to menu widget.<![CDATA[<br/>]]>	Use ui.item to obtain reference to the item.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+        {
+            name: "button1",
+            closed: function (evt) {
+                // Get reference to the menu item object
+                evt.item;
+            }
+        }
+    ]
+});
+          ]]></codeSamples>
+        </option>
+        <option name="color" type="object" defValue="null">
+          <description>Returns or sets the color that the item represents.<![CDATA[<br/>]]>	Note: When the Color property is set, several of the brush properties are changed.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+      {
+        name: "item1",
+        color: "#FF0000"
+      }
+    ]
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("itemOption", "item1", "color");  
+ 
+//Set 
+$(".selector").igRadialMenu("itemOption", "item1", "color", "#FF0000");           
+          ]]></codeSamples>
+        </option>
+        <option name="colorChanged" type="object" defValue="null">
+          <description>Cancel="false" Event invoked when the Color property is changed.<![CDATA[<br/>]]>	Function takes a first argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain reference to menu widget.<![CDATA[<br/>]]>	Use ui.oldValue to obtain the previous value.<![CDATA[<br/>]]>	Use ui.newValue to obtain the new value.<![CDATA[<br/>]]>	Use ui.item to obtain reference to the item.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+        {
+            name: "button1",
+            colorChanged: function (evt) {
+                // Get reference to the menu item object
+                evt.item;
+            }
+        }
+    ]
+});
+        ]]></codeSamples>
+        </option>
+        <option name="colorWellClick" type="object" defValue="null">
+          <description>Cancel="false" Occurs when the item area of a descendant color well is clicked.<![CDATA[<br/>]]>	Function takes a first argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain reference to menu widget.<![CDATA[<br/>]]>	Use ui.item to obtain reference to the item.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+        {
+            name: "button1",
+            colorWellClick: function (evt) {
+                // Get reference to the menu item object
+                evt.item;
+            }
+        }
+    ]
+});
+          ]]></codeSamples>
+        </option>
+        <option name="foreground" type="string" defValue="null">
+          <description>Returns or sets the foreground for the inner area of the item.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+      {
+        name: "item1",
+        foreground: "#FF0000"
+      }
+    ]
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("itemOption", "item1", "foreground");  
+ 
+//Set 
+$(".selector").igRadialMenu("itemOption", "item1", "foreground", "#FF0000"); 
+          ]]></codeSamples>
+        </option>
+        <option name="groupName" type="string" defValue="null">
+          <description>Returns or sets the name used to identify which RadioButton type items will be grouped together when determining the item to uncheck when the item is checked.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+      {
+        name: "item1",
+        groupName: "group1"
+      }
+    ]
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("itemOption", "item1", "groupName");  
+ 
+//Set 
+$(".selector").igRadialMenu("itemOption", "item1", "groupName", "group1"); 
+          ]]></codeSamples>
+        </option>
+        <option name="header" type="object" defValue="null">
+          <description>Returns or sets the header of the menu item.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+      {
+        name: "item1",
+        header: "Click Me"
+      }
+    ]
+});  
+ 
+//Get 
+var value = $(".selector").igRadialMenu("itemOption", "item1", "header");  
+ 
+//Set 
+$(".selector").igRadialMenu("itemOption", "item1", "header", "Click Me");              
+          ]]></codeSamples>
+        </option>
+        <option name="highlightBrush" type="string" defValue="null">
+          <description>Returns or sets the brush used for the arc displayed within the tool when hot tracked.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    highlightBrush : "#FF0000"
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("option", "highlightBrush");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "highlightBrush", "#FF0000");           
+          ]]></codeSamples>
+        </option>
+        <option name="iconUri" type="string" defValue="null">
+          <description>Returns or sets the uri of the image for the item.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+      {
+        name: "item1",
+        iconUri: "../folder/image.png"
+      }
+    ]
+});  
+ 
+//Get 
+var imgPath = $(".selector").igRadialMenu("itemOption", "item1", "iconUri");  
+ 
+//Set 
+$(".selector").igRadialMenu("itemOption", "item1", "iconUri", "../folder/image.png");           
+          ]]></codeSamples>
+        </option>
+        <option name="innerAreaFill" type="string" defValue="null">
+          <description>Returns or sets the background of the inner area of the menu item.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    innerAreaFill : "#FF0000"
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("option", "innerAreaFill");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "innerAreaFill", "#FF0000");              
+          ]]></codeSamples>
+        </option>
+        <option name="innerAreaHotTrackFill" type="string" defValue="null">
+          <description>Returns or sets the brush for the background of the inner area of the menu item that is under the pointer.</description>
+          <codeSamples><![CDATA[
+//Initialize
+$(".selector").igRadialMenu({
+    innerAreaHotTrackFill : "#FF0000"
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("option", "innerAreaHotTrackFill");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "innerAreaHotTrackFill", "#FF0000");          
+          ]]></codeSamples>
+        </option>
+        <option name="innerAreaHotTrackStroke" type="string" defValue="null">
+          <description>Returns or sets the brush for the default border of the inner area for the menu item that is under the pointer.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    innerAreaHotTrackStroke : "#FF0000"
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("option", "innerAreaHotTrackStroke");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "innerAreaHotTrackStroke", "#FF0000");
+          ]]></codeSamples>
+        </option>
+        <option name="innerAreaStroke" type="string" defValue="null">
+          <description>Returns or sets the brush for the default border of the inner area for the menu item.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    innerAreaStroke : "#FF0000"
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("option", "innerAreaStroke");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "innerAreaStroke", "#FF0000");
+          ]]></codeSamples>
+        </option>
+        <option name="innerAreaStrokeThickness" type="number" defValue="1">
+          <description>Returns or sets the thickness of the border for the inner area for the menu item.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    innerAreaStrokeThickness : 3
+});  
+ 
+//Get 
+var thickness = $(".selector").igRadialMenu("option", "innerAreaStrokeThickness");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "innerAreaStrokeThickness", 3);  
+          ]]></codeSamples>
+        </option>
+        <option name="isChecked" type="bool" defValue="false">
+          <description>Returns or sets a boolean indicating if the item is displayed as checked.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+      {
+        name: "item1",
+        isChecked: true
+      }
+    ]
+});  
+ 
+//Get 
+var ch = $(".selector").igRadialMenu("itemOption", "item1", "isChecked");  
+ 
+//Set 
+$(".selector").igRadialMenu("itemOption", "item1", "isChecked", true);      
+          ]]></codeSamples>
+        </option>
+        <option name="isEnabled" type="bool" defValue="true">
+          <description>Returns or sets a boolean indicating whether the item is enabled.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+      {
+        name: "item1",
+        isEnabled: true
+      }
+    ]
+});  
+ 
+//Get 
+var en = $(".selector").igRadialMenu("itemOption", "item1", "isEnabled");  
+ 
+//Set 
+$(".selector").igRadialMenu("itemOption", "item1", "isEnabled", true);
+          ]]></codeSamples>
+        </option>
+        <option name="isToolTipEnabled" type="bool" defValue="true">
+          <description>Returns or sets a boolean indicating if a tooltip may be displayed for the item.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+      {
+        name: "item1",
+        isToolTipEnabled: true
+      }
+    ]
+});  
+ 
+//Get 
+var value = $(".selector").igRadialMenu("itemOption", "item1", "isToolTipEnabled");  
+ 
+//Set 
+$(".selector").igRadialMenu("itemOption", "item1", "isToolTipEnabled", true);           
+          ]]></codeSamples>
+        </option>
+        <option name="name" type="string" defValue="null">
+          <description>Gets or sets the unique name of the item within the menu.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+      {
+        name: "item1",
+      }
+    ]
+});  
+ 
+//Set 
+$(".selector").igRadialMenu("itemOption", "item1", "name", "item2");            
+          ]]></codeSamples>
+        </option>
+        <option name="opened" type="object" defValue="null">
+          <description>Cancel="false" Invoked when one navigates to the view the child items.<![CDATA[<br/>]]>	Function takes a first argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain reference to menu widget.<![CDATA[<br/>]]>	Use ui.item to obtain reference to the item.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+        {
+            name: "button1",
+            opened: function (evt) {
+                // Get reference to the menu item object
+                evt.item;
+            }
+        }
+    ]
+});          
+          ]]></codeSamples>
+        </option>
+        <option name="outerRingButtonFill" type="string" defValue="null">
+          <description>Returns or sets the default background of the button within the outer ring for a menu item.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    outerRingButtonFill : "#FF0000"
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("option", "outerRingButtonFill");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "outerRingButtonFill", "#FF0000");          
+          ]]></codeSamples>
+        </option>
+        <option name="outerRingButtonForeground" type="string" defValue="null">
+          <description>Returns or sets the brush for the foreground of the buttons in the outer ring of the menu.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    outerRingButtonForeground : "#FF0000"
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("option", "outerRingButtonForeground");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "outerRingButtonForeground", "#FF0000");          
+          ]]></codeSamples>
+        </option>
+        <option name="outerRingButtonHotTrackFill" type="string" defValue="null">
+          <description>Returns or sets the brush for the background of the button within the outer ring for a menu item that is under the pointer.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    outerRingButtonHotTrackFill : "#FF0000"
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("option", "outerRingButtonHotTrackFill");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "outerRingButtonHotTrackFill", "#FF0000");          
+          ]]></codeSamples>
+        </option>
+        <option name="outerRingButtonHotTrackForeground" type="string" defValue="null">
+          <description>Returns or sets the foreground of the buttons in the outer ring of the menu that is under the pointer.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    outerRingButtonHotTrackForeground : "#FF0000"
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("option", "outerRingButtonHotTrackForeground");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "outerRingButtonHotTrackForeground", "#FF0000");          
+          ]]></codeSamples>
+        </option>
+        <option name="outerRingButtonHotTrackStroke" type="string" defValue="null">
+          <description>Returns or sets the brush for the default border of the button within the outer ring for a menu item that is under the pointer.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    outerRingButtonHotTrackStroke : "#FF0000"
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("option", "outerRingButtonHotTrackStroke");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "outerRingButtonHotTrackStroke", "#FF0000");           
+          ]]></codeSamples>
+        </option>
+        <option name="outerRingButtonStroke" type="string" defValue="null">
+          <description>Returns or sets the brush for the default border of the button within the outer ring for a menu item.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    outerRingButtonStroke : "#FF0000"
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("option", "outerRingButtonStroke");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "outerRingButtonStroke", "#FF0000");           
+          ]]></codeSamples>
+        </option>
+        <option name="outerRingButtonStrokeThickness" type="number" defValue="1">
+          <description>Returns or sets the width of the outline of a button in the outer ring of the menu.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    outerRingButtonStrokeThickness : 3
+});  
+ 
+//Get 
+var thickness = $(".selector").igRadialMenu("option", "outerRingButtonStrokeThickness");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "outerRingButtonStrokeThickness", 3);  
+          ]]></codeSamples>
+        </option>
+        <option name="pendingValue" type="object" defValue="">
+          <description>Returns or sets the value while the user is interacting with the element.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+      {
+        name: "item1",
+        pendingValue: 5
+      }
+    ]
+});  
+ 
+//Get 
+var pv = $(".selector").igRadialMenu("itemOption", "item1", "pendingValue");  
+ 
+//Set 
+$(".selector").igRadialMenu("itemOption", "item1", "pendingValue", 5);           
+          ]]></codeSamples>
+        </option>
+        <option name="pendingValueChanged" type="object" defValue="null">
+          <description>Cancel="false" Event invoked when the PendingValue property is changed.<![CDATA[<br/>]]>	Function takes a first argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain reference to menu widget.<![CDATA[<br/>]]>	Use ui.oldValue to obtain the previous value.<![CDATA[<br/>]]>	Use ui.newValue to obtain the new value.<![CDATA[<br/>]]>	Use ui.item to obtain reference to the item.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+        {
+            name: "button1",
+            pendingValueChanged: function (evt) {
+                // Get reference to the menu item object
+                evt.item;
+                
+                // Get the old value
+                evt.oldItem
+                
+                // Get the new value
+                evt.newItem
+            }
+        }
+    ]
+});
+          ]]></codeSamples>
+        </option>
+        <option name="pendingValueNeedleBrush" type="string" defValue="null">
+          <description>Returns or sets the brush used to render the line that represents the PendingValue.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    pendingValueNeedleBrush : "#FF0000"
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("option", "pendingValueNeedleBrush");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "pendingValueNeedleBrush", "#FF0000");            
+          ]]></codeSamples>
+        </option>
+        <option name="recentItemName" type="string" defValue="null">
+          <description>Gets or sets the name of the child item that represents the most recently interacted with item. Note other item properties may be set to "{RecentItem}" to have them automatically set to values of the associated recent child item.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    recentItemName : "botton1"
+});  
+ 
+//Get 
+var ri = $(".selector").igRadialMenu("option", "recentItemName");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "recentItemName", "botton1");            
+          ]]></codeSamples>
+        </option>
+        <option name="reserveFirstSlice" type="bool" defValue="false">
+          <description>Returns or sets a boolean indicating whether space should be left before the first tickmark.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    reserveFirstSlice : true
+});  
+ 
+//Get 
+var is_open = $(".selector").igRadialMenu("option", "reserveFirstSlice");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "reserveFirstSlice", true);            
+          ]]></codeSamples>
+        </option>
+        <option name="smallIncrement" type="number" defValue="1">
+          <description>Returns or sets the amount that the PendingValue should be adjusted when incrementing or decrementing the value.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    smallIncrement : 2
+});  
+ 
+//Get 
+var value = $(".selector").igRadialMenu("option", "smallIncrement");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "smallIncrement", 2);           
+          ]]></codeSamples>
+        </option>
+        <option name="tickBrush" type="string" defValue="null">
+          <description>Returns or sets the brush used to render the tick marks.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    tickBrush : "#FF0000"
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("option", "tickBrush");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "tickBrush", "#FF0000");            
+          ]]></codeSamples>
+        </option>
+        <option name="ticks" type="object" defValue="null">
+          <description>Returns or sets the values of the ticks.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+      {
+        name: "item1",
+        ticks: "5px,6px,8px,10px,12px"
+      }
+    ]
+});  
+ 
+//Get 
+var t = $(".selector").igRadialMenu("itemOption", "item1", "ticks");  
+ 
+//Set 
+$(".selector").igRadialMenu("itemOption", "item1", "ticks", 5);           
+          ]]></codeSamples>
+        </option>
+        <option name="toolTip" type="object" defValue="null">
+          <description>Returns or sets the tooltip to be displayed for the radial menu item.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+      {
+        name: "item1",
+        toolTip: "This is item 1"
+      }
+    ]
+});  
+ 
+//Get 
+var tt = $(".selector").igRadialMenu("itemOption", "item1", "toolTip");  
+ 
+//Set 
+$(".selector").igRadialMenu("itemOption", "item1", "toolTip", "This is item 1");           
+          ]]></codeSamples>
+        </option>
+        <option name="trackEndColor" type="object" defValue="null">
+          <description>Returns or sets the ending color for the track.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+      {
+        name: "item1",
+        trackEndColor: "#FF0000"
+      }
+    ]
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("itemOption", "item1", "trackEndColor");  
+ 
+//Set 
+$(".selector").igRadialMenu("itemOption", "item1", "trackEndColor", "#FF0000");            
+          ]]></codeSamples>
+        </option>
+        <option name="trackStartColor" type="object" defValue="null">
+          <description>Returns or sets the starting color for the track.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+      {
+        name: "item1",
+        trackStartColor: "#FF0000"
+      }
+    ]
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("itemOption", "item1", "trackStartColor");  
+ 
+//Set 
+$(".selector").igRadialMenu("itemOption", "item1", "trackStartColor", "#FF0000");           
+          ]]></codeSamples>
+        </option>
+        <option name="type" type="enumeration" defValue="button">
+          <choices>
+            <choice name="button" type="string">
+              <description>.</description>
+            </choice>
+            <choice name="coloritem" type="string">
+              <description>.</description>
+            </choice>
+            <choice name="colorwell" type="string">
+              <description>.</description>
+            </choice>
+            <choice name="list" type="string">
+              <description>.</description>
+            </choice>
+            <choice name="numericitem" type="string">
+              <description>.</description>
+            </choice>
+            <choice name="numericgauge" type="string">
+              <description>
+              </description>
+            </choice>
+          </choices>
+          <description>Gets or sets a value indicating what type of item is being provided.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+      {
+        name: "item1",
+        type: "colorwell"
+      }
+    ]
+});  
+ 
+//Get 
+var t = $(".selector").igRadialMenu("itemOption", "item1", "type");  
+ 
+//Set 
+$(".selector").igRadialMenu("itemOption", "item1", "type", "colorwell");           
+          ]]></codeSamples>
+        </option>
+        <option name="unchecked" type="object" defValue="null">
+          <description>Cancel="false" Occurs when the IsChecked is changed to false.<![CDATA[<br/>]]>	Function takes a first argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain reference to menu widget.<![CDATA[<br/>]]>	Use ui.item to obtain reference to the item.</description>
+          <codeSamples><![CDATA[
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+        {
+            name: "button1",
+            unchecked: function (evt) {
+                // Get reference to the menu item object
+                evt.item;
+            }
+        }
+    ]
+});
+          ]]></codeSamples>
+        </option>
+        <option name="value" type="number" defValue="">
+          <description>Returns or sets the value of the numeric item.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+      {
+        name: "item1",
+        value: 5
+      }
+    ]
+});  
+ 
+//Get 
+var t = $(".selector").igRadialMenu("itemOption", "item1", "value");  
+ 
+//Set 
+$(".selector").igRadialMenu("itemOption", "item1", "value", 5);             
+          ]]></codeSamples>
+        </option>
+        <option name="valueChanged" type="object" defValue="null">
+          <description>Cancel="false" Event invoked when the Value property is changed.<![CDATA[<br/>]]>	Function takes a first argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain reference to menu widget.<![CDATA[<br/>]]>	Use ui.oldValue to obtain the previous value.<![CDATA[<br/>]]>	Use ui.newValue to obtain the new value.<![CDATA[<br/>]]>	Use ui.item to obtain reference to the item.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+        {
+            name: "button1",
+            valueChanged: function (evt) {
+                // Get reference to the menu item object
+                evt.item;
+            }
+        }
+    ]
+});
+          ]]></codeSamples>
+        </option>
+        <option name="valueNeedleBrush" type="string" defValue="null">
+          <description>Returns or sets the brush used to represent the Value.</description>
+          <codeSamples><![CDATA[
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+      {
+        name: "item1",
+        valueNeedleBrush: "#FF0000"
+      }
+    ]
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("itemOption", "item1", "valueNeedleBrush");  
+ 
+//Set 
+$(".selector").igRadialMenu("itemOption", "item1", "valueNeedleBrush", "#FF0000");            
+          ]]></codeSamples>
+        </option>
+        <option name="wedgeIndex" type="number" defValue="-1">
+          <description>Returns or sets the wedge at which the item should be positioned.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+      {
+        name: "item1",
+        wedgeIndex: 3
+      }
+    ]
+});  
+ 
+//Get 
+var wIndex = $(".selector").igRadialMenu("itemOption", "item1", "wedgeIndex");  
+ 
+//Set 
+$(".selector").igRadialMenu("itemOption", "item1", "wedgeIndex", 3);            
+          ]]></codeSamples>
+        </option>
+        <option name="wedgeSpan" type="number" defValue="1">
+          <description>Returns or sets the number of wedges that the item should occupy.</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+      {
+        name: "item1",
+        wedgeSpan: 4
+      }
+    ]
+});  
+ 
+//Get 
+var wSpan = $(".selector").igRadialMenu("itemOption", "item1", "wedgeSpan");  
+ 
+//Set 
+$(".selector").igRadialMenu("itemOption", "item1", "wedgeSpan", 4);            
+          ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="menuBackground" type="string" defValue="null">
+      <description>Returns or sets the brush for the backing of the radial menu.</description>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    menuBackground : "#FF0000"
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("option", "menuBackground");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "menuBackground", "#FF0000"); 
+      ]]></codeSamples>
+    </option>
+    <option name="menuItemOpenCloseAnimationDuration" type="number" defValue="250">
+      <description>Returns or sets the duration of the animation performed when the IsOpen property is changed.</description>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    menuItemOpenCloseAnimationDuration : 350
+});  
+ 
+//Get 
+var duration_ms = $(".selector").igRadialMenu("option", "menuItemOpenCloseAnimationDuration");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "menuItemOpenCloseAnimationDuration", 350);       
+      ]]></codeSamples>
+    </option>
+    <option name="menuItemOpenCloseAnimationEasingFunction" type="object" defValue="null">
+      <description>Returns or sets the easing function applied to the animation that occurs when the IsOpen property is changed.</description>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+        {
+            name: "button1",
+            menuItemOpenCloseAnimationEasingFunction: function (evt) {
+                // Get reference to the menu item object
+                evt.item;
+            }
+        }
+    ]
+});
+      ]]></codeSamples>
+    </option>
+    <option name="menuOpenCloseAnimationDuration" type="number" defValue="250">
+      <description>Returns or sets the duration of the animation performed when the IsOpen property is changed.</description>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    menuOpenCloseAnimationDuration : 350
+});  
+ 
+//Get 
+var duration_ms = $(".selector").igRadialMenu("option", "menuOpenCloseAnimationDuration");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "menuOpenCloseAnimationDuration", 350);        
+      ]]></codeSamples>
+    </option>
+    <option name="menuOpenCloseAnimationEasingFunction" type="object" defValue="null">
+      <description>Returns or sets the easing function applied to the animation that occurs when the IsOpen property is changed.</description>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+        {
+            name: "button1",
+            menuOpenCloseAnimationEasingFunction: function (evt) {
+                // Get reference to the menu item object
+                evt.item;
+            }
+        }
+    ]
+});
+      ]]></codeSamples>
+    </option>
+    <option name="minWedgeCount" type="number" defValue="8">
+      <description>Returns or sets the minimum number of wedges displayed by the menu.</description>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    minWedgeCount : 5
+});  
+ 
+//Get 
+var min_wedges = $(".selector").igRadialMenu("option", "minWedgeCount");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "minWedgeCount", 5);
+      ]]></codeSamples>
+    </option>
+    <option name="outerRingFill" type="string" defValue="null">
+      <description>Returns or sets the background of the outer ring of the menu.</description>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    outerRingFill : "#FF0000"
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("option", "outerRingFill");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "outerRingFill", "#FF0000"); 
+      ]]></codeSamples>
+    </option>
+    <option name="outerRingStroke" type="string" defValue="null">
+      <description>Returns or sets the brush used for the outline of the outer ring.</description>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    outerRingStroke : "#FF0000"
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("option", "outerRingStroke");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "outerRingStroke", "#FF0000"); 
+      ]]></codeSamples>
+    </option>
+    <option name="outerRingStrokeThickness" type="number" defValue="0">
+      <description>Returns or sets the width of the outline of the outer ring of the menu.</description>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    outerRingStrokeThickness : 3
+});  
+ 
+//Get 
+var thickness = $(".selector").igRadialMenu("option", "outerRingStrokeThickness");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "outerRingStrokeThickness", 3);  
+      ]]></codeSamples>
+    </option>
+    <option name="outerRingThickness" type="number" defValue="26">
+      <description>Returns or sets the thickness of the outer ring of the menu.</description>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    outerRingThickness : 35
+});  
+ 
+//Get 
+var thickness = $(".selector").igRadialMenu("option", "outerRingThickness");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "outerRingThickness", 35);  
+      ]]></codeSamples>
+    </option>
+    <option name="rotationAsPercentageOfWedge" type="number" defValue="-0.5">
+      <description>Returns or sets the starting angle of the items expressed as the percentage of the width of a single wedge/slice.</description>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    rotationAsPercentageOfWedge : 0.5
+});  
+ 
+//Get 
+var degree = $(".selector").igRadialMenu("option", "rotationAsPercentageOfWedge");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "rotationAsPercentageOfWedge", 0.5);       
+      ]]></codeSamples>
+    </option>
+    <option name="rotationInDegrees" type="number" defValue="-90">
+      <description>Returns or sets the starting angle of the items in degrees.</description>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    rotationInDegrees : -180
+});  
+ 
+//Get 
+var degree = $(".selector").igRadialMenu("option", "rotationInDegrees");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "rotationInDegrees", -180); 
+      ]]></codeSamples>
+    </option>
+    <option name="wedgePaddingInDegrees" type="number" defValue="0">
+      <description>Returns or sets the amount of padding around each wedge in degrees.</description>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    wedgePaddingInDegrees : 15
+});  
+ 
+//Get 
+var degree = $(".selector").igRadialMenu("option", "wedgePaddingInDegrees");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "wedgePaddingInDegrees", 15); 
+      ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="closed" cancel="false">
+      <description>Invoked when the IsOpen property is changed to false.<![CDATA[<br/>]]>	Function takes a first argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain reference to menu widget.</description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+        {
+            name: "button1",
+            closed: function (evt) {
+                // Get reference to the menu item object
+                evt.item;
+            }
+        }
+    ]
+});
+ ]]></codeSamples>
+    </event>
+    <event name="opened" cancel="false">
+      <description>Invoked when the IsOpen property is changed to true.<![CDATA[<br/>]]>	Function takes a first argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain reference to menu widget.</description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+        {
+            name: "button1",
+            opened: function (evt) {
+                // Get reference to the menu item object
+                evt.item;
+            }
+        }
+    ]
+});
+ ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="radialMenu" value="ui-radialmenu">Get the class applied to main element: ui-radialMenu.</class>
+    <class name="tooltip" value="ui-radialmenu-tooltip ui-corner-all">Class applied to the tooltip element: ui-radialmenu-tooltip ui-corner-all.</class>
+    <class name="unsupportedBrowserClass" value="ui-html5-non-html5-supported-message ui-helper-clearfix ui-html5-non-html5">Get the class applied to main element, shown when the radialMenu is opened in a non HTML5 compatible browser.</class>
+  </classes>
+  <methods>
+    <method name="destroy">
+      <description>Destroys the widget.</description>
+      <codeSamples><![CDATA[
+$(".selector").igRadialMenu("destroy");      
+      ]]></codeSamples>
+    </method>
+    <method name="exportVisualData">
+      <description>Exports visual data from the radial menu to aid in unit testing.</description>
+      <codeSamples><![CDATA[ 
+var data = $(".selector").igRadialMenu("exportVisualData");
+      ]]></codeSamples>
+    </method>
+    <method name="flush">
+      <description>Forces any pending deferred work to render on the radial menu before continuing.</description>
+      <codeSamples><![CDATA[
+$(".selector").igRadialMenu("flush");      
+      ]]></codeSamples>
+    </method>
+    <method name="itemOption">
+      <description>Gets or sets the value of a property for the item created with the specified key.</description>
+      <codeSamples><![CDATA[
+//Get 
+var value = $(".selector").igRadialMenu("itemOption", "optionName");  
+ 
+//Set 
+$(".selector").igRadialMenu("itemOption", "optionName", "optionValue"); 
+      ]]></codeSamples>
+      <param name="itemKey" type="string" optional="false">The name of the item.</param>
+      <param name="key" type="string" optional="false">The name of the property/option.</param>
+      <param name="value" type="object" optional="false">The new value for the property or undefined to obtain the current value.</param>
+      <returns returnType="object">The value of the property if the value parameter is undefined otherwise a boolean indicating if the property was changed.</returns>
+    </method>
+    <method name="styleUpdated">
+      <description>Notify the radial menu that style information used for rendering the menu may have been updated.</description>
+      <codeSamples><![CDATA[
+var response = $(".selector").igRadialMenu("styleUpdated");
+      ]]></codeSamples>
+    </method>
+  </methods>
+</widget>

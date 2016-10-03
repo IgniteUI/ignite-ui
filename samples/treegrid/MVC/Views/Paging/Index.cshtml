@@ -1,0 +1,558 @@
+﻿@model MvcApplication_ColumnFixingIssue.Models.CustomersViewModel
+@using Infragistics.Web.Mvc
+@{
+    ViewBag.Title = "Paging";
+}
+
+<head>
+    <title>Paging</title>
+    <script type="text/javascript" src="http://code.jquery.com/jquery-1.11.1.js"></script>
+    <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.11.1/jquery-ui.js"></script>
+	<script type="text/javascript" src="http://localhost/modernizr.custom.js"></script>
+	
+	<!--CSS Debug-->
+    <link type="text/css" href="http://localhost/ig_ui16.2/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link type="text/css" href="http://localhost/ig_ui16.2/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" /> 
+    <link type="text/css" href="http://localhost/ig_ui16.2/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" /> 
+	<link type="text/css" href="http://localhost/ig_ui16.2/css/structure/modules/infragistics.ui.treegrid.css" rel="stylesheet" /> 
+    <link type="text/css" href="http://localhost/ig_ui16.2/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+	<link type="text/css" href="http://localhost/ig_ui16.2/css/structure/modules/infragistics.ui.validator.css" rel="stylesheet" />
+    <link type="text/css" href="http://localhost/ig_ui16.2/css/structure/jquery.ui.datepicker.css" rel="stylesheet" />
+    
+ 	
+	<!--EN Localization-->
+
+	<script type="text/javascript" src="http://localhost/ig_ui16.2/js/modules/i18n/infragistics.dataSource-en.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui16.2/js/modules/i18n/infragistics.ui.grid-en.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui16.2/js/modules/i18n/infragistics.ui.treegrid-en.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui16.2/js/modules/i18n/infragistics.ui.editors-en.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui16.2/js/modules/i18n/infragistics.ui.validator-en.js"></script>
+
+	<!--/EN Localization-->
+	
+	<!--JS Debug-->
+    <script type="text/javascript" src="http://localhost/ig_ui16.2/js/modules/infragistics.util.js"></script>
+    <script type="text/javascript" src="http://localhost/ig_ui16.2/js/modules/infragistics.dataSource.js"></script>
+    <script type="text/javascript" src="http://localhost/ig_ui16.2/js/modules/infragistics.ui.shared.js"></script>
+    <script type="text/javascript" src="http://localhost/ig_ui16.2/js/modules/infragistics.ui.grid.framework.js"></script>
+    <script type="text/javascript" src="http://localhost/ig_ui16.2/js/modules/infragistics.ui.editors.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui16.2/js/modules/infragistics.ui.popover.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui16.2/js/modules/infragistics.ui.validator.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui16.2/js/modules/infragistics.ui.grid.updating.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui16.2/js/modules/infragistics.ui.grid.tooltips.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui16.2/js/modules/infragistics.ui.grid.summaries.js"></script>
+    <script type="text/javascript" src="http://localhost/ig_ui16.2/js/modules/infragistics.ui.grid.sorting.js"></script>
+    <script type="text/javascript" src="http://localhost/ig_ui16.2/js/modules/infragistics.ui.grid.selection.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui16.2/js/modules/infragistics.ui.grid.rowselectors.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui16.2/js/modules/infragistics.ui.grid.resizing.js"></script>
+    <script type="text/javascript" src="http://localhost/ig_ui16.2/js/modules/infragistics.ui.grid.paging.js"></script>
+    <script type="text/javascript" src="http://localhost/ig_ui16.2/js/modules/infragistics.ui.grid.hiding.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui16.2/js/modules/infragistics.ui.grid.featurechooser.js"></script>
+    <script type="text/javascript" src="http://localhost/ig_ui16.2/js/modules/infragistics.ui.grid.filtering.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui16.2/js/modules/infragistics.ui.grid.groupby.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui16.2/js/modules/infragistics.ui.grid.columnmoving.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui16.2/js/modules/infragistics.ui.grid.multicolumnheaders.js"></script>
+    <script type="text/javascript" src="http://localhost/ig_ui16.2/js/modules/infragistics.ui.grid.columnfixing.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui16.2/js/modules/infragistics.ui.treegrid.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui16.2/js/modules/infragistics.ui.treegrid.paging.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui16.2/js/modules/infragistics.ui.filtering.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui16.2/js/modules/infragistics.ui.sorting.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui16.2/js/modules/infragistics.templating.js"></script>
+  <style>
+		
+		
+	</style>
+</head>
+<body>
+	<script type="text/javascript">
+		var flatData = [{
+			"ID": 100,
+			"Name": "Name 95",
+			"Tel": "1234",
+			"Adress": "address 95",
+			"MyCustomers": [{
+				"ID": 10,
+				"Name": "myCustomers 0",
+				"Tel": "0",
+				"Adress": "address0",
+				"MyCustomers": null,
+				"__ig_options.expanded": true,
+				"__ig_options.dataLevel": 1
+			}, {
+				"ID": 11,
+				"Name": "myCustomers 1",
+				"Tel": "0",
+				"Adress": "address1",
+				"MyCustomers": null,
+				"__ig_options.expanded": true,
+				"__ig_options.dataLevel": 1
+			}, {
+				"ID": 12,
+				"Name": "myCustomers 2",
+				"Tel": "0",
+				"Adress": "address2",
+				"MyCustomers": null,
+				"__ig_options.expanded": true,
+				"__ig_options.dataLevel": 1
+			}, {
+				"ID": 13,
+				"Name": "myCustomers 3",
+				"Tel": "0",
+				"Adress": "address3",
+				"MyCustomers": null,
+				"__ig_options.expanded": true,
+				"__ig_options.dataLevel": 1
+			}, {
+				"ID": 14,
+				"Name": "myCustomers 4",
+				"Tel": "0",
+				"Adress": "address4",
+				"MyCustomers": null,
+				"__ig_options.expanded": true,
+				"__ig_options.dataLevel": 1
+			}],
+			"__ig_options.expanded": true,
+			"__ig_options.dataLevel": 0
+		}, {
+			"ID": 10,
+			"Name": "myCustomers 0",
+			"Tel": "0",
+			"Adress": "address0",
+			"MyCustomers": null,
+			"__ig_options.expanded": true,
+			"__ig_options.dataLevel": 1
+		}, {
+			"ID": 11,
+			"Name": "myCustomers 1",
+			"Tel": "0",
+			"Adress": "address1",
+			"MyCustomers": null,
+			"__ig_options.expanded": true,
+			"__ig_options.dataLevel": 1
+		}, {
+			"ID": 12,
+			"Name": "myCustomers 2",
+			"Tel": "0",
+			"Adress": "address2",
+			"MyCustomers": null,
+			"__ig_options.expanded": true,
+			"__ig_options.dataLevel": 1
+		}, {
+			"ID": 13,
+			"Name": "myCustomers 3",
+			"Tel": "0",
+			"Adress": "address3",
+			"MyCustomers": null,
+			"__ig_options.expanded": true,
+			"__ig_options.dataLevel": 1
+		}, {
+			"ID": 14,
+			"Name": "myCustomers 4",
+			"Tel": "0",
+			"Adress": "address4",
+			"MyCustomers": null,
+			"__ig_options.expanded": true,
+			"__ig_options.dataLevel": 1
+		}, {
+			"ID": 101,
+			"Name": "Name 96",
+			"Tel": "1234",
+			"Adress": "address 96",
+			"MyCustomers": [{
+				"ID": 10,
+				"Name": "myCustomers 0",
+				"Tel": "0",
+				"Adress": "address0",
+				"MyCustomers": null,
+				"__ig_options.expanded": true,
+				"__ig_options.dataLevel": 1
+			}, {
+				"ID": 11,
+				"Name": "myCustomers 1",
+				"Tel": "0",
+				"Adress": "address1",
+				"MyCustomers": null,
+				"__ig_options.expanded": true,
+				"__ig_options.dataLevel": 1
+			}, {
+				"ID": 12,
+				"Name": "myCustomers 2",
+				"Tel": "0",
+				"Adress": "address2",
+				"MyCustomers": null,
+				"__ig_options.expanded": true,
+				"__ig_options.dataLevel": 1
+			}, {
+				"ID": 13,
+				"Name": "myCustomers 3",
+				"Tel": "0",
+				"Adress": "address3",
+				"MyCustomers": null,
+				"__ig_options.expanded": true,
+				"__ig_options.dataLevel": 1
+			}, {
+				"ID": 14,
+				"Name": "myCustomers 4",
+				"Tel": "0",
+				"Adress": "address4",
+				"MyCustomers": null,
+				"__ig_options.expanded": true,
+				"__ig_options.dataLevel": 1
+			}],
+			"__ig_options.expanded": true,
+			"__ig_options.dataLevel": 0
+		}, {
+			"ID": 10,
+			"Name": "myCustomers 0",
+			"Tel": "0",
+			"Adress": "address0",
+			"MyCustomers": null,
+			"__ig_options.expanded": true,
+			"__ig_options.dataLevel": 1
+		}, {
+			"ID": 11,
+			"Name": "myCustomers 1",
+			"Tel": "0",
+			"Adress": "address1",
+			"MyCustomers": null,
+			"__ig_options.expanded": true,
+			"__ig_options.dataLevel": 1
+		}, {
+			"ID": 12,
+			"Name": "myCustomers 2",
+			"Tel": "0",
+			"Adress": "address2",
+			"MyCustomers": null,
+			"__ig_options.expanded": true,
+			"__ig_options.dataLevel": 1
+		}, {
+			"ID": 13,
+			"Name": "myCustomers 3",
+			"Tel": "0",
+			"Adress": "address3",
+			"MyCustomers": null,
+			"__ig_options.expanded": true,
+			"__ig_options.dataLevel": 1
+		}, {
+			"ID": 14,
+			"Name": "myCustomers 4",
+			"Tel": "0",
+			"Adress": "address4",
+			"MyCustomers": null,
+			"__ig_options.expanded": true,
+			"__ig_options.dataLevel": 1
+		}, {
+			"ID": 102,
+			"Name": "Name 97",
+			"Tel": "1234",
+			"Adress": "address 97",
+			"MyCustomers": [{
+				"ID": 10,
+				"Name": "myCustomers 0",
+				"Tel": "0",
+				"Adress": "address0",
+				"MyCustomers": null,
+				"__ig_options.expanded": true,
+				"__ig_options.dataLevel": 1
+			}, {
+				"ID": 11,
+				"Name": "myCustomers 1",
+				"Tel": "0",
+				"Adress": "address1",
+				"MyCustomers": null,
+				"__ig_options.expanded": true,
+				"__ig_options.dataLevel": 1
+			}, {
+				"ID": 12,
+				"Name": "myCustomers 2",
+				"Tel": "0",
+				"Adress": "address2",
+				"MyCustomers": null,
+				"__ig_options.expanded": true,
+				"__ig_options.dataLevel": 1
+			}, {
+				"ID": 13,
+				"Name": "myCustomers 3",
+				"Tel": "0",
+				"Adress": "address3",
+				"MyCustomers": null,
+				"__ig_options.expanded": true,
+				"__ig_options.dataLevel": 1
+			}, {
+				"ID": 14,
+				"Name": "myCustomers 4",
+				"Tel": "0",
+				"Adress": "address4",
+				"MyCustomers": null,
+				"__ig_options.expanded": true,
+				"__ig_options.dataLevel": 1
+			}],
+			"__ig_options.expanded": true,
+			"__ig_options.dataLevel": 0
+		}, {
+			"ID": 10,
+			"Name": "myCustomers 0",
+			"Tel": "0",
+			"Adress": "address0",
+			"MyCustomers": null,
+			"__ig_options.expanded": true,
+			"__ig_options.dataLevel": 1
+		}, {
+			"ID": 11,
+			"Name": "myCustomers 1",
+			"Tel": "0",
+			"Adress": "address1",
+			"MyCustomers": null,
+			"__ig_options.expanded": true,
+			"__ig_options.dataLevel": 1
+		}, {
+			"ID": 12,
+			"Name": "myCustomers 2",
+			"Tel": "0",
+			"Adress": "address2",
+			"MyCustomers": null,
+			"__ig_options.expanded": true,
+			"__ig_options.dataLevel": 1
+		}, {
+			"ID": 13,
+			"Name": "myCustomers 3",
+			"Tel": "0",
+			"Adress": "address3",
+			"MyCustomers": null,
+			"__ig_options.expanded": true,
+			"__ig_options.dataLevel": 1
+		}, {
+			"ID": 14,
+			"Name": "myCustomers 4",
+			"Tel": "0",
+			"Adress": "address4",
+			"MyCustomers": null,
+			"__ig_options.expanded": true,
+			"__ig_options.dataLevel": 1
+		}, {
+			"ID": 103,
+			"Name": "Name 98",
+			"Tel": "1234",
+			"Adress": "address 98",
+			"MyCustomers": [{
+				"ID": 10,
+				"Name": "myCustomers 0",
+				"Tel": "0",
+				"Adress": "address0",
+				"MyCustomers": null,
+				"__ig_options.expanded": true,
+				"__ig_options.dataLevel": 1
+			}, {
+				"ID": 11,
+				"Name": "myCustomers 1",
+				"Tel": "0",
+				"Adress": "address1",
+				"MyCustomers": null,
+				"__ig_options.expanded": true,
+				"__ig_options.dataLevel": 1
+			}, {
+				"ID": 12,
+				"Name": "myCustomers 2",
+				"Tel": "0",
+				"Adress": "address2",
+				"MyCustomers": null,
+				"__ig_options.expanded": true,
+				"__ig_options.dataLevel": 1
+			}, {
+				"ID": 13,
+				"Name": "myCustomers 3",
+				"Tel": "0",
+				"Adress": "address3",
+				"MyCustomers": null,
+				"__ig_options.expanded": true,
+				"__ig_options.dataLevel": 1
+			}, {
+				"ID": 14,
+				"Name": "myCustomers 4",
+				"Tel": "0",
+				"Adress": "address4",
+				"MyCustomers": null,
+				"__ig_options.expanded": true,
+				"__ig_options.dataLevel": 1
+			}],
+			"__ig_options.expanded": true,
+			"__ig_options.dataLevel": 0
+		}, {
+			"ID": 10,
+			"Name": "myCustomers 0",
+			"Tel": "0",
+			"Adress": "address0",
+			"MyCustomers": null,
+			"__ig_options.expanded": true,
+			"__ig_options.dataLevel": 1
+		}, {
+			"ID": 11,
+			"Name": "myCustomers 1",
+			"Tel": "0",
+			"Adress": "address1",
+			"MyCustomers": null,
+			"__ig_options.expanded": true,
+			"__ig_options.dataLevel": 1
+		}, {
+			"ID": 12,
+			"Name": "myCustomers 2",
+			"Tel": "0",
+			"Adress": "address2",
+			"MyCustomers": null,
+			"__ig_options.expanded": true,
+			"__ig_options.dataLevel": 1
+		}, {
+			"ID": 13,
+			"Name": "myCustomers 3",
+			"Tel": "0",
+			"Adress": "address3",
+			"MyCustomers": null,
+			"__ig_options.expanded": true,
+			"__ig_options.dataLevel": 1
+		}, {
+			"ID": 14,
+			"Name": "myCustomers 4",
+			"Tel": "0",
+			"Adress": "address4",
+			"MyCustomers": null,
+			"__ig_options.expanded": true,
+			"__ig_options.dataLevel": 1
+		}, {
+			"ID": 104,
+			"Name": "Name 99",
+			"Tel": "1234",
+			"Adress": "address 99",
+			"MyCustomers": [{
+				"ID": 10,
+				"Name": "myCustomers 0",
+				"Tel": "0",
+				"Adress": "address0",
+				"MyCustomers": null,
+				"__ig_options.expanded": true,
+				"__ig_options.dataLevel": 1
+			}, {
+				"ID": 11,
+				"Name": "myCustomers 1",
+				"Tel": "0",
+				"Adress": "address1",
+				"MyCustomers": null,
+				"__ig_options.expanded": true,
+				"__ig_options.dataLevel": 1
+			}, {
+				"ID": 12,
+				"Name": "myCustomers 2",
+				"Tel": "0",
+				"Adress": "address2",
+				"MyCustomers": null,
+				"__ig_options.expanded": true,
+				"__ig_options.dataLevel": 1
+			}, {
+				"ID": 13,
+				"Name": "myCustomers 3",
+				"Tel": "0",
+				"Adress": "address3",
+				"MyCustomers": null,
+				"__ig_options.expanded": true,
+				"__ig_options.dataLevel": 1
+			}, {
+				"ID": 14,
+				"Name": "myCustomers 4",
+				"Tel": "0",
+				"Adress": "address4",
+				"MyCustomers": null,
+				"__ig_options.expanded": true,
+				"__ig_options.dataLevel": 1
+			}],
+			"__ig_options.expanded": true,
+			"__ig_options.dataLevel": 0
+		}, {
+			"ID": 10,
+			"Name": "myCustomers 0",
+			"Tel": "0",
+			"Adress": "address0",
+			"MyCustomers": null,
+			"__ig_options.expanded": true,
+			"__ig_options.dataLevel": 1
+		}, {
+			"ID": 11,
+			"Name": "myCustomers 1",
+			"Tel": "0",
+			"Adress": "address1",
+			"MyCustomers": null,
+			"__ig_options.expanded": true,
+			"__ig_options.dataLevel": 1
+		}, {
+			"ID": 12,
+			"Name": "myCustomers 2",
+			"Tel": "0",
+			"Adress": "address2",
+			"MyCustomers": null,
+			"__ig_options.expanded": true,
+			"__ig_options.dataLevel": 1
+		}, {
+			"ID": 13,
+			"Name": "myCustomers 3",
+			"Tel": "0",
+			"Adress": "address3",
+			"MyCustomers": null,
+			"__ig_options.expanded": true,
+			"__ig_options.dataLevel": 1
+		}, {
+			"ID": 14,
+			"Name": "myCustomers 4",
+			"Tel": "0",
+			"Adress": "address4",
+			"MyCustomers": null,
+			"__ig_options.expanded": true,
+			"__ig_options.dataLevel": 1
+		}]
+	</script>
+    <!-- All of the Infragistics ASP.NET MVC helpers use a chaining
+    API pattern. The helpers require that Render() be the last method 
+    called. This method renders all of the HTML and JavaScript for 
+    the jQuery UI widget on the page-->
+    <h3>
+     TreeGrid</h3>
+	@(Html.Infragistics().TreeGrid(Model.Customers.AsQueryable())
+		.AutoGenerateColumns(false)
+		.Columns(column =>
+			{
+				column.For(x => x.ID).HeaderText("ID");
+				column.For(x => x.Name).HeaderText("Name");
+				column.For(x => x.Tel).HeaderText("Tel");
+
+				column.For(x => x.Adress).HeaderText("Adress");
+			}
+		)
+		.FixedHeaders(false)
+		.InitialExpandDepth(2)
+		.DataSourceSettings(
+			s => s.DataSourceSettings()
+				.PropertyDataLevel("level")
+				.PropertyExpanded("expansionState")
+			
+			.InitialFlatDataView(true)
+		)
+		.Features(features =>
+		{
+			//features.Filtering();
+			//features.Sorting();
+			features.Paging()
+				.Type(Infragistics.Web.Mvc.OpType.Remote)
+				.Mode(TreeGridPagingMode.AllLevels)
+				.ContextRowMode(TreeGridPagingContextRowMode.Parent);
+			//features.MultiColumnHeaders();
+			//features.ColumnFixing();
+		})
+		.Height("700px")
+			//.Virtualization(true)
+			//.VirtualizationMode(VirtualizationMode.Continuous)
+			//.LoadOnDemand(true)
+		//.DataSourceUrl(Url.Action("GetData"))
+		.DataSourceUrl(Url.Action("custom-paging"))
+		.ChildDataKey("MyCustomers")
+		.PrimaryKey("ID")
+		.DataBind()
+		.Render()
+	)
+</body>

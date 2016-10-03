@@ -1,0 +1,441 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<widget name="ui.igGridRowSelectors" version="16.2.20162.105">
+  <overview>
+    <description><![CDATA[
+        <p>Both the igGrid and igHierarchicalGrid controls feature row selection in the grid. Using row selectors you can configure the 
+            control to select single or multiple rows in the grid. You may also optionally enable row numbering with row selection. Further information regarding the classes, options, events, methods and themes of this API are available under the associated tabs above.</p>
+            
+        <p>The following code snippet demonstrates how to initialize the igGrid control.</p>
+        <a href="http://www.igniteui.com/help/iggrid-configuring-row-selectors" target="_blank">Click here for more information
+        on how to get started using this API</a>. For details on how to reference the required scripts and themes for the igGrid control read, 
+        <a href="http://www.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Using JavaScript Resources in Ignite UI</a> and <a href="http://www.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Styling and Theming Ignite UI</a>.<p></p>
+      ]]></description>
+    <screenshot src="images/igGridRowSelectors.jpg" />
+    <codeSamples><![CDATA[
+<!doctype html>
+<html>
+<head>
+    <!-- Infragistics Combined CSS -->
+    <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+    <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Combined Scripts -->
+    <script src="js/infragistics.core.js" type="text/javascript"></script>
+    <script src="js/infragistics.lob.js" type="text/javascript"></script>
+    <script type="text/javascript">
+    $(function () {
+        var ds = [
+            { "ProductID": 1, "Name": "Adjustable Race", "ProductNumber": "AR-5381" },
+            { "ProductID": 2, "Name": "Bearing Ball", "ProductNumber": "BA-8327" },
+            { "ProductID": 3, "Name": "BB Ball Bearing", "ProductNumber": "BE-2349" },
+            { "ProductID": 4, "Name": "Headset Ball Bearings", "ProductNumber": "BE-2908" },
+            { "ProductID": 316, "Name": "Blade", "ProductNumber": "BL-2036" },
+            { "ProductID": 317, "Name": "LL Crankarm", "ProductNumber": "CA-5965" },
+            { "ProductID": 318, "Name": "ML Crankarm", "ProductNumber": "CA-6738" },
+            { "ProductID": 319, "Name": "HL Crankarm", "ProductNumber": "CA-7457" },
+            { "ProductID": 320, "Name": "Chainring Bolts", "ProductNumber": "CB-2903" }
+        ];
+    
+        $("#gridRowSelectors").igGrid({
+            width: "600px",
+            autoGenerateColumns: true,
+            dataSource: ds,
+            features: [
+                {
+                    name: "RowSelectors"
+                },
+                {
+                    name: "Selection"
+                }
+            ]
+        });
+    });
+    </script>
+</head>
+<body>
+    <table id="gridRowSelectors"></table>
+</body>
+</html>
+    ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      <link title="Row Selectors (igGrid)" src="http://www.igniteui.com/grid/row-selectors" />
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      <link title="Enabling Row Selectors" src="http://www.igniteui.com/help/iggrid-enabling-row-selectors" />
+      <link title="Configure Row Selectors" src="http://www.igniteui.com/help/iggrid-configuring-row-selectors" />
+      <link title="Row Selectors Events" src="http://www.igniteui.com/help/iggrid-rowselectors-events" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.ui.grid.framework.js</dependency>
+    <dependency>infragistics.ui.editors.js</dependency>
+    <dependency>infragistics.ui.shared.js</dependency>
+    <dependency>infragistics.datasource.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="deselectAllForPagingTemplate" type="string" defValue="null">
+      <description>Custom template for "deselect all" overlay with paging<![CDATA[<br/>]]>				Element with attribute data-rs-deselect-all is used for sellecting all the records<![CDATA[<br/>]]>				Element with attribute data-rs-close-all is used for closing the overlay<![CDATA[<br/>]]>				The default template is "&amp;lt;div class='ui-widget-header ui-priority-secondary' tabindex='0'&amp;gt;&amp;lt;div&amp;gt;You have deselected ${unchecked} records. &amp;lt;a href='#' tabindex='0' data-rs-deselect-all&amp;gt;Deselect all ${totalRecordsCount} records&amp;lt;/a&amp;gt;&amp;lt;div style='float:right;'&amp;gt;&amp;lt;span data-rs-close-all class='ui-icon-close ui-icon ui-button' tabindex='0'&amp;gt;&amp;lt;/div&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;/div&amp;gt;&amp;lt;/div&amp;gt;"<![CDATA[<br/>]]>				There is also ${allCheckedRecords} parameter which is not used in the default template, but it represents the checked records from all pages.</description>
+      <codeSamples><![CDATA[
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "RowSelectors",
+                    enableCheckBoxes: true,
+                    enableSelectAllForPaging: true,
+                    deselectAllForPagingTemplate: "<div class='ui-widget-header ui-priority-secondary' tabindex='0'><div><a href='#' tabindex='0' data-rs-deselect-all>Deselect all ${totalRecordsCount} records</a><div style='float:right;'><span data-rs-close-all class='ui-icon-close ui-icon ui-button' tabindex='0'></div></span></div></div>"
+                },
+                {
+                    name: "Selection",
+                    multipleSelection: true
+                },
+                {
+                    name: 'Paging',
+                    type: "local",
+                    pageSize: 10
+                }
+            ]
+        });
+        //Get
+        var template = $(".selector").igGridRowSelectors("option", "deselectAllForPagingTemplate");
+      ]]></codeSamples>
+    </option>
+    <option name="enableCheckBoxes" type="bool" defValue="false">
+      <description>Determines whether the row selectors column should contain checkboxes.</description>
+      <codeSamples><![CDATA[
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "RowSelectors",
+                    enableCheckBoxes: true
+                },
+                {
+                    name: "Selection"
+                }
+            ]
+        });
+        //Get
+        var checkboxes = $(".selector").igGridRowSelectors("option", "enableCheckBoxes");
+      ]]></codeSamples>
+    </option>
+    <option name="enableRowNumbering" type="bool" defValue="true">
+      <description>Determines whether the row selectors column should contain row numbering.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "RowSelectors",
+                    enableRowNumbering: true
+                },
+                {
+                    name: "Selection"
+                }
+            ]
+        });
+        //Get
+        var rowNumbering = $(".selector").igGridRowSelectors("option", "enableRowNumbering");
+      ]]></codeSamples>
+    </option>
+    <option name="enableSelectAllForPaging" type="bool" defValue="true">
+      <description>Enables/disables showing an overlay after clicking on the header checkbox, which allows selecting all records from all pages.</description>
+      <codeSamples><![CDATA[ 
+      //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "RowSelectors",
+                    enableCheckBoxes: true,
+                    enableSelectAllForPaging: true
+                },
+                {
+                    name: "Selection",
+                    multipleSelection: true
+                },
+                {
+                    name: 'Paging',
+                    type: "local",
+                    pageSize: 10
+                }
+            ]
+        });
+        //Get
+        var enableSelectAll = $(".selector").igGridRowSelectors("option", "enableSelectAllForPaging");
+      ]]></codeSamples>
+    </option>
+    <option name="inherit" type="bool" defValue="false">
+      <description>Enables/disables feature inheritance for the child layouts. NOTE: It only applies for igHierarchicalGrid.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="requireSelection" type="bool" defValue="true">
+      <description>Determines whether the selection feature is required for the row selectors. If set to "false"<![CDATA[<br/>]]>			the widget will not check for Selection availability. If set to "true" an exception will be thrown if Selection is<![CDATA[<br/>]]>			not available.</description>
+      <codeSamples><![CDATA[ 
+          //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "RowSelectors",
+                    requireSelection: true
+                },
+                {
+                    name: "Selection"
+                }
+            ]
+        });
+        //Get
+        var requireSelection = $(".selector").igGridRowSelectors("option", "requireSelection");
+      ]]></codeSamples>
+    </option>
+    <option name="rowNumberingSeed" type="number" defValue="0">
+      <description>The seed to be added to the default numbering.</description>
+      <codeSamples><![CDATA[
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "RowSelectors",
+                    rowNumberingSeed: 5
+                },
+                {
+                    name: "Selection"
+                }
+            ]
+        });
+        //Get
+        var rowNumberingSeed = $(".selector").igGridRowSelectors("option", "rowNumberingSeed");
+      ]]></codeSamples>
+    </option>
+    <option name="rowSelectorColumnWidth" type="enumeration" defValue="null">
+      <choices>
+        <type name="string">
+          <description>The row selector column width can be set in pixels (px) and percentage (%).</description>
+        </type>
+        <type name="number">
+          <description>The row selector width can be set as a number.</description>
+        </type>
+        <choice name="null" type="object">
+          <description>will let the feature decide the best width depending on enabled contents.</description>
+        </choice>
+      </choices>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "RowSelectors",
+                    rowSelectorColumnWidth: 40
+                },
+                {
+                    name: "Selection"
+                }
+            ]
+        });
+        //Get
+        var width = $(".selector").igGridRowSelectors("option", "rowSelectorColumnWidth");
+      ]]></codeSamples>
+    </option>
+    <option name="selectAllForPagingTemplate" type="string" defValue="null">
+      <description>Custom template for "select all" overlay with paging<![CDATA[<br/>]]>				Element with attribute data-rs-select-all is used for sellecting all the records<![CDATA[<br/>]]>				Element with attribute data-rs-close-all is used for closing the overlay<![CDATA[<br/>]]>				The default template is "&amp;lt;div class='ui-widget-header ui-priority-secondary' tabindex='0'&amp;gt;&amp;lt;div&amp;gt;You have selected ${checked} records. &amp;lt;a href='#' tabindex='0' data-rs-select-all&amp;gt;Select all ${totalRecordsCount} records&amp;lt;/a&amp;gt;&amp;lt;div style='float:right;'&amp;gt;&amp;lt;span data-rs-close-all class='ui-icon-close ui-icon ui-button' tabindex='0'&amp;gt;&amp;lt;/div&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;/div&amp;gt;&amp;lt;/div&amp;gt;"<![CDATA[<br/>]]>				There is also ${allCheckedRecords} parameter which is not used in the default template, but it represents the checked records from all pages.</description>
+      <codeSamples><![CDATA[ 
+      //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "RowSelectors",
+                    enableCheckBoxes: true,
+                    enableSelectAllForPaging: true,
+                    selectAllForPagingTemplate: "<a data-rs-select-all>Click here if you want to select all ${totalRecordsCount} records</a><span data-rs-close-all></span>"
+                },
+                {
+                    name: "Selection",
+                    multipleSelection: true
+                },
+                {
+                    name: 'Paging',
+                    type: "local",
+                    pageSize: 10
+                }
+            ]
+        });
+        //Get
+        var template = $(".selector").igGridRowSelectors("option", "selectAllForPagingTemplate");
+        //Set
+        var templateStr = "<a data-rs-select-all>Click here if you want to select all ${totalRecordsCount} records</a><span data-rs-close-all></span>";
+        $(".selector").igGridRowSelectors("option", "selectAllForPagingTemplate", templateStr);
+      ]]></codeSamples>
+    </option>
+    <option name="showCheckBoxesOnFocus" type="bool" defValue="false">
+      <description>Determines whether checkboxes will be shown only if row selectors are on focus/selected.</description>
+      <codeSamples><![CDATA[ 
+          //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "RowSelectors",
+                    showCheckBoxesOnFocus: true
+                },
+                {
+                    name: "Selection"
+                }
+            ]
+        });
+        
+        //Get
+        var showCheckboxes = $(".selector").igGridRowSelectors("option", "showCheckBoxesOnFocus");
+
+      ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="checkBoxStateChanged" cancel="false">
+      <description>Event fired after a row selector checkbox had changed state.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.row to get reference to the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.rowIndex to get the index of the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.rowKey to get the key of the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.rowSelector to get reference to the row selector cell.<![CDATA[<br/>]]>			Use ui.owner to get reference to igRowSelectors.<![CDATA[<br/>]]>			Use ui.grid to get reference to the igGrid the igRowSelectors are initialized for.<![CDATA[<br/>]]>			Use ui.state to get the state of the checkbox ("on","off").<![CDATA[<br/>]]>			Use ui.isHeader to check if the header check box is the one being clicked. In this case no row related args are passed.</description>
+      <codeSamples><![CDATA[ 
+        //Bind after initialization        
+        $(document).delegate(".selector", "iggridrowselectorscheckboxstatechanged", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // reference to the row the clicked row selector resides in
+            ui.row;
+            
+            // get the index of the row the clicked row selector resides in
+            ui.rowIndex;
+            
+            // get the key of the row the clicked row selector resides in
+            ui.rowKey;
+            
+            // get reference to the row selector cell
+            ui.rowSelector;
+            
+            // get reference to the igGrid the igRowSelectors are initialized for
+            ui.grid;
+            
+            // get the state of the checkbox ("on","off")
+            ui.state;
+            
+            // check if the header row checkbox is clicked
+            ui.isHeader;
+
+        });
+        
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "RowSelectors",
+                    checkBoxStateChanged: function(evt, ui){ ... }
+                }
+            ]
+        }); 
+        ]]></codeSamples>
+    </event>
+    <event name="checkBoxStateChanging" cancel="true">
+      <description>Event fired when a row selector checkbox is changing.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.row to get reference to the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.rowIndex to get the index of the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.rowKey to get the key of the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.rowSelector to get reference to the row selector cell.<![CDATA[<br/>]]>			Use ui.owner to get reference to igRowSelectors.<![CDATA[<br/>]]>			Use ui.grid to get reference to the igGrid the igRowSelectors are initialized for.<![CDATA[<br/>]]>			Use ui.currentState to get the current state of the checkbox ("on","off").<![CDATA[<br/>]]>			Use ui.newState to get the new state of the checkbox ("on","off").<![CDATA[<br/>]]>			Use ui.isHeader to check if the header check box is the one being clicked. In this case no row related args are passed.</description>
+      <codeSamples><![CDATA[ 
+        //Bind after initialization        
+        $(document).delegate(".selector", "iggridrowselectorscheckboxstatechanging", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // reference to the row the clicked row selector resides in
+            ui.row;
+            
+            // get the index of the row the clicked row selector resides in
+            ui.rowIndex;
+            
+            // get the key of the row the clicked row selector resides in
+            ui.rowKey;
+            
+            // get reference to the row selector cell
+            ui.rowSelector;
+            
+            // get reference to the igGrid the igRowSelectors are initialized for
+            ui.grid;
+            
+            // get the current state of the checkbox ("on","off")
+            ui.currentState;
+            
+            // get the new state of the checkbox ("on","off")
+            ui.newState;
+            
+            // check if the header row checkbox is clicked
+            ui.isHeader;
+
+        });
+        
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "RowSelectors",
+                    checkBoxStateChanging: function(evt, ui){ ... }
+                }
+            ]
+        }); 
+        ]]></codeSamples>
+    </event>
+    <event name="rowSelectorClicked" cancel="false">
+      <description>Event fired after a row selector is clicked.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.row to get reference to the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.fixedRow to get reference to the fixed row the clicked row selector resides in(if there are fixed columns).<![CDATA[<br/>]]>			Use ui.rowIndex to get the index of the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.rowKey to get the key of the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.rowSelector to get reference to the row selector cell.<![CDATA[<br/>]]>			Use ui.owner to get reference to igRowSelectors.<![CDATA[<br/>]]>			Use ui.grid to get reference to the igGrid the igRowSelectors are initialized for.</description>
+      <codeSamples><![CDATA[ 
+        //Bind after initialization        
+        $(document).delegate(".selector", "iggridrowselectorsrowselectorclicked", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // reference to the row the clicked row selector resides in
+            ui.row;
+            
+            // get the index of the row the clicked row selector resides in
+            ui.rowIndex;
+            
+            // get the key of the row the clicked row selector resides in
+            ui.rowKey;
+            
+            // get reference to the row selector cell
+            ui.rowSelector;
+            
+            // get reference to the igGrid the igRowSelectors are initialized for
+            ui.grid;
+        });
+        
+        //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "RowSelectors",
+                    rowSelectorClicked: function(evt, ui){ ... }
+                }
+            ]
+        });         
+      ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="checkBox" value="ui-state-default ui-corner-all ui-igcheckbox-normal">Classes applied to the checkbox container.</class>
+    <class name="checkBoxOff" value="ui-icon ui-icon-check ui-igcheckbox-normal-off">Classes defining the unchecked state of the checkbox.</class>
+    <class name="checkBoxOn" value="ui-icon ui-icon-check ui-igcheckbox-normal-on">Classes defining the checked state of the checkbox.</class>
+    <class name="footerRowSelector" value="ui-iggrid-rowselector-footer">Classes applied to the row selectors footer cells.</class>
+    <class name="headerRowSelector" value="ui-iggrid-rowselector-header">Classes applied to the row selectors header cells.</class>
+    <class name="nodeHovered" value="ui-state-hover">Class defining the hover state style of the node.</class>
+    <class name="rowSelector" value="ui-iggrid-rowselector-class">Classes applied to the row selectors grid cells.</class>
+    <class name="rowSelectorActivated" value="ui-iggrid-activecell ui-state-focus">Classes applied to the row selectors grid cells when they are activated.</class>
+    <class name="rowSelectorSelected" value="ui-iggrid-selectedcell ui-state-active">Classes applied to the row selectors grid cells when they are selected.</class>
+  </classes>
+  <methods>
+    <method name="destroy">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ $(".selector").igGridRowSelectors("destroy"); ]]></codeSamples>
+    </method>
+  </methods>
+</widget>

@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.CustomViewCollection" version="">
+  <overview>
+    <description><![CDATA[ワークシートの <a href="ig.excel.CustomView.html">CustomView</a> インスタンスのコレクション。]]></description>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="add" overloadId="0">
+      <description>コレクションに新規のカスタム表示を追加します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">name が null または空です。</exception>
+        <exception name="ig.ArgumentException">name はコレクションの他のカスタム表示の名前です (カスタム表示名は、大文字と小文字を区別せずに比較されます)。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">新しく作成されたカスタム表示に付けられる名前。</param>
+      <param name="savePrintOptions" type="boolean" optional="false">カスタム表示で各ワークシートに対する印刷オプションを保存する場合は True、そうでなければ False。</param>
+      <param name="saveHiddenRowsAndColumns" type="boolean" optional="false">カスタム表示で各ワークシートに対する非表示の行および列についての情報を保存する場合は True、そうでなければ False。</param>
+      <returns returnType="ig.excel.CustomView"><![CDATA[新規作成された <a href="ig.excel.CustomView.html">CustomView</a> インスタンス。]]></returns>
+    </method>
+    <method name="clear">
+      <description>このコレクションからすべてのカスタム表示をクリアします。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="contains">
+      <description>カスタム表示がこのコレクションにあるかどうかを決定します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="customView" type="ig.excel.CustomView" optional="false">このコレクションで指定するためのカスタム表示。</param>
+      <returns returnType="boolean">カスタム表示が見つかる場合は True、そうでなければ False。</returns>
+    </method>
+    <method name="count">
+      <description>コレクションのカスタム表示数を取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">コレクションのカスタム表示数。</returns>
+    </method>
+    <method name="item">
+      <description>指定したインデックスにあるカスタム表示を取得します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[index が 0 未満であるか、または <a href="ig.excel.CustomViewCollection.html#methods:count">CustomViewCollection.count</a> 以上です。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">取得するためのカスタム表示の 0 から始まるインデックス番号。</param>
+      <returns returnType="ig.excel.CustomView">指定したインデックスにあるカスタム表示。</returns>
+    </method>
+    <method name="remove">
+      <description>指定したカスタム表示をコレクションから削除します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="customView" type="ig.excel.CustomView" optional="false">コレクションから削除するカスタム表示。</param>
+      <returns returnType="boolean">カスタム表示の削除が成功した場合は True、カスタム表示がコレクションになかった場合は False。</returns>
+    </method>
+    <method name="removeAt">
+      <description>コレクションから指定したインデックスにあるカスタム表示を削除します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[index が 0 未満であるか、または <a href="ig.excel.CustomViewCollection.html#methods:count">CustomViewCollection.count</a> 以上です。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">コレクションでカスタム表示の 0 から始まるインデックス番号。</param>
+    </method>
+  </methods>
+</class>

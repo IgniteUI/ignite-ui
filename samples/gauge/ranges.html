@@ -1,0 +1,358 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>TestSL</title>
+    <style type="text/css">
+    html, body {
+	    height: 100%;
+	    overflow: auto;
+    }
+    body {
+	    padding: 0;
+	    margin: 0;
+    }
+    #silverlightControlHost {
+	    height: 100%;
+	    text-align:center;
+    }
+    </style>	
+
+	<script type="text/javascript"src="jQuery/jquery-1.8.3.js"></script>
+	<script type="text/javascript"src="jQuery/jquery-ui-1.9.2.custom.js"></script>
+	<script type="text/javascript"src="jQuery/jquery.ui.core.js"></script>
+	<script type="text/javascript"src="jQuery/jquery.ui.widget.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/infragistics.loader.js"></script>
+
+    <script type="text/javascript">
+
+
+    	$.ig.loader({
+    		scriptPath: "../../../Source/ClientUI/js/",
+    		cssPath: "../../../Source/ClientUI/css/",
+    		resources: "igRadialGauge",
+    		ready: function () {
+    			var gauge = $("#gauge").igRadialGauge({
+    				interval: 1,
+    				value: 0,
+    				centerX: 0.5,
+    				centerY: 0.5,
+    				minimumValue: 0,
+    				maximumValue: 10,
+    				backingOutline: "black",
+    				backingStrokeThickness: 1,
+    				backingOversweep: 0,
+    				scaleBrush: "lightblue",
+    				scaleStartAngle: 135,
+    				scaleEndAngle: 45,
+    				scaleStartExtent: 0.45,
+    				scaleEndExtent: 0.8,
+    				scaleOversweep: 0,
+    				tickBrush: "black",
+    				tickStartExtent: 0.64,
+    				tickEndExtent: 0.71,
+    				minorTickBrush: "black",
+    				minorTickStartExtent: 0.67,
+    				minorTickEndExtent: 0.71,
+    				minorTickStrokeThickness: 0.6,
+    				fontBrush: "black",
+    				labelExtent: 0.75,
+    				needleShape: "rectangle",
+                    needleBrush: "red",
+    				needleStartExtent: 0,
+    				needleEndExtent: 0.7,
+    				needleBaseFeatureExtent: -0.2,
+    				needlePointFeatureExtent: 0.65,
+    				needlePivotWidthRatio: 0.01,
+    				needlePivotShape: "none",
+    				needlePointFeatureWidthRatio: 0.07,
+    				needleBaseFeatureWidthRatio: 0.07,
+    				transitionDuration: 0,
+    				scaleSweepDirection: "clockwise",
+    				ranges: [
+    						{
+    						    name: "range1",
+    						    startValue: 0,
+    						    endValue: 3,
+    						    outerStartExtent: .46,
+    						    outerEndExtent: .52,
+    						    innerStartExtent: 0.46,
+    						    innerEndExtent: 0.46,
+    						    strokeThickness: 0.8,
+    						    outline: "black",
+    						    brush: "green"
+    						},
+    		    			{
+    		    			    name: "range2",
+    		    			    startValue: 3,
+    		    			    endValue: 7,
+    		    			    outerStartExtent: .52,
+    		    			    outerEndExtent: .58,
+    		    			    innerStartExtent: 0.46,
+    		    			    innerEndExtent: 0.46,
+    		    			    strokeThickness: 0,
+    		    			    outline: "black",
+    		    			    brush: "yellow"
+    		    			},
+							{
+							    name: "range3",
+							    startValue: 7,
+							    endValue: 10,
+							    outerStartExtent: .58,
+							    outerEndExtent: .64,
+							    innerStartExtent: 0.46,
+							    innerEndExtent: 0.46,
+							    strokeThickness: 0,
+							    outline: "black",
+							    brush: "purple"
+							}
+    				]
+    			});
+
+    			$("#addRange").click(function (e, ui) {		
+					var rangeNames = $("#rangeName").val().split(',');
+					var count = rangeNames.length;
+					for(i = 0; i < count; i++){
+						var rangeName = rangeNames[i];	
+    					if (rangeName == '')
+    					{	alert("Range name(s) are missing!"); return; }
+					
+						var existingRanges = gauge.igRadialGauge("getRangeNames");
+						var names = existingRanges.toString().split('\n');
+						if(names && names.contains(rangeName))
+						{	alert("Range name '" + rangeName + "' already exists!"); return; }
+					
+						var newRange = {
+											name: rangeName,
+											startValue: $("#startValue").val().split(',').length > i ? $("#startValue").val().split(',')[i]: 0,
+											endValue: $("#endValue").val().split(',').length > i ? $("#endValue").val().split(',')[i]: 0,
+											outerStartExtent: $("#outerStartExtent").val().split(',').length > i ? $("#outerStartExtent").val().split(',')[i]: 0,
+											outerEndExtent: $("#outerEndExtent").val().split(',').length > i ? $("#outerEndExtent").val().split(',')[i]: 0,
+											innerStartExtent: $("#innerStartExtent").val().split(',').length > i ? $("#innerStartExtent").val().split(',')[i]: 0,
+											innerEndExtent: $("#innerEndExtent").val().split(',').length > i ? $("#innerEndExtent").val().split(',')[i]: 0,
+											strokeThickness: $("#strokeThickness").val().split(',').length > i ? $("#strokeThickness").val().split(',')[i]: 0,
+											outline: $("#outline").val().split(',').length > i ? $("#outline").val().split(',')[i]: "",
+											brush: $("#brush").val().split(',').length > i ? $("#brush").val().split(',')[i]: "",
+									   };
+
+						gauge.igRadialGauge("addRange", newRange);
+					}
+    			});
+
+				$("#updateRange").click(function (e, ui) {
+    				var rangeNames = $("#rangeName").val().split(',');
+					var count = rangeNames.length;
+					for(i = 0; i < count; i++){
+						var rangeName = rangeNames[i];	
+    					if (rangeName == '')
+    					{	alert("Range name(s) are missing!"); return; }
+					
+						var existingRanges = gauge.igRadialGauge("getRangeNames");
+						var names = existingRanges.toString().split('\n');
+						if(!names || !names.contains(rangeName))
+						{	alert("Range name '" + rangeName + "' does not exist!"); return; }
+
+						var range = {
+											name: rangeName,
+											startValue: $("#startValue").val().split(',').length > i ? $("#startValue").val().split(',')[i]: 0,
+											endValue: $("#endValue").val().split(',').length > i ? $("#endValue").val().split(',')[i]: 0,
+											outerStartExtent: $("#outerStartExtent").val().split(',').length > i ? $("#outerStartExtent").val().split(',')[i]: 0,
+											outerEndExtent: $("#outerEndExtent").val().split(',').length > i ? $("#outerEndExtent").val().split(',')[i]: 0,
+											innerStartExtent: $("#innerStartExtent").val().split(',').length > i ? $("#innerStartExtent").val().split(',')[i]: 0,
+											innerEndExtent: $("#innerEndExtent").val().split(',').length > i ? $("#innerEndExtent").val().split(',')[i]: 0,
+											strokeThickness: $("#strokeThickness").val().split(',').length > i ? $("#strokeThickness").val().split(',')[i]: 0,
+											outline: $("#outline").val().split(',').length > i ? $("#outline").val().split(',')[i]: "",
+											brush: $("#brush").val().split(',').length > i ? $("#brush").val().split(',')[i]: "",
+									   };
+						gauge.igRadialGauge("updateRange", range);
+					}
+    			});
+
+				$("#removeRange").click(function (e, ui) {
+    				var rangeNames = $("#rangeName").val().split(',');
+					var count = rangeNames.length;
+					for(i = 0; i < count; i++){
+						var rangeName = rangeNames[i];	
+    					if (rangeName == '')
+    					{	alert("Range name(s) are missing!"); return; }
+					
+						var existingRanges = gauge.igRadialGauge("getRangeNames");
+						var names = existingRanges.toString().split('\n');
+						if(!names || !names.contains(rangeName))
+						{	alert("Range name '" + rangeName + "' does not exist!"); return; }
+
+						var range = {
+										name: rangeName,
+										remove: true
+								 	};
+							
+						gauge.igRadialGauge("removeRange", range);
+					}
+    			});
+				
+    			$("#existingRanges").mouseover(function () {
+					$("#existingRanges").html('');
+					var ranges = gauge.igRadialGauge("getRangeNames");
+					var names = ranges.toString().split('\n');
+					var options = "<option><--Ranges--></option>";
+					var count = names.length;
+					for(i = 0; i < count - 1; i++)
+						options += "<option>" + names[i].trim() + "</option>";
+					
+					if(count > 0)
+    					$(options).appendTo($("#existingRanges"));					
+    			});
+
+				$("#existingRanges").change(function (e) {
+    				$("#rangeName").val($(this).val());
+    			});
+
+				$("#setNewRanges1").click(function (e, ui) {
+    				var ranges= [
+    						{
+    							name: "range1",
+    							outline: "black",
+    							brush: "pink"
+    						},
+    		    			{
+    		    				name: "range2",
+    		    				startValue: 3,
+    		    				endValue: 5,
+    		    				outerStartExtent: .68,
+    		    				outerEndExtent: .72,
+    		    				innerStartExtent: 0.6,
+    		    				innerEndExtent: 0.6,
+    		    				strokeThickness: 0,
+    		    				outline: "black",
+    		    				brush: "yellow"
+							},
+							{
+								name: "range3",
+								startValue: 5,
+								endValue: 7,
+								outline: "black",
+								brush: "orange"
+							},
+							{
+								name: "range4",
+								startValue: 7,
+								endValue: 10,
+								outerStartExtent: .76,
+								outerEndExtent: .8,
+								innerStartExtent: 0.6,
+								innerEndExtent: 0.6,
+								strokeThickness: 0,
+								outline: "black",
+								brush: "purple"
+							}
+    					];
+    				gauge.igRadialGauge("option", "ranges", ranges);
+    			});
+
+				$("#setNewRanges2").click(function (e, ui) {
+    				var ranges = [
+    						{
+    							name: "range0",
+    							startValue: 0,
+    							endValue: 1,
+    							outerStartExtent: .6,
+    							outerEndExtent: .64,
+    							innerStartExtent: 0.6,
+    							innerEndExtent: 0.6,
+    							strokeThickness: 0,
+    							outline: "black",
+    							brush: "lightgreen"
+    						},
+    		    			{
+    		    				name: "range2",
+								remove: true
+    		    			},
+							{
+								name: "range3",
+								startValue: 6,
+								endValue: 7,
+								brush: "orange"
+							}
+    					];
+    				gauge.igRadialGauge("option", "ranges", ranges);
+    			});
+			},
+    		
+    	});
+    </script>
+</head>
+<body>
+    <form id="form2" runat="server" style="height:100%">
+<div id="gauge" style="float: left; width: 50%; height: 50%;"></div>
+
+<div style="clear: both;"></div>
+
+<table>
+	<tr>
+		<td style="padding: 0 0 0 160px">Range Inputs<br />
+			--------------<br /><br /></td>	
+		<td style="padding: 0 0 0 0">(&nbsp;&nbsp;&nbsp;Specify multiple ranges<br />
+			---------------------------<br /><br /></td>
+		<td style="padding: 0 0 0 0">with a comma delimiter for each value&nbsp;&nbsp;&nbsp;)
+		 <br />
+			-----------------------------------------<br /><br />
+		</td>
+	</tr>
+	<tr>
+		<td style="padding: 0 0 0 160px">Range Name: </td>	
+		<td style="padding: 0 0 0 0"><input type="text" id="rangeName" value="" /></td>
+		<td>			
+			<select id="existingRanges" style="width:18px">
+			</select>
+		</td>		
+	</tr>	
+	<tr>
+		<td style="padding: 0 50px 0 160px">Start Value: </td>	
+		<td style="padding: 0 0 0 0"><input type="text" id="startValue" value="0" /></td>
+	</tr>
+	<tr>
+		<td style="padding: 0 50px 0 160px">End Value: </td>	
+		<td><input type="text" id="endValue" value="3" /></td>
+	</tr>
+	<tr>
+		<td style="padding: 0 50px 0 160px">Outer Start Extent: </td>	
+		<td><input type="text" id="outerStartExtent" value=".6" /></td>
+	</tr>
+	<tr>
+		<td style="padding: 0 50px 0 160px">Outer End Extent: </td>	
+		<td><input type="text" id="outerEndExtent" value=".66" /></td>
+	</tr>
+		<td style="padding: 0 50px 0 160px">Inner Start Extent: </td>	
+		<td><input type="text" id="innerStartExtent" value="0.6" /></td>
+	</tr>
+	<tr>
+		<td style="padding: 0 50px 0 160px">Inner End Extent: </td>	
+		<td><input type="text" id="innerEndExtent" value="0.6" /></td>
+	</tr>	
+	<tr>
+		<td style="padding: 0 50px 0 160px">Range Brush: </td>	
+		<td><input type="text" id="brush" value="green" /></td>
+	</tr>
+	<tr>
+		<td style="padding: 0 50px 0 160px">Range Outline: </td>	
+		<td><input type="text" id="outline" value="black" /></td>
+	</tr>
+	<tr>
+		<td style="padding: 0 50px 0 160px">Stroke Thickness: </td>	
+		<td><input type="text" id="strokeThickness" value="0" /></td>
+	</tr>	
+	<tr>
+			<td style="padding: 20px 50px 0 160px"><input type="button" id="addRange" value="Add Range" /></td>
+			<td style="padding: 20px 0 0 0"><input type="button" id="updateRange" value="Update Range" /></td>
+			<td style="padding: 20px 0 0 0"><input type="button" id="removeRange" value="Remove Range" /></td>
+	</tr>		
+	<tr>
+			<td style="padding: 20px 50px 0 160px"><input type="button" id="setNewRanges1" value="Set New Ranges 1" /></td>
+			<td style="padding: 20px 0 0 0"><input type="button" id="setNewRanges2" value="Set New Ranges 2" /></td>
+	</tr>		
+</table>
+    </form>
+</body>
+</html>
+
+
+

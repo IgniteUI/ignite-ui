@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.FormattedTextFont" version="">
+  <overview>
+    <description>FormattedText に含まれる一定範囲の文字に関する書式を制御します。</description>
+    <remarks><![CDATA[<p class="body">
+    文字列の書式は、Microsoft Excel と同様の方式で制御されます。Excel では、ユーザーはテキストの一部分を選択し、選択したテキストのさまざまな書式プロパティを設定します。 
+    </p>
+    <p class="body">
+    FormattedText では、文字列の一部分は GetFont(int) または GetFont(int,int) で呼び出すことによって選択されます。 
+    その後、返された FormattedTextFont に対して書式のプロパティが設定され、こうしたプロパティはフォントの選択範囲に含まれるすべての文字に設定されます。
+    </p>
+    <p class="body">
+    FormattedTextFont の書式設定プロパティを取得すると、フォントの選択範囲にある最初の文字の書式が返されます。 
+    </p>]]></remarks>
+    <seealsos />
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="formattedText">
+      <description>このフォントによって制御される FormattedText を取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.FormattedText">このフォントによって制御される FormattedText。</returns>
+    </method>
+  </methods>
+</class>

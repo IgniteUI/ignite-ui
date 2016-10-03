@@ -1,0 +1,98 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.ZoombarProviderDefault" version="">
+  <overview>
+    <description>
+    </description>
+    <screenshot src="" />
+    <codeSamples><![CDATA[  ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.ui.shared.js</dependency>
+  </dependencies>
+  <options>
+    <option name="settings" type="object" defValue="{}">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <children>
+        <option name="targetObject" type="object" defValue="null">
+          <description>Contains the target component's instance.</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="zoomChangedCallback" type="object" defValue="null">
+          <description>Expects two parameters<![CDATA[<br/>]]>			a jQuery Event to pass as original for Zoombar's own zoomChanged event<![CDATA[<br/>]]>			an object with the following structure:<![CDATA[<br/>]]>				{<![CDATA[<br/>]]>					oldLeft: number,<![CDATA[<br/>]]>					oldWidth: number,<![CDATA[<br/>]]>					newLeft: number,<![CDATA[<br/>]]>					newWdith: number<![CDATA[<br/>]]>				}<![CDATA[<br/>]]>			The values should represent the fractions of the total width of the zoomed component in a number ranging from 0 to 1.</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+  </options>
+  <methods>
+    <method name="ig.ZoombarProviderDefault" isConstructor="true">
+      <description>Initializes a new instance of the provider.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="options" type="object" optional="false">			Options to initialize the provider with.</param>
+    </method>
+    <method name="clean">
+      <description>Will be called before the provider instance is deleted (to unbind jQuery events, etc.).</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="cleanOptsForZoom">
+      <description>Alters specific options so that the the clone is more suitable for its purpose.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="options" type="object" optional="false">			the base options of the widget obtained from getBaseOpts.</param>
+    </method>
+    <method name="createClone">
+      <description>Will be called by the Zoombar if a clone of the target widget should be created.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="container" type="object" optional="false">			a jQuery wrapped element to create the clone component in.</param>
+      <param name="options" type="object" optional="false">			the options that are obtained from cleanOptsForZoom.</param>
+    </method>
+    <method name="getBaseOpts">
+      <description>Gets basic options for initializing the clone, based on the options the target is initialized with.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="options" type="object" optional="false">			if the Zoombar has a copy of the options object it'll pass it to the provider.</param>
+    </method>
+    <method name="setSize">
+      <description>Sets the width and height of the clone component.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="width" type="object" optional="false">			The width to set in pixels or string (px or % -affixed).</param>
+      <param name="height" type="object" optional="false">			The height to set in pixels or string (px or % -affixed).</param>
+    </method>
+    <method name="syncMinWidth">
+      <description>Sets the target widget min window width (to be in sync with the same property of the zoombar).</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="minWidth" type="number" optional="false">			a number from 0 to 1 representing the minimal width (i.e. maximal zoom) the zoom window can take as a fraction of the total one.</param>
+    </method>
+    <method name="targetObject">
+      <description>Gets/sets the target object.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="obj" type="object" optional="true">			the new target component instance to set.</param>
+    </method>
+    <method name="targetWidth">
+      <description>Returns the target widget width property.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="update">
+      <description>Jshint ignore:line.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="a" type="object" optional="false">
+      </param>
+      <param name="b" type="object" optional="false">
+      </param>
+    </method>
+    <method name="widgetName">
+      <description>Returns the provider"s widget name.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+  </methods>
+</class>

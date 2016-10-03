@@ -1,0 +1,101 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.PageBreakCollection`1" version="">
+  <overview>
+    <description><![CDATA[<a href="ig.excel.PageBreakCollection`1.html#methods:worksheet">PageBreakCollection`1.worksheet</a> の水平および垂直の改ページのコレクションの基本クラス。]]></description>
+    <seealsos>
+      <seealso type="ig.excel.PrintOptions" method="horizontalPageBreaks" overloadId="0" />
+      <seealso type="ig.excel.PrintOptions" method="verticalPageBreaks" overloadId="0" />
+      <seealso type="ig.excel.HorizontalPageBreakCollection" />
+      <seealso type="ig.excel.VerticalPageBreakCollection" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="add">
+      <description><![CDATA[<a href="ig.excel.PageBreakCollection`1.html#methods:worksheet">PageBreakCollection`1.worksheet</a> に改ページを追加します。]]></description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="insertPageBreak" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="insertPageBreak" overloadId="1" />
+        <seealso type="ig.excel.PrintOptions" method="insertPageBreak" overloadId="2" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">pageBreak が null の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">pageBreak がすでにコレクションに含まれている別の改ページと重複する場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="pageBreak" type="ig.excel.T" optional="false">Worksheet に追加する改ページ。</param>
+    </method>
+    <method name="clear">
+      <description>改ページのコレクションをクリアします。</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="clearPageBreaks" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="contains">
+      <description><![CDATA[指定した改ページが <a href="ig.excel.PageBreakCollection`1.html#methods:worksheet">PageBreakCollection`1.worksheet</a> に存在するかどうかを判定します。]]></description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">pageBreak が null の場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="pageBreak" type="ig.excel.T" optional="false">テストする改ページ。</param>
+      <returns returnType="boolean">改ページが Worksheet 上にある場合は True、そうでない場合は False。</returns>
+    </method>
+    <method name="count">
+      <description>このコレクション内の改ページの数を取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="indexOf">
+      <description>指定した改ページのゼロから始まるインデックスを取得します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">pageBreak が null の場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="pageBreak" type="ig.excel.T" optional="false">インデックスを取得する改ページ。</param>
+      <returns returnType="number">改ページのゼロで始まるインデックスか、改ページがコレクションに含まれていない場合は -1。</returns>
+    </method>
+    <method name="item">
+      <description>指定したインデックスにある改ページを取得します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[index が 0 よりも小さいか <a href="ig.excel.PageBreakCollection`1.html#methods:count">PageBreakCollection`1.count</a> 以上の場合に発生します。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">取得する改ページのインデックス。</param>
+      <returns returnType="ig.excel.T"><![CDATA[<a href="ig.excel.PageBreak.html">PageBreak</a> から派生したインスタンス。]]></returns>
+    </method>
+    <method name="remove">
+      <description><![CDATA[指定した改ページを <a href="ig.excel.PageBreakCollection`1.html#methods:worksheet">PageBreakCollection`1.worksheet</a> から削除します。]]></description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="clearPageBreaks" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">pageBreak が null の場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="pageBreak" type="ig.excel.T" optional="false">削除する改ページ。</param>
+      <returns returnType="boolean">削除前に改ページが Worksheet に含まれていた場合は True、そうでない場合は False。</returns>
+    </method>
+    <method name="removeAt">
+      <description>指定したインデックスにある改ページを削除します。</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="clearPageBreaks" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">index が、0 よりも小さいか、コレクション内の改ページ数以上の場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">削除する改ページのゼロから始まるインデックス。</param>
+    </method>
+  </methods>
+</class>

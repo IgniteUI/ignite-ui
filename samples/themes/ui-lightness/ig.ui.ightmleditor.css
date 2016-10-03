@@ -1,0 +1,54 @@
+.ui-ightmleditor-content 
+{
+	/*padding: 5px;*/
+}
+.ui-ightmleditor-content iframe
+{
+	background-color: white;
+	margin: 5px;
+	border-width: 1px;
+	
+}
+.ui-ightmleditor-content textarea 
+{
+	margin: 5px;
+	resize: none;
+	box-sizing: border-box;
+	border-width: 1px;
+}
+.ui-ightmleditor-content > div
+{
+	background-color: white;
+	margin: 5px;
+	padding: 5px;
+	border-top-width:	2px;
+	border-right-width:	2px;
+	border-bottom-width:	2px;
+	border-left-width:	2px;
+	border-top-color:	#333333;
+	border-right-color:	#333333;
+	border-bottom-color:	#333333;
+	border-left-color:	#333333;
+	border-top-style:	inset;
+	border-left-style:	inset;
+	overflow: auto;
+}
+
+.ui-ightmleditor
+{
+	float:left;
+}
+
+.ui-ightmleditor-toolbar
+{
+	margin: 5px 5px 0;
+}
+
+.ui-igbutton .ui-igbutton-link
+{
+	background-image: url(images/icons/link.png);
+}
+.ui-igbutton .ui-igbutton-unlink
+{
+	background-image: url(images/icons/link_break.png);
+}

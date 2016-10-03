@@ -1,0 +1,1983 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<widget name="ui.igGridGroupBy" version="16.2.20162.105">
+  <overview>
+    <description><![CDATA[
+                <p>Both the igGrid and igHierarchicalGrid controls feature column grouping in the grid. The grouping feature allows users to group rows of data in the grid by common column values. Further information regarding the classes, options, events, methods and themes of this API are available under the associated tabs above.</p>
+            
+        <p>The following code snippet demonstrates how to initialize the igGrid control.</p>
+        <a href="http://www.igniteui.com/help/iggrid-groupby-overview" target="_blank">Click here for more information
+        on how to get started using this API</a>. For details on how to reference the required scripts and themes for the igGrid control read, 
+        <a href="http://www.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Using JavaScript Resources in Ignite UI</a> and <a href="http://www.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Styling and Theming Ignite UI</a>.<p></p>
+      ]]></description>
+    <screenshot src="images/igGridGroupBy.jpg" />
+    <codeSamples><![CDATA[
+<!doctype html>
+<html>
+<head>
+    <title>Ignite UI igGridGroupBy</title>
+    <!-- Infragistics Combined CSS -->
+    <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+    <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+	  <script src="js/infragistics.core.js" type="text/javascript"></script>
+	  <script src="js/infragistics.lob.js" type="text/javascript"></script>
+    <script type="text/javascript">
+        $(function () {
+            var products = [
+                      { "ProductID": 1, "ProductGroup": "9001", "Name": "Adjustable Race", "ProductNumber": "AR-5381" },
+                      { "ProductID": 2, "ProductGroup": "9001", "Name": "Bearing Ball", "ProductNumber": "BA-8327" },
+                      { "ProductID": 3, "ProductGroup": "8010", "Name": "BB Ball Bearing", "ProductNumber": "BE-2349" },
+                      { "ProductID": 4, "ProductGroup": "9001", "Name": "Headset Ball Bearings", "ProductNumber": "BE-2908" },
+                      { "ProductID": 316, "ProductGroup": "8010", "Name": "Blade", "ProductNumber": "BL-2036" },
+                      { "ProductID": 317, "ProductGroup": "9001", "Name": "LL Crankarm", "ProductNumber": "CA-5965" },
+                      { "ProductID": 318, "ProductGroup": "8010", "Name": "ML Crankarm", "ProductNumber": "CA-6738" },
+                      { "ProductID": 319, "ProductGroup": "8010", "Name": "HL Crankarm", "ProductNumber": "CA-7457" },
+                      { "ProductID": 320, "ProductGroup": "9001", "Name": "Chainring Bolts", "ProductNumber": "CB-2903" }
+                  ];
+
+            $("#grid").igGrid({
+                autoGenerateColumns: true,
+                dataSource: products,
+                height: "400px",
+                features: [{
+                    name: "GroupBy",
+                    type: "local",
+                    columnSettings: [{
+                        columnKey: "ProductGroup",
+                        isGroupBy: true
+                    }, {
+                        columnKey: "ProductID",
+                        allowGrouping: false
+                    }]
+                }]
+            });
+            $("#grid").igGrid("dataBind");
+        });
+      </script>
+</head>
+<body>
+    <table id="grid">
+    </table>
+</body>
+</html>
+	  ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      <link title="Grouping with summaries (igGrid)" src="http://www.igniteui.com/grid/grouping" />
+      <link title="Grouping Customization (igGrid)" src="http://www.igniteui.com/grid/grouping-customization" />
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      <link title="igGrid GroupBy Overview" src="http://www.igniteui.com/help/iggrid-groupby-overview" />
+      <link title="igGrid Enabling GroupBy" src="http://www.igniteui.com/help/iggrid-enabling-groupby" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>jquery.ui.mouse.js</dependency>
+    <dependency>jquery.ui.draggable.js</dependency>
+    <dependency>jquery.ui.droppable.js</dependency>
+    <dependency>infragistics.ui.grid.framework.js</dependency>
+    <dependency>infragistics.ui.grid.shared.js</dependency>
+    <dependency>infragistics.ui.grid.featurechooser.js</dependency>
+  </dependencies>
+  <options>
+    <option name="collapseTooltip" type="string" defValue="">
+      <description>Specifies the collapse indicator tooltip for grouped rows.</description>
+      <codeSamples><![CDATA[
+        //Initialize
+        $(".selector").igGrid({
+            features: [
+                {
+                    name: "GroupBy",
+                    collapseTooltip: "Collapse group"
+                }
+            ]
+        });
+        
+        //Get
+        var opValue = $(".selector").igGridGroupBy("option", "collapseTooltip");
+        
+        //Set
+        $(".selector").igGridGroupBy("option", "collapseTooltip", "Collapse group");
+	  ]]></codeSamples>
+    </option>
+    <option name="columnSettings" type="object" elementType="object" defValue="[]">
+      <description>Get sets settings for individual columns such as whether the grid is grouped by that column or grouping is allowed for that column.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igGrid({
+            features: [
+                {
+                    name: "GroupBy",
+                    columnSettings: [
+                        { columnKey: "Name", isGroupBy: true },
+						{ columnKey: "BoxArt", allowGrouping: false }
+                    ]
+                }
+            ]
+        });
+        
+        //Get
+        var arrayOfColumnSettings = $(".selector").igGridGroupBy("option", "columnSettings");
+      ]]></codeSamples>
+      <children>
+        <option name="allowGrouping" type="bool" defValue="true">
+          <description>Enables/disables a column to participate in grouping. By default all columns can be grouped.</description>
+          <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igGrid({
+                features: [
+                    {
+                        name: "GroupBy",
+                        columnSettings: [
+						    { columnKey: "Name", allowGrouping: false }
+                        ]
+                    }
+                ]
+            });
+            
+           	//Get
+			      var groupBySettings = $(".selector").igGridGroupBy("option", "columnSettings");
+			      var allowGroupingFirstColumn = groupBySettings[0].allowGrouping;
+				
+			      //Set
+			      //get the array of column settings
+			      var groupBySettings = $(".selector").igGridGroupBy("option", "columnSettings");	
+			      //set new value for the first column
+			      groupBySettings[0].allowGrouping = false;
+			      $(".selector").igGridGroupBy("option", "columnSettings", groupBySettings);
+          ]]></codeSamples>
+        </option>
+        <option name="compareFunc" type="enumeration" defValue="null">
+          <choices>
+            <choice name="string" type="string">
+              <description>the name of the function as a string located in the global window object.</description>
+            </choice>
+            <choice name="function" type="function">
+              <description>function which will be used for custom comparison.</description>
+            </choice>
+          </choices>
+          <description>Reference to a function (string or function) used for custom comparison.</description>
+          <codeSamples>
+						<![CDATA[ 
+					//Initialize
+            $(".selector").igGrid({
+                features: [
+                    {
+                        name: "GroupBy",
+                        columnSettings: [
+												{
+													columnKey: "ProductID", 
+													isGroupBy: true,
+													compareFunc: function(a, b, recordsData) {
+														return a > b ? 1 : a < b ? -1 : 0;
+													}
+												}
+                       ]
+                    }
+                ]
+            });
+					]]></codeSamples>
+        </option>
+        <option name="dir" type="enumeration" defValue="asc">
+          <choices>
+          </choices>
+          <description>specifies the sort order - ascending or descending.</description>
+          <codeSamples><![CDATA[  
+          //Initialize
+          $(".selector").igGrid({
+              features: [
+                  {
+                      name: "GroupBy",
+                      columnSettings: [
+                          { columnKey: "Name", dir: "desc" }
+                      ]
+                  }
+              ]
+          });
+          ]]></codeSamples>
+        </option>
+        <option name="groupComparerFunction" type="function" defValue="null" deprecated="true">
+          <description>Specifies a custom group by function, which accepts the column setting, the first and the second value to compare and returns bool. This option is deprecated - please use option `compareFunc` instead.</description>
+          <codeSamples><![CDATA[             
+          //Initialize
+			    $(".selector").igGrid({
+				    features: [
+					    {
+						    name: "GroupBy",
+						    columnSettings: [{ 
+							    columnKey: "Name", 
+							    groupComparerFunction: function (columnSetting, val1, val2) {
+								    return (val1 === val2);
+							    } 
+						    }]
+					    }
+				    ]
+			    });          
+        ]]></codeSamples>
+        </option>
+        <option name="groupLabelFormatter" type="function" defValue="null">
+          <description>Reference to a function which will be used for formatting the cell values. The function should accept a value from the grouped column and return the new formatted value in the label of the row.</description>
+          <codeSamples><![CDATA[ 
+          //Initialize
+			    $(".selector").igGrid({
+				    features: [
+					    {
+						    name: "GroupBy",
+						    columnSettings: [{ 
+							    columnKey: "Name", 
+							    groupLabelFormatter: function(val) {return (val === 1)? "Yes" : "No";}
+						    }]
+					    }
+				    ]
+			    });	 
+          
+          //Get
+			    var groupBySettings = $(".selector").igGridGroupBy("option", "columnSettings");
+			    var labelFormatterFirstColumn = groupBySettings[0].groupLabelFormatter; 
+          ]]></codeSamples>
+        </option>
+        <option name="isGroupBy" type="bool" defValue="false">
+          <description>Specifies if a column should be grouped by default.</description>
+          <codeSamples><![CDATA[           
+            //Initialize
+			      $(".selector").igGrid({
+				      features: [
+					      {
+						      name: "GroupBy",
+						      columnSettings: [
+							      { columnKey: "Name", isGroupBy: true }
+						      ]
+					      }
+				      ]
+			      });	 
+           ]]></codeSamples>
+        </option>
+        <option name="summaries" type="object" elementType="object" defValue="[]">
+          <description>A list of aggregation functions to calculate on the column values for each group.</description>
+          <codeSamples><![CDATA[ 
+            //Initialize
+			      $(".selector").igGrid({
+				      features: [
+					      {
+						      name: "GroupBy",
+						      columnSettings: [
+							      //	The code in this example specifies that data must be grouped by 
+							      //	the Color column and the average, the minimum and the maximum of 
+							      //	the ListPrice column must be calculated and displayed for each group.
+							      { 
+								      columnKey: "Color", 
+								      isGroupBy: true
+							      },
+							      {
+								      columnKey: "ListPrice",
+								      allowGrouping: false,
+								      summaries: [
+									      {
+										      summaryFunction: "avg", text: " average:"
+									      },
+									      {
+										      summaryFunction: "min", text: " minimal:"
+									      },
+									      {
+										      summaryFunction: "max", text: " maximal:"
+									      }
+								      ]
+							      }
+						      ]
+					      }
+				      ]
+			      });	
+          ]]></codeSamples>
+          <children>
+            <option name="customSummary" type="object" defValue="null">
+              <description>Specifies a custom summary function, which is called for each group, it should return the custom summary result. It takes as arguments object with properties: dataRecords - array of grouped(for the data view) data records, array - array of cell values for the specified column, key - key of the grouped column, allGroupData - array of data records for the group(for the whole data source - not only for the data view).</description>
+              <codeSamples><![CDATA[
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "GroupBy",
+							columnSettings: [
+								{ 
+									columnKey: "Color", 
+									isGroupBy: true
+								},
+								{
+									columnKey: "ListPrice",
+									allowGrouping: false,
+									summaries: [
+										{
+											//	Set average price summary value
+											summaryFunction: "avg", text: " average:"
+										},
+										{
+											//	Set a custom function to calculate the difference between 
+											//	the minimum and the maximum values in the group
+											summaryFunction: "custom",
+											text: " delta:",
+											customSummary: function(valuesList) {
+												//	Initialize minmum and maximum values with the first element
+												var min = valuesList[1], max = valuesList[1];
+												//	Iterate all values in the list and find minimum and maximum
+												for(i = 1; i < valuesList.length; i++) {
+													if(valuesList[i] < min)	min = valuesList[i];
+													if(valuesList[i] > max)	max = valuesList[i];
+												}
+												//	Return difference between minimum and maximum
+												return (max - min);
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				});	
+			  ]]></codeSamples>
+            </option>
+            <option name="summaryFunction" type="enumeration" defValue="avg">
+              <choices>
+                <choice name="avg" type="string">
+                  <description>average.</description>
+                </choice>
+                <choice name="min" type="string">
+                  <description>minimal.</description>
+                </choice>
+                <choice name="max" type="string">
+                  <description>maximal.</description>
+                </choice>
+                <choice name="sum" type="string">
+                  <description>sum.</description>
+                </choice>
+                <choice name="count" type="string">
+                  <description>count.</description>
+                </choice>
+                <choice name="custom" type="string">
+                  <description>custom summary.</description>
+                </choice>
+              </choices>
+              <description>the summary function.</description>
+              <codeSamples><![CDATA[             
+                //Initialize
+                $(".selector").igGrid({
+                    features: [{
+                        name: "GroupBy",
+                        columnSettings: [{
+                            columnKey: "Name",
+                            summaries: [{
+                                summaryFunction: "Avg"
+                            }]
+                        }]
+                    }]
+                });
+            ]]></codeSamples>
+            </option>
+            <option name="text" type="object" defValue="null">
+              <description>Specifies the Summary text that will be shown before the value.</description>
+              <codeSamples><![CDATA[             
+              //Initialize
+              $(".selector").igGrid({
+                  features: [{
+                      name: "GroupBy",
+                      columnSettings: [{
+                          columnKey: "Name",
+                          summaries: [{
+                              summaryFunction: "Avg",
+                              text: "Average:"
+                          }]
+                      }]
+                  }]
+              });
+            ]]></codeSamples>
+            </option>
+          </children>
+        </option>
+      </children>
+    </option>
+    <option name="defaultSortingDirection" type="enumeration" defValue="asc">
+      <choices>
+      </choices>
+      <description>default sort order - asc or desc.</description>
+      <codeSamples><![CDATA[
+        //Initialize
+            $(".selector").igGrid({
+                features: [
+                    {
+                        name: "GroupBy",
+                        defaultSortingDirection: "desc"
+                    }
+                ]
+            });
+
+            //	Get
+            var defaultDireciton = $(".selector").igGridGroupBy("option", "defaultSortingDirection");
+
+            //	Set
+            $(".selector").igGridGroupBy("option", "defaultSortingDirection", "desc");
+      ]]></codeSamples>
+    </option>
+    <option name="dialogWidget" defValue="igGridModalDialog" type="string">
+      <description>Name of the dialog widget to be used. It should inherit from $.ui.igGridModalDialog.</description>
+      <codeSamples>
+        <![CDATA[ 
+        //create dialog widget that inherits from $.ui.igGridModalDialog
+          $.widget("ui.CustomDialog", $.ui.igGridModalDialog, {});
+           //Initialize
+        $(".selector").igGrid({
+            features : [
+                {
+                    name : "GroupBy",
+                   dialogWidget: "CustomDialog"
+                }
+            ]
+        });
+        
+		    //Get
+        var dialogWidget = $(".selector").igGridGroupBy("option", "dialogWidget");
+          ]]>
+      </codeSamples>
+    </option>
+    <option name="emptyGroupByAreaContent" type="string" defValue="">
+      <description>Text that will be shown in the GroupBy area when there are no grouped columns.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igGrid({
+            features: [{
+                name: "GroupBy",
+                emptyGroupByAreaContent: "Put here columns to group by"
+            }]
+        });
+
+        //	Get
+        var opValue = $(".selector").igGridGroupBy("option", "emptyGroupByAreaContent");
+
+        //	Set
+        $(".selector").igGridGroupBy("option", "emptyGroupByAreaContent", "Put here columns to group by");
+         ]]></codeSamples>
+    </option>
+    <option name="emptyGroupByAreaContentSelectColumns" type="string" defValue="">
+      <description>Text of link(on click shows modal dialog with columns which could be group/ungroup by) that will be shown in the GroupBy area when there are no grouped columns.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igGrid({
+            features: [{
+                name: "GroupBy",
+                emptyGroupByAreaContentSelectColumns: "Select Columns to Group By"
+            }]
+        });
+
+        //	Get
+        var text = $(".selector").igGridGroupBy("option", "emptyGroupByAreaContentSelectColumns");
+
+        //	Set
+        $(".selector").igGridGroupBy("option", "emptyGroupByAreaContentSelectColumns", "Select Columns to Group By");
+      ]]></codeSamples>
+    </option>
+    <option name="emptyGroupByAreaContentSelectColumnsCaption" type="string" defValue="">
+      <description>Specifies caption for button which opens groupby dialog.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igGrid({
+            features: [{
+                name: "GroupBy",
+                emptyGroupByAreaContentSelectColumnsCaption: "Select Columns to Group By"
+            }]
+        });
+
+        //	Get
+        var text = $(".selector").igGridGroupBy("option", "emptyGroupByAreaContentSelectColumnsCaption");
+
+        //	Set
+        $(".selector").igGridGroupBy("option", "emptyGroupByAreaContentSelectColumnsCaption", "Select Columns to Group By");
+      ]]></codeSamples>
+    </option>
+    <option name="expandTooltip" type="string" defValue="">
+      <description>Specifies the expand indicator tooltip for grouped rows.</description>
+      <codeSamples><![CDATA[
+        //Initialize
+        $(".selector").igGrid({
+            features: [{
+                name: "GroupBy",
+                expandTooltip: "Custom expand tooltip"
+            }]
+        });
+
+        //	Get
+        var opValue = $(".selector").igGridGroupBy("option", "expandTooltip");
+
+        //	Set
+        $(".selector").igGridGroupBy("option", "expandTooltip", "Custom expand tooltip");
+        ]]></codeSamples>
+    </option>
+    <option name="expansionIndicatorVisibility" type="bool" defValue="true">
+      <description>Specifies if grouped rows will have an expander image that will allow end users to expand and collapse them. This option can be set only at initialization.</description>
+      <codeSamples><![CDATA[         
+        //Initialize
+        $(".selector").igGrid({
+            features: [{
+                name: "GroupBy",
+                expansionIndicatorVisibility: true
+            }]
+        });
+
+        //	Get
+        var opValue = $(".selector").igGridGroupBy("option", "expansionIndicatorVisibility");
+        ]]></codeSamples>
+    </option>
+    <option name="groupByAreaVisibility" type="enumeration" defValue="top">
+      <choices>
+        <choice name="top" type="string">
+          <description>the GroupBy area will be rendered above the grid headers.</description>
+        </choice>
+        <choice name="hidden" type="string">
+          <description>the GroupBy area will not be rendered.</description>
+        </choice>
+        <choice name="bottom" type="string">
+          <description>the GroupBy area will be rendered below the grid footer (and above the pager, if any).</description>
+        </choice>
+      </choices>
+      <description>Sets the place in the grid where the groupBy area will be.</description>
+      <codeSamples><![CDATA[         
+        //Initialize
+        $(".selector").igGrid({
+            features: [{
+                name: "GroupBy",
+                groupByAreaVisibility: "bottom"
+            }]
+        });
+
+        //	Get
+        var opValue = $(".selector").igGridGroupBy("option", "groupByAreaVisibility");
+        
+        //	Set
+        $(".selector").igGridGroupBy("option", "groupByAreaVisibility", "hidden");
+        ]]></codeSamples>
+    </option>
+    <option name="groupByDialogContainment" type="string" defValue="owner">
+      <description>Controls containment behavior for the groupby dialog.<![CDATA[<br/>]]>				owner  The groupby dialog will be draggable only in the grid area<![CDATA[<br/>]]>				window  The groupby dialog will be draggable in the whole window area.</description>
+      <codeSamples><![CDATA[ 
+      //Initialize
+        $(".selector").igGrid({
+            features: [
+                {
+                    name : "GroupBy",
+                    groupByDialogContainment : "window"
+              }
+            ]
+        });
+
+        //Get
+        var groupByDialogContainment = $(".selector").igGridGroupBy("option", "groupByDialogContainment");
+
+      ]]></codeSamples>
+    </option>
+    <option name="groupByLabelWidth" type="number" defValue="null">
+      <description>By default, the column width for the header is taken. If this is specified it's used for all headers.</description>
+      <codeSamples><![CDATA[
+        //Initialize
+        $(".selector").igGrid({
+            features: [{
+                name: "GroupBy",
+                groupByLabelWidth: 100
+            }]
+        });
+
+        //	Get
+        var opValue = $(".selector").igGridGroupBy("option", "groupByLabelWidth");
+
+        //	Set
+        $(".selector").igGridGroupBy("option", "groupByLabelWidth", 100);
+		]]></codeSamples>
+    </option>
+    <option name="groupByUrlKey" type="string" defValue="null">
+      <description>URL param name which specifies how groupBy expressions will be encoded in the URL. The OData conventions for sorting params are used if the grid is bound to an OData service. ex: ?groupby(col1)=asc.</description>
+      <codeSamples><![CDATA[ 
+      //Initialize
+      $(".selector").igGrid({
+          features : [
+              {
+                  name : "GroupBy",
+                  groupByUrlKey: "myCustomGroupBy"
+              }
+          ]
+      });
+ 
+      //Get
+      var groupByUrlKey = $(".selector").igGridGroupBy("option", "groupByUrlKey");
+ 
+      //Set
+      $(".selector").igGridGroupBy("option", "groupByUrlKey", "myGroupBy");
+      ]]></codeSamples>
+    </option>
+    <option name="groupByUrlKeyAscValue" type="string" defValue="null">
+      <description>URL param value for ascending type of grouping. The OData conventions for sorting params are used if the grid is bound to an OData service. Example: ?groupBy(col1)=asc.</description>
+      <codeSamples><![CDATA[ 
+      //Initialize
+      $(".selector").igGrid({
+          features : [
+              {
+                  name : "GroupBy",
+                  groupByUrlKey: "myCustomGroupBy",
+                  groupByUrlKeyAscValue : "myAsc"
+              }
+          ]
+      });
+ 
+      //Get
+      var groupByAsc = $(".selector").igGridGroupBy("option", "groupByUrlKeyAscValue");
+ 
+      //Set
+      $(".selector").igGridGroupBy("option", "groupByUrlKeyAscValue", "myAsc");
+      ]]></codeSamples>
+    </option>
+    <option name="groupByUrlKeyDescValue" type="string" defValue="null">
+      <description>URL param value for descending type of grouping. The OData conventions for sorting params are used if the grid is bound to an OData service. Example: ?groupBy(col1)=desc.</description>
+      <codeSamples><![CDATA[ 
+       //Initialize
+      $(".selector").igGrid({
+          features : [
+              {
+                  name : "GroupBy",
+                  groupByUrlKey: "myCustomGroupBy",
+                  groupByUrlKeyDescValue : "myDesc"
+              }
+          ]
+      });
+ 
+      //Get
+      var groupByDesc = $(".selector").igGridGroupBy("option", "groupByUrlKeyDescValue");
+ 
+      //Set
+      $(".selector").igGridGroupBy("option", "groupByUrlKeyDescValue", "myDesc");
+      ]]></codeSamples>
+    </option>
+    <option name="groupedColumns" type="object" elementType="object" defValue="[]">
+      <description>Returns the list of currently grouped columns. The option is read-only and cannot be set at initialization or at runtime.</description>
+      <codeSamples><![CDATA[
+		    //	Get
+		    var groupedColumns = $(".selector").igGridGroupBy("option", "groupedColumns");
+		
+		    //	Enumerates all grouped columns
+		    for(i = 0; i < groupedColumns.length; i++) {
+			    //	Get column object
+			    groupedColumns.col
+			
+			    //	Get the sort order for this column
+			    groupedColumns.dir
+			
+			    //	Get the key of the grouped column
+			    groupedColumns.key
+			
+			    //	Get the key of the columnLayour if this is hierarchical view
+			    groupedColumns.layout
+		    }
+		  ]]></codeSamples>
+      <children>
+        <option name="col" type="object" defValue="null">
+          <description>Column object for the column that is grouped.</description>
+          <codeSamples><![CDATA[
+			      //	Get
+			      var groupedColumns = $(".selector").igGridGroupBy("option", "groupedColumns");
+			
+			      //	Enumerates all grouped columns
+			      for(i = 0; i < groupedColumns.length; i++) {
+				      //	Get column object
+				      groupedColumns.col				
+			      }
+          ]]></codeSamples>
+        </option>
+        <option name="dir" type="enumeration" defValue="asc">
+          <choices>
+          </choices>
+          <description>sort order - ascending or descending.</description>
+          <codeSamples><![CDATA[       
+			      //	Get
+			      var groupedColumns = $(".selector").igGridGroupBy("option", "groupedColumns");
+			
+			      //	Enumerates all grouped columns
+			      for(i = 0; i < groupedColumns.length; i++) {
+				      //	Get the sort order for this column
+				      groupedColumns.dir
+			      }
+          ]]></codeSamples>
+        </option>
+        <option name="key" type="string" defValue="null">
+          <description>Key of the column that's grouped.</description>
+          <codeSamples><![CDATA[
+			      //	Get
+			      var groupedColumns = $(".selector").igGridGroupBy("option", "groupedColumns");
+			
+			      //	Enumerates all grouped columns
+			      for(i = 0; i < groupedColumns.length; i++) {
+				      //	Get the key of the grouped column
+				      groupedColumns.key
+			      }
+          ]]></codeSamples>
+        </option>
+        <option name="layout" type="string" defValue="null">
+          <description>Key of the columnLayout, if the grid is hierarchical.</description>
+          <codeSamples><![CDATA[
+			      //	Get
+			      var groupedColumns = $(".selector").igGridGroupBy("option", "groupedColumns");
+			
+			      //	Enumerates all grouped columns
+			      for(i = 0; i < groupedColumns.length; i++) {
+				      //	Get the key of the columnLayour if this is hierarchical view
+				      groupedColumns.layout
+			      }
+          ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="groupedRowTextTemplate" type="string" defValue="${key}: ${val} (${count})">
+      <description>Template for the grouped row's text, follows jQuery's templating guidelines. Variables available for the template are ${key}, ${val} and ${count}.</description>
+      <codeSamples><![CDATA[           
+        //Initialize
+		    $(".selector").igGrid({
+			    features: [
+				    {
+					    name: "GroupBy",
+					    groupedRowTextTemplate: "Cost $ ${val} (Count: ${count})"
+				    }
+			    ]
+		    });
+
+		    //	Get
+		    var opValue = $(".selector").igGridGroupBy("option", "groupedRowTextTemplate");
+		
+		    //	Set
+		    $(".selector").igGridGroupBy("option", "groupedRowTextTemplate", "Cost $ ${val} (Count: ${count})");
+      ]]></codeSamples>
+    </option>
+    <option name="indentation" type="number" defValue="30">
+      <description>Specifies the indentation for a grouped row. If several columns are grouped, the total indentation will grow.</description>
+      <codeSamples><![CDATA[         
+            //Initialize
+            $(".selector").igGrid({
+                features: [
+                    {
+                        name: "GroupBy",
+                        indentation: 50
+                    }
+                ]
+            });
+
+            //	Get
+            var opValue = $(".selector").igGridGroupBy("option", "indentation");
+
+            //	Set
+            $(".selector").igGridGroupBy("option", "indentation", 50);
+		  ]]></codeSamples>
+    </option>
+    <option name="inherit" type="bool" defValue="false">
+      <description>Enables/disables feature inheritance for the child layouts. NOTE: It only applies for igHierarchicalGrid.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="initialExpand" type="bool" defValue="true">
+      <description>Specifies if after grouping, the grouped rows will be initially expanded or collapsed. This option can be set only at initialization.</description>
+      <codeSamples><![CDATA[         
+		    //Initialize
+		    $(".selector").igGrid({
+			    features: [
+				    {
+					    name: "GroupBy",
+					    initialExpand: false
+				    }
+			    ]
+		    }); 
+
+		    //	Get
+		    var opValue = $(".selector").igGridGroupBy("option", "initialExpand");
+
+		    //	Set
+		    $(".selector").igGridGroupBy("option", "initialExpand", false);
+     ]]></codeSamples>
+    </option>
+    <option name="labelDragHelperOpacity" type="number" defValue="0.5">
+      <description>Specifies the opacity of the drag markup, while a column header is being dragged. The value must be between 0 and 1.</description>
+      <codeSamples><![CDATA[         
+        //Initialize
+		    $(".selector").igGrid({
+			    features: [
+				    {
+					    name: "GroupBy",
+					    labelDragHelperOpacity: 0.75
+				    }
+			    ]
+		    });  
+
+		    //	Get
+		    var opValue = $(".selector").igGridGroupBy("option", "labelDragHelperOpacity");
+
+		    //	Set
+		    $(".selector").igGridGroupBy("option", "labelDragHelperOpacity", 0.75);
+      ]]></codeSamples>
+    </option>
+    <option name="modalDialogAnimationDuration" type="number" defValue="200">
+      <description>Specifies time in milliseconds for animation duration to show/hide modal dialog.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+		    $(".selector").igGrid({
+			    features: [
+				    {
+					    name: "GroupBy",
+					    modalDialogAnimationDuration: 300
+				    }
+			    ]
+		    });  
+
+		    //	Get
+		    var duration = $(".selector").igGridGroupBy("option", "modalDialogAnimationDuration");
+
+		    //	Set
+		    $(".selector").igGridGroupBy("option", "modalDialogAnimationDuration", 200);
+      ]]></codeSamples>
+    </option>
+    <option name="modalDialogButtonApplyText" type="string" defValue="">
+      <description>Specifies text of button which apply changes in modal dialog.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+		    $(".selector").igGrid({
+			    features: [
+				    {
+					    name: "GroupBy",
+					    modalDialogButtonApplyText: "Apply"
+				    }
+			    ]
+		    });  
+
+		    //	Get
+		    var text = $(".selector").igGridGroupBy("option", "modalDialogButtonApplyText");
+
+		    //	Set
+		    $(".selector").igGridGroupBy("option", "modalDialogButtonApplyText", "Apply");
+      ]]></codeSamples>
+    </option>
+    <option name="modalDialogButtonCancelText" type="string" defValue="">
+      <description>Specifies text of button which cancel changes in modal dialog.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+		    $(".selector").igGrid({
+			    features: [
+				    {
+					    name: "GroupBy",
+					    modalDialogButtonCancelText: "Cancel"
+				    }
+			    ]
+		    });  
+
+		    //	Get
+		    var text = $(".selector").igGridGroupBy("option", "modalDialogButtonCancelText");
+
+		    //	Set
+		    $(".selector").igGridGroupBy("option", "modalDialogButtonCancelText", "Cancel");
+      ]]></codeSamples>
+    </option>
+    <option name="modalDialogCaptionButtonAsc" type="string" defValue="">
+      <description>Specifies caption for each ascending sorted column in groupby dialog.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+		    $(".selector").igGrid({
+			    features: [
+				    {
+					    name: "GroupBy",
+					    modalDialogCaptionButtonAsc: "Acsending"
+				    }
+			    ]
+		    });  
+
+		    //	Get
+		    var text = $(".selector").igGridGroupBy("option", "modalDialogCaptionButtonAsc");
+
+		    //	Set
+		    $(".selector").igGridGroupBy("option", "modalDialogCaptionButtonAsc", "Acsending");
+      ]]></codeSamples>
+    </option>
+    <option name="modalDialogCaptionButtonDesc" type="string" defValue="">
+      <description>Specifies caption for each descending sorted column in groupby dialog.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+		    $(".selector").igGrid({
+			    features: [
+				    {
+					    name: "GroupBy",
+					    modalDialogCaptionButtonDesc: "Descending"
+				    }
+			    ]
+		    });  
+
+		    //	Get
+		    var text = $(".selector").igGridGroupBy("option", "modalDialogCaptionButtonDesc");
+
+		    //	Set
+		    $(".selector").igGridGroupBy("option", "modalDialogCaptionButtonDesc", "Descending");
+      ]]></codeSamples>
+    </option>
+    <option name="modalDialogCaptionButtonUngroup" type="string" defValue="">
+      <description>Specifies caption button ungroup in groupby dialog.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+		    $(".selector").igGrid({
+			    features: [
+				    {
+					    name: "GroupBy",
+					    modalDialogCaptionButtonUngroup: "Ungroup"
+				    }
+			    ]
+		    });  
+
+		    //	Get
+		    var text = $(".selector").igGridGroupBy("option", "modalDialogCaptionButtonUngroup");
+
+		    //	Set
+		    $(".selector").igGridGroupBy("option", "modalDialogCaptionButtonUngroup", "Ungroup");
+      ]]></codeSamples>
+    </option>
+    <option name="modalDialogCaptionText" type="string" defValue="">
+      <description>Specifies caption text for groupby dialog.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+		    $(".selector").igGrid({
+			    features: [
+				    {
+					    name: "GroupBy",
+					    modalDialogCaptionText: "Modal Dialog"
+				    }
+			    ]
+		    });  
+
+		    //	Get
+		    var text = $(".selector").igGridGroupBy("option", "modalDialogCaptionText");
+
+		    //	Set
+		    $(".selector").igGridGroupBy("option", "modalDialogCaptionText", "Modal Dialog");
+      ]]></codeSamples>
+    </option>
+    <option name="modalDialogClearAllButtonLabel" type="string" defValue="">
+      <description>Specifies label for clear all button in groupby dialog.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+		    $(".selector").igGrid({
+			    features: [
+				    {
+					    name: "GroupBy",
+					    modalDialogClearAllButtonLabel: "Clear All"
+				    }
+			    ]
+		    });  
+
+		    //	Get
+		    var text = $(".selector").igGridGroupBy("option", "modalDialogClearAllButtonLabel");
+
+		    //	Set
+		    $(".selector").igGridGroupBy("option", "modalDialogClearAllButtonLabel", "Clear All");
+      ]]></codeSamples>
+    </option>
+    <option name="modalDialogDropDownAreaWidth" type="number" defValue="null">
+      <description>Specifies height of layouts dropdown in groupby dialog.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+		    $(".selector").igGrid({
+			    features: [
+				    {
+					    name: "GroupBy",
+					    modalDialogDropDownAreaWidth: 300
+				    }
+			    ]
+		    });  
+
+		    //	Get
+		    var width = $(".selector").igGridGroupBy("option", "modalDialogDropDownAreaWidth");
+
+		    //	Set
+		    $(".selector").igGridGroupBy("option", "modalDialogDropDownAreaWidth", 300);
+      ]]></codeSamples>
+    </option>
+    <option name="modalDialogDropDownButtonCaption" type="string" defValue="">
+      <description>Specifies caption of layouts dropdown button in groupby dialog.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+		    $(".selector").igGrid({
+			    features: [
+				    {
+					    name: "GroupBy",
+					    modalDialogDropDownButtonCaption: "Layouts"
+				    }
+			    ]
+		    });  
+
+		    //	Get
+		    var text = $(".selector").igGridGroupBy("option", "modalDialogDropDownButtonCaption");
+
+		    //	Set
+		    $(".selector").igGridGroupBy("option", "modalDialogDropDownButtonCaption", "Layouts");
+      ]]></codeSamples>
+    </option>
+    <option name="modalDialogDropDownLabel" type="string" defValue="">
+      <description>Specifies label for layouts dropdown in groupby dialog.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+		    $(".selector").igGrid({
+			    features: [
+				    {
+					    name: "GroupBy",
+					    modalDialogDropDownLabel: "Layouts"
+				    }
+			    ]
+		    });  
+
+		    //	Get
+		    var text = $(".selector").igGridGroupBy("option", "modalDialogDropDownLabel");
+
+		    //	Set
+		    $(".selector").igGridGroupBy("option", "modalDialogDropDownLabel", "Layouts");
+      ]]></codeSamples>
+    </option>
+    <option name="modalDialogDropDownWidth" type="number" defValue="200">
+      <description>Specifies width of layouts dropdown in groupby dialog.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+		    $(".selector").igGrid({
+			    features: [
+				    {
+					    name: "GroupBy",
+					    modalDialogDropDownWidth: 300
+				    }
+			    ]
+		    });  
+
+		    //	Get
+		    var width = $(".selector").igGridGroupBy("option", "modalDialogDropDownWidth");
+
+		    //	Set
+		    $(".selector").igGridGroupBy("option", "modalDialogDropDownWidth", 300);
+      ]]></codeSamples>
+    </option>
+    <option name="modalDialogGroupByButtonText" type="string" defValue="">
+      <description>Specifies the text of GroupBy button in the groupby dialog.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+		    $(".selector").igGrid({
+			    features: [
+				    {
+					    name: "GroupBy",
+					    modalDialogGroupByButtonText: "Group"
+				    }
+			    ]
+		    });  
+
+		    //	Get
+		    var text = $(".selector").igGridGroupBy("option", "modalDialogGroupByButtonText");
+
+		    //	Set
+		    $(".selector").igGridGroupBy("option", "modalDialogGroupByButtonText", "Group");
+            ]]></codeSamples>
+    </option>
+    <option name="modalDialogGroupByOnClick" type="bool" defValue="false">
+      <description>Specifies whether on click in groupby dialog to be immediately grouped/ungrouped columns. When it is false then it is shown Apply button in the groupby dialog.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+		    $(".selector").igGrid({
+			    features: [
+				    {
+					    name: "GroupBy",
+					    modalDialogGroupByOnClick: true
+				    }
+			    ]
+		    });  
+
+		    //	Get
+		    var onClick = $(".selector").igGridGroupBy("option", "modalDialogGroupByOnClick");
+
+		    //	Set
+		    $(".selector").igGridGroupBy("option", "modalDialogGroupByOnClick", true); 
+            ]]></codeSamples>
+    </option>
+    <option name="modalDialogHeight" type="number" defValue="">
+      <description>Specifies height of groupby dialog.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+		    $(".selector").igGrid({
+			    features: [
+				    {
+					    name: "GroupBy",
+					    modalDialogHeight: 500
+				    }
+			    ]
+		    });  
+
+		    //	Get
+		    var height = $(".selector").igGridGroupBy("option", "modalDialogHeight");
+
+		    //	Set
+		    $(".selector").igGridGroupBy("option", "modalDialogHeight", 500); 
+      ]]></codeSamples>
+    </option>
+    <option name="modalDialogRootLevelHierarchicalGrid" type="string" defValue="">
+      <description>Specifies name of the root layout which is shown layouts tree dialog.</description>
+      <codeSamples><![CDATA[             
+            //Initialize
+		    $(".selector").igGrid({
+			    features: [
+				    {
+					    name: "GroupBy",
+					    modalDialogRootLevelHierarchicalGrid: "Root Layout"
+				    }
+			    ]
+		    });  
+
+		    //	Get
+		    var rootLabel = $(".selector").igGridGroupBy("option", "modalDialogRootLevelHierarchicalGrid");
+
+		    //	Set
+		    $(".selector").igGridGroupBy("option", "modalDialogRootLevelHierarchicalGrid", "Root Layout"); ]]></codeSamples>
+    </option>
+    <option name="modalDialogWidth" type="number" defValue="400">
+      <description>Specifies width of groupby dialog.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+		    $(".selector").igGrid({
+			    features: [
+				    {
+					    name: "GroupBy",
+					    modalDialogWidth: 300
+				    }
+			    ]
+		    });  
+
+		    //	Get
+		    var width = $(".selector").igGridGroupBy("option", "modalDialogWidth");
+
+		    //	Set
+		    $(".selector").igGridGroupBy("option", "modalDialogWidth", 300); 
+      ]]></codeSamples>
+    </option>
+    <option name="persist" type="bool" defValue="true">
+      <description>Enables / disables groupby persistence between states.</description>
+      <codeSamples><![CDATA[
+    //Initialize
+    $(".selector").igGrid({
+        features : [
+            {
+                name : "GroupBy",
+                persist : false
+            }
+        ]
+    });
+
+    //Get
+    var persist = $(".selector").igGridGroupBy("option", "persist");
+
+    //Set
+    $(".selector").igGridGroupBy("option", "persist", false);
+  ]]></codeSamples>
+    </option>
+    <option name="removeButtonTooltip" type="string" defValue="">
+      <description>Specifies the tooltip for the remove button.</description>
+      <codeSamples><![CDATA[
+            //Initialize
+            $(".selector").igGrid({
+                features: [
+                    {
+                        name: "GroupBy",
+                        removeButtonTooltip: "Do not group by this column"
+                    }
+                ]
+            });  
+
+            //	Get
+            var opValue = $(".selector").igGridGroupBy("option", "removeButtonTooltip");
+
+            //	Set
+            $(".selector").igGridGroupBy("option", "removeButtonTooltip", "Do not group by this column");
+	    ]]></codeSamples>
+    </option>
+    <option name="resultResponseKey" type="string" defValue="null">
+      <description>Specifies a key to get group by data from the response. This option can be set only at initialization.</description>
+      <codeSamples><![CDATA[
+		    //	Get
+		    var opValue = $(".selector").igGridGroupBy("option", "resultResponseKey");
+
+		    //	Set
+		    $(".selector").igGridGroupBy("option", "resultResponseKey", "Cost");
+	    ]]></codeSamples>
+    </option>
+    <option name="summarySettings" type="object" defValue="{}">
+      <description>Specifies the settings for GroupBy summaries.</description>
+      <codeSamples><![CDATA[         
+        //Initialize
+        $(".selector").igGrid({
+            features: [{
+                name: "GroupBy",
+                summarySettings: {
+                    multiSummaryDelimiter: " | ",
+                    summaryFormat: "#0.00"
+                }
+            }]
+        });
+
+        //	Get
+        var opValue = $(".selector").igGridGroupBy("option", "summarySettings");
+
+        //	Set
+        $(".selector").igGridGroupBy("option", "summarySettings", {
+            multiSummaryDelimiter: " | ",
+            summaryFormat: "#0.00"
+        });
+      ]]></codeSamples>
+      <children>
+        <option name="multiSummaryDelimiter" type="string" defValue=",">
+          <description>Specifies the delimiter for multiple summaries, in case they are rendered inline in the grouped row.</description>
+          <codeSamples><![CDATA[         
+            //Initialize
+            $(".selector").igGrid({
+                features: [{
+                    name: "GroupBy",
+                    summarySettings: {
+                        multiSummaryDelimiter: " | "
+                    }
+                }]
+            });
+
+            //	Get
+            var summarySettings = $(".selector").igGridGroupBy("option", "summarySettings");
+            //	Get the value of multiSummaryDelimiter
+            summarySettings.multiSummaryDelimiter
+
+            //	Set
+             //	Get current summary settings and set a new value to multiSummaryDelimiter
+            var summarySettings = $(".selector").igGridGroupBy("option", "summarySettings");
+            summarySettings.multiSummaryDelimiter = " | ";
+            //	Set the new value to the widget
+            $(".selector").igGridGroupBy("option", "summarySettings", summarySettings);
+          ]]></codeSamples>
+        </option>
+        <option name="summaryFormat" type="string" defValue="#.00">
+          <description>By default, two digits are shown after the decimal place.</description>
+          <codeSamples><![CDATA[
+            //Initialize
+            $(".selector").igGrid({
+                features: [{
+                    name: "GroupBy",
+                    summarySettings: {
+                        summaryFormat: "#0.00"
+                    }
+                }]
+
+                //	Get
+                var summarySettings = $(".selector").igGridGroupBy("option", "summarySettings");
+                //	Get the value of summaryFormat
+                summarySettings.summaryFormat
+
+                //	Set
+                //	Get current summary settings and set a new value to summaryFormat
+                var summarySettings = $(".selector").igGridGroupBy("option", "summarySettings");
+                summarySettings.summaryFormat = "#0.00";
+                //	Set the new value to the widget
+                $(".selector").igGridGroupBy("option", "summarySettings", summarySettings);
+            });
+          ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="type" type="enumeration" defValue="null">
+      <choices>
+        <choice name="local" type="string">
+          <description>Execute the groupBy operation locally on client-side.</description>
+        </choice>
+        <choice name="remote" type="string">
+          <description>Execute the groupBy operation by a request to the server.</description>
+        </choice>
+      </choices>
+      <description>Specifies whether the groupBy operation takes place locally on client-side or remotely on server-side.</description>
+      <codeSamples><![CDATA[
+        //Initialize
+		    $(".selector").igGrid({
+			    features: [
+				    {
+					    name: "GroupBy",
+					    type: "local"
+				    }
+			    ]
+		    });
+
+		    //	Get
+		    var opValue = $(".selector").igGridGroupBy("option", "type");
+
+		    //	Set
+		    $(".selector").igGridGroupBy("option", "type", "local");
+      ]]></codeSamples>
+    </option>
+    <option name="useGridColumnFormatter" type="bool" defValue="true">
+      <description>Format grouped column using the formatter set in igGrid.columns[ i ].formatter or igGrid format.</description>
+      <codeSamples><![CDATA[
+       //Initialize
+		    $(".selector").igGrid({
+			    features: [
+				    {
+					    name: "GroupBy",
+					    useGridColumnFormatter: false
+				    }
+			    ]
+		    });
+
+		    //	Get
+		    var useGridColumnFormatter = $(".selector").igGridGroupBy("option", "useGridColumnFormatter");
+
+		    //	Set
+		    $(".selector").igGridGroupBy("option", "useGridColumnFormatter", false);
+      ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="groupedColumnsChanged" cancel="false">
+      <description>Event which is fired when the groupedColumns collection has changed. This event is fired also when group/ungroup from groupby modal dialog but key, layout and grid are not set<![CDATA[<br/>]]>			use args.owner in order to access the groupby widget object<![CDATA[<br/>]]>			use args.owner.grid to access the grid widget option<![CDATA[<br/>]]>			use args.groupedColumns to get a reference to the current groupedColumns<![CDATA[<br/>]]>			use args.key to get a reference to the current column"s key that"s being grouped<![CDATA[<br/>]]>			use args.layout to get a reference to the current layout object, if any<![CDATA[<br/>]]>			use args.grid to get a reference to the current child grid element, in case it's an hierarchical grid(not set if called from modal dialog)<![CDATA[<br/>]]>			use args.triggeredBy to get which user interaction triggers the event - possible options are dragAndDrop|modalDialog|sortStateChanged|removeButton|regroup.</description>
+      <codeSamples><![CDATA[
+        //Bind after initialization
+        $(document).delegate(".selector", "iggridgroupbygroupedcolumnschanged", function (evt, ui) {
+            //return browser event
+            evt.originalEvent;
+
+            //	Get a reference to the igGridGroupBy widget that fired the event
+            ui.owner;
+
+            //	Get a reference to the igGrid widget to which the igGridGroupBy is bound
+            ui.owner.grid;
+
+            //	Get a reference to the list of currently grouped columns
+            ui.groupedColumns;
+
+            //	Get a reference to the current grouped column"s key
+            ui.key;
+
+            //	Get a reference to the current layout object, if any
+            ui.layout;
+
+            //	Get a reference to the current child grid element, in case it"s a hierarchical grid
+            ui.grid;
+        });
+        
+        //Initialize
+        $(".selector").igGrid({
+            features: [{
+                name: "GroupBy",
+                groupedColumnsChanged: function (evt, ui) { ... }
+            }]
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="groupedColumnsChanging" cancel="true">
+      <description>Event which is fired when the grouped columns collection is about to change. This event is fired even when button OK is clicked from the modal dialog(after event modalDialogButtonApplyClick is fired)<![CDATA[<br/>]]>			use args.owner in order to access the groupby widget object<![CDATA[<br/>]]>			use args.owner.grid to access the grid widget option<![CDATA[<br/>]]>			use args.groupedColumns to get a reference to the current groupedColumns.<![CDATA[<br/>]]>			use args.newGroupedColumns to get an object of the new grouped columns that should be applied.(it is set ONLY if called from modal dialog)<![CDATA[<br/>]]>			use args.key to get a reference to the current column"s key that"s being grouped(not set if called from modal dialog)<![CDATA[<br/>]]>			use args.layout to get a reference to the current layout object, if any(not set if called from modal dialog)<![CDATA[<br/>]]>			use args.grid to get a reference to the current child grid element, in case it's an hierarchical grid(not set if called from modal dialog)<![CDATA[<br/>]]>			use args.triggeredBy to get which user interaction triggers the event - possible options are dragAndDrop|modalDialog|sortStateChanged|removeButton|regroup.</description>
+      <codeSamples><![CDATA[ 
+        //Bind after initialization
+        $(document).delegate(".selector", "iggridgroupbygroupedcolumnschanging", function (evt, ui) {
+            //return browser event
+            evt.originalEvent;
+
+            //	Get a reference to the igGridGroupBy widget that fired the event
+            ui.owner;
+
+            //	Get a reference to the igGrid widget to which the igGridGroupBy is bound
+            ui.owner.grid;
+
+            //	Get a reference to the list of currently grouped columns
+            ui.groupedColumns;
+
+            //	Get a reference to the current grouped column"s key
+            ui.key;
+
+            //	Get a reference to the current layout object, if any
+            ui.layout;
+
+            //	Get a reference to the current child grid element, in case it"s a hierarchical grid
+            ui.grid;
+        });
+        
+        //Initialize
+        $(".selector").igGrid({
+            features: [{
+                name: "GroupBy",
+                groupedColumnsChanging: function (evt, ui) { ... }
+            }]
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="modalDialogButtonApplyClick" cancel="true">
+      <description>Event fired when the button is Apply is clicked.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridGroupby widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.groupedColumns to get the array of grouped columns<![CDATA[<br/>]]>			Use ui.groupedColumnLayouts to get array of column layouts<![CDATA[<br/>]]>			Use ui.sortingExpr to get array of sorted columns.</description>
+      <codeSamples><![CDATA[ 
+        //Bind after initialization
+        $(document).delegate(".selector", "iggridgroupbymodaldialogbuttonapplyclick", function (evt, ui) {
+            //return browser event
+            evt.originalEvent;
+
+            //	Get a reference to the igGridGroupBy widget that fired the event.
+            ui.owner;
+
+            //	Get a reference to the igGrid widget to which the igGridGroupBy is bound.
+            ui.owner.grid;
+            
+            //	Get a reference to the modal dialog element. This is a jQuery object.
+            ui.modalDialogElement;
+            
+            //	Get a reference to the list of currently grouped columns.
+            ui.groupedColumns;
+
+            //	Get a reference to the list of currently grouped layouts.
+            ui.groupedColumnLayouts;
+
+            //	Get a reference to the array of currently sorted columns.
+            ui.sortingExpr;
+        });
+        
+        //Initialize
+        $(".selector").igGrid({
+            features: [{
+                name: "GroupBy",
+                modalDialogButtonApplyClick: function (evt, ui) { ... }
+            }]
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="modalDialogButtonResetClick" cancel="true">
+      <description>Event fired when reset button is clicked.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridGroupby widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.</description>
+      <codeSamples><![CDATA[ 
+        //Bind after initialization
+        $(document).delegate(".selector", "iggridgroupbymodaldialogbuttonresetclick", function (evt, ui) {
+            //return browser event
+            evt.originalEvent;
+
+            //	Get a reference to the igGridGroupBy widget that fired the event.
+            ui.owner;
+
+            //	Get a reference to the igGrid widget to which the igGridGroupBy is bound.
+            ui.owner.grid;
+            
+            //	Get a reference to the modal dialog element. This is a jQuery object.
+            ui.modalDialogElement;
+        });
+        
+        //Initialize
+        $(".selector").igGrid({
+            features: [{
+                name: "GroupBy",
+                modalDialogButtonResetClick: function (evt, ui) { ... }
+            }]
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="modalDialogClosed" cancel="false">
+      <description>Event fired after the modal dialog has been closed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridGroupBy widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.</description>
+      <codeSamples><![CDATA[ 
+        //Bind after initialization
+        $(document).delegate(".selector", "iggridgroupbymodaldialogclosed", function (evt, ui) {
+            //return browser event
+            evt.originalEvent;
+
+            //	Get a reference to the igGridGroupBy widget that fired the event.
+            ui.owner;
+
+            //	Get a reference to the igGrid widget to which the igGridGroupBy is bound.
+            ui.owner.grid;
+            
+            //	Get a reference to the modal dialog element. This is a jQuery object.
+            ui.modalDialogElement;
+        });
+        
+        //Initialize
+        $(".selector").igGrid({
+            features: [{
+                name: "GroupBy",
+                modalDialogClosed: function (evt, ui) { ... }
+            }]
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="modalDialogClosing" cancel="true">
+      <description>Event fired before the modal dialog is closed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridGroupBy widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.</description>
+      <codeSamples><![CDATA[ 
+        //Bind after initialization
+        $(document).delegate(".selector", "iggridgroupbymodaldialogclosing", function (evt, ui) {
+            //return browser event
+            evt.originalEvent;
+
+            //	Get a reference to the igGridGroupBy widget that fired the event.
+            ui.owner;
+
+            //	Get a reference to the igGrid widget to which the igGridGroupBy is bound.
+            ui.owner.grid;
+            
+            //	Get a reference to the modal dialog element. This is a jQuery object.
+            ui.modalDialogElement;
+        });
+        
+        //Initialize
+        $(".selector").igGrid({
+            features: [{
+                name: "GroupBy",
+                modalDialogClosing: function (evt, ui) { ... }
+            }]
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="modalDialogContentsRendered" cancel="false">
+      <description>Event fired after the contents of the modal dialog are rendered.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridGroupBy widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.</description>
+      <codeSamples><![CDATA[ 
+        //Bind after initialization
+        $(document).delegate(".selector", "iggridgroupbymodaldialogcontentsrendered", function (evt, ui) {
+            //return browser event
+            evt.originalEvent;
+
+            //	Get a reference to the igGridGroupBy widget that fired the event.
+            ui.owner;
+
+            //	Get a reference to the igGrid widget to which the igGridGroupBy is bound.
+            ui.owner.grid;
+            
+            //	Get a reference to the modal dialog element. This is a jQuery object.
+            ui.modalDialogElement;
+        });
+        
+        //Initialize
+        $(".selector").igGrid({
+            features: [{
+                name: "GroupBy",
+                modalDialogContentsRendered: function (evt, ui) { ... }
+            }]
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="modalDialogContentsRendering" cancel="true">
+      <description>Event fired before the contents of the modal dialog are rendered.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridGroupby widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.</description>
+      <codeSamples><![CDATA[ 
+        //Bind after initialization
+        $(document).delegate(".selector", "iggridgroupbymodaldialogcontentsrendering", function (evt, ui) {
+            //return browser event
+            evt.originalEvent;
+
+            //	Get a reference to the igGridGroupBy widget that fired the event.
+            ui.owner;
+
+            //	Get a reference to the igGrid widget to which the igGridGroupBy is bound.
+            ui.owner.grid;
+            
+            //	Get a reference to the modal dialog element. This is a jQuery object.
+            ui.modalDialogElement;
+        });
+        
+        //Initialize
+        $(".selector").igGrid({
+            features: [{
+                name: "GroupBy",
+                modalDialogContentsRendering: function (evt, ui) { ... }
+            }]
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="modalDialogGroupColumn" cancel="false">
+      <description>Event fired when column in modal dialog is clicked to be grouped.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridGroupby widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.key to get the key of the column to be grouped.<![CDATA[<br/>]]>			Use args.groupedColumns to get a reference to the current groupedColumns<![CDATA[<br/>]]>			Use ui.layout to get the layout of the columns.</description>
+      <codeSamples><![CDATA[ 
+        //Bind after initialization
+        $(document).delegate(".selector", "iggridgroupbymodaldialoggroupcolumn", function (evt, ui) {
+            //return browser event
+            evt.originalEvent;
+
+            //	Get a reference to the igGridGroupBy widget that fired the event.
+            ui.owner;
+
+            //	Get a reference to the igGrid widget to which the igGridGroupBy is bound.
+            ui.owner.grid;
+            
+            //	Get the key of the column to be grouped.
+            ui.key;
+            
+            //	Get a reference to the list of currently grouped columns.
+            ui.groupedColumns;
+            
+            //	Get a reference to the current layout object, if any.
+            ui.layout;
+        });
+        
+        //Initialize
+        $(".selector").igGrid({
+            features: [{
+                name: "GroupBy",
+                modalDialogGroupColumn: function (evt, ui) { ... }
+            }]
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="modalDialogGroupingColumn" cancel="true">
+      <description>Event fired when column in modal dialog is clicked to be grouped.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridGroupby widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.key to get the key of the column to be grouped.<![CDATA[<br/>]]>			Use ui.layout to get the layout of the columns.</description>
+      <codeSamples><![CDATA[ 
+        //Bind after initialization
+        $(document).delegate(".selector", "iggridgroupbymodaldialoggroupingcolumn", function (evt, ui) {
+            //return browser event
+            evt.originalEvent;
+
+            //	Get a reference to the igGridGroupBy widget that fired the event.
+            ui.owner;
+
+            //	Get a reference to the igGrid widget to which the igGridGroupBy is bound.
+            ui.owner.grid;
+            
+            //	Get the key of the column to be grouped.
+            ui.key;
+            
+            //	Get a reference to the current layout object, if any.
+            ui.layout;
+        });
+        
+        //Initialize
+        $(".selector").igGrid({
+            features: [{
+                name: "GroupBy",
+                modalDialogGroupingColumn: function (evt, ui) { ... }
+            }]
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="modalDialogMoving" cancel="false">
+      <description>Event fired every time the groupby dialog changes its position.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridGroupBy widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the Column Chooser element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.originalPosition to get the original position of the groupby dialog div as { top, left } object, relative to the page.<![CDATA[<br/>]]>			Use ui.position to get the current position of the groupby dialog div as { top, left } object, relative to the page.</description>
+      <codeSamples><![CDATA[ 
+        //Bind after initialization
+        $(document).delegate(".selector", "iggridgroupbymodaldialogmoving", function (evt, ui) {
+            //return browser event
+            evt.originalEvent;
+
+            //	Get a reference to the igGridGroupBy widget that fired the event.
+            ui.owner;
+
+            //	Get a reference to the igGrid widget to which the igGridGroupBy is bound.
+            ui.owner.grid;
+            
+            //	Get a reference to the modal dialog element. This is a jQuery object.
+            ui.modalDialogElement;
+            
+            //	Get the original position of the groupby dialog div as { top, left } object, relative to the page.
+            ui.originalPosition;
+            
+            //	Get the current position of the groupby dialog div as { top, left } object, relative to the page.
+            ui.position;
+        });
+        
+        //Initialize
+        $(".selector").igGrid({
+            features: [{
+                name: "GroupBy",
+                modalDialogMoving: function (evt, ui) { ... }
+            }]
+        }); 
+        ]]></codeSamples>
+    </event>
+    <event name="modalDialogOpened" cancel="false">
+      <description>Event fired after the modal dialog is already opened.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridGroupBy widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.</description>
+      <codeSamples><![CDATA[ 
+        //Bind after initialization
+        $(document).delegate(".selector", "iggridgroupbymodaldialogopened", function (evt, ui) {
+            //return browser event
+            evt.originalEvent;
+
+            //	Get a reference to the igGridGroupBy widget that fired the event.
+            ui.owner;
+
+            //	Get a reference to the igGrid widget to which the igGridGroupBy is bound.
+            ui.owner.grid;
+            
+            //	Get a reference to the modal dialog element. This is a jQuery object.
+            ui.modalDialogElement;
+        });
+        
+        //Initialize
+        $(".selector").igGrid({
+            features: [{
+                name: "GroupBy",
+                modalDialogOpened: function (evt, ui) { ... }
+            }]
+        }); 
+      ]]></codeSamples>
+    </event>
+    <event name="modalDialogOpening" cancel="true">
+      <description>Event fired before the modal dialog is opened.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridGroupBy widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.</description>
+      <codeSamples><![CDATA[ 
+        //Bind after initialization
+        $(document).delegate(".selector", "iggridgroupbymodaldialogopening", function (evt, ui) {
+            //return browser event
+            evt.originalEvent;
+
+            //	Get a reference to the igGridGroupBy widget that fired the event.
+            ui.owner;
+
+            //	Get a reference to the igGrid widget to which the igGridGroupBy is bound.
+            ui.owner.grid;
+            
+            //	Get a reference to the modal dialog element. This is a jQuery object.
+            ui.modalDialogElement;
+        });
+        
+        //Initialize
+        $(".selector").igGrid({
+            features: [{
+                name: "GroupBy",
+                modalDialogOpening: function (evt, ui) { ... }
+            }]
+        }); 
+      ]]></codeSamples>
+    </event>
+    <event name="modalDialogSortGroupedColumn" cancel="true">
+      <description>Event fired when column in modal dialog is clicked to be ungrouped.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridGroupby widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.key to get the key of the column to be grouped.<![CDATA[<br/>]]>			Use ui.layout to get the layout of the columns<![CDATA[<br/>]]>			Use ui.isAsc to get whether column should be sorted ascending or descending.</description>
+      <codeSamples><![CDATA[ 
+        //Bind after initialization
+        $(document).delegate(".selector", "iggridgroupbymodaldialogsortgroupecolumn", function (evt, ui) {
+            //return browser event
+            evt.originalEvent;
+
+            //	Get a reference to the igGridGroupBy widget that fired the event.
+            ui.owner;
+
+            //	Get a reference to the igGrid widget to which the igGridGroupBy is bound.
+            ui.owner.grid;
+            
+            //	Get a reference to the modal dialog element. This is a jQuery object.
+            ui.modalDialogElement;
+            
+            //	Get the key of the column to be grouped.
+            ui.key;
+            
+            //	Get a reference to the current layout object, if any.
+            ui.layout;
+            
+            // Get whether column should be sorted ascending or descending.
+            ui.isAsc;
+        });
+        
+        //Initialize
+        $(".selector").igGrid({
+            features: [{
+                name: "GroupBy",
+                modalDialogSortGroupedColumn: function (evt, ui) { ... }
+            }]
+        }); 
+      ]]></codeSamples>
+    </event>
+    <event name="modalDialogUngroupColumn" cancel="false">
+      <description>Event fired when column in modal dialog is clicked to be ungrouped.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridGroupby widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use args.groupedColumns to get a reference to the current groupedColumns<![CDATA[<br/>]]>			Use ui.key to get the key of the column to be grouped.<![CDATA[<br/>]]>			Use ui.layout to get the layout of the columns.</description>
+      <codeSamples><![CDATA[ 
+        //Bind after initialization
+        $(document).delegate(".selector", "iggridgroupbymodaldialogungroupcolumn", function (evt, ui) {
+            //return browser event
+            evt.originalEvent;
+
+            //	Get a reference to the igGridGroupBy widget that fired the event.
+            ui.owner;
+
+            //	Get a reference to the igGrid widget to which the igGridGroupBy is bound.
+            ui.owner.grid;
+            
+            //	Get the key of the column to be grouped.
+            ui.key;
+            
+            //	Get a reference to the list of currently grouped columns.
+            ui.groupedColumns;
+            
+            //	Get a reference to the current layout object, if any.
+            ui.layout;
+        });
+        
+        //Initialize
+        $(".selector").igGrid({
+            features: [{
+                name: "GroupBy",
+                modalDialogUngroupColumn: function (evt, ui) { ... }
+            }]
+        }); 
+      ]]></codeSamples>
+    </event>
+    <event name="modalDialogUngroupingColumn" cancel="true">
+      <description>Event fired when column in modal dialog is clicked to be ungrouped.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridGroupby widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.key to get the key of the column to be grouped.<![CDATA[<br/>]]>			Use ui.layout to get the layout of the columns.</description>
+      <codeSamples><![CDATA[         
+        //Bind after initialization
+        $(document).delegate(".selector", "iggridgroupbymodaldialogungroupingcolumn", function (evt, ui) {
+            //return browser event
+            evt.originalEvent;
+
+            //	Get a reference to the igGridGroupBy widget that fired the event.
+            ui.owner;
+
+            //	Get a reference to the igGrid widget to which the igGridGroupBy is bound.
+            ui.owner.grid;
+            
+            //	Get the key of the column to be grouped.
+            ui.key;
+            
+            //	Get a reference to the current layout object, if any.
+            ui.layout;
+        });
+        
+        //Initialize
+        $(".selector").igGrid({
+            features: [{
+                name: "GroupBy",
+                modalDialogUngroupingColumn: function (evt, ui) { ... }
+            }]
+        });  
+        ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="dialogButtonAsc" value="ui-button ui-corner-all ui-button-icon-only ig-sorting-indicator">Classes which are applied to indicator for ascending sorted columns in the groupby dialog.</class>
+    <class name="dialogButtonAscIcon" value="ui-button-icon-primary ui-icon ui-icon-arrowthick-1-n">Classes which are applied to icon indicator for ascending sorted columns in the groupby dialog.</class>
+    <class name="dialogButtonDesc" value="ui-button ui-corner-all ui-button-icon-only ig-sorting-indicator">Classes which are applied to indicator for descending sorted columns in the groupby dialog.</class>
+    <class name="dialogButtonDescIcon" value="ui-button-icon-primary ui-icon ui-icon-arrowthick-1-s">Classes which are applied to icon indicator for descending sorted columns in the groupby dialog.</class>
+    <class name="dialogButtonsHover" value="ui-state-hover">Classes which are applied to hover state of buttons.</class>
+    <class name="dialogButtonUngroup" value="ui-iggrid-dialog-groupedbuttons ui-button ui-widget ui-state-default ui-corner-all ui-button-icon-only ui-igbutton ui-widget-content ui-igbutton-remove">Classes which are applied to button which ungroup columns in the groupby dialog.</class>
+    <class name="dialogButtonUngroupContainer" value="ui-button-icon-primary ui-icon ui-icon-circle-close">Classes which are applied to container which holds all columns(NOT grouped) in the groupby dialog.</class>
+    <class name="dialogGroupedColumns" value="ui-iggrid-groupby-dialog-groupedcolumns">Classes which are applied to container of grouped columns the groupby dialog.</class>
+    <class name="dialogGroupedColumnTextContainer" value="ui-iggrid-dialog-text">Classes which are applied to column name container for each grouped column in the groupby dialog.</class>
+    <class name="dialogGroupedItem" value="ui-widget-content">Classes which are applied to each of grouped columns in the groupby dialog.</class>
+    <class name="dialogLayoutsDD" value="ui-iggrid-dialog-layouts-dd ui-widget-content ui-corner-all ig-combo-icon-container">Classes which are applied to the container which holds layouts dropdown in the groupby dialog.</class>
+    <class name="dialogLayoutsDDButton" value="ui-icon ui-icon-triangle-1-s ui-iggrid-dialog-layouts-dd-button">Classes which are applied to the layers dropdown button in the groupby dialog.</class>
+    <class name="dialogLayoutsDDField" value="ui-iggrid-dialog-layouts-dd-field">Classes which are applied to the layouts dropdown field in the groupby dialog.</class>
+    <class name="dialogListGroupedColumns" value="ui-iggrid-dialog-list-groupedcolumns">Classes which are applied to the list of grouped columns in the groupby dialog.</class>
+    <class name="dialogListUngroupedColumns" value="ui-iggrid-dialog-list-ungroupedcolumns">Classes which are applied to the list of columns(NOT grouped) in the groupby dialog.</class>
+    <class name="dialogUngroupedColumnsGroupByButton" value="ui-iggrid-dialog-groupby-button">Classes which are applied to groupby button of columns(NOT grouped) in the groupby dialog.</class>
+    <class name="dialogUngroupedColumnsText" value="ui-iggrid-dialog-text">Classes which are applied to each column name container of columns(NOT grouped) in the groupby dialog.</class>
+    <class name="dialogUngroupedItem" value="ui-widget-content">Classes which are applied to each of columns(NOT grouped) in the groupby dialog.</class>
+    <class name="dialogUnroupedColumns" value="ui-iggrid-groupby-dialog-ungroupedcolumns">Classes which are applied to container of columns which are not grouped the groupby dialog.</class>
+    <class name="dragMarkup" value="ui-iggrid-dragmarkup">Classes applied to the markup that's being dragged.</class>
+    <class name="dropDownLayoutsContainer" value="ui-iggrid-featurechooser-dropdown-dialog ui-widget ui-widget-content ui-corner-all">Classes which are applied to the container which holds layouts tree in the groupby dialog.</class>
+    <class name="expandHeaderCellGroupBy" value="ui-iggrid-header ui-widget-header">Classes applied to the special group by cell rendered in the header (the small empty first cell).</class>
+    <class name="featureChooserIconClass" value="ui-icon ui-iggrid-icon-groupby">Classes which are applied to the feature chooser groupby item.</class>
+    <class name="footerExtraCell" value="ui-widget-content ui-iggrid-footerextracell">Classes which are applied to the extra rendered cell in the footer.</class>
+    <class name="groupByArea" value="ui-iggrid-groupbyarea">Classes applied to the group by area, where column headers can be dropped.</class>
+    <class name="groupByAreaDropHover" value="ui-iggrid-groupbyareahover">Class applied when we are dragging a label and we are over a groupby area, before it's dropped.</class>
+    <class name="groupByAreaText" value="ui-iggrid-groupbyareatext">Classes applied to the text container in the group by area.</class>
+    <class name="groupByExpandCellCollapsed" value="ui-icon ui-iggrid-expandbutton ui-icon-plus">Classes applied to the group by expander span element, when the group row is collapsed.</class>
+    <class name="groupByExpandCellExpanded" value="ui-icon ui-iggrid-expandbutton ui-iggrid-expandbuttonexpanded ui-icon-minus">Classes applied to the group by expander span element, when the group row is expanded.</class>
+    <class name="groupByExpandColumn" value="ui-iggrid-expandcolumn">Classes applied to the groupBy expander TD cell.</class>
+    <class name="groupByLastEmptyCell" value="ui-iggrid-last-emptycell">Classes which are added to the last empty cell before expander cell.</class>
+    <class name="groupByRemoveButton" value="ui-icon ui-icon-circle-close ui-iggrid-groupbyremovebutton">Classses applied to the remove button that appears for every column label that's dropped in the groupBy area. The button appears on hover.</class>
+    <class name="groupedColumnLabel" value="ui-iggrid-groupedcolumnlabel ui-state-default">Classes applied to the LI which is rendered in the groupBy area, when a column header is dropped there.</class>
+    <class name="groupedColumnLabelRightEdge" value="ui-iggrid-groupbylabelrightedge">Classes applied to the right edge of a groupBy column label, when it's in the middle of the bread-crumb.</class>
+    <class name="groupedColumnLabelRightEdgeEnd" value="ui-iggrid-groupbylabelrightedgeend">Classes applied to the right edge of the groupBy area bread-crumb labels, when there are no more labels to the right. so that it appears as triangle.</class>
+    <class name="groupedColumnLabelText" value="ui-iggrid-groupedcolumnlabeltext">Classes applied to the text in the group by label.</class>
+    <class name="groupedColumnLayoutLabel" value="ui-iggrid-groupbylayoutlabel">Classes apppled to the text container, which specifies the columnLayout name in front of the groupBy column label, in case the grid is hierarchical.</class>
+    <class name="groupedRow" value="ui-iggrid-groupedrow">Classes applied to every group row TR.</class>
+    <class name="headerExtraCell" value="ui-iggrid-expandheadercellgb">Classes which are applied to the extra rendered cell in the header.</class>
+    <class name="modalDialogLayoutsContainer" value="ui-iggrid-groupby-dialog-layoutscontainer">Classes which are applied to the layouts container in the groupby dialog.</class>
+    <class name="modalDialogTreeContainer" value="ui-iggrid-groupby-dialog-tree">Classes which are applied to the container of layout tree in groupby dialog.</class>
+    <class name="nonGroupRowEmptyCell" value="ui-iggrid-nongrouprowemptycell">Classes applied to every cell that's rendered in front of a data cell, which is not a grouped row. this is necessary so that data rows and grouped rows align well.</class>
+  </classes>
+  <methods>
+    <method name="checkColumnIsGrouped">
+      <description>Check whether column with specified key and layout is grouped.</description>
+      <codeSamples><![CDATA[ $(".selector").igGridGroupBy("checkColumnIsGrouped", "ProductID", "Product"); ]]></codeSamples>
+      <param name="key" type="string" optional="false">			key of the column.</param>
+      <param name="layout" type="string" optional="false">			layout name.</param>
+    </method>
+    <method name="closeDropDown">
+      <description>Close layouts dropdown.</description>
+      <codeSamples><![CDATA[ $(".selector").igGridGroupBy("closeDropDown"); ]]></codeSamples>
+    </method>
+    <method name="closeGroupByDialog">
+      <description>Close groupby modal dialog.</description>
+      <codeSamples><![CDATA[ $(".selector").igGridGroupBy("closeGroupByDialog"); ]]></codeSamples>
+    </method>
+    <method name="collapse">
+      <description>
+      </description>
+      <codeSamples>
+				<![CDATA[ 
+				var groupRows = $(".selector").find("tr[data-grouprow]");
+			  groupRows.each(function() {
+				  $(".selector").igGridGroupBy("collapse", $(this).attr("data-id"));
+			  });
+			]]></codeSamples>
+      <param name="rowId" type="object" optional="false">
+      </param>
+    </method>
+    <method name="destroy">
+      <description>Destroys the group by feature object.</description>
+      <codeSamples><![CDATA[ 
+        $(".selector").igGridGroupBy("destroy");
+      ]]></codeSamples>
+    </method>
+    <method name="expand">
+      <description>
+      </description>
+      <codeSamples>
+				<![CDATA[ 
+				var groupRows = $(".selector").find("tr[data-grouprow]");
+			  groupRows.each(function() {
+				  $(".selector").igGridGroupBy("expand", $(this).attr("data-id"));
+			  });
+			]]></codeSamples>
+      <param name="rowId" type="object" optional="false">
+      </param>
+    </method>
+    <method name="getGroupedData">
+      <description>Get grouped data by value for the specific column. NOTE: Before calling this function the data(that is passed as an argument) should be sorted by colKey.</description>
+      <codeSamples>
+        <![CDATA[ 
+      // Sort the data in the grid's data source
+      var ds = $(".selector").data("igGrid").dataSource, records;
+      ds.sort([{fieldName: "MakeFlag"}], "asc");
+      
+      // Get all the records that have MakeFlag=true
+      records = $(".selector").igGridGroupBy("getGroupedData", ds.dataView(), "MakeFlag", true);
+      ]]></codeSamples>
+      <param name="data" type="array" optional="false">			key of the column for which to be applied grouping.</param>
+      <param name="colKey" type="string" optional="false">			value of the column by which to be applied grouping.</param>
+      <param name="idval" type="object" optional="false">			groupby column setting(taken from private function _settingFromKey).</param>
+      <returns returnType="array">			returns array of grouped data records.</returns>
+    </method>
+    <method name="groupByColumn">
+      <description>Groups by a column.</description>
+      <codeSamples><![CDATA[ 
+        $(".selector").igGridGroupBy("groupByColumn", "columnKey", "layout");
+      ]]></codeSamples>
+      <param name="key" type="string" optional="false">			Column Key - group by the column with the specified key.</param>
+      <param name="layout" type="string" optional="true">			layout is an optional parameter. if set it means the grouped column is not in the root level but is a child layout column.</param>
+      <param name="sortingDirection" type="object" optional="true">			if not set it is taken from option defaultSortingDirection.</param>
+    </method>
+    <method name="groupByColumns">
+      <description>Adds a column to the group by columns list, executes the group by operation and updates the view.</description>
+      <codeSamples><![CDATA[ 
+        var groupedColumns = $(".selector").igGridGroupBy("groupByColumns"); 
+      ]]></codeSamples>
+      <returns returnType="object">			returns the currently grouped columns collection.</returns>
+    </method>
+    <method name="openDropDown">
+      <description>Open layouts dropdown.</description>
+      <codeSamples><![CDATA[ $(".selector").igGridGroupBy("openDropDown"); ]]></codeSamples>
+    </method>
+    <method name="openGroupByDialog">
+      <description>Open groupby modal dialog.</description>
+      <codeSamples><![CDATA[ $(".selector").igGridGroupBy("openGroupByDialog"); ]]></codeSamples>
+    </method>
+    <method name="renderGroupByModalDialog">
+      <description>Render groupby modal dialog and its content.</description>
+      <codeSamples><![CDATA[ $(".selector").igGridGroupBy("renderGroupByModalDialog"); ]]></codeSamples>
+    </method>
+    <method name="ungroupAll">
+      <description>Clears the group by columns list and updates the view.</description>
+      <codeSamples><![CDATA[
+		    $(".selector").igGridGroupBy("ungroupAll");
+	    ]]></codeSamples>
+    </method>
+    <method name="ungroupByColumn">
+      <description>Removes the specified column from the group by columns list, executes the group by operation and updates the view.</description>
+      <codeSamples><![CDATA[ 
+        $(".selector").igGridGroupBy("ungroupByColumn", "columnKey", "layout");
+      ]]></codeSamples>
+      <param name="key" type="string" optional="false">			Column Key - ungroup by the column with the specified key.</param>
+      <param name="layout" type="string" optional="true">			Layout is an optional parameter. If set it means the grouped column is not in the root level but is a child layout column.</param>
+    </method>
+  </methods>
+</widget>

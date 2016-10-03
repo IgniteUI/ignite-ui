@@ -1,0 +1,1573 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.PrintOptions" version="">
+  <overview>
+    <description>Class which exposes the various print options available for a worksheet which can be saved with both a 
+    worksheet and a custom view.</description>
+    <remarks><![CDATA[<p class="body">
+    This class provides a way to control how a worksheet is printed.
+    </p>]]></remarks>
+    <seealsos>
+      <seealso type="ig.excel.Worksheet" method="printOptions" />
+      <seealso type="ig.excel.CustomView" method="getPrintOptions" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="alignHeadersAndFootersWithMargins" overloadId="0">
+      <description>Gets the value indicating whether to align header and footer margins with page margins.</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="header" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="footer" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="headerMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="footerMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="leftMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="rightMargin" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="alignHeadersAndFootersWithMargins" overloadId="1">
+      <description>Sets the value indicating whether to align header and footer margins with page margins.</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="header" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="footer" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="headerMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="footerMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="leftMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="rightMargin" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+    </method>
+    <method name="bottomMargin" overloadId="0">
+      <description>Gets the margin at the bottom of each printed page of the worksheet, specified in inches.</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="footerMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="headerMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="leftMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="rightMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="topMargin" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">The assigned value is outside the valid margin range of 0 and 100 inches.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The margin at the bottom of each printed page of the worksheet, specified in inches.</returns>
+    </method>
+    <method name="bottomMargin" overloadId="1">
+      <description>Sets the margin at the bottom of each printed page of the worksheet, specified in inches.</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="footerMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="headerMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="leftMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="rightMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="topMargin" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">The assigned value is outside the valid margin range of 0 and 100 inches.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">The margin at the bottom of each printed page of the worksheet, specified in inches.</returns>
+    </method>
+    <method name="centerHorizontally" overloadId="0">
+      <description>Gets the value indicating whether the printed pages should be centered horizontally.</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="centerVertically" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">The value indicating whether the printed pages should be centered horizontally.</returns>
+    </method>
+    <method name="centerHorizontally" overloadId="1">
+      <description>Sets the value indicating whether the printed pages should be centered horizontally.</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="centerVertically" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+      <returns returnType="boolean">The value indicating whether the printed pages should be centered horizontally.</returns>
+    </method>
+    <method name="centerVertically" overloadId="0">
+      <description>Gets the value indicating whether the printed pages should be centered vertically.</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="centerHorizontally" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">The value indicating whether the printed pages should be centered vertically.</returns>
+    </method>
+    <method name="centerVertically" overloadId="1">
+      <description>Sets the value indicating whether the printed pages should be centered vertically.</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="centerHorizontally" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+      <returns returnType="boolean">The value indicating whether the printed pages should be centered vertically.</returns>
+    </method>
+    <method name="clearPageBreaks">
+      <description><![CDATA[Clears all page breaks from the <a href="ig.excel.PrintOptions.html">PrintOptions</a>.]]></description>
+      <seealsos>
+        <seealso type="ig.excel.PageBreakCollection`1" method="clear" />
+        <seealso type="ig.excel.PageBreakCollection`1" method="remove" />
+        <seealso type="ig.excel.PageBreakCollection`1" method="removeAt" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="columnsToRepeatAtLeft" overloadId="0">
+      <description>Gets the range of columns which should be printed on every page.</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="rowsToRepeatAtTop" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException"><![CDATA[Occurs when the value specified is not null and its <seealso cref="P:Infragistics.Documents.Excel.RepeatTitleRange.EndIndex"/> value is greater than or equal 
+    to the number of columns in the <a href="ig.excel.Worksheet.html">Worksheet</a>.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="columnsToRepeatAtLeft" overloadId="1">
+      <description>Sets the range of columns which should be printed on every page.</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="rowsToRepeatAtTop" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException"><![CDATA[Occurs when the value specified is not null and its <seealso cref="P:Infragistics.Documents.Excel.RepeatTitleRange.EndIndex"/> value is greater than or equal 
+    to the number of columns in the <a href="ig.excel.Worksheet.html">Worksheet</a>.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.RepeatTitleRange" optional="false">
+      </param>
+    </method>
+    <method name="draftQuality" overloadId="0">
+      <description>Gets the value indicating whether the printed pages should be printed using draft quality.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">The value indicating whether the printed pages should be printed using draft quality.</returns>
+    </method>
+    <method name="draftQuality" overloadId="1">
+      <description>Sets the value indicating whether the printed pages should be printed using draft quality.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+      <returns returnType="boolean">The value indicating whether the printed pages should be printed using draft quality.</returns>
+    </method>
+    <method name="footer" overloadId="0">
+      <description>Gets the footer for each page of the printed worksheet.</description>
+      <remarks><![CDATA[<p class="body">
+    The '&' character in the header and footer is a special character. Depending on what is after it, 
+    the formatting of the text can be controlled or dynamic text can be inserted. Below is a list of 
+    the available commands:
+    <list type="table">
+    	<listheader>
+    		<term>Section commands</term>
+    	</listheader>
+    	<item>
+    		<term>&L</term>
+    		<description>
+    			The following text will appear in the left section. The formatting of new sections is 
+    			always the default formatting, regardless of the formatting of the previous section.
+    		</description>
+    	</item>
+    	<item>
+    		<term>&C</term>
+    		<description>
+    			The following text will appear in the center section. The formatting of new sections is 
+    			always the default formatting, regardless of the formatting of the previous section.
+    		</description>
+    	</item>
+    	<item>
+    		<term>&R</term>
+    		<description>
+    			The following text will appear in the right section. The formatting of new sections is 
+    			always the default formatting, regardless of the formatting of the previous section.
+    		</description>
+    	</item>
+    </list>
+    <list type="table">
+    	<listheader>
+    		<term>Replacement commands</term>
+    	</listheader>
+    	<item>
+    		<term>&&</term>
+    		<description>Insert the '&' character.</description>
+    	</item>
+    	<item>
+    		<term>&A</term>
+    		<description>Insert the current worksheet name.</description>
+    	</item>
+    	<item>
+    		<term>&D</term>
+    		<description>Insert the current date.</description>
+    	</item>
+    	<item>
+    		<term>&F</term>
+    		<description>Insert the current file name.</description>
+    	</item>
+    	<item>
+    		<term>&G</term>
+    		<description>Insert an image (<b>Note:</b> This command is currently not supported).</description>
+    	</item>
+    	<item>
+    		<term>&N</term>
+    		<description>Insert the  number of pages the worksheet will need to print.</description>
+    	</item>
+    	<item>
+    		<term>&P</term>
+    		<description>Insert the current page number.</description>
+    	</item>
+    	<item>
+    		<term>&T</term>
+    		<description>Insert the current time.</description>
+    	</item>
+    	<item>
+    		<term>&Z</term>
+    		<description>Insert the current file path (without the file name).</description>
+    	</item>
+    </list>
+    <list type="table">
+    	<listheader>
+    		<term>Formatting commands</term>
+    	</listheader>
+    	<item>
+    		<term>&B</term>
+    		<description>Toggle bold.</description>
+    	</item>
+    	<item>
+    		<term>&E</term>
+    		<description>Toggle double underlining.</description>
+    	</item>
+    	<item>
+    		<term>&I</term>
+    		<description>Toggle italics.</description>
+    	</item>
+    	<item>
+    		<term>&S</term>
+    		<description>Toggle strikethrough.</description>
+    	</item>
+    	<item>
+    		<term>&U</term>
+    		<description>Toggle underlining.</description>
+    	</item>
+    	<item>
+    		<term>&X</term>
+    		<description>Toggle superscript.</description>
+    	</item>
+    	<item>
+    		<term>&Y</term>
+    		<description>Toggle subscript.</description>
+    	</item>
+    	<item>
+    		<term>&<FontSize></term>
+    		<description>
+    			Sets a new font size for the following text. The size is expressed as a positive integer. 
+    			If a number is to follow this command in the header, it must be separated by a space.
+    		</description>
+    	</item>
+    	<item>
+    		<term>&"<FontName>"</term>
+    		<description>
+    			Sets a new font for the following text. If the font name is not recognized, the default 
+    			font will be used.
+    		</description>
+    	</item>
+    	<item>
+    		<term>&"<FontName>,<FontStyle>"</term>
+    		<description>
+    			Sets the new font and font style for the following text. The font style is usually "Regular", 
+    			"Bold", "Italic", or "Bold Italic", but	can be other styles depending on the font. The 
+    			available font styles can be seen in the font dialog when a font is selected.
+    		</description>
+    	</item>
+    </list>
+    </p>
+    <p class="body">
+    The header or footer string could look like this: &L&"Arial,Bold"&D&CPage &P of 
+    &N on &A&R&14&F.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="header" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="footerMargin" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">The footer for each page of the worksheet.</returns>
+    </method>
+    <method name="footer" overloadId="1">
+      <description>Sets the footer for each page of the printed worksheet.</description>
+      <remarks><![CDATA[<p class="body">
+    The '&' character in the header and footer is a special character. Depending on what is after it, 
+    the formatting of the text can be controlled or dynamic text can be inserted. Below is a list of 
+    the available commands:
+    <list type="table">
+    	<listheader>
+    		<term>Section commands</term>
+    	</listheader>
+    	<item>
+    		<term>&L</term>
+    		<description>
+    			The following text will appear in the left section. The formatting of new sections is 
+    			always the default formatting, regardless of the formatting of the previous section.
+    		</description>
+    	</item>
+    	<item>
+    		<term>&C</term>
+    		<description>
+    			The following text will appear in the center section. The formatting of new sections is 
+    			always the default formatting, regardless of the formatting of the previous section.
+    		</description>
+    	</item>
+    	<item>
+    		<term>&R</term>
+    		<description>
+    			The following text will appear in the right section. The formatting of new sections is 
+    			always the default formatting, regardless of the formatting of the previous section.
+    		</description>
+    	</item>
+    </list>
+    <list type="table">
+    	<listheader>
+    		<term>Replacement commands</term>
+    	</listheader>
+    	<item>
+    		<term>&&</term>
+    		<description>Insert the '&' character.</description>
+    	</item>
+    	<item>
+    		<term>&A</term>
+    		<description>Insert the current worksheet name.</description>
+    	</item>
+    	<item>
+    		<term>&D</term>
+    		<description>Insert the current date.</description>
+    	</item>
+    	<item>
+    		<term>&F</term>
+    		<description>Insert the current file name.</description>
+    	</item>
+    	<item>
+    		<term>&G</term>
+    		<description>Insert an image (<b>Note:</b> This command is currently not supported).</description>
+    	</item>
+    	<item>
+    		<term>&N</term>
+    		<description>Insert the  number of pages the worksheet will need to print.</description>
+    	</item>
+    	<item>
+    		<term>&P</term>
+    		<description>Insert the current page number.</description>
+    	</item>
+    	<item>
+    		<term>&T</term>
+    		<description>Insert the current time.</description>
+    	</item>
+    	<item>
+    		<term>&Z</term>
+    		<description>Insert the current file path (without the file name).</description>
+    	</item>
+    </list>
+    <list type="table">
+    	<listheader>
+    		<term>Formatting commands</term>
+    	</listheader>
+    	<item>
+    		<term>&B</term>
+    		<description>Toggle bold.</description>
+    	</item>
+    	<item>
+    		<term>&E</term>
+    		<description>Toggle double underlining.</description>
+    	</item>
+    	<item>
+    		<term>&I</term>
+    		<description>Toggle italics.</description>
+    	</item>
+    	<item>
+    		<term>&S</term>
+    		<description>Toggle strikethrough.</description>
+    	</item>
+    	<item>
+    		<term>&U</term>
+    		<description>Toggle underlining.</description>
+    	</item>
+    	<item>
+    		<term>&X</term>
+    		<description>Toggle superscript.</description>
+    	</item>
+    	<item>
+    		<term>&Y</term>
+    		<description>Toggle subscript.</description>
+    	</item>
+    	<item>
+    		<term>&<FontSize></term>
+    		<description>
+    			Sets a new font size for the following text. The size is expressed as a positive integer. 
+    			If a number is to follow this command in the header, it must be separated by a space.
+    		</description>
+    	</item>
+    	<item>
+    		<term>&"<FontName>"</term>
+    		<description>
+    			Sets a new font for the following text. If the font name is not recognized, the default 
+    			font will be used.
+    		</description>
+    	</item>
+    	<item>
+    		<term>&"<FontName>,<FontStyle>"</term>
+    		<description>
+    			Sets the new font and font style for the following text. The font style is usually "Regular", 
+    			"Bold", "Italic", or "Bold Italic", but	can be other styles depending on the font. The 
+    			available font styles can be seen in the font dialog when a font is selected.
+    		</description>
+    	</item>
+    </list>
+    </p>
+    <p class="body">
+    The header or footer string could look like this: &L&"Arial,Bold"&D&CPage &P of 
+    &N on &A&R&14&F.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="header" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="footerMargin" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+      </param>
+      <returns returnType="string">The footer for each page of the worksheet.</returns>
+    </method>
+    <method name="footerMargin" overloadId="0">
+      <description>Gets the footer margin for each printed page of the worksheet, specified in inches.</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="footer" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="bottomMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="headerMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="leftMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="rightMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="topMargin" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">The assigned value is outside the valid margin range of 0 and 100 inches.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The footer margin for each printed page of the worksheet, specified in inches.</returns>
+    </method>
+    <method name="footerMargin" overloadId="1">
+      <description>Sets the footer margin for each printed page of the worksheet, specified in inches.</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="footer" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="bottomMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="headerMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="leftMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="rightMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="topMargin" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">The assigned value is outside the valid margin range of 0 and 100 inches.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">The footer margin for each printed page of the worksheet, specified in inches.</returns>
+    </method>
+    <method name="header" overloadId="0">
+      <description>Gets the header for each page of the printed worksheet.</description>
+      <remarks><![CDATA[<p class="body">
+    The '&' character in the header and footer is a special character. Depending on what is after it, 
+    the formatting of the text can be controlled or dynamic text can be inserted. Below is a list of 
+    the available commands:
+    <list type="table">
+    	<listheader>
+    		<term>Section commands</term>
+    	</listheader>
+    	<item>
+    		<term>&L</term>
+    		<description>
+    			The following text will appear in the left section. The formatting of new sections is 
+    			always the default formatting, regardless of the formatting of the previous section.
+    		</description>
+    	</item>
+    	<item>
+    		<term>&C</term>
+    		<description>
+    			The following text will appear in the center section. The formatting of new sections is 
+    			always the default formatting, regardless of the formatting of the previous section.
+    		</description>
+    	</item>
+    	<item>
+    		<term>&R</term>
+    		<description>
+    			The following text will appear in the right section. The formatting of new sections is 
+    			always the default formatting, regardless of the formatting of the previous section.
+    		</description>
+    	</item>
+    </list>
+    <list type="table">
+    	<listheader>
+    		<term>Replacement commands</term>
+    	</listheader>
+    	<item>
+    		<term>&&</term>
+    		<description>Insert the '&' character.</description>
+    	</item>
+    	<item>
+    		<term>&A</term>
+    		<description>Insert the current worksheet name.</description>
+    	</item>
+    	<item>
+    		<term>&D</term>
+    		<description>Insert the current date.</description>
+    	</item>
+    	<item>
+    		<term>&F</term>
+    		<description>Insert the current file name.</description>
+    	</item>
+    	<item>
+    		<term>&G</term>
+    		<description>Insert an image (<b>Note:</b> This command is currently not supported).</description>
+    	</item>
+    	<item>
+    		<term>&N</term>
+    		<description>Insert the  number of pages the worksheet will need to print.</description>
+    	</item>
+    	<item>
+    		<term>&P</term>
+    		<description>Insert the current page number.</description>
+    	</item>
+    	<item>
+    		<term>&T</term>
+    		<description>Insert the current time.</description>
+    	</item>
+    	<item>
+    		<term>&Z</term>
+    		<description>Insert the current file path (without the file name).</description>
+    	</item>
+    </list>
+    <list type="table">
+    	<listheader>
+    		<term>Formatting commands</term>
+    	</listheader>
+    	<item>
+    		<term>&B</term>
+    		<description>Toggle bold.</description>
+    	</item>
+    	<item>
+    		<term>&E</term>
+    		<description>Toggle double underlining.</description>
+    	</item>
+    	<item>
+    		<term>&I</term>
+    		<description>Toggle italics.</description>
+    	</item>
+    	<item>
+    		<term>&S</term>
+    		<description>Toggle strikethrough.</description>
+    	</item>
+    	<item>
+    		<term>&U</term>
+    		<description>Toggle underlining.</description>
+    	</item>
+    	<item>
+    		<term>&X</term>
+    		<description>Toggle superscript.</description>
+    	</item>
+    	<item>
+    		<term>&Y</term>
+    		<description>Toggle subscript.</description>
+    	</item>
+    	<item>
+    		<term>&<FontSize></term>
+    		<description>
+    			Sets a new font size for the following text. The size is expressed as a positive integer. 
+    			If a number is to follow this command in the header, it must be separated by a space.
+    		</description>
+    	</item>
+    	<item>
+    		<term>&"<FontName>"</term>
+    		<description>
+    			Sets a new font for the following text. If the font name is not recognized, the default 
+    			font will be used.
+    		</description>
+    	</item>
+    	<item>
+    		<term>&"<FontName>,<FontStyle>"</term>
+    		<description>
+    			Sets the new font and font style for the following text. The font style is usually "Regular", 
+    			"Bold", "Italic", or "Bold Italic", but	can be other styles depending on the font. The 
+    			available font styles can be seen in the font dialog when a font is selected.
+    		</description>
+    	</item>
+    </list>
+    </p>
+    <p class="body">
+    The header or footer string could look like this: &L&"Arial,Bold"&D&CPage &P of 
+    &N on &A&R&14&F.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="footer" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="headerMargin" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">The header for each page of the worksheet.</returns>
+    </method>
+    <method name="header" overloadId="1">
+      <description>Sets the header for each page of the printed worksheet.</description>
+      <remarks><![CDATA[<p class="body">
+    The '&' character in the header and footer is a special character. Depending on what is after it, 
+    the formatting of the text can be controlled or dynamic text can be inserted. Below is a list of 
+    the available commands:
+    <list type="table">
+    	<listheader>
+    		<term>Section commands</term>
+    	</listheader>
+    	<item>
+    		<term>&L</term>
+    		<description>
+    			The following text will appear in the left section. The formatting of new sections is 
+    			always the default formatting, regardless of the formatting of the previous section.
+    		</description>
+    	</item>
+    	<item>
+    		<term>&C</term>
+    		<description>
+    			The following text will appear in the center section. The formatting of new sections is 
+    			always the default formatting, regardless of the formatting of the previous section.
+    		</description>
+    	</item>
+    	<item>
+    		<term>&R</term>
+    		<description>
+    			The following text will appear in the right section. The formatting of new sections is 
+    			always the default formatting, regardless of the formatting of the previous section.
+    		</description>
+    	</item>
+    </list>
+    <list type="table">
+    	<listheader>
+    		<term>Replacement commands</term>
+    	</listheader>
+    	<item>
+    		<term>&&</term>
+    		<description>Insert the '&' character.</description>
+    	</item>
+    	<item>
+    		<term>&A</term>
+    		<description>Insert the current worksheet name.</description>
+    	</item>
+    	<item>
+    		<term>&D</term>
+    		<description>Insert the current date.</description>
+    	</item>
+    	<item>
+    		<term>&F</term>
+    		<description>Insert the current file name.</description>
+    	</item>
+    	<item>
+    		<term>&G</term>
+    		<description>Insert an image (<b>Note:</b> This command is currently not supported).</description>
+    	</item>
+    	<item>
+    		<term>&N</term>
+    		<description>Insert the  number of pages the worksheet will need to print.</description>
+    	</item>
+    	<item>
+    		<term>&P</term>
+    		<description>Insert the current page number.</description>
+    	</item>
+    	<item>
+    		<term>&T</term>
+    		<description>Insert the current time.</description>
+    	</item>
+    	<item>
+    		<term>&Z</term>
+    		<description>Insert the current file path (without the file name).</description>
+    	</item>
+    </list>
+    <list type="table">
+    	<listheader>
+    		<term>Formatting commands</term>
+    	</listheader>
+    	<item>
+    		<term>&B</term>
+    		<description>Toggle bold.</description>
+    	</item>
+    	<item>
+    		<term>&E</term>
+    		<description>Toggle double underlining.</description>
+    	</item>
+    	<item>
+    		<term>&I</term>
+    		<description>Toggle italics.</description>
+    	</item>
+    	<item>
+    		<term>&S</term>
+    		<description>Toggle strikethrough.</description>
+    	</item>
+    	<item>
+    		<term>&U</term>
+    		<description>Toggle underlining.</description>
+    	</item>
+    	<item>
+    		<term>&X</term>
+    		<description>Toggle superscript.</description>
+    	</item>
+    	<item>
+    		<term>&Y</term>
+    		<description>Toggle subscript.</description>
+    	</item>
+    	<item>
+    		<term>&<FontSize></term>
+    		<description>
+    			Sets a new font size for the following text. The size is expressed as a positive integer. 
+    			If a number is to follow this command in the header, it must be separated by a space.
+    		</description>
+    	</item>
+    	<item>
+    		<term>&"<FontName>"</term>
+    		<description>
+    			Sets a new font for the following text. If the font name is not recognized, the default 
+    			font will be used.
+    		</description>
+    	</item>
+    	<item>
+    		<term>&"<FontName>,<FontStyle>"</term>
+    		<description>
+    			Sets the new font and font style for the following text. The font style is usually "Regular", 
+    			"Bold", "Italic", or "Bold Italic", but	can be other styles depending on the font. The 
+    			available font styles can be seen in the font dialog when a font is selected.
+    		</description>
+    	</item>
+    </list>
+    </p>
+    <p class="body">
+    The header or footer string could look like this: &L&"Arial,Bold"&D&CPage &P of 
+    &N on &A&R&14&F.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="footer" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="headerMargin" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+      </param>
+      <returns returnType="string">The header for each page of the worksheet.</returns>
+    </method>
+    <method name="headerMargin" overloadId="0">
+      <description>Gets the header margin for each printed page of the worksheet, specified in inches.</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="header" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="bottomMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="footerMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="leftMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="rightMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="topMargin" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">The assigned value is outside the valid margin range of 0 and 100 inches.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The header margin for each printed page of the worksheet, specified in inches.</returns>
+    </method>
+    <method name="headerMargin" overloadId="1">
+      <description>Sets the header margin for each printed page of the worksheet, specified in inches.</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="header" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="bottomMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="footerMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="leftMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="rightMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="topMargin" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">The assigned value is outside the valid margin range of 0 and 100 inches.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">The header margin for each printed page of the worksheet, specified in inches.</returns>
+    </method>
+    <method name="horizontalPageBreaks" overloadId="0">
+      <description><![CDATA[Gets the collection of horizontal page breaks in the <a href="ig.excel.Worksheet.html">Worksheet</a>.]]></description>
+      <seealsos>
+        <seealso type="ig.excel.HorizontalPageBreak" />
+        <seealso type="ig.excel.PrintOptions" method="clearPageBreaks" />
+        <seealso type="ig.excel.PrintOptions" method="insertPageBreak" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="insertPageBreak" overloadId="1" />
+        <seealso type="ig.excel.PrintOptions" method="insertPageBreak" overloadId="2" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="horizontalPageBreaks" overloadId="1">
+      <description>Gets the page break at the specified index.</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[Occurs when index is less than 0 or greater than of equal to <a href="ig.excel.PageBreakCollection`1.html#methods:count">PageBreakCollection`1.count</a>.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">The index of the page break to get.</param>
+      <returns returnType="ig.excel.HorizontalPageBreak"><![CDATA[A <a href="ig.excel.PageBreak.html">PageBreak</a>-derived instance.]]></returns>
+    </method>
+    <method name="insertPageBreak" overloadId="0">
+      <description>Inserts a horizontal and/or vertical page break before the specified cell.</description>
+      <remarks><![CDATA[<p class="body">
+    If the cell is not contained in one of the print areas in the <a href="ig.excel.PrintOptions.html#methods:printAreas.0">PrintOptions.printAreas</a> collection, the page breaks added will be as follows:
+    If the cell is at the top-left corner of the <a href="ig.excel.Worksheet.html">Worksheet</a>, an exception will be thrown. If the cell is on the left edge of the 
+    Worksheet, a horizontal page break will be inserted above the cell. If the cell is on the top edge of the Worksheet, a vertical page break 
+    will be inserted to the left of the cell. If the cell is anywhere else in the Worksheet, a horizontal page break will be inserted above the 
+    cell and a vertical page break will be inserted to the left of the cell.
+    </p>
+    <p class="body">
+    If the cell is contained in one of the print areas in the <a href="ig.excel.PrintOptions.html#methods:printAreas.0">PrintOptions.printAreas</a> collection, the page breaks added will be as follows:
+    If the cell is at the top-left corner of the print area, no page breaks will be inserted. If the cell is on the left edge of the print area, 
+    a horizontal page break will be inserted above the cell. If the cell is on the top edge of the print area, a vertical page break will be 
+    inserted to the left of the cell. If the cell is anywhere else in the print area, a horizontal page break will be inserted above the cell
+    and a vertical page break will be inserted to the left of the cell.
+    </p>
+    <p class="body">
+    When page breaks are inserted in a print area, they will only extend to the edges of the print area.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="horizontalPageBreaks" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="verticalPageBreaks" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="clearPageBreaks" />
+        <seealso type="ig.excel.PrintOptions" method="insertPageBreak" overloadId="1" />
+        <seealso type="ig.excel.PrintOptions" method="insertPageBreak" overloadId="2" />
+        <seealso type="ig.excel.PrintOptions" method="printAreas" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">Occurs when cell is null.</exception>
+        <exception name="ig.ArgumentException"><![CDATA[Occurs when cell is at the top-left corner of the <a href="ig.excel.Worksheet.html">Worksheet</a>.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="cell" type="ig.excel.WorksheetCell" optional="false">The cell at which to insert the page break(s).</param>
+    </method>
+    <method name="insertPageBreak" overloadId="1">
+      <description>Inserts a vertical page break to the left of the specified column.</description>
+      <remarks><![CDATA[<p class="body">
+    If the column is not contained in one of the print areas in the <a href="ig.excel.PrintOptions.html#methods:printAreas.0">PrintOptions.printAreas</a> collection, the page breaks added will be as follows:
+    If the column is at the left edge of the <a href="ig.excel.Worksheet.html">Worksheet</a>, an exception will be thrown. If the column is anywhere else in the Worksheet, 
+    a vertical page break will be inserted to the left of the column.
+    </p>
+    <p class="body">
+    If the column is contained in one of the print areas in the <a href="ig.excel.PrintOptions.html#methods:printAreas.0">PrintOptions.printAreas</a> collection, the page breaks added will be as follows:
+    If the column is at the left edge of the print area, no page break will be inserted. If the column is anywhere else in the print area, a 
+    vertical page break will be inserted to the left of the column.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="verticalPageBreaks" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="clearPageBreaks" />
+        <seealso type="ig.excel.PrintOptions" method="insertPageBreak" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="insertPageBreak" overloadId="2" />
+        <seealso type="ig.excel.PrintOptions" method="printAreas" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">Occurs when column is null.</exception>
+        <exception name="ig.ArgumentException"><![CDATA[Occurs when column is at the left edge of the <a href="ig.excel.Worksheet.html">Worksheet</a>.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="column" type="ig.excel.WorksheetColumn" optional="false">The column at which to insert the page break.</param>
+    </method>
+    <method name="insertPageBreak" overloadId="2">
+      <description>Inserts a horizontal page break above the specified row.</description>
+      <remarks><![CDATA[<p class="body">
+    If the row is not contained in one of the print areas in the <a href="ig.excel.PrintOptions.html#methods:printAreas.0">PrintOptions.printAreas</a> collection, the page breaks added will be as follows:
+    If the row is at the top edge of the <a href="ig.excel.Worksheet.html">Worksheet</a>, an exception will be thrown. If the row is anywhere else in the Worksheet, 
+    a horizontal page break will be inserted above the row.
+    </p>
+    <p class="body">
+    If the row is contained in one of the print areas in the <a href="ig.excel.PrintOptions.html#methods:printAreas.0">PrintOptions.printAreas</a> collection, the page breaks added will be as follows:
+    If the row is at the top edge of the print area, no page break will be inserted. If the row is anywhere else in the print area, a 
+    horizontal page break will be inserted above the row.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="horizontalPageBreaks" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="clearPageBreaks" />
+        <seealso type="ig.excel.PrintOptions" method="insertPageBreak" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="insertPageBreak" overloadId="1" />
+        <seealso type="ig.excel.PrintOptions" method="printAreas" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">Occurs when row is null.</exception>
+        <exception name="ig.ArgumentException"><![CDATA[Occurs when row is at the top edge of the <a href="ig.excel.Worksheet.html">Worksheet</a>.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="row" type="ig.excel.WorksheetRow" optional="false">The row at which to insert the page break.</param>
+    </method>
+    <method name="leftMargin" overloadId="0">
+      <description>Gets the margin at the left of each printed page of the worksheet, specified in inches.</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="bottomMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="footerMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="headerMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="rightMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="topMargin" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">The assigned value is outside the valid margin range of 0 and 100 inches.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The margin at the left of each printed page of the worksheet, specified in inches.</returns>
+    </method>
+    <method name="leftMargin" overloadId="1">
+      <description>Sets the margin at the left of each printed page of the worksheet, specified in inches.</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="bottomMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="footerMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="headerMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="rightMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="topMargin" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">The assigned value is outside the valid margin range of 0 and 100 inches.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">The margin at the left of each printed page of the worksheet, specified in inches.</returns>
+    </method>
+    <method name="maxPagesHorizontally" overloadId="0">
+      <description>Gets the maximum number of pages allowed in the horizontal direction to print the worksheet.</description>
+      <remarks><![CDATA[<p class="body">
+    A value of zero indicates no maximum is used in the horizontal direction. As many pages as needed will be used.
+    </p>
+    <p class="note">
+    <B>Note:</B> For MaxPagesHorizontally and <a href="ig.excel.PrintOptions.html#methods:maxPagesVertically.0">PrintOptions.maxPagesVertically</a> to affect the way the worksheet is printed,
+    <a href="ig.excel.PrintOptions.html#methods:scalingType.0">PrintOptions.scalingType</a> must be set to a value of FitToPages. However, if the the ScalingType is different 
+    and these values aren't used, they will still be saved with the worksheet.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="maxPagesVertically" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="scalingType" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">The value assigned is outside the valid range of 0 and 32767.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The maximum number of pages allowed in the horizontal direction to print the worksheet.</returns>
+    </method>
+    <method name="maxPagesHorizontally" overloadId="1">
+      <description>Sets the maximum number of pages allowed in the horizontal direction to print the worksheet.</description>
+      <remarks><![CDATA[<p class="body">
+    A value of zero indicates no maximum is used in the horizontal direction. As many pages as needed will be used.
+    </p>
+    <p class="note">
+    <B>Note:</B> For MaxPagesHorizontally and <a href="ig.excel.PrintOptions.html#methods:maxPagesVertically.0">PrintOptions.maxPagesVertically</a> to affect the way the worksheet is printed,
+    <a href="ig.excel.PrintOptions.html#methods:scalingType.0">PrintOptions.scalingType</a> must be set to a value of FitToPages. However, if the the ScalingType is different 
+    and these values aren't used, they will still be saved with the worksheet.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="maxPagesVertically" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="scalingType" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">The value assigned is outside the valid range of 0 and 32767.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">The maximum number of pages allowed in the horizontal direction to print the worksheet.</returns>
+    </method>
+    <method name="maxPagesVertically" overloadId="0">
+      <description>Gets the maximum number of pages allowed in the vertical direction to print the worksheet.</description>
+      <remarks><![CDATA[<p class="body">
+    A value of zero indicates no maximum is used in the vertical direction. As many pages as needed will be used.
+    </p>
+    <p class="note">
+    <B>Note:</B> For <a href="ig.excel.PrintOptions.html#methods:maxPagesHorizontally.0">PrintOptions.maxPagesHorizontally</a> and MaxPagesVertically to affect the way the worksheet is printed,
+    <a href="ig.excel.PrintOptions.html#methods:scalingType.0">PrintOptions.scalingType</a> must be set to a value of FitToPages. However, if the the ScalingType is different 
+    and these values aren't used, they will still be saved with the worksheet.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="maxPagesHorizontally" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="scalingType" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">The value assigned is outside the valid range of 0 and 32767.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The maximum number of pages allowed in the vertical direction to print the worksheet.</returns>
+    </method>
+    <method name="maxPagesVertically" overloadId="1">
+      <description>Sets the maximum number of pages allowed in the vertical direction to print the worksheet.</description>
+      <remarks><![CDATA[<p class="body">
+    A value of zero indicates no maximum is used in the vertical direction. As many pages as needed will be used.
+    </p>
+    <p class="note">
+    <B>Note:</B> For <a href="ig.excel.PrintOptions.html#methods:maxPagesHorizontally.0">PrintOptions.maxPagesHorizontally</a> and MaxPagesVertically to affect the way the worksheet is printed,
+    <a href="ig.excel.PrintOptions.html#methods:scalingType.0">PrintOptions.scalingType</a> must be set to a value of FitToPages. However, if the the ScalingType is different 
+    and these values aren't used, they will still be saved with the worksheet.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="maxPagesHorizontally" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="scalingType" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">The value assigned is outside the valid range of 0 and 32767.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">The maximum number of pages allowed in the vertical direction to print the worksheet.</returns>
+    </method>
+    <method name="numberOfCopies" overloadId="0">
+      <description>Gets the number of copies to print.</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">The assigned value is outside the valid range of 1 and 65535.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The number of copies to print.</returns>
+    </method>
+    <method name="numberOfCopies" overloadId="1">
+      <description>Sets the number of copies to print.</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">The assigned value is outside the valid range of 1 and 65535.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">The number of copies to print.</returns>
+    </method>
+    <method name="orientation" overloadId="0">
+      <description>Gets the orientation for each page of the printed worksheet.</description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[The assigned value is not defined in the <a href="ig.excel.PrintOptions.html#methods:orientation.0">PrintOptions.orientation</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.Orientation">The orientation for each page of the printed worksheet.</returns>
+    </method>
+    <method name="orientation" overloadId="1">
+      <description>Sets the orientation for each page of the printed worksheet.</description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[The assigned value is not defined in the <a href="ig.excel.PrintOptions.html#methods:orientation.0">PrintOptions.orientation</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.Orientation" optional="false">
+      </param>
+      <returns returnType="ig.excel.Orientation">The orientation for each page of the printed worksheet.</returns>
+    </method>
+    <method name="orientationResolved">
+      <description>Returns the resolved orientation for each page of the printed worksheet.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="pageNumbering" overloadId="0">
+      <description>Gets the method with which pages are numbered.</description>
+      <remarks><![CDATA[<p class="body">
+    If this is set to a value of UseStartPageNumber, the first page is numbered using the <a href="ig.excel.PrintOptions.html#methods:startPageNumber.0">PrintOptions.startPageNumber</a>.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="startPageNumber" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[The assigned value is not defined in the <a href="ig.excel.PrintOptions.html#methods:pageNumbering.0">PrintOptions.pageNumbering</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.PageNumbering">The method with which pages are numbered.</returns>
+    </method>
+    <method name="pageNumbering" overloadId="1">
+      <description>Sets the method with which pages are numbered.</description>
+      <remarks><![CDATA[<p class="body">
+    If this is set to a value of UseStartPageNumber, the first page is numbered using the <a href="ig.excel.PrintOptions.html#methods:startPageNumber.0">PrintOptions.startPageNumber</a>.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="startPageNumber" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[The assigned value is not defined in the <a href="ig.excel.PrintOptions.html#methods:pageNumbering.0">PrintOptions.pageNumbering</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.PageNumbering" optional="false">
+      </param>
+      <returns returnType="ig.excel.PageNumbering">The method with which pages are numbered.</returns>
+    </method>
+    <method name="pageOrder" overloadId="0">
+      <description>Gets the order in which to print pages for multiple page worksheets.</description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[The assigned value is not defined in the <a href="ig.excel.PrintOptions.html#methods:pageOrder.0">PrintOptions.pageOrder</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.PageOrder">The order in which to print pages for multiple page worksheets.</returns>
+    </method>
+    <method name="pageOrder" overloadId="1">
+      <description>Sets the order in which to print pages for multiple page worksheets.</description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[The assigned value is not defined in the <a href="ig.excel.PrintOptions.html#methods:pageOrder.0">PrintOptions.pageOrder</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.PageOrder" optional="false">
+      </param>
+      <returns returnType="ig.excel.PageOrder">The order in which to print pages for multiple page worksheets.</returns>
+    </method>
+    <method name="paperSize" overloadId="0">
+      <description>Gets the paper size for each printed page of the worksheet.</description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[The assigned value is not defined in the <a href="ig.excel.PrintOptions.html#methods:paperSize.0">PrintOptions.paperSize</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.PaperSize">The paper size for each printed page of the worksheet.</returns>
+    </method>
+    <method name="paperSize" overloadId="1">
+      <description>Sets the paper size for each printed page of the worksheet.</description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[The assigned value is not defined in the <a href="ig.excel.PrintOptions.html#methods:paperSize.0">PrintOptions.paperSize</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.PaperSize" optional="false">
+      </param>
+      <returns returnType="ig.excel.PaperSize">The paper size for each printed page of the worksheet.</returns>
+    </method>
+    <method name="printAreas" overloadId="0">
+      <description><![CDATA[Gets the collection of print areas in the <a href="ig.excel.Worksheet.html">Worksheet</a>.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="printAreas" overloadId="1">
+      <description>Gets the print area at the specified index.</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">Occurs when index is less than 0 or greater than or equal to the size of the collection.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">The index of the print area to get.</param>
+      <returns returnType="ig.excel.WorksheetRegion"><![CDATA[A <a href="ig.excel.WorksheetRegion.html">WorksheetRegion</a> instance representing a print area in the <a href="ig.excel.Worksheet.html">Worksheet</a>.]]></returns>
+    </method>
+    <method name="printErrors" overloadId="0">
+      <description>Gets the way error values of cells are printed.</description>
+      <remarks><![CDATA[<p class="body">
+    A cell can have an error value if its <a href="ig.excel.WorksheetCell.html#methods:value.0">WorksheetCell.value</a> is set directly to
+    an <a href="ig.excel.ErrorValue.html">ErrorValue</a> or if it is set to a <a href="ig.excel.Formula.html">Formula</a> that evaluates to an
+    error.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.ErrorValue" />
+        <seealso type="ig.excel.Formula" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[The assigned value is not defined in the <a href="ig.excel.PrintOptions.html#methods:printErrors.0">PrintOptions.printErrors</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.PrintErrors">The way error values of cells are printed.</returns>
+    </method>
+    <method name="printErrors" overloadId="1">
+      <description>Sets the way error values of cells are printed.</description>
+      <remarks><![CDATA[<p class="body">
+    A cell can have an error value if its <a href="ig.excel.WorksheetCell.html#methods:value.0">WorksheetCell.value</a> is set directly to
+    an <a href="ig.excel.ErrorValue.html">ErrorValue</a> or if it is set to a <a href="ig.excel.Formula.html">Formula</a> that evaluates to an
+    error.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.ErrorValue" />
+        <seealso type="ig.excel.Formula" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[The assigned value is not defined in the <a href="ig.excel.PrintOptions.html#methods:printErrors.0">PrintOptions.printErrors</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.PrintErrors" optional="false">
+      </param>
+      <returns returnType="ig.excel.PrintErrors">The way error values of cells are printed.</returns>
+    </method>
+    <method name="printGridlines" overloadId="0">
+      <description>Gets the value which indicates whether to print the worksheet gridlines.</description>
+      <seealsos>
+        <seealso type="ig.excel.DisplayOptions" method="showGridlines" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">The value which indicates whether to print the worksheet gridlines.</returns>
+    </method>
+    <method name="printGridlines" overloadId="1">
+      <description>Sets the value which indicates whether to print the worksheet gridlines.</description>
+      <seealsos>
+        <seealso type="ig.excel.DisplayOptions" method="showGridlines" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+      <returns returnType="boolean">The value which indicates whether to print the worksheet gridlines.</returns>
+    </method>
+    <method name="printInBlackAndWhite" overloadId="0">
+      <description>Gets the value indicating whether the worksheet should be printed in black and white.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">The value indicating whether the worksheet should be printed in black and white.</returns>
+    </method>
+    <method name="printInBlackAndWhite" overloadId="1">
+      <description>Sets the value indicating whether the worksheet should be printed in black and white.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+      <returns returnType="boolean">The value indicating whether the worksheet should be printed in black and white.</returns>
+    </method>
+    <method name="printNotes" overloadId="0">
+      <description>Gets the way cell comments are printed.</description>
+      <remarks><![CDATA[<p class="body">
+    If this is set to a value of PrintAsDisplayed, the comments will only print if they are displayed on the worksheet.
+    If comments are hidden but indicators are shown, neither the indicators nor the comments will print.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="comment" overloadId="0" />
+        <seealso type="ig.excel.WorksheetCellComment" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[The assigned value is not defined in the <a href="ig.excel.PrintOptions.html#methods:printNotes.0">PrintOptions.printNotes</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.PrintNotes">The way cell notes are printed.</returns>
+    </method>
+    <method name="printNotes" overloadId="1">
+      <description>Sets the way cell comments are printed.</description>
+      <remarks><![CDATA[<p class="body">
+    If this is set to a value of PrintAsDisplayed, the comments will only print if they are displayed on the worksheet.
+    If comments are hidden but indicators are shown, neither the indicators nor the comments will print.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="comment" overloadId="0" />
+        <seealso type="ig.excel.WorksheetCellComment" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[The assigned value is not defined in the <a href="ig.excel.PrintOptions.html#methods:printNotes.0">PrintOptions.printNotes</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.PrintNotes" optional="false">
+      </param>
+      <returns returnType="ig.excel.PrintNotes">The way cell notes are printed.</returns>
+    </method>
+    <method name="printRowAndColumnHeaders" overloadId="0">
+      <description>Gets the value indicating whether to print row and column headers.</description>
+      <remarks><![CDATA[<p class="body">
+    The row and column headers show the identifier of the row or column.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.DisplayOptions" method="showRowAndColumnHeaders" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">The value indicating whether to print row and column headers.</returns>
+    </method>
+    <method name="printRowAndColumnHeaders" overloadId="1">
+      <description>Sets the value indicating whether to print row and column headers.</description>
+      <remarks><![CDATA[<p class="body">
+    The row and column headers show the identifier of the row or column.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.DisplayOptions" method="showRowAndColumnHeaders" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+      <returns returnType="boolean">The value indicating whether to print row and column headers.</returns>
+    </method>
+    <method name="reset">
+      <description>Resets the print options to their default settings.</description>
+      <remarks><![CDATA[<p class="body">
+    The defaults used for each setting are the same defaults with which Microsoft Excel creates a blank worksheet.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="resolution" overloadId="0">
+      <description>Gets the horizontal print resolution in DPI.</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="verticalResolution" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">The value assigned is outside the valid range of 0 and 65535.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The horizontal print resolution in DPI.</returns>
+    </method>
+    <method name="resolution" overloadId="1">
+      <description>Sets the horizontal print resolution in DPI.</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="verticalResolution" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">The value assigned is outside the valid range of 0 and 65535.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">The horizontal print resolution in DPI.</returns>
+    </method>
+    <method name="rightMargin" overloadId="0">
+      <description>Gets the margin at the right of each printed page of the worksheet, specified in inches.</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="bottomMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="footerMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="headerMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="leftMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="topMargin" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">The assigned value is outside the valid margin range of 0 and 100 inches.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The margin at the right of each printed page of the worksheet, specified in inches.</returns>
+    </method>
+    <method name="rightMargin" overloadId="1">
+      <description>Sets the margin at the right of each printed page of the worksheet, specified in inches.</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="bottomMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="footerMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="headerMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="leftMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="topMargin" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">The assigned value is outside the valid margin range of 0 and 100 inches.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">The margin at the right of each printed page of the worksheet, specified in inches.</returns>
+    </method>
+    <method name="rowsToRepeatAtTop" overloadId="0">
+      <description>Gets the range of rows which should be printed on every page.</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="columnsToRepeatAtLeft" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException"><![CDATA[Occurs when the value specified is not null and its <seealso cref="P:Infragistics.Documents.Excel.RepeatTitleRange.EndIndex"/> value is greater than or equal 
+    to the number of rows in the <a href="ig.excel.Worksheet.html">Worksheet</a>.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="rowsToRepeatAtTop" overloadId="1">
+      <description>Sets the range of rows which should be printed on every page.</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="columnsToRepeatAtLeft" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException"><![CDATA[Occurs when the value specified is not null and its <seealso cref="P:Infragistics.Documents.Excel.RepeatTitleRange.EndIndex"/> value is greater than or equal 
+    to the number of rows in the <a href="ig.excel.Worksheet.html">Worksheet</a>.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.RepeatTitleRange" optional="false">
+      </param>
+    </method>
+    <method name="scaleHeadersAndFootersWithDocument" overloadId="0">
+      <description>Gets the value indicating whether to scale the headers and footers with the document scaling.</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="header" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="footer" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="scalingFactor" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="scalingType" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="scaleHeadersAndFootersWithDocument" overloadId="1">
+      <description>Sets the value indicating whether to scale the headers and footers with the document scaling.</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="header" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="footer" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="scalingFactor" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="scalingType" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+    </method>
+    <method name="scalingFactor" overloadId="0">
+      <description>Gets the scaling factor to use when printing the worksheet.</description>
+      <remarks><![CDATA[<p class="body">
+    The scaling factor is similar to magnifications in that is it stored as a percentage of the normal scaling. 
+    A value of 100 indicates normal scaling whereas a value of 200 indicates the worksheet is scaled to twice its
+    normal size.
+    </p>
+    <p class="note">
+    <B>Note:</B> For ScalingFactor to affect the way the worksheet is printed, <a href="ig.excel.PrintOptions.html#methods:scalingType.0">PrintOptions.scalingType</a> must be 
+    set to a value of UseScalingFactor.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="scalingType" overloadId="0" />
+        <seealso type="ig.excel.WorksheetDisplayOptions" method="magnificationInNormalView" overloadId="0" />
+        <seealso type="ig.excel.WorksheetDisplayOptions" method="magnificationInPageBreakView" overloadId="0" />
+        <seealso type="ig.excel.WorksheetDisplayOptions" method="magnificationInPageLayoutView" overloadId="0" />
+        <seealso type="ig.excel.CustomViewDisplayOptions" method="magnificationInCurrentView" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">The assigned value is outside the valid range of 10 and 400.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The scaling factor to use when printing the worksheet.</returns>
+    </method>
+    <method name="scalingFactor" overloadId="1">
+      <description>Sets the scaling factor to use when printing the worksheet.</description>
+      <remarks><![CDATA[<p class="body">
+    The scaling factor is similar to magnifications in that is it stored as a percentage of the normal scaling. 
+    A value of 100 indicates normal scaling whereas a value of 200 indicates the worksheet is scaled to twice its
+    normal size.
+    </p>
+    <p class="note">
+    <B>Note:</B> For ScalingFactor to affect the way the worksheet is printed, <a href="ig.excel.PrintOptions.html#methods:scalingType.0">PrintOptions.scalingType</a> must be 
+    set to a value of UseScalingFactor.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="scalingType" overloadId="0" />
+        <seealso type="ig.excel.WorksheetDisplayOptions" method="magnificationInNormalView" overloadId="0" />
+        <seealso type="ig.excel.WorksheetDisplayOptions" method="magnificationInPageBreakView" overloadId="0" />
+        <seealso type="ig.excel.WorksheetDisplayOptions" method="magnificationInPageLayoutView" overloadId="0" />
+        <seealso type="ig.excel.CustomViewDisplayOptions" method="magnificationInCurrentView" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">The assigned value is outside the valid range of 10 and 400.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">The scaling factor to use when printing the worksheet.</returns>
+    </method>
+    <method name="scalingType" overloadId="0">
+      <description>Gets the method for scaling the worksheet when it is printed.</description>
+      <remarks><![CDATA[<p class="body">
+    If this is set to a value of UseScalingFactor, <a href="ig.excel.PrintOptions.html#methods:scalingFactor.0">PrintOptions.scalingFactor</a> is used to uniformly scale
+    the worksheet on the printed pages.
+    </p>
+    <p class="body">
+    If this is set to a value of FitToPages, <a href="ig.excel.PrintOptions.html#methods:maxPagesHorizontally.0">PrintOptions.maxPagesHorizontally</a> and <a href="ig.excel.PrintOptions.html#methods:maxPagesVertically.0">PrintOptions.maxPagesVertically</a>
+    are used to set the maximum number of pages to fit the printed worksheet into in both directions.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="maxPagesHorizontally" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="maxPagesVertically" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="scalingFactor" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[The assigned value is not defined in the <a href="ig.excel.PrintOptions.html#methods:scalingType.0">PrintOptions.scalingType</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.ScalingType">The method for scaling the worksheet when it is printed.</returns>
+    </method>
+    <method name="scalingType" overloadId="1">
+      <description>Sets the method for scaling the worksheet when it is printed.</description>
+      <remarks><![CDATA[<p class="body">
+    If this is set to a value of UseScalingFactor, <a href="ig.excel.PrintOptions.html#methods:scalingFactor.0">PrintOptions.scalingFactor</a> is used to uniformly scale
+    the worksheet on the printed pages.
+    </p>
+    <p class="body">
+    If this is set to a value of FitToPages, <a href="ig.excel.PrintOptions.html#methods:maxPagesHorizontally.0">PrintOptions.maxPagesHorizontally</a> and <a href="ig.excel.PrintOptions.html#methods:maxPagesVertically.0">PrintOptions.maxPagesVertically</a>
+    are used to set the maximum number of pages to fit the printed worksheet into in both directions.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="maxPagesHorizontally" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="maxPagesVertically" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="scalingFactor" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[The assigned value is not defined in the <a href="ig.excel.PrintOptions.html#methods:scalingType.0">PrintOptions.scalingType</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.ScalingType" optional="false">
+      </param>
+      <returns returnType="ig.excel.ScalingType">The method for scaling the worksheet when it is printed.</returns>
+    </method>
+    <method name="startPageNumber" overloadId="0">
+      <description>Gets the page number for the first printed page of the worksheet.</description>
+      <remarks><![CDATA[<p class="body">
+    For this value to be used, <a href="ig.excel.PrintOptions.html#methods:pageNumbering.0">PrintOptions.pageNumbering</a> must be set to a value of UseStartPageNumber.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="pageNumbering" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">The assigned value is outside the valid range of -32765 and 32767.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The page number for the first printed page of the worksheet.</returns>
+    </method>
+    <method name="startPageNumber" overloadId="1">
+      <description>Sets the page number for the first printed page of the worksheet.</description>
+      <remarks><![CDATA[<p class="body">
+    For this value to be used, <a href="ig.excel.PrintOptions.html#methods:pageNumbering.0">PrintOptions.pageNumbering</a> must be set to a value of UseStartPageNumber.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="pageNumbering" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">The assigned value is outside the valid range of -32765 and 32767.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">The page number for the first printed page of the worksheet.</returns>
+    </method>
+    <method name="topMargin" overloadId="0">
+      <description>Gets the margin at the top of each printed page of the worksheet, specified in inches.</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="bottomMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="footerMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="headerMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="leftMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="rightMargin" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">The assigned value is outside the valid margin range of 0 and 100 inches.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The margin at the top of each printed page of the worksheet, specified in inches.</returns>
+    </method>
+    <method name="topMargin" overloadId="1">
+      <description>Sets the margin at the top of each printed page of the worksheet, specified in inches.</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="bottomMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="footerMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="headerMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="leftMargin" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="rightMargin" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">The assigned value is outside the valid margin range of 0 and 100 inches.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">The margin at the top of each printed page of the worksheet, specified in inches.</returns>
+    </method>
+    <method name="verticalPageBreaks" overloadId="0">
+      <description><![CDATA[Gets the collection of vertical page breaks in the <a href="ig.excel.Worksheet.html">Worksheet</a>.]]></description>
+      <seealsos>
+        <seealso type="ig.excel.VerticalPageBreak" />
+        <seealso type="ig.excel.PrintOptions" method="clearPageBreaks" />
+        <seealso type="ig.excel.PrintOptions" method="insertPageBreak" overloadId="0" />
+        <seealso type="ig.excel.PrintOptions" method="insertPageBreak" overloadId="1" />
+        <seealso type="ig.excel.PrintOptions" method="insertPageBreak" overloadId="2" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="verticalPageBreaks" overloadId="1">
+      <description>Gets the page break at the specified index.</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[Occurs when index is less than 0 or greater than of equal to <a href="ig.excel.PageBreakCollection`1.html#methods:count">PageBreakCollection`1.count</a>.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">The index of the page break to get.</param>
+      <returns returnType="ig.excel.VerticalPageBreak"><![CDATA[A <a href="ig.excel.PageBreak.html">PageBreak</a>-derived instance.]]></returns>
+    </method>
+    <method name="verticalResolution" overloadId="0">
+      <description>Gets the vertical print resolution in DPI.</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="resolution" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">The value assigned is outside the valid range of 0 and 65535.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The vertical print resolution in DPI.</returns>
+    </method>
+    <method name="verticalResolution" overloadId="1">
+      <description>Sets the vertical print resolution in DPI.</description>
+      <seealsos>
+        <seealso type="ig.excel.PrintOptions" method="resolution" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">The value assigned is outside the valid range of 0 and 65535.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">The vertical print resolution in DPI.</returns>
+    </method>
+  </methods>
+</class>

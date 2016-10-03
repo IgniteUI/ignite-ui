@@ -1,0 +1,122 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<link type="text/css" href="../../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+<!--
+	<link type="text/css" href="../../../../Source/ClientUI/themes/ig/jquery.ui.custom.css" rel="stylesheet" />	
+-->
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.chart.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
+	
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/jquery/dist/jquery.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/jquery-ui/jquery-ui.js"></script>
+	<link type="text/css" href="../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.js"></script>
+	
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.templating.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.dataSource.js"></script>
+
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.dvcommonwidget-en.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ext_core.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ext_collections.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ext_ui.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.dv_core.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.dv_geometry.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.datachart_core.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.datachart_categorycore.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.datachart_extendedaxes.js"></script>
+
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.datachart_category.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.datachart_financial.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.piechart.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.datachart_polar.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.datachart_radial.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.datachart_rangecategory.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.datachart_scatter.js"></script>
+
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.legend.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.chartlegend.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.dvcommonwidget.js"></script>
+
+	<!--The control source is instrumented and used by the Istnabul to generated code coverage. 
+	To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instrument'. -->
+	<!--<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.chart.js"></script>-->
+	<script src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.chart.js"></script>
+	<script type="text/javascript">
+	
+	// datasource
+	var testOptions = {
+		width: 500,
+		height: 500,
+		dataSource: [{ "Budget": 60, "Label": "Administration" }, { "Budget": 40, "Label": "Sales" }, { "Budget": 60, "Label": "IT" }, { "Budget": 40, "Label": "Marketing" }, { "Budget": 60, "Label": "Development" }, { "Budget": 20, "Label": "Support"}],
+		loadTimeout: 100,
+		explodedRadius: 30,
+		valueMemberPath: 'Budget',
+		labelMemberPath: 'Label',
+		radiusFactor: .8,
+		startAngle: 20,
+		explodedSlices: [0]
+	}
+	$(function () {
+		$('#chart1').igPieChart(testOptions);
+		startTesting();
+    });
+		
+	
+	
+	var startTesting = function (){
+		var imgData1, imgData2, currCanvas, baseCanvas;
+
+		
+		asyncTest("initialize pie chart", function (){
+			
+			ok($('#chart1').data().igPieChart, 'init chart');
+			setTimeout(function() { start();}, 500);
+		});
+		
+		module('pie chart options');
+		asyncTest("radius factor", function () {
+			equal(testOptions.radiusFactor, $('#chart1').data().igPieChart._chart.radiusFactor(), "checking radius factor");
+			$("#chart1").igPieChart("option", "radiusFactor", 0.5);
+			equal(0.5, $('#chart1').data().igPieChart._chart.radiusFactor(), "setting radius factor");
+			setTimeout(function() { start();}, 500);
+		});
+		
+		asyncTest("exploded slices", function () {
+			ok($('#chart1').data().igPieChart._chart.explodedSlices().contains(testOptions.explodedSlices[0]), "checking exploded slices");
+			$("#chart1").igPieChart("option", "explodedSlices", [1]);
+			ok($('#chart1').data().igPieChart._chart.explodedSlices().contains(1), "checking exploded slices");
+			setTimeout(function() { start();}, 500);
+		});
+		
+		asyncTest("start angle", function () {
+			equal($('#chart1').data().igPieChart._chart.startAngle(), testOptions.startAngle, "checking start angle");
+			$("#chart1").igPieChart("option", "startAngle", 180);
+			equal($('#chart1').data().igPieChart._chart.startAngle(), 180, "checking start angle");
+			setTimeout(function() { start();}, 500);
+		});
+		
+		asyncTest("exploded radius", function () {
+			equal($('#chart1').data().igPieChart._chart.explodedRadius(), testOptions.explodedRadius, "checking exploded radius");
+			$("#chart1").igPieChart("option", "explodedRadius", "60");
+			equal($('#chart1').data().igPieChart._chart.explodedRadius(), 60, "checking exploded radius");
+			setTimeout(function() { start();}, 500);
+		});
+	}
+		
+    </script>
+</head>
+<body>
+	
+	<div style="float: right; width: 400px; overflow: auto;">
+		<h1 id="qunit-header">Test results</h1>
+		<h2 id="qunit-banner"></h2>
+		<h2 id="qunit-userAgent"></h2>
+		<ol id="qunit-tests"></ol>
+	</div>
+	<div style="float: left;">
+		<div id="chart1"></div>
+	</div>
+</body>
+</html>

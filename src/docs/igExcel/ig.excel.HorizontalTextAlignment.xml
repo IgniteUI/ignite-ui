@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.HorizontalTextAlignment" version="" isEnum="true">
+  <overview>
+    <description>Represents the various horizontal text alignment types.</description>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="center" type="ig.excel.HorizontalTextAlignment" isStatic="true" defValue="0">
+      <description>Align text in the center of the line.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="distributed" type="ig.excel.HorizontalTextAlignment" isStatic="true" defValue="1">
+      <description>Distributes the words across the entire line.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="justified" type="ig.excel.HorizontalTextAlignment" isStatic="true" defValue="2">
+      <description>Align text so it is justified across the line.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="justifiedLow" type="ig.excel.HorizontalTextAlignment" isStatic="true" defValue="3">
+      <description>Aligns the text with an adjusted kashida length for Arabic text.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="left" type="ig.excel.HorizontalTextAlignment" isStatic="true" defValue="4">
+      <description>Align the text to the left of the line.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="right" type="ig.excel.HorizontalTextAlignment" isStatic="true" defValue="5">
+      <description>Align the text to the right of the line.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="thaiDistributed" type="ig.excel.HorizontalTextAlignment" isStatic="true" defValue="6">
+      <description>Distributes Thai text by treating each character as a word.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

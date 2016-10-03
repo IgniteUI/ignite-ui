@@ -1,0 +1,68 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.WorksheetRowCollection" version="">
+  <overview>
+    <description>このワークシート内の行のコレクション。</description>
+    <remarks><![CDATA[<p class="body">
+    このコレクションの行は遅延作成されます（アクセスされる時に作成されてコレクションに追加されます）。
+    このコレクションが列挙されると、すでにアクセスしている行だけが列挙されます。
+    </p>]]></remarks>
+    <seealsos>
+      <seealso type="ig.excel.WorksheetRow" />
+      <seealso type="ig.excel.Worksheet" method="rows" overloadId="0" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="insert">
+      <description>1 つ以上の行をコレクションに挿入します。</description>
+      <remarks><![CDATA[<para class="note"><b>注:</b> 行の等しい数がコレクションの終了から削除されます。</para>]]></remarks>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">操作が許可されていない場合、例えばワークシートからデータが移動される恐れがある場合。</exception>
+        <exception name="ig.IndexOutOfRangeException">指数が負の数の場合。</exception>
+        <exception name="ig.ArgumentOutOfRangeException">カウントが 1 より小さい場合。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">挿入点</param>
+      <param name="count" type="number" optional="true">挿入する行数</param>
+    </method>
+    <method name="item">
+      <description>指定したインデックスで行を取得します。</description>
+      <remarks><![CDATA[<p class="note">
+    <b>注:</b> コレクションの繰り返しは、すべての行を作成しません。これはすでに使用されている行を繰り返すだけです。ワークシートですべての行の作成および反復には、For ループを使用し、0 から最大行数より 1 つ少ない回数反復し、コレクションのインデクサーに各インデックスを渡します。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">インデックスはゼロ未満です。</exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[<a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a> によって、index は <a href="ig.excel.Workbook.html#options:maxExcelRowCount">Workbook.maxExcelRowCount</a> または <a href="ig.excel.Workbook.html#options:maxExcel2007RowCount">Workbook.maxExcel2007RowCount</a> 以上にします。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">取得する行の 0 から始まるインデックス。</param>
+      <returns returnType="ig.excel.WorksheetRow">指定されたインデックスにある行。</returns>
+    </method>
+    <method name="maxCount">
+      <description>このコレクションの項目の最大数を取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="remove">
+      <description>1 つ以上の行をコレクションから削除します。</description>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">操作が許可されていない場合、例えば範囲が保護された領域を交差する場合。</exception>
+        <exception name="ig.IndexOutOfRangeException">指数が負の数の場合。</exception>
+        <exception name="ig.ArgumentOutOfRangeException">カウントが 1 より小さい場合。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">削除する最初の行のインデックス。</param>
+      <param name="count" type="number" optional="true">削除する行数。</param>
+    </method>
+  </methods>
+</class>

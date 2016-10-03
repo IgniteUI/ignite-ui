@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.AnyValueDataValidationRule" version="">
+  <overview>
+    <description>任意の値のターゲット セルへの設定を許可するデータの入力規則ルールを表します。これは、セルが選択されたときにユーザーに入力メッセージを表示するために使用します。</description>
+    <seealsos>
+      <seealso type="ig.excel.Worksheet" method="dataValidationRules" overloadId="0" />
+      <seealso type="ig.excel.DataValidationRuleCollection" method="add" overloadId="0" />
+      <seealso type="ig.excel.DataValidationRuleCollection" method="add" overloadId="1" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.AnyValueDataValidationRule" isConstructor="true">
+      <description><![CDATA[新しい <a href="ig.excel.AnyValueDataValidationRule.html">AnyValueDataValidationRule</a> インスタンスを作成します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+  </methods>
+</class>

@@ -1,0 +1,938 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.Worksheet" version="">
+  <overview>
+    <description>Microsoft Excel ワークブック内の １ つのワークシートを表します。</description>
+    <remarks><![CDATA[<p class="body">
+    Excel ワークシートは、基本的には限られた行と列を持つテーブルです。新しいワークシートを作成するために、<a href="ig.excel.Worksheet.html#methods:workbook">Worksheet.workbook</a> インスタンスで <a href="ig.excel.Workbook.html#methods:worksheets.0">Workbook.worksheets</a> コレクションの <a href="ig.excel.WorksheetCollection.html#methods:add.0">WorksheetCollection.add</a> メソッドを使用します。
+    </p>]]></remarks>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="clearConditionalFormattingData">
+      <description><![CDATA[保存されないため、<a href="ig.excel.Worksheet.html">Worksheet</a> からすべての条件付き書式ルールをクリアします。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="columns" overloadId="0">
+      <description>このワークシート内の列のコレクションを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    列のコレクションは、<a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.CurrentFormat</a> によって <a href="ig.excel.Workbook.html#options:maxExcelColumnCount">Workbook.maxExcelColumnCount</a> または <a href="ig.excel.Workbook.html#options:maxExcel2007ColumnCount">Workbook.maxExcel2007ColumnCount</a> のコレクションで列の最大数を持つ固定された長さのコレクションです。内部的には、要求があった場合、列が作成されコレクションに追加されます。
+    </p>
+    <p class="note">
+    <b>注:</b> コレクションの繰り返しは、すべての列を作成しません。これはすでに使用されている列を繰り返すだけです。ワークシートですべての列の作成および反復には、For ループを使用し、0 から最大列カウントより 1 つ少ない回数繰り返し、コレクションのインデクサーに各インデックスを渡します。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetColumn" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorksheetColumnCollection">このワークシート内の列のコレクション。</returns>
+    </method>
+    <method name="columns" overloadId="1">
+      <description>指定したインデックスで列を取得します。</description>
+      <remarks><![CDATA[<p class="note">
+    <b>注:</b> コレクションの繰り返しは、すべての列を作成しません。これはすでに使用されている列を繰り返すだけです。ワークシートですべての列の作成および反復には、For ループを使用し、0 から最大列カウントより 1 つ少ない回数繰り返し、コレクションのインデクサーに各インデックスを渡します。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">インデックスはゼロ未満です。</exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[<a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a> によって、index は <a href="ig.excel.Workbook.html#options:maxExcelColumnCount">Workbook.maxExcelColumnCount</a> または <a href="ig.excel.Workbook.html#options:maxExcel2007ColumnCount">Workbook.maxExcel2007ColumnCount</a> 以上にします。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">取得する列の 0 から始まるインデックス。</param>
+      <returns returnType="ig.excel.WorksheetColumn">指定されたインデックスにある列。</returns>
+    </method>
+    <method name="dataTables" overloadId="0">
+      <description>このワークシート内のデータ テーブルのコレクションを取得します。</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetDataTable" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorksheetDataTableCollection">このワークシート内のデータ テーブルのコレクション。</returns>
+    </method>
+    <method name="dataTables" overloadId="1">
+      <description>指定したインデックスにある、コレクション内のデータ テーブルを取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">取得するデータ テーブルの 0 から始まるインデックス。</param>
+      <returns returnType="ig.excel.WorksheetDataTable">指定されたインデックスにあるデータ テーブル。</returns>
+    </method>
+    <method name="dataValidationRules" overloadId="0">
+      <description>ワークシート内のセルに適用されているデータの入力規則ルールのコレクションを取得します。</description>
+      <seealsos>
+        <seealso type="ig.excel.DataValidationRule" />
+        <seealso type="ig.excel.WorksheetCell" method="dataValidationRule" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="dataValidationRules" overloadId="1">
+      <description>データの入力規則ルールが適用されている参照を取得します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">ルールが null 値の場合に発生します。</exception>
+        <exception name="ig.excel.KeyNotFoundException"><![CDATA[プロパティが取得され、ルールが <a href="ig.excel.DataValidationRuleCollection.html#methods:worksheet">DataValidationRuleCollection.worksheet</a> に適用されていない場合に発生します。]]></exception>
+        <exception name="ig.ArgumentException">プロパティが設定され、値がこのコレクション以外のワークシートからのものである場合に発生します。</exception>
+        <exception name="ig.ArgumentException">プロパティが設定されており、ルールがそのルール タイプの要件に基づいて無効な場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="rule" type="ig.excel.DataValidationRule" optional="false">データの入力規則ルール。</param>
+    </method>
+    <method name="dataValidationRules" overloadId="2">
+      <description>データの入力規則ルールが適用されている参照を設定します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">ルールが null 値の場合に発生します。</exception>
+        <exception name="ig.excel.KeyNotFoundException"><![CDATA[プロパティが取得され、ルールが <a href="ig.excel.DataValidationRuleCollection.html#methods:worksheet">DataValidationRuleCollection.worksheet</a> に適用されていない場合に発生します。]]></exception>
+        <exception name="ig.ArgumentException">プロパティが設定され、値がこのコレクション以外のワークシートからのものである場合に発生します。</exception>
+        <exception name="ig.ArgumentException">プロパティが設定されており、ルールがそのルール タイプの要件に基づいて無効な場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="rule" type="ig.excel.DataValidationRule" optional="false">データの入力規則ルール。</param>
+      <param name="value" type="ig.excel.WorksheetReferenceCollection" optional="false">
+      </param>
+    </method>
+    <method name="defaultColumnWidth" overloadId="0">
+      <description>ワークシートのデフォルトのフォントで '0' 数字幅の 1/ 256 で、余白を含む、デフォルトの列幅を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    デフォルトの列幅は、幅が設定されていないすべての列の幅です。
+    </p>
+    <p class="body">
+    指定される値は、0 から 65535 の間でなければなりません。無効な値は自動的に有効値に調整されます。
+    </p>
+    <p class="body">
+    このプロパティを設定または取得することは、<a href="ig.excel.Worksheet.html#methods:setDefaultColumnWidth.0">Worksheet.setDefaultColumnWidth</a> または <a href="ig.excel.Worksheet.html#methods:getDefaultColumnWidth">Worksheet.getDefaultColumnWidth</a> を呼び出し、Character256th の <a href="ig.excel.WorksheetColumnWidthUnit.html">WorksheetColumnWidthUnit</a> 値を使用すること同じ結果が得られます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Worksheet" method="getDefaultColumnWidth" />
+        <seealso type="ig.excel.Worksheet" method="setDefaultColumnWidth" overloadId="0" />
+        <seealso type="ig.excel.WorksheetColumn" method="width" overloadId="0" />
+        <seealso type="ig.excel.Workbook" method="characterWidth256thsToPixels" />
+        <seealso type="ig.excel.Workbook" method="pixelsToCharacterWidth256ths" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">ワークシートのデフォルトのフォントで '0' 数字幅の 1/ 256 で、余白を含む、デフォルトの列幅。</returns>
+    </method>
+    <method name="defaultColumnWidth" overloadId="1">
+      <description>ワークシートのデフォルトのフォントで '0' 数字幅の 1/ 256 で、余白を含む、デフォルトの列幅を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    デフォルトの列幅は、幅が設定されていないすべての列の幅です。
+    </p>
+    <p class="body">
+    指定される値は、0 から 65535 の間でなければなりません。無効な値は自動的に有効値に調整されます。
+    </p>
+    <p class="body">
+    このプロパティを設定または取得することは、<a href="ig.excel.Worksheet.html#methods:setDefaultColumnWidth.0">Worksheet.setDefaultColumnWidth</a> または <a href="ig.excel.Worksheet.html#methods:getDefaultColumnWidth">Worksheet.getDefaultColumnWidth</a> を呼び出し、Character256th の <a href="ig.excel.WorksheetColumnWidthUnit.html">WorksheetColumnWidthUnit</a> 値を使用すること同じ結果が得られます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Worksheet" method="getDefaultColumnWidth" />
+        <seealso type="ig.excel.Worksheet" method="setDefaultColumnWidth" overloadId="0" />
+        <seealso type="ig.excel.WorksheetColumn" method="width" overloadId="0" />
+        <seealso type="ig.excel.Workbook" method="characterWidth256thsToPixels" />
+        <seealso type="ig.excel.Workbook" method="pixelsToCharacterWidth256ths" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">ワークシートのデフォルトのフォントで '0' 数字幅の 1/ 256 で、余白を含む、デフォルトの列幅。</returns>
+    </method>
+    <method name="defaultRowHeight" overloadId="0">
+      <description>デフォルト行のトゥイップでの高さ（1 ポイントの 1/20）を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    デフォルト行の高さは、正の数に明示的に設定された高さを持たないすべての行の高さです。
+    </p>
+    <p class="body">
+    指定された値が -1 の場合、デフォルト行の高さはワークブックのデフォルト フォントに基づいて計算され、以降にこのプロパティを取得するとフォント ベースのデフォルト行の高さを返します。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">指定される値は、-1 および 8192 の値範囲の外です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">デフォルト行のトゥイップでの高さ（1 ポイントの 1/20）。</returns>
+    </method>
+    <method name="defaultRowHeight" overloadId="1">
+      <description>デフォルト行のトゥイップでの高さ（1 ポイントの 1/20）を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    デフォルト行の高さは、正の数に明示的に設定された高さを持たないすべての行の高さです。
+    </p>
+    <p class="body">
+    指定された値が -1 の場合、デフォルト行の高さはワークブックのデフォルト フォントに基づいて計算され、以降にこのプロパティを取得するとフォント ベースのデフォルト行の高さを返します。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">指定される値は、-1 および 8192 の値範囲の外です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">デフォルト行のトゥイップでの高さ（1 ポイントの 1/20）。</returns>
+    </method>
+    <method name="deleteCells" overloadId="0">
+      <description>セル領域を削除します。</description>
+      <seealsos>
+        <seealso type="ig.excel.Worksheet" method="deleteCells" overloadId="2" />
+        <seealso type="ig.excel.Worksheet" method="insertCells" overloadId="0" />
+        <seealso type="ig.excel.Worksheet" method="insertCells" overloadId="2" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">操作が許可されていない場合、例えば範囲が保護された領域を交差する場合。</exception>
+        <exception name="ig.ArgumentNullException">領域が Null の場合。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="region" type="ig.excel.WorksheetRegion" optional="false">削除する領域</param>
+      <param name="shiftCellsLeft" type="boolean" optional="false">True の場合、削除した領域の右から左へセルを移動し挿入します。そうでない場合はセルを領域の下から上へ移動します。</param>
+    </method>
+    <method name="deleteCells" overloadId="2">
+      <description>セル領域を削除します。</description>
+      <seealsos>
+        <seealso type="ig.excel.Worksheet" method="deleteCells" overloadId="0" />
+        <seealso type="ig.excel.Worksheet" method="insertCells" overloadId="0" />
+        <seealso type="ig.excel.Worksheet" method="insertCells" overloadId="2" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">操作が許可されていない場合、例えば範囲が保護された領域を交差する場合。</exception>
+        <exception name="ig.ArgumentException">アドレスが有効でない場合。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="address" type="string" optional="false">削除する領域のアドレス</param>
+      <param name="shiftCellsLeft" type="boolean" optional="false">True の場合、削除した領域の右から左へセルを移動し挿入します。そうでない場合はセルを領域の下から上へ移動します。</param>
+    </method>
+    <method name="displayOptions">
+      <description>ワークシートの表示を制御するオブジェクトを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    表示オプションには、Microsoft Excel で表示された時にワークシートの表示に影響を及ぼす設定が含まれます。
+    これらの設定は、ワークシートに保存された印刷されるワークシートまたはデータに影響を及ぼしません。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.CustomView" method="getDisplayOptions" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorksheetDisplayOptions">ワークシートの表示を制御するオブジェクト。</returns>
+    </method>
+    <method name="getCell" overloadId="0">
+      <description>指定した住アドレスまたは名前にあるセルを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    ワークブックの <a href="ig.excel.Workbook.html#methods:cellReferenceMode.0">Workbook.cellReferenceMode</a> は、セル アドレスを解析するために使用されます。
+    </p>
+    <p class="body">
+    1 つまたは複数の領域参照がセル参照の代わりに指定される場合は、最初の領域の左上のセルが返されます。
+    </p>
+    <p class="body">
+    名前が指定されている場合、<a href="ig.excel.Worksheet.html">Worksheet</a> にあるセルまたは領域を参照しなければならず、<a href="ig.excel.Worksheet.html#methods:workbook">Worksheet.workbook</a> またはワークシートを対象範囲としなければならない、または null 値が返されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="cellReferenceMode" overloadId="0" />
+        <seealso type="ig.excel.NamedReference" method="referencedCell" />
+        <seealso type="ig.excel.NamedReference" method="referencedRegion" />
+        <seealso type="ig.excel.NamedReference" method="referencedRegions" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">address は null です。</exception>
+        <exception name="ig.ArgumentException">address は、無効な名前であるか、ワークブックのセル参照モードの無効なセルまたは領域アドレスです。</exception>
+        <exception name="ig.InvalidOperationException">address は、相対 R1C1 アドレスです。元のセルを取得するオーバー読み込みは、相対 R1C1 参照を解決するために使用される必要があります。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="address" type="string" optional="false">セルのアドレスまたは名前。</param>
+      <returns returnType="ig.excel.WorksheetCell">指定したアドレスまたは名前によって表わされるセル。</returns>
+    </method>
+    <method name="getCell" overloadId="1">
+      <description>指定した住アドレスまたは名前にあるセルを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    1 つまたは複数の領域参照がセル参照の代わりに指定される場合は、最初の領域の左上のセルが返されます。
+    </p>
+    <p class="body">
+    名前が指定されている場合、<a href="ig.excel.Worksheet.html">Worksheet</a> にあるセルまたは領域を参照しなければならず、<a href="ig.excel.Worksheet.html#methods:workbook">Worksheet.workbook</a> またはワークシートを対象範囲としなければならない、または null 値が返されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.NamedReference" method="referencedCell" />
+        <seealso type="ig.excel.NamedReference" method="referencedRegion" />
+        <seealso type="ig.excel.NamedReference" method="referencedRegions" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">address は null です。</exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[cellReferenceMode が <a href="ig.excel.Worksheet.html#methods:cellReferenceMode">Worksheet.cellReferenceMode</a> 列挙体で定義されていません。]]></exception>
+        <exception name="ig.ArgumentException">address は、無効な名前であるか、指定されたセル参照モードの無効なセルまたは領域アドレスです。</exception>
+        <exception name="ig.InvalidOperationException">address は、相対 R1C1 アドレスです。元のセルを取得するオーバー読み込みは、相対 R1C1 参照を解決するために使用される必要があります。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="address" type="string" optional="false">セルのアドレスまたは名前。</param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">セル アドレスを解析する時に使用されるセル参照モード。</param>
+      <returns returnType="ig.excel.WorksheetCell">指定したアドレスまたは名前によって表わされるセル。</returns>
+    </method>
+    <method name="getCell" overloadId="2">
+      <description>指定した住アドレスまたは名前にあるセルを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    1 つまたは複数の領域参照がセル参照の代わりに指定される場合は、最初の領域の左上のセルが返されます。
+    </p>
+    <p class="body">
+    名前が指定されている場合で、ワークブックに A1 セル参照モードがある場合、または絶対 R1C1 アドレスが指定されている場合、指定した元のセルは使用されません。
+    </p>
+    <p class="body">
+    名前が指定されている場合、<a href="ig.excel.Worksheet.html">Worksheet</a> にあるセルまたは領域を参照しなければならず、<a href="ig.excel.Worksheet.html#methods:workbook">Worksheet.workbook</a> またはワークシートを対象範囲としなければならない、または null 値が返されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.NamedReference" method="referencedCell" />
+        <seealso type="ig.excel.NamedReference" method="referencedRegion" />
+        <seealso type="ig.excel.NamedReference" method="referencedRegions" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">address は null です。</exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[cellReferenceMode が <a href="ig.excel.Worksheet.html#methods:cellReferenceMode">Worksheet.cellReferenceMode</a> 列挙体で定義されていません。]]></exception>
+        <exception name="ig.ArgumentException">address は、無効な名前であるか、指定されたセル参照モードの無効なセルまたは領域アドレスです。</exception>
+        <exception name="ig.InvalidOperationException">address は、相対 R1C1 アドレスで、originCell は null です。相対 R1C1 参照を解決するために元のセルを指定する必要があります。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="address" type="string" optional="false">セルのアドレスまたは名前。</param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">セル アドレスを解析する時に使用されるセル参照モード。</param>
+      <param name="originCell" type="ig.excel.WorksheetCell" optional="false">相対 R1C1 の参照を解決する基点。</param>
+      <returns returnType="ig.excel.WorksheetCell">指定したアドレスまたは名前によって表わされるセル。</returns>
+    </method>
+    <method name="getCell" overloadId="3">
+      <description>指定した住アドレスまたは名前にあるセルを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    ワークブックの <a href="ig.excel.Workbook.html#methods:cellReferenceMode.0">Workbook.cellReferenceMode</a> は、セル アドレスを解析するために使用されます。
+    </p>
+    <p class="body">
+    1 つまたは複数の領域参照がセル参照の代わりに指定される場合は、最初の領域の左上のセルが返されます。
+    </p>
+    <p class="body">
+    名前が指定されている場合で、ワークブックに A1 セル参照モードがある場合、または絶対 R1C1 アドレスが指定されている場合、指定した元のセルは使用されません。
+    </p>
+    <p class="body">
+    名前が指定されている場合、<a href="ig.excel.Worksheet.html">Worksheet</a> にあるセルまたは領域を参照しなければならず、<a href="ig.excel.Worksheet.html#methods:workbook">Worksheet.workbook</a> またはワークシートを対象範囲としなければならない、または null 値が返されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="cellReferenceMode" overloadId="0" />
+        <seealso type="ig.excel.NamedReference" method="referencedCell" />
+        <seealso type="ig.excel.NamedReference" method="referencedRegion" />
+        <seealso type="ig.excel.NamedReference" method="referencedRegions" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">address は null です。</exception>
+        <exception name="ig.ArgumentException">address は、無効な名前であるか、ワークブックのセル参照モードの無効なセルまたは領域アドレスです。</exception>
+        <exception name="ig.InvalidOperationException">address は、相対 R1C1 アドレスで、originCell は null です。相対 R1C1 参照を解決するために元のセルを指定する必要があります。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="address" type="string" optional="false">セルのアドレスまたは名前。</param>
+      <param name="originCell" type="ig.excel.WorksheetCell" optional="false">相対 R1C1 の参照を解決する基点。</param>
+      <returns returnType="ig.excel.WorksheetCell">指定したアドレスまたは名前によって表わされるセル。</returns>
+    </method>
+    <method name="getDefaultColumnWidth">
+      <description>指定された単位でデフォルトの列幅を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    units が Character256th の場合、返される値は <a href="ig.excel.Worksheet.html#methods:defaultColumnWidth.0">Worksheet.defaultColumnWidth</a> プロパティの値と同じになります。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Worksheet" method="defaultColumnWidth" overloadId="0" />
+        <seealso type="ig.excel.Worksheet" method="setDefaultColumnWidth" overloadId="0" />
+        <seealso type="ig.excel.WorksheetColumn" method="getWidth" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[units が <a href="ig.excel.WorksheetColumnWidthUnit.html">WorksheetColumnWidthUnit</a> 列挙体で定義されていません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="units" type="ig.excel.WorksheetColumnWidthUnit" optional="false">幅を返す単位。</param>
+      <returns returnType="number">指定された単位のデフォルトの列幅。</returns>
+    </method>
+    <method name="getRegion" overloadId="0">
+      <description>指定したアドレスまたは名前にある領域を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    ワークブックの <a href="ig.excel.Workbook.html#methods:cellReferenceMode.0">Workbook.cellReferenceMode</a> は、領域アドレスを解析するために使用されます。
+    </p>
+    <p class="body">
+    セルの参照がセル領域の参照の代わりに指定される場合は、アドレスでセルを含む 1x1 領域が返されます。
+    </p>
+    <p class="body">
+    参照のリストが指定される場合、最初の参照によって指定された領域が返されます。
+    </p>
+    <p class="body">
+    名前が指定されている場合、<a href="ig.excel.Worksheet.html">Worksheet</a> にあるセルまたは領域を参照しなければならず、<a href="ig.excel.Worksheet.html#methods:workbook">Worksheet.workbook</a> またはワークシートを対象範囲としなければならない、または null 値が返されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="cellReferenceMode" overloadId="0" />
+        <seealso type="ig.excel.NamedReference" method="referencedCell" />
+        <seealso type="ig.excel.NamedReference" method="referencedRegion" />
+        <seealso type="ig.excel.NamedReference" method="referencedRegions" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">address は null です。</exception>
+        <exception name="ig.ArgumentException">address は、無効な名前であるか、ワークブックのセル参照モードの無効なセルまたは領域アドレスです。</exception>
+        <exception name="ig.InvalidOperationException">address は、相対 R1C1 アドレスです。元のセルを取得するオーバー読み込みは、相対 R1C1 参照を解決するために使用される必要があります。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="address" type="string" optional="false">領域のアドレスまたは名前。</param>
+      <returns returnType="ig.excel.WorksheetRegion">指定したアドレスまたは名前によって表わされる領域。</returns>
+    </method>
+    <method name="getRegion" overloadId="1">
+      <description>指定したアドレスまたは名前にある領域を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    セルの参照がセル領域の参照の代わりに指定される場合は、アドレスでセルを含む 1x1 領域が返されます。
+    </p>
+    <p class="body">
+    参照のリストが指定される場合、最初の参照によって指定された領域が返されます。
+    </p>
+    <p class="body">
+    名前が指定されている場合、<a href="ig.excel.Worksheet.html">Worksheet</a> にあるセルまたは領域を参照しなければならず、<a href="ig.excel.Worksheet.html#methods:workbook">Worksheet.workbook</a> またはワークシートを対象範囲としなければならない、または null 値が返されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.NamedReference" method="referencedCell" />
+        <seealso type="ig.excel.NamedReference" method="referencedRegion" />
+        <seealso type="ig.excel.NamedReference" method="referencedRegions" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">address は null です。</exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[cellReferenceMode が <a href="ig.excel.Worksheet.html#methods:cellReferenceMode">Worksheet.cellReferenceMode</a> 列挙体で定義されていません。]]></exception>
+        <exception name="ig.ArgumentException">address は、無効な名前であるか、指定されたセル参照モードの無効なセルまたは領域アドレスです。</exception>
+        <exception name="ig.InvalidOperationException">address は、相対 R1C1 アドレスです。元のセルを取得するオーバー読み込みは、相対 R1C1 参照を解決するために使用される必要があります。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="address" type="string" optional="false">領域のアドレスまたは名前。</param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">セル アドレスを解析する時に使用されるセル参照モード。</param>
+      <returns returnType="ig.excel.WorksheetRegion">指定したアドレスまたは名前によって表わされる領域。</returns>
+    </method>
+    <method name="getRegion" overloadId="2">
+      <description>指定したアドレスまたは名前にある領域を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    セルの参照がセル領域の参照の代わりに指定される場合は、アドレスでセルを含む 1x1 領域が返されます。
+    </p>
+    <p class="body">
+    参照のリストが指定される場合、最初の参照によって指定された領域が返されます。
+    </p>
+    <p class="body">
+    名前が指定されている場合で、ワークブックに A1 セル参照モードがある場合、または絶対 R1C1 アドレスが指定されている場合、指定した元のセルは使用されません。
+    </p>
+    <p class="body">
+    名前が指定されている場合、<a href="ig.excel.Worksheet.html">Worksheet</a> にあるセルまたは領域を参照しなければならず、<a href="ig.excel.Worksheet.html#methods:workbook">Worksheet.workbook</a> またはワークシートを対象範囲としなければならない、または null 値が返されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.NamedReference" method="referencedCell" />
+        <seealso type="ig.excel.NamedReference" method="referencedRegion" />
+        <seealso type="ig.excel.NamedReference" method="referencedRegions" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">address は null です。</exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[cellReferenceMode が <a href="ig.excel.Worksheet.html#methods:cellReferenceMode">Worksheet.cellReferenceMode</a> 列挙体で定義されていません。]]></exception>
+        <exception name="ig.ArgumentException">address は、無効な名前であるか、指定されたセル参照モードの無効なセルまたは領域アドレスです。</exception>
+        <exception name="ig.InvalidOperationException">address は、相対 R1C1 アドレスで、originCell は null です。相対 R1C1 参照を解決するために元のセルを指定する必要があります。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="address" type="string" optional="false">領域のアドレスまたは名前。</param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">セル アドレスを解析する時に使用されるセル参照モード。</param>
+      <param name="originCell" type="ig.excel.WorksheetCell" optional="false">相対 R1C1 の参照を解決する基点。</param>
+      <returns returnType="ig.excel.WorksheetRegion">指定したアドレスまたは名前によって表わされる領域。</returns>
+    </method>
+    <method name="getRegion" overloadId="3">
+      <description>指定したアドレスまたは名前にある領域を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    ワークブックの <a href="ig.excel.Workbook.html#methods:cellReferenceMode.0">Workbook.cellReferenceMode</a> は、領域アドレスを解析するために使用されます。
+    </p>
+    <p class="body">
+    セルの参照がセル領域の参照の代わりに指定される場合は、アドレスでセルを含む 1x1 領域が返されます。
+    </p>
+    <p class="body">
+    参照のリストが指定される場合、最初の参照によって指定された領域が返されます。
+    </p>
+    <p class="body">
+    名前が指定されている場合で、ワークブックに A1 セル参照モードがある場合、または絶対 R1C1 アドレスが指定されている場合、指定した元のセルは使用されません。
+    </p>
+    <p class="body">
+    名前が指定されている場合、<a href="ig.excel.Worksheet.html">Worksheet</a> にあるセルまたは領域を参照しなければならず、<a href="ig.excel.Worksheet.html#methods:workbook">Worksheet.workbook</a> またはワークシートを対象範囲としなければならない、または null 値が返されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="cellReferenceMode" overloadId="0" />
+        <seealso type="ig.excel.NamedReference" method="referencedCell" />
+        <seealso type="ig.excel.NamedReference" method="referencedRegion" />
+        <seealso type="ig.excel.NamedReference" method="referencedRegions" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">address は null です。</exception>
+        <exception name="ig.ArgumentException">address は、無効な名前であるか、ワークブックのセル参照モードの無効なセルまたは領域アドレスです。</exception>
+        <exception name="ig.InvalidOperationException">address は、相対 R1C1 アドレスで、originCell は null です。相対 R1C1 参照を解決するために元のセルを指定する必要があります。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="address" type="string" optional="false">領域のアドレスまたは名前。</param>
+      <param name="originCell" type="ig.excel.WorksheetCell" optional="false">相対 R1C1 の参照を解決する基点。</param>
+      <returns returnType="ig.excel.WorksheetRegion">指定したアドレスまたは名前によって表わされる領域。</returns>
+    </method>
+    <method name="getRegions" overloadId="0">
+      <description>指定したアドレスまたは名前にある領域を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    ワークブックの <a href="ig.excel.Workbook.html#methods:cellReferenceMode.0">Workbook.cellReferenceMode</a> は、領域アドレスを解析するために使用されます。
+    </p>
+    <p class="body">
+    アドレスは参照のリストにすることができ、それぞれがワークシート上の個別の領域を参照します。
+    </p>
+    <p class="body">
+    セルまたは単一領域参照が代わりに指定される場合、そのアドレスにある 1 つの領域の配列が返されます。
+    </p>
+    <p class="body">
+    名前が指定されている場合、<a href="ig.excel.Worksheet.html">Worksheet</a> にあるセルまたは領域を参照しなければならず、<a href="ig.excel.Worksheet.html#methods:workbook">Worksheet.workbook</a> またはワークシートを対象範囲としなければならない、または null 値が返されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="cellReferenceMode" overloadId="0" />
+        <seealso type="ig.excel.NamedReference" method="referencedCell" />
+        <seealso type="ig.excel.NamedReference" method="referencedRegion" />
+        <seealso type="ig.excel.NamedReference" method="referencedRegions" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">address は null です。</exception>
+        <exception name="ig.ArgumentException">address は、無効な名前であるか、ワークブックのセル参照モードの無効なセルまたは領域アドレスです。</exception>
+        <exception name="ig.InvalidOperationException">address は、相対 R1C1 アドレスです。元のセルを取得するオーバー読み込みは、相対 R1C1 参照を解決するために使用される必要があります。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="address" type="string" optional="false">領域のアドレスまたは名前。</param>
+      <returns returnType="ig.excel.WorksheetRegion[]">指定したアドレスまたは名前によって表わされる領域の配列。</returns>
+    </method>
+    <method name="getRegions" overloadId="1">
+      <description>指定したアドレスまたは名前にある領域を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    アドレスは参照のリストにすることができ、それぞれがワークシート上の個別の領域を参照します。
+    </p>
+    <p class="body">
+    セルまたは単一領域参照が代わりに指定される場合、そのアドレスにある 1 つの領域の配列が返されます。
+    </p>
+    <p class="body">
+    名前が指定されている場合、<a href="ig.excel.Worksheet.html">Worksheet</a> にあるセルまたは領域を参照しなければならず、<a href="ig.excel.Worksheet.html#methods:workbook">Worksheet.workbook</a> またはワークシートを対象範囲としなければならない、または null 値が返されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.NamedReference" method="referencedCell" />
+        <seealso type="ig.excel.NamedReference" method="referencedRegion" />
+        <seealso type="ig.excel.NamedReference" method="referencedRegions" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">address は null です。</exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[cellReferenceMode が <a href="ig.excel.Worksheet.html#methods:cellReferenceMode">Worksheet.cellReferenceMode</a> 列挙体で定義されていません。]]></exception>
+        <exception name="ig.ArgumentException">address は、無効な名前であるか、指定されたセル参照モードの無効なセルまたは領域アドレスです。</exception>
+        <exception name="ig.InvalidOperationException">address は、相対 R1C1 アドレスです。元のセルを取得するオーバー読み込みは、相対 R1C1 参照を解決するために使用される必要があります。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="address" type="string" optional="false">領域のアドレスまたは名前。</param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">セル アドレスを解析する時に使用されるセル参照モード。</param>
+      <returns returnType="ig.excel.WorksheetRegion[]">指定したアドレスまたは名前によって表わされる領域の配列。</returns>
+    </method>
+    <method name="getRegions" overloadId="2">
+      <description>指定したアドレスまたは名前にある領域を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    アドレスは参照のリストにすることができ、それぞれがワークシート上の個別の領域を参照します。
+    </p>
+    <p class="body">
+    セルまたは単一領域参照が代わりに指定される場合、そのアドレスにある 1 つの領域の配列が返されます。
+    </p>
+    <p class="body">
+    名前が指定されている場合で、ワークブックに A1 セル参照モードがある場合、または絶対 R1C1 アドレスが指定されている場合、指定した元のセルは使用されません。
+    </p>
+    <p class="body">
+    名前が指定されている場合、<a href="ig.excel.Worksheet.html">Worksheet</a> にあるセルまたは領域を参照しなければならず、<a href="ig.excel.Worksheet.html#methods:workbook">Worksheet.workbook</a> またはワークシートを対象範囲としなければならない、または null 値が返されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.NamedReference" method="referencedCell" />
+        <seealso type="ig.excel.NamedReference" method="referencedRegion" />
+        <seealso type="ig.excel.NamedReference" method="referencedRegions" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">address は null です。</exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[cellReferenceMode が <a href="ig.excel.Worksheet.html#methods:cellReferenceMode">Worksheet.cellReferenceMode</a> 列挙体で定義されていません。]]></exception>
+        <exception name="ig.ArgumentException">address は、無効な名前であるか、指定されたセル参照モードの無効なセルまたは領域アドレスです。</exception>
+        <exception name="ig.InvalidOperationException">address は、相対 R1C1 アドレスで、originCell は null です。相対 R1C1 参照を解決するために元のセルを指定する必要があります。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="address" type="string" optional="false">領域のアドレスまたは名前。</param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">セル アドレスを解析する時に使用されるセル参照モード。</param>
+      <param name="originCell" type="ig.excel.WorksheetCell" optional="false">相対 R1C1 の参照を解決する基点。</param>
+      <returns returnType="ig.excel.WorksheetRegion[]">指定したアドレスまたは名前によって表わされる領域の配列。</returns>
+    </method>
+    <method name="getRegions" overloadId="3">
+      <description>指定したアドレスまたは名前にある領域を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    ワークブックの <a href="ig.excel.Workbook.html#methods:cellReferenceMode.0">Workbook.cellReferenceMode</a> は、領域アドレスを解析するために使用されます。
+    </p>
+    <p class="body">
+    アドレスは参照のリストにすることができ、それぞれがワークシート上の個別の領域を参照します。
+    </p>
+    <p class="body">
+    セルまたは単一領域参照が代わりに指定される場合、そのアドレスにある 1 つの領域の配列が返されます。
+    </p>
+    <p class="body">
+    名前が指定されている場合で、ワークブックに A1 セル参照モードがある場合、または絶対 R1C1 アドレスが指定されている場合、指定した元のセルは使用されません。
+    </p>
+    <p class="body">
+    名前が指定されている場合、<a href="ig.excel.Worksheet.html">Worksheet</a> にあるセルまたは領域を参照しなければならず、<a href="ig.excel.Worksheet.html#methods:workbook">Worksheet.workbook</a> またはワークシートを対象範囲としなければならない、または null 値が返されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="cellReferenceMode" overloadId="0" />
+        <seealso type="ig.excel.NamedReference" method="referencedCell" />
+        <seealso type="ig.excel.NamedReference" method="referencedRegion" />
+        <seealso type="ig.excel.NamedReference" method="referencedRegions" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">address は null です。</exception>
+        <exception name="ig.ArgumentException">address は、無効な名前であるか、ワークブックのセル参照モードの無効なセルまたは領域アドレスです。</exception>
+        <exception name="ig.InvalidOperationException">address は、相対 R1C1 アドレスで、originCell は null です。相対 R1C1 参照を解決するために元のセルを指定する必要があります。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="address" type="string" optional="false">領域のアドレスまたは名前。</param>
+      <param name="originCell" type="ig.excel.WorksheetCell" optional="false">相対 R1C1 の参照を解決する基点。</param>
+      <returns returnType="ig.excel.WorksheetRegion[]">指定したアドレスまたは名前によって表わされる領域の配列。</returns>
+    </method>
+    <method name="hasProtectionPassword">
+      <description>Worksheet がパスワードを使用して保護されるかどうかを示すブール値を返します。</description>
+      <remarks><![CDATA[<p class="body">Worksheet を保護するとき、パスワードはオプションです。Worksheet が現在に保護され (<a href="ig.excel.Worksheet.html#methods:isProtected">Worksheet.isProtected</a> 参照)、保護が設定したときにパスワードが指定された場合、HasProtectionPassword は True を返します。</p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Worksheet" method="isProtected" />
+        <seealso type="ig.excel.Worksheet" method="protection" />
+        <seealso type="ig.excel.WorksheetProtection" />
+        <seealso type="ig.excel.Worksheet" method="protect" />
+        <seealso type="ig.excel.Worksheet" method="unprotect" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="hideColumns">
+      <description>指定された範囲に列を非表示になります。</description>
+      <exceptions>
+        <exception name="ig.ArgumentException">startIndex が 0 未満の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">count が 0 未満の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">startIndex と count の合計がワークシートの列数より大きい場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="startIndex" type="number" optional="true">非表示にする最初の列のインデックス。null の場合、最初の列から非表示になります。</param>
+      <param name="count" type="number" optional="true">非表示にする列数。null を指定すると、startIndex を指定した場合、単一の列が非表示になります。それ以外の場合、すべての列が非表示になります。</param>
+    </method>
+    <method name="hideRows">
+      <description>指定した範囲で行が非表示になります。</description>
+      <exceptions>
+        <exception name="ig.ArgumentException">startIndex が 0 未満の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">count が 0 未満の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">startIndex と count の合計がワークシートの行数より大きい場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="startIndex" type="number" optional="true">非表示にする最初の行のインデックス。null の場合、最初の行から非表示になります。</param>
+      <param name="count" type="number" optional="true">非表示にする行数。null を指定すると、startIndex を指定した場合、単一の行が非表示になります。それ以外の場合、すべての行が非表示になります。</param>
+    </method>
+    <method name="hyperlinks" overloadId="0">
+      <description>Worksheet のセルおよび領域に適用されるハイパーリンクのコレクションを取得します。</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetHyperlink" />
+        <seealso type="ig.excel.WorksheetCell" method="getHyperlink" />
+        <seealso type="ig.excel.WorksheetRow" method="getCellHyperlink" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="hyperlinks" overloadId="1">
+      <description>コレクション内の指定したインデックスにあるハイパーリンクを取得します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[インデックスは 0 未満であるか、または、インデックスが <a href="ig.excel.WorksheetHyperlinkCollection.html#methods:count">WorksheetHyperlinkCollection.count</a> 以上です。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">取得するハイパーリンクの 0 から始まるインデックス。</param>
+      <returns returnType="ig.excel.WorksheetHyperlink">指定されたインデックスにあるハイパーリンク。</returns>
+    </method>
+    <method name="index">
+      <description><![CDATA[親 <a href="ig.excel.Workbook.html#methods:worksheets.0">Workbook.worksheets</a> コレクション内での、このワークシートの 0 から始まるインデックスを取得します。]]></description>
+      <remarks><![CDATA[<p class="body">
+    負の値は、ワークシートが親コレクションから削除されたことを示します。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCollection" method="indexOf" />
+        <seealso type="ig.excel.Worksheet" method="moveToIndex" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">親ワークシートコレクション内での、このワークシートの 0 から始まるインデックス。</returns>
+    </method>
+    <method name="insertCells" overloadId="0">
+      <description>セル領域を挿入します。</description>
+      <seealsos>
+        <seealso type="ig.excel.Worksheet" method="insertCells" overloadId="2" />
+        <seealso type="ig.excel.Worksheet" method="deleteCells" overloadId="0" />
+        <seealso type="ig.excel.Worksheet" method="deleteCells" overloadId="2" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">操作が許可されていない場合、例えばワークシートからデータが移動される恐れがある場合。</exception>
+        <exception name="ig.ArgumentNullException">領域が Null の場合。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="region" type="ig.excel.WorksheetRegion" optional="false">挿入する領域</param>
+      <param name="shiftCellsRight" type="boolean" optional="false">True の場合、新しく挿入するセルの場所を確保するために既存のセルを右へ移動します。そうでない場合は既存のセルを領域の下へ移動します。</param>
+    </method>
+    <method name="insertCells" overloadId="2">
+      <description>セル領域を挿入します。</description>
+      <seealsos>
+        <seealso type="ig.excel.Worksheet" method="insertCells" overloadId="0" />
+        <seealso type="ig.excel.Worksheet" method="deleteCells" overloadId="0" />
+        <seealso type="ig.excel.Worksheet" method="deleteCells" overloadId="2" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">操作が許可されていない場合、例えばワークシートからデータが移動される恐れがある場合。</exception>
+        <exception name="ig.ArgumentException">アドレスが有効でない場合。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="address" type="string" optional="false">挿入する領域</param>
+      <param name="shiftCellsRight" type="boolean" optional="false">True の場合、新しく挿入するセルの場所を確保するために既存のセルを右へ移動します。そうでない場合は既存のセルを領域の下へ移動します。</param>
+    </method>
+    <method name="isProtected">
+      <description>Worksheet が保護されているかどうかを示すブール値を返します。</description>
+      <remarks><![CDATA[<p class="body">Worksheet が保護されている場合、IsProtected プロパティは True を返します。Worksheet が保護されている場合、保護されていないセルのみを編集できます。また、<a href="ig.excel.Worksheet.html#methods:protection">Worksheet.protection</a> プロパティからアクセスされる <a href="ig.excel.WorksheetProtection.html">WorksheetProtection</a> のプロパティに基づいて、その他の操作が制限される可能性があります。</p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Worksheet" method="hasProtectionPassword" />
+        <seealso type="ig.excel.Worksheet" method="protection" />
+        <seealso type="ig.excel.WorksheetProtection" />
+        <seealso type="ig.excel.Worksheet" method="protect" />
+        <seealso type="ig.excel.Worksheet" method="unprotect" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="mergedCellsRegions" overloadId="0">
+      <description>このワークシート内の、結合セル範囲のコレクションを取得します。</description>
+      <remarks><![CDATA[<p class="body">ワークシートに新しい結合セル範囲を追加するには、<a href="ig.excel.WorksheetMergedCellsRegionCollection.html#methods:add">WorksheetMergedCellsRegionCollection.add</a> メソッドを使用します。</p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetMergedCellsRegion" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorksheetMergedCellsRegionCollection">このワークシート内の、結合セル範囲のコレクション。</returns>
+    </method>
+    <method name="mergedCellsRegions" overloadId="1">
+      <description>指定したインデックスにある結合されたセル領域を取得します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[インデックスは 0 未満であるか、または、インデックスが <a href="ig.excel.WorksheetMergedCellsRegionCollection.html#methods:count">WorksheetMergedCellsRegionCollection.count</a> 以上です。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">取得する結合されたセル領域の 0 から始まるインデックス。</param>
+      <returns returnType="ig.excel.WorksheetMergedCellsRegion">指定したインデックスにある結合されたセル領域。</returns>
+    </method>
+    <method name="moveToIndex">
+      <description>ワークシートをワークシートのワークブック コレクションの新しい位置へ移動します。</description>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="worksheets" overloadId="0" />
+        <seealso type="ig.excel.WorksheetCollection" method="indexOf" />
+        <seealso type="ig.excel.Worksheet" method="index" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">ワークシートは、このワークブックからすでに削除されています。</exception>
+        <exception name="ig.ArgumentOutOfRangeException">index が、0 以下であるか、またはワークブックのワークシート数以上です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">ワークシートが移動される新しい 0 から始まるインデックスです。</param>
+    </method>
+    <method name="name" overloadId="0">
+      <description>ワークシート名を取得します。</description>
+      <remarks><![CDATA[<p class="body">ワークシート名は、ワークブックの大文字と小文字を区別しない一意な名前です。</p>
+    <p class="body">
+    ワークシート名は、ワークシートのタブに表示されます。さらに、このワークシート名はこのワークシートのセルを参照するために他のワークシートからの数式で使用できます。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">割り当てた値が null または空です。</exception>
+        <exception name="ig.ArgumentException">設定された値は無効な文字を含みます:  ':'、'\'、'/'、'?'、'*'、'['、または ']'。</exception>
+        <exception name="ig.ArgumentException">設定された値は 31 文字を超えています。</exception>
+        <exception name="ig.ArgumentException">指定する値は、他のワークシートの名前として使用されます（ワークシート名は大文字と小文字を区別せずに比較されます）。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">ワークシート名。</returns>
+    </method>
+    <method name="name" overloadId="1">
+      <description>ワークシート名を設定します。</description>
+      <remarks><![CDATA[<p class="body">ワークシート名は、ワークブックの大文字と小文字を区別しない一意な名前です。</p>
+    <p class="body">
+    ワークシート名は、ワークシートのタブに表示されます。さらに、このワークシート名はこのワークシートのセルを参照するために他のワークシートからの数式で使用できます。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">割り当てた値が null または空です。</exception>
+        <exception name="ig.ArgumentException">設定された値は無効な文字を含みます:  ':'、'\'、'/'、'?'、'*'、'['、または ']'。</exception>
+        <exception name="ig.ArgumentException">設定された値は 31 文字を超えています。</exception>
+        <exception name="ig.ArgumentException">指定する値は、他のワークシートの名前として使用されます（ワークシート名は大文字と小文字を区別せずに比較されます）。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+      </param>
+      <returns returnType="string">ワークシート名。</returns>
+    </method>
+    <method name="printOptions">
+      <description>ワークシートの印刷方法を制御するオブジェクトを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    印刷オプションには、ワークシートの印刷外観に影響を及ぼす設定が含まれます。これらの設定は、ワークシートのデータに影響を及ぼしません。これらは表示設定ではありませんが、一部のワークシート表示スタイルはすべてまたは一部の印刷オプションを表示するので、これらの設定は Microsoft Excel で表示される時にワークシートの表示に影響を及ぼす場合があります。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.CustomView" method="getPrintOptions" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.PrintOptions">ワークシートの印刷方法を制御するオブジェクト。</returns>
+    </method>
+    <method name="protect">
+      <description>パスワードを使用せずにワークシートを保護します。</description>
+      <remarks><![CDATA[<p class="body">Worksheet がパスワードを使用せずに保護される場合、エンド ユーザーが Excel で Worksheet の保護をパスワードを入力せずに解除できます。Worksheet をコードで保護を解除するには、<a href="ig.excel.Worksheet.html#methods:unprotect">Worksheet.unprotect</a> メソッドを使用できます。</p>
+    <p class="body">オプション パラメーターは、この Worksheet の <a href="ig.excel.Worksheet.html#methods:protection">Worksheet.protection</a> プロパティの <a href="ig.excel.WorksheetProtection.html">WorksheetProtection</a> インスタンスのプロパティ値を更新するために使用されます。パラメーターが null の場合、関連付けられたプロパティの現在の値は保持されます。それ以外の場合、プロパティは指定した値に更新されます。たとえば、<a href="ig.excel.WorksheetProtection.html#methods:allowDeletingColumns">WorksheetProtection.allowDeletingColumns</a> が True で、allowDeletingColumns が null の場合、プロパティは true です。allowDeletingColumns が false の場合、<a href="ig.excel.WorksheetProtection.html#methods:allowDeletingColumns">WorksheetProtection.allowDeletingColumns</a> は false に変更されます。</p>
+    <p class="body">Worksheet を Excel で保護すると、選択可能なセルを指定する UI があります。この状態を設定するには、Worksheet の保護の前または後に <a href="ig.excel.WorksheetProtection.html#methods:selectionMode.0">WorksheetProtection.selectionMode</a> プロパティを変更できます。</p>
+    <p class="note"><b>注:</b> <a href="ig.excel.Worksheet.html#methods:isProtected">Worksheet.isProtected</a> が既に True の場合、メソッドは無視されます。</p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Worksheet" method="hasProtectionPassword" />
+        <seealso type="ig.excel.Worksheet" method="isProtected" />
+        <seealso type="ig.excel.Worksheet" method="protection" />
+        <seealso type="ig.excel.WorksheetProtection" />
+        <seealso type="ig.excel.Worksheet" method="unprotect" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="allowDeletingColumns" type="boolean" optional="true"><![CDATA[<a href="ig.excel.WorksheetProtection.html#methods:allowDeletingColumns">WorksheetProtection.allowDeletingColumns</a> の新しい値を示すオプションのブール値。]]></param>
+      <param name="allowDeletingRows" type="boolean" optional="true"><![CDATA[<a href="ig.excel.WorksheetProtection.html#methods:allowDeletingRows">WorksheetProtection.allowDeletingRows</a> の新しい値を示すオプションのブール値。]]></param>
+      <param name="allowEditObjects" type="boolean" optional="true"><![CDATA[<a href="ig.excel.WorksheetProtection.html#methods:allowEditObjects">WorksheetProtection.allowEditObjects</a> の新しい値を示すオプションのブール値。]]></param>
+      <param name="allowEditScenarios" type="boolean" optional="true"><![CDATA[<a href="ig.excel.WorksheetProtection.html#methods:allowEditScenarios">WorksheetProtection.allowEditScenarios</a> の新しい値を示すオプションのブール値。]]></param>
+      <param name="allowFiltering" type="boolean" optional="true"><![CDATA[<a href="ig.excel.WorksheetProtection.html#methods:allowFiltering">WorksheetProtection.allowFiltering</a> の新しい値を示すオプションのブール値。]]></param>
+      <param name="allowFormattingCells" type="boolean" optional="true"><![CDATA[<a href="ig.excel.WorksheetProtection.html#methods:allowFormattingCells">WorksheetProtection.allowFormattingCells</a> の新しい値を示すオプションのブール値。]]></param>
+      <param name="allowFormattingColumns" type="boolean" optional="true"><![CDATA[<a href="ig.excel.WorksheetProtection.html#methods:allowFormattingColumns">WorksheetProtection.allowFormattingColumns</a> の新しい値を示すオプションのブール値。]]></param>
+      <param name="allowFormattingRows" type="boolean" optional="true"><![CDATA[<a href="ig.excel.WorksheetProtection.html#methods:allowFormattingRows">WorksheetProtection.allowFormattingRows</a> の新しい値を示すオプションのブール値。]]></param>
+      <param name="allowInsertingColumns" type="boolean" optional="true"><![CDATA[<a href="ig.excel.WorksheetProtection.html#methods:allowInsertingColumns">WorksheetProtection.allowInsertingColumns</a> の新しい値を示すオプションのブール値。]]></param>
+      <param name="allowInsertingHyperlinks" type="boolean" optional="true"><![CDATA[<a href="ig.excel.WorksheetProtection.html#methods:allowInsertingHyperlinks">WorksheetProtection.allowInsertingHyperlinks</a> の新しい値を示すオプションのブール値。]]></param>
+      <param name="allowInsertingRows" type="boolean" optional="true"><![CDATA[<a href="ig.excel.WorksheetProtection.html#methods:allowInsertingRows">WorksheetProtection.allowInsertingRows</a> の新しい値を示すオプションのブール値。]]></param>
+      <param name="allowSorting" type="boolean" optional="true"><![CDATA[<a href="ig.excel.WorksheetProtection.html#methods:allowSorting">WorksheetProtection.allowSorting</a> の新しい値を示すオプションのブール値。]]></param>
+      <param name="allowUsingPivotTables" type="boolean" optional="true"><![CDATA[<a href="ig.excel.WorksheetProtection.html#methods:allowUsingPivotTables">WorksheetProtection.allowUsingPivotTables</a> の新しい値を示すオプションのブール値。]]></param>
+    </method>
+    <method name="protection">
+      <description>Worksheet が保護されるときに使用される情報を提供するオブジェクトを返します。</description>
+      <seealsos>
+        <seealso type="ig.excel.Worksheet" method="hasProtectionPassword" />
+        <seealso type="ig.excel.Worksheet" method="isProtected" />
+        <seealso type="ig.excel.WorksheetProtection" />
+        <seealso type="ig.excel.Worksheet" method="protect" />
+        <seealso type="ig.excel.Worksheet" method="unprotect" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="rows" overloadId="0">
+      <description>このワークシート内の行のコレクションを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    行のコレクションは、<a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.CurrentFormat</a> によって <a href="ig.excel.Workbook.html#options:maxExcelRowCount">Workbook.maxExcelRowCount</a> または <a href="ig.excel.Workbook.html#options:maxExcel2007RowCount">Workbook.maxExcel2007RowCount</a> のコレクションで行の最大数を持つ固定された長さのコレクションです。内部で要求があった場合、行が作成されコレクションに追加されます。
+    </p>
+    <p class="note">
+    <b>注:</b> コレクションの繰り返しは、すべての行を作成しません。これはすでに使用されている行を繰り返すだけです。ワークシートですべての行の作成および反復には、For ループを使用し、0 から最大行数より 1 つ少ない回数反復し、コレクションのインデクサーに各インデックスを渡します。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetRow" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorksheetRowCollection">このワークシート内の行のコレクション。</returns>
+    </method>
+    <method name="rows" overloadId="1">
+      <description>指定したインデックスで行を取得します。</description>
+      <remarks><![CDATA[<p class="note">
+    <b>注:</b> コレクションの繰り返しは、すべての行を作成しません。これはすでに使用されている行を繰り返すだけです。ワークシートですべての行の作成および反復には、For ループを使用し、0 から最大行数より 1 つ少ない回数反復し、コレクションのインデクサーに各インデックスを渡します。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">インデックスはゼロ未満です。</exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[<a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a> によって、index は <a href="ig.excel.Workbook.html#options:maxExcelRowCount">Workbook.maxExcelRowCount</a> または <a href="ig.excel.Workbook.html#options:maxExcel2007RowCount">Workbook.maxExcel2007RowCount</a> 以上にします。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">取得する行の 0 から始まるインデックス。</param>
+      <returns returnType="ig.excel.WorksheetRow">指定されたインデックスにある行。</returns>
+    </method>
+    <method name="selected">
+      <description>このワークシートが選択されるかどうかを示す値を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    ワークシートが親 <a href="ig.excel.Workbook.html#methods:worksheets.0">Workbook.worksheets</a> コレクションから削除されると、これは常に False を返します。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WindowOptions" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">このワークシートが選択されるかどうかを示す値。</returns>
+    </method>
+    <method name="setDefaultColumnWidth" overloadId="0">
+      <description>指定された単位でデフォルトの列幅を設定します。</description>
+      <seealsos>
+        <seealso type="ig.excel.Worksheet" method="defaultColumnWidth" overloadId="0" />
+        <seealso type="ig.excel.Worksheet" method="getDefaultColumnWidth" />
+        <seealso type="ig.excel.WorksheetColumn" method="setWidth" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">value は無限または NaN です。</exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[units が <a href="ig.excel.WorksheetColumnWidthUnit.html">WorksheetColumnWidthUnit</a> 列挙体で定義されていません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">ワークシートに設定されたデフォルトの列幅で、指定した単位で表される。</param>
+      <param name="units" type="ig.excel.WorksheetColumnWidthUnit" optional="false">value が表される単位。</param>
+    </method>
+    <method name="shapes" overloadId="0">
+      <description>このワークシート内の形状のコレクションを取得します。</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetShape" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorksheetShapeCollection">このワークシート内の形状のコレクション。</returns>
+    </method>
+    <method name="shapes" overloadId="1">
+      <description>指定したインデックスにある、コレクション内の形状を取得します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[インデックスは 0 未満であるか、または、インデックスが <a href="ig.excel.WorksheetShapeCollection.html#methods:count">WorksheetShapeCollection.count</a> 以上です。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">取得する形状の 0 から始まるインデックス。</param>
+      <returns returnType="ig.excel.WorksheetShape">指定されたインデックスにある形状。</returns>
+    </method>
+    <method name="tables" overloadId="0">
+      <description><![CDATA[このワークシートで使用できる <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> インスタンスのコレクション、つまり、テーブルとしてフォーマットされる領域を取得します。]]></description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="tables" overloadId="1">
+      <description><![CDATA[指定したインデックスにある <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> を取得します。]]></description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[インデックスは 0 未満であるか、または、インデックスが <a href="ig.excel.WorksheetTableCollection.html#methods:count">WorksheetTableCollection.count</a> 以上です。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">取得したい WorksheetTable のインデックス (ゼロを基準とした数値)。</param>
+      <returns returnType="ig.excel.WorksheetTable">指定したインデックスにある WorksheetTable。</returns>
+    </method>
+    <method name="tables" overloadId="2">
+      <description><![CDATA[指定した名前を持つ <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> を取得します。]]></description>
+      <remarks><![CDATA[<p class="body">
+    ワークシート名は大文字と小文字を区別せずに比較されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.NamedReferenceBase" method="name" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">指定した名前の WorksheetTable はコレクションに存在しません。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">取得したい WorksheetTable の名前。</param>
+      <returns returnType="ig.excel.WorksheetTable">指定した名前の WorksheetTable。</returns>
+    </method>
+    <method name="unhideColumns">
+      <description>指定された範囲に列を表示します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentException">startIndex が 0 未満の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">count が 0 未満の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">startIndex と count の合計がワークシートの列数より大きい場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="startIndex" type="number" optional="true">表示する最初の列のインデックス。null の場合、最初の列から表示します。</param>
+      <param name="count" type="number" optional="true">表示する列数。null を指定すると、startIndex を指定した場合、単一の列が表示されます。それ以外の場合、すべての列が表示されます。</param>
+    </method>
+    <method name="unhideRows">
+      <description>指定された範囲に行を表示します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentException">startIndex が 0 未満の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">count が 0 未満の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">startIndex と count の合計がワークシートの行数より大きい場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="startIndex" type="number" optional="true">表示する最初の行のインデックス。null の場合、最初の行から表示します。</param>
+      <param name="count" type="number" optional="true">表示する行数。null を指定すると、startIndex が指定した場合、単一の行は表示されます。それ以外の場合、すべての行は表示されます。</param>
+    </method>
+    <method name="unprotect">
+      <description>Worksheet 保護を解除します。</description>
+      <seealsos>
+        <seealso type="ig.excel.Worksheet" method="isProtected" />
+        <seealso type="ig.excel.Worksheet" method="hasProtectionPassword" />
+        <seealso type="ig.excel.Worksheet" method="protect" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="workbook">
+      <description><![CDATA[ワークシートを所有する <a href="ig.excel.Worksheet.html#methods:workbook">Worksheet.workbook</a> を取得します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.Workbook">ワークシートを所有するワークブック。</returns>
+    </method>
+  </methods>
+</class>

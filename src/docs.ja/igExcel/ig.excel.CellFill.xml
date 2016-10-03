@@ -1,0 +1,215 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.CellFill" version="">
+  <overview>
+    <description>セルの塗りつぶしを表す抽象基本クラス。</description>
+    <seealsos>
+      <seealso type="ig.excel.IWorksheetCellFormat" method="fill" overloadId="0" />
+      <seealso type="ig.excel.CellFillPattern" />
+      <seealso type="ig.excel.CellFillGradient" />
+      <seealso type="ig.excel.CellFillLinearGradient" />
+      <seealso type="ig.excel.CellFillRectangularGradient" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.CellFill" isConstructor="true">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="createLinearGradientFill" isStatic="true" overloadId="0">
+      <description>セルの塗りつぶしに適用できる線形グラデーションを作成します。</description>
+      <seealsos>
+        <seealso type="ig.excel.CellFillLinearGradient" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">境界に 2 つ以上のグラデーション境界が含まれていません。グラデーションを定義するには最低 2 つの境界が必要です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="angle" type="number" optional="false">線形グラデーションの向きを左から右方向へ時計回りに何度傾けるかを示す角度。</param>
+      <param name="stops" type="ig.excel.CellFillGradientStop[]" optional="false" isParams="true">グラデーションの色遷移と配置を記述する 2 つ以上のグラデーション境界。</param>
+    </method>
+    <method name="createLinearGradientFill" isStatic="true" overloadId="1">
+      <description>セルの塗りつぶしに適用できる線形グラデーションを作成します。</description>
+      <seealsos>
+        <seealso type="ig.excel.CellFillLinearGradient" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">colorInfo1 または colorInfo2 は自動またはシステム カラーです。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="angle" type="number" optional="false">線形グラデーションの向きを左から右方向へ時計回りに何度傾けるかを示す角度。</param>
+      <param name="colorInfo1" type="ig.excel.WorkbookColorInfo" optional="false"><![CDATA[グラデーションの開始の色を説明する <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a>。]]></param>
+      <param name="colorInfo2" type="ig.excel.WorkbookColorInfo" optional="false"><![CDATA[グラデーションの終了の色を説明する <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a>。]]></param>
+    </method>
+    <method name="createLinearGradientFill" isStatic="true" overloadId="2">
+      <description>セルの塗りつぶしに適用できる線形グラデーションを作成します。</description>
+      <seealsos>
+        <seealso type="ig.excel.CellFillLinearGradient" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">color1 または color2 は色がない状態かシステム カラーである、または不透明ではないアルファ チャネルがあります。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="angle" type="number" optional="false">線形グラデーションの向きを左から右方向へ時計回りに何度傾けるかを示す角度。</param>
+      <param name="color1" type="string" optional="false">グラデーションの開始の色。</param>
+      <param name="color2" type="string" optional="false">グラデーションの終了の色。</param>
+    </method>
+    <method name="createPatternFill" isStatic="true" overloadId="0">
+      <description>セルに適用できる無地またはパターンの塗りつぶしを作成します。</description>
+      <remarks><![CDATA[<p class="body">
+    backgroundColorInfo と patternColorInfo に null 値を指定すると、既定色が使用されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.CellFillPattern" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[patternStyle が Default であるか、もしくは <a href="ig.excel.FillPatternStyle.html">FillPatternStyle</a> 列挙体で定義されていません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="backgroundColorInfo" type="ig.excel.WorkbookColorInfo" optional="false"><![CDATA[セルの背景色を記述する <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a> です。セルの背景色は、patternStyle が None でない場合にのみ見えるようになります。]]></param>
+      <param name="patternColorInfo" type="ig.excel.WorkbookColorInfo" optional="false"><![CDATA[セルのパターン色を記述する <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a> です。セルの背景色は、patternStyle が None または Solid でない場合にのみ見えるようになります。]]></param>
+      <param name="patternStyle" type="ig.excel.FillPatternStyle" optional="false">セルの塗りつぶしパターン。</param>
+    </method>
+    <method name="createPatternFill" isStatic="true" overloadId="1">
+      <description>セルに適用できる無地またはパターンの塗りつぶしを作成します。</description>
+      <seealsos>
+        <seealso type="ig.excel.CellFillPattern" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">backgroundColor または patternColor は色がない状態か、または不透明ではないアルファ チャネルがあります。</exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[patternStyle が Default であるか、もしくは <a href="ig.excel.FillPatternStyle.html">FillPatternStyle</a> 列挙体で定義されていません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="backgroundColor" type="string" optional="false">patternStyle が None でない場合にのみ見えるようになるセルの背景色です。</param>
+      <param name="patternColor" type="string" optional="false">patternStyle が None でも Solid でもない場合にのみ見えるようになるセルのパターン色です。</param>
+      <param name="patternStyle" type="ig.excel.FillPatternStyle" optional="false">セルの塗りつぶしパターン。</param>
+    </method>
+    <method name="createRectangularGradientFill" isStatic="true" overloadId="0">
+      <description>セルの塗りつぶしに適用できる長方形グラデーションを作成します。</description>
+      <seealsos>
+        <seealso type="ig.excel.CellFillRectangularGradient" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">colorInfo1 または colorInfo2 は自動またはシステム カラーです。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="colorInfo1" type="ig.excel.WorkbookColorInfo" optional="false"><![CDATA[グラデーションのインナー矩形 (セルの中心) の色を記述する <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a> です。]]></param>
+      <param name="colorInfo2" type="ig.excel.WorkbookColorInfo" optional="false"><![CDATA[グラデーションのアウター矩形 (セルの縁) の色を記述する <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a> です。]]></param>
+    </method>
+    <method name="createRectangularGradientFill" isStatic="true" overloadId="1">
+      <description>セルの塗りつぶしに適用できる長方形グラデーションを作成します。</description>
+      <remarks><![CDATA[<p class="body">
+    長方形グラデーションは、インナー長方形とワンセットのグラデーション境界を指定するという形で定義します。グラデーションはインナー矩形の縁からセルの縁に向かって進みます。インナー矩形の高さや幅がゼロでない場合、インナー矩形の中心は最初のグラデーション境界の色で塗りつぶされます。
+    </p>
+    <p class="body">
+    インナー矩形は、left、top、right、および bottom の各パラメーターによって定義されます。こうしたパラメーターは、0.0 から 1.0 の範囲の相対値で、左上から右下に向かって増えていきます。したがって、たとえば、中心から外に向かって進むグラデーションを指定するには、すべての値を 0.5 に設定します。また、セルの左下隅から外に向かって進むグラデーションを指定するには、以下の値を使用します: left = 0.0、top = 1.0、right = 0.0、bottom = 1.0。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.CellFillRectangularGradient" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">left、top、right、または bottom が 0.0 未満の値であるか、または 1.0 を超える値です。</exception>
+        <exception name="ig.ArgumentException">境界に 2 つ以上のグラデーション境界が含まれていません。グラデーションを定義するには最低 2 つの境界が必要です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="left" type="number" optional="false">グラデーションのインナー矩形の左辺です。0.0 (セルの左辺) から 1.0 (セルの右辺) までの値をとります。</param>
+      <param name="top" type="number" optional="false">グラデーションのインナー矩形の上辺です。0.0 (セルの上辺) から 1.0 (セルの底辺) までの値をとります。</param>
+      <param name="right" type="number" optional="false">グラデーションのインナー矩形の右辺です。0.0 (セルの左辺) から 1.0 (セルの右辺) までの値をとります。</param>
+      <param name="bottom" type="number" optional="false">グラデーションのインナー矩形の底辺です。0.0 (セルの上辺) から 1.0 (セルの底辺) までの値をとります。</param>
+      <param name="stops" type="ig.excel.CellFillGradientStop[]" optional="false" isParams="true">グラデーションの色遷移と配置を記述する 2 つ以上のグラデーション境界。</param>
+    </method>
+    <method name="createRectangularGradientFill" isStatic="true" overloadId="2">
+      <description>セルの塗りつぶしに適用できる長方形グラデーションを作成します。</description>
+      <remarks><![CDATA[<p class="body">
+    長方形グラデーションは、インナー長方形とワンセットのグラデーション境界を指定するという形で定義します。グラデーションはインナー矩形の縁からセルの縁に向かって進みます。インナー矩形の高さや幅がゼロでない場合、インナー矩形の中心は最初のグラデーション境界の色で塗りつぶされます。
+    </p>
+    <p class="body">
+    インナー矩形は、left、top、right、および bottom の各パラメーターによって定義されます。こうしたパラメーターは、0.0 から 1.0 の範囲の相対値で、左上から右下に向かって増えていきます。したがって、たとえば、中心から外に向かって進むグラデーションを指定するには、すべての値を 0.5 に設定します。また、セルの左下隅から外に向かって進むグラデーションを指定するには、以下の値を使用します: left = 0.0、top = 1.0、right = 0.0、bottom = 1.0。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.CellFillRectangularGradient" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">colorInfo1 または colorInfo2 は自動またはシステム カラーです。</exception>
+        <exception name="ig.ArgumentOutOfRangeException">left、top、right、または bottom が 0.0 未満の値であるか、または 1.0 を超える値です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="left" type="number" optional="false">グラデーションのインナー矩形の左辺です。0.0 (セルの左辺) から 1.0 (セルの右辺) までの値をとります。</param>
+      <param name="top" type="number" optional="false">グラデーションのインナー矩形の上辺です。0.0 (セルの上辺) から 1.0 (セルの底辺) までの値をとります。</param>
+      <param name="right" type="number" optional="false">グラデーションのインナー矩形の右辺です。0.0 (セルの左辺) から 1.0 (セルの右辺) までの値をとります。</param>
+      <param name="bottom" type="number" optional="false">グラデーションのインナー矩形の底辺です。0.0 (セルの上辺) から 1.0 (セルの底辺) までの値をとります。</param>
+      <param name="colorInfo1" type="ig.excel.WorkbookColorInfo" optional="false"><![CDATA[グラデーションのインナー矩形の色を記述する <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a> です。]]></param>
+      <param name="colorInfo2" type="ig.excel.WorkbookColorInfo" optional="false"><![CDATA[グラデーションのアウター矩形 (セルの縁) の色を記述する <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a> です。]]></param>
+    </method>
+    <method name="createRectangularGradientFill" isStatic="true" overloadId="3">
+      <description>セルの塗りつぶしに適用できる長方形グラデーションを作成します。</description>
+      <remarks><![CDATA[<p class="body">
+    長方形グラデーションは、インナー長方形とワンセットのグラデーション境界を指定するという形で定義します。グラデーションはインナー矩形の縁からセルの縁に向かって進みます。インナー矩形の高さや幅がゼロでない場合、インナー矩形の中心は最初のグラデーション境界の色で塗りつぶされます。
+    </p>
+    <p class="body">
+    インナー矩形は、left、top、right、および bottom の各パラメーターによって定義されます。こうしたパラメーターは、0.0 から 1.0 の範囲の相対値で、左上から右下に向かって増えていきます。したがって、たとえば、中心から外に向かって進むグラデーションを指定するには、すべての値を 0.5 に設定します。また、セルの左下隅から外に向かって進むグラデーションを指定するには、以下の値を使用します: left = 0.0、top = 1.0、right = 0.0、bottom = 1.0。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.CellFillRectangularGradient" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">left、top、right、または bottom が 0.0 未満の値であるか、または 1.0 を超える値です。</exception>
+        <exception name="ig.ArgumentException">color1 または color2 は色がない状態かシステム カラーである、または不透明ではないアルファ チャネルがあります。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="left" type="number" optional="false">グラデーションのインナー矩形の左辺です。0.0 (セルの左辺) から 1.0 (セルの右辺) までの値をとります。</param>
+      <param name="top" type="number" optional="false">グラデーションのインナー矩形の上辺です。0.0 (セルの上辺) から 1.0 (セルの底辺) までの値をとります。</param>
+      <param name="right" type="number" optional="false">グラデーションのインナー矩形の右辺です。0.0 (セルの左辺) から 1.0 (セルの右辺) までの値をとります。</param>
+      <param name="bottom" type="number" optional="false">グラデーションのインナー矩形の底辺です。0.0 (セルの上辺) から 1.0 (セルの底辺) までの値をとります。</param>
+      <param name="color1" type="string" optional="false">グラデーションのインナー矩形の色。</param>
+      <param name="color2" type="string" optional="false">グラデーションのアウター矩形 (セルの縁) の色。</param>
+    </method>
+    <method name="createRectangularGradientFill" isStatic="true" overloadId="4">
+      <description>セルの塗りつぶしに適用できる長方形グラデーションを作成します。</description>
+      <seealsos>
+        <seealso type="ig.excel.CellFillRectangularGradient" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">color1 または color2 は色がない状態かシステム カラーである、または不透明ではないアルファ チャネルがあります。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="color1" type="string" optional="false">グラデーションのインナー矩形 (セルの中心) の色。</param>
+      <param name="color2" type="string" optional="false">グラデーションのアウター矩形 (セルの縁) の色。</param>
+    </method>
+    <method name="createSolidFill" isStatic="true" overloadId="0">
+      <description>セルに適用できる無地の塗りつぶしを作成します。</description>
+      <seealsos>
+        <seealso type="ig.excel.CellFillPattern" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="solidColorInfo" type="ig.excel.WorkbookColorInfo" optional="false"><![CDATA[無地の塗りつぶしの色を記述する <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a> です。]]></param>
+    </method>
+    <method name="createSolidFill" isStatic="true" overloadId="1">
+      <description>セルに適用できる無地の塗りつぶしを作成します。</description>
+      <seealsos>
+        <seealso type="ig.excel.CellFillPattern" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">solidColor は色がない状態か、不透明ではないアルファ チャネルがあります。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="solidColor" type="string" optional="false">無地の塗りつぶしの色。</param>
+    </method>
+    <method name="noColor" isStatic="true">
+      <description>セルの塗りつぶしに使用される既定色を取得します。これは背景色ではありません。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+  </methods>
+</class>

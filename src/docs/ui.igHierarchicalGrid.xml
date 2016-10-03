@@ -1,0 +1,820 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<widget name="ui.igHierarchicalGrid" version="16.2.20162.105">
+  <overview>
+    <description><![CDATA[
+        <p>The igHierarchicalGrid control is a hierarchical jQuery Grid control that features filtering, group by, column hiding, paging, column resizing, row selectors, cell selection, sorting, column summaries, tooltips, and updating functionality. For more information on each of these features, see their corresponding API document: 
+        <a href="ui.iggridfiltering.html">igGridFiltering</a>, 
+        <a href="ui.iggridgroupby.html">igGridGroupBy</a>, 
+        <a href="ui.iggridhiding.html">igGridHiding</a>, 
+        <a href="ui.iggridresizing.html">igGridResizing</a>, 
+        <a href="ui.iggridpaging.html">igGridPaging</a>, 
+        <a href="ui.iggridrowselectors.html">igGridRowSelectors</a>, 
+        <a href="ui.iggridselection.html">igGridSelection</a>, 
+        <a href="ui.iggridsorting.html">igGridSorting</a>, 
+        <a href="ui.iggridsummaries.html">igGridSummaries</a>, 
+        <a href="ui.iggridtooltips.html">igGridTooltips</a>,  
+        <a href="ui.iggridupdating.html">igGridUpating</a>.
+        The igHierarchicalGrid control is built on top of the stand-alone flat-data igGrid control. The API for the igGrid control serves as the base for configuring the igHierarchicalGrid control and its columnLayouts settings. See the igGrid control API document for more details.</p>
+        <p>The following code snippet demonstrates how to initialize the igHierarchicalGrid control.</p>
+        <a href="http://www.igniteui.com/help/ighierarchicalgrid-initializing" target="_blank">Click here for more information
+        on how to get started using this API</a>. For details on how to reference the required scripts and themes for the igHierarchicalGrid control read, 
+        <a href="http://www.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Using JavaScript Resources in Ignite UI</a> and <a href="http://www.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Styling and Theming Ignite UI</a>.<p></p>
+      ]]></description>
+    <screenshot src="images/igHierarchicalGrid.jpg" />
+    <codeSamples><![CDATA[ 		
+<!doctype html>
+<html>
+<head>
+    <!-- Infragistics Combined CSS -->
+    <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+    <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Combined Scripts -->
+    <script src="js/infragistics.core.js" type="text/javascript"></script>
+	  <script src="js/infragistics.lob.js" type="text/javascript"></script>
+    <script type="text/javascript">
+    $(function () {
+        var jsonData = { "d": [
+            {
+                "ID": 0,
+                "Name": "Food",
+                "Category": { "ID": 0, "Name": "Food", "Active": true, "Date": "\/Date(1059660800000)\/" },
+                "Products": [
+                    { "ID": 0, "Name": "Bread", "Price": "2.5" }
+                ]
+            },
+            {
+                "ID": 1,
+                "Name": "Beverages",
+                "Category": { "ID": 2, "Name": "Beverages", "Active": true, "Date": "\/Date(1159660800000)\/" },
+                "Products": [
+                    { "ID": 1, "Name": "Milk", "Price": "3.5" },
+                    { "ID": 2, "Name": "Vint soda", "Price": "20.9" }
+                ]
+            },
+            {
+                "ID": 2,
+                "Name": "Electronics",
+                "Category": { "ID": 5, "Name": "Electronics", "Active": false, "Date": "\/Date(1859660800000)\/" },
+                "Products": [
+                    { "ID": 7, "Name": "DVD Player", "Price": "35.88" },
+                    { "ID": 8, "Name": "LCD HDTV", "Price": "1088.8" }
+                ]
+            }
+        ]}
+
+        $("#hierarchicalGrid").igHierarchicalGrid({
+            initialDataBindDepth: 1,
+            dataSource: jsonData,
+            dataSourceType: "json",
+            responseDataKey: "d",
+
+            autoGenerateColumns: false,
+            primaryKey: "ID",
+            columns: [
+			    { headerText: "ID", key: "ID", width: "50px", dataType: "number" },
+			    { headerText: "Name", key: "Name", width: "130px", dataType: "string" }
+		    ],
+            autoGenerateLayouts: false,
+            columnLayouts: [
+		    {
+			    key: "Products",
+			    responseDataKey: "",
+			    childrenDataProperty: "Products",
+			    autoGenerateColumns: false,
+			    primaryKey: "ID",
+			    columns: [
+				    { key: "ID", headerText: "ID", width: "25px" },
+				    { key: "Name", headerText: "Product Name", width: "90px" },
+				    { key: "Price", headerText: "Price", dataType: "number", width: "55px" }
+			    ]
+		    }
+	    ]
+        });
+    });
+    </script>
+</head>
+<body>
+<table id="hierarchicalGrid"></table>
+</body>
+      ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      <link title="Overview (Hierarchical Grid)" src="http://www.igniteui.com/hierarchical-grid/overview" />
+      <link title="JSON Binding (Hierarchical Grid)" src="http://www.igniteui.com/hierarchical-grid/json-binding" />
+      <link title="XML Binding (Hierarchical Grid)" src="http://www.igniteui.com/hierarchical-grid/xml-binding" />
+      <link title="DataSet Binding (Hierarchical Grid)" src="http://www.igniteui.com/hierarchical-grid/dataset-binding" />
+      <link title="Load on Demand (Hierarchical Grid)" src="http://www.igniteui.com/hierarchical-grid/load-on-demand" />
+      <link title="KnockoutJS Configuration (Hierarchical Grid)" src="http://www.igniteui.com/hierarchical-grid/bind-hgrid-with-ko" />
+      <link title="ASP.NET MVC Helper (Hierarchical Grid)" src="http://www.igniteui.com/hierarchical-grid/aspnet-mvc-helper" />
+      <link title="API and Events (Hierarchical Grid)" src="http://www.igniteui.com/hierarchical-grid/hgrid-api-events" />
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      <link title="Hierarchical Grid Overview" src="http://www.igniteui.com/help/ighierarchicalgrid-overview" />
+      <link title="Initializing Hierarchical Grid" src="http://www.igniteui.com/help/ighierarchicalgrid-initializing" />
+      <link title="Hierarchical Grid Events" src="http://www.igniteui.com/help/ighierarchicalgrid-events-api" />
+      <link title="Hierarchical Grid Load On Demand" src="http://www.igniteui.com/help/ighierarchicalgrid-load-on-demand" />
+      <link title="Hierarchical Grid Feature Inheritance" src="http://www.igniteui.com/help/ighierarchicalgrid-feature-inheritance" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.datasource.js</dependency>
+    <dependency>infragistics.ui.shared.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.ui.grid.framework.js</dependency>
+  </dependencies>
+  <options>
+    <option name="animationDuration" type="number" defValue="500">
+      <description>The row expanding/collapsing animation duration in ms.</description>
+      <codeSamples><![CDATA[  
+        //Initialize
+        $(".selector").igHierarchicalGrid({
+            animationDuration: 1000
+        });
+        
+        //Get
+        var accessibility = $(".selector").igHierarchicalGrid("option", "animationDuration");
+        
+        //Set
+        $(".selector").igHierarchicalGrid("option", "animationDuration", 1000);
+        $(".selector").igHierarchicalGrid("dataBind");
+        ]]></codeSamples>
+    </option>
+    <option name="autoGenerateLayouts" type="bool" defValue="false">
+      <description>If true, will autogenerate all layouts assuming default values for "childrenDataProperty"<![CDATA[<br/>]]>				When autoGenerateLayouts is enabled, it will automatically generate all columns recursively. (all columns on all levels).</description>
+      <codeSamples><![CDATA[         
+       //Initialize
+        $(".selector").igHierarchicalGrid({
+            autoGenerateLayouts: true
+        });
+        //Get
+        var accessibility = $(".selector").igHierarchicalGrid("option", "autoGenerateLayouts");
+        
+        //Set
+        $(".selector").igHierarchicalGrid("option", "autoGenerateLayouts", true);
+        ]]></codeSamples>
+    </option>
+    <option name="collapseTooltip" type="string" defValue="">
+      <description>Specifies the default tooltip applied to an expand column cell, that is currently expanded.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igHierarchicalGrid({
+            collapseTooltip: "Custom Collapse Tooltip Text"
+        });
+        
+        //Get
+        var accessibility = $(".selector").igHierarchicalGrid("option", "collapseTooltip");
+        
+        //Set
+        $(".selector").igHierarchicalGrid("option", "collapseTooltip", "Custom Collapse Tooltip Text");
+        ]]></codeSamples>
+    </option>
+    <option name="columnLayouts" type="array" elementType="object" defValue="[]">
+      <description>List of columnLayout objects that specify the structure of the child grids. All options that are applicable to a flat grid are also applicable here.</description>
+      <codeSamples><![CDATA[   
+          //Initialize
+          $(".selector").igHierarchicalGrid({
+            autoGenerateLayouts: false,
+			columnLayouts: [
+				{
+					key: "Products",
+					primaryKey: "ProductID",
+					foreignKey: "CategoryID",
+                    responseDataKey: "d.results",
+					autoGenerateColumns: true
+				}
+			]
+            }); 
+          ]]></codeSamples>
+      <children>
+        <option name="foreignKey" type="string" defValue="null">
+          <description>Specifies the foreignKey of the columnLayout. This is also the column key of the parent grid.</description>
+          <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igHierarchicalGrid({
+            autoGenerateLayouts: false,
+			columnLayouts: [
+				{
+					foreignKey: "CategoryID"
+				}
+			]
+            }); 
+            ]]></codeSamples>
+        </option>
+        <option name="key" type="string" defValue="null">
+          <description>Specifies the columnLayout key. This is the property that holds the data records for the current column layout.</description>
+          <codeSamples><![CDATA[ 
+            $(".selector").igHierarchicalGrid({
+            autoGenerateLayouts: false,
+			columnLayouts: [
+				{
+					key: "Products"
+				}
+			]
+            }); ]]></codeSamples>
+        </option>
+        <option name="primaryKey" type="string" defValue="null">
+          <description>Specifies the primaryKey of the columnLayout. This also serves as the column key for the current column layout.</description>
+          <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igHierarchicalGrid({
+            autoGenerateLayouts: false,
+			columnLayouts: [
+				{
+					primaryKey: "ProductID"
+				}
+			]
+            });
+          ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="columns" type="array" elementType="object" defValue="[]">
+      <description>An array of column objects.</description>
+      <codeSamples><![CDATA[             
+            //Initialize
+            $(".selector").igHierarchicalGrid({
+            autoGenerateColumns: false,
+			columns: [
+				{ key: "CategoryID", headerText: "Category ID", dataType: "number" },
+				{ key: "CategoryName", headerText: "Category Name", dataType: "string" },
+				{ key: "Description", headerText: "Description", dataType: "string" }
+			]
+            }); 
+            ]]></codeSamples>
+    </option>
+    <option name="defaultChildrenDataProperty" type="string" defValue="children">
+      <description>Specifies the default property in the response where children will be located.</description>
+      <codeSamples><![CDATA[            
+            //Initialize
+            $(".selector").igHierarchicalGrid({
+			    defaultChildrenDataProperty: "childLayout"
+            });  
+            
+            //Get
+            var accessibility = $(".selector").igHierarchicalGrid("option", "defaultChildrenDataProperty");
+        
+            //Set
+            $(".selector").igHierarchicalGrid("option", "defaultChildrenDataProperty", "childLayout"); 
+            ]]></codeSamples>
+    </option>
+    <option name="expandCollapseAnimations" type="bool" defValue="true">
+      <description>Applies a linear animation - either expanding or collapsing depending on the parent row state.</description>
+      <codeSamples><![CDATA[         
+        //Initialize
+        $(".selector").igHierarchicalGrid({
+            expandCollapseAnimations: true
+        });
+        
+        //Get
+        var accessibility = $(".selector").igHierarchicalGrid("option", "expandCollapseAnimations");
+        
+        //Set
+        $(".selector").igHierarchicalGrid("option", "expandCollapseAnimations", true); 
+        ]]></codeSamples>
+    </option>
+    <option name="expandColWidth" type="number" defValue="30">
+      <description>Specifies the expand column width.</description>
+      <codeSamples><![CDATA[         
+       //Initialize
+        $(".selector").igHierarchicalGrid({
+            expandColWidth: 50
+        }); 
+        ]]></codeSamples>
+    </option>
+    <option name="expandTooltip" type="string" defValue="">
+      <description>Specifies the default tooltip applied to an expand column cell, that is currently collapsed.</description>
+      <codeSamples><![CDATA[         
+        //Initialize
+        $(".selector").igHierarchicalGrid({
+            expandTooltip: "Custom expnad tooltip text"
+        });
+        
+        //Get
+        var accessibility = $(".selector").igHierarchicalGrid("option", "expandTooltip");
+        
+        //Set
+        $(".selector").igHierarchicalGrid("option", "expandTooltip", "Custom expnad tooltip text");
+        $(".selector").igHierarchicalGrid("dataBind");
+        ]]></codeSamples>
+    </option>
+    <option name="initialDataBindDepth" type="number" defValue="-1">
+      <description>Only the first level will be data-bound initially. Also serves as "render" depth, meaning that depending on this prop, the grid will.</description>
+      <codeSamples><![CDATA[         
+        //Initialize
+        $(".selector").igHierarchicalGrid({
+            initialDataBindDepth: 1
+        });
+        
+        //Get
+        var accessibility = $(".selector").igHierarchicalGrid("option", "initialDataBindDepth");
+        ]]></codeSamples>
+    </option>
+    <option name="initialExpandDepth" type="number" defValue="-1">
+      <description>No levels will be automatically expanded when the widget is instantiated for the first time.</description>
+      <codeSamples><![CDATA[         
+        //Initialize
+        $(".selector").igHierarchicalGrid({
+            initialExpandDepth: 1
+        });
+        
+        //Get
+        var accessibility = $(".selector").igHierarchicalGrid("option", "initialExpandDepth");
+        ]]></codeSamples>
+    </option>
+    <option name="maxDataBindDepth" type="number" defValue="-1">
+      <description>Specifies the limit on the number of levels to bind to.</description>
+      <codeSamples><![CDATA[         
+        //Initialize
+        $(".selector").igHierarchicalGrid({
+            maxDataBindDepth: 3
+        });  
+        
+        //Get
+        var accessibility = $(".selector").igHierarchicalGrid("option", "maxDataBindDepth");
+        ]]></codeSamples>
+    </option>
+    <option name="odata" type="bool" defValue="false">
+      <description>If true, encodes all requests using OData conventions and the $expand syntax.</description>
+      <codeSamples><![CDATA[         
+        //Initialize
+        $(".selector").igHierarchicalGrid({
+            odata: true
+        });  
+        
+        //Get
+        var accessibility = $(".selector").igHierarchicalGrid("option", "odata");
+        
+        //Set
+        $(".selector").igHierarchicalGrid("option", "odata", true);
+        ]]></codeSamples>
+    </option>
+    <option name="pathSeparator" type="string" defValue="/">
+      <description>Specifies the delimiter for constructing paths , for hierarchical lookup of data.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igHierarchicalGrid({
+            pathSeparator: "/"
+        });  
+      ]]></codeSamples>
+    </option>
+    <option name="rest" type="bool" defValue="false">
+      <description>If true, load on demand will be achieved using REST compliant resource access with appropriate url-s for<![CDATA[<br/>]]>				the ajax GET calls.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igHierarchicalGrid({
+            rest: true
+        });
+        
+        //Get
+        var rest = $(".selector").igHierarchicalGrid("option", "rest");
+            ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="childGridCreated" cancel="false">
+      <description>Event fired after a child grid is created.</description>
+      <codeSamples><![CDATA[ 
+          //Bind after initialization
+          $(document).delegate(".selector", "igchildgridcreated", function (evt, ui) {
+
+              //the triggered event 
+              evt;
+                
+              //reference to the DOM object on which the event is attached to (the one returned from the $(".selector"))
+              evt.target;  
+                
+              //reference to the DOM object which triggered the event
+              evt.currentTarget;  
+                
+              //type of the event according to the jQuery UI convention: "igchildgridcreated"
+              evt.type;
+                
+              // reference to the created child grid DOM element
+              ui.element
+                
+              //reference to the Hierarchical grid widget
+              ui.owner;
+
+          });
+
+      ]]></codeSamples>
+    </event>
+    <event name="childGridCreating" cancel="true">
+      <description>Event fired before a child grid is going to be created, allows the developer to override the child grid creation.</description>
+      <codeSamples><![CDATA[
+         //Bind after initialization
+         $(document).delegate(".selector", "igchildgridcreating", function (evt, ui) {
+
+             //the triggered event 
+             evt;
+
+             //reference to the DOM object on which the event is attached to (the one returned from the $(".selector"))
+             evt.target;
+
+             //reference to the DOM object which triggered the event
+             evt.currentTarget;
+
+             //type of the event according to the jQuery UI convention:	"igchildgridcreating"
+             evt.type;
+
+             // reference to the child grid DOM element which is to be created
+             ui.element
+
+             // reference to the options of the child grid which is to created
+             ui.options
+
+             // reference to the Hierarchical grid widget
+             ui.owner;
+
+             // reference to the path to the child grid which is to be created 
+             ui.path
+
+         });
+      ]]></codeSamples>
+    </event>
+    <event name="childGridRendered" cancel="false">
+      <description>Event fired when child grid is rendered<![CDATA[<br/>]]>				use args.owner to access the hierarchical grid object<![CDATA[<br/>]]>				use args.parentrow to access the row element for the row that's about to be populated<![CDATA[<br/>]]>				use args.childgrid to get reference to the child grid.</description>
+      <codeSamples><![CDATA[ 
+      $(document).delegate(".selector", "igchildgridrendered", function (evt, ui) {
+            //return the triggered event
+            evt;
+            
+            //reference to the hierarchical grid object
+            ui.owner;
+            
+            //reference to the row element for the row that's about to be populated
+            ui.parentrow;
+            
+            //reference to the child grid
+            ui.childgrid;
+      });
+      ]]></codeSamples>
+    </event>
+    <event name="childrenPopulated" cancel="false">
+      <description>Event which is fired when children have been populated (Load on demand)<![CDATA[<br/>]]>				use args.owner to access the hierarchical grid object<![CDATA[<br/>]]>				use args.parentrow to access the row element for the row that was populated<![CDATA[<br/>]]>				use args.id to get the data ID of the row.</description>
+      <codeSamples><![CDATA[   
+        //Bind after initialization
+	$(document).delegate(".selector","ighierarchicalgridchildrenpopulated", function (evt, ui) {
+            //return the triggered event
+            evt;
+            
+            //pointer to the object that triggers the event, which in our case is igHierarchicalGrid
+            evt.target;           
+            //pointer to the object that listins for the event, which in our case is igHierarchicalGrid
+            evt.currentTarget;          
+            //the type of the event, which following the jquery UI convention is 'ighierarchicalgridchildrenpopulated'
+            evt.type;
+            
+            
+            //custom row id that is combination from the primaryKey and the id of the row
+            ui.id;
+            
+            //reference to the Hierarchical grid widget
+            ui.owner;         
+            //gets all igHierarchical Grid widgets
+            ui.owner.allChildrenWidgets;
+            
+            //jQuery wrapper of the parent row object
+            ui.parentrow;          
+            //get the HTML DOM row object
+            ui.parentrow[0];            
+        }); 
+        
+        //Initialize
+        $(".selector").igHierarchicalGrid({
+            childrenPopulated : function(e, args) {...}
+		});
+         ]]></codeSamples>
+    </event>
+    <event name="childrenPopulating" cancel="true">
+      <description>Event which is fired when children are about to be populated (Load on demand)<![CDATA[<br/>]]>				use args.owner to access the hierarchical grid object<![CDATA[<br/>]]>				use args.parentrow to access the row element for the row that's about to be populated<![CDATA[<br/>]]>				use args.id to get the data ID of the row.</description>
+      <codeSamples><![CDATA[
+        //Bind after initialization
+		$(document).delegate(".selector", "ighierarchicalgridchildrenpopulating", function (evt, ui) {
+            //return the triggered event
+            evt;
+            
+            //pointer to the object that triggers the event, which in our case is igHierarchicalGrid
+            evt.target;
+            //pointer to the object that listins for the event, which in our case is igHierarchicalGrid
+            evt.currentTarget;      
+            //the type of the event, which following the jquery UI convention is 'ighierarchicalgridchildrenpopulating'
+            evt.type;
+            
+            
+            //custom row id that is combination from the primaryKey and the id of the row
+            ui.id;
+            
+            //reference to the Hierarchical grid widget
+            ui.owner;
+            //gets all igHierarchical Grid widgets
+            ui.owner.allChildrenWidgets;
+            
+            //jQuery wrapper of the parent row object
+            ui.parentrow;            
+            //get the HTML DOM row object
+            ui.parentrow[0];  
+        });
+        
+        //Initialize
+        $(".selector").igHierarchicalGrid({
+            childrenPopulating : function(e, args) {...}
+		});  
+        ]]></codeSamples>
+    </event>
+    <event name="rowCollapsed" cancel="false">
+      <description>Event which is fired when a hierarchical row has been collapsed<![CDATA[<br/>]]>				use args.owner to access the hierarchical grid object<![CDATA[<br/>]]>				use args.parentrow to access the row element for the row that was collapsd.</description>
+      <codeSamples><![CDATA[                 
+        //Bind after initialization
+		$(document).delegate(".selector", "ighierarchicalgridrowcollapsed", function (evt, ui) {
+            //return the triggered event
+            evt;
+            
+            //pointer to the object that triggers the event, which in our case is igHierarchicalGrid
+            evt.target;            
+            //pointer to the object that listins for the event, which in our case is igHierarchicalGrid
+            evt.currentTarget;           
+            //the type of the event, which following the jquery UI convention is 'ighierarchicalgridrowcollapsed'
+            evt.type;
+            
+            
+            //reference to the Hierarchical grid widget
+            ui.owner;            
+            //gets all igHierarchical Grid widgets
+            ui.owner.allChildrenWidgets;
+            
+            //jQuery wrapper of the parent row object
+            ui.parentrow;            
+            //get the HTML DOM row object
+            ui.parentrow[0]; 
+        });  
+            
+        //Initialize
+        $(".selector").igHierarchicalGrid({
+            rowCollapsed : function(e, args) {...}
+		});
+        ]]></codeSamples>
+    </event>
+    <event name="rowCollapsing" cancel="true">
+      <description>Event which is fired when a hierarchical row is about to be collapsed<![CDATA[<br/>]]>				use args.owner to access the hierarchical grid object<![CDATA[<br/>]]>				use args.parentrow to access the row element for the row that's about to be collapsed.</description>
+      <codeSamples><![CDATA[         
+        //Bind after initialization
+		$(document).delegate(".selector", "ighierarchicalgridrowcollapsing", function (evt, ui) {
+            //return the triggered event
+            evt;
+            
+            //pointer to the object that triggers the event, which in our case is igHierarchicalGrid
+            evt.target;            
+            //pointer to the object that listins for the event, which in our case is igHierarchicalGrid
+            evt.currentTarget;            
+            //the type of the event, which following the jquery UI convention is 'ighierarchicalgridrowcollapsing'
+            evt.type;
+            
+            
+            //reference to the Hierarchical grid widget
+            ui.owner;            
+            //gets all igHierarchical Grid widgets
+            ui.owner.allChildrenWidgets;
+            
+            //jQuery wrapper of the parent row object
+            ui.parentrow;           
+            //get the HTML DOM row object
+            ui.parentrow[0]; 
+        }); 
+        
+        //Initialize
+        $(".selector").igHierarchicalGrid({
+            rowCollapsing : function(e, args) {...}
+		});
+        ]]></codeSamples>
+    </event>
+    <event name="rowExpanded" cancel="false">
+      <description>Event which is fired after a hierarchical row has been expanded<![CDATA[<br/>]]>				use args.owner to access the hierarchical grid object<![CDATA[<br/>]]>				use args.parentrow to access the row element for the row that was expanded.</description>
+      <codeSamples><![CDATA[ 
+        //Bind after initialization
+		$(document).delegate(".selector", "ighierarchicalgridrowexpanded", function (evt, ui) {
+            //return the triggered event
+            evt;
+            
+            //pointer to the object that triggers the event, which in our case is igHierarchicalGrid
+            evt.target;            
+            //pointer to the object that listins for the event, which in our case is igHierarchicalGrid
+            evt.currentTarget;           
+            //the type of the event, which following the jquery UI convention is 'ighierarchicalgridrowexpanded'
+            evt.type;
+            
+            
+            //reference to the Hierarchical grid widget
+            ui.owner;            
+            //gets all igHierarchical Grid widgets
+            ui.owner.allChildrenWidgets;
+            
+            //jQuery wrapper of the parent row object
+            ui.parentrow;            
+            //get the HTML DOM row object
+            ui.parentrow[0];
+        });
+        
+        //Initialize
+        $(".selector").igHierarchicalGrid({
+            rowExpanded : function(e, args) {...}
+		}); 
+        ]]></codeSamples>
+    </event>
+    <event name="rowExpanding" cancel="true">
+      <description>Event which is fired when a hierarchical row is about to be expanded<![CDATA[<br/>]]>				use args.owner to access the hierarchical grid object<![CDATA[<br/>]]>				use args.parentrow to access the row element for the row that's about to be expanded.</description>
+      <codeSamples><![CDATA[        
+        //Bind after initialization
+		$(document).delegate(".selector", "ighierarchicalgridrowexpanding", function (evt, ui) {
+            //return the triggered event
+            evt;
+            
+            //pointer to the object that triggers the event, which in our case is igHierarchicalGrid
+            evt.target;
+            //pointer to the object that listins for the event, which in our case is igHierarchicalGrid
+            evt.currentTarget;
+            //the type of the event, which following the jquery UI convention is 'ighierarchicalgridrowexpanding'
+            evt.type;
+            
+            
+            //reference to the Hierarchical grid widget
+            ui.owner;
+            //gets all igHierarchical Grid widgets
+            ui.owner.allChildrenWidgets;
+            
+            //jQuery wrapper of the parent row object
+            ui.parentrow;
+            //get the HTML DOM row object
+            ui.parentrow[0];         
+        });  
+        
+        //Initialize
+        $(".selector").igHierarchicalGrid({
+            rowExpanding : function(e, args) {...}
+		});
+        ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="childGridArea" value="ui-iggrid-childarea">Classes applied to the child grid TD container when it is expanded.</class>
+    <class name="childGridAreaCollapsed" value="ui-iggrid-childarea-collapsed">Classes applied to the child grid TD container when it's collapsed.</class>
+    <class name="childGridSeparator" value="ui-iggrid-childgridseparator">Achieves a "dotted-line" effect in between two child grids, excluding first and last ones.</class>
+    <class name="expandButton" value="ui-iggrid-expandbutton ui-icon-plus">Classes applied to the expand button SPAN, when it's collapsed.</class>
+    <class name="expandButtonClick" value="ui-iggrid-expandbuttonclick ui-icon-plus">Classes applied to the expand button SPAN, when it's clicked.</class>
+    <class name="expandButtonExpanded" value="ui-iggrid-expandbutton ui-iggrid-expandbuttonexpanded ui-icon-minus">Classes applied to the expand button SPAN, when it's expanded.</class>
+    <class name="expandButtonExpandedHover" value="ui-iggrid-expandbuttonexpandedhover ui-icon-plus ui-state-hover">Classes applied to an expanded expand button span, when it's hovered.</class>
+    <class name="expandButtonHover" value="ui-iggrid-expandbuttonhover ui-icon-plus ui-state-hover">Classes applied to a collapsed expand button span, when it's hovered.</class>
+    <class name="expandColumn" value="ui-iggrid-expandcolumn">Classes that are applied to the expander column TD.</class>
+    <class name="expandColumnExpanded" value="ui-iggrid-expandcolumn-expanded">Classes applied when the TD in which the expand/collapse indicator is located, is currently in expand state.</class>
+    <class name="expandHeaderCell" value="ui-iggrid-expandheadercell ui-iggrid-header ui-widget-header">Classes applied to the special header cell  TH which is for the expand column.</class>
+    <class name="expandHeaderCellTriangle" value="ui-icon ui-icon-triangle-1-se">Classes applied to the SPAN holding the expand header cell icon.</class>
+    <class name="root" value="ui-iggrid-root">Classes applied to the root grid's table element.</class>
+  </classes>
+  <methods>
+    <method name="allChildren">
+      <description>Returns a flat list of all child grid elements (recursive).</description>
+      <codeSamples><![CDATA[ 
+        var hierarchicalGridChildren = $(".selector").igHierarchicalGrid("allChildren");
+      ]]></codeSamples>
+      <returns returnType="object">				.</returns>
+    </method>
+    <method name="allChildrenWidgets">
+      <description>Returns a flat list of all child grid widgets (not elements) - recursive.</description>
+      <codeSamples><![CDATA[ 
+        var hierarchicalGridWidgets = $(".selector").igHierarchicalGrid("allChildrenWidgets"); 
+      ]]></codeSamples>
+      <returns returnType="object">				.</returns>
+    </method>
+    <method name="collapse">
+      <description>Collapses a parent row<![CDATA[<br/>]]>Note: This method is asynchronous which means that it returns immediately and any subsequent code will execute in parallel. This may lead to runtime errors. To avoid them put the subsequent code in the callback parameter provided by the method.</description>
+      <codeSamples><![CDATA[ 
+        var parentGrid = $("#idGrid").igHierarchicalGrid("rootWidget"),
+            rowDomElement = parentGrid.rowAt(0);
+        $(".selector").igHierarchicalGrid("collapse", rowDomElement);
+        // OR
+        $(".selector").igHierarchicalGrid("collapse", rowDomElement, function () {
+          // Custom code executed after the collapse operation finishes
+        });
+      ]]></codeSamples>
+      <param name="id" type="domelement" optional="false">				accepts a dom element, or a jquery wrapped dom element that should be a TR and should specify a parent row.</param>
+      <param name="callback" type="function" optional="true">				Specifies a custom function to be called when parent row is expanded(optional). Takes 2 arguments - first is hierarchical grid object, second is the row element that was collapsed.</param>
+    </method>
+    <method name="collapsed">
+      <description>Checks if a parent row is currently collapsed.</description>
+      <codeSamples><![CDATA[ 
+        var parentGrid = $("#idGrid").igHierarchicalGrid("rootWidget"),
+            rowDomElement = parentGrid.rowAt(0),
+            accessibility = $(".selector").igHierarchicalGrid("collapsed", rowDomElement); 
+        ]]></codeSamples>
+      <param name="element" type="domelement" optional="false">				accepts a dom element, or a jquery wrapped dom element that should be a TR and should specify a parent row.</param>
+      <returns returnType="bool">				returns a boolean value indicating if the parent row specified by the "element" is currently collapsed or expanded.</returns>
+    </method>
+    <method name="commit">
+      <description>Commits pending transactions to the client data source for main and all child grids.</description>
+      <codeSamples><![CDATA[ $(".selector").igHierarchicalGrid("commit"); ]]></codeSamples>
+    </method>
+    <method name="dataBind">
+      <description>Data binds the hierarchical grid. No child grids will be created or rendered by default, unless there is initialExpandDepth &amp;gt;= 0 set.</description>
+      <codeSamples><![CDATA[ 
+        $(".selector").igHierarchicalGrid("dataBind"); 
+      ]]></codeSamples>
+    </method>
+    <method name="destroy">
+      <description>Destroys the hierarchical grid by recursively destroying all child grids.</description>
+      <codeSamples><![CDATA[ $(".selector").igHierarchicalGrid("destroy");  
+      ]]></codeSamples>
+    </method>
+    <method name="expand">
+      <description>Expands (toggles) a parent row<![CDATA[<br/>]]>Note: This method is asynchronous which means that it returns immediately and any subsequent code will execute in parallel. This may lead to runtime errors. To avoid them put the subsequent code in the callback parameter provided by the method.</description>
+      <codeSamples><![CDATA[
+        var parentGrid = $("#idGrid").igHierarchicalGrid("rootWidget"),
+            rowDomElement = parentGrid.rowAt(0);
+        $(".selector").igHierarchicalGrid("expand", rowDomElement);
+        // OR
+        $(".selector").igHierarchicalGrid("expand", rowDomElement, function () {
+          // Custom code executed after the expand operation finishes
+        });
+      ]]></codeSamples>
+      <param name="id" type="domelement" optional="false">				accepts a dom element, or a jquery wrapped dom element that should be a TR and should specify a parent row.</param>
+      <param name="callback" type="function" optional="true">				Specifies a custom function to be called when parent row is expanded(optional). Takes 2 arguments first is hierarchical grid object, second is the row element that was expanded.</param>
+    </method>
+    <method name="expanded">
+      <description>Checks if a parent row is expanded or not.</description>
+      <codeSamples><![CDATA[ 
+        var parentGrid = $("#idGrid").igHierarchicalGrid("rootWidget"),
+            rowDomElement = parentGrid.rowAt(0),
+            accessibility =  $(".selector").igHierarchicalGrid("expanded", rowDomElement);
+      ]]></codeSamples>
+      <param name="element" type="domelement" optional="false">				accepts a dom element, or a jquery wrapped dom element that should be a TR and should specify a parent row.</param>
+      <returns returnType="bool">				specifies if the row is currently expanded or collapsed.</returns>
+    </method>
+    <method name="populated">
+      <description>Checks if a parent row is populated with data.</description>
+      <codeSamples><![CDATA[ 
+        var parentGrid = $("#idGrid").igHierarchicalGrid("rootWidget"),
+            rowDomElement = parentGrid.rowAt(0),
+            accessibility =  $(".selector").igHierarchicalGrid("populated", rowDomElement);  
+        ]]></codeSamples>
+      <param name="element" type="domelement" optional="false">				accepts a dom element, or a jquery wrapped dom element that should be a TR and should specify a parent row.</param>
+      <returns returnType="bool">				returns a boolean value indicating if the parent row's child grids are populated and created.</returns>
+    </method>
+    <method name="rollback">
+      <description>Clears the transaction log (delegates to igDataSource). Note that this does not update the UI. In case the UI must be updated, set the second parameter "updateUI" to true, which will trigger a call to dataBind() to re-render the contents.</description>
+      <codeSamples><![CDATA[ $(".selector").igHierarchicalGrid("rollback", true); ]]></codeSamples>
+      <param name="rebind" type="bool" optional="true">				Whether to perform a rebind.</param>
+    </method>
+    <method name="root">
+      <description>Returns the element of the root grid (igGrid).</description>
+      <codeSamples><![CDATA[ 
+        var hierarchicalGridRoot = $(".selector").igHierarchicalGrid("root"); 
+      ]]></codeSamples>
+      <returns returnType="object">				jquery wrapped element of the root grid.</returns>
+    </method>
+    <method name="rootWidget">
+      <description>Returns the widget object of the root grid (igGrid).</description>
+      <codeSamples><![CDATA[ 
+        var hierarchicalGridRootWidget = $(".selector").igHierarchicalGrid("rootWidget"); 
+      ]]></codeSamples>
+      <returns returnType="object">				widget object of the root igGrid (not igHierarchicalGrid).</returns>
+    </method>
+    <method name="saveChanges">
+      <description>Posts to the settings.updateUrl using $.ajax, by serializing the changes as url params.</description>
+      <codeSamples><![CDATA[ 
+            //Example 1: Save changes without callbacks
+            $(".selector").igHierarchicalGrid("saveChanges");
+            
+            // Example 2: Save changes with success and error callbacks
+            $(".selector").igHierarchicalGrid("saveChanges", function (data) {
+                $("#message").text("Changes were saved successfully").fadeIn(3000).fadeOut(5000);
+            },
+            function(jqXHR, textStatus, errorThrown) {
+                $("#message").text("An error occurred while saving the changes. Error details: " + textStatus).fadeIn(3000).fadeOut(5000);
+            });
+            ]]></codeSamples>
+      <param name="success" type="function" optional="false">			Specifies a custom function to be called when AJAX request to the updateUrl option succeeds(optional).</param>
+      <param name="error" type="function" optional="false">			Specifies a custom function to be called when AJAX request to the updateUrl option fails(optional).</param>
+    </method>
+    <method name="toggle">
+      <description>Expands or collapses (toggles) a parent row<![CDATA[<br/>]]>Note: This method is asynchronous which means that it returns immediately and any subsequent code will execute in parallel. This may lead to runtime errors. To avoid them put the subsequent code in the callback parameter provided by the method.</description>
+      <codeSamples><![CDATA[ 
+        var parentGrid = $("#idGrid").igHierarchicalGrid("rootWidget"),
+            rowDomElement = parentGrid.rowAt(0);
+        $(".selector").igHierarchicalGrid("toggle", rowDomElement);
+        //OR
+        $(".selector").igHierarchicalGrid("toggle", rowDomElement, function () {
+          // Custom code executed after the toggle operation finishes
+        });
+      ]]></codeSamples>
+      <param name="element" type="domelement" optional="false">				accepts a dom element, or a jquery wrapped dom element that should be a TR and should specify a parent row.</param>
+      <param name="callback" type="function" optional="true">				Specifies a custom function to be called when parent row is toggled(optional). Takes 2 arguments - first is hierarchical grid object, second is the row element that was toggled.</param>
+    </method>
+  </methods>
+</widget>

@@ -1,0 +1,825 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<widget name="ui.igNotifier" version="16.1.20161.156">
+  <overview>
+    <description>
+    </description>
+    <screenshot src="images/igNotifier.png" />
+    <codeSamples>
+      <![CDATA[ 
+    <!DOCTYPE html>
+    <html>
+    <head>
+         <!--Ignite UI Required Combined CSS Files-->
+        <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+        <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+
+        <script src="js/modernizr-latest.js"></script>
+        <script src="js/jquery.js"></script>
+        <script src="js/jquery-ui.js"></script>
+
+         <!--Ignite UI Required Combined JavaScript Files--> 
+        <script src="js/infragistics.core.js"></script>
+        <script src="js/infragistics.lob.js"></script>
+
+        <script type="text/javascript">
+   
+            $(document).ready(function () {
+
+               $("#successEditor").igTextEditor({
+                    placeHolder:"Focus me."
+                });
+            
+                $("#successEditor").igNotifier({
+                    showOn: "focus",
+                    state: "success" ,
+                    direction: "right",
+                    showIcon: "true",
+                    mode:"popover", 
+                    messages: {
+                        info: "Information about the state of the input.",
+                        success: "Well done",
+                        warning: "Warning",
+                        error: "Error!"
+                    }
+                });
+            });
+
+        </script>
+    </head>
+    <body>
+        <div id="successEditor"></div>
+    </body>
+    </html>
+    ]]></codeSamples>
+    <relatedSamples>
+      <link title="基本的な使用方法" src="http://jp.igniteui.com/notifier/basic-usage" />
+      <link title="インライン メッセージ" src="http://jp.igniteui.com/notifier/inline-messages" />
+      <link title="Notifier と igEditors" src="http://jp.igniteui.com/editors/with-igEditors" />
+    </relatedSamples>
+    <relatedTopics>
+      <link title="igNotifier の概要" src="http://jp.igniteui.com/help/ignotifier-overview" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.2.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.ui.popover.js</dependency>
+  </dependencies>
+  <options>
+    <option name="allowCSSOnTarget" type="bool" defValue="true">
+      <description>各状態の CSS をターゲット要素に設定することを許可します (デフォルトで境界線の色を適用するために使用します)。</description>
+      <codeSamples><![CDATA[ 
+                //Initialize
+                $('.selector').igNotifier({
+                  allowCSSOnTarget: true
+                });
+                
+                //Get
+                var allowCSSOnTarget = $(".selector").igNotifier("option", "allowCSSOnTarget");
+                 
+                //Set
+                $(".selector").igNotifier("option", "allowCSSOnTarget", false); 
+      
+      ]]></codeSamples>
+    </option>
+    <option name="animationDuration" type="number" defValue="250">
+      <description>通知が表示/非表示するときのフェード時間をミリ秒で取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+                //Initialize
+                $('.selector').igNotifier({
+                  animationDuration: 300
+                }); 
+
+                //Get
+                var animationDuration = $(".selector").igNotifier("option", "animationDuration");
+                 
+                //Set
+                $(".selector").igNotifier("option", "animationDuration", 300);
+      
+      ]]></codeSamples>
+    </option>
+    <option name="animationSlideDistance" type="number" defValue="5">
+      <description>表示するとき、通知ポップオーバーが外部にスライドする距離をピクセルで取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $('.selector').igNotifier({
+                animationSlideDistance: 5
+
+            //Get
+            var animationSlideDistance = $(".selector").igNotifier("option", "animationSlideDistance");
+						
+            //Set
+            $(".selector").igNotifier("option", "animationSlideDistance", 5);
+      ]]></codeSamples>
+    </option>
+    <option name="appendTo" type="enumeration" defValue="body">
+      <choices>
+        <choice name="string" type="string">
+          <description>要素の有効な jQuery セレクター。</description>
+        </choice>
+        <choice name="object" type="object">
+          <description>親 jQuery オブジェクトへの参照。</description>
+        </choice>
+      </choices>
+      <description>ポップオーバー DOM に添付する要素を制御します (ポップオーバーのみに適用します)。</description>
+      <codeSamples><![CDATA[ 
+                //Initialize
+                $('.selector').igNotifier({
+                  appendTo: "body"
+                }); 
+
+                //Get
+                var appendTo = $(".selector").igNotifier("option", "appendTo");
+                 
+                //Set
+                $(".selector").igNotifier("option", "appendTo", "body");   
+        
+      
+      ]]></codeSamples>
+    </option>
+    <option name="closeOnBlur" type="bool" defValue="false">
+      <description>ポップオーバーがぼかしで閉じるかどうかを制御します。このオプションは、対応する <![CDATA[<a href="ui.ignotifier#options:showOn" target="_blank">showOn</a>]]> を設定 (通常は手動) した場合のみ効果があります。</description>
+      <codeSamples><![CDATA[
+                //Initialize
+                $('.selector').igNotifier({
+                  closeOnBlur: true
+                }); 
+
+                //Get
+                var closeOnBlur = $(".selector").igNotifier("option", "closeOnBlur");
+                 
+                //Set
+                $(".selector").igNotifier("option", "closeOnBlur", true); 
+      ]]></codeSamples>
+    </option>
+    <option name="containment" type="object" defValue="null" inherited="true">
+      <description>ポップオーバーのコンテインメントを設定します。jQuery オブジェクトを受け付けます。</description>
+      <codeSamples><![CDATA[ 
+                //Initialize
+                $(".selector").igNotifier({
+                    containment: $( '#notifierDivElement' )
+                });
+                  
+                // Get
+                var containment = $(".selector").igNotifier("option", "containment");
+                 
+                // Set
+                $(".selector").igNotifier("option", "containment", $( '#notifierDivElement' ));
+      ]]></codeSamples>
+    </option>
+    <option name="contentTemplate" type="enumeration" defValue="&lt;span class={0}&gt;&lt;span class={1}&gt;&lt;/span&gt;&lt;/span&gt;{2}" deprecated="false">
+      <choices>
+        <choice name="string" type="string">
+          <description>ポップオーバー コンテナーの文字列コンテンツ。</description>
+        </choice>
+        <choice name="function" type="function">
+          <description>コンテンツを返すコールバックである関数。対象の DOM 要素および状態値の渡された引数にアクセスするには、'this' 値を使用します。結果は同じテンプレート パラメーターを含むことができます。</description>
+        </choice>
+      </choices>
+      <description>ポップオーバー コンテナーのコンテンツを設定します。デフォルトではパラメーターでテンプレート化されます。{0} - アイコン コンテナー クラス、{1} - アイコン クラス、{2} - メッセージのテキスト。</description>
+      <codeSamples><![CDATA[ 
+                    //Initialize 
+                    // string content for the popover container
+                    $(".selector").igNotifier({
+                        contentTemplate:"<img src='http://www.infragistics.com/assets/images/logo.png' title='IG logo' /> {1}"
+                    });
+                     
+                    // Set
+                    // Accepts setting the value only if string type is passed
+                    $(".selector").igNotifier("option", "contentTemplate", "<img src='http://www.infragistics.com/assets/images/logo.png' title='IG logo' /> {1}");
+                      
+                    // Get
+                    var contentFunction = $(".selector").igNotifier("option", "contentTemplate");
+      ]]></codeSamples>
+    </option>
+    <option name="direction" type="enumeration" defValue="auto" inherited="true">
+      <choices>
+        <choice name="auto" type="string">
+          <description>「上 &gt; 下 &gt; 右 &gt; 左」の優先順序で、利用可能なスペースがある側にコントロールを表示します。</description>
+        </choice>
+        <choice name="left" type="string">
+          <description>ポップオーバーはターゲットの要素の左側に表示されます。</description>
+        </choice>
+        <choice name="right" type="string">
+          <description>ポップオーバーはターゲットの要素の右側に表示されます。</description>
+        </choice>
+        <choice name="top" type="string">
+          <description>ポップオーバーはターゲットの要素の上側に表示されます。</description>
+        </choice>
+        <choice name="bottom" type="string">
+          <description>ポップオーバーはターゲットの要素の下側に表示されます。</description>
+        </choice>
+      </choices>
+      <description>ターゲット要素に相対してコントロールの表示方向を制御します。</description>
+      <codeSamples><![CDATA[ 
+                //Initialize
+                $(".selector").igNotifier({
+                    direction: "right"
+                });
+                  
+                // Get
+                var direction = $(".selector").igNotifier("option", "direction");
+                 
+                // Set
+                $(".selector").igNotifier("option", "direction", "top");
+      ]]></codeSamples>
+    </option>
+    <option name="headerTemplate" type="object" defValue="{}">
+      <description>ポップオーバー ヘッダーのコンテンツを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igNotifier({
+                headerTemplate {
+                  closeButton: false
+                }
+            });
+ 
+            // Get
+              var headerTemplate = $(".selector").igNotifier("option", "headerTemplate");
+      ]]></codeSamples>
+      <children>
+        <option name="closeButton" type="bool" defValue="true">
+          <description>ポップオーバーが [閉じる] ボタンを描画するかどうかを制御します。</description>
+          <codeSamples><![CDATA[ 
+          //Initialize
+          $(".selector").igNotifier({
+              headerTemplate {
+                closeButton: false
+              }
+          });
+ 
+          // Get
+          var closeButton = $(".selector").igNotifier("option", "headerTemplate");
+          ]]></codeSamples>
+        </option>
+        <option name="title" type="string" defValue="null" deprecated="false">
+          <description>ポップオーバー ヘッダーのコンテンツを設定します。</description>
+          <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igNotifier({
+                headerTemplate {
+                  closeButton : false,
+                  title : null
+                }
+            });
+ 
+            // Get
+            var title = $(".selector").igNotifier("option", "headerTemplate");
+          ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="height" type="enumeration" defValue="null" inherited="true">
+      <choices>
+        <type name="number">
+          <description>高さを数字に設定できます。</description>
+        </type>
+        <type name="string">
+          <description>高さをピクセル (px) に設定できます。</description>
+        </type>
+      </choices>
+      <description>ポップオーバーの高さを定義します。null を指定すると、auto に解決します。</description>
+      <codeSamples><![CDATA[
+      //Initialize
+      $(".selector").igNotifier({
+          height: 200
+      });
+  
+      // Get
+      var height = $(".selector").igNotifier("option", "height");
+      ]]></codeSamples>
+    </option>
+    <option name="maxHeight" type="enumeration" defValue="200" inherited="true">
+      <choices>
+        <type name="number">
+          <description>最大の高さは数値として設定できます。</description>
+        </type>
+        <type name="string">
+          <description>最大の高さはピクセル (px) として設定できます。</description>
+        </type>
+      </choices>
+      <description>高さが設定されなくても、ポップオーバーの最大高さを定義します。</description>
+      <codeSamples><![CDATA[ 
+      //Initialize
+      $(".selector").igNotifier({
+          maxHeight: 200
+      });
+  
+      // Get
+      var maxHeight = $(".selector").igNotifier("option", "maxHeight");
+      
+      ]]></codeSamples>
+    </option>
+    <option name="maxWidth" type="enumeration" defValue="200" inherited="true">
+      <choices>
+        <type name="number">
+          <description>maxWidth を数字に設定できます。</description>
+        </type>
+        <type name="string">
+          <description>maxWidth をピクセル (px) に設定できます。</description>
+        </type>
+      </choices>
+      <description>幅が設定されなくても、ポップオーバーの最大幅を定義します。</description>
+      <codeSamples><![CDATA[ 
+      //Initialize
+      $(".selector").igNotifier({
+          maxWidth: 300
+      });
+  
+      // Get
+      var maxWidth = $(".selector").igNotifier("option", "maxWidth");
+      ]]></codeSamples>
+    </option>
+    <option name="messages" type="object" defValue="{}">
+      <description>各状態のデフォルト メッセージのセット</description>
+      <codeSamples><![CDATA[ 
+      //Initialize
+      $(".selector").igNotifier({
+          messages: {
+            success:"Well done!",
+            info: "Info about the input status.",
+            warning: "Warning",
+            error: "Error"
+          }
+      });
+  
+      // Get
+      var messages = $(".selector").igNotifier("option", "messages");
+
+      //Set
+      $(".selector").igNotifier("option", "messages", {success: "Well done!"});
+      ]]></codeSamples>
+      <children>
+        <option name="error" type="string" defValue="Error">
+          <codeSamples><![CDATA[ 
+          //Initialize
+          $(".selector").igNotifier({
+              messages: {
+                error: "Error"
+              }
+          });
+  
+          // Get
+          var messages = $(".selector").igNotifier("option", "messages");
+
+          //Set
+          $(".selector").igNotifier("option", "messages", {error: "Something went wrong!"});
+          ]]></codeSamples>
+        </option>
+        <option name="info" type="string" defValue="">
+          <codeSamples><![CDATA[ 
+          //Initialize
+          $(".selector").igNotifier({
+              messages: {
+                info: "Info"
+              }
+          });
+  
+          // Get
+          var messages = $(".selector").igNotifier("option", "messages");
+
+          //Set
+          $(".selector").igNotifier("option", "messages", {info: "Info"});
+          ]]></codeSamples>
+        </option>
+        <option name="success" type="string" defValue="Success">
+          <codeSamples><![CDATA[ 
+          //Initialize
+          $(".selector").igNotifier({
+              messages: {
+                success:"Well done!"
+              }
+          });
+  
+          // Get
+          var messages = $(".selector").igNotifier("option", "messages");
+
+          //Set
+          $(".selector").igNotifier("option", "messages", {success: "Well done!"});
+          ]]></codeSamples>
+        </option>
+        <option name="warning" type="string" defValue="Warning">
+          <codeSamples><![CDATA[ 
+          //Initialize
+          $(".selector").igNotifier({
+              messages: {
+                warning: "Warning"
+              }
+          });
+  
+          // Get
+          var messages = $(".selector").igNotifier("option", "messages");
+
+          //Set
+          $(".selector").igNotifier("option", "messages", {warning: "Warning"});
+          ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="minWidth" type="enumeration" defValue="60" inherited="true">
+      <choices>
+        <type name="number">
+          <description>minWidth を数字に設定できます。</description>
+        </type>
+        <type name="string">
+          <description>minWidth をピクセル (px) に設定できます。</description>
+        </type>
+      </choices>
+      <description>幅が設定されなくても、ポップオーバーの最小幅を定義します。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $('.selector').igNotifier({
+                minWidth: "50px"
+
+            //Get
+            var minWidth = $(".selector").igNotifier("option", "minWidth");
+ 
+            //Set
+            $(".selector").igNotifier("option", "minWidth", 50)
+      ]]></codeSamples>
+    </option>
+    <option name="mode" type="enumeration" defValue="auto">
+      <choices>
+        <choice name="auto" type="string">
+          <description>情報および警告メッセージでポップオーバーを使用し、エラーおよび成功メッセージでインライン スタイルを使用します。</description>
+        </choice>
+        <choice name="popover" type="string">
+          <description>メッセージを構成可能なポップオーバーに表示します。</description>
+        </choice>
+        <choice name="inline" type="string">
+          <description>メッセージをターゲットの下に簡易通知テキストで表示します。</description>
+        </choice>
+      </choices>
+      <description>メッセージの配置モードを制御します。モードを設定すると、デフォルトの動作「自動」がオーバーライドされます。注: インライン要素はブロック コンテナーを使用し、常にターゲット要素の後に配置されます。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igNotifier({
+            mode: "inline"
+        });
+  
+        // Get
+        var mode = $(".selector").igNotifier("option", "mode");
+
+        //Set
+        $(".selector").igNotifier("option", "mode", "popover");
+      ]]></codeSamples>
+    </option>
+    <option name="notifyLevel" type="enumeration" defValue="success">
+      <choices>
+        <choice name="success" type="string">
+          <description>すべてのメッセージ タイプを表示します。</description>
+        </choice>
+        <choice name="info" type="string">
+          <description>情報レベルのメッセージからすべての表示。</description>
+        </choice>
+        <choice name="warning" type="string">
+          <description>警告レベルのメッセージからすべての表示。</description>
+        </choice>
+        <choice name="error" type="string">
+          <description>エラー メッセージのみの表示。</description>
+        </choice>
+      </choices>
+      <description><![CDATA[<a href="ui.ignotifier#methods:notify" target="_blank">notify</a>]]> メソッドを使用して自動および手動メッセージに表示される通知のレベルを制御します。レベルを無視するには、<![CDATA[<a href="ui.ignotifier#methods:show" target="_blank">show</a>]]> を使用します。</description>
+      <codeSamples><![CDATA[ 
+      //Initialize
+      $(".selector").igNotifier({
+          notifyLevel: "error"
+      });
+  
+      // Get
+      var notifyLevel = $(".selector").igNotifier("option", "notifyLevel");
+			
+      //Set
+      $(".selector").igNotifier("option", "notifyLevel", "info");
+      ]]></codeSamples>
+    </option>
+    <option name="position" type="enumeration" defValue="auto" inherited="true">
+      <choices>
+        <choice name="auto" type="string">
+          <description>「中央 &gt; 終了 &gt; 開始」の優先順序で、利用可能なスペースに基づいて、コントロールは位置を自動的に選択します。</description>
+        </choice>
+        <choice name="balanced" type="string">
+          <description>ポップオーバーはターゲットの要素の中央に配置されます。</description>
+        </choice>
+        <choice name="start" type="string">
+          <description>ポップオーバーはターゲットの要素の開始に配置されます。</description>
+        </choice>
+        <choice name="end" type="string">
+          <description>ポップオーバーはターゲットの要素の終了に配置されます。</description>
+        </choice>
+      </choices>
+      <description>配置する側でポップオーバーがターゲットの要素より大きいの場合、ターゲット要素に対してポップオーバーの配置を制御します。ポップオーバーがターゲットの要素より小さい場合、表示可能な領域の中央に配置されます。</description>
+      <codeSamples><![CDATA[ 
+      //Initialize
+      $(".selector").igNotifier({
+          position: "balanced"
+      });
+  
+      // Get
+      var position = $(".selector").igNotifier("option", "position");
+ 
+      // Set
+      $(".selector").igNotifier("option", "position", "start");
+      ]]></codeSamples>
+    </option>
+    <option name="showIcon" type="bool" defValue="false">
+      <description>jQuery UI フレームワークのアイコンを表示するために相対する状態の CSS を持つスパンの描画を許可します。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $('.selector').igNotifier({
+                showIcon: true
+
+            //Get
+            var showIcon = $(".selector").igNotifier("option", "showIcon");
+ 
+            //Set
+            $(".selector").igNotifier("option", "showIcon", true); 
+      ]]></codeSamples>
+    </option>
+    <option name="showOn" type="enumeration" defValue="manual">
+      <choices>
+        <choice name="mouseenter" type="string">
+          <description>ポップオーバーはターゲットの要素のマウス入りで表示されます。</description>
+        </choice>
+        <choice name="click" type="string">
+          <description>ポップオーバーはターゲット要素のクリックで表示されます。</description>
+        </choice>
+        <choice name="focus" type="string">
+          <description>ポップオーバーはターゲット要素のフォーカスで表示されます。</description>
+        </choice>
+        <choice name="manual" type="string">
+          <description>ポップオーバーは手動的に表示されます。</description>
+        </choice>
+      </choices>
+      <description>通知が表示されるイベントを設定します。定義済みの値は mouseenter、click、および focus です。</description>
+      <codeSamples><![CDATA[ 
+      //Initialize
+      $(".selector").igNotifier({
+            showOn: "focus"
+      });
+  
+      // Get
+      var showOn = $(".selector").igNotifier("option", "showOn");
+      ]]></codeSamples>
+    </option>
+    <option name="state" type="enumeration" defValue="info">
+      <choices>
+        <choice name="success" type="string">
+          <description>メッセージおよびターゲット CSS に成功スタイルが適用されます。</description>
+        </choice>
+        <choice name="info" type="string">
+          <description>メッセージに情報スタイルが適用されます。ターゲットは影響されません。</description>
+        </choice>
+        <choice name="warning" type="string">
+          <description>メッセージおよびターゲット CSS に警告スタイルが適用されます。</description>
+        </choice>
+        <choice name="error" type="string">
+          <description>メッセージおよびターゲット CSS にエラー スタイルが適用されます。</description>
+        </choice>
+      </choices>
+      <description>igNotifier メッセージの現在の状態を取得または設定します。状態は、メッセージおよびターゲット要素に適用される CSS クラスを制御し、その他のオプションも影響します。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igNotifier({
+              state: "success"  
+        });
+  
+        // Get
+        var state = $(".selector").igNotifier("option", "state");
+                 
+        //Set
+        $(".selector").igNotifier("option", "state", "success"); 
+      ]]></codeSamples>
+    </option>
+    <option name="width" type="enumeration" defValue="null" inherited="true">
+      <choices>
+        <type name="number">
+          <description>幅を数字で設定できます。</description>
+        </type>
+        <type name="string">
+          <description>幅をピクセル (px) で設定できます。</description>
+        </type>
+      </choices>
+      <description>ポップオーバーの幅を定義します。null を指定すると、auto に解決します。</description>
+      <codeSamples><![CDATA[ 
+      //Initialize
+      $(".selector").igNotifier({
+            width: "200px"  
+      });
+  
+      // Get
+      var width = $(".selector").igNotifier("option", "width");
+      ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="hidden" cancel="false" inherited="true">
+      <description>ポップオーバーが非表示された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.element を使用すると、ポップオーバーで非表示される要素を取得します。<![CDATA[<br/>]]>			ui.content を使用すると、文字列としてポップオーバーで表示されるコンテンツを取得します。<![CDATA[<br/>]]>			ui.popover を使用すると、非表示されたポップオーバー要素を取得します。<![CDATA[<br/>]]>			igPopover ウィジェットへの参照を取得するには ui.owner を使用します。</description>
+      <codeSamples><![CDATA[ 
+      ///EVENTS
+      //Bind after initialization    
+      $(document).delegate(".selector", "ignotifierhidden", function (evt, ui) {
+          //return the triggered event
+          evt;
+     
+          // reference to the igNotifier widget.
+          ui.owner;
+  
+          // reference the element the popover hid for.
+          ui.element;
+  
+          // reference the current content displayed in the popover as a string.
+          ui.content;
+  
+          // reference the popover element hidden.
+          ui.popover;
+      });
+  
+      //Initialize
+      $(".selector").igNotifier({
+          hidden: function (evt, ui) {
+              ...
+         }
+      })
+            ]]></codeSamples>
+    </event>
+    <event name="hiding" cancel="true" inherited="true">
+      <description>ポップオーバーが非表示する前に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.element を使用すると、ポップオーバーで非表示する要素を取得します。<![CDATA[<br/>]]>			ui.content を使用すると、文字列としてポップオーバーで表示されているコンテンツを取得します。<![CDATA[<br/>]]>			ui.popover を使用すると、非表示されているポップオーバー要素を取得します。<![CDATA[<br/>]]>			igPopover ウィジェットへの参照を取得するには ui.owner を使用します。</description>
+      <codeSamples><![CDATA[ 
+      //Bind after initialization    
+      $(document).delegate(".selector", "ignotifierhiding", function (evt, ui) {
+          //return the triggered event
+          evt;
+     
+          // reference to the igNotifier widget.
+          ui.owner;
+  
+          // reference the element the popover will hide for.
+          ui.element;
+  
+          // reference the current content in the popover as a string.
+          ui.content;
+  
+          // reference the popover element hiding.
+          ui.popover;
+      });
+  
+      //Initialize
+      $(".selector").igNotifier({
+          hiding: function (evt, ui) {
+              ...
+          }
+      });
+      ]]></codeSamples>
+    </event>
+    <event name="showing" cancel="true" inherited="true">
+      <description>ポップオーバーが表示する前に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.element を使用すると、ポップオーバーで表示する要素を取得します。<![CDATA[<br/>]]>			ui.content を使用すると、文字列として表示されるコンテンツを取得または設定します。<![CDATA[<br/>]]>			ui.popover を使用すると、表示されているポップオーバー要素を取得します。<![CDATA[<br/>]]>			igPopover ウィジェットへの参照を取得するには ui.owner を使用します。</description>
+      <codeSamples><![CDATA[ 
+        //Bind after initialization    
+        $(document).delegate(".selector", "ignotifiershowing", function (evt, ui) {
+            //return the triggered event
+            evt;
+     
+            // reference to the igNotifier widget.
+            ui.owner;
+  
+            // reference the element the popover will show for.
+            ui.element;
+  
+            // reference the current content to be shown as a string.
+            ui.content;
+  
+            // reference the popover element showing.
+            ui.popover;
+        });
+  
+        //Initialize
+        $(".selector").igNotifier({
+            showing: function (evt, ui) {
+                ...
+           }
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="shown" cancel="false" inherited="true">
+      <description>ポップオーバーが表示された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.element を使用すると、ポップオーバーで表示した要素を取得します。<![CDATA[<br/>]]>			ui.content を使用すると、文字列として表示されたコンテンツを取得します。<![CDATA[<br/>]]>			ui.popover を使用すると、表示されたポップオーバー要素を取得します。<![CDATA[<br/>]]>			igPopover ウィジェットへの参照を取得するには ui.owner を使用します。</description>
+      <codeSamples><![CDATA[ 
+        //Bind after initialization    
+        $(document).delegate(".selector", "ignotifiershown", function (evt, ui) {
+            //return the triggered event
+            evt;
+     
+            // reference to the igNotifier widget.
+            ui.owner;
+  
+            // reference the element the popover showed for.
+            ui.element;
+  
+            // reference the content that was shown as a string.
+            ui.content;
+  
+            // reference the popover element shown.
+            ui.popover;
+        });
+  
+        //Initialize
+        $(".selector").igNotifier({
+            shown: function (evt, ui) {
+                ...
+           }
+        });
+      ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="arrowBaseClass" value="ui-igpopover-arrow ui-igpopover-arrow-">ポップオーバーの矢印に適用されるクラス (ui-igpopover-arrow-top、ui-igpopover-arrow-left など)。</class>
+    <class name="baseClasses" value="ui-widget ui-igpopover ui-ignotify">メインのポップオーバー コンテナーに適用するクラス。</class>
+    <class name="closeButtonClass" value="ui-icon ui-icon-closethick ui-igpopover-close-button">[閉じる] ボタンに適用されるクラス。</class>
+    <class name="contentInner" value="ui-ignotify-content">内部通知コンテナーに適用されるクラス。</class>
+    <class name="errorIcon" value="ui-icon ui-icon-circle-close">エラー状態のための JQuery UI アイコン クラス。</class>
+    <class name="errorState" value="ui-ignotify-error">エラー状態の場合、メインのポップオーバー コンテナーおよびターゲットに適用されるクラス。</class>
+    <class name="iconContainer" value="ui-ignotify-icon-container">内部アイコン コンテナー SPAN に適用されるクラス。</class>
+    <class name="infoIcon" value="ui-icon ui-icon-info">情報状態のための JQuery UI アイコン クラス。</class>
+    <class name="infoState" value="ui-ignotify-info">情報状態の場合、メインのポップオーバー コンテナーおよびターゲットに適用されるクラス。</class>
+    <class name="inline" value="ui-ignotify-inline">インライン通知のためにメイン コンテナーに適用されるクラス。</class>
+    <class name="successIcon" value="ui-icon ui-icon-circle-check">成功状態のための JQuery UI アイコン クラス。</class>
+    <class name="successState" value="ui-ignotify-success">成功状態の場合、メインのポップオーバー コンテナーおよびターゲットに適用されるクラス。</class>
+    <class name="titleClass" value="ui-igpopover-title">タイトルがオプションで定義される場合、タイトル コンテナーに適用されるクラス。</class>
+    <class name="warningIcon" value="ui-icon ui-icon-alert">成功状態のための JQuery UI アイコン クラス。</class>
+    <class name="warningState" value="ui-ignotify-warn">警戒状態の場合、メインのポップオーバー コンテナーおよびターゲットに適用されるクラス。</class>
+  </classes>
+  <methods>
+    <method name="container" inherited="true">
+      <description>ポップオーバー コンテンツのコンテナーを返します。</description>
+      <codeSamples><![CDATA[ var container = $( ".selector" ).igNotifier( "container" ); ]]></codeSamples>
+      <returns returnType="object">				.</returns>
+    </method>
+    <method name="destroy">
+      <description>
+        ウィジェットを破棄します。
+      </description>
+      <codeSamples><![CDATA[ $( ".selector" ).igNotifier( "destroy" ); ]]></codeSamples>
+    </method>
+    <method name="getContent" inherited="true">
+      <description>ポップオーバー コンテナーの設定されているコンテンツを取得します。</description>
+      <codeSamples><![CDATA[ var currentContent = $( ".selector" ).igNotifier( "getContent" ); ]]></codeSamples>
+      <returns returnType="string">				ポップオーバー コンテンツ。</returns>
+    </method>
+    <method name="getCoordinates" inherited="true">
+      <description>ポップオーバーの現在の座標を取得します。</description>
+      <codeSamples><![CDATA[ var coordinates =  $( ".selector" ).igNotifier( "getCoordinates" ); ]]></codeSamples>
+      <returns returnType="object">				ポップオーバーの座標 (ピクセル)。</returns>
+    </method>
+    <method name="hide" inherited="true">
+      <description>指定されたターゲットにポップオーバーを非表示します。</description>
+      <codeSamples><![CDATA[ $( ".selector" ).igNotifier( "hide" ); ]]></codeSamples>
+    </method>
+    <method name="id" inherited="true">
+      <description>ポップオーバーにアタッチされた要素の ID を返します。</description>
+      <codeSamples><![CDATA[ var notifierID = $( ".selector" ).igNotifier( "id" ); ]]></codeSamples>
+      <returns returnType="string">				.</returns>
+    </method>
+    <method name="isVisible">
+      <description>通知が現在表示されている場合、True を返します。</description>
+      <codeSamples><![CDATA[ var isVisible = $( ".selector" ).igNotifier( "isVisible" ); ]]></codeSamples>
+    </method>
+    <method name="notify">
+      <description>特定の状態およびオプションのメッセージをもつ通知をトリガーします。<![CDATA[<a href="ui.ignotifier#options:notifyLevel" target="_blank">notifyLevel</a>]]> オプションは通知が表示されるかどうかを決定します。</description>
+      <codeSamples><![CDATA[ $( ".selector" ).igNotifier( "notify", "success", "Well Done");  ]]></codeSamples>
+      <param name="state" type="object" optional="false">			通知が表示される状態。</param>
+      <param name="message" type="string" optional="true">			表示されるオプションのメッセージ。デフォルトがオーバーライドされます。</param>
+    </method>
+    <method name="setContent" inherited="true">
+      <description>ポップオーバー コンテナーのコンテンツを設定します。</description>
+      <codeSamples><![CDATA[ $( ".selector" ).igNotifier( "setContent" , "New Content To be Set"); ]]></codeSamples>
+      <param name="newCnt" type="string" optional="false">				設定するポップオーバー コンテンツ。</param>
+    </method>
+    <method name="setCoordinates" inherited="true">
+      <description>ポップオーバーの現在の座標を設定します。</description>
+      <codeSamples><![CDATA[ 
+       var position = {top: 300, left: 450};
+       $( ".selector" ).igNotifier( "setCoordinates" , position);
+      ]]></codeSamples>
+      <param name="pos" type="object" optional="false">				ポップオーバーの座標 (ピクセル)。</param>
+    </method>
+    <method name="show" inherited="true">
+      <description>指定されたターゲットにポップオーバーを表示します。</description>
+      <codeSamples><![CDATA[ 
+      // show the notifier for the target it has been initialized before
+       $( ".selector" ).igNotifier( "show" );
+  
+       // show the notifier for a new target and with s new content to be displayed
+       $( ".selector" ).igNotifier( "show", $( "#notifier_target" ), "Content to be displayed in the notifier");
+      ]]></codeSamples>
+      <param name="trg" type="domelement" optional="true">				ポップオーバーで表示する要素。</param>
+      <param name="content" type="string" optional="true">				ポップオーバーを表示するために設定する文字列。</param>
+    </method>
+    <method name="target" inherited="true">
+      <description>ポップオーバーの現在のターゲットを取得します。</description>
+      <codeSamples><![CDATA[ var target =  $( ".selector" ).igNotifier( "target" ); ]]></codeSamples>
+      <returns returnType="object">				現在のターゲット。</returns>
+    </method>
+  </methods>
+</widget>

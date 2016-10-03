@@ -1,0 +1,78 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.CellFillGradientStop" version="">
+  <overview>
+    <description>セル塗りつぶしグラデーションの色遷移を記述する不変クラス。</description>
+    <seealsos>
+      <seealso type="ig.excel.CellFillLinearGradient" />
+      <seealso type="ig.excel.CellFillRectangularGradient" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.CellFillGradientStop" isConstructor="true" overloadId="0">
+      <description><![CDATA[新しい <a href="ig.excel.CellFillGradientStop.html">CellFillGradientStop</a> インスタンスを作成します。]]></description>
+      <remarks><![CDATA[<p class="body">
+    <a href="ig.excel.CellFillLinearGradient.html">CellFillLinearGradient</a> で使用する場合、offset はグラデーションの開始位置で 0.0、グラデーションの終了位置で 1.0 という値になります。<a href="ig.excel.CellFillRectangularGradient.html">CellFillRectangularGradient</a>で使用する場合、offset は、セルのインナー矩形で 0.0、アウター矩形で 1.0 という値になります。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">offset が、0.0 未満、または 1.0 を超える値です。</exception>
+        <exception name="ig.ArgumentException">color は色がない状態かシステム カラーである、または不透明ではないアルファ チャネルがあります。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="color" type="string" optional="false">グラデーション境界の色遷移。</param>
+      <param name="offset" type="number" optional="false">グラデーションにおいてグラデーション境界を表す色遷移の位置です。これは 0.0 から 1.0 までの値をとります。</param>
+    </method>
+    <method name="ig.excel.CellFillGradientStop" isConstructor="true" overloadId="1">
+      <description><![CDATA[新しい <a href="ig.excel.CellFillGradientStop.html">CellFillGradientStop</a> インスタンスを作成します。]]></description>
+      <remarks><![CDATA[<p class="body">
+    <a href="ig.excel.CellFillLinearGradient.html">CellFillLinearGradient</a> で使用する場合、offset はグラデーションの開始位置で 0.0、グラデーションの終了位置で 1.0 という値になります。<a href="ig.excel.CellFillRectangularGradient.html">CellFillRectangularGradient</a>で使用する場合、offset は、セルのインナー矩形で 0.0、アウター矩形で 1.0 という値になります。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentException">colorInfo は自動またはシステム カラーです。</exception>
+        <exception name="ig.ArgumentOutOfRangeException">offset が、0.0 未満、または 1.0 を超える値です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="colorInfo" type="ig.excel.WorkbookColorInfo" optional="false"><![CDATA[グラデーション境界の色遷移を記述する <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a>。]]></param>
+      <param name="offset" type="number" optional="false">グラデーションにおいてグラデーション境界を表す色遷移の位置です。これは 0.0 から 1.0 までの値をとります。</param>
+    </method>
+    <method name="colorInfo">
+      <description><![CDATA[グラデーション境界の色遷移を記述する <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a> を取得します。]]></description>
+      <seealsos>
+        <seealso type="ig.excel.CellFillGradientStop" method="offset" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="equals">
+      <description><![CDATA[<a href="ig.excel.CellFillGradientStop.html">CellFillGradientStop</a> が指定されたオブジェクトと等しいかどうかを決定します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="obj" type="object" optional="false">等しいかどうかをテストするためのオブジェクト。</param>
+      <returns returnType="boolean">指定したオブジェクトがこのインスタンスと等しい場合は True、そうでない場合は False。</returns>
+    </method>
+    <method name="getHashCode">
+      <description><![CDATA[<a href="ig.excel.CellFillGradientStop.html">CellFillGradientStop</a> のハッシュ コードを取得します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">このインスタンスのハッシュに使用できる数値。</returns>
+    </method>
+    <method name="offset">
+      <description>グラデーションにおいてグラデーション境界を表す色遷移の位置です。これは 0.0 から 1.0 までの値をとります。</description>
+      <remarks><![CDATA[<p class="body">
+    <a href="ig.excel.CellFillLinearGradient.html">CellFillLinearGradient</a> で使用する場合、この値は、グラデーションの開始位置で 0.0、グラデーションの終了位置で 1.0 になります。<a href="ig.excel.CellFillRectangularGradient.html">CellFillRectangularGradient</a>で使用する場合、この値は、セルのインナー矩形で 0.0、アウター矩形で 1.0 という値になります。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.CellFillGradientStop" method="colorInfo" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+  </methods>
+</class>

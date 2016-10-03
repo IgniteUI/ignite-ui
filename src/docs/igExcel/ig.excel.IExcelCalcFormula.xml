@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.IExcelCalcFormula" version="">
+  <overview>
+    <description>Interface implemented by the formula object.</description>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="addDynamicReferenceI">
+      <description>Adds a reference created during the evaluation of the formula to the references of the formula.</description>
+      <remarks><![CDATA[<p class="body">
+    If the reference is already in the references or dynamic references collection of the formula, this will have no effect.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="reference" type="ig.excel.IExcelCalcReference" optional="false">The reference to add to the formula's dynamic references collection.</param>
+    </method>
+    <method name="baseReference">
+      <description>Base reference associated with the formula.</description>
+      <remarks><![CDATA[<p class="body">Base reference associated with the formula. For example, in the case of a column formula, BaseReference would be the column reference.</p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="dynamicReferences">
+      <description>Gets the collection of reference created during the last evaluation of the formula.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="evaluate">
+      <description>Evaluate the compiled expression against the given base reference</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="reference" type="ig.excel.IExcelCalcReference" optional="false">Base reference used to resolve relative references into absolute references</param>
+      <returns returnType="ig.excel.ExcelCalcValue"><![CDATA[Retuns an <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a> containing result of formula evaluation]]></returns>
+    </method>
+    <method name="formulaString">
+      <description>Formula string.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="hasAlwaysDirty">
+      <description>Returns whether the formula contains an always dirty function.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="staticReferences">
+      <description>Retuns a collection of references contained in the formula token string</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.IExcelCalcReferenceCollection"><![CDATA[Collection of <a href="ig.excel.IExcelCalcReference.html">IExcelCalcReference</a>s]]></returns>
+    </method>
+  </methods>
+</class>

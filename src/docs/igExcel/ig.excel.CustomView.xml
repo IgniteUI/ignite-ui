@@ -1,0 +1,188 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.CustomView" version="">
+  <overview>
+    <description>Represents a custom view in Microsoft Excel.</description>
+    <remarks><![CDATA[<p class="body">
+    Custom views provide a way to save display options and optionally print options for the workbook and each worksheet in the workbook.
+    These options can be different from the options currently set on the workbook and worksheets.
+    </p>
+    <p class="body">
+    Multiple custom views can be saved with a workbook, and the options from a custom view can be applied to its associated workbook by 
+    calling the <a href="ig.excel.CustomView.html#methods:apply">CustomView.apply</a> method on it.
+    </p>]]></remarks>
+    <seealsos>
+      <seealso type="ig.excel.Workbook" method="customViews" overloadId="0" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="apply">
+      <description>Applies all options from the custom view to the associated workbook and its worksheets.</description>
+      <remarks><![CDATA[<p class="body">
+    There is no state of the workbook indicating the custom view currently applied, so applying a custom view
+    simply copies over all options saved with it to the workbook and its worksheet. If an applied custom view
+    is then changed, those changes will not be updated on the workbook or worksheets. Instead, the custom view will need
+    to be applied again for those changes to be reflected on the workbook or worksheet.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">The custom view has previously been removed from its associated workbook.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="getDisplayOptions">
+      <description>Gets the display options associated with the specified worksheet.</description>
+      <remarks><![CDATA[<p class="body">
+    Setting properties on the returned <a href="ig.excel.DisplayOptions.html">DisplayOptions</a> instance will not change the actual
+    display of the worksheet. After setting properties, the <a href="ig.excel.CustomView.html#methods:apply">CustomView.apply</a> method of the 
+    <a href="ig.excel.CustomView.html">CustomView</a> will apply them to the worksheet.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Worksheet" method="displayOptions" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">worksheet is null.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="worksheet" type="ig.excel.Worksheet" optional="false">The worksheet whose associated display options are to be retrieved.</param>
+      <returns returnType="ig.excel.CustomViewDisplayOptions">Null if the worksheet does not belong to the workbook associated with this custom view; 
+    otherwise, the display options associated with the worksheet.</returns>
+    </method>
+    <method name="getHiddenColumns">
+      <description>Gets the hidden columns associated with the specified worksheet.</description>
+      <remarks><![CDATA[<p class="body">
+    Adding columns on the returned <a href="ig.excel.HiddenColumnCollection.html">HiddenColumnCollection</a> instance will not actually hide 
+    columns in the worksheet. After modifying the hidden columns in this collection, the <a href="ig.excel.CustomView.html#methods:apply">CustomView.apply</a> 
+    method of the <a href="ig.excel.CustomView.html">CustomView</a> will hide or unhide the columns.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.RowColumnBase" method="hidden" overloadId="0" />
+        <seealso type="ig.excel.CustomView" method="saveHiddenRowsAndColumns" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">worksheet is null.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="worksheet" type="ig.excel.Worksheet" optional="false">The worksheet whose associated hidden columns are to be retrieved.</param>
+      <returns returnType="ig.excel.HiddenColumnCollection"><![CDATA[Null if <a href="ig.excel.CustomView.html#methods:saveHiddenRowsAndColumns">CustomView.saveHiddenRowsAndColumns</a> is False or if the worksheet does not belong to the workbook 
+    associated with this custom view; otherwise, the collection of hidden columns associated with the worksheet.]]></returns>
+    </method>
+    <method name="getHiddenRows">
+      <description>Gets the hidden rows associated with the specified worksheet.</description>
+      <remarks><![CDATA[<p class="body">
+    Adding rows on the returned <a href="ig.excel.HiddenRowCollection.html">HiddenRowCollection</a> instance will not actually hide 
+    rows in the worksheet. After modifying the hidden rows in this collection, the <a href="ig.excel.CustomView.html#methods:apply">CustomView.apply</a> 
+    method of the <a href="ig.excel.CustomView.html">CustomView</a> will hide or unhide the rows.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.RowColumnBase" method="hidden" overloadId="0" />
+        <seealso type="ig.excel.CustomView" method="saveHiddenRowsAndColumns" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">worksheet is null.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="worksheet" type="ig.excel.Worksheet" optional="false">The worksheet whose associated hidden rows are to be retrieved.</param>
+      <returns returnType="ig.excel.HiddenRowCollection"><![CDATA[Null if <a href="ig.excel.CustomView.html#methods:saveHiddenRowsAndColumns">CustomView.saveHiddenRowsAndColumns</a> is False or if the worksheet does not belong to the workbook 
+    associated with this custom view; otherwise, the collection of hidden rows associated with the worksheet.]]></returns>
+    </method>
+    <method name="getPrintOptions">
+      <description>Gets the print options associated with the specified worksheet.</description>
+      <remarks><![CDATA[<p class="body">
+    Setting properties on the returned <a href="ig.excel.PrintOptions.html">PrintOptions</a> instance will not change the actual
+    print settings of the worksheet. After setting properties, the <a href="ig.excel.CustomView.html#methods:apply">CustomView.apply</a> method of the 
+    <a href="ig.excel.CustomView.html">CustomView</a> will apply them to the worksheet.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Worksheet" method="printOptions" />
+        <seealso type="ig.excel.CustomView" method="savePrintOptions" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">worksheet is null.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="worksheet" type="ig.excel.Worksheet" optional="false">The worksheet whose associated print options are to be retrieved.</param>
+      <returns returnType="ig.excel.PrintOptions"><![CDATA[Null if <a href="ig.excel.CustomView.html#methods:savePrintOptions">CustomView.savePrintOptions</a> is False or if the worksheet does not belong to the workbook associated
+    with this custom view; otherwise, the print options associated with the worksheet.]]></returns>
+    </method>
+    <method name="name" overloadId="0">
+      <description>Gets the name of the custom view.</description>
+      <remarks><![CDATA[<p class="body">
+    The name of the custom view is displayed in the custom views dialog of Microsoft Excel and must be 
+    case-insensitively unique to other custom views in the workbook.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">The value assigned is a null or empty.</exception>
+        <exception name="ig.ArgumentException">The value assigned is the name of another custom view in this custom view's associated workbook (custom view 
+    names are compared case-insensitively).</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">The name of the custom view.</returns>
+    </method>
+    <method name="name" overloadId="1">
+      <description>Sets the name of the custom view.</description>
+      <remarks><![CDATA[<p class="body">
+    The name of the custom view is displayed in the custom views dialog of Microsoft Excel and must be 
+    case-insensitively unique to other custom views in the workbook.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">The value assigned is a null or empty.</exception>
+        <exception name="ig.ArgumentException">The value assigned is the name of another custom view in this custom view's associated workbook (custom view 
+    names are compared case-insensitively).</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+      </param>
+      <returns returnType="string">The name of the custom view.</returns>
+    </method>
+    <method name="saveHiddenRowsAndColumns">
+      <description>Gets the value indicating whether hidden row and column settings are saved with the custom view.</description>
+      <remarks><![CDATA[<p class="body">
+    If the value is False, the return value of <a href="ig.excel.CustomView.html#methods:getHiddenColumns">CustomView.getHiddenColumns</a> and <a href="ig.excel.CustomView.html#methods:getHiddenRows">CustomView.getHiddenRows</a>
+    will always be null, regardless of the worksheet specified.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.CustomView" method="getHiddenColumns" />
+        <seealso type="ig.excel.CustomView" method="getHiddenRows" />
+        <seealso type="ig.excel.HiddenColumnCollection" />
+        <seealso type="ig.excel.HiddenRowCollection" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">The value indicating whether hidden row and column settings are saved with the custom view.</returns>
+    </method>
+    <method name="savePrintOptions">
+      <description>Gets the value indicating whether print options are saved with the custom view.</description>
+      <remarks><![CDATA[<p class="body">
+    If the value is False, the return value of <a href="ig.excel.CustomView.html#methods:getPrintOptions">CustomView.getPrintOptions</a> will always be null, 
+    regardless of the worksheet specified.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.CustomView" method="getPrintOptions" />
+        <seealso type="ig.excel.PrintOptions" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">The value indicating whether print options are saved with the custom view.</returns>
+    </method>
+    <method name="windowOptions">
+      <description>Gets the window options for the workbook associated with the custom view.</description>
+      <remarks><![CDATA[<p class="body">
+    Setting properties on the returned <a href="ig.excel.CustomView.html#methods:windowOptions">CustomView.windowOptions</a> instance will not change the actual
+    window options of the associated workbook. After setting properties, the <a href="ig.excel.CustomView.html#methods:apply">CustomView.apply</a> method 
+    of the <a href="ig.excel.CustomView.html">CustomView</a> will apply them to the workbook.
+    </p>]]></remarks>
+      <seealsos />
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.CustomViewWindowOptions">The window options for the workbook associated with the custom view..</returns>
+    </method>
+  </methods>
+</class>

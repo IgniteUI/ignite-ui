@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<title></title>
+	<link type="text/css" href="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.11/themes/base/jquery-ui.css" rel="stylesheet" />
+
+	<script type="text/javascript" src="http://code.jquery.com/jquery-1.5.1.js"></script>
+	<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.11/jquery-ui.js"></script>
+
+	<style type="text/css">
+		.captionImage { margin-top: 3px; margin-right: 2px; }
+	</style>
+	<script type="text/javascript">
+	var dialog = '#dialog1';
+	$(function() {
+		$('#showDialog1').click(function(){$(dialog).dialog('open');});
+		$('#createBut').click(function () {
+			$(dialog).dialog({
+				height: 340,
+				width: 400,
+				modal: true,
+				title: 'Dialog1 Modal'
+			});
+		});
+		$('#destroyBut').click(function () {
+			$(dialog).dialog('destroy');
+		});
+		$('#showNested').click(function(){$('#dialogNested').dialog('open');});
+		$('#createNested').click(function () {
+			$('#dialogNested').dialog({
+				height: 300,
+				modal: true,
+				title: 'Dialog2 Modal Nested'
+			});
+		});
+		$('#destroyNested').click(function () {
+			$('#dialogNested').dialog('destroy');
+		});
+		$('#destroyNested2').click(function () {
+			$('#dialogNested').dialog('destroy');
+		});
+		//
+		$('#showNestedBody').click(function(){$('#nestedBody').dialog('open');});
+		$('#createNestedBody').click(function () {
+			$('#nestedBody').dialog({
+				height: 140,
+//				modal: true,
+				title: 'Dialog1 not modal'
+			});
+		});
+		$('#destroyNestedBody').click(function () {
+			$('#nestedBody').dialog('destroy');
+		});
+		//
+		$('#showNestedBody2').click(function(){$('#nestedBody2').dialog('open');});
+		$('#createNestedBody2').click(function () {
+			$('#nestedBody2').dialog({
+				height: 140,
+				modal: true,
+				title: 'Dialog2 not modal'
+			});
+		});
+		$('#destroyNestedBody2').click(function () {
+			$('#nestedBody2').dialog('destroy');
+		});
+	});
+	</script>
+</head>
+<body>
+<div style="padding:20px;position:relative;">
+	<form style="border:1px dotted red;">
+		<input id="createBut" type="button" value="Create/Show 1st Dialog" style="font-family:Verdana;font-size:20px;font-weight:bold;" />
+		<input id="destroyBut" type="button" value="Destroy" />
+		<br />
+		before<div id="dialog1" style="background-color:orange;">
+			<p><span class="ui-icon ui-icon-alert" style="float:left; margin:0 7px 20px 0;"></span>dialog text</p>
+			<div style="height:50px;width:200px;background:red;">
+				<input type='submit' value="submit" />
+			</div>
+			<br />
+			<input id="createNested" type="button" value="Create Modal2" />
+			<input id="destroyNested2" type="button" value="Destroy Modal2" />
+			<br />
+			<input id="showNested" value="Show Modal2" type="button" />
+		<br />
+		</div>after
+		<input id="showDialog1" value="show1" type="button" /><input id="showDialog2" value="show2" type="button" /><br />
+		<textarea>textarea</textarea>
+		<br />
+		<div id="dialogNested" style="background-color:pink;">
+			Nested dialog
+			<input type='submit' value="submit" /><br />
+			<input id="createNestedBody" type="button" value="Create not-modal 1" />
+			<input id="showNestedBody" type="button" value="Show1" />
+			<input id="destroyNestedBody" type="button" value="Destroy1" />
+			<br /><br />
+			<input id="createNestedBody2" type="button" value="Create not-modal 2" />
+			<input id="showNestedBody2" type="button" value="Show2" />
+			<input id="destroyNestedBody2" type="button" value="Destroy2" />
+		<br />
+		</div>after
+		<input id="destroyNested" type="button" value="Destroy Modal2" />
+	</form>
+</div>
+		<div id="nestedBody" style="background-color:magenta;">
+			Nested in body dialog
+			<input type='button' value="Body1" />
+		<br />
+		</div>
+		<div id="nestedBody2" style="background-color:cyan;">
+			Nested in body 2 dialog
+			<input type='button' value="Body2" />
+		<br />
+		</div>
+<div style='position:absolute;width:100px;height:20px;top:700px;left:800px;background:yellow;'></div>
+</body>
+</html>

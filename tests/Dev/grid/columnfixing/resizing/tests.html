@@ -1,0 +1,349 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<title>Column Fixing with Resizing</title>
+	<link type="text/css" href="../../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" /> 
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" /> 
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" /> 
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
+
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery/dist/jquery.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery-tmpl/jquery.tmpl.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery-ui/jquery-ui.js"></script>
+
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.dataSource-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.popover-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.notifier-en.js"></script>
+
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.dataSource.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.templating.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.shared.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.popover.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.notifier.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.editors.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.shared.js"></script>
+
+	<!--
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.framework.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.featurechooser.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.resizing.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.hiding.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.filtering.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.multicolumnheaders.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.columnfixing.js"></script>-->
+	
+	<!--The control source is instrumented and used by the Istnabul to generated code coverage.
+	To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instrument'. -->
+
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.framework.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.featurechooser.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.resizing.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.hiding.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.selection.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.rowselectors.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.paging.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.filtering.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.multicolumnheaders.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.columnfixing.js"></script>
+
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.js"></script>
+	<script type="text/javascript" src="../basicTest.js"></script>
+	<style>
+		body {
+			font-size: 0.75em;
+		}
+	</style>
+
+	<script type="text/javascript">
+		var minimalVisibleAreaWidth = 30
+			gridTotalWidth = 800;
+			$(document).ready(function () {
+				module("Resizing + Virtualization", {
+					setup: function () {
+					},
+					teardown: function () {
+						$("#grid_virt").igGrid("destroy");
+					}
+				});
+				//bug #158504 - The topmost Multi-Column Headers columns can be fixed/unfixed with igGridColumnFixing.allowFixing set to false
+				test("Test resizing virtulization when there are fixed columns", function () {
+					var gridId = 'grid_virt';
+					stop();
+					$("#" + gridId).igGrid({
+						rowVirtualization: true,
+						autoGenerateColumns: false,
+						columns: $.extend(true, [], gridColumns),
+						primaryKey: 'ProductID',
+						dataSource: $.extend(true, [], namedData),
+						width: '800px',
+						height: '300px',
+						fixedHeaders: false,
+						features: [
+							{
+								name: 'ColumnFixing'
+							},
+							{
+								name: "Resizing"
+							}
+						],
+						rendered: function () {
+							start();
+						}
+					});
+					$.ig.testingCF.resetColumnsCollections();
+					$.ig.testingCF.fixColumns(gridId, ['ProductDescription', 'ProductDescription2']);
+					$('#' + gridId).igGridResizing('resize', 'ProductDescription', 50);
+
+					testResizedColumn(gridId, 'ProductDescription', 50, 'Test resized column Product Description - width should be 400px.');
+					// test width of outer fixed container
+					equal(parseFloat($('#' + gridId + '_fixedHeaderContainer')[0].style.width), 200, "Width of fixed Header container should be 200px");
+					equal(parseFloat($('#' + gridId + '_container').find('col[data-fixed-col]').eq(0).attr('width')), 200, "Width of fixed Header container should be 200px");
+				});
+
+				//T.B. - Bug #216301("Horizontal scrollbar disappears when resizing a column, fixing and unfixing it after that with virtualization")
+				test("Test horizontal scrollbar disappears after resizing and column fixing", function () {
+					var gridId = 'grid_virt';
+					stop();
+					$("#" + gridId).igGrid({
+						rowVirtualization: true,
+						virtualizationMode: 'continuous',
+						autoGenerateColumns: false,
+						columns: $.extend(true, [], gridColumns),
+						primaryKey: 'ProductID',
+						dataSource: $.extend(true, [], namedData),
+						width: '800px',
+						height: '400px',
+						features: [
+							{
+								name: 'ColumnFixing'
+							},
+							{
+								name: "Resizing"
+							},
+							{
+								name: "Hiding"
+							}
+						],
+						rendered: function () {
+							start();
+						}
+					});
+					$('#' + gridId).igGridResizing('resize', 'ProductDescription', 800);
+					$.ig.testingCF.fixColumns(gridId, ['ProductID']);
+					$.ig.testingCF.unfixColumns(gridId, ['ProductID']);
+					equal($('#' + gridId + '_horizontalScrollContainer')[0].style.display != "none", true, "There should be horizontal scrollbar");
+					equal($('#' + gridId + '_horizontalScrollContainer')[0].style.height == "17px", true, "Height of horizontal scrollbar is 17px");
+					equal($('#' + gridId + '_horizontalScrollContainer')[0].style.overflow == "scroll", true, "Overflow style property of horizontal scrollbar is set to 'scroll'");
+				});
+
+			var initialized = false;
+			function loadTestbeds() {
+				// Grid with fixed headers
+				$("#grid1").igGrid({
+					autoGenerateColumns: false,
+					columns: $.extend(true, [], gridColumns),
+					primaryKey: 'ProductID',
+					dataSource: $.extend(true, [], namedData),
+					width: gridTotalWidth + 'px',
+					height: '300px',
+					fixedHeaders: false,
+					features: [
+						{
+							name: 'ColumnFixing',
+							minimalVisibleAreaWidth: minimalVisibleAreaWidth
+						},
+						{
+							name: 'Resizing'
+							//mode: 'cell'
+						}
+					]
+				});
+				// grid unfixed headers
+				$("#grid2").igGrid({
+					virtualization: false,
+					autoGenerateColumns: false,
+					columns: $.extend(true, [], gridColumns),
+					dataSource: $.extend(true, [], namedData),
+					width: gridTotalWidth + 'px',
+					height: '300px',
+					features: [
+						{
+							name: 'ColumnFixing',
+							fixNondataColumns: false,
+							minimalVisibleAreaWidth: minimalVisibleAreaWidth
+						},
+						{
+							name: 'Resizing'
+						}
+					]
+				});
+			}
+			module("Test Resizing", {
+				setup: function () {
+					//pause testing until grids are initialized
+					if (!initialized) {
+						stop();
+						loadTestbeds();
+						setTimeout(function () { start(); }, 100);
+						initialized = true;
+					}
+				}
+			});
+			var testId_1 = "Grid1 with fixedHeaders: false";
+			var testId_2 = "Grid2 with fixedHeaders: true";
+			// fix 2 columns try to resize fixed column to very small width - about 20px
+			// resize unfixed column
+			test(testId_1, function () {
+				var id = 'grid1';
+				$.ig.testingCF.resetColumnsCollections();
+				$.ig.testingCF.fixColumns(id, ['UnitsInStock', 'ProductID']);
+				stop();
+				
+				setTimeout(function () {
+					resizeColumn(id, 'ProductID', 20);
+					testResizedColumn(id, 'ProductID', 20, 'Test resized column ProductID - width should be 20px.');
+					resizeColumn(id, 'ProductDescription', 400);
+					testResizedColumn(id, 'ProductDescription', 400, 'Test resized column Product Description - width should be 400px.');
+					start();
+				}, 200);
+				
+			});
+			// fix only 1 column and try to resize to width about 750px
+			test(testId_2, function () {
+				var id = 'grid2';
+				$.ig.testingCF.resetColumnsCollections();
+				$.ig.testingCF.fixColumns(id, ['UnitsInStock']);
+				stop();
+				setTimeout(function () {
+					var containers;
+					// height of the header is changed
+					resizeColumn(id, 'UnitsInStock', 750);
+					testResizedColumn(id, 'UnitsInStock', 750, 'Test resized column ProductID - width should be 200px.');
+					resizeColumn(id, 'UnitsInStock', 1000);
+					
+					resizeColumn(id, 'ProductDescription', 400);
+					testResizedColumn(id, 'ProductDescription', 400, 'Test resized column Product Description - width should be 400px.');
+					start();
+				}, 200);
+			});
+
+			module("igGridColumnFixing bugs automation with Resizing", {
+				setup: function () {
+				},
+				teardown: function () {
+					$("#grid_bugs").igGrid("destroy").remove();
+				}
+			});
+
+			//workitem: 209490
+			test("Test resizing initially fixed when there are Paging, Selection and RowSelectors", function () {
+				stop();
+				$('<table id="grid_bugs"></table>').appendTo($(".mainContainer")).igGrid({
+					autoGenerateColumns: false,
+					columns: $.extend(true, [], gridColumns),
+					dataSource: namedData,
+					height: "300px",
+					width: "600px",
+					rowVirtualization: true,
+					virtualizationMode: "continuous",
+					features: [
+						{
+							name: 'ColumnFixing',
+							columnSettings: [
+								{ columnKey: "ProductID", isFixed: true },
+								{ columnKey: "UnitsInStock", isFixed: true }
+							],
+						},
+						{ name: 'Resizing' },
+						{ name: 'Selection' },
+						{ name: 'RowSelectors' },
+						{ name: 'Paging' }
+					],
+					rendered: function () {
+						var id = "grid_bugs";
+						$('#' + id).igGridResizing('resize', 'UnitsInStock', 150);
+						equal($("#grid_bugs_virtualContainer").width(), $("#grid_bugs_container").width(),
+							"The width of the virtual container is correct");
+						start();
+					}
+				});
+			});
+		});
+
+
+
+
+
+		/***** Helper functions to test resizing *****/
+		function resizeColumn(gridId, columnKey, size) {
+			var $cell = $('#' + gridId + '_' + columnKey),
+				$handle = $cell.find("div[data-resizinghandle=true] span"),
+				dim = getElementDimensions($handle),
+				vCenter = (dim.top + dim.bottom) / 2,
+				w, diff, $col;
+
+			$col = $cell.closest('table').find('colgroup').find('col').eq($cell.index());
+			w = parseInt($col[0].style.width, 10);
+			diff = size - w;
+			simulateEvent($handle, "mousedown", { which: 1, pageX: dim.right, pageY: vCenter });
+			simulateEvent($handle, "mousemove", { which: 1, pageX: dim.right + diff, pageY: vCenter });
+			simulateEvent($handle, "mouseup", { which: 1, pageX: dim.right + diff, pageY: vCenter });
+		}
+
+		function getElementDimensions($element) {
+			var offset = $element.offset(),
+				top = offset.top,
+				bottom = top + $element[0].offsetHeight,
+				left = offset.left,
+				right = left + $element[0].offsetWidth;
+
+			return { top: top, bottom: bottom, left: left, right: right };
+		}
+		function simulateEvent(target, name, options) {
+			var event = jQuery.Event(name);
+			event.target = target;
+			$.extend(event, options);
+			$(target).trigger(event);
+		}
+
+		function testResizedColumn(gridId, columnKey, size, testDescription) {
+			var $cell = $('#' + gridId + '_' + columnKey), w, containers;
+
+			if (!testDescription) {
+				testDescription = "";
+			}
+			$col = $cell.closest('table').find('colgroup').find('col').eq($cell.index());
+			w = parseInt($col[0].style.width, 10);
+			ok(Math.abs(w - size) < 3, "Test resized column with key " + columnKey + ". " + testDescription);
+			containers = $.ig.testingCF.gridTHeads(gridId);
+			equal(containers.unfixed.offset().top, containers.fixed.offset().top, "Test offset top of fixed and unfixed containers after try to scroll to 1000px for fixed columns. " + testDescription);
+			// test whether sum of widths in colgroup is equal to totalWidth of the table
+			$.ig.testingCF.testFixedColumns(gridId, testDescription);
+		}
+	</script>
+</head>
+<body>
+	<div style="float: right; width: 400px; overflow: auto;">
+		<h1 id="qunit-header">Test results</h1>
+		<h2 id="qunit-banner"></h2>
+		<h2 id="qunit-userAgent"></h2>
+		<ol id="qunit-tests"></ol>
+	</div>
+	<div style="float: left;width:100%;" class="mainContainer">
+		<h2>Resizing + Virtualization</h2>
+		<table id="grid_virt"></table>
+
+		<h2>Resizing - fixedHeaders: false</h2>
+		<p>Flat Grid - Column Fixing Fixed Headers with height</p>
+		<table id="grid1"></table>
+
+		<p>Resizing - fixedHeaders: true</p>
+		<table id="grid2"></table>
+	</div>
+</body>
+</html>

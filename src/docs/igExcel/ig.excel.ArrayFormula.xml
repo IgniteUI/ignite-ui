@@ -1,0 +1,109 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.ArrayFormula" version="">
+  <overview>
+    <description>Represents an array formula for a group of cells.</description>
+    <remarks><![CDATA[<p class="body">
+    Array formulas are similar to regular formula in that they have the same grammar. However, array formulas must be set 
+    on a single region of cells only. When the array formula is applied to a region of cells, each cell's 
+    <a href="ig.excel.WorksheetCell.html#methods:formula">Formula</a> property will be the array formula. The 
+    <a href="ig.excel.WorksheetCell.html#methods:formula">Value</a> of each cell cannot be changed unless <a href="ig.excel.ArrayFormula.html#methods:clearCellRange">ArrayFormula.clearCellRange</a> is 
+    called on the array formula or another value is applied to a region of cells which completely contains the array 
+    formula's region.
+    </p>
+    <p class="body">
+    Because the array formula stores the region of the cells to which it is applied in the <a href="ig.excel.ArrayFormula.html#methods:cellRange">ArrayFormula.cellRange</a> property, 
+    the array formula can only be applied to one region of cells.
+    </p>
+    <p class="body">
+    Array formulas are created through Microsoft Excel by selecting a region of cells, entering a formula for
+    that range, and pressing Ctrl+Shift+Enter. This causes the formula of each cell in the region to appear as follows:
+    {=Formula}.
+    </p>
+    <p class="body">
+    See the Microsoft Excel documentation for more information on array formulas.
+    </p>]]></remarks>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="cellRange">
+      <description>Gets the cells to which the array formula is applied.</description>
+      <remarks><![CDATA[<p class="body">
+    If this is null, the formula has not yet been applied.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorksheetRegion">The cells to which the array formula is applied.</returns>
+    </method>
+    <method name="clearCellRange">
+      <description>Removes this array formula as the formula for the cells to which it was applied.</description>
+      <remarks><![CDATA[<p class="body">
+    After this method returns, the <a href="ig.excel.ArrayFormula.html#methods:cellRange">ArrayFormula.cellRange</a> will be null.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="parse" isStatic="true" overloadId="0">
+      <description>Parses the specified formula value and returns the array formula which was created from it.</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">value is null or empty.</exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[cellReferenceMode is not defined in the <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> enumeration.]]></exception>
+        <exception name="ig.excel.FormulaParseException">value is not a valid formula.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">The string which defines the array formula to parse.</param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">The mode used to interpret cell references in the array formula.</param>
+      <returns returnType="ig.excel.ArrayFormula"><![CDATA[An <a href="ig.excel.ArrayFormula.html">ArrayFormula</a> instance which represents the array formula value specified.]]></returns>
+    </method>
+    <method name="parse" isStatic="true" overloadId="2">
+      <description>Parses the specified formula value and returns the array formula which was created from it.</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">value is null or empty.</exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[cellReferenceMode is not defined in the <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> enumeration.]]></exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[fileFormat is not defined in the <a href="ig.excel.WorkbookFormat.html">WorkbookFormat</a> enumeration.]]></exception>
+        <exception name="ig.excel.FormulaParseException">value is not a valid formula.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">The string which defines the array formula to parse.</param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">The mode used to interpret cell references in the array formula.</param>
+      <param name="fileFormat" type="ig.excel.WorkbookFormat" optional="false">The file format to use when parsing the array formula. This will be used to determine certain limits which are format dependant.</param>
+      <returns returnType="ig.excel.ArrayFormula"><![CDATA[An <a href="ig.excel.ArrayFormula.html">ArrayFormula</a> instance which represents the array formula value specified.]]></returns>
+    </method>
+    <method name="parse" isStatic="true" overloadId="3">
+      <description>Parses the specified formula value and returns the array formula which was created from it.</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">value is null or empty.</exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[cellReferenceMode is not defined in the <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> enumeration.]]></exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[fileFormat is not defined in the <a href="ig.excel.WorkbookFormat.html">WorkbookFormat</a> enumeration.]]></exception>
+        <exception name="ig.excel.FormulaParseException">value is not a valid formula.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">The string which defines the array formula to parse.</param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">The mode used to interpret cell references in the array formula.</param>
+      <param name="fileFormat" type="ig.excel.WorkbookFormat" optional="false">The file format to use when parsing the array formula. This will be used to determine certain limits which are format dependant.</param>
+      <param name="culture" type="string" optional="false">The culture used to parse the formula.</param>
+      <returns returnType="ig.excel.ArrayFormula"><![CDATA[An <a href="ig.excel.ArrayFormula.html">ArrayFormula</a> instance which represents the array formula value specified.]]></returns>
+    </method>
+    <method name="parse" isStatic="true" overloadId="4">
+      <description>Parses the specified formula value and returns the array formula which was created from it.</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">value is null or empty.</exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[cellReferenceMode is not defined in the <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> enumeration.]]></exception>
+        <exception name="ig.excel.FormulaParseException">value is not a valid formula.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">The string which defines the array formula to parse.</param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">The mode used to interpret cell references in the array formula.</param>
+      <param name="culture" type="string" optional="false">The culture used to parse the formula.</param>
+      <returns returnType="ig.excel.ArrayFormula"><![CDATA[An <a href="ig.excel.ArrayFormula.html">ArrayFormula</a> instance which represents the array formula value specified.]]></returns>
+    </method>
+  </methods>
+</class>

@@ -1,0 +1,20 @@
+﻿@using Infragistics.Web.Mvc
+
+@{
+    ViewData["Title"] = "igUpload Sample";
+}
+
+@(Html.Infragistics()
+    .Loader()
+    .ScriptPath(ViewData["igLoaderScriptPath"].ToString())
+    .CssPath(ViewData["igLoaderCssPath"].ToString())
+    .Render()
+)
+
+@( Html.Infragistics().Upload()
+    .ID("igUpload1")
+    .Mode(UploadMode.Multiple)
+    .AutoStartUpload(false)
+    .ControlId("serverID1")
+    .Render()
+)

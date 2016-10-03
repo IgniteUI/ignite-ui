@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.ObjectDisplayStyle" version="" isEnum="true">
+  <overview>
+    <description>オブジェクトおよび形状がワークブックに表示される方法を表します。</description>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="hideAll" type="ig.excel.ObjectDisplayStyle" isStatic="true" defValue="2">
+      <description>オブジェクトまたは形状は表示されません。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="showAll" type="ig.excel.ObjectDisplayStyle" isStatic="true" defValue="0">
+      <description>すべてのオブジェクトが表示されます。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="showPlaceholders" type="ig.excel.ObjectDisplayStyle" isStatic="true" defValue="1">
+      <description>プレースホルダは、オブジェクトの場所で表示されます。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

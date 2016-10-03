@@ -1,0 +1,129 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8" />
+    <title>Infragistics jQuery Pivot View - Basic Flat example </title>
+    <script type="text/javascript" src="http://code.jquery.com/jquery-1.4.3.js"></script>
+    <script type="text/javascript" src="http://ajax.microsoft.com/ajax/jquery.templates/beta1/jquery.tmpl.js"></script>
+    <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.2/jquery-ui.js"></script>
+    <script type="text/javascript" src="../../../Source/ClientUI/js/infragistics.loader.js"></script>
+    <link type="text/css" href="../demos.css" rel="stylesheet" />
+
+    <script type="text/javascript">
+
+        $.ig.loader({
+            scriptPath: '../../../Source/ClientUI/js/',
+            cssPath: '../../../Source/ClientUI/css/',
+            resources: 'igOlapFlatDataSource,igPivotView'
+        });
+
+        $.ig.loader(function () {
+            var sumAggregator = function (propertyName) {
+                return function (items, cellMetadata) {
+                    var sum = 0;
+                    $.each(items, function (index, item) {
+                        sum += item[propertyName];
+                    });
+                    return sum;
+                };
+            },
+            saleValueCalculator = function (items, cellMetadata) {
+                var sum = 0;
+                $.each(items, function (index, item) {
+                    sum += item.UnitPrice * item.UnitsSold;
+                });
+                return (Math.round(sum * 10) / 10).toFixed(2);
+            };
+            $("#pivotView").igPivotView({
+                dataSourceOptions: {
+                    flatDataOptions: {
+                        dataSource:
+                        [{ "ProductCategory": "Clothing", "UnitPrice": 12.81, "SellerName": "Stanley Brooker", "Country": "Bulgaria", "City": "Plovdiv", "Date": "01/01/2012", "UnitsSold": 282 },
+                        { "ProductCategory": "Clothing", "UnitPrice": 49.57, "SellerName": "Elisa Longbottom", "Country": "US", "City": "New York", "Date": "01/05/2013", "UnitsSold": 296 },
+                        { "ProductCategory": "Bikes", "UnitPrice": 3.56, "SellerName": "Lydia Burson", "Country": "Uruguay", "City": "Ciudad de la Costa", "Date": "01/06/2011", "UnitsSold": 68 },
+                        { "ProductCategory": "Accessories", "UnitPrice": 85.58, "SellerName": "David Haley", "Country": "UK", "City": "London", "Date": "04/07/2012", "UnitsSold": 293 },
+                        { "ProductCategory": "Components", "UnitPrice": 18.13, "SellerName": "John Smith", "Country": "Japan", "City": "Yokohama", "Date": "12/08/2012", "UnitsSold": 240 },
+                        { "ProductCategory": "Clothing", "UnitPrice": 68.33, "SellerName": "Larry Lieb", "Country": "Uruguay", "City": "Ciudad de la Costa", "Date": "05/12/2011", "UnitsSold": 456 },
+                        { "ProductCategory": "Components", "UnitPrice": 16.05, "SellerName": "Walter Pang", "Country": "Bulgaria", "City": "Sofia", "Date": "02/19/2013", "UnitsSold": 492 }],
+                        metadata: {
+                            cube: {
+                                name: "Sales",
+                                caption: "$$(Sales)",
+                                measuresDimension: {
+                                    caption: "$$(Measures)",
+                                    measures: [ //for each measure, name and aggregator are required
+                                        { caption: "$$(UnitsSold)", name: "UnitsSold", aggregator: sumAggregator('UnitsSold') },
+                                        { caption: "$$(UnitPrice)", name: "UnitPrice", aggregator: sumAggregator('UnitPrice') },
+                                        { caption: "$$(SaleValue)", name: "SaleValue", aggregator: saleValueCalculator }]
+                                },
+                                dimensions: [ // for each dimension
+                                    {
+                                        caption: "$$(Date)", name: "Date", /*displayFolder: "Folder1\\Folder2",*/ hierarchies: [
+                                            $.ig.OlapUtilities.prototype.getDateHierarchy(
+                                                "Date", // the source property name
+                                                ["year", "quarter", "month", "date"], // the date parts for which levels will be generated (optional)
+                                                "Dates", // The name for the hierarchy (optional)
+                                                "$$(Date)", // The caption for the hierarchy (optional)
+                                                ["$$(Year)", "$$(Quarter)", "$$(Month)", "$$(Day)"], // the captions for the levels (optional)
+                                                "$$(AllPeriods)") // the root level caption (optional)
+                                        ]
+                                    },
+                                    {
+                                        caption: "$$(Location)", name: "Location", hierarchies: [{
+                                            caption: "$$(Location)", name: "Location", levels: [
+                                                {
+                                                    name: "AllLocations", caption: "$$(AllLocations)",
+                                                    memberProvider: function (item) { return "$$(AllLocations)"; }
+                                                },
+                                                {
+                                                    name: "Country", caption: "$$(Country)",
+                                                    memberProvider: function (item) { return item.Country; }
+                                                },
+                                                {
+                                                    name: "City", caption: "$$(City)",
+                                                    memberProvider: function (item) { return item.City; }
+                                                }]
+                                        }]
+                                    },
+                                    {
+                                        caption: "$$(Product)", name: "Product", hierarchies: [{
+                                            caption: "$$(Product)", name: "Product", levels: [
+                                                {
+                                                    name: "AllProducts", caption: "$$(AllProducts)",
+                                                    memberProvider: function (item) { return "$$(AllProducts)"; }
+                                                },
+                                                {
+                                                    name: "ProductCategory", caption: "$$(Category)",
+                                                    memberProvider: function (item) { return item.ProductCategory; }
+                                                }]
+                                        }]
+                                    },
+                                    {
+                                        caption: "$$(Seller)", name: "Seller", hierarchies: [{
+                                            caption: "$$(Seller)", name: "Seller", levels: [
+                                                {
+                                                    name: "AllSellers", caption: "$$(AllSellers)",
+                                                    memberProvider: function (item) { return "$$(AllSellers)"; }
+                                                },
+                                                {
+                                                    name: "SellerName", caption: "$$(Seller)",
+                                                    memberProvider: function (item) { return item.SellerName; }
+                                                }]
+                                        }]
+                                    }]
+                            }
+                        }
+                    },
+                    // Preload hiearhies for the rows, columns, filters and measures
+                    rows: "[Date].[Dates]",
+                    columns: "[Product].[Product]",
+                    measures: "[Measures].[UnitsSold]"//,[Measures].[UnitPrice]"
+                }
+            });
+        });
+    </script>
+</head>
+<body>
+    <div id="pivotView"></div>
+</body>
+</html>

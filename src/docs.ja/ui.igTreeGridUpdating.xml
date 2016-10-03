@@ -1,0 +1,2178 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<widget name="ui.igTreeGridUpdating" version="16.1.20161.156">
+  <overview>
+    <description><![CDATA[
+      <p>igTreeGrid の更新機能を使用すると、グリッドからバインドされたデータを直接変更できます。グリッドの更新機能は、グリッドにバインドされたデータの基本セットに含まれる値を様々に追加および編集する機能を提供します。この API のクラス、オプション、イベント、メソッドおよびテーマに関する詳細は、上記の関連するタブを参照してください。</p>
+      <p>
+          <a href="http://jp.igniteui.com/help/igtreegrid-overview" target="_blank">この API を使用して作業を開始するための情報はここをクリックしてください</a>。igTreeGrid コントロールに必要なスクリプトとテーマを参照する方法については、<a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Ignite UI の JavaScript リソースの使用</a>および <a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Ignite UI のスタイリングとテーマ</a>をご覧ください。
+      </p>
+    ]]></description>
+    <screenshot src="images/igTreeGridUpdating.png" />
+    <codeSamples><![CDATA[ 
+      <!DOCTYPE html>
+      <html>
+      <head>
+          <!-- Infragistics Combined CSS -->
+          <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+          <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+
+          <!-- jQuery Core -->
+          <script src="js/jquery.js" type="text/javascript"></script>
+
+          <!-- jQuery UI -->
+          <script src="js/jquery-ui.js" type="text/javascript"></script>
+
+          <!-- Infragistics Combined Scripts -->
+          <script src="js/infragistics.core.js" type="text/javascript"></script>
+          <script src="js/infragistics.lob.js" type="text/javascript"></script>
+
+          <script type="text/javascript">
+              var employees = [
+                  { "employeeId": 0, "supervisorId": -1, "firstName": "Andrew", "lastName": "Fuller" },
+                  { "employeeId": 1, "supervisorId": -1, "firstName": "Jonathan", "lastName": "Smith" },
+                  { "employeeId": 2, "supervisorId": -1, "firstName": "Nancy", "lastName": "Davolio" },
+                  { "employeeId": 3, "supervisorId": -1, "firstName": "Steven", "lastName": "Buchanan" },
+
+                  // Andrew Fuller's direct reports
+                  { "employeeId": 4, "supervisorId": 0, "firstName": "Janet", "lastName": "Leverling" },
+                  { "employeeId": 5, "supervisorId": 0, "firstName": "Laura", "lastName": "Callahan" },
+                  { "employeeId": 6, "supervisorId": 0, "firstName": "Margaret", "lastName": "Peacock" },
+                  { "employeeId": 7, "supervisorId": 0, "firstName": "Michael", "lastName": "Suyama" },
+
+                  // Janet Leverling's direct reports
+                  { "employeeId": 8, "supervisorId": 4, "firstName": "Anne", "lastName": "Dodsworth" },
+                  { "employeeId": 9, "supervisorId": 4, "firstName": "Danielle", "lastName": "Davis" },
+                  { "employeeId": 10, "supervisorId": 4, "firstName": "Robert", "lastName": "King" },
+
+                  // Nancy Davolio's direct reports
+                  { "employeeId": 11, "supervisorId": 2, "firstName": "Peter", "lastName": "Lewis" },
+                  { "employeeId": 12, "supervisorId": 2, "firstName": "Ryder", "lastName": "Zenaida" },
+                  { "employeeId": 13, "supervisorId": 2, "firstName": "Wang", "lastName": "Mercedes" },
+
+                  // Steve Buchanan's direct reports
+                  { "employeeId": 14, "supervisorId": 3, "firstName": "Theodore", "lastName": "Zia" },
+                  { "employeeId": 15, "supervisorId": 3, "firstName": "Lacota", "lastName": "Mufutau" },
+
+                  // Lacota Mufutau's direct reports
+                  { "employeeId": 16, "supervisorId": 15, "firstName": "Jin", "lastName": "Elliott" },
+                  { "employeeId": 17, "supervisorId": 15, "firstName": "Armand", "lastName": "Ross" },
+                  { "employeeId": 18, "supervisorId": 15, "firstName": "Dane", "lastName": "Rodriquez" },
+
+                  // Dane Rodriquez's direct reports
+                  { "employeeId": 19, "supervisorId": 18, "firstName": "Declan", "lastName": "Lester" },
+                  { "employeeId": 20, "supervisorId": 18, "firstName": "Bernard", "lastName": "Jarvis" },
+
+                  // Bernard Jarvis' direct report
+                  { "employeeId": 21, "supervisorId": 20, "firstName": "Jeremy", "lastName": "Donaldson" }
+              ];
+
+             $(function () {
+                 $("#treegrid").igTreeGrid({
+                     dataSource: employees,
+                     primaryKey: "employeeId",
+                     foreignKey: "supervisorId",
+                     autoGenerateColumns: false,
+                     columns: [
+                         { headerText: "ID", key: "employeeId", width: "150px", dataType: "number" },
+                         { headerText: "First", key: "firstName", width: "150px", dataType: "string" },
+                         { headerText: "Last", key: "lastName", width: "150px", dataType: "string" }
+                     ],
+                     features: [
+                         {
+                             name: "Updating",
+                             editMode: "row",
+                             enableDeleteRow: true,
+                             columnSettings: [
+                                 {
+                                     columnKey: "employeeId",
+                                     editorOptions:
+                                         {
+                                             type: "numeric",
+                                             disabled: true
+                                         }
+                                 }
+                             ]
+                         }
+                     ]
+                 });
+             });
+          </script>
+      </head>
+      <body>
+          <div id="treegrid"></div>
+      </body>
+      </html>
+    ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      <link title="igTreeGrid の概要" src="http://jp.igniteui.com/help/igtreegrid-overview" />
+      <link title="機能の概要 (igTreeGrid)" src="http://jp.igniteui.com/help/igtreegrid-features-overview" />
+      <link title="更新 (igTreeGrid)" src="http://jp.igniteui.com/help/igtreegrid-updating" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.datasource.js</dependency>
+    <dependency>infragistics.ui.shared.js</dependency>
+    <dependency>infragistics.ui.treegrid.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.ui.grid.framework.js</dependency>
+    <dependency>infragistics.ui.grid.updating.js</dependency>
+  </dependencies>
+  <options>
+    <option name="addChildButtonLabel" type="string" defValue="null">
+      <description>タッチ環境で子の追加ボタンのラベルを指定します。</description>
+      <codeSamples>
+        <![CDATA[ 
+      //Initialize
+						$(".selector").igTreeGrid({
+					features:	[
+								{
+								name:	"Updating",
+								addChildButtonLabel: "add child"
+							}
+							]
+						});
+												
+				//Get
+				var	childButtonLabel	=	$(".selector").igTreeGridUpdating("option",	"addChildButtonLabel");
+												
+				//Set
+				$(".selector").igTreeGridUpdating("option",	"addChildButtonLabel",	"add child");
+      ]]></codeSamples>
+    </option>
+    <option name="addChildTooltip" type="string" defValue="null">
+      <description>子を追加のツールチップ テキストを指定します。</description>
+      <codeSamples>
+        <![CDATA[ 
+      //Initialize
+						$(".selector").igTreeGrid({
+					features:	[
+								{
+								name:	"Updating",
+								addChildTooltip: "add child"
+							}
+							]
+						});
+												
+				//Get
+				var	childTooltip	=	$(".selector").igTreeGridUpdating("option",	"addChildTooltip");
+												
+				//Set
+				$(".selector").igTreeGridUpdating("option",	"addChildTooltip",	"Add	a	row	here");
+      ]]></codeSamples>
+    </option>
+    <option name="addRowLabel" type="string" defValue="null" inherited="true">
+      <description>新規行追加ボタンのテキストを設定または取得します。設定されていない場合は、$ig.GridUpdating.locale.addRowLabel が使用されます。</description>
+      <codeSamples><![CDATA[ 
+      //Initialize
+      $(".selector").igTreeGrid({
+	    features: [
+        {
+		      name: "Updating",
+		      addRowLabel: "Add a row here"
+    	  }
+       ]
+      });
+            
+    //Get
+    var label = $(".selector").igTreeGridUpdating("option", "addRowLabel");
+            
+    //Set
+    $(".selector").igTreeGridUpdating("option", "addRowLabel", "Add a row here");
+      ]]></codeSamples>
+    </option>
+    <option name="addRowTooltip" type="string" defValue="null" inherited="true">
+      <description>新規行追加ボタンのタイトルのテキストを設定または取得します。設定されていない場合は、$ig.GridUpdating.locale.addRowTooltip が使用されます。</description>
+      <codeSamples><![CDATA[ 
+      //Initialize
+$(".selector").igTreeGrid({
+	features: [
+        {
+		    name: "Updating",
+		    addRowTooltip: "Add a row here"
+    	}
+    ]
+});
+            
+//Get
+var label = $(".selector").igTreeGridUpdating("option", "addRowTooltip");
+            
+//Set
+$(".selector).igTreeGridUpdating("option", "addRowTooltip", "Add a row here");
+      ]]></codeSamples>
+    </option>
+    <option name="cancelLabel" type="string" defValue="null" inherited="true">
+      <description>編集のキャンセルボタンのテキストを設定または取得します。設定されていない場合は、$ig.GridUpdating.locale.cancelLabel が使用されます。</description>
+      <codeSamples><![CDATA[ 
+      //Initialize
+$(".selector").igTreeGrid({
+	features: [
+        {
+		    name: "Updating",
+		    cancelLabel: "Click to cancel"
+    	}
+    ]
+});
+            
+//Get
+var label = $(".selector").igTreeGridUpdating("option", "cancelLabel");
+            
+//Set
+$(".selector").igTreeGridUpdating("option", "cancelLabel", "Click to cancel");
+      ]]></codeSamples>
+    </option>
+    <option name="cancelTooltip" type="string" defValue="null" inherited="true">
+      <description>編集のキャンセルボタンのタイトルのテキストを設定または取得します。設定されていない場合は、$ig.GridUpdating.locale.cancelTooltip が使用されます。</description>
+      <codeSamples><![CDATA[ 
+      //Initialize
+$(".selector").igTreeGrid({
+	features: [
+        {
+		    name: "Updating",
+		    cancelTooltip: "Click to cancel"
+    	}
+    ]
+});
+            
+//Get
+var label = $(".selector").igTreeGridUpdating("option", "cancelTooltip");
+            
+//Set
+$(".selector").igTreeGridUpdating("option", "cancelTooltip", "Click to cancel");
+      ]]></codeSamples>
+    </option>
+    <option name="columnSettings" type="array" elementType="object" defValue="[]" inherited="true">
+      <description>各列の設定の配列を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+      //Initialize
+$(".selector").igTreeGrid({
+	features: [
+        {
+		    name: "Updating",
+		    columnSettings: [
+                {
+                    columnKey : "Name",
+                    defaultValue: "Infragistics",
+                    editorType: "text",
+                    editorOptions: {
+							button: "dropdown",
+							listItems: names,
+							readOnly: true,
+							dropDownOnReadOnly: true
+						},
+                    required: true,
+                    validation: true
+                }
+            ]
+    	}
+    ]
+});
+            
+//Get
+var columnSettings = $(".selector").igTreeGridUpdating("option", "columnSettings");
+            
+//Set
+$(".selector").igTreeGridUpdating("option", "columnSettings", columnSettings);    
+      ]]></codeSamples>
+      <children>
+        <option name="columnKey" type="string" defValue="null">
+          <description>列の識別子を取得または設定します。その値は、igGrid の「columns」内の列の「key」に対応する必要があります。</description>
+          <codeSamples><![CDATA[ 
+          //Initialize
+$(".selector").igTreeGrid({
+	features: [
+        {
+		    name: "Updating",
+		    columnSettings: [
+                {
+                    columnKey : "Name",
+                    defaultValue: "Infragistics"
+                }
+            ]
+    	}
+    ]
+});
+            
+//Get
+var columnSettings = $(".selector").igTreeGridUpdating("option", "columnSettings")[0].columnKey;
+            
+//Set
+$(".selector").igTreeGridUpdating("option", "columnSettings", columnSettings); 
+          ]]></codeSamples>
+        </option>
+        <option name="defaultValue" type="object" defValue="null">
+          <description>新規追加行のセルのデフォルト値を取得または設定します。文字列、数値、日付、ブール値が使用できます。</description>
+          <codeSamples><![CDATA[ 
+          //Initialize
+$(".selector").igTreeGrid({
+	features: [
+        {
+		    name: "Updating",
+		    columnSettings: [
+                {
+                    columnKey : "Name",
+                    defaultValue: "Infragistics"
+                }
+            ]
+    	}
+    ]
+});
+            
+//Get
+var columnSettings = $(".selector").igTreeGridUpdating("option", "columnSettings")[0].defaultValue;
+            
+//Set
+$(".selector").igTreeGridUpdating("option", "columnSettings", columnSettings);
+          ]]></codeSamples>
+        </option>
+        <option name="editorOptions" type="object" defValue="null">
+          <description>igEditor、igCombo、または editorProvider オプションが定義するカスタム エディターなどの、対応するエディターがサポートするオプションを設定・取得します。<![CDATA[<br/>]]>					特定の編集オプションに加え、エディターの要素に設定されるメンバー id を含む場合があります。<![CDATA[<br/>]]>					"id" は、カスケード igCombo エディターにリンクするために便利です。</description>
+          <codeSamples><![CDATA[ 
+          //Initialize
+$(".selector").igTreeGrid({
+	features: [
+        {
+		    name: "Updating",
+		    columnSettings: [
+                {
+                    columnKey : "Name",
+                    editorType: "text",
+                    editorOptions: {
+							button: "dropdown",
+							listItems: names,
+							readOnly: true,
+							dropDownOnReadOnly: true
+						}
+                }
+            ]
+    	}
+    ]
+});
+            
+//Get
+var columnSettings = $(".selector").igTreeGridUpdating("option", "columnSettings")[0].editorOptions;
+            
+//Set
+$(".selector").igTreeGridUpdating("option", "columnSettings", columnSettings);
+          ]]></codeSamples>
+        </option>
+        <option name="editorProvider" type="object" defValue="null">
+          <description>カスタム エディター プロバイダー インスタンスを取得または設定します。カスタム エディターの実装のエントリ ポイントです。<![CDATA[<br/>]]>					それは $.ig.EditorProviderDefault を拡張するか、またはそのすべてのメソッドの定義を持っている必要があります。<![CDATA[<br/>]]>					$.ig.EditorProviderDefault = $.ig.EditorProviderDefault || $.ig.EditorProvider.extend({<![CDATA[<br/>]]>						createEditor: function (updating, key, columnSetting, tabIndex, format, dataType, cellValue, element) {},<![CDATA[<br/>]]>						getValue: function () {},<![CDATA[<br/>]]>						setValue: function (val) {},<![CDATA[<br/>]]>						setSize: function (width, height) {},<![CDATA[<br/>]]>						setFocus: function () {},<![CDATA[<br/>]]>						removeFromParent: function () {},<![CDATA[<br/>]]>						destroy: function () {},<![CDATA[<br/>]]>						validator: function () {},<![CDATA[<br/>]]>						validate: function (noLabel) {},<![CDATA[<br/>]]>						isValid: function () {}<![CDATA[<br/>]]>					});.</description>
+          <codeSamples><![CDATA[ 
+          // This editor provider demonstrates how to wrap HTML 5 number INPUT into editor provider for the igTreeGridUpdating
+$.ig.EditorProviderNumber = $.ig.EditorProviderNumber || $.ig.EditorProvider.extend({
+	// initialize the editor
+	createEditor: function (updating, key, columnSetting, tabIndex) {
+		// updating - reference to igTreeGridUpdating feature
+		// key - the key of the colomn. There is only one editor instance per column
+		// columnSetting - settings set by the user in iGridUpdating.columnSettings[<index>]
+		// tabIndex - the tabIndex of the editor
+		var element = $('<input type="number" />');
+
+		this.editor = {element : element};
+		
+		element.on("keydown", function() {
+			// notify igTreeGridUpdating that the value is changed
+			updating._notifyChanged();
+		});
+		return element;
+	},
+	// get editor value
+	getValue: function () {
+		return parseFloat(this.editor.val());
+	},
+	// set editor value
+	setValue: function (val) {
+		return this.editor.val(val || 0);
+	},
+	// size the editor into the TD cell
+	setSize: function (width, height) {
+	  this.editor.css({
+			width: width - 2,
+			height: height - 2,
+			borderWidth: "1px",
+			backgroundPositionY: "9px"
+	  });
+	},
+	// focus the editor
+	setFocus: function () {
+		this.editor[0].select();
+	},
+	// validate the editor
+	validator: function () {
+		// no validator
+		return null;
+	},
+	// destroy the editor
+	destroy: function () {
+		this.editor.remove();
+	}
+});
+
+//Initialize
+$(".selector").igTreeGrid({
+	features: [
+        {
+		    name: "Updating",
+		    columnSettings: [
+                {
+                    columnKey : "SafetyStockLevel",
+                    editorProvider: new $.ig.EditorProviderNumber()
+                }
+            ]
+    	}
+    ]
+});
+            
+//Get
+var columnSettings = $(".selector").igTreeGridUpdating("option", "columnSettings")[0].editorProvider;
+          ]]></codeSamples>
+        </option>
+        <option name="editorType" type="enumeration" defValue="null">
+          <choices>
+            <choice name="text" type="string">
+              <description>igTextEditor は作成されます。</description>
+            </choice>
+            <choice name="mask" type="string">
+              <description>igMaskEditor は作成されます。</description>
+            </choice>
+            <choice name="date" type="string">
+              <description>igDateEditor が作成されます。</description>
+            </choice>
+            <choice name="datepicker" type="string">
+              <description>igDatePicker が作成されます。注: jquery.ui.datepicker によって使用される css および js ファイルが利用可能です。</description>
+            </choice>
+            <choice name="numeric" type="string">
+              <description>igNumericEditor が作成されます。</description>
+            </choice>
+            <choice name="checkbox" type="string">
+              <description>igCheckboxEditor が作成されます。</description>
+            </choice>
+            <choice name="currency" type="string">
+              <description>igCurrencyEditor が作成されます。</description>
+            </choice>
+            <choice name="percent" type="string">
+              <description>igPercentEditor が作成されます。</description>
+            </choice>
+            <choice name="combo" type="string">
+              <description>igCombo エディターが作成されます。注: ui.igCombo によって使用される css および js ファイルが利用可能です。</description>
+            </choice>
+            <choice name="rating" type="string">
+              <description>igRating エディターが作成されます。注: ui.igRating によって使用される css および js ファイルが利用可能です。</description>
+            </choice>
+          </choices>
+          <description>エディターのタイプを設定します。</description>
+          <codeSamples><![CDATA[ 
+          $(".selector").igTreeGrid({
+	features: [
+        {
+		    name: "Updating",
+		    columnSettings: [
+                {
+                    columnKey : "BirthDate",
+                    editorType: "datepicker"
+                }
+            ]
+    	}
+    ]
+});
+            
+//Get
+var columnSettings = $(".selector").igTreeGridUpdating("option", "columnSettings")[0].editorType;
+            
+//Set
+$(".selector").igTreeGridUpdating("option", "columnSettings", columnSettings); 
+          ]]></codeSamples>
+        </option>
+        <option name="readOnly" type="bool" defValue="null">
+          <description>読み取り専用を取得または設定します。オプションが有効の場合、エディターは使用されずに列内のセルが編集から除外されます。</description>
+          <codeSamples><![CDATA[ 
+          $(".selector").igTreeGrid({
+	features: [
+        {
+		    name: "Updating",
+		    columnSettings: [
+                {
+                    columnKey : "Name",
+                    readOnly: true
+                }
+            ]
+    	}
+    ]
+});
+            
+//Get
+var columnSettings = $(".selector").igTreeGridUpdating("option", "columnSettings")[0].readOnly;
+            
+//Set
+$(".selector").igTreeGridUpdating("option", "columnSettings", columnSettings);
+          ]]></codeSamples>
+        </option>
+        <option name="required" type="bool" defValue="null">
+          <description>必須入力の検証を取得または設定します。</description>
+          <codeSamples><![CDATA[ 
+          /Initialize
+$(".selector").igTreeGrid({
+	features: [
+        {
+		    name: "Updating",
+		    columnSettings: [
+                {
+                    columnKey : "Name",
+                    required: true
+                }
+            ]
+    	}
+    ]
+});
+            
+//Get
+var columnSettings = $(".selector").igTreeGridUpdating("option", "columnSettings")[0].required;
+            
+//Set
+$(".selector").igTreeGridUpdating("option", "columnSettings", columnSettings);
+          ]]></codeSamples>
+        </option>
+        <option name="validation" type="bool" defValue="null">
+          <description>エディター値の検証を有効/無効にします。<![CDATA[<br/>]]>				値が trueの場合: igEditor のルールにしたがって検証を有効にします。<![CDATA[<br/>]]>				数値エディターの場合、dataMode の値の範囲、「.」や「-」などの不正な数を含む min/maxValue の検証が発生します。<![CDATA[<br/>]]>				日付エディターの場合、min/maxValue および「dateInputFormat」内の欠けているフィールドの検証が発生します。<![CDATA[<br/>]]>				マスク エディターの場合、inputMask 内の埋まっていない必須の位置の検証が発生します。<![CDATA[<br/>]]>				「editorOptions」が「required」を有効にする場合、エディターのすべてのタイプについての検証が有効になります。<![CDATA[<br/>]]>				値が false の場合: 検証を有効にしません。</description>
+          <codeSamples><![CDATA[ 
+          //Initialize
+$(".selector").igTreeGrid({
+	features: [
+        {
+		    name: "Updating",
+		    columnSettings: [
+                {
+                    columnKey : "Name",
+                    validation: true
+                }
+            ]
+    	}
+    ]
+});
+            
+//Get
+var columnSettings = $(".selector").igTreeGridUpdating("option", "columnSettings")[0].validation;
+            
+//Set
+$(".selector").igTreeGridUpdating("option", "columnSettings", columnSettings);
+          ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="deleteRowLabel" type="string" defValue="null" inherited="true">
+      <description>行の削除ボタンのテキストを設定または取得します。設定されていない場合は、$ig.GridUpdating.locale.deleteRowLabel が使用されます。</description>
+      <codeSamples><![CDATA[ 
+      //Initialize
+$(".selector").igTreeGrid({
+	features: [
+        {
+		    name: "Updating",
+		    deleteRowLabel: "Delete this row"
+    	}
+    ]
+});
+            
+//Get
+var label = $(".selector").igTreeGridUpdating("option", "deleteRowLabel");
+            
+//Set
+$(".selector").igTreeGridUpdating("option", "deleteRowLabel", "Delete this row");
+      ]]></codeSamples>
+    </option>
+    <option name="deleteRowTooltip" type="string" defValue="null" inherited="true">
+      <description>行の削除ボタンのタイトルのテキストを設定または取得します。設定されていない場合は、$ig.GridUpdating.locale.deleteRowTooltip が使用されます。</description>
+      <codeSamples><![CDATA[ 
+      //Initialize
+$(".selector").igTreeGrid({
+	features: [
+        {
+		    name: "Updating",
+		    deleteRowTooltip: "Delete this row"
+    	}
+    ]
+});
+            
+//Get
+var label = $(".selector").igTreeGridUpdating("option", "deleteRowTooltip");
+            
+//Set
+$(".selector").igTreeGridUpdating("option", "deleteRowTooltip", "Delete this row"); 
+      ]]></codeSamples>
+    </option>
+    <option name="dialogWidget" type="string" defValue="igGridModalDialog" inherited="true">
+      <description>使用するダイアログ ウィジェットの名前。$.ui.igGridModalDialog から継承します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="doneLabel" type="string" defValue="null" inherited="true">
+      <description>編集の完了ボタンのテキストを設定または取得します。設定されていない場合は、$ig.GridUpdating.locale.doneLabel が使用されます。</description>
+      <codeSamples><![CDATA[ 
+      //Initialize
+$(".selector").igTreeGrid({
+	features: [
+        {
+		    name: "Updating",
+		    doneLabel: "Fine"
+    	}
+    ]
+});
+            
+//Get
+var label = $(".selector").igTreeGridUpdating("option", "doneLabel");
+            
+//Set
+$(".selector").igTreeGridUpdating("option", "doneLabel", "Fine");
+      ]]></codeSamples>
+    </option>
+    <option name="doneTooltip" type="string" defValue="null" inherited="true">
+      <description>編集の完了ボタンのタイトルのテキストを設定または取得します。設定されていない場合は、$ig.GridUpdating.locale.doneTooltip が使用されます。</description>
+      <codeSamples><![CDATA[ 
+      //Initialize
+$(".selector").igTreeGrid({
+	features: [
+        {
+		    name: "Updating",
+		    doneTooltip: "Fine"
+    	}
+    ]
+});
+            
+//Get
+var label = $(".selector").igTreeGridUpdating("option", "doneTooltip");
+            
+//Set
+$(".selector").igTreeGridUpdating("option", "doneTooltip", "Fine");
+      ]]></codeSamples>
+    </option>
+    <option name="editMode" type="enumeration" defValue="row" inherited="true">
+      <choices>
+        <choice name="row" type="string">
+          <description>行内のすべてのセルでエディターを表示します。クリックしたセルのエディターがフォーカスを受けます。オプションで [OK] および [キャンセル] ボタンが表示されます。</description>
+        </choice>
+        <choice name="cell" type="string">
+          <description>クリックしたセルのみにエディターが表示されます。このモードで [OK] および [キャンセル] ボタンはサポートされません。</description>
+        </choice>
+        <choice name="dialog" type="string">
+          <description>すべてのセルのエディターはポップアップ ダイアログとして描画されます。</description>
+        </choice>
+        <choice name="none" type="string">
+          <description>グリッド セルの編集は無効です。</description>
+        </choice>
+      </choices>
+      <description>編集モードを設定します。</description>
+      <codeSamples><![CDATA[ 
+      //Initialize
+$(".selector").igTreeGrid({
+	features: [
+        {
+		    name: "Updating",
+		    editMode: "dialog"
+    	}
+    ]
+});
+            
+//Get
+var mode = $(".selector").igTreeGridUpdating("option", "editMode");
+            
+//Set
+$(".selector").igTreeGridUpdating("option", "editMode", "dialog");
+      ]]></codeSamples>
+    </option>
+    <option name="enableAddChild" type="bool" defValue="true">
+      <description>行への子の追加を有効または無効にするかどうかを指定します。</description>
+      <codeSamples>
+        <![CDATA[ 
+      //Initialize
+$(".selector").igTreeGrid({
+	features:	[
+								{
+						name:	"Updating",
+						enableAddChild:	true
+					}
+				]
+});
+												
+//Get
+var	addChild	=	$(".selector").igTreeGridUpdating("option",	"enableAddChild");
+												
+//Set
+$(".selector").igTreeGridUpdating("option",	"enableAddChild",	false);	
+      ]]></codeSamples>
+    </option>
+    <option name="enableAddRow" type="bool" defValue="true" inherited="true">
+      <description>新しい行を追加する機能を取得または設定します。<![CDATA[<br/>]]>			注: igGrid に primaryKey がある場合、アプリケーションは generatePrimaryKeyValue イベントを処理し、セルの値を指定する必要があります。<![CDATA[<br/>]]>			また、readOnly:true を (columnSettings 内の) primaryKey を指定した列に設定するか、editorOptions:{readOnly:true} を使用することをお勧めします。<![CDATA[<br/>]]>			デフォルトでは、プライマリ キーのあるセルの値は自動的に生成され、その値はグリッドの行数プラス 1 に等しくなります。<![CDATA[<br/>]]>			値 true: ヘッダーに [行の追加] ボタンが表示され、そのボタンをクリックするとすべての列にエディターが表示され、新しい行が編集の最後に挿入されます。<![CDATA[<br/>]]>			値 false: 行の追加機能は無効です。</description>
+      <codeSamples><![CDATA[ 
+      //Initialize
+$(".selector").igTreeGrid({
+	features: [
+        {
+		    name: "Updating",
+		    enableAddRow: false
+    	}
+    ]
+});
+            
+//Get
+var addEnabled = $(".selector").igTreeGridUpdating("option", "enableAddRow");
+            
+//Set
+$(".selector").igTreeGridUpdating("option", "enableAddRow", false); 
+      ]]></codeSamples>
+    </option>
+    <option name="enableDataDirtyException" type="bool" defValue="true" inherited="true">
+      <description>例外を有効または無効にする機能を設定または取得します。例外は、グリッドに保留中のトランザクションがあり、データを正しく描画できない可能性がある場合に発生します。</description>
+      <codeSamples><![CDATA[ 
+      //Initialize
+$(".selector").igTreeGrid({
+	features: [
+        {
+		    name: "Updating",
+		    enableDataDirtyException: false
+    	}
+    ]
+});
+            
+//Get
+var isEnabled = $(".selector").igTreeGridUpdating("option", "enableDataDirtyException");
+            
+//Set
+$(".selector").igTreeGridUpdating("option", "enableDataDirtyException", false);  
+      ]]></codeSamples>
+    </option>
+    <option name="enableDeleteRow" type="bool" defValue="true" inherited="true">
+      <description>行を削除する機能を取得または設定します。<![CDATA[<br/>]]>				値 true: マウスを上に置いた行に [削除] ボタンが表示されます。[Delete] キーですべての選択行が削除されます。<![CDATA[<br/>]]>				値 false: 行の削除は無効です。</description>
+      <codeSamples><![CDATA[ 
+      //Initialize
+$(".selector").igTreeGrid({
+	features: [
+        {
+		    name: "Updating",
+		    enableDeleteRow: false
+    	}
+    ]
+});
+            
+//Get
+var isEnabled = $(".selector").igTreeGridUpdating("option", "enableDeleteRow");
+            
+//Set
+$(".selector").igTreeGridUpdating("option", "enableDeleteRow", false); 
+      ]]></codeSamples>
+    </option>
+    <option name="excelNavigationMode" type="bool" defValue="false" inherited="true">
+      <description>セルの編集時にエクセルのナビゲーション スタイルを有効にします。<![CDATA[<br/>]]>				値 true: 矢印を編集セル内に移動できません。ただし、編集モードおよを終了して、<![CDATA[<br/>]]>				一番近いセルにフォーカスを移動できます。<![CDATA[<br/>]]>				値 false: 矢印は編集セル内のカーソルを移動できます。</description>
+      <codeSamples><![CDATA[ 
+       //Initialize
+$(".selector").igTreeGrid({
+	features: [
+        {
+		    name: "Updating",
+		    excelNavigationMode: true
+    	}
+    ]
+});
+            
+//Get
+var isExcelNavMode = $(".selector").igTreeGridUpdating("option", "excelNavigationMode");
+            
+//Set
+$(".selector").igTreeGridUpdating("option", "excelNavigationMode", true); 
+      ]]></codeSamples>
+    </option>
+    <option name="horizontalMoveOnEnter" type="bool" defValue="false" inherited="true">
+      <description>セルの編集中に Enter で右への水平移動を有効にします。<![CDATA[<br/>]]>				値 true: Enter を押すと右隣の編集済みのセルへフォーカスを移動します。<![CDATA[<br/>]]>				値 false: Enter を押すと下行の次の編集済みのセルへフォーカスを移動します。</description>
+      <codeSamples><![CDATA[ 
+       //Initialize
+      $(".selector").igTreeGrid({
+	features: [
+        {
+		    name: "Updating",
+		    horizontalMoveOnEnter: true
+    	}
+    ]
+});
+            
+//Get
+var moveOnEnter = $(".selector").igTreeGridUpdating("option", "horizontalMoveOnEnter");
+            
+//Set
+$(".selector").igTreeGridUpdating("option", "horizontalMoveOnEnter", true);
+      ]]></codeSamples>
+    </option>
+    <option name="inherit" type="bool" defValue="false" inherited="true">
+      <description>子レイアウトで機能継承を有効または無効にします。注: igHierarchicalGrid のみに適用します。</description>
+      <codeSamples><![CDATA[ 
+      
+      ]]></codeSamples>
+    </option>
+    <option name="rowEditDialogOptions" type="object" defValue="{}" inherited="true">
+      <description>行編集ダイアログの描画動作を制御するオプションのリスト。編集モードが 'dialog' ではない場合、このオプションは適用されません。</description>
+      <codeSamples><![CDATA[ 
+     <script id="dialogTemplate" type="text/html">
+        <table>
+             <colgroup>
+             <col></col>
+             <col></col>
+        </colgroup>
+        <tbody data-render-tmpl>
+        </tbody>
+       </table>
+     </script>
+       <script id="editorsTemplate" type="text/html">
+       <tr>
+       <td><strong>${headerText}</strong></td>
+       <td><input data-editor-for-${key}="true"/></td>
+       </tr>
+       </script>
+       <script>
+      //Initialize
+      $("#grid").igTreeGrid({
+        features: [
+         {
+            name: "Updating",
+            rowEditDialogOptions: {
+                    width: "530px",
+                    height: "350px",
+                    dialogTemplateSelector: "#dialogTemplate",
+                    editorsTemplateSelector: "#editorsTemplate",
+                    showReadonlyEditors: false,
+            }
+         }
+        ]
+       });
+     </script>        
+            
+//Get
+var roweditDialogOptions = $("#grid").igTreeGridUpdating("option", "rowEditDialogOptions");
+            
+//Set
+$("#grid").igTreeGridUpdating("option", "rowEditDialogOptions", rowEditingOptions);   
+      ]]></codeSamples>
+      <children>
+        <option name="animationDuration" type="number" defValue="200">
+          <description>開く操作および閉じる操作のアニメーション期間を指定します。</description>
+          <codeSamples><![CDATA[ 
+                //Initialize
+      $("#grid").igTreeGrid({
+        features: [
+          {
+            name: "Updating",
+            rowEditDialogOptions: {
+                    animationDuration: 400,
+                    dialogTemplateSelector: "#dialogTemplate",
+                    editorsTemplateSelector: "#editorsTemplate"
+        }
+        }
+    ]
+});
+            
+//Get
+var animationDuration = $("#grid").igTreeGridUpdating("option", "rowEditDialogOptions").animationDuration;
+            
+//Set
+$("#grid").igTreeGridUpdating("option", "rowEditDialogOptions").animationDuration = 400;
+          ]]></codeSamples>
+        </option>
+        <option name="captionLabel" type="string" defValue="null">
+          <description>ダイアログのキャプションを指定します設定されていない場合は、$ig.GridUpdating.locale.rowEditDialogCaptionLabel が使用されます。</description>
+          <codeSamples><![CDATA[ 
+                //Initialize
+      $("#grid").igTreeGrid({
+        features: [
+          {
+            name: "Updating",
+            rowEditDialogOptions: {
+                    captionLabel: "CaptionLabel",
+                    dialogTemplateSelector: "#dialogTemplate",
+                    editorsTemplateSelector: "#editorsTemplate"
+        }
+        }
+    ]
+});
+            
+//Get
+var captionLabel = $("#grid").igTreeGridUpdating("option", "rowEditDialogOptions").captionLabel;
+            
+//Set
+$("#grid").igTreeGridUpdating("option", "rowEditDialogOptions").captionLabel = "New Caption Label";
+          ]]></codeSamples>
+        </option>
+        <option name="containment" type="enumeration" defValue="owner">
+          <choices>
+            <choice name="owner" type="string">
+              <description>行編集ダイアログはグリッド領域のみにドラッグ可能です。</description>
+            </choice>
+            <choice name="window" type="string">
+              <description>行編集ダイアログはウィンドウ領域の全体にドラッグ可能です。</description>
+            </choice>
+          </choices>
+          <description>ダイアログのドラッグ操作のコンテインメントを制御します。</description>
+          <codeSamples><![CDATA[ 
+          //Initialize
+$("#grid").igTreeGrid({
+    features: [
+          {
+            name: "Updating",
+            rowEditDialogOptions: {
+                    containment: "window",
+                    dialogTemplateSelector: "#dialogTemplate",
+                    editorsTemplateSelector: "#editorsTemplate"
+        }
+        }
+    ]
+});
+            
+//Get
+var captionLabel = $("#grid").igTreeGridUpdating("option", "rowEditDialogOptions").containment;
+            
+//Set
+$("#grid").igTreeGridUpdating("option", "rowEditDialogOptions").containment = "window";
+        ]]></codeSamples>
+        </option>
+        <option name="dialogTemplate" type="enumeration" defValue="null">
+          <choices>
+          </choices>
+          <description>編集中のレコードに対し描画されるテンプレート (またはレコードを作成していない場合は、最新のキー値のペア) を指定します。コントロールが editorsTemplate オプションで指定されたエディターのテンプレートを描画する場所を指定する、「data-render-tmpl」属性を使用する要素を含む場合があります。カスタム ダイアログの場合、要素に 'data-editor-for-&amp;lt;columnKey&amp;gt;' 属性を追加できます。columnKey は、編集でエディターまたは入力により使用される列のキーです。					dialogTemplate と dialogTemplateSelector の両方が設定されている場合は、dialogTemplateSelector が使用されます。					デフォルト テンプレートは、'&amp;lt;table&amp;gt;&amp;lt;colgroup&amp;gt;&amp;lt;col&amp;gt;&amp;lt;/col&amp;gt;&amp;lt;col&amp;gt;&amp;lt;/col&amp;gt;&amp;lt;/colgroup&amp;gt;&amp;lt;tbody data-render-tmpl&amp;gt;&amp;lt;/tbody&amp;gt;&amp;lt;/table&amp;gt;' です。</description>
+          <codeSamples><![CDATA[ 
+                //Initialize
+      $("#grid").igTreeGrid({
+        features: [
+          {
+            name: "Updating",
+            rowEditDialogOptions: {
+                    editorsColumnWidth: 100,
+                    dialogTemplate: "<table><colgroup><col></col><col></col></colgroup><tbody data-render-tmpl></tbody></table>" ,
+                    editorsTemplateSelector: "#editorsTemplate"
+        }
+        }
+    ]
+});
+//Get
+var dialogTemplate = $("#grid").igTreeGridUpdating("option", "rowEditDialogOptions").dialogTemplate;
+            
+//Set
+$("#grid").igTreeGridUpdating("option", "rowEditDialogOptions").dialogTemplate = "<table><colgroup><col></col><col></col></colgroup><tbody data-render-tmpl></tbody></table>";
+
+          ]]></codeSamples>
+        </option>
+        <option name="dialogTemplateSelector" type="enumeration" defValue="null">
+          <choices>
+          </choices>
+          <description>編集中のレコードに対し描画されるテンプレートにセレクター (またはレコードを作成していない場合は、最新キー値のペア) を指定します。コントロールが editorsTemplate オプションで指定されたエディターのテンプレートを描画する場所を指定する、「data-render-tmpl」属性を使用する要素を含む場合があります。カスタム ダイアログの場合、要素に 'data-editor-for-&amp;lt;columnKey&amp;gt;' 属性を追加できます。columnKey は、編集でエディターまたは入力により使用される列のキーです。					editorsTemplate と editorsTemplateSelector の両方が設定されている場合、editorsTemplateSelector が使用されます。					デフォルト テンプレートは、'&amp;lt;table&amp;gt;&amp;lt;colgroup&amp;gt;&amp;lt;col&amp;gt;&amp;lt;/col&amp;gt;&amp;lt;col&amp;gt;&amp;lt;/col&amp;gt;&amp;lt;/colgroup&amp;gt;&amp;lt;tbody data-render-tmpl&amp;gt;&amp;lt;/tbody&amp;gt;&amp;lt;/table&amp;gt;' です。</description>
+          <codeSamples><![CDATA[ 
+                //Initialize
+      $("#grid").igTreeGrid({
+        features: [
+          {
+            name: "Updating",
+            rowEditDialogOptions: {
+                    dialogTemplateSelector: "#dialogTemplate",
+                    editorsTemplateSelector: "#editorsTemplate"
+        }
+        }
+    ]
+});
+//Get
+var dialogTemplateSelector = $("#grid").igTreeGridUpdating("option", "rowEditDialogOptions").dialogTemplateSelector;
+            
+//Set
+$("#grid").igTreeGridUpdating("option", "rowEditDialogOptions").dialogTemplateSelector = "#yourSelector";
+          ]]></codeSamples>
+        </option>
+        <option name="editorsColumnWidth" type="enumeration" defValue="null">
+          <choices>
+            <type name="string">
+              <description>ピクセル単位 (100px) またはパーセンテージ (20%) の列の幅。</description>
+            </type>
+            <type name="number">
+              <description>数値 (100) としてのピクセル単位の列の幅。</description>
+            </type>
+            <choice name="null" type="object">
+              <description>
+              </description>
+            </choice>
+          </choices>
+          <description>デフォルトの行編集ダイアログのエディターを含む列の幅を制御します。</description>
+          <codeSamples><![CDATA[ 
+                //Initialize
+      $("#grid").igTreeGrid({
+        features: [
+          {
+            name: "Updating",
+            rowEditDialogOptions: {
+                    editorsColumnWidth: 100,
+                    dialogTemplateSelector: "#dialogTemplate",
+                    editorsTemplateSelector: "#editorsTemplate",
+        }
+        }
+    ]
+});
+//Get
+var dialogTemplateSelector = $("#grid").igTreeGridUpdating("option", "rowEditDialogOptions").editorsColumnWidth;
+            
+//Set
+$("#grid").igTreeGridUpdating("option", "rowEditDialogOptions").editorsColumnWidth = 100;
+          ]]></codeSamples>
+        </option>
+        <option name="editorsTemplate" type="string" defValue="null">
+          <description>グリッドの列コレクション (showReadonlyEditors が false の場合、書き込む可能な列のみ) の各列のために実行するテンプレートを指定します。<![CDATA[<br/>]]>					showReadonlyEditors is false).エディターとして使用される要素を 'data-editor-for-${key}' と設定します。The ${key} template tag should<![CDATA[<br/>]]>					${key} テンプレート タグを指定したテンプレート エンジンの値の描画の構文と置き換えます。列のエディターがダイアログ マークアップで指定される場合、テンプレートが描画されるデータから除外されます。<![CDATA[<br/>]]>					they will be exluded from the data the template will be rendered for.<![CDATA[<br/>]]>					ダイアログ テンプレートが 'data-render-tmpl' 属性を持つ要素が含まれていない場合、このプロパティは無視されます。<![CDATA[<br/>]]>					editorsTemplate および editorsTemplateSelector の両方が指定される場合、editorsTemplateSelector が使用されます。<![CDATA[<br/>]]>					デフォルト テンプレートは "&amp;lt;tr&amp;gt;&amp;lt;td&amp;gt;${headerText}&amp;lt;/td&amp;gt;&amp;lt;td&amp;gt;&amp;lt;input data-editor-for-${key} /&amp;gt;&amp;lt;/td&amp;gt;&amp;lt;/tr&amp;gt;" です。</description>
+          <codeSamples><![CDATA[ 
+                 //Initialize
+      $("#grid").igTreeGrid({
+        features: [
+          {
+            name: "Updating",
+            rowEditDialogOptions: {
+                    editorsColumnWidth: 100,
+                    dialogTemplateSelector: "#dialogTemplate",
+                    editorsTemplate: "<tr><td>${headerText}</td><td><input data-editor /></td></tr>"
+        }
+        }
+    ]
+});
+//Get
+var editorsTemplate = $("#grid").igTreeGridUpdating("option", "rowEditDialogOptions").editorsTemplate;
+            
+//Set
+$("#grid").igTreeGridUpdating("option", "rowEditDialogOptions").editorsTemplate = "<tr><td>${headerText}</td><td><input data-editor /></td></tr>";
+          ]]></codeSamples>
+        </option>
+        <option name="editorsTemplateSelector" type="string" defValue="null">
+          <description>グリッドの列コレクションの各列のために実行するテンプレートへのセレクターを指定します。<![CDATA[<br/>]]>					エディターとして使用される要素を 'data-editor-for-${key}' と設定します。<![CDATA[<br/>]]>					${key} テンプレート タグを指定したテンプレート エンジンの値の描画の構文と置き換えます。<![CDATA[<br/>]]>					列のエディターがダイアログ マークアップで指定される場合、テンプレートが描画されるデータから除外されます。<![CDATA[<br/>]]>					ダイアログ マークアップが 'data-render-tmpl' 属性を持つ要素が含まれていない場合、このプロパティは無視されます。<![CDATA[<br/>]]>					editorsTemplate および editorsTemplateSelector の両方が指定される場合、editorsTemplateSelector が使用されます。<![CDATA[<br/>]]>					デフォルト テンプレートは "&amp;lt;tr&amp;gt;&amp;lt;td&amp;gt;${headerText}&amp;lt;/td&amp;gt;&amp;lt;td&amp;gt;&amp;lt;input data-editor-for-$(key) /&amp;gt;&amp;lt;/td&amp;gt;&amp;lt;/tr&amp;gt;" です。</description>
+          <codeSamples><![CDATA[ 
+                //Initialize
+      $("#grid").igTreeGrid({
+        features: [
+          {
+            name: "Updating",
+            rowEditDialogOptions: {
+                    dialogTemplateSelector: "#dialogTemplate",
+                    editorsTemplateSelector: "#editorsTemplate"
+        }
+        }
+    ]
+});
+//Get
+var editorsTemplateSelector = $("#grid").igTreeGridUpdating("option", "rowEditDialogOptions").editorsTemplateSelector;
+            
+//Set
+$("#grid").igTreeGridUpdating("option", "rowEditDialogOptions").editorsTemplateSelector = "#yourSelector";
+          ]]></codeSamples>
+        </option>
+        <option name="height" type="enumeration" defValue="350px">
+          <choices>
+            <type name="string">
+              <description>ピクセルでのダイアログ ウィンドウの高さ (350px)。</description>
+            </type>
+            <type name="number">
+              <description>数値のダイアログ ウィンドウの高さ (350)。</description>
+            </type>
+          </choices>
+          <description>デフォルトの行編集ダイアログの高さを制御します。</description>
+          <codeSamples><![CDATA[ 
+                //Initialize
+      $("#grid").igTreeGrid({
+        features: [
+          {
+            name: "Updating",
+            rowEditDialogOptions: {
+                    height: "350px",
+                    dialogTemplateSelector: "#dialogTemplate",
+                    editorsTemplateSelector: "#editorsTemplate"
+        }
+        }
+    ]
+});
+//Get
+var height = $("#grid").igTreeGridUpdating("option", "rowEditDialogOptions").height;
+            
+//Set
+$("#grid").igTreeGridUpdating("option", "rowEditDialogOptions").height = "350px";
+          ]]></codeSamples>
+        </option>
+        <option name="namesColumnWidth" type="enumeration" defValue="150px">
+          <choices>
+            <type name="string">
+              <description>ピクセル単位 (100px) またはパーセンテージ (20%) の列の幅。</description>
+            </type>
+            <type name="number">
+              <description>数値 (100) としてのピクセル単位の列の幅。</description>
+            </type>
+            <choice name="null" type="object">
+              <description>
+              </description>
+            </choice>
+          </choices>
+          <description>デフォルトの行編集ダイアログの列名を含む列の幅を制御します。</description>
+          <codeSamples><![CDATA[ 
+                //Initialize
+      $("#grid").igTreeGrid({
+        features: [
+          {
+            name: "Updating",
+            rowEditDialogOptions: {
+                    namesColumnWidth: "100px",
+                    dialogTemplateSelector: "#dialogTemplate",
+                    editorsTemplateSelector: "#editorsTemplate"
+        }
+        }
+    ]
+});
+//Get
+var namesColumnWidth = $("#grid").igTreeGridUpdating("option", "rowEditDialogOptions").namesColumnWidth;
+            
+//Set
+$("#grid").igTreeGridUpdating("option", "rowEditDialogOptions").namesColumnWidth = "100px";
+          ]]></codeSamples>
+        </option>
+        <option name="showDoneCancelButtons" type="bool" defValue="true">
+          <description>ダイアログの [OK] および [キャンセル] ボタンの表示状態を制御します。<![CDATA[<br/>]]>					無効な場合、ENTER および ESC キーを押すと編集を中止できます。</description>
+          <codeSamples><![CDATA[ 
+                //Initialize
+      $("#grid").igTreeGrid({
+        features: [
+          {
+            name: "Updating",
+            rowEditDialogOptions: {
+                    showDoneCancelButtons: false,
+                    dialogTemplateSelector: "#dialogTemplate",
+                    editorsTemplateSelector: "#editorsTemplate"
+        }
+        }
+    ]
+});
+            
+//Get
+var showDoneCancelButtons = $("#grid").igTreeGridUpdating("option", "rowEditDialogOptions").showDoneCancelButtons;
+            
+//Set
+$("#grid").igTreeGridUpdating("option", "rowEditDialogOptions").showDoneCancelButtons = false;   
+          ]]></codeSamples>
+        </option>
+        <option name="showEditorsForHiddenColumns" type="bool" defValue="false">
+          <description>エディターが非表示列で描画されるかどうかを制御します。</description>
+          <codeSamples><![CDATA[ 
+                //Initialize
+      $("#grid").igTreeGrid({
+        features: [
+          {
+            name: "Updating",
+            rowEditDialogOptions: {
+                    dialogTemplateSelector: "#dialogTemplate",
+                    editorsTemplateSelector: "#editorsTemplate",
+                    showEditorsForHiddenColumns: false
+        }
+        }
+    ]
+});
+            
+//Get
+var showEditorsForHiddenColumns = $("#grid").igTreeGridUpdating("option", "rowEditDialogOptions").showEditorsForHiddenColumns;
+            
+//Set
+$("#grid").igTreeGridUpdating("option", "rowEditDialogOptions").showEditorsForHiddenColumns = true;   
+          ]]></codeSamples>
+        </option>
+        <option name="showReadonlyEditors" type="bool" defValue="true">
+          <description>エディターが読み取り専用列で描画されるかどうかを制御します。描画される場合、このエディターは無効になります。</description>
+          <codeSamples><![CDATA[ 
+                //Initialize
+      $("#grid").igTreeGrid({
+        features: [
+          {
+            name: "Updating",
+            rowEditDialogOptions: {
+                    dialogTemplateSelector: "#dialogTemplate",
+                    editorsTemplateSelector: "#editorsTemplate",
+                    showReadonlyEditors: false
+        }
+        }
+    ]
+});
+            
+//Get
+var showReadonlyEditors = $("#grid").igTreeGridUpdating("option", "rowEditDialogOptions").showReadonlyEditors;
+            
+//Set
+$("#grid").igTreeGridUpdating("option", "rowEditDialogOptions").showReadonlyEditors = false;   
+          ]]></codeSamples>
+        </option>
+        <option name="width" type="enumeration" defValue="400px">
+          <choices>
+            <type name="string">
+              <description>ピクセルでのダイアログ ウィンドウ幅 (400 px)。</description>
+            </type>
+            <type name="number">
+              <description>数値のダイアログ ウィンドウの幅 (400)。</description>
+            </type>
+          </choices>
+          <description>デフォルトの行編集ダイアログ幅を制御します。</description>
+          <codeSamples><![CDATA[ 
+                //Initialize
+      $("#grid").igTreeGrid({
+        features: [
+          {
+            name: "Updating",
+            rowEditDialogOptions: {
+                    width: 400,
+                    dialogTemplateSelector: "#dialogTemplate",
+                    editorsTemplateSelector: "#editorsTemplate"
+        }
+        }
+    ]
+});
+            
+//Get
+var width = $("#grid").igTreeGridUpdating("option", "rowEditDialogOptions").width;
+            
+//Set
+$("#grid").igTreeGridUpdating("option", "rowEditDialogOptions").width = 500;
+          ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="saveChangesErrorHandler" type="enumeration" defValue="null" inherited="true">
+      <choices>
+      </choices>
+      <description>updateUrl オプションへの AJAX リクエストに失敗したときに呼び出すカスタム関数を指定します。3 つの引数を取得します - jqXHR、エラーのタイプを説明する文字列、およびオプションの例外オブジェクト。</description>
+      <codeSamples><![CDATA[
+       //Initialize
+        $(".selector").igTreeGrid({
+            features: [
+                {
+                    name: "Updating",
+                    saveChangesErrorHandler : function (jqXHR, textStatus, errorThrown) {
+                        $("#message").text("An error occurred while saving the changes. Error details: " + textStatus).fadeIn(3000).fadeOut(5000);
+                    }
+                }
+            ]
+        });
+
+        //Get
+        var errorHandler = $(".selector").igTreeGridUpdating("option", "saveChangesErrorHandler");
+
+        //Set
+        $(".selector").igTreeGridUpdating("option", "saveChangesErrorHandler", function(jqXHR, textStatus, errorThrown) {
+            $("#message").text("An error occurred while saving the changes. Error details: " + textStatus).fadeIn(3000).fadeOut(5000);
+        });
+      ]]></codeSamples>
+    </option>
+    <option name="saveChangesSuccessHandler" type="enumeration" defValue="null" inherited="true">
+      <choices>
+      </choices>
+      <description>updateUrl オプションへの AJAX リクエストに成功したときに呼び出すカスタム関数を指定します。サーバーから返されたデータを引数として受けます。</description>
+      <codeSamples><![CDATA[ 
+       //Initialize
+      $(".selector").igTreeGrid({
+          features: [
+              {
+                  name: "Updating",
+                  saveChangesSuccessHandler : function (data) {
+                      $("#message").text("Changes were saved successfully").fadeIn(3000).fadeOut(5000);
+                  }
+              }
+          ]
+      });
+
+      //Get
+      var successHandler = $(".selector").igTreeGridUpdating("option", "saveChangesSuccessHandler");
+
+      //Set
+      $(".selector").igTreeGridUpdating("option", "saveChangesSuccessHandler", function(data) {
+          $("#message").text("Changes were saved successfully").fadeIn(3000).fadeOut(5000);
+      });
+      ]]></codeSamples>
+    </option>
+    <option name="showDoneCancelButtons" type="bool" defValue="true" inherited="true">
+      <description>[完了] ボタンと [キャンセル] ボタンがある編集終了ポップアップ ダイアログの可視性を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+      //Initialize
+$(".selector").igTreeGrid({
+	features: [
+        {
+		    name: "Updating",
+		    showDoneCancelButtons: false
+    	}
+    ]
+});
+            
+//Get
+var showButton = $(".selector").igTreeGridUpdating("option", "showDoneCancelButtons");
+            
+//Set
+$(".selector").igTreeGridUpdating("option", "showDoneCancelButtons", false);
+      ]]></codeSamples>
+    </option>
+    <option name="startEditTriggers" type="string" defValue="click,F2,enter" inherited="true">
+      <description>編集モードを開始するトリガーを取得または設定します。<![CDATA[<br/>]]>				利用可能な値: "click"、"dblclick"、"F2"、"enter"、およびコンマで区切ったこれらの組み合わせ。<![CDATA[<br/>]]>				注:<![CDATA[<br/>]]>				["dblclick", "f2"] に似た文字列の配列もサポートされています。<![CDATA[<br/>]]>				キーボードのトリガーは、グリッドの「Selection」機能が有効な場合のみ有効です。<![CDATA[<br/>]]>				'dblclick' が含まれる場合、'click' の効果はありません。</description>
+      <codeSamples><![CDATA[ 
+      //Initialize
+$(".selector").igTreeGrid({
+	features: [
+        {
+		    name: "Updating",
+		    startEditTriggers: "dblclick,F2"
+    	}
+    ]
+});
+            
+//Get
+var triggers = $(".selector").igTreeGridUpdating("option", "startEditTriggers");
+            
+//Set
+$(".selector").igTreeGridUpdating("option", "startEditTriggers", "dblclick,F2"); 
+      ]]></codeSamples>
+    </option>
+    <option name="swipeDistance" type="enumeration" defValue="100px" inherited="true">
+      <choices>
+      </choices>
+      <description>タッチ環境の場合、行の削除ボタンの表示をトリガーするスワイプ距離。</description>
+      <codeSamples><![CDATA[ 
+      //Initialize
+$(".selector").igTreeGrid({
+    features: [
+        {
+            name: "Updating",
+            swipeDistance: "200px"
+        }
+    ]
+});
+            
+//Get
+var triggers = $(".selector").igTreeGridUpdating("option", "swipeDistance");
+            
+//Set
+$(".selector").igTreeGridUpdating("option", "swipeDistance", "200px");
+      ]]></codeSamples>
+    </option>
+    <option name="validation" type="bool" defValue="false" inherited="true">
+      <description>すべての列の検証を有効にするオプションを設定または取得します。</description>
+      <codeSamples><![CDATA[
+      //Initialize
+$(".selector").igTreeGrid({
+	features: [
+        {
+		    name: "Updating",
+		    validation: true
+    	}
+    ]
+});
+            
+//Get
+var isValidating = $(".selector").igTreeGridUpdating("option", "validation");
+            
+//Set
+$(".selector").igTreeGridUpdating("option", "validation", true);
+      ]]></codeSamples>
+    </option>
+    <option name="wrapAround" type="bool" defValue="true" inherited="true">
+      <description>データ ビューのいずれかの端にあるセルの編集時にウィジェットがグリッドをラップするかどうかを制御します。</description>
+      <codeSamples>
+        <![CDATA[ 
+//Initialize
+$("#grid").igGrid({
+	features: [
+        {
+		    name: "Updating",
+		    wrapAround: false
+    	}
+    ]
+});
+            
+//Get
+var wrapAround = $("#grid").igGridUpdating("option", "wrapAround");
+            
+//Set
+$("#grid").igGridUpdating("option", "wrapAround", false);      ]]>
+      </codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="dataDirty" cancel="true" inherited="true">
+      <description>グリッドの autoCommit が有効でなく、グリッドに正しく描画できない可能性がある保留中のトランザクションがある場合に発生するイベント。<![CDATA[<br/>]]>			アプリケーションはそのイベントを処理するはずで、グリッドのコミットをトリガーできます。<![CDATA[<br/>]]>			例外を防ぐには false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。</description>
+      <codeSamples><![CDATA[ 
+      	//Bind after initialization		
+		$(document).delegate(".selector", "igtreegridupdatingdatadirty", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // get reference to igTreeGridUpdating widget
+            ui.owner;
+        
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Updating",
+					dataDirty: function(evt, ui){ ... }
+                }
+            ]
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="editCellEnded" cancel="false" inherited="true">
+      <description>セルの編集が終了した後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.row ID を使用して、行のキーまたはインデックスを取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して、列のインデックスを取得します。<![CDATA[<br/>]]>			ui.columnKey を使用して、列のキーを取得します。<![CDATA[<br/>]]>			ui.editor を使用して、igEditor への参照を取得します。<![CDATA[<br/>]]>			ui.value を使用して、セルの値を取得します。<![CDATA[<br/>]]>			ui.oldValue を使用して、古い値を取得します。<![CDATA[<br/>]]>			ui.update を使用して、セルが変更されて、データ ソースが更新されるかどうかをチェックします。<![CDATA[<br/>]]>			ui.rowAdding を使用して、new-row-adding の間にそのイベントが発生するかどうかをチェックします。</description>
+      <codeSamples><![CDATA[ 
+        //Bind after initialization		
+		$(document).delegate(".selector", "igtreegridupdatingeditcellended", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // get reference to igTreeGridUpdating widget
+            ui.owner;
+            
+            // to get key or index of row
+            ui.rowID;
+            
+            // get index of column
+            ui.columnIndex;
+            
+            // get key of column
+            ui.columnKey;
+            
+            // get reference to igEditor
+            ui.editor;
+            
+            // get value of cell
+            ui.value;
+            
+            // get old value of cell
+            ui.oldValue;
+            
+            // check if cell was modified and data source will be updated
+            ui.update;
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Updating",
+					editCellEnded: function(evt, ui){ ... }
+                }
+            ]
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="editCellEnding" cancel="true" inherited="true">
+      <description>セルの編集が終了する前に発生するイベント。<![CDATA[<br/>]]>			データ ソースの更新をキャンセルするには、False を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.row ID を使用して、行のキーまたはインデックスを取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して、列のインデックスを取得します。<![CDATA[<br/>]]>			ui.columnKey を使用して、列のキーを取得します。<![CDATA[<br/>]]>			ui.editor を使用して、igEditor への参照を取得します。<![CDATA[<br/>]]>			ui.value を使用して、セルまたはエディターの値を取得します。この値は変更できます。これを使用してデータ ソースを更新します。<![CDATA[<br/>]]>			ui.oldValue を使用して、古い値を取得します。<![CDATA[<br/>]]>			ui.update を使用して、値が変更されて、データ ソースが更新されるかどうかをチェックします。<![CDATA[<br/>]]>			ui.rowAdding を使用して、new-row-adding の間にそのイベントが発生するかどうかをチェックします。</description>
+      <codeSamples><![CDATA[ 
+        //Bind after initialization		
+		$(document).delegate(".selector", "igtreegridupdatingeditcellending", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // get reference to igTreeGridUpdating widget
+            ui.owner;
+            
+            // to get key or index of row
+            ui.rowID;
+            
+            // get index of column
+            ui.columnIndex;
+            
+            // get key of column
+            ui.columnKey;
+            
+            // get reference to igEditor
+            ui.editor;
+            
+            // get value of cell
+            ui.value;
+            
+            // get old value of cell
+            ui.oldValue;
+            
+            // check if cell was modified and data source will be updated
+            ui.update;
+            
+            // check if that event is raised while new-row-adding
+            ui.rowAdding;
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Updating",
+					editCellEnding: function(evt, ui){ ... }
+                }
+            ]
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="editCellStarted" cancel="false" inherited="true">
+      <description>セルの編集を開始した後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.row ID を使用して、行のキーまたはインデックスを取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して、列のインデックスを取得します。<![CDATA[<br/>]]>			ui.columnKey を使用して、列のキーを取得します。<![CDATA[<br/>]]>			ui.editor を使用して、igEditor への参照を取得します。<![CDATA[<br/>]]>			ui.value を使用して、エディターの値を取得します。<![CDATA[<br/>]]>			ui.rowAdding を使用して、new-row-adding の間にそのイベントが発生するかどうかをチェックします。</description>
+      <codeSamples><![CDATA[ 
+      $(document).delegate(".selector", "igtreegridupdatingeditcellstarted", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // get reference to igTreeGridUpdating widget
+            ui.owner;
+            
+            // to get key or index of row
+            ui.rowID;
+            
+            // get index of column
+            ui.columnIndex;
+            
+            // get key of column
+            ui.columnKey;
+            
+            // get reference to igEditor
+            ui.editor;
+            
+            // get value of cell
+            ui.value;
+            
+            // check if that event is raised while new-row-adding
+            ui.rowAdding;
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Updating",
+					editCellStarted: function(evt, ui){ ... }
+                }
+            ]
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="editCellStarting" cancel="true" inherited="true">
+      <description>セルの編集を開始する前に発生するイベント。<![CDATA[<br/>]]>			編集の開始をキャンセルし、エディターを表示しないようにするために、False を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.row ID を使用して、行のキーまたはインデックスを取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して、列のインデックスを取得します。<![CDATA[<br/>]]>			ui.columnKey を使用して、列のキーを取得します。<![CDATA[<br/>]]>			ui.editor を使用して、igEditor への参照を取得します。<![CDATA[<br/>]]>			ui.value を使用して、エディターの値を取得または設定します。<![CDATA[<br/>]]>			ui.rowAdding を使用して、new-row-adding の間にそのイベントが発生するかどうかをチェックします。</description>
+      <codeSamples><![CDATA[ 
+        //Bind after initialization		
+		$(document).delegate(".selector", "igtreegridupdatingeditcellstarting", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // get reference to igTreeGridUpdating widget
+            ui.owner;
+            
+            // to get key or index of row
+            ui.rowID;
+            
+            // get index of column
+            ui.columnIndex;
+            
+            // get key of column
+            ui.columnKey;
+            
+            // get reference to igEditor
+            ui.editor;
+            
+            // get value of cell
+            ui.value;
+                      
+            // check if that event is raised while new-row-adding
+            ui.rowAdding;
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Updating",
+					editCellStarting: function(evt, ui){ ... }
+                }
+            ]
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="editRowEnded" cancel="false" inherited="true">
+      <description>行の編集が終了した後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.row ID を使用して、行のキーまたはインデックスを取得します。<![CDATA[<br/>]]>			ui.update を使用して、値が変更されたセルがあり、データ ソースが更新されるかどうかをチェックします。<![CDATA[<br/>]]>			ui.rowAdding を使用して、new-row-adding の間にそのイベントが発生するかどうかをチェックします。<![CDATA[<br/>]]>			ui.values[key] を使用して、キーを含む列のセルの値を取得します。ui.update が true の場合のみ使用できます。<![CDATA[<br/>]]>			ui.oldValues[key] を使用して、キーを含む列のセルの古い値を取得します。ui.update が true の場合のみ使用できます。</description>
+      <codeSamples><![CDATA[ 
+       //Bind after initialization		
+		$(document).delegate(".selector", "igtreegridupdatingeditrowended", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // get reference to igTreeGridUpdating widget
+            ui.owner;
+            
+            // to get key or index of row
+            ui.rowID;
+            
+            // check if cell was modified and data source will be updated
+            ui.update;
+            
+            // get value of cell in column with the key
+            ui.values[key];
+            
+            // to get old value of cell in column with the key
+            ui.oldValues[key];
+                      
+            // check if that event is raised while new-row-adding
+            ui.rowAdding;
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Updating",
+					editRowEnded: function(evt, ui){ ... }
+                }
+            ]
+        }); 
+      ]]></codeSamples>
+    </event>
+    <event name="editRowEnding" cancel="true" inherited="true">
+      <description>行の編集が終了する前に発生するイベント。<![CDATA[<br/>]]>			データ ソースの更新をキャンセルするには、False を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.row ID を使用して、行のキーまたはインデックスを取得します。<![CDATA[<br/>]]>			ui.update を使用して、値が変更されたセルがあり、データ ソースが更新されるかどうかをチェックします。<![CDATA[<br/>]]>			ui.rowAdding を使用して、new-row-adding の間にそのイベントが発生するかどうかをチェックします。<![CDATA[<br/>]]>			ui.values[key] を使用して、キーを含む列のセルの値を取得します。ui.update が true の場合のみ使用できます。<![CDATA[<br/>]]>			ui.oldValues[key] を使用して、キーを含む列のセルの古い値を取得します。ui.update が true の場合のみ使用できます。</description>
+      <codeSamples><![CDATA[ 
+       //Bind after initialization		
+		$(document).delegate(".selector", "igtreegridupdatingeditrowending", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // get reference to igTreeGridUpdating widget
+            ui.owner;
+            
+            // to get key or index of row
+            ui.rowID;
+            
+            // in order to keep editing
+            ui.keepEditing = true;
+            
+            // check if cell was modified and data source will be updated
+            ui.update;
+            
+            // get value of cell in column with the key
+            ui.values[key];
+            
+            // to get old value of cell in column with the key
+            ui.oldValues[key];
+                      
+            // check if that event is raised while new-row-adding
+            ui.rowAdding;
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Updating",
+					editRowEnding: function(evt, ui){ ... }
+                }
+            ]
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="editRowStarted" cancel="false" inherited="true">
+      <description>行の編集を開始した後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.row ID を使用して、行のキーまたはインデックスを取得します。<![CDATA[<br/>]]>			ui.rowAdding を使用して、new-row-adding の間にそのイベントが発生するかどうかをチェックします。</description>
+      <codeSamples><![CDATA[ 
+       //Bind after initialization		
+		$(document).delegate(".selector", "igtreegridupdatingeditrowstarted", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // get reference to igTreeGridUpdating widget
+            ui.owner;
+            
+            // to get key or index of row
+            ui.rowID;
+                      
+            // check if that event is raised while new-row-adding
+            ui.rowAdding;
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Updating",
+					editRowStarted: function(evt, ui){ ... }
+                }
+            ]
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="editRowStarting" cancel="true" inherited="true">
+      <description>行の編集を開始する前に発生するイベント。<![CDATA[<br/>]]>			編集をキャンセルし、行にエディターを表示しないようにするために、False を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.row ID を使用して、行のキーまたはインデックスを取得します。<![CDATA[<br/>]]>			ui.rowAdding を使用して、new-row-adding の間にそのイベントが発生するかどうかをチェックします。</description>
+      <codeSamples><![CDATA[ 
+       //Bind after initialization		
+		$(document).delegate(".selector", "igtreegridupdatingeditrowstarting", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // get reference to igTreeGridUpdating widget
+            ui.owner;
+            
+            // to get key or index of row
+            ui.rowID;
+                      
+            // check if that event is raised while new-row-adding
+            ui.rowAdding;
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Updating",
+					editRowStarting: function(evt, ui){ ... }
+                }
+            ]
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="generatePrimaryKeyValue" cancel="false" inherited="true">
+      <description>primaryKey 列のセルの値を取得するため、新しい行を追加する前に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.value を使用して、新しい行の一意のレコード キー ID を設定します。提案された値があらかじめ入力されています (データ ソースの列または行数の defaultValue)。</description>
+      <codeSamples><![CDATA[ 
+        //Bind after initialization		
+		$(document).delegate(".selector", "igtreegridupdatinggenerateprimarykeyvalue", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // get reference to igTreeGridUpdating widget
+            ui.owner;
+            
+            // set unique record-key-identifier for new row
+            ui.value;
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Updating",
+					generatePrimaryKeyValue: function(evt, ui){ ... }
+                }
+            ]
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="rowAdded" cancel="false" inherited="true">
+      <description>新しい行を追加した後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.values[key] を使用して、キーを含む列のセルの新しい値を取得します。<![CDATA[<br/>]]>			ui.oldValues[key] を使用して、キーを含む列のセルのデフォルト値 (編集前) を取得します。</description>
+      <codeSamples><![CDATA[ 
+       //Bind after initialization		
+		$(document).delegate(".selector", "igtreegridupdatingrowadded", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // get reference to igTreeGridUpdating widget
+            ui.owner;
+            
+            // get new value of cell in column with the key
+            ui.values[key];
+            
+            // get default value (before editing) of cell in column with the key
+            ui.oldValues[key];                     
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Updating",
+					rowAdded: function(evt, ui){ ... }
+                }
+            ]
+        }); 
+      ]]></codeSamples>
+    </event>
+    <event name="rowAdding" cancel="true" inherited="true">
+      <description>新しい行を追加する前に発生するイベント。<![CDATA[<br/>]]>			データ ソースに新しい行を追加するのをキャンセルするには、False を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.values[key] を使用して、キーを含む列のセルの新しい値を取得します。<![CDATA[<br/>]]>			ui.oldValues[key] を使用して、キーを含む列のセルのデフォルト値 (編集前) を取得します。</description>
+      <codeSamples><![CDATA[ 
+        //Bind after initialization		
+		$(document).delegate(".selector", "igtreegridupdatingrowadding", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // get reference to igTreeGridUpdating widget
+            ui.owner;
+            
+            // get new value of cell in column with the key
+            ui.values[key];
+            
+            // get default value (before editing) of cell in column with the key
+            ui.oldValues[key];                     
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Updating",
+					rowAdding: function(evt, ui){ ... }
+                }
+            ]
+        });
+      
+      ]]></codeSamples>
+    </event>
+    <event name="rowDeleted" cancel="false" inherited="true">
+      <description>行を削除した後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.element を使用して、削除する行の TR を表す jquery オブジェクトへの参照を取得します。<![CDATA[<br/>]]>			ui.rowID を使用して、削除する行のキーまたはインデックスを取得します。</description>
+      <codeSamples><![CDATA[ 
+       //Bind after initialization		
+		$(document).delegate(".selector", "igtreegridupdatingrowdeleted", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // get reference to igTreeGridUpdating widget
+            ui.owner;
+            
+            // get reference to jquery object which represents TR of row to delete
+            ui.element;
+            
+            // get key or index of row to delete
+            ui.rowID;                     
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Updating",
+					rowDeleted: function(evt, ui){ ... }
+                }
+            ]
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="rowDeleting" cancel="true" inherited="true">
+      <description>行を削除する前に発生するイベント。<![CDATA[<br/>]]>			キャンセルするには、False を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.element を使用して、削除する行の TR を表す jquery オブジェクトへの参照を取得します。<![CDATA[<br/>]]>			ui.rowID を使用して、削除する行のキーまたはインデックスを取得します。</description>
+      <codeSamples><![CDATA[
+       //Bind after initialization		
+		$(document).delegate(".selector", "igtreegridupdatingrowdeleting", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // get reference to igTreeGridUpdating widget
+            ui.owner;
+            
+            // get reference to jquery object which represents TR of row to delete
+            ui.element;
+            
+            // get key or index of row to delete
+            ui.rowID;                     
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Updating",
+					rowDeleting: function(evt, ui){ ... }
+                }
+            ]
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="rowEditDialogAfterClose" cancel="false" inherited="true">
+      <description>行編集ダイアログが閉じた後に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			行編集ダイアログ DOM 要素への参照を取得するには ui.dialogElement を使用します。</description>
+      <codeSamples><![CDATA[ 
+            //Bind after initialization      
+      $(document).delegate(".selector", "igtreegridupdatingroweditdialogafterclose", function (evt, ui) { 
+      // get reference to igTreeGridUpdating widget
+      ui.owner;
+      
+      // get reference to the row edit dialog DOM element
+      ui.dialogElement;                   
+      });
+  
+      //Initialize
+      $(".selector").igTreeGrid({
+      features : [
+         {
+             name : "Updating",
+             editMode : "dialog",
+             rowEditDialogAfterClose: function(evt, ui){ ... }
+         }
+     ]
+      });
+      ]]></codeSamples>
+    </event>
+    <event name="rowEditDialogAfterOpen" cancel="false" inherited="true">
+      <description>行編集ダイアログが開く前に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			行編集ダイアログ DOM 要素への参照を取得するには ui.dialogElement を使用します。</description>
+      <codeSamples><![CDATA[ 
+      //Bind after initialization      
+      $(document).delegate(".selector", "igtreegridupdatingroweditdialogafteropen", function (evt, ui) { 
+      // get reference to igTreeGridUpdating widget
+      ui.owner;
+      
+      // get reference to the row edit dialog DOM element
+      ui.dialogElement;                   
+      });
+  
+      //Initialize
+      $(".selector").igTreeGrid({
+      features : [
+         {
+             name : "Updating",
+             editMode : "dialog",
+             rowEditDialogAfterOpen: function(evt, ui){ ... }
+         }
+     ]
+      });
+      ]]></codeSamples>
+    </event>
+    <event name="rowEditDialogBeforeClose" cancel="false" inherited="true">
+      <description>行編集ダイアログが閉じる前に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			行編集ダイアログ DOM 要素への参照を取得するには ui.dialogElement を使用します。</description>
+      <codeSamples><![CDATA[ 
+       //Bind after initialization      
+      $(document).delegate(".selector", "igtreegridupdatingroweditdialogbeforeclose", function (evt, ui) { 
+      // get reference to igTreeGridUpdating widget
+      ui.owner;
+      
+      // get reference to the row edit dialog DOM element
+      ui.dialogElement;                   
+      });
+  
+      //Initialize
+      $(".selector").igTreeGrid({
+      features : [
+         {
+             name : "Updating",
+             editMode : "dialog",
+             rowEditDialogBeforeClose: function(evt, ui){ ... }
+         }
+     ]
+      });
+      ]]></codeSamples>
+    </event>
+    <event name="rowEditDialogBeforeOpen" cancel="false" inherited="true">
+      <description>行編集ダイアログが開く前に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			行編集ダイアログ DOM 要素への参照を取得するには ui.dialogElement を使用します。</description>
+      <codeSamples><![CDATA[ 
+             //Bind after initialization      
+      $(document).delegate(".selector", "igtreegridupdatingroweditdialogbeforeopen", function (evt, ui) { 
+      // get reference to igTreeGridUpdating widget
+      ui.owner;
+      
+      // get reference to the row edit dialog DOM element
+      ui.dialogElement;                   
+      });
+  
+      //Initialize
+      $(".selector").igTreeGrid({
+      features : [
+         {
+             name : "Updating",
+             editMode : "dialog",
+             rowEditDialogBeforeOpen: function(evt, ui){ ... }
+         }
+     ]
+      });
+      ]]></codeSamples>
+    </event>
+    <event name="rowEditDialogContentsRendered" cancel="false" inherited="true">
+      <description>行編集ダイアログが描画された後に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridUpdating への参照を取得します。<![CDATA[<br/>]]>			行編集ダイアログ DOM 要素への参照を取得するには ui.dialogElement を使用します。</description>
+      <codeSamples><![CDATA[ 
+       //Bind after initialization		
+		$(document).delegate(".selector", "igtreegridupdatingroweditdialogcontentsrendered", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // get reference to igTreeGridUpdating widget
+            ui.owner;
+            
+            // get reference to the row edit dialog DOM element
+            ui.dialogElement;
+            
+            // get reference to the current data row 
+            ui.dialogElement.data('tr');                     
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Updating",
+                    editMode : "rowedittemplate",
+					rowEditDialogContentsRendered: function(evt, ui){ ... }
+                }
+            ]
+        });
+      ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="addChildIcon" value="ui-iggrid-addrowicon ui-icon ui-icon-circle-plus">[完了] ボタンおよび編集をキャンセルするボタンのコンテナーに適用されるクラス。デフォルト値は 'ui-iggrid-addrowicon ui-icon ui-icon-circle-plus' です。</class>
+    <class name="addRow" value="ui-iggrid-addrow ui-widget-header">新しい行を追加するボタンに適用されるクラス。デフォルト値は 'ui-iggrid-addrow ui-widget-header' です。</class>
+    <class name="addRowActive" value="ui-iggrid-addrowactive ui-state-active">新しい行を追加するボタンがアクティブまたはフォーカスのある状態のときに適用されるクラス。デフォルト値は 'ui-iggrid-addrowactive ui-state-active' です。</class>
+    <class name="addRowHover" value="ui-iggrid-addrowhover ui-state-hover">新しい行を追加するボタンがマウス オーバー状態のときに適用されるクラス。デフォルト値は 'ui-iggrid-addrowhover ui-state-hover' です。</class>
+    <class name="addRowIcon" value="ui-iggrid-addrowicon ui-icon ui-icon-circle-plus">新しい行を追加するボタン上のアイコンに適用されるクラス。デフォルト値は 'ui-iggrid-addrowicon ui-icon ui-icon-circle-plus' です。</class>
+    <class name="blockArea" value="ui-widget-overlay ui-iggrid-blockarea">高度な行編集ダイアログが開かれて、領域の背景が灰色表示の場合に、フィルタリング ブロック領域に適用されるクラス。</class>
+    <class name="button" value="ui-iggrid-button ui-state-default ui-corner-all">ボタンに適用されるクラス。デフォルト値は 'ui-iggrid-button ui-state-default' です。</class>
+    <class name="buttonActive" value="ui-iggrid-buttonactive ui-state-active">ボタンがアクティブまたはフォーカスのある状態のときに適用されるクラス。デフォルト値は 'ui-iggrid-buttonactive ui-state-active' です。</class>
+    <class name="buttonContainer" value="ui-iggrid-buttoncontainer ui-widget-content ui-corner-all">[完了] ボタンおよび編集をキャンセルするボタンのコンテナーに適用されるクラス。デフォルト値は 'ui-iggrid-buttoncontainer ui-widget-content' です。</class>
+    <class name="buttonDisabled" value="ui-iggrid-buttondisabled ui-state-disabled">ボタンが無効な状態のときに適用されるクラス。デフォルト値は 'ui-iggrid-buttondisabled ui-state-disabled' です。</class>
+    <class name="buttonHover" value="ui-iggrid-buttonhover ui-state-hover">ボタンがマウス オーバー状態のときに適用されるクラス。デフォルト値は 'ui-iggrid-buttonhover ui-state-hover' です。</class>
+    <class name="buttonIconOnly" value="ui-iggrid-button-icon-only">テキストがない場合、[完了] ボタンおよび [キャンセル] ボタンに適用されたクラス。デフォルト値は 'ui-iggrid-button-icon-only' です。</class>
+    <class name="cancelButton" value="ui-iggrid-cancelbutton ui-corner-all">[キャンセル] ボタンに適用されるクラス。デフォルト値は 'ui-iggrid-cancelbutton' です。</class>
+    <class name="cancelIcon" value="ui-iggrid-cancelicon ui-icon ui-icon-cancel">[完了] ボタン上のアイコンに適用されるクラス。デフォルト値は 'ui-iggrid-cancelicon ui-icon ui-icon-cancel' です。</class>
+    <class name="deleteButton" value="ui-iggrid-deletebutton ui-state-default ui-corner-all">[削除] ボタンに適用されるクラス。デフォルト値は 'ui-iggrid-deletebutton ui-state-default' です。</class>
+    <class name="deleteIcon" value="ui-iggrid-deleteicon ui-icon ui-icon-circle-close">[削除] ボタン上のアイコンに適用されるクラス。デフォルト値は 'ui-iggrid-deleteicon ui-icon ui-icon-circle-close' です。</class>
+    <class name="doneButton" value="ui-iggrid-donebutton ui-priority-primary ui-corner-all">[完了] ボタンに適用されるクラス。デフォルト値は 'ui-iggrid-donebutton ui-priority-primary' です。</class>
+    <class name="doneIcon" value="ui-iggrid-doneicon ui-icon ui-icon-check">[完了] ボタン上のアイコンに適用されるクラス。デフォルト値は 'ui-iggrid-doneicon ui-icon ui-icon-check' です。</class>
+    <class name="editingCell" value="ui-iggrid-editingcell">編集中のセルに適用されるクラス。デフォルト値は 'ui-iggrid-editingcell' です。</class>
+    <class name="editor" value="ui-iggrid-editor">エディターに適用されるクラス。デフォルト値は 'ui-iggrid-editor' です。</class>
+    <class name="rowEditDialog" value="ui-dialog ui-draggable ui-resizable ui-iggrid-dialog ui-widget ui-widget-content ui-corner-all">行編集ダイアログ要素に適用するクラス。</class>
+    <class name="rowEditDialogButtonsContainer" value="ui-dialog-buttonpane ui-widget-content ui-helper-clearfix">行編集ダイアログ OK およびキャンセル ボタンに適用するクラス。</class>
+    <class name="rowEditDialogCloseButton" value="ui-icon ui-icon-close">行編集ダイアログの [閉じる] ボタンに適用されるクラス。</class>
+    <class name="rowEditDialogHeaderCaption" value="ui-dialog-titlebar ui-iggrid-filterdialogcaption ui-widget-header ui-corner-all ui-helper-reset ui-helper-clearfix">エディターに適用されるクラス。</class>
+    <class name="rowEditDialogHeaderCaptionTitle" value="ui-dialog-title">エディターに適用されるクラス。</class>
+    <class name="rowEditDialogTable" value="ui-iggrid-filtertable ui-helper-reset">デフォルトの行編集ダイアログ テーブルに適用するクラス。</class>
+  </classes>
+  <methods>
+    <method name="addChild">
+      <description>特定の行に新しい子を追加します。また、トランザクションを作成し、UI を更新します。</description>
+      <codeSamples>
+        <![CDATA[ 
+      $(".selector").igTreeGridUpdating("addChild",	{employeeId:	7,	firstName:	"John",	lastName:	"Miller"},	0)
+      ]]></codeSamples>
+      <param name="values" type="object" optional="false">			書式設定の値のペア { column1Key: value1、column2Key: value2、... } 。</param>
+      <param name="parentId" type="object" optional="false">			対象行の ID。</param>
+    </method>
+    <method name="addRow" inherited="true">
+      <description>新しい行をグリッドに追加します。また、トランザクションを作成し、UI を更新します。</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igTreeGridUpdating("addRow", {ID: 1, Name: "John"}); 
+      ]]></codeSamples>
+      <param name="values" type="object" optional="false">			書式設定の値のペア { column1Key: value1、column2Key: value2、...}。</param>
+    </method>
+    <method name="deleteRow" inherited="true">
+      <description>グリッドから行を削除します。また、トランザクションを作成し、UI を更新します。</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igTreeGridUpdating("deleteRow", 5); 
+      ]]></codeSamples>
+      <param name="rowId" type="object" optional="false">			削除する行のプライマリ キー。</param>
+    </method>
+    <method name="destroy">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igTreeGridUpdating("destroy");
+      ]]></codeSamples>
+    </method>
+    <method name="editorForCell" inherited="true">
+      <description>含まれるセルによって列のエディターを取得します。許可されていて、まだ作成されていない場合、関数はエディターを作成できます。</description>
+      <codeSamples><![CDATA[  
+      var editor = $(".selector").igTreeGridUpdating("editorForCell", $(gridTDCell) );
+      ]]></codeSamples>
+      <param name="cell" type="jquery" optional="false">			エディターに属するグリッドの jQuery によりラップされた TD オブジェクトへの参照。</param>
+      <param name="create" type="bool" optional="true">			作成されていない場合、エディターの作成を要求します。</param>
+      <returns returnType="object">			igEditor への参照または null を返します。</returns>
+    </method>
+    <method name="editorForKey" inherited="true">
+      <description>キーのある列のエディターを検索します。このメソッドはエディターが既に作成された後にのみ使用できます。</description>
+      <codeSamples><![CDATA[  
+      var editor = $(".selector").igTreeGridUpdating("editorForKey", "ProductName"); 
+      ]]></codeSamples>
+      <param name="key" type="object" optional="false">			列のキー。</param>
+      <returns returnType="object">			エディターに初期化される要素への参照、または null 値、を返します。</returns>
+    </method>
+    <method name="endEdit" inherited="true">
+      <description>現在アクティブな編集モードを終了します。</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igTreeGridUpdating("endEdit");  
+      ]]></codeSamples>
+      <param name="update" type="bool" optional="true">			編集処理で現在の変更を承諾するかどうかを指定します。デフォルトは 'false' です。</param>
+      <param name="raiseEvents" type="bool" optional="true">			更新イベントがこの操作のために発生するかどうかを指定します。</param>
+      <returns returnType="bool">			要求が失敗し、編集が続行する場合に false を返します。</returns>
+    </method>
+    <method name="findInvalid" inherited="true">
+      <description>エディターが無効な値を持つ列キーを検索します。</description>
+      <codeSamples>
+        <![CDATA[ 
+       var key = $(".selector").igTreeGridUpdating("findInvalid");
+      ]]>
+      </codeSamples>
+      <returns returnType="string">			エディターが無効な値を持ち、列の検証が有効な列の null またはキーを返します。</returns>
+    </method>
+    <method name="hideAddChildButton">
+      <description>[子の追加] ボタンを非表示にします。</description>
+      <codeSamples>
+        <![CDATA[ 
+      $(".selector").igTreeGridUpdating("hideAddChildButton")
+      ]]></codeSamples>
+    </method>
+    <method name="hideDeleteButton" inherited="true">
+      <description>削除ボタンを非表示にします。</description>
+      <codeSamples>
+        <![CDATA[ 
+      $(".selector").igGridUpdating( "hideDeleteButton" )
+      ]]></codeSamples>
+    </method>
+    <method name="isEditing" inherited="true">
+      <description>グリッドが編集モードにあるかどうかを確認します。</description>
+      <codeSamples><![CDATA[ 
+      var isEditing = $(".selector").igTreeGridUpdating("isEditing"); 
+      ]]></codeSamples>
+      <returns returnType="bool">			グリッドが編集モードの場合は True を返します。それ以外の場合は False を返します。</returns>
+    </method>
+    <method name="setCellValue" inherited="true">
+      <description>指定したセルのセル値を設定します。また、トランザクションを作成し、UI を更新します。<![CDATA[<br/>]]>指定したセルは編集モードにある場合、関数は値をセルのエディターに設定します。</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igTreeGridUpdating("setCellValue", 5, "ProductName", "bologna");  
+      ]]></codeSamples>
+      <param name="rowId" type="object" optional="false">			セルが子である行のプライマリ キー。</param>
+      <param name="colKey" type="string" optional="false">			セルの列キー。</param>
+      <param name="value" type="object" optional="false">			新しいセル値。</param>
+    </method>
+    <method name="showAddChildButtonFor">
+      <description>特定の行に [子の追加] ボタンを表示します。</description>
+      <codeSamples>
+        <![CDATA[ 
+      var rowObj = $(".selector").igTreeGrid("rowById", 0);
+			$(".selector").igTreeGridUpdating("showAddChildButtonFor", rowObj)
+      ]]></codeSamples>
+      <param name="row" type="object" optional="false">			対象行の jQuery オブジェクト。</param>
+    </method>
+    <method name="showDeleteButtonFor" inherited="true">
+      <description>特定の行に削除ボタンを表示します。</description>
+      <codeSamples>
+        <![CDATA[ 
+      var rowObj = $(".selector").igTreeGrid("rowById", 0);
+      $(".selector").igTreeGridUpdating("showDeleteButtonFor", rowObj) 
+      ]]></codeSamples>
+      <param name="row" type="object" optional="false">			対象行の jQuery オブジェクト。</param>
+    </method>
+    <method name="startAddChildFor">
+      <description>特定の行に新しい子を追加するための編集を開始します。</description>
+      <codeSamples>
+        <![CDATA[ 
+      $(".selector").igTreeGridUpdating("startAddChildFor",	4)
+      ]]></codeSamples>
+      <param name="parentId" type="object" optional="false">			対象行の ID。</param>
+      <param name="raiseEvents" type="object" optional="true">			更新イベントがこの操作のために発生するかどうかを指定します。</param>
+    </method>
+    <method name="startAddRowEdit" inherited="true">
+      <description>新規行の追加を開始します。</description>
+      <codeSamples><![CDATA[
+      $(".selector").igTreeGridUpdating("startAddRowEdit");
+      ]]></codeSamples>
+      <param name="raiseEvents" type="bool" optional="true">			更新イベントがこの操作のために発生するかどうかを指定します。</param>
+      <returns returnType="bool">			成功の場合に true を返します。</returns>
+    </method>
+    <method name="startEdit" inherited="true">
+      <description>指定した行またはセルの編集を開始します。</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igTreeGridUpdating("startEdit", 5, 5); 
+      ]]></codeSamples>
+      <param name="rowId" type="object" optional="false">			行の ID。</param>
+      <param name="column" type="object" optional="false">			列キーまたはインデックス。</param>
+      <param name="raiseEvents" type="bool" optional="true">			更新イベントがこの操作のために発生するかどうかを指定します。</param>
+      <returns returnType="bool">			操作が成功すれば True を返します。</returns>
+    </method>
+    <method name="updateRow" inherited="true">
+      <description>行のすべてのセルの値を設定します。また、トランザクションを作成し、UI を更新します。<![CDATA[<br/>]]>指定した行が編集モードにある場合、関数は値を行のエディターに設定します。</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igTreeGridUpdating("updateRow", 5, {ProductName: "tuna"}); 
+      ]]></codeSamples>
+      <param name="rowId" type="object" optional="false">			更新する行のプライマリ キー。</param>
+      <param name="values" type="object" optional="false">			書式設定の値のペア { column1Key: value1、column2Key: value2、...}。</param>
+    </method>
+  </methods>
+</widget>

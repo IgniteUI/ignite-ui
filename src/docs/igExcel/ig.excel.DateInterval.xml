@@ -1,0 +1,59 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.DateInterval" version="" isEnum="true">
+  <overview>
+    <description>Indicates how to determine and format date intervals when calling date-related functions.</description>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="day" type="ig.excel.DateInterval" isStatic="true" defValue="4">
+      <description>Day of month (1 through 31)</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="dayOfYear" type="ig.excel.DateInterval" isStatic="true" defValue="3">
+      <description>Day of year (1 through 366)</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="hour" type="ig.excel.DateInterval" isStatic="true" defValue="7">
+      <description>Hour (1 through 24)</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="minute" type="ig.excel.DateInterval" isStatic="true" defValue="8">
+      <description>Minute (1 through 60)</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="month" type="ig.excel.DateInterval" isStatic="true" defValue="2">
+      <description>Month (1 through 12)</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="quarter" type="ig.excel.DateInterval" isStatic="true" defValue="1">
+      <description>Quarter of year (1 through 4)</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="second" type="ig.excel.DateInterval" isStatic="true" defValue="9">
+      <description>Second (1 through 60)</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="weekday" type="ig.excel.DateInterval" isStatic="true" defValue="6">
+      <description>Day of week (1 through 7)</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="weekOfYear" type="ig.excel.DateInterval" isStatic="true" defValue="5">
+      <description>Week of year (1 through 53)</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="year" type="ig.excel.DateInterval" isStatic="true" defValue="0">
+      <description>Year format</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

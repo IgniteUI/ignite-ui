@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorkbookThemeColorType" version="" isEnum="true">
+  <overview>
+    <description>Represents the various theme colors in a workbook.</description>
+    <seealsos>
+      <seealso type="ig.excel.WorkbookColorInfo" method="themeColorType" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="accent1" type="ig.excel.WorkbookThemeColorType" isStatic="true" defValue="4">
+      <description>Represents the Accent 1 theme color.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="accent2" type="ig.excel.WorkbookThemeColorType" isStatic="true" defValue="5">
+      <description>Represents the Accent 2 theme color.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="accent3" type="ig.excel.WorkbookThemeColorType" isStatic="true" defValue="6">
+      <description>Represents the Accent 3 theme color.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="accent4" type="ig.excel.WorkbookThemeColorType" isStatic="true" defValue="7">
+      <description>Represents the Accent 4 theme color.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="accent5" type="ig.excel.WorkbookThemeColorType" isStatic="true" defValue="8">
+      <description>Represents the Accent 5 theme color.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="accent6" type="ig.excel.WorkbookThemeColorType" isStatic="true" defValue="9">
+      <description>Represents the Accent 6 theme color.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="dark1" type="ig.excel.WorkbookThemeColorType" isStatic="true" defValue="1">
+      <description>Represents the Text/Background - Dark 1 theme color.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="dark2" type="ig.excel.WorkbookThemeColorType" isStatic="true" defValue="3">
+      <description>Represents the Text/Background - Dark 2 theme color.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="followedHyperlink" type="ig.excel.WorkbookThemeColorType" isStatic="true" defValue="11">
+      <description>Represents the Followed Hyperlink theme color.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="hyperlink" type="ig.excel.WorkbookThemeColorType" isStatic="true" defValue="10">
+      <description>Represents the Hyperlink theme color.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="light1" type="ig.excel.WorkbookThemeColorType" isStatic="true" defValue="0">
+      <description>Represents the Text/Background - Light 1 theme color.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="light2" type="ig.excel.WorkbookThemeColorType" isStatic="true" defValue="2">
+      <description>Represents the Text/Background - Light 2 theme color.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

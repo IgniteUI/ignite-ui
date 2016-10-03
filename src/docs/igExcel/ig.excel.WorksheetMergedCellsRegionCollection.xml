@@ -1,0 +1,103 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorksheetMergedCellsRegionCollection" version="">
+  <overview>
+    <description><![CDATA[A collection of <a href="ig.excel.WorksheetMergedCellsRegion.html">WorksheetMergedCellsRegion</a> instances in a <a href="ig.excel.Worksheet.html">Worksheet</a>.]]></description>
+    <seealsos>
+      <seealso type="ig.excel.WorksheetMergedCellsRegion" />
+      <seealso type="ig.excel.Worksheet" method="mergedCellsRegions" overloadId="0" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="add">
+      <description>Creates new merged cell region and adds it to the collection.</description>
+      <remarks><![CDATA[<p class="body">
+    The new merged cell region will take its value from the first cell containing a value, starting at the top-left and going across 
+    then down in the region. The value of all other cells will be lost. Similarly, the new region will initialize its cell format 
+    from the first cell containing a non-default cell format.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">firstRow is greater than lastRow or 
+    firstColumn is greater than lastColumn.</exception>
+        <exception name="ig.InvalidOperationException">The new merged cell region overlaps with an existing merged cell region.</exception>
+        <exception name="ig.ArgumentOutOfRangeException">Any row or column indices specified are outside the valid row or column ranges.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="firstRow" type="number" optional="false">The index of the first row of the merged cell region.</param>
+      <param name="firstColumn" type="number" optional="false">The index of the first column of the merged cell region.</param>
+      <param name="lastRow" type="number" optional="false">The index of the last row of the merged cell region.</param>
+      <param name="lastColumn" type="number" optional="false">The index of the last row column of the merged cell region.</param>
+      <returns returnType="ig.excel.WorksheetMergedCellsRegion"><![CDATA[The newly created <a href="ig.excel.WorksheetMergedCellsRegion.html">WorksheetMergedCellsRegion</a>.]]></returns>
+    </method>
+    <method name="clear">
+      <description>Clears all merged cell regions from the collection.</description>
+      <remarks><![CDATA[<p class="body">
+    When a merged cell region is removed, the top-left cell in the region will retain the region's value.
+    All other cells in the region will have a null value. In addition, all cells in the merged region will
+    have the region's cell format when it is removed.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="count">
+      <description>Gets the number of merged cell regions in the collection.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The number of merged cell regions in the collection.</returns>
+    </method>
+    <method name="isOverlappingWithMergedRegion">
+      <description>Checks if any part of specified region is already a part of a merged cell region.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="firstRow" type="number" optional="false">The index of the first row of the merged cell region.</param>
+      <param name="firstColumn" type="number" optional="false">The index of the first column of the merged cell region.</param>
+      <param name="lastRow" type="number" optional="false">The index of the last row of the merged cell region.</param>
+      <param name="lastColumn" type="number" optional="false">The index of the last row column of the merged cell region.</param>
+      <returns returnType="boolean">True if any part of specified region is a part of merged cell region; False otherwise.</returns>
+    </method>
+    <method name="item">
+      <description>Gets the merged cell region at the specified index.</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[index is less than zero or index is greater than or 
+    equal to <a href="ig.excel.WorksheetMergedCellsRegionCollection.html#methods:count">WorksheetMergedCellsRegionCollection.count</a>.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">The zero-based index of the merged cell region to get.</param>
+      <returns returnType="ig.excel.WorksheetMergedCellsRegion">The merged cell region at the specified index.</returns>
+    </method>
+    <method name="remove">
+      <description>Removes the specified merged cell region from the collection.</description>
+      <remarks><![CDATA[<p class="body">
+    When a merged cell region is removed, the top-left cell in the region will retain the region's value.
+    All other cells in the region will have a null value. In addition, all cells in the merged region will
+    have the region's cell format when it is removed.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="region" type="ig.excel.WorksheetMergedCellsRegion" optional="false">The merged cell region to remove from the collection.</param>
+      <returns returnType="boolean">True if the merged cell region was successfully removed; False if the merged cell region was not 
+    in the collection.</returns>
+    </method>
+    <method name="removeAt">
+      <description>Removes the merged cell region at the specified index from the collection.</description>
+      <remarks><![CDATA[<p class="body">
+    When a merged cell region is removed, the top-left cell in the region will retain the region's value.
+    All other cells in the region will have a null value. In addition, all cells in the merged region will
+    have the region's cell format when it is removed.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[index is less than zero or index is greater than or 
+    equal to <a href="ig.excel.WorksheetMergedCellsRegionCollection.html#methods:count">WorksheetMergedCellsRegionCollection.count</a>.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">The zero-based index of the merged cell region in the collection.</param>
+    </method>
+  </methods>
+</class>

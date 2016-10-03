@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.PageNumbering" version="" isEnum="true">
+  <overview>
+    <description>Represents the way pages are numbered when printed.</description>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="automatic" type="ig.excel.PageNumbering" isStatic="true" defValue="0">
+      <description>Pages are automatically numbered based on the style of the worksheet.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="useStartPageNumber" type="ig.excel.PageNumbering" isStatic="true" defValue="1">
+      <description>The starting page number specified is used for the first page, additional
+    pages receive a page number that it one greater than the previous page.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

@@ -1,0 +1,268 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.DataValidationRule" version="">
+  <overview>
+    <description>Base class for all data validations rules which can be applied to a cell.</description>
+    <seealsos>
+      <seealso type="ig.excel.Worksheet" method="dataValidationRules" overloadId="0" />
+      <seealso type="ig.excel.AnyValueDataValidationRule" />
+      <seealso type="ig.excel.ListDataValidationRule" />
+      <seealso type="ig.excel.CustomDataValidationRule" />
+      <seealso type="ig.excel.OneConstraintDataValidationRule" />
+      <seealso type="ig.excel.TwoConstraintDataValidationRule" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="clone">
+      <description>Creates a copy of this rule which can be applied to other worksheets.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="errorMessageDescription" overloadId="0">
+      <description>Gets the description which appears in the dialog box when an invalid value is applied to a cell
+    in Microsoft Excel.</description>
+      <remarks><![CDATA[<p class="body">
+    This value is only used when <a href="ig.excel.DataValidationRule.html#methods:showErrorMessageForInvalidValue.0">DataValidationRule.showErrorMessageForInvalidValue</a> is True.
+    </p>
+    <p class="note">
+    <b>Note:</b> the title cannot be more than 225 characters.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.DataValidationRule" method="errorMessageTitle" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">Occurs when the specified value is longer than 225 characters.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">The description to show the user or null to use a default error description.</returns>
+    </method>
+    <method name="errorMessageDescription" overloadId="1">
+      <description>Sets the description which appears in the dialog box when an invalid value is applied to a cell
+    in Microsoft Excel.</description>
+      <remarks><![CDATA[<p class="body">
+    This value is only used when <a href="ig.excel.DataValidationRule.html#methods:showErrorMessageForInvalidValue.0">DataValidationRule.showErrorMessageForInvalidValue</a> is True.
+    </p>
+    <p class="note">
+    <b>Note:</b> the title cannot be more than 225 characters.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.DataValidationRule" method="errorMessageTitle" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">Occurs when the specified value is longer than 225 characters.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+      </param>
+      <returns returnType="string">The description to show the user or null to use a default error description.</returns>
+    </method>
+    <method name="errorMessageTitle" overloadId="0">
+      <description>Gets the title which appears in the dialog box when an invalid value is applied to a cell
+    in Microsoft Excel.</description>
+      <remarks><![CDATA[<p class="body">
+    This value is only used when <a href="ig.excel.DataValidationRule.html#methods:showErrorMessageForInvalidValue.0">DataValidationRule.showErrorMessageForInvalidValue</a> is True.
+    </p>
+    <p class="note">
+    <b>Note:</b> the title cannot be more than 32 characters.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.DataValidationRule" method="errorMessageDescription" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">Occurs when the specified value is longer than 32 characters.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">The title to show the user or null to use a default error dialog title.</returns>
+    </method>
+    <method name="errorMessageTitle" overloadId="1">
+      <description>Sets the title which appears in the dialog box when an invalid value is applied to a cell
+    in Microsoft Excel.</description>
+      <remarks><![CDATA[<p class="body">
+    This value is only used when <a href="ig.excel.DataValidationRule.html#methods:showErrorMessageForInvalidValue.0">DataValidationRule.showErrorMessageForInvalidValue</a> is True.
+    </p>
+    <p class="note">
+    <b>Note:</b> the title cannot be more than 32 characters.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.DataValidationRule" method="errorMessageDescription" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">Occurs when the specified value is longer than 32 characters.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+      </param>
+      <returns returnType="string">The title to show the user or null to use a default error dialog title.</returns>
+    </method>
+    <method name="errorStyle" overloadId="0">
+      <description>Gets the value which indicates whether the value is allowed when it is invalid and which options are given to 
+    the user in the error dialog shown by Microsoft Excel.</description>
+      <remarks><![CDATA[<p class="body">
+    This value is only used when <a href="ig.excel.DataValidationRule.html#methods:showErrorMessageForInvalidValue.0">DataValidationRule.showErrorMessageForInvalidValue</a> is True.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.DataValidationRule" method="showErrorMessageForInvalidValue" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[Occurs when the value is not a member of the <a href="ig.excel.DataValidationErrorStyle.html">DataValidationErrorStyle</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="errorStyle" overloadId="1">
+      <description>Sets the value which indicates whether the value is allowed when it is invalid and which options are given to 
+    the user in the error dialog shown by Microsoft Excel.</description>
+      <remarks><![CDATA[<p class="body">
+    This value is only used when <a href="ig.excel.DataValidationRule.html#methods:showErrorMessageForInvalidValue.0">DataValidationRule.showErrorMessageForInvalidValue</a> is True.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.DataValidationRule" method="showErrorMessageForInvalidValue" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[Occurs when the value is not a member of the <a href="ig.excel.DataValidationErrorStyle.html">DataValidationErrorStyle</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.DataValidationErrorStyle" optional="false">
+      </param>
+    </method>
+    <method name="inputMessageDescription" overloadId="0">
+      <description>Gets the description in the tooltip which appears when the user selects the cell in Microsoft Excel.</description>
+      <remarks><![CDATA[<p class="body">
+    This value is only used when <a href="ig.excel.DataValidationRule.html#methods:showInputMessage.0">DataValidationRule.showInputMessage</a> is True.
+    </p>
+    <p class="note">
+    <b>Note:</b> the description cannot be more than 255 characters.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.DataValidationRule" method="inputMessageTitle" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">Occurs when the specified value is longer than 255 characters.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">The description to show the user in the tooltip.</returns>
+    </method>
+    <method name="inputMessageDescription" overloadId="1">
+      <description>Sets the description in the tooltip which appears when the user selects the cell in Microsoft Excel.</description>
+      <remarks><![CDATA[<p class="body">
+    This value is only used when <a href="ig.excel.DataValidationRule.html#methods:showInputMessage.0">DataValidationRule.showInputMessage</a> is True.
+    </p>
+    <p class="note">
+    <b>Note:</b> the description cannot be more than 255 characters.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.DataValidationRule" method="inputMessageTitle" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">Occurs when the specified value is longer than 255 characters.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+      </param>
+      <returns returnType="string">The description to show the user in the tooltip.</returns>
+    </method>
+    <method name="inputMessageTitle" overloadId="0">
+      <description>Gets the title in the tooltip which appears when the user selects the cell in Microsoft Excel.</description>
+      <remarks><![CDATA[<p class="body">
+    This value is only used when <a href="ig.excel.DataValidationRule.html#methods:showInputMessage.0">DataValidationRule.showInputMessage</a> is True.
+    </p>
+    <p class="note">
+    <b>Note:</b> the title cannot be more than 32 characters.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.DataValidationRule" method="inputMessageDescription" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">Occurs when the specified value is longer than 32 characters.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">The title to show the user in the tooltip.</returns>
+    </method>
+    <method name="inputMessageTitle" overloadId="1">
+      <description>Sets the title in the tooltip which appears when the user selects the cell in Microsoft Excel.</description>
+      <remarks><![CDATA[<p class="body">
+    This value is only used when <a href="ig.excel.DataValidationRule.html#methods:showInputMessage.0">DataValidationRule.showInputMessage</a> is True.
+    </p>
+    <p class="note">
+    <b>Note:</b> the title cannot be more than 32 characters.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.DataValidationRule" method="inputMessageDescription" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">Occurs when the specified value is longer than 32 characters.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+      </param>
+      <returns returnType="string">The title to show the user in the tooltip.</returns>
+    </method>
+    <method name="showErrorMessageForInvalidValue" overloadId="0">
+      <description>Gets the value which indicates whether the error dialog should appear in Microsoft Excel when invalid data 
+    is entered in the cell.</description>
+      <remarks><![CDATA[<p class="body">
+    When the value is False, invalid data can be entered into cells, but when the user chooses to subsequently circle 
+    invalid values in Microsoft Excel, the cell will be circled.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.DataValidationRule" method="errorMessageDescription" overloadId="0" />
+        <seealso type="ig.excel.DataValidationRule" method="errorMessageTitle" overloadId="0" />
+        <seealso type="ig.excel.DataValidationRule" method="errorStyle" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">True to show the error dialog for invalid cell data; False otherwise.</returns>
+    </method>
+    <method name="showErrorMessageForInvalidValue" overloadId="1">
+      <description>Sets the value which indicates whether the error dialog should appear in Microsoft Excel when invalid data 
+    is entered in the cell.</description>
+      <remarks><![CDATA[<p class="body">
+    When the value is False, invalid data can be entered into cells, but when the user chooses to subsequently circle 
+    invalid values in Microsoft Excel, the cell will be circled.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.DataValidationRule" method="errorMessageDescription" overloadId="0" />
+        <seealso type="ig.excel.DataValidationRule" method="errorMessageTitle" overloadId="0" />
+        <seealso type="ig.excel.DataValidationRule" method="errorStyle" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+      <returns returnType="boolean">True to show the error dialog for invalid cell data; False otherwise.</returns>
+    </method>
+    <method name="showInputMessage" overloadId="0">
+      <description>Gets the value which indicates whether to show the user an input prompt tooltip when the user selects 
+    the cell in Microsoft Excel.</description>
+      <remarks><![CDATA[<p class="body">
+    The input prompt will only be shown if this value is True and the <a href="ig.excel.DataValidationRule.html#methods:inputMessageDescription.0">DataValidationRule.inputMessageDescription</a> is not null.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.DataValidationRule" method="inputMessageDescription" overloadId="0" />
+        <seealso type="ig.excel.DataValidationRule" method="inputMessageTitle" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="showInputMessage" overloadId="1">
+      <description>Sets the value which indicates whether to show the user an input prompt tooltip when the user selects 
+    the cell in Microsoft Excel.</description>
+      <remarks><![CDATA[<p class="body">
+    The input prompt will only be shown if this value is True and the <a href="ig.excel.DataValidationRule.html#methods:inputMessageDescription.0">DataValidationRule.inputMessageDescription</a> is not null.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.DataValidationRule" method="inputMessageDescription" overloadId="0" />
+        <seealso type="ig.excel.DataValidationRule" method="inputMessageTitle" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+    </method>
+  </methods>
+</class>

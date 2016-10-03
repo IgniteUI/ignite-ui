@@ -1,0 +1,3220 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<widget name="ui.igTreeGrid" version="16.1.20161.156">
+  <overview>
+    <description>
+      <![CDATA[
+        <p>igTreeGrid™ は、ツリーおよび表のデータを単一のコントロールに結合し、階層データを表示します。igTreeGrid で階層データは各行に同じ列を使用して描画され、ユーザーが子データを展開するか、縮小できます。</p>
+        <p>igTreeGrid は igGrid コントロールを継承するため、igGrid の複数の機能も提供します。階層データに合わせるために機能 (フィルター、ページングなど) の実装は異なる可能性があります。</p>
+        <p>ツリー グリッドは構成可能な展開インジケーターを提供します。最初のデータ列またはスタンドアロン列に描画できます。展開インジケーターは、カスタム視覚化のために別のルック アンド フィールでもカスタマイズできます(ファイル エクスプローラーのサンプルを参照)。</p>
+        <p><strong>注:</strong> igTreeGrid は、igGrid のすべてのオプション、イベント、およびメソッドを使用するスタンドアロン コントロールです。</p>
+        <p>以下のコード スニペットは、igTreeGrid コントロールを初期化する方法を示します。</p>
+        <p>
+            <a href="http://jp.igniteui.com/help/igtreegrid-overview" target="_blank">この API を使用して作業を開始するための情報はここをクリックしてください</a>。igGrid コントロールの必要なスクリプトおよびテーマを参照する方法については、
+            <a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">「Ignite UI で JavaScript リソースを使用する」</a>および<a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">「Ignite UI のスタイル設定とテーマ」</a>を参照してください。
+        </p>
+      ]]></description>
+    <screenshot src="images/igTreeGrid.png" />
+    <codeSamples>
+                 <![CDATA[
+          <!doctype html>
+          <html>
+          <head>
+              <!-- Infragistics Combined CSS -->
+              <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+              <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+
+              <!-- jQuery Core -->
+              <script src="js/jquery.js" type="text/javascript"></script>
+
+              <!-- jQuery UI -->
+              <script src="js/jquery-ui.js" type="text/javascript"></script>
+
+              <!-- Infragistics Combined Scripts -->
+              <script src="js/infragistics.core.js" type="text/javascript"></script>
+              <script src="js/infragistics.lob.js" type="text/javascript"></script>
+
+              <script type="text/javascript">
+                  var employees = [
+                      { "employeeId": 0, "supervisorId": -1, "firstName": "Andrew", "lastName": "Fuller", "Category": { "ID": 0, "Name": "Name0", "Active": true, "Date": "\/Date(1059660800000)\/" } },
+                      { "employeeId": 1, "supervisorId": -1, "firstName": "Jonathan", "lastName": "Smith", "Category": { "ID": 1, "Name": "Name1", "Active": false, "Date": "\/Date(1159660800000)\/" } },
+                      { "employeeId": 2, "supervisorId": -1, "firstName": "Nancy", "lastName": "Davolio", "Category": { "ID": 2, "Name": "Name2", "Active": false, "Date": "\/Date(1252660800000)\/" } },
+                      { "employeeId": 3, "supervisorId": -1, "firstName": "Steven", "lastName": "Buchanan", "Category": { "ID": 0, "Name": "Name", "Active": true, "Date": "\/Date(1349660800000)\/" } },
+
+                      // Andrew Fuller's direct reports
+                      { "employeeId": 4, "supervisorId": 0, "firstName": "Janet", "lastName": "Leverling", "Category": { "ID": 1, "Name": "Name1", "Active": true, "Date": "\/Date(1619660800000)\/" } },
+                      { "employeeId": 5, "supervisorId": 0, "firstName": "Laura", "lastName": "Callahan", "Category": { "ID": 3, "Name": "Name3", "Active": false, "Date": "\/Date(1009660800000)\/" } },
+                      { "employeeId": 6, "supervisorId": 0, "firstName": "Margaret", "lastName": "Peacock", "Category": { "ID": 5, "Name": "Name5", "Active": false, "Date": "\/Date(1859660800000)\/" } },
+                      { "employeeId": 7, "supervisorId": 0, "firstName": "Michael", "lastName": "Suyama", "Category": { "ID": 1, "Name": "Name1", "Active": false, "Date": "\/Date(1059660800000)\/" } },
+
+                      // Janet Leverling's direct reports
+                      { "employeeId": 8, "supervisorId": 4, "firstName": "Anne", "lastName": "Dodsworth", "Category": { "ID": 5, "Name": "Name5", "Active": false, "Date": "\/Date(1959660800000)\/" } },
+                      { "employeeId": 9, "supervisorId": 4, "firstName": "Danielle", "lastName": "Davis", "Category": { "ID": 2, "Name": "Name2", "Active": false, "Date": "\/Date(1659660800000)\/" } },
+                      { "employeeId": 10, "supervisorId": 4, "firstName": "Robert", "lastName": "King", "Category": { "ID": 8, "Name": "Name8", "Active": false, "Date": "\/Date(1159660800000)\/" } },
+
+                      // Nancy Davolio's direct reports
+                      { "employeeId": 11, "supervisorId": 2, "firstName": "Peter", "lastName": "Lewis", "Category": { "ID": 4, "Name": "Name4", "Active": false, "Date": "\/Date(1359660800000)\/" } },
+                      { "employeeId": 12, "supervisorId": 2, "firstName": "Ryder", "lastName": "Zenaida", "Category": { "ID": 4, "Name": "Name4", "Active": false, "Date": "\/Date(1128124800000)\/" } },
+                      { "employeeId": 13, "supervisorId": 2, "firstName": "Wang", "lastName": "Mercedes", "Category": { "ID": 0, "Name": "Name0", "Active": false, "Date": "\/Date(694224000000)\/" } },
+
+                      // Steve Buchanan's direct reports
+                      { "employeeId": 14, "supervisorId": 3, "firstName": "Theodore", "lastName": "Zia", "Category": { "ID": 9, "Name": "Name9", "Active": false, "Date": "\/Date(1859660800000)\/" } },
+                      { "employeeId": 15, "supervisorId": 3, "firstName": "Lacota", "lastName": "Mufutau", "Category": { "ID": 7, "Name": "Name7", "Active": false, "Date": "\/Date(1659660800000)\/" } },
+
+                      // Lacota Mufutau's direct reports
+                      { "employeeId": 16, "supervisorId": 15, "firstName": "Jin", "lastName": "Elliott", "Category": { "ID": 1, "Name": "Name1", "Active": false, "Date": "\/Date(970358400000)\/" } },
+                      { "employeeId": 17, "supervisorId": 15, "firstName": "Armand", "lastName": "Ross", "Category": { "ID": 7, "Name": "Name7", "Active": false, "Date": "\/Date(1009660800000)\/" } },
+                      { "employeeId": 18, "supervisorId": 15, "firstName": "Dane", "lastName": "Rodriquez", "Category": { "ID": 3, "Name": "Name3", "Active": false, "Date": "\/Date(1059660800000)\/" } },
+
+                      // Dane Rodriquez's direct reports
+                      { "employeeId": 19, "supervisorId": 18, "firstName": "Declan", "lastName": "Lester", "Category": { "ID": 9, "Name": "Name9", "Active": false, "Date": "\/Date(1210204800000)\/" } },
+                      { "employeeId": 20, "supervisorId": 18, "firstName": "Bernard", "lastName": "Jarvis", "Category": { "ID": 2, "Name": "Name2", "Active": false, "Date": "\/Date(1009660800000)\/" } },
+
+                      // Bernard Jarvis' direct report
+                      { "employeeId": 21, "supervisorId": 20, "firstName": "Jeremy", "lastName": "Donaldson", "Category": { "ID": 8, "Name": "Name8", "Active": false, "Date": "\/Date(1459660800000)\/" } }
+                  ];
+
+                 $(function () {
+                     $("#treegrid").igTreeGrid({
+                         dataSource: employees,
+                         primaryKey: "employeeId",
+                         foreignKey: "supervisorId",
+                         autoGenerateColumns: false,
+                         columns: [
+                             { headerText: "ID", key: "employeeId", width: "150px", dataType: "number" },
+                             { headerText: "First", key: "firstName", width: "150px", dataType: "string" },
+                             { headerText: "Last", key: "lastName", width: "150px", dataType: "string" }
+                         ]
+                     });
+                 });
+              </script>
+          </head>
+          <body>
+              <div id="treegrid"></div>
+          </body>
+          </html>
+      ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      <link title="概要" src="http://jp.igniteui.com/tree-grid/overview" />
+      <link title="JSON のバインド" src="http://jp.igniteui.com/tree-grid/json-binding" />
+      <link title="ファイル エクスプローラー" src="http://jp.igniteui.com/tree-grid/file-explorer" />
+      <link title="貸借対照表" src="http://jp.igniteui.com/tree-grid/balance-sheet" />
+      <link title="ASP.NET MVC ヘルパー" src="http://jp.igniteui.com/tree-grid/aspnet-mvc-helper" />
+      <link title="リモート機能" src="http://jp.igniteui.com/tree-grid/remote-features" />
+      <link title="ロード オン デマンド" src="http://jp.igniteui.com/tree-grid/load-on-demand" />
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      <link title="igTreeGrid の概要" src="http://jp.igniteui.com/help/igtreegrid-overview" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.7.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.datasource.js</dependency>
+    <dependency>infragistics.ui.shared.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.ui.grid.framework.js</dependency>
+  </dependencies>
+  <options>
+    <option name="adjustVirtualHeights" type="bool" defValue="false" inherited="true">
+      <description>このオプションが true に設定した場合、グリッド行の高さがに行の平均の高さと表示バーチャル レコードに基づいて自動的に計算されます。行の平均の高さを指定されていない場合、ランタイムで自動的に計算されます。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Initialize
+        $(".selector").igTreeGrid({
+            adjustVirtualHeights : true
+        });
+
+        //Get
+        var virtualHeights = $(".selector").igTreeGrid("option", "adjustVirtualHeights");
+      ]]>
+      </codeSamples>
+    </option>
+    <option name="aggregateTransactions" type="bool" defValue="false" inherited="true">
+      <description>true に設定した場合、次の動作を実行します:<![CDATA[<br/>]]>				新しい行が追加された後に削除された場合、トランザクションはログに追加されません。 <![CDATA[<br/>]]>				新しい行を追加し、編集した後に削除された場合、トランザクションはログに追加されません。<![CDATA[<br/>]]>				行または特定のセルに複数の編集を実行すると、単一のトランザクションになります。<![CDATA[<br/>]]>				注: このオプションは、autoCommit が false に設定される場合のみに適用されます。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Initialize
+        $(".selector").igTreeGrid({
+            aggregateTransactions : true
+        });
+        
+        //Get
+        var aggregateTransactions = $(".selector").igTreeGrid("option", "aggregateTransactions");
+      ]]>
+      </codeSamples>
+    </option>
+    <option name="alternateRowStyles" type="bool" defValue="true" inherited="true">
+      <description>交互行スタイル (奇数行と偶数行で異なるスタイルになる) のレンダリングを有効または無効にします。カスタムの jQuery テンプレートが設定されている場合、これは効果がなく、テンプレート コンテンツ内で行の CSS を手作業で調整する必要があることに注意してください。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Initialize
+        $(".selector").igTreeGrid({
+            alternateRowStyles : true;
+        });
+
+        //Get
+        var rowAltStyles = $(".selector").igTreeGrid("option", "alternateRowStyles");
+      ]]>
+      </codeSamples>
+    </option>
+    <option name="autoAdjustHeight" type="bool" defValue="true" inherited="true">
+      <description>autoAdjustHeight は false に設定される場合、options.height はスクロール コンテナーのみに設定されます。ページング フッター、フィルター行、ヘッダーなどのすべての他の UI 要素は高さを追加します。グリッドの合計高さはこの値より大きくなります。スクロール コンテナー (コンテンツ領域) の高さは動的に計算されません。このオプションを false に設定すると、大きいデータ セット (&gt; 1000 行の描画、仮想化が無効) の最初の描画パフォーマンスを向上します。offsetHeight などの DOM プロパティにアクセスすると、ブラウザーはリフローしません。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Initialize
+        $(".selector").igTreeGrid({
+            autoAdjustHeight : true
+        });
+
+        //Get
+        var adjustHeight = $(".selector").igTreeGrid("option", "autoAdjustHeight");
+      ]]>
+      </codeSamples>
+    </option>
+    <option name="autoCommit" type="bool" defValue="false" inherited="true">
+      <description>行またはセルを編集すると、トランザクションを自動的にコミットします。</description>
+      <codeSamples>
+        <![CDATA[
+      //Initialize
+        $(".selector").igTreeGrid({
+            autoCommit : true
+        });
+
+        //Get
+        var commit = $(".selector").igTreeGrid("option", "autoCommit");
+      ]]>
+      </codeSamples>
+    </option>
+    <option name="autofitLastColumn" type="bool" defValue="true" inherited="true">
+      <description>autofitLastColumn が true ですべての列の幅が指定されていて、合計幅がグリッド幅より小さい場合、最後の列幅がグリッドにフィットするよう自動的に調整されます。</description>
+      <codeSamples>
+        <![CDATA[ 
+      //Initialize
+        $(".selector").igTreeGrid({
+            autofitLastColumn : true
+        });
+     
+        //Get
+        var autoFit = $(".selector").igTreeGrid("option", "autofitLastColumn");
+      ]]>
+      </codeSamples>
+    </option>
+    <option name="autoFormat" type="enumeration" defValue="date" inherited="true">
+      <choices>
+        <choice name="date" type="string">
+          <description>日付列のみ書式設定します。</description>
+        </choice>
+        <choice name="number" type="string">
+          <description>数値列のみ書式設定します。</description>
+        </choice>
+        <choice name="dateandnumber" type="string">
+          <description>
+            日付列および数値列を書式設定します。
+          </description>
+        </choice>
+        <choice name="true" type="bool">
+          <description>日付列および数値列を書式設定します。</description>
+        </choice>
+        <choice name="false" type="bool">
+          <description>自動書式設定を無効にします。</description>
+        </choice>
+      </choices>
+      <description>数値列および日付列のセルの自動書式設定テキストを取得または設定します。数値および日付の書式パターンおよびルールは $.ig.regional.defaults オブジェクトで定義されます。日付書式は、Date 列のみです。</description>
+      <codeSamples>
+        <![CDATA[
+        //Initialize
+        $(".selector").igTreeGrid({
+            autoFormat : "number"
+        });
+
+        //Get
+        var autoFormat = $(".selector").igTreeGrid("option", "autoFormat");
+      ]]>
+      </codeSamples>
+    </option>
+    <option name="autoGenerateColumns" type="bool" defValue="true" inherited="true">
+      <description>列コレクションが定義されず、autoGenerateColumns が True に設定されている場合、列はデータ ソースから推測されます。 autoGenerateColumns が明示的に設定されずに、columns に 1 つ以上の列が定義される場合、autoGenerateColumns は自動的に false に設定されます。</description>
+      <codeSamples>
+        <![CDATA[ 
+        //Initialize
+        $(".selector").igTreeGrid({
+            autoGenerateColumns : false
+        });
+
+        //Get
+        var autoCols = $(".selector").igTreeGrid("option", "autoGenerateColumns");
+      ]]>
+      </codeSamples>
+    </option>
+    <option name="avgColumnWidth" type="enumeration" defValue="null" inherited="true">
+      <choices>
+        <type name="string">
+          <description>平均列幅はピクセル (25px) で設定できます。</description>
+        </type>
+        <type name="number">
+          <description>平均列幅は数値 (25) として設定できます。</description>
+        </type>
+      </choices>
+      <description>仮想化に使用します。これは列幅の平均値 (ピクセル単位) です。</description>
+      <codeSamples>
+        <![CDATA[ 
+      //Initialize
+        $(".selector").igTreeGrid({
+            avgColumnWidth : 100
+        });
+
+        //Get
+        var width = $(".selector").igTreeGrid("option", "avgColumnWidth");
+      ]]>
+      </codeSamples>
+    </option>
+    <option name="avgRowHeight" type="enumeration" defValue="25" inherited="true">
+      <choices>
+        <type name="string">
+          <description>平均行幅はピクセル (25px) で設定できます。</description>
+        </type>
+        <type name="number">
+          <description>平均行幅は数値 (25) として設定できます。</description>
+        </type>
+      </choices>
+      <description>これは列幅の平均値 (デフォルトでピクセル単位) であり、行数を計算し、エンドユーザーがスクロールするときにどれを描画するかを求めるために使用します。また、すべての行の高さは自動的にこの値に等しくなります。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Initialize
+        $(".selector").igTreeGrid({
+            avgRowHeight : 25
+        });
+
+        //Get
+        var height = $(".selector").igTreeGrid("option", "avgRowHeight");
+      ]]>
+      </codeSamples>
+    </option>
+    <option name="caption" type="string" defValue="null" inherited="true">
+      <description>グリッド ヘッダーの上に表示されるキャプション テキスト。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Initialize
+        $(".selector").igTreeGrid({
+            caption : "Sales Data"
+        });
+
+        //Get
+        var caption = $(".selector").igTreeGrid("option", "caption");
+
+        //Set
+        $(".selector").igTreeGrid("option", "caption", "Sales Data");  
+      ]]>
+      </codeSamples>
+    </option>
+    <option name="childDataKey" type="string" defValue="childData">
+      <description>階層データ ソースの子データの配列のプロパティ名。</description>
+      <codeSamples>
+        <![CDATA[ 
+      //Initialize
+        $(".selector").igTreeGrid({
+        childDataKey: "products"
+        });
+        
+        //Get
+        var childDataKey = $(".selector").igTreeGrid("option", "childDataKey");
+
+        //Set
+        $(".selector").igTreeGrid("option", "childDataKey", "Sales Data"); 
+      ]]>
+      </codeSamples>
+    </option>
+    <option name="collapseTooltipText" type="string" defValue="">
+      <description>縮小インジケーター ツールチップ テキストを指定します。</description>
+      <codeSamples>
+        <![CDATA[ 
+      //Initialize
+      $(".selector").igTreeGrid({
+      collapseTooltip : "Click here to collapse the row"
+      });
+ 
+       //Get
+       var collapseTooltip = $(".selector").igTreeGrid("option", "collapseTooltipText");
+      ]]>
+      </codeSamples>
+    </option>
+    <option name="columns" type="array" elementType="object" defValue="[]" inherited="true">
+      <description>列オブジェクトの配列。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Initialize
+        $(".selector").igTreeGrid({
+            autoGenerateColumns: false,
+            columns: [
+                { headerText: "Product ID", key: "ProductID", dataType: "number" },
+                { headerText: "Product Name", key: "Name", dataType: "string" },
+                { headerText: "ProductNumber", key: "ProductNumber", dataType: "string" },
+                { headerText: "Color", key: "Color", dataType: "string" },
+                { headerText: "StandardCost", key: "StandardCost", dataType: "number" },
+            ]            
+        });
+        
+        //Get
+        var cols = $(".selector").igTreeGrid("option", "columns");
+      ]]>
+      </codeSamples>
+      <children>
+        <option name="colSpan" type="number" defValue="1">
+          <description>複数行レイアウト構成でセルの colSpan を指定します。colSpan 0 はサポートされていないため、グリッドにより 1 に変更されます。</description>
+          <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igTreeGrid({
+            autoGenerateColumns: false,
+            columns: [
+                { headerText: "Product ID", key: "ProductID", dataType: "number" },
+                { headerText: "Product Name", key: "Name", dataType: "string", colSpan: 2 },
+                { headerText: "ProductNumber", key: "ProductNumber", dataType: "string" },
+                { headerText: "Color", key: "Color", dataType: "string" },
+                { headerText: "StandardCost", key: "StandardCost", dataType: "number", colSpan: 2 },
+            ]            
+        });
+        
+        //Get
+        var colSpan = $(".selector").igTreeGrid("option", "columns")[0].colSpan;
+          ]]></codeSamples>
+        </option>
+        <option name="columnCssClass" type="string" defValue="null">
+          <description>この列のデータ セルに適用される CSS クラスのスペースで分割されたリスト。</description>
+          <codeSamples>
+            <![CDATA[ 
+            <style>
+              .colStyle {
+                 background-color:red;
+              }
+    </style>
+            
+           $(".selector").igTreeGrid({
+            autoGenerateColumns: false,
+            columns: [
+                { headerText: "Product ID", key: "ProductID", dataType: "number", columnCssClass: "colStyle" },
+                { headerText: "Product Name", key: "Name", dataType: "string" },
+                { headerText: "ProductNumber", key: "ProductNumber", dataType: "string" },
+                { headerText: "Color", key: "Color", dataType: "string" },
+                { headerText: "StandardCost", key: "StandardCost", dataType: "number" },
+            ]            
+        });
+        //Get
+        var colCssClass =  $(".selector").igTreeGrid("option", "columns")[0].columnCssClass;
+          ]]>
+          </codeSamples>
+        </option>
+        <option name="columnIndex" type="number" defValue="null">
+          <description>複数行レイアウト構成でセルの列インデックスを指定します。複数行レイアウト モードを有効にするには、すべての列にこのプロパティを設定する必要があります。</description>
+          <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igTreeGrid({
+            autoGenerateColumns: false,
+            columns: [
+                { headerText: "Product ID", key: "ProductID", dataType: "number", rowIndex: 0, columnIndex: 0 },
+                { headerText: "Product Name", key: "Name", dataType: "string", rowIndex: 0, columnIndex: 1, colSpan: 3 },
+                { headerText: "ProductNumber", key: "ProductNumber", dataType: "string", rowIndex: 1, columnIndex: 0 },
+                { headerText: "Color", key: "Color", dataType: "string", rowIndex: 1, columnIndex: 1 },
+                { headerText: "StandardCost", key: "StandardCost", dataType: "number", rowIndex: 1, columnIndex: 2, colSpan: 2 },
+            ]            
+        });
+        
+        //Get
+        var colIndex = $(".selector").igTreeGrid("option", "columns")[0].columnIndex;
+          ]]></codeSamples>
+        </option>
+        <option name="dataType" type="enumeration" defValue="string">
+          <choices>
+            <type name="string">
+              <description>
+              </description>
+            </type>
+            <type name="number">
+              <description>
+              </description>
+            </type>
+            <type name="bool">
+              <description>
+              </description>
+            </type>
+            <type name="date">
+              <description>
+              </description>
+            </type>
+            <type name="object">
+              <description>
+              </description>
+            </type>
+          </choices>
+          <description>列セル値のデータ型。string、number、bool、date、または object。</description>
+          <codeSamples>
+            <![CDATA[ 
+            
+            
+          //Initialize
+           $(".selector").igTreeGrid({
+           autoGenerateColumns: false,
+           columns: [
+               { headerText: "Product ID", key: "ProductID", dataType: "number" },
+               { headerText: "Product Name", key: "Name", dataType: "string" },
+               { headerText: "Production Date", key: "ProductionDate", dataType: "date" },
+          ]            
+          });
+        
+        //Get
+      var cols = $(".selector").igTreeGrid("option", "columns");
+      var productIdDataType = cols[0].dataType;
+          ]]>
+          </codeSamples>
+        </option>
+        <option name="format" type="string" defValue="null">
+          <description>列のセルの書式を取得または設定します。デフォルト値は null です。<![CDATA[<br/>]]>						dataType が "date" の場合、次の書式がサポートされます。"date", "dateLong", "dateTime", "time", "timeLong", "MM/dd/yyyy", "MMM-d, yy, h:mm:ss tt", "dddd d MMM" など。<![CDATA[<br/>]]>						dataType が "number" の場合、次の書式がサポートされます。 "number", "currency", "percent", "int", "double", "0.00", "#.0####", "0", "#.#######", etc.<![CDATA[<br/>]]>						dataType が "double" の場合、次の書式がサポートされます。値は数値と類似しますが、10 進数の最大数があります。<![CDATA[<br/>]]>						数値および日付の書式パターンおよびルールは $.ig.regional.defaults オブジェクトで定義されます。<![CDATA[<br/>]]>						dataType が "string" または設定されていない場合、可能性のある書式は "{0}" フラグの代用で描画されます。たとえば、書式が Name: {0} に設定されていて、セル値が  Bob の場合、値は Name: Bob として表示されます。<![CDATA[<br/>]]>						値が checkbox に設定される場合、igGrid の renderCheckboxes オプションを無視し、チェックボックスが常に使用されます。列の dataType オプションが bool に設定される場合のみに影響します。</description>
+          <codeSamples>
+            <![CDATA[ 
+           //Initialize
+        $(".selector").igTreeGrid({
+            autoGenerateColumns: false,
+            columns: [
+                { headerText: "Product ID", key: "ProductID", dataType: "number", format: "number" },
+                { headerText: "Production Date", key: "ProductionDate", dataType: "date", format: "ddd, MMM-d-yy HH:mm" },
+            ]            
+        });
+        //Get
+        var cols = $(".selector").igTreeGrid("option", "columns");
+        var productIdFormat = cols[0].format;
+          ]]>
+          </codeSamples>
+        </option>
+        <option name="formatter" type="enumeration" defValue="null">
+          <choices>
+            <choice name="string" type="string">
+              <description>書式設定で使用される文字列。</description>
+            </choice>
+            <choice name="function" type="function">
+              <description>セル値を書式設定するために使用される関数。関数は値を受け付けます。</description>
+            </choice>
+          </choices>
+          <description>セル値を書式設定するために使用される関数 (文字列または関数) への参照。関数は値を取得して、新しく書式設定された値を返します。</description>
+          <codeSamples>
+            <![CDATA[ 
+           //Initialize
+        $(".selector").igTreeGrid({
+            autoGenerateColumns: false,
+            columns: [
+                { headerText: "In production", key: "InProduction", formatter: function(val) {return (val === 1)? "Yes" : "No";} }
+            ]            
+        });
+    
+        //Get
+        var cols = $(".selector").igTreeGrid("option", "columns");
+        var inProductionFormatter = cols[0].formatter;
+          ]]>
+          </codeSamples>
+        </option>
+        <option name="formula" type="enumeration" defValue="null">
+          <choices>
+            <choice name="string" type="string">
+              <description>JavaScript 関数の名前。</description>
+            </choice>
+            <choice name="function" type="function">
+              <description>JavaScript 関数への参照。</description>
+            </choice>
+          </choices>
+          <description>列が非バインドされる場合、同じ行の他のセル値に基づいて値を計算する javascript 関数の名前または参照。</description>
+          <codeSamples>
+            <![CDATA[
+            <script type="text/javascript">
+          function CalculateTotal(data, grid) {
+              return data["UnitPrice"] * data["UnitsInStock"];
+          }
+        </script>
+            
+           //Initialize
+        $(".selector").igTreeGrid({
+            autoGenerateColumns: false,
+            columns: [
+                { headerText: "Total", key: "TotalUC", unbound: true,  formula:"CalculateTotal"  }
+            ]            
+        });
+    
+        //Get
+        var totalUC = $('.selector').igTreeGrid('getUnboundColumnByKey', 'TotalUC'); 
+        var totalFormula = totalUC.formula;
+          ]]>
+          </codeSamples>
+        </option>
+        <option name="group" type="array" elementType="object" defValue="[]">
+          <description>その他の列定義の配列。列がプロパティ グループを持つ場合、グリッドは複数列ヘッダーを含みます。</description>
+          <codeSamples>
+            <![CDATA[ 
+           //Initialize
+                $(".selector").igTreeGrid({
+                    columns: [                  
+                    { headerText: "Product Data", key: "ProductData", group: [
+                        { headerText: "Product Name", key: "Name", dataType: "string" },
+                        { headerText: "Product Number", key: "ProductNumber", dataType: "string" }
+                    ]}
+                ],
+                features:[
+                    {
+                        name: "MultiColumnHeaders"
+                    }
+                ],
+                width: "500px"     
+                });
+
+                 //Get
+                 //getMultiColumnHeaders method returns multicolumn headers array. if there aren't multicolumn headers returns undefined.
+                 var columns = $(".selector").igTreeGridMultiColumnHeaders("getMultiColumnHeaders");
+                 var group = columns[0].group;
+          ]]>
+          </codeSamples>
+        </option>
+        <option name="groupOptions" type="object" defValue="{}">
+          <description>縮小可能な列 <![CDATA[<a href="ui.iggrid#options:columns.group" target="_blank">group</a>]]> を構成するオプション。 </description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+          <children>
+            <option name="allowGroupCollapsing" type="bool" defValue="false">
+              <description>列ヘッダーに展開インジケーターを表示するかどうかを設定します。</description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+            </option>
+            <option name="expanded" type="bool" defValue="true">
+              <description>グループが展開または縮小されるかどうかを設定します。allowGroupCollapsing が true に設定された場合のみ適用します。</description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+            </option>
+            <option name="hidden" type="enumeration" defValue="never">
+              <choices>
+                <choice name="never" type="string">
+                  <description>グループを非表示にしません。</description>
+                </choice>
+                <choice name="always" type="string">
+                  <description>グループを常に非表示にします。</description>
+                </choice>
+                <choice name="parentcollapsed" type="string">
+                  <description>親グループが縮小されるときにグループを非表示にします。</description>
+                </choice>
+                <choice name="parentexpanded" type="string">
+                  <description>親グループが展開されるときにグループを非表示にします。</description>
+                </choice>
+              </choices>
+              <description>グループが非表示にされる条件を設定します。allowGroupCollapsing が true に設定された場合のみ適用します。</description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+            </option>
+          </children>
+        </option>
+        <option name="headerCssClass" type="string" defValue="null">
+          <description>この列のヘッダー セルに適用される CSS クラスのスペースで分割されたリスト。</description>
+          <codeSamples>
+            <![CDATA[ 
+          <style>
+              .colStyle {
+                 background-color:red;
+              }
+    </style>
+            
+           $(".selector").igTreeGrid({
+            autoGenerateColumns: false,
+            columns: [
+                { headerText: "Product ID", key: "ProductID", dataType: "number", columnCssClass: "colStyle" },
+                { headerText: "Product Name", key: "Name", dataType: "string" },
+                { headerText: "ProductNumber", key: "ProductNumber", dataType: "string" },
+                { headerText: "Color", key: "Color", dataType: "string" },
+                { headerText: "StandardCost", key: "StandardCost", dataType: "number" },
+            ]            
+        });
+        //Get
+        var colCssClass =  $(".selector").igTreeGrid("option", "columns")[0].columnCssClass;
+          ]]>
+          </codeSamples>
+        </option>
+        <option name="headerText" type="string" defValue="null">
+          <description>列ヘッダー テキスト。</description>
+          <codeSamples>
+            <![CDATA[ 
+           //Initialize
+        $(".selector").igTreeGrid({
+            autoGenerateColumns: false,
+            columns: [
+                { headerText: "Product Name", key: "Name", dataType: "string" },
+            ]            
+        });
+    
+        //Get
+        var cols = $(".selector").igTreeGrid("option", "columns");
+        var productNameHeaderText = cols[0].headerText;
+          ]]>
+          </codeSamples>
+        </option>
+        <option name="hidden" type="bool" defValue="false">
+          <description>列の初期表示状態 (表示/非表示)。非表示機能が有効ではなくても列を非表示にすることができますが、非表示にするための UI はありません。非表示機能のオプションで列を非表示として定義することもでき、これらの定義が優先されます。</description>
+          <codeSamples>
+            <![CDATA[ 
+          //Initialize
+        $('.selector').igTreeGrid({
+            autoGenerateColumns: false,
+            columns: [
+                { headerText: "Product Name", key: "Name", dataType: "string", hidden: true },
+            ]            
+        });
+    
+        //Get
+        var cols = $('.selector').igTreeGrid('option', 'columns');
+        var productNameHidden = cols[0].hidden;
+          ]]>
+          </codeSamples>
+        </option>
+        <option name="key" type="string" defValue="null">
+          <description>列キー (列がバインドされるデータ ソースのプロパティ)。</description>
+          <codeSamples>
+            <![CDATA[ 
+          //Initialize
+        $(".selector").igTreeGrid({
+            autoGenerateColumns: false,
+            columns: [
+                { headerText: "Product Name", key: "Name", dataType: "string" },
+            ]            
+        });
+
+        //Get
+        var cols = $(".selector").igTreeGrid("option", "columns");
+        var productNameKey = cols[0].key;
+          ]]>
+          </codeSamples>
+        </option>
+        <option name="mapper" type="enumeration" defValue="null">
+          <choices>
+            <choice name="string" type="string">
+              <description>マッパー関数の名前。</description>
+            </choice>
+            <choice name="function" type="function">
+              <description>マッパー関数への参照。</description>
+            </choice>
+          </choices>
+          <description>このオプションは、dataType="object" の列のみ適用できます。戻り値がこのフィールドに関連するすべてのデータ操作で使用されるデータ レコードからの複合データ抽出のために使用される関数 (文字列または関数) への参照。</description>
+          <codeSamples>
+            <![CDATA[ 
+            //Initialize
+                $(".selector").igTreeGrid({
+                    columns: [
+                             { headerText: "ID", key: "employeeId", width: "150px", dataType: "number" },
+                             { headerText: "First", key: "firstName", width: "150px", dataType: "string" },
+                             { headerText: "Last", key: "lastName", width: "150px", dataType: "string" },
+                             {
+                              headerText: "Category", key: "Category", dataType: "object", 
+                                mapper: function (record) {
+                                  return record.Category.Name;
+                                }
+
+                             }
+                         ]    
+                });
+
+                 //Get
+                  var cols = $(".selector").igTreeGrid("option", "columns");
+                  var categoryMapper = cols[3].mapper;
+          ]]>
+          </codeSamples>
+        </option>
+        <option name="navigationIndex" type="number" defValue="null">
+          <description>複数行レイアウトを持つグリッドでセルが編集モードにある場合、TAB シーケンスでセルのナビゲーション インデックスを指定します。それ以外の場合に結果がありません。 <![CDATA[<a href="http://jp.igniteui.com/help/iggrid-multirowlayout" target="_blank">ここに複数行レイアウト機能の詳細を参照できます。</a>]]></description>
+          <codeSamples>
+            <![CDATA[ 
+					//Initialize
+					$(".selector").igGrid({
+						autoGenerateColumns: false,
+						columns: [
+							{ headerText: "Product ID", key: "ProductID", dataType: "number", rowIndex: 0, columnIndex: 0 },
+							{ headerText: "Product Name", key: "Name", dataType: "string", rowIndex: 0, columnIndex: 1, colSpan: 3, navigationIndex: 1 },
+							{ headerText: "ProductNumber", key: "ProductNumber", dataType: "string", rowIndex: 1, columnIndex: 0, navigationIndex: 2 },
+							{ headerText: "Color", key: "Color", dataType: "string", rowIndex: 1, columnIndex: 1, navigationIndex: 4 },
+							{ headerText: "StandardCost", key: "StandardCost", dataType: "number", rowIndex: 1, columnIndex: 2, colSpan: 2, navigationIndex: 3 }
+						]
+					});
+					//Get
+					var colIndex = $(".selector").igGrid("option", "columns")[1].navigationIndex;
+					 ]]>
+          </codeSamples>
+        </option>
+        <option name="rowIndex" type="number" defValue="null">
+          <description>複数行レイアウト構成でセルの行インデックスを指定します。複数行レイアウト モードを有効にするには、すべての列にこのプロパティを設定する必要があります。</description>
+          <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igTreeGrid({
+            autoGenerateColumns: false,
+            columns: [
+                { headerText: "Product ID", key: "ProductID", dataType: "number", rowIndex: 0, columnIndex: 0 },
+                { headerText: "Product Name", key: "Name", dataType: "string", rowIndex: 0, columnIndex: 1, colSpan: 3 },
+                { headerText: "ProductNumber", key: "ProductNumber", dataType: "string", rowIndex: 1, columnIndex: 0 },
+                { headerText: "Color", key: "Color", dataType: "string", rowIndex: 1, columnIndex: 1 },
+                { headerText: "StandardCost", key: "StandardCost", dataType: "number", rowIndex: 1, columnIndex: 2, colSpan: 2 },
+            ]            
+        });
+        
+        //Get
+        var rowIndex = $(".selector").igTreeGrid("option", "columns")[0].rowIndex;
+          ]]></codeSamples>
+        </option>
+        <option name="rowspan" type="number" defValue="0">
+          <description>*** 重要な注意: オプションは非推奨です***<![CDATA[<br/>]]>					このオプションは 2016 年 6 月のサービス リリースより非推奨となります。<![CDATA[<br/>]]>					複数列ヘッダー セルのスパンを変更します。代わりに rowSpan オプションを使用します。</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="rowSpan" type="number" defValue="1">
+          <description>複数行レイアウト構成でセルの rowSpan を指定します。rowSpan 0 はサポートされていないため、グリッドにより 1 に変更されます。複数行レイアウトが使用されていないが複数列ヘッダーを設定する場合、このオプションはヘッダー セルのスパンを変更するために使用されます。</description>
+          <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igTreeGrid({
+            autoGenerateColumns: false,
+            columns: [
+                { headerText: "Product ID", key: "ProductID", dataType: "number", rowIndex: 0, columnIndex: 0, rowSpan: 2 },
+                { headerText: "Product Name", key: "Name", dataType: "string", rowIndex: 0, columnIndex: 1, colSpan: 3 },
+                { headerText: "ProductNumber", key: "ProductNumber", dataType: "string", rowIndex: 1, columnIndex: 1 },
+                { headerText: "Color", key: "Color", dataType: "string", rowIndex: 1, columnIndex: 2 },
+                { headerText: "StandardCost", key: "StandardCost", dataType: "number", rowIndex: 1, columnIndex: 3 },
+            ]            
+        });
+        
+        //Get
+        var rowSpan = $(".selector").igTreeGrid("option", "columns")[0].rowSpan;
+          ]]></codeSamples>
+        </option>
+        <option name="template" type="string" defValue="null">
+          <description>特定の列のテンプレートを設定します。テンプレートのコンテンツは &amp;lt;td&amp;gt; および &amp;lt;/td&amp;gt; タグを含まないテーブル セル内の HTML マークアップです。データ キーを参照し条件式を使用することがグリッドの rowTemplate 立体音響化モードのそれと同じである場合のテンプレートの構文。</description>
+          <codeSamples>
+            <![CDATA[ 
+                //Initialize
+      $(".selector").igTreeGrid({
+          autoGenerateColumns: false,
+          columns: [
+              { headerText: "Product Name", key: "Name", dataType: "string", template: "Product: ${Name}" },
+          ]            
+      });
+ 
+      //Get
+      var cols = $(".selector").igTreeGrid("option", "columns");
+      var template = cols[0].template;
+          ]]>
+          </codeSamples>
+        </option>
+        <option name="unbound" type="bool" defValue="false">
+          <description>列がデータ ソースにバインドされるかどうかを設定します。</description>
+          <codeSamples>
+            <![CDATA[ 
+          //Initialize
+        $(".selector").igTreeGrid({
+            autoGenerateColumns: false,
+            columns: [
+                { headerText: "Promotion Expired Date", key: "PromExpDate", dataType: "date", unbound: true},
+            ]            
+        });   
+        // Get
+        var unboundColumn = $(".selector").igTreeGrid('getUnboundColumnByKey', 'PromExpDate');
+        var isUnbound = unboundColumn.unbound;  
+          ]]>
+          </codeSamples>
+        </option>
+        <option name="unboundValues" type="array" defValue="null">
+          <description>非バインド列の初期化で設定可能な値からなる配列。</description>
+          <codeSamples>
+            <![CDATA[ 
+          //Initialize
+            $(".selector").igTreeGrid({
+                autoGenerateColumns: false,
+                columns: [
+                     { headerText: "Promotion Expired Date", key: "PromotionExpDate", dataType: "date", unbound: true, 
+                                    unboundValues:[new Date('4/24/2012'),new Date('8/24/2012'),new Date('6/24/2012'),new Date('10/24/2012'),new Date('11/24/2012')]},      
+                ]            
+            });
+          ]]>
+          </codeSamples>
+        </option>
+        <option name="width" type="enumeration" defValue="null">
+          <choices>
+            <type name="string">
+              <description>列幅は、セルおよびヘッダー コンテンツに基づいて自動調整するために pixels (px)、percentage (%)、または '*' で設定できます。 </description>
+            </type>
+            <type name="number">
+              <description>列幅は数値として設定できます。</description>
+            </type>
+          </choices>
+          <description>列幅 (ピクセルまたはパーセント)。最後の 'px' はオプションです。列セルのコンテンツ (ヘッダー テキストを含む) に基づいた幅自動調整の場合、'*' として設定もできます。幅が定義されずに defaultColumnWidth が設定される場合、すべての列に適用されます。</description>
+          <codeSamples>
+            <![CDATA[
+           //Initialize
+        $(".selector").igTreeGrid({
+            autoGenerateColumns: false,
+            columns: [
+                { headerText: "Product Name", key: "Name", width: "100px", dataType: "string" },
+            ]            
+        });
+    
+        //Get
+        var cols = $(".selector").igTreeGrid("option", "columns");
+        var productNameWidth = cols[0].width;
+          ]]>
+          </codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="columnVirtualization" type="bool" defValue="false" inherited="true">
+      <description>列のみ (水平方向) の仮想化を有効にするオプション。</description>
+      <codeSamples>
+        <![CDATA[ 
+      //Initialize
+        $(".selector").igTreeGrid({
+            columnVirtualization : true
+        });
+
+        //Get
+        var columnVirtualization = $(".selector").igTreeGrid("option", "columnVirtualization");
+      ]]>
+      </codeSamples>
+    </option>
+    <option name="dataSource" type="object" defValue="null" inherited="true">
+      <description>$.ig.DataSource が受け入れる有効なデータ ソースまたは $.ig.DataSource 自体のインスタンスが可能です。</description>
+      <codeSamples>
+        <![CDATA[ 
+      //Initialize
+        $(".selector").igTreeGrid({
+            dataSource : ds
+        });
+
+        //Get
+        var ds = $(".selector").igTreeGrid("option", "dataSource");
+        
+        //Set
+        $(".selector").igTreeGrid("option", "dataSource", ds);
+      ]]>
+      </codeSamples>
+    </option>
+    <option name="dataSourceSettings" type="object" defValue="{}">
+      <description>データ ソース固有の設定を構成するためのオプション オブジェクト。</description>
+      <codeSamples>
+              <![CDATA[ 
+        //Initialize
+        $(".selector").igTreeGrid({
+            dataSourceSettings : {
+              propertyExpanded: "isExpanded",
+              propertyDataLevel: "dataLevel"
+            }
+        });
+
+        //Get
+        var dataSourceSettings = $(".selector").igTreeGrid("option", "dataSourceSettings");
+      ]]></codeSamples>
+      <children>
+        <option name="initialFlatDataView" type="bool" defValue="false">
+          <description>TRUE に設定される場合、データ ソースが正規化し、変換される (dataLevel および展開状態が設定される) ことが予想されます。データ ソースは flatDataView として使用されます。ページングがリモートで、ページング モードが allLevels、または機能がリモート (返された結果の処理がサーバーで実行される) の場合に使用されます。</description>
+          <codeSamples><![CDATA[
+            //Initialize
+            $(".selector").igTreeGrid({
+                dataSourceSettings : {
+                  initialFlatDataView: true
+                }
+            });
+
+            //Get
+            var dataSourceSettings = $(".selector").igTreeGrid("option", "dataSourceSettings");
+          ]]></codeSamples>
+        </option>
+        <option name="propertyDataLevel" type="string" defValue="__ig_options.dataLevel">
+          <description>階層のレベルを指定するプロパティの名前。デフォルト値は __ig_options.dataLevel です。</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="propertyExpanded" type="string" defValue="__ig_options.expanded">
+          <description>データ項目の展開状態を指定するプロパティの名前。デフォルト値は __ig_options.expanded です。</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="dataSourceType" type="string" defValue="null" inherited="true">
+      <description>データ ソースのタイプ ("json" など) を明示的に設定します。$.ig.DataSource とそのタイプ プロパティのドキュメントを参照してください。</description>
+      <codeSamples>
+        <![CDATA[
+        //Initialize
+        $(".selector").igTreeGrid({
+            dataSourceType : "xml"
+        });
+
+        //Get
+        var dsType = $(".selector").igTreeGrid("option", "dataSourceType");
+      ]]>
+      </codeSamples>
+    </option>
+    <option name="dataSourceUrl" type="string" defValue="null" inherited="true">
+      <description>リモート URL をデータ ソースとして指定します。そこから AJAX コール ($.ajax) を使用してデータが取得されます。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Initialize
+        $(".selector").igTreeGrid({
+            dataSourceUrl : urlString
+        });
+
+        //Get
+        var urlString = $(".selector").igTreeGrid("option", "dataSourceUrl");
+      ]]>
+      </codeSamples>
+    </option>
+    <option name="defaultColumnWidth" type="enumeration" defValue="null" inherited="true">
+      <choices>
+        <type name="string">
+          <description>デフォルトの列幅はピクセル (px) で設定できます。</description>
+        </type>
+        <type name="number">
+          <description>デフォルトの列幅は数字で設定できます。</description>
+        </type>
+      </choices>
+      <description>すべての列で設定されるデフォルトの列幅。</description>
+      <codeSamples>
+        <![CDATA[
+        //Initialize
+        $(".selector").igTreeGrid({
+            defaultColumnWidth : 100
+        });
+
+        //Get
+        var width = $(".selector").igTreeGrid("option", "defaultColumnWidth");
+        
+        //Set
+        $(".selector").igTreeGrid("option", "defaultColumnWidth", 100);
+      ]]>
+      </codeSamples>
+    </option>
+    <option name="enableHoverStyles" type="bool" defValue="true" inherited="true">
+      <description>マウスがレコードの上にある場合、ui-state-hover クラスの描画を有効 / 無効にします。テンプレート化されるコンテンツにホバー スタイルを適用しないテンプレート シナリオなどの場合に便利です。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Initialize
+        $(".selector").igTreeGrid({
+            enableHoverStyles : false
+        });
+        
+        //Get
+        var enableHoverStyles = $(".selector").igTreeGrid("option", "enableHoverStyles");
+      ]]>
+      </codeSamples>
+    </option>
+    <option name="enableRemoteLoadOnDemand" type="bool" defValue="false">
+      <description>ツリー グリッドのデータがリモート サーバーからオンデマンドで読み込まれるかどうかを指定します。デフォルトは False です。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="enableResizeContainerCheck" type="bool" defValue="true" inherited="true">
+      <description>グリッド コンテナーのサイズ変更の確認を有効/無効にします。</description>
+      <codeSamples>
+        <![CDATA[ 
+        //Initialize
+        $(".selector").igTreeGrid({
+            enableResizeContainerCheck : false
+        });
+
+        //Get
+        var enableResizeContainerCheck = $(".selector").igTreeGrid("option", "enableResizeContainerCheck");
+
+        //Set
+        $(".selector").igTreeGrid("option", "enableResizeContainerCheck", false);
+      ]]>
+      </codeSamples>
+    </option>
+    <option name="enableUTCDates" type="bool" defValue="false" inherited="true">
+      <description>UTC として日付の書式を有効にします。注: UTC としてエンコードし、日付がバックエンドから場合に望ましい場合があります。日付がクライアント ( ブラウザー) で作成される場合、enableUTCDates を false に設定することが望ましいです。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Initialize
+        $(".selector").igTreeGrid({
+            enableUTCDates : true
+        });
+        
+        //Get
+        var enableHoverStyles = $(".selector").igTreeGrid("option", "enableUTCDates");
+      ]]>
+      </codeSamples>
+    </option>
+    <option name="expandTooltipText" type="string" defValue="">
+      <description>展開インジケーター ツールチップ テキストを指定します。</description>
+      <codeSamples>
+        <![CDATA[ 
+      //Initialize
+      $(".selector").igTreeGrid({
+      expandTooltipText : "Click here to expand the row"
+      });
+ 
+       //Get
+       var collapseTooltip = $(".selector").igTreeGrid("option", "expandTooltipText");
+      ]]>
+      </codeSamples>
+    </option>
+    <option name="featureChooserIconDisplay" type="enumeration" defValue="desktoponly" inherited="true">
+      <choices>
+        <choice name="none" type="string">
+          <description>機能セレクター アイコンを常に非表示します。機能セレクターは列ヘッダーをクリック/タップするときに表示されます。</description>
+        </choice>
+        <choice name="desktopOnly" type="string">
+          <description>デスクトップでアイコンを常に表示しますが、タッチ デバイスで非表示します。</description>
+        </choice>
+        <choice name="always" type="string">
+          <description>環境に関係なく常に表示します。機能セレクターは、ギア アイコンまたは列ヘッダーをタップすると表示します。</description>
+        </choice>
+      </choices>
+      <description>機能セレクター アイコンがヘッダー セルで表示する方法を構成します。オプションは、ギア アイコンとして表示するか、ギア アイコンを表示せずにヘッダー セルにクリック/タップすると機能セレクターを表示します。</description>
+      <codeSamples>
+        <![CDATA[
+       //Initialize
+      $(".selector").igTreeGrid({
+      featureChooserIconDisplay: "none"
+      });
+ 
+       //Get
+       var featureChooserIconDisplay = $(".selector").igTreeGrid("option", "featureChooserIconDisplay");
+      ]]>
+      </codeSamples>
+    </option>
+    <option name="features" type="array" elementType="object" defValue="[]" inherited="true">
+      <description>並べ替え、ページングなどのグリッド機能の定義のリスト。各機能はそれぞれ別のオプションを使用します。オプションについては機能ごとに文書化されています。</description>
+      <codeSamples>
+        <![CDATA[ 
+        //Initialize
+        $(".selector").igTreeGrid({
+                features: [
+                    {
+                        name: "Paging",
+                        type: "local",
+                        pageSize: 13
+                    },
+                    {
+                        name: "Sorting",
+                        type: "local"
+                    },
+                    {
+                        name: "Selection"
+                    },
+                    {
+                        name: "Filtering",
+                        type: "local",
+                        filterDropDownItemIcons: false,
+                        filterDropDownWidth: 200
+                    }
+                ]
+        });
+
+        //Get
+        var features = $(".selector").igTreeGrid("option", "features");
+      ]]>
+      </codeSamples>
+      <children>
+        <option name="name" type="string" defValue="null">
+          <description>追加する機能の名前。</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="fixedFooters" type="bool" defValue="true" inherited="true">
+      <description>このオプションが true の場合はフッターが固定されるため、グリッド データのみがスクロール可能になります。仮想化が有効な場合、fixedFooters は、どの値が設定されていても常に true として機能します。</description>
+      <codeSamples>
+        <![CDATA[
+        //Initialize
+        $(".selector").igTreeGrid({
+            fixedFooters : false
+        });
+     
+        //Get
+        var fixed = $(".selector").igTreeGrid("option", "fixedFooters");
+        //Set
+        $(".selector").igTreeGrid("option", "fixedFooters", false);
+      ]]>
+      </codeSamples>
+    </option>
+    <option name="fixedHeaders" type="bool" defValue="true" inherited="true">
+      <description>このオプションが True の場合、ヘッダーが固定されるので、グリッド データのみがスクロール可能です。仮想化が有効な場合、fixedHeaders は、どの値が設定されていても常に True として機能します。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Initialize
+        $(".selector").igTreeGrid({
+            fixedHeaders : false
+        });
+
+        //Get
+        var fixedHeaders = $(".selector").igTreeGrid("option", "fixedHeaders");
+      ]]>
+      </codeSamples>
+    </option>
+    <option name="foreignKey" type="string" defValue="null">
+      <description>自己参照フラット データ ソースで使用される一意識別子。フラット データ ソースの間の関係を作成するために primaryKey と使用されます。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igTreeGrid({
+            foreignKey: "PID"
+        });
+
+        //Get
+        var foreignKey = $(".selector").igTreeGrid("option", "foreignKey");      ]]></codeSamples>
+    </option>
+    <option name="foreignKeyRootValue" type="number" defValue="-1">
+      <description>グリッドがデータ バインドされた後、ルート レベルとして使用するデータ ソースの外部キー値を指定します。デフォルト値は -1 (データ ソースをすべて含む) です。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="height" type="enumeration" defValue="null" inherited="true">
+      <choices>
+        <type name="string">
+          <description>ウィジェットの高さはピクセル (px) およびパーセント (%) で設定できます (%)。</description>
+        </type>
+        <type name="number">
+          <description>幅の高さは数値 (25) として設定できます。</description>
+        </type>
+        <choice name="null" type="object">
+          <description>他の高さが定義されない場合、データに合わせるために拡大します。</description>
+        </choice>
+      </choices>
+      <description>これは、データ行のあるスクロール コンテナー、ヘッダー、フッター、フィルター行など (もしあれば)、すべての UI 要素を含むグリッドの合計の高さです。</description>
+      <codeSamples>
+        <![CDATA[ 
+        //Initialize
+        $(".selector").igTreeGrid({
+            foreignKeyRootValue: "FKRV"
+        });
+
+        //Get
+        var foreignKeyRootValue = $(".selector").igTreeGrid("option", "foreignKeyRootValue");
+      ]]>
+      </codeSamples>
+    </option>
+    <option name="indentation" type="string" defValue="30">
+      <description>ツリー グリッド行のインデント (ピクセルまたはパーセンテージ) を指定します。ネスト インデントは、レベルをインデント値と乗算されます。例: '10px' または '5%'。デフォルトは 30 です。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igTreeGrid({
+            indentation: "50px"
+        });
+
+        //Get
+        var indentation = $(".selector").igTreeGrid("option", "indentation");      ]]></codeSamples>
+    </option>
+    <option name="initialExpandDepth" type="number" defValue="-1">
+      <description>初回の描画時にツリー グリッドが展開される深さを指定します。すべての行を展開するには、値を -1 に設定します。デフォルトは -1 です。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igTreeGrid({
+            initialExpandDepth: 3
+        });
+
+        //Get
+        var initialExpandDepth = $(".selector").igTreeGrid("option", "initialExpandDepth");      ]]></codeSamples>
+    </option>
+    <option name="initialIndentationLevel" type="number" defValue="-1">
+      <description>最初のインデント レベルが設定されている場合、データ スキップ列の幅を計算するために使用されます。リモートのロード オン デマンドが有効な場合に使用されます。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="jsonpRequest" type="bool" defValue="false" inherited="true">
+      <description>dataSource が文字列の場合、JSONP タイプのデータ ソースを設定するかどうかを定義します。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Initialize
+        $(".selector").igTreeGrid({
+            jsonpRequest : true
+        });
+
+        //Get
+        var jsonpRequest = $(".selector").igTreeGrid("option", "jsonpRequest");
+      ]]>
+      </codeSamples>
+    </option>
+    <option name="localSchemaTransform" type="bool" defValue="true" inherited="true">
+      <description>このオプションが False の場合、グリッドがバインドされるデータは、定義された列に基づく追加の変換なく「そのまま」で使用されます。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Initialize
+        $(".selector").igTreeGrid({
+            localSchemaTransform : false
+        });
+
+        //Get
+        var schemaTransform = $(".selector").igTreeGrid("option", "localSchemaTransform");
+      ]]>
+      </codeSamples>
+    </option>
+    <option name="mergeUnboundColumns" type="bool" defValue="false" inherited="true">
+      <description>データ ソースがリモートの場合、datasource 内に非バインド列を結合します。true の場合、非バインド列がランタイムでデータソースにマージされます。DataSource が新しいデータで展開され、データソースのサイズが大きい場合にパフォーマンスに影響があります。false の場合は非バインドデータがクライアントに送信されます。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Initialize
+        $(".selector").igTreeGrid({
+            mergeUnboundColumns : true,
+            dataSource : REMOTE_URL
+        });
+
+        //Get
+        var mergeUC = $(".selector").igTreeGrid("option", "mergeUnboundColumns"); 
+      ]]>
+      </codeSamples>
+    </option>
+    <option name="primaryKey" type="string" defValue="null" inherited="true">
+      <description>一意の識別子を含む列のプライマリ キー名。</description>
+      <codeSamples>
+        <![CDATA[  
+        //Initialize
+        $(".selector").igTreeGrid({
+            primaryKey : "CustomerID"
+        });
+
+        //Get
+        var key = $(".selector").igTreeGrid("option", "primaryKey");
+      ]]>
+      </codeSamples>
+    </option>
+    <option name="renderCheckboxes" type="bool" defValue="false" inherited="true">
+      <description>列の dataType が bool の場合、チェックボックスを描画してチェックボックス エディターを使用する機能を取得または設定します。jQueryTemplating が使用される場合、このオプションを利用できません。</description>
+      <codeSamples>
+        <![CDATA[ 
+         //Initialize
+        $(".selector").igTreeGrid({
+            renderCheckboxes : true
+        });
+
+        //Get
+        var renderCheckboxes = $(".selector").igTreeGrid("option", "renderCheckboxes");
+        
+        //Set
+        $(".selector").igTreeGrid("option", "renderCheckboxes", true);
+      ]]>
+      </codeSamples>
+    </option>
+    <option name="renderExpansionCellFunction" type="enumeration" defValue="null">
+      <choices>
+      </choices>
+      <description>展開インジケーターを描画する javascript 関数の名前または参照。renderExpansionIndicatorColumn オプションが True の場合のみに呼び出されます。</description>
+      <codeSamples>
+				<![CDATA[ 
+				//Initialize
+			$(".selector").igTreeGrid({
+				renderExpansionCellFunction :  function(rowData) {
+						var html = '<td data-expand-cell="1" data-skip="true">', span = "";
+						if(rowData.hasExpandCell){
+							if(rowData.expand){
+								span = '<span data-expandcell-indicator="1" class="ui-igtreegrid-expansion-column-container" style="padding-left:30px;"><span data-expand-button class="ui-icon ui-igtreegrid-expansion-indicator ui-icon-minus" title="Click here to collapse the row" tabIndex="0"></span></span>';						
+							} else {
+								span = '<span data-expandcell-indicator="1" class="ui-igtreegrid-expansion-column-container" style="padding-left:30px;"><span data-expand-button class="ui-icon ui-igtreegrid-expansion-indicator ui-icon-plus" title="Click here to expand the row" tabIndex="0"></span></span>';
+							}						
+							html += span;
+						}					
+						html +=	'</td>';
+						return html;
+				}
+			});
+
+        //Get
+        var renderExpansionCellFunction = $(".selector").igTreeGrid("option", "renderExpansionCellFunction");
+
+			]]></codeSamples>
+    </option>
+    <option name="renderExpansionIndicatorColumn" type="bool" defValue="false">
+      <description>展開インジケーターを含むデータなしの列を描画するかどうかを指定します。</description>
+      <codeSamples>
+        <![CDATA[ 
+        //Initialize
+        $(".selector").igTreeGrid({
+            renderExpansionIndicatorColumn : true
+        });
+
+        //Get
+        var renderExpansionIndicatorColumn = $(".selector").igTreeGrid("option", "renderExpansionIndicatorColumn");
+        
+      ]]>
+      </codeSamples>
+    </option>
+    <option name="renderFirstDataCellFunction" type="enumeration" defValue="null">
+      <choices>
+      </choices>
+      <description>最初のデータ セルを変更する javascript 関数の名前または参照。データバインドされたレベルに基づいてインデントを描画します。</description>
+      <codeSamples>
+				<![CDATA[ 
+				//Initialize
+			$(".selector").igTreeGrid({
+				renderFirstDataCellFunction : function(markup, rowData){
+					var idxStart, TDSmarkup;
+					idxStart = markup.indexOf("<td");
+					TDSmarkup = markup.substring(idxStart);
+					return TDSmarkup;
+				}
+			});
+
+        //Get
+        var renderFirstDataCellFunction = $(".selector").igTreeGrid("option", "renderFirstDataCellFunction");
+			]]></codeSamples>
+    </option>
+    <option name="requestType" type="string" defValue="GET" inherited="true">
+      <description>要求を送信する HTTP 動詞を指定します。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Initialize
+        $(".selector").igTreeGrid({
+            requestType : "post"
+        });
+
+        //Get
+        var requestType = $(".selector").igTreeGrid("option", "requestType");
+      ]]>
+      </codeSamples>
+    </option>
+    <option name="requiresDataBinding" type="bool" defValue="true" inherited="true">
+      <description>これは内部オプションですので使用しないでください。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="responseContentType" type="string" defValue="application/json; charset=utf-8" inherited="true">
+      <description>応答のコンテンツ タイプ。&lt;a href="http://api.jquery.com/jQuery.ajax/" target="_blank"&gt;http://api.jquery.com/jQuery.ajax/&lt;/a&gt; =&gt; contentType を参照してください。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Initialize
+        $(".selector").igTreeGrid({
+            responseContentType : "application/json; charset=utf-8"
+        });
+
+        //Get
+        var responseContentType = $(".selector").igTreeGrid("option", "responseContentType");
+      ]]></codeSamples>
+    </option>
+    <option name="responseDataKey" type="string" defValue="null" inherited="true">
+      <description>$.ig.DataSource を参照してください。応答がラップされる場合、これは基本的に、データ レコードが保持される応答内のプロパティです。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Initialize
+        $(".selector").igTreeGrid({
+            responseDataKey : "records"
+        });
+
+        //Get
+        var responseKey = $(".selector").igTreeGrid("option", "responseDataKey");
+      ]]></codeSamples>
+    </option>
+    <option name="responseTotalRecCountKey" type="string" defValue="null" inherited="true">
+      <description>$.ig.DataSource を参照してください。サーバー上のレコード総数を指定する応答内のプロパティです。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Initialize
+        $(".selector").igTreeGrid({
+            responseTotalRecCountKey : "totalRecords"
+        });
+
+        //Get
+        var recordsCount = $(".selector").igTreeGrid("option", "responseTotalRecCountKey");
+      ]]></codeSamples>
+    </option>
+    <option name="restSettings" type="object" defValue="{}" inherited="true">
+      <description>REST コンプライアント更新ルーチンに関連する設定。</description>
+      <codeSamples>
+        <![CDATA[
+        //Initialize
+        $(".selector").igTreeGrid({
+            restSettings : {
+                create: {
+                    url: "/api/customers/",
+                    batch: true
+                },
+                update: {
+                    url: "/api/customers/",
+                    batch: true
+                }
+                remove: {
+                    url: "/api/customers/",
+                    batch: true
+                }
+            }
+        });
+
+        //Get
+        var restSettings = $(".selector").igTreeGrid("option", "restSettings");
+      ]]></codeSamples>
+      <children>
+        <option name="contentSerializer" type="function" defValue="null">
+          <description>サーバーに送信したコンテンツをシリアル化するカスタム関数を指定します。単一のオブジェクトまたはオブジェクトの配列を取得して文字列を返します。指定されていない場合、JSON.stringify() は使用されます。</description>
+          <codeSamples>
+            <![CDATA[ 
+             //Initialize
+                        $(".selector").igTreeGrid({
+                            restSettings : {
+                                contentSerializer : "customSerializeFunction" ; // the name of the function, it can be also a reference to a function
+                            }
+                        });
+                        
+                    //Get
+                        var restSettings = $(".selector").igTreeGrid("option", "restSettings");
+                        var contentSerializerSetting = restSettings.contentSerializer;  
+          ]]></codeSamples>
+        </option>
+        <option name="contentType" type="string" defValue="application/json; charset=utf-8">
+          <description>要求のコンテンツ タイプを指定します。</description>
+          <codeSamples>
+            <![CDATA[ 
+            //Initialize
+                        $(".selector").igTreeGrid({
+                            restSettings : {
+                                contentType : "application/json; charset=utf-8";
+                            }
+                        });
+                        
+                   //Get
+                        var restSettings = $(".selector").igTreeGrid("option", "restSettings");
+                        var contentTypeSetting = restSettings.contentType;
+          ]]></codeSamples>
+        </option>
+        <option name="create" type="object" defValue="{}">
+          <description>作成要求の設定。</description>
+          <codeSamples>
+            <![CDATA[ 
+           //Initialize
+        $(".selector").igTreeGrid({
+            restSettings : {
+                create: {
+                    url: "/api/customers/",
+                    batch: true
+                }
+            }
+        });
+
+        //Get
+        var restSettings = $(".selector").igTreeGrid("option", "restSettings");
+        var createRestSettings = restSettings.create;
+          ]]></codeSamples>
+          <children>
+            <option name="batch" type="bool" defValue="false">
+              <description>作成要求がバッチで送信するかどうかを指定します。</description>
+              <codeSamples>
+                <![CDATA[ 
+                //Initialize
+        $(".selector").igTreeGrid({
+            restSettings : {
+                create: {
+                    url: "/api/customers/",
+                    batch: true
+                }
+            }
+        });
+
+        //Get
+        var restSettings = $(".selector").igTreeGrid("option", "restSettings");
+        var batch = restSettings.create.batch;
+              ]]></codeSamples>
+            </option>
+            <option name="template" type="string" defValue="null">
+              <description>リモート URL テンプレートを指定します。リソース ID の代わりに ${id} を使用します。</description>
+              <codeSamples>
+                <![CDATA[ 
+               //Initialize
+        $(".selector").igTreeGrid({
+            restSettings : {
+                create: {
+                    template: "/api/customers/"
+                }
+            }
+        });
+
+        //Get
+        var restSettings = $(".selector").igTreeGrid("option", "restSettings");
+        var template = restSettings.create.template;
+              ]]></codeSamples>
+            </option>
+            <option name="url" type="string" defValue="null">
+              <description>作成要求に送信するリモート URL を指定します。バッチおよび非バッチのために使用されます。ただし、テンプレートも設定される場合、この URL はバッチ要求のみに使用されます。</description>
+              <codeSamples>
+                <![CDATA[ 
+                   //Initialize
+        $(".selector").igTreeGrid({
+            restSettings : {
+                create: {
+                    url: "/api/customers/",
+                    batch: true
+                }
+            }
+        });
+
+        //Get
+        var restSettings = $(".selector").igTreeGrid("option", "restSettings");
+        var url = restSettings.create.url;
+              ]]></codeSamples>
+            </option>
+          </children>
+        </option>
+        <option name="encodeRemoveInRequestUri" type="bool" defValue="true">
+          <description>削除されたリソースの id が要求 URI を介して送信されるかどうかを指定します。</description>
+          <codeSamples>
+            <![CDATA[ 
+            //Initialize
+        $(".selector").igTreeGrid({
+            restSettings : {
+                encodeRemoveInRequestUri: true
+            }
+        });
+
+        //Get
+        var restSettings = $(".selector").igTreeGrid("option", "restSettings");
+        var encodeRemoveInRequestUri = restSettings.encodeRemoveInRequestUri;
+          ]]></codeSamples>
+        </option>
+        <option name="remove" type="object" defValue="{}">
+          <description>削除要求の設定。</description>
+          <codeSamples>
+            <![CDATA[ 
+             //Initialize
+        $(".selector").igTreeGrid({
+            restSettings : {
+                remove: {
+                    url: "/api/customers/",
+                    batch: true
+                }
+            }
+        });
+
+        //Get
+        var restSettings = $(".selector").igTreeGrid("option", "restSettings");
+        var removeRestSettings = restSettings.remove;
+          ]]></codeSamples>
+          <children>
+            <option name="batch" type="bool" defValue="false">
+              <description>更新要求がバッチで送信するかどうかを指定します。</description>
+              <codeSamples>
+                <![CDATA[ 
+                //Initialize
+        $(".selector").igTreeGrid({
+            restSettings : {
+                remove: {
+                    url: "/api/customers/",
+                    batch: true
+                }
+            }
+        });
+
+        //Get
+        var restSettings = $(".selector").igTreeGrid("option", "restSettings");
+        var batch = restSettings.remove.batch;
+              ]]></codeSamples>
+            </option>
+            <option name="template" type="string" defValue="null">
+              <description>リモート URL テンプレートを指定します。リソース ID の代わりに ${id} を使用します。</description>
+              <codeSamples>
+                <![CDATA[ 
+                //Initialize
+        $(".selector").igTreeGrid({
+            restSettings : {
+                remove: {
+                    template: "/api/customers/${id}"
+                }
+            }
+        });
+
+        //Get
+        var restSettings = $(".selector").igTreeGrid("option", "restSettings");
+        var template = restSettings.remove.template;
+              ]]></codeSamples>
+            </option>
+            <option name="url" type="string" defValue="null">
+              <description>削除要求に送信するリモート URL を指定します。バッチおよび非バッチのために使用されます。ただし、テンプレートも設定される場合、この URL はバッチ要求のみに使用されます。</description>
+              <codeSamples>
+                <![CDATA[ 
+               //Initialize
+        $(".selector").igTreeGrid({
+            restSettings : {
+                remove: {
+                    url: "/api/customers/",
+                    batch: true
+                }
+            }
+        });
+
+        //Get
+        var restSettings = $(".selector").igTreeGrid("option", "restSettings");
+        var url = restSettings.remove.url;
+              ]]></codeSamples>
+            </option>
+          </children>
+        </option>
+        <option name="update" type="object" defValue="{}">
+          <description>更新要求の設定。</description>
+          <codeSamples>
+            <![CDATA[ 
+           //Initialize
+        $(".selector").igTreeGrid({
+            restSettings : {
+                update: {
+                    url: "/api/customers/",
+                    batch: true
+                }
+            }
+        });
+
+        //Get
+        var restSettings = $(".selector").igTreeGrid("option", "restSettings");
+        var updateRestSettings = restSettings.update
+          ]]></codeSamples>
+          <children>
+            <option name="batch" type="bool" defValue="false">
+              <description>更新要求がバッチで送信するかどうかを指定します。</description>
+              <codeSamples>
+                <![CDATA[ 
+                //Initialize
+        $(".selector").igTreeGrid({
+            restSettings : {
+                update: {
+                    url: "/api/customers/",
+                    batch: true
+                }
+            }
+        });
+
+        //Get
+        var restSettings = $(".selector").igTreeGrid("option", "restSettings");
+        var batch = restSettings.update.batch;
+              ]]></codeSamples>
+            </option>
+            <option name="template" type="string" defValue="null">
+              <description>リモート URL テンプレートを指定します。リソース ID の代わりに ${id} を使用します。</description>
+              <codeSamples>
+                <![CDATA[ 
+               //Initialize
+        $(".selector").igTreeGrid({
+            restSettings : {
+                update: {
+                    template: "/api/customers/${id}"
+                }
+            }
+        });
+
+        //Get
+        var restSettings = $(".selector").igTreeGrid("option", "restSettings");
+        var template = restSettings.update.template;
+              ]]></codeSamples>
+            </option>
+            <option name="url" type="string" defValue="null">
+              <description>更新要求に送信するリモート URL を指定します。バッチおよび非バッチのために使用されます。ただし、テンプレートも設定される場合、この URL はバッチ要求のみに使用されます。</description>
+              <codeSamples>
+                <![CDATA[ 
+               //Initialize
+        $(".selector").igTreeGrid({
+            restSettings : {
+                update: {
+                    url: "/api/customers/",
+                    batch: true
+                }
+            }
+        });
+
+        //Get
+        var restSettings = $(".selector").igTreeGrid("option", "restSettings");
+        var url = restSettings.update.url;
+              ]]></codeSamples>
+            </option>
+          </children>
+        </option>
+      </children>
+    </option>
+    <option name="rowVirtualization" type="bool" defValue="false" inherited="true">
+      <description>行のみ (垂直方向) の仮想化を有効にするオプション。</description>
+      <codeSamples>
+        <![CDATA[ 
+       $(".selector").igTreeGrid({
+            rowVirtualization : true
+        });
+
+        //Get
+        var virtualization = $(".selector").igTreeGrid("option", "rowVirtualization");
+      ]]></codeSamples>
+    </option>
+    <option name="scrollSettings" type="object" defValue="{}" inherited="true">
+      <description>コンテンツのスクロールに関連する設定。</description>
+      <codeSamples>
+        <![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					scrollSettings: {
+						scrollTop: 100,
+						smoothing: true,
+						smoothingStep: 2.5
+					}
+				});
+
+				//Get
+				var scrollSettings = $(".selector").igGrid("option", "scrollSettings");
+
+				//Set
+				var newSettings = {
+					scrollTop: 100,
+					smoothing: true,
+					smoothingStep: 2.5
+				}
+				$(".selector").igGrid("option", "scrollSettings", newSettings);
+			 ]]>
+      </codeSamples>
+      <children>
+        <option name="inertiaDuration" type="number" defValue="1">
+          <description>モバイル デバイスで慣性が持続する時間の修飾子を取得または設定します。</description>
+          <codeSamples>
+            <![CDATA[ 
+					//Initialize
+					$(".selector").igGrid({
+						scrollSettings: {
+							inertiaDuration: 0.75
+						}
+					});
+
+					//Get
+					var value = $(".selector").igGrid("option", "scrollSettings").inertiaDuration;
+
+					//Set
+					$(".selector").igGrid("option", "scrollSettings", { inertiaDuration: 0.75 });
+				 ]]>
+          </codeSamples>
+        </option>
+        <option name="inertiaStep" type="number" defValue="1">
+          <description>モバイル デバイスで慣性がスクロールする量の修飾子を取得または設定します。</description>
+          <codeSamples>
+            <![CDATA[ 
+					//Initialize
+					$(".selector").igGrid({
+						scrollSettings: {
+							inertiaStep: 2
+						}
+					});
+
+					//Get
+					var value = $(".selector").igGrid("option", "scrollSettings").inertiaStep;
+
+					//Set
+					$(".selector").igGrid("option", "scrollSettings", { inertiaStep: 2 });
+				 ]]>
+          </codeSamples>
+        </option>
+        <option name="scrollLeft" type="number" defValue="0">
+          <description>現在の水平位置を取得または設定します。</description>
+          <codeSamples>
+            <![CDATA[ 
+					//Initialize
+					$(".selector").igGrid({
+						scrollSettings: {
+							scrollLeft: 200
+						}
+					});
+
+					//Get
+					var value = $(".selector").igGrid("option", "scrollSettings").scrollLeft;
+
+					//Set
+					$(".selector").igGrid("option", "scrollSettings", { scrollLeft: 300 });
+				 ]]>
+          </codeSamples>
+        </option>
+        <option name="scrollTop" type="number" defValue="0">
+          <description>現在の垂直位置を取得または設定します。</description>
+          <codeSamples>
+            <![CDATA[ 
+					//Initialize
+					$(".selector").igGrid({
+						scrollSettings: {
+							scrollTop: 500
+						}
+					});
+
+					//Get
+					var value = $(".selector").igGrid("option", "scrollSettings").scrollTop;
+
+					//Set
+					$(".selector").igGrid("option", "scrollSettings", { scrollTop: 600 });
+				 ]]>
+          </codeSamples>
+        </option>
+        <option name="smoothing" type="bool" defValue="false">
+          <description>マウス ホイールを使用する場合、小さい慣性を持つスムーズ スクロールを使用するかどうかを取得または設定します。</description>
+          <codeSamples>
+            <![CDATA[ 
+					//Initialize
+					$(".selector").igGrid({
+						scrollSettings: {
+							smoothing: true
+						}
+					});
+
+					//Get
+					var value = $(".selector").igGrid("option", "scrollSettings").smoothing;
+
+					//Set
+					$(".selector").igGrid("option", "scrollSettings", { smoothing: true });
+				 ]]>
+          </codeSamples>
+        </option>
+        <option name="smoothingDuration" type="number" defValue="1">
+          <description>マウス ホイールを一度使用した場合にスクロールのアニメーションが持続する時間の修飾子を取得または設定します。 スムーズ スクロール動作のみで使用されます。</description>
+          <codeSamples>
+            <![CDATA[ 
+					//Initialize
+					$(".selector").igGrid({
+						scrollSettings: {
+							smoothingDuration: 1.25
+						}
+					});
+
+					//Get
+					var value = $(".selector").igGrid("option", "scrollSettings").smoothingDuration;
+
+					//Set
+					$(".selector").igGrid("option", "scrollSettings", { smoothingDuration: 1.25 });
+				 ]]>
+          </codeSamples>
+        </option>
+        <option name="smoothingStep" type="number" defValue="1">
+          <description>マウス ホイールを一度使用した場合にスクロールするピクセルを決定する修飾子を取得または設定します。 スムーズ スクロール動作のみで使用されます。</description>
+          <codeSamples>
+            <![CDATA[ 
+					//Initialize
+					$(".selector").igGrid({
+						scrollSettings: {
+							smoothingStep: 2.5
+						}
+					});
+
+					//Get
+					var value = $(".selector").igGrid("option", "scrollSettings").smoothingStep;
+
+					//Set
+					$(".selector").igGrid("option", "scrollSettings", { smoothingStep: 2.5 });
+				 ]]>
+          </codeSamples>
+        </option>
+        <option name="wheelStep" type="number" defValue="50">
+          <description>マウス ホイールを使用する場合、デフォルトのスクロール動作のステップを取得または設定します。</description>
+          <codeSamples>
+            <![CDATA[ 
+					//Initialize
+					$(".selector").igGrid({
+						scrollSettings: {
+							wheelStep: 100
+						}
+					});
+
+					//Get
+					var value = $(".selector").igGrid("option", "scrollSettings").wheelStep;
+
+					//Set
+					$(".selector").igGrid("option", "scrollSettings", { wheelStep: 50 });
+				 ]]>
+          </codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="serializeTransactionLog" type="bool" defValue="true" inherited="true">
+      <description>True の場合、トランザクション ログがデータ ソースによってリモート データの要求に常に送られます。また、これは、ログに値がある場合、GET ではなく POST が実行されることを意味します。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Initialize
+        $(".selector").igTreeGrid({
+            serializeTransactionLog : false
+        });
+
+        //Get
+        var log = $(".selector").igTreeGrid("option", "serializeTransactionLog");
+      ]]></codeSamples>
+    </option>
+    <option name="showExpansionIndicator" type="bool" defValue="true">
+      <description>子行を持つ行に、エンド ユーザーが展開または折りたたむことができる展開画像が含まれるかどうかを指定します。このオプションは初期化のみに設定できます。</description>
+      <codeSamples>
+        <![CDATA[ 
+         //Initialize
+        $(".selector").igTreeGrid({
+            showExpansionIndicator : false
+        });
+
+        //Get
+        var log = $(".selector").igTreeGrid("option", "showExpansionIndicator");
+      ]]></codeSamples>
+    </option>
+    <option name="showFooter" type="bool" defValue="true" inherited="true">
+      <description>グリッドのフッターの可視性を制御するオプション。</description>
+      <codeSamples>
+        <![CDATA[ 
+        //Initialize
+        $(".selector").igTreeGrid({
+            showFooter : false
+        });
+
+        //Get
+        var showFooter = $(".selector").igTreeGrid("option", "showFooter");
+        
+        //Set
+        $(".selector").igTreeGrid("option", "showFooter", false);
+      ]]></codeSamples>
+    </option>
+    <option name="showHeader" type="bool" defValue="true" inherited="true">
+      <description>グリッド ヘッダーの可視性をコントロールするオプション。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Initialize
+        $(".selector").igTreeGrid({
+            showHeader : false
+        });
+
+        //Get
+        var showHeader = $(".selector").igTreeGrid("option", "showHeader");
+        
+        //Set
+        $(".selector").igTreeGrid("option", "showHeader", false);
+        ]]></codeSamples>
+    </option>
+    <option name="tabIndex" type="number" defValue="0" inherited="true">
+      <description>コンテナー要素に設定される初期 tabIndex 属性。</description>
+      <codeSamples>
+        <![CDATA[ 
+      //Initialize
+        $(".selector").igTreeGrid({
+            tabIndex : 3
+        });
+
+        //Get
+        var tabIndex = $(".selector").igTreeGrid("option", "tabIndex");
+      ]]></codeSamples>
+    </option>
+    <option name="templatingEngine" type="enumeration" defValue="infragistics" inherited="true">
+      <choices>
+        <choice name="infragistics" type="string">
+          <description>グリッドは、コンテンツおよび UI の特定の部分を描画するために Infragistics テンプレート エンジンを使用します。</description>
+        </choice>
+        <choice name="jsRender" type="string">
+          <description>グリッドは、コンテンツおよび UI の特定の部分を描画するために jsRender を使用します。</description>
+        </choice>
+      </choices>
+      <description>グリッドを描画するために使用されるテンプレート エンジン。</description>
+      <codeSamples>
+        <![CDATA[ 
+         //Initialize
+        $(".selector").igTreeGrid({
+            templatingEngine : "jsRender"
+        });
+
+        //Get
+        var templatingEngine = $(".selector").igTreeGrid("option", "templatingEngine");
+      ]]></codeSamples>
+    </option>
+    <option name="updateUrl" type="string" defValue="null" inherited="true">
+      <description>更新リクエスト先の URL。autoCommit が True の場合、一時的なトランザクション ログを保持せずにデータ ソースに対する更新が直ちに実行されます。</description>
+      <codeSamples>
+        <![CDATA[ 
+        //Initialize
+        $(".selector").igTreeGrid({
+            updateUrl : "http://mydomain.com/UpdateCustomer"
+        });
+ 
+        //Get
+        var updateUrl = $(".selector").igTreeGrid("option", "updateUrl");
+      ]]></codeSamples>
+    </option>
+    <option name="virtualization" type="bool" defValue="false" inherited="true">
+      <description>仮想化を有効／無効にします。仮想化が描画のパフォーマンスを向上します。有効な場合、描画される行 (DOM 要素) の数は定数で、グリッドの表示可能なビューポートに関連します。エンド ユーザーがスクロールされると、新しいデータを描画するために DOM 要素を動的に更新されます。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Initialize
+        $(".selector").igTreeGrid({
+            virtualization : true
+        });
+
+        //Get
+        var virtualization = $(".selector").igTreeGrid("option", "virtualization");
+      ]]></codeSamples>
+    </option>
+    <option name="virtualizationMode" type="enumeration" defValue="fixed" inherited="true">
+      <choices>
+        <choice name="fixed" type="string">
+          <description>表示される行/列のみグリッドに描画されます。スクロールすると、同じ行/列がデータ ソースからの新しいデータで更新されます。</description>
+        </choice>
+        <choice name="continuous" type="string">
+          <description>定義済みの行数がグリッドに描画されます。スクロールすると、連続仮想化は行の他の部分を読み込み、現在の行の部分を破棄します。</description>
+        </choice>
+      </choices>
+      <description>仮想化モードを決定します。</description>
+      <codeSamples>
+        <![CDATA[ 
+        //Initialize
+        $(".selector").igTreeGrid({
+            virtualizationMode : "continuous"
+        });
+
+        //Get
+        var virtualizationMode = $(".selector").igTreeGrid("option", "virtualizationMode");
+        
+        //Set
+        $(".selector").igTreeGrid("option", "virtualizationMode", "continuous");
+      ]]></codeSamples>
+    </option>
+    <option name="virtualizationMouseWheelStep" type="number" defValue="null" inherited="true">
+      <description>仮想化が有効で、仮想グリッド領域上でマウス ホイールのスクロールを実行するときにグリッドの移動するピクセル数。null 値の場合、これが avgRowHeight に設定されていると仮定します。</description>
+      <codeSamples>
+        <![CDATA[ 
+      //Initialize
+        $(".selector").igTreeGrid({
+            virtualizationMouseWheelStep : 50
+        });
+     
+        //Get
+        var virtualizationStep = $(".selector").igTreeGrid("option", "virtualizationMouseWheelStep");
+        //Set
+        $(".selector").igTreeGrid("option", "virtualizationMouseWheelStep", 50);
+      ]]></codeSamples>
+    </option>
+    <option name="width" type="enumeration" defValue="null" inherited="true">
+      <choices>
+        <type name="string">
+          <description>ウィジェットの幅をピクセル (px) またはパーセンテージ (%) に設定できます。</description>
+        </type>
+        <type name="number">
+          <description>ウィジェット幅は数値として設定できます。</description>
+        </type>
+        <choice name="null" type="object">
+          <description>他の幅が定義されていない場合、データがフィットするよう伸縮します。</description>
+        </choice>
+      </choices>
+      <codeSamples>
+        <![CDATA[ 
+       //Initialize
+        $(".selector").igTreeGrid({
+            width : "800px"
+        });
+
+        //Get
+        var width = $(".selector").igTreeGrid("option", "width");
+        
+        //Set
+        $(".selector").igTreeGrid("option", "width", "800px");
+      ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="cellClick" cancel="false" inherited="true">
+      <description>セルをクリックしたときに発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.cellElement を使用して、セルの DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.rowIndex を使用して、行のインデックスを取得します。<![CDATA[<br/>]]>            ui.rowKey を使用して、行キーを取得します。<![CDATA[<br/>]]>			ui.colIndex を使用して、列のインデックスを取得します。<![CDATA[<br/>]]>           ui.colKey を使用して列キーを取得します。<![CDATA[<br/>]]>			ui.row を使用して、行の DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。</description>
+      <codeSamples>
+        <![CDATA[ 
+        //Delegate
+        $(document).delegate(".selector", "igtreegridcellclick", function (evt, ui) {
+            //return cell html element in the DOM
+            ui.cellElement;
+            //return row index
+            ui.rowIndex;
+            //return row key
+            ui.rowKey;
+            //return col index
+            ui.colIndex;
+            //return col key
+            ui.colKey;
+            //return reference to igTreeGrid
+            ui.owner;
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            cellClick: function(evt, ui) {...}
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="cellRightClick" cancel="false" inherited="true">
+      <description>セルを右クリックしたときに発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.cellElement を使用して、セルの DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.rowIndex を使用して、行のインデックスを取得します。<![CDATA[<br/>]]>            ui.rowKey を使用して、行キーを取得します。<![CDATA[<br/>]]>			ui.colIndex を使用して、列のインデックスを取得します。<![CDATA[<br/>]]>            ui.colKey を使用して列キーを取得します。<![CDATA[<br/>]]>			ui.row を使用して、行の DOM 要素への参照を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。</description>
+      <codeSamples>
+        <![CDATA[  
+      //Delegate
+        $(document).delegate(".selector", "igtreegridcellrightclick", function (evt, ui) {
+            //return cell html element in the DOM
+            ui.cellElement;
+            //return row index
+            ui.rowIndex;
+            //return row key
+            ui.rowKey;
+            //return col index of the DOM element
+            ui.colIndex;
+            //return col key
+            ui.colKey;
+            //return reference to igTreeGrid
+            ui.owner;
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            cellRightClick: function(evt, ui) {...}
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="columnsCollectionModified" cancel="false" inherited="true">
+      <description>列コレクションを修正した後に発生するイベント (たとえば、列を非表示にする) 。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。</description>
+      <codeSamples>
+        <![CDATA[ 
+      //Delegate
+        $(document).delegate(".selector", "igtreegridcolumnscollectionmodified", function (evt, ui) {
+            //return reference to igTreeGrid
+            ui.owner;
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            columnsCollectionModified: function(evt, ui) {...}
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="created" cancel="false" inherited="true">
+      <description>グリッドが作成して最初の構造が描画されるときに発生されます。データ ソースがリモートの場合、データがない可能性があります。 <![CDATA[<br/>]]>				ui.owner を使用してグリッドへの参照を取得します。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Delegate before the igTreeGrid initialization code
+        $(document).delegate(".selector", "igcontrolcreated", function (evt, ui) {
+            //return reference to igTreeGrid
+            ui.owner;
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="dataBinding" cancel="true" inherited="true">
+      <description>データ バインドの実行前に発生するイベント。<![CDATA[<br/>]]>			データ バインディングをキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.dataSource を使用して、igDataSource オブジェクトへの参照を取得します。</description>
+      <codeSamples>
+        <![CDATA[ 
+        //Delegate
+        $(document).delegate(".selector", "igtreegriddatabinding", function (evt, ui) {
+            //return reference to igTreeGrid
+            ui.owner;
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            dataBinding: function(evt, ui) {...}
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="dataBound" cancel="false" inherited="true">
+      <description>データ バインドが完了した後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.dataSource を使用して、igDataSource オブジェクトへの参照を取得します。</description>
+      <codeSamples>
+        <![CDATA[ 
+      //Delegate
+        $(document).delegate(".selector", "igtreegriddatabound", function (evt, ui) {
+            //return reference to igTreeGrid
+            ui.owner;
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            dataBound: function(evt, ui) {...}
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="dataRendered" cancel="false" inherited="true">
+      <description>グリッド テーブル本体内のすべてのデータ レコードが描画された後に発生するイベント。 <![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Delegate
+        $(document).delegate(".selector", "igtreegriddatarendered", function (evt, ui) {
+            //return reference to igTreeGrid
+            ui.owner;
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            dataRendered: function(evt, ui) {...}
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="dataRendering" cancel="true" inherited="true">
+      <description>データ レコードを保持する TBODY が描画を開始する前に発生するイベント。<![CDATA[<br/>]]>			データ レコードの再バインディングをキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。</description>
+      <codeSamples>
+        <![CDATA[
+      //Delegate
+        $(document).delegate(".selector", "igtreegriddatarendering", function (evt, ui) {
+            //return reference to igTreeGrid
+            ui.owner;
+            //return grid's table body DOM element
+            ui.tbody;
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            dataRendering: function(evt, ui) {...}
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="destroyed" cancel="false" inherited="true">
+      <description>グリッドが破棄されたときに発生します。<![CDATA[<br/>]]>				ui.owner を使用してグリッドへの参照を取得します。</description>
+      <codeSamples>
+        <![CDATA[ 
+        //Delegate
+        $(document).delegate(".selector", "igcontroldestroyed", function (evt, ui) {
+            //return reference to igTreeGrid
+            ui.owner;
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="footerRendered" cancel="false" inherited="true">
+      <description>フッターが描画された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.table を使用して、フッター テーブルの DOM 要素への参照を取得します。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Initialize
+        $(".selector").igTreeGrid({
+            footerRendered: function(evt, ui) {
+                //return reference to igTreeGrid
+                ui.owner;
+                //return footer html element in the DOM
+                ui.table;
+            }
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="footerRendering" cancel="true" inherited="true">
+      <description>フッターが描画を開始する前に発生するイベント。<![CDATA[<br/>]]>			フッターの描画をキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Initialize
+        $(".selector").igTreeGrid({
+            footerRendering: function(evt, ui) {
+                //return reference to igTreeGrid
+                ui.owner;            
+            }
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="headerCellRendered" cancel="false" inherited="true">
+      <description>グリッド ヘッダー内のすべての TH が描画された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.columnKey を使用して、列のキーを取得します。<![CDATA[<br/>]]>			ui.th を使用して、ヘッダー セルの DOM 要素への参照を取得します。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Initialize
+        $(".selector").igTreeGrid({
+            headerCellRendered: function(evt, ui) {
+                //return reference to igTreeGrid
+                ui.owner;
+                //return column key
+                ui.columnKey;
+                //return header cell DOM element
+                ui.th;
+            }
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="headerRendered" cancel="false" inherited="true">
+      <description>ヘッダーが描画された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.table を使用して、ヘッダー テーブルの DOM 要素への参照を取得します。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Initialize
+        $(".selector").igTreeGrid({
+            headerRendered: function(evt, ui) {
+                //return reference to igTreeGrid
+                ui.owner;
+                //return headers table DOM element
+                ui.table;
+            }
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="headerRendering" cancel="true" inherited="true">
+      <description>ヘッダーの描画を開始する前に発生するイベント。<![CDATA[<br/>]]>			ヘッダーの描画をキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。</description>
+      <codeSamples>
+        <![CDATA[
+       //Initialize
+        $(".selector").igTreeGrid({
+            headerRendering: function(evt, ui) {
+                //return reference to igTreeGrid
+                ui.owner;
+            }
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="rendered" cancel="false" inherited="true">
+      <description>グリッド ウィジェット全体 (ヘッダー、フッターなどを含む) が描画された後に発生するイベント。<![CDATA[<br/>]]>			このイベントは、グリッドが初期化しているときのみに発生します。 <![CDATA[<br/>]]>			グリッドがデータに再バインドされる場合に発生しません。 <![CDATA[<br/>]]>			(たとえば、dataBind() API メソッドを呼び出すか、 <![CDATA[<br/>]]>			ページ サイズを変更する (ページングが有効) などの場合 。)<![CDATA[<br/>]]><![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Initialize
+        $(".selector").igTreeGrid({
+            rendered: function(evt, ui) {
+                //return reference to igTreeGrid
+                ui.owner;
+            }
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="rendering" cancel="true" inherited="true">
+      <description>グリッドが (すべてのコンテンツの) 描画を開始する前に発生するイベント。<![CDATA[<br/>]]>			このイベントは、グリッドが初期化しているときのみに発生します。 <![CDATA[<br/>]]>			グリッドがデータに再バインドされる場合に発生しません。 <![CDATA[<br/>]]>			(たとえば、dataBind() API メソッドを呼び出すか、 <![CDATA[<br/>]]>			ページ サイズを変更する (ページングが有効) などの場合 。)<![CDATA[<br/>]]><![CDATA[<br/>]]>			グリッドの描画をキャンセルするには、false を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Delegate
+        $(document).delegate(".selector", "igtreegridrendering", function (evt, ui) {
+            //return reference to igTreeGrid
+            ui.owner;
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            rendering: function(evt, ui) {...}
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="requestError" cancel="false" inherited="true">
+      <description>グリッドがリモート操作 (データのバインディング、ページング、並べ替えなど) をしている時に、<![CDATA[<br/>]]>				リクエストにエラーがある場合に発生するイベント。 <![CDATA[<br/>]]>				ui.owner を使用してグリッドへの参照を取得します。<![CDATA[<br/>]]>				ui.message を使用して、サーバーによって送信された処理済みのエラー メッセージを取得します。<![CDATA[<br/>]]>				ui.response を使用して、応答オブジェクトの全体への参照を取得します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="rowCollapsed" cancel="false">
+      <description>行が縮小された後に発生します。<![CDATA[<br/>]]>				args.owner を使用して、igTreeGrid のインスタンスにアクセスします。<![CDATA[<br/>]]>				args.row を使用して、展開されようとしている行要素に (ラップされた jQuery オブジェクトとして) アクセスします。<![CDATA[<br/>]]>				args.fixedRow を使用して、固定列で展開されようとしている行要素に (ラップされた jQuery オブジェクトとして) アクセスします。固定列がない場合は、このプロパティは undefined を返します。<![CDATA[<br/>]]>				args.dataLevel を使用して、行と関連付けられている階層のレベルにアクセスします。<![CDATA[<br/>]]>				args.dataRecord を使用してソースのデータ レコードにアクセスします。</description>
+      <codeSamples>
+          <![CDATA[ 
+        //Delegate
+        $(document).delegate(".selector", "igtreegridrowcollapsed", function (evt, ui) {
+            //return reference to igTreeGrid
+            ui.owner
+            //return row element that is expanded
+            ui.row
+            //return row element in the fixed columns area when Column Fixing is enabled. If there are no fixed columns then this property returns undefined.
+            ui.fixedRow
+            // return the level in the hierarchy associated with the row
+            ui.dataLevel
+            // return the data record
+            ui.dataRecord
+        });
+
+        //Initialize
+        $(".selector").igTreeGrid({
+            rowCollapsed: function (evt, ui) {...}
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="rowCollapsing" cancel="true">
+      <description>行が縮小される前に発生されます。<![CDATA[<br/>]]>				args.owner を使用して、igTreeGrid のインスタンスにアクセスします。<![CDATA[<br/>]]>				args.row を使用して、展開されようとしている行要素に (ラップされた jQuery オブジェクトとして) アクセスします。<![CDATA[<br/>]]>				args.fixedRow を使用して、固定列で展開されようとしている行要素に (ラップされた jQuery オブジェクトとして) アクセスします。固定列がない場合は、このプロパティは undefined を返します。<![CDATA[<br/>]]>				args.dataLevel を使用して、行と関連付けられている階層のレベルにアクセスします。</description>
+      <codeSamples>
+          <![CDATA[ 
+        //Delegate
+        $(document).delegate(".selector", "igtreegridrowcollapsing", function (evt, ui) {
+            //return reference to igTreeGrid
+            ui.owner
+            //return row element that is expanded
+            ui.row
+            //return row element in the fixed columns area when Column Fixing is enabled. If there are no fixed columns then this property returns undefined.
+            ui.fixedRow
+            // return the level in the hierarchy associated with the row
+            ui.dataLevel
+        });
+
+        //Initialize
+        $(".selector").igTreeGrid({
+            rowCollapsing: function (evt, ui) {...}
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="rowExpanded" cancel="false">
+      <description>行が展開されたときに発生されます。<![CDATA[<br/>]]>				args.owner を使用して、igTreeGrid のインスタンスにアクセスします。<![CDATA[<br/>]]>				args.row を使用して、展開されようとしている行要素に (ラップされた jQuery オブジェクトとして) アクセスします。<![CDATA[<br/>]]>				args.fixedRow を使用して、固定列で展開されようとしている行要素に (ラップされた jQuery オブジェクトとして) アクセスします。固定列がない場合は、このプロパティは undefined を返します。<![CDATA[<br/>]]>				args.dataLevel を使用して、行と関連付けられている階層のレベルにアクセスします。<![CDATA[<br/>]]>				args.dataRecord を使用してソースのデータ レコードにアクセスします。</description>
+      <codeSamples>
+          <![CDATA[ 
+        //Delegate
+        $(document).delegate(".selector", "igtreegridrowexpanded", function (evt, ui) {
+            //return reference to igTreeGrid
+            ui.owner
+            //return row element that is expanded
+            ui.row
+            //return row element in the fixed columns area when Column Fixing is enabled. If there are no fixed columns then this property returns undefined.
+            ui.fixedRow
+            // return the level in the hierarchy associated with the row
+            ui.dataLevel
+        });
+
+        //Initialize
+        $(".selector").igTreeGrid({
+          rowExpanded: function (evt, ui) {...}
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="rowExpanding" cancel="true">
+      <description>行が展開される直前に発生します。<![CDATA[<br/>]]>				args.owner を使用して、igTreeGrid のインスタンスにアクセスします。<![CDATA[<br/>]]>				args.row を使用して、展開されようとしている行要素に (ラップされた jQuery オブジェクトとして) アクセスします。<![CDATA[<br/>]]>				args.fixedRow を使用して、固定列で展開されようとしている行要素に (ラップされた jQuery オブジェクトとして) アクセスします。固定列がない場合は、このプロパティは undefined を返します。<![CDATA[<br/>]]>				args.dataLevel を使用して、行と関連付けられている階層のレベルにアクセスします。</description>
+      <codeSamples>
+          <![CDATA[ 
+        //Delegate
+        $(document).delegate(".selector", "igtreegridrowexpanding", function (evt, ui) {
+            //return reference to igTreeGrid
+            ui.owner
+            //return row element that is expanded
+            ui.row
+            //return row element in the fixed columns area when Column Fixing is enabled. If there are no fixed columns then this property returns undefined.
+            ui.fixedRow
+            // return the level in the hierarchy associated with the row
+            ui.dataLevel
+        });
+
+        //Initialize
+        $(".selector").igTreeGrid({
+          rowExpanding: function (evt, ui) {...}
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="rowsRendered" cancel="false" inherited="true">
+      <description>データ行が描画された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.tbody を使用して、グリッドのテーブル本体への参照を取得します。</description>
+      <codeSamples>
+        <![CDATA[ 
+      //Delegate
+        $(document).delegate(".selector", "igtreegridrowsrendered", function (evt, ui) {
+            //return reference to igTreeGrid
+            ui.owner;
+            //return grid's table body DOM element
+            ui.tbody;
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            rowsRendered: function(evt, ui) {...}
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="rowsRendering" cancel="true" inherited="true">
+      <description>実際のデータ行 (TRs) が描画される前に発生するイベント。<![CDATA[<br/>]]>			行の描画をキャンセルするには、false を返します。	<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.tbody を使用して、グリッドのテーブル本体への参照を取得します。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Delegate
+        $(document).delegate(".selector", "igtreegridrowsrendering", function (evt, ui) {
+            //return reference to igTreeGrid
+            ui.owner;
+            //return grid's table body
+            ui.tbody;
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            rowsRendering: function(evt, ui) {...}
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="schemaGenerated" cancel="false" inherited="true">
+      <description>修正する必要がある場合に、$.ig.DataSource スキーマが生成された後に発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGrid への参照を取得します。<![CDATA[<br/>]]>			ui.schema を使用して、データ ソース スキーマへの参照を取得します。<![CDATA[<br/>]]>			ui.dataSource を使用して、データ ソースへの参照を取得します。</description>
+      <codeSamples>
+        <![CDATA[ 
+       //Delegate
+        $(document).delegate(".selector", "igtreegridschemagenerated", function (evt, ui) {
+            //return reference to igTreeGrid
+            ui.owner;
+            //return data source schema
+            ui.schema;
+            //return reference to data source
+            ui.dataSource;
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            schemaGenerated: function(evt, ui) {...}
+        });
+      ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="baseClass" value="ui-widget ui-helper-clearfix ui-corner-all">最上位のコンテナー要素に適用されるクラス。</class>
+    <class name="baseContentClass" value="ui-widget-content">グリッド内の様々なコンテンツ コンテナーに適用されるウィジェット コンテンツ クラス。</class>
+    <class name="baseHeaderClass" value="ui-widget-header">グリッド ヘッダー要素に適用される JQuery UI クラス。</class>
+    <class name="containerClasses" value="ui-igtreegrid">グリッドのルート DOM 要素コンテナーに適用されるクラス。</class>
+    <class name="dataColumnExpandContainer" value="ui-igtreegrid-expansion-indicator-container">展開インジケーター コンテナーのデータ セルに適用されるクラス。</class>
+    <class name="dataSkipCell" value="ui-igtreegrid-non-data-column">renderExpansionIndicatorColumn が true に設定される場合、展開インジケーターの TD 要素に適用されるクラス。</class>
+    <class name="deletedRecord" value="ui-iggrid-deletedrecord">コミット前にグリッドの削除された行に適用されるクラス。</class>
+    <class name="expandCellCollapsed" value="ui-icon ui-igtreegrid-expansion-indicator ui-icon-plus">行が縮小されたときに、展開インジケーターの SPAN に適用されるクラス。</class>
+    <class name="expandCellExpanded" value="ui-icon ui-igtreegrid-expansion-indicator ui-icon-minus">行が展開されたときに、展開スパン要素に適用されるクラス。</class>
+    <class name="expandColumn" value="ui-igtreegrid-expansion-indicator-cell">展開インジケーターを含む TD 要素に適用されるクラス。</class>
+    <class name="expandColumnContainer" value="ui-igtreegrid-expansion-column-container">展開列がグリッドに描画される場合、展開インジケーター コンテナーに適用されるクラス。</class>
+    <class name="expandContainer" value="ui-igtreegrid-expandcell">renderExpansionIndicatorColumn が false に設定される場合、展開インジケーター列を含む (データ セルではない) 要素に適用されるクラス。</class>
+    <class name="expandHeaderCell" value="ui-igtreegrid-expansion-indicator-header-cell ui-iggrid-header ui-widget-header">renderExpansionIndicatorColumn が true に設定される場合、展開インジケーター列の TH 要素に適用されるクラス。</class>
+    <class name="gridCaptionTableClass" value="ui-iggrid-captiontable">ヘッダーが表示されていないか、固定ヘッダーが False の場合、キャプション (もしあれば) を別のテーブルに描画する必要があります。</class>
+    <class name="gridClasses" value="ui-iggrid">最上位のコンテナー要素に適用されるクラス。</class>
+    <class name="gridFooterCaptionClass" value="ui-iggrid-footercaption">グリッド フッター キャプション コンテンツに適用されるクラス。</class>
+    <class name="gridFooterClass" value="">固定ヘッダーが有効な場合、このクラスは、フッター要素を保持するテーブルに適用されます。</class>
+    <class name="gridFooterTableClass" value="ui-iggrid-footertable ui-widget-footer">固定フッターが有効な場合、このクラスは、フッター TD 要素を保持するテーブルに適用されます。</class>
+    <class name="gridHeaderCaptionClass" value="ui-iggrid-headercaption ui-widget-header ui-corner-top">記述を含むヘッダーの上にある要素に適用されるクラス。</class>
+    <class name="gridHeaderTableClass" value="ui-iggrid-headertable">固定ヘッダーが有効な場合、このクラスは、ヘッダー TH 要素を保持するテーブルに適用されます。</class>
+    <class name="gridMeasurementContainerClass" value="ui-iggrid-measurement-container">自動サイズ変更可能な列の測定で使用される非表示 DIV コンテナーに適用されるクラス。</class>
+    <class name="gridScrollDivClass" value="ui-iggrid-scrolldiv ui-widget-content">幅と高さが定義されていてスクロールバーが True のときにスクロール div コンテナーに適用されるクラス。</class>
+    <class name="gridTableBodyClass" value="ui-iggrid-tablebody">データ レコードを保持する TABLE の TBODY に適用されるクラス。</class>
+    <class name="gridTableClass" value="ui-iggrid-table ui-widget-content">グリッド レコードを保持する TABLE に適用されるクラス。</class>
+    <class name="gridVirtualScrollDivClass" value="ui-iggrid-virtualscrolldiv">仮想化が有効の場合、スクロール DIV コンテナーに適用されるクラス。</class>
+    <class name="headerCellFeatureEnabledClass" value="ui-iggrid-headercell-featureenabled">機能アイコンが描画される場合、グリッドのヘッダー セル要素に適用されるクラス。</class>
+    <class name="headerClass" value="ui-iggrid-header ui-widget-header">グリッド ヘッダー要素に適用されるクラス。</class>
+    <class name="headerTextClass" value="ui-iggrid-headertext">ヘッダー テキスト コンテナーに適用されるクラス。</class>
+    <class name="modifiedRecord" value="ui-iggrid-modifiedrecord">コミット前にグリッドの変更された行に適用されるクラス。</class>
+    <class name="mrlGridHeaderTableClass" value="ui-iggrid-headertable-mrl">
+    </class>
+    <class name="mrlGridTableClass" value="ui-iggrid-table-mrl ui-widget-content">
+    </class>
+    <class name="recordAltClass" value="ui-ig-altrecord ui-iggrid-altrecord">代替レコードに適用されるクラス。</class>
+    <class name="recordClass" value="ui-ig-record ui-iggrid-record">TBODY に適用され、レコードの CSS を介して継承されるクラス。</class>
+    <class name="rowLevel" value="ui-igtreegrid-rowlevel">データ行に適用されるクラス。たとえば、行がルート レベル (インデックス 0) にある場合、ui-igtreegrid-rowlevel0 クラスは行に適用されます。クラス名の数値サフィックスはグリッドの行のインデックスです。</class>
+    <class name="rtl" value="ui-iggrid-rtl">RTL が有効な場合、グリッド要素に適用されるクラス。</class>
+  </classes>
+  <methods>
+    <method name="activeCell" inherited="true">
+      <description>{element: , row: , index: , rowIndex: , columnKey: } の書式設定がある現在アクティブな (フォーカスを持つ) セルがある場合、それを返します。</description>
+      <codeSamples>
+        <![CDATA[ 
+      var cell = $(".selector").igTreeGrid("activeCell"); 
+      ]]></codeSamples>
+      <returns returnType="object">				.</returns>
+    </method>
+    <method name="activeRow" inherited="true">
+      <description>{element: , index: } の書式設定がある現在アクティブな (フォーカスを持つ) 行がある場合、それを返します。</description>
+      <codeSamples>
+        <![CDATA[ 
+      var row = $(".selector").igTreeGrid("activeRow");
+      ]]></codeSamples>
+      <returns returnType="object">				.</returns>
+    </method>
+    <method name="allFixedRows" inherited="true">
+      <description>ColumnFixing シナリオで、固定列が 1 つ以上の場合、即座に必要なものだけでなく、すべての固定データ行を再帰的に返します。</description>
+      <codeSamples>
+        <![CDATA[ 
+        var fixedRows = $(".selector").igTreeGrid("allFixedRows");
+      ]]></codeSamples>
+      <returns returnType="array">				.</returns>
+    </method>
+    <method name="allRows" inherited="true">
+      <description>即座に必要なものだけではなく、すべてのデータ行を再帰的に返します。固定列が 1 つ以上の場合、固定されていない表の行のみを返します。</description>
+      <codeSamples>
+        <![CDATA[ 
+       var rows = $(".selector").igTreeGrid("allRows");
+      ]]></codeSamples>
+      <returns returnType="array">				.</returns>
+    </method>
+    <method name="allTransactions" inherited="true">
+      <description>保留されているまたはデータ ソースにコミットされたすべてのトランザクション オブジェクトのリストを返します。<![CDATA[<br/>]]>それは、this.dataSource.allTransactions() のラッパーです。</description>
+      <codeSamples>
+        <![CDATA[ 
+      var transactions = $(".selector").igTreeGrid("allTransactions");
+      ]]></codeSamples>
+      <returns returnType="array">				.</returns>
+    </method>
+    <method name="autoSizeColumns" inherited="true">
+      <description>コンテンツを自動調整してスペースに合わせて表示するために width プロパティが「*」に設定されている列を自動サイズ変更します。自動サイズ変更は表示列のみに適用されます。</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igTreeGrid("autoSizeColumns");
+      ]]></codeSamples>
+    </method>
+    <method name="calculateAutoFitColumnWidth" inherited="true">
+      <description>コンテンツがデータの幅に合わせてサイズ変更するために列の幅を計算します。コンテンツが縮小、クリップされません。</description>
+      <codeSamples><![CDATA[  
+      var autoFitColumnWidth = $(".selector").igTreeGrid("calculateAutoFitColumnWidth", 3);
+      ]]></codeSamples>
+      <param name="columnIndex" type="number" optional="false">			表示可能な列インデックス。</param>
+      <returns returnType="number">			計算された適切な幅 (指定した columnIndex に表示可能な列がない場合は -1)。</returns>
+    </method>
+    <method name="cellAt" inherited="true">
+      <description>指定した位置にあるセル TD 要素を返します。</description>
+      <codeSamples>
+        <![CDATA[ 
+       var cell = $(".selector").igTreeGrid("cellAt", 3, 4);
+      ]]></codeSamples>
+      <param name="x" type="number" optional="false">				列インデックス。</param>
+      <param name="y" type="number" optional="false">				行インデックス。</param>
+      <param name="isFixed" type="bool" optional="false">				オプション パラメーター - True の場合、固定テーブルの指定した位置にセル TD を取得します。</param>
+      <returns returnType="domelement">				(x, y) にあるセル。</returns>
+    </method>
+    <method name="cellById" inherited="true">
+      <description>行 ID および列キーによってセルの TD 要素を返します。</description>
+      <codeSamples>
+        <![CDATA[ 
+      var cell = $(".selector").igTreeGrid("cellById", 3, "ProductName");
+      ]]></codeSamples>
+      <param name="rowId" type="object" optional="false">				行の ID。</param>
+      <param name="columnKey" type="string" optional="false">				列キー。</param>
+      <returns returnType="domelement">				(rowId, columnKey) のセル。</returns>
+    </method>
+    <method name="children" inherited="true">
+      <description>現在のグリッドのすべての igGrid の子要素を再帰的に取得します。</description>
+      <codeSamples>
+        <![CDATA[ 
+         var allChildren = $(".selector").igTreeGrid("children"); 
+      ]]></codeSamples>
+      <returns returnType="array">				.</returns>
+    </method>
+    <method name="childrenWidgets" inherited="true">
+      <description>現在のグリッドのすべての igGrid の子を再帰的に取得します。</description>
+      <codeSamples>
+        <![CDATA[
+      var allChildrenWidgets = $(".selector").igTreeGrid("childrenWidgets");
+      ]]></codeSamples>
+      <returns returnType="array">				.</returns>
+    </method>
+    <method name="collapseRow">
+      <description>指定した行または行識別子によって親行を縮小します。</description>
+      <codeSamples>
+        <![CDATA[ 
+       $(".selector").igTreeGrid("collapseRow",0);
+      ]]></codeSamples>
+      <param name="row" type="object" optional="false">				jQuery 表行オブジェクト、DOM 行オブジェクト、または行 ID。</param>
+      <param name="callback" type="function" optional="true">				行が展開/縮小したときに呼び出すカスタム関数を指定します。 このコールバックは 4 つの引数があります: 現在コンテキスト (this)、2 つのプロパティを持つオブジェクト (unfixedRow - 固定されていない行の DOM 表現、fixedRow - 固定行の DOM 表現、固定列がない場合、これは未定義です)、dataRecord への参照、expand - 行が展開されているかどうかを指定します。</param>
+    </method>
+    <method name="columnByKey" inherited="true">
+      <description>指定された列キーによって列オブジェクトを返します。</description>
+      <codeSamples>
+        <![CDATA[ 
+        var col = $(".selector").igTreeGrid("columnsByKey", "ProductName");
+      ]]></codeSamples>
+      <param name="key" type="string" optional="false">				列キー。</param>
+      <returns returnType="object">				列定義。</returns>
+    </method>
+    <method name="columnByText" inherited="true">
+      <description>指定されたヘッダー テキストによって列オブジェクトを返します。複数の一致がある場合、最初の一致を返します。</description>
+      <codeSamples>
+        <![CDATA[ 
+        var col = $(".selector").igTreeGrid("columnByText", "Product Name");
+      ]]></codeSamples>
+      <param name="text" type="string" optional="false">				列ヘッダー テキスト。</param>
+      <returns returnType="object">				列定義。</returns>
+    </method>
+    <method name="commit" inherited="true">
+      <description>クライアント データ ソースに対するすべての保留トランザクションをコミットします。すぐに更新されるため、UI でコミットするトランザクションがありません。実際の UI をロールバックするには、dataBind() への呼び出しが必要です。</description>
+      <codeSamples>
+        <![CDATA[
+         $(".selector").igTreeGrid("commit");
+      ]]></codeSamples>
+      <param name="rowId" type="object" optional="true">				指定した場合、指定したレコード キーに対応するトランザクションのみをコミットします。</param>
+    </method>
+    <method name="container" inherited="true">
+      <description>グリッド ウィジェットの最上位コンテナーである DIV を返します。</description>
+      <codeSamples>
+        <![CDATA[
+       var containerDiv = $(".selector").igTreeGrid("container");
+      ]]></codeSamples>
+      <returns returnType="domelement">				.</returns>
+    </method>
+    <method name="dataBind">
+      <description>
+        これによって、treegrid が (ローカルまたはリモートの) データ ソースにデータ バインドされ、すべてのデータが再描画されます。
+      </description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igTreeGrid("dataBind");
+      ]]></codeSamples>
+    </method>
+    <method name="dataSourceObject" inherited="true">
+      <description>データ ソースがローカルの JSON データ配列を指し、実行時にそれをリセットする必要がある場合、オプション (options.dataSource) ではなくこの API メンバーを使ってそれを実行する必要があります。</description>
+      <codeSamples>
+        <![CDATA[ 
+       $(".selector").igTreeGrid("dataSourceObject", jsonData);
+      ]]></codeSamples>
+      <param name="dataSource" type="object" optional="false">				新しいデータ ソース オブジェクト。</param>
+    </method>
+    <method name="destroy">
+      <description>igTreeGrid を破棄します。</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igTreeGrid("destroy");
+      ]]></codeSamples>
+      <returns returnType="object">			この igTreeGrid への参照を返します。</returns>
+    </method>
+    <method name="expandRow">
+      <description>指定した行または行識別子によって親行を展開します。</description>
+      <codeSamples>
+        <![CDATA[ 
+       $("#treegrid2").igTreeGrid("expandRow",0);
+      ]]></codeSamples>
+      <param name="row" type="object" optional="false">				jQuery 表行オブジェクトまたは行 ID。</param>
+      <param name="callback" type="function" optional="true">				行が展開/縮小したときに呼び出すカスタム関数を指定します。このコールバックは 4 つの引数があります: 現在コンテキスト (this)、2 つのプロパティを持つオブジェクト (unfixedRow - 固定されていない行の DOM 表現、fixedRow - 固定行の DOM 表現、固定列がない場合、これは未定義です)、dataRecord への参照、expand - 行が展開されているかどうかを指定します。</param>
+    </method>
+    <method name="findRecordByKey" inherited="true">
+      <description>指定されたキーによってレコードを返します (設定の中で primaryKey が設定されている必要があります)。<![CDATA[<br/>]]>それは、this.dataSource.findRecordByKey(key) のラッパーです。</description>
+      <codeSamples>
+        <![CDATA[ 
+      var record = $(".selector").igTreeGrid("findRecordByKey", "AR-5381");
+      ]]></codeSamples>
+      <param name="key" type="string" optional="false">				レコードのプライマリ キー。</param>
+      <returns returnType="object">				検索したレコードを指定する JavaScript オブジェクト。レコードが検索されていない場合は null。</returns>
+    </method>
+    <method name="fixedBodyContainer" inherited="true">
+      <description>固定ボディ グリッドの最上位のコンテナーである DIV を返します。ColumnFixing シナリオで、固定列を含みます。</description>
+      <codeSamples>
+        <![CDATA[
+       var fixedBodyContainer = $(".selector").igTreeGrid("fixedBodyContainer"); 
+      ]]></codeSamples>
+      <returns returnType="domelement">				.</returns>
+    </method>
+    <method name="fixedContainer" inherited="true">
+      <description>固定グリッドの最上位のコンテナーである DIV を返します。ColumnFixing シナリオで、固定列を含みます。</description>
+      <codeSamples>
+        <![CDATA[ 
+       var fixedContainer = $(".selector").igTreeGrid("fixedContainer");
+      ]]></codeSamples>
+      <returns returnType="domelement">				.</returns>
+    </method>
+    <method name="fixedFooterContainer" inherited="true">
+      <description>固定フッターを含むコンテナー (jQuery 要素) を返します。ColumnFixing シナリオで、固定列を含みます。</description>
+      <codeSamples>
+        <![CDATA[
+       var fixedFooterContainer = $(".selector").igTreeGrid("fixedFooterContainer");
+      ]]></codeSamples>
+      <returns returnType="object">				固定テーブルの jQuery 要素。</returns>
+    </method>
+    <method name="fixedFootersTable" inherited="true">
+      <description>フッター セルを含むテーブルを返します。ColumnFixing シナリオで、固定列を含みます。</description>
+      <codeSamples>
+        <![CDATA[ 
+      var fixedFootersTable = $(".selector").igTreeGrid("fixedFootersTable");
+      ]]></codeSamples>
+      <returns returnType="domelement">				.</returns>
+    </method>
+    <method name="fixedHeaderContainer" inherited="true">
+      <description>固定ヘッダーを含むコンテナー (jQuery 要素) を返します。ColumnFixing シナリオで、固定列を含みます。</description>
+      <codeSamples>
+        <![CDATA[ 
+       var fixedHeaderContainer = $(".selector").igTreeGrid("fixedHeaderContainer");
+      ]]></codeSamples>
+      <returns returnType="object">				固定テーブルの jQuery 要素。</returns>
+    </method>
+    <method name="fixedHeadersTable" inherited="true">
+      <description>固定ヘッダー セルを含むテーブルを返します。ColumnFixing シナリオで、固定列を含みます。</description>
+      <codeSamples>
+        <![CDATA[
+      var fixedHeadersTable = $(".selector").igTreeGrid("fixedHeadersTable");
+      ]]></codeSamples>
+      <returns returnType="domelement">				.</returns>
+    </method>
+    <method name="fixedRowAt" inherited="true">
+      <description>指定したインデックスにある固定行 (TR 要素) を返します。ColumnFixing シナリオで、1 つ以上の固定列がある場合、パフォーマンスの理由により、jQuery セレクターは使用しません。</description>
+      <codeSamples>
+        <![CDATA[ 
+         var fixedRow = $(".selector").igTreeGrid("fixedRowAt", 10);
+      ]]></codeSamples>
+      <param name="i" type="number" optional="false">				行インデックス。</param>
+      <returns returnType="domelement">				指定されたインデックスにある行。</returns>
+    </method>
+    <method name="fixedRows" inherited="true">
+      <description>ColumnFixing シナリオで、1 つ以上の固定列がある場合、グリッド内のデータを保持しているすべての固定 TR 要素のリストを返します。</description>
+      <codeSamples>
+        <![CDATA[ 
+       var fixedRows = $(".selector").igTreeGrid("fixedRows");
+      ]]></codeSamples>
+      <returns returnType="array">				.</returns>
+    </method>
+    <method name="fixedTable" inherited="true">
+      <description>固定テーブルを返します。ColumnFixing シナリオで、固定列を含みます。固定列がない場合、グリッド テーブルを返します。</description>
+      <codeSamples>
+        <![CDATA[ 
+        var fixedTable = $(".selector").igTreeGrid("fixedTable");
+      ]]></codeSamples>
+      <returns returnType="object">				固定テーブルの jQuery 要素。</returns>
+    </method>
+    <method name="fixingDirection" inherited="true">
+      <description>現在の固定方向を返します。注: ColumnFixing 機能が有効な場合にも使用してください。<![CDATA[<br/>]]>returnType="left|right|null".</description>
+      <codeSamples><![CDATA[  
+      var fixingDirection = $('.selector').igTreeGrid("fixingDirection");
+      ]]></codeSamples>
+    </method>
+    <method name="footersTable" inherited="true">
+      <description>フッター セルを含むテーブルを返します。</description>
+      <codeSamples>
+        <![CDATA[ 
+       var footer = $(".selector").igTreeGrid("footersTable");
+      ]]></codeSamples>
+      <returns returnType="domelement">				.</returns>
+    </method>
+    <method name="getCellText" inherited="true">
+      <description>セル テキストを返します。colKey が数値の場合、列のインデックスが使用され (列幅の代わりに)、複数行レイアウト グリッドを使用する場合は適用されません。<![CDATA[<br/>]]>これは、セルのコンテンツの実際のテキスト (または HTML 文字列) です。</description>
+      <codeSamples>
+        <![CDATA[ 
+      var text = $(".selector").igTreeGrid("getCellText", 3, "ProductName");
+      ]]></codeSamples>
+      <param name="rowId" type="object" optional="false">				行インデックスおよび行データ キー (プライマリ キー)。</param>
+      <param name="colKey" type="string" optional="false">				列キー。</param>
+      <returns returnType="string">				相対するセルのセル テキスト。</returns>
+    </method>
+    <method name="getCellValue" inherited="true">
+      <description>行インデックスおよび列キーを使用してセル値を取得します。primaryKey が定義される場合、rowId は (インデックスではない) 行キーです。<![CDATA[<br/>]]>プライマリ キーを定義しない場合、rowId は数に変換され、行インデックスとして使用されます。</description>
+      <codeSamples>
+        <![CDATA[
+       var date = $(".selector").igTreeGrid("getCellValue", 3, "ShipDate");
+      ]]></codeSamples>
+      <param name="rowId" type="object" optional="false">				行インデックスまたは行キー (プライマリ キー)。</param>
+      <param name="colKey" type="string" optional="false">				列キー。</param>
+      <returns returnType="object">				相対するセル値。</returns>
+    </method>
+    <method name="getColumnByTD" inherited="true">
+      <description>列オブジェクトと引数として渡された表のセル インデックスを返します。</description>
+      <codeSamples>
+        <![CDATA[ 
+      var columnObject = $(".selector").igTreeGrid("getColumnByTD", $(".cellSelector"));
+      ]]></codeSamples>
+      <param name="$td" type="object" optional="false">				cell(TD) - DOM TD 要素または jQuery オブジェクト。</param>
+      <returns returnType="object">				列オブジェクトおよびセルが属す表示インデックスを含むオブジェクト。</returns>
+    </method>
+    <method name="getDetachedRecord" inherited="true">
+      <description>データ ソースからデタッチされるコミットしたトランザクションを表すスタンドアロン オブジェクト (コピー) を返します。<![CDATA[<br/>]]>それは、this.dataSource.getDetachedRecord(t) のラッパーです。</description>
+      <codeSamples>
+        <![CDATA[ 
+       var ds = $(".selector").igTreeGrid("option", "dataSource");
+        var transactionObject = ds.addRow(123, {
+              Name: "CD Player",
+              Price: "40",
+              Rating: "4"
+             }, true);
+        var record = $(".selector").igTreeGrid("getDetachedRecord", transactionObject);
+      ]]></codeSamples>
+      <param name="t" type="object" optional="false">				トランザクション オブジェクト。</param>
+      <returns returnType="object">				データ ソースからのレコードのコピー。</returns>
+    </method>
+    <method name="getElementInfo" inherited="true">
+      <description>渡された Dom 要素の情報を含むオブジェクトを返します。<![CDATA[<br/>]]>rowId - 要素と関連付けされるレコードの id - primaryKey を設定しない場合、null になります。 <![CDATA[<br/>]]>rowIndex - 要素に関連付けされた行のインデックス (DOM 内)。<![CDATA[<br/>]]>recordIndex - 現在の dataView でこの要素に関連付けされたデータ レコードのインデックス。 <![CDATA[<br/>]]>columnObject - この要素に関連付けされた列オブジェクト (要素が tr の場合、これは null になります)。 </description>
+      <codeSamples><![CDATA[ 
+      var row = $(".selector").igTreeGrid("rowAt", 5);
+      var elementInfo = $(".selector").igTreeGrid("getElementInfo", row);
+      ]]></codeSamples>
+      <param name="elem" type="domelement" optional="false">			Dom 要素またはグリッドの TD または TR 要素になる jQuery オブジェクト。</param>
+      <returns returnType="object">			渡した DOM 要素で以下の情報を含むオブジェクト。</returns>
+    </method>
+    <method name="getUnboundColumnByKey" inherited="true">
+      <description>指定したキーを持つ非バインド列を返します。見つからない場合は null を返します。</description>
+      <codeSamples>
+        <![CDATA[ 
+      // returns the unbound column with key "Total"       
+         var totalUC = $('.selector').igTreeGrid('getUnboundColumnByKey', 'Total');
+      ]]></codeSamples>
+      <param name="key" type="string" optional="false">			列キー。</param>
+      <returns returnType="object">			列定義。</returns>
+    </method>
+    <method name="getUnboundValues" inherited="true">
+      <description>指定された列キーの非バインド値を取得します。キーが指定されない場合、すべて非バインド値を返します。</description>
+      <codeSamples>
+        <![CDATA[ 
+        // returns the array of unbound values for the unbound column with key = "Total"
+         var unboundValues = $('.selector').igTreeGrid('getUnboundValues', 'Total');
+         
+         // returns all unbound values in the igTreeGrid 
+          var allUnboundValues = $('.selector').igTreeGrid('getUnboundValues');
+          
+          // returns null if BoundColumnKey is a key of a bound column
+          var boundColumnValues = $('.selector').igTreeGrid('getUnboundValues', 'BoundColumnKey');
+      ]]></codeSamples>
+      <param name="key" type="string" optional="false">			列キー。</param>
+      <returns returnType="object">			非バインド値。</returns>
+    </method>
+    <method name="getVisibleIndexByKey" inherited="true">
+      <description>指定した列キーによって表示可能なインデックスを取得します。列が見つからないか、非表示にされる場合、-1 を返します。<![CDATA[<br/>]]>注: メソッドは列グループ (複数列ヘッダー) をカウントしません。</description>
+      <codeSamples><![CDATA[  
+      var visibleIndexByKey = $(".selector").igTreeGrid("getVisibleIndexByKey", "ProductName");
+      ]]></codeSamples>
+      <param name="columnKey" type="string" optional="false">				columnKey。</param>
+      <param name="includeDataSkip" type="bool" optional="false">				オプション パラメーター - true に設定される場合、データ以外の列 (エクスパンダー列、行セレクター列など) を計算に含みます。</param>
+      <returns returnType="number">				表示可能なインデックスを返します。列が見つからないか、列が非表示の場合、-1 を返します。</returns>
+    </method>
+    <method name="hasFixedColumns" inherited="true">
+      <description>グリッドに固定列が少なくとも 1 列あるかどうかを返します (行セレクター列などのデータを含まない列の場合も)。</description>
+      <codeSamples>
+        <![CDATA[
+       var hasFixedColumns = $(".selector").igTreeGrid("hasFixedColumns");
+      ]]></codeSamples>
+      <returns returnType="bool">			.</returns>
+    </method>
+    <method name="hasFixedDataSkippedColumns" inherited="true">
+      <description>グリッドにデータ以外の固定列 (行セレクター列など) があるかどうかを返します。</description>
+      <codeSamples>
+        <![CDATA[  
+       var hasFixedDataSkippedColumns = $(".selector").igTreeGrid("hasFixedDataSkippedColumns");
+      ]]></codeSamples>
+      <returns returnType="bool">				.</returns>
+    </method>
+    <method name="hasVerticalScrollbar" inherited="true">
+      <description>垂直スクロールバーがあるかどうかを返します。Internet Explorer 8 または 9 などの古いバージョンにおいて、高さが設定されていない場合にスクロールバーないが行仮想化が有効な場合は垂直スクロールバーがあるというパフォーマンスの問題があります。</description>
+      <codeSamples>
+        <![CDATA[  
+      var hasVerticalScrollbar = $(".selector").igTreeGrid("hasVerticalScrollbar");
+      ]]></codeSamples>
+    </method>
+    <method name="headersTable" inherited="true">
+      <description>ヘッダー セルを含むテーブルを返します。</description>
+      <codeSamples>
+        <![CDATA[ 
+       var headers = $(".selector").igTreeGrid("headersTable"); 
+      ]]></codeSamples>
+      <returns returnType="domelement">				.</returns>
+    </method>
+    <method name="hideColumn" inherited="true">
+      <description>表示される列を非表示にします。列が非表示の場合、このメソッドは何もしません。<![CDATA[<br/>]]>注: このメソッドは非同期です。ただちに返し、以後のコードは並行して実行されます。ランタイム エラーを発生する場合があります。エラーを回避するには、メソッドによって提供されるコールバック パラメーターに以後のコードを挿入します。</description>
+      <codeSamples>
+        <![CDATA[
+        $(".selector").igTreeGrid("hideColumn", 1);
+        $(".selector").igTreeGrid("hideColumn", "ProductID");
+      ]]></codeSamples>
+      <param name="column" type="object" optional="false">				列の識別子。数字が提供される場合、列インデックスとして使用されます。文字列が提供される場合、列キーとして使用されます。</param>
+      <param name="callback" type="function" optional="false">				列を非表示したときに呼び出すカスタム関数を指定します (オプション)。</param>
+    </method>
+    <method name="id" inherited="true">
+      <description>データ レコードが描画される TABLE 要素の ID を返します。</description>
+      <codeSamples>
+        <![CDATA[ 
+       var id = $(".selector").igTreeGrid("id");
+      ]]></codeSamples>
+      <returns returnType="string">				.</returns>
+    </method>
+    <method name="immediateChildren" inherited="true">
+      <description>現在のグリッドの、すぐ下にある igGrid の子の要素をすべて取得します。</description>
+      <codeSamples>
+        <![CDATA[ 
+       var children = $(".selector").igTreeGrid("immediateChildren");
+      ]]></codeSamples>
+      <returns returnType="array">				.</returns>
+    </method>
+    <method name="immediateChildrenWidgets" inherited="true">
+      <description>現在のグリッドの、すぐ下にある igGrid の子をすべて取得します。</description>
+      <codeSamples>
+        <![CDATA[
+        var childrenWidgets = $(".selector").igTreeGrid("immediateChildrenWidgets");
+      ]]></codeSamples>
+      <returns returnType="array">				.</returns>
+    </method>
+    <method name="isFixedColumn" inherited="true">
+      <description>colKey の識別子を持つ列が固定されるかどうかを返します。</description>
+      <codeSamples>
+        <![CDATA[
+        var isFixedColumn = $(".selector").igTreeGrid("isFixedColumn", "Name");
+      ]]></codeSamples>
+      <param name="colKey" type="object" optional="false">				確認する列の識別子。キーまたは表示可能なインデックスです。</param>
+      <returns returnType="bool">				.</returns>
+    </method>
+    <method name="isGroupHeader" inherited="true">
+      <description>colKey によって識別されるヘッダーが複数列ヘッダーかどうかを返します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="colKey" type="string" optional="false">				列キーの値。</param>
+    </method>
+    <method name="moveColumn" inherited="true">
+      <description>指定した位置にある表示列を、対象列の前または後に移動するか、対象のインデックスに移動します。<![CDATA[<br/>]]>注: このメソッドは非同期です。ただちに返し、以後のコードは並行して実行されます。ランタイム エラーを発生する場合があります。エラーを回避するには、メソッドによって提供されるコールバック パラメーターに以後のコードを挿入します。</description>
+      <codeSamples>
+        <![CDATA[ 
+       $(".selector").igTreeGrid("moveColumn", "CustomerID", "Address", false, true);
+      // OR
+      $(".selector").igTreeGrid("moveColumn", "CustomerID", "Address", false, true, function () {
+        // Custom code executed after the move operation finishes
+      });
+      ]]></codeSamples>
+      <param name="column" type="object" optional="false">			移動される列の ID。キー、複数列ヘッダーの ID、または数値書式のインデックスです。グリッドが複数列ヘッダーを含む場合、数値書式のインデックスはサポートされません。</param>
+      <param name="target" type="object" optional="false">			列に移動する列の識別子、または列に移動するインデックス。列の識別子の場合、デフォルトでその列の後に移動されます。</param>
+      <param name="after" type="bool" optional="true">			列が対象の列の前または後に移動するかどうかを指定します。指定したターゲット列がなくて、ターゲット インデックスが使用される場合、このパラメーターは使用されません。</param>
+      <param name="inDom" type="bool" optional="true">			列は DOM 操作またはグリッドの描画によって移動されるかどうかを指定します。</param>
+      <param name="callback" type="function" optional="true">			列を移動したときに呼び出すカスタム関数を指定します。</param>
+    </method>
+    <method name="pendingTransactions" inherited="true">
+      <description>データ ソースへのコミットまたはロール バックが保留されているすべてのトランザクション オブジェクトのリストを返します。<![CDATA[<br/>]]>それは、this.dataSource.pendingTransactions() のラッパーです。</description>
+      <codeSamples>
+        <![CDATA[ 
+      var pendingTrans = $(".selector").igTreeGrid("pendingTransactions");
+      ]]></codeSamples>
+      <returns returnType="array">				.</returns>
+    </method>
+    <method name="renderMultiColumnHeader" inherited="true">
+      <description>呼び出されるときに、このメソッドはグリッドの全体を再描画し、データ ソースにバインドして、cols オブジェクトを描画します。</description>
+      <codeSamples>
+        <![CDATA[ 
+       var columns = [
+            { headerText: "Customer ID", key: "CustomerID", dataType: "string", width: "100px" },
+            { headerText: "Company Information",
+                group: [
+                    { headerText: "Company Name", key: "CompanyName", dataType: "string", width: "150px" },
+                    { headerText: "Contact Name", key: "ContactName", dataType: "string", width: "150px" },
+                    { headerText: "Contact Title", key: "ContactTitle", dataType: "string", width: "150px" }
+                ]
+            }
+        ];
+        
+        $(".selector").igTreeGrid("renderMultiColumnHeader", columns);
+      ]]></codeSamples>
+      <param name="cols" type="array" optional="false">列オブジェクトの配列。</param>
+    </method>
+    <method name="renderNewChild">
+      <description>データ行オブジェクトを取得して、指定した行の子としてグリッドに新しい行 (TR) を追加します。レコードはプライマリ キーを持つ必要があります。</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igTreeGrid("renderNewChild", {
+                    employeeId: 6, 
+                    firstName: "John", 
+                    lastName: "Miller"
+                    }, 4);
+      ]]></codeSamples>
+      <param name="rec" type="object" optional="false">				データ行の JavaScript オブジェクト。</param>
+      <param name="parentId" type="string" optional="true">				対象の親行の識別子/キー。ない場合、新しい行がグリッドの下に描画されます。</param>
+    </method>
+    <method name="renderNewRow" inherited="true">
+      <description>データ行オブジェクトを取得して、グリッドに新しい行 (TR) を追加します。レコードはプライマリ キーを持つ必要があります。</description>
+      <codeSamples>
+        <![CDATA[ 
+       $(".selector").igTreeGrid("renderNewRow", {
+                      ProductID: 2,
+                      Name: "CD Player",
+                      ProductNumber: "test",
+                      Color: "test",
+                      StandardCost: 40,
+                     });
+      ]]></codeSamples>
+      <param name="rec" type="string" optional="true">				行の識別子/キー。ない場合、グリッドの行数が使用されます。</param>
+    </method>
+    <method name="resizeContainer" inherited="true">
+      <description>グリッド コンテナーがサイズ変更されたかどうかを検出するために呼び出されます。autoAdjustHeight が true で、グリッドの高さが変更された場合、グリッドの高さはリセットされます。</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igTreeGrid("resizeContainer");
+      ]]></codeSamples>
+    </method>
+    <method name="rollback">
+      <description>トランザクション ログをクリアします (igDataSource のデリゲート)。これは UI を更新しないことに注意してください。UI を更新する場合、第 2 のパラメーター (updateUI) を true に設定すると、dataBind() への呼び出しをトリガーして、コンテンツを再描画します。</description>
+      <codeSamples>
+        <![CDATA[ 
+       $(".selector").igTreeGrid("rollback", 5, true);
+      ]]></codeSamples>
+      <param name="rowId" type="object" optional="true">				指定した場合、その行 ID を持つトランザクションのみをロールバックします。</param>
+      <param name="updateUI" type="bool" optional="true">				UI を更新するかどうか。</param>
+      <returns returnType="array">				ロールバックされたトランザクション。</returns>
+    </method>
+    <method name="rowAt" inherited="true">
+      <description>指定したインデックスにある行 (TR 要素) を返します。パフォーマンスの理由により、jQuery セレクターは使用しません。</description>
+      <codeSamples>
+        <![CDATA[ 
+       var row = $(".selector").igTreeGrid("rowAt", 5);
+      ]]></codeSamples>
+      <param name="i" type="number" optional="false">				行インデックス。</param>
+      <returns returnType="domelement">				指定されたインデックスにある行。</returns>
+    </method>
+    <method name="rowById" inherited="true">
+      <description>行 ID によって行 TR 要素を返します。</description>
+      <codeSamples><![CDATA[
+      var row = $(".selector").igTreeGrid("rowById", 5, false);
+      ]]></codeSamples>
+      <param name="rowId" type="object" optional="false">				行の ID。</param>
+      <param name="isFixed" type="bool" optional="true">				固定コンテナーに検索を指定します。</param>
+      <returns returnType="domelement">				(rowId) の行。</returns>
+    </method>
+    <method name="rows" inherited="true">
+      <description>グリッド内のデータを保持しているすべての TR 要素のリストを返します。固定列が 1 つ以上の場合、固定されていない表の行のみを返します。</description>
+      <codeSamples>
+        <![CDATA[ 
+       var rows = $(".selector").igTreeGrid("rows");
+      ]]></codeSamples>
+      <returns returnType="array">				.</returns>
+    </method>
+    <method name="saveChanges" inherited="true">
+      <description>(指定される場合) updateUrl オプションへの AJAX リクエストを起動し、シリアル化されるトランザクション ログ (シリアル化される JSON 文字列) を POST 要求の部分として渡されます。</description>
+      <codeSamples>
+        <![CDATA[
+       // Example 1: Save changes without callbacks
+      $(".selector").igTreeGrid("saveChanges");
+
+      // Example 2: Save changes with success and error callbacks
+      $(".selector").igTreeGrid("saveChanges", function (data) {
+          $("#message").text("Changes were saved successfully").fadeIn(3000).fadeOut(5000);
+      },
+      function(jqXHR, textStatus, errorThrown) {
+          $("#message").text("An error occurred while saving the changes. Error details: " + textStatus).fadeIn(3000).fadeOut(5000);
+      });
+      ]]></codeSamples>
+      <param name="success" type="function" optional="false">			updateUrl オプションへの AJAX リクエストに成功したときに呼び出すカスタム関数を指定します (オプション)。</param>
+      <param name="error" type="function" optional="false">			updateUrl オプションへの AJAX リクエストに失敗したときに呼び出すカスタム関数を指定します (オプション)。</param>
+    </method>
+    <method name="scrollContainer" inherited="true">
+      <description>グリッド コンテンツのスクロール コンテナーとして使用する DIV を返します。</description>
+      <codeSamples>
+        <![CDATA[
+         var container = $(".selector").igTreeGrid("scrollContainer");
+      ]]></codeSamples>
+      <returns returnType="domelement">				.</returns>
+    </method>
+    <method name="selectedCell" inherited="true">
+      <description>{element: , row: , index: , rowIndex: , columnKey: } の書式設定がある現在選択されているセルある場合、それを返します。<![CDATA[<br/>]]>複数選択が有効な場合、関数は null を返します。</description>
+      <codeSamples>
+        <![CDATA[ 
+      var cell = $(".selector").igTreeGrid("selectedCell");
+      ]]></codeSamples>
+      <returns returnType="object">				.</returns>
+    </method>
+    <method name="selectedCells" inherited="true">
+      <description>すべてのオブジェクトが {element: , row: , index: , rowIndex: , columnKey: } の書式を持つ選択セルの配列を返します。<![CDATA[<br/>]]>複数選択が無効な場合、関数は null を返します。</description>
+      <codeSamples>
+        <![CDATA[ 
+       var cells = $(".selector").igTreeGrid("selectedCells");
+      ]]></codeSamples>
+      <returns returnType="array">				.</returns>
+    </method>
+    <method name="selectedRow" inherited="true">
+      <description>{element: , index: } の書式設定がある現在選択されている行がある場合、それを返します。<![CDATA[<br/>]]>複数選択が有効な場合、関数は null を返します。</description>
+      <codeSamples>
+        <![CDATA[
+        var row = $(".selector").igTreeGrid("selectedRow");
+      ]]></codeSamples>
+      <returns returnType="object">				.</returns>
+    </method>
+    <method name="selectedRows" inherited="true">
+      <description>すべてのオブジェクトが { element: , index: } の書式を持つ選択行の配列を返します。<![CDATA[<br/>]]>複数選択が無効な場合、関数は null を返します。</description>
+      <codeSamples>
+        <![CDATA[ 
+        var rows = $(".selector").igTreeGrid("selectedRows");
+      ]]></codeSamples>
+      <returns returnType="array">				.</returns>
+    </method>
+    <method name="setColumnTemplate" inherited="true">
+      <description>初期化の後に列に新しいテンプレートを設定し、明示的に無効に設定されていない場合にグリッドを描画します。このメソッドは、既存の設定した行テンプレートを置き換え、新しい行テンプレートを列テンプレートから作成します。</description>
+      <codeSamples>
+        <![CDATA[ 
+       $(".selector").igTreeGrid("setColumnTemplate", "Name", "<img src='${ImageUrl}'/>", true);
+      ]]></codeSamples>
+      <param name="col" type="object" optional="false">				テンプレートを設定する列の識別子 (インデックスまたはキー)。</param>
+      <param name="tmpl" type="string" optional="false">				設定する列テンプレート。</param>
+      <param name="render" type="bool" optional="true">				テンプレートが設定した後にグリッドを再描画するかどうか。</param>
+    </method>
+    <method name="setUnboundValueByPK" inherited="true">
+      <description>
+        指定した列キーおよび行プライマリ キーによって非バインド セルの非バインド値を設定します。
+      </description>
+      <codeSamples>
+        <![CDATA[  
+      //IsPromotion is the key of an unbound column and 2 is the id of the row being affected based on the primaryКey column. The new value for the cell would be true and notToRender - false will re-render the row 
+      
+      $(".selector").igGrid("setUnboundValueByPK", "IsPromotion", 2, true, false);
+      ]]>
+      </codeSamples>
+      <param name="col" type="string" optional="false">				非バインド列のキー。</param>
+      <param name="rowId" type="string" optional="false">				行のプライマリ キー値</param>
+      <param name="val" type="object" optional="false">				非バインドセルに設定する値。</param>
+      <param name="notToRender" type="object" optional="false">				false の場合行を再描画します。</param>
+    </method>
+    <method name="setUnboundValues" inherited="true">
+      <description>指定したキーの非バインド列の非バインド値を設定します。removeOldValues が true の場合、非バインド列の値は新しい値とリセットされます。</description>
+      <codeSamples>
+        <![CDATA[ 
+       // PromotionExpDate is the key of an unbound column. The array of dates is used to set unbound values
+        
+        $(".selector").igTreeGrid("setUnboundValues", "PromotionExpDate", [new Date('4/24/2012'), new Date('8/24/2012'), new Date('6/24/2012'), new Date('7/24/2012')]);
+      ]]></codeSamples>
+      <param name="key" type="string" optional="false">				非バインド列のキー。</param>
+      <param name="values" type="array" optional="false">				非バインド列に設定する値の配列。</param>
+      <param name="removeOldValues" type="object" optional="false">				true の場合、指定した列の現在に非バインドされる値を削除し、パラメーター値に指定される新しい値を適用します。それ以外の場合、パラメーター値に指定される値と現在値を結合します。</param>
+    </method>
+    <method name="showColumn" inherited="true">
+      <description>非表示の列を表示します。列が非表示でない場合、このメソッドは何もしません。<![CDATA[<br/>]]>注: このメソッドは非同期です。ただちに返し、以後のコードは並行して実行されます。ランタイム エラーを発生する場合があります。エラーを回避するには、メソッドによって提供されるコールバック パラメーターに以後のコードを挿入します。</description>
+      <codeSamples>
+        <![CDATA[ 
+         $(".selector").igTreeGrid("showColumn", 1);
+        $(".selector").igTreeGrid("showColumn", "ProductID");
+      ]]></codeSamples>
+      <param name="column" type="object" optional="false">				列の識別子。数字が提供される場合、列インデックスとして使用されます。文字列が提供される場合、列キーとして使用されます。</param>
+      <param name="callback" type="function" optional="false">				列を表示したときに呼び出すカスタム関数を指定します (オプション)。</param>
+    </method>
+    <method name="toggleRow">
+      <description>指定した行または行識別子によって行を切り替えます。</description>
+      <codeSamples><![CDATA[ 
+       $(".selector").igTreeGrid("toggleRow", 1);
+      ]]></codeSamples>
+      <param name="row" type="object" optional="false">				jQuery 表行オブジェクトまたは行 ID。</param>
+      <param name="callback" type="function" optional="true">				行が展開/縮小したときに呼び出すカスタム関数を指定します。このコールバックは 4 つの引数があります: 現在コンテキスト (this)、2 つのプロパティを持つオブジェクト (unfixedRow - 固定されていない行の DOM 表現、fixedRow - 固定行の DOM 表現、固定列がない場合、これは未定義です)、dataRecord への参照、expand - 行が展開されているかどうかを指定します。</param>
+    </method>
+    <method name="totalRecordsCount" inherited="true">
+      <description>基本のバックエンドのレコードの合計数を返します。ページングまたはフィルタリングが有効な場合、クライアント側のデータ ソースのレコードの数と異なる可能性があります。<![CDATA[<br/>]]>これを機能させるには、応答の JSON/XML にレコードの総数を指定するプロパティが含まれている必要があります。その名前は options.responseTotalRecCountKey で指定されます。<![CDATA[<br/>]]>この機能は、データ ソース コントロールに完全にデリゲートされます。</description>
+      <codeSamples>
+        <![CDATA[ 
+      var count = $(".selector").igTreeGrid("totalRecordsCount"); 
+      ]]></codeSamples>
+      <returns returnType="number">				バックエンド内のレコード数。</returns>
+    </method>
+    <method name="transactionsAsString" inherited="true">
+      <description>蓄積されたトランザクション ログを文字列として返します。URL に渡す場合など有効に利用するのが目的です。<![CDATA[<br/>]]>それは、this.dataSource.transactionsAsString() のラッパーです。</description>
+      <codeSamples>
+        <![CDATA[ 
+      var transactionsString = $(".selector").igTreeGrid("transactionsAsString");
+      ]]></codeSamples>
+      <returns returnType="string">				.</returns>
+    </method>
+    <method name="virtualScrollTo" inherited="true">
+      <description>指定した行またはピクセル単位の指定した位置にスクロールします。</description>
+      <codeSamples>
+        <![CDATA[ 
+        $(".selector").igTreeGrid("virtualScrollTo", scrollContainerTop);
+      ]]></codeSamples>
+      <param name="scrollerPosition" type="object" optional="false">				垂直スクロール位置の識別子。文字列の場合、ピクセルとして操作されます。それ以外の場合、行番号です。</param>
+    </method>
+    <method name="widget" inherited="true">
+      <description>データ レコードを保持する要素を返します。</description>
+      <codeSamples>
+        <![CDATA[ 
+       var grid = $(".selector").igTreeGrid("widget");
+      ]]></codeSamples>
+    </method>
+  </methods>
+</widget>

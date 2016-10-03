@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.ValueConstraintDataValidationRule" version="">
+  <overview>
+    <description>セル値の有効性を判定するときにセル値を 1 つ以上の制約と比較する、すべてのデータの入力規則ルールの基本クラス。</description>
+    <seealsos>
+      <seealso type="ig.excel.OneConstraintDataValidationRule" />
+      <seealso type="ig.excel.TwoConstraintDataValidationRule" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="validationCriteria" overloadId="0">
+      <description>セル値を制約に対して検証するときに使用する条件を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    指定した値に応じて、セル値またはそれに相当するテキストの長さが制約に対して比較されます。また、特定の ValidationCriteria 値は、制約と比較するときに、セル値が有効であっても拒否することがあります。たとえば、ValidationCriteria.WholeNumber 値は、小数部分がある数値を許可しません。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[値が <a href="ig.excel.DataValidationCriteria.html">DataValidationCriteria</a> 列挙体のメンバーでない場合に発生します。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="validationCriteria" overloadId="1">
+      <description>セル値を制約に対して検証するときに使用する条件を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    指定した値に応じて、セル値またはそれに相当するテキストの長さが制約に対して比較されます。また、特定の ValidationCriteria 値は、制約と比較するときに、セル値が有効であっても拒否することがあります。たとえば、ValidationCriteria.WholeNumber 値は、小数部分がある数値を許可しません。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[値が <a href="ig.excel.DataValidationCriteria.html">DataValidationCriteria</a> 列挙体のメンバーでない場合に発生します。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.DataValidationCriteria" optional="false">
+      </param>
+    </method>
+  </methods>
+</class>

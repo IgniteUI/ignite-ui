@@ -1,0 +1,398 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<widget name="ui.igTreeGridResizing" version="16.2.20162.105">
+  <overview>
+    <description><![CDATA[
+        <p>The igTreeGrid includes also the column resizing feature. Users can choose to 
+            arbitrarily adjust the width of a column or double-click the right border of the column to expand 
+            it to the width of the longest string in the column. Further information regarding the classes, options, events, methods and themes of this API are available under the associated tabs above.</p>
+            
+        <p>The following code snippet demonstrates how to initialize the igTreeGrid control.</p>
+        <a href="http://www.igniteui.com/help/igtreegrid-features-overview" target="_blank">Click here for more information
+        on how to get started using this API</a>. For details on how to reference the required scripts and themes for the igGrid control read, 
+        <a href="http://www.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Using JavaScript Resources in Ignite UI</a> and <a href="http://www.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Styling and Theming Ignite UI</a>.<p></p>
+      ]]></description>
+    <screenshot src="images/igTreeGridResizing.png" />
+    <codeSamples><![CDATA[ 
+        <!doctype html>
+        <html>
+        <head>
+            <!-- Infragistics Combined CSS -->
+            <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+            <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+ 
+            <!-- jQuery Core -->
+            <script src="js/jquery.js" type="text/javascript"></script>
+ 
+            <!-- jQuery UI -->
+            <script src="js/jquery-ui.js" type="text/javascript"></script>
+ 
+            <!-- Infragistics Combined Scripts -->
+            <script src="js/infragistics.core.js" type="text/javascript"></script>
+            <script src="js/infragistics.lob.js" type="text/javascript"></script>
+ 
+            <script type="text/javascript">
+                var employees = [
+                    { "employeeId": 0, "supervisorId": -1, "firstName": "Andrew", "lastName": "Fuller" },
+                    { "employeeId": 1, "supervisorId": -1, "firstName": "Jonathan", "lastName": "Smith" },
+                    { "employeeId": 2, "supervisorId": -1, "firstName": "Nancy", "lastName": "Davolio" },
+                    { "employeeId": 3, "supervisorId": -1, "firstName": "Steven", "lastName": "Buchanan" },
+ 
+                    // Andrew Fuller's direct reports
+                    { "employeeId": 4, "supervisorId": 0, "firstName": "Janet", "lastName": "Leverling" },
+                    { "employeeId": 5, "supervisorId": 0, "firstName": "Laura", "lastName": "Callahan" },
+                    { "employeeId": 6, "supervisorId": 0, "firstName": "Margaret", "lastName": "Peacock" },
+                    { "employeeId": 7, "supervisorId": 0, "firstName": "Michael", "lastName": "Suyama" },
+ 
+                    // Janet Leverling's direct reports
+                    { "employeeId": 8, "supervisorId": 4, "firstName": "Anne", "lastName": "Dodsworth" },
+                    { "employeeId": 9, "supervisorId": 4, "firstName": "Danielle", "lastName": "Davis" },
+                    { "employeeId": 10, "supervisorId": 4, "firstName": "Robert", "lastName": "King" },
+ 
+                    // Nancy Davolio's direct reports
+                    { "employeeId": 11, "supervisorId": 2, "firstName": "Peter", "lastName": "Lewis" },
+                    { "employeeId": 12, "supervisorId": 2, "firstName": "Ryder", "lastName": "Zenaida" },
+                    { "employeeId": 13, "supervisorId": 2, "firstName": "Wang", "lastName": "Mercedes" },
+ 
+                    // Steve Buchanan's direct reports
+                    { "employeeId": 14, "supervisorId": 3, "firstName": "Theodore", "lastName": "Zia" },
+                    { "employeeId": 15, "supervisorId": 3, "firstName": "Lacota", "lastName": "Mufutau" },
+ 
+                    // Lacota Mufutau's direct reports
+                    { "employeeId": 16, "supervisorId": 15, "firstName": "Jin", "lastName": "Elliott" },
+                    { "employeeId": 17, "supervisorId": 15, "firstName": "Armand", "lastName": "Ross" },
+                    { "employeeId": 18, "supervisorId": 15, "firstName": "Dane", "lastName": "Rodriquez" },
+ 
+                    // Dane Rodriquez's direct reports
+                    { "employeeId": 19, "supervisorId": 18, "firstName": "Declan", "lastName": "Lester" },
+                    { "employeeId": 20, "supervisorId": 18, "firstName": "Bernard", "lastName": "Jarvis" },
+ 
+                    // Bernard Jarvis' direct report
+                    { "employeeId": 21, "supervisorId": 20, "firstName": "Jeremy", "lastName": "Donaldson" }
+                ];
+
+            $(function () {
+                   $("#treegrid").igTreeGrid({
+                       dataSource: employees,
+                       primaryKey: "employeeId",
+                       foreignKey: "supervisorId",
+                       autoGenerateColumns: false,
+                       columns: [
+                           { headerText: "ID", key: "employeeId", width: "150px", dataType: "number" },
+                           { headerText: "First", key: "firstName", width: "150px", dataType: "string" },
+                           { headerText: "Last", key: "lastName", width: "150px", dataType: "string" }
+                       ],
+                 features: [
+              {
+              name: "Resizing",
+              deferredResizing: false,
+              allowDoubleClickToResize: true,
+              columnSettings: [
+              { columnKey: "employeeId", allowResizing: false },
+              { columnKey: "firstName", minimumWidth: 40 }
+              ]
+              }]
+                   });
+               });
+            </script>
+        </head>
+        <body>
+            <div id="treegrid"></div>
+        </body>
+        </html> 
+]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      <link title="Balance Sheet" src="http://igniteui.com/tree-grid/balance-sheet" />
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      <link title="Features Overview (igTreeGrid)" src="http://www.igniteui.com/help/igtreegrid-features-overview#inherited-features" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.datasource.js</dependency>
+    <dependency>infragistics.ui.shared.js</dependency>
+    <dependency>infragistics.ui.treegrid.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.ui.grid.framework.js</dependency>
+    <dependency>infragistics.ui.grid.resizing.js</dependency>
+  </dependencies>
+  <options>
+    <option name="allowDoubleClickToResize" type="bool" defValue="true" inherited="true">
+      <description>Resize the column to the size of the longest currently visible cell value.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Resizing",
+                    allowDoubleClickToResize: true
+                }
+            ]
+        }); ]]></codeSamples>
+    </option>
+    <option name="columnSettings" type="array" elementType="object" defValue="[]" inherited="true">
+      <description>A list of column settings that specifies resizing options on a per column basis.</description>
+      <codeSamples><![CDATA[  
+        //Initialize
+        $(".selector").igTreeGrid({
+            features: [
+                {
+                    name: "Resizing",
+                    columnSettings: [
+                        { 
+                          columnKey: "ProductID", 
+                          allowResizing: true 
+                        }
+                    ]
+                }
+            ]
+        });]]></codeSamples>
+      <children>
+        <option name="allowResizing" type="bool" defValue="true">
+          <description>Enables disables resizing for the column.</description>
+          <codeSamples><![CDATA[ 
+          //Initialize
+          $(".selector").igTreeGrid({
+            features: [
+            {
+              name: "Resizing",
+              columnSettings:[
+                { 
+                  columnIndex: 0,
+                  allowResizing: true
+                }]
+            }]
+        });]]></codeSamples>
+        </option>
+        <option name="columnIndex" type="number" defValue="null">
+          <description>Column index. Can be used in place of column key. the preferred way of populating a column setting is to always use the column keys as identifiers.</description>
+          <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igTreeGrid({
+              features: [
+              {
+                name: "Resizing",
+                columnSettings: [
+                  {
+                    columnIndex: 0,
+                    allowResizing: true
+                  }]
+              }]
+            });
+]]></codeSamples>
+        </option>
+        <option name="columnKey" type="string" defValue="null">
+          <description>Column key. this is a required property in every column setting if columnIndex is not set.</description>
+          <codeSamples><![CDATA[ 
+          //Initialize
+          $(".selector").igTreeGrid({
+            features: [
+            {
+              name: "Resizing",
+              columnSettings: [
+                { 
+                  columnKey: "ProductID",
+                  allowResizing: true
+                }]
+              }]
+          });
+]]></codeSamples>
+        </option>
+        <option name="maximumWidth" type="enumeration" defValue="null">
+          <choices>
+          </choices>
+          <description>Maximum column width in pixels or percents.</description>
+          <codeSamples><![CDATA[
+            //Initialize
+            $(".selector").igTreeGrid({
+              features: [
+              {
+              name: "Resizing",
+              columnSettings:[
+                { 
+                  columnIndex: 0, 
+                  maximumWidth: 100 
+                }]
+              }]
+            });
+]]></codeSamples>
+        </option>
+        <option name="minimumWidth" type="enumeration" defValue="20">
+          <choices>
+          </choices>
+          <description>Minimum column width in pixels or percents.</description>
+          <codeSamples><![CDATA[
+          //Initialize
+          $(".selector").igTreeGrid({
+            features: [
+              {
+              name: "Resizing",
+              columnSettings: [
+                { 
+                  columnIndex: 0, 
+                  minimumWidth: 30 
+                }]
+              }]
+          });
+]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="deferredResizing" type="bool" defValue="false" inherited="true">
+      <description>Specifies whether the resizing should be deferred until the user finishes resizing or applied immediately.</description>
+      <codeSamples><![CDATA[
+      //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Resizing",
+                    deferredResizing: true
+                }
+            ]
+        });]]></codeSamples>
+    </option>
+    <option name="handleThreshold" type="number" defValue="5" inherited="true">
+      <description>The width in pixels of the resizing handle which is position at the right side of each resizeable column header.</description>
+      <codeSamples><![CDATA[ 
+      //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Resizing",
+                    handleThreshold: 10
+                }
+            ]
+        });]]></codeSamples>
+    </option>
+    <option name="inherit" type="bool" defValue="false" inherited="true">
+      <description>Enables/disables feature inheritance for the child layouts. NOTE: It only applies for igHierarchicalGrid.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="columnResized" cancel="false" inherited="true">
+      <description>Event fired after the resizing has been executed and results are rendered<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridResizing widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.columnIndex to get the resized column index.<![CDATA[<br/>]]>			Use ui.columnKey to get the resized column key.<![CDATA[<br/>]]>			Use ui.originalWidth to get the original column width.<![CDATA[<br/>]]>			Use ui.newWidth to get the final column width after resizing.</description>
+      <codeSamples><![CDATA[ 
+      //Bind after initialization
+      $(document).delegate(".selector", "igtreegridresizingcolumnresized", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // the index of the column that is resized
+            ui.columnIndex;
+            
+            // the key of the column that is resized
+            ui.columnKey;
+            
+            // the width of the column before resizing is done
+            ui.originalWidth;
+            
+            // the width of the column after resizing is done
+            ui.newWidth;
+            
+            // reference to the igGridResizing widget
+            ui.owner;
+        
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Resizing",
+                    columnResized: function(evt, ui){ ... }
+                }
+            ]
+        });]]></codeSamples>
+    </event>
+    <event name="columnResizing" cancel="true" inherited="true">
+      <description>Event fired before a resizing operation is executed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridResizing widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.columnIndex to get the resized column index.<![CDATA[<br/>]]>			Use ui.columnKey to get the resized column key.<![CDATA[<br/>]]>			Use ui.desiredWidth to get the desired width(before min/max coercion) for the resized column.</description>
+      <codeSamples><![CDATA[ 
+      //Bind after initialization
+      $(document).delegate(".selector", "igtreegridresizingcolumnresizing", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // the index of the column that is resized
+            ui.columnIndex;
+            
+            // the key of the column that is resized
+            ui.columnKey;
+            
+            // the current column width, during resizing
+            ui.desiredWidth;
+            
+            // reference to the igGridResizing widget
+            ui.owner;
+        
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Resizing",
+                    columnResizing: function(evt, ui){ ... }
+                }
+            ]
+        });]]></codeSamples>
+    </event>
+    <event name="columnResizingRefused" cancel="false" inherited="true">
+      <description>Event fired(only when columnFixing is enabled) when trying to resize column in fixed area so total width of unfixed area to be less than minimalVisibleAreaWidth(option defined in columnFixing)<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridResizing widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.columnIndex to get the resized column index.<![CDATA[<br/>]]>			Use ui.columnKey to get the resized column key.<![CDATA[<br/>]]>			Use ui.desiredWidth to get the desired width(before min/max coercion) for the resized column.</description>
+      <codeSamples><![CDATA[ 
+      //Bind after initialization
+        $(document).delegate(".selector", "igtreegridresizingcolumnresizingrefused", function (evt, ui) {
+            //return the triggered event
+            evt;
+
+            // the index of the column that is resized
+            ui.columnIndex;
+
+            // the key of the column that is resized
+            ui.columnKey;
+
+            // get the desired width(before min/max coercion) for the resized column
+            ui.desiredWidth;
+
+            // reference to the igGridResizing widget
+            ui.owner;
+
+            // get the reference to the igGrid widget
+            ui.owner.grid
+        });
+
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Resizing",
+                    columnResizingRefused: function(evt, ui){ ... }
+                }
+            ]
+        });
+      ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="columnResizeLine" value="ui-iggrid-resize-line">Class applied to the resize line that is visible during resizing.</class>
+    <class name="resizingHandle" value="ui-iggrid-resizing-handle">Class applied to the resizing handle.</class>
+    <class name="resizingHandleCursor" value="ui-iggrid-resizing-handle-cursor">Class applied to the resizing handle and the body to change the cursor.</class>
+  </classes>
+  <methods>
+    <method name="destroy">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ $(".selector").igTreeGridResizing("destroy"); ]]></codeSamples>
+    </method>
+    <method name="resize" inherited="true">
+      <description>Resizes a column to a specified width in pixels, percents or auto if no width is specified.</description>
+      <codeSamples><![CDATA[ $(".selector").igTreeGridResizing("resize", 0, 50); ]]></codeSamples>
+      <param name="column" type="object" optional="false">			An identifier for the column. If a number is provided it will be used as a columnIndex else if a strings is provided it will be used as a columnKey.</param>
+      <param name="width" type="object" optional="true">			Width of the column in pixels or percents. If no width is specified the column will be autofitted to the width of the data in it.</param>
+    </method>
+  </methods>
+</widget>

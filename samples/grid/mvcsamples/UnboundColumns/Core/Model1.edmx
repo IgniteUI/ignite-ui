@@ -1,0 +1,593 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="2.0" xmlns:edmx="http://schemas.microsoft.com/ado/2008/10/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="DevelopmentDBModel.Store" Alias="Self" Provider="System.Data.SqlClient" ProviderManifestToken="2005" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/02/edm/ssdl">
+        <EntityContainer Name="DevelopmentDBModelStoreContainer">
+          <EntitySet Name="Checkins" EntityType="DevelopmentDBModel.Store.Checkins" store:Type="Tables" Schema="dbo" />
+          <EntitySet Name="Developers" EntityType="DevelopmentDBModel.Store.Developers" store:Type="Tables" Schema="dbo" />
+          <EntitySet Name="Files" EntityType="DevelopmentDBModel.Store.Files" store:Type="Tables" Schema="dbo" />
+          <EntitySet Name="Projects" EntityType="DevelopmentDBModel.Store.Projects" store:Type="Tables" Schema="dbo" />
+          <EntitySet Name="ScrumMeetings" EntityType="DevelopmentDBModel.Store.ScrumMeetings" store:Type="Tables" Schema="dbo" />
+          <EntitySet Name="Scrums" EntityType="DevelopmentDBModel.Store.Scrums" store:Type="Tables" Schema="dbo" />
+          <EntitySet Name="Tasks" EntityType="DevelopmentDBModel.Store.Tasks" store:Type="Tables" Schema="dbo" />
+          <EntitySet Name="VirtualMachines" EntityType="DevelopmentDBModel.Store.VirtualMachines" store:Type="Tables" Schema="dbo" />
+          <AssociationSet Name="FK_Checkings_Tasks_TaskID" Association="DevelopmentDBModel.Store.FK_Checkings_Tasks_TaskID">
+            <End Role="Tasks" EntitySet="Tasks" />
+            <End Role="Checkins" EntitySet="Checkins" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Developers_DeveloperID" Association="DevelopmentDBModel.Store.FK_Developers_DeveloperID">
+            <End Role="Developers" EntitySet="Developers" />
+            <End Role="VirtualMachines" EntitySet="VirtualMachines" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Developers_Projects_ProjectID" Association="DevelopmentDBModel.Store.FK_Developers_Projects_ProjectID">
+            <End Role="Projects" EntitySet="Projects" />
+            <End Role="Developers" EntitySet="Developers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Files_Checkins_CheckinID" Association="DevelopmentDBModel.Store.FK_Files_Checkins_CheckinID">
+            <End Role="Checkins" EntitySet="Checkins" />
+            <End Role="Files" EntitySet="Files" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ScrumNotes_Projects_ProjectID" Association="DevelopmentDBModel.Store.FK_ScrumNotes_Projects_ProjectID">
+            <End Role="Projects" EntitySet="Projects" />
+            <End Role="Scrums" EntitySet="Scrums" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ScrumNotes_ScrumMeetings_MeetingID" Association="DevelopmentDBModel.Store.FK_ScrumNotes_ScrumMeetings_MeetingID">
+            <End Role="ScrumMeetings" EntitySet="ScrumMeetings" />
+            <End Role="Scrums" EntitySet="Scrums" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Tasks_Projects_ProjectID" Association="DevelopmentDBModel.Store.FK_Tasks_Projects_ProjectID">
+            <End Role="Projects" EntitySet="Projects" />
+            <End Role="Tasks" EntitySet="Tasks" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Tasks_TaskID_ParentTaskID" Association="DevelopmentDBModel.Store.FK_Tasks_TaskID_ParentTaskID">
+            <End Role="Tasks" EntitySet="Tasks" />
+            <End Role="Tasks1" EntitySet="Tasks" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="Checkins">
+          <Key>
+            <PropertyRef Name="CheckinID" />
+          </Key>
+          <Property Name="CheckinID" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CheckinDate" Type="datetime" Nullable="false" />
+          <Property Name="TaskID" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Developers">
+          <Key>
+            <PropertyRef Name="DeveloperID" />
+          </Key>
+          <Property Name="DeveloperID" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="ProjectID" Type="int" Nullable="false" />
+          <Property Name="Name" Type="varchar" Nullable="false" MaxLength="200" />
+          <Property Name="Position" Type="varchar" MaxLength="100" />
+          <Property Name="HireDate" Type="datetime" Nullable="false" />
+          <Property Name="Salary" Type="money" />
+        </EntityType>
+        <EntityType Name="Files">
+          <Key>
+            <PropertyRef Name="FileID" />
+          </Key>
+          <Property Name="FileID" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="CheckinID" Type="int" Nullable="false" />
+          <Property Name="Name" Type="varchar(max)" Nullable="false" />
+          <Property Name="Size" Type="bigint" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Projects">
+          <Key>
+            <PropertyRef Name="ProjectID" />
+          </Key>
+          <Property Name="ProjectID" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="varchar" Nullable="false" MaxLength="100" />
+          <Property Name="StartDate" Type="datetime" Nullable="false" />
+          <Property Name="EndDate" Type="datetime" />
+          <Property Name="IsPostponed" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ScrumMeetings">
+          <Key>
+            <PropertyRef Name="MeetingID" />
+          </Key>
+          <Property Name="MeetingID" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="varchar" MaxLength="100" />
+          <Property Name="Description" Type="varchar" MaxLength="100" />
+          <Property Name="MaxDuration" Type="float" />
+        </EntityType>
+        <EntityType Name="Scrums">
+          <Key>
+            <PropertyRef Name="ProjectID" />
+            <PropertyRef Name="MeetingID" />
+          </Key>
+          <Property Name="ProjectID" Type="int" Nullable="false" />
+          <Property Name="MeetingID" Type="int" Nullable="false" />
+          <Property Name="OccurredOn" Type="datetime" Nullable="false" />
+          <Property Name="ScrumMaster" Type="varchar" Nullable="false" MaxLength="100" />
+          <Property Name="Notes" Type="varchar(max)" />
+          <Property Name="Priority" Type="smallint" />
+          <Property Name="AreAllRequired" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Tasks">
+          <Key>
+            <PropertyRef Name="TaskID" />
+          </Key>
+          <Property Name="TaskID" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="ProjectID" Type="int" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="200" />
+          <Property Name="ParentTaskID" Type="int" />
+          <Property Name="IsCompleted" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="VirtualMachines">
+          <Key>
+            <PropertyRef Name="VirtualMachineID" />
+          </Key>
+          <Property Name="VirtualMachineID" Type="varchar" Nullable="false" MaxLength="50" />
+          <Property Name="DeveloperID" Type="int" Nullable="false" />
+          <Property Name="OperatingSystem" Type="varchar" MaxLength="300" />
+          <Property Name="DelegatedSpace" Type="bigint" />
+          <Property Name="ExpirationDate" Type="datetime" />
+        </EntityType>
+        <Association Name="FK_Checkings_Tasks_TaskID">
+          <End Role="Tasks" Type="DevelopmentDBModel.Store.Tasks" Multiplicity="1" />
+          <End Role="Checkins" Type="DevelopmentDBModel.Store.Checkins" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Tasks">
+              <PropertyRef Name="TaskID" />
+            </Principal>
+            <Dependent Role="Checkins">
+              <PropertyRef Name="TaskID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Developers_DeveloperID">
+          <End Role="Developers" Type="DevelopmentDBModel.Store.Developers" Multiplicity="1" />
+          <End Role="VirtualMachines" Type="DevelopmentDBModel.Store.VirtualMachines" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Developers">
+              <PropertyRef Name="DeveloperID" />
+            </Principal>
+            <Dependent Role="VirtualMachines">
+              <PropertyRef Name="DeveloperID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Developers_Projects_ProjectID">
+          <End Role="Projects" Type="DevelopmentDBModel.Store.Projects" Multiplicity="1" />
+          <End Role="Developers" Type="DevelopmentDBModel.Store.Developers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Projects">
+              <PropertyRef Name="ProjectID" />
+            </Principal>
+            <Dependent Role="Developers">
+              <PropertyRef Name="ProjectID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Files_Checkins_CheckinID">
+          <End Role="Checkins" Type="DevelopmentDBModel.Store.Checkins" Multiplicity="1" />
+          <End Role="Files" Type="DevelopmentDBModel.Store.Files" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Checkins">
+              <PropertyRef Name="CheckinID" />
+            </Principal>
+            <Dependent Role="Files">
+              <PropertyRef Name="CheckinID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ScrumNotes_Projects_ProjectID">
+          <End Role="Projects" Type="DevelopmentDBModel.Store.Projects" Multiplicity="1" />
+          <End Role="Scrums" Type="DevelopmentDBModel.Store.Scrums" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Projects">
+              <PropertyRef Name="ProjectID" />
+            </Principal>
+            <Dependent Role="Scrums">
+              <PropertyRef Name="ProjectID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ScrumNotes_ScrumMeetings_MeetingID">
+          <End Role="ScrumMeetings" Type="DevelopmentDBModel.Store.ScrumMeetings" Multiplicity="1" />
+          <End Role="Scrums" Type="DevelopmentDBModel.Store.Scrums" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ScrumMeetings">
+              <PropertyRef Name="MeetingID" />
+            </Principal>
+            <Dependent Role="Scrums">
+              <PropertyRef Name="MeetingID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Tasks_Projects_ProjectID">
+          <End Role="Projects" Type="DevelopmentDBModel.Store.Projects" Multiplicity="1" />
+          <End Role="Tasks" Type="DevelopmentDBModel.Store.Tasks" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Projects">
+              <PropertyRef Name="ProjectID" />
+            </Principal>
+            <Dependent Role="Tasks">
+              <PropertyRef Name="ProjectID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Tasks_TaskID_ParentTaskID">
+          <End Role="Tasks" Type="DevelopmentDBModel.Store.Tasks" Multiplicity="0..1" />
+          <End Role="Tasks1" Type="DevelopmentDBModel.Store.Tasks" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Tasks">
+              <PropertyRef Name="TaskID" />
+            </Principal>
+            <Dependent Role="Tasks1">
+              <PropertyRef Name="ParentTaskID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="DevelopmentDBModel" Alias="Self" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+        <EntityContainer Name="DevelopmentDBEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Checkins" EntityType="DevelopmentDBModel.Checkin" />
+          <EntitySet Name="Developers" EntityType="DevelopmentDBModel.Developer" />
+          <EntitySet Name="Files" EntityType="DevelopmentDBModel.File" />
+          <EntitySet Name="Projects" EntityType="DevelopmentDBModel.Project" />
+          <EntitySet Name="ScrumMeetings" EntityType="DevelopmentDBModel.ScrumMeeting" />
+          <EntitySet Name="Scrums" EntityType="DevelopmentDBModel.Scrum" />
+          <EntitySet Name="Tasks" EntityType="DevelopmentDBModel.Task" />
+          <EntitySet Name="VirtualMachines" EntityType="DevelopmentDBModel.VirtualMachine" />
+          <AssociationSet Name="FK_Checkings_Tasks_TaskID" Association="DevelopmentDBModel.FK_Checkings_Tasks_TaskID">
+            <End Role="Tasks" EntitySet="Tasks" />
+            <End Role="Checkins" EntitySet="Checkins" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Files_Checkins_CheckinID" Association="DevelopmentDBModel.FK_Files_Checkins_CheckinID">
+            <End Role="Checkins" EntitySet="Checkins" />
+            <End Role="Files" EntitySet="Files" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Developers_DeveloperID" Association="DevelopmentDBModel.FK_Developers_DeveloperID">
+            <End Role="Developers" EntitySet="Developers" />
+            <End Role="VirtualMachines" EntitySet="VirtualMachines" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Developers_Projects_ProjectID" Association="DevelopmentDBModel.FK_Developers_Projects_ProjectID">
+            <End Role="Projects" EntitySet="Projects" />
+            <End Role="Developers" EntitySet="Developers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ScrumNotes_Projects_ProjectID" Association="DevelopmentDBModel.FK_ScrumNotes_Projects_ProjectID">
+            <End Role="Projects" EntitySet="Projects" />
+            <End Role="Scrums" EntitySet="Scrums" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Tasks_Projects_ProjectID" Association="DevelopmentDBModel.FK_Tasks_Projects_ProjectID">
+            <End Role="Projects" EntitySet="Projects" />
+            <End Role="Tasks" EntitySet="Tasks" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ScrumNotes_ScrumMeetings_MeetingID" Association="DevelopmentDBModel.FK_ScrumNotes_ScrumMeetings_MeetingID">
+            <End Role="ScrumMeetings" EntitySet="ScrumMeetings" />
+            <End Role="Scrums" EntitySet="Scrums" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Tasks_TaskID_ParentTaskID" Association="DevelopmentDBModel.FK_Tasks_TaskID_ParentTaskID">
+            <End Role="Tasks" EntitySet="Tasks" />
+            <End Role="Tasks1" EntitySet="Tasks" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="Checkin">
+          <Key>
+            <PropertyRef Name="CheckinID" />
+          </Key>
+          <Property Name="CheckinID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CheckinDate" Type="DateTime" Nullable="false" />
+          <Property Name="TaskID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Task" Relationship="DevelopmentDBModel.FK_Checkings_Tasks_TaskID" FromRole="Checkins" ToRole="Tasks" />
+          <NavigationProperty Name="Files" Relationship="DevelopmentDBModel.FK_Files_Checkins_CheckinID" FromRole="Checkins" ToRole="Files" />
+        </EntityType>
+        <EntityType Name="Developer">
+          <Key>
+            <PropertyRef Name="DeveloperID" />
+          </Key>
+          <Property Name="DeveloperID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ProjectID" Type="Int32" Nullable="false" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="200" Unicode="false" FixedLength="false" />
+          <Property Name="Position" Type="String" MaxLength="100" Unicode="false" FixedLength="false" />
+          <Property Name="HireDate" Type="DateTime" Nullable="false" />
+          <Property Name="Salary" Type="Decimal" Precision="19" Scale="4" />
+          <NavigationProperty Name="VirtualMachines" Relationship="DevelopmentDBModel.FK_Developers_DeveloperID" FromRole="Developers" ToRole="VirtualMachines" />
+          <NavigationProperty Name="Project" Relationship="DevelopmentDBModel.FK_Developers_Projects_ProjectID" FromRole="Developers" ToRole="Projects" />
+        </EntityType>
+        <EntityType Name="File">
+          <Key>
+            <PropertyRef Name="FileID" />
+          </Key>
+          <Property Name="FileID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CheckinID" Type="Int32" Nullable="false" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="Max" Unicode="false" FixedLength="false" />
+          <Property Name="Size" Type="Int64" Nullable="false" />
+          <NavigationProperty Name="Checkin" Relationship="DevelopmentDBModel.FK_Files_Checkins_CheckinID" FromRole="Files" ToRole="Checkins" />
+        </EntityType>
+        <EntityType Name="Project">
+          <Key>
+            <PropertyRef Name="ProjectID" />
+          </Key>
+          <Property Name="ProjectID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="100" Unicode="false" FixedLength="false" />
+          <Property Name="StartDate" Type="DateTime" Nullable="false" />
+          <Property Name="EndDate" Type="DateTime" />
+          <Property Name="IsPostponed" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="Developers" Relationship="DevelopmentDBModel.FK_Developers_Projects_ProjectID" FromRole="Projects" ToRole="Developers" />
+          <NavigationProperty Name="Scrums" Relationship="DevelopmentDBModel.FK_ScrumNotes_Projects_ProjectID" FromRole="Projects" ToRole="Scrums" />
+          <NavigationProperty Name="Tasks" Relationship="DevelopmentDBModel.FK_Tasks_Projects_ProjectID" FromRole="Projects" ToRole="Tasks" />
+        </EntityType>
+        <EntityType Name="ScrumMeeting">
+          <Key>
+            <PropertyRef Name="MeetingID" />
+          </Key>
+          <Property Name="MeetingID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="100" Unicode="false" FixedLength="false" />
+          <Property Name="Description" Type="String" MaxLength="100" Unicode="false" FixedLength="false" />
+          <Property Name="MaxDuration" Type="Double" />
+          <NavigationProperty Name="Scrums" Relationship="DevelopmentDBModel.FK_ScrumNotes_ScrumMeetings_MeetingID" FromRole="ScrumMeetings" ToRole="Scrums" />
+        </EntityType>
+        <EntityType Name="Scrum">
+          <Key>
+            <PropertyRef Name="ProjectID" />
+            <PropertyRef Name="MeetingID" />
+          </Key>
+          <Property Name="ProjectID" Type="Int32" Nullable="false" />
+          <Property Name="MeetingID" Type="Int32" Nullable="false" />
+          <Property Name="OccurredOn" Type="DateTime" Nullable="false" />
+          <Property Name="ScrumMaster" Type="String" Nullable="false" MaxLength="100" Unicode="false" FixedLength="false" />
+          <Property Name="Notes" Type="String" MaxLength="Max" Unicode="false" FixedLength="false" />
+          <Property Name="Priority" Type="Int16" />
+          <Property Name="AreAllRequired" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="Project" Relationship="DevelopmentDBModel.FK_ScrumNotes_Projects_ProjectID" FromRole="Scrums" ToRole="Projects" />
+          <NavigationProperty Name="ScrumMeeting" Relationship="DevelopmentDBModel.FK_ScrumNotes_ScrumMeetings_MeetingID" FromRole="Scrums" ToRole="ScrumMeetings" />
+        </EntityType>
+        <EntityType Name="Task">
+          <Key>
+            <PropertyRef Name="TaskID" />
+          </Key>
+          <Property Name="TaskID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ProjectID" Type="Int32" Nullable="false" />
+          <Property Name="Name" Type="String" MaxLength="200" Unicode="false" FixedLength="false" />
+          <Property Name="ParentTaskID" Type="Int32" />
+          <Property Name="IsCompleted" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="Checkins" Relationship="DevelopmentDBModel.FK_Checkings_Tasks_TaskID" FromRole="Tasks" ToRole="Checkins" />
+          <NavigationProperty Name="Project" Relationship="DevelopmentDBModel.FK_Tasks_Projects_ProjectID" FromRole="Tasks" ToRole="Projects" />
+          <NavigationProperty Name="Tasks1" Relationship="DevelopmentDBModel.FK_Tasks_TaskID_ParentTaskID" FromRole="Tasks" ToRole="Tasks1" />
+          <NavigationProperty Name="Task1" Relationship="DevelopmentDBModel.FK_Tasks_TaskID_ParentTaskID" FromRole="Tasks1" ToRole="Tasks" />
+        </EntityType>
+        <EntityType Name="VirtualMachine">
+          <Key>
+            <PropertyRef Name="VirtualMachineID" />
+          </Key>
+          <Property Name="VirtualMachineID" Type="String" Nullable="false" MaxLength="50" Unicode="false" FixedLength="false" />
+          <Property Name="DeveloperID" Type="Int32" Nullable="false" />
+          <Property Name="OperatingSystem" Type="String" MaxLength="300" Unicode="false" FixedLength="false" />
+          <Property Name="DelegatedSpace" Type="Int64" />
+          <Property Name="ExpirationDate" Type="DateTime" />
+          <NavigationProperty Name="Developer" Relationship="DevelopmentDBModel.FK_Developers_DeveloperID" FromRole="VirtualMachines" ToRole="Developers" />
+        </EntityType>
+        <Association Name="FK_Checkings_Tasks_TaskID">
+          <End Role="Tasks" Type="DevelopmentDBModel.Task" Multiplicity="1" />
+          <End Role="Checkins" Type="DevelopmentDBModel.Checkin" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Tasks">
+              <PropertyRef Name="TaskID" />
+            </Principal>
+            <Dependent Role="Checkins">
+              <PropertyRef Name="TaskID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Files_Checkins_CheckinID">
+          <End Role="Checkins" Type="DevelopmentDBModel.Checkin" Multiplicity="1" />
+          <End Role="Files" Type="DevelopmentDBModel.File" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Checkins">
+              <PropertyRef Name="CheckinID" />
+            </Principal>
+            <Dependent Role="Files">
+              <PropertyRef Name="CheckinID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Developers_DeveloperID">
+          <End Role="Developers" Type="DevelopmentDBModel.Developer" Multiplicity="1" />
+          <End Role="VirtualMachines" Type="DevelopmentDBModel.VirtualMachine" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Developers">
+              <PropertyRef Name="DeveloperID" />
+            </Principal>
+            <Dependent Role="VirtualMachines">
+              <PropertyRef Name="DeveloperID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Developers_Projects_ProjectID">
+          <End Role="Projects" Type="DevelopmentDBModel.Project" Multiplicity="1" />
+          <End Role="Developers" Type="DevelopmentDBModel.Developer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Projects">
+              <PropertyRef Name="ProjectID" />
+            </Principal>
+            <Dependent Role="Developers">
+              <PropertyRef Name="ProjectID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ScrumNotes_Projects_ProjectID">
+          <End Role="Projects" Type="DevelopmentDBModel.Project" Multiplicity="1" />
+          <End Role="Scrums" Type="DevelopmentDBModel.Scrum" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Projects">
+              <PropertyRef Name="ProjectID" />
+            </Principal>
+            <Dependent Role="Scrums">
+              <PropertyRef Name="ProjectID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Tasks_Projects_ProjectID">
+          <End Role="Projects" Type="DevelopmentDBModel.Project" Multiplicity="1" />
+          <End Role="Tasks" Type="DevelopmentDBModel.Task" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Projects">
+              <PropertyRef Name="ProjectID" />
+            </Principal>
+            <Dependent Role="Tasks">
+              <PropertyRef Name="ProjectID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ScrumNotes_ScrumMeetings_MeetingID">
+          <End Role="ScrumMeetings" Type="DevelopmentDBModel.ScrumMeeting" Multiplicity="1" />
+          <End Role="Scrums" Type="DevelopmentDBModel.Scrum" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ScrumMeetings">
+              <PropertyRef Name="MeetingID" />
+            </Principal>
+            <Dependent Role="Scrums">
+              <PropertyRef Name="MeetingID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Tasks_TaskID_ParentTaskID">
+          <End Role="Tasks" Type="DevelopmentDBModel.Task" Multiplicity="0..1" />
+          <End Role="Tasks1" Type="DevelopmentDBModel.Task" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Tasks">
+              <PropertyRef Name="TaskID" />
+            </Principal>
+            <Dependent Role="Tasks1">
+              <PropertyRef Name="ParentTaskID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2008/09/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="DevelopmentDBModelStoreContainer" CdmEntityContainer="DevelopmentDBEntities">
+          <EntitySetMapping Name="Checkins"><EntityTypeMapping TypeName="DevelopmentDBModel.Checkin"><MappingFragment StoreEntitySet="Checkins">
+            <ScalarProperty Name="CheckinID" ColumnName="CheckinID" />
+            <ScalarProperty Name="CheckinDate" ColumnName="CheckinDate" />
+            <ScalarProperty Name="TaskID" ColumnName="TaskID" />
+          </MappingFragment></EntityTypeMapping></EntitySetMapping>
+          <EntitySetMapping Name="Developers"><EntityTypeMapping TypeName="DevelopmentDBModel.Developer"><MappingFragment StoreEntitySet="Developers">
+            <ScalarProperty Name="DeveloperID" ColumnName="DeveloperID" />
+            <ScalarProperty Name="ProjectID" ColumnName="ProjectID" />
+            <ScalarProperty Name="Name" ColumnName="Name" />
+            <ScalarProperty Name="Position" ColumnName="Position" />
+            <ScalarProperty Name="HireDate" ColumnName="HireDate" />
+            <ScalarProperty Name="Salary" ColumnName="Salary" />
+          </MappingFragment></EntityTypeMapping></EntitySetMapping>
+          <EntitySetMapping Name="Files"><EntityTypeMapping TypeName="DevelopmentDBModel.File"><MappingFragment StoreEntitySet="Files">
+            <ScalarProperty Name="FileID" ColumnName="FileID" />
+            <ScalarProperty Name="CheckinID" ColumnName="CheckinID" />
+            <ScalarProperty Name="Name" ColumnName="Name" />
+            <ScalarProperty Name="Size" ColumnName="Size" />
+          </MappingFragment></EntityTypeMapping></EntitySetMapping>
+          <EntitySetMapping Name="Projects"><EntityTypeMapping TypeName="DevelopmentDBModel.Project"><MappingFragment StoreEntitySet="Projects">
+            <ScalarProperty Name="ProjectID" ColumnName="ProjectID" />
+            <ScalarProperty Name="Name" ColumnName="Name" />
+            <ScalarProperty Name="StartDate" ColumnName="StartDate" />
+            <ScalarProperty Name="EndDate" ColumnName="EndDate" />
+            <ScalarProperty Name="IsPostponed" ColumnName="IsPostponed" />
+          </MappingFragment></EntityTypeMapping></EntitySetMapping>
+          <EntitySetMapping Name="ScrumMeetings"><EntityTypeMapping TypeName="DevelopmentDBModel.ScrumMeeting"><MappingFragment StoreEntitySet="ScrumMeetings">
+            <ScalarProperty Name="MeetingID" ColumnName="MeetingID" />
+            <ScalarProperty Name="Name" ColumnName="Name" />
+            <ScalarProperty Name="Description" ColumnName="Description" />
+            <ScalarProperty Name="MaxDuration" ColumnName="MaxDuration" />
+          </MappingFragment></EntityTypeMapping></EntitySetMapping>
+          <EntitySetMapping Name="Scrums"><EntityTypeMapping TypeName="DevelopmentDBModel.Scrum"><MappingFragment StoreEntitySet="Scrums">
+            <ScalarProperty Name="ProjectID" ColumnName="ProjectID" />
+            <ScalarProperty Name="MeetingID" ColumnName="MeetingID" />
+            <ScalarProperty Name="OccurredOn" ColumnName="OccurredOn" />
+            <ScalarProperty Name="ScrumMaster" ColumnName="ScrumMaster" />
+            <ScalarProperty Name="Notes" ColumnName="Notes" />
+            <ScalarProperty Name="Priority" ColumnName="Priority" />
+            <ScalarProperty Name="AreAllRequired" ColumnName="AreAllRequired" />
+          </MappingFragment></EntityTypeMapping></EntitySetMapping>
+          <EntitySetMapping Name="Tasks"><EntityTypeMapping TypeName="DevelopmentDBModel.Task"><MappingFragment StoreEntitySet="Tasks">
+            <ScalarProperty Name="TaskID" ColumnName="TaskID" />
+            <ScalarProperty Name="ProjectID" ColumnName="ProjectID" />
+            <ScalarProperty Name="Name" ColumnName="Name" />
+            <ScalarProperty Name="ParentTaskID" ColumnName="ParentTaskID" />
+            <ScalarProperty Name="IsCompleted" ColumnName="IsCompleted" />
+          </MappingFragment></EntityTypeMapping></EntitySetMapping>
+          <EntitySetMapping Name="VirtualMachines"><EntityTypeMapping TypeName="DevelopmentDBModel.VirtualMachine"><MappingFragment StoreEntitySet="VirtualMachines">
+            <ScalarProperty Name="VirtualMachineID" ColumnName="VirtualMachineID" />
+            <ScalarProperty Name="DeveloperID" ColumnName="DeveloperID" />
+            <ScalarProperty Name="OperatingSystem" ColumnName="OperatingSystem" />
+            <ScalarProperty Name="DelegatedSpace" ColumnName="DelegatedSpace" />
+            <ScalarProperty Name="ExpirationDate" ColumnName="ExpirationDate" />
+          </MappingFragment></EntityTypeMapping></EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2008/10/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="True" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram Name="Model1">
+        <EntityTypeShape EntityType="DevelopmentDBModel.Checkin" Width="1.5" PointX="5.25" PointY="10.25" Height="1.9802864583333317" IsExpanded="true" />
+        <EntityTypeShape EntityType="DevelopmentDBModel.Developer" Width="1.5" PointX="3" PointY="3" Height="2.5571907552083331" IsExpanded="true" />
+        <EntityTypeShape EntityType="DevelopmentDBModel.File" Width="1.5" PointX="7.5" PointY="10.25" Height="1.9802864583333317" IsExpanded="true" />
+        <EntityTypeShape EntityType="DevelopmentDBModel.Project" Width="1.5" PointX="0.75" PointY="4.75" Height="2.5571907552083335" IsExpanded="true" />
+        <EntityTypeShape EntityType="DevelopmentDBModel.ScrumMeeting" Width="1.5" PointX="3.75" PointY="7.125" Height="1.9802864583333326" IsExpanded="true" />
+        <EntityTypeShape EntityType="DevelopmentDBModel.Scrum" Width="1.5" PointX="6" PointY="6.75" Height="2.7494921874999996" IsExpanded="true" />
+        <EntityTypeShape EntityType="DevelopmentDBModel.Task" Width="1.5" PointX="3" PointY="9.875" Height="2.7494921874999996" IsExpanded="true" />
+        <EntityTypeShape EntityType="DevelopmentDBModel.VirtualMachine" Width="1.5" PointX="5.25" PointY="3.25" Height="2.1725878906249996" IsExpanded="true" />
+        <AssociationConnector Association="DevelopmentDBModel.FK_Checkings_Tasks_TaskID" ManuallyRouted="false">
+          <ConnectorPoint PointX="4.5" PointY="11.240143229166666" />
+          <ConnectorPoint PointX="5.25" PointY="11.240143229166666" />
+        </AssociationConnector>
+        <AssociationConnector Association="DevelopmentDBModel.FK_Files_Checkins_CheckinID" ManuallyRouted="false">
+          <ConnectorPoint PointX="6.75" PointY="11.240143229166666" />
+          <ConnectorPoint PointX="7.5" PointY="11.240143229166666" />
+        </AssociationConnector>
+        <AssociationConnector Association="DevelopmentDBModel.FK_Developers_DeveloperID" ManuallyRouted="false">
+          <ConnectorPoint PointX="4.5" PointY="4.3362939453125" />
+          <ConnectorPoint PointX="5.25" PointY="4.3362939453125" />
+        </AssociationConnector>
+        <AssociationConnector Association="DevelopmentDBModel.FK_Developers_Projects_ProjectID" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="5.1535953776041667" />
+          <ConnectorPoint PointX="3" PointY="5.1535953776041667" />
+        </AssociationConnector>
+        <AssociationConnector Association="DevelopmentDBModel.FK_ScrumNotes_Projects_ProjectID" ManuallyRouted="false">
+          <ConnectorPoint PointX="2.25" PointY="6.90625" />
+          <ConnectorPoint PointX="6" PointY="6.90625" />
+        </AssociationConnector>
+        <AssociationConnector Association="DevelopmentDBModel.FK_Tasks_Projects_ProjectID" ManuallyRouted="false">
+          <ConnectorPoint PointX="1.5" PointY="7.3071907552083335" />
+          <ConnectorPoint PointX="1.5" PointY="11.24974609375" />
+          <ConnectorPoint PointX="3" PointY="11.24974609375" />
+        </AssociationConnector>
+        <AssociationConnector Association="DevelopmentDBModel.FK_ScrumNotes_ScrumMeetings_MeetingID" ManuallyRouted="false">
+          <ConnectorPoint PointX="5.25" PointY="8.1151432291666659" />
+          <ConnectorPoint PointX="6" PointY="8.1151432291666659" />
+        </AssociationConnector>
+        <AssociationConnector Association="DevelopmentDBModel.FK_Tasks_TaskID_ParentTaskID" ManuallyRouted="false">
+          <ConnectorPoint PointX="3.5319230769230767" PointY="12.6244921875" />
+          <ConnectorPoint PointX="3.5319230769230767" PointY="12.8744921875" />
+          <ConnectorPoint PointX="3.9784615384615383" PointY="12.8744921875" />
+          <ConnectorPoint PointX="3.9784615384615383" PointY="12.6244921875" />
+        </AssociationConnector>
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

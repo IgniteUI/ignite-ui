@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<title></title>
+	<link type="text/css" href="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.11/themes/base/jquery-ui.css" rel="stylesheet" />
+<!--
+	<link type="text/css" href="../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />	
+-->
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.dialog.css" rel="stylesheet" />
+
+	<script type="text/javascript" src="http://code.jquery.com/jquery-1.5.1.js"></script>
+	<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.11/jquery-ui.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.dialog.js"></script>
+
+	<script type="text/javascript">
+	$(function() {
+		$('#openDialog').click(function () {
+			$('#dialog1').igDialog('open');
+		});
+		$('#closeDialog').click(function () {
+			$('#dialog1').igDialog('close');
+		});
+		$('#minimizeDialog').click(function () {
+			$('#dialog1').igDialog('option', 'state', 'minimized');
+		});
+		$('#maximizeDialog').click(function () {
+			$('#dialog1').igDialog('option', 'state', 'maximized');
+		});
+		$('#pinDialog').click(function () {
+			$('#dialog1').igDialog('pin');
+		});
+		$('#unpinDialog').click(function () {
+			$('#dialog1').igDialog('unpin');
+		});
+		$('#restoreDialog').click(function () {
+			$('#dialog1').igDialog('option', 'state', 'opened');
+		});
+		$('#normalState').click(function () {
+			$('#dialog1').igDialog('option', 'state', 'opened');
+		});
+		$('#footerText').keyup(function () {
+			$('#dialog1').igDialog('option', 'footerText', this.value);
+		});
+		$('#clearList').click(function () {
+			$('#eventsDiv').html('');
+			eventCount = 0;
+		});
+		$('#dialog1').igDialog({
+			stateChanging: function (evt, ui) {
+				var str = 'Action: ' + ui.action;
+				if (ui.button) {
+					str += '. Button: ' + ui.button;
+				}
+				str += '. Old: ' + ui.oldState;
+				str += ui.oldPinned ? ', pinned' : ', unpinned';
+				return showEvt('stateChanging', str);
+			},
+			stateChanged: function (evt, ui) {
+				$('#normalState').attr('disabled', ui.owner.options.state === "opened");
+				$('#restoreDialog').attr('disabled', ui.owner.options.state === "opened");
+				$('#maximizeDialog').attr('disabled', ui.owner.options.state === "maximized");
+				$('#minimizeDialog').attr('disabled', ui.owner.options.state === "minimized");
+				$('#pinDialog').attr('disabled', ui.owner.options.pinned);
+				$('#unpinDialog').attr('disabled', !ui.owner.options.pinned);
+				$('#openDialog').attr('disabled', ui.owner.options.state !== "closed");
+				$('#closeDialog').attr('disabled', ui.owner.options.state === "closed");
+				var str = 'Action: ' + ui.action;
+				if (ui.button) {
+					str += '. Button: ' + ui.button;
+				}
+				str += '. Old: ' + ui.oldState;
+				str += ui.oldPinned ? ', pinned' : ', unpinned';
+				return showEvt('stateChanged', str);
+			},
+			animationEnded: function (evt, ui) {
+				showEvt('animationEnded', 'Opened: ' + (ui.action === 'open'));
+			},
+			focus: function (evt, ui) {
+				evt = evt ? evt.originalEvent : null;
+				var target = evt ? (evt.target || evt.srcElement) : null;
+				showEvt('focus', target ? 'Source element: id=' + target.id + ' nodeName=' + target.nodeName : '');
+			},
+			blur: function (evt, ui) {
+				evt = evt ? evt.originalEvent : null;
+				var target = evt ? (evt.target || evt.srcElement) : null;
+				showEvt('blur', target ? 'Source element: id=' + target.id + ' nodeName=' + target.nodeName : '');
+			},
+			height: 220,
+			showMinimizeButton: true,
+			showMaximizeButton: true,
+			showPinButton: true,
+			showFooter: true,
+			openAnimation: 500,
+			closeAnimation: 500,
+			headerText: 'Events of igDialog'
+		});
+		$('#showNested').click(function(){$('#dialogNested').igDialog('open');});
+	});
+	var eventCount = 0;
+	function showEvt(name, val) {
+		var str, div = $('#eventsDiv'),
+			show = $('#' + name).attr('checked'),
+			cancel = $('#' + name + 'Cancel').attr('checked');
+		if (show) {
+			eventCount++;
+			str = div.html() + eventCount + (eventCount < 10 ? '.&nbsp; ' : '. ') + name;
+			if (val) {
+				str += '. ' + val;
+			}
+			div.html(str + '<br />');
+		}
+		if (cancel) {
+			return false;
+		}
+	}
+	</script>
+</head>
+<body>
+	<div style="top:400px;left:5px;width:300px;height:50px;background:#f0f0f0;border:1px solid #a0a0a0;padding:5px;position:absolute;">
+		original container of dialog (pinned state)
+		<div id="dialog1">
+			<div id="yellowDiv" style="height:30px;width:200px;background:yellow;">Dialog content</div>
+			<span style="font-size:12px;">Enter value for footer:</span>
+			<br />
+			<input id="footerText" type="text" style="font-size:12px; width:200px;" />
+			<br /><br />
+			<input disabled="disabled" id="normalState" type="button" value="Restore/Normal" />
+		</div>
+	</div>
+	<input id="openDialog" type="button" value="Open" disabled="disabled" />
+	<input id="closeDialog" type="button" value="Close" />
+	<input id="minimizeDialog" type="button" value="Minimize" />
+	<input id="maximizeDialog" type="button" value="Maximize" />
+	<input id="pinDialog" type="button" value="Pin" />
+	<input id="unpinDialog" type="button" value="Unpin" disabled="disabled" />
+	<input id="restoreDialog" type="button" value="Restore/Normal" disabled="disabled" />
+	<br /><br />
+	<table style="font-size:12px;font-family:Verdana;width:760px;">
+		<tr>
+			<td>
+				<input id="clearList" type="button" style="margin-bottom:5px;" value="Clear list" />
+				<div id="eventsDiv" class="ui-corner-all" style="overflow:auto;white-space:nowrap;width:550px;height:300px;background:#d0ff90;border:1px solid #a0d040;"></div>
+			</td>
+			<td style="width:210px;" valign="top">
+				<u><b>Show following events:</b></u><br /><br />
+				<input id="stateChanging" type="checkbox" checked="checked" />stateChanging <span style="float:right"><input id="stateChangingCancel" type="checkbox" />cancel</span><br />
+				<input id="stateChanged" type="checkbox" />stateChanged<br />
+				<input id="animationEnded" type="checkbox" checked="checked" />animationEnded<br />
+				<input id="focus" type="checkbox" checked="checked" />focus<br />
+				<input id="blur" type="checkbox" checked="checked" />blur<br />
+			</td>
+		</tr>
+	</table>
+</body>
+</html>

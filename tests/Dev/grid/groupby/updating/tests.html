@@ -1,0 +1,178 @@
+<!DOCTYPE html PUBLIC "//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<title>Test GroupBy + Updating</title>
+	<link type="text/css" href="../../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
+
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery/dist/jquery.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery-tmpl/jquery.tmpl.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery-ui/jquery-ui.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.js"></script>
+
+
+	<link type="text/css" href="../../../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.tree.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
+
+	<!--<script type="text/javascript" src="../../qunit/jquery.js"></script>
+	<script type="text/javascript" src="../../qunit/jquery.tmpl.js"></script>
+	<script type="text/javascript" src="../../qunit/jquery-ui.js"></script>-->
+
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.dataSource-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.editors-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.validator-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.tree-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.popover-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.notifier-en.js"></script>
+
+
+	<!--JS Debug-->
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.dataSource.js"></script>
+	<!--<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.dataSource.js"></script>-->
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.shared.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.popover.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.notifier.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.framework.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.shared.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.editors.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.validator.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.hierarchical.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.updating.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.tooltips.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.summaries.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.sorting.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.selection.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.rowselectors.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.resizing.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.paging.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.hiding.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.featurechooser.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.filtering.js"></script>
+	<!--<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.filtering.js"></script>-->
+	<!--The control source is instrumented and used by the Istnabul to generated code coverage.
+	To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instrument'. -->
+	<!--<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.groupby.js"></script>-->
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.groupby.js"></script>
+
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.tree.js"></script>
+	<script type="text/javascript" src="../common.js"></script>
+	<script type="text/javascript">
+		
+		$(function () {
+			function setCellValue(rowId, colKey, value, gridId) {
+				gridId = gridId || "grid";
+				var u = $("#" + gridId).data("igGridUpdating");
+				u.setCellValue(rowId, colKey, value);
+			}
+			module("GroupBy + Sorting", {
+				setup: function () {
+					var opts = {
+						autoCommit: true,
+						features: [
+							{
+								name: "GroupBy",
+								columnSettings: [{
+									columnKey: "UnitsInStock",
+									isGroupBy: true
+								}]
+							},
+							{
+								name: "Filtering",
+								mode: "simple"
+							},
+							{
+								name: "Updating"
+							},
+							{
+								name: "Sorting"
+							}
+						]
+					};
+					//pause testing until grids are initialized
+					createGrid(opts, "grid", 20);
+				},
+				teardown: function () {
+				}
+			});
+			test("Update cell of the grouped column. Change sorting direction of the grouped column", function () {
+				var $trs,
+					gb = $("#grid").data("igGridGroupBy");
+				setCellValue(0, "UnitsInStock", "UnitsInStock 10000");
+				$trs = getRows();
+				ok($trs.eq(0).find(">td").eq(1).text() === "Units in Stock: Units In Stock 0 (1)" &&
+					$trs.eq(1).find(">td").eq(2).text() === "UnitsInStock 10000",
+					"Test content of first grouped and first data row after cell is updated");
+				// change sorting direction of the grouped column
+				sortGroupedColumn("UnitsInStock");
+				$trs = getRows();
+				ok($trs.eq(0).find(">td").eq(1).text() === "Units in Stock: UnitsInStock 10000 (1)" &&
+					$trs.eq(1).find(">td").eq(2).text() === "UnitsInStock 10000",
+					"Test content of first grouped row and first data row after cell is updated and grouped column is sorted");
+				ok($trs.last().prev().find(">td").eq(1).text() === "Units in Stock: Units In Stock 1 (1)" &&
+					$trs.last().find(">td").eq(2).text() === "Units In Stock 1",
+					"Test content of last grouped row and last data row after cell is updated and grouped column is sorted");
+			});
+			/*test("Add new row", function () {
+				var $trs, $td, keyDown = jQuery.Event("keydown");
+				$("#grid").igGridUpdating("addRow", {
+					"UnitsInStock": "10000"
+				});
+				$trs = getRows();
+				ok($trs.length === 41 &&
+					$trs.last().find(">td").eq(2).text() === "10000", 
+					"Test rendered rows");
+				$td = $trs.first().find(">td").first();
+				$td.focus();
+				keyDown.keyCode = 13;
+				$td.trigger(keyDown);
+				$trs = getRows();
+				testGroupedRow($trs.first(), false);
+				equal($trs.length, 39, "Test count of rendered rows");
+			});*/
+
+			module("GroupBy + Updating(autoCommit:false)", {
+				setup: function () {
+					var opts = {
+						autoCommit: false,
+						features: [
+							{
+								name: "GroupBy"
+							},
+							{
+								name: "Updating"
+							}
+						]
+					};
+					//pause testing until grids are initialized
+					createGrid(opts, "grid1", 20);
+				},
+				teardown: function () {
+				}
+			});
+			// test bug #223661 - Row cannot be deleted after grouping when autoCommit is false
+			test("Row deleting after grouping", function () {
+				$("#grid1").igGridGroupBy("groupByColumn", "ProductID");
+				$("#grid1").igGridUpdating("deleteRow", 1);
+				$("#grid1").igGrid("commit");
+				ok($("#grid1").find("tr[data-id=1]").length == 0, "Row with Product ID = 1 should be deleted");
+				ok($("#grid1").find("tr[data-id='ProductID:49']").length == 0, "Group Row with Product ID = 49 should be deleted");
+			});
+		});
+	</script>
+</head>
+<body>
+	<div id="testbed" style="float: left;"></div>
+	<div style="float:right;width:400px;overflow:auto;">
+		<h1 id="qunit-header">Test results</h1>
+		<h2 id="qunit-banner"></h2>
+		<h2 id="qunit-userAgent"></h2>
+		<ol id="qunit-tests"></ol>
+	</div>
+</body>
+</html>

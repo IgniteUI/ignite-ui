@@ -1,0 +1,118 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorksheetShapeCollection" version="">
+  <overview>
+    <description><![CDATA[A collection of <a href="ig.excel.WorksheetShape.html">WorksheetShape</a> instances in a <a href="ig.excel.WorksheetShapeCollection.html#methods:worksheet">WorksheetShapeCollection.worksheet</a> 
+    or <a href="ig.excel.WorksheetShapeGroup.html">WorksheetShapeGroup</a>.]]></description>
+    <seealsos />
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="add" overloadId="0">
+      <description>Adds a predefined shape to the collection with the specified bounds.</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">worksheet is null.</exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[shapeType is not defined in the <a href="ig.excel.PredefinedShapeType.html">PredefinedShapeType</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="shapeType" type="ig.excel.PredefinedShapeType" optional="false">The type of shape to add to the collection.</param>
+      <param name="worksheet" type="ig.excel.Worksheet" optional="false"><![CDATA[The <a href="ig.excel.WorksheetShapeCollection.html#methods:worksheet">WorksheetShapeCollection.worksheet</a> to which the boundsInTwips relate.]]></param>
+      <param name="boundsInTwips" type="object" optional="false">The bounds of the shape on the worksheet in twips (1/20th of a point). This can be an object with numeric values for properties 'x', 'y', 'width', and 'height' or 'left', 'top', 'right', and 'bottom' such as { x: 1, y: 2, width: 100, height: 200 }.</param>
+      <returns returnType="ig.excel.WorksheetShape"><![CDATA[A <a href="ig.excel.WorksheetShape.html">WorksheetShape</a>-derived instance representing the predefined shape.]]></returns>
+    </method>
+    <method name="add" overloadId="1">
+      <description>Adds a predefined shape to the collection with the specified anchors.</description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[shapeType is not defined in the <a href="ig.excel.PredefinedShapeType.html">PredefinedShapeType</a> enumeration.]]></exception>
+        <exception name="ig.InvalidOperationException">topLeftCornerCell or bottomRightCornerCell is null.</exception>
+        <exception name="ig.InvalidOperationException">topLeftCornerCell and bottomRightCornerCell belong to different worksheets or a worksheet other 
+    than the worksheet to which this collection belongs.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="shapeType" type="ig.excel.PredefinedShapeType" optional="false">The type of shape to add to the collection.</param>
+      <param name="topLeftCornerCell" type="ig.excel.WorksheetCell" optional="false">The cell where the top-left corner of the shape resides.</param>
+      <param name="topLeftCornerPosition" type="object" optional="false">The position in the topLeftCornerCell of the shape's top-left corner,
+    expressed in percentages. This can be an object with numeric values for properties 'x' and 'y', such as { x: 1, y: 2 }.</param>
+      <param name="bottomRightCornerCell" type="ig.excel.WorksheetCell" optional="false">The cell where the bottom-right corner of the shape resides.</param>
+      <param name="bottomRightCornerPosition" type="object" optional="false">the position in the bottomRightCornerCell of the shape's bottom-right 
+    corner, expressed in percentages. This can be an object with numeric values for properties 'x' and 'y', such as { x: 1, y: 2 }.</param>
+      <returns returnType="ig.excel.WorksheetShape"><![CDATA[A <a href="ig.excel.WorksheetShape.html">WorksheetShape</a>-derived instance representing the predefined shape.]]></returns>
+    </method>
+    <method name="add" overloadId="2">
+      <description>Adds a predefined shape to the collection with the specified bounds.</description>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[This shapes collection belongs to a <a href="ig.excel.WorksheetShapeGroup.html">WorksheetShapeGroup</a> which isn't placed on a Worksheet yet. In this case,
+    call <a href="ig.excel.WorksheetShapeCollection.html#methods:add.0">WorksheetShapeCollection.add</a> instead and specify the Worksheet where the group will be added.]]></exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[shapeType is not defined in the <a href="ig.excel.PredefinedShapeType.html">PredefinedShapeType</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="shapeType" type="ig.excel.PredefinedShapeType" optional="false">The type of shape to add to the collection.</param>
+      <param name="boundsInTwips" type="object" optional="false"><![CDATA[The bounds of the shape on the <a href="ig.excel.WorksheetShapeCollection.html#methods:worksheet">WorksheetShapeCollection.worksheet</a> in twips (1/20th of a point). This can be an object with numeric values for properties 'x', 'y', 'width', and 'height' or 'left', 'top', 'right', and 'bottom' such as { x: 1, y: 2, width: 100, height: 200 }.]]></param>
+      <returns returnType="ig.excel.WorksheetShape"><![CDATA[A <a href="ig.excel.WorksheetShape.html">WorksheetShape</a>-derived instance representing the predefined shape.]]></returns>
+    </method>
+    <method name="add" overloadId="3">
+      <description>Adds a shape to the collection.</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">shape is null.</exception>
+        <exception name="ig.InvalidOperationException">shape has already been added to a worksheet or group.</exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[shape does not have the <a href="ig.excel.WorksheetShape.html#methods:topLeftCornerCell.0">WorksheetShape.topLeftCornerCell</a> 
+    or <a href="ig.excel.WorksheetShape.html#methods:bottomRightCornerCell.0">WorksheetShape.bottomRightCornerCell</a> set.]]></exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[Adding shape to this collection will place it on a different worksheet then either its 
+    TopLeftCornerCell or BottomRightCornerCell or shape is a <a href="ig.excel.WorksheetShapeGroup.html">WorksheetShapeGroup</a> 
+    and adding it to this collection will create a similar situation for one of its descendant shapes.]]></exception>
+        <exception name="ig.InvalidOperationException">shape is a WorksheetShapeGroup and this is the group's collection of shapes.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="shape" type="ig.excel.WorksheetShape" optional="false">The shape to add to the collection.</param>
+    </method>
+    <method name="clear">
+      <description>Clears all shapes from the collection.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="contains">
+      <description>Determines whether a shape is in the collection.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="shape" type="ig.excel.WorksheetShape" optional="false">The shape to locate in the collection.</param>
+      <returns returnType="boolean">True if the shape is found; False otherwise.</returns>
+    </method>
+    <method name="count">
+      <description>Gets the number of shapes in the collection.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The number of shapes in the collection.</returns>
+    </method>
+    <method name="item">
+      <description>Gets the shape at the specified index in the collection.</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[index is less than zero or index is greater than or equal to <a href="ig.excel.WorksheetShapeCollection.html#methods:count">WorksheetShapeCollection.count</a>.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">The zero-based index of the shape to get.</param>
+      <returns returnType="ig.excel.WorksheetShape">The shape at the specified index.</returns>
+    </method>
+    <method name="remove">
+      <description>Removes the specified shape from the collection.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="shape" type="ig.excel.WorksheetShape" optional="false">The shape to remove from the collection.</param>
+      <returns returnType="boolean">True if the shape was successfully removed from the collection; 
+    False if the shape did not exist in the collection.</returns>
+    </method>
+    <method name="removeAt">
+      <description>Removes the shape at the specified index from the collection.</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[index is less than zero or index is greater than or equal to <a href="ig.excel.WorksheetShapeCollection.html#methods:count">WorksheetShapeCollection.count</a>.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">The index of the shape to remove from the collection.</param>
+    </method>
+  </methods>
+</class>

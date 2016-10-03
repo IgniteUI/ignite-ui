@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.WorksheetColumnWidthUnit" version="" isEnum="true">
+  <overview>
+    <description>列幅を表すことができるさまざまな単位を表します。</description>
+    <seealsos>
+      <seealso type="ig.excel.Worksheet" method="getDefaultColumnWidth" />
+      <seealso type="ig.excel.Worksheet" method="setDefaultColumnWidth" overloadId="0" />
+      <seealso type="ig.excel.WorksheetColumn" method="getWidth" />
+      <seealso type="ig.excel.WorksheetColumn" method="setWidth" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="character" type="ig.excel.WorksheetColumnWidthUnit" isStatic="true" defValue="0">
+      <description>列幅は、列の余白を含み '0' 数字幅の単位で表されます。この数字はワークブックのデフォルト フォントで計測されます。余白は列の一方の側の数ピクセルにグリッド線用に数ピクセルが追加されたものです。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="character256th" type="ig.excel.WorksheetColumnWidthUnit" isStatic="true" defValue="1">
+      <description><![CDATA[列幅は列の余白を含み '0' 数字幅である 1/256 で表されます。これはこの値が文字の単位で表される幅の 256 倍となることを意味します。この数字はワークブックのデフォルト フォントで計測されます。余白は列の一方の側の数ピクセルにグリッド線用に数ピクセルが追加されたものです。これらの単位は、<a href="ig.excel.WorksheetColumn.html#methods:width.0">WorksheetColumn.width</a> プロパティと <a href="ig.excel.Worksheet.html#methods:defaultColumnWidth.0">Worksheet.defaultColumnWidth</a> プロパティで表される単位です。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="characterPaddingExcluded" type="ig.excel.WorksheetColumnWidthUnit" isStatic="true" defValue="2">
+      <description>列幅は、余白を除き '0' 数字幅の単位で表されます。この数字はワークブックのデフォルト フォントで計測されます。これらの単位は、Microsoft Excel がユーザーに列幅を表示し、[列幅] ダイアログでユーザーから指定される新しい列幅を受け入れる単位です。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="pixel" type="ig.excel.WorksheetColumnWidthUnit" isStatic="true" defValue="3">
+      <description>列幅はピクセルで表されます。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="point" type="ig.excel.WorksheetColumnWidthUnit" isStatic="true" defValue="4">
+      <description>列幅はポイントで表されます。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="twip" type="ig.excel.WorksheetColumnWidthUnit" isStatic="true" defValue="5">
+      <description>列幅は twip (1/20ポイント) で表されます。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

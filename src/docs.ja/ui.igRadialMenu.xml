@@ -1,0 +1,1560 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<widget name="ui.igRadialMenu" version="16.1.20161.156">
+  <overview>
+    <description><![CDATA[
+      igRadialMenu は、Microsoft OneNote ラジアル メニュー スタイルのツールおよび機能を提供します。ドロップダウンのネストされた階層の代わりに円形のメニューを提供します。コンテキスト メニューとして使用できます。igRadialMenu で関連するサブメニュー項目にドリルダウン、その後メイン レベルのメニュー項目に戻る機能も提供されます。
+      ]]></description>
+    <screenshot src="images/igRadialMenu.png" />
+    <codeSamples><![CDATA[
+<!doctype html>
+<html>
+<head>
+    <!-- Infragistics Combined CSS -->
+    <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+    <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>    
+    <!-- Infragistics Combined Scripts -->
+	  <script src="js/infragistics.core.js" type="text/javascript"></script>
+	  <script src="js/infragistics.dv.js" type="text/javascript"></script>
+	  <script type="text/javascript">
+		    $("#radialMenu").igRadialMenu({
+            width: "300px",
+            height: "300px",
+            items:
+            [
+                {
+                    name: "button1",
+                    header: "Bold",
+                    click: function () { alert("Bold pressed"); }
+                },
+
+                {
+                    name: "button2",
+                    header: "Italic",
+                    click: function () { alert("Italic pressed"); }
+                },
+
+                {
+                    type: "coloritem",
+                    header: "Color",
+                    items:
+                    [
+                        {
+                            type: "colorwell",
+                            color: "#FFFF00"
+                        },
+                        {
+                            type: "colorwell",
+                            color: "#C00000"
+                        },
+                        {
+                            type: "colorwell",
+                            color: "#008000"
+                        },
+                        {
+                            type: "colorwell",
+                            color: "#002060"
+                        },
+                        {
+                            type: "colorwell",
+                            color: "#000000"
+                        }
+                    ]
+                },
+                {
+                    type: "numericgauge",
+                    wedgeSpan: "5",
+                    ticks: "8,9,10,11,12,13,14,16,18,20,22,24,26,28,36,48",
+                    value: "16"
+                }
+            ]
+        });
+    </script>
+</head>
+<body>
+	<div id="radialMenu"></div>
+</body>
+</html>
+    ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.8.3.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.dv.simple.core.js</dependency>
+    <dependency>infragistics.radialmenu_core.js</dependency>
+  </dependencies>
+  <options>
+    <option name="centerButtonClosedFill" type="string" defValue="null">
+      <description>IsOpen プロパティが false の場合、メニューの中央ボタンの背景を返すか、設定します。</description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igRadialMenu({
+    centerButtonClosedFill : "#FF0000"
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("option", "centerButtonClosedFill");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "centerButtonClosedFill", "#FF0000");
+      ]]></codeSamples>
+    </option>
+    <option name="centerButtonClosedStroke" type="string" defValue="null">
+      <description>IsOpen プロパティが false の場合、中央ボタンのリングのアウトラインに使用されるブラシを返すか、設定します。</description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igRadialMenu({
+    centerButtonClosedStroke : "#FF0000"
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("option", "centerButtonClosedStroke");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "centerButtonClosedStroke", "#FF0000");
+      ]]></codeSamples>
+    </option>
+    <option name="centerButtonContentHeight" type="number" defValue="28">
+      <description>中央ボタン コンテンツの高さを取得または設定します。</description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igRadialMenu({
+    centerButtonContentHeight : 30
+});  
+ 
+//Get 
+var height = $(".selector").igRadialMenu("option", "centerButtonContentHeight");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "centerButtonContentHeight", 30);
+      ]]></codeSamples>
+    </option>
+    <option name="centerButtonContentWidth" type="number" defValue="28">
+      <description>中央ボタン コンテンツの幅を取得または設定します。</description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igRadialMenu({
+    centerButtonContentWidth : 30
+});  
+ 
+//Get 
+var width = $(".selector").igRadialMenu("option", "centerButtonContentWidth");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "centerButtonContentWidth", 30);
+      ]]></codeSamples>
+    </option>
+    <option name="centerButtonFill" type="string" defValue="null">
+      <description>IsOpen プロパティが true の場合、メニューの中央ボタンの背景を返すか、設定します。</description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igRadialMenu({
+    centerButtonFill : "#FF0000"
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("option", "centerButtonFill");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "centerButtonFill", "#FF0000");
+      ]]></codeSamples>
+    </option>
+    <option name="centerButtonHotTrackFill" type="string" defValue="null">
+      <description>マウス ポインターがメニューの中央ボタンの上にある場合、背景を取得または設定します。</description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igRadialMenu({
+    centerButtonHotTrackFill : "#FF0000"
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("option", "centerButtonHotTrackFill");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "centerButtonHotTrackFill", "#FF0000");
+      ]]></codeSamples>
+    </option>
+    <option name="centerButtonHotTrackStroke" type="string" defValue="null">
+      <description>マウス ポインターが中央ボタンの上にある場合、リングのアウトラインのブラシを取得または設定します。</description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igRadialMenu({
+    centerButtonHotTrackStroke : "#FF0000"
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("option", "centerButtonHotTrackStroke");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "centerButtonHotTrackStroke", "#FF0000");
+      ]]></codeSamples>
+    </option>
+    <option name="centerButtonStroke" type="string" defValue="null">
+      <description>IsOpen が true の場合、中央ボタンのリングのアウトラインに使用されるブラシを返すか、設定します。</description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igRadialMenu({
+    centerButtonStroke : "#FF0000"
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("option", "centerButtonStroke");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "centerButtonStroke", "#FF0000");
+      ]]></codeSamples>
+    </option>
+    <option name="centerButtonStrokeThickness" type="number" defValue="0">
+      <description>メニューの内部リングのアウトラインの幅を取得または設定します。</description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igRadialMenu({
+    centerButtonStrokeThickness : 3
+});  
+ 
+//Get 
+var thickness = $(".selector").igRadialMenu("option", "centerButtonStrokeThickness");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "centerButtonStrokeThickness", 3);      
+      ]]></codeSamples>
+    </option>
+    <option name="currentOpenMenuItemName" type="string" defValue="null">
+      <description>子が表示されているメニュー項目の名前を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    currentOpenMenuItemName : "button1"
+});  
+ 
+//Get 
+var currentItem = $(".selector").igRadialMenu("option", "currentOpenMenuItemName");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "currentOpenMenuItemName", "button1");       
+      ]]></codeSamples>
+    </option>
+    <option name="font" type="string" defValue="null">
+      <description>コントロールのフォント。</description>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    font : "Arial"
+});  
+ 
+//Get 
+var f = $(".selector").igRadialMenu("option", "font");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "font", "Arial");     
+      ]]></codeSamples>
+    </option>
+    <option name="isOpen" type="bool" defValue="false">
+      <description>メニューの項目が表示されているかどうかを示すブール値を返すか、設定します。閉じた場合、中央ボタンのみが描画されます。</description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igRadialMenu({
+    isOpen : true
+});  
+ 
+//Get 
+var is_open = $(".selector").igRadialMenu("option", "isOpen");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "isOpen", true);      
+      ]]></codeSamples>
+    </option>
+    <option name="items" type="array" elementType="object" defValue="[]">
+      <description>メニューの項目を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+      {
+        name: "button1",
+        header: "Button 1"
+      },
+      {
+        name: "button2",
+        header: "Button 2"
+      }
+    ]
+});  
+ 
+//Get 
+var items = $(".selector").igRadialMenu("option", "items");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "items", [
+  {
+    name: "button1", header: "Button 1"
+  },
+  {
+    name: "button2", header: "Button 2"
+  }
+]);
+      ]]></codeSamples>
+      <children>
+        <option name="autoRotateChildren" type="bool" defValue="true">
+          <description>子がこの要素の場所で整列するために回転されるかどうかを示すブール値を返すか、設定します。</description>
+          <codeSamples><![CDATA[
+//Initialize
+$(".selector").igRadialMenu({
+    autoRotateChildren : true
+});  
+ 
+//Get 
+var auto_rotate = $(".selector").igRadialMenu("option", "autoRotateChildren");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "autoRotateChildren", true);      
+          ]]></codeSamples>
+        </option>
+        <option name="autoUpdateRecentItem" type="bool" defValue="null">
+          <description>子項目がクリックされたときに、RecentItem プロパティが更新されるかどうかを示すブール値を返すか、設定します。</description>
+          <codeSamples><![CDATA[
+//Initialize
+$(".selector").igRadialMenu({
+    autoUpdateRecentItem : true
+});  
+ 
+//Get 
+var auto_update = $(".selector").igRadialMenu("option", "autoUpdateRecentItem");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "autoUpdateRecentItem", true);      
+          ]]></codeSamples>
+        </option>
+        <option name="checkBehavior" type="enumeration" defValue="none">
+          <choices>
+            <choice name="none" type="string">
+              <description>項目はチェックできません。</description>
+            </choice>
+            <choice name="checkBox" type="string">
+              <description>項目はチェック可能で、他の項目に影響せずにチェックまたはチェック解除できます。</description>
+            </choice>
+            <choice name="radioButton" type="string">
+              <description>項目はチェックできます。同じ GroupName を持つ項目から一度に 1 項目のみチェックすることが可能です。チェック付きの項目のチェックは解除できません。</description>
+            </choice>
+            <choice name="radioButtonAllowAllUp" type="string">
+              <description>項目はチェックできます。同じ GroupName を持つ項目から一度に 1 項目のみチェックすることが可能です。チェック付きの項目のチェックを解除すると、すべての項目のチェックを解除します。</description>
+            </choice>
+          </choices>
+          <description>IsChecked プロパティを変更する方法を示す値を返すか、設定します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+      {
+        name: "item1",
+        checkBehavior: "checkBox"
+      }
+    ]
+});  
+ 
+//Get 
+var value = $(".selector").igRadialMenu("itemOption", "item1", "checkBehavior");  
+ 
+//Set 
+$(".selector").igRadialMenu("itemOption", "item1", "checkBehavior", "checkBox");          
+          ]]></codeSamples>
+        </option>
+        <option name="checked" type="object" defValue="null">
+          <description>Cancel=&quot;false&quot; IsChecked が true に変更されるときに発生します。<![CDATA[<br/>]]>	関数の最初の引数は ui です。<![CDATA[<br/>]]>	メニュー ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>	ui.item を使用して、項目への参照を取得します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+        {
+            name: "button1",
+            checked: function (evt) {
+                // Get reference to the menu item object
+                evt.item;
+            }
+        }
+    ]
+});  
+          ]]></codeSamples>
+        </option>
+        <option name="checkedHighlightBrush" type="string" defValue="null">
+          <description>チェックされたときにツール内で表示される円弧に使用されるブラシを返すか、設定します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    checkedHighlightBrush : "#FF0000"
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("option", "checkedHighlightBrush");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "checkedHighlightBrush", "#FF0000");          
+          ]]></codeSamples>
+        </option>
+        <option name="childItemPlacement" type="enumeration" defValue="asChildren">
+          <choices>
+            <choice name="asChildren" type="string">
+              <description>項目は、親の xamRadialMenu アウター リングのボタンをクリックすることにより、アクセスできる別のレベル内に表示されます。</description>
+            </choice>
+            <choice name="asSiblingsWhenChecked" type="string">
+              <description>項目は、IsChecked が true に設定されている限り、親の兄弟として表示されます。</description>
+            </choice>
+            <choice name="none" type="string">
+              <description>子項目は表示されません。</description>
+            </choice>
+          </choices>
+          <description>子項目が表示される場所を示す列挙体を返すか、設定します。</description>
+          <codeSamples><![CDATA[
+//Initialize
+$(".selector").igRadialMenu({
+    childItemPlacement : "asChildren"
+});  
+ 
+//Get 
+var placement = $(".selector").igRadialMenu("option", "childItemPlacement");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "childItemPlacement", "asChildren");            
+          ]]></codeSamples>
+        </option>
+        <option name="click" type="object" defValue="null">
+          <description>Cancel=&quot;false&quot; 項目領域がクリックされたときに発生します。<![CDATA[<br/>]]>	関数の最初の引数は ui です。<![CDATA[<br/>]]>	メニュー ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>	ui.item を使用して、項目への参照を取得します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+        {
+            name: "button1",
+            click: function (evt) {
+                // Get reference to the menu item object
+                evt.item;
+            }
+        }
+    ]
+});
+          ]]></codeSamples>
+        </option>
+        <option name="closed" type="object" defValue="null">
+          <description>Cancel=&quot;false&quot; 子項目を表示した後に項目に戻るときに呼び出されます。<![CDATA[<br/>]]>	関数の最初の引数は ui です。<![CDATA[<br/>]]>	メニュー ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>	ui.item を使用して、項目への参照を取得します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+        {
+            name: "button1",
+            closed: function (evt) {
+                // Get reference to the menu item object
+                evt.item;
+            }
+        }
+    ]
+});
+          ]]></codeSamples>
+        </option>
+        <option name="color" type="object" defValue="null">
+          <description>項目が表す色を返すか、取得します。<![CDATA[<br/>]]>	注: Color プロパティが設定されると、複数のブラシ プロパティが変更されます。</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+      {
+        name: "item1",
+        color: "#FF0000"
+      }
+    ]
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("itemOption", "item1", "color");  
+ 
+//Set 
+$(".selector").igRadialMenu("itemOption", "item1", "color", "#FF0000");           
+          ]]></codeSamples>
+        </option>
+        <option name="colorChanged" type="object" defValue="null">
+          <description>Cancel=&quot;false&quot; Color プロパティが変更されたときに呼び出すイベント。<![CDATA[<br/>]]>	関数の最初の引数は ui です。<![CDATA[<br/>]]>	メニュー ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>	ui.oldValue を使用して、以前の値を取得します。<![CDATA[<br/>]]>	ui.newValue を使用して、新しい値を取得します。<![CDATA[<br/>]]>	ui.item を使用して、項目への参照を取得します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+        {
+            name: "button1",
+            colorChanged: function (evt) {
+                // Get reference to the menu item object
+                evt.item;
+            }
+        }
+    ]
+});
+        ]]></codeSamples>
+        </option>
+        <option name="colorWellClick" type="object" defValue="null">
+          <description>Cancel=&quot;false&quot; 子孫カラーウェルの項目領域がクリックされたときに発生します。<![CDATA[<br/>]]>	関数の最初の引数は ui です。<![CDATA[<br/>]]>	メニュー ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>	ui.item を使用して、項目への参照を取得します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+        {
+            name: "button1",
+            colorWellClick: function (evt) {
+                // Get reference to the menu item object
+                evt.item;
+            }
+        }
+    ]
+});
+          ]]></codeSamples>
+        </option>
+        <option name="foreground" type="string" defValue="null">
+          <description>メニュー項目の内部領域の前景を返すか、設定します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+      {
+        name: "item1",
+        foreground: "#FF0000"
+      }
+    ]
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("itemOption", "item1", "foreground");  
+ 
+//Set 
+$(".selector").igRadialMenu("itemOption", "item1", "foreground", "#FF0000"); 
+          ]]></codeSamples>
+        </option>
+        <option name="groupName" type="string" defValue="null">
+          <description>チェック済みを解除する項目を決定するときに、グループ化される RadioButton タイプを識別するために使用する名前を返すか、設定します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+      {
+        name: "item1",
+        groupName: "group1"
+      }
+    ]
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("itemOption", "item1", "groupName");  
+ 
+//Set 
+$(".selector").igRadialMenu("itemOption", "item1", "groupName", "group1"); 
+          ]]></codeSamples>
+        </option>
+        <option name="header" type="object" defValue="null">
+          <description>メニュー項目のヘッダーを返すか、設定します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+      {
+        name: "item1",
+        header: "Click Me"
+      }
+    ]
+});  
+ 
+//Get 
+var value = $(".selector").igRadialMenu("itemOption", "item1", "header");  
+ 
+//Set 
+$(".selector").igRadialMenu("itemOption", "item1", "header", "Click Me");              
+          ]]></codeSamples>
+        </option>
+        <option name="highlightBrush" type="string" defValue="null">
+          <description>トラックされたときにツール内で表示される円弧に使用されるブラシを返すか、設定します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    highlightBrush : "#FF0000"
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("option", "highlightBrush");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "highlightBrush", "#FF0000");           
+          ]]></codeSamples>
+        </option>
+        <option name="iconUri" type="string" defValue="null">
+          <description>項目の画像の URI を取得または設定します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+      {
+        name: "item1",
+        iconUri: "../folder/image.png"
+      }
+    ]
+});  
+ 
+//Get 
+var imgPath = $(".selector").igRadialMenu("itemOption", "item1", "iconUri");  
+ 
+//Set 
+$(".selector").igRadialMenu("itemOption", "item1", "iconUri", "../folder/image.png");           
+          ]]></codeSamples>
+        </option>
+        <option name="innerAreaFill" type="string" defValue="null">
+          <description>メニュー項目の内部領域の背景を返すか、設定します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    innerAreaFill : "#FF0000"
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("option", "innerAreaFill");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "innerAreaFill", "#FF0000");              
+          ]]></codeSamples>
+        </option>
+        <option name="innerAreaHotTrackFill" type="string" defValue="null">
+          <description>ポインターの下にあるメニュー項目の内部領域の背景を返すか、設定します。</description>
+          <codeSamples><![CDATA[
+//Initialize
+$(".selector").igRadialMenu({
+    innerAreaHotTrackFill : "#FF0000"
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("option", "innerAreaHotTrackFill");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "innerAreaHotTrackFill", "#FF0000");          
+          ]]></codeSamples>
+        </option>
+        <option name="innerAreaHotTrackStroke" type="string" defValue="null">
+          <description>ポインターの下にあるメニュー項目の内部領域のデフォルト境界線のブラシを返すか、設定します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    innerAreaHotTrackStroke : "#FF0000"
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("option", "innerAreaHotTrackStroke");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "innerAreaHotTrackStroke", "#FF0000");
+          ]]></codeSamples>
+        </option>
+        <option name="innerAreaStroke" type="string" defValue="null">
+          <description>メニュー項目の内部領域のデフォルト境界線のブラシを返すか、設定します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    innerAreaStroke : "#FF0000"
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("option", "innerAreaStroke");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "innerAreaStroke", "#FF0000");
+          ]]></codeSamples>
+        </option>
+        <option name="innerAreaStrokeThickness" type="number" defValue="1">
+          <description>メニュー項目の内部領域の境界線の太さを返すか、設定します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    innerAreaStrokeThickness : 3
+});  
+ 
+//Get 
+var thickness = $(".selector").igRadialMenu("option", "innerAreaStrokeThickness");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "innerAreaStrokeThickness", 3);  
+          ]]></codeSamples>
+        </option>
+        <option name="isChecked" type="bool" defValue="false">
+          <description>項目がチェック済みとして表示されるかどうかを示すブール値を返すか、設定します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+      {
+        name: "item1",
+        isChecked: true
+      }
+    ]
+});  
+ 
+//Get 
+var ch = $(".selector").igRadialMenu("itemOption", "item1", "isChecked");  
+ 
+//Set 
+$(".selector").igRadialMenu("itemOption", "item1", "isChecked", true);      
+          ]]></codeSamples>
+        </option>
+        <option name="isEnabled" type="bool" defValue="true">
+          <description>項目が有効かどうかを示すブール値を返すか、設定します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+      {
+        name: "item1",
+        isEnabled: true
+      }
+    ]
+});  
+ 
+//Get 
+var en = $(".selector").igRadialMenu("itemOption", "item1", "isEnabled");  
+ 
+//Set 
+$(".selector").igRadialMenu("itemOption", "item1", "isEnabled", true);
+          ]]></codeSamples>
+        </option>
+        <option name="isToolTipEnabled" type="bool" defValue="true">
+          <description>ツールチップが項目に表示されるかどうかを示すブール値を返すか、設定します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+      {
+        name: "item1",
+        isToolTipEnabled: true
+      }
+    ]
+});  
+ 
+//Get 
+var value = $(".selector").igRadialMenu("itemOption", "item1", "isToolTipEnabled");  
+ 
+//Set 
+$(".selector").igRadialMenu("itemOption", "item1", "isToolTipEnabled", true);           
+          ]]></codeSamples>
+        </option>
+        <option name="name" type="string" defValue="null">
+          <description>メニュー内の項目の一意の名前を取得または設定します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+      {
+        name: "item1",
+      }
+    ]
+});  
+ 
+//Set 
+$(".selector").igRadialMenu("itemOption", "item1", "name", "item2");            
+          ]]></codeSamples>
+        </option>
+        <option name="opened" type="object" defValue="null">
+          <description>Cancel=&quot;false&quot; 子項目を表示するために移動したときに呼び出されます。<![CDATA[<br/>]]>	関数の最初の引数は ui です。<![CDATA[<br/>]]>	メニュー ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>	ui.item を使用して、項目への参照を取得します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+        {
+            name: "button1",
+            opened: function (evt) {
+                // Get reference to the menu item object
+                evt.item;
+            }
+        }
+    ]
+});          
+          ]]></codeSamples>
+        </option>
+        <option name="outerRingButtonFill" type="string" defValue="null">
+          <description>メニュー項目のアウター リング内のボタンのデフォルトの境界線を返すか、設定します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    outerRingButtonFill : "#FF0000"
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("option", "outerRingButtonFill");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "outerRingButtonFill", "#FF0000");          
+          ]]></codeSamples>
+        </option>
+        <option name="outerRingButtonForeground" type="string" defValue="null">
+          <description>メニューのアウター リングのボタンの前景のブラシを返すか、設定します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    outerRingButtonForeground : "#FF0000"
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("option", "outerRingButtonForeground");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "outerRingButtonForeground", "#FF0000");          
+          ]]></codeSamples>
+        </option>
+        <option name="outerRingButtonHotTrackFill" type="string" defValue="null">
+          <description>ポインターの下にあるメニュー項目のアウターリング内のボタンの背景のブラシを返すか、設定します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    outerRingButtonHotTrackFill : "#FF0000"
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("option", "outerRingButtonHotTrackFill");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "outerRingButtonHotTrackFill", "#FF0000");          
+          ]]></codeSamples>
+        </option>
+        <option name="outerRingButtonHotTrackForeground" type="string" defValue="null">
+          <description>ポインターの下のメニュー項目のアウター リング内のボタンの前景を返すか、設定します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    outerRingButtonHotTrackForeground : "#FF0000"
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("option", "outerRingButtonHotTrackForeground");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "outerRingButtonHotTrackForeground", "#FF0000");          
+          ]]></codeSamples>
+        </option>
+        <option name="outerRingButtonHotTrackStroke" type="string" defValue="null">
+          <description>ポインターの下にあるメニュー項目のアウターリング内のデフォルト境界線のブラシを返すか、設定します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    outerRingButtonHotTrackStroke : "#FF0000"
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("option", "outerRingButtonHotTrackStroke");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "outerRingButtonHotTrackStroke", "#FF0000");           
+          ]]></codeSamples>
+        </option>
+        <option name="outerRingButtonStroke" type="string" defValue="null">
+          <description>メニュー項目のアウターリング内のデフォルト境界線のブラシを返すか、設定します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    outerRingButtonStroke : "#FF0000"
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("option", "outerRingButtonStroke");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "outerRingButtonStroke", "#FF0000");           
+          ]]></codeSamples>
+        </option>
+        <option name="outerRingButtonStrokeThickness" type="number" defValue="1">
+          <description>メニュー項目のアウター リング内のボタンのアウトラインの幅を返すか、設定します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    outerRingButtonStrokeThickness : 3
+});  
+ 
+//Get 
+var thickness = $(".selector").igRadialMenu("option", "outerRingButtonStrokeThickness");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "outerRingButtonStrokeThickness", 3);  
+          ]]></codeSamples>
+        </option>
+        <option name="pendingValue" type="object" defValue="">
+          <description>ユーザーが要素を操作する間に、値を返すか、設定します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+      {
+        name: "item1",
+        pendingValue: 5
+      }
+    ]
+});  
+ 
+//Get 
+var pv = $(".selector").igRadialMenu("itemOption", "item1", "pendingValue");  
+ 
+//Set 
+$(".selector").igRadialMenu("itemOption", "item1", "pendingValue", 5);           
+          ]]></codeSamples>
+        </option>
+        <option name="pendingValueChanged" type="object" defValue="null">
+          <description>Cancel=&quot;false&quot; PendingValue プロパティが変更されたときに呼び出すイベント。<![CDATA[<br/>]]>	関数の最初の引数は ui です。<![CDATA[<br/>]]>	メニュー ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>	ui.oldValue を使用して、以前の値を取得します。<![CDATA[<br/>]]>	ui.newValue を使用して、新しい値を取得します。<![CDATA[<br/>]]>	ui.item を使用して、項目への参照を取得します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+        {
+            name: "button1",
+            pendingValueChanged: function (evt) {
+                // Get reference to the menu item object
+                evt.item;
+                
+                // Get the old value
+                evt.oldItem
+                
+                // Get the new value
+                evt.newItem
+            }
+        }
+    ]
+});
+          ]]></codeSamples>
+        </option>
+        <option name="pendingValueNeedleBrush" type="string" defValue="null">
+          <description>PendingValue を表す線を描画するブラシを取得または設定します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    pendingValueNeedleBrush : "#FF0000"
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("option", "pendingValueNeedleBrush");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "pendingValueNeedleBrush", "#FF0000");            
+          ]]></codeSamples>
+        </option>
+        <option name="recentItemName" type="string" defValue="null">
+          <description>最近使用した項目を表す子項目の名前を取得または設定します。注: 関連付けられた最近使用した子項目の値を自動的に設定するため、その他の項目プロパティを {RecentItem} に設定できます。</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    recentItemName : "botton1"
+});  
+ 
+//Get 
+var ri = $(".selector").igRadialMenu("option", "recentItemName");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "recentItemName", "botton1");            
+          ]]></codeSamples>
+        </option>
+        <option name="reserveFirstSlice" type="bool" defValue="false">
+          <description>最初の目盛の前にスペースを残すかどうかを示すブール値を返すか、設定します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    reserveFirstSlice : true
+});  
+ 
+//Get 
+var is_open = $(".selector").igRadialMenu("option", "reserveFirstSlice");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "reserveFirstSlice", true);            
+          ]]></codeSamples>
+        </option>
+        <option name="smallIncrement" type="number" defValue="1">
+          <description>値を増加または減少させるときに PendingValue が調整される量を返すか、設定します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    smallIncrement : 2
+});  
+ 
+//Get 
+var value = $(".selector").igRadialMenu("option", "smallIncrement");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "smallIncrement", 2);           
+          ]]></codeSamples>
+        </option>
+        <option name="tickBrush" type="string" defValue="null">
+          <description>目盛りを描画するために使用されるブラシを取得または設定します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    tickBrush : "#FF0000"
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("option", "tickBrush");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "tickBrush", "#FF0000");            
+          ]]></codeSamples>
+        </option>
+        <option name="ticks" type="object" defValue="null">
+          <description>目盛りの値を取得または設定します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+      {
+        name: "item1",
+        ticks: "5px,6px,8px,10px,12px"
+      }
+    ]
+});  
+ 
+//Get 
+var t = $(".selector").igRadialMenu("itemOption", "item1", "ticks");  
+ 
+//Set 
+$(".selector").igRadialMenu("itemOption", "item1", "ticks", 5);           
+          ]]></codeSamples>
+        </option>
+        <option name="toolTip" type="object" defValue="null">
+          <description>ラジアル メニュー項目に表示されるツールチップを返すか、設定します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+      {
+        name: "item1",
+        toolTip: "This is item 1"
+      }
+    ]
+});  
+ 
+//Get 
+var tt = $(".selector").igRadialMenu("itemOption", "item1", "toolTip");  
+ 
+//Set 
+$(".selector").igRadialMenu("itemOption", "item1", "toolTip", "This is item 1");           
+          ]]></codeSamples>
+        </option>
+        <option name="trackEndColor" type="object" defValue="null">
+          <description>トラックの終了色を返すか、設定します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+      {
+        name: "item1",
+        trackEndColor: "#FF0000"
+      }
+    ]
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("itemOption", "item1", "trackEndColor");  
+ 
+//Set 
+$(".selector").igRadialMenu("itemOption", "item1", "trackEndColor", "#FF0000");            
+          ]]></codeSamples>
+        </option>
+        <option name="trackStartColor" type="object" defValue="null">
+          <description>トラックの開始色を返すか、設定します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+      {
+        name: "item1",
+        trackStartColor: "#FF0000"
+      }
+    ]
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("itemOption", "item1", "trackStartColor");  
+ 
+//Set 
+$(".selector").igRadialMenu("itemOption", "item1", "trackStartColor", "#FF0000");           
+          ]]></codeSamples>
+        </option>
+        <option name="type" type="enumeration" defValue="button">
+          <choices>
+            <choice name="button" type="string">
+              <description>.</description>
+            </choice>
+            <choice name="coloritem" type="string">
+              <description>.</description>
+            </choice>
+            <choice name="colorwell" type="string">
+              <description>.</description>
+            </choice>
+            <choice name="list" type="string">
+              <description>.</description>
+            </choice>
+            <choice name="numericitem" type="string">
+              <description>.</description>
+            </choice>
+            <choice name="numericgauge" type="string">
+              <description>
+              </description>
+            </choice>
+          </choices>
+          <description>提供されているか項目のタイプを示す値を取得または設定します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+      {
+        name: "item1",
+        type: "colorwell"
+      }
+    ]
+});  
+ 
+//Get 
+var t = $(".selector").igRadialMenu("itemOption", "item1", "type");  
+ 
+//Set 
+$(".selector").igRadialMenu("itemOption", "item1", "type", "colorwell");           
+          ]]></codeSamples>
+        </option>
+        <option name="unchecked" type="object" defValue="null">
+          <description>Cancel=&quot;false&quot; IsChecked が false に変更されるときに発生します。<![CDATA[<br/>]]>	関数の最初の引数は ui です。<![CDATA[<br/>]]>	メニュー ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>	ui.item を使用して、項目への参照を取得します。</description>
+          <codeSamples><![CDATA[
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+        {
+            name: "button1",
+            unchecked: function (evt) {
+                // Get reference to the menu item object
+                evt.item;
+            }
+        }
+    ]
+});
+          ]]></codeSamples>
+        </option>
+        <option name="value" type="number" defValue="">
+          <description>数値項目の値を取得または設定します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+      {
+        name: "item1",
+        value: 5
+      }
+    ]
+});  
+ 
+//Get 
+var t = $(".selector").igRadialMenu("itemOption", "item1", "value");  
+ 
+//Set 
+$(".selector").igRadialMenu("itemOption", "item1", "value", 5);             
+          ]]></codeSamples>
+        </option>
+        <option name="valueChanged" type="object" defValue="null">
+          <description>Cancel=&quot;false&quot; Value プロパティが変更されたときに呼び出すイベント。<![CDATA[<br/>]]>	関数の最初の引数は ui です。<![CDATA[<br/>]]>	メニュー ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>	ui.oldValue を使用して、以前の値を取得します。<![CDATA[<br/>]]>	ui.newValue を使用して、新しい値を取得します。<![CDATA[<br/>]]>	ui.item を使用して、項目への参照を取得します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+        {
+            name: "button1",
+            valueChanged: function (evt) {
+                // Get reference to the menu item object
+                evt.item;
+            }
+        }
+    ]
+});
+          ]]></codeSamples>
+        </option>
+        <option name="valueNeedleBrush" type="string" defValue="null">
+          <description>Value を表すために使用されるブラシを取得または設定します。</description>
+          <codeSamples><![CDATA[
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+      {
+        name: "item1",
+        valueNeedleBrush: "#FF0000"
+      }
+    ]
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("itemOption", "item1", "valueNeedleBrush");  
+ 
+//Set 
+$(".selector").igRadialMenu("itemOption", "item1", "valueNeedleBrush", "#FF0000");            
+          ]]></codeSamples>
+        </option>
+        <option name="wedgeIndex" type="number" defValue="-1">
+          <description>項目が配置されるウィジェットを返すか、設定します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+      {
+        name: "item1",
+        wedgeIndex: 3
+      }
+    ]
+});  
+ 
+//Get 
+var wIndex = $(".selector").igRadialMenu("itemOption", "item1", "wedgeIndex");  
+ 
+//Set 
+$(".selector").igRadialMenu("itemOption", "item1", "wedgeIndex", 3);            
+          ]]></codeSamples>
+        </option>
+        <option name="wedgeSpan" type="number" defValue="1">
+          <description>項目が占めるウィジェットの数を返すか、設定します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+      {
+        name: "item1",
+        wedgeSpan: 4
+      }
+    ]
+});  
+ 
+//Get 
+var wSpan = $(".selector").igRadialMenu("itemOption", "item1", "wedgeSpan");  
+ 
+//Set 
+$(".selector").igRadialMenu("itemOption", "item1", "wedgeSpan", 4);            
+          ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="menuBackground" type="string" defValue="null">
+      <description>ラジアル メニューのバッキングのブラシを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    menuBackground : "#FF0000"
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("option", "menuBackground");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "menuBackground", "#FF0000"); 
+      ]]></codeSamples>
+    </option>
+    <option name="menuItemOpenCloseAnimationDuration" type="number" defValue="250">
+      <description>IsOpen プロパティが変更されるときにアニメーションを実行する期間を返すか、設定します。</description>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    menuItemOpenCloseAnimationDuration : 350
+});  
+ 
+//Get 
+var duration_ms = $(".selector").igRadialMenu("option", "menuItemOpenCloseAnimationDuration");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "menuItemOpenCloseAnimationDuration", 350);       
+      ]]></codeSamples>
+    </option>
+    <option name="menuItemOpenCloseAnimationEasingFunction" type="object" defValue="null">
+      <description>IsOpen が変更されるときに発生するアニメーションに適用されるイージング関数を返すか、設定します。</description>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+        {
+            name: "button1",
+            menuItemOpenCloseAnimationEasingFunction: function (evt) {
+                // Get reference to the menu item object
+                evt.item;
+            }
+        }
+    ]
+});
+      ]]></codeSamples>
+    </option>
+    <option name="menuOpenCloseAnimationDuration" type="number" defValue="250">
+      <description>IsOpen プロパティが変更されるときにアニメーションを実行する期間を返すか、設定します。</description>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    menuOpenCloseAnimationDuration : 350
+});  
+ 
+//Get 
+var duration_ms = $(".selector").igRadialMenu("option", "menuOpenCloseAnimationDuration");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "menuOpenCloseAnimationDuration", 350);        
+      ]]></codeSamples>
+    </option>
+    <option name="menuOpenCloseAnimationEasingFunction" type="object" defValue="null">
+      <description>IsOpen が変更されるときに発生するアニメーションに適用されるイージング関数を返すか、設定します。</description>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+        {
+            name: "button1",
+            menuOpenCloseAnimationEasingFunction: function (evt) {
+                // Get reference to the menu item object
+                evt.item;
+            }
+        }
+    ]
+});
+      ]]></codeSamples>
+    </option>
+    <option name="minWedgeCount" type="number" defValue="8">
+      <description>メニューによって表示されるウェッジの最小数を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    minWedgeCount : 5
+});  
+ 
+//Get 
+var min_wedges = $(".selector").igRadialMenu("option", "minWedgeCount");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "minWedgeCount", 5);
+      ]]></codeSamples>
+    </option>
+    <option name="outerRingFill" type="string" defValue="null">
+      <description>メニューの外部リングの背景を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    outerRingFill : "#FF0000"
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("option", "outerRingFill");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "outerRingFill", "#FF0000"); 
+      ]]></codeSamples>
+    </option>
+    <option name="outerRingStroke" type="string" defValue="null">
+      <description>外部リングのアウトラインのブラシを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    outerRingStroke : "#FF0000"
+});  
+ 
+//Get 
+var color = $(".selector").igRadialMenu("option", "outerRingStroke");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "outerRingStroke", "#FF0000"); 
+      ]]></codeSamples>
+    </option>
+    <option name="outerRingStrokeThickness" type="number" defValue="0">
+      <description>メニューの外部リングのアウトラインの幅を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    outerRingStrokeThickness : 3
+});  
+ 
+//Get 
+var thickness = $(".selector").igRadialMenu("option", "outerRingStrokeThickness");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "outerRingStrokeThickness", 3);  
+      ]]></codeSamples>
+    </option>
+    <option name="outerRingThickness" type="number" defValue="26">
+      <description>メニューの外部リングの太さを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    outerRingThickness : 35
+});  
+ 
+//Get 
+var thickness = $(".selector").igRadialMenu("option", "outerRingThickness");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "outerRingThickness", 35);  
+      ]]></codeSamples>
+    </option>
+    <option name="pixelScalingRatio" type="number" defValue="0">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="rotationAsPercentageOfWedge" type="number" defValue="-0.5">
+      <description>単一のウェッジ/スライスの幅のパーセンテージとして表現される項目の開始角度を返すか、設定します。</description>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    rotationAsPercentageOfWedge : 0.5
+});  
+ 
+//Get 
+var degree = $(".selector").igRadialMenu("option", "rotationAsPercentageOfWedge");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "rotationAsPercentageOfWedge", 0.5);       
+      ]]></codeSamples>
+    </option>
+    <option name="rotationInDegrees" type="number" defValue="-90">
+      <description>項目の開始角度を度数で取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    rotationInDegrees : -180
+});  
+ 
+//Get 
+var degree = $(".selector").igRadialMenu("option", "rotationInDegrees");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "rotationInDegrees", -180); 
+      ]]></codeSamples>
+    </option>
+    <option name="wedgePaddingInDegrees" type="number" defValue="0">
+      <description>各ウェッジの周りの余白量を角度で返すか、設定します。</description>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igRadialMenu({
+    wedgePaddingInDegrees : 15
+});  
+ 
+//Get 
+var degree = $(".selector").igRadialMenu("option", "wedgePaddingInDegrees");  
+ 
+//Set 
+$(".selector").igRadialMenu("option", "wedgePaddingInDegrees", 15); 
+      ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="closed" cancel="false">
+      <description>IsOpen プロパティが False に変更したときに発生します。<![CDATA[<br/>]]>	関数の最初の引数は ui です。<![CDATA[<br/>]]>	メニュー ウィジェットへの参照を取得するために ui.owner を使用します。</description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+        {
+            name: "button1",
+            closed: function (evt) {
+                // Get reference to the menu item object
+                evt.item;
+            }
+        }
+    ]
+});
+ ]]></codeSamples>
+    </event>
+    <event name="opened" cancel="false">
+      <description>IsOpen プロパティが True に変更したときに発生します。<![CDATA[<br/>]]>	関数の最初の引数は ui です。<![CDATA[<br/>]]>	メニュー ウィジェットへの参照を取得するために ui.owner を使用します。</description>
+      <codeSamples><![CDATA[
+//Initialize
+$(".selector").igRadialMenu({
+    items:
+    [
+        {
+            name: "button1",
+            opened: function (evt) {
+                // Get reference to the menu item object
+                evt.item;
+            }
+        }
+    ]
+});
+ ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="radialMenu" value="ui-radialmenu">メイン要素に適用されるクラスを取得します: ui-radialMenu。</class>
+    <class name="tooltip" value="ui-radialmenu-tooltip ui-corner-all">ツールチップ要素に適用されるクラス: ui-radialmenu-tooltip ui-corner-all。</class>
+    <class name="unsupportedBrowserClass" value="ui-html5-non-html5-supported-message ui-helper-clearfix ui-html5-non-html5">radialMenu を HTML5 と互換性のないブラウザーで開いたときに表示されるメイン要素に適用されるクラスを取得します。</class>
+  </classes>
+  <methods>
+    <method name="destroy">
+      <description>ウィジェットを破棄します。</description>
+      <codeSamples><![CDATA[
+$(".selector").igRadialMenu("destroy");      
+      ]]></codeSamples>
+    </method>
+    <method name="exportVisualData">
+      <description>ユニット テストで支援するためにラジアル メニューからビジュアル データをエクスポートします。</description>
+      <codeSamples><![CDATA[ 
+var data = $(".selector").igRadialMenu("exportVisualData");
+      ]]></codeSamples>
+    </method>
+    <method name="flush">
+      <description>続行の前に保留中の作業をラジアル メニューで描画するように強制します。</description>
+      <codeSamples><![CDATA[
+$(".selector").igRadialMenu("flush");      
+      ]]></codeSamples>
+    </method>
+    <method name="itemOption">
+      <description>指定したキーの作成した項目のプロパティの値を取得または設定します。</description>
+      <codeSamples><![CDATA[
+//Get 
+var value = $(".selector").igRadialMenu("itemOption", "optionName");  
+ 
+//Set 
+$(".selector").igRadialMenu("itemOption", "optionName", "optionValue"); 
+      ]]></codeSamples>
+      <param name="itemKey" type="string" optional="false">項目の名前。</param>
+      <param name="key" type="string" optional="false">プロパティ/オプションの名前。</param>
+      <param name="value" type="object" optional="false">プロパティの新しい値、または現在の値を取得するために undefined。</param>
+      <returns returnType="object">値パラメーターが未定義された場合、プロパティの値。それ以外の場合、プロパティが変更されたかどうかを示すブール値。</returns>
+    </method>
+    <method name="styleUpdated">
+      <description>メニューの描画で使用されるスタイル設定情報が更新された可能性があることをラジアル メニューに通知します。</description>
+      <codeSamples><![CDATA[
+var response = $(".selector").igRadialMenu("styleUpdated");
+      ]]></codeSamples>
+    </method>
+  </methods>
+</widget>

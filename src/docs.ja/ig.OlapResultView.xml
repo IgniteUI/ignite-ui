@@ -1,0 +1,77 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.OlapResultView" version="">
+  <overview>
+    <description>ソース $.ig.OlapResult オブジェクトを他の $.ig.OlapResult オブジェクトに変換するメソッドを提供するビュー。</description>
+    <screenshot src="images/clear.png" />
+    <codeSamples><![CDATA[  ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <link title="igOlapXmlaDataSource の概要" src="http://jp.igniteui.com/help/igolapxmladatasource-overview" />
+      <link title="igOlapFlatDataSource の概要" src="http://jp.igniteui.com/help/igolapflatdatasource-overview" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="options" type="object" defValue="{}">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <children>
+        <option name="hasColumns" type="bool" defValue="null">
+          <description>Optional=&quot;false&quot; 結果の列に 1 つ以上の階層があるかどうかを示す値。</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="hasRows" type="bool" defValue="null">
+          <description>Optional=&quot;false&quot; 結果の行に 1 つ以上の階層があるかどうかを示す値。</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="result" type="object" defValue="null">
+          <description>Optional=&quot;false&quot; 完全にキャッシュされた結果を表す $.ig.OlapResult タイプのオブジェクト。</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="visibleResult" type="object" defValue="null">
+          <description>Optional=&quot;false&quot; 表示される結果を表す $.ig.OlapResult タイプのオブジェクト。</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+  </options>
+  <methods>
+    <method name="collapseTupleMember">
+      <description>新しい $.ig.OlapResultView オブジェクトを作成します。結果オブジェクトは元の結果オブジェクトと同じ構造があります。新しい visibleResult では、指定したタプルおよびメンバー インデックスの下にタプルは子として表示されません。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="axisName" type="object" optional="false">
+      </param>
+      <param name="tupleIndex" type="object" optional="false">
+      </param>
+      <param name="memberIndex" type="object" optional="false">
+      </param>
+      <returns returnType="object">$.ig.OlapResultView タイプのオブジェクト。</returns>
+    </method>
+    <method name="expandTupleMember">
+      <description>$.ig.OlapResultView ビュー オブジェクトを作成します。結果オブジェクトは元の結果オブジェクトと同じ構造があります。新しい visibleResult には、指定したタプルおよびメンバー インデックスの下に子として表示されるタプルが visibleResult の一部でアクセス可能です。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="axisName" type="object" optional="false">
+      </param>
+      <param name="tupleIndex" type="object" optional="false">
+      </param>
+      <param name="memberIndex" type="object" optional="false">
+      </param>
+      <returns returnType="object">$.ig.OlapResultView タイプのオブジェクト。指定したタプルおよびメンバー インデックスのキャッシュが作成されていない場合は null。</returns>
+    </method>
+    <method name="extend">
+      <description>新しい $.ig.OlapResultView オブジェクトを作成します。元の結果オブジェクトの axisName によって指定した軸が、提供された partialResult オブジェクトで見つけた同じ軸のタプルで拡張されます。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="partialResult" type="object" optional="false">
+      </param>
+      <param name="axisName" type="object" optional="false">
+      </param>
+      <returns returnType="object">$.ig.OlapResultView タイプのオブジェクト。</returns>
+    </method>
+  </methods>
+</class>

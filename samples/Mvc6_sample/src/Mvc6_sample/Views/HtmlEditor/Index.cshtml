@@ -1,0 +1,21 @@
+﻿@using Infragistics.Web.Mvc
+
+@{
+    ViewData["Title"] = "igHtmlEditor Sample";
+}
+
+@section scripts {
+    <script type="text/javascript">
+    </script>
+}
+
+@(Html.Infragistics()
+    .Loader()
+    .ScriptPath(ViewData["igLoaderScriptPath"].ToString())
+    .CssPath(ViewData["igLoaderCssPath"].ToString())
+    .Render()
+)
+
+@(Html.Infragistics().HtmlEditor("htmlEditor")
+    .Render()
+)

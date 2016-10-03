@@ -1,0 +1,593 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<widget name="ui.igPopover" version="16.2.20162.105">
+  <overview>
+    <description><![CDATA[ 
+        <p>The igPopover adds tooltip like functionality to the browser.</p>
+        <p>Further information regarding the classes, options, events, methods and themes of this API are available under the associated tabs above.</p>
+        <p>The following code snippet demonstrates how to initialize the igPopover control on an igDateEditor control.</p>
+        <p>For details on how to reference the required scripts and themes for the igPopover control read 
+        <a href="http://www.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Using JavaScript Resources in Ignite UI</a> and <a href="http://www.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Styling and Theming Ignite UI</a>.</p>
+    ]]></description>
+    <screenshot src="images/igPopover.png" />
+    <codeSamples><![CDATA[ 
+<!doctype html>
+<html>
+<head>
+    <!-- Infragistics Combined CSS -->
+    <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+    <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Combined Scripts -->
+    <script src="js/infragistics.core.js" type="text/javascript"></script>
+    <script src="js/infragistics.lob.js" type="text/javascript"></script>
+    <script type="text/javascript">
+        $(function () {
+            $("#dateEditor").igDateEditor();
+            $("#dateEditor").igPopover({
+                direction: "right",
+                position: "start",
+                headerTemplate {
+                  closeButton: true
+                },
+                closeOnBlur: true,
+                animationDuration: 150,
+                maxHeight: null,
+                maxWidth: 170,
+                showOn: "focus"
+            });
+        });
+    </script>
+</head>
+<body>
+    <input id="dateEditor" type="date" title="Please enter your birthdate in format dd/MM/yyyy" />
+</body>
+</html>
+    ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      <link title="Basic Popover" src="http://www.igniteui.com/popover/basic-popover" />
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.2.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="animationDuration" type="number" defValue="150">
+      <description>Sets the time popover fades in and out when showing/hiding.</description>
+      <codeSamples><![CDATA[ 
+		//Initialize
+		$(".selector").igPopover({
+			animationDuration: 200
+		});
+		 
+		// Get
+		var animationDuration = $(".selector").igPopover("option", "animationDuration");
+		
+		// Set
+		$(".selector").igPopover("option", "animationDuration", 100);
+	  ]]></codeSamples>
+    </option>
+    <option name="appendTo" type="enumeration" defValue="body">
+      <choices>
+        <choice name="string" type="string">
+          <description>A valid jQuery selector for the element.</description>
+        </choice>
+        <choice name="object" type="object">
+          <description>A reference to the parent jQuery object.</description>
+        </choice>
+      </choices>
+      <description>Controls where the popover DOM should be attached to.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="closeOnBlur" type="bool" defValue="true">
+      <description>Controls whether the popover will close on blur or not.</description>
+      <codeSamples><![CDATA[ 
+		//Initialize
+		$(".selector").igPopover({
+			closeOnBlur: false
+		});
+		 
+		// Get
+		var closeOnBlur = $(".selector").igPopover("option", "closeOnBlur");
+	  ]]></codeSamples>
+    </option>
+    <option name="containment" type="object" defValue="null">
+      <description>Sets the containment for the popover. Accepts a jQuery object.</description>
+      <codeSamples><![CDATA[ 
+		//Initialize
+		$(".selector").igPopover({
+			containment: $( '#popoverDivElement' )
+		});
+		 
+		// Get
+		var containment = $(".selector").igPopover("option", "containment");
+		
+		// Set
+		$(".selector").igPopover("option", "containment", $( '#popoverTooltip' ));
+	  ]]></codeSamples>
+    </option>
+    <option name="contentTemplate" type="enumeration" defValue="null">
+      <choices>
+        <choice name="string" type="string">
+          <description>String content of the popover container.</description>
+        </choice>
+        <choice name="function" type="function">
+          <description>Function which is a callback that should return the content. Use the 'this' value to access the target DOM element.</description>
+        </choice>
+      </choices>
+      <description>sets the content for the popover container. If left null the content will be get from the target.</description>
+      <codeSamples><![CDATA[ 
+		//Initialize 
+    // callback function
+		$(".selector").igPopover({
+			contentTemplate:function ()
+                {
+                  var imgTemplate = "<img class='map' alt='${value}' src='http://maps.google.com/maps/api/staticmap?zoom=10&size=250x250&maptype=terrain&sensor=false&center=${value}'>";
+                  var data = [{ value: $( this )[0].value }];
+                  return $.ig.tmpl( imgTemplate, data );
+                }
+		});
+    // string content for the popover container
+    $(".selector").igPopover({
+        contentTemplate:"<img src='http://www.infragistics.com/assets/images/logo.png' title='IG logo' />"
+		});
+    
+    // Set
+    // Accepts setting the value only if string type is passed
+		$(".selector").igPopover("option", "contentTemplate", "<img src='http://www.infragistics.com/assets/images/logo.png' title='IG logo' />");
+		 
+		// Get
+		var contentFunction = $(".selector").igPopover("option", "contentTemplate");
+	  ]]></codeSamples>
+    </option>
+    <option name="direction" type="enumeration" defValue="auto">
+      <choices>
+        <choice name="auto" type="string">
+          <description>lets the control show on the side where enough space is available with the following priority top &amp;gt; bottom &amp;gt; right &amp;gt; left.</description>
+        </choice>
+        <choice name="left" type="string">
+          <description>shows popover on the left side of the target element.</description>
+        </choice>
+        <choice name="right" type="string">
+          <description>shows popover on the right side of the target element.</description>
+        </choice>
+        <choice name="top" type="string">
+          <description>shows popover on the top of the target element.</description>
+        </choice>
+        <choice name="bottom" type="string">
+          <description>shows popover on the bottom of the target element.</description>
+        </choice>
+      </choices>
+      <description>controls the direction in which the control shows relative to the target element.</description>
+      <codeSamples><![CDATA[ 
+		//Initialize
+		$(".selector").igPopover({
+			direction: "right"
+		});
+		 
+		// Get
+		var direction = $(".selector").igPopover("option", "direction");
+		
+		// Set
+		$(".selector").igPopover("option", "direction", "top");
+	  ]]></codeSamples>
+    </option>
+    <option name="headerTemplate" type="object" defValue="{}">
+      <description>Sets the content for the popover header.</description>
+      <codeSamples><![CDATA[ 
+      //Initialize
+      $(".selector").igPopover({
+        headerTemplate {
+          closeButton: true,
+          title : "The title of the popover"
+        }
+		  });
+      
+      // Get
+		var headerTemplate = $(".selector").igPopover("option", "headerTemplate");
+      ]]></codeSamples>
+      <children>
+        <option name="closeButton" type="bool" defValue="false">
+          <description>Controls whether the popover renders a functional close button.</description>
+          <codeSamples><![CDATA[ 
+          //Initialize
+		    $(".selector").igPopover({
+            headerTemplate {
+              closeButton: true
+            }
+		    });
+		 
+		      // Get
+		  var closeButton = $(".selector").igPopover("option", "headerTemplate");
+          ]]></codeSamples>
+        </option>
+        <option name="title" type="string" defValue="null">
+          <description>Sets the content for the popover header.</description>
+          <codeSamples><![CDATA[ 
+       //Initialize
+        $(".selector").igPopover({
+          headerTemplate {
+            title : "The title of the popover"
+          }
+		    });
+      
+      // Get
+		  var title = $(".selector").igPopover("option", "headerTemplate");
+          ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="height" type="enumeration" defValue="null">
+      <choices>
+        <type name="number">
+          <description>The height can be set as a number.</description>
+        </type>
+        <type name="string">
+          <description>The height can be set in pixels (px).</description>
+        </type>
+      </choices>
+      <description>defines height for the popover. leave null for auto.</description>
+      <codeSamples><![CDATA[ 
+		//Initialize
+		$(".selector").igPopover({
+			height: 200
+		});
+		 
+		// Get
+		var height = $(".selector").igPopover("option", "height");
+	  ]]></codeSamples>
+    </option>
+    <option name="maxHeight" type="enumeration" defValue="200">
+      <choices>
+        <type name="number">
+          <description>The max height can be set as a number.</description>
+        </type>
+        <type name="string">
+          <description>The max height can be set in pixels (px).</description>
+        </type>
+      </choices>
+      <description>defines height the popover won't exceed even if no specific one is set.</description>
+      <codeSamples><![CDATA[ 
+		//Initialize
+			$(".selector").igPopover({
+				maxHeight: "300px"
+			});
+			 
+			// Get
+			var maxHeight = $(".selector").igPopover("option", "maxHeight");
+	  ]]></codeSamples>
+    </option>
+    <option name="maxWidth" type="enumeration" defValue="200">
+      <choices>
+        <type name="number">
+          <description>The maxWidth can be set as a number.</description>
+        </type>
+        <type name="string">
+          <description>The maxWidth can be set in pixels (px).</description>
+        </type>
+      </choices>
+      <description>defines width the popover won't exceed even if no specific one is set.</description>
+      <codeSamples><![CDATA[ 
+			//Initialize
+			$(".selector").igPopover({
+				maxWidth: "300px"
+			});
+			 
+			// Get
+			var maxWidth = $(".selector").igPopover("option", "maxWidth");
+	  ]]></codeSamples>
+    </option>
+    <option name="minWidth" type="enumeration" defValue="60">
+      <choices>
+        <type name="number">
+          <description>The minWidth can be set as a number.</description>
+        </type>
+        <type name="string">
+          <description>The minWidth can be set in pixels (px).</description>
+        </type>
+      </choices>
+      <description>defines width the popover won't go under the value even if no specific one is set.</description>
+      <codeSamples><![CDATA[
+       //Initialize
+      $(".selector").igPopover({
+      minWidth: "70px"
+      });
+      // Get
+      var minWidth = $(".selector").igPopover("option", "minWidth");
+      ]]></codeSamples>
+    </option>
+    <option name="position" type="enumeration" defValue="auto">
+      <choices>
+        <choice name="auto" type="string">
+          <description>lets the control choose a position depending on available space with the following priority balanced &amp;gt; end &amp;gt; start.</description>
+        </choice>
+        <choice name="balanced" type="string">
+          <description>the popover is positioned at the middle of the target element.</description>
+        </choice>
+        <choice name="start" type="string">
+          <description>the popover is positioned at the beginning of the target element.</description>
+        </choice>
+        <choice name="end" type="string">
+          <description>the popover is positioned at the end of the target element.</description>
+        </choice>
+      </choices>
+      <description>controls the position of the popover according to the target element in case the popover is larger than the target on the side we want to position, if the popover is smaller it should always be in the middle of the visible area.</description>
+      <codeSamples><![CDATA[
+		//Initialize
+		$(".selector").igPopover({
+			position: "balanced"
+		});
+		 
+		// Get
+		var position = $(".selector").igPopover("option", "position");
+		
+		// Set
+		$(".selector").igPopover("option", "position", "start");
+	  ]]></codeSamples>
+    </option>
+    <option name="selectors" type="string" defValue="null">
+      <description>Selectors indicating which items should show popovers. The predefined value is [title]. Customize if you're using something other then the title attribute for the popover content, or if you need a different selector for event delegation. When changing this option, you likely need to also change the contentTemplate option.</description>
+      <codeSamples><![CDATA[ 
+		//Initialize
+		$(".selector").igPopover({
+			  selectors: "[value],a"  // elements which have attribute 'value' and the hyperlinks (anchor elements)
+		});
+		 
+		// Get
+		var selectors = $(".selector").igPopover("option", "selectors");
+	  ]]></codeSamples>
+    </option>
+    <option name="showOn" type="enumeration" defValue="mouseenter">
+      <choices>
+        <choice name="mouseenter" type="string">
+          <description>the popover is shown on mouse enter in the target element.</description>
+        </choice>
+        <choice name="click" type="string">
+          <description>the popover is shown on click on the target element.</description>
+        </choice>
+        <choice name="focus" type="string">
+          <description>the popover is shown on focusing the target element.</description>
+        </choice>
+      </choices>
+      <description>sets the event on which the popover will be shown. Predefined values are "mouseenter", "click" and "focus".</description>
+      <codeSamples><![CDATA[ 
+		//Initialize
+		$(".selector").igPopover({
+			  showOn: "focus"
+		});
+		 
+		// Get
+		var showOn = $(".selector").igPopover("option", "showOn");
+	  ]]></codeSamples>
+    </option>
+    <option name="width" type="enumeration" defValue="null">
+      <choices>
+        <type name="number">
+          <description>The width can be set as a number.</description>
+        </type>
+        <type name="string">
+          <description>The width can be set in pixels (px).</description>
+        </type>
+      </choices>
+      <description>defines width for the popover. leave null for auto.</description>
+      <codeSamples><![CDATA[ 
+		//Initialize
+		$(".selector").igPopover({
+			width: 300
+		});
+		 
+		// Get
+		var width = $(".selector").igPopover("option", "width");
+	  ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="hidden" cancel="false">
+      <description>Event fired after popover is hidden.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.element to get the element the popover is hidden for.<![CDATA[<br/>]]>			Use ui.content to get the content displayed in the popover as a string.<![CDATA[<br/>]]>			Use ui.popover to get the popover element hidden.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igPopover widget.</description>
+      <codeSamples><![CDATA[ 
+		//Bind after initialization    
+		$(document).delegate(".selector", "igpopoverhidden", function (evt, ui) {
+			//return the triggered event
+			evt;
+			
+			// reference to the igPopover widget.
+			ui.owner;
+		 
+			// reference the element the popover hid for.
+			ui.element;
+		 
+			// reference the current content displayed in the popover as a string.
+			ui.content;
+		 
+			// reference the popover element hidden.
+			ui.popover;
+		});
+		 
+		//Initialize
+		$(".selector").igPopover({
+			hidden: function (evt, ui) {
+				...
+           }
+		});
+	  ]]></codeSamples>
+    </event>
+    <event name="hiding" cancel="true">
+      <description>Event fired before popover is hidden.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.element to get the element the popover will hide for.<![CDATA[<br/>]]>			Use ui.content to get the current content displayed in the popover as a string.<![CDATA[<br/>]]>			Use ui.popover to get the popover element hiding.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igPopover widget.</description>
+      <codeSamples><![CDATA[ 
+		//Bind after initialization    
+		$(document).delegate(".selector", "igpopoverhiding", function (evt, ui) {
+			//return the triggered event
+			evt;
+			
+			// reference to the igPopover widget.
+			ui.owner;
+		 
+			// reference the element the popover will hide for.
+			ui.element;
+		 
+			// reference the current content in the popover as a string.
+			ui.content;
+		 
+			// reference the popover element hiding.
+			ui.popover;
+		});
+		 
+		//Initialize
+		$(".selector").igPopover({
+			hiding: function (evt, ui) {
+				...
+           }
+		});
+	  ]]></codeSamples>
+    </event>
+    <event name="showing" cancel="true">
+      <description>Event fired before popover is shown.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.element to get the element the popover will show for.<![CDATA[<br/>]]>			Use ui.content to get or set the content to be shown as a string.<![CDATA[<br/>]]>			Use ui.popover to get the popover element showing.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igPopover widget.</description>
+      <codeSamples><![CDATA[ 
+		//Bind after initialization    
+		$(document).delegate(".selector", "igpopovershowing", function (evt, ui) {
+			//return the triggered event
+			evt;
+			
+			// reference to the igPopover widget.
+			ui.owner;
+		 
+			// reference the element the popover will show for.
+			ui.element;
+		 
+			// reference the current content to be shown as a string.
+			ui.content;
+		 
+			// reference the popover element showing.
+			ui.popover;
+		});
+		 
+		//Initialize
+		$(".selector").igPopover({
+			showing: function (evt, ui) {
+				...
+           }
+		});
+	  ]]></codeSamples>
+    </event>
+    <event name="shown" cancel="false">
+      <description>Event fired after popover is shown.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.element to get the element the popover showed for.<![CDATA[<br/>]]>			Use ui.content to get the content that was shown as a string.<![CDATA[<br/>]]>			Use ui.popover to get the popover element shown.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igPopover widget.</description>
+      <codeSamples><![CDATA[ 
+		//Bind after initialization    
+		$(document).delegate(".selector", "igpopovershown", function (evt, ui) {
+			//return the triggered event
+			evt;
+			
+			// reference to the igPopover widget.
+			ui.owner;
+		 
+			// reference the element the popover showed for.
+			ui.element;
+		 
+			// reference the content that was shown as a string.
+			ui.content;
+		 
+			// reference the popover element shown.
+			ui.popover;
+		});
+		 
+		//Initialize
+		$(".selector").igPopover({
+			shown: function (evt, ui) {
+				...
+           }
+		});
+	  ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="arrowBaseClass" value="ui-igpopover-arrow ui-igpopover-arrow-">Classes applied to the popover arrow (like ui-igpopover-arrow-top, ui-igpopover-arrow-left, etc).</class>
+    <class name="baseClasses" value="ui-widget ui-igpopover">Classes applied to the main popover container.</class>
+    <class name="closeButtonClass" value="ui-icon ui-icon-closethick ui-igpopover-close-button">Classes applied to the close button.</class>
+    <class name="titleClass" value="ui-igpopover-title">Classes applied to the title container(if title is defined in options).</class>
+  </classes>
+  <methods>
+    <method name="container">
+      <description>Returns the container for the popover contents.</description>
+      <codeSamples><![CDATA[ 
+      var container = $( "#imgPopover" ).igPopover( "container" );
+	  ]]></codeSamples>
+      <returns returnType="object">				.</returns>
+    </method>
+    <method name="destroy">
+      <description>Destroys the popover widget.</description>
+      <codeSamples><![CDATA[ 
+		$( "#imgPopover" ).igPopover( "destroy" );
+	  ]]></codeSamples>
+    </method>
+    <method name="getContent">
+      <description>Gets the currently set content for the popover container.</description>
+      <codeSamples><![CDATA[ 
+		var currentContent = $( "#imgPopover" ).igPopover( "getContent" );
+	  ]]></codeSamples>
+      <returns returnType="string">				The popover content.</returns>
+    </method>
+    <method name="getCoordinates">
+      <description>Gets the current coordinates of the popover.</description>
+      <codeSamples><![CDATA[ 
+        var coordinates =  $( "#imgPopover" ).igPopover( "getCoordinates" );
+      ]]></codeSamples>
+      <returns returnType="object">				The popover coordinates in pixels.</returns>
+    </method>
+    <method name="hide">
+      <description>Hides the popover for the specified target.</description>
+      <codeSamples><![CDATA[ 
+		    $( "#imgPopover" ).igPopover( "hide" );
+	  ]]></codeSamples>
+    </method>
+    <method name="id">
+      <description>Returns the ID of the element the popover is attached to.</description>
+      <codeSamples><![CDATA[ 
+		 var popoverID = $( "#imgPopover" ).igPopover( "id" );
+	  ]]></codeSamples>
+      <returns returnType="string">				.</returns>
+    </method>
+    <method name="setContent">
+      <description>Sets the content for the popover container.</description>
+      <codeSamples><![CDATA[ 
+		    $( "#imgPopover" ).igPopover( "setContent" , "New Content To be Set");
+	  ]]></codeSamples>
+      <param name="newCnt" type="string" optional="false">				The popover content to set.</param>
+    </method>
+    <method name="setCoordinates">
+      <description>Set the currently coordinates of the popover.</description>
+      <codeSamples><![CDATA[ 
+      var position = {top: 300, left: 450};
+      $( "#imgPopover" ).igPopover( "setCoordinates" , position);
+      ]]></codeSamples>
+      <param name="pos" type="object" optional="false">				The popover coordinates in pixels.</param>
+    </method>
+    <method name="show">
+      <description>Shows the popover for the specified target.</description>
+      <codeSamples><![CDATA[  
+		// show the popover for the target it has been initialized before
+	     $( "#imgPopover" ).igPopover( "show" );
+		 
+		 // show the popover for a new target and with s new content to be displayed
+		 $( "#imgPopover" ).igPopover( "show", $( "#popover_target" ), "Content to be displayed in the popover");
+	  ]]></codeSamples>
+      <param name="trg" type="domelement" optional="true">				The element to show popover for.</param>
+      <param name="content" type="string" optional="true">				The string to set for the popover to show.</param>
+    </method>
+    <method name="target">
+      <description>Gets the popover current target.</description>
+      <codeSamples><![CDATA[ 
+      var target =  $( "#imgPopover" ).igPopover( "target" );
+      ]]></codeSamples>
+      <returns returnType="object">				The current target.</returns>
+    </method>
+  </methods>
+</widget>

@@ -1,0 +1,151 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<link type="text/css" href="../../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.chart.css" rel="stylesheet" />
+	
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/jquery/dist/jquery.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/jquery-ui/jquery-ui.js"></script>
+	<link type="text/css" href="../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.js"></script>
+	
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.templating.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.dataSource.js"></script>
+	                                    
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ext_core.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ext_collections.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ext_ui.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.dv_core.js"></script>
+	
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.chart_sparkline.js"></script>
+                                        
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.basechart.js"></script>
+	<!--The control source is instrumented and used by the Istnabul to generated code coverage. 
+	To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instrument'. -->
+	<!--<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.sparkline.js"></script>-->
+	<script src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.sparkline.js"></script>
+	<script type="text/javascript">
+	// datasource
+	var binding, bound, hideTT, showTT;
+	function getData(num, two) {
+		var data = [];
+		for (var i = 0; i < num; i++) {
+			data[i] = two ? { Label: "Label" + i.toString(), Value: (i % 4) * 5 + i * 3 - 7, Value1: ((i + 2) % 5) * 3 + i * 6 - 6 } :
+				{ Lbl: "Lbl" + i.toString(), Val: (i % 4) * 5 + i * 3 - 5, Val1: ((i + 2) % 5) * 3 + i * 6 - 3 };
+		}
+		return data;
+	}
+	function moveTo (x, y) {
+		var e = jQuery.Event("mousemove");
+		e.button = 0;
+		e.pageX = x;
+		e.pageY = y;
+		$($('#chart1').children('canvas')[0]).trigger(e);
+	}
+	
+	$(function () {
+		$("#chart1").igSparkline({
+			dataBinding: function (evt, ui) { binding = true; },
+			dataBound: function (evt, ui) { bound = true; },
+			updateTooltip: function (evt, ui) { 
+				showTT = true; 
+			},
+			hideTooltip: function (evt, ui) { hideTT = true; },
+			width: 400,
+			height: 400,
+			dataSource: getData(15, true),
+			normalRangeVisibility: "visible",
+			displayType: "line",
+			labelMemberPath: "Label",
+			trendLineType: "cubicFit",
+			normalRangeMinimum: 15,
+			normalRangeMaximum: 35,
+			valueMemberPath: "Value",
+			verticalAxisVisibility: "visible",
+			horizontalAxisVisibility: "visible",
+			tooltipTemplate: "High:${High}<br>Low:${Low}"
+		});
+		module("sparkline");
+		asyncTest("data and tooltip events", function () {
+			var chart = $('#chart1');
+			ok(chart.data().igSparkline, 'init chart');
+			ok(binding, 'dataBinding 1 event raised');
+			ok(bound, 'dataBound 1 event raised');
+			// test tooltip events
+			showTT = false;
+			moveTo(80, 150);
+			ok(showTT, 'mousemove at 100,100 showed tooltip');
+			var tt = chart.children('div');
+			ok(tt && tt.length === 1, 'tooltip element:' + tt.length);
+			if (tt.length) {
+				ok(tt[0].style.display !== "none", 'tooltip element is visible:' + tt[0].style.display);
+			}
+			hideTT = false;
+			moveTo(100, 20);
+			ok(hideTT, 'mousemove at 100,20 hided tooltip');
+			if (tt.length) {
+				ok(tt[0].style.display === "none", 'tooltip element is hidden:' + tt[0].style.display);
+			}
+			
+			setTimeout(function () { start(); }, 300);
+		});
+		asyncTest("data, layout, changes, events", function () {
+			var chart = $('#chart1');
+			// test canvas
+			var canvas = chart.children('canvas');
+			ok(canvas.length === 3, 'sparkline has 3 canvas:' + canvas.length);
+			ok(canvas[0].width > 5 && canvas[0].height > 5, 'canvas 0 (chart area) is visible');
+			ok(canvas[1].width > 5 && canvas[1].height > 5, 'canvas 1 (x-axis) is visible');
+			ok(canvas[2].width > 5 && canvas[2].height > 5, 'canvas 2 (y-axis) is visible');
+			// hide x axis
+			chart.igSparkline("option", "horizontalAxisVisibility", "collapsed");
+			var v = chart.igSparkline("option", "horizontalAxisVisibility");
+			ok(v === "collapsed", 'horizontalAxisVisibility change:' + v);
+			canvas = chart.children('canvas');
+			ok(canvas[1].height < 2, 'canvas 1 (x-axis) is collapsed');
+			// hide y axis
+			chart.igSparkline("option", "verticalAxisVisibility", "collapsed");
+			var v = chart.igSparkline("option", "verticalAxisVisibility");
+			ok(v === "collapsed", 'verticalAxisVisibility change:' + v);
+			canvas = chart.children('canvas');
+			ok(canvas[2].width < 2, 'canvas 2 (y-axis) is collapsed');
+			// change members to match with new data
+			chart.igSparkline("option", "valueMemberPath", "Val");
+			v = chart.igSparkline("option", "valueMemberPath");
+			ok(v === "Val", 'valueMemberPath change:' + v);
+			chart.igSparkline("option", "labelMemberPath", "Val");
+			v = chart.igSparkline("option", "labelMemberPath");
+			ok(v === "Val", 'labelMemberPath change:' + v);
+			chart.igSparkline("option", "trendLineType", "quadraticFit");
+			v = chart.igSparkline("option", "trendLineType");
+			ok(v === "quadraticFit", 'trendLineType change:' + v);
+			// change data
+			var data = getData(13);
+			binding = bound = false;
+			chart.igSparkline("option", "dataSource", data);
+			ok(binding, 'dataBinding 2 event raised');
+			ok(bound, 'dataBound 2 event raised');
+			v = chart.igSparkline("option", "dataSource");
+			ok(v === data, 'dataSource change:' + (v ? v.length : '?'));
+			setTimeout(function() { start();}, 300);
+		});
+	});
+
+	function checkClass(cont, classToCheck) {
+		ok(cont.hasClass(classToCheck), 'The control with id: ' + cont[0].id + ' does not contain the class: ' + classToCheck);
+	}
+	</script>
+</head>
+<body>
+	<div style="float: right; width: 400px; overflow: auto;">
+		<h1 id="qunit-header">Test results</h1>
+		<h2 id="qunit-banner"></h2>
+		<h2 id="qunit-userAgent"></h2>
+		<ol id="qunit-tests"></ol>
+	</div>
+	<div style="float: left;">
+		<div id="chart1"></div>
+	</div>
+</body>
+</html>

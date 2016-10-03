@@ -1,0 +1,474 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorksheetRow" version="">
+  <overview>
+    <description>Represents a row in a Microsoft Excel worksheet.</description>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="applyCellFormula">
+      <description>Applies a formula to the cell at the specified column index.</description>
+      <remarks><![CDATA[<p class="body">
+    formula is parsed based on the <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> of the <a href="ig.excel.Workbook.html">Workbook</a>
+    to which the row belongs. If the row's <a href="ig.excel.Worksheet.html">Worksheet</a> has been removed from its parent collection,
+    the A1 CellReferenceMode will be used to parse the formula.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetRow" method="getCellFormula" />
+        <seealso type="ig.excel.WorksheetCell" method="applyFormula" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">columnIndex is less than zero or greater than or equal to the number of columns in the worksheet.</exception>
+        <exception name="ig.ArgumentNullException">formula is null or empty.</exception>
+        <exception name="ig.excel.FormulaParseException">formula is not a valid formula.</exception>
+        <exception name="ig.InvalidOperationException">The cell is part of an array formula or data table which is not confined to just the cell.</exception>
+        <exception name="ig.InvalidOperationException">If the row was removed from the worksheet.</exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[cellReferenceMode is not defined in the <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="columnIndex" type="number" optional="false"><![CDATA[The 0-based index of the cell within the <a href="ig.excel.WorksheetRow.html">WorksheetRow</a>.]]></param>
+      <param name="formula" type="string" optional="false">The formula to parse and apply to the cell.</param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="true">The mode used to interpret cell references in the formula.</param>
+    </method>
+    <method name="cells" overloadId="0">
+      <description>Gets the collection of cells in the row.</description>
+      <remarks><![CDATA[<p class="body">
+    The collection of cells is a fixed length collection, with the maximum number of cells in the collection being 
+    <a href="ig.excel.Workbook.html#options:maxExcelColumnCount">Workbook.maxExcelColumnCount</a> or <a href="ig.excel.Workbook.html#options:maxExcel2007ColumnCount">Workbook.maxExcel2007ColumnCount</a>,
+    depending on the <a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.CurrentFormat</a>.  Internally, the cells 
+    are only created and added to the collection when they are requested.
+    </p>
+    <p class="note">
+    <b>Note:</b> Iterating the collection will not create all cells. It will only iterate the cells which have already 
+    been used.  To create and iterate all cells in the worksheet use a For loop, iterating from 0 to one less than 
+    MaxExcelColumnCount, and pass in each index to the collection's indexer.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorksheetCellCollection">The collection of cells in the row.</returns>
+    </method>
+    <method name="cells" overloadId="1">
+      <description>Gets the cell at the specified column index in the owning row.</description>
+      <remarks><![CDATA[<p class="note">
+    <b>Note:</b> Iterating the collection will not create all cells. It will only iterate the cells which have already 
+    been used.  To create and iterate all cells in the worksheet use a For loop, iterating from 0 to one less than 
+    the maximum column count, and pass in each index to the collection's indexer.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">index is less than zero.</exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[<exception cref="T:System.InvalidOperationException">If the row was removed from the worksheet.</exception>
+    index is greater than or equal to <a href="ig.excel.Workbook.html#options:maxExcelColumnCount">Workbook.maxExcelColumnCount</a>
+    or <a href="ig.excel.Workbook.html#options:maxExcel2007ColumnCount">Workbook.maxExcel2007ColumnCount</a>, depending on the <a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a>.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">The zero-based column index of the cell to get.</param>
+      <returns returnType="ig.excel.WorksheetCell">The cell at the specified column index in the owning row.</returns>
+    </method>
+    <method name="getCellAssociatedDataTable">
+      <description>Gets the data table to which the cell at the specified index belongs.</description>
+      <remarks><![CDATA[<p class="body">
+    The cells in the left-most column and top-most row of the data table will return null for the associated data table.
+    </p>
+    <p class="body">
+    If a data table is associated with the cell, getting the value of the cell with <a href="ig.excel.WorksheetRow.html#methods:getCellValue.1">WorksheetRow.getCellValue</a> 
+    will return the calculated value for the cell.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Worksheet" method="dataTables" overloadId="0" />
+        <seealso type="ig.excel.WorksheetDataTableCollection" method="add" />
+        <seealso type="ig.excel.WorksheetRow" method="getCellValue" overloadId="1" />
+        <seealso type="ig.excel.WorksheetCell" method="associatedDataTable" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">columnIndex is less than zero or greater than or equal to the number of columns in the worksheet.</exception>
+        <exception name="ig.InvalidOperationException">If the row was removed from the worksheet.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="columnIndex" type="number" optional="false"><![CDATA[The 0-based index of the cell within the <a href="ig.excel.WorksheetRow.html">WorksheetRow</a>.]]></param>
+      <returns returnType="ig.excel.WorksheetDataTable">The data table to which the cell belongs or null if the cell does not belong to a data table.</returns>
+    </method>
+    <method name="getCellAssociatedMergedCellsRegion">
+      <description>Gets the merged cells region which contains the cell at the specified index, or null if the cell is not merged.</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="associatedMergedCellsRegion" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">columnIndex is less than zero or greater than or equal to the number of columns in the worksheet.</exception>
+        <exception name="ig.InvalidOperationException">If the row was removed from the worksheet.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="columnIndex" type="number" optional="false"><![CDATA[The 0-based index of the cell within the <a href="ig.excel.WorksheetRow.html">WorksheetRow</a>.]]></param>
+      <returns returnType="ig.excel.WorksheetMergedCellsRegion">The merged cells region which contains the cell at the specified index, or null if the cell is not merged.</returns>
+    </method>
+    <method name="getCellAssociatedTable">
+      <description><![CDATA[Gets the <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> to which the cell at the specified index belongs.]]></description>
+      <remarks><![CDATA[<p class="body">
+    A cell belongs to a table if it exists in any area of the table. It can be a header cell, total cell, or a cell in the data area.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" />
+        <seealso type="ig.excel.Worksheet" method="tables" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">If the row was removed from the worksheet.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="columnIndex" type="number" optional="false"><![CDATA[The 0-based index of the cell within the <a href="ig.excel.WorksheetRow.html">WorksheetRow</a>.]]></param>
+    </method>
+    <method name="getCellBoundsInTwips" overloadId="0">
+      <description>Gets the bounds of the cell at the specified column index in twips (1/20th of a point).</description>
+      <remarks><![CDATA[<p class="body">
+    The bounds returned by this method are only valid with the current configuration of the worksheet.
+    If any rows or columns before the cell are resized, these bounds will no longer reflect the 
+    position of the cell.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="getBoundsInTwips" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">columnIndex is less than zero or greater than or equal to the number of columns in the worksheet.</exception>
+        <exception name="ig.InvalidOperationException">If the row was removed from the worksheet.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="columnIndex" type="number" optional="false">
+      </param>
+      <returns returnType="object">The bounds of the cell at the specified column index on its worksheet. This will be an object with numeric values for properties 'x', 'y', 'width', 'height', 'left', 'top', 'right', and 'bottom'.</returns>
+    </method>
+    <method name="getCellBoundsInTwips" overloadId="1">
+      <description>Gets the bounds of the cell at the specified column index in twips (1/20th of a point).</description>
+      <remarks><![CDATA[<p class="body">
+    The bounds returned by this method are only valid with the current configuration of the worksheet.
+    If any rows or columns before the cell are resized, these bounds will no longer reflect the 
+    position of the cell.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="getBoundsInTwips" overloadId="1" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">columnIndex is less than zero or greater than or equal to the number of columns in the worksheet.</exception>
+        <exception name="ig.InvalidOperationException">If the row was removed from the worksheet.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="columnIndex" type="number" optional="false"><![CDATA[The 0-based index of the cell within the <a href="ig.excel.WorksheetRow.html">WorksheetRow</a>.]]></param>
+      <param name="options" type="ig.excel.PositioningOptions" optional="false">The options to use when getting the bounds of the cell.</param>
+      <returns returnType="object">The bounds of the cell at the specified column index on its worksheet. This will be an object with numeric values for properties 'x', 'y', 'width', 'height', 'left', 'top', 'right', and 'bottom'.</returns>
+    </method>
+    <method name="getCellComment">
+      <description>Gets or sets the comment applied to the cell at the specified column index.</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="comment" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">columnIndex is less than zero or greater than or equal to the number of columns in the worksheet.</exception>
+        <exception name="ig.InvalidOperationException">If the row was removed from the worksheet.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="columnIndex" type="number" optional="false">
+      </param>
+      <returns returnType="ig.excel.WorksheetCellComment">The comment applied to the cell.</returns>
+    </method>
+    <method name="getCellFormat">
+      <description>Gets the cell formatting for the cell at the specified column index.</description>
+      <remarks><![CDATA[<p class="body">
+    Use this method to set cell formatting specific to the cell. If you will be applying the format to numerous cells, 
+    see the <a href="ig.excel.Workbook.html#methods:createNewWorksheetCellFormat">Workbook.createNewWorksheetCellFormat</a> method for performance considerations.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetRow" method="getResolvedCellFormat" overloadId="1" />
+        <seealso type="ig.excel.WorksheetCell" method="cellFormat" />
+        <seealso type="ig.excel.WorksheetRow" method="tryGetCellFormat" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">columnIndex is less than zero or greater than or equal to the number of columns in the worksheet.</exception>
+        <exception name="ig.InvalidOperationException">If the row was removed from the worksheet.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="columnIndex" type="number" optional="false"><![CDATA[The 0-based index of the cell within the <a href="ig.excel.WorksheetRow.html">WorksheetRow</a>.]]></param>
+      <returns returnType="ig.excel.IWorksheetCellFormat">The cell formatting for the cell at the specified column index.</returns>
+    </method>
+    <method name="getCellFormula">
+      <description>Gets the formula which has been applied to the cell at the specified column index.</description>
+      <remarks><![CDATA[<p class="body">
+    If a formula has been applied to the cell, getting the value with the <a href="ig.excel.WorksheetRow.html#methods:getCellValue.1">WorksheetRow.getCellValue</a> method will return the 
+    calculated value of the formula.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Formula" method="applyTo" overloadId="2" />
+        <seealso type="ig.excel.Formula" method="applyTo" overloadId="3" />
+        <seealso type="ig.excel.Formula" method="applyTo" overloadId="0" />
+        <seealso type="ig.excel.WorksheetRow" method="applyCellFormula" />
+        <seealso type="ig.excel.WorksheetRegion" method="applyFormula" />
+        <seealso type="ig.excel.WorksheetRegion" method="applyArrayFormula" />
+        <seealso type="ig.excel.WorksheetCell" method="formula" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">columnIndex is less than zero or greater than or equal to the number of columns in the worksheet.</exception>
+        <exception name="ig.InvalidOperationException">If the row was removed from the worksheet.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="columnIndex" type="number" optional="false">
+      </param>
+      <returns returnType="ig.excel.Formula">The formula which has been applied to the cell or null if no formula has been applied.</returns>
+    </method>
+    <method name="getCellHyperlink">
+      <description>Gets the effective hyperlink on the cell at the specified index.</description>
+      <remarks><![CDATA[<p class="body">
+    If multiple hyperlinks are applied to the cell, the last one in the <a href="ig.excel.Worksheet.html#methods:hyperlinks.0">Worksheet.hyperlinks</a> 
+    collection will be used.
+    </p>
+    <p class="body">
+    If the cell has one or more hyperlinks in the <a href="ig.excel.Worksheet.html#methods:hyperlinks.0">Worksheet.hyperlinks</a> collection as well 
+    as a formula containing a HYPERLINK function, the last hyperlink from the collection will be used.
+    </p>
+    <p class="body">
+    If the cell has a hyperlink due to the HYPERLINK function being used in a formula, the returned value will be sealed.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Worksheet" method="hyperlinks" overloadId="0" />
+        <seealso type="ig.excel.WorksheetHyperlink" />
+        <seealso type="ig.excel.WorksheetHyperlink" method="isSealed" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="columnIndex" type="number" optional="false"><![CDATA[The 0-based index of the cell within the <a href="ig.excel.WorksheetRow.html">WorksheetRow</a>.]]></param>
+    </method>
+    <method name="getCellText" overloadId="0">
+      <description>Gets the display text in the cell at the specified index.</description>
+      <remarks><![CDATA[<p class="body">
+    The display text is based on the value of the cell and the format string applied to the cell.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetRow" method="getCellValue" overloadId="1" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="formatString" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="columnIndex" type="number" optional="false"><![CDATA[The 0-based index of the cell within the <a href="ig.excel.WorksheetRow.html">WorksheetRow</a>.]]></param>
+    </method>
+    <method name="getCellText" overloadId="1">
+      <description>Gets the text in the cell at the specified index.</description>
+      <remarks><![CDATA[<p class="body">
+    The text is based on the value of the cell and the format string applied to the cell.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetRow" method="getCellValue" overloadId="1" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="formatString" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[textFormatMode is not defined in the <a href="ig.excel.TextFormatMode.html">TextFormatMode</a> enumeration.]]></exception>
+        <exception name="ig.InvalidOperationException">If the row was removed from the worksheet.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="columnIndex" type="number" optional="false"><![CDATA[The 0-based index of the cell within the <a href="ig.excel.WorksheetRow.html">WorksheetRow</a>.]]></param>
+      <param name="textFormatMode" type="ig.excel.TextFormatMode" optional="false">The format mode to use when getting the cell text.</param>
+    </method>
+    <method name="getCellValue" overloadId="1">
+      <description>Gets the value of the cell at the specified column index.</description>
+      <remarks><![CDATA[<p class="body">
+    If this cell belongs to a merged cell region and it is the top-left cell of the region, getting and setting the value 
+    will get and set the value of the associated merged cell region. Getting the value of other cells in a merged cell region
+    will always return null. Setting the value of other cells in a merged cell region will have no effect.
+    </p>
+    <p class="body">
+    If a formula has been applied to the cell or a data table is associated with the cell, getting the Value will return the 
+    calculated value of the cell.
+    </p>
+    <p class="body">
+    The types supported for the value are:
+    <BR/>
+    <ul>
+    <li class="taskitem"><span class="taskitemtext">System.Byte</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.SByte</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int16</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int64</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt16</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt64</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt32</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int32</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Single</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Double</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Boolean</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Char</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Enum</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Decimal</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.DateTime</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.String</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Text.StringBuilder</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.DBNull</span></li>
+    <li class="taskitem"><span class="taskitemtext"><a href="ig.excel.ErrorValue.html">ErrorValue</a></span></li>
+    <li class="taskitem"><span class="taskitemtext"><a href="ig.excel.FormattedString.html">FormattedString</a></span></li>
+    </ul>
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetRow" method="setCellValue" />
+        <seealso type="ig.excel.WorksheetRow" method="getCellAssociatedMergedCellsRegion" />
+        <seealso type="ig.excel.WorksheetCell" method="isCellTypeSupported" />
+        <seealso type="ig.excel.WorksheetMergedCellsRegion" method="value" overloadId="0" />
+        <seealso type="ig.excel.WorksheetRow" method="getCellFormula" />
+        <seealso type="ig.excel.WorksheetRow" method="getCellAssociatedDataTable" />
+        <seealso type="ig.excel.WorksheetCell" method="value" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">columnIndex is less than zero or greater than or equal to the number of columns in the worksheet.</exception>
+        <exception name="ig.InvalidOperationException">If the row was removed from the worksheet.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="columnIndex" type="number" optional="false"><![CDATA[The 0-based index of the cell within the <a href="ig.excel.WorksheetRow.html">WorksheetRow</a>.]]></param>
+      <returns returnType="object">The value of the cell.</returns>
+    </method>
+    <method name="getResolvedCellFormat" overloadId="1">
+      <description>Gets the resolved cell formatting for the cell at the specified column index.</description>
+      <remarks><![CDATA[<p class="body">
+    If any cell format properties are the default values on the cell, the values from the owning row's cell format will be used.
+    If those are default, then the values from the owning column's cell format will be used. Otherwise, the workbook default values
+    will be used.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetRow" method="getCellFormat" />
+        <seealso type="ig.excel.RowColumnBase" method="cellFormat" />
+        <seealso type="ig.excel.WorksheetCell" method="getResolvedCellFormat" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">columnIndex is less than zero or greater than or equal to the number of columns in the worksheet.</exception>
+        <exception name="ig.InvalidOperationException">If the row was removed from the worksheet.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="columnIndex" type="number" optional="false"><![CDATA[The 0-based index of the cell within the <a href="ig.excel.WorksheetRow.html">WorksheetRow</a>.]]></param>
+      <returns returnType="ig.excel.IWorksheetCellFormat">A format object describing the actual formatting that will be used when displayed the cell in Microsoft Excel.</returns>
+    </method>
+    <method name="height" overloadId="0">
+      <description>Gets the height of the row in twips (1/20th of a point).</description>
+      <remarks><![CDATA[<p class="body">
+    If the height of the row is less than zero, the <a href="ig.excel.Worksheet.html#methods:defaultRowHeight.0">Worksheet.defaultRowHeight</a> of the
+    owning worksheet will be used as the row's height.
+    </p>
+    <p class="body">
+    The value assigned must be between -1 and 8192. Invalid values will be automatically adjusted to valid values.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">From the setter if the row was removed from the worksheet.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The height of the row in twips (1/20th of a point).</returns>
+    </method>
+    <method name="height" overloadId="1">
+      <description>Sets the height of the row in twips (1/20th of a point).</description>
+      <remarks><![CDATA[<p class="body">
+    If the height of the row is less than zero, the <a href="ig.excel.Worksheet.html#methods:defaultRowHeight.0">Worksheet.defaultRowHeight</a> of the
+    owning worksheet will be used as the row's height.
+    </p>
+    <p class="body">
+    The value assigned must be between -1 and 8192. Invalid values will be automatically adjusted to valid values.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">From the setter if the row was removed from the worksheet.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">The height of the row in twips (1/20th of a point).</returns>
+    </method>
+    <method name="index">
+      <description>Gets the 0-based index of the row in the worksheet.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The 0-based index of the row in the worksheet.</returns>
+    </method>
+    <method name="setCellComment">
+      <description>Sets the comment applied to the cell at the specified column index.</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="comment" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">columnIndex is less than zero or greater than or equal to the number of columns in the worksheet.</exception>
+        <exception name="ig.InvalidOperationException">The value applied only has only one anchor cell set. It should have both or neither anchor cells set.</exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[The value has its <a href="ig.excel.WorksheetShape.html#methods:topLeftCornerCell.0">WorksheetShape.topLeftCornerCell</a> and <a href="ig.excel.WorksheetShape.html#methods:bottomRightCornerCell.0">WorksheetShape.bottomRightCornerCell</a> 
+    anchors set but they are from different worksheets.]]></exception>
+        <exception name="ig.InvalidOperationException">If the row was removed from the worksheet.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="columnIndex" type="number" optional="false"><![CDATA[The 0-based index of the cell within the <a href="ig.excel.WorksheetRow.html">WorksheetRow</a>.]]></param>
+      <param name="comment" type="ig.excel.WorksheetCellComment" optional="false">The comment to apply to the cell.</param>
+    </method>
+    <method name="setCellValue">
+      <description>Sets the value of a cell at the specified column index.</description>
+      <remarks><![CDATA[<p class="body">
+    If this cell belongs to a merged cell region and it is the top-left cell of the region, getting and setting the value 
+    will get and set the value of the associated merged cell region. Getting the value of other cells in a merged cell region
+    will always return null. Setting the value of other cells in a merged cell region will have no effect.
+    </p>
+    <p class="body">
+    If a formula has been applied to the cell or a data table is associated with the cell, getting the Value will return the 
+    calculated value of the cell.
+    </p>
+    <p class="body">
+    The types supported for the value are:
+    <BR/>
+    <ul>
+    <li class="taskitem"><span class="taskitemtext">System.Byte</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.SByte</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int16</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int64</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt16</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt64</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.UInt32</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Int32</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Single</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Double</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Boolean</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Char</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Enum</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Decimal</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.DateTime</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.String</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.Text.StringBuilder</span></li>
+    <li class="taskitem"><span class="taskitemtext">System.DBNull</span></li>
+    <li class="taskitem"><span class="taskitemtext"><a href="ig.excel.ErrorValue.html">ErrorValue</a></span></li>
+    <li class="taskitem"><span class="taskitemtext"><a href="ig.excel.FormattedString.html">FormattedString</a></span></li>
+    </ul>
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetRow" method="getCellValue" overloadId="1" />
+        <seealso type="ig.excel.WorksheetRow" method="getCellAssociatedMergedCellsRegion" />
+        <seealso type="ig.excel.WorksheetCell" method="isCellTypeSupported" />
+        <seealso type="ig.excel.WorksheetMergedCellsRegion" method="value" overloadId="0" />
+        <seealso type="ig.excel.WorksheetRow" method="getCellFormula" />
+        <seealso type="ig.excel.WorksheetRow" method="getCellAssociatedDataTable" />
+        <seealso type="ig.excel.WorksheetCell" method="value" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">columnIndex is less than zero or greater than or equal to the number of columns in the worksheet.</exception>
+        <exception name="ig.NotSupportedException">The assigned value's type is not supported and can't be exported to Excel.</exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[The value assigned is a <a href="ig.excel.Formula.html">Formula</a>. Instead, <a href="ig.excel.Formula.html#methods:applyTo.2">Formula.applyTo</a> 
+    should be called on the Formula, passing in the cell.]]></exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[The value assigned is a <a href="ig.excel.WorksheetDataTable.html">WorksheetDataTable</a>. Instead, the <a href="ig.excel.WorksheetDataTable.html#methods:cellsInTable.0">WorksheetDataTable.cellsInTable</a>
+    should be set to a region containing the cell.]]></exception>
+        <exception name="ig.InvalidOperationException">The value assigned is a FormattedString which is the value another cell or merged cell region.</exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[The value is assigned and this cell is part of an <a href="ig.excel.ArrayFormula.html">ArrayFormula</a> or WorksheetDataTable.]]></exception>
+        <exception name="ig.InvalidOperationException">If the row was removed from the worksheet.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="columnIndex" type="number" optional="false"><![CDATA[The 0-based index of the cell within the <a href="ig.excel.WorksheetRow.html">WorksheetRow</a>.]]></param>
+      <param name="value" type="object" optional="false">The value to assign to the cell.</param>
+    </method>
+    <method name="validateCellValue">
+      <description><![CDATA[Returns a boolean indicating if the value of the cell is valid considering its associated <a href="ig.excel.WorksheetCell.html#methods:dataValidationRule.0">WorksheetCell.dataValidationRule</a>]]></description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetRow" method="getCellValue" overloadId="1" />
+        <seealso type="ig.excel.WorksheetRow" method="setCellValue" />
+        <seealso type="ig.excel.Worksheet" method="dataValidationRules" overloadId="0" />
+        <seealso type="ig.excel.DataValidationRule" />
+        <seealso type="ig.excel.WorksheetCell" method="dataValidationRule" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="columnIndex" type="number" optional="false"><![CDATA[The 0-based index of the cell within the <a href="ig.excel.WorksheetRow.html">WorksheetRow</a>.]]></param>
+      <returns returnType="boolean"><![CDATA[Returns false if the cell has an associated <a href="ig.excel.WorksheetCell.html#methods:dataValidationRule.0">WorksheetCell.dataValidationRule</a> and the current <a href="ig.excel.WorksheetCell.html#methods:value.0">WorksheetCell.value</a> does not pass the validation defined by that rule; otherwise true is returned.]]></returns>
+    </method>
+  </methods>
+</class>

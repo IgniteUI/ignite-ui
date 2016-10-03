@@ -1,0 +1,328 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{91E19B0E-C5EF-4770-94BB-91A8AC453358}</ProjectGuid>
+    <ProjectTypeGuids>{E53F8FEA-EAE0-44A6-8774-FFD645390401};{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>MvcApplication_ColumnFixingIssue</RootNamespace>
+    <AssemblyName>MvcApplication_ColumnFixingIssue</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>false</UseIISExpress>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+    <OldToolsVersion>4.0</OldToolsVersion>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">.\</SolutionDir>
+    <RestorePackages>true</RestorePackages>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Infragistics.Web.Mvc, Version=4.15.1.803, Culture=neutral, PublicKeyToken=7dd5c3163f2cd0cb, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\Source\Infragistics.Web.Mvc\bin\Infragistics.Web.Mvc.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Data.Entity" />
+    <Reference Include="System.Web.Helpers, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Web.Mvc, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL" />
+    <Reference Include="System.Web.WebPages, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Controllers\GridController.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\LoadOnDemandController.cs" />
+    <Compile Include="Controllers\PagingController.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Customer.cs" />
+    <Compile Include="Models\CustomerCountSummary.cs" />
+    <Compile Include="Models\CustomerFavs.cs" />
+    <Compile Include="Models\CustomersViewModel.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\themes\base\images\ui-bg_flat_0_aaaaaa_40x100.png" />
+    <Content Include="Content\themes\base\images\ui-bg_flat_75_ffffff_40x100.png" />
+    <Content Include="Content\themes\base\images\ui-bg_glass_55_fbf9ee_1x400.png" />
+    <Content Include="Content\themes\base\images\ui-bg_glass_65_ffffff_1x400.png" />
+    <Content Include="Content\themes\base\images\ui-bg_glass_75_dadada_1x400.png" />
+    <Content Include="Content\themes\base\images\ui-bg_glass_75_e6e6e6_1x400.png" />
+    <Content Include="Content\themes\base\images\ui-bg_glass_95_fef1ec_1x400.png" />
+    <Content Include="Content\themes\base\images\ui-bg_highlight-soft_75_cccccc_1x100.png" />
+    <Content Include="Content\themes\base\images\ui-icons_222222_256x240.png" />
+    <Content Include="Content\themes\base\images\ui-icons_2e83ff_256x240.png" />
+    <Content Include="Content\themes\base\images\ui-icons_454545_256x240.png" />
+    <Content Include="Content\themes\base\images\ui-icons_888888_256x240.png" />
+    <Content Include="Content\themes\base\images\ui-icons_cd0a0a_256x240.png" />
+    <Content Include="Content\themes\base\jquery.ui.accordion.css" />
+    <Content Include="Content\themes\base\jquery.ui.all.css" />
+    <Content Include="Content\themes\base\jquery.ui.autocomplete.css" />
+    <Content Include="Content\themes\base\jquery.ui.base.css" />
+    <Content Include="Content\themes\base\jquery.ui.button.css" />
+    <Content Include="Content\themes\base\jquery.ui.core.css" />
+    <Content Include="Content\themes\base\jquery.ui.datepicker.css" />
+    <Content Include="Content\themes\base\jquery.ui.dialog.css" />
+    <Content Include="Content\themes\base\jquery.ui.progressbar.css" />
+    <Content Include="Content\themes\base\jquery.ui.resizable.css" />
+    <Content Include="Content\themes\base\jquery.ui.selectable.css" />
+    <Content Include="Content\themes\base\jquery.ui.slider.css" />
+    <Content Include="Content\themes\base\jquery.ui.tabs.css" />
+    <Content Include="Content\themes\base\jquery.ui.theme.css" />
+    <Content Include="Global.asax" />
+    <Content Include="Content\Site.css" />
+    <Content Include="Infragistics\css\structure\images\expand.gif" />
+    <Content Include="Infragistics\css\structure\images\icon_sprite.png" />
+    <Content Include="Infragistics\css\structure\images\igBigPauseButton.png" />
+    <Content Include="Infragistics\css\structure\images\igBigPlayButton.png" />
+    <Content Include="Infragistics\css\structure\images\igBrowserLogos.png" />
+    <Content Include="Infragistics\css\structure\images\igGrid\blank.png" />
+    <Content Include="Infragistics\css\structure\images\igGrid\diagonals-medium.png" />
+    <Content Include="Infragistics\css\structure\images\igGrid\filter-icons-333333.png" />
+    <Content Include="Infragistics\css\structure\images\igGrid\filter-icons-FFFFFF.png" />
+    <Content Include="Infragistics\css\structure\images\igGrid\group-by-label-right-edge.png" />
+    <Content Include="Infragistics\css\structure\images\igg_BottomDragIndicator.png" />
+    <Content Include="Infragistics\css\structure\images\igg_Filter.gif" />
+    <Content Include="Infragistics\css\structure\images\igg_FilterApplied.gif" />
+    <Content Include="Infragistics\css\structure\images\igg_Fix.gif" />
+    <Content Include="Infragistics\css\structure\images\igg_FixHover.gif" />
+    <Content Include="Infragistics\css\structure\images\igg_header.gif" />
+    <Content Include="Infragistics\css\structure\images\igg_sortAsc.gif" />
+    <Content Include="Infragistics\css\structure\images\igg_sortDesc.gif" />
+    <Content Include="Infragistics\css\structure\images\igg_Sprite.png" />
+    <Content Include="Infragistics\css\structure\images\igg_Sum.gif" />
+    <Content Include="Infragistics\css\structure\images\igg_SumHover.gif" />
+    <Content Include="Infragistics\css\structure\images\igg_SumPressed.gif" />
+    <Content Include="Infragistics\css\structure\images\igg_TopDragIndicator.png" />
+    <Content Include="Infragistics\css\structure\images\igg_Unfix.gif" />
+    <Content Include="Infragistics\css\structure\images\igg_UnfixHover.gif" />
+    <Content Include="Infragistics\css\structure\images\igg_UnfixPressed.gif" />
+    <Content Include="Infragistics\css\structure\images\igLoadingSmall.gif" />
+    <Content Include="Infragistics\css\structure\images\trial.png" />
+    <Content Include="Infragistics\css\structure\images\ui-anim_basic_16x16.gif" />
+    <Content Include="Infragistics\css\structure\images\ui-bg_flat_0_aaaaaa_40x100.png" />
+    <Content Include="Infragistics\css\structure\images\ui-bg_flat_75_ffffff_40x100.png" />
+    <Content Include="Infragistics\css\structure\images\ui-bg_glass_55_fbf9ee_1x400.png" />
+    <Content Include="Infragistics\css\structure\images\ui-bg_glass_65_ffffff_1x400.png" />
+    <Content Include="Infragistics\css\structure\images\ui-bg_glass_75_dadada_1x400.png" />
+    <Content Include="Infragistics\css\structure\images\ui-bg_glass_75_e6e6e6_1x400.png" />
+    <Content Include="Infragistics\css\structure\images\ui-bg_glass_95_fef1ec_1x400.png" />
+    <Content Include="Infragistics\css\structure\images\ui-bg_highlight-soft_75_cccccc_1x100.png" />
+    <Content Include="Infragistics\css\structure\images\ui-icons_222222_256x240.png" />
+    <Content Include="Infragistics\css\structure\images\ui-icons_2e83ff_256x240.png" />
+    <Content Include="Infragistics\css\structure\images\ui-icons_454545_256x240.png" />
+    <Content Include="Infragistics\css\structure\images\ui-icons_888888_256x240.png" />
+    <Content Include="Infragistics\css\structure\images\ui-icons_cd0a0a_256x240.png" />
+    <Content Include="Infragistics\css\structure\infragistics.css" />
+    <Content Include="Infragistics\css\structure\jquery-ui.css" />
+    <Content Include="Infragistics\css\structure\jquery.ui.all.css" />
+    <Content Include="Infragistics\css\structure\jquery.ui.base.css" />
+    <Content Include="Infragistics\css\structure\jquery.ui.core.css" />
+    <Content Include="Infragistics\css\structure\jquery.ui.css" />
+    <Content Include="Infragistics\css\structure\jquery.ui.datepicker.css" />
+    <Content Include="Infragistics\css\structure\jquery.ui.slider.css" />
+    <Content Include="Infragistics\css\structure\jquery.ui.theme.css" />
+    <Content Include="Infragistics\css\structure\modules\infragistics.ui.chart.css" />
+    <Content Include="Infragistics\css\structure\modules\infragistics.ui.combo.css" />
+    <Content Include="Infragistics\css\structure\modules\infragistics.ui.dialog.css" />
+    <Content Include="Infragistics\css\structure\modules\infragistics.ui.editors.css" />
+    <Content Include="Infragistics\css\structure\modules\infragistics.ui.grid.css" />
+    <Content Include="Infragistics\css\structure\modules\infragistics.ui.html5.css" />
+    <Content Include="Infragistics\css\structure\modules\infragistics.ui.htmleditor.css" />
+    <Content Include="Infragistics\css\structure\modules\infragistics.ui.layout.css" />
+    <Content Include="Infragistics\css\structure\modules\infragistics.ui.map.css" />
+    <Content Include="Infragistics\css\structure\modules\infragistics.ui.pivot.css" />
+    <Content Include="Infragistics\css\structure\modules\infragistics.ui.radialgauge.css" />
+    <Content Include="Infragistics\css\structure\modules\infragistics.ui.rating.css" />
+    <Content Include="Infragistics\css\structure\modules\infragistics.ui.shared.css" />
+    <Content Include="Infragistics\css\structure\modules\infragistics.ui.sparkline.css" />
+    <Content Include="Infragistics\css\structure\modules\infragistics.ui.splitter.css" />
+    <Content Include="Infragistics\css\structure\modules\infragistics.ui.tilemanager.css" />
+    <Content Include="Infragistics\css\structure\modules\infragistics.ui.toolbar.css" />
+    <Content Include="Infragistics\css\structure\modules\infragistics.ui.tree.css" />
+    <Content Include="Infragistics\css\structure\modules\infragistics.ui.upload.css" />
+    <Content Include="Infragistics\css\structure\modules\infragistics.ui.validator.css" />
+    <Content Include="Infragistics\css\structure\modules\infragistics.ui.videoplayer.css" />
+    <Content Include="Infragistics\css\themes\infragistics\images\datepicker.gif" />
+    <Content Include="Infragistics\css\themes\infragistics\images\gradient_1.png" />
+    <Content Include="Infragistics\css\themes\infragistics\images\gradient_2.png" />
+    <Content Include="Infragistics\css\themes\infragistics\images\gradient_3.png" />
+    <Content Include="Infragistics\css\themes\infragistics\images\gradient_4.png" />
+    <Content Include="Infragistics\css\themes\infragistics\images\gradient_5.png" />
+    <Content Include="Infragistics\css\themes\infragistics\images\gradient_6.png" />
+    <Content Include="Infragistics\css\themes\infragistics\images\gradient_7.png" />
+    <Content Include="Infragistics\css\themes\infragistics\images\icon_sprite.png" />
+    <Content Include="Infragistics\css\themes\infragistics\images\progress_bar.gif" />
+    <Content Include="Infragistics\css\themes\infragistics\images\slider_handles.png" />
+    <Content Include="Infragistics\css\themes\infragistics\images\slider_h_bg.gif" />
+    <Content Include="Infragistics\css\themes\infragistics\images\slider_v_bg.gif" />
+    <Content Include="Infragistics\css\themes\infragistics\images\tab_bg.gif" />
+    <Content Include="Infragistics\css\themes\infragistics\images\trial.png" />
+    <Content Include="Infragistics\css\themes\infragistics\images\ui-anim_basic_16x16.gif" />
+    <Content Include="Infragistics\css\themes\infragistics\images\ui-bg_diagonals-thick_20_666666_40x40.png" />
+    <Content Include="Infragistics\css\themes\infragistics\images\ui-bg_flat_10_000000_40x100.png" />
+    <Content Include="Infragistics\css\themes\infragistics\images\ui-bg_glass_100_f6f6f6_1x400.png" />
+    <Content Include="Infragistics\css\themes\infragistics\images\ui-bg_glass_100_fdf5ce_1x400.png" />
+    <Content Include="Infragistics\css\themes\infragistics\images\ui-bg_glass_65_ffffff_1x400.png" />
+    <Content Include="Infragistics\css\themes\infragistics\images\ui-bg_highlight-soft_100_eeeeee_1x100.png" />
+    <Content Include="Infragistics\css\themes\infragistics\images\ui-icons_222222_256x240.png" />
+    <Content Include="Infragistics\css\themes\infragistics\images\ui-icons_228ef1_256x240.png" />
+    <Content Include="Infragistics\css\themes\infragistics\images\ui-icons_ffffff_256x240.png" />
+    <Content Include="Infragistics\css\themes\infragistics\infragistics.theme.css" />
+    <Content Include="Infragistics\js\infragistics.core.js" />
+    <Content Include="Infragistics\js\infragistics.loader.js" />
+    <Content Include="Infragistics\js\modules\infragistics.datasource.js" />
+    <Content Include="Infragistics\js\modules\infragistics.templating.js" />
+    <Content Include="Infragistics\js\modules\infragistics.ui.chartlegend.js" />
+    <Content Include="Infragistics\js\modules\infragistics.ui.dialog.js" />
+    <Content Include="Infragistics\js\modules\infragistics.ui.editors.js" />
+    <Content Include="Infragistics\js\modules\infragistics.ui.funnelchart.js" />
+    <Content Include="Infragistics\js\modules\infragistics.ui.grid.cellmerging.js" />
+    <Content Include="Infragistics\js\modules\infragistics.ui.grid.columnfixing.js" />
+    <Content Include="Infragistics\js\modules\infragistics.ui.grid.columnmoving.js" />
+    <Content Include="Infragistics\js\modules\infragistics.ui.grid.featurechooser.js" />
+    <Content Include="Infragistics\js\modules\infragistics.ui.grid.filtering.js" />
+    <Content Include="Infragistics\js\modules\infragistics.ui.grid.framework.js" />
+    <Content Include="Infragistics\js\modules\infragistics.ui.grid.hiding.js" />
+    <Content Include="Infragistics\js\modules\infragistics.ui.grid.hierarchical.js" />
+    <Content Include="Infragistics\js\modules\infragistics.ui.grid.multicolumnheaders.js" />
+    <Content Include="Infragistics\js\modules\infragistics.ui.grid.resizing.js" />
+    <Content Include="Infragistics\js\modules\infragistics.ui.grid.responsive.js" />
+    <Content Include="Infragistics\js\modules\infragistics.ui.grid.rowselectors.js" />
+    <Content Include="Infragistics\js\modules\infragistics.ui.grid.selection.js" />
+    <Content Include="Infragistics\js\modules\infragistics.ui.grid.sorting.js" />
+    <Content Include="Infragistics\js\modules\infragistics.ui.grid.tooltips.js" />
+    <Content Include="Infragistics\js\modules\infragistics.ui.scroll.js" />
+    <Content Include="Infragistics\js\modules\infragistics.ui.shared.js" />
+    <Content Include="Infragistics\js\modules\infragistics.util.js" />
+    <Content Include="Scripts\jquery-1.5.1.js" />
+    <Content Include="Scripts\jquery-ui-1.8.11.js" />
+    <Content Include="Scripts\MicrosoftMvcValidation.js" />
+    <Content Include="Scripts\modernizr-1.7.js" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Scripts\jquery.unobtrusive-ajax.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.js" />
+    <Content Include="Scripts\MicrosoftAjax.js" />
+    <Content Include="Scripts\MicrosoftMvcAjax.js" />
+    <Content Include="Views\Web.config" />
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\Shared\Error.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\Home\Index.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\LoadOnDemand\Index.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\Paging\Index.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Views\Grid\Index.cshtml" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>False</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>56604</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>
+          </IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Import Project="$(SolutionDir)\.nuget\NuGet.targets" Condition="Exists('$(SolutionDir)\.nuget\NuGet.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Enable NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('$(SolutionDir)\.nuget\NuGet.targets')" Text="$([System.String]::Format('$(ErrorText)', '$(SolutionDir)\.nuget\NuGet.targets'))" />
+  </Target>
+</Project>

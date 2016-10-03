@@ -1,0 +1,102 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+	<title></title>
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/jquery.ui.all.css" rel="stylesheet" />
+	<link type="text/css" href="../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.rating.css" rel="stylesheet" />
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.validator.css" rel="stylesheet" />
+    
+
+	<script type="text/javascript" src="http://code.jquery.com/jquery-1.4.2.js"></script>
+	<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.2/jquery-ui.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.rating.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.validator.js"></script>
+
+	<script type="text/javascript">
+	$(function ()
+	{
+		$('#rating1').igRating(
+		{
+			voteCount: 3,
+			value: 0.8,
+			vertical: true,
+			targetID: 'targetID'
+		});
+		$('#rating2').click(function ()
+		{
+			$(this).igRating();
+			return false;
+		});
+		$('#rating4').igRating(
+		{
+			voteCount: 10,
+			precision: 'whole',
+			value: 0.8,
+			valueAsPercent: false
+		});
+		$('#rating5').igRating(
+		{
+			voteCount: 10,
+			value: 2,
+			precision: 'half',
+			valueAsPercent: false,
+			'valueChange': function (evt, ui)
+			{
+				$('#rating4').igRating('value', ui.value);
+			},
+			'hoverChange': function (evt, ui)
+			{
+				$('#rating6').igRating('value', ui.value);
+			}
+		});
+		$('#rating6').igRating({ voteCount: 10, value: 0.8, valueAsPercent: false });
+		$('#rating7').click(function ()
+		{
+			$(this).igRating({ voteCount: 4, value: 0.5, vertical: true });
+			return false;
+		});
+	});
+	function getValue()
+	{
+		var v1 = $('#rating5').igRating('option', 'value'), v2 = $('#rating5').igRating('value');
+		alert('option.value=' + v1 + '\nvalue=' + v2);
+	}
+	function destroyRating()
+	{
+		$('#rating1').igRating('destroy');
+		$('#rating2').igRating('destroy');
+		$('#rating7').igRating('destroy');
+	}
+	function toggleDisabled()
+	{
+		var dis = $('#rating5').igRating('option', 'disabled');
+		$('#rating5').igRating(dis ? 'enable' : 'disable');
+	}
+	</script>
+</head>
+<body style="font-family:Verdana;font-size:12px;background:#f0f0f9;">
+	<form id="form1" runat="server">
+		<div id="rating1"></div>
+		<span style="position:absolute;left:40px;top:8px;">Auto-target Input:</span>
+		<input id='targetID' style="position:absolute;left:40px;top:28px;width:100px;" />
+		<br />
+		<span>Create rating on click:</span>
+		<div id="rating2" style="border:1px solid gray;width:130px;height:20px;"></div>
+		<br />
+		<span>Create rating on click:</span>
+		<div id="rating7" style="height:50px;width:20px;border:1px solid gray;"></div>
+		<div id="rating3"></div>
+		<br />
+		<input type="button" value="Get Value" onclick="getValue()" style="position:absolute;left:200px;top:190px;width:80px;" />
+		<input type="button" value="Toggle Disabled" onclick="toggleDisabled()" style="position:absolute;left:410px;top:28px;width:120px;" />
+		<input type="button" value="destroy" onclick="destroyRating()" />
+		<span style="position:absolute;left:200px;top:8px;">Source of change events</span>
+		<div id="rating5" style="position:absolute;left:200px;top:28px;border:1px dotted blue;height:50px;"></div>
+		<span style="position:absolute;left:200px;top:68px;">Target for hover change</span>
+		<div id="rating6" style="position:absolute;left:200px;top:88px;height:50px;width:50px;"></div>
+		<span style="position:absolute;left:200px;top:128px;">Target for value change</span>
+		<div id="rating4" style="position:absolute;left:200px;top:148px;background:white;"></div>
+	</form>
+</body>
+</html>

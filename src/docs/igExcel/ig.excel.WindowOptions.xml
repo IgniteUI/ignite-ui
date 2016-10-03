@@ -1,0 +1,217 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WindowOptions" version="">
+  <overview>
+    <description>Abstract base class which exposes the various workbook window options available which can be saved with 
+    both a workbook and a custom view.</description>
+    <remarks><![CDATA[<p class="body">
+    This class provides a way to control how a workbook is displayed when it is viewed in Microsoft Excel.
+    </p>]]></remarks>
+    <seealsos>
+      <seealso type="ig.excel.CustomViewWindowOptions" />
+      <seealso type="ig.excel.WorkbookWindowOptions" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="objectDisplayStyle" overloadId="0">
+      <description>Gets the way the objects and shapes are displayed in the workbook.</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetShape" />
+        <seealso type="ig.excel.Worksheet" method="shapes" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[The assigned value is not defined in the <a href="ig.excel.WindowOptions.html#methods:objectDisplayStyle.0">WindowOptions.objectDisplayStyle</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.ObjectDisplayStyle">The way the objects and shapes are displayed in the workbook.</returns>
+    </method>
+    <method name="objectDisplayStyle" overloadId="1">
+      <description>Sets the way the objects and shapes are displayed in the workbook.</description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetShape" />
+        <seealso type="ig.excel.Worksheet" method="shapes" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[The assigned value is not defined in the <a href="ig.excel.WindowOptions.html#methods:objectDisplayStyle.0">WindowOptions.objectDisplayStyle</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.ObjectDisplayStyle" optional="false">
+      </param>
+      <returns returnType="ig.excel.ObjectDisplayStyle">The way the objects and shapes are displayed in the workbook.</returns>
+    </method>
+    <method name="reset">
+      <description>Resets the window options to their default settings.</description>
+      <remarks><![CDATA[<p class="body">
+    The defaults used for each setting are the same defaults with which Microsoft Excel creates a blank workbook.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="scrollBars" overloadId="0">
+      <description>Gets the scroll bars shown in the workbook window.</description>
+      <remarks><![CDATA[<p class="body">
+    The vertical scroll bar occupies the entire height of the application if it is visible.
+    </p>
+    <p class="body">
+    The horizontal scroll bar occupies the width of the application not used by the worksheet
+    tab bar, if it is visible. Otherwise, it occupies the entire width of the application.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WindowOptions" method="tabBarWidth" overloadId="0" />
+        <seealso type="ig.excel.WindowOptions" method="tabBarVisible" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[The assigned value is not defined in the <a href="ig.excel.WindowOptions.html#methods:scrollBars.0">WindowOptions.scrollBars</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.ScrollBars">The scroll bars shown in the workbook window.</returns>
+    </method>
+    <method name="scrollBars" overloadId="1">
+      <description>Sets the scroll bars shown in the workbook window.</description>
+      <remarks><![CDATA[<p class="body">
+    The vertical scroll bar occupies the entire height of the application if it is visible.
+    </p>
+    <p class="body">
+    The horizontal scroll bar occupies the width of the application not used by the worksheet
+    tab bar, if it is visible. Otherwise, it occupies the entire width of the application.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WindowOptions" method="tabBarWidth" overloadId="0" />
+        <seealso type="ig.excel.WindowOptions" method="tabBarVisible" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[The assigned value is not defined in the <a href="ig.excel.WindowOptions.html#methods:scrollBars.0">WindowOptions.scrollBars</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.ScrollBars" optional="false">
+      </param>
+      <returns returnType="ig.excel.ScrollBars">The scroll bars shown in the workbook window.</returns>
+    </method>
+    <method name="selectedWorksheet" overloadId="0">
+      <description>Gets the selected worksheet of the workbook.</description>
+      <remarks><![CDATA[<p class="body">
+    If this is an instance of <a href="ig.excel.CustomViewWindowOptions.html">CustomViewWindowOptions</a> and the SelectedWorksheet value is null, the 
+    workbook's selected worksheet will not be changed when the associated <a href="ig.excel.CustomView.html">CustomView</a> is applied.
+    </p>
+    <p class="note">
+    <B>Note:</B> If the selected worksheet does not have its <a href="ig.excel.DisplayOptions.html#methods:visibility.0">DisplayOptions.visibility</a> set to Visible
+    when the workbook is saved, another worksheet will be selected.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException"><![CDATA[The assigned value is null and this is an instance of <a href="ig.excel.WorkbookWindowOptions.html">WorkbookWindowOptions</a> whose associated 
+    <a href="ig.excel.WindowOptions.html#methods:workbook">WindowOptions.workbook</a> has at least one <a href="ig.excel.Worksheet.html">Worksheet</a>.]]></exception>
+        <exception name="ig.ArgumentException"><![CDATA[The assigned value does not belong to the workbook associated with this instance of <a href="ig.excel.WindowOptions.html">WindowOptions</a>.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.Worksheet">The selected worksheet of the workbook.</returns>
+    </method>
+    <method name="selectedWorksheet" overloadId="1">
+      <description>Sets the selected worksheet of the workbook.</description>
+      <remarks><![CDATA[<p class="body">
+    If this is an instance of <a href="ig.excel.CustomViewWindowOptions.html">CustomViewWindowOptions</a> and the SelectedWorksheet value is null, the 
+    workbook's selected worksheet will not be changed when the associated <a href="ig.excel.CustomView.html">CustomView</a> is applied.
+    </p>
+    <p class="note">
+    <B>Note:</B> If the selected worksheet does not have its <a href="ig.excel.DisplayOptions.html#methods:visibility.0">DisplayOptions.visibility</a> set to Visible
+    when the workbook is saved, another worksheet will be selected.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException"><![CDATA[The assigned value is null and this is an instance of <a href="ig.excel.WorkbookWindowOptions.html">WorkbookWindowOptions</a> whose associated 
+    <a href="ig.excel.WindowOptions.html#methods:workbook">WindowOptions.workbook</a> has at least one <a href="ig.excel.Worksheet.html">Worksheet</a>.]]></exception>
+        <exception name="ig.ArgumentException"><![CDATA[The assigned value does not belong to the workbook associated with this instance of <a href="ig.excel.WindowOptions.html">WindowOptions</a>.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.Worksheet" optional="false">
+      </param>
+      <returns returnType="ig.excel.Worksheet">The selected worksheet of the workbook.</returns>
+    </method>
+    <method name="tabBarVisible" overloadId="0">
+      <description>Gets the value indicating whether the worksheet tab bar is visible.</description>
+      <remarks><![CDATA[<p class="body">
+    If the value is False, the <a href="ig.excel.WindowOptions.html#methods:tabBarWidth.0">WindowOptions.tabBarWidth</a> will not be used, but it will still 
+    be serialized with the workbook.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WindowOptions" method="tabBarWidth" overloadId="0" />
+        <seealso type="ig.excel.WorkbookWindowOptions" method="firstVisibleTabIndex" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">The value indicating whether the worksheet tab bar is visible.</returns>
+    </method>
+    <method name="tabBarVisible" overloadId="1">
+      <description>Sets the value indicating whether the worksheet tab bar is visible.</description>
+      <remarks><![CDATA[<p class="body">
+    If the value is False, the <a href="ig.excel.WindowOptions.html#methods:tabBarWidth.0">WindowOptions.tabBarWidth</a> will not be used, but it will still 
+    be serialized with the workbook.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WindowOptions" method="tabBarWidth" overloadId="0" />
+        <seealso type="ig.excel.WorkbookWindowOptions" method="firstVisibleTabIndex" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+      <returns returnType="boolean">The value indicating whether the worksheet tab bar is visible.</returns>
+    </method>
+    <method name="tabBarWidth" overloadId="0">
+      <description>Gets the width of the worksheet tab bar, expressed in 1/1000ths of the application width.</description>
+      <remarks><![CDATA[<p class="body">
+    This value is only used if <a href="ig.excel.WindowOptions.html#methods:tabBarVisible.0">WindowOptions.tabBarVisible</a> is True. Regardless of whether the tab bar is 
+    visible, the width value is always saved with the workbook.
+    </p>
+    <p class="body">
+    A value of 1000 indicates the worksheet tab bar occupies the entire width of the application, while
+    a value of 0 indicates the worksheet tab bar has no width.
+    </p>
+    <p class="body">
+    All space not occupied by the worksheet tab bar will be used by the horizontal scroll bar, if it is visible.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WindowOptions" method="tabBarVisible" overloadId="0" />
+        <seealso type="ig.excel.WindowOptions" method="scrollBars" overloadId="0" />
+        <seealso type="ig.excel.WorkbookWindowOptions" method="firstVisibleTabIndex" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">The value assigned is outside the valid range of 0 and 1000.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The width of the worksheet tab bar, expressed in 1/1000ths of the application width.</returns>
+    </method>
+    <method name="tabBarWidth" overloadId="1">
+      <description>Sets the width of the worksheet tab bar, expressed in 1/1000ths of the application width.</description>
+      <remarks><![CDATA[<p class="body">
+    This value is only used if <a href="ig.excel.WindowOptions.html#methods:tabBarVisible.0">WindowOptions.tabBarVisible</a> is True. Regardless of whether the tab bar is 
+    visible, the width value is always saved with the workbook.
+    </p>
+    <p class="body">
+    A value of 1000 indicates the worksheet tab bar occupies the entire width of the application, while
+    a value of 0 indicates the worksheet tab bar has no width.
+    </p>
+    <p class="body">
+    All space not occupied by the worksheet tab bar will be used by the horizontal scroll bar, if it is visible.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WindowOptions" method="tabBarVisible" overloadId="0" />
+        <seealso type="ig.excel.WindowOptions" method="scrollBars" overloadId="0" />
+        <seealso type="ig.excel.WorkbookWindowOptions" method="firstVisibleTabIndex" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">The value assigned is outside the valid range of 0 and 1000.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">The width of the worksheet tab bar, expressed in 1/1000ths of the application width.</returns>
+    </method>
+  </methods>
+</class>

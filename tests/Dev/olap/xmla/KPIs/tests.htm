@@ -1,0 +1,244 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <link type="text/css" href="../../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
+	
+    <script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery/dist/jquery.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery-mockjax/src/jquery.mockjax.js"></script>
+     
+    <script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+    <!--The control source is instrumented and used by the Istnabul to generated code coverage. 
+	To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instr'. -->
+    <!--<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.olapxmladatasource.js"></script>-->
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.olapxmladatasource.js"></script>
+	
+    <style>
+        body {
+            font-size: 0.90em;
+        }
+    </style>
+    
+    <script type="text/javascript">
+    function findItemInMetadataTree(metadataTree, uniqueName) {
+		var item, children, i, itemFound;
+	
+        item = metadataTree.item();
+        if (item && item.uniqueName() === uniqueName) {
+            return item;
+        }
+        
+        children = metadataTree.children();
+        if (children) {
+            for (i = 0; i < children.length; i++) {
+                itemFound = findItemInMetadataTree(children[i], uniqueName);
+                if (itemFound) {
+                    return itemFound;
+                }
+            }
+        }
+        
+        return null;
+    }
+    
+    QUnit.config.testTimeout = 15000;
+    QUnit.config.requireExpects = true;
+    
+    module("healthy server", {
+        setup: function() {
+            var requestCounter = 0;
+            $.mockjax({
+                url: '/xmla',
+                contentType: 'text/xml',
+                response: function(settings) {
+                    switch (requestCounter)
+                    {
+                        case 0:
+                        case 1:
+                        case 2:
+                        case 3:
+                        case 4:
+                        case 5:
+                        case 6:
+                        case 7:
+                        case 8:
+                            this.responseText = IGResponses['init' + requestCounter];
+                            requestCounter++;
+                            break;
+                    }
+                }
+            });
+        },
+        teardown: function() {
+            $.mockjaxClear();
+        }
+    });
+
+    test("kpi dimension exist", function () {
+        var dataSource, promise;
+        expect(2);
+        stop();
+    
+        dataSource = new $.ig.OlapXmlaDataSource({
+            serverUrl: '/xmla',
+            catalog: 'Adventure Works DW 2008',
+            cube: 'Adventure Works'
+        });
+        
+        promise = dataSource.initialize();
+        promise.done(function (metadataTree) {
+            equal(dataSource.isInitialized(), true, 'isInitialized() should be true.');
+            equal(metadataTree.children()[1].caption(), "Kpis", 'second dimension should be the KPIs dimension');
+            start();
+        });
+    });
+
+    test("verify kpi item", function () {
+        var dataSource, promise;
+        expect(11);
+        stop();
+
+        dataSource = new $.ig.OlapXmlaDataSource({
+            serverUrl: '/xmla',
+            catalog: 'Adventure Works DW 2008',
+            cube: 'Adventure Works'
+        });
+
+        promise = dataSource.initialize();
+        promise.done(function (metadataTree) {
+            var kpiItem;
+            equal(metadataTree.children()[1].children()[2].children().count(), 5, "KPI items should be 5");
+
+            kpiItem = metadataTree.children()[1].children()[2].children()[4].item();
+            equal(kpiItem.getType().typeName(), "Kpi", "This should be a KPI item");
+            equal(kpiItem.uniqueName(), "Product Gross Profit Margin", "KPI's unique name is wrong");
+            equal(kpiItem.caption(), "Product Gross Profit Margin", "KPI item's dimension is wrong");
+            equal(kpiItem.kpiGoal(), "[Measures].[Product Gross Profit Margin Goal]", "KPI goal is wrong");
+            equal(kpiItem.kpiStatus(), "[Measures].[Product Gross Profit Margin Status]", "KPI status is wrong");
+            equal(kpiItem.kpiStatusGraphic(), "Cylinder", "KPI stauts' graphic is wrong");
+            equal(kpiItem.kpiTrend(), "[Measures].[Product Gross Profit Margin Trend]", "KPI trend is wrong");
+            equal(kpiItem.kpiTrendGraphic(), "Status Arrow - Ascending", "KPI trend's graphic is wrong");
+            equal(kpiItem.kpiValue(), "[Measures].[Gross Profit Margin]", "KPI value is wrong");
+            equal(kpiItem.kpiWeight(), "", "KPI weigth should be empty");
+            start();
+        });
+    });
+
+    test("verify kpi value", function () {
+        var dataSource, promise;
+        expect(4);
+        stop();
+
+        dataSource = new $.ig.OlapXmlaDataSource({
+            serverUrl: '/xmla',
+            catalog: 'Adventure Works DW 2008',
+            cube: 'Adventure Works'
+        });
+
+        promise = dataSource.initialize();
+        promise.done(function (metadataTree) {
+            var kpiItem, kpiValue;
+            
+            kpiItem = metadataTree.children()[1].children()[2].children()[4];
+            equal(kpiItem.children().count(), 4, "KPI item does not have value, goal, status and trend");
+
+            kpiValue = kpiItem.children()[0];
+            equal(kpiValue.caption(), "Value (Gross Profit Margin)", "KPI value's caption is wrong");
+            equal(kpiValue.item().uniqueName(), "[Measures].[Gross Profit Margin]", "KPI value's unique name is wrong");
+            equal(kpiValue.item().getType().typeName(), "Measure", "KPI value should be a type of measure");
+            start();
+        });
+    });
+
+    test("verify kpi goal", function () {
+        var dataSource, promise;
+        expect(4);
+        stop();
+
+        dataSource = new $.ig.OlapXmlaDataSource({
+            serverUrl: '/xmla',
+            catalog: 'Adventure Works DW 2008',
+            cube: 'Adventure Works'
+        });
+
+        promise = dataSource.initialize();
+        promise.done(function (metadataTree) {
+            var kpiItem, kpiGoal;
+            
+            kpiItem = metadataTree.children()[1].children()[2].children()[4];
+            equal(kpiItem.children().count(), 4, "KPI item does not have value, goal, status and trend");
+
+            kpiGoal = kpiItem.children()[1];
+            equal(kpiGoal.caption(), "Goal", "KPI goal's caption is wrong");
+            equal(kpiGoal.item().uniqueName(), "[Measures].[Product Gross Profit Margin Goal]", "KPI goal's unique name is wrong");
+            equal(kpiGoal.item().getType().typeName(), "KpiMeasure", "KPI goal should be a type of measure");
+            start();
+        });
+    });
+
+    test("verify kpi status", function () {
+        var dataSource, promise;
+        expect(5);
+        stop();
+
+        dataSource = new $.ig.OlapXmlaDataSource({
+            serverUrl: '/xmla',
+            catalog: 'Adventure Works DW 2008',
+            cube: 'Adventure Works'
+        });
+
+        promise = dataSource.initialize();
+        promise.done(function (metadataTree) {
+            var kpiItem, kpiStatus;
+            
+            kpiItem = metadataTree.children()[1].children()[2].children()[4];
+            equal(kpiItem.children().count(), 4, "KPI item does not have value, goal, status and trend");
+
+            kpiStatus = kpiItem.children()[2];
+            equal(kpiStatus.caption(), "Status", "KPI status' caption is wrong");
+            equal(kpiStatus.item().uniqueName(), "[Measures].[Product Gross Profit Margin Status]", "KPI status' unique name is wrong");
+            equal(kpiStatus.item().graphic(), "Cylinder", "KPI status' graphic is wrong");
+            equal(kpiStatus.item().getType().typeName(), "KpiMeasure", "KPI status should be a type of measure");
+            start();
+        });
+    });
+
+    test("verify kpi trend", function () {
+        var dataSource, promise;
+        expect(5);
+        stop();
+
+        dataSource = new $.ig.OlapXmlaDataSource({
+            serverUrl: '/xmla',
+            catalog: 'Adventure Works DW 2008',
+            cube: 'Adventure Works'
+        });
+
+        promise = dataSource.initialize();
+        promise.done(function (metadataTree) {
+            var kpiItem, kpiTrend;
+
+            kpiItem = metadataTree.children()[1].children()[2].children()[4];
+            equal(kpiItem.children().count(), 4, "KPI item does not have value, goal, status, and trend");
+
+            kpiTrend = kpiItem.children()[3];
+            equal(kpiTrend.caption(), "Trend", "KPI trend's caption is wrong");
+            equal(kpiTrend.item().uniqueName(), "[Measures].[Product Gross Profit Margin Trend]", "KPI trend's unique name is wrong");
+            equal(kpiTrend.item().graphic(), "Status Arrow - Ascending", "KPI trend's graphic is wrong");
+            equal(kpiTrend.item().getType().typeName(), "KpiMeasure", "KPI trend should be a type of measure");
+            start();
+        });
+    });
+
+	</script>
+</head>
+<body>
+    <div>
+        <h1 id="qunit-header">Test results</h1>
+        <h2 id="qunit-banner"></h2>
+        <h2 id="qunit-userAgent"></h2>
+        <ol id="qunit-tests"></ol>
+    </div>
+    <script src="kpiResponses.js"></script>
+</body>
+</html>

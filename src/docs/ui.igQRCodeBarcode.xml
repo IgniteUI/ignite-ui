@@ -1,0 +1,659 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<widget name="ui.igQRCodeBarcode" version="16.2.20162.105">
+  <overview>
+    <description>
+    </description>
+    <screenshot src="images/igQRCodeBarcode.png" />
+    <codeSamples><![CDATA[ 
+<!DOCTYPE html>
+<html>
+<head>
+    <title>QR - Basic Configuration</title>
+
+    <!-- Ignite UI Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <!-- Used to style the API Viewer and Explorer UI -->
+    <link href="../../css/apiviewer.css" rel="stylesheet" type="text/css" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
+
+</head>
+<body> 
+    <div id="barcode"></div>
+
+    <script type="text/javascript">
+        $(function () {
+            $("#barcode").igQRCodeBarcode({
+                height: "300px",
+                width: "100%", 
+                data: "http://www.infragistics.com/products/jquery/samples"
+            });
+        });
+    </script>
+</body>
+</html>
+
+    ]]></codeSamples>
+    <relatedSamples>
+      <link title="Barcode Overview" src="http://igniteui.com/barcode/overview" />
+    </relatedSamples>
+    <relatedTopics>
+      <link title="igQRCodeBarcode Overview" src="http://www.igniteui.com/help/igqrcodebarcode-overview" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.8.3.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.dv.simple.core.js</dependency>
+    <dependency>infragistics.barcode_qrcodebarcode.js</dependency>
+  </dependencies>
+  <options>
+    <option name="applicationIndicator" type="string" defValue="">
+      <description>Gets or sets the Application Indicator assigned to identify the specification concerned by AIM International.<![CDATA[<br/>]]>	The value is respected only when the Fnc1Mode is set to Industry. Its value may take the form of any single Latin alphabetic character from the set {a - z, A - Z} or a two-digit number.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igQRCodeBarcode({
+    fnc1Mode: "industry",
+    data: "(30)000 258 2365 569",
+    applicationIndicator: "25"
+});
+
+// Get
+var applicationIndicator = $(".selector").igQRCodeBarcode("option", "applicationIndicator");
+
+// Set
+$(".selector").igQRCodeBarcode("option", "applicationIndicator", "25");
+      ]]></codeSamples>
+    </option>
+    <option name="backingBrush" type="string" defValue="white">
+      <description>Gets or sets the brush to use to fill the backing of the barcode.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igQRCodeBarcode({
+    backingBrush: "#164F6D"
+});
+
+// Get
+var backingBrush = $(".selector").igQRCodeBarcode("option", "backingBrush");
+
+// Set
+$(".selector").igQRCodeBarcode("option", "backingBrush", "#164F6D");
+      ]]></codeSamples>
+    </option>
+    <option name="backingOutline" type="string" defValue="transparent">
+      <description>Gets or sets the brush to use for the outline of the backing.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igQRCodeBarcode({
+    backingOutline: "#164F6D"
+});
+
+// Get
+var backingOutline = $(".selector").igQRCodeBarcode("option", "backingOutline");
+
+// Set
+$(".selector").igQRCodeBarcode("option", "backingOutline", "#164F6D");
+      ]]></codeSamples>
+    </option>
+    <option name="backingStrokeThickness" type="number" defValue="0">
+      <description>Gets or sets the stroke thickness of the backing outline.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igQRCodeBarcode({
+    backingStrokeThickness: 3
+});
+
+// Get
+var backingStrokeThickness = $(".selector").igQRCodeBarcode("option", "backingStrokeThickness");
+
+// Set
+$(".selector").igQRCodeBarcode("option", "backingStrokeThickness", 3);
+      ]]></codeSamples>
+    </option>
+    <option name="barBrush" type="string" defValue="black">
+      <description>Gets or sets the brush to use to fill the background of the bars.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igQRCodeBarcode({
+    barBrush: "#164F6D"
+});
+
+// Get
+var barBrush = $(".selector").igQRCodeBarcode("option", "barBrush");
+
+// Set
+$(".selector").igQRCodeBarcode("option", "barBrush", "#164F6D");
+      ]]></codeSamples>
+    </option>
+    <option name="barsFillMode" type="enumeration" defValue="fillSpace">
+      <choices>
+        <choice name="fillSpace" type="string">
+          <description>FillSpace mode ensures that the barcode grid fills the control dimensions.</description>
+        </choice>
+        <choice name="ensureEqualSize" type="string">
+          <description>EnsureEqualSize mode ensures that every grid column/row has the same pixels number width/height. The sum of all columns/rows pixels may be less than the width/height of the control.</description>
+        </choice>
+      </choices>
+      <description>Gets or sets a value which specifies how the grid fills within the barcode control dimensions.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igQRCodeBarcode({
+    barsFillMode: "ensureEqualSize"
+});
+
+// Get
+var barsFillMode = $(".selector").igQRCodeBarcode("option", "barsFillMode");
+
+// Set
+$(".selector").igQRCodeBarcode("option", "barsFillMode", "ensureEqualSize");
+      ]]></codeSamples>
+    </option>
+    <option name="data" type="string" defValue="">
+      <description>Gets or sets the data value.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igQRCodeBarcode({
+    data: "http://www.infragistics.com/products/jquery/help"
+});
+
+// Get
+var data = $(".selector").igQRCodeBarcode("option", "data");
+
+// Set
+$(".selector").igQRCodeBarcode("option", "data", "http://www.infragistics.com/products/jquery/help");
+      ]]></codeSamples>
+    </option>
+    <option name="eciHeaderDisplayMode" type="enumeration" defValue="hide">
+      <choices>
+        <choice name="hide" type="string">
+          <description>Hide the header.</description>
+        </choice>
+        <choice name="show" type="string">
+          <description>Show the header.</description>
+        </choice>
+      </choices>
+      <description>Gets or sets a value indicating whether to show the ECI header.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igQRCodeBarcode({
+    eciHeaderDisplayMode: "show"
+});
+
+// Get
+var eciHeaderDisplayMode = $(".selector").igQRCodeBarcode("option", "eciHeaderDisplayMode");
+
+// Set
+$(".selector").igQRCodeBarcode("option", "eciHeaderDisplayMode", "show");
+      ]]></codeSamples>
+    </option>
+    <option name="eciNumber" type="number" defValue="3">
+      <description>Each Extended Channel Interpretation (ECI) is designated by a six-digit assignment number: 000000 - 999999. <![CDATA[<br/>]]>	The default value depends on the loaded encodings. The default is ECI 000003 (representing ISO/IEC 8859-1) if the ISO/IEC 8859-1 character set is loaded. Otherwise the default value is 000026 (representing UTF-8).</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igQRCodeBarcode({
+    eciNumber: 10
+});
+
+// Get
+var eciNumber = $(".selector").igQRCodeBarcode("option", "eciNumber");
+
+// Set
+$(".selector").igQRCodeBarcode("option", "eciNumber", 10);
+      ]]></codeSamples>
+    </option>
+    <option name="encodingMode" type="enumeration" defValue="undefined">
+      <choices>
+        <choice name="undefined" type="string">
+          <description>When Undefined encoding mode is set, the QR code barcode internally switches between modes as necessary in order to achieve the most efficient conversion of data into a binary string.</description>
+        </choice>
+        <choice name="numeric" type="string">
+          <description>Numeric mode encodes data from decimal digit set (0-9). Normally 3 data characters are represented by 10 bits.</description>
+        </choice>
+        <choice name="alphanumeric" type="string">
+          <description>Alphanumerc mode encodes data from a set of 45 characters (digits 0-9, upper case letters A-Z, nine other characters: space, $ % * + _ . / : ). Normally two input characters are represented by 11 bits.</description>
+        </choice>
+        <choice name="byte" type="string">
+          <description>In Byte mode the data is encoded at 8 bits per character. The character set of the Byte encoding mode is byte data (by default it is ISO/IEC 8859-1 character set).</description>
+        </choice>
+        <choice name="kanji" type="string">
+          <description>The Kanji mode efficiently encodes Kanji characters in accordance with the Shift JIS system based on JIS X 0208. Each two-byte character value is compactedd to a 13-bit binary codeword.</description>
+        </choice>
+      </choices>
+      <description>Gets or sets the encoding mode for compaction of the QR Code symbol data. The default value is undefined if the Shift_JIS encoding is loaded. Otherwise the default value is byte.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igQRCodeBarcode({
+    data: "花",
+    encodingMode: "kanji"
+});
+
+// Get
+var applicationIndicator = $(".selector").igQRCodeBarcode("option", "applicationIndicator");
+
+// Set
+$(".selector").igQRCodeBarcode("option", "applicationIndicator", "kanji");
+      ]]></codeSamples>
+    </option>
+    <option name="errorCorrectionLevel" type="enumeration" defValue="medium">
+      <choices>
+        <choice name="low" type="string">
+          <description>Low error correction level allows recovery of 7% of the symbol codewords.</description>
+        </choice>
+        <choice name="medium" type="string">
+          <description>Medium error correction level allows recovery of 15% of the symbol codewords.</description>
+        </choice>
+        <choice name="quartil" type="string">
+          <description>Quartil error correction level allows recovery of 25% of the symbol codewords.</description>
+        </choice>
+        <choice name="high" type="string">
+          <description>High error correction level allows recovery of 30% of the symbol codewords.</description>
+        </choice>
+      </choices>
+      <description>Gets or sets the error correction level of the QR Code symbol.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igQRCodeBarcode({
+    errorCorrectionLevel: "medium"
+});
+
+// Get
+var errorCorrectionLevel = $(".selector").igQRCodeBarcode("option", "errorCorrectionLevel");
+
+// Set
+$(".selector").igQRCodeBarcode("option", "errorCorrectionLevel", "medium");
+      ]]></codeSamples>
+    </option>
+    <option name="errorMessageText" type="string" defValue="">
+      <description>Gets or sets the message text displayed when some error occurs.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igQRCodeBarcode({
+    errorMessageText: "A custom error message!"
+});
+
+// Get
+var errorMessageText = $(".selector").igQRCodeBarcode("option", "errorMessageText");
+
+// Set
+$(".selector").igQRCodeBarcode("option", "errorMessageText", "A custom error message!");
+      ]]></codeSamples>
+    </option>
+    <option name="fnc1Mode" type="enumeration" defValue="none">
+      <choices>
+        <choice name="none" type="string">
+          <description>Do not use any Fnc1 symbols, i.e. the data is not identified according to specific predefined industry or application specifications.</description>
+        </choice>
+        <choice name="gs1" type="string">
+          <description>Uses Fnc1 symbol in the first position of the character in Code 128 symbols and designates data formatted in accordance with the GS1 General Specification.</description>
+        </choice>
+        <choice name="industry" type="string">
+          <description>Uses Fnc1 symbol in the second position of the character in Code 128 symbols and designates data formatted in accordance with a specific indystry application previously agreed with AIM Inc.</description>
+        </choice>
+      </choices>
+      <description>Gets or sets the FNC1 mode indicator which identifies symbols encoding messages formatted according to specific predefined industry or application specificatoins.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igQRCodeBarcode({
+    data: "(10)07294760157667492700",
+    fnc1Mode: "gs1"
+});
+
+// Get
+var fnc1Mode = $(".selector").igQRCodeBarcode("option", "fnc1Mode");
+
+// Set
+$(".selector").igQRCodeBarcode("option", "fnc1Mode", "gs1");
+      ]]></codeSamples>
+    </option>
+    <option name="font" type="string" defValue="null">
+      <description>Gets or sets the font of the text displayed by the control.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igQRCodeBarcode({
+    font: "20px Georgia"
+});
+
+// Get
+var font = $(".selector").igQRCodeBarcode("option", "font");
+
+// Set
+$(".selector").igQRCodeBarcode("option", "font", "20px Georgia");
+      ]]></codeSamples>
+    </option>
+    <option name="fontBrush" type="string" defValue="null">
+      <description>Gets or sets the brush to use for the label font.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igQRCodeBarcode({
+    fontBrush: "blue"
+});
+
+// Get
+var fontBrush = $(".selector").igQRCodeBarcode("option", "fontBrush");
+
+// Set
+$(".selector").igQRCodeBarcode("option", "fontBrush", "blue");
+      ]]></codeSamples>
+    </option>
+    <option name="height" type="enumeration" defValue="null">
+      <choices>
+        <type name="string">
+          <description>The widget height can be set in pixels (px) and percentage (%).</description>
+        </type>
+        <type name="number">
+          <description>The widget height can be set as a number.</description>
+        </type>
+      </choices>
+      <description>The height of the barcode. It can be set as a number in pixels, string (px) or percentage (%).</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igQRCodeBarcode({
+    height: "400px"
+});
+
+// Get
+var height = $(".selector").igQRCodeBarcode("option", "height");
+
+// Set
+$(".selector").igQRCodeBarcode("option", "height", "400px");
+      ]]></codeSamples>
+    </option>
+    <option name="sizeVersion" type="enumeration" defValue="undefined">
+      <choices>
+        <choice name="undefined" type="string">
+          <description>If set, the QR code barcode sets internally the smallest version that will accommodate the data.</description>
+        </choice>
+        <choice name="version1" type="string">
+          <description>Version1 defines size of 21x21 modules for the symbol.</description>
+        </choice>
+        <choice name="version2" type="string">
+          <description>Version2 defines size of 25x25 modules for the symbol.</description>
+        </choice>
+        <choice name="version3" type="string">
+          <description>Version3 defines size of 29x29 modules for the symbol.</description>
+        </choice>
+        <choice name="version4" type="string">
+          <description>Version4 defines size of 33x33 modules for the symbol.</description>
+        </choice>
+        <choice name="version5" type="string">
+          <description>Version5 defines size of 37x37 modules for the symbol.</description>
+        </choice>
+        <choice name="version6" type="string">
+          <description>Version6 defines size of 41x41 modules for the symbol.</description>
+        </choice>
+        <choice name="version7" type="string">
+          <description>Version7 defines size of 45x45 modules for the symbol.</description>
+        </choice>
+        <choice name="version8" type="string">
+          <description>Version8 defines size of 49x49 modules for the symbol.</description>
+        </choice>
+        <choice name="version9" type="string">
+          <description>Version9 defines size of 53x53 modules for the symbol.</description>
+        </choice>
+        <choice name="version10" type="string">
+          <description>Version10 defines size of 57x57 modules for the symbol.</description>
+        </choice>
+        <choice name="version11" type="string">
+          <description>Version11 defines size of 61x61 modules for the symbol.</description>
+        </choice>
+        <choice name="version12" type="string">
+          <description>Version12 defines size of 65x65 modules for the symbol.</description>
+        </choice>
+        <choice name="version13" type="string">
+          <description>Version13 defines size of 69x69 modules for the symbol.</description>
+        </choice>
+        <choice name="version14" type="string">
+          <description>Version14 defines size of 73x73 modules for the symbol.</description>
+        </choice>
+        <choice name="version15" type="string">
+          <description>Version15 defines size of 77x77 modules for the symbol.</description>
+        </choice>
+        <choice name="version16" type="string">
+          <description>Version16 defines size of 81x81 modules for the symbol.</description>
+        </choice>
+        <choice name="version17" type="string">
+          <description>Version17 defines size of 85x85 modules for the symbol.</description>
+        </choice>
+        <choice name="version18" type="string">
+          <description>Version18 defines size of 89x89 modules for the symbol.</description>
+        </choice>
+        <choice name="version19" type="string">
+          <description>Version19 defines size of 93x93 modules for the symbol.</description>
+        </choice>
+        <choice name="version20" type="string">
+          <description>Version20 defines size of 97x97 modules for the symbol.</description>
+        </choice>
+        <choice name="version21" type="string">
+          <description>Version21 defines size of 101x101 modules for the symbol.</description>
+        </choice>
+        <choice name="version22" type="string">
+          <description>Version22 defines size of 105x105 modules for the symbol.</description>
+        </choice>
+        <choice name="version23" type="string">
+          <description>Version23 defines size of 109x109 modules for the symbol.</description>
+        </choice>
+        <choice name="version24" type="string">
+          <description>Version24 defines size of 113x113 modules for the symbol.</description>
+        </choice>
+        <choice name="version25" type="string">
+          <description>Version25 defines size of 117x117 modules for the symbol.</description>
+        </choice>
+        <choice name="version26" type="string">
+          <description>Version26 defines size of 121x121 modules for the symbol.</description>
+        </choice>
+        <choice name="version27" type="string">
+          <description>Version27 defines size of 125x125 modules for the symbol.</description>
+        </choice>
+        <choice name="version28" type="string">
+          <description>Version28 defines size of 129x129 modules for the symbol.</description>
+        </choice>
+        <choice name="version29" type="string">
+          <description>Version29 defines size of 133x133 modules for the symbol.</description>
+        </choice>
+        <choice name="version30" type="string">
+          <description>Version30 defines size of 137x137 modules for the symbol.</description>
+        </choice>
+        <choice name="version31" type="string">
+          <description>Version31 defines size of 141x141 modules for the symbol.</description>
+        </choice>
+        <choice name="version32" type="string">
+          <description>Version32 defines size of 145x145 modules for the symbol.</description>
+        </choice>
+        <choice name="version33" type="string">
+          <description>Version33 defines size of 149x149 modules for the symbol.</description>
+        </choice>
+        <choice name="version34" type="string">
+          <description>Version34 defines size of 153x153 modules for the symbol.</description>
+        </choice>
+        <choice name="version35" type="string">
+          <description>Version35 defines size of 157x157 modules for the symbol.</description>
+        </choice>
+        <choice name="version36" type="string">
+          <description>Version36 defines size of 161x161 modules for the symbol.</description>
+        </choice>
+        <choice name="version37" type="string">
+          <description>Version37 defines size of 165x165 modules for the symbol.</description>
+        </choice>
+        <choice name="version38" type="string">
+          <description>Version38 defines size of 169x169 modules for the symbol.</description>
+        </choice>
+        <choice name="version39" type="string">
+          <description>Version39 defines size of 173x173 modules for the symbol.</description>
+        </choice>
+        <choice name="version40" type="string">
+          <description>Version40 defines size of 177x177 modules for the symbol.</description>
+        </choice>
+      </choices>
+      <description>Gets or sets the size version of the QR Code symbol.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igQRCodeBarcode({
+    sizeVersion: "version12"
+});
+
+// Get
+var sizeVersion = $(".selector").igQRCodeBarcode("option", "sizeVersion");
+
+// Set
+$(".selector").igQRCodeBarcode("option", "sizeVersion", "version12");
+      ]]></codeSamples>
+    </option>
+    <option name="stretch" type="enumeration" defValue="uniform">
+      <choices>
+        <choice name="none" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="fill" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="uniform" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="uniformToFill" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>Gets or sets the stretch.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igQRCodeBarcode({
+    stretch: "uniformToFill"
+});
+
+// Get
+var stretch = $(".selector").igQRCodeBarcode("option", "stretch");
+
+// Set
+$(".selector").igQRCodeBarcode("option", "stretch", "uniformToFill");
+      ]]></codeSamples>
+    </option>
+    <option name="width" type="enumeration" defValue="null">
+      <choices>
+        <type name="string">
+          <description>The widget width can be set in pixels (px) and percentage (%).</description>
+        </type>
+        <type name="number">
+          <description>The widget width can be set as a number.</description>
+        </type>
+      </choices>
+      <description>The width of the barcode. It can be set as a number in pixels, string (px) or percentage (%).</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igQRCodeBarcode({
+    width: "400px"
+});
+
+// Get
+var width = $(".selector").igQRCodeBarcode("option", "width");
+
+// Set
+$(".selector").igQRCodeBarcode("option", "width", "400px");
+      ]]></codeSamples>
+    </option>
+    <option name="widthToHeightRatio" type="number" defValue="3">
+      <description>Gets or sets the width (XDimension) to height (YDimension) ratio. It accepts only positive values. This property does not apply for the QR barcode.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igQRCodeBarcode({
+    widthToHeightRatio: 2
+});
+
+// Get
+var widthToHeightRatio = $(".selector").igQRCodeBarcode("option", "widthToHeightRatio");
+
+// Set
+$(".selector").igQRCodeBarcode("option", "widthToHeightRatio", 2);
+      ]]></codeSamples>
+    </option>
+    <option name="xDimension" type="number" defValue="0.25">
+      <description>Gets or sets the X-dimension (narrow element width) for a symbol in mm. It accepts values from 0.01 to 100.</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igQRCodeBarcode({
+    xDimension: 2
+});
+
+// Get
+var xDimension = $(".selector").igQRCodeBarcode("option", "xDimension");
+
+// Set
+$(".selector").igQRCodeBarcode("option", "xDimension", 2);
+      ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="dataChanged" cancel="false">
+      <description>Occurs when the data has changed.<![CDATA[<br/>]]>	Function takes first argument evt and second argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain reference to the barcode widget.<![CDATA[<br/>]]>	Use ui.newData to obtain the new data.</description>
+      <codeSamples><![CDATA[ 
+//Bind
+$(document).delegate(".selector", "igqrbarcodedatachanged", function (evt, ui) {
+    // Get reference to the the barcode widget.
+    ui.owner;
+   
+    // Get the new data value
+    ui.newData; 
+});
+  
+// Initialize
+$(".selector").igQRCodeBarcode({
+    dataChanged: function(evt, ui) {...}
+});
+      ]]></codeSamples>
+    </event>
+    <event name="errorMessageDisplaying" cancel="false">
+      <description>Occurs when an error has happened.<![CDATA[<br/>]]>	Function takes first argument evt and second argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain reference to the barcode widget.<![CDATA[<br/>]]>	Use ui.errorMessage to get or set the error message that is to be shown.</description>
+      <codeSamples><![CDATA[ 
+//Bind
+$(document).delegate(".selector", "igqrbarcodeerrormessagedisplaying", function (evt, ui) {
+    // Get reference to the barcode widget.
+    ui.owner;
+   
+    // Get or set the error message that is to be shown
+    ui.errorMessage; 
+});
+  
+// Initialize
+$(".selector").igQRCodeBarcode({
+    errorMessageDisplaying: function(evt, ui) {...}
+});
+      ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="barcode" value="ui-barcode">Class applied to main element: ui-barcode ui-corner-all ui-widget-content.</class>
+    <class name="barcodeBacking" value="ui-barcode-backing">Class applying background-color and border-color to the backing element.</class>
+    <class name="barcodeBar" value="ui-barcode-bar">Class applying background-color to the bar elements.</class>
+    <class name="barcodeLabel" value="ui-barcode-label">Class applying background-color to the text elements.</class>
+    <class name="unsupportedBrowserClass" value="ui-html5-non-html5-supported-message ui-helper-clearfix ui-html5-non-html5">Class applied to main element, shown when the QRCodeBarcode is opened in a non HTML5 compatible browser.</class>
+  </classes>
+  <methods>
+    <method name="destroy">
+      <description>Destroys widget.</description>
+      <codeSamples><![CDATA[ $(".selector").igQRCodeBarcode("destroy"); ]]></codeSamples>
+    </method>
+    <method name="exportVisualData">
+      <description>Returns information about how the barcode is rendered.</description>
+      <codeSamples><![CDATA[ $(".selector").igQRCodeBarcode("exportVisualData"); ]]></codeSamples>
+      <returns returnType="object">			a JavaScript object containing the visual data.</returns>
+    </method>
+    <method name="flush">
+      <description>Causes all pending changes of the barcode e.g. by changed property values to be rendered immediately.</description>
+      <codeSamples><![CDATA[ $(".selector").igQRCodeBarcode("flush"); ]]></codeSamples>
+    </method>
+    <method name="styleUpdated">
+      <description>Re-polls the css styles for the widget. Use this method when the css styles have been modified.</description>
+      <codeSamples><![CDATA[ $(".selector").igQRCodeBarcode("styleUpdated"); ]]></codeSamples>
+    </method>
+  </methods>
+</widget>

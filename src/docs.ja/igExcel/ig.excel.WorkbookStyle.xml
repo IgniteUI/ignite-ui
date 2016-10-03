@@ -1,0 +1,80 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.WorkbookStyle" version="">
+  <overview>
+    <description>セルの書式に適用できる複雑な書式を表します。</description>
+    <remarks><![CDATA[<p class="body">
+    CellFormat.Style プロパティの設定によりスタイルをセルに適用しても、そのセルはスタイルの適用を受けた書式プロパティに引き続き書式変更を受け入れることができます。これは、書式プロパティでセル書式に他の値が設定されるまで継続されます。
+    </p>]]></remarks>
+    <seealsos>
+      <seealso type="ig.excel.IWorksheetCellFormat" method="style" overloadId="0" />
+      <seealso type="ig.excel.Workbook" method="styles" overloadId="0" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="isBuiltIn">
+      <description>このスタイルが Microsoft Excel の組み込みスタイルであるかどうかを示す値を取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="name" overloadId="0">
+      <description>ワークブック スタイルの名前を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    スタイルには大文字/小文字の区別なく一意の名前を付ける必要があります。組み込みスタイルの名前は変更できません。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorkbookStyle" method="isBuiltIn" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">値が割り当てられ、スタイルが構築されます。</exception>
+        <exception name="ig.ArgumentException">割り当てた値が null または空です。</exception>
+        <exception name="ig.ArgumentException">割り当てた値の長さが 255 文字を超えています。</exception>
+        <exception name="ig.ArgumentException">このコレクションに含まれる別のスタイルに付けられている名前が指定されました。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">ワークブック スタイルの名前。</returns>
+    </method>
+    <method name="name" overloadId="1">
+      <description>ワークブック スタイルの名前を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    スタイルには大文字/小文字の区別なく一意の名前を付ける必要があります。組み込みスタイルの名前は変更できません。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorkbookStyle" method="isBuiltIn" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">値が割り当てられ、スタイルが構築されます。</exception>
+        <exception name="ig.ArgumentException">割り当てた値が null または空です。</exception>
+        <exception name="ig.ArgumentException">割り当てた値の長さが 255 文字を超えています。</exception>
+        <exception name="ig.ArgumentException">このコレクションに含まれる別のスタイルに付けられている名前が指定されました。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+      </param>
+      <returns returnType="string">ワークブック スタイルの名前。</returns>
+    </method>
+    <method name="reset">
+      <description>元の状態にスタイルをリセットします。</description>
+      <remarks><![CDATA[<p class="body">
+    スタイルがユーザー定義の場合、スタイルの書式はリセットされますが、書式プロパティは影響を受けません。 
+    スタイルが組み込みで、変更履歴がある場合、この書式はプリセット状態に戻ります。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="styleFormat">
+      <description>ワークブック スタイルに適用されるセル書式を取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.IWorksheetCellFormat">ワークブック スタイルに適用されるセル書式。</returns>
+    </method>
+  </methods>
+</class>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8" />
+	<title>Ignite UI Layout Manager - Responsive Flow layout </title>
+	<link type="text/css" href="../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.layout.css" rel="stylesheet" />
+
+	<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.9.0/jquery.min.js"></script>
+	<script type="text/javascript" src="http://code.jquery.com/ui/1.9.2/jquery-ui.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.layoutmanager.js"></script>
+	<style type="text/css">
+	</style>
+	<script type="text/javascript">
+		$(document).ready(function () {
+			$('#layout').on("iglayoutmanageritemrendered", function (e, args) {
+				args.item.text(args.index);
+				args.item.css("background-color", "#2CBDF9");
+			});
+			$('#layout').igLayoutManager({
+				layoutMode: "flow",
+				itemCount: 10
+			});
+			$('#layout-variable').on("iglayoutmanageritemrendered", function (e, args) {
+				args.item.text(args.index);
+				args.item.css("background-color", "#2CBDF9");
+			});
+			$('#layout-variable').igLayoutManager({
+				layoutMode: "flow",
+				items: [
+					{
+						width: "10%",
+						height: "150px"
+					},
+					{
+						width: "40%",
+						height: "250px"
+					},
+					{
+						width: "40%",
+						height: "150px"
+					},
+					{
+						width: "20%",
+						height: "150px"
+					},
+					{
+						width: "50%",
+						height: "150px"
+					}
+				]
+			});
+		});
+	</script>
+</head>
+<body>
+Equal items
+<div style="border: 1px solid black; height: 300px;"> 
+	<ul id="layout"></ul>
+</div>
+Variable width/height items
+<div style="border: 1px solid black; height: 500px;"> 
+	<ul id="layout-variable"></ul>
+</div>
+</body>
+</html>

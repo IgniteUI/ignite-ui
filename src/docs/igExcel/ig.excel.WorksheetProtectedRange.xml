@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorksheetProtectedRange" version="">
+  <overview>
+    <description>Represents a range of cells in a worksheet that may be edited by the end user.</description>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.WorksheetProtectedRange" isConstructor="true">
+      <description><![CDATA[Initializes a new <a href="ig.excel.WorksheetProtectedRange.html">WorksheetProtectedRange</a>]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="title" type="string" optional="false">The name of the range</param>
+    </method>
+    <method name="hasPassword">
+      <description>Returns true if the range has a password associated with it.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="isProtected">
+      <description>Returns a boolean indicating if the range is currently locked.</description>
+      <remarks><![CDATA[<p class="body">When the associated Worksheet is protected, the ranges with a password 
+    will be marked as protected until they are unprotected.</p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="ranges">
+      <description>Returns a collection of ranges that may be edited when the worksheet is protected.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="title" overloadId="0">
+      <description>Returns the name of the range.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="title" overloadId="1">
+      <description>Sets the name of the range.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+      </param>
+    </method>
+    <method name="worksheet">
+      <description>Returns the worksheet with which the edit range is associated.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+  </methods>
+</class>

@@ -1,0 +1,136 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta charset="UTF-8" />
+	<title>Infragistics jQuery Client Grid - Selection example </title>
+	<script type="text/javascript" src="http://code.jquery.com/jquery-1.4.3.js"></script>
+	<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.2/jquery-ui.js"></script>
+
+	<script type="text/javascript" src="../../../Source/ClientUI/js/infragistics.loader.js"></script>
+
+	<link type="text/css" href="../demos.css" rel="stylesheet" />
+	
+	<style type="text/css">
+		body {
+			font-size: 12px;
+		}
+	</style>
+	
+	<script type="text/javascript">
+
+		$.ig.loader({
+			scriptPath: '../../../Source/ClientUI/js/',
+			cssPath: '../../../Source/ClientUI/css/',
+			resources: 'igGrid.Selection',
+			ready: function () {
+		
+				$("#grid2").igGrid({
+					virtualization: false,
+					autoGenerateColumns: false,
+					//tabIndex: 2,
+					columns: [
+						{headerText:"Country Code", key:"Code", width: "100px" , dataType:"string"},
+						{headerText:"Country Name", key:"Name", width: "80px" , dataType:"string"},
+						{headerText:"Continent", key:"Continent", width: "150px", dataType:"string" },
+						{headerText:"Region", key:"Region", width: "100px", dataType:"string" },
+						{headerText:"Head of State", key:"HeadOfState", width: "100px", dataType:"string" },
+						{headerText:"GNP", key:"GNP", width: "100px", dataType:"number" },
+						{headerText:"Population", key:"Population", width: "100px", dataType:"number" },
+						{headerText:"LifeExpectancy", key:"LifeExpectancy", width: "100px", dataType:"number" },
+					],
+					dataSource: '/Samples/demos.dev/server/server.php',
+					scrollbars: true,
+					//width: '600px',
+					height:'400px',
+					tabIndex: 1,
+					responseDataKey: 'records',
+					accessibilityRendering: true,
+					jqueryRendering: true,
+					features: [
+						{
+							name: 'Selection',
+							mode: 'cell',
+							//selectedRowIndex: 1, // initially selected row  ? 
+							//selectedCellIndex: 3, // initially selected cell ? 
+							multipleSelection: true,
+							mouseDragSelect: true,
+							//activeCellChanging: function (ui, args) { if (console && console.log) { console.log(args.owner.grid.activeCell()); } },
+							//activeCellChanged: function (ui, args) { if (console && console.log) { console.log(args.owner.grid.activeCell()); } },
+							//cellSelectionChanging: function (ui, args) { if (console && console.log) { console.log(args); } },
+							//rowSelectionChanging: function (ui, args) { if (console && console.log) { console.log(args); } },
+							//cellSelectionChanged: function (ui, args) { if (console && console.log) { console.log(args)); } },
+							//rowSelectionChanged: function (ui, args) { if (console && console.log) { console.log(args); } },
+							//activeRowChanging: function (ui, args) { if (console && console.log) { console.log(args.owner.grid.activeRow()); } },
+							//activeRowChanged: function (ui, args) { if (console && console.log) { console.log(args.owner.grid.activeRow()); } },
+						}
+					]
+				});
+			
+				$("#grid1").igGrid({
+					virtualization: false,
+					autoGenerateColumns: false,
+					tabIndex: 2,
+					columns: [
+						{headerText:"Country Code", key:"Code", width: "100px" , dataType:"string"},
+						{headerText:"Country Name", key:"Name", width: "300px" , dataType:"string"},
+						{headerText:"Continent", key:"Continent", width: "150px", dataType:"string" },
+						{headerText:"Region", key:"Region", width: "200px", dataType:"string" },
+						{headerText:"Head of State", key:"HeadOfState", width: "200px", dataType:"string" },
+						{headerText:"GNP", key:"GNP", width: "100px", dataType:"number" },
+						{headerText:"Population", key:"Population", width: "100px", dataType:"number" },
+						{headerText:"LifeExpectancy", key:"LifeExpectancy", width: "100px", dataType:"number" },
+					],
+					features: [
+						{
+							name: 'Selection',
+							mode: 'row',
+							//selectedRowIndex: 1, // initially selected row  ? 
+							//selectedCellIndex: 3, // initially selected cell ? 
+							multipleSelection: true,
+							mouseDragSelect: true,
+							//activeCellChanging: function (e, args) { if (console && console.log) { console.log(args.owner.grid.activeCell()); } },
+							//activeCellChanged: function (e, args) { if (console && console.log) { console.log(args.owner.grid.activeCell()); } },
+							//cellSelectionChanging: function (e, args) { if (console && console.log) { console.log(args); } },
+							//rowSelectionChanging: function (e, args) { if (console && console.log) { console.log(args); } },
+							//cellSelectionChanged: function (e, args) { if (console && console.log) { console.log(args); } },
+							//rowSelectionChanged: function (e, args) { if (console && console.log) { console.log(args); } },
+							//activeRowChanging: function (e, args) { if (console && console.log) { console.log(args.owner.grid.activeRow()); } },
+							//activeRowChanged: function (e, args) { if (console && console.log) { console.log(args.owner.grid.activeRow()); } },
+						}
+					],
+					dataSource: '/Samples/demos.dev/server/server.php',
+					scrollbars: true,
+					//width: '600px',
+					height:'400px',
+					jqueryRendering: false,
+					caption: 'Grid without selection enabled',
+					responseDataKey: 'records',
+					accessibilityRendering: true
+				});
+			
+				$('#selectcell').bind({
+					click: function (event) {
+						$('#grid2').igGridSelection('selectCell', 1, 2);
+					}
+				});
+			
+				$('#selectrow').bind({
+			
+					click: function (event) {
+						$('#grid2').igGridSelection('selectRow', 1);
+					}
+				});
+			}
+		});
+	</script>
+</head>
+<body>
+<input type="button" id='selectcell' value="Select Cell (1, 2)"></input>
+<input type="button" id='selectrow' value="Select Row (1)"></input>
+Selection
+<table id="grid2"></table>
+<div id="log"></div>
+<table id="grid1"></table>
+</body>
+</html>
+

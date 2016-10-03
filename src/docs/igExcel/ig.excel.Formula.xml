@@ -1,0 +1,184 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.Formula" version="">
+  <overview>
+    <description>Represents a formula for a cell or group of cells.</description>
+    <remarks><![CDATA[<p class="body">
+    Formulas provide a way to show dynamic values in a cell. The value could be based any number of factors, such as 
+    the values of other cells and the time of day.  Those alternate cells can even exist in different workbook files
+    on the user's machine or on the internet.
+    </p>
+    <p class="body">
+    See Microsoft Excel help for more information on formulas.
+    </p>
+    <p class="body">
+    Use one of the Parse or TryParse overloads to create a new formula.
+    </p>]]></remarks>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="applyTo" overloadId="0">
+      <description>Applies the formula to all specified regions of cells.</description>
+      <remarks><![CDATA[<p class="body">
+    This method, or one of the other ApplyTo overrides must be used to set the value of a cell to a formula.
+    </p>
+    <p class="body">
+    After this method returns, the <a href="ig.excel.WorksheetCell.html#methods:formula">WorksheetCell.formula</a> of all cells in all specified regions will
+    return the formula.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Formula" method="applyTo" overloadId="2" />
+        <seealso type="ig.excel.Formula" method="applyTo" overloadId="3" />
+        <seealso type="ig.excel.WorksheetCell" method="applyFormula" />
+        <seealso type="ig.excel.WorksheetRegion" method="applyFormula" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">regions is null.</exception>
+        <exception name="ig.ArgumentException">regions has a length of 0.</exception>
+        <exception name="ig.ArgumentException">Not all regions specified are from the same worksheet.</exception>
+        <exception name="ig.InvalidOperationException">One or more regions specified contain array formulas or data tables which extend outside the region.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="regions" type="ig.excel.WorksheetRegion[]" optional="false">The regions of cells to apply the formula to.</param>
+    </method>
+    <method name="applyTo" overloadId="2">
+      <description>Applies the formula to the specified cell.</description>
+      <remarks><![CDATA[<p class="body">
+    This method, or one of the other ApplyTo overrides must be used to set the value of a cell to a formula.
+    </p>
+    <p class="body">
+    After this method returns, the <a href="ig.excel.WorksheetCell.html#methods:formula">WorksheetCell.formula</a> of the specified cell will return the formula.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetCell" method="value" overloadId="0" />
+        <seealso type="ig.excel.Formula" method="applyTo" overloadId="3" />
+        <seealso type="ig.excel.Formula" method="applyTo" overloadId="0" />
+        <seealso type="ig.excel.WorksheetCell" method="applyFormula" />
+        <seealso type="ig.excel.WorksheetRegion" method="applyFormula" />
+        <seealso type="ig.excel.WorksheetRegion" method="applyArrayFormula" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">cell is null.</exception>
+        <exception name="ig.InvalidOperationException">cell is part of an array formula or data table which is not confined to just the cell.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="cell" type="ig.excel.WorksheetCell" optional="false">The cell to apply the formula to.</param>
+    </method>
+    <method name="applyTo" overloadId="3">
+      <description>Applies the formula to the specified region of cells.</description>
+      <remarks><![CDATA[<p class="body">
+    This method, or one of the other ApplyTo overrides must be used to set the value of a cell to a formula.
+    </p>
+    <p class="body">
+    After this method returns, the <a href="ig.excel.WorksheetCell.html#methods:formula">WorksheetCell.formula</a> of all cells in the specified region will
+    return the formula.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Formula" method="applyTo" overloadId="2" />
+        <seealso type="ig.excel.Formula" method="applyTo" overloadId="0" />
+        <seealso type="ig.excel.WorksheetCell" method="applyFormula" />
+        <seealso type="ig.excel.WorksheetRegion" method="applyFormula" />
+        <seealso type="ig.excel.WorksheetRegion" method="applyArrayFormula" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">region is null.</exception>
+        <exception name="ig.InvalidOperationException">region contains an array formula or data table which extends outside the region.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="region" type="ig.excel.WorksheetRegion" optional="false">The region of cells to apply the formula to.</param>
+    </method>
+    <method name="equalsStatic" isStatic="true">
+      <description><![CDATA[Determines whether two <a href="ig.excel.Formula.html">Formula</a> instances are equal using the specified cell reference mode.]]></description>
+      <remarks>This essentially performs a case-insensitive string comparison, ignoring the white space in the formula.</remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="formulaA" type="ig.excel.Formula" optional="false">The first Formula to compare.</param>
+      <param name="formulaB" type="ig.excel.Formula" optional="false">The second Formula to compare.</param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">The cell reference mode to use when comparing the two formulas.</param>
+      <returns returnType="boolean">True if the formulas are both null or both equivalent; False otherwise.</returns>
+    </method>
+    <method name="parse" isStatic="true" overloadId="0">
+      <description>Parses the specified formula value and returns the formula which was created from it.</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">value is null or empty.</exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[cellReferenceMode is not defined in the <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> enumeration.]]></exception>
+        <exception name="ig.excel.FormulaParseException">value is not a valid formula.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">The string which defines the formula to parse.</param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">The mode used to interpret cell references in the formula.</param>
+      <returns returnType="ig.excel.Formula"><![CDATA[A <a href="ig.excel.Formula.html">Formula</a> instance which represents the formula specified.]]></returns>
+    </method>
+    <method name="parse" isStatic="true" overloadId="2">
+      <description>Parses the specified formula value and returns the formula which was created from it.</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">value is null or empty.</exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[cellReferenceMode is not defined in the <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> enumeration.]]></exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[fileFormat is not defined in the <a href="ig.excel.WorkbookFormat.html">WorkbookFormat</a> enumeration.]]></exception>
+        <exception name="ig.excel.FormulaParseException">value is not a valid formula.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">The string which defines the formula to parse.</param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">The mode used to interpret cell references in the formula.</param>
+      <param name="fileFormat" type="ig.excel.WorkbookFormat" optional="false">The file format to use when parsing the formula. This will be used to determine certain limits which are format dependant.</param>
+      <returns returnType="ig.excel.Formula"><![CDATA[A <a href="ig.excel.Formula.html">Formula</a> instance which represents the formula specified.]]></returns>
+    </method>
+    <method name="parse" isStatic="true" overloadId="3">
+      <description>Parses the specified formula value and returns the formula which was created from it.</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">value is null or empty.</exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[cellReferenceMode is not defined in the <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> enumeration.]]></exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[fileFormat is not defined in the <a href="ig.excel.WorkbookFormat.html">WorkbookFormat</a> enumeration.]]></exception>
+        <exception name="ig.excel.FormulaParseException">value is not a valid formula.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">The string which defines the formula to parse.</param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">The mode used to interpret cell references in the formula.</param>
+      <param name="fileFormat" type="ig.excel.WorkbookFormat" optional="false">The file format to use when parsing the formula. This will be used to determine certain limits which are format dependant.</param>
+      <param name="culture" type="string" optional="false">The culture used to parse the formula.</param>
+      <returns returnType="ig.excel.Formula"><![CDATA[A <a href="ig.excel.Formula.html">Formula</a> instance which represents the formula specified.]]></returns>
+    </method>
+    <method name="parse" isStatic="true" overloadId="4">
+      <description>Parses the specified formula value and returns the formula which was created from it.</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">value is null or empty.</exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[cellReferenceMode is not defined in the <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> enumeration.]]></exception>
+        <exception name="ig.excel.FormulaParseException">value is not a valid formula.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">The string which defines the formula to parse.</param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">The mode used to interpret cell references in the formula.</param>
+      <param name="culture" type="string" optional="false">The culture used to parse the formula.</param>
+      <returns returnType="ig.excel.Formula"><![CDATA[A <a href="ig.excel.Formula.html">Formula</a> instance which represents the formula specified.]]></returns>
+    </method>
+    <method name="toString" overloadId="0">
+      <description><![CDATA[Converts the formula to a string representation, similar to the string with which it was created. 
+    This uses the <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> with which the formula was created to create cell
+    reference strings.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">The string representing the formula.</returns>
+    </method>
+    <method name="toString" overloadId="1">
+      <description>Converts the formula to a string representation, similar to the string with which it was created.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">The cell reference mode used to create cell reference strings.</param>
+      <returns returnType="string">The string representing the formula.</returns>
+    </method>
+    <method name="toString" overloadId="2">
+      <description>Converts the formula to a string representation, similar to the string with which it was created.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">The cell reference mode used to create cell reference strings.</param>
+      <param name="culture" type="string" optional="false">The culture used to generate the formula string.</param>
+      <returns returnType="string">The string representing the formula.</returns>
+    </method>
+  </methods>
+</class>

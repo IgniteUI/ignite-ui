@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html style="height:100%;">
+<head>
+	<title>Area Series</title>
+	<meta http-equiv="X-UA-Compatible" content="IE=9" >
+	<script type="text/javascript" src="http://code.jquery.com/jquery-1.4.3.js"></script>
+	<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.2/jquery-ui.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/infragistics.loader.js"></script>
+
+	<script type="text/javascript">
+	var funnel, counter = 0, data = [
+		{ Label: "Slice0", ID: 0, Value: 5, ValStr: "5" },
+		{ Label: "Slice1", ID: 1, Value: 2.3, ValStr: "2.3" },
+		{ Label: "Slice2", ID: 2, Value: -3, ValStr: "-3" },
+		{ Label: "Slice3", ID: 3, Value: 1.5, ValStr: "1.5" },
+		{ Label: "Slice4", ID: 4, Value: 15.35, ValStr: "15.35" },
+		{ Label: "Slice5", ID: 5, Value: 6.4, ValStr: "6.4" },
+		{ Label: "Slice6", ID: 6, Value: 0, ValStr: "0" },
+		{ Label: "Slice7", ID: 7, Value: -1.3, ValStr: "-1.3" },
+		{ Label: "Slice8", ID: 8, Value: 18, ValStr: "18" },
+		{ Label: "Slice9", ID: 9, Value: 9.5, ValStr: "9.5" },
+		{ Label: "Slice10", ID: 10, Value: 4.2, ValStr: "4.2" }
+	];
+	function addEvent(txt) {
+		var events = $("#events"), old = events.val();
+		counter++;
+		if (old.length > 1) {
+			old += "\n";
+		}
+		old += counter + ". ";
+		events.val(old + txt);
+	}
+  	$.ig.loader({
+  		scriptPath: "../../../Source/ClientUI/js/",
+  		cssPath: "../../../Source/ClientUI/css/",
+  		resources: "igFunnelChart",
+  		ready: function () {
+			funnel = $("#chart").igFunnelChart({
+				sliceClicked: function (evt, ui) {
+					addEvent("sliceClicked. Index: " + ui.index + ", Value: " + ui.item.ValStr + ", selected: " + ui.selected);
+				},
+				dataBinding: function (evt, ui) {
+					addEvent("dataBinding. Owner id: " + ui.owner.element[0].id + ", DataSource: " + ui.dataSource);
+				},
+				dataBound: function (evt, ui) {
+					addEvent("dataBound. Owner id: " + ui.owner.element[0].id + ", Actual Data Length: " + ui.data.length);
+				},
+				updateTooltip: function (evt, ui) {
+					if ($("#tooltipShow").attr("checked")) {
+						addEvent("updateTooltip. Owner id: " + ui.owner.element[0].id + ", item.ValStr: " + ui.item.ValStr + ", x:" + ui.x + ", y:" + ui.y);
+					}
+					var i = ui.item.ID;
+					if ($("#tooltip456").attr("checked") && (i === 4 || i === 5 || i === 6)) {
+						ui.x = 0;
+						ui.y = 0;
+					}
+					if ($("#tooltip04").attr("checked") && (i === 0 || i === 4)) {
+						ui.text = "Custom Value: " + ui.item.Value;
+					}
+					if ($("#tooltipElem").attr("checked")) {
+						ui.element = $("#customTooltip");
+					}
+					if ($("#tooltip123").attr("checked") && (i === 1 || i === 2 || i === 3)) {
+						return false;
+					}
+				},
+				hideTooltip: function (evt, ui) {
+					if ($("#tooltipHide").attr("checked")) {
+						addEvent("hideTooltip. Owner id: " + ui.owner.element[0].id + ", item.ValStr: " + ui.item.ValStr);
+					}
+					var i = ui.item.ID;
+					if ($("#tooltip789").attr("checked") && (i === 7 || i === 8 || i === 9)) {
+						return false;
+					}
+				},
+				dataSource: data,
+				valueMemberPath: "Value",
+				outerLabelMemberPath: "Value",
+				innerLabelMemberPath: "Label",
+				useOuterLabelsForLegend: true,
+				legend: {
+					element: "legend1",
+					legendItemMouseLeftButtonDown: function (evt, ui) {
+						if ($("#legendClick").attr("checked")) {
+							addEvent("legendItemMouseLeftButtonDown. Owner id: " + ui.chart.element[0].id + ", item.ValStr: " + ui.item.ValStr + ", brush: " + ui.actualItemBrush);
+						}
+					},
+					legendItemMouseLeftButtonUp: function (evt, ui) {
+						if ($("#legendClick").attr("checked")) {
+							addEvent("legendItemMouseLeftButtonUp. Owner id: " + ui.chart.element[0].id + ", item.ValStr: " + ui.item.ValStr + ", brush: " + ui.actualItemBrush);
+						}
+						if ($("#legendSelect").attr("checked")) {
+							ui.chart.toggleSelection(ui.item);
+						}
+					},
+					legendItemMouseEnter: function (evt, ui) {
+						if ($("#legendEnter").attr("checked")) {
+							addEvent("legendItemMouseEnter. Owner id: " + ui.chart.element[0].id + ", item.ValStr: " + ui.item.ValStr + ", brush: " + ui.actualItemBrush);
+						}
+					},
+					legendItemMouseLeave: function (evt, ui) {
+						if ($("#legendEnter").attr("checked")) {
+							addEvent("legendItemMouseLeave. Owner id: " + ui.chart.element[0].id + ", item.ValStr: " + ui.item.ValStr + ", brush: " + ui.actualItemBrush);
+						}
+					}
+				},
+				selectedSliceStyle: { opacity: 0.4 },
+				allowSliceSelection: true,
+				tooltipTemplate: "<span>ID:${ID}<br>Value:${Value}</span>"
+			});
+			$("#clear").click(function (e, ui) {
+				$("#events").val("");
+				counter = 0;
+			});
+		}
+	});
+	</script>
+</head>
+<body>
+	<table>
+		<tr>
+			<td>
+				<div id="chart" style="width:300px; height: 400px;"></div>
+			</td>
+			<td id="legend1" valign="top"></td>
+			<td valign="top">
+				<input type="checkbox" id="tooltipShow" />show tooltip update events<br />
+				<input type="checkbox" id="tooltipHide" />show tooltip hide events<br />
+				<br />
+				<input type="checkbox" id="tooltip123" />disable tooltip for items 1, 2, 3<br />
+				<input type="checkbox" id="tooltip456" />fixed-corner tooltip for items 4, 5, 6<br />
+				<input type="checkbox" id="tooltip04" />change tooltip-text for items 0, 4<br />
+				<input type="checkbox" id="tooltip789" />do not hide tooltip for items 7, 8, 9 when mouse moved outside of chart<br />
+				<input type="checkbox" id="tooltipElem" />use custom tooltip-element<br />
+				<br />
+				<br />
+				<input type="checkbox" id="legendClick" />show legend down/up events<br />
+				<input type="checkbox" id="legendEnter" />show legend enter/leave events<br />
+				<br />
+				<input type="checkbox" id="legendSelect" />toggle selection on legend click<br />
+				<br />
+				<br />
+				<span id="customTooltip" style="background:cyan;width:250px;border:1px solid red;"></span>
+			</td>
+		</tr>
+	</table>
+	<br />
+	<input type="button" value="Clear events" id="clear" />
+	<br />
+	<textarea cols="2" id="events" style="width:700px;height:200px;font-size:12px; font-family:Arial;"></textarea>
+</body>
+</html>

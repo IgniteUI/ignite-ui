@@ -1,0 +1,119 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.WorkbookWindowOptions" version="">
+  <overview>
+    <description>ワークブックで保存されるウィンドウ オプションを表します。</description>
+    <remarks><![CDATA[<p class="body">
+    このプロパティは明示的にこのクラスで定義され、基本クラスから継承されず、<a href="ig.excel.WindowOptions.html">WindowOptions</a> はワークブックで保存できるオプションでカスタム表示では保存できません。
+    </p>]]></remarks>
+    <seealsos>
+      <seealso type="ig.excel.Workbook" method="windowOptions" />
+      <seealso type="ig.excel.CustomViewWindowOptions" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="boundsInTwips" overloadId="0">
+      <description>トゥイップでのワークブックの MDI 子ウィンドウの境界を取得します (ポイントの 1/20)。</description>
+      <remarks><![CDATA[<p class="note">
+    <b>注:</b> この設定は、Excel ファイルの <a href="ig.excel.CustomView.html">CustomView</a> で保存できません。これは <a href="ig.excel.Workbook.html">Workbook</a> に限って保存できます。従って、<a href="ig.excel.CustomViewWindowOptions.html">CustomViewWindowOptions</a> に対応するプロパティはなく、新しく作成された CustomView はこのプロパティからの設定で初期化されません。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentException">割り当てられた値の幅または高さは 0 より小さくなります。 数値を持つ 'x'、'y'、'width'、'height'、'left'、'top'、'right'、および 'bottom' プロパティがあるオブジェクトです。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="object">トゥイップでのワークブックの MDI 子ウィンドウの境界（ポイントの 1/20）。</returns>
+    </method>
+    <method name="boundsInTwips" overloadId="1">
+      <description>トゥイップでのワークブックの MDI 子ウィンドウの境界を取得します (ポイントの 1/20)。</description>
+      <remarks><![CDATA[<p class="note">
+    <b>注:</b> この設定は、Excel ファイルの <a href="ig.excel.CustomView.html">CustomView</a> で保存できません。これは <a href="ig.excel.Workbook.html">Workbook</a> に限って保存できます。従って、<a href="ig.excel.CustomViewWindowOptions.html">CustomViewWindowOptions</a> に対応するプロパティはなく、新しく作成された CustomView はこのプロパティからの設定で初期化されません。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentException">割り当てられた値の幅または高さは 0 より小さくなります。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="object" optional="false">数値を持つ 'x'、'y'、'width'、および 'height'、または 'left'、'top'、'right'、および 'bottom' プロパティがあるオブジェクトです。例: { x: 1, y: 2, width: 100, height: 200 }。</param>
+      <returns returnType="object">トゥイップでのワークブックの MDI 子ウィンドウの境界（ポイントの 1/20）。数値を持つ 'x'、'y'、'width'、'height'、'left'、'top'、'right'、および 'bottom' プロパティがあるオブジェクトです。</returns>
+    </method>
+    <method name="firstVisibleTabIndex" overloadId="0">
+      <description>ワークシート タブ バーの最初の表示可能なタブのインデックスを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    ワークシート タブ バーが表示できない場合、この値は使用されませんが、ワークブックで保存されます。
+    </p>
+    <p class="note">
+    <b>注:</b> この設定は、Excel ファイルの <a href="ig.excel.CustomView.html">CustomView</a> で保存できません。これは <a href="ig.excel.Workbook.html">Workbook</a> に限って保存できます。従って、<a href="ig.excel.CustomViewWindowOptions.html">CustomViewWindowOptions</a> に対応するプロパティはなく、新しく作成された CustomView はこのプロパティからの設定で初期化されません。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WindowOptions" method="tabBarVisible" overloadId="0" />
+        <seealso type="ig.excel.WindowOptions" method="tabBarWidth" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">指定される値はゼロ未満です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">ワークシート タブ バーの最初の表示可能なタブのインデックス。</returns>
+    </method>
+    <method name="firstVisibleTabIndex" overloadId="1">
+      <description>ワークシート タブ バーの最初の表示可能なタブのインデックスを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    ワークシート タブ バーが表示できない場合、この値は使用されませんが、ワークブックで保存されます。
+    </p>
+    <p class="note">
+    <b>注:</b> この設定は、Excel ファイルの <a href="ig.excel.CustomView.html">CustomView</a> で保存できません。これは <a href="ig.excel.Workbook.html">Workbook</a> に限って保存できます。従って、<a href="ig.excel.CustomViewWindowOptions.html">CustomViewWindowOptions</a> に対応するプロパティはなく、新しく作成された CustomView はこのプロパティからの設定で初期化されません。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WindowOptions" method="tabBarVisible" overloadId="0" />
+        <seealso type="ig.excel.WindowOptions" method="tabBarWidth" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">指定される値はゼロ未満です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">ワークシート タブ バーの最初の表示可能なタブのインデックス。</returns>
+    </method>
+    <method name="minimized" overloadId="0">
+      <description>ワークブックの MDI 子ウィンドウが Microsoft Excel で縮小されるかどうかを示す値を取得します。</description>
+      <remarks><![CDATA[<p class="note">
+    <b>注:</b> この設定は、Excel ファイルの <a href="ig.excel.CustomView.html">CustomView</a> で保存できません。これは <a href="ig.excel.Workbook.html">Workbook</a> に限って保存できます。従って、<a href="ig.excel.CustomViewWindowOptions.html">CustomViewWindowOptions</a> に対応するプロパティはなく、新しく作成された CustomView はこのプロパティからの設定で初期化されません。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.CustomViewWindowOptions" method="maximized" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">ワークブックの MDI 子ウィンドウが Microsoft Excel で縮小されるかどうかを示す値。</returns>
+    </method>
+    <method name="minimized" overloadId="1">
+      <description>ワークブックの MDI 子ウィンドウが Microsoft Excel で縮小されるかどうかを示す値を設定します。</description>
+      <remarks><![CDATA[<p class="note">
+    <b>注:</b> この設定は、Excel ファイルの <a href="ig.excel.CustomView.html">CustomView</a> で保存できません。これは <a href="ig.excel.Workbook.html">Workbook</a> に限って保存できます。従って、<a href="ig.excel.CustomViewWindowOptions.html">CustomViewWindowOptions</a> に対応するプロパティはなく、新しく作成された CustomView はこのプロパティからの設定で初期化されません。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.CustomViewWindowOptions" method="maximized" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+      <returns returnType="boolean">ワークブックの MDI 子ウィンドウが Microsoft Excel で縮小されるかどうかを示す値。</returns>
+    </method>
+    <method name="reset">
+      <description>ウィンドウ オプションをデフォルト設定にリセットします。</description>
+      <remarks><![CDATA[<p class="body">
+    各設定で使用されるデフォルトは、Microsoft Excel が空のワークブックを作成するデフォルトと同じです。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+  </methods>
+</class>

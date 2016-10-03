@@ -1,0 +1,19 @@
+﻿@using Infragistics.Web.Mvc
+
+@{
+    ViewData["Title"] = "igBarcode Sample";
+}
+
+@section scripts {
+    <link href="http://localhost/ig_ui16.2/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+    <link href="http://localhost/ig_ui16.2/css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+    <script src="http://localhost/ig_ui16.2/js/infragistics.core.js" type="text/javascript"></script>
+    <script src="http://localhost/ig_ui16.2/js/infragistics.dv.js" type="text/javascript"></script>
+}
+
+@(Html.Infragistics().QRCodeBarcode()
+    .Height("400px")
+    .Width("100%")
+    .Data("http://www.infragistics.com/products/jquery/barcode")
+    .Render()
+)

@@ -1,0 +1,139 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorksheetTableCollection" version="">
+  <overview>
+    <description><![CDATA[The collection of <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> instances on a <a href="ig.excel.Worksheet.html">Worksheet</a>.]]></description>
+    <seealsos>
+      <seealso type="ig.excel.Worksheet" method="tables" overloadId="0" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="add" overloadId="1">
+      <description><![CDATA[Formats a region as a table and adds an associated <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> to the collection.]]></description>
+      <remarks><![CDATA[<p class="body">
+    When the table is created, the specified tableStyle will be applied to the <seealso cref="P:Infragistics.Documents.Excel.WorksheetTable.Style"/> 
+    value.
+    </p>
+    <p class="body">
+    When the table is created, the column names will be taken from the cells in the header row if tableHasHeaders 
+    is True. If it is False, the column names will be generated and the cells for the header row will be inserted into the worksheet.
+    </p>
+    <p class="body">
+    The column names are unique within the owning WorksheetTable. If, when the table is created, there are two or more columns with 
+    the same name, the second and subsequent duplicate column names will have a number appended to make them unique. If any cells in 
+    the header row have a non-string value, their value will be changed to a string (the current display text of the cell). If any 
+    cells in the header row have no value, they will be given a generated column name.
+    </p>
+    <p class="body">
+    If the region partially contains any merged cell regions, they will be removed from the worksheet and the table region will be expanded 
+    to include all cells from the merged region.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" />
+        <seealso type="ig.excel.Worksheet" method="tables" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="name" overloadId="0" />
+        <seealso type="ig.excel.Workbook" method="customTableStyles" overloadId="0" />
+        <seealso type="ig.excel.Workbook" method="standardTableStyles" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTable" method="style" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTable" method="isHeaderRowVisible" overloadId="0" />
+        <seealso type="ig.excel.WorksheetRegion" method="formatAsTable" overloadId="1" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">The owning worksheet has been removed from its workbook.</exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[The region contains one or more cells from another <a href="ig.excel.WorksheetTable.html">WorksheetTable</a>.]]></exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[The region contains one or more cells which have a multi-cell <a href="ig.excel.ArrayFormula.html">ArrayFormula</a> applied.]]></exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[The region contains one or more cells which are part of a <a href="ig.excel.WorksheetDataTable.html">WorksheetDataTable</a>.]]></exception>
+        <exception name="ig.ArgumentNullException">region is null or empty.</exception>
+        <exception name="ig.ArgumentException">region is not a valid region address in the workbook's cell reference mode.</exception>
+        <exception name="ig.ArgumentException"><![CDATA[The specified tableStyle does not exist in the <a href="ig.excel.Workbook.html#methods:customTableStyles.0">Workbook.customTableStyles</a> or 
+    <a href="ig.excel.Workbook.html#methods:standardTableStyles.0">Workbook.standardTableStyles</a> collections.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="region" type="string" optional="false">The region to format as a table.</param>
+      <param name="tableHasHeaders" type="boolean" optional="false">A value which indicates whether the top row of the region contains the headers for the table.</param>
+      <param name="tableStyle" type="ig.excel.WorksheetTableStyle" optional="true"><![CDATA[The <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> to apply to the table or null to use the <a href="ig.excel.Workbook.html#methods:defaultTableStyle.0">Workbook.defaultTableStyle</a>.]]></param>
+      <returns returnType="ig.excel.WorksheetTable"><![CDATA[The <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> created the represent the formatted table for the region.]]></returns>
+    </method>
+    <method name="clear">
+      <description>Clears the collection and removes all tables from the worksheet.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="contains">
+      <description><![CDATA[Determines whether the specified <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> is in the collection.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="table" type="ig.excel.WorksheetTable" optional="false">The WorksheetTable to find in the collection.</param>
+      <returns returnType="boolean">True if the WorksheetTable is in the collection; False otherwise.</returns>
+    </method>
+    <method name="count">
+      <description>Gets the number of tables in the collection.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The number of tables in the collection.</returns>
+    </method>
+    <method name="exists">
+      <description><![CDATA[Determines whether a <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> with the specified name is in the collection.]]></description>
+      <remarks><![CDATA[<p class="body">
+    Table names are compared case-insensitively.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">The name of the WorksheetTable to find.</param>
+      <returns returnType="boolean">True if a WorksheetTable with the specified name is in the collection; False otherwise.</returns>
+    </method>
+    <method name="indexOf">
+      <description><![CDATA[Gets the index of the specified <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> in the collection.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="table" type="ig.excel.WorksheetTable" optional="false">The WorksheetTable to find in the collection.</param>
+      <returns returnType="number">The 0-based index of the specified WorksheetTable in the collection or -1 if the item is not in the collection.</returns>
+    </method>
+    <method name="item">
+      <description><![CDATA[Gets the <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> at the specified index.]]></description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[index is less than zero or index is greater than or equal to <a href="ig.excel.WorksheetTableCollection.html#methods:count">WorksheetTableCollection.count</a>.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">The zero-based index of the WorksheetTable to get.</param>
+      <returns returnType="ig.excel.WorksheetTable">The WorksheetTable at the specified index.</returns>
+    </method>
+    <method name="item">
+      <description><![CDATA[Gets the <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> with the specified name.]]></description>
+      <remarks><![CDATA[<p class="body">
+    Worksheet names are compared case-insensitively.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.NamedReferenceBase" method="name" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">A WorksheetTable with the specified name does not exist in the collection.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">The name of the WorksheetTable to get.</param>
+      <returns returnType="ig.excel.WorksheetTable">The WorksheetTable with the specified name.</returns>
+    </method>
+    <method name="remove">
+      <description><![CDATA[Removes the <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> from the collection.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="table" type="ig.excel.WorksheetTable" optional="false">The WorksheetTable to remove from the collection.</param>
+      <param name="convertToRange" type="boolean" optional="true">True to apply the table style formatting to the cells</param>
+      <returns returnType="boolean">True if the WorksheetTable was found and removed; False otherwise.</returns>
+    </method>
+    <method name="removeAt">
+      <description><![CDATA[Removes the <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> at the specified index.]]></description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[index is less than 0 or greater than or equal to <a href="ig.excel.WorksheetTableCollection.html#methods:count">WorksheetTableCollection.count</a>.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">The 0-based index of the WorksheetTable to remove.</param>
+      <param name="convertToRange" type="boolean" optional="true">True to apply the table style formatting to the cells</param>
+    </method>
+  </methods>
+</class>

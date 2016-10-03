@@ -1,0 +1,59 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.DateInterval" version="" isEnum="true">
+  <overview>
+    <description>日付に関連する機能を呼び出すときに、日付間隔を決定して書式設定する方法を示します。</description>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="day" type="ig.excel.DateInterval" isStatic="true" defValue="4">
+      <description>月の日付 (1～31)。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="dayOfYear" type="ig.excel.DateInterval" isStatic="true" defValue="3">
+      <description>年の日付 (1～366)。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="hour" type="ig.excel.DateInterval" isStatic="true" defValue="7">
+      <description>時 (1～24)。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="minute" type="ig.excel.DateInterval" isStatic="true" defValue="8">
+      <description>分 (1～60)。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="month" type="ig.excel.DateInterval" isStatic="true" defValue="2">
+      <description>月 (1～12)。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="quarter" type="ig.excel.DateInterval" isStatic="true" defValue="1">
+      <description>四半期 (1～4)。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="second" type="ig.excel.DateInterval" isStatic="true" defValue="9">
+      <description>秒 (1～60)。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="weekday" type="ig.excel.DateInterval" isStatic="true" defValue="6">
+      <description>週の日付 (1～7)。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="weekOfYear" type="ig.excel.DateInterval" isStatic="true" defValue="5">
+      <description>週番号 (1～53)。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="year" type="ig.excel.DateInterval" isStatic="true" defValue="0">
+      <description>日付形式</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

@@ -1,0 +1,337 @@
+<!DOCTYPE html PUBLIC "//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<title>Test Remote GroupBy</title>
+	<link type="text/css" href="../../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
+
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery/dist/jquery.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery-tmpl/jquery.tmpl.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery-ui/jquery-ui.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.js"></script>
+
+
+	<link type="text/css" href="../../../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.tree.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
+
+	<!--<script type="text/javascript" src="../../qunit/jquery.js"></script>
+	<script type="text/javascript" src="../../qunit/jquery.tmpl.js"></script>
+	<script type="text/javascript" src="../../qunit/jquery-ui.js"></script>-->
+
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.dataSource-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.editors-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.validator-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.tree-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.popover-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.notifier-en.js"></script>
+
+
+	<!--JS Debug-->
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.dataSource.js"></script>
+	<!--<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.dataSource.js"></script>-->
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.shared.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.popover.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.notifier.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.framework.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.shared.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.editors.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.validator.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.hierarchical.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.updating.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.tooltips.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.summaries.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.sorting.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.selection.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.rowselectors.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.resizing.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.paging.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.hiding.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.featurechooser.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.filtering.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery-mockjax/src/jquery.mockjax.js"></script>
+	<!--The control source is instrumented and used by the Istnabul to generated code coverage.
+	To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instrument'. -->
+	<!--<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.groupby.js"></script>-->
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.groupby.js"></script>
+
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.tree.js"></script>
+	<script type="text/javascript" src="../common.js"></script>
+	<script type="text/javascript">
+		
+		$(function () {
+			
+			$.mockjax({
+				url: '*',
+				contentType: "application/json",
+				isTimeout: false,
+				//dataType: 'json',
+				response: function (settings) {
+					var ob = settings.data.$orderby, args,
+						key, dir, se;
+					// process url params
+					ob = settings.data.$orderby;
+					if (ob) {
+						args = ob.split(",")[0];
+						if (args) {
+							se = args.split(" ");
+							if (se && se.length > 1) {
+								key = se[0];
+								dir = se[1];
+							}
+						}
+					}
+					this.responseText = {
+						records: generateData(10, key, dir)
+					};
+				}
+			});
+			module("Remote GroupBy - test rendering", {
+				setup: function () {
+					stop();
+					var opts = {
+						dataSource: "/",
+						dataSourceUrl: "/",
+						responseDataKey: "records",
+						features: [
+							{
+								name: "GroupBy",
+								type: "remote",
+								columnSettings: [{
+									columnKey: "ProductID",
+									isGroupBy: true
+								}]
+							},
+							{
+								name: "Filtering",
+								mode: "simple",
+								type: "local"
+							},
+							{
+								name: "Sorting"
+							}
+						],
+						rendered: function () {
+							start();
+						}
+					};
+					//pause testing until grids are initialized
+					createGrid(opts, "grid");
+				},
+				teardown: function () {
+				}
+			});
+			test("Basic tests, test toggle grouped row, persist expansion states", function () {
+				var $trs = getRows(),
+					$firstTr = $trs.first(),
+					$lastTr = $trs.last();
+				equal($trs.length, 20, "Test count of rendered rows");
+				ok($firstTr.attr("data-grouprow") &&
+					$firstTr.find(">td").eq(1).text() === "ID: 0 (1)" &&
+					$firstTr.next().find(">td").eq(1).text() === "0",
+					"Test content of the first grouped row and data rows");
+				ok($lastTr.prev().attr("data-grouprow") &&
+					$lastTr.prev().find(">td").eq(1).text() === "ID: 9 (1)" &&
+					$lastTr.find(">td").eq(1).text() === "9",
+					"Test content of the last grouped row and data rows");
+				toggleGroupRow($firstTr);
+				$trs = getRows();
+				$firstTr = $trs.first();
+				testGroupedRow($firstTr, false);
+				ok($firstTr.attr("data-grouprow") &&
+					$firstTr.find(">td").eq(1).text() === "ID: 0 (1)" &&
+					$firstTr.next().find(">td").eq(1).text() === "ID: 1 (1)",
+					"Test content of the first and second grouped rows");
+				// change sorting direction
+				sortGroupedColumn("ProductID");
+				stop();
+				setTimeout(function () {
+					$trs = getRows();
+					$firstTr = $trs.first();
+					$lastTr = $trs.last();
+
+					equal($trs.length, 19, "Test count of rendered rows after sorting direction is changed");
+					ok($firstTr.attr("data-grouprow") &&
+						$firstTr.find(">td").eq(1).text() === "ID: 9 (1)" &&
+						$firstTr.next().find(">td").eq(1).text() === "9",
+						"Test content of the first grouped and data row");
+					ok($lastTr.prev().find(">td").eq(1).text() === "1" &&
+						$lastTr.find(">td").eq(1).text() === "ID: 0 (1)",
+						"Test content of the last grouped and data row");
+					testGroupedRow($lastTr, false);
+					start();
+				}, 1000);
+			});
+			test("Test remote groupby + local filtering", function () {
+				var $trs, $firstTr, $lastTr;
+				filter("ProductID", "greaterThan", 1);
+				$trs = getRows();
+				$firstTr = $trs.first();
+				$lastTr = $trs.last();
+				equal($trs.length, 16, "Test count of rendered rows after sorting direction is changed");
+				// filter ProductID >= 2
+				ok($firstTr.attr("data-grouprow") &&
+					$firstTr.find(">td").eq(1).text() === "ID: 2 (1)" &&
+					$firstTr.next().find(">td").eq(1).text() === "2",
+					"Test content of the first grouped and data row");
+				ok($lastTr.find(">td").eq(1).text() === "9",
+					"Test content of the last grouped and data row");
+				// clear filter
+				clearFilter();
+				$trs = getRows();
+				$firstTr = $trs.first();
+				$lastTr = $trs.last();
+				ok($firstTr.attr("data-grouprow") &&
+					$firstTr.find(">td").eq(1).text() === "ID: 0 (1)" &&
+					$firstTr.next().find(">td").eq(1).text() === "0",
+					"Test content of the first grouped and data row");
+				ok($lastTr.find(">td").eq(1).text() === "9",
+					"Test content of the last grouped and data row");
+			});
+
+			test("Test remote groupby + remote sorting", function () {
+				sortColumn("UnitsInStock");
+				stop();
+				setTimeout(function () {
+					var $trs = getRows(),
+						$firstTr = $trs.first(),
+						$lastTr = $trs.last();
+					equal($trs.length, 20, "Test count of rendered rows after sorting direction is changed");
+					ok($firstTr.attr("data-grouprow") &&
+						$firstTr.find(">td").eq(1).text() === "ID: 0 (1)" &&
+						$firstTr.next().find(">td").eq(1).text() === "0",
+						"Test content of the first grouped and data row");
+					ok($lastTr.prev().find(">td").eq(1).text() === "ID: 9 (1)" &&
+						$lastTr.find(">td").eq(1).text() === "9",
+						"Test content of the last grouped and data row");
+					start();
+				}, 1000);
+			});
+			module("Remote GroupBy + local sorting, filtering, paging", {
+				setup: function () {
+					stop();
+					var opts = {
+						dataSource: "/",
+						dataSourceUrl: "/",
+						responseDataKey: "records",
+						features: [
+							{
+								name: "GroupBy",
+								type: "remote",
+								columnSettings: [{
+									columnKey: "ProductID",
+									isGroupBy: true
+								}]
+							},
+							{
+								name: "Filtering",
+								mode: "simple",
+								type: "local"
+							},
+							{
+								name: "Sorting",
+								type: "local"
+							},
+							{
+								name: "Paging",
+								pageSize: 5,
+								type: "local"
+							}
+						],
+						rendered: function () {
+							start();
+						}
+					};
+					//pause testing until grids are initialized
+					createGrid(opts, "grid");
+				},
+				teardown: function () {
+				}
+			});
+			test("Remote GroupBy + local paging", function () {
+				var $trs = getRows(),
+					$firstTr = $trs.first(),
+					$lastTr = $trs.last();
+				equal($trs.length, 5, "Test count of rendered rows after sorting direction is changed");
+				ok($firstTr.attr("data-grouprow") &&
+					$firstTr.find(">td").eq(1).text() === "ID: 0 (1)" &&
+					$firstTr.next().find(">td").eq(1).text() === "0",
+					"Test content of the first grouped and data row");
+				ok($lastTr.find(">td").eq(1).text() === "ID: 2 (1)" &&
+					$lastTr.prev().find(">td").eq(1).text() === "1",
+					"Test content of the last grouped and data row");
+				// go to next page
+				goToPage("grid", 1);
+				$trs = getRows();
+				$firstTr = $trs.first(),
+				$lastTr = $trs.last();
+				equal($trs.length, 5, "Test count of rendered rows after sorting direction is changed");
+				ok($firstTr.find(">td").eq(1).text() === "2",
+					"Test content of the first grouped and data row");
+				ok($lastTr.find(">td").eq(1).text() === "4" &&
+					$lastTr.prev().find(">td").eq(1).text() === "ID: 4 (1)",
+					"Test content of the last grouped and data row");
+				toggleGroupRow($firstTr.next());
+				$trs = getRows();
+				$firstTr = $trs.first(),
+				$lastTr = $trs.last();
+				testGroupedRow($firstTr.next(), false);
+				equal($trs.length, 5, "Test count of rendered rows after sorting direction is changed");
+				ok($firstTr.find(">td").eq(1).text() === "2" && 
+					$firstTr.next().find(">td").eq(1).text() === "ID: 3 (1)" &&
+					$lastTr.find(">td").eq(1).text() === "ID: 5 (1)",
+					"Test content of the first grouped and data row");
+			});
+			test("Remote GroupBy + local paging, local sorting, local filtering", function () {
+				filter("ProductID", "greaterThan", 1);
+				sortColumn("UnitsInStock");
+				stop();
+				setTimeout(function () {
+					var $trs = getRows(),
+						$firstTr = $trs.first(),
+						$lastTr = $trs.last();
+					equal($trs.length, 5, "Test count of rendered rows after sorting direction is changed");
+					ok($firstTr.find(">td").eq(1).text() === "ID: 2 (1)" &&
+						$lastTr.find(">td").eq(1).text() === "ID: 4 (1)",
+						"Test content of the first grouped and data row");
+					//toggle 
+					toggleGroupRow($firstTr);
+					goToPage("grid", 1);
+					$trs = getRows();
+					$firstTr = $trs.first();
+					$lastTr = $trs.last();
+					equal($trs.length, 5, "Test count of rendered rows after sorting direction is changed");
+					ok($firstTr.find(">td").eq(1).text() === "ID: 5 (1)" &&
+						$lastTr.find(">td").eq(1).text() === "ID: 7 (1)",
+						"Test content of the first grouped and data row");
+					// go to first page
+					goToPage("grid", 0);
+					$trs = getRows();
+					$firstTr = $trs.first();
+					$lastTr = $trs.last();
+					equal($trs.length, 5, "Test count of rendered rows after sorting direction is changed");
+					testGroupedRow($firstTr, false);
+					ok($firstTr.find(">td").eq(1).text() === "ID: 2 (1)" &&
+						$lastTr.find(">td").eq(1).text() === "4",
+						"Test content of the first grouped and data row");
+					start();
+				}, 1000);
+			});
+		});
+	</script>
+</head>
+<body>
+	<div id="testbed" style="float: left;"></div>
+	<div style="float:right;width:400px;overflow:auto;">
+		<h1 id="qunit-header">Test results</h1>
+		<h2 id="qunit-banner"></h2>
+		<h2 id="qunit-userAgent"></h2>
+		<ol id="qunit-tests"></ol>
+	</div>
+</body>
+</html>

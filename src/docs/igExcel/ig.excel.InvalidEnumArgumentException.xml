@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.InvalidEnumArgumentException" version="">
+  <overview>
+    <description>Introduce InvalidEnumArgumentException class to Silverlight</description>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.InvalidEnumArgumentException" isConstructor="true" overloadId="0">
+      <description>Initializes a new instance of the ArgumentException class with a specified error message and a reference to the inner exception that is the cause of this exception.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="message" type="string" optional="true">The error message that explains the reason for the exception.</param>
+      <param name="innerException" type="ig.Error" optional="true">The exception that is the cause of the current exception. If the innerException parameter is not a null reference, the current exception is raised in a catch block that handles the inner exception.</param>
+    </method>
+    <method name="ig.excel.InvalidEnumArgumentException" isConstructor="true" overloadId="1">
+      <description>Initializes a new instance of the ArgumentException class with a specified error message and the name of the parameter that causes this exception.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="message" type="string" optional="false">The error message that explains the reason for the exception.</param>
+      <param name="paramName" type="string" optional="false">The name of the parameter that caused the current exception.</param>
+    </method>
+    <method name="ig.excel.InvalidEnumArgumentException" isConstructor="true" overloadId="2">
+      <description><![CDATA[Initializes a new instance of the <a href="ig.excel.InvalidEnumArgumentException.html">InvalidEnumArgumentException</a> class.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="argumentName" type="string" optional="false">Name of the argument.</param>
+      <param name="invalidValue" type="number" optional="false">The invalid value.</param>
+      <param name="enumClass" type="ig.Type" optional="false">The enum class.</param>
+    </method>
+  </methods>
+</class>

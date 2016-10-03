@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<title>Column Fixing with Paging</title>
+	<link type="text/css" href="../../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery/dist/jquery.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery-tmpl/jquery.tmpl.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery-ui/jquery-ui.js"></script>
+
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.dataSource-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
+
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.dataSource.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.templating.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.shared.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.popover.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.editors.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.shared.js"></script>
+
+	<!--<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.framework.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.featurechooser.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.paging.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.hiding.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.filtering.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.resizing.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.columnfixing.js"></script>-->
+	
+	<!--The control source is instrumented and used by the Istnabul to generated code coverage.
+	To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instrument'. -->
+
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.framework.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.featurechooser.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.paging.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.hiding.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.filtering.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.resizing.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.columnfixing.js"></script>
+	
+	
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.js"></script>
+	<script type="text/javascript" src="../basicTest.js"></script>
+	<style>
+		body {
+			font-size: 0.75em;
+		}
+	</style>
+
+	<script type="text/javascript">
+		$(document).ready(function () {
+			var initialized = false;
+			var startIndex = namedData.length;
+			for (var i = startIndex; i < 200; i++) {
+				namedData.push(
+					{
+						"ProductID": i,
+						"UnitsInStock": i,
+						"ProductDescription": "beer" + i + ((i % 2 === 0) ? "<br /> a" : ""),
+						"ProductDescription2": "test" + i + ((i % 3 === 0) ? "<br /> b" : ""),
+						"UnitPrice": "$ " + i,
+						"Seller": "Krisi" + i,
+						"Office": "IG Bulgaria " + i,
+						"Country": "BG" + i,
+						"City": "Sofia" + i,
+						"Address": "kv. Vitosha" + i,
+						"Manager": "Didka" + i,
+						"Floor": i,
+						"Salary": i,
+						"Gender": "Male" + i,
+						"Language": "Bulgarian " + i,
+						"EmployeeManager": "Ivan" + i,
+						"Department": "Engeneering " + i,
+						"Team": "ASP.NET/jQuery QE" + i,
+						"FeatureCrew": "jQ Grid" + i,
+						"Position": "QE" + i,
+						"PositionLevel": "Intern" + i,
+						"BirthDate": new Date(1110677202000) + i,
+						"IsActive": (i % 2 === 0)
+					}
+				);
+			}
+
+			module("Unfix all with rowVirtualization", {
+				setup: function () {
+				},
+				teardown: function () {
+					$("#grid1").igGrid("destroy");
+				}
+			});
+			//bug #158504 - The topmost Multi-Column Headers columns can be fixed/unfixed with igGridColumnFixing.allowFixing set to false
+			test("Test unfixAll for igGrid with rowVirtualization", function () {
+				var gridId = 'grid1', $grid = $("#" + gridId), cols;
+				stop();
+				$grid.igGrid({
+					autoGenerateColumns: false,
+					columns: $.extend(true, [], gridColumns),
+					primaryKey: 'ProductID',
+					dataSource: $.extend(true, [], namedData),
+					width: '800px',
+					height: '300px',
+					rowVirtualization: true,
+					virtualizationMode: 'continuous',
+					features: [
+						{
+							name: 'ColumnFixing',
+							columnSettings: [
+								{
+									columnKey: gridColumns[1].key,
+									isFixed: true
+								},
+								{
+									columnKey: gridColumns[2].key,
+									isFixed: true
+								}
+							]
+						},
+						{
+							name: "Hiding"
+						}
+					],
+					rendered: function () {
+						start();
+					}
+				});
+				cols = $.ig.testingCF.changeColumnsCollection(gridColumns, [gridColumns[2].key, gridColumns[1].key], false);
+				$grid.igGridColumnFixing('unfixAllColumns');
+				$.ig.testingCF.testFixedColumns(gridId, 'All columns are unfixed', null, false, cols);
+			});
+			function loadTestbeds() {
+				$("#grid1").igGrid({
+					autoGenerateColumns: false,
+					columns: $.extend(true, [], gridColumns),
+					rowVirtualization: true,
+					virtualizationMode: 'fixed',
+					primaryKey: 'ProductID',
+					dataSource: $.extend(true, [], namedData),
+					avgRowHeight: '40px',
+					width: '800px',
+					height: '300px',
+					fixedHeaders: false,
+					features: [
+						{
+							name: 'ColumnFixing'
+						}
+					]
+				});
+				$("#grid2").igGrid({
+					autoGenerateColumns: false,
+					columns: $.extend(true, [], gridColumns),
+					rowVirtualization: true,
+					virtualizationMode: 'continuous',
+					primaryKey: 'ProductID',
+					dataSource: $.extend(true, [], namedData),
+					avgRowHeight: '40px',
+					width: '800px',
+					height: '300px',
+					fixedHeaders: false,
+					features: [
+						{
+							name: 'ColumnFixing'
+						}
+					]
+				});
+			}
+			module("Row virtualization with virtualizationMode: fixed", {
+				setup: function () {
+					//pause testing until grids are initialized
+					if (!initialized) {
+						stop();
+						loadTestbeds();
+						setTimeout(function () { start(); }, 100);
+						initialized = true;
+					}
+				}
+			});
+			// fixed virtualization
+			var testId_1 = "Basic test as fixing 1 column.";
+			var testId_2 = "Scroll to the last row.";
+			// continuous virtualization
+			var testId_3 = "Basic test as fixing 1 column";
+			var testId_4 = "Scroll to the last row.";
+			var testId_5 = "Test databinding to an empty datasource when there is a fixed column and virtualizationMode is 'continuous'";
+			var testId_6 = "Test unfix and hide a column that is previously fixed and virtualizationMode is 'continuous'";
+
+			test(testId_1, function () {
+				var id = 'grid1';
+				$.ig.testingCF.resetColumnsCollections();
+				$.ig.testingCF.fixColumns(id, ['UnitsInStock']);
+				stop();
+				setTimeout(function () {
+					$.ig.testingCF.testFixedColumns(id, 'Test after filtering ProductID with 1.');
+					testVirtualRows(id, 0, -1);
+					start();
+				}, 200);
+			});
+			test(testId_2, function () {
+				var id = 'grid1';
+				// scroll to the last row
+				var $vScroller = $('#' + id + '_scrollContainer');
+				$vScroller.scrollTop(1000);
+				stop();
+				setTimeout(function () {
+					$vScroller.scrollTop(10000);
+					setTimeout(function () {
+						testVirtualRows(id, -1, namedData.length, 'Scroll to the last row. ');
+						start();
+					}, 400);
+				}, 200);
+			});
+			module("Row virtualization with virtualizationMode: continuous");
+			test(testId_3, function () {
+				var id = 'grid2';
+				$.ig.testingCF.resetColumnsCollections();
+				$.ig.testingCF.fixColumns(id, ['UnitsInStock']);
+				stop();
+				setTimeout(function () {
+					$.ig.testingCF.testFixedColumns(id, 'Test after filtering ProductID with 1.');
+					testVirtualRows(id, 0, -1);
+					start();
+				});
+			});
+			test(testId_4, function () {
+				var id = 'grid2';
+				// scroll to the last row
+				var $vScroller = $('#' + id + '_scrollContainer');
+				$vScroller.scrollTop(20000);
+				stop();
+				setTimeout(function () {
+					testVirtualRows(id, -1, namedData.length, 'Scroll to the last row. ');
+					start();
+				}, 200);
+			});
+			module("Test bug fixes");
+			// T.B. - Bug 211113("Script error is thrown when a grid is rebound to an empty datasource if there are fixed columns and virtualizationMode is set continuous.") 
+			test(testId_5, function () {
+				var errorMsg = "";
+				try {
+					$("#grid3").igGrid({
+						width: 1500,
+						height: 600,
+						columns: $.extend(true, [], gridColumns),
+						defaultColumnWidth: 300,
+						primaryKey: 'ProductID',
+						dataSource: $.extend(true, [], namedData),
+						rowVirtualization: true,
+						virtualizationMode: 'continuous',
+						features: [
+						  { name: "ColumnFixing", columnSettings: [{ columnKey: 'ProductID', isFixed: true }] }
+						]
+					});
+					$("#grid3").igGrid("option", "dataSource", new $.ig.DataSource({ dataSource: [] }));
+					$("#grid3").igGrid("dataBind");
+				} catch (e) {
+					errorMsg = e.message;
+				}
+				equal(errorMsg, "", "There should be no error when binding to an empty datasource.");
+				$("#grid3").remove();
+			});
+			
+			// S.K. - Bug #216297 "Hiding a column after unfixing it with fixing direction right hides the scrollbar or doesn't render it properly."
+			test(testId_6, function () {
+				var errorMsg = "";
+				$('<table id="grid4"></table>').appendTo("body").igGrid({
+					width: 800,
+					height: 600,
+					columns: $.extend(true, [], gridColumns.slice(0,6)),
+					defaultColumnWidth: 300,
+					primaryKey: 'ProductID',
+					dataSource: $.extend(true, [], namedData),
+					rowVirtualization: true,
+					virtualizationMode: 'continuous',
+					features: [
+						{ name: "ColumnFixing", fixingDirection: "right", columnSettings: [{ columnKey: 'ProductID', isFixed: true }] },
+						{ name: "Hiding" }
+					]
+				});
+					
+				$("#grid4").igGridColumnFixing("unfixColumn", "ProductID", false);
+				$("#grid4").igGridHiding("hideColumn", "ProductID");
+				stop();
+				setTimeout(function () {
+					var headersWidth = $("#grid4_Seller").outerWidth();
+					headersWidth += $("#grid4_UnitPrice").outerWidth();
+					headersWidth += $("#grid4_ProductDescription").outerWidth();
+					headersWidth += $("#grid4_ProductDescription2").outerWidth();
+					
+					var cellsWidth = $('[aria-describedby="grid4_Seller"]').outerWidth();
+					cellsWidth += $('[aria-describedby="grid4_UnitPrice"]').outerWidth();
+					cellsWidth += $('[aria-describedby="grid4_ProductDescription"]').outerWidth();
+					cellsWidth += $('[aria-describedby="grid4_ProductDescription2"]').outerWidth();
+					
+					equal(headersWidth, cellsWidth, "The headers and the content cells for them shouldn't be different sizes." );
+					$.ig.testingCF.testHScroller('grid4', '');
+					start();
+					$("#grid4").remove();
+				}, 500);
+			});
+
+			// Bug 215774 - Fixing a column and hiding another after that causes the feature chooser button of righmost column to be not visible and the fixed column area is smaller
+			test("Test bug 215774", function () {
+				var errorMsg = "", id = "grid4", $grid,
+					gridCols = gridColumns.slice(0, 6);
+				$grid = $('<table id="' +  id + '"></table>').appendTo("body").igGrid({
+					width: 800,
+					height: 600,
+					columns: $.extend(true, [], gridCols),
+					defaultColumnWidth: 300,
+					primaryKey: 'ProductID',
+					dataSource: $.extend(true, [], namedData),
+					rowVirtualization: true,
+					virtualizationMode: 'continuous',
+					features: [
+						{ name: "ColumnFixing", fixingDirection: "right", columnSettings: [{ columnKey: 'ProductID', isFixed: true }] },
+						{ name: "Hiding" }
+					]
+				});
+				$grid.igGridHiding("hideColumn", "UnitsInStock");
+				stop();
+
+				setTimeout(function () {
+					start();
+					var w = 0, ignoreCols = ["ProductID", "UnitsInStock"];
+					$("#" + id + '_headers').find('>colgroup>col').each(function (ind, c) {
+						w += parseFloat(c.style.width);
+					});
+					equal(w, 700, "Check width of grid columns in unfixed area");
+					equal($("#" + id + "_headers_fixed").find('>colgroup>col').width(),
+											120,
+											"Test width of header container of the fixed part");
+					equal($("#" + id).width(), w, "Test width of the unfixed body containers");
+					equal($("#" + id + "_headers").width(), w, "Test width of the unfixed header containers");
+					ok($("#" + id + "_horizontalScrollContainer").find(">div").width() === w, "Test width of the horizontal scrollbar");
+					start();
+					$("#" + id).remove();
+				}, 100);
+			});
+
+			// Bug 223662 - Test if cont virtualization with post-fixed cols applied padding to the last cell
+			test("Test bug 223662", function () {
+				var gridId = "grid1_lcp", grid = $("<table></table>").attr("id", gridId).appendTo(document.body),
+					allRows, i, expectedWidth, cell;
+				grid.igGrid({
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "ProductID", key: "ProductID", dataType: "number" },
+						{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number" },
+						{ headerText: "Product Description", key: "ProductDescription", dataType: "string" },
+						{ headerText: "Product Description2", key: "ProductDescription2", dataType: "string" },
+						{ headerText: "Unit Price", key: "UnitPrice", dataType: "string" },
+						{ headerText: "Seller", key: "Seller", dataType: "string" },
+						{ headerText: "Country", key: "Country", dataType: "string" },
+						{ headerText: "Position", key: "Position", dataType: "string" }
+					],
+					primaryKey: "ProductID",
+					dataSource: $.extend(true, [], namedData),
+					width: "100%",
+					height: "300px",
+					rowVirtualization: true,
+					defaultColumnWidth: "300px",
+					virtualizationMode: "continuous",
+					dataRendered: function () {
+						grid.igGridColumnFixing("fixColumn", "UnitsInStock", false);
+					},
+					features: [
+						{
+							name: "ColumnFixing"
+						}
+					]
+				});
+				allRows = grid.find("tr");
+				expectedWidth = grid.data("igGrid")._scrollbarWidthResolved;
+				for (i = 0; i < allRows.length; i++) {
+					cell = allRows.eq(i).children("td:last");
+					// assume symetrical
+					equal(
+						parseInt(cell.css("padding-right"), 10),
+						expectedWidth + parseInt(cell.css("padding-left"), 10),
+						"The last cell has the proper padding-right"
+					);
+				}
+				grid.igGrid("destroy").remove();
+			});
+
+			function testVirtualRows(gridId, startIndex, endIndex, comment) {
+				var $vContainer = $('#' + gridId + '_virtualContainer'),
+						dsRow, sInd,
+						$rowTBody = $vContainer.find('>tbody>tr:nth-child(2)'),
+						$fixedTBody, $unfixedTBody,
+						testObj = { index: -1, message: "Test row data in fixed and unfixed area. " },
+						firstFixedColumn,
+						firstUnfixedColumn,
+						i, count, $fixedRows, $unfixedRows;
+				$fixedTBody = $rowTBody.find('td:nth-child(1) tbody');
+				$unfixedTBody = $rowTBody.find('td:nth-child(2) tbody');
+				$fixedRows = $fixedTBody.find('tr');
+				$unfixedRows = $unfixedTBody.find('tr');
+				count = $fixedRows.length;
+				if (endIndex !== null && endIndex !== undefined && endIndex >= 0) {
+					sInd = (endIndex - count);
+				} else {
+					sInd = startIndex;
+				}
+				firstFixedColumn = _fixedColumns[0].key;
+				firstUnfixedColumn = _unfixedColumns[0].key;
+				for (i = 0; i < count; i++) {
+					dsRow = namedData[sInd + i];
+					if ($fixedRows.eq(i).find('td:nth-child(1)').text() !== String(dsRow[firstFixedColumn])) {
+						testObj.index = i;
+						testObj.message += "Test in fixed area failed for row with data index " + (sInd + i) + ".";
+						testObj.message += " " + $fixedRows.eq(i).find('td:nth-child(1)').text() + ' is not equal to ' + dsRow.UnitsInStock + ".";
+						break;
+					}
+					if ($unfixedRows.eq(i).find('td:nth-child(1)').text() !== String(dsRow[firstUnfixedColumn])) {
+						testObj.index = i;
+						testObj.message += "Test in unfixed area failed for row with data index " + (sInd + i) + ".";;
+						testObj.message += " " + $fixedRows.eq(i).find('td:nth-child(1)').text() + ' is not equal to ' + dsRow.UnitsInStock + ".";
+						break;
+					}
+				}
+				ok(testObj.index === -1, comment + testObj.message);
+			}
+		});
+	</script>
+</head>
+<body>
+	<div style="float: right; width: 400px; overflow: auto;">
+		<h1 id="qunit-header">Test results</h1>
+		<h2 id="qunit-banner"></h2>
+		<h2 id="qunit-userAgent"></h2>
+		<ol id="qunit-tests"></ol>
+	</div>
+	<div style="float: left;">
+		<h2>Row Virtualization: Fixed</h2>
+		<p>Flat Grid - Column Fixing with fixed row virtualization</p>
+		<table id="grid1"></table>
+
+		<h2>RowVirtualization: Continuous</h2>
+		<p>Flat Grid - Column Fixing with continuous row virtualization</p>
+		<table id="grid2"></table>
+		<h2>RowVirtualization: Continuous - Fixing direction: right</h2>
+		<table id="grid3"></table>
+	</div>
+</body>
+</html>

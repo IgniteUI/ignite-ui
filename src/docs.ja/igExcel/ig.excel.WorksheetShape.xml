@@ -1,0 +1,375 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.WorksheetShape" version="">
+  <overview>
+    <description>ワークシートのすべての形状（アトミックまたは複合）の抽象基本クラス。</description>
+    <remarks><![CDATA[<p class="body">
+    アトミック形状は、画像、ポリゴン、またはテキストなどの単一の形状エンティティです。
+    複合形状は形状のグループで、<a href="ig.excel.WorksheetShapeGroup.html">WorksheetShapeGroup</a> インスタンスによって表されます。
+    </p>
+    <p class="body">
+    現在、すべての形状情報（形状の回転など）はカスタマイズできません。ただし、往復させる目的のため、形状は Excel ファイルから読み込むと、この情報は形状で保持されます。サポートされていないデータについての詳細は、<a href="ig.excel.WorksheetShape.html#methods:clearUnknownData">WorksheetShape.clearUnknownData</a> を参照してください。
+    </p>]]></remarks>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="bottomRightCornerCell" overloadId="0">
+      <description>形状の右下角の置かれるセルを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    このアンカー セルは、<a href="ig.excel.WorksheetShape.html#methods:topLeftCornerCell.0">WorksheetShape.topLeftCornerCell</a> と共に、形状がワークシートに配置される場所を決定します。さらに、<a href="ig.excel.WorksheetShape.html#methods:bottomRightCornerPosition.0">WorksheetShape.bottomRightCornerPosition</a> および <a href="ig.excel.WorksheetShape.html#methods:topLeftCornerPosition.0">WorksheetShape.topLeftCornerPosition</a> プロパティによって、形状の位置の詳細な制御ができます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetShape" method="bottomRightCornerPosition" overloadId="0" />
+        <seealso type="ig.excel.WorksheetShape" method="topLeftCornerCell" overloadId="0" />
+        <seealso type="ig.excel.WorksheetShape" method="topLeftCornerPosition" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">指定した値は、ワークシートがこの形状のワークシートと同じではないセルです。</exception>
+        <exception name="ig.ArgumentNullException">指定した値は null で、この形状はすでにワークシートまたはグループに存在します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorksheetCell">形状の右下角の置かれるセル。</returns>
+    </method>
+    <method name="bottomRightCornerCell" overloadId="1">
+      <description>形状の右下角の置かれるセルを設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    このアンカー セルは、<a href="ig.excel.WorksheetShape.html#methods:topLeftCornerCell.0">WorksheetShape.topLeftCornerCell</a> と共に、形状がワークシートに配置される場所を決定します。さらに、<a href="ig.excel.WorksheetShape.html#methods:bottomRightCornerPosition.0">WorksheetShape.bottomRightCornerPosition</a> および <a href="ig.excel.WorksheetShape.html#methods:topLeftCornerPosition.0">WorksheetShape.topLeftCornerPosition</a> プロパティによって、形状の位置の詳細な制御ができます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetShape" method="bottomRightCornerPosition" overloadId="0" />
+        <seealso type="ig.excel.WorksheetShape" method="topLeftCornerCell" overloadId="0" />
+        <seealso type="ig.excel.WorksheetShape" method="topLeftCornerPosition" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">指定した値は、ワークシートがこの形状のワークシートと同じではないセルです。</exception>
+        <exception name="ig.ArgumentNullException">指定した値は null で、この形状はすでにワークシートまたはグループに存在します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.WorksheetCell" optional="false">
+      </param>
+      <returns returnType="ig.excel.WorksheetCell">形状の右下角の置かれるセル。</returns>
+    </method>
+    <method name="bottomRightCornerPosition" overloadId="0">
+      <description><![CDATA[パーセントで表される、形状の右下隅の <a href="ig.excel.WorksheetShape.html#methods:bottomRightCornerCell.0">WorksheetShape.bottomRightCornerCell</a> での位置。]]></description>
+      <remarks><![CDATA[<p class="body">
+    これらのパーセントは、セルの左上角から開始するセルの関連する寸法の距離として表されます。たとえば、(0.0, 0.0) はセルの左上角を表し、(100.0, 100.0) はセルの右下角を表します。(50.0, 10.0) は、水平方向にセンタリングされ、上から 10% 下に移動されたセルの位置を表します。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetShape" method="bottomRightCornerCell" overloadId="0" />
+        <seealso type="ig.excel.WorksheetShape" method="topLeftCornerCell" overloadId="0" />
+        <seealso type="ig.excel.WorksheetShape" method="topLeftCornerPosition" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">指定した値の座標は 0.0 から 100.0 の範囲の外です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="object">形状の右下角の右下角セルの位置。 これは、'x' および 'y' プロパティで数値があるオブジェクトです。</returns>
+    </method>
+    <method name="bottomRightCornerPosition" overloadId="1">
+      <description><![CDATA[パーセントで表される、形状の右下隅の <a href="ig.excel.WorksheetShape.html#methods:bottomRightCornerCell.0">WorksheetShape.bottomRightCornerCell</a> での位置。]]></description>
+      <remarks><![CDATA[<p class="body">
+    これらのパーセントは、セルの左上角から開始するセルの関連する寸法の距離として表されます。たとえば、(0.0, 0.0) はセルの左上角を表し、(100.0, 100.0) はセルの右下角を表します。(50.0, 10.0) は、水平方向にセンタリングされ、上から 10% 下に移動されたセルの位置を表します。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetShape" method="bottomRightCornerCell" overloadId="0" />
+        <seealso type="ig.excel.WorksheetShape" method="topLeftCornerCell" overloadId="0" />
+        <seealso type="ig.excel.WorksheetShape" method="topLeftCornerPosition" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">指定した値の座標は 0.0 から 100.0 の範囲の外です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="object" optional="false">これは、'x' および 'y' プロパティで数値があるオブジェクトです。例: { x: 1, y: 2 }。</param>
+      <returns returnType="object">形状の右下角の右下角セルの位置。これは、'x' および 'y' プロパティで数値があるオブジェクトです。</returns>
+    </method>
+    <method name="clearUnknownData">
+      <description>解析された Excel ファイルからのリードインであったキャッシュされた不明な形状データをクリアします。</description>
+      <remarks><![CDATA[<p class="body">
+    このメソッドは、すべての形状情報がサポートされカスタマイズ可能であるまで必要になるだけです。
+    すべての形状データが制御可能となった後、このメソッドは不要になります。現在、すべてのサポートされていないデータは、往復の目的のために形状で保存されます。たとえば、複雑でサポートされていない形状を持つ Excel ファイルが <a href="ig.excel.Workbook.html">Workbook</a> インスタンスに読み込みされると、一部のセル値は変更され、同じファイルに保存され、複雑な形状はワークブックに存在します。ただし、保存される前に読み込みされた形状が変更される必要がある場合、このメソッドによって、すべてのサポートされるデータを保持しながら、サポートされていないデータを削除できます。
+    </p>
+    <p class="note">
+    <B>注:</B>  このメソッドはサポートされていないデータのみをクリアします。製品の将来のバージョンでは、より多くの形状データがサポートされ、このメソッドは形状に異なる影響を及ぼし、最終的にすべてのデータがサポートされ、このメソッドは形状に影響を持たなくなります。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[このメソッドは、<a href="ig.excel.UnknownShape.html">UnknownShape</a> インスタンスで呼び出されます。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="createPredefinedShape" isStatic="true" overloadId="0">
+      <description>Microsoft Excel で定義済みの図形を作成します。</description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[shapeType が <a href="ig.excel.PredefinedShapeType.html">PredefinedShapeType</a> 列挙体で定義されていないです。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="shapeType" type="ig.excel.PredefinedShapeType" optional="false">作成する図形のタイプ。</param>
+      <returns returnType="ig.excel.WorksheetShape"><![CDATA[定義済みの図形を表す、<a href="ig.excel.WorksheetShape.html">WorksheetShape</a> から派生したインスタンス。]]></returns>
+    </method>
+    <method name="fill" overloadId="0">
+      <description>形状の背景に使用する塗りつぶしを取得します。</description>
+      <remarks><![CDATA[<p class="note">
+    <b>注:</b> コネクタやグループなどの一部の形状には塗りつぶしセットがありません。これらの形状に関しては、ワークブックの保存時にこのプロパティの値は無視され、失われます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.ShapeFill" method="fromColor" />
+        <seealso type="ig.excel.ShapeFillSolid" />
+        <seealso type="ig.excel.WorksheetShape" method="outline" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.ShapeFill"><![CDATA[形状の塗りつぶしを説明する <a href="ig.excel.ShapeFill.html">ShapeFill</a> 派生インスタンス、または塗りつぶしがない場合は null。]]></returns>
+    </method>
+    <method name="fill" overloadId="1">
+      <description>形状の背景に使用する塗りつぶしを設定します。</description>
+      <remarks><![CDATA[<p class="note">
+    <b>注:</b> コネクタやグループなどの一部の形状には塗りつぶしセットがありません。これらの形状に関しては、ワークブックの保存時にこのプロパティの値は無視され、失われます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.ShapeFill" method="fromColor" />
+        <seealso type="ig.excel.ShapeFillSolid" />
+        <seealso type="ig.excel.WorksheetShape" method="outline" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.ShapeFill" optional="false">
+      </param>
+      <returns returnType="ig.excel.ShapeFill"><![CDATA[形状の塗りつぶしを説明する <a href="ig.excel.ShapeFill.html">ShapeFill</a> 派生インスタンス、または塗りつぶしがない場合は null。]]></returns>
+    </method>
+    <method name="flippedHorizontally" overloadId="0">
+      <description>図形が垂直方向の中央線に沿って水平に反転しているかどうかを示す値を取得または設定します。</description>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[値は True に設定され、<a href="ig.excel.WorksheetChart.html">WorksheetChart</a> のように、この図形は反転または回転を許可しません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="flippedHorizontally" overloadId="1">
+      <description>図形が垂直方向の中央線に沿って水平に反転しているかどうかを示す値を設定します。</description>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[値は True に設定され、<a href="ig.excel.WorksheetChart.html">WorksheetChart</a> のように、この図形は反転または回転を許可しません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+    </method>
+    <method name="flippedVertically" overloadId="0">
+      <description>図形が水平方向の中央線に沿って垂直に反転しているかどうかを示す値を取得します。</description>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[値は True に設定され、<a href="ig.excel.WorksheetChart.html">WorksheetChart</a> のように、この図形は反転または回転を許可しません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="flippedVertically" overloadId="1">
+      <description>図形が水平方向の中央線に沿って垂直に反転しているかどうかを示す値を設定します。</description>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[値は True に設定され、<a href="ig.excel.WorksheetChart.html">WorksheetChart</a> のように、この図形は反転または回転を許可しません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+    </method>
+    <method name="getBoundsInTwips" overloadId="0">
+      <description>形状の境界を{\f9 トゥイップで取得します（ポイントの 1/20）。</description>
+      <remarks><![CDATA[<p class="body">
+    このメソッドによって返される境界は、ワークシートの現在の構成に限って有効です。
+    形状の前または形状内の行または列のサイズが変更されると、これらの境界は形状の位置を反映しません。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetShape" method="setBoundsInTwips" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[<a href="ig.excel.WorksheetShape.html#methods:topLeftCornerCell.0">WorksheetShape.topLeftCornerCell</a> または <a href="ig.excel.WorksheetShape.html#methods:bottomRightCornerCell.0">WorksheetShape.bottomRightCornerCell</a> は null で、この場合は形状には境界がありません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="object">ワークシートの形状の境界。 数値を持つ 'x'、'y'、'width'、'height'、'left'、'top'、'right'、および 'bottom' プロパティがあるオブジェクトです。</returns>
+    </method>
+    <method name="getBoundsInTwips" overloadId="1">
+      <description>形状の境界を{\f9 トゥイップで取得します（ポイントの 1/20）。</description>
+      <remarks><![CDATA[<p class="body">
+    このメソッドによって返される境界は、ワークシートの現在の構成に限って有効です。
+    形状の前または形状内の行または列のサイズが変更されると、これらの境界は形状の位置を反映しません。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetShape" method="setBoundsInTwips" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[<a href="ig.excel.WorksheetShape.html#methods:topLeftCornerCell.0">WorksheetShape.topLeftCornerCell</a> または <a href="ig.excel.WorksheetShape.html#methods:bottomRightCornerCell.0">WorksheetShape.bottomRightCornerCell</a> は null で、この場合は形状には境界がありません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="options" type="ig.excel.PositioningOptions" optional="false">図形の境界線を取得するときに使用するオプション。</param>
+      <returns returnType="object">ワークシートの形状の境界。 数値を持つ 'x'、'y'、'width'、'height'、'left'、'top'、'right'、および 'bottom' プロパティがあるオブジェクトです。</returns>
+    </method>
+    <method name="outline" overloadId="0">
+      <description>形状に使用するアウトラインを取得または取得します。</description>
+      <remarks><![CDATA[<p class="note">
+    <b>注:</b> コメントやグループなどの一部の形状にはアウトライン セットがありません。これらの形状に関しては、ワークブックの保存時にこのプロパティの値は無視され、失われます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.ShapeOutline" method="fromColorInfo" />
+        <seealso type="ig.excel.ShapeOutlineSolid" />
+        <seealso type="ig.excel.WorksheetShape" method="fill" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.ShapeOutline"><![CDATA[形状のアウトラインを説明する <a href="ig.excel.ShapeOutline.html">ShapeOutline</a> 派生インスタンス、またはアウトラインがない場合は null。]]></returns>
+    </method>
+    <method name="outline" overloadId="1">
+      <description>形状に使用するアウトラインを設定します。</description>
+      <remarks><![CDATA[<p class="note">
+    <b>注:</b> コメントやグループなどの一部の形状にはアウトライン セットがありません。これらの形状に関しては、ワークブックの保存時にこのプロパティの値は無視され、失われます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.ShapeOutline" method="fromColorInfo" />
+        <seealso type="ig.excel.ShapeOutlineSolid" />
+        <seealso type="ig.excel.WorksheetShape" method="fill" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.ShapeOutline" optional="false">
+      </param>
+      <returns returnType="ig.excel.ShapeOutline"><![CDATA[形状のアウトラインを説明する <a href="ig.excel.ShapeOutline.html">ShapeOutline</a> 派生インスタンス、またはアウトラインがない場合は null。]]></returns>
+    </method>
+    <method name="positioningMode" overloadId="0">
+      <description>形状の前または形状内のセルのサイズが変更される時に Excel で形状が再配置される方法を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    この値は <a href="ig.excel.WorksheetShapeGroup.html">WorksheetShapeGroup</a> に含まれる形状のために保存されず、親グループからの配置モードを継承します。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[指定された値は、<a href="ig.excel.ShapePositioningMode.html">ShapePositioningMode</a> 列挙体で定義されません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.ShapePositioningMode">形状の前または形状内のセルのサイズが変更される時に Excel で形状が再配置される方法。</returns>
+    </method>
+    <method name="positioningMode" overloadId="1">
+      <description>形状の前または形状内のセルのサイズが変更される時に Excel で形状が再配置される方法を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    この値は <a href="ig.excel.WorksheetShapeGroup.html">WorksheetShapeGroup</a> に含まれる形状のために保存されず、親グループからの配置モードを継承します。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[指定された値は、<a href="ig.excel.ShapePositioningMode.html">ShapePositioningMode</a> 列挙体で定義されません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.ShapePositioningMode" optional="false">
+      </param>
+      <returns returnType="ig.excel.ShapePositioningMode">形状の前または形状内のセルのサイズが変更される時に Excel で形状が再配置される方法。</returns>
+    </method>
+    <method name="setBoundsInTwips" overloadId="0">
+      <description>形状の境界をトゥイップで設定します（ポイントの　1/20）。</description>
+      <remarks><![CDATA[<p class="body">
+    形状は指定した境界に限って配置され、ワークシートは現在の構成で維持されます。
+    図形の <a href="ig.excel.WorksheetShape.html#methods:positioningMode.0">WorksheetShape.positioningMode</a> に基づいて、形状の行または列のサイズが変更される場合、境界線を変更する可能性があります。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">ワークシートは null です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="worksheet" type="ig.excel.Worksheet" optional="false">形状が配置されるワークシート。</param>
+      <param name="bounds" type="object" optional="false">形状が配置される新しい境界。 数値を持つ 'x'、'y'、'width'、および 'height'、または 'left'、'top'、'right'、および 'bottom' プロパティがあるオブジェクトです。例: { x: 1, y: 2, width: 100, height: 200 }。 </param>
+    </method>
+    <method name="setBoundsInTwips" overloadId="1">
+      <description>形状の境界をトゥイップで設定します（ポイントの　1/20）。</description>
+      <remarks><![CDATA[<p class="body">
+    形状は指定した境界に限って配置され、ワークシートは現在の構成で維持されます。
+    図形の <a href="ig.excel.WorksheetShape.html#methods:positioningMode.0">WorksheetShape.positioningMode</a> に基づいて、形状の行または列のサイズが変更される場合、境界線を変更する可能性があります。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">ワークシートは null です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="worksheet" type="ig.excel.Worksheet" optional="false">形状が配置されるワークシート。</param>
+      <param name="bounds" type="object" optional="false">形状が配置される新しい境界。 数値を持つ 'x'、'y'、'width'、および 'height'、または 'left'、'top'、'right'、および 'bottom' プロパティがあるオブジェクトです。例: { x: 1, y: 2, width: 100, height: 200 }。 </param>
+      <param name="options" type="ig.excel.PositioningOptions" optional="false">図形の境界線を設定するときに使用するオプション。</param>
+    </method>
+    <method name="topLeftCornerCell" overloadId="0">
+      <description>形状の左上角の置かれるセルを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    このアンカー セルは、<a href="ig.excel.WorksheetShape.html#methods:bottomRightCornerCell.0">WorksheetShape.bottomRightCornerCell</a> と共に、形状がワークシートに配置される場所を決定します。さらに、<a href="ig.excel.WorksheetShape.html#methods:bottomRightCornerPosition.0">WorksheetShape.bottomRightCornerPosition</a> および <a href="ig.excel.WorksheetShape.html#methods:topLeftCornerPosition.0">WorksheetShape.topLeftCornerPosition</a> プロパティによって、形状の位置の詳細な制御ができます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetShape" method="bottomRightCornerCell" overloadId="0" />
+        <seealso type="ig.excel.WorksheetShape" method="bottomRightCornerPosition" overloadId="0" />
+        <seealso type="ig.excel.WorksheetShape" method="topLeftCornerPosition" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">指定した値は、ワークシートがこの形状のワークシートと同じではないセルです。</exception>
+        <exception name="ig.ArgumentNullException">指定した値は null で、この形状はすでにワークシートまたはグループに存在します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorksheetCell">形状の左上角の置かれるセル。</returns>
+    </method>
+    <method name="topLeftCornerCell" overloadId="1">
+      <description>形状の左上角の置かれるセルを設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    このアンカー セルは、<a href="ig.excel.WorksheetShape.html#methods:bottomRightCornerCell.0">WorksheetShape.bottomRightCornerCell</a> と共に、形状がワークシートに配置される場所を決定します。さらに、<a href="ig.excel.WorksheetShape.html#methods:bottomRightCornerPosition.0">WorksheetShape.bottomRightCornerPosition</a> および <a href="ig.excel.WorksheetShape.html#methods:topLeftCornerPosition.0">WorksheetShape.topLeftCornerPosition</a> プロパティによって、形状の位置の詳細な制御ができます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetShape" method="bottomRightCornerCell" overloadId="0" />
+        <seealso type="ig.excel.WorksheetShape" method="bottomRightCornerPosition" overloadId="0" />
+        <seealso type="ig.excel.WorksheetShape" method="topLeftCornerPosition" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">指定した値は、ワークシートがこの形状のワークシートと同じではないセルです。</exception>
+        <exception name="ig.ArgumentNullException">指定した値は null で、この形状はすでにワークシートまたはグループに存在します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.WorksheetCell" optional="false">
+      </param>
+      <returns returnType="ig.excel.WorksheetCell">形状の左上角の置かれるセル。</returns>
+    </method>
+    <method name="topLeftCornerPosition" overloadId="0">
+      <description><![CDATA[パーセントで表される、形状の右下隅の <a href="ig.excel.WorksheetShape.html#methods:topLeftCornerCell.0">WorksheetShape.topLeftCornerCell</a> での位置。]]></description>
+      <remarks><![CDATA[<p class="body">
+    これらのパーセントは、セルの左上角から開始するセルの関連する寸法の距離として表されます。たとえば、(0.0, 0.0) はセルの左上角を表し、(100.0, 100.0) はセルの右下角を表します。(50.0, 10.0) は、水平方向にセンタリングされ、上から 10% 下に移動されたセルの位置を表します。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetShape" method="bottomRightCornerCell" overloadId="0" />
+        <seealso type="ig.excel.WorksheetShape" method="bottomRightCornerPosition" overloadId="0" />
+        <seealso type="ig.excel.WorksheetShape" method="topLeftCornerCell" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">指定した値の座標は 0.0 から 100.0 の範囲の外です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="object">形状の左上角の左上角セルの位置。 これは、'x' および 'y' プロパティで数値があるオブジェクトです。 </returns>
+    </method>
+    <method name="topLeftCornerPosition" overloadId="1">
+      <description><![CDATA[パーセントで表される、形状の右下隅の <a href="ig.excel.WorksheetShape.html#methods:topLeftCornerCell.0">WorksheetShape.topLeftCornerCell</a> での位置を設定します。]]></description>
+      <remarks><![CDATA[<p class="body">
+    これらのパーセントは、セルの左上角から開始するセルの関連する寸法の距離として表されます。たとえば、(0.0, 0.0) はセルの左上角を表し、(100.0, 100.0) はセルの右下角を表します。(50.0, 10.0) は、水平方向にセンタリングされ、上から 10% 下に移動されたセルの位置を表します。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetShape" method="bottomRightCornerCell" overloadId="0" />
+        <seealso type="ig.excel.WorksheetShape" method="bottomRightCornerPosition" overloadId="0" />
+        <seealso type="ig.excel.WorksheetShape" method="topLeftCornerCell" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">指定した値の座標は 0.0 から 100.0 の範囲の外です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="object" optional="false">これは、'x' および 'y' プロパティで数値があるオブジェクトです。例: { x: 1, y: 2 }。</param>
+      <returns returnType="object">形状の左上角の左上角セルの位置。これは、'x' および 'y' プロパティで数値があるオブジェクトです。</returns>
+    </method>
+    <method name="visible" overloadId="0">
+      <description>ワークシートに形状が表示されるかどうかを示す値を取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">ワークシートに形状が表示されるかどうかを示す値です。</returns>
+    </method>
+    <method name="visible" overloadId="1">
+      <description>ワークシートに形状が表示されるかどうかを示す値を設定します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+      <returns returnType="boolean">ワークシートに形状が表示されるかどうかを示す値です。</returns>
+    </method>
+    <method name="worksheet">
+      <description>形状が置かれるワークシートを取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.Worksheet">形状が置かれるワークシート。</returns>
+    </method>
+  </methods>
+</class>

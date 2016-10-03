@@ -1,0 +1,352 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<widget name="ui.igBaseChart" version="16.2.20162.105">
+  <overview>
+    <description>
+      This is the base widget for igSparkline, igFunnelChart, and igDoughnutChart. It contains options, methods, events, and CSS classes implemented by the derived widgets. It must be inherited and when using igBaseChart example code, you should replace igBaseChart with the actual chart widget used.
+    </description>
+    <screenshot src="images/clear.png" />
+    <codeSamples><![CDATA[ 
+    // See specific members for more details or see derived widgets: igSparkline, 
+    // igFunnelChart, or igDoughnutChart for implementation overview.   
+    ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <options>
+    <option name="dataSource" type="object" defValue="null">
+      <description>Gets sets a valid data source.<![CDATA[<br/>]]>				That can be instance of array or primitives, array of objects, instance of $.ig.DataSource, or any other data accepted by $.ig.DataSource.<![CDATA[<br/>]]>				Note: if it is set to string and "dataSourceType" option is not set, then $.ig.JSONPDataSource is used.</description>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igBaseChart({
+    dataSource : data
+});
+ 
+//Get
+var data = $(".selector").igBaseChart("option", "dataSource");
+
+//Set
+$(".selector").igBaseChart("option", "dataSource", data);
+
+      ]]></codeSamples>
+    </option>
+    <option name="dataSourceType" type="string" defValue="null">
+      <description>Gets sets data source type (such as "json", "xml", etc). Please refer to the documentation of $.ig.DataSource and its type property.</description>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igBaseChart({
+    dataSourceType : "json"
+});
+ 
+//Get
+var type = $(".selector").igBaseChart("option", "dataSourceType");
+
+//Set
+$(".selector").igBaseChart("option", "dataSourceType", "json");
+      
+      ]]></codeSamples>
+    </option>
+    <option name="dataSourceUrl" type="string" defValue="null">
+      <description>Gets sets url which is used for sending JSON on request for remote data.</description>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igBaseChart({
+    dataSourceUrl : "http://myhost/data"
+});
+ 
+//Get
+var url = $(".selector").igBaseChart("option", "dataSourceUrl");
+
+//Set
+$(".selector").igBaseChart("option", "http://myhost/data");
+   ]]></codeSamples>
+    </option>
+    <option name="height" type="number" defValue="null">
+      <description>The height of the chart.</description>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igBaseChart({
+    height : 500
+});
+ 
+//Get
+var height = $(".selector").igBaseChart("option", "height");
+ 
+//Set
+$(".selector").igBaseChart("option", "height", 500);       ]]></codeSamples>
+    </option>
+    <option name="maxRecCount" type="number" defValue="null">
+      <description>Gets sets maximum number of displayed records in chart.</description>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igBaseChart({
+    maxRecCount : 100
+});
+ 
+//Get
+var count = $(".selector").igBaseChart("option", "maxRecCount");
+ 
+//Set
+$(".selector").igBaseChart("option", "maxRecCount", 100);        ]]></codeSamples>
+    </option>
+    <option name="responseDataKey" type="string" defValue="null">
+      <description>See $.ig.DataSource. This is basically the property in the responses where data records are held, if the response is wrapped.</description>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igBaseChart({
+    responseDataKey : "d.results"
+});
+ 
+//Get
+var key = $(".selector").igBaseChart("option", "responseDataKey");
+ 
+//Set
+$(".selector").igBaseChart("option", "responseDataKey", "d.results");      ]]></codeSamples>
+    </option>
+    <option name="responseTotalRecCountKey" type="string" defValue="null">
+      <description>See $.ig.DataSource. property in the response specifying the total number of records on the server.</description>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igBaseChart({
+    responseTotalRecCountKey : "total"
+});
+ 
+//Get
+var key = $(".selector").igBaseChart("option", "responseTotalRecCountKey");
+ 
+//Set
+$(".selector").igBaseChart("option", "responseTotalRecCountKey", "total");      ]]></codeSamples>
+    </option>
+    <option name="tooltipTemplate" type="string" defValue="null">
+      <description>Gets sets template for tooltip associated with chart item.<![CDATA[<br/>]]>				Example: "Value: $(ValueMemberPathInDataSource)".</description>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igBaseChart({
+    tooltipTemplate : "High: ${High}"
+});
+ 
+//Get
+var template = $(".selector").igBaseChart("option", "tooltipTemplate");
+ 
+//Set
+$(".selector").igBaseChart("option", "tooltipTemplate", "High: ${High}");      ]]></codeSamples>
+    </option>
+    <option name="width" type="number" defValue="null">
+      <description>The width of the chart.</description>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igBaseChart({
+    width : 500
+});
+ 
+//Get
+var width = $(".selector").igBaseChart("option", "width");
+ 
+//Set
+$(".selector").igBaseChart("option", "width", 500);  
+]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="dataBinding" cancel="true">
+      <description>Event which is raised before data binding.<![CDATA[<br/>]]>				Return false in order to cancel data binding.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.dataSource to obtain reference to instance of $.ig.DataSource.</description>
+      <codeSamples><![CDATA[ 
+//Delegate
+$(document).delegate(".selector", "igbasechartdatabinding", function (evt, ui) {
+    // Get reference to igBaseChart.
+    ui.owner;
+    
+    // Get reference to instance of $.ig.DataSource.
+    ui.dataSource;
+});
+ 
+//Initialize
+$(".selector").igBaseChart({
+    dataBinding: function(evt, ui) {...}
+});
+      ]]></codeSamples>
+    </event>
+    <event name="dataBound" cancel="false">
+      <description>Event which is raised after data binding.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.data to obtain reference to array actual data which is displayed by chart.<![CDATA[<br/>]]>				Use ui.dataSource to obtain reference to instance of $.ig.DataSource.</description>
+      <codeSamples><![CDATA[ 
+//Delegate
+$(document).delegate(".selector", "igbasechartdatabound", function (evt, ui) {
+    // Get reference to igBaseChart.
+    ui.owner;
+    
+    // Get reference to igBaseChart's array data.
+    ui.data;
+    
+    // Get reference to instance of $.ig.DataSource.
+    ui.dataSource;
+});
+ 
+//Initialize
+$(".selector").igBaseChart({
+    dataBound: function(evt, ui) {...}
+});      ]]></codeSamples>
+    </event>
+    <event name="hideTooltip" cancel="true">
+      <description>Event which is raised before tooltip is hidden.<![CDATA[<br/>]]>				Return false in order to cancel hiding and keep tooltip visible.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.item to obtain reference to item.<![CDATA[<br/>]]>				Use ui.element to obtain reference to jquery object which represents tooltip or value of ui.element from last updateTooltip event. Value of that member can be replaced by custom element.</description>
+      <codeSamples><![CDATA[ 
+//Delegate
+$(document).delegate(".selector", "igbasecharthidetooltip", function (evt, ui) {
+    // Get reference to igBaseChart.
+    ui.owner;
+    
+    // Get reference to the data object.
+    ui.item;
+    
+    // Get or set the jQuery object representing the tooltip.
+    ui.element;
+});
+ 
+//Initialize
+$(".selector").igBaseChart({
+    hideTooltip: function(evt, ui) {...}
+});      ]]></codeSamples>
+    </event>
+    <event name="updateTooltip" cancel="true">
+      <description>Event which is raised before tooltip is updated.<![CDATA[<br/>]]>				Return false in order to cancel updating and hide tooltip.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.text to obtain html of tooltip. Value of that member can be modified. If modified value is null or empty string, then current content of tooltip keeps old value.<![CDATA[<br/>]]>				Use ui.item to obtain reference to item. Value of that member can be modified or replaced by custom item.<![CDATA[<br/>]]>				Use ui.x to obtain left position of tooltip in pixels relative to widget. Value of that member can be modified.<![CDATA[<br/>]]>				Use ui.y to obtain top position of tooltip in pixels relative to widget. Value of that member can be modified.<![CDATA[<br/>]]>				Use ui.element to obtain reference to jquery object which represents tooltip. Value of that member can be replaced by custom element.</description>
+      <codeSamples><![CDATA[ 
+//Delegate
+$(document).delegate(".selector", "igbasechartupdatetooltip", function (evt, ui) {
+    // Get reference to igBaseChart.
+    ui.owner;
+    
+    // Get or set the tooltip HTML.
+    ui.text;
+    
+    // Get reference to the data object.
+    ui.item;
+    
+    // Get or set the tooltip's left position relative to the widget in pixels.
+    ui.x;
+    
+    // Get or set the tooltip's top position relative to the widget in pixels.
+    ui.y;
+    
+    // Get or set the jQuery object representing the tooltip.
+    ui.element;
+});
+ 
+//Initialize
+$(".selector").igBaseChart({
+    updateTooltip: function(evt, ui) {...}
+});      ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="tooltip" value="ui-widget-content ui-corner-all">Get the class applied to the tooltip element.</class>
+    <class name="unsupportedBrowserClass" value="ui-html5-non-html5-supported-message ui-helper-clearfix ui-html5-non-html5">Get the class applied to main element, shown when the chart is opened in a non HTML5 compatible browser.</class>
+  </classes>
+  <methods>
+    <method name="addItem">
+      <description>Adds a new item to the data source and notifies the chart.</description>
+      <codeSamples><![CDATA[ 
+$(".selector").igBaseChart("addItem", dataItem);
+      ]]></codeSamples>
+      <param name="item" type="object" optional="false">				The item that we want to add to the data source.</param>
+      <returns returnType="object">				Returns a reference to this chart.</returns>
+    </method>
+    <method name="chart">
+      <description>Get reference to chart object.</description>
+      <codeSamples><![CDATA[ 
+// Not intended for use with derived widget       
+var chart = $(".selector").igBaseChart("chart"); ]]></codeSamples>
+      <returns returnType="object">				Returns reference to chart.</returns>
+    </method>
+    <method name="dataBind">
+      <description>Binds data to the chart.</description>
+      <codeSamples><![CDATA[ 
+$(".selector").igBaseChart("dataBind");      ]]></codeSamples>
+    </method>
+    <method name="destroy">
+      <description>Destroys widget.</description>
+      <codeSamples><![CDATA[ 
+$(".selector").igBaseChart("destroy");        ]]></codeSamples>
+    </method>
+    <method name="findIndexOfItem">
+      <description>Find index of item within actual data used by chart.</description>
+      <codeSamples><![CDATA[ 
+var index = $(".selector").igBaseChart("findIndexOfItem", item);      ]]></codeSamples>
+      <param name="item" type="object" optional="false">				The reference to item.</param>
+      <returns returnType="number">				Returns -1 or index of item.</returns>
+    </method>
+    <method name="getData">
+      <description>Get reference of actual data used by chart.</description>
+      <codeSamples><![CDATA[ 
+var data = $(".selector").igBaseChart("getData");       ]]></codeSamples>
+      <returns returnType="array">				Returns null or reference to data.</returns>
+    </method>
+    <method name="getDataItem">
+      <description>Get item within actual data used by chart. That is similar to this.getData()[ index ].</description>
+      <codeSamples><![CDATA[ 
+var item = $(".selector").igBaseChart("getDataItem", 0);       ]]></codeSamples>
+      <param name="index" type="object" optional="false">				Index of data item.</param>
+      <returns returnType="object">				Returns null or reference to data item.</returns>
+    </method>
+    <method name="insertItem">
+      <description>Inserts a new item to the data source and notifies the chart.</description>
+      <codeSamples><![CDATA[ 
+var chart = $(".selector").igBaseChart("insertItem", item, 9);          
+      ]]></codeSamples>
+      <param name="item" type="object" optional="false">				the new item that we want to insert in the data source.</param>
+      <param name="index" type="number" optional="false">				The index in the data source where the new item will be inserted.</param>
+      <returns returnType="object">				Returns a reference to this chart.</returns>
+    </method>
+    <method name="notifyClearItems">
+      <description>Notifies the chart that the items have been cleared from an associated data source.<![CDATA[<br/>]]>It's not necessary to notify more than one target of a change if they share the same items source.</description>
+      <codeSamples><![CDATA[ 
+var chart = $(".selector").igBaseChart("notifyClearItems", dataSource);        ]]></codeSamples>
+      <param name="dataSource" type="object" optional="false">				The data source in which the change happened.</param>
+      <returns returnType="object">				Returns a reference to this chart.</returns>
+    </method>
+    <method name="notifyInsertItem">
+      <description>Notifies the target axis or series that an item has been inserted at the specified index in its data source.<![CDATA[<br/>]]>It's not necessary to notify more than one target of a change if they share the same items source.</description>
+      <codeSamples><![CDATA[ 
+var chart = $(".selector").igBaseChart("notifyInsertItem", dataSource, 9, newItem);         ]]></codeSamples>
+      <param name="dataSource" type="object" optional="false">				The data source in which the change happened.</param>
+      <param name="index" type="number" optional="false">				The index in the items source where the new item has been inserted.</param>
+      <param name="newItem" type="object" optional="false">				the new item that has been set in the collection.</param>
+      <returns returnType="object">				Returns a reference to this chart.</returns>
+    </method>
+    <method name="notifyRemoveItem">
+      <description>Notifies the target axis or series that an item has been removed from the specified index in its data source.<![CDATA[<br/>]]>It's not necessary to notify more than one target of a change if they share the same items source.</description>
+      <codeSamples><![CDATA[ 
+var chart = $(".selector").igBaseChart("notifyRemoveItem", dataSource, 0, oldItem);        ]]></codeSamples>
+      <param name="dataSource" type="object" optional="false">				The data source in which the change happened.</param>
+      <param name="index" type="number" optional="false">				The index in the items source from where the old item has been removed.</param>
+      <param name="oldItem" type="object" optional="false">				the old item that has been removed from the collection.</param>
+      <returns returnType="object">				Returns a reference to this chart.</returns>
+    </method>
+    <method name="notifySetItem">
+      <description>Notifies the chart that an item has been set in an associated data source.</description>
+      <codeSamples><![CDATA[ 
+var chart = $(".selector").igBaseChart("notifySetItem", dataSource, 0, newItem, oldItem);       ]]></codeSamples>
+      <param name="dataSource" type="object" optional="false">				The data source in which the change happened.</param>
+      <param name="index" type="number" optional="false">				The index in the items source that has been changed.</param>
+      <param name="newItem" type="object" optional="false">				the new item that has been set in the collection.</param>
+      <param name="oldItem" type="object" optional="false">				the old item that has been overwritten in the collection.</param>
+      <returns returnType="object">				Returns a reference to this chart.</returns>
+    </method>
+    <method name="removeItem">
+      <description>Deletes an item from the data source and notifies the chart.</description>
+      <codeSamples><![CDATA[ 
+var chart = $(".selector").igBaseChart("removeItem", 0);        ]]></codeSamples>
+      <param name="index" type="number" optional="false">				The index in the data source from where the item will be been removed.</param>
+      <returns returnType="object">				Returns a reference to this chart.</returns>
+    </method>
+    <method name="setItem">
+      <description>Updates an item in the data source and notifies the chart.</description>
+      <codeSamples><![CDATA[ 
+var chart = $(".selector").igBaseChart("setItem", 0, item);        ]]></codeSamples>
+      <param name="index" type="number" optional="false">				The index of the item in the data source that we want to change.</param>
+      <param name="item" type="object" optional="false">				The new item object that will be set in the data source.</param>
+      <returns returnType="object">				Returns a reference to this chart.</returns>
+    </method>
+  </methods>
+</widget>

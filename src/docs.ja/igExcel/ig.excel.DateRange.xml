@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.DateRange" version="">
+  <overview>
+    <description>
+      日付範囲を表します。
+    </description>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="end" type="ig.Date">
+      <description>日付範囲の最後 (より遅い日付)。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="start" type="ig.Date">
+      <description>日付範囲の先頭 (より早い日付)。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+  <methods>
+    <method name="ig.excel.DateRange" isConstructor="true">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+  </methods>
+</class>

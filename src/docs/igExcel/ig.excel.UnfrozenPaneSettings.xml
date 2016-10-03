@@ -1,0 +1,151 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.UnfrozenPaneSettings" version="">
+  <overview>
+    <description>Class which controls the way unfrozen panes are arranged and used for a worksheet.</description>
+    <remarks><![CDATA[<p class="note">
+    <B>Note:</B> Frozen and unfrozen panes cannot be used simultaneously, so depending whether the panes are 
+    frozen or unfrozen, these settings may not be used or saved.
+    </p>]]></remarks>
+    <seealsos>
+      <seealso type="ig.excel.DisplayOptions" method="panesAreFrozen" overloadId="0" />
+      <seealso type="ig.excel.FrozenPaneSettings" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="firstColumnInLeftPane" overloadId="0">
+      <description>Gets the first visible column in the left pane(s) of the worksheet.</description>
+      <remarks><![CDATA[<p class="body">
+    This affects the scroll position for the left pane(s) of the worksheet and is used regardless of whether or not the 
+    worksheet is split vertically.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[The assigned value is outside the valid column range (0 to one less than <a href="ig.excel.Workbook.html#options:maxExcelColumnCount">Workbook.maxExcelColumnCount</a> or 
+    <a href="ig.excel.Workbook.html#options:maxExcel2007ColumnCount">Workbook.maxExcel2007ColumnCount</a>, depending on the workbook's 
+    <a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a>).]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The zero-based index of the first visible column in the left pane(s).</returns>
+    </method>
+    <method name="firstColumnInLeftPane" overloadId="1">
+      <description>Sets the first visible column in the left pane(s) of the worksheet.</description>
+      <remarks><![CDATA[<p class="body">
+    This affects the scroll position for the left pane(s) of the worksheet and is used regardless of whether or not the 
+    worksheet is split vertically.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[The assigned value is outside the valid column range (0 to one less than <a href="ig.excel.Workbook.html#options:maxExcelColumnCount">Workbook.maxExcelColumnCount</a> or 
+    <a href="ig.excel.Workbook.html#options:maxExcel2007ColumnCount">Workbook.maxExcel2007ColumnCount</a>, depending on the workbook's 
+    <a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a>).]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">The zero-based index of the first visible column in the left pane(s).</returns>
+    </method>
+    <method name="firstRowInTopPane" overloadId="0">
+      <description>Gets the first visible row in the top pane(s) of the worksheet.</description>
+      <remarks><![CDATA[<p class="body">
+    This affects the scroll position for the top pane(s) of the worksheet and is used regardless of whether or not 
+    the worksheet is split horizontally.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[The assigned value is outside the valid row range (0 to one less than <a href="ig.excel.Workbook.html#options:maxExcelRowCount">Workbook.maxExcelRowCount</a> or 
+    <a href="ig.excel.Workbook.html#options:maxExcel2007RowCount">Workbook.maxExcel2007RowCount</a>, depending on the workbook's 
+    <a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a>).]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The zero-based index of the first visible row in the top pane(s).</returns>
+    </method>
+    <method name="firstRowInTopPane" overloadId="1">
+      <description>Sets the first visible row in the top pane(s) of the worksheet.</description>
+      <remarks><![CDATA[<p class="body">
+    This affects the scroll position for the top pane(s) of the worksheet and is used regardless of whether or not 
+    the worksheet is split horizontally.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[The assigned value is outside the valid row range (0 to one less than <a href="ig.excel.Workbook.html#options:maxExcelRowCount">Workbook.maxExcelRowCount</a> or 
+    <a href="ig.excel.Workbook.html#options:maxExcel2007RowCount">Workbook.maxExcel2007RowCount</a>, depending on the workbook's 
+    <a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a>).]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">The zero-based index of the first visible row in the top pane(s).</returns>
+    </method>
+    <method name="leftPaneWidth" overloadId="0">
+      <description>Gets the width of the left pane in twips (1/20th of a point).</description>
+      <remarks><![CDATA[<p class="body">
+    If this value is zero, the left pane occupies the entire visible area of the worksheet.
+    Otherwise, the left pane occupies the specified width and the right pane occupies
+    the remaining area of the worksheet.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">Thrown when the width specified is outside the valid width range (0 to 65535).</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The width of the left pane, or zero if there is no horizontal pane split.</returns>
+    </method>
+    <method name="leftPaneWidth" overloadId="1">
+      <description>Sets the width of the left pane in twips (1/20th of a point).</description>
+      <remarks><![CDATA[<p class="body">
+    If this value is zero, the left pane occupies the entire visible area of the worksheet.
+    Otherwise, the left pane occupies the specified width and the right pane occupies
+    the remaining area of the worksheet.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">Thrown when the width specified is outside the valid width range (0 to 65535).</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">The width of the left pane, or zero if there is no horizontal pane split.</returns>
+    </method>
+    <method name="resetCore">
+      <description>Resets the unfrozen pane settings to their defaults.</description>
+      <remarks><![CDATA[<p class="body">
+    The defaults used for each setting are the same defaults with which Microsoft Excel creates a blank worksheet.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="topPaneHeight" overloadId="0">
+      <description>Gets the height of the top pane in twips (1/20th of a point).</description>
+      <remarks><![CDATA[<p class="body">
+    If this value is zero, the top pane occupies the entire visible area of the worksheet.
+    Otherwise, the top pane occupies the specified height and the bottom pane occupies
+    the remaining area of the worksheet.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">Thrown when the height specified is outside the valid height range (0 to 65535).</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The height of the top pane, or zero if there is no vertical pane split.</returns>
+    </method>
+    <method name="topPaneHeight" overloadId="1">
+      <description>Sets the height of the top pane in twips (1/20th of a point).</description>
+      <remarks><![CDATA[<p class="body">
+    If this value is zero, the top pane occupies the entire visible area of the worksheet.
+    Otherwise, the top pane occupies the specified height and the bottom pane occupies
+    the remaining area of the worksheet.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">Thrown when the height specified is outside the valid height range (0 to 65535).</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">The height of the top pane, or zero if there is no vertical pane split.</returns>
+    </method>
+  </methods>
+</class>

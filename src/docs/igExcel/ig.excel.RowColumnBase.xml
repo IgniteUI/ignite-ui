@@ -1,0 +1,127 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.RowColumnBase" version="">
+  <overview>
+    <description>Abstract base class for worksheet row and worksheet column.</description>
+    <seealsos>
+      <seealso type="ig.excel.WorksheetColumn" />
+      <seealso type="ig.excel.WorksheetRow" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="cellFormat">
+      <description>Gets the default cell format for cells in this row or column.</description>
+      <remarks><![CDATA[<p class="body">
+    Any default properties of the cell's format will take their value from this format when getting a resolved format.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.IWorksheetCellFormat">The default cell format for cells in this row or column.</returns>
+    </method>
+    <method name="getResolvedCellFormat">
+      <description>Gets the resolved cell formatting for the cells in the row or column.</description>
+      <seealsos>
+        <seealso type="ig.excel.RowColumnBase" method="cellFormat" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">If the object was removed from the worksheet.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.IWorksheetCellFormat">A format object describing the actual formatting that will be used when displayed the row or column in Microsoft Excel.</returns>
+    </method>
+    <method name="hidden" overloadId="0">
+      <description>Gets the value indicating whether the row or column is hidden.</description>
+      <remarks>The Hidden state also controls the expanded state of rows or columns in outline groups. Basically, an outline group
+    simply provides an easy way to hide and unhide all rows or columns in the group at the same time, via the expansion 
+    indicator.</remarks>
+      <seealsos>
+        <seealso type="ig.excel.RowColumnBase" method="outlineLevel" overloadId="0" />
+        <seealso type="ig.excel.CustomView" method="getHiddenColumns" />
+        <seealso type="ig.excel.CustomView" method="getHiddenRows" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">From the stter if the object was removed from the worksheet.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">The value indicating whether the row or column is hidden.</returns>
+    </method>
+    <method name="hidden" overloadId="1">
+      <description>Sets the value indicating whether the row or column is hidden.</description>
+      <remarks>The Hidden state also controls the expanded state of rows or columns in outline groups. Basically, an outline group
+    simply provides an easy way to hide and unhide all rows or columns in the group at the same time, via the expansion 
+    indicator.</remarks>
+      <seealsos>
+        <seealso type="ig.excel.RowColumnBase" method="outlineLevel" overloadId="0" />
+        <seealso type="ig.excel.CustomView" method="getHiddenColumns" />
+        <seealso type="ig.excel.CustomView" method="getHiddenRows" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">From the stter if the object was removed from the worksheet.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+      <returns returnType="boolean">The value indicating whether the row or column is hidden.</returns>
+    </method>
+    <method name="index">
+      <description>Gets the 0-based index of the row or column in the worksheet.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The 0-based index of the row or column in the worksheet.</returns>
+    </method>
+    <method name="outlineLevel" overloadId="0">
+      <description>Gets the outline level for the row or column.</description>
+      <remarks><![CDATA[<p class="body">
+    Microsoft Excel supports hierarchical grouping of rows and columns with a maximum of seven levels of hierarchy. 
+    To create a group, set adjacent rows or columns to same outline level. When rows or columns are grouped, an
+    outline indicator will provide a visual representation of the outline level.  In addition, an outline group has
+    an expansion indicator at one end of the group, which allows the user to easily hide and unhide all rows or column
+    in the group with a single click.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.RowColumnBase" method="hidden" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">The value assigned is outside the valid outline level range of 0 and 7.</exception>
+        <exception name="ig.InvalidOperationException">From the stter if the object was removed from the worksheet.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The outline level for the row or column.</returns>
+    </method>
+    <method name="outlineLevel" overloadId="1">
+      <description>Sets the outline level for the row or column.</description>
+      <remarks><![CDATA[<p class="body">
+    Microsoft Excel supports hierarchical grouping of rows and columns with a maximum of seven levels of hierarchy. 
+    To create a group, set adjacent rows or columns to same outline level. When rows or columns are grouped, an
+    outline indicator will provide a visual representation of the outline level.  In addition, an outline group has
+    an expansion indicator at one end of the group, which allows the user to easily hide and unhide all rows or column
+    in the group with a single click.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.RowColumnBase" method="hidden" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">The value assigned is outside the valid outline level range of 0 and 7.</exception>
+        <exception name="ig.InvalidOperationException">From the stter if the object was removed from the worksheet.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">The outline level for the row or column.</returns>
+    </method>
+    <method name="worksheet">
+      <description>Gets the worksheet to which the row or column belongs.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.Worksheet">The worksheet to which the row or column belongs.</returns>
+    </method>
+  </methods>
+</class>

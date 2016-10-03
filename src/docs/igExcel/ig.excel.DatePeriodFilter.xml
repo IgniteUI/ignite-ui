@@ -1,0 +1,90 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.DatePeriodFilter" version="">
+  <overview>
+    <description>Represents a filter which can filter dates in a specific period.</description>
+    <remarks><![CDATA[<p class="body">
+    This filter allows dates to be filtered in if they are in a specific month or quarter of any year.
+    </p>]]></remarks>
+    <seealsos>
+      <seealso type="ig.excel.WorksheetTableColumn" method="filter" />
+      <seealso type="ig.excel.WorksheetTableColumn" method="applyDatePeriodFilter" />
+      <seealso type="ig.excel.WorksheetTableColumn" method="applyDatePeriodFilter" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="type" overloadId="0">
+      <description>Gets the type of date period to filter in.</description>
+      <seealsos>
+        <seealso type="ig.excel.DatePeriodFilter" method="value" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[The value assigned is not defined in the <a href="ig.excel.DatePeriodFilterType.html">DatePeriodFilterType</a> enumeration.]]></exception>
+        <exception name="ig.ArgumentException"><![CDATA[The value assigned is Quarter and the <a href="ig.excel.DatePeriodFilter.html#methods:value.0">DatePeriodFilter.value</a> is less than 1 or greater than 4 or
+    the value assigned is Month and the Value is less than 1 or greater than 12.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.DatePeriodFilterType">Month to filter in dates in a specific month of any year; Quarter to filter in dates in a specific quarter of any year.</returns>
+    </method>
+    <method name="type" overloadId="1">
+      <description>Sets the type of date period to filter in.</description>
+      <seealsos>
+        <seealso type="ig.excel.DatePeriodFilter" method="value" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[The value assigned is not defined in the <a href="ig.excel.DatePeriodFilterType.html">DatePeriodFilterType</a> enumeration.]]></exception>
+        <exception name="ig.ArgumentException"><![CDATA[The value assigned is Quarter and the <a href="ig.excel.DatePeriodFilter.html#methods:value.0">DatePeriodFilter.value</a> is less than 1 or greater than 4 or
+    the value assigned is Month and the Value is less than 1 or greater than 12.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.DatePeriodFilterType" optional="false">
+      </param>
+      <returns returnType="ig.excel.DatePeriodFilterType">Month to filter in dates in a specific month of any year; Quarter to filter in dates in a specific quarter of any year.</returns>
+    </method>
+    <method name="value" overloadId="0">
+      <description>Gets the 1-based value of the month or quarter to filter in.</description>
+      <remarks><![CDATA[<p class="body">
+    If the <a href="ig.excel.DatePeriodFilter.html#methods:type.0">DatePeriodFilter.type</a> is Month, a Value of 1 indicates January, 2 indicates February, and so on. If Type is Quarter,
+    a Value of 1 indicates Quarter 1, and so on.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.DatePeriodFilter" method="type" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException"><![CDATA[<a href="ig.excel.DatePeriodFilter.html#methods:type.0">DatePeriodFilter.type</a> is Quarter and the value assigned is less than 1 or greater than 4 or
+    Type is Month and the value assigned is less than 1 or greater than 12.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The 1-based value of the month or quarter to filter in.</returns>
+    </method>
+    <method name="value" overloadId="1">
+      <description>Sets the 1-based value of the month or quarter to filter in.</description>
+      <remarks><![CDATA[<p class="body">
+    If the <a href="ig.excel.DatePeriodFilter.html#methods:type.0">DatePeriodFilter.type</a> is Month, a Value of 1 indicates January, 2 indicates February, and so on. If Type is Quarter,
+    a Value of 1 indicates Quarter 1, and so on.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.DatePeriodFilter" method="type" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException"><![CDATA[<a href="ig.excel.DatePeriodFilter.html#methods:type.0">DatePeriodFilter.type</a> is Quarter and the value assigned is less than 1 or greater than 4 or
+    Type is Month and the value assigned is less than 1 or greater than 12.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">The 1-based value of the month or quarter to filter in.</returns>
+    </method>
+  </methods>
+</class>

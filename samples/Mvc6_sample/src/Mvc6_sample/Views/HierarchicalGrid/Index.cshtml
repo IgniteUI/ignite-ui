@@ -1,0 +1,18 @@
+﻿@using Infragistics.Web.Mvc
+@model GridModel
+
+@{
+    ViewData["Title"] = "igHierarchicalGrid Sample";
+}
+
+@section scripts {
+}
+
+@(Html.Infragistics()
+    .Loader()
+    .ScriptPath(ViewData["igLoaderScriptPath"].ToString())
+    .CssPath(ViewData["igLoaderCssPath"].ToString())
+    .Render()
+)
+
+@(Html.Infragistics().Grid(Model))

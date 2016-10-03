@@ -1,0 +1,59 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<widget name="ui.igBrowseButton" version="16.2.20162.105">
+  <overview>
+    <description>
+    </description>
+    <screenshot src="" />
+    <codeSamples><![CDATA[  ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.2.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.ui.shared.js</dependency>
+  </dependencies>
+  <options>
+    <option name="autoselect" type="bool" defValue="true">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="container" type="object" defValue="null">
+      <description>M.H. 13 Feb 2014 Fix for bug #164347: Move input  from document body to the upload container.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="multipleFiles" type="bool" defValue="false">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+  </options>
+  <classes>
+    <class name="filePickerClass" value="ui-igbrowsebutton-filepicker">
+    </class>
+  </classes>
+  <methods>
+    <method name="attachFilePicker">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="e" type="object" optional="false">
+      </param>
+      <param name="isHidden" type="object" optional="false">
+      </param>
+    </method>
+    <method name="destroy">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="getFilePicker">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+  </methods>
+</widget>

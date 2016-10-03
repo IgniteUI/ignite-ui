@@ -1,0 +1,266 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.OneConstraintDataValidationRule" version="">
+  <overview>
+    <description>単一の制約値または数式に対してセルの値を検証するデータの入力規則ルールを表します。</description>
+    <seealsos>
+      <seealso type="ig.excel.Worksheet" method="dataValidationRules" overloadId="0" />
+      <seealso type="ig.excel.DataValidationRuleCollection" method="add" overloadId="8" />
+      <seealso type="ig.excel.DataValidationRuleCollection" method="add" overloadId="9" />
+      <seealso type="ig.excel.OneConstraintDataValidationOperator" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.OneConstraintDataValidationRule" isConstructor="true" overloadId="0">
+      <description><![CDATA[新しい <a href="ig.excel.OneConstraintDataValidationRule.html">OneConstraintDataValidationRule</a> インスタンスを作成します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="ig.excel.OneConstraintDataValidationRule" isConstructor="true" overloadId="1">
+      <description><![CDATA[新しい <a href="ig.excel.OneConstraintDataValidationRule.html">OneConstraintDataValidationRule</a> インスタンスを作成します。]]></description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[validationCriteria が <a href="ig.excel.DataValidationCriteria.html">DataValidationCriteria</a> 列挙体のメンバーでない場合に発生します。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="validationOperator" type="ig.excel.OneConstraintDataValidationOperator" optional="false">セル値を制約値と比較するときに使用する演算子。</param>
+      <param name="validationCriteria" type="ig.excel.DataValidationCriteria" optional="false">セル値を検証するときに使用する条件。</param>
+    </method>
+    <method name="getConstraintFormula" overloadId="0">
+      <description>セル値を検証するために使用する制約数式を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    セル値を制約数式の値と比較する方法は、<a href="ig.excel.OneConstraintDataValidationRule.html#methods:validationOperator.0">OneConstraintDataValidationRule.validationOperator</a> および <a href="ig.excel.ValueConstraintDataValidationRule.html#methods:validationCriteria.0">ValueConstraintDataValidationRule.validationCriteria</a> で決定されます。
+    </p>
+    <p class="body">
+    ルールの ValidationCriteria に応じて、セル値自体またはセル値に相当するテキストの長さが制約数式の値と比較されます。
+    </p>
+    <p class="body">
+    渡されたアドレスは、数式中で相対アドレスを使用する場合にのみ必要です。たとえば、適用された数式が =B1 で、データの入力規則ルールが領域 A1:A5 に適用されるとします。A1 の数式を取得すると、数式 =B1 が返されます。A2 の数式を取得すると、=B2 が返されます。同様に、セル A5 では =B5 が返されます。
+    ただし、数式に参照が含まれていないかすべてが絶対参照の場合、アドレスは無視されます。そのため、上の例で、元の数式が =$B$1 の場合、指定したアドレスにかかわらず同じ数式が返されます。
+    </p>
+    <p class="body">
+    アドレスは、ワークシート上の任意の有効なセルまたは領域参照です。領域アドレスが指定された場合、左上のセルまたは領域が使用されます。指定されたセルまたは領域には、データの入力規則ルールが適用されている必要はありません。 
+    すべての参照が許可されます。
+    </p>
+    <p class="body">
+    データの入力規則ルールがブック内のワークシートに適用されていない限り、アドレスを解析するセル参照モードは A1 であると仮定されます。データの入力規則ルールがブック内のワークシートに適用されている場合は、<a href="ig.excel.Workbook.html#methods:cellReferenceMode.0">Workbook.cellReferenceMode</a> が使用されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.OneConstraintDataValidationRule" method="validationOperator" overloadId="0" />
+        <seealso type="ig.excel.ValueConstraintDataValidationRule" method="validationCriteria" overloadId="0" />
+        <seealso type="ig.excel.OneConstraintDataValidationRule" method="getConstraintFormula" overloadId="1" />
+        <seealso type="ig.excel.OneConstraintDataValidationRule" method="setConstraintFormula" overloadId="0" />
+        <seealso type="ig.excel.OneConstraintDataValidationRule" method="setConstraintFormula" overloadId="1" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">アドレスが有効なセル アドレスまたは領域アドレスでない場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="address" type="string" optional="false">相対参照の基準となるセルまたは領域のアドレスか、ワークシートの左上のセルを使用する場合は null。</param>
+      <returns returnType="string">セルに適用される値を検証するために使用する数式。</returns>
+    </method>
+    <method name="getConstraintFormula" overloadId="1">
+      <description>セル値を検証するために使用する制約数式を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    セル値を制約数式の値と比較する方法は、<a href="ig.excel.OneConstraintDataValidationRule.html#methods:validationOperator.0">OneConstraintDataValidationRule.validationOperator</a> および <a href="ig.excel.ValueConstraintDataValidationRule.html#methods:validationCriteria.0">ValueConstraintDataValidationRule.validationCriteria</a> で決定されます。
+    </p>
+    <p class="body">
+    ルールの ValidationCriteria に応じて、セル値自体またはセル値に相当するテキストの長さが制約数式の値と比較されます。
+    </p>
+    <p class="body">
+    渡されたアドレスは、数式中で相対アドレスを使用する場合にのみ必要です。たとえば、適用された数式が =B1 で、データの入力規則ルールが領域 A1:A5 に適用されるとします。A1 の数式を取得すると、数式 =B1 が返されます。A2 の数式を取得すると、=B2 が返されます。同様に、セル A5 では =B5 が返されます。
+    ただし、数式に参照が含まれていないかすべてが絶対参照の場合、アドレスは無視されます。そのため、上の例で、元の数式が =$B$1 の場合、指定したアドレスにかかわらず同じ数式が返されます。
+    </p>
+    <p class="body">
+    アドレスは、ワークシート上の任意の有効なセルまたは領域参照です。領域アドレスが指定された場合、左上のセルまたは領域が使用されます。指定されたセルまたは領域には、データの入力規則ルールが適用されている必要はありません。 
+    すべての参照が許可されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.OneConstraintDataValidationRule" method="validationOperator" overloadId="0" />
+        <seealso type="ig.excel.ValueConstraintDataValidationRule" method="validationCriteria" overloadId="0" />
+        <seealso type="ig.excel.OneConstraintDataValidationRule" method="getConstraintFormula" overloadId="1" />
+        <seealso type="ig.excel.OneConstraintDataValidationRule" method="setConstraintFormula" overloadId="0" />
+        <seealso type="ig.excel.OneConstraintDataValidationRule" method="setConstraintFormula" overloadId="1" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">アドレスが有効なセル アドレスまたは領域アドレスでない場合に発生します。</exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[format が <a href="ig.excel.WorkbookFormat.html">WorkbookFormat</a> 列挙体で定義されていない場合に発生します。]]></exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[cellReferenceMode が <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> 列挙体で定義されていない場合に発生します。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="address" type="string" optional="false">相対参照の基準となるセルまたは領域のアドレスか、ワークシートの左上のセルを使用する場合は null。</param>
+      <param name="format" type="ig.excel.WorkbookFormat" optional="false">アドレスを解析するために使用するワークブック形式。</param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">アドレスを解析するために使用するセル参照モード。</param>
+      <param name="culture" type="string" optional="false">数式文字列を生成するときに使用するカルチャー。</param>
+      <returns returnType="string">セルに適用される値を検証するために使用する数式。</returns>
+    </method>
+    <method name="setConstraint" overloadId="0">
+      <description>セル値を検証するために使用する制約値を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    セル値を制約の値と比較する方法は、<a href="ig.excel.OneConstraintDataValidationRule.html#methods:validationOperator.0">OneConstraintDataValidationRule.validationOperator</a> および <a href="ig.excel.ValueConstraintDataValidationRule.html#methods:validationCriteria.0">ValueConstraintDataValidationRule.validationCriteria</a> で決定されます。
+    </p>
+    <p class="body">
+    ルールの ValidationCriteria に応じて、セル値自体またはセル値に相当するテキストの長さが制約値と比較されます。
+    </p>
+    <p class="body">
+    このオーバーロードは、ValidationCriteria が Date の場合に優先されます。ValidationCriteria が WholeNumber、Decimal、Time、または TextLength の場合は <a href="ig.excel.OneConstraintDataValidationRule.html#methods:setConstraint.1">OneConstraintDataValidationRule.setConstraint</a> オーバーロードが優先されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.OneConstraintDataValidationRule" method="setConstraint" overloadId="1" />
+        <seealso type="ig.excel.OneConstraintDataValidationRule" method="setConstraintFormula" overloadId="0" />
+        <seealso type="ig.excel.OneConstraintDataValidationRule" method="setConstraintFormula" overloadId="1" />
+        <seealso type="ig.excel.OneConstraintDataValidationRule" method="validationOperator" overloadId="0" />
+        <seealso type="ig.excel.ValueConstraintDataValidationRule" method="validationCriteria" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">value を Excel で日付として表現できない場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.Date" optional="false">セル値に対して比較するために使用する制約値。</param>
+    </method>
+    <method name="setConstraint" overloadId="1">
+      <description>セル値を検証するために使用する制約値を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    セル値を制約の値と比較する方法は、<a href="ig.excel.OneConstraintDataValidationRule.html#methods:validationOperator.0">OneConstraintDataValidationRule.validationOperator</a> および <a href="ig.excel.ValueConstraintDataValidationRule.html#methods:validationCriteria.0">ValueConstraintDataValidationRule.validationCriteria</a> で決定されます。
+    </p>
+    <p class="body">
+    ルールの ValidationCriteria に応じて、セル値自体またはセル値に相当するテキストの長さが制約値と比較されます。
+    </p>
+    <p class="body">
+    このオーバーロードは、ValidationCriteria が WholeNumber、Decimal、Time、または TextLength の場合に優先されます。ValidationCriteria が Date の場合は <a href="ig.excel.OneConstraintDataValidationRule.html#methods:setConstraint.0">OneConstraintDataValidationRule.setConstraint</a> オーバーロードが優先されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.OneConstraintDataValidationRule" method="setConstraint" overloadId="0" />
+        <seealso type="ig.excel.OneConstraintDataValidationRule" method="setConstraintFormula" overloadId="0" />
+        <seealso type="ig.excel.OneConstraintDataValidationRule" method="setConstraintFormula" overloadId="1" />
+        <seealso type="ig.excel.OneConstraintDataValidationRule" method="validationOperator" overloadId="0" />
+        <seealso type="ig.excel.ValueConstraintDataValidationRule" method="validationCriteria" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">セル値に対して比較するために使用する制約値。</param>
+    </method>
+    <method name="setConstraintFormula" overloadId="0">
+      <description>セル値を検証するために使用する制約数式を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    セル値を制約数式の値と比較する方法は、<a href="ig.excel.OneConstraintDataValidationRule.html#methods:validationOperator.0">OneConstraintDataValidationRule.validationOperator</a> および <a href="ig.excel.ValueConstraintDataValidationRule.html#methods:validationCriteria.0">ValueConstraintDataValidationRule.validationCriteria</a> で決定されます。
+    </p>
+    <p class="body">
+    ルールの ValidationCriteria に応じて、セル値自体またはセル値に相当するテキストの長さが制約数式の値と比較されます。
+    </p>
+    <p class="body">
+    渡されたアドレスは、数式中で相対アドレスを使用する場合にのみ必要です。データの入力規則ルールがセルまたは領域に適用されている場合、各個別のセルで使用されている数式内の参照は、渡されたアドレスに対するセルのオフセットによってシフトされます。たとえば、指定された式が =B1 で指定されたアドレスが A1 の場合を考えます。データの入力規則ルールが A5 セルに適用されている場合、使用される数式は =B5 になります。ただし、数式中の参照が =$B$1 のように絶対参照の場合、指定したアドレスにかかわらず同じ数式が適用されます。
+    </p>
+    <p class="body">
+    アドレスは、ワークシート上の任意の有効なセルまたは領域参照です。領域アドレスが指定された場合、左上のセルまたは領域が使用されます。指定されたセルまたは領域には、データの入力規則ルールが適用されている必要はありません。 
+    すべての参照が許可されます。
+    </p>
+    <p class="body">
+    データの入力規則ルールがブック内のワークシートに適用されていない限り、アドレスを解析するセル参照モードは A1 であると仮定されます。データの入力規則ルールがブック内のワークシートに適用されている場合は、<a href="ig.excel.Workbook.html#methods:cellReferenceMode.0">Workbook.cellReferenceMode</a> が使用されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.OneConstraintDataValidationRule" method="setConstraint" overloadId="1" />
+        <seealso type="ig.excel.OneConstraintDataValidationRule" method="setConstraint" overloadId="0" />
+        <seealso type="ig.excel.OneConstraintDataValidationRule" method="validationOperator" overloadId="0" />
+        <seealso type="ig.excel.ValueConstraintDataValidationRule" method="validationCriteria" overloadId="0" />
+        <seealso type="ig.excel.OneConstraintDataValidationRule" method="getConstraintFormula" overloadId="0" />
+        <seealso type="ig.excel.OneConstraintDataValidationRule" method="getConstraintFormula" overloadId="1" />
+        <seealso type="ig.excel.OneConstraintDataValidationRule" method="setConstraintFormula" overloadId="1" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException"><![CDATA[constraintFormula が null でルールが現在 <a href="ig.excel.Worksheet.html">Worksheet</a> に適用されている場合に発生します。]]></exception>
+        <exception name="ig.excel.FormulaParseException">constraintFormula が有効な数式でない場合に発生します。</exception>
+        <exception name="ig.ArgumentException">アドレスが有効なセル アドレスまたは領域アドレスでない場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="constraintFormula" type="string" optional="false">ルールに使用する検証式。</param>
+      <param name="address" type="string" optional="false">相対参照の基準となるセルまたは領域のアドレスか、ワークシートの左上のセルを使用する場合は null。</param>
+    </method>
+    <method name="setConstraintFormula" overloadId="1">
+      <description>セル値を検証するために使用する制約数式を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    セル値を制約数式の値と比較する方法は、<a href="ig.excel.OneConstraintDataValidationRule.html#methods:validationOperator.0">OneConstraintDataValidationRule.validationOperator</a> および <a href="ig.excel.ValueConstraintDataValidationRule.html#methods:validationCriteria.0">ValueConstraintDataValidationRule.validationCriteria</a> で決定されます。
+    </p>
+    <p class="body">
+    ルールの ValidationCriteria に応じて、セル値自体またはセル値に相当するテキストの長さが制約数式の値と比較されます。
+    </p>
+    <p class="body">
+    渡されたアドレスは、数式中で相対アドレスを使用する場合にのみ必要です。データの入力規則ルールがセルまたは領域に適用されている場合、各個別のセルで使用されている数式内の参照は、渡されたアドレスに対するセルのオフセットによってシフトされます。たとえば、指定された式が =B1 で指定されたアドレスが A1 の場合を考えます。データの入力規則ルールが A5 セルに適用されている場合、使用される数式は =B5 になります。ただし、数式中の参照が =$B$1 のように絶対参照の場合、指定したアドレスにかかわらず同じ数式が適用されます。
+    </p>
+    <p class="body">
+    アドレスは、ワークシート上の任意の有効なセルまたは領域参照です。領域アドレスが指定された場合、左上のセルまたは領域が使用されます。指定されたセルまたは領域には、データの入力規則ルールが適用されている必要はありません。 
+    すべての参照が許可されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.OneConstraintDataValidationRule" method="setConstraint" overloadId="1" />
+        <seealso type="ig.excel.OneConstraintDataValidationRule" method="setConstraint" overloadId="0" />
+        <seealso type="ig.excel.OneConstraintDataValidationRule" method="validationOperator" overloadId="0" />
+        <seealso type="ig.excel.ValueConstraintDataValidationRule" method="validationCriteria" overloadId="0" />
+        <seealso type="ig.excel.OneConstraintDataValidationRule" method="getConstraintFormula" overloadId="0" />
+        <seealso type="ig.excel.OneConstraintDataValidationRule" method="getConstraintFormula" overloadId="1" />
+        <seealso type="ig.excel.OneConstraintDataValidationRule" method="setConstraintFormula" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException"><![CDATA[constraintFormula が null でルールが現在 <a href="ig.excel.Worksheet.html">Worksheet</a> に適用されている場合に発生します。]]></exception>
+        <exception name="ig.excel.FormulaParseException">constraintFormula が有効な数式でない場合に発生します。</exception>
+        <exception name="ig.ArgumentException">アドレスが有効なセル アドレスまたは領域アドレスでない場合に発生します。</exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[format が <a href="ig.excel.WorkbookFormat.html">WorkbookFormat</a> 列挙体で定義されていない場合に発生します。]]></exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[cellReferenceMode が <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> 列挙体で定義されていない場合に発生します。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="constraintFormula" type="string" optional="false">ルールに使用する検証式。</param>
+      <param name="address" type="string" optional="false">相対参照の基準となるセルまたは領域のアドレスか、ワークシートの左上のセルを使用する場合は null。</param>
+      <param name="format" type="ig.excel.WorkbookFormat" optional="false">アドレスを解析するために使用するワークブック形式。</param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">アドレスを解析するために使用するセル参照モード。</param>
+      <param name="culture" type="string" optional="false">数式文字列を解析するときに使用するカルチャー。</param>
+    </method>
+    <method name="validationOperator" overloadId="0">
+      <description>セル値を制約値または数式に対して比較するときに使用する検証演算子を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    ルールの <a href="ig.excel.ValueConstraintDataValidationRule.html#methods:validationCriteria.0">ValueConstraintDataValidationRule.validationCriteria</a> に応じて、セル値自体またはセル値に相当するテキストの長さが制約値または数式と比較されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.OneConstraintDataValidationRule" method="setConstraint" overloadId="1" />
+        <seealso type="ig.excel.OneConstraintDataValidationRule" method="setConstraint" overloadId="0" />
+        <seealso type="ig.excel.OneConstraintDataValidationRule" method="getConstraintFormula" overloadId="0" />
+        <seealso type="ig.excel.OneConstraintDataValidationRule" method="getConstraintFormula" overloadId="1" />
+        <seealso type="ig.excel.OneConstraintDataValidationRule" method="setConstraintFormula" overloadId="0" />
+        <seealso type="ig.excel.OneConstraintDataValidationRule" method="setConstraintFormula" overloadId="1" />
+        <seealso type="ig.excel.ValueConstraintDataValidationRule" method="validationCriteria" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[値が <a href="ig.excel.OneConstraintDataValidationOperator.html">OneConstraintDataValidationOperator</a> 列挙体のメンバーでない場合に発生します。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="validationOperator" overloadId="1">
+      <description>セル値を制約値または数式に対して比較するときに使用する検証演算子を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    ルールの <a href="ig.excel.ValueConstraintDataValidationRule.html#methods:validationCriteria.0">ValueConstraintDataValidationRule.validationCriteria</a> に応じて、セル値自体またはセル値に相当するテキストの長さが制約値または数式と比較されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.OneConstraintDataValidationRule" method="setConstraint" overloadId="1" />
+        <seealso type="ig.excel.OneConstraintDataValidationRule" method="setConstraint" overloadId="0" />
+        <seealso type="ig.excel.OneConstraintDataValidationRule" method="getConstraintFormula" overloadId="0" />
+        <seealso type="ig.excel.OneConstraintDataValidationRule" method="getConstraintFormula" overloadId="1" />
+        <seealso type="ig.excel.OneConstraintDataValidationRule" method="setConstraintFormula" overloadId="0" />
+        <seealso type="ig.excel.OneConstraintDataValidationRule" method="setConstraintFormula" overloadId="1" />
+        <seealso type="ig.excel.ValueConstraintDataValidationRule" method="validationCriteria" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[値が <a href="ig.excel.OneConstraintDataValidationOperator.html">OneConstraintDataValidationOperator</a> 列挙体のメンバーでない場合に発生します。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.OneConstraintDataValidationOperator" optional="false">
+      </param>
+    </method>
+  </methods>
+</class>

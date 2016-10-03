@@ -1,0 +1,350 @@
+﻿<!DOCTYPE html PUBLIC '-//W3C//DTD XHTML 1.0 Transitional//EN' 'http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd'>
+<html xmlns='http://www.w3.org/1999/xhtml'>
+<head>
+    <meta charset='UTF-8' />
+    <title>Infragistics jQuery Client Grid - igGridUpdating QUnit tests </title>
+	<link type="text/css" href="../../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.validator.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery/dist/jquery.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery-tmpl/jquery.tmpl.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery-ui/jquery-ui.js"></script>
+    <script type='text/javascript' src='../../../../../Source/ClientUI/js/modules/infragistics.util.js'></script>
+    <script type='text/javascript' src='../../../../../Source/ClientUI/js/modules/i18n/infragistics.dataSource-en.js'></script>
+    <script type='text/javascript' src='../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.validator-en.js'></script>
+    <script type='text/javascript' src='../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js'></script>
+    <script type='text/javascript' src='../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.editors-en.js'></script>
+	<script type='text/javascript' src='../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.popover-en.js'></script>
+	<script type='text/javascript' src='../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.notifier-en.js'></script>
+    <script type='text/javascript' src='../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.dataSource.js'></script>
+    <script type='text/javascript' src='../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.framework.js'></script>
+    <script type='text/javascript' src='../../../../../Source/ClientUI/js/modules/infragistics.ui.shared.js'></script>
+    <script type='text/javascript' src='../../../../../Source/ClientUI/js/modules/infragistics.ui.validator.js'></script>
+	<script type='text/javascript' src='../../../../../Source/ClientUI/js/modules/infragistics.ui.popover.js'></script>
+	<script type='text/javascript' src='../../../../../Source/ClientUI/js/modules/infragistics.ui.notifier.js'></script>
+    <!--The control source is instrumented and used by the Istnabul to generated code coverage. 
+	To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instrument'. -->
+	<!--<script type="text/javascript" src="../../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.updating.js"></script>-->
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.updating.js"></script>
+    <script type='text/javascript' src='../../../../../Source/ClientUI/js/modules/infragistics.ui.editors.js'></script>
+    <script type='text/javascript' src='../../../../../Source/ClientUI/js/modules/infragistics.templating.js'></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.js"></script>
+
+
+    <script type='text/javascript'>
+    var testId_1 = 'igGrid test 1: test edit mode row transactions';
+    var testId_2 = 'igGrid test 2: test edit mode cell transactions';
+    var testId_3 = 'igGrid test 3: test add new row transactions';
+    var testId_4 = 'igGrid test 4: test delete row transactions';
+    var testId_5 = 'igGrid test 5: test rollback';
+    var testId_6 = 'igGrid test 6: test commit';
+    var testId_7 = 'igGrid test 7: test autocommit edit mode cell';
+    var testId_8 = 'igGrid test 8: test autocommit edit mode row';
+    var testId_9 = 'igGrid test 9: test autocommit edit mode rowedittemplate';
+    var testId_10 = 'igGrid test 10: test aggregate transactions';
+    var testId_11 = 'igGrid test 11: test transactions and data binding';
+
+    var data = [
+        { 'ID': 1, 'Units': 100, 'Description': 'Laptop', 'Price': '$1000', 'DateCol': '1/1/3333' },
+        { 'ID': 2, 'Units': 15, 'Description': 'Hamburger' },
+        { 'ID': 3, 'Units': 4.356, 'Description': 'Beer', 'Price': '$1000' },
+        { 'ID': null, 'Units': null, 'Description': null, 'Price': null },
+        { 'ID': null, 'Units': '65', 'Description': 'trainers', 'Price': '$1000', 'DateCol': '1/1/2222' }
+    ];
+
+    function verifyTransactions(gridId, order, expectedType, expectedObject, isPending) {
+        var transactions, type;
+
+        var gridTransactions = isPending ? 
+            $('#' + gridId).data('igGrid').pendingTransactions() :
+            $('#' + gridId).data('igGrid').allTransactions();
+
+			if (expectedType == 'none' || expectedType == 'empty') {
+            transactions = gridTransactions;
+            equal(transactions.length < 1, true, 'Transaction log is empty');
+            return;
+        }
+
+        type = gridTransactions[order].type;
+        equal(type, expectedType, 'Type of the updating is ' + expectedType);
+
+			switch (expectedType) {
+            case 'row':
+            case 'newrow':
+                transactions = gridTransactions[order].row;
+                //transactions = {'columnKey1': <columnValue1>, 'columnKey2': <columnValue2>, ...};
+                break;
+            case 'cell':
+                //transactions = {'col': <columnKey>, 'value': <columnValue>};
+            case 'deleterow':
+                //transactions = {'rowId': <rowid>};
+
+                transactions = gridTransactions[order];
+                break;
+        }
+			for (var name in expectedObject) {
+            equal(transactions[name], expectedObject[name], 'Transaction is correct');
+        }
+    }
+
+    $(document).ready(function () {
+        var gridOptions = {
+            virtualization: false,
+            jQueryTemplating: false,
+            autoGenerateColumns: false,
+            columns: [
+                { headerText: 'ID', key: 'ID', width: '80px' },
+                { headerText: 'Units', key: 'Units', width: '80px', dataType: 'number' },
+                { headerText: 'Description', key: 'Description', width: '150px', dataType: 'string' },
+                { headerText: 'Date', key: 'DateCol', width: '80px', dataType: 'date' },
+                { headerText: 'Price', key: 'Price', width: '70px' }
+            ],
+            dataSource: data,
+            scrollbars: true,
+            width: '480px',
+            primaryKey: 'ID',
+            height: '300px',
+				features: [{
+                name: 'Updating',
+                editMode: 'row',
+					columnSettings: [{
+                    columnKey: 'ID',
+                    editorType: 'numeric',
+                    defaultValue: 12,
+						editorOptions: { button: 'spin', maxValue: 99, required: true }
+                }, {
+                    columnKey: 'Description',
+                    readOnly: true
+                }, {
+                    columnKey: 'DateCol',
+                    editorType: 'datepicker',
+                    defaultValue: '2/2/2',
+                    validation: true,
+                }, {
+                    columnKey: 'Price',
+                    editorType: 'currency',
+                    defaultValue: '1',
+                    validation: true,
+						editorOptions: { button: 'spin', required: true }
+					}]
+				}]
+        };
+
+        $('#grid1').igGrid(gridOptions);
+
+        gridOptions.features[0].editMode = 'cell';
+        $('#grid2').igGrid(gridOptions);
+
+        gridOptions.autoCommit = true;
+        $('#grid3').igGrid(gridOptions);
+
+        gridOptions.features[0].editMode = 'row';
+        $('#grid4').igGrid(gridOptions);
+
+        gridOptions.features[0].editMode = 'rowedittemplate';
+        $('#grid5').igGrid(gridOptions);
+
+        gridOptions.features[0].editMode = 'row';
+        gridOptions.aggregateTransactions = true;
+        gridOptions.autoCommit = false;
+        $('#grid6').igGrid(gridOptions);
+
+        gridOptions.aggregateTransactions = false;
+        $('#grid7').igGrid(gridOptions);
+        // start tests
+        module('igGridUpdating Transactions');
+        var updating = $('#grid1').data('igGridUpdating');
+
+			test(testId_1, function () {
+            //there should be no transactions
+            verifyTransactions('grid1', 0, 'none', {}, true);
+            verifyTransactions('grid1', 0, 'none', {}, false);
+				var rowObject = { 'Units': 200, 'Description': 'Burger', 'DateCol': '1/1/2014', 'Price': '$10' };
+            $('#grid1').data('igGridUpdating').updateRow(2, rowObject);
+            //there should be transaction for the row
+            verifyTransactions('grid1', 0, 'row', rowObject, false);
+            verifyTransactions('grid1', 0, 'row', rowObject, true);
+        });
+
+			test(testId_2, function () {
+            $('#grid2').data('igGridUpdating').setCellValue(1, 'Units', 101);
+				var cellObject = { 'col': 'Units', 'value': 101 };
+            //there should be transaction for the cell
+            verifyTransactions('grid2', 0, 'cell', cellObject, false);
+            verifyTransactions('grid2', 0, 'cell', cellObject, true);
+        });
+
+			test(testId_3, function () {
+            var rowObject = { 'Units': 213, 'Description': 'Orange', DateCol: '2/1/2014', Price: '$0.6' };
+            //cell mode
+            $('#grid2').data('igGridUpdating').addRow(rowObject);
+            //row mode
+            $('#grid1').data('igGridUpdating').addRow(rowObject);
+            
+            // new row transaction for the grid with edit mode cell
+            verifyTransactions('grid2', 1, 'newrow', rowObject, false);
+            verifyTransactions('grid2', 1, 'newrow', rowObject, true);
+            //new row transaction for the grid with edit mode row
+            verifyTransactions('grid1', 1, 'newrow', rowObject, false);
+            verifyTransactions('grid1', 1, 'newrow', rowObject, true);
+        });
+
+			test(testId_4, function () {
+            //cell mode
+            $('#grid2').data('igGridUpdating').deleteRow(3);
+            //row mode
+            $('#grid1').data('igGridUpdating').deleteRow(3);
+            var rowId = { 'rowId': 3 };
+            
+            //transaction for deleted row
+            verifyTransactions('grid1', 2, 'deleterow', rowId, false);
+            verifyTransactions('grid1', 2, 'deleterow', rowId, true);
+            verifyTransactions('grid2', 2, 'deleterow', rowId, false);
+            verifyTransactions('grid2', 2, 'deleterow', rowId, true);
+        });
+
+			test(testId_5, function () {
+            //add more transactions
+				$('#grid2').data('igGridUpdating').addRow({ 'Units': 213, 'Description': 'Orange', DateCol: '2/1/2014', Price: '$0.6' });
+				$('#grid1').data('igGridUpdating').addRow({ 'Units': 213, 'Description': 'Orange', DateCol: '2/1/2014', Price: '$0.6' });
+            $('#grid1').data('igGridUpdating').setCellValue(1, 'Units', 101);
+            //rollback all the transactions
+            $('#grid1').data('igGrid').rollback();
+            $('#grid2').data('igGrid').rollback();
+            //verify there are no transactions
+            verifyTransactions('grid1', 0, 'none', {}, true);
+            verifyTransactions('grid1', 0, 'none', {}, false);
+            verifyTransactions('grid2', 0, 'none', {}, true);
+            verifyTransactions('grid2', 0, 'none', {}, false);
+        });
+
+			test(testId_6, function () {
+            //add transactions
+				$('#grid2').data('igGridUpdating').addRow({ 'Units': 213, 'Description': 'Orange', DateCol: '2/1/2014', Price: '$0.6' });
+				$('#grid1').data('igGridUpdating').addRow({ 'Units': 213, 'Description': 'Orange', DateCol: '2/1/2014', Price: '$0.6' });
+            $('#grid1').data('igGridUpdating').setCellValue(1, 'Units', 101);
+            //commit changes
+            $('#grid1').data('igGrid').commit();
+            $('#grid2').data('igGrid').commit();
+            //verify there are no pending transactions left
+            verifyTransactions('grid2', 0, 'none', {}, true);
+        });
+
+			test(testId_7, function () {
+            //autoCommit: true, editMode: 'cell'
+				var rowObject = { 'Units': 213, 'Description': 'Orange', DateCol: '2/1/2014', Price: '$0.6' };
+				var cellObject = { 'col': 'Units', 'value': 101 };
+            var rowId = { 'rowId': 3 };
+            //no transactions
+            verifyTransactions('grid3', 0, 'none', {}, true);
+            //adding row
+            $('#grid3').data('igGridUpdating').addRow(rowObject);
+            //no pending transactions
+            verifyTransactions('grid3', 0, 'none', {}, true);
+            //transaction for the new row in all transactions
+            verifyTransactions('grid3', 0, 'newrow', rowObject, false);
+            //change cell 
+            $('#grid3').data('igGridUpdating').setCellValue(1, 'Units', 101);
+            //added new transaction for the new cell in all transactions
+            verifyTransactions('grid3', 1, 'cell', cellObject, false);
+            //no pending transactions
+            verifyTransactions('grid3', 0, 'none', {}, true);
+            $('#grid3').data('igGridUpdating').deleteRow(3);
+            //no pending transactions
+            verifyTransactions('grid3', 0, 'none', {}, true);
+            //added new transaction for deleting row
+            verifyTransactions('grid3', 2, 'deleterow', rowId, false);
+        });
+
+			test(testId_8, function () {
+            //autoCommit: true, editMode: 'row'
+				var rowObject = { 'Units': 199, 'Description': 'Kiwi', DateCol: '2/2/2014', Price: '$0.4' };
+            var rowId = { 'rowId': 2 };
+            $('#grid4').data('igGridUpdating').updateRow(2, rowObject);
+            //no pending transactions
+            verifyTransactions('grid4', 0, 'none', {}, true);
+            //transaction for the changed row
+            verifyTransactions('grid4', 0, 'row', rowObject, false);
+            $('#grid4').data('igGridUpdating').deleteRow(2);
+            //no pending transactions
+            verifyTransactions('grid4', 0, 'none', {}, true);
+            //added new transaction for the deleted row
+            verifyTransactions('grid4', 1, 'deleterow', rowId, false);
+        });
+
+			test(testId_9, function () {
+            //autoCommit: true, editMode: 'rowedittemplate'
+				var rowObject = { 'Units': 199, 'Description': 'Kiwi', DateCol: '2/2/2014', Price: '$0.4' };
+            var rowId = { 'rowId': 2 };
+            $('#grid5').data('igGridUpdating').updateRow(2, rowObject);
+            //no pending transactions
+            verifyTransactions('grid4', 0, 'none', {}, true);
+            //transaction for the changed row
+            verifyTransactions('grid4', 0, 'row', rowObject, false);
+            $('#grid5').data('igGridUpdating').deleteRow(2);
+            //no pending transactions
+            verifyTransactions('grid5', 0, 'none', {}, true);
+            //transaction for the deleted row
+            verifyTransactions('grid5', 1, 'deleterow', rowId, false);
+        });
+
+        //bug #158760
+			test(testId_10, function () {
+            //add new row
+				var rowObject = { Units: 2, Description: 'Keyboards', DateCol: '1/1/2019', Price: '$27' };
+            $('#grid6').data('igGridUpdating').addRow(rowObject);
+            //verify there is pending transaction for the new row
+            verifyTransactions('grid6', 0, 'newrow', rowObject, true);
+            //make updates of the newly added row
+            rowObject.Units = 1;
+            $('#grid6').data('igGridUpdating').updateRow(12, rowObject);
+            //verify the pending transaction contain the updates
+            verifyTransactions('grid6', 0, 'newrow', rowObject, true);
+            //delete the newly added row
+            $('#grid6').data('igGridUpdating').deleteRow(12);
+            //verify there are no transactions
+            verifyTransactions('grid6', 0, 'none', {}, true);
+            verifyTransactions('grid6', 0, 'none', {}, false);
+        });
+
+			test(testId_11, function () {
+            //add new row
+            var rowObject = { Units: 5, Description: 'Phone', DateCol: '11/29/2013', Price: '$285' };
+            $('#grid7').data('igGridUpdating').addRow(rowObject);
+            //commit changes
+            $('#grid7').data('igGrid').commit();
+            //there should be no pending transactions
+            verifyTransactions('grid7', 0, 'none', {}, true);
+            //verify transaction for the new row in all transactions
+            verifyTransactions('grid7', 0, 'newrow', rowObject, false);
+            //data bind
+            $('#grid7').data('igGrid').dataBind();
+            //verify there are no transactions
+            verifyTransactions('grid7', 0, 'none', {}, true);
+            verifyTransactions('grid7', 0, 'none', {}, false);
+        });
+    });
+    </script>
+    <script type='text/javascript' src='../../../testswarm/inject.js'></script>
+</head>
+<body>
+	<div style='float: right; width: 400px; overflow: auto;'>
+    <h1 id='qunit-header'>Test results</h1>
+    <h2 id='qunit-banner'></h2>
+    <h2 id='qunit-userAgent'></h2>
+    <ol id='qunit-tests'></ol>
+</div>
+    <table id='grid1'></table>
+    <table id='grid2'></table>
+    <table id='grid3'></table>
+    <table id='grid4'></table>
+    <table id='grid5'></table>
+    <table id='grid6'></table>
+    <table id='grid7'></table>
+</body>
+</html>

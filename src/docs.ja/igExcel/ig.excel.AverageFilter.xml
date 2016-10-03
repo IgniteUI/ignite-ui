@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.AverageFilter" version="">
+  <overview>
+    <description>データ範囲全体の平均を下回るデータであるか上回るデータであるかという条件に基づいてデータを絞り込むことのできるフィルターです。</description>
+    <seealsos>
+      <seealso type="ig.excel.WorksheetTableColumn" method="filter" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="average">
+      <description>前回フィルターが適用された時に計算された平均を取得します。フィルターを適用した時に何らかのエラーまたはすべての非数値が検出された場合は 0 を取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="type" overloadId="0">
+      <description>データ範囲の平均を下回るデータに絞り込むか、平均を上回るデータに絞り込むかを示す値を取得します。</description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[指定された値は、<a href="ig.excel.AverageFilterType.html">AverageFilterType</a> 列挙体で定義されません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.AverageFilterType">セルを表示したい場合は AboveAverage を指定し、平均を下回るセルを表示したい場合は BelowAverage を指定します。</returns>
+    </method>
+    <method name="type" overloadId="1">
+      <description>データ範囲の平均を下回るデータに絞り込むか、平均を上回るデータに絞り込むかを示す値を設定します。</description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[指定された値は、<a href="ig.excel.AverageFilterType.html">AverageFilterType</a> 列挙体で定義されません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.AverageFilterType" optional="false">
+      </param>
+      <returns returnType="ig.excel.AverageFilterType">セルを表示したい場合は AboveAverage を指定し、平均を下回るセルを表示したい場合は BelowAverage を指定します。</returns>
+    </method>
+  </methods>
+</class>

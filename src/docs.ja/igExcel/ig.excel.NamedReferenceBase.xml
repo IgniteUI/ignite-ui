@@ -1,0 +1,107 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.NamedReferenceBase" version="">
+  <overview>
+    <description>ワークブック内で定義される名前付き参照の抽象基本クラス。</description>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="comment" overloadId="0">
+      <description>名前付き参照またはテーブルに関連付けられたコメントを取得します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentException">指定した値は 255 文字より長いです。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">名前付き参照またはテーブルに関連付けられたコメント。</returns>
+    </method>
+    <method name="comment" overloadId="1">
+      <description>名前付き参照またはテーブルに関連付けられたコメントを設定します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentException">指定した値は 255 文字より長いです。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+      </param>
+      <returns returnType="string">名前付き参照またはテーブルに関連付けられたコメント。</returns>
+    </method>
+    <method name="name" overloadId="0">
+      <description>参照の名前を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    名前付け参照を数式内の名前で検索する方法については、<a href="ig.excel.NamedReferenceBase.html#methods:scope">NamedReferenceBase.scope</a> の概要を参照してください。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">割り当てた値が null または空です。</exception>
+        <exception name="ig.ArgumentException">割り当てた値の長さが 255 文字を超えています。</exception>
+        <exception name="ig.ArgumentException">指定した値は有効な名前付き参照ではありません。名前は文字、下線（_）、またはバックスラッシュ（\）で始まる必要があります。
+    名前のすべての他の文字は、文字、数字、ピリオド、下線（_）またはバックスラッシュ（\）でなければなりません。
+    名前は A1 セル参照にできません（1 から 3 文字が 1 から 6 の数によって続く）。さらに、名前は 'r', 'R', 'c', or 'C' または R1C1 セル参照モードで行または列参照で開始できません ('R' が 1 から 6 の数字によって続くか、'C' が 1 から 6 の数字によって続く)。</exception>
+        <exception name="ig.InvalidOperationException">指定した値は、同じスコープでの他の名前付き参照の名前です。 
+    名前は大文字と小文字を区別せずに比較されます。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">参照の名前です。</returns>
+    </method>
+    <method name="name" overloadId="1">
+      <description>参照の名前を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    名前付け参照を数式内の名前で検索する方法については、<a href="ig.excel.NamedReferenceBase.html#methods:scope">NamedReferenceBase.scope</a> の概要を参照してください。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">割り当てた値が null または空です。</exception>
+        <exception name="ig.ArgumentException">割り当てた値の長さが 255 文字を超えています。</exception>
+        <exception name="ig.ArgumentException">指定した値は有効な名前付き参照ではありません。名前は文字、下線（_）、またはバックスラッシュ（\）で始まる必要があります。
+    名前のすべての他の文字は、文字、数字、ピリオド、下線（_）またはバックスラッシュ（\）でなければなりません。
+    名前は A1 セル参照にできません（1 から 3 文字が 1 から 6 の数によって続く）。さらに、名前は 'r', 'R', 'c', or 'C' または R1C1 セル参照モードで行または列参照で開始できません ('R' が 1 から 6 の数字によって続くか、'C' が 1 から 6 の数字によって続く)。</exception>
+        <exception name="ig.InvalidOperationException">指定した値は、同じスコープでの他の名前付き参照の名前です。 
+    名前は大文字と小文字を区別せずに比較されます。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+      </param>
+      <returns returnType="string">参照の名前です。</returns>
+    </method>
+    <method name="scope">
+      <description>名前付き参照の範囲を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    これは名前付き参照が属するワークブックか、ワークブックのワークシートの 1 つである可能性があります。
+    </p>
+    <p class="body">
+    範囲は、名前付き参照を使用するために数式を名前の前に配置する必要があるかどうかを決定します。
+    </p>
+    <p class="body">
+    スコープがブックの場合、単に名前またはブックのファイル名、感嘆符、名前を指定することによって、ブックのセル内の数式から名前付き参照を参照できます:
+            <list type="bullet">
+            <item>=MyWorkbookName</item>
+            <item>='C:\MyWorkbook.xls'!MyWorkbookName</item>
+            </list>
+            他のブックのセルで名前付き参照を参照する場合は、2 番目の書式を使用して、スコープがブックの名前付き参照が存在するファイル名を最初に指定する必要があります。
+    </p>
+    <p class="body">
+    範囲がワークシートである場合、ワークシートのセルの数式は、名前だけを指定して名前付き参照を参照できます。さらに、名前付き参照をワークシート名またはオプションでブックのファイル名で完全修飾できます:
+            <list type="bullet">
+            <item>=MyWorksheetName</item>
+            <item>=Sheet1!MyWorksheetName</item>
+            <item>='C:\[MyWorkbook.xls]Sheet1'!MyWorksheetName</item>
+            </list>
+            同じブックにある他のワークシートのセル内の数式でも、名前付き参照を使用できますが、ワークシート名またはオプションでブックのファイル名を指定する必要があります:
+            <list type="bullet">
+            <item>=Sheet2!OtherWorksheetName</item>
+            <item>='C:\[MyWorkbook.xls]Sheet2'!OtherWorksheetName</item>
+            </list>
+            他のブックにあるセル内の数式でも、名前付き参照を使用できますが、ブックのファイル名、ワークシート名、および名前付き参照名を指定する必要があります。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="object">名前付き参照の範囲。</returns>
+    </method>
+  </methods>
+</class>

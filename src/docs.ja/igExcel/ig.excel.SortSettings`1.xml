@@ -1,0 +1,94 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.SortSettings`1" version="">
+  <overview>
+    <description>一定の領域内にある値の並べ替えに適用される設定値を表します。</description>
+    <seealsos>
+      <seealso type="ig.excel.WorksheetTable" method="sortSettings" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="caseSensitive" overloadId="0">
+      <description>文字列の並べ替えを行う際に大文字と小文字を区別して文字列を比較するかどうかを示す値を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    これは、文字列の並べ替えに適用される並べ替え条件にのみ有効です。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">大文字と小文字を区別して文字列を並べ替える場合は True、大文字と小文字を区別しない場合は False。</returns>
+    </method>
+    <method name="caseSensitive" overloadId="1">
+      <description>文字列の並べ替えを行う際に大文字と小文字を区別して文字列を比較するかどうかを示す値を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    これは、文字列の並べ替えに適用される並べ替え条件にのみ有効です。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+      <returns returnType="boolean">大文字と小文字を区別して文字列を並べ替える場合は True、大文字と小文字を区別しない場合は False。</returns>
+    </method>
+    <method name="sortConditions" overloadId="0">
+      <description>データ領域の並べ替えに使用する並べ替え条件のコレクションを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    こうした設定値を <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> で使用した場合、このコレクションに含まれる各並べ替え条件が <a href="ig.excel.WorksheetTableColumn.html">WorksheetTableColumn</a> に適用されます。
+    </p>
+    <p class="body">
+    このコレクションは優先順位に基づく順序を備えています。コレクションの先頭にある並べ替え条件が最も高い優先順位を持ちます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableColumn" method="sortCondition" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="sortConditions" overloadId="1">
+      <description>指定した並べ替え可能項目の並べ替え条件を取得します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">sortableItem は null です。</exception>
+        <exception name="ig.InvalidOperationException">この並べ替え可能項目はまだコレクション内に存在せず、このコレクションにはすでに 64 件の並べ替え条件が存在します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="sortableItem" type="ig.excel.T" optional="false">並べ替え条件を取得または設定する並べ替え可能項目。</param>
+    </method>
+    <method name="sortConditions" overloadId="2">
+      <description>指定した並べ替え可能項目の並べ替え条件を設定します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">sortableItem は null です。</exception>
+        <exception name="ig.InvalidOperationException">この並べ替え可能項目はまだコレクション内に存在せず、このコレクションにはすでに 64 件の並べ替え条件が存在します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="sortableItem" type="ig.excel.T" optional="false">並べ替え条件を取得または設定する並べ替え可能項目。</param>
+      <param name="value" type="ig.excel.SortCondition" optional="false">
+      </param>
+    </method>
+    <method name="sortConditions" overloadId="3">
+      <description>指定したインデックスにある項目および並べ替え条件の組み合わせを取得します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">割り当てられた値の Key または Value は null です。</exception>
+        <exception name="ig.InvalidOperationException">異なるインデックスにあるコレクション内のすでに割り当てられた値の Key。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">項目および並べ替え条件の組み合わせを取得するインデックス。</param>
+    </method>
+    <method name="sortConditions" overloadId="4">
+      <description>指定したインデックスにある項目および並べ替え条件の組み合わせを設定します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">割り当てられた値の Key または Value は null です。</exception>
+        <exception name="ig.InvalidOperationException">異なるインデックスにあるコレクション内のすでに割り当てられた値の Key。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">項目および並べ替え条件の組み合わせを取得するインデックス。</param>
+      <param name="value" type="ig.KeyValuePair`2" optional="false">
+      </param>
+    </method>
+  </methods>
+</class>

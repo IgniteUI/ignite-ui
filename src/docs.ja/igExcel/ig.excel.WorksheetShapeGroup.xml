@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.WorksheetShapeGroup" version="">
+  <overview>
+    <description>ワークシートの形状のグループを表します。このグループは、他のグループ内またはワークシートに配置および含むことができる形状でもあります。</description>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.WorksheetShapeGroup" isConstructor="true" overloadId="0">
+      <description><![CDATA[新しい <a href="ig.excel.WorksheetShapeGroup.html">WorksheetShapeGroup</a> インスタンスを作成します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="shapes" overloadId="0">
+      <description>グループ内に含まれる形状のコレクションを取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorksheetShapeCollection">グループ内に含まれる形状のコレクション。</returns>
+    </method>
+    <method name="shapes" overloadId="1">
+      <description>指定したインデックスにある、コレクション内の形状を取得します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[インデックスは 0 未満であるか、または、インデックスが <a href="ig.excel.WorksheetShapeCollection.html#methods:count">WorksheetShapeCollection.count</a> 以上です。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">取得する形状の 0 から始まるインデックス。</param>
+      <returns returnType="ig.excel.WorksheetShape">指定されたインデックスにある形状。</returns>
+    </method>
+  </methods>
+</class>

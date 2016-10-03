@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.FillSortCondition" version="">
+  <overview>
+    <description>Represents a sort condition which will sort cells based on their background fill.</description>
+    <remarks><![CDATA[<p class="body">
+    This sort condition specifies a single <a href="ig.excel.CellFill.html">CellFill</a>. Cells of this color will be moved to the beginning of the data range 
+    for the ascending sort direction and moved to the end of the data range for the descending sort direction. All matching cells will 
+    be kept in their same relative order to each other. In addition, all non-matching cells will be kept in their same relative order to 
+    each other.
+    </p>]]></remarks>
+    <seealsos>
+      <seealso type="ig.excel.SortSettings`1" method="sortConditions" overloadId="0" />
+      <seealso type="ig.excel.SortCondition" method="sortDirection" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.FillSortCondition" isConstructor="true" overloadId="0">
+      <description><![CDATA[Creates a new <a href="ig.excel.FillSortCondition.html">FillSortCondition</a> instance.]]></description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">fill is null.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="fill" type="ig.excel.CellFill" optional="false"><![CDATA[The <a href="ig.excel.CellFill.html">CellFill</a> by which the cells should be sorted.]]></param>
+    </method>
+    <method name="ig.excel.FillSortCondition" isConstructor="true" overloadId="1">
+      <description><![CDATA[Creates a new <a href="ig.excel.FillSortCondition.html">FillSortCondition</a> instance.]]></description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">fill is null.</exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[sortDirection is not defined in the <a href="ig.excel.SortDirection.html">SortDirection</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="fill" type="ig.excel.CellFill" optional="false"><![CDATA[The <a href="ig.excel.CellFill.html">CellFill</a> by which the cells should be sorted.]]></param>
+      <param name="sortDirection" type="ig.excel.SortDirection" optional="false">The direction by which to sort the cells.</param>
+    </method>
+    <method name="equals">
+      <description><![CDATA[Determines whether the <a href="ig.excel.FillSortCondition.html">FillSortCondition</a> is equal to the specified object.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="obj" type="object" optional="false">The object to test for equality.</param>
+      <returns returnType="boolean">True if the object is equal to this instance; False otherwise.</returns>
+    </method>
+    <method name="fill">
+      <description><![CDATA[Gets the <a href="ig.excel.CellFill.html">CellFill</a> by which the cells should be sorted.]]></description>
+      <remarks><![CDATA[<p class="body">
+    Cells with this fill will be moved to the beginning of the data range for the ascending sort direction and moved to the end 
+    of the data range for the descending sort direction. All matching cells will be kept in their same relative order to each other. 
+    In addition, all non-matching cells will be kept in their same relative order to each other.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.SortCondition" method="sortDirection" />
+        <seealso type="ig.excel.WorksheetCell" method="cellFormat" />
+        <seealso type="ig.excel.IWorksheetCellFormat" method="fill" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.CellFill">The CellFill by which the cells should be sorted.</returns>
+    </method>
+    <method name="getHashCode">
+      <description><![CDATA[Gets the hash code for the <a href="ig.excel.FillSortCondition.html">FillSortCondition</a>.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">A number which can be used to hash this instance.</returns>
+    </method>
+  </methods>
+</class>

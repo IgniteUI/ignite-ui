@@ -1,0 +1,437 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/jquery.ui.all.css" rel="stylesheet" />
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+
+	<style type="text/css">
+	td { vertical-align:top; border:1px solid #d0d0d0; }
+	.title { font-family:Verdana; font-size:1.5em; font-weight:bold; }
+	.fonts { font-family:Verdana; font-size: 0.8em; }
+	.options { border:1px solid #808080; background:#f0f0f0; }
+	.field { background:white; border: 1px solid #808080; }
+	</style>
+
+	<script type="text/javascript" src="http://code.jquery.com/jquery-1.9.1.js"></script>
+	<script type="text/javascript" src="https://code.jquery.com/ui/1.9.2/jquery-ui.min.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.editors.js"></script>
+
+	<script type="text/javascript">
+	$(function ()
+	{
+		// create editors
+		$('#numeric1').igNumericEditor(
+		{
+			width: 270,
+			nullText: 'Null',
+			button: 'dropdown',
+			spinRollOver: true,
+			listItems: [1, 12, 123, 1234, 12345, 1234567, 12345678, 123456789, 1234567890,
+				12345678901, 123456789012, 1234567890123, 12345678901234, 123456789012345,
+				1234567890123456, 1234567890123456E1, 1234567890123456E2, 1234567890123456E3,
+				1234567890123456E4, 1234567890123456E5, 1234567890123456E6, 1234567890123456E7,
+				1234567890123456E8, 1234567890123456E9, 1234567890123456E10, 1234567890123456E11]
+		});
+		$('#numericWithLargeMaxDecimals').igNumericEditor(
+		{
+			type: 'numeric',
+			width: 270,
+			nullText: 'Scientific',
+			scientificFormat: 'E'
+		});
+		$('#currency1').igCurrencyEditor(
+		{
+			width: 270,
+			nullText: 'Enter value',
+			button: 'spin'
+		});
+		$('#type_currency').igEditor(
+		{
+			type: 'currency',
+			width: 270,
+			nullText: 'Enter value'
+		});
+		$('#percent1').igPercentEditor(
+		{
+			width: 270,
+			button: 'spin'
+		});
+		$('#type_percent').igEditor(
+		{
+			type: 'percent',
+			width: 270
+		});
+		// change options:
+		var options =
+		{
+			width: 110,
+			nullText: 'null/default',
+			css: {field: 'field'}
+		};
+		$('#minValue').igNumericEditor(options).bind({ editorvaluechanged: function (evt, ui)
+		{
+			$('#numeric1').igNumericEditor('option', 'minValue', ui.value);
+			$('#numericWithLargeMaxDecimals').igNumericEditor('option', 'minValue', ui.value);
+			$('#currency1').igCurrencyEditor('option', 'minValue', ui.value);
+			$('#type_currency').igEditor('option', 'minValue', ui.value);
+			$('#percent1').igPercentEditor('option', 'minValue', ui.value);
+			$('#type_percent').igEditor('option', 'minValue', ui.value);
+		}});
+		$('#maxValue').igNumericEditor(options).bind({ editorvaluechanged: function (evt, ui)
+		{
+			$('#numeric1').igNumericEditor('option', 'maxValue', ui.value);
+			$('#numericWithLargeMaxDecimals').igNumericEditor('option', 'maxValue', ui.value);
+			$('#currency1').igCurrencyEditor('option', 'maxValue', ui.value);
+			$('#type_currency').igEditor('option', 'maxValue', ui.value);
+			$('#percent1').igPercentEditor('option', 'maxValue', ui.value);
+			$('#type_percent').igEditor('option', 'maxValue', ui.value);
+		}});
+		$('#decimalMin').igNumericEditor(options).igNumericEditor({dataMode: 'byte'}).bind({ editorvaluechanged: function (evt, ui)
+		{
+			$('#numeric1').igNumericEditor('option', 'minDecimals', ui.value);
+			$('#numericWithLargeMaxDecimals').igNumericEditor('option', 'minDecimals', ui.value);
+			$('#currency1').igCurrencyEditor('option', 'minDecimals', ui.value);
+			$('#type_currency').igEditor('option', 'minDecimals', ui.value);
+			$('#percent1').igPercentEditor('option', 'minDecimals', ui.value);
+			$('#type_percent').igEditor('option', 'minDecimals', ui.value);
+		}});
+		$('#decimalMax').igNumericEditor(options).igNumericEditor({dataMode: 'byte'}).bind({ editorvaluechanged: function (evt, ui)
+		{
+			$('#numeric1').igNumericEditor('option', 'maxDecimals', ui.value);
+			$('#numericWithLargeMaxDecimals').igNumericEditor('option', 'maxDecimals', ui.value);
+			$('#currency1').igCurrencyEditor('option', 'maxDecimals', ui.value);
+			$('#type_currency').igEditor('option', 'maxDecimals', ui.value);
+			$('#percent1').igPercentEditor('option', 'maxDecimals', ui.value);
+			$('#type_percent').igEditor('option', 'maxDecimals', ui.value);
+		} });
+		$('#dataMode').change(function ()
+		{
+			var end, mode = $(this).val();
+			end = mode.indexOf(' ');
+			if (end > 0)
+			{
+				mode = mode.substring(0, end);
+			}
+			// or
+			//mode = $('#dataMode').attr('selectedIndex') - 1;
+			$('#numeric1').igNumericEditor('option', 'dataMode', mode);
+			$('#numericWithLargeMaxDecimals').igNumericEditor('option', 'dataMode', mode);
+			$('#currency1').igCurrencyEditor('option', 'dataMode', mode);
+			$('#type_currency').igEditor('option', 'dataMode', mode);
+			$('#percent1').igPercentEditor('option', 'dataMode', mode);
+			$('#type_percent').igEditor('option', 'dataMode', mode);
+		});
+		$('#positivePattern').change(function ()
+		{
+			var pattern = $(this).val();
+			if (pattern === '[default]')
+			{
+				pattern = null;
+			}
+			$('#numeric1').igNumericEditor('option', 'positivePattern', pattern);
+			$('#numericWithLargeMaxDecimals').igNumericEditor('option', 'positivePattern', pattern);
+			$('#currency1').igCurrencyEditor('option', 'positivePattern', pattern);
+			$('#type_currency').igEditor('option', 'positivePattern', pattern);
+			$('#percent1').igPercentEditor('option', 'positivePattern', pattern);
+			$('#type_percent').igEditor('option', 'positivePattern', pattern);
+		});
+		$('#negativePattern').change(function ()
+		{
+			var pattern = $(this).val();
+			if (pattern === '[default]')
+			{
+				pattern = null;
+			}
+			$('#numeric1').igNumericEditor('option', 'negativePattern', pattern);
+			$('#numericWithLargeMaxDecimals').igNumericEditor('option', 'negativePattern', pattern);
+			$('#currency1').igCurrencyEditor('option', 'negativePattern', pattern);
+			$('#type_currency').igEditor('option', 'negativePattern', pattern);
+			$('#percent1').igPercentEditor('option', 'negativePattern', pattern);
+			$('#type_percent').igEditor('option', 'negativePattern', pattern);
+		});
+		$('#symbol').change(function ()
+		{
+			var symbol = $(this).val();
+			if (symbol === '[default]')
+			{
+				symbol = null;
+			}
+			$('#numeric1').igNumericEditor('option', 'symbol', symbol);
+			$('#numericWithLargeMaxDecimals').igNumericEditor('option', 'symbol', symbol);
+			$('#currency1').igCurrencyEditor('option', 'symbol', symbol);
+			$('#type_currency').igEditor('option', 'symbol', symbol);
+			$('#percent1').igPercentEditor('option', 'symbol', symbol);
+			$('#type_percent').igEditor('option', 'symbol', symbol);
+		});
+		$('#groups').change(function ()
+		{
+			var groups = $(this).val();
+			groups = (groups === '[default]') ? null : eval(groups);
+			$('#numeric1').igNumericEditor('option', 'groups', groups);
+			$('#numericWithLargeMaxDecimals').igNumericEditor('option', 'groups', groups);
+			$('#currency1').igCurrencyEditor('option', 'groups', groups);
+			$('#type_currency').igEditor('option', 'groups', groups);
+			$('#percent1').igPercentEditor('option', 'groups', groups);
+			$('#type_percent').igEditor('option', 'groups', groups);
+		});
+		$('#nullable').click(function ()
+		{
+			var nullable = $('#nullable').attr('checked');
+			$('#numeric1').igNumericEditor('option', 'nullable', nullable);
+			$('#numericWithLargeMaxDecimals').igNumericEditor('option', 'nullable', nullable);
+			$('#currency1').igCurrencyEditor('option', 'nullable', nullable);
+			$('#type_currency').igEditor('option', 'nullable', nullable);
+			$('#percent1').igPercentEditor('option', 'nullable', nullable);
+			$('#type_percent').igEditor('option', 'nullable', nullable);
+		});
+		$('#nullValue').change(function ()
+		{
+			var nul = $(this).val();
+			if (nul.indexOf('_') > 0)
+			{
+				nul = 'Number.' + nul;
+			}
+			nul = eval(nul);
+			$('#numeric1').igNumericEditor('option', 'nullValue', nul);
+			$('#numericWithLargeMaxDecimals').igNumericEditor('option', 'nullValue', nul);
+			$('#currency1').igCurrencyEditor('option', 'nullValue', nul);
+			$('#type_currency').igEditor('option', 'nullValue', nul);
+			$('#percent1').igPercentEditor('option', 'nullValue', nul);
+			$('#type_percent').igEditor('option', 'nullValue', nul);
+		});
+		$('#scientificFormat').change(function ()
+		{
+			var format = $(this).val();
+			if (format.indexOf('[') === 0)
+			{
+				format = null;
+			}
+			$('#numeric1').igNumericEditor('option', 'scientificFormat', format);
+			$('#numericWithLargeMaxDecimals').igNumericEditor('option', 'scientificFormat', format);
+			$('#currency1').igCurrencyEditor('option', 'scientificFormat', format);
+			$('#type_currency').igEditor('option', 'scientificFormat', format);
+			$('#percent1').igPercentEditor('option', 'scientificFormat', format);
+			$('#type_percent').igEditor('option', 'numericScientificFormat', format);
+		});
+		// get/set value
+		$('#getValueByModes').click(function ()
+		{
+			var str = 'Value of numeric editor by modes\n\n';
+			str += '\nCurrent:\t\t' +  $('#numeric1').igNumericEditor('value');
+			str += '\nText:\t\t' +  $('#numeric1').igNumericEditor('getValueByMode', 'Text');
+			str += '\nEditModeText:\t' +  $('#numeric1').igNumericEditor('getValueByMode', 'EditModeText');
+			str += '\nDouble:\t\t' +  $('#numeric1').igNumericEditor('getValueByMode', 'Double');
+			str += '\nFloat:\t\t' +  $('#numeric1').igNumericEditor('getValueByMode', 'Float');
+			str += '\nDecimal:\t\t' +  $('#numeric1').igNumericEditor('getValueByMode', 'Decimal');
+			str += '\nLong:\t\t' +  $('#numeric1').igNumericEditor('getValueByMode', 'Long');
+			str += '\nULong:\t\t' +  $('#numeric1').igNumericEditor('getValueByMode', 'ULong');
+			str += '\nInt:\t\t' +  $('#numeric1').igNumericEditor('getValueByMode', 'int');
+			str += '\nUInt:\t\t' +  $('#numeric1').igNumericEditor('getValueByMode', 'uint');
+			str += '\nShort:\t\t' +  $('#numeric1').igNumericEditor('getValueByMode', 'short');
+			str += '\nUShort:\t\t' +  $('#numeric1').igNumericEditor('getValueByMode', 'ushort');
+			str += '\nSByte:\t\t' +  $('#numeric1').igNumericEditor('getValueByMode', 'sbyte');
+			str += '\nByte:\t\t' +  $('#numeric1').igNumericEditor('getValueByMode', 'byte');
+			alert(str);
+		});
+		$('#getValues').click(function ()
+		{
+			var str = 'Numeric:\nvalue=' + $('#numeric1').igNumericEditor('value') + '\ntext=' + $('#numeric1').igNumericEditor('text');
+			str += '\n\nNumeric2:\nvalue=' + $('#numericWithLargeMaxDecimals').igNumericEditor('value') + '\ntext=' + $('#numericWithLargeMaxDecimals').igNumericEditor('text');
+			str += '\n\nCurrency:\nvalue=' + $('#currency1').igCurrencyEditor('value') + '\ntext=' + $('#currency1').igCurrencyEditor('text');
+			str += '\n\nCurrency2:\nvalue=' + $('#type_currency').igEditor('value') + '\ntext=' + $('#type_currency').igEditor('text');
+			str += '\n\nPercent:\nvalue=' + $('#percent1').igPercentEditor('value') + '\ntext=' + $('#percent1').igPercentEditor('text');
+			str += '\n\nPercent2:\nvalue=' + $('#type_percent').igEditor('value') + '\ntext=' + $('#type_percent').igEditor('text');
+			alert(str);
+		});
+		$('#setValues').click(function ()
+		{
+			var val = 3456.789;
+			$('#numeric1').igNumericEditor('value', val);
+			$('#numericWithLargeMaxDecimals').igNumericEditor('value', val);
+			$('#currency1').igCurrencyEditor('value', val);
+			$('#type_currency').igEditor('value', val);
+			$('#percent1').igPercentEditor('value', val);
+			$('#type_percent').igEditor('value', val);
+		});
+		$('#setValues2').click(function ()
+		{
+			var val = -9.87654321E+24;
+			$('#numeric1').igNumericEditor('value', val);
+			$('#numericWithLargeMaxDecimals').igNumericEditor('value', val);
+			$('#currency1').igCurrencyEditor('value', val);
+			$('#type_currency').igEditor('value', val);
+			$('#percent1').igPercentEditor('value', val);
+			$('#type_percent').igEditor('value', val);
+		});
+	});
+	</script>
+</head>
+<body>
+	<div class="title">The igNumericEditor, igCurrencyEditor, igPercentEditor and 'numeric', 'currency', 'percent' types of igEditor</div>
+	<table cellpadding="10" cellspacing="0" style="border-collapse:collapse;margin-top:20px;">
+		<tr>
+			<td>
+				<span class="fonts">Numeric with list</span>
+				<br />
+				<input id="numeric1" type="text" value="12345678.9876543" />
+				<br />
+				<button id="getValueByModes" style="margin-top:5px;width:270px">Get value by data modes</button>
+				<br /><br />
+				<span class="fonts">Numeric with maxDecimals set to 16</span>
+				<br />
+				<input id="numericWithLargeMaxDecimals" type="text" value="-12345678.9876543" />
+				<br /><br />
+				<span class="fonts">Currency</span>
+				<br />
+				<input id="currency1" type="text" value="12345678.9876543" style="margin-bottom:5px" />
+				<br />
+				<input id="type_currency" type="text" value="-12345678.9876543" />
+				<br /><br />
+				<span class="fonts">Percent</span>
+				<br />
+				<span id="percent1" style="margin-bottom:5px">12345678.9876543</span>
+				<br />
+				<span id="type_percent">-12345678.9876543</span>
+				<br /><br />
+				<button id="getValues" style="margin-bottom:10px;width:270px">Get values</button>
+				<br />
+				<button id="setValues" style="margin-bottom:10px;width:270px">Set values to 3456.789</button>
+				<br />
+				<button id="setValues2" style="margin-bottom:10px;width:270px">Set values to -9.87654321E+24</button>
+			</td>
+			<td class="fonts">
+				Options for all editors:
+				<table class="options" style="margin-top:5px;border-collapse:collapse;" cellspacing="0" cellpadding="4">
+					<tr>
+						<td>DataMode (used by get/set value & limits)</td>
+						<td>
+							<select id="dataMode">
+								<option>Text</option>
+								<option>EditModeText</option>
+								<option selected="selected">Double</option>
+								<option>Float</option>
+								<option>Decimal</option>
+								<option>Long</option>
+								<option>ULong (Unsigned Long)</option>
+								<option>Int</option>
+								<option>UInt (Unsigned Int)</option>
+								<option>Short</option>
+								<option>UShort (Unsigned Short)</option>
+								<option>SByte (Signed Byte)</option>
+								<option>Byte (Unsigned Byte)</option>
+							</select>
+						</td>
+					</tr>
+					<tr>
+						<td><label for="nullable">Nullable (null/NaN for float & null/0 for int)</label></td>
+						<td><input id="nullable" type="checkbox" checked="checked" /></td>
+					</tr>
+					<tr>
+						<td>NullValue (used by get value method)</td>
+						<td>
+							<select id="nullValue">
+								<option selected="selected">null</option>
+								<option>NaN</option>
+								<option>MAX_VALUE</option>
+								<option>MIN_VALUE</option>
+								<option>NEGATIVE_INFINITY</option>
+								<option>POSITIVE_INFINITY</option>
+								<option>0</option>
+								<option>1</option>
+								<option>-1</option>
+								<option>12345678</option>
+							</select>
+						</td>
+					</tr>
+					<tr>
+						<td>Scientific format (E-power)</td>
+						<td>
+							<select id="scientificFormat">
+								<option selected="selected">[disabled]</option>
+								<option>E</option>
+								<option>E+</option>
+								<option>e</option>
+								<option>e+</option>
+							</select>
+						</td>
+					</tr>
+					<tr>
+						<td>Minimum value</td>
+						<td><input id="minValue" /></td>
+					</tr>
+					<tr>
+						<td>Maximum value</td>
+						<td><input id="maxValue" /></td>
+					</tr>
+					<tr>
+						<td>Minimum number of decimal places</td>
+						<td><input id="decimalMin" /></td>
+					</tr>
+					<tr>
+						<td>Maximum number of decimal places</td>
+						<td><input id="decimalMax" /></td>
+					</tr>
+					<tr>
+						<td>Positive pattern</td>
+						<td>
+							<select id="positivePattern">
+								<option selected="selected">[default]</option>
+								<option>$n</option>
+								<option>n$</option>
+								<option>n $</option>
+								<option>$ n</option>
+							</select>
+						</td>
+					</tr>
+					<tr>
+						<td>Negative pattern</td>
+						<td>
+							<select id="negativePattern">
+								<option selected="selected">[default]</option>
+								<option>-$n</option>
+								<option>-n $</option>
+								<option>(n)$</option>
+								<option>(n) $</option>
+								<option>-$ (n)</option>
+							</select>
+						</td>
+					</tr>
+					<tr>
+						<td>Symbol</td>
+						<td>
+							<select id="symbol">
+								<option selected="selected">[default]</option>
+								<option></option>
+								<option>$ $</option>
+								<option>#</option>
+								<option>§</option>
+								<option>MySymbol</option>
+							</select>
+						</td>
+					</tr>
+					<tr>
+						<td>Groups</td>
+						<td>
+							<select id="groups">
+								<option selected="selected">[default]</option>
+								<option>[2]</option>
+								<option>[4]</option>
+								<option>[5]</option>
+								<option>[6]</option>
+								<option>[3, 2]</option>
+								<option>[3, 2, 1]</option>
+								<option>[1, 2, 3]</option>
+								<option>[1, 2, 3, 1, 2, 3]</option>
+							</select>
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+	</table>
+</body>
+</html>

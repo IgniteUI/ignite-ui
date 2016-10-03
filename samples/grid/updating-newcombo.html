@@ -1,0 +1,116 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<title>New Combo & Grid</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /> 
+	<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.10.1/jquery.js"></script>
+	<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.11.1/jquery-ui.js"></script>
+	<script type="text/javascript" src="http://cdnjs.cloudflare.com/ajax/libs/modernizr/2.7.1/modernizr.min.js"></script>
+
+	<link type="text/css" href="../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" /> 
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" /> 
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.validator.css" rel="stylesheet" />
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.combo.css" rel="stylesheet" />
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/jquery.ui.datepicker.css" rel="stylesheet" />
+
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/i18n/infragistics.dataSource-en.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.editors-en.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.validator-en.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.combo-en.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.dataSource.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.shared.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.combo.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.framework.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.editors.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.validator.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.updating.js"></script>
+	
+	<script type="text/javascript">
+		var sourceData = {
+			Products: [
+				{	ProductID: 1, UnitsInStock: 385, ProductDescription: 2, UnitPrice: 358.74, DateAdded: "2004-06-20T20:18:20.469"	},
+				{	ProductID: 2, UnitsInStock: 602, ProductDescription: 3, UnitPrice: 140.28, DateAdded: "2000-02-21T22:56:16.331"	},
+				{	ProductID: 3, UnitsInStock: 608, ProductDescription: 1, UnitPrice: 567.43, DateAdded: "2002-04-21T09:06:07.142"	}
+			]
+		};
+		var comboData = [
+			{ key: 1, text: "hcupquwaf oh" },
+			{ key: 2, text: "sldfsdhgeiie" },
+			{ key: 3, text: "aklsjd asdj" },
+			{ key: 4, text: "pjkhx dkf ff" },
+			{ key: 5, text: "qwljdqpowjeppi" }
+		];
+		
+	</script>
+	
+	<style type="text/css">
+		body {
+			font-size: 0.75em;
+		}
+	</style>
+	
+	<script type="text/javascript">
+		$(document).ready(function () {
+			var pdFormatter = function (key, record) {
+				var i = 0;
+				for (; i < comboData.length; i++) {
+					if (comboData[i].key === key) {
+						return comboData[i].text;
+					}
+				}
+				return "";
+			}
+		
+			$("#grid1").igGrid({
+				dataSource: sourceData,
+				responseDataKey: "Products",
+				primaryKey: "ProductID",
+				width: "900px",
+				height: "250px",
+				autoCommit: true,
+				autoGenerateColumns: false,
+				columns: [
+					{ headerText: "ID", key: "ProductID", dataType: "number", width: "75px" },
+					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number", width: "75px" },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "number", width: "200px", formatter: pdFormatter },
+					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", width: "200px" },
+					{ headerText: "Date Added", key: "DateAdded", dataType: "date", width: "200px" }
+				],
+				features: [
+					{
+						name: "Updating",
+						editMode: "cell",
+						columnSettings: [
+							{
+								columnKey: "ProductDescription",
+								editorType: "combo",
+								//required: true,
+								editorOptions: {
+									dataSource: comboData,
+									textKey: "text",
+									valueKey: "key",
+									selectionChanged: function (evt, ui) {
+										console.log(ui);
+									},
+									validatorOptions: {
+										alignment: "bottom",
+										keepFocus: "always",
+										required: true
+									}
+								}
+							}
+						]
+					}
+				]
+			});
+		});
+	</script>
+</head>
+<body>
+	<table id="grid1"></table>
+</body>
+</html>

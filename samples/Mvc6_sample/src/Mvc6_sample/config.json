@@ -1,0 +1,15 @@
+{
+  "AppSettings": {
+    "SiteTitle": "Mvc6_sample",
+    "igScripts": "http://localhost/ig_ui15.1/js/",
+    "igCss": "http://localhost/ig_ui15.1/css/"
+  },
+  "UploadAppSettings": {
+    "FileUploadPath": "~/MyUploads"
+  },
+  "Data": {
+    "DefaultConnection": {
+      "ConnectionString": "Server=(localdb)\\mssqllocaldb;Database=aspnet5-Mvc6_sample-2f65046b-d687-4076-beb5-b22f37aa19de;Trusted_Connection=True;MultipleActiveResultSets=true"
+    }
+  }
+}

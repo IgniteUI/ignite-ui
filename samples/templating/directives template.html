@@ -1,0 +1,135 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+	<title>igTemplating Engine - Templating with Directives</title>
+	<script type="text/javascript" src="http://code.jquery.com/jquery-1.6.4.js"></script>
+	<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.2/jquery-ui.js"></script>
+	<script type="text/javascript" src="http://ajax.aspnetcdn.com/ajax/jquery.templates/beta1/jquery.tmpl.js"></script>
+
+	<script type="text/javascript" src="../../../Source/ClientUI/js/infragistics.loader.js"></script>
+	<script type="text/javascript" src="DB2.js"></script>
+	<script type="text/javascript" src="AdvW.js"></script>
+	
+	<script id="template" type="text/x-jquery-tmpl">
+		{{#if $itemIndex % 2 == 0}}
+			<li class="ui-state-default" id="{{=Value}}"><span>{{=ImageUrl}} </span><a href="{{=NavigateUrl}}">{{=Text}}</a></li>
+		{{else}}
+			<li class="ui-state-highlight" id="{{=Value}}"><span>{{=ImageUrl}} </span><a href="{{=NavigateUrl}}">{{=Text}}</a></li>
+		{{/if}}
+	</script>
+	
+	<script type="text/javascript">
+		var data2 = [
+			{ Text: 'Item 1', Value: 1, Cond: false },
+			{ Text: 'Item 2', Value: 2, Cond: true },
+			{ Text: 'Item 3', Value: 3, Cond: false }
+		];
+		var data1 = [
+			{ point: [
+				{x: 1, y: 1},
+				{x: 2, y: 2},
+				{x: 3, y: 3},
+				{x: 4, y: 4},
+				{x: 5, y: 5},
+				{x: 6, y: 6},
+				{x: 7, y: 7}
+			]}
+		];
+		var data3 = [
+			{ point: { point: { x: 1, y: 1 } } },
+			{ point: { point: { x: 2, y: 2 } } },
+			{ point: { point: { x: 3, y: 3 } } },
+			{ point: { point: { x: 4, y: 4 } } },
+			{ point: { point: { x: 5, y: 5 } } },
+			{ point: { point: { x: 6, y: 6 } } },
+			{ point: { point: { x: 7, y: 7 } } },
+			{ point: { point: { x: 8, y: 8 } } },
+			{ point: { point: { x: 9, y: 9 } } }
+		];
+		
+		$.ig.loader({
+			scriptPath: '../../../Source/ClientUI/js/',
+			cssPath: '../../../Source/ClientUI/css/',
+			resources: 'igDataSource,igTemplating',
+			ready: function () {
+			
+				var url = "http://odata.netflix.com/Catalog/Titles?$format=json&$callback=?";
+				//var jsonp = new $.ig.RemoteDataSource({responseDataType: "jsonp", dataSource: url, responseDataKey: "d.results"});
+				// Shorthand alternative
+				var jsonp = new $.ig.JSONPDataSource({dataSource: url, responseDataKey: "d.results"});
+				
+				$('#ig').click(function () {
+					var tmpl = '{{if $i%2 === 0}}' +
+						'<li class="ui-state-default" id="${Value}"><span>${ImageUrl} </span><a href="${NavigateUrl}">${Text}</a></li>' + 
+						'{{else}}' + 
+						'<li class="ui-state-highlight" id="${Value}"><span>${ImageUrl} </span><a href="${NavigateUrl}">${Text}</a></li>' +
+						'{{/if}}';
+					$('#output').empty();
+					var d1 = new Date();
+					var result = $.ig.tmpl(tmpl, DB2);
+					var d2 = new Date();
+					var span = new Date(d2 - d1);
+					$('#log').text('Generating the templated string took: ' + span.getTime() + ' miliseconds');
+					$('<ul></ul>').appendTo($('#output')).html(result);
+				});
+				
+				$('#jsr').click(function () {
+					var tmpl4 = "<tr><td><span class='row_template'>ID:</span> {{html ProductID}} </td><td><span class='row_template'>Name: </span>  {{html Name}} </td><td><span class='row_template'>Number: </span>  {{html ProductNumber}} </td><td><span class='row_template'>Cost: </span>  {{html StandardCost}} </td> </tr>";
+					$('#output').empty();
+					var d1 = new Date();
+					var result = $.ig.tmpl(tmpl4, adventureWorks);
+					var d2 = new Date();
+					var span = new Date(d2 - d1);
+					$('#log').text('Generating the templated string took: ' + span.getTime() + ' miliseconds');
+					$('<table></table>').appendTo($('#output')).html(result);
+				});
+				
+				$('#each').click(function () {
+					$('#output').empty();
+					var tmpl = "{{each ${point} }}<tr><td>X: ${point.x}</td><td> Y: ${point.y}</td></tr>{{/each}}";
+					var d1 = new Date();
+					var result = $.ig.tmpl(tmpl, data1);
+					var d2 = new Date();
+					var span = new Date(d2 - d1);
+					$('#log').text('Generating the templated string took: ' + span.getTime() + ' miliseconds');
+					$('<table></table>').appendTo($('#output')).html(result);
+				});
+				
+				$('#jq').click(function () {
+					$('#output').empty();
+					jsonp.dataBind(renderTemplate);
+				});
+				
+				function renderTemplate(success, msg, data) {
+					var tmpl = "<tr><td> ${Name} </td> <td> <img width='110' height='150' src='${BoxArt.LargeUrl}'></td><td> <p> {{html Synopsis}} </p> </td></tr>";
+					var d1 = new Date();
+					var result = $.ig.tmpl(tmpl, data.data());
+					var d2 = new Date();
+					var span = new Date(d2 - d1);
+					$('#log').text('Generating the templated string took: ' + span.getTime() + ' miliseconds');
+					$('<table></table>').appendTo($('#output')).html(result);
+				}
+				
+				//var tmpl = "<li>X: ${point.point.x} Y: ${point.point.y}</li>",
+				//		result = $.ig.tmpl(tmpl, data3);
+				//$('<ul></ul>').appendTo($('#output')).html(result);
+			}
+		});
+	</script>
+</head>
+
+<body>
+	<div id="log">
+
+	</div>
+	<input type="button" value="10k Items" id="ig" />
+	<input type="button" value="oData Template" id="jq" />
+	<input type="button" value="AdvW Table" id="jsr" />
+	<input type="button" value="{{each}}" id="each" />
+	<div id="output">
+	
+	</div>
+</body>
+
+</html>

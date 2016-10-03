@@ -1,0 +1,39 @@
+﻿@using Infragistics.Web.Mvc
+@model IQueryable<Mvc6_sample.Models.FileExplorer>
+
+@{
+    ViewData["Title"] = "igTreeGrid Sample";
+}
+
+@section scripts {
+
+}
+
+@(Html.Infragistics()
+    .Loader()
+    .ScriptPath(ViewData["igLoaderScriptPath"].ToString())
+    .CssPath(ViewData["igLoaderCssPath"].ToString())
+    .Render()
+)
+
+<input type="text" id="txtTest" />
+
+@(Html.Infragistics().TreeGrid(Model)
+    .ID("treegrid1")
+    .Width("100%")
+    .AutoGenerateColumns(false)
+    .PrimaryKey("ID")
+    .ChildDataKey("Files")
+    .RenderExpansionIndicatorColumn(true)
+    .InitialExpandDepth(1)
+    .Columns(column =>
+        {
+            column.For(x => x.ID).Hidden(true);
+            column.For(x => x.Name).HeaderText("Name").Width("30%");
+            column.For(x => x.DateModified).HeaderText("Date Modified").Width("20%");
+            column.For(x => x.Type).HeaderText("Type").Width("20%");
+            column.For(x => x.Size).HeaderText("Size in KB").Width("20%");
+        })
+    .DataBind()
+    .Render()
+)

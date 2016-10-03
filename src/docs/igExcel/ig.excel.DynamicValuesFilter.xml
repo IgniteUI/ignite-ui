@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.DynamicValuesFilter" version="">
+  <overview>
+    <description>Abstract base class for all filter types which filter data based on a dynamic condition, such as the data present in the filtered
+    data range, the date when the filter was applied, or the date when the filter is evaluated.</description>
+    <seealsos>
+      <seealso type="ig.excel.WorksheetTableColumn" method="filter" />
+      <seealso type="ig.excel.AverageFilter" />
+      <seealso type="ig.excel.RelativeDateRangeFilter" />
+      <seealso type="ig.excel.DatePeriodFilter" />
+      <seealso type="ig.excel.YearToDateFilter" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods />
+</class>

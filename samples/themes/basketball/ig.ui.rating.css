@@ -1,0 +1,9 @@
+﻿.custom2 .ui-igrating{ border:1px solid #73821d; background: #a4ba29;
+    -moz-border-radius: 6px; /* FF1+ */ -webkit-border-radius: 6px; /* Saf3-4 */ border-radius: 6px; /* Opera 10.5, IE 9, Saf5, Chrome */}
+.custom2 .ui-igrating-active{ border-color:#73821d; background: #c8db5d; }
+.custom2 .ui-igrating-hover{ border-color:#73821d; background: #c8db5d; }
+.custom2 .ui-igrating-vote{ width: 20px;height:20px;background:transparent url(images/ui-igrating.png) no-repeat; background-position:-75px 0; }
+.custom2 .ui-igrating-voteselected{ background:transparent url(images/ui-igrating.png) no-repeat; background-position:0 0; }
+.custom2 .ui-igrating-votehover{ background:transparent url(images/ui-igrating.png) no-repeat; background-position:-25px 0; filter:alpha(opacity=60); opacity:0.6; }
+.custom2 .ui-igrating-votedisabled{ background:transparent url(images/ui-igrating.png) no-repeat; background-position:-100px 0; }
+.custom2 .ui-igrating-votedisabledselected{ background:transparent url(images/ui-igrating.png) no-repeat; background-position:-50px 0; }

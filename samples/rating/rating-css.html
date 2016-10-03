@@ -1,0 +1,181 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+	<title></title>
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/jquery.ui.all.css" rel="stylesheet" />
+	<link type="text/css" href="../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.rating.css" rel="stylesheet" />
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.validator.css" rel="stylesheet" />
+
+	<link type="text/css" href="../themes/tennis/ig.ui.rating.css" rel="stylesheet" />
+	<link type="text/css" href="../themes/basketball/ig.ui.rating.css" rel="stylesheet" />
+
+	<script type="text/javascript" src="http://code.jquery.com/jquery-1.4.2.js"></script>
+	<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.2/jquery-ui.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.rating.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.validator.js"></script>
+
+	<style type="text/css">
+	td {vertical-align:top; border:1px solid #909090; }
+	th {border:1px solid #909090; background: #f0f0f0; font-weight:normal; }
+	.title { font-family:Verdana; font-size:1.5em; font-weight:bold; }
+	.fonts { font-family:Verdana; font-size: 0.8em; }
+	
+	.red0{background-color:#8bcf6e;}
+	.red1{background-color:#76c755;}
+	.red2{background-color:#63bc3e;}
+	.red3{background-color:#55a335;}
+	.red4{background-color:#48892d;}
+	.red5{background-color:#3b6f25;}
+	.red6{background-color:#2d561c;}
+	
+	.blue0{background-color:#7d3eb0;}
+	.blue1{background-color:#6b3597;}
+	.blue2{background-color:#592c7e;}
+	.blue3{background-color:#472365;}
+	.blue4{background-color:#351a4c;}
+	.blue5{background-color:#241232;}
+	.blue6{background-color:#120919;}
+	
+	</style>
+
+	<script type="text/javascript">
+	$(function ()
+	{
+		// create ratings
+		$('#rating1').igRating(
+		{
+			value: 0.8
+		});
+		$('#rating2').igRating(
+		{
+			vertical: true,
+			value: 0.8
+		});
+		var customCss = { };
+		customCss[0] = { 2: 'red5' };
+		customCss[1] = { 2: 'red4' };
+		customCss[2] = { 2: 'red3' };
+		customCss[3] = { 2: 'red2' };
+		customCss[4] = { 2: 'red1' };
+		customCss[5] = { 2: 'red0' };
+		$('#rating5').igRating(
+		{
+			voteCount: 6,
+			value: 0.8,
+			cssVotes: customCss
+		});
+		customCss = { };
+		customCss[0] = { 0: 'red0', 1: 'blue0' };
+		customCss[1] = { 0: 'red1', 1: 'blue1' };
+		customCss[2] = { 0: 'red2', 1: 'blue2' };
+		customCss[3] = { 0: 'red3', 1: 'blue3' };
+		customCss[4] = { 0: 'red4', 1: 'blue4' };
+		customCss[5] = { 0: 'red5', 1: 'blue5' };
+		$('#rating6').igRating(
+		{
+			voteCount: 6,
+			value: 0.8,
+			vertical: true,
+			cssVotes: customCss
+		});
+		$('#rating7').igRating(
+		{
+			theme: 'custom',
+			value: 0.8
+		});
+		$('#rating8').igRating(
+		{
+			theme: 'custom2',
+			value: 0.8,
+			vertical: true
+		});
+		$('#rating9').igRating(
+		{
+		    theme: 'custom',
+			value: 0.8
+		});
+		$('#rating10').igRating(
+		{
+			theme: 'custom2',
+			value: 0.8,
+			vertical: true
+		});
+		// change theme
+		$('#themes').change(function ()
+		{
+			var theme1 = null, theme2 = null, item = getSelValue('#themes');
+			if (item && item !== '[default]')
+			{
+				item = item.split(' ');
+				theme1 = item[0];
+				theme2 = item[1];
+			}
+			$('#rating7').igRating('option', 'theme', theme1);
+			$('#rating8').igRating('option', 'theme', theme2);
+			$('#rating9').igRating('option', 'theme', theme1);
+			$('#rating10').igRating('option', 'theme', theme2);
+		});
+	});
+	// get selected item in <select>
+	function getSelValue(id)
+	{
+		var val, index = $(id).attr('selectedIndex');
+		val = $(id).attr('options')[index].value;
+		if (!val)
+		{
+			val = $(id).attr('options')[index].text;
+		}
+		return val ? val : '';	
+	}
+	</script>
+</head>
+<body>
+	<span class="title">Custom css in igRating</span>
+	<table cellpadding="5" cellspacing="0" style="border-collapse:collapse;margin-top:10px;">
+		<tr>
+			<th>
+				<span class="fonts">Default appearance</span>
+			</th>
+			<th>
+				<span class="fonts">Explicit options-css<br />for class of each vote</span>
+			</th>
+			<th>
+				<span class="fonts">Custom themes</span>
+			</th>
+			<th>
+				<span class="fonts">Custom themes and<br />explicit options-css</span>
+			</th>
+		</tr>
+		<tr>
+			<td rowspan="2">
+				<div id="rating1"></div>
+				<div id="rating2" style="margin-top:4px;"></div>
+			</td>
+			<td rowspan="2">
+				<div id="rating5"></div>
+				<div id="rating6" style="margin-top:4px; border:1px solid #1b0d26;"></div>
+			</td>
+			<td>
+				<div id="rating7"></div>
+				<div id="rating8" style="margin-top:4px;"></div>
+			</td>
+			<td>
+				<div id="rating9" style="border:2px solid #3B6F25;"></div>
+				<div id="rating10" style="margin-top:4px; background:#8080c0; padding:2px; background:#8090d0; border:1px solid #3030a0;"></div>
+			</td>
+		</tr>
+		<tr>
+			<td colspan="2" class="fonts">
+				Change theme:
+				<select id="themes">
+					<option selected="selected">custom custom2</option>
+					<option>custom custom</option>
+					<option>custom2 custom2</option>
+					<option>[default]</option>
+				</select>
+			</td>
+		</tr>
+	</table>
+</body>
+</html>

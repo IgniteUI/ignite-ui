@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Area Series</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=9" >
+
+
+
+
+    <link href="ui-lightness/jquery-ui-1.8.14.custom.css" rel="stylesheet" type="text/css" />
+ <link href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.chart.css" rel="stylesheet" type="text/css" />
+
+	
+
+	<script type="text/javascript" src="http://code.jquery.com/jquery-1.4.3.js"></script>
+	<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.2/jquery-ui.js"></script>
+	<script type="text/javascript" src="scripts/jquery.tmpl.min.js"></script>
+	<script type="text/javascript" src="../../../../../XAML/2012.1/Source/DV.Shared/bin/build/ig.util.js"></script>
+	<script type="text/javascript" src="../../../../../XAML/2012.1/Source/DV.Shared/bin/build/ig.ext.js"></script>
+	<script type="text/javascript" src="scripts/modernizr-1.7.min.js"></script>
+	
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.dvCommonWidget.js"></script>
+	
+    <script type="text/javascript" src="../../../../../XAML/2012.1/Source/DV.Shared/bin/build/ig.DV.Shared.js"></script>
+    <script type="text/javascript" src="../../../../../XAML/2012.1/Source/DataChart/bin/build/ig.DataChart.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/igDataSource/i18n/ig.dataSource-en.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.dataSource.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.chart.js"></script>
+
+    <script type="text/javascript">
+	
+	var	ds = null;
+	$(function () {
+				currData = generateData();	
+				dif = generateData();	
+			$("#asd").igDataChart({
+					width: "500px",
+					height: "500px",
+
+					axes: [{
+						name: "xAxis",
+						type: "categoryX",
+						label: "Label",
+						dataSource: currData,
+					},
+					{
+						name: "yAxis",
+						type: "numericY"
+					}],
+					series: [{
+						name: "series1",
+						title: "Test Series",
+						type: "line",
+						xAxis: "xAxis",
+						yAxis: "yAxis",
+						valueMemberPath: "Value",
+						dataSource: currData
+					},{
+						name: "series2",
+						title: "Test Series",
+						type: "line",
+						xAxis: "xAxis",
+						yAxis: "yAxis",
+						valueMemberPath: "Value",
+						dataSource: dif
+					}]
+				});
+		
+			var	data = [{ "Budget": 60, "Label": "Administration" }, { "Budget": 40, "Label": "Sales" }, { "Budget": 60, "Label": "IT" }, { "Budget": 40, "Label": "Marketing" }, { "Budget": 60, "Label": "Development" }, { "Budget": 20, "Label": "Support"}];
+
+			
+			
+        });
+
+
+		
+		
+        $("#Button1").live('click', function () {
+			var img1 = $('#asd').igDataChart('exportImage');
+			var img2 = $('#chart1').igPieChart('exportImage');
+			$('#export').append(img1, img2);
+        });
+		
+		$("#Button2").live('click', function () {
+			var item = { Label: "InsertedItem", Value:  1 };
+			$('#asd').igDataChart('insertItem', item, 0, 'series2');
+			$('#asd').igDataChart('insertItem', item, 0, 'xAxis');
+			//$('#asd').igDataChart('addItem', item, 'series1');
+        });
+		
+		$("#Button3").live('click', function () {
+		//	ds.deleteRow(3, true);
+			$('#asd').igDataChart('removeItem', 2, 'series1');
+        });
+		
+		$("#Button4").live('click', function () {
+			var item = { Label: "UpdatedItem", Value:  Math.random() * 100.0 };
+			$('#asd').igDataChart('setItem', 3, item, 'series1');
+        });
+		
+		$("#Button5").live('click', function () {
+			var newDS = generateData(), newPieDs = [{ "Budget": 40, "Label": "Administration" }, { "Budget": 60, "Label": "Sales" }, { "Budget": 44, "Label": "IT" }, { "Budget": 33, "Label": "Marketing" }, { "Budget": 20, "Label": "Development" }, { "Budget": 50, "Label": "Support"}];
+			$('#asd').igDataChart({series: [{ name: "series1", dataSource : newDS }]});
+			//('#chart1').igDataChart({"option", "series", [{dataSource: newDS}]);
+			//$('#chart1').igPieChart({dataSource: newPieDs});
+			//$('#asd').igDataChart({dataSource: newDS});
+        });
+		
+		function generateNewData()
+		{
+			
+			var num = 10;
+            var data = [];
+			
+			data[0] = { Label: "Label 1", Value: 8 };
+			data[1] = { Label: "Label 2", Value: 2 };
+			data[2] = { Label: "Label 3", Value: 9 };
+			data[3] = { Label: "Label 3", Value: 5 };
+			
+            var curr = 10;
+               // for (var i = 0; i < num; i++) {
+               //     data[i] = { Label: "Label " + i.toString(), Value: 100 };
+              //  }
+			return data;	
+		}
+		
+		
+		function generateData()
+		{
+			
+			var num = 10;
+            var data = [];
+			
+			//data[0] = { Label: "Label 1", Value: 5 };
+			//data[1] = { Label: "Label 2", Value: 5 };
+			//data[2] = { Label: "Label 3", Value: 0 };
+			//data[3] = { Label: "Label 3", Value: 10 };
+			
+            var curr = 10;
+            for (var i = 0; i < num; i++) {
+             data[i] = { Label: i.toString(), Value: Math.random() * 100.0 };
+            }
+			return data;	
+		}
+		
+		
+    </script>
+</head>
+<body>
+<div class="page">
+	<div class="header">
+
+		<div class="title">
+			<h1>Area Series demo</h1>
+		</div>
+		<div class="clear"></div>
+	</div>
+
+	<div class="main">
+		<p>Below is a sample of an area series running in pure JavaScript which shares most of its logic with the Silverlight xamDataChart. </p>
+	<div>
+		<div id="asd"></div>
+		<div id="chart1"></div>
+		<div id="legend1"></div>
+		<div id="legend2"></div>
+	</div>
+	<input type="button" id="Button1" value="export"/>
+	<input type="button" id="Button2" value="insert"/>
+	<input type="button" id="Button3" value="remove"/>
+	<input type="button" id="Button4" value="update"/>
+	<input type="button" id="Button5" value="new DS"/>
+	<div id="export"></div>
+	</div>
+</body>
+</html>

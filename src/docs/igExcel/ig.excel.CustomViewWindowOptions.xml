@@ -1,0 +1,190 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.CustomViewWindowOptions" version="">
+  <overview>
+    <description>Represents the workbook window options which are saved with custom views.</description>
+    <remarks><![CDATA[<p class="body">
+    The properties explicitly defined on this class and not inherited from the base class, 
+    <a href="ig.excel.WindowOptions.html">WindowOptions</a>, are options that can be saved with a custom view, but 
+    not with a workbook. Therefore, these properties will not be applied when the 
+    <a href="ig.excel.CustomView.html#methods:apply">CustomView.apply</a> method is called.
+    </p>]]></remarks>
+    <seealsos>
+      <seealso type="ig.excel.CustomView" method="windowOptions" />
+      <seealso type="ig.excel.WorkbookWindowOptions" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="boundsInPixels" overloadId="0">
+      <description><![CDATA[Gets the pixel bounds of the workbook's MDI child window when <a href="ig.excel.CustomView.html">CustomView</a> 
+    owning these window options is applied.]]></description>
+      <remarks><![CDATA[<p class="note">
+    <b>Note:</b> This property will have no affect on the workbook if <a href="ig.excel.CustomViewWindowOptions.html#methods:maximized.0">CustomViewWindowOptions.maximized</a> is True. However, in this case,
+    the value of this property will still be saved with the workbook.
+    </p>
+    <p class="note">
+    <b>Note:</b> This setting cannot be saved with a <a href="ig.excel.Workbook.html">Workbook</a> in the Excel file. It can only be saved
+    with a CustomView. Therefore, there is no corresponding property in <a href="ig.excel.WorkbookWindowOptions.html">WorkbookWindowOptions</a> and
+    calling Apply on the associated CustomView will not apply this property. Only by 
+    applying the custom view through the Microsoft Excel user interface will the setting on this property be applied.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.CustomView" method="apply" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">The left or top of the value assigned is outside the bounds of -32768 and 32767.</exception>
+        <exception name="ig.ArgumentException">The width or height of the value assigned is outside the bounds of 0 and 65535.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="object">The pixel bounds of the workbook's MDI child window when CustomView owning these 
+    window options is applied. This will be an object with numeric values for properties 'x', 'y', 'width', 'height', 'left', 'top', 'right', and 'bottom'.</returns>
+    </method>
+    <method name="boundsInPixels" overloadId="1">
+      <description><![CDATA[Sets the pixel bounds of the workbook's MDI child window when <a href="ig.excel.CustomView.html">CustomView</a> 
+    owning these window options is applied.]]></description>
+      <remarks><![CDATA[<p class="note">
+    <b>Note:</b> This property will have no affect on the workbook if <a href="ig.excel.CustomViewWindowOptions.html#methods:maximized.0">CustomViewWindowOptions.maximized</a> is True. However, in this case,
+    the value of this property will still be saved with the workbook.
+    </p>
+    <p class="note">
+    <b>Note:</b> This setting cannot be saved with a <a href="ig.excel.Workbook.html">Workbook</a> in the Excel file. It can only be saved
+    with a CustomView. Therefore, there is no corresponding property in <a href="ig.excel.WorkbookWindowOptions.html">WorkbookWindowOptions</a> and
+    calling Apply on the associated CustomView will not apply this property. Only by 
+    applying the custom view through the Microsoft Excel user interface will the setting on this property be applied.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.CustomView" method="apply" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">The left or top of the value assigned is outside the bounds of -32768 and 32767.</exception>
+        <exception name="ig.ArgumentException">The width or height of the value assigned is outside the bounds of 0 and 65535.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="object" optional="false">This can be an object with numeric values for properties 'x', 'y', 'width', and 'height' or 'left', 'top', 'right', and 'bottom' such as { x: 1, y: 2, width: 100, height: 200 }.</param>
+      <returns returnType="object">The pixel bounds of the workbook's MDI child window when CustomView owning these 
+    window options is applied. This will be an object with numeric values for properties 'x', 'y', 'width', 'height', 'left', 'top', 'right', and 'bottom'.</returns>
+    </method>
+    <method name="maximized" overloadId="0">
+      <description><![CDATA[Gets the value indicating whether the workbook's MDI child window will be maximized
+    when the <a href="ig.excel.CustomView.html">CustomView</a> owning these window options is applied.]]></description>
+      <remarks><![CDATA[<p class="note">
+    <b>Note:</b> This setting cannot be saved with a <a href="ig.excel.Workbook.html">Workbook</a> in the Excel file. It can only be saved
+    with a CustomView. Therefore, there is no corresponding property in <a href="ig.excel.WorkbookWindowOptions.html">WorkbookWindowOptions</a> and
+    calling Apply on the associated CustomView will not apply this property. Only by 
+    applying the custom view through the Microsoft Excel user interface will the setting on this property be applied.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.CustomView" method="apply" />
+        <seealso type="ig.excel.WorkbookWindowOptions" method="minimized" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">The value indicating whether the workbook's MDI child window will be maximized when the CustomView owning these 
+    window options is applied.</returns>
+    </method>
+    <method name="maximized" overloadId="1">
+      <description><![CDATA[Sets the value indicating whether the workbook's MDI child window will be maximized
+    when the <a href="ig.excel.CustomView.html">CustomView</a> owning these window options is applied.]]></description>
+      <remarks><![CDATA[<p class="note">
+    <b>Note:</b> This setting cannot be saved with a <a href="ig.excel.Workbook.html">Workbook</a> in the Excel file. It can only be saved
+    with a CustomView. Therefore, there is no corresponding property in <a href="ig.excel.WorkbookWindowOptions.html">WorkbookWindowOptions</a> and
+    calling Apply on the associated CustomView will not apply this property. Only by 
+    applying the custom view through the Microsoft Excel user interface will the setting on this property be applied.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.CustomView" method="apply" />
+        <seealso type="ig.excel.WorkbookWindowOptions" method="minimized" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+      <returns returnType="boolean">The value indicating whether the workbook's MDI child window will be maximized when the CustomView owning these 
+    window options is applied.</returns>
+    </method>
+    <method name="reset">
+      <description>Resets the window options to their default settings.</description>
+      <remarks><![CDATA[<p class="body">
+    The defaults used for each setting are the same defaults with which Microsoft Excel creates a blank workbook.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="showFormulaBar" overloadId="0">
+      <description><![CDATA[Gets the value indicating whether Microsoft Excel will display the formula bar when
+    the <a href="ig.excel.CustomView.html">CustomView</a> owning these window options is applied.]]></description>
+      <remarks><![CDATA[<p class="note">
+    <b>Note:</b> This setting cannot be saved with a <a href="ig.excel.Workbook.html">Workbook</a> in the Excel file. It can only be saved
+    with a CustomView. Therefore, there is no corresponding property in <a href="ig.excel.WorkbookWindowOptions.html">WorkbookWindowOptions</a> and
+    calling <a href="ig.excel.CustomView.html#methods:apply">CustomView.apply</a> on the associated CustomView will not apply this property. Only by 
+    applying the custom view through the Microsoft Excel user interface will the setting on this property be applied.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.CustomView" method="apply" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">The value indicating whether Microsoft Excel will display the formula bar when the CustomView owning these window 
+    options is applied.</returns>
+    </method>
+    <method name="showFormulaBar" overloadId="1">
+      <description><![CDATA[Sets the value indicating whether Microsoft Excel will display the formula bar when
+    the <a href="ig.excel.CustomView.html">CustomView</a> owning these window options is applied.]]></description>
+      <remarks><![CDATA[<p class="note">
+    <b>Note:</b> This setting cannot be saved with a <a href="ig.excel.Workbook.html">Workbook</a> in the Excel file. It can only be saved
+    with a CustomView. Therefore, there is no corresponding property in <a href="ig.excel.WorkbookWindowOptions.html">WorkbookWindowOptions</a> and
+    calling <a href="ig.excel.CustomView.html#methods:apply">CustomView.apply</a> on the associated CustomView will not apply this property. Only by 
+    applying the custom view through the Microsoft Excel user interface will the setting on this property be applied.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.CustomView" method="apply" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+      <returns returnType="boolean">The value indicating whether Microsoft Excel will display the formula bar when the CustomView owning these window 
+    options is applied.</returns>
+    </method>
+    <method name="showStatusBar" overloadId="0">
+      <description><![CDATA[Gets the value indicating whether Microsoft Excel will display the status bar when
+    the <a href="ig.excel.CustomView.html">CustomView</a> owning these window options is applied.]]></description>
+      <remarks><![CDATA[<p class="note">
+    <b>Note:</b> This setting cannot be saved with a <a href="ig.excel.Workbook.html">Workbook</a> in the Excel file. It can only be saved
+    with a CustomView. Therefore, there is no corresponding property in <a href="ig.excel.WorkbookWindowOptions.html">WorkbookWindowOptions</a> and
+    calling Apply on the associated CustomView will not apply this property. Only by 
+    applying the custom view through the Microsoft Excel user interface will the setting on this property be applied.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.CustomView" method="apply" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">The value indicating whether Microsoft Excel will display the status bar when the CustomView owning these window 
+    options is applied.</returns>
+    </method>
+    <method name="showStatusBar" overloadId="1">
+      <description><![CDATA[Sets the value indicating whether Microsoft Excel will display the status bar when
+    the <a href="ig.excel.CustomView.html">CustomView</a> owning these window options is applied.]]></description>
+      <remarks><![CDATA[<p class="note">
+    <b>Note:</b> This setting cannot be saved with a <a href="ig.excel.Workbook.html">Workbook</a> in the Excel file. It can only be saved
+    with a CustomView. Therefore, there is no corresponding property in <a href="ig.excel.WorkbookWindowOptions.html">WorkbookWindowOptions</a> and
+    calling Apply on the associated CustomView will not apply this property. Only by 
+    applying the custom view through the Microsoft Excel user interface will the setting on this property be applied.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.CustomView" method="apply" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+      <returns returnType="boolean">The value indicating whether Microsoft Excel will display the status bar when the CustomView owning these window 
+    options is applied.</returns>
+    </method>
+  </methods>
+</class>

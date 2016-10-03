@@ -1,0 +1,1069 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<link type="text/css" href="../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
+	<link type="text/css" href="../../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
+
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/jquery/dist/jquery.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/jquery-ui/jquery-ui.js"></script>
+
+	<script type="text/javascript" src="../../common/data/AdventureWorks.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/infragistics.loader.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.js"></script>
+
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.popover-en.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.notifier-en.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.dataSource.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.templating.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.shared.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.popover.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.notifier.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.framework.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.hierarchical.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.editors.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.updating.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.tooltips.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.summaries.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.shared.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.sorting.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.selection.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.rowselectors.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.multicolumnheaders.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.columnfixing.js"></script>
+	<!--The control source is instrumented and used by the Istnabul to generated code coverage.
+	To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instrument'. -->
+	<!--<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.resizing.js"></script>-->
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.resizing.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.paging.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.groupby.js"></script>
+<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.hiding.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.featurechooser.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.filtering.js"></script>
+
+	<script type="text/javascript">
+		function createGridOptions(pixelWidths, optionsOverrides, resizingOptionsOverrides) {
+
+			var columns;
+			if (pixelWidths) {
+				columns = [
+					{ headerText: "Product ID", key: "ProductID", dataType: "number", width: 50 },
+					{ headerText: "Product Name", key: "Name", dataType: "string", width: "50px" },
+					{ headerText: "Product Number", key: "ProductNumber", dataType: "string", width: "50px" },
+					{ headerText: "Color", key: "Color", dataType: "string", width: "50px" },
+					{ headerText: "Safety Level", key: "SafetyStockLevel", dataType: "string", width: "50px" },
+					{ headerText: "Reorder Point", key: "ReorderPoint", dataType: "number", width: "50px" },
+					{ headerText: "List Price", key: "ListPrice", dataType: "number", width: "50px" },
+					{ headerText: "Standard Cost", key: "StandardCost", dataType: "number", width: "50px" },
+				];
+			} else {
+				columns = [
+					{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "10%" },
+					{ headerText: "Product Name", key: "Name", dataType: "string", width: "10%" },
+					{ headerText: "Product Number", key: "ProductNumber", dataType: "string", width: "10%" },
+					{ headerText: "Color", key: "Color", dataType: "string", width: "10%" },
+					{ headerText: "Safety Level", key: "SafetyStockLevel", dataType: "string", width: "10%" },
+					{ headerText: "Reorder Point", key: "ReorderPoint", dataType: "number", width: "10%" },
+					{ headerText: "List Price", key: "ListPrice", dataType: "number", width: "10%" },
+					{ headerText: "Standard Cost", key: "StandardCost", dataType: "number", width: "30%" }
+				];
+			}
+
+			var resizingOptions = {
+				name: 'Resizing',
+				columnSettings: [
+					{ columnKey: "ProductID", minimumWidth: 30, maximumWidth: 60 }
+				]
+			};
+
+			if (resizingOptionsOverrides) {
+				resizingOptions = $.extend(resizingOptions, resizingOptionsOverrides);
+			}
+
+			var options = {
+				columns: columns,
+				autoGenerateColumns: false,
+				dataSource: adventureWorks,
+				width: "400px",
+				height: '400px',
+				responseDataKey: 'Records',
+				features: [
+					resizingOptions
+				],
+			};
+
+			if (optionsOverrides) {
+				options = $.extend(options, optionsOverrides);
+			}
+
+			return options;
+		}
+
+		function simulateEvent(target, name, options) {
+			var event = jQuery.Event(name);
+			event.target = target;
+			$.extend(event, options);
+			$(target).trigger(event);
+		}
+
+		function getGridHeaderTable(gridId, fixed) {
+			var headerTableId = fixed ? gridId + "_headers" : gridId;
+			return $("#" + headerTableId);
+		}
+
+		function getGridHeaders(gridId, fixed, columnIndex) {
+			return getGridHeaderTable(gridId, fixed)
+				.children("thead")
+				.children("tr")
+				.not("[data-skip=true]")
+				.first()
+				.children("th")
+				.not("[data-skip=true]");
+		}
+
+		function getElementDimensions(element) {
+			var offset = element.offset(),
+				top = offset.top,
+				bottom = top + element[0].offsetHeight,
+				left = offset.left,
+				right = left + element[0].offsetWidth;
+
+			return { top: top, bottom: bottom, left: left, right: right };
+		}
+
+		function assertColWidthequal(gridId, fixed, columnIndex, expectedWidth) {
+			equal($("#" + gridId).find('colgroup col')[columnIndex].style.width, expectedWidth, "Check body <col/> width.");
+
+			if (fixed) {
+				equal($("#" + gridId + "_headers").find('colgroup col')[columnIndex].style.width, expectedWidth, "Check header <col/> width.");
+				equal($("#" + gridId + "_footers").find('colgroup col')[columnIndex].style.width, expectedWidth, "Check footer <col/> width.");
+			}
+		}
+		
+		function assertMultiColWidthequal(gridId, fixed, columnIndices, expectedWidth) {
+			var i, groupWidth, cols = $("#" + gridId).find('colgroup col');;
+
+			for (i = 0, groupWidth = 0; i < columnIndices.length; ++i) {
+				groupWidth += parseInt(cols[i].style.width, 10);
+			}
+
+			equal(groupWidth, expectedWidth, "Check body <col/> width.");
+
+			if (fixed) {
+				cols = $("#" + gridId + "_headers").find('colgroup col');
+				for (i = 0, groupWidth = 0; i < columnIndices.length; ++i) {
+					groupWidth += parseInt(cols[i].style.width, 10);
+				}
+				equal(groupWidth, expectedWidth, "Check header <col/> width.");
+
+				cols = $("#" + gridId + "_footers").find('colgroup col');
+				for (i = 0, groupWidth = 0; i < columnIndices.length; ++i) {
+					groupWidth += parseInt(cols[i].style.width, 10);
+				}
+				equal(groupWidth, expectedWidth, "Check header <col/> width.");
+			}
+		}
+
+		function assertColPercentageNear(gridId, fixed, columnIndex, expectedPercentage) {
+			var bodyColPerc = parseFloat($("#" + gridId).find('colgroup col')[columnIndex].style.width.slice(0, -1));
+			QUnit.push(expectedPercentage - 1 < bodyColPerc && bodyColPerc < expectedPercentage + 1, bodyColPerc, expectedPercentage, "Check body <col/> width is within +- 1%.");
+
+			if (fixed) {
+				var headerColPerc = parseFloat($("#" + gridId + "_headers").find('colgroup col')[columnIndex].style.width.slice(0, -1));
+				QUnit.push(expectedPercentage - 1 < headerColPerc && headerColPerc < expectedPercentage + 1, headerColPerc, expectedPercentage, "Check header <col/> width is within +- 1%.");
+				var footerColPerc = parseFloat($("#" + gridId + "_headers").find('colgroup col')[columnIndex].style.width.slice(0, -1));
+				QUnit.push(expectedPercentage - 1 < footerColPerc && footerColPerc < expectedPercentage + 1, footerColPerc, expectedPercentage, "Check footer <col/> width is within +- 1%.");
+			}
+		}
+
+		function runPixelWidthTests(fixed, deferredResizing) {
+			test("drag resize", function () {
+				var handle =
+					getGridHeaders("grid1", fixed)
+						.eq(2)
+						.find("div[data-resizinghandle=true] span"),
+					dim = getElementDimensions(handle),
+					vCenter = (dim.top + dim.bottom) / 2;
+
+				simulateEvent(handle, "mousedown", { which: 1, pageX: dim.right, pageY: vCenter });
+				simulateEvent(handle, "mousemove", { which: 1, pageX: dim.right - 10, pageY: vCenter });
+
+				if (!deferredResizing) {
+					assertColWidthequal("grid1", fixed, 2, "39px");
+				}
+
+				simulateEvent(handle, "mousemove", { which: 1, pageX: dim.right - 15, pageY: vCenter });
+				simulateEvent(handle, "mouseup", { which: 1, pageX: dim.right - 15, pageY: vCenter });
+				assertColWidthequal("grid1", fixed, 2, "34px");
+			});
+			test("drag resize respects max", function () {
+				var handle =
+					getGridHeaders("grid1", fixed)
+						.eq(0)
+						.find("div[data-resizinghandle=true] span"),
+					dim = getElementDimensions(handle),
+					vCenter = (dim.top + dim.bottom) / 2;
+
+				simulateEvent(handle, "mousedown", { which: 1, pageX: dim.right, pageY: vCenter });
+				simulateEvent(handle, "mousemove", { which: 1, pageX: dim.right + 45, pageY: vCenter });
+				if (!deferredResizing) {
+					//we should have hit the maximum of 60px
+					assertColWidthequal("grid1", fixed, 0, "60px");
+				}
+
+				simulateEvent(handle, "mouseup", { which: 1, pageX: dim.right + 45, pageY: vCenter });
+				//we should have hit the maximum of 60px
+				assertColWidthequal("grid1", fixed, 0, "60px");
+			});
+			test("drag resize respects min", function () {
+				var handle =
+					getGridHeaders("grid1", fixed)
+						.eq(0)
+						.find("div[data-resizinghandle=true] span"),
+					dim = getElementDimensions(handle),
+					vCenter = (dim.top + dim.bottom) / 2;
+
+				simulateEvent(handle, "mousedown", { which: 1, pageX: dim.right - 5, pageY: vCenter });
+				simulateEvent(handle, "mousemove", { which: 1, pageX: 5, pageY: vCenter });
+				if (!deferredResizing) {
+					//we should have hit the minimum of 30px
+					assertColWidthequal("grid1", fixed, 0, 30 + "px");
+				}
+
+				simulateEvent(handle, "mouseup", { which: 1, pageX: 5, pageY: vCenter });
+				//we should have hit the maximum of 30px
+				assertColWidthequal("grid1", fixed, 0, 30 + "px");
+			});
+			//bug #185417
+			test("Resize API, check if value type of column width is pixels", function () {
+				var initialColWidth = $("#grid1").igGrid("option", "columns")[0].width;
+				ok(typeof (initialColWidth) === "number", "The dataType of the column width should be number.");
+
+				//use the API to resize a column
+				$("#grid1").igGridResizing("resize", "ProductID", 50);
+				var colWidth = $("#grid1").igGrid("option", "columns")[0].width;
+				ok(typeof (colWidth) === typeof (initialColWidth), "The dataType of the column width should be the same as the initially set type:" + typeof (initialColWidth) + ".");
+
+			});
+
+		}
+
+		function runPercentageWidthTests(fixed, deferredResizing) {
+			test("drag resize", function () {
+				var handle =
+					getGridHeaders("grid1", fixed)
+						.eq(0)
+						.find("div[data-resizinghandle=true] span"),
+					dim = getElementDimensions(handle),
+					vCenter = (dim.top + dim.bottom) / 2;
+
+				simulateEvent(handle, "mousedown", { which: 1, pageX: dim.right, pageY: vCenter });
+				simulateEvent(handle, "mousemove", { which: 1, pageX: dim.right + 15, pageY: vCenter });
+				if (!deferredResizing) {
+					assertColPercentageNear("grid1", fixed, 2, 9);
+				}
+
+				simulateEvent(handle, "mousemove", { which: 1, pageX: dim.right + 25, pageY: vCenter });
+				simulateEvent(handle, "mouseup", { which: 1, pageX: dim.right + 25, pageY: vCenter });
+
+				assertColPercentageNear("grid1", fixed, 2, 9);
+			});
+		}
+
+		module("pixel widths; fixed headers/footers: true; deferredResizing: true", {
+			setup: function () {
+				//pause testing until grid is rendered
+				stop();
+				$('<table id="grid1"></table>').appendTo(document.body).igGrid(
+					createGridOptions(true,
+						{
+							fixedHeaders: true,
+							fixedFooters: true,
+							rendered: function () {
+								//resume testing
+								start();
+							}
+						},
+						{ deferredResizing: true }
+					)
+				);
+			},
+			teardown: function () {
+				$("#grid1").igGrid('destroy').remove();
+			}
+		});
+		runPixelWidthTests(true, true);
+
+		test("API resize by index", function () {
+			$("#grid1").igGridResizing("resize", 3, 30);
+			assertColWidthequal("grid1", true, 3, "30px");
+		});
+		test("API resize by key", function () {
+			$("#grid1").igGridResizing("resize", "ProductNumber", 35);
+			assertColWidthequal("grid1", true, 2, "35px");
+		});
+		test("API resize respects min/max", function () {
+			$("#grid1").igGridResizing("resize", 0, 70);
+			assertColWidthequal("grid1", true, 0, "60px");
+
+			$("#grid1").igGridResizing("resize", 0, 20);
+			assertColWidthequal("grid1", true, 0, "30px");
+		});
+
+		module("pixel widths; fixed headers/footers: true; deferredResizing: false", {
+			setup: function () {
+				//pause testing until grid is rendered
+				stop();
+				$('<table id="grid1"></table>').appendTo(document.body).igGrid(
+					createGridOptions(true,
+						{
+							fixedHeaders: true,
+							fixedFooters: true,
+							rendered: function () {
+								//resume testing
+								start();
+							}
+						},
+						{ deferredResizing: false }
+					)
+				);
+			},
+			teardown: function () {
+				$("#grid1").igGrid('destroy').remove();
+			}
+		});
+		runPixelWidthTests(true, false);
+
+
+		//bug 219935
+		test("Test Resizing when multi column header and column fixing are enabled, and grid is initialized while it is invisible", function () {
+			
+			var data = [
+		   { "ID":1, "name": "John Smith", "age": 45 ,"sex": "male"},
+		   { "ID":2, "name": "Mary Johnson", "age": 32, "sex": "male" },
+		   { "ID":3, "name": "Bob Ferguson", "age": 27, "sex": "male" }
+			];
+			stop();
+			$('<div id="container" style="display:none;"><table id="grid_resizing"></table></div>').appendTo(document.body);
+			$("#grid_resizing").igGrid({
+				primaryKey: "ID",
+				dataSource: data,
+				autoGenerateColumns: false,
+				width: 400,
+				columns: [
+				  { headerText: "ID", key: "ID", dataType: "number", width:100 },
+				  { headerText: "PersonalData", key: "PersonalData", group: [
+					{ headerText: "name", key: "name", width:100 },
+					{ headerText: "age", key: "age", width:100 },
+					{ headerText: "sex", key: "sex", width:100 }
+				  ]}
+				],
+				features: [{
+					name: "MultiColumnHeaders"
+				},{
+					name: "Resizing"
+				},{
+					name: "ColumnFixing",
+					columnSettings: [
+					{ columnKey: "ID", isFixed: true }]
+				}
+				]
+			});
+			setTimeout(function () {
+				start();
+				$("#container").css("display", "");
+				$("#grid_resizing").igGridColumnFixing("checkAndSyncHeights");
+
+				//check if resizing span is rendered
+
+				$($("#grid_resizing").igGrid("option", "columns")).each(function(){
+					var header = $("#grid_resizing_"+ this.key);
+					var resizingHandler = header.find("div[data-resizinghandle=true] span");
+					equal(resizingHandler.length,1, "Each header should have resizing handler");
+				});
+
+				var handle = $("#grid_resizing_ID").find("div[data-resizinghandle=true] span"),
+				dim = getElementDimensions(handle),
+				vCenter = (dim.top + dim.bottom) / 2;
+
+				simulateEvent(handle, "mousedown", { which: 1, pageX: dim.right, pageY: vCenter });
+				simulateEvent(handle, "mousemove", { which: 1, pageX: dim.right + 30, pageY: vCenter });
+				simulateEvent(handle, "mouseup", { which: 1, pageX: dim.right + 30, pageY: vCenter });
+
+				var width = $("#grid_resizing_fixed > colgroup").children().first().width();
+				equal(width, 129, "Resizing should be successful and the new width should be 129px");
+				$("#grid_resizing").igGrid('destroy').remove();
+			},100);
+		});
+
+		module("pixel widths; fixed headers/footers: false; deferredResizing: true", {
+			setup: function () {
+				//pause testing until grid is rendered
+				stop();
+				$('<table id="grid1"></table>').appendTo(document.body).igGrid(
+					createGridOptions(true,
+						{
+							fixedHeaders: false,
+							fixedFooters: false,
+							rendered: function () {
+								//resume testing
+								start();
+							}
+						},
+						{ deferredResizing: true }
+					)
+				);
+			},
+			teardown: function () {
+				$("#grid1").igGrid('destroy').remove();
+			}
+		});
+		runPixelWidthTests(false, true);
+
+		module("percentage widths; fixed headers/footers: true; deferredResizing: true", {
+			setup: function () {
+				//pause testing until grid is rendered
+				stop();
+				$('<table id="grid1"></table>').appendTo(document.body).igGrid(
+					createGridOptions(false,
+						{
+							fixedHeaders: true,
+							fixedFooters: false,
+							rendered: function () {
+								//resume testing
+								start();
+							}
+						},
+						{ deferredResizing: true, columnSettings: [] }
+					)
+				);
+
+			},
+			teardown: function () {
+				$("#grid1").igGrid('destroy').remove();
+			}
+		});
+		runPercentageWidthTests(true, true);
+
+		module("percentage widths; fixed headers/footers: true; deferredResizing: false", {
+			setup: function () {
+				//pause testing until grid is rendered
+				stop();
+				$('<table id="grid1"></table>').appendTo(document.body).igGrid(
+					createGridOptions(false,
+						{
+							fixedHeaders: true,
+							fixedHFooters: false,
+							rendered: function () {
+								//resume testing
+								start();
+							}
+						},
+						{ deferredResizing: false, columnSettings: [] }
+					)
+				);
+			},
+			teardown: function () {
+				$("#grid1").igGrid('destroy').remove();
+			}
+		});
+		runPercentageWidthTests(true, false);
+
+		module("auto widths; min-width", {
+			setup: function () {
+
+				stop();
+				$('<table id="grid1"></table>').appendTo(document.body).igGrid(
+				{
+					columns: [
+					{ headerText: "Product ID", key: "ProductID", dataType: "number" },
+					{ headerText: "Product Name", key: "Name", dataType: "string" },
+					{ headerText: "Product Number", key: "ProductNumber", dataType: "string" },
+					{ headerText: "Color", key: "Color", dataType: "string" }],
+					autoGenerateColumns: false,
+					dataSource: adventureWorks,
+					width: "600px",
+					height: '400px',
+					responseDataKey: 'Records',
+					features: [
+						{
+						name: "Resizing",
+						columnSettings: [
+							{ columnIndex: 0, minimumWidth: 70 },
+							{ columnIndex: 1, minimumWidth: 100 },
+							{ columnIndex: 2, minimumWidth: 70 },
+							{ columnIndex: 3, minimumWidth: 70 },
+						]
+						}
+					],
+					rendered: function () {
+						//resume testing
+						start();
+					}
+				});
+
+			},
+			teardown: function () {
+				$("#grid1").igGrid('destroy').remove();
+			}
+
+		});
+
+		//bug #185367
+		test("Test if min-widths are persisted after resizing", function () {
+			//resize column Name
+			var handle = getGridHeaders("grid1", true).eq(1).find("div[data-resizinghandle=true] span"),
+				dim = getElementDimensions(handle),
+				vCenter = (dim.top + dim.bottom) / 2;
+
+			simulateEvent(handle, "mousedown", { which: 1, pageX: dim.right, pageY: vCenter });
+			simulateEvent(handle, "mousemove", { which: 1, pageX: 600, pageY: vCenter });
+			simulateEvent(handle, "mouseup", { which: 1, pageX: 600, pageY: vCenter });
+
+			stop();
+			setTimeout(function () {
+				start();
+				//test min widths of the columns
+				ok($("#grid1_ProductID").outerWidth() >= 70, "Check header <col/> width. ");
+				ok($("#grid1_ProductNumber").outerWidth() >= 70, "Check header <col/> width.");
+				ok($("#grid1_Color").outerWidth() >= 70, "Check header <col/> width.");
+
+			}, 300);
+
+		});
+
+		//bug 185316: Uncaught TypeError is thrown when a hidden column is resized programmatically
+		test("Test resizing a hidden column", 1, function () {
+			stop();
+			$('<table id="grid_hiding"></table>').appendTo(document.body).igGrid({
+				columns: [
+                    { headerText: "Product ID", key: "ProductID", dataType: "number", width: 100 },
+                    { headerText: "Product Name", key: "Name", dataType: "string", width: 200 },
+                    { headerText: "Product Number", key: "ProductNumber", dataType: "string", width: 300, hidden:true }
+				],
+				width: "auto",
+				dataSource: [],
+				features: [
+	                {
+	                	name: "Resizing",
+	                	allowDoubleClickToResize: false
+	                }
+				]
+			});
+
+			setTimeout(function () {
+				start();
+				try {
+					$("#grid_hiding").igGridResizing("resize", "ProductNumber", 600);
+				} catch (e) {
+					equal(e.message, "There is no visible column for the specified key. The showColumn() method should be used on the column before trying to resize it.", "An error should be thrown with the correct error message." )
+				}
+			}, 100);
+		});
+
+		module("pixel widths;", {
+			setup: function () {
+				//pause testing until grid is rendered
+			    stop(); stop(); stop();
+				$('<table id="grid1"></table>').appendTo(document.body).igGrid({
+					autoGenerateColumns: false,
+					width: "1300px",
+					height: "500px",
+					rowVirtualization: true,
+					virtualizationMode: 'continuous',
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "40px" },
+						{ headerText: "Product Name", key: "Name", dataType: "string", width: "200px" },
+						{ headerText: "Product Number", key: "ProductNumber", dataType: "string", width: "150px" },
+						{ headerText: "Make Flag", key: "MakeFlag", dataType: "bool", width: "100px" },
+						{ headerText: "Finished Goods", key: "FinishedGoodsFlag", dataType: "bool", width: "150px" },
+						{ headerText: "Safety Stock Level", key: "SafetyStockLevel", dataType: "number", width: "150px" },
+						{ headerText: "StandardCost", key: "StandardCost", dataType: "number", width: "150px" },
+						{ headerText: "Days To Manufacture", key: "DaysToManufacture", dataType: "number", width: "200px" },
+						{ headerText: "Sell Start Date", key: "SellStartDate", dataType: "date", width: "150px" }
+					],
+					dataSource: adventureWorks,
+					features: [
+                    {
+                        name: "Resizing",
+                        columnSettings: [
+                            { 	columnIndex: 0, 
+                                minimumWidth: "20%",
+                                maximumWidth: "50%" 
+                            }
+                        ]
+                    }],
+					rendered: function () {
+						//resume testing
+						start();
+					}
+				});
+				$('<table id="grid2"></table>').appendTo('#gridContainer').igGrid({
+				    autoGenerateColumns: false,
+				    width: "100%",
+				    height: "500px",
+				    columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "15%" },
+						{ headerText: "Product Name", key: "Name", dataType: "string", width: "25%" },
+						{ headerText: "Product Number", key: "ProductNumber", dataType: "string", width: "15%" },
+						{ headerText: "Make Flag", key: "MakeFlag", dataType: "bool", width: "5%" },
+						{ headerText: "Finished Goods", key: "FinishedGoodsFlag", dataType: "bool", width: "5%" },
+						{ headerText: "Safety Stock Level", key: "SafetyStockLevel", dataType: "number", width: "5%" },
+						{ headerText: "StandardCost", key: "StandardCost", dataType: "number", width: "5%" },
+						{ headerText: "Days To Manufacture", key: "DaysToManufacture", dataType: "number", width: "5%" },
+						{ headerText: "Sell Start Date", key: "SellStartDate", dataType: "date", width: "20%" }
+				    ],
+				    dataSource: adventureWorks,
+				    features: [
+                    {
+                        name: "Resizing",
+                        columnSettings: [
+                            {
+                                columnIndex: 0,
+                                minimumWidth: "10%",
+                                maximumWidth: "50%"
+                            }
+                        ]
+                    }],
+				    rendered: function () {
+				        //resume testing
+				        start();
+				    }
+				});
+				$('<table id="grid3"></table>').appendTo(document.body).igGrid({
+				    autoGenerateColumns: false,
+				    width: "600px",
+				    height: "500px",
+				    rowVirtualization: true,
+				    virtualizationMode: 'continuous',
+				    columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "40px" },
+						{ headerText: "Product Name", key: "Name", dataType: "string", width: "200px" },
+						{ headerText: "Product Number", key: "ProductNumber", dataType: "string", width: "150px" },
+						{ headerText: "Make Flag", key: "MakeFlag", dataType: "bool", width: "100px" }
+				    ],
+				    dataSource: adventureWorks,
+				    features: [
+                    {
+                        name: "Resizing"
+                    }],
+				    rendered: function () {
+				        //resume testing
+				        start();
+				    }
+				});
+			},
+			teardown: function () {
+			    $("#grid1").igGrid('destroy').remove();
+			    $("#grid2").igGrid('destroy').remove();
+			    $("#grid3").igGrid('destroy').remove();
+			}
+		});
+
+		//T.B. - Bug 216890("Column outerWidth gets larger by 3px than the size specified in resize method when rowVirtualization is enabled.")
+		test("Column outerWidth gets larger than the size specified in resize method when rowVirtualization is enabled.", function () {
+		    $("#grid3").igGridResizing("resize", "ProductID", 150);
+		    equal($("#grid3").find("colgroup > col:first").width(), 150, "Colgroup width should be exactly 150px");
+		    equal($("#grid3_ProductID").outerWidth(), 150, "ProductID outerwidth after resizing should be 150px");
+		});
+		//T.B. - Bug 209550("Resizing one column affect other column widths if virtualization is enabled")
+		test("Resizing one column affect other column widths if virtualization is enabled", function () {
+		    equal($("#grid3").find("colgroup > col").eq(3).width(), 193, "MakeFlag colgroup width should be exactly 100px");
+		    equal($("#grid3_MakeFlag").outerWidth(), 193, "MakeFlag outerwidth after resizing should be 150px");
+		    $("#grid3").igGridResizing("resize", "ProductNumber", 50);
+		    equal($("#grid3").find("colgroup > col").eq(2).width(), 50, "ProductNumber col width should be exactly 50px");
+		    equal($("#grid3_ProductNumber").outerWidth(), 50, "ProductID outerwidth after resizing should be 150px");
+		    equal($("#grid3").find("colgroup > col").eq(3).width(), 193, "MakeFlag col width should be exactly 100px");
+		    equal($("#grid3_MakeFlag").outerWidth(), 193, "MakeFlag outerwidth after resizing should be 150px");
+		});
+	    //V.K. - Autmoating bug  220563("Exception is thrown when resizing column with API resize method and showHeaders option is set to false")
+		test("Exception is thrown when resizing column with API resize method and showHeaders option is set to false", function () {
+		    stop();
+		    var errorThrown = false;
+		    $('<table id="grid_Resize"></table>').appendTo('#gridContainer').igGrid({
+		        autoGenerateColumns: false,
+		        showHeader: false,
+		        width: "800px",
+		        height: "400px",
+		        autofitLastColumn: false,
+		        columns: [
+                    { headerText: "Product ID", key: "ProductID", dataType: "number", width: "150px" },
+                    { headerText: "Product Name", key: "Name", dataType: "string", width: "150px" },
+                    { headerText: "Product Number", key: "ProductNumber", dataType: "string", width: "*" },
+                    { headerText: "Make Flag", key: "MakeFlag", dataType: "bool", width: "150px" }
+		        ],
+		        dataSource: adventureWorks.slice(0, 100),
+		        features: [
+                    {
+                        name: "Resizing"
+                    }
+		        ]
+		    });
+		    start();
+		        try{
+		            $("#grid_Resize").igGridResizing("resize", 0, 200);
+		        }
+		        catch (e) {
+		            
+		            errorThrown = true;
+		        }
+		        finally {
+		            ok(!errorThrown, "No exception is thrown");
+		            equal($("#grid_Resize").igGrid("option", "columns")[0].width, "200px", "Column width is correctly set after resizing");
+		        }
+		});
+		//bug 216219
+		// bug 225666: When there is filtering enabled auto-resizing with double-click does not work
+		test("Test if Auto-sizing a column with double mouse click takes into account the header text", function () {
+			stop();
+			$('<table id="grid_dblClick"></table>').appendTo('#gridContainer').igGrid({
+				autoGenerateColumns: false,
+				fixedHeaders: false,
+				width: "100%",
+				height: "500px",
+				columns: [
+					{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "150px" },
+					{ headerText: "Product Name", key: "Name", dataType: "string", width: "150px" },
+					{ headerText: "Product Number", key: "ProductNumber", dataType: "string", width: "*" },
+					{ headerText: "Make Flag", key: "MakeFlag", dataType: "bool", width: "150px" }
+				],
+				dataSource: adventureWorks.slice(0, 100),
+				features: [
+					{
+						name: "Resizing"
+					},
+					{
+						name: "Filtering"
+					},
+					{
+						name: "Summaries"
+					}
+				]
+			});
+
+			setTimeout(function () {
+				start();
+				var handle, dim, vCenter, w, 
+					iWidth = $("#grid_dblClick > colgroup").children().eq(2).width();
+				ok(iWidth <= 160 && iWidth >= 155, "Test width for column Product Number");
+				// resize column product number
+				$("#grid_dblClick").igGridResizing("resize", "ProductNumber", 300);
+				handle = getGridHeaders("grid_dblClick", false)
+						.eq(2)
+						.find("div[data-resizinghandle=true] span");
+				dim = getElementDimensions(handle);
+				vCenter = (dim.top + dim.bottom) / 2;
+				simulateEvent(handle, "dblclick", { which: 1, pageX: dim.right, pageY: vCenter });
+				w = $("#grid_dblClick > colgroup").children().eq(2).width();
+				ok(iWidth === w,"The width should remain the same.");
+			}, 100);
+		});
+
+		//bug 217001
+		test("Test if resizing takes into account the vertical scrollbar ", function () {
+			$("#grid1").igGridResizing("resize", "SellStartDate", 150);
+		
+			//check if width is exactly 150px and if the total grid withd is bigger
+			equal($("#grid1").find("colgroup > col:last").width(), 150, "Colgroup width should be exactly 150px");
+		
+			equal($("#grid1_horizontalScrollContainer").css("overflow"), "scroll", "Scrollbar should be visible");
+			ok($("#grid1_horizontalScrollContainer").css("display") !== "none", "Scrollbar should be visible");
+		});
+		//bug 178284
+		test("Resizing via the options", function () {
+			$("#grid1").igGrid("option", "width", "500px");
+			//check scrollbar width
+			equal($("#grid1_horizontalScrollContainer").width(), 500, "The horizontal scrollbar width is properly updated. Expected:500px Actual:" + $("#grid1_horizontalScrollContainer").width());
+		});
+
+		//task 208878 - T.B.
+		test("Resizing via resize method when grid width is in %", function () {
+		    $("#grid2").igGridResizing("resize", 0, "50%");
+		    equal(parseInt($("#grid2").igGrid("option", "columns")[0].width, 10), parseInt($("#grid2_headers colgroup col")[0].style.width, 10), "Product ID column should have about 50% width");
+		    $("#grid2").igGridResizing("resize", 0, "60%");
+		    equal(parseInt($("#grid2").igGrid("option", "columns")[0].width, 10) + 1, parseInt($("#grid2").igGridResizing("option", "columnSettings")[0].maximumWidth, 10), "The maximumWidth option should allow Product ID column to resize up to 50% width");
+		    $("#grid2").igGridResizing("resize", 0, "5%");
+		    equal(parseInt($("#grid2").igGrid("option", "columns")[0].width, 10), parseInt($("#grid2").igGridResizing("option", "columnSettings")[0].minimumWidth, 10), "The minimumWidth option should not allow Product ID column to resize less than 10% width");
+		});
+
+        //task 208878 - T.B.
+		test("Resizing via resize method when grid width is in px", function () {
+		    $("#grid1").igGridResizing("resize", 0, "50%");
+		    equal(parseInt($("#grid1").igGrid("option", "columns")[0].width, 10), parseInt($("#grid1_headers colgroup col")[0].style.width, 10), "Product ID column should have about 50% width");
+		    $("#grid1").igGridResizing("resize", 0, "60%");
+		    ok(parseInt($("#grid1").igGrid("option", "columns")[0].width, 10) <= (parseInt($("#grid1").igGridResizing("option", "columnSettings")[0].maximumWidth, 10) * parseInt($("#grid1").width(), 10)) / 100, "The maximumWidth option should allow Product ID column to resize up to 50% of the grid's width");
+		    $("#grid1").igGridResizing("resize", 0, "5%");
+		    ok(parseInt($("#grid1").igGrid("option", "columns")[0].width, 10) >= (parseInt($("#grid1").igGridResizing("option", "columnSettings")[0].minimumWidth, 10) * parseInt($("#grid1").width(), 10)) / 100, "The minimumWidth option should not allow Product ID column to resize less than 20% of the grid's width");
+		});
+
+
+
+		//bug 225036
+
+		test("Test resizing the last column in virtualGrid ", function () {
+			stop();
+			var cols = [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "40px" },
+						{ headerText: "Product Name", key: "Name", dataType: "string", width: "300px" },
+						{ headerText: "Product Number", key: "ProductNumber", dataType: "string", width: "550px" },
+						{ headerText: "Make Flag", key: "MakeFlag", dataType: "bool", width: "400px" },
+						{ headerText: "Finished Goods", key: "FinishedGoodsFlag", dataType: "bool", width: "450px" },
+						{ headerText: "Safety Stock Level", key: "SafetyStockLevel", dataType: "number", width: "450px" },
+						{ headerText: "StandardCost", key: "StandardCost", dataType: "number", width: "450px" },
+						{ headerText: "Days To Manufacture", key: "DaysToManufacture", dataType: "number", width: "400px" },
+						{ headerText: "Sell Start Date", key: "SellStartDate", dataType: "date", width: "150px" }
+			];
+			$('<table id="virtGrid"></table>').appendTo(document.body).igGrid(
+				{
+					autoGenerateColumns: false,
+					width: "100%",
+					height: "500px",
+					rowVirtualization: true,
+					virtualizationMode: 'continuous',
+					primaryKey: "ProductID",
+					columns: cols,
+					dataSource: adventureWorks,
+					features: [
+						{
+							name: "Resizing"
+						}
+					]
+				});
+
+			setTimeout(function () {
+				
+				var lastColGroup = $("#virtGrid > colgroup").children().last();
+				var currWidth = parseInt(cols[8].width) - 17;
+				equal(lastColGroup.width(), currWidth, "Ensure last column width is correct.");
+
+				var fixed = true,
+					handle =
+						getGridHeaders("virtGrid", fixed)
+							.last()
+							.find("div[data-resizinghandle=true] span"),
+						dim = getElementDimensions(handle),
+						vCenter = (dim.top + dim.bottom) / 2;
+
+				simulateEvent(handle, "mousedown", { which: 1, pageX: dim.right, pageY: vCenter });
+				simulateEvent(handle, "mousemove", { which: 1, pageX: dim.right + 150, pageY: vCenter });
+				simulateEvent(handle, "mouseup", { which: 1, pageX: dim.right + 150, pageY: vCenter });
+
+				setTimeout(function () {
+					start();
+					lastColGroup = $("#virtGrid > colgroup").children().last();
+					equal($("#virtGrid").width(), $("#virtGrid_hscroller_inner").width(), "Scroll width and container width should be the same. ");
+					equal($("#virtGrid_headers").width(), $("#virtGrid_hscroller_inner").width(), "Scroll width and headers container width should be the same. ");
+					equal(lastColGroup.width() + 1, currWidth + 150, "Ensure last column width is correct.");
+				}, 800);
+			}, 200);
+		});
+
+		//bug 221461
+		test("Test auto-sizing a coulumn with double mouse click is not working after resizing the first column when columns widths are set in %", function () {
+			stop();
+			var cols = [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "10%" },
+						{ headerText: "Product Name", key: "Name", dataType: "string", width: "20%" },
+						{ headerText: "Product Number", key: "ProductNumber", dataType: "string", width: "20%" },
+						{ headerText: "Make Flag", key: "MakeFlag", dataType: "bool", width: "20%" },
+						{ headerText: "Finished Goods", key: "FinishedGoodsFlag", dataType: "bool", width: "20%" },
+						{ headerText: "Safety Stock Level", key: "SafetyStockLevel", dataType: "number", width: "10%" }
+			];
+			$('<table id="autoSizingGrid"></table>').appendTo(document.body).igGrid(
+				{
+					autoGenerateColumns: false,
+					width: "800px",
+					height: "500px",
+					primaryKey: "ProductID",
+					columns: cols,
+					dataSource: adventureWorks,
+					features: [
+						{
+							name: "Resizing"
+						}
+					]
+				});
+
+			setTimeout(function () {
+				start();
+				var separtorProdNumber = $("#autoSizingGrid_ProductNumber").find("span.ui-iggrid-resizing-handle-cursor");
+				separtorProdNumber.dblclick();
+
+				//verify width
+				var col = $("#autoSizingGrid_headers").find("colgroup > col:eq(2)");
+				equal(parseInt(col.css("width")), 17, "Check if width is correct.");
+
+				var separtorMakeFlag = $("#autoSizingGrid_MakeFlag").find("span.ui-iggrid-resizing-handle-cursor");
+				separtorMakeFlag.dblclick();
+
+				col = $("#autoSizingGrid_headers").find("colgroup > col:eq(3)");
+				equal(parseInt(col.css("width")), 11, "Check if width is correct.");
+			}, 300);
+		});
+
+		//	Increasing code coverage
+		module("multi-column headers integration; deferredResizing: true", {
+			setup: function () {
+				//pause testing until grid is rendered
+				stop();
+				$('<table id="grid3"></table>').appendTo(document.body).igGrid(
+				{
+					autoGenerateColumns: false,
+					width: "1200px",
+					height: "500px",
+					//rowVirtualization: true,
+					//virtualizationMode: 'deferred',
+					columns: [
+						{
+							headerText: "Product Identifiers", key: "ProductIdentifiers", group: [
+							  { headerText: "Product ID", key: "ProductID", dataType: "number", width: "40px" },
+							  { headerText: "Product Name", key: "Name", dataType: "string", width: "200px" },
+							  { headerText: "Product Number", key: "ProductNumber", dataType: "string", width: "150px" }
+							]
+						},
+						{ headerText: "Make Flag", key: "MakeFlag", dataType: "bool", width: "100px" },
+						{ headerText: "Finished Goods", key: "FinishedGoodsFlag", dataType: "bool", width: "150px" },
+						{
+							headerText: "Product Details", key: "ProductDetails", group: [
+							  { headerText: "Safety Stock Level", key: "SafetyStockLevel", dataType: "number", width: "150px" },
+							  { headerText: "StandardCost", key: "StandardCost", dataType: "number", width: "150px" },
+							  { headerText: "Days To Manufacture", key: "DaysToManufacture", dataType: "number", width: "200px" },
+							  { headerText: "Sell Start Date", key: "SellStartDate", dataType: "date", width: "150px" }
+							]
+						}
+					],
+					dataSource: adventureWorks,
+					features: [
+						{
+							name: "Resizing",
+							deferredResizing: true
+						},
+						{
+							name: "MultiColumnHeaders"
+						}
+					],
+					rendered: function () {
+						//resume testing
+						start();
+					}
+				}
+				);
+			},
+			teardown: function () {
+				$("#grid3").igGrid('destroy').remove();
+			}
+		});
+
+		//	Increasing code coverage
+		test("drag resize", function () {
+			var fixed = true,
+			handle =
+				getGridHeaders("grid3", fixed)
+					.eq(0)
+					.find("div[data-resizinghandle=true] span"),
+				dim = getElementDimensions(handle),
+				vCenter = (dim.top + dim.bottom) / 2;
+
+			simulateEvent(handle, "mousedown", { which: 1, pageX: dim.right, pageY: vCenter });
+			simulateEvent(handle, "mousemove", { which: 1, pageX: dim.right - 20, pageY: vCenter });
+			simulateEvent(handle, "mouseup", { which: 1, pageX: dim.right - 20, pageY: vCenter });
+			assertMultiColWidthequal("grid3", fixed, [0,1,2], 369);
+		});
+		
+		//	Increasing code coverage
+		module("multi-column headers integration; deferredResizing: false", {
+			setup: function () {
+				//pause testing until grid is rendered
+				stop();
+				$('<table id="grid4"></table>').appendTo(document.body).igGrid(
+				{
+					autoGenerateColumns: false,
+					width: "1200px",
+					height: "500px",
+					//rowVirtualization: true,
+					//virtualizationMode: 'deferred',
+					columns: [
+						{
+							headerText: "Product Identifiers", key: "ProductIdentifiers", group: [
+							  { headerText: "Product ID", key: "ProductID", dataType: "number", width: "40px" },
+							  { headerText: "Product Name", key: "Name", dataType: "string", width: "200px" },
+							  { headerText: "Product Number", key: "ProductNumber", dataType: "string", width: "150px" }
+							]
+						},
+						{ headerText: "Make Flag", key: "MakeFlag", dataType: "bool", width: "100px" },
+						{ headerText: "Finished Goods", key: "FinishedGoodsFlag", dataType: "bool", width: "150px" },
+						{
+							headerText: "Product Details", key: "ProductDetails", group: [
+							  { headerText: "Safety Stock Level", key: "SafetyStockLevel", dataType: "number", width: "150px" },
+							  { headerText: "StandardCost", key: "StandardCost", dataType: "number", width: "150px" },
+							  { headerText: "Days To Manufacture", key: "DaysToManufacture", dataType: "number", width: "200px" },
+							  { headerText: "Sell Start Date", key: "SellStartDate", dataType: "date", width: "150px" }
+							]
+						}
+					],
+					dataSource: adventureWorks,
+					features: [
+						{
+							name: "Resizing",
+							deferredResizing: false
+						},
+						{
+							name: "MultiColumnHeaders"
+						}
+					],
+					rendered: function () {
+						//resume testing
+						start();
+					}
+				}
+				);
+			},
+			teardown: function () {
+				$("#grid4").igGrid('destroy').remove();
+			}
+		});
+
+		//	Increasing code coverage
+		test("drag resize", function () {
+			var fixed = true,
+			handle =
+				getGridHeaders("grid4", fixed)
+					.eq(0)
+					.find("div[data-resizinghandle=true] span"),
+				dim = getElementDimensions(handle),
+				vCenter = (dim.top + dim.bottom) / 2;
+
+			simulateEvent(handle, "mousedown", { which: 1, pageX: dim.right, pageY: vCenter });
+			simulateEvent(handle, "mousemove", { which: 1, pageX: dim.right - 10, pageY: vCenter });
+			assertMultiColWidthequal("grid4", fixed, [0, 1, 2], 379);
+
+			simulateEvent(handle, "mousemove", { which: 1, pageX: dim.right - 20, pageY: vCenter });
+			simulateEvent(handle, "mouseup", { which: 1, pageX: dim.right - 20, pageY: vCenter });
+			assertMultiColWidthequal("grid4", fixed, [0, 1, 2], 369);
+		});
+
+        //bug 223156 - Unable to Resize columns in igGrid with MultiColumnHeaders not working in Chrome
+		test("Resize columns in igGrid with MultiColumnHeaders", function () {
+		    $("#grid4").igGridResizing("resize", "Name", 400);
+		    ok($("#grid4_headers colgroup").find("col").eq(1).width() == 400);
+		    ok($("#grid4_headers colgroup").find("col").eq(1).width(), parseInt($("#grid4").igGrid("option", "columns")[1].width, 10));
+		});
+
+	</script>
+</head>
+<body>
+	<div style="float:right;width:400px;overflow:auto;">
+		<h1 id="qunit-header">Test results</h1>
+		<h2 id="qunit-banner"></h2>
+		<h2 id="qunit-userAgent"></h2>
+		<ol id="qunit-tests"></ol>
+	</div>
+    <div id="gridContainer" style="width: 800px;"></div>
+</body>
+</html>

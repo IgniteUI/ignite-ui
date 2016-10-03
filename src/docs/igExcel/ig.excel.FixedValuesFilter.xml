@@ -1,0 +1,129 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.FixedValuesFilter" version="">
+  <overview>
+    <description>Represents a filter which can filter cells based on specific, fixed values, which are allowed to display.</description>
+    <seealsos>
+      <seealso type="ig.excel.WorksheetTableColumn" method="filter" />
+      <seealso type="ig.excel.WorksheetTableColumn" method="applyFixedValuesFilter" />
+      <seealso type="ig.excel.WorksheetTableColumn" method="applyFixedValuesFilter" />
+      <seealso type="ig.excel.WorksheetTableColumn" method="applyFixedValuesFilter" />
+      <seealso type="ig.excel.WorksheetTableColumn" method="applyFixedValuesFilter" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="calendarType" overloadId="0">
+      <description><![CDATA[Gets the calendar type used to interpret values in the <a href="ig.excel.FixedValuesFilter.html#methods:dateGroups.0">FixedValuesFilter.dateGroups</a> collection.]]></description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[The value assigned is not defined in the <a href="ig.excel.FixedValuesFilter.html#methods:calendarType.0">FixedValuesFilter.calendarType</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="calendarType" overloadId="1">
+      <description><![CDATA[Sets the calendar type used to interpret values in the <a href="ig.excel.FixedValuesFilter.html#methods:dateGroups.0">FixedValuesFilter.dateGroups</a> collection.]]></description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[The value assigned is not defined in the <a href="ig.excel.FixedValuesFilter.html#methods:calendarType.0">FixedValuesFilter.calendarType</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.CalendarType" optional="false">
+      </param>
+    </method>
+    <method name="dateGroups" overloadId="0">
+      <description>Gets the collection of fixed date groups which should be filtered in.</description>
+      <seealsos>
+        <seealso type="ig.excel.FixedValuesFilter" method="displayValues" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="dateGroups" overloadId="1">
+      <description>Gets the fixed date group at the specified index.</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[index is less than 0 or greater than or equal to <a href="ig.excel.FixedDateGroupCollection.html#methods:count">FixedDateGroupCollection.count</a>.]]></exception>
+        <exception name="ig.ArgumentNullException">The value assigned is null.</exception>
+        <exception name="ig.ArgumentException">The value assigned is already in the collection.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">The 0-based index of the value to get or set.</param>
+    </method>
+    <method name="dateGroups" overloadId="2">
+      <description>Sets the fixed date group at the specified index.</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[index is less than 0 or greater than or equal to <a href="ig.excel.FixedDateGroupCollection.html#methods:count">FixedDateGroupCollection.count</a>.]]></exception>
+        <exception name="ig.ArgumentNullException">The value assigned is null.</exception>
+        <exception name="ig.ArgumentException">The value assigned is already in the collection.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">The 0-based index of the value to get or set.</param>
+      <param name="value" type="ig.excel.FixedDateGroup" optional="false">
+      </param>
+    </method>
+    <method name="displayValues" overloadId="0">
+      <description>Gets the collection of cell text values which should be filtered in.</description>
+      <remarks><![CDATA[<p class="body">
+    Text values are compared case-insensitively.
+    </p>
+    <p class="note">
+    <b>Note:</b> If any text values are longer than 255 characters in length and the workbook is saved in one of the 2003 formats,
+    the correct rows will be hidden in the saved file, but the filter may be missing from the column or reapplying the filter
+    may hide some of the matching cells.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.FixedValuesFilter" method="dateGroups" overloadId="0" />
+        <seealso type="ig.excel.WorksheetCell" method="getText" overloadId="1" />
+        <seealso type="ig.excel.WorksheetRow" method="getCellText" overloadId="1" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="displayValues" overloadId="1">
+      <description>Gets the display text value at the specified index.</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[index is less than 0 or greater than or equal to <a href="ig.excel.DisplayValueCollection.html#methods:count">DisplayValueCollection.count</a>.]]></exception>
+        <exception name="ig.ArgumentNullException">The value assigned is null.</exception>
+        <exception name="ig.ArgumentException">The value assigned matches another value in the collection. Values are compared case-insensitively.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">The 0-based index of the value to get or set.</param>
+    </method>
+    <method name="displayValues" overloadId="2">
+      <description>Sets the display text value at the specified index.</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[index is less than 0 or greater than or equal to <a href="ig.excel.DisplayValueCollection.html#methods:count">DisplayValueCollection.count</a>.]]></exception>
+        <exception name="ig.ArgumentNullException">The value assigned is null.</exception>
+        <exception name="ig.ArgumentException">The value assigned matches another value in the collection. Values are compared case-insensitively.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">The 0-based index of the value to get or set.</param>
+      <param name="value" type="string" optional="false">
+      </param>
+    </method>
+    <method name="includeBlanks" overloadId="0">
+      <description>Gets the value which indicates whether blank cells should be filtered in.</description>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[The value is set to False and both <a href="ig.excel.FixedValuesFilter.html#methods:dateGroups.0">FixedValuesFilter.dateGroups</a> and <a href="ig.excel.FixedValuesFilter.html#methods:displayValues.0">FixedValuesFilter.displayValues</a> contain no values. 
+    This would prevent the filter from including any values, which is not allowed for a <a href="ig.excel.FixedValuesFilter.html">FixedValuesFilter</a>.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="includeBlanks" overloadId="1">
+      <description>Sets the value which indicates whether blank cells should be filtered in.</description>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[The value is set to False and both <a href="ig.excel.FixedValuesFilter.html#methods:dateGroups.0">FixedValuesFilter.dateGroups</a> and <a href="ig.excel.FixedValuesFilter.html#methods:displayValues.0">FixedValuesFilter.displayValues</a> contain no values. 
+    This would prevent the filter from including any values, which is not allowed for a <a href="ig.excel.FixedValuesFilter.html">FixedValuesFilter</a>.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+    </method>
+  </methods>
+</class>

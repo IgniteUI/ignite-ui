@@ -1,0 +1,92 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta charset="UTF-8" />
+	<title>Infragistics jQuery Hierarchical Client Grid - Basic example </title>
+	
+	<!--
+	<script type="text/javascript" src="http://code.jquery.com/jquery-1.4.4.js"></script>
+	<script type="text/javascript" src="http://ajax.microsoft.com/ajax/jquery.templates/beta1/jquery.tmpl.js"></script>
+	<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.3/jquery-ui.js"></script>
+	-->
+	<script type="text/javascript" src="http://code.jquery.com/jquery-1.6.1.js"></script>
+	<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.8.13/jquery-ui.js"></script>
+    <script type="text/javascript" src="http://ajax.aspnetcdn.com/ajax/jquery.templates/beta1/jquery.tmpl.js"></script>
+	
+	<script type="text/javascript" src="../../../Source/ClientUI/js/infragistics.loader.js"></script>
+
+
+	<script type="text/javascript">
+
+    var names = ['Ivan<br/>Krassimirov<br/>Ivanov', 'Dany<br/>Dankova', 'Bojidar<br/>Cherkezov', 'Rossen<br/>Nikolov', 'Lubo', 'Veli', 'Jordan', 'Angel', 'Niki'];
+    var states = ['Polygona', 'Lulin', 'Nadejda', 'Mladost', 'Drujba', 'Svoboda', 'Vitosha', 'Dragalevci'];
+
+    function GetDS (count)
+    {
+        if (count == undefined || count == 0) return null;
+        
+        var ds = [];
+
+        for (var i = 1; i < count + 1; i++)
+        {
+            var contact = {};
+            contact.ID = i;
+            var nameIdx = Math.floor(Math.random() * names.length);
+            contact.Name = names[nameIdx];
+            contact.Field1 = 'field1_' + i;
+            contact.Field2 = 'field2_' + i;
+            contact.Field3 = 'field3_' + i;
+            contact.Field4 = 'field4_' + i;
+            contact.Field5 = 'field5_' + i;
+            contact.Field6 = 'field6_' + i;
+            contact.Field7 = 'field7_' + i;
+            contact.Field8 = 'field8_' + i;
+            contact.Addresses = [];
+
+            ds.push(contact);
+        }
+
+        return ds;
+    }
+
+    $.ig.loader({
+    	scriptPath: '../../../Source/ClientUI/js/',
+    	cssPath: '../../../Source/ClientUI/css/',
+    	resources: 'igGrid.*',
+    	ready: function () {
+    		$("#grid2").igGrid({
+    			virtualization: true,
+    			virtualizationMode: 'continuous',
+    			autoGenerateColumns: false,
+    			columns: [
+						{ headerText: "ID", key: "ID", width: '33%', dataType: "string" },
+						{ headerText: "Name", key: "Name", width: '33%', dataType: "string" }
+						, { headerText: "Field1", key: "Field1", width: '33%', dataType: "string" }
+    			//				,{headerText:"Field2", key:"Field2",width:'10%',dataType:"string"}
+    			//				,{headerText:"Field3", key:"Field3",width:'10%',dataType:"string"}
+    			//				,{headerText:"Field4", key:"Field4",width:'10%',dataType:"string"}
+    			//				,{headerText:"Field5", key:"Field5",width:'10%',dataType:"string"}
+    			//				,{headerText:"Field6", key:"Field6",width:'10%',dataType:"string"}
+    			//				,{headerText:"Field7", key:"Field7",width:'10%',dataType:"string"}
+    			//				,{headerText:"Field8", key:"Field8",width:'10%',dataType:"string"}
+					],
+    			dataSource: GetDS(100),
+    			responseDataKey: 'records',
+    			width: '1000px',
+    			height: '300px'
+					, features:
+					[
+						{
+							name: 'Selection'
+						}
+					]
+    		});
+    	}
+    });
+
+	</script>
+</head>
+<body>
+	<table id="grid2"></table>
+</body>
+</html>
+

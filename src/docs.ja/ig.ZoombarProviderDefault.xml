@@ -1,0 +1,108 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.ZoombarProviderDefault" version="">
+  <overview>
+    <description>
+    </description>
+    <screenshot src="" />
+    <codeSamples><![CDATA[  ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.ui.shared.js</dependency>
+  </dependencies>
+  <options>
+    <option name="settings" type="object" defValue="{}">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <children>
+        <option name="targetObject" type="object" defValue="null">
+          <description>ターゲット コンポーネントのインスタンスを含みます。</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+        <option name="zoomChangedCallback" type="object" defValue="null">
+          <description>2 つのパラメーターを渡す必要があります。<![CDATA[<br/>]]>			ズームバーの zoomChanged イベントで original として渡す jQuery イベント<![CDATA[<br/>]]>			以下の構造を持つオブジェクト:<![CDATA[<br/>]]>				{<![CDATA[<br/>]]>					oldLeft: number,<![CDATA[<br/>]]>					oldWidth: number,<![CDATA[<br/>]]>					newLeft: number,<![CDATA[<br/>]]>					newWdith: number<![CDATA[<br/>]]>				}<![CDATA[<br/>]]>			値はズームされたコンポーネントの幅の分数を 0 ～ 1 の数値で表します。</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+  </options>
+  <methods>
+    <method name="ig.ZoombarProviderDefault" isConstructor="true">
+      <description>プロバイダーの新しいインスタンスを初期化します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="options" type="object" optional="false">
+        プロバイダーを初期化するオプション。
+      </param>
+    </method>
+    <method name="clean">
+      <description>プロバイダー インスタンスが削除される前に呼び出されます (jQuery イベントのバインドを解除するなど)。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="cleanOptsForZoom">
+      <description>目的のためにクローンの特定のオプションを変更します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="options" type="object" optional="false">
+        getBaseOpts から取得されるウィジェットの基本オプション。
+      </param>
+    </method>
+    <method name="createClone">
+      <description>ターゲット ウィジェットのクローンを作成すべき場合、ズームバーによって呼び出されます。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="container" type="object" optional="false">			クローン コンポーネントに作成するための jQuery ラップされた要素。</param>
+      <param name="options" type="object" optional="false">			cleanOptsForZoom から取得されたオプション。</param>
+    </method>
+    <method name="getBaseOpts">
+      <description>ターゲットが初期化されたオプションに基づいてクローンを初期化するための基本オプションを取得します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="options" type="object" optional="false">
+        ズームバーにオプションのコピーがある場合、それをプロバイダーに渡されます。
+      </param>
+    </method>
+    <method name="setSize">
+      <description>クローン コンポーネントの幅と高さを設定します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="width" type="object" optional="false">			ピクセルまたは文字列で設定する幅 (px または % の文字が追加された)。</param>
+      <param name="height" type="object" optional="false">			ピクセルまたは文字列で設定する高さ (px または % の文字が追加された)。</param>
+    </method>
+    <method name="syncMinWidth">
+      <description>ターゲットのウィジェットのウィンドウの最小幅をズームバーの同じプロパティと同期化するために設定します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="minWidth" type="object" optional="false">
+        ズーム ウィンドウの可能な最小幅 (最大ズーム) を表す 0 ～ 1 の数値。
+      </param>
+    </method>
+    <method name="targetObject">
+      <description>ターゲットのオブジェクトを取得または設定します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="obj" type="object" optional="false">
+        設定する新しいターゲット コンポーネント インスタンス。
+      </param>
+    </method>
+    <method name="targetWidth">
+      <description>ターゲットのウィジェットの width プロパティを返します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="update">
+      <description>ターゲットのウィジェットを新しいズームと更新します。利用可能な場合、成功状態を返します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="a" type="object" optional="false">
+      </param>
+      <param name="b" type="object" optional="false">
+      </param>
+    </method>
+    <method name="widgetName">
+      <description>プロバイダーのウィジェット名を返します。</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+  </methods>
+</class>

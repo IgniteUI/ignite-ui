@@ -1,0 +1,284 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.ListDataValidationRule" version="">
+  <overview>
+    <description>Represents a data validation rule which allows a value from a list of accepted values to be applied to a cell.</description>
+    <seealsos>
+      <seealso type="ig.excel.Worksheet" method="dataValidationRules" overloadId="0" />
+      <seealso type="ig.excel.DataValidationRuleCollection" method="add" overloadId="6" />
+      <seealso type="ig.excel.DataValidationRuleCollection" method="add" overloadId="7" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.ListDataValidationRule" isConstructor="true">
+      <description><![CDATA[Creates a new <a href="ig.excel.ListDataValidationRule.html">ListDataValidationRule</a> instance.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="getValuesFormula" overloadId="0">
+      <description>Gets the formula which specifies the accepted values.</description>
+      <remarks><![CDATA[<p class="body">
+    The is a string containing the list of accepted values or a reference to a cell or region in the same Workbook which contains 
+    the accepted values.
+    </p>
+    <p class="body">
+    If the formula equals a string, it will be a list of accepted value, such as ="A,B,C". If one of the values must contain a double 
+    quote ("), the character will be repeated in the list, like so: ="A,""B"",C". This will allow the values A, "B", and C. The 
+    separator between values will be a comma (,), unless the decimal separator for the current culture is a comma, in which case the 
+    separator will be a semicolon (;).
+    </p>
+    <p class="body">
+    If the formula equals one or more references, it will be a reference to a single cell or region in the same Workbook. Union, 
+    intersection, and range operators are not allowed. An formula might be something like =$A$1 or =Sheet2!$A$1:$A$5. In addition to a 
+    single cell or region, a named reference can also be used, but only if it refers to a single cell or region. If a region is specified, 
+    or a named reference that refers to a region, the region will consist of a single row or column. A formula that equals an error value 
+    can also be returned, but will cause the cell to not accept any values and the drop down to be empty, so it is not very useful.
+    </p>
+    <p class="body">
+    The address passed in is only needed if relative addresses are used in the the formula. For example, consider the formula 
+    applied is =B1, and the data validation rule is applied to the region A1:A5. If you get the formula for A1, the formula
+    =B1 will be returned. If you get the formula for A2, =B2 will be returned. Similarly, for cell A5, =B5 will be returned.
+    However, if the formula contains no references or all absolute references, the address is ignored. So
+    in the previous example, if the original formula was =$B$1, the same formula will be returned regardless of the specified 
+    address.
+    </p>
+    <p class="body">
+    address can be any valid cell or region reference on a worksheet. If a region address is specified, the
+    top-left cell or the region is used. The cell or region specified does not need to have the data validation rule applied to it. 
+    Any reference is allowed.
+    </p>
+    <p class="body">
+    The cell reference mode with which to parse address will be assumed to be A1, unless the data validation 
+    rule is applied to a worksheet which is in a workbook, in which case the <a href="ig.excel.Workbook.html#methods:cellReferenceMode.0">Workbook.cellReferenceMode</a> will be used.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.ListDataValidationRule" method="tryGetValues" />
+        <seealso type="ig.excel.ListDataValidationRule" method="getValuesFormula" overloadId="1" />
+        <seealso type="ig.excel.ListDataValidationRule" method="setValuesFormula" overloadId="0" />
+        <seealso type="ig.excel.ListDataValidationRule" method="setValuesFormula" overloadId="1" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">Occurs when address is not a valid cell or regions address.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="address" type="string" optional="false">The address of the cell or region that serves as the basis for relative references, or null to use the top-left cell of 
+    the worksheet.</param>
+      <returns returnType="string">A formula used to validate the value applied to a cell.</returns>
+    </method>
+    <method name="getValuesFormula" overloadId="1">
+      <description>Gets the formula which specifies the accepted values.</description>
+      <remarks><![CDATA[<p class="body">
+    The is a string containing the list of accepted values or a reference to a cell or region in the same Workbook which contains 
+    the accepted values.
+    </p>
+    <p class="body">
+    If the formula equals a string, it will be a list of accepted value, such as ="A,B,C". If one of the values must contain a double 
+    quote ("), the character will be repeated in the list, like so: ="A,""B"",C". This will allow the values A, "B", and C. The 
+    separator between values will be a comma (,), unless the decimal separator for the current culture is a comma, in which case the 
+    separator will be a semicolon (;).
+    </p>
+    <p class="body">
+    If the formula equals one or more references, it will be a reference to a single cell or region in the same Workbook. Union, 
+    intersection, and range operators are not allowed. An formula might be something like =$A$1 or =Sheet2!$A$1:$A$5. In addition to a 
+    single cell or region, a named reference can also be used, but only if it refers to a single cell or region. If a region is specified, 
+    or a named reference that refers to a region, the region will consist of a single row or column. A formula that equals an error value 
+    can also be returned, but will cause the cell to not accept any values and the drop down to be empty, so it is not very useful.
+    </p>
+    <p class="body">
+    The address passed in is only needed if relative addresses are used in the the formula. For example, consider the formula 
+    applied is =B1, and the data validation rule is applied to the region A1:A5. If you get the formula for A1, the formula
+    =B1 will be returned. If you get the formula for A2, =B2 will be returned. Similarly, for cell A5, =B5 will be returned.
+    However, if the formula contains no references or all absolute references, the address is ignored. So
+    in the previous example, if the original formula was =$B$1, the same formula will be returned regardless of the specified 
+    address.
+    </p>
+    <p class="body">
+    address can be any valid cell or region reference on a worksheet. If a region address is specified, the
+    top-left cell or the region is used. The cell or region specified does not need to have the data validation rule applied to it. 
+    Any reference is allowed.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.ListDataValidationRule" method="tryGetValues" />
+        <seealso type="ig.excel.ListDataValidationRule" method="getValuesFormula" overloadId="1" />
+        <seealso type="ig.excel.ListDataValidationRule" method="setValuesFormula" overloadId="0" />
+        <seealso type="ig.excel.ListDataValidationRule" method="setValuesFormula" overloadId="1" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">Occurs when address is not a valid cell or regions address.</exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[Occurs when format is not defined in the <a href="ig.excel.WorkbookFormat.html">WorkbookFormat</a> enumeration.]]></exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[Occurs when cellReferenceMode is not defined in the <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="address" type="string" optional="false">The address of the cell or region that serves as the basis for relative references, or null to use the top-left cell of 
+    the worksheet.</param>
+      <param name="format" type="ig.excel.WorkbookFormat" optional="false">The workbook format with which to parse address.</param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">The cell reference mode with which to parse address.</param>
+      <param name="culture" type="string" optional="false">The culture to use when generating the formula string.</param>
+      <returns returnType="string">A formula used to validate the value applied to a cell.</returns>
+    </method>
+    <method name="setValues">
+      <description>Sets the list of accepted values the cell can accept.</description>
+      <remarks><![CDATA[<p class="body">
+    If <a href="ig.excel.LimitedValueDataValidationRule.html#methods:allowNull.0">LimitedValueDataValidationRule.allowNull</a> is True, null values are allowed in addition to the list of accepted values.
+    </p>
+    <p class="body">
+    All values will have ToString called on them to covert the accepted values list to a formula.
+    </p>
+    <p class="note">
+    <b>Note:</b> the formula of accepted values is created by separating each value with a function parameter separator and concatenating 
+    them into a single string. So a list of 1, 2, and 3 would have the following formula created: ="1,2,3". However, if the decimal separator 
+    of the current culture is a comma (,) then a semicolon (;) will be used to separate the values instead. Because of this, if the ToString 
+    of a value returns a string which contains one of these separators, the value will be split into two or more allowed values.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.ListDataValidationRule" method="getValuesFormula" overloadId="0" />
+        <seealso type="ig.excel.ListDataValidationRule" method="getValuesFormula" overloadId="1" />
+        <seealso type="ig.excel.ListDataValidationRule" method="setValuesFormula" overloadId="0" />
+        <seealso type="ig.excel.ListDataValidationRule" method="setValuesFormula" overloadId="1" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException"><![CDATA[Occurs when values is null and the rule is currently applied to a <a href="ig.excel.Worksheet.html">Worksheet</a>.]]></exception>
+        <exception name="ig.ArgumentException">Occurs when the values array is empty.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="values" type="object[]" optional="false" isParams="true">The list of accepted values.</param>
+    </method>
+    <method name="setValuesFormula" overloadId="0">
+      <description>Sets the formula which specifies the accepted values.</description>
+      <remarks><![CDATA[<p class="body">
+    The formula must be a string containing the list of accepted values or a reference to a cell or region in the same Workbook 
+    which contains the accepted values.
+    </p>
+    <p class="body">
+    If a formula equaling a string is specified, it must be a string literal and it cannot be concatenated. For example, an 
+    acceptable formula would be ="A,B,C". If one of the values must contain a double quote ("), the character should be repeated 
+    in the list, like so: ="A,""B"",C". This will allow the values A, "B", and C. The separator between values must be a comma (,), 
+    unless the decimal separator for the current culture is a comma, in which case the separator must be a semicolon (;).
+    </p>
+    <p class="body">
+    If a formula equaling one or more references is specified, it must be a reference to a single cell or region in the same Workbook. 
+    Union, intersection, and range operators are not allowed. An acceptable formula might be =$A$1 or =Sheet2!$A$1:$A$5. In addition 
+    to a single cell or region, a named reference can also be used, but only if it refers to a single cell or region. If a region is 
+    specified, or a named reference that refers to a region, the region must consist of a single row or column. A formula that equals 
+    an error value is also allowed, but will cause the cell to not accept any values and the drop down to be empty, so it is not very 
+    useful.
+    </p>
+    <p class="body">
+    The address passed in is only needed if relative addresses are used in the the formula. When the data validation rule is 
+    applied to cells or regions, the references in the formula used by each individual cell will be shifted by the offset of
+    the cell to the passed in address. For example, consider the formula specified is =B1 and the specified 
+    address is A1. If the data validation rule is then applied to the A5 cell, the formula is will use is =B5. However, if the
+    references in the formula are absolute, such as =$B$1, the same formula will be applied regardless of the specified address.
+    </p>
+    <p class="body">
+    address can be any valid cell or region reference on a worksheet. If a region address is specified, the
+    top-left cell or the region is used. The cell or region specified does not need to have the data validation rule applied to it. 
+    Any reference is allowed.
+    </p>
+    <p class="body">
+    The cell reference mode with which to parse address will be assumed to be A1, unless the data validation 
+    rule is applied to a worksheet which is in a workbook, in which case the <a href="ig.excel.Workbook.html#methods:cellReferenceMode.0">Workbook.cellReferenceMode</a> will be used.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.ListDataValidationRule" method="setValues" />
+        <seealso type="ig.excel.ListDataValidationRule" method="getValuesFormula" overloadId="0" />
+        <seealso type="ig.excel.ListDataValidationRule" method="getValuesFormula" overloadId="1" />
+        <seealso type="ig.excel.ListDataValidationRule" method="setValuesFormula" overloadId="1" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException"><![CDATA[Occurs when valuesFormula is null and the rule is currently applied to a <a href="ig.excel.Worksheet.html">Worksheet</a>.]]></exception>
+        <exception name="ig.excel.FormulaParseException">Occurs when valuesFormula is not a valid formula.</exception>
+        <exception name="ig.ArgumentException">Occurs when the specified value contains something other than a string or reference.</exception>
+        <exception name="ig.ArgumentException">Occurs when the specified value contains a region reference which has more than one row and column.</exception>
+        <exception name="ig.ArgumentException">Occurs when address is not a valid cell or regions address.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="valuesFormula" type="string" optional="false">The formula which provides the accepted values for the rule.</param>
+      <param name="address" type="string" optional="false">The address of the cell or region that serves as the basis for relative references, or null to use the top-left cell of 
+    the worksheet.</param>
+    </method>
+    <method name="setValuesFormula" overloadId="1">
+      <description>Sets the formula which specifies the accepted values.</description>
+      <remarks><![CDATA[<p class="body">
+    The formula must be a string containing the list of accepted values or a reference to a cell or region in the same Workbook 
+    which contains the accepted values.
+    </p>
+    <p class="body">
+    If a formula equaling a string is specified, it must be a string literal and it cannot be concatenated. For example, an 
+    acceptable formula would be ="A,B,C". If one of the values must contain a double quote ("), the character should be repeated 
+    in the list, like so: ="A,""B"",C". This will allow the values A, "B", and C. The separator between values must be a comma (,), 
+    unless the decimal separator for the current culture is a comma, in which case the separator must be a semicolon (;).
+    </p>
+    <p class="body">
+    If a formula equaling one or more references is specified, it must be a reference to a single cell or region in the same Workbook. 
+    Union, intersection, and range operators are not allowed. An acceptable formula might be =$A$1 or =Sheet2!$A$1:$A$5. In addition 
+    to a single cell or region, a named reference can also be used, but only if it refers to a single cell or region. If a region is 
+    specified, or a named reference that refers to a region, the region must consist of a single row or column. A formula that equals 
+    an error value is also allowed, but will cause the cell to not accept any values and the drop down to be empty, so it is not very 
+    useful.
+    </p>
+    <p class="body">
+    The address passed in is only needed if relative addresses are used in the the formula. When the data validation rule is 
+    applied to cells or regions, the references in the formula used by each individual cell will be shifted by the offset of
+    the cell to the passed in address. For example, consider the formula specified is =B1 and the specified 
+    address is A1. If the data validation rule is then applied to the A5 cell, the formula is will use is =B5. However, if the
+    references in the formula are absolute, such as =$B$1, the same formula will be applied regardless of the specified address.
+    </p>
+    <p class="body">
+    address can be any valid cell or region reference on a worksheet. If a region address is specified, the
+    top-left cell or the region is used. The cell or region specified does not need to have the data validation rule applied to it. 
+    Any reference is allowed.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.ListDataValidationRule" method="setValues" />
+        <seealso type="ig.excel.ListDataValidationRule" method="getValuesFormula" overloadId="0" />
+        <seealso type="ig.excel.ListDataValidationRule" method="getValuesFormula" overloadId="1" />
+        <seealso type="ig.excel.ListDataValidationRule" method="setValuesFormula" overloadId="1" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException"><![CDATA[Occurs when valuesFormula is null and the rule is currently applied to a <a href="ig.excel.Worksheet.html">Worksheet</a>.]]></exception>
+        <exception name="ig.excel.FormulaParseException">Occurs when valuesFormula is not a valid formula.</exception>
+        <exception name="ig.ArgumentException">Occurs when the specified value contains something other than a string or reference.</exception>
+        <exception name="ig.ArgumentException">Occurs when the specified value contains a region reference which has more than one row and column.</exception>
+        <exception name="ig.ArgumentException">Occurs when address is not a valid cell or regions address.</exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[Occurs when format is not defined in the <a href="ig.excel.WorkbookFormat.html">WorkbookFormat</a> enumeration.]]></exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[Occurs when cellReferenceMode is not defined in the <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="valuesFormula" type="string" optional="false">The formula which provides the accepted values for the rule.</param>
+      <param name="address" type="string" optional="false">The address of the cell or region that serves as the basis for relative references, or null to use the top-left cell of 
+    the worksheet.</param>
+      <param name="format" type="ig.excel.WorkbookFormat" optional="false">The workbook format with which to parse address.</param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">The cell reference mode with which to parse address.</param>
+      <param name="culture" type="string" optional="false">The culture to use when parsing the formula string.</param>
+    </method>
+    <method name="showDropdown" overloadId="0">
+      <description>Gets the value which indicates whether a drop down should be displayed in Microsoft Excel with the list of accepted values.</description>
+      <remarks><![CDATA[<p class="body">
+    If this is True, a drop down arrow will be displayed next to the cell when it is selected. When the user clicks the drop down arrow,
+    a drop down will be displayed with the list of accepted values.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="showDropdown" overloadId="1">
+      <description>Sets the value which indicates whether a drop down should be displayed in Microsoft Excel with the list of accepted values.</description>
+      <remarks><![CDATA[<p class="body">
+    If this is True, a drop down arrow will be displayed next to the cell when it is selected. When the user clicks the drop down arrow,
+    a drop down will be displayed with the list of accepted values.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+    </method>
+  </methods>
+</class>

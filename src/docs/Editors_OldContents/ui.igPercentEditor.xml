@@ -1,0 +1,1751 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<widget name="ui.igPercentEditor" version="15.2.20152.420">
+  <overview>
+    <description><![CDATA[
+           <p>The igPercentEditor control allows you to provide full support for displaying and reading percentage values in user input. Further information regarding the classes, options, events, methods and themes of this API are available under the associated tabs above. </p>
+           <p>The igPercentEditor control extends the functionality of the <a href="ui.ignumericeditor.html">igNumericEditor</a>. For more details on the igPercentEditor control’s API, refer to the base igNumericEditor and <a href="ui.igeditor.html">igEditor</a> control’s API documentation.</p>
+            
+            <p>The following code snippet demonstrates how to initialize the igPercentEditor control.</p>
+        <a href="http://www.igniteui.com/help/igpercenteditor-overview" target="_blank">Click here for more information
+        on how to get started using this API</a>. For details on how to reference the required scripts and themes for the igNumericEditor control read, 
+        <a href="http://www.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Using JavaScript Resources in Ignite UI</a> and <a href="http://www.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Styling and Theming Ignite UI</a>.<p></p>
+      ]]></description>
+    <screenshot src="images/igPercentEditor.jpg" />
+    <codeSamples><![CDATA[
+      <!doctype html>
+      <html>
+      <head>
+           <!-- Infragistics Combined CSS -->
+          <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+          <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+          <!-- jQuery Core -->
+          <script src="js/jquery.js" type="text/javascript"></script>
+          <!-- jQuery UI -->
+          <script src="js/jquery-ui.js" type="text/javascript"></script>
+          <!-- Infragistics Combined Scripts -->
+          <script src="js/infragistics.core.js" type="text/javascript"></script>
+          <script src="js/infragistics.lob.js" type="text/javascript"></script>
+          <script type="text/javascript">
+                $(function () {
+                    $("#percentEditor").igPercentEditor({
+                        width: 160
+                    });
+                });
+          </script>
+      </head>
+      <body>
+        <input id="percentEditor" /> 
+      </body>
+      </html>
+      ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      <link title="Basic Usage" src="http://www.igniteui.com/editors/basic-usage" />
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      <link title="igPercentEditor Overview" src="http://www.igniteui.com/help/igpercenteditor-overview" />
+      <link title="igPercentEditor Accessibility Compliance" src="http://www.igniteui.com/help/igpercenteditor-accessibility-compliance" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>jquery.ui.datepicker.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="animationHideDuration" type="number" defValue="200" inherited="true">
+      <description>Sets gets duration of animation in milliseconds when drop-down list is hidden. That option is not supported when "type" is set to "datepicker", because the jquery.ui.datepicker does not have similar feature. Default is 200. If value is less than 5, then animation is disabled.</description>
+      <codeSamples><![CDATA[
+      //Initialize
+      $(".selector").igPercentEditor({
+          animationHideDuration: 500
+      });
+ 
+      //Get
+      var animationHideDuration= $(".selector").igPercentEditor("option", "animationHideDuration");
+ 
+      //Set
+      $(".selector").igPercentEditor("option", "animationHideDuration", 500);
+      ]]></codeSamples>
+    </option>
+    <option name="animationShowDuration" type="number" defValue="200" inherited="true">
+      <description>Sets gets duration of animation in milliseconds when drop-down list or calendar is displayed. Default is 200. If value is less than 5, then animation is disabled.</description>
+      <codeSamples><![CDATA[
+      //Initialize
+      $(".selector").igPercentEditor({
+        animationShowDuration: 500
+      });
+ 
+      //Get
+      var animationShowDuration= $(".selector").igPercentEditor("option", "animationShowDuration");
+ 
+      //Set
+      $(".selector").igPercentEditor("option", "animationShowDuration", 500);
+      ]]></codeSamples>
+    </option>
+    <option name="button" type="enumeration" defValue="none" inherited="true">
+      <choices>
+        <choice name="dropdown" type="string">
+          <description>button to open list is located on the right side of input-field (or left side if base html element has direction:rtl);.</description>
+        </choice>
+        <choice name="clear" type="string">
+          <description>button to clear value is located on the right side of input-field (or left side if base html element has direction:rtl);.</description>
+        </choice>
+        <choice name="spin" type="string">
+          <description>spin buttons are located on the right side of input-field (or left side if base html element has direction:rtl).</description>
+        </choice>
+      </choices>
+      <description>Sets gets visibility of spin and drop-down button. That option can be set only on initialization. Combinations like 'dropdown,spin' or 'spinclear' are supported too.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igPercentEditor({
+            button : "dropdown"
+        });
+
+        //Get
+        var button = $(".selector").igPercentEditor("option", "button");
+
+        //Set
+        $(".selector").igPercentEditor("option", "button", "spin");
+        ]]></codeSamples>
+    </option>
+    <option name="dataMode" type="enumeration" defValue="double" inherited="true">
+      <choices>
+        <choice name="text" type="string">
+          <description>the String object is used with 'text' in display mode format.</description>
+        </choice>
+        <choice name="-1" type="number">
+          <description>
+          </description>
+        </choice>
+        <choice name="editModeText" type="string">
+          <description>the String object is used with 'text' in edit mode format.</description>
+        </choice>
+        <choice name="0" type="number">
+          <description>
+          </description>
+        </choice>
+        <choice name="double" type="string">
+          <description>the Number object is used with limits of double and if value is not set, then the null or Number.NaN is used depending on the option 'nullable'. Note: that is used as default.</description>
+        </choice>
+        <choice name="1" type="number">
+          <description>
+          </description>
+        </choice>
+        <choice name="float" type="string">
+          <description>the Number object is used with limits of double and if value is not set, then the null or Number.NaN is used depending on the option 'nullable'.</description>
+        </choice>
+        <choice name="2" type="number">
+          <description>
+          </description>
+        </choice>
+        <choice name="decimal" type="string">
+          <description>the Number object is used with limits of double and if value is not set, then the null or 0 is used depending on the option 'nullable'.</description>
+        </choice>
+        <choice name="3" type="number">
+          <description>
+          </description>
+        </choice>
+        <choice name="long" type="string">
+          <description>the Number object is used with limits of signed long and if value is not set, then the null or 0 is used depending on the option 'nullable'. .</description>
+        </choice>
+        <choice name="4" type="number">
+          <description>
+          </description>
+        </choice>
+        <choice name="ulong" type="string">
+          <description>the Number object is used with limits of unsigned long and if value is not set, then the null or 0 is used depending on the option 'nullable'.</description>
+        </choice>
+        <choice name="5" type="number">
+          <description>
+          </description>
+        </choice>
+        <choice name="int" type="string">
+          <description>the Number object is used with limits of signed int and if value is not set, then the null or 0 is used depending on the option 'nullable'.</description>
+        </choice>
+        <choice name="6" type="number">
+          <description>
+          </description>
+        </choice>
+        <choice name="uint" type="string">
+          <description>the Number object is used with limits of unsigned int and if value is not set, then the null or 0 is used depending on the option 'nullable'.</description>
+        </choice>
+        <choice name="7" type="number">
+          <description>
+          </description>
+        </choice>
+        <choice name="short" type="string">
+          <description>the Number object is used with limits of signed short and if value is not set, then the null or 0 is used depending on the option 'nullable'.</description>
+        </choice>
+        <choice name="8" type="number">
+          <description>
+          </description>
+        </choice>
+        <choice name="ushort" type="string">
+          <description>the Number object is used with limits of unsigned short and if value is not set, then the null or 0 is used depending on the option 'nullable'.</description>
+        </choice>
+        <choice name="9" type="number">
+          <description>
+          </description>
+        </choice>
+        <choice name="sbyte" type="string">
+          <description>the Number object is used with limits of signed byte and if value is not set, then the null or 0 is used depending on the option 'nullable'.</description>
+        </choice>
+        <choice name="10" type="number">
+          <description>
+          </description>
+        </choice>
+        <choice name="byte" type="string">
+          <description>the Number object is used with limits of unsigned byte and if value is not set, then the null or 0 is used depending on the option 'nullable'.</description>
+        </choice>
+        <choice name="11" type="number">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>Sets gets type of value returned by the get of value() method. That also affects functionality of the set value(val) method and the copy/paste operations of browser.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igPercentEditor({
+            dataMode : 1
+        });
+        
+        //Get
+        var dataMode = $(".selector").igPercentEditor("option", "dataMode");
+        
+        //Set
+        $(".selector").igPercentEditor("option", "dataMode", "float");
+      ]]></codeSamples>
+    </option>
+    <option name="decimalSeparator" type="string" defValue="null" inherited="true">
+      <description>Sets gets the character, which is used as decimal separator.<![CDATA[<br/>]]>				Note: this option has priority over possible regional settings.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igPercentEditor({
+            decimalSeparator : ","
+        });
+        
+        //Get
+        var separator = $(".selector").igPercentEditor("option", "decimalSeparator");
+        
+        //Set
+        $(".selector").igPercentEditor("option", "decimalSeparator", ",");
+      ]]></codeSamples>
+    </option>
+    <option name="display" type="string" defValue="inline-block" inherited="true">
+      <description>Sets gets style.display for outer html element.<![CDATA[<br/>]]>				The value of "" will disable changing style.display.<![CDATA[<br/>]]>				If the base html element is not INPUT, TEXTAREA, SPAN or DIV, then it is recommended to set this option to an empty string,<![CDATA[<br/>]]>				because, some browsers may fail to handle display other than default value of browser.<![CDATA[<br/>]]>				For example, if base element for editor is TD, then behavior in Chrome can be problematic.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igPercentEditor({
+            display : "block"
+        });
+
+        //Get
+        var display = $(".selector").igPercentEditor("option", "display");
+
+        //Set
+        $(".selector").igPercentEditor("option", "display", "block");]]></codeSamples>
+    </option>
+    <option name="displayFactor" type="number" defValue="null">
+      <description>Sets gets the factor which used for the get and set of the "value" method.<![CDATA[<br/>]]>				On the get number (string) entered by user is divided by that factor and on the set the number (string) displayed in editor is multiplied by that factor.<![CDATA[<br/>]]>				For example, if factor is 100 and the "value" is set to 0.123, then editor will show string "12.3".<![CDATA[<br/>]]>				Possible values: 1, 10, 100, 1000, 10000, 100000, etc.<![CDATA[<br/>]]>				Note: this option has priority over possible regional settings.</description>
+      <codeSamples><![CDATA[
+        //Initialize
+        $(".selector").igPercentEditor({
+            displayFactor : 100
+        });
+
+        //Get
+        var factor = $(".selector").igPercentEditor("option", "displayFactor");
+
+        //Set
+        $(".selector").igPercentEditor("option", "displayFactor", 100);  
+        ]]></codeSamples>
+    </option>
+    <option name="dropDownOnReadOnly" type="bool" defValue="false" inherited="true">
+      <description>Sets gets ability to override the "readOnly" option and allow showing the drop-down list and changing the value in the editor from a list. Value false does not allow drop-down when "readOnly" is true.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igPercentEditor({
+            dropDownOnReadOnly : true
+        });
+
+        //Get
+        var readOnly = $(".selector").igPercentEditor("option", "dropDownOnReadOnly");
+
+        //Set
+        $(".selector").igPercentEditor("option", "dropDownOnReadOnly", true);      
+      ]]></codeSamples>
+    </option>
+    <option name="dropDownTriggers" type="enumeration" defValue="button,ctrl+arrow,alt+arrow" inherited="true">
+      <choices>
+        <choice name="arrow" type="string">
+          <description>Down-arrow shows drop-down and up-arrow hides drop-down;.</description>
+        </choice>
+        <choice name="button" type="string">
+          <description>Shows and hides drop-down;.</description>
+        </choice>
+        <choice name="focus" type="string">
+          <description>Shows drop-down on focus.</description>
+        </choice>
+        <choice name="A-Z" type="string">
+          <description>Any upper case characters show drop-down.</description>
+        </choice>
+      </choices>
+      <description>Sets gets list of actions which trigger display of drop-down list or calendar.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igPercentEditor({
+            dropDownTriggers : "button,0,1,2,3,4,5,6,7,8,9"
+        });
+
+        //Get
+        var triggers = $(".selector").igPercentEditor("option", "dropDownTriggers");
+
+        //Set
+        $(".selector").igPercentEditor("option", "dropDownTriggers", "button,0,1,2,3,4,5,6,7,8,9");      
+      ]]></codeSamples>
+    </option>
+    <option name="focusOnSpin" type="bool" defValue="false" inherited="true">
+      <description>If that option is disabled and the editor is not focused, then a mouse click on the spin button will keep the text in the editor in display (not focus) format and perform spin actions.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igPercentEditor({
+            focusOnSpin : true
+        });
+
+        //Get
+        var spinFocus = $(".selector").igPercentEditor("option", "focusOnSpin");
+
+        //Set
+        $(".selector").igPercentEditor("option", "focusOnSpin", true);
+        ]]></codeSamples>
+    </option>
+    <option name="groups" type="object" defValue="null" inherited="true">
+      <description>(array of number objects) Sets gets the number of digits in integer part of number, which are divided into groups.<![CDATA[<br/>]]>				The "numericGroupSeparator" is inserted between groups.<![CDATA[<br/>]]>				If the sum of all values in array is smaller than the length of integer part, then the last item in array is used for all following groups.<![CDATA[<br/>]]>				Count of groups starts from the decimal point (from right to left).<![CDATA[<br/>]]>				That option has effect only in display (no focus) state.<![CDATA[<br/>]]>				Note: this option has priority over possible regional settings.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igPercentEditor({
+            groups : [1, 2, 3],
+        });
+
+        //Get
+        var groups = $(".selector").igPercentEditor("option", "groups");
+
+        //Set
+        $(".selector").igPercentEditor("option", "groups", [3, 3, 3]);
+        ]]></codeSamples>
+    </option>
+    <option name="groupSeparator" type="string" defValue="null" inherited="true">
+      <description>Sets gets the character, which is used as separator for groups (like thousands).<![CDATA[<br/>]]>				That option has effect only in display (no focus) state.<![CDATA[<br/>]]>				Note: this option has priority over possible regional settings.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igPercentEditor({
+            groupSeparator : ".",
+        });
+
+        //Get
+        var groupSeparator = $(".selector").igPercentEditor("option", "groupSeparator");
+
+        //Set
+        $(".selector").igPercentEditor("option", "groupSeparator", ".");
+        ]]></codeSamples>
+    </option>
+    <option name="height" type="number" defValue="null" inherited="true">
+      <description>Sets gets height of editor in pixels.<![CDATA[<br/>]]>				Only positive values have effect.<![CDATA[<br/>]]>				If that option is not set, then value of style.height of base html element will be used automatically. However, that value should be in the px units.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igPercentEditor({
+            height : 25
+        });
+
+        //Get
+        var height = $(".selector").igPercentEditor("option", "height");
+
+        //Set
+        $(".selector").igPercentEditor("option", "height", 25);
+        ]]></codeSamples>
+    </option>
+    <option name="hideEnterKey" type="bool" defValue="true" inherited="true">
+      <description>Sets gets ability to hide the Enter key from browser.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igPercentEditor({
+            hideEnterKey : false
+        });
+
+        //Get
+        var hideKey = $(".selector").igPercentEditor("option", "hideEnterKey");
+
+        //Set
+        $(".selector").igPercentEditor("option", "hideEnterKey", false);
+        ]]></codeSamples>
+    </option>
+    <option name="inputName" type="string" defValue="null" inherited="true">
+      <description>Gets sets name of (hidden) INPUT element, which value will be set to current value of editor on any change.</description>
+      <codeSamples><![CDATA[
+      //Initialize 
+      $(".selector").igPercentEditor({     
+          inputName : "textField"
+      });  
+ 
+      //Get 
+      var inputName = $(".selector").igPercentEditor("option", "inputName");  
+ 
+      //Set 
+      $(".selector").igPercentEditor("option", "inputName", "textField");
+      ]]></codeSamples>
+    </option>
+    <option name="listColumns" type="number" defValue="1" inherited="true">
+      <description>Sets gets number of columns in drop-down list.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igPercentEditor({
+            listColumns : 2
+        });
+
+        //Get
+        var listCols = $(".selector").igPercentEditor("option", "listColumns");
+
+        //Set
+        $(".selector").igPercentEditor("option", "listColumns", 2);
+        ]]></codeSamples>
+    </option>
+    <option name="listDropDownAsChild" type="bool" defValue="false" inherited="true">
+      <description>Sets gets location of drop-down list.<![CDATA[<br/>]]>				Value true will create html element for list as a child of main html element.<![CDATA[<br/>]]>				Value false creates list as a child of body.<![CDATA[<br/>]]>				Notes:<![CDATA[<br/>]]>				That option has effect only for drop-down defined by listItems.<![CDATA[<br/>]]>				The value of true is supported only when main (outer) html element of editor is container such as SPAN or DIV, or buttons are enabled, or renderInContainer is enabled, the theme is set.<![CDATA[<br/>]]>				The value of true allows a better positioning and can be useful when editor is located in complex layout and containers with "position:fixed".</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igPercentEditor({
+            listDropDownAsChild : true
+        });
+
+        //Get
+        var listChild = $(".selector").igPercentEditor("option", "listDropDownAsChild");
+
+        //Set
+        $(".selector").igPercentEditor("option", "listDropDownAsChild", true);      
+        ]]></codeSamples>
+    </option>
+    <option name="listItems" type="array" defValue="null" inherited="true">
+      <description>Sets gets list of items which are used for drop-down list, spin, validation and auto-complete functionality.<![CDATA[<br/>]]>				Items in list can be strings, numbers, dates or objects in any combination.<![CDATA[<br/>]]>				If type of editor is date or datepicker and item is string, then igEditor will try to convert it to Date object and show item in display format.<![CDATA[<br/>]]>				If type of editor is numeric, currency or percent and item is string, then igEditor will try to convert it to number and show item in display format.<![CDATA[<br/>]]>				If item is object and it has member "text", then that member is used.<![CDATA[<br/>]]>				If item is object and besides "text" has function getHtml(), then that function is used to render item in list. If item has property value then the selected value could be taken from field().data('value')<![CDATA[<br/>]]>				The item or item.text is used to set "value" of particular editor when list-item is selected.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igPercentEditor({
+            listItems : [
+                10,
+                20,
+                30
+            ]
+        });
+
+        //Get
+        var items = $(".selector").igPercentEditor("option", "listItems");
+
+        //Set
+        $(".selector").igPercentEditor("option", "listItems", [10, 20, 30]);
+        ]]></codeSamples>
+    </option>
+    <option name="listMaxHeight" type="number" defValue="300" inherited="true">
+      <description>Sets gets maximum height of drop-down list in pixels. If value is equal to 0 or negative, then the height of list is defined by number of items in list.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igPercentEditor({
+            listMaxHeight : 400
+        });
+
+        //Get
+        var height = $(".selector").igPercentEditor("option", "listMaxHeight");
+
+        //Set
+        $(".selector").igPercentEditor("option", "listMaxHeight", 400);
+        ]]></codeSamples>
+    </option>
+    <option name="listWidth" type="number" defValue="0" inherited="true">
+      <description>Sets gets custom width of drop-down list in pixels. If value is equal to 0 or negative, then the width of editor is used.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igPercentEditor({
+            listWidth : 200
+        });
+
+        //Get
+        var width = $(".selector").igPercentEditor("option", "listWidth");
+
+        //Set
+        $(".selector").igPercentEditor("option", "listWidth", 200);
+        ]]></codeSamples>
+    </option>
+    <option name="locale" type="object" defValue="null" inherited="true">
+      <description>Sets gets strings used for title of buttons. Value of object should contain pairs or key:value members. Note: any sub-option of locale can appear within the main option of igEditor. In this case those values within main options will have highest priority and override corresponding value in locale.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igPercentEditor({
+            locale : "th"
+        });
+
+        //Get
+        var regional = $(".selector").igPercentEditor("option", "locale");
+
+        //Set
+        $(".selector").igPercentEditor("option", "locale", "th");
+        ]]></codeSamples>
+    </option>
+    <option name="maxDecimals" type="number" defValue="null" inherited="true">
+      <description>Sets gets the maximum number of decimal places which are used in display (no focus) state.<![CDATA[<br/>]]>				Note: this option has priority over possible regional settings.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igPercentEditor({
+            maxDecimals: 10,
+        });
+
+        //Get
+        var maxDecimals = $(".selector").igPercentEditor("option", "maxDecimals");
+
+        //Set
+        $(".selector").igPercentEditor("option", "maxDecimals", 5);
+        ]]></codeSamples>
+    </option>
+    <option name="maxLength" type="number" defValue="0" inherited="true">
+      <description>Sets gets maximum length of text which can be entered by user.<![CDATA[<br/>]]>				Negative values or 0 disables that behavior.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igPercentEditor({
+            maxLength : 25
+        });
+
+        //Get
+        var textLength = $(".selector").igPercentEditor("option", "maxLength");
+
+        //Set
+        $(".selector").igPercentEditor("option", "maxLength", 25);
+        ]]></codeSamples>
+    </option>
+    <option name="maxValue" type="number" defValue="null" inherited="true">
+      <description>Sets gets the maximum value which can be entered in editor by end user.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igPercentEditor({
+            maxValue : 100
+        });
+
+        //Get
+        var maxValue = $(".selector").igPercentEditor("option", "maxValue");
+
+        //Set
+        $(".selector").igPercentEditor("option", "maxValue", 100);
+        ]]></codeSamples>
+    </option>
+    <option name="minDecimals" type="number" defValue="null" inherited="true">
+      <description>Sets gets the minimum number of decimal places which are used in display (no focus) state.<![CDATA[<br/>]]>				If number of digits in fractional part of number is less than the value of this option, then the "0" characters are used to fill missing digits.<![CDATA[<br/>]]>				Note: this option has priority over possible regional settings.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igPercentEditor({
+            minDecimals: 5,
+        });
+
+        //Get
+        var minDecimals = $(".selector").igPercentEditor("option", "minDecimals");
+
+        //Set
+        $(".selector").igPercentEditor("option", "minDecimals", 3);
+        ]]></codeSamples>
+    </option>
+    <option name="minValue" type="number" defValue="null" inherited="true">
+      <description>Sets gets the minimum value which can be entered in editor by end user.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igPercentEditor({
+            minValue : 10
+        });
+
+        //Get
+        var minValue = $(".selector").igPercentEditor("option", "minValue");
+
+        //Set
+        $(".selector").igPercentEditor("option", "minValue", 10);
+        ]]></codeSamples>
+    </option>
+    <option name="negativePattern" type="string" defValue="null">
+      <description>Sets gets the pattern for negative numeric values, which is used in display (no focus) state.<![CDATA[<br/>]]>				The "$" flag represents "numericSymbol".<![CDATA[<br/>]]>				The "n" flag represents the value of number.<![CDATA[<br/>]]>				The "-" and "()" flags are static part of pattern.<![CDATA[<br/>]]>				Note: this option has priority over possible regional settings.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igPercentEditor({
+            negativePattern : "- &nbsp n"
+        });
+        
+        //Get
+        var pattern = $(".selector").igPercentEditor("option", "negativePattern");
+        
+        //Set
+        $(".selector").igPercentEditor("option", "negativePattern", "- &nbsp n");
+      ]]></codeSamples>
+    </option>
+    <option name="negativeSign" type="string" defValue="null" inherited="true">
+      <description>Sets gets the character, which is used for negative numeric values.<![CDATA[<br/>]]>				Note: this option has priority over possible regional settings.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igPercentEditor({
+            negativeSign : "-"
+        });
+
+        //Get
+        var negativeSign = $(".selector").igPercentEditor("option", "negativeSign");
+
+        //Set
+        $(".selector").igPercentEditor("option", "negativeSign", "-");
+        ]]></codeSamples>
+    </option>
+    <option name="nullable" type="bool" defValue="true" inherited="true">
+      <description>Sets gets ability to prevent null value.<![CDATA[<br/>]]>				If that option is disabled, and editor has no value, then value is set to 0 (or minValue/maxValue).</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igPercentEditor({
+            nullable : false
+        });
+
+        //Get
+        var nullable = $(".selector").igPercentEditor("option", "nullable");
+
+        //Set
+        $(".selector").igPercentEditor("option", "nullable", false);
+        ]]></codeSamples>
+    </option>
+    <option name="nullText" type="string" defValue="null" inherited="true">
+      <description>Sets gets text which appears in editor when editor has no focus and "value" in editor is null or empty string.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igPercentEditor({
+            nullText : "Enter Value"
+        });
+
+        //Get
+        var nullText = $(".selector").igPercentEditor("option", "nullText");
+
+        //Set
+        $(".selector").igPercentEditor("option", "nullText", "Enter Value");
+        ]]></codeSamples>
+    </option>
+    <option name="nullValue" type="number" defValue="null" inherited="true">
+      <description>Sets gets the representation of null value.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igPercentEditor({
+            nullValue : 0
+        });
+
+        //Get
+        var nullValue = $(".selector").igPercentEditor("option", "nullValue");
+
+        //Set
+        $(".selector").igPercentEditor("option", "nullValue", 0);
+        ]]></codeSamples>
+    </option>
+    <option name="positivePattern" type="string" defValue="null">
+      <description>Sets gets the pattern for positive numeric values, which is used in display (no focus) state.<![CDATA[<br/>]]>				The "$" flag represents "numericSymbol" and the "n" flag represents the value of number.<![CDATA[<br/>]]>				Note: this option has priority over possible regional settings.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igPercentEditor({
+                positivePattern : "+ &nbsp n"
+            });
+            
+            //Get
+            var pattern = $(".selector").igPercentEditor("option", "positivePattern");
+            
+            //Set
+            $(".selector").igPercentEditor("option", "positivePattern", "+ &nbsp n");
+      ]]></codeSamples>
+    </option>
+    <option name="readOnly" type="bool" defValue="false" inherited="true">
+      <description>Set gets ability to modify editor from keyboard (false) or disables keyboard (true).<![CDATA[<br/>]]>				Notes:<![CDATA[<br/>]]>				If the "spinOnReadOnly" is enabled, then value will be modified on spin regardless of the "readOnly".<![CDATA[<br/>]]>				If the "listItems" has items and "dropDownTriggers" is defined, then value will be modified from drop-down list regardless of the "readOnly".</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igPercentEditor({
+            readOnly : true
+        });
+
+        //Get
+        var readOnly = $(".selector").igPercentEditor("option", "readOnly");
+
+        //Set
+        $(".selector").igPercentEditor("option", "readOnly", true);
+        ]]></codeSamples>
+    </option>
+    <option name="regional" type="object" defValue="null" inherited="true">
+      <description>Sets gets custom regional settings for editor. If it is string, then $.ig.regional[stringValue] is assumed.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igPercentEditor({
+            regional: "en-US"
+        });
+        
+        //Get
+        var region = $(".selector").igPercentEditor("option", "regional");
+        
+        //Set
+        $(".selector").igPercentEditor("option", "regional", "en-US");
+      ]]></codeSamples>
+    </option>
+    <option name="renderInContainer" type="bool" defValue="false" inherited="true">
+      <description>Sets gets option to wrap input field into SPAN..<![CDATA[<br/>]]>				That option can be set only on initialization and it is available only when base element is INPUT or TEXTAREA.<![CDATA[<br/>]]>				If drop-down button or spin-buttons are enabled or the theme is set, then that option has no effect.<![CDATA[<br/>]]>				The reason for that property is to allow vertical alignment of several igEditor controls when they are located in html inline and some of them have enabled buttons.<![CDATA[<br/>]]>				If all editors are created within SPAN wrapper, then they will appear on the same line. Otherwise, editors in SPANs will be shifted 3-6 pixels above INPUT editors.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igPercentEditor({
+            renderInContainer : true
+        });
+
+        //Get
+        var inContainer = $(".selector").igPercentEditor("option", "renderInContainer");
+
+        //Set
+        $(".selector").igPercentEditor("option", "renderInContainer", true);
+        ]]></codeSamples>
+    </option>
+    <option name="required" type="bool" defValue="false" inherited="true">
+      <description>Set gets validation for empty value in editor.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igPercentEditor({
+            required : true
+        });
+
+        //Get
+        var isRequired = $(".selector").igPercentEditor("option", "required");
+
+        //Set
+        $(".selector").igPercentEditor("option", "required", true);
+        ]]></codeSamples>
+    </option>
+    <option name="scientificFormat" type="enumeration" defValue="null" inherited="true">
+      <choices>
+        <choice name="null" type="object">
+          <description>scientific format is disabled.</description>
+        </choice>
+        <choice name="E" type="string">
+          <description>scientific format is enabled and the "E" character is used.</description>
+        </choice>
+        <choice name="e" type="string">
+          <description>scientific format is enabled and the "e" character is used.</description>
+        </choice>
+        <choice name="E+" type="string">
+          <description>scientific format is enabled and the "E" character is used. The "E+" is used for positive values in display mode.</description>
+        </choice>
+        <choice name="e+" type="string">
+          <description>scientific format is enabled and the "e" character is used. The "e+" is used for positive values in display mode.</description>
+        </choice>
+      </choices>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igPercentEditor({
+            scientificFormat : "e"
+        });
+
+        //Get
+        var scientificFormat = $(".selector").igPercentEditor("option", "scientificFormat");
+
+        //Set
+        $(".selector").igPercentEditor("option", "scientificFormat", "e+");
+        ]]></codeSamples>
+    </option>
+    <option name="selectionOnFocus" type="enumeration" defValue="-1" inherited="true">
+      <choices>
+        <choice name="select" type="string">
+          <description>Select all text.</description>
+        </choice>
+        <choice name="-1" type="number">
+          <description>Select all text.</description>
+        </choice>
+        <choice name="start" type="string">
+          <description>Set caret at the beginning of text.</description>
+        </choice>
+        <choice name="0" type="number">
+          <description>Set caret at the beginning of text.</description>
+        </choice>
+        <choice name="end" type="string">
+          <description>Set caret at the end of text.</description>
+        </choice>
+        <choice name="1" type="number">
+          <description>Set caret at the end of text.</description>
+        </choice>
+        <choice name="default" type="string">
+          <description>Use default behavior of browser (in case of mask, numeric and date editors it may be unreliable).</description>
+        </choice>
+        <choice name="2" type="number">
+          <description>Use default behavior of browser (in case of mask, numeric and date editors it may be unreliable).</description>
+        </choice>
+      </choices>
+      <description>Sets gets behavior of selection/caret in input-field when editor gets focus.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igPercentEditor({
+            selectionOnFocus: 0
+        });
+ 
+        //Get
+        var selectionOnFocus= $(".selector").igPercentEditor("option", "selectionOnFocus");
+ 
+        //Set
+        $(".selector").igPercentEditor("option", "selectionOnFocus", 0);
+      ]]></codeSamples>
+    </option>
+    <option name="spinDelta" type="number" defValue="1" inherited="true">
+      <description>Sets gets delta-value which is used to increment or decrement value in editor on spin events.</description>
+      <codeSamples><![CDATA[
+        //Initialize
+        $(".selector").igPercentEditor({
+            spinDelta: 2
+        });
+ 
+        //Get
+        var spinDelta= $(".selector").igPercentEditor("option", "spinDelta");
+ 
+        //Set
+        $(".selector").igPercentEditor("option", "spinDelta", 2);
+      ]]></codeSamples>
+    </option>
+    <option name="spinOnReadOnly" type="bool" defValue="false" inherited="true">
+      <description>Sets gets ability to override the "readOnly" option and allow changes "value" of editor on spin events. Value false does not allow spin when "readOnly" is true.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igPercentEditor({
+            spinOnReadOnly : true
+        });
+
+        //Get
+        var spin = $(".selector").igPercentEditor("option", "spinOnReadOnly");
+
+        //Set
+        $(".selector").igPercentEditor("option", "spinOnReadOnly", true);     
+        ]]></codeSamples>
+    </option>
+    <option name="spinWrapAround" type="bool" defValue="false" inherited="true">
+      <description>Sets gets ability to automatically set value in editor to opposite limit, when spin action reached minimum or maximum limit.<![CDATA[<br/>]]>				In case of listItems, the first and the last items in list are used as minimum and maximum values.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igPercentEditor({
+            spinWrapAround : true
+        });
+
+        //Get
+        var spinAround = $(".selector").igPercentEditor("option", "spinWrapAround");
+
+        //Set
+        $(".selector").igPercentEditor("option", "spinWrapAround", true);
+        ]]></codeSamples>
+    </option>
+    <option name="symbol" type="string" defValue="null">
+      <description>Sets gets symbol, which is used in display (no focus) state.<![CDATA[<br/>]]>				Note: this option has priority over possible regional settings.</description>
+      <codeSamples><![CDATA[
+         //Initialize
+        $(".selector").igPercentEditor({
+            symbol: "*"
+        });
+ 
+        //Get
+        var type= $(".selector").igPercentEditor("option", "symbol");
+ 
+        //Set
+        $(".selector").igPercentEditor("option", "symbol", "*");
+        ]]></codeSamples>
+    </option>
+    <option name="tabIndex" type="number" defValue="null" inherited="true">
+      <description>Gets sets value in tabIndex for editor.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igPercentEditor({
+            tabIndex : 3
+        });
+
+        //Get
+        var tabIndex = $(".selector").igPercentEditor("option", "tabIndex");
+
+        //Set
+        $(".selector").igPercentEditor("option", "tabIndex", 3);
+        ]]></codeSamples>
+    </option>
+    <option name="textAlign" type="enumeration" defValue="null" inherited="true">
+      <choices>
+        <choice name="null" type="object">
+          <description>
+          </description>
+        </choice>
+        <choice name="left" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="right" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="center" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>Sets gets horizontal alignment of text in editor. If that option is not set, then 'right' is used for 'numeric', 'currency' and 'percent' editors and the 'left' is used for all other types of editor.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igPercentEditor({
+            textAlign : "center"
+        });
+
+        //Get
+        var align = $(".selector").igPercentEditor("option", "textAlign");
+
+        //Set
+        $(".selector").igPercentEditor("option", "textAlign", "center");
+        ]]></codeSamples>
+    </option>
+    <option name="theme" type="string" defValue="null" inherited="true">
+      <description>Sets gets selector for css classes used by editor.<![CDATA[<br/>]]>				That option allows replacing all default css styles of editor by custom values.<![CDATA[<br/>]]>				Application should provide css classes for all members defined in the css options with "theme" selector.<![CDATA[<br/>]]>				For example, if that property is set to "mytheme", then application should provide following css classes:<![CDATA[<br/>]]>				.mytheme .ui-igedit-field{...};<![CDATA[<br/>]]>				.mytheme .ui-igedit-focus{...};<![CDATA[<br/>]]>				etc.<![CDATA[<br/>]]>				Note: changing theme is not supported when base element is INPUT or TEXTAREA and renderInContainer or button are not enabled.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igPercentEditor({
+            theme : "redmond"
+        });
+
+        //Get
+        var theme = $(".selector").igPercentEditor("option", "theme");
+
+        //Set
+        $(".selector").igPercentEditor("option", "theme", "redmond");
+        ]]></codeSamples>
+    </option>
+    <option name="type" type="enumeration" defValue="null" inherited="true">
+      <choices>
+        <choice name="text" type="string">
+          <description>Text editor is created.</description>
+        </choice>
+        <choice name="0" type="number">
+          <description>Text editor is created (same as 'text').</description>
+        </choice>
+        <choice name="mask" type="string">
+          <description>Mask editor is created.</description>
+        </choice>
+        <choice name="1" type="number">
+          <description>Mask editor is created (same as 'mask').</description>
+        </choice>
+        <choice name="date" type="string">
+          <description>Date-time editor is created.</description>
+        </choice>
+        <choice name="2" type="number">
+          <description>Date-time editor is created (same as 'date').</description>
+        </choice>
+        <choice name="datepicker" type="string">
+          <description>Date-picker is created.</description>
+        </choice>
+        <choice name="3" type="number">
+          <description>Date-picker is created (same as 'datepicker').</description>
+        </choice>
+        <choice name="numeric" type="string">
+          <description>Numeric editor is created.</description>
+        </choice>
+        <choice name="4" type="number">
+          <description>Numeric editor is created (same as 'numeric').</description>
+        </choice>
+        <choice name="currency" type="string">
+          <description>Currency editor is created.</description>
+        </choice>
+        <choice name="5" type="number">
+          <description>Currency editor is created (same as 'currency').</description>
+        </choice>
+        <choice name="percent" type="string">
+          <description>Percent editor is created.</description>
+        </choice>
+        <choice name="6" type="number">
+          <description>Percent editor is created (same as 'percent').</description>
+        </choice>
+      </choices>
+      <description>Sets type of editor. If that option is not set, but the 'value' option is defined, then if type of 'value' is Number, then the 'numeric' type is used, if type of 'value' is Date, then the 'date' type is used. For all other types of 'value' the 'text' type is used. Note: if that option is set to 'datepicker', then application should ensure that css and js files used by jquery.ui.datepicker are available.</description>
+      <codeSamples><![CDATA[
+        //Initialize
+        $(".selector").igPercentEditor({
+            type: "text"
+        });
+ 
+        //Get
+        var type= $(".selector").igPercentEditor("option", "type");
+ 
+        //Set
+        $(".selector").igPercentEditor("option", "type", 0);
+      ]]></codeSamples>
+    </option>
+    <option name="validatorOptions" type="object" defValue="null" inherited="true">
+      <description>Sets gets options supported by igValidator.<![CDATA[<br/>]]>				In order to enable validation and use defaults, an empty object can be used.<![CDATA[<br/>]]>				Note: validation rules of igValidator, such as min, max, minLength, required are not supported, but similar properties of igEditor should be used.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igPercentEditor({
+            validatorOptions : {
+                onblur: true,
+			    keepFocus: "once"
+            }
+        });
+
+        //Get
+        var validateOptions = $(".selector").igPercentEditor("option", "validatorOptions");
+
+        //Set
+        $(".selector").igPercentEditor("option", "validatorOptions", {onblur: true, keepFocus: "once"});
+        ]]></codeSamples>
+    </option>
+    <option name="value" type="object" defValue="null" inherited="true">
+      <description>Gets sets value in editor. The effect of setting/getting that option depends on type of editor and on dataMode options. That can be string, number or Date depending on type of editor. If it is used on initialization and the type option is missing, then if 'value' is Number, then 'numeric' editor is created automatically and if 'value' is Date, then the 'date' editor is created. If value is object it should have 2 properties - text, value. To get dataType and shown value it is taken property text.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igPercentEditor({
+            value : 42
+        });
+
+        //Get
+        var value = $(".selector").igPercentEditor("option", "value");
+
+        //Set
+        $(".selector").igPercentEditor("option", "value", 42);      
+        ]]></codeSamples>
+    </option>
+    <option name="width" type="number" defValue="null" inherited="true">
+      <description>Sets gets width of editor in pixels.<![CDATA[<br/>]]>				Only positive values have effect. If that option is not set, then value of style.width of base html element will be used automatically. However, that value should be in the px units.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igPercentEditor({
+            width : 200
+        });
+
+        //Get
+        var width = $(".selector").igPercentEditor("option", "width");
+
+        //Set
+        $(".selector").igPercentEditor("option", "width", 200);
+        ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="blur" cancel="false" inherited="true">
+      <description>Event which is raised when input field of editor loses focus.<![CDATA[<br/>]]>				Function takes argument evt.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.</description>
+      <codeSamples><![CDATA[
+          $(document).delegate(".selector", "igpercenteditorblur", function (evt) {
+
+              //return browser event
+              evt.originalEvent;
+          });
+
+          //Initialize
+          $(".selector").igPercentEditor({
+              blur: function (evt) {
+              ...
+              }
+          });
+      ]]></codeSamples>
+    </event>
+    <event name="buttonClick" cancel="false" inherited="true">
+      <description>Event which is raised when button was clicked by mouse.<![CDATA[<br/>]]>				Function takes argument evt.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.</description>
+      <codeSamples><![CDATA[
+           $(document).delegate(".selector", "igpercenteditorbuttonclick", function (evt) {
+                
+              //return browser event
+              evt.originalEvent;
+          });
+          
+          //Initialize
+          $(".selector").igPercentEditor({
+              buttonClick: function (evt) {
+              ...
+              }
+          });
+        ]]></codeSamples>
+    </event>
+    <event name="focus" cancel="false" inherited="true">
+      <description>Event which is raised when input field of editor gets focus.<![CDATA[<br/>]]>				Function takes argument evt.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.</description>
+      <codeSamples><![CDATA[
+             $(document).delegate(".selector", "igpercenteditorfocus", function (evt) {
+                  
+                //return browser event
+                evt.originalEvent;
+            });
+            
+            //Initialize
+            $(".selector").igPercentEditor({
+                focus: function (evt) {
+                ...
+                }
+            });
+          ]]></codeSamples>
+    </event>
+    <event name="hideDropDown" cancel="true" inherited="true">
+      <description>Event which is raised before drop-down list or calendar is opened.<![CDATA[<br/>]]>				Function takes argument evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.value to obtain reference to the selected item in list or Date in calendar.<![CDATA[<br/>]]>				If ui.value is not null and not undefined, that it means that drop-down was closed due to selection from drop-down list or from calendar.<![CDATA[<br/>]]>				Otherwise, drop-down was closed due to lost focus or Esc key press.<![CDATA[<br/>]]>				Return false in order to cancel hide action and keep drop-down visible.<![CDATA[<br/>]]>				It is not recommended to cancel that action on blur event.<![CDATA[<br/>]]>				Note: In case of calendar of datepicker, the evt or evt.originalEvent can be null. That happens if calendar was closed on blur or by Esc key.<![CDATA[<br/>]]>				Returning the false in this situation will not prevent closing drop-down calendar.</description>
+      <codeSamples><![CDATA[
+          $(document).delegate(".selector", "igpercenteditorhidedropdown", function (evt, ui) {
+
+              //return browser event
+              evt.originalEvent;
+
+              //return true if the drop down is closed due to selection and false if the drop down is closed due to losing focus or pressing Esc
+              ui.value;
+          });
+
+          //Initialize
+          $(".selector").igPercentEditor({
+              hideDropDown: function (evt, ui) {...
+              }
+          });
+        ]]></codeSamples>
+    </event>
+    <event name="invalidValue" cancel="false" inherited="true">
+      <description>Event which is raised on lost focus when editor contains invalid value. That event is available for all editors besides default "text" type editor.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.value to obtain suggested value.<![CDATA[<br/>]]>				Set ui.value to change suggested value.<![CDATA[<br/>]]>				If type of editor is numeric, currency, percent, date or datepicker, then ui.text contains actual text entered by user.<![CDATA[<br/>]]>				If type of editor is numeric, currency or percent, then the ui.reason may have following flags: "null", "format" or "limit".<![CDATA[<br/>]]>				If type of editor is date or datepicker, then ui contains following additional members:<![CDATA[<br/>]]>				ui.reason may have following flags: "null", "dayOfMonth", "numberOfFields", "limit" or "invalid";<![CDATA[<br/>]]>				ui.year - year of entered date;<![CDATA[<br/>]]>				ui.month - month of entered date;<![CDATA[<br/>]]>				ui.day - day of entered date;<![CDATA[<br/>]]>				ui.hours - hours of entered date;<![CDATA[<br/>]]>				ui.minutes - minutes of entered date;<![CDATA[<br/>]]>				ui.seconds - seconds of entered date;<![CDATA[<br/>]]>				ui.milliseconds - milliseconds of entered date.</description>
+      <codeSamples><![CDATA[
+        $(document).delegate(".selector", "igpercenteditorinvalidvalue", function (evt, ui) {
+          //return browser event
+          evt.originalEvent;
+
+          //obtains the suggested value
+          ui.value;
+          //if type is numeric, currency, percent, date or datepicker contains actual text entered by user
+          ui.text;
+
+          //if editor is date or datepicker you have these additional members:
+    
+          //may have following flags: "null", "dayOfMonth", "numberOfFields", "limit", "invalid"
+          ui.reason;
+          //year of entered date
+          ui.year;
+          //month of entered date
+          ui.month;
+          //day of entered date
+          ui.day;
+          //hours of entered date
+          ui.hours;
+          //minutes of entered date
+          ui.minutes;
+          //seconds of entered date
+          ui.seconds;
+          //milliseconds of entered date
+          ui.milliseconds;
+      });
+
+      //Initialize
+      $(".selector").igPercentEditor({
+          invalidValue: function (evt, ui) {
+          ...
+          }
+      });
+            ]]></codeSamples>
+    </event>
+    <event name="keydown" cancel="true" inherited="true">
+      <description>Event which is raised on keydown event.<![CDATA[<br/>]]>				Return false in order to cancel key action.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.key to obtain value of keyCode.</description>
+      <codeSamples><![CDATA[
+      $(document).delegate(".selector", "igpercenteditorkeydown", function (evt, ui) {
+          //return browser event
+          evt.originalEvent;
+            
+          //use to obtain value of keyCode
+          ui.key;
+      });
+
+      //Initialize
+      $(".selector").igPercentEditor({
+          keydown: function (evt, ui) {
+          ...
+          }
+      });
+      ]]></codeSamples>
+    </event>
+    <event name="keypress" cancel="true" inherited="true">
+      <description>Event which is raised on keypress event.<![CDATA[<br/>]]>				Return false in order to cancel key action.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.key to obtain value of keyCode.<![CDATA[<br/>]]>				Set ui.key to another character which will replace original entry.</description>
+      <codeSamples><![CDATA[
+        $(document).delegate(".selector", "igpercenteditorkeypress", function (evt, ui) {
+            //return browser event
+            evt.originalEvent;
+            
+            //use to obtain value of keyCode
+            ui.key;
+            //set the ui.key to "A" -a cahracter which will replace the original entry
+            ui.key = 65;
+        });
+
+        //Initialize
+        $(".selector").igPercentEditor({
+            keypress: function (evt, ui) {
+            ...
+            }
+        });       
+        ]]></codeSamples>
+    </event>
+    <event name="keyup" cancel="false" inherited="true">
+      <description>Event which is raised on keyup event.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.key to obtain value of keyCode.</description>
+      <codeSamples><![CDATA[
+        $(document).delegate(".selector", "igpercenteditorkeyup", function (evt, ui) {
+            //return browser event
+            evt.originalEvent;
+            
+            //use to obtain value of keyCode
+            ui.key;
+
+        });
+
+        //Initialize
+        $(".selector").igPercentEditor({
+            keyup: function (evt, ui) {
+            ...
+            }
+        });
+        ]]></codeSamples>
+    </event>
+    <event name="listSelected" cancel="false" inherited="true">
+      <description>Event which is raised after list item was selected.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.index to get new selected index.<![CDATA[<br/>]]>				Use ui.oldIndex to get old selected index.<![CDATA[<br/>]]>				Use ui.item to get reference to new selected item.</description>
+      <codeSamples><![CDATA[
+        $(document).delegate(".selector", "igpercenteditorlistselected", function (evt, ui) {
+
+            //return browser event
+            evt.originalEvent;
+            //gets the new selected index
+            ui.index;
+            //gets the old selected index
+            ui.oldIndex;
+            //gets reference to the new selected item
+            ui.item;
+        });
+
+        //Initialize
+        $(".selector").igPercentEditor({
+            listSelected: function (evt, ui) {
+            ...
+            }
+        });
+        ]]></codeSamples>
+    </event>
+    <event name="listSelecting" cancel="true" inherited="true">
+      <description>Event which is raised before list item is selected.<![CDATA[<br/>]]>				Return false in order to cancel select action.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.index to get new selected index.<![CDATA[<br/>]]>				Use ui.oldIndex to get old selected index.<![CDATA[<br/>]]>				Use ui.item to get reference to new selected item.</description>
+      <codeSamples><![CDATA[
+        $(document).delegate(".selector", "igpercenteditorlistselecting", function (evt, ui) {
+
+            //return browser event
+            evt.originalEvent;
+            //gets the new selected index
+            ui.index;
+            //gets the old selected index
+            ui.oldIndex;
+            //gets reference to the new selected item
+            ui.item;
+        });
+
+        //Initialize
+        $(".selector").igPercentEditor({
+            listSelecting: function (evt, ui) {
+            ...
+            }
+        });        
+        ]]></codeSamples>
+    </event>
+    <event name="mousedown" cancel="false" inherited="true">
+      <description>Event which is raised on mousedown at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.elementType to obtain type of html element under mouse, such as field, button, spinUpper, spinLower or item#.<![CDATA[<br/>]]>				Use ui.id and ui.elementType to obtain flag which represents html element under mouse.</description>
+      <codeSamples><![CDATA[
+        $(document).delegate(".selector", "igpercenteditormousedown", function (evt, ui) {
+            //return browser event
+            evt.originalEvent;
+
+            //obtains type of html element under mouse, such as field, button, spinUpper, spinLower or item#.
+            ui.elementType;
+
+            //obtains id of html element under mouse, such as field, button, spinUpper, spinLower or item#.
+            ui.id;
+
+        });
+
+        //Initialize
+        $(".selector").igPercentEditor({
+            mousedown: function (evt, ui) {
+            ...
+            }
+        });
+        ]]></codeSamples>
+    </event>
+    <event name="mouseleave" cancel="false" inherited="true">
+      <description>Event which is raised on mouseleave at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.elementType to obtain type of html element under mouse, such as field, button, spinUpper, spinLower or item#.<![CDATA[<br/>]]>				Use ui.id and ui.elementType to obtain flag which represents html element under mouse.</description>
+      <codeSamples><![CDATA[
+        $(document).delegate(".selector", "igpercenteditormouseleave", function (evt, ui) {
+            //return browser event
+            evt.originalEvent;
+
+            //obtains type of html element under mouse, such as field, button, spinUpper, spinLower or item#.
+            ui.elementType;
+
+            //obtains id of html element under mouse, such as field, button, spinUpper, spinLower or item#.
+            ui.id;
+        });
+
+        //Initialize
+        $(".selector").igPercentEditor({
+            mouseleave: function (evt, ui) {
+            ...
+            }
+        });
+        ]]></codeSamples>
+    </event>
+    <event name="mousemove" cancel="false" inherited="true">
+      <description>Event which is raised on mousemove at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.elementType to obtain type of html element under mouse, such as field, button, spinUpper, spinLower or item#.<![CDATA[<br/>]]>				Use ui.id and ui.elementType to obtain flag which represents html element under mouse.</description>
+      <codeSamples><![CDATA[
+        $(document).delegate(".selector", "igpercenteditormousemove", function (evt, ui) {
+            //return browser event
+            evt.originalEvent;
+
+            //obtains type of html element under mouse, such as field, button, spinUpper, spinLower or item#.
+            ui.elementType;
+
+            //obtains id of html element under mouse, such as field, button, spinUpper, spinLower or item#.
+            ui.id;
+
+        });
+
+        //Initialize
+        $(".selector").igPercentEditor({
+            mousemove: function (evt, ui) {
+            ...
+            }
+        });
+        ]]></codeSamples>
+    </event>
+    <event name="mouseover" cancel="false" inherited="true">
+      <description>Event which is raised on mouseover at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.elementType to obtain type of html element under mouse, such as field, button, spinUpper, spinLower or item#.<![CDATA[<br/>]]>				Use ui.id and ui.elementType to obtain flag which represents html element under mouse.</description>
+      <codeSamples><![CDATA[
+      $(document).delegate(".selector", "igpercenteditormouseover", function (evt, ui) {
+          //return browser event
+          evt.originalEvent;
+          
+          //obtains type of html element under mouse, such as field, button, spinUpper, spinLower or item#.
+          ui.elementType;
+
+          //obtains id of html element under mouse, such as field, button, spinUpper, spinLower or item#.
+          ui.id;
+      });
+
+      //Initialize
+      $(".selector").igPercentEditor({
+          mouseover: function (evt, ui) {
+          ...
+          }
+      });
+      ]]></codeSamples>
+    </event>
+    <event name="mouseup" cancel="false" inherited="true">
+      <description>Event which is raised on mouseup at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.elementType to obtain type of html element under mouse, such as field, button, spinUpper, spinLower or item#.<![CDATA[<br/>]]>				Use ui.id and ui.elementType to obtain flag which represents html element under mouse.</description>
+      <codeSamples><![CDATA[
+      $(document).delegate(".selector", "igpercenteditormouseup", function (evt, ui) {
+          //return browser event
+          evt.originalEvent;
+
+
+          //obtains type of html element under mouse, such as field, button, spinUpper, spinLower or item#.
+          ui.elementType;
+
+          //obtains id of html element under mouse, such as field, button, spinUpper, spinLower or item#.
+          ui.id;
+
+      });
+
+      //Initialize
+      $(".selector").igPercentEditor({
+          mouseup: function (evt, ui) {
+          ...
+          }
+      });
+        ]]></codeSamples>
+    </event>
+    <event name="showDropDown" cancel="true" inherited="true">
+      <description>Event which is raised before drop-down list or calendar is opened.<![CDATA[<br/>]]>				Return false in order to cancel drop-down action.<![CDATA[<br/>]]>				Function takes argument evt.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.</description>
+      <codeSamples><![CDATA[
+        $(document).delegate(".selector", "igpercenteditorshowdropdown", function (evt) {
+
+            //return browser event
+            evt.originalEvent;
+
+        });
+
+        //Initialize
+        $(".selector").igPercentEditor({
+            showDropDown: function (evt) {
+            ...
+            }
+        });
+        ]]></codeSamples>
+    </event>
+    <event name="spin" cancel="true" inherited="true">
+      <description>Event which is raised on spin event.<![CDATA[<br/>]]>				Return false in order to cancel spin.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.delta to obtain delta for increment or decrement.<![CDATA[<br/>]]>				Use ui.value to obtain the "value" of editor before spin action.</description>
+      <codeSamples><![CDATA[
+        $(document).delegate(".selector", "igpercenteditorspin", function (evt, ui) {
+
+            //gets delta for increment or decrement
+            ui.delta;
+            //gets the "value" of editor before spin action
+            ui.value;
+
+        });
+
+        //Initialize
+        $(".selector").igPercentEditor({
+            spin: function (evt, ui) {
+            ...
+            }
+        });
+        ]]></codeSamples>
+    </event>
+    <event name="textChanged" cancel="false" inherited="true">
+      <description>Event which is raised after text in editor was changed.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.text to obtain new text and ui.oldText to obtain old text.</description>
+      <codeSamples><![CDATA[
+        $(document).delegate(".selector", "igpercenteditortextchanged", function (evt, ui) {
+
+            //gets the new text
+            ui.text;
+            //gets the old text
+            ui.oldText;
+
+        });
+
+        //Initialize
+        $(".selector").igPercentEditor({
+            textChanged: function (evt, ui) {
+            ...
+            }
+        });
+        ]]></codeSamples>
+    </event>
+    <event name="valueChanged" cancel="false" inherited="true">
+      <description>Event which is raised after value in editor was changed. It can be raised on lost focus or on spin events.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.value to obtain new value and ui.oldValue to obtain old value.</description>
+      <codeSamples><![CDATA[ 
+        $(document).delegate(".selector", "igpercenteditorvaluechanged", function (evt, ui) {
+
+          //gets the new value
+          ui.value;
+          //gets the old value
+          ui.oldValue;
+
+      });
+
+      //Initialize
+      $(".selector").igPercentEditor({
+          valueChanged: function (evt, ui) {
+          ...
+          }
+      });
+      ]]></codeSamples>
+    </event>
+    <event name="valueChanging" cancel="true" inherited="true">
+      <description>Event which is raised before value in editor was changed.<![CDATA[<br/>]]>				Return false in order to cancel change.<![CDATA[<br/>]]>				It can be raised on lost focus or on spin events.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.value to obtain new value and ui.oldValue to obtain old value.</description>
+      <codeSamples><![CDATA[
+        $(document).delegate(".selector", "igpercenteditorvaluechanging", function (evt, ui) {
+
+            //gets the new value
+            ui.value;
+            //gets the old value
+            ui.oldValue;
+
+        });
+
+        //Initialize
+        $(".selector").igPercentEditor({
+            valueChanging: function (evt, ui) {
+            ...
+            }
+        });
+        ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="button" value="ui-igedit-button">Class applied to the SPAN element which represents button. Default value is 'ui-igedit-button'.</class>
+    <class name="buttonClear" value="ui-igedit-buttonclear">Class applied to the SPAN element which represents clear button. Default value is 'ui-igedit-buttonclear'.</class>
+    <class name="buttonClearImage" value="ui-igedit-buttonimage ui-icon-circle-close ui-icon">Class applied to the SPAN element which represents image on clear button. Default value is 'ui-igedit-buttonimage ui-icon-circle-close ui-icon'.</class>
+    <class name="buttonDefault" value="ui-igedit-buttondefault ui-state-default">Classes applied to the the SPAN element of button in default state (no focus, no mouse, no press). Default value is 'ui-igedit-buttondefault ui-state-default'.</class>
+    <class name="buttonDisabled" value="ui-igedit-buttondisabled ui-state-disabled">Classes applied to the SPAN element of button in disabled state. Default value is 'ui-igedit-buttondisabled ui-state-disabled'.</class>
+    <class name="buttonFocus" value="ui-igedit-buttonfocus">Classes applied to the SPAN element of button when editor has focus. Default value is 'ui-igedit-buttonfocus'.</class>
+    <class name="buttonHover" value="ui-igedit-buttonhover ui-state-hover">Classes applied to the SPAN element of button in mouse-over state. Default value is 'ui-igedit-buttonhover ui-state-hover'.</class>
+    <class name="buttonImage" value="ui-igedit-buttonimage ui-icon-triangle-1-s ui-icon">Classes applied to the SPAN element which represents image on dropdown/clear button. Default value is 'ui-igedit-buttonimage ui-icon-triangle-1-s ui-icon'.</class>
+    <class name="buttonImageDisabled" value="ui-igedit-buttonimagedisabled">Class applied to the SPAN element which represents image on button in disabled state. Default value is 'ui-igedit-buttonimagedisabled'.</class>
+    <class name="buttonImageHover" value="ui-igedit-buttonimagehover">Class applied to the SPAN element which represents image on button in mouse-over state. Default value is 'ui-igedit-buttonimagehover'.</class>
+    <class name="buttonImagePressed" value="ui-igedit-buttonimagepressed">Class applied to the SPAN element which represents image on button in pressed state. Default value is 'ui-igedit-buttonimagepressed'.</class>
+    <class name="buttonPressed" value="ui-igedit-buttonpressed ui-state-highlight">Classes applied to the SPAN element of button in pressed state. Default value is 'ui-igedit-buttonpressed ui-state-highlight'.</class>
+    <class name="buttonRtl" value="ui-igedit-button-rtl">Class applied to the SPAN element which represents button when direction is rtl. Default value is 'ui-igedit-button-rtl'.</class>
+    <class name="buttonsImageStateOverride" value="ui-igedit-buttonsimagestateoverride">Class applied to the images of buttons when editor has focus or mouse-over, but mouse-over does not belong to a particular button. Default value is 'ui-igedit-buttonsimagestateoverride'.</class>
+    <class name="container" value="ui-igedit-container">Class applied to the top element when editor is rendered in container. Default value is 'ui-igedit-container'.</class>
+    <class name="disabled" value="ui-igedit-disabled ui-state-disabled">Classes applied to the editing element in disabled state. Default value is 'ui-igedit-disabled ui-state-disabled'.</class>
+    <class name="dropDown" value="ui-igedit-dropdown">Class applied to the drop-down element which contains list of items or datepicker-calendar. Default value is 'ui-igedit-dropdown'.</class>
+    <class name="editor" value="ui-igedit ui-state-default ui-widget ui-corner-all">Class applied to the main/top element. Default value is 'ui-igedit ui-state-default ui-widget ui-corner-all'.</class>
+    <class name="field" value="ui-igedit-field">Class applied to the editing element. Default value is 'ui-igedit-field'.</class>
+    <class name="fieldRtl" value="ui-igedit-rtl">Class applied to the field when direction is rtl. Default value is 'ui-igedit-rtl'.</class>
+    <class name="focus" value="ui-igedit-focus ui-state-focus">Class applied to the editing element in focus state. Default value is 'ui-igedit-focus ui-state-focus'.</class>
+    <class name="hover" value="ui-igedit-hover ui-state-hover">Class applied to the editing element in mouse-over state. Default value is 'ui-igedit-hover ui-state-hover'.</class>
+    <class name="list" value="ui-igedit-list ui-widget ui-widget-content ui-corner-all">Class applied to the DIV element which is used as container for dropdown list. Default value is 'ui-igedit-list ui-widget ui-widget-content ui-corner-all'.</class>
+    <class name="listItem" value="ui-igedit-listitem ui-state-default">Class applied to the SPAN element which represents item in dropdown list. Default value is 'ui-igedit-listitem ui-state-default'.</class>
+    <class name="listItemColumnBorder" value="ui-igedit-listitemcolumnborder">Class applied to the SPAN elements located in columns on the right in dropdown list. That has effect only when multiple columns in list are enabled. Default value is 'ui-igedit-listitemcolumnborder'.</class>
+    <class name="listItemHover" value="ui-igedit-listitemhover ui-state-hover">Class applied to the Class applied to the SPAN element which represents item in dropdown list with mouse-over state. Default value is 'ui-igedit-listitemhover ui-state-hover'.</class>
+    <class name="listItemSelected" value="ui-igedit-listitemselected ui-state-highlight">Class applied to the Class applied to the SPAN element which represents selected item in dropdown list. Default value is 'ui-igedit-listitemselected ui-state-highlight'.</class>
+    <class name="negative" value="ui-igedit-negative">Class applied to the editing element of numeric editor when value is negative. Default value is 'ui-igedit-negative'.</class>
+    <class name="noBottomCorners" value="ui-igedit-no-bottom-corners">Class applied to the main element when list is below editor and to list when list is above editor. Default value is 'ui-igedit-no-bottom-corners'.</class>
+    <class name="noTopCorners" value="ui-igedit-no-top-corners">Class applied to the main element when list is above editor and to list when list is below editor. Default value is 'ui-igedit-no-top-corners'.</class>
+    <class name="nullValue" value="ui-igedit-nullvalue">Class applied to the editing element when it has no value. Default value is 'ui-igedit-nullvalue'.</class>
+    <class name="spinButton" value="ui-igedit-spinbutton">Class applied to the SPAN element which represents spin button. Default value is 'ui-igedit-spinbutton'.</class>
+    <class name="spinButtonImage" value="ui-igedit-buttonimage ui-igedit-spinbuttonimage">Class applied to the SPAN element which represents image on spin button. Default value is 'ui-igedit-spinbuttonimage ui-igedit-spinbuttonimage'.</class>
+    <class name="spinLowerImage" value="ui-igedit-spinlowerimage ui-icon-carat-1-s ui-icon">Class applied to the SPAN element which represents image on lower spin button. Default value is 'ui-igedit-spinlowerimage ui-icon-carat-1-s ui-icon'.</class>
+    <class name="spinLowerImageDisabled" value="ui-igedit-spinlowerimagedisabled">Class applied to the SPAN element which represents image on lower spin button in disabled state. Default value is 'ui-igedit-spinlowerimagedisabled'.</class>
+    <class name="spinLowerImageHover" value="ui-igedit-spinlowerimagehover">Class applied to the SPAN element which represents image on lower spin button in mouse-over state. Default value is 'ui-igedit-spinlowerimagehover'.</class>
+    <class name="spinLowerImagePressed" value="ui-igedit-spinlowerimagepressed">Class applied to the SPAN element which represents image on lower spin button in pressed state. Default value is 'ui-igedit-spinlowerimagepressed'.</class>
+    <class name="spinUpperImage" value="ui-igedit-spinupperimage ui-icon-carat-1-n ui-icon">Class applied to the SPAN element which represents image on upper spin button. Default value is 'ui-igedit-spinupperimage ui-icon-carat-1-n ui-icon'.</class>
+    <class name="spinUpperImageDisabled" value="ui-igedit-spinupperimagedisabled">Class applied to the SPAN element which represents image on upper spin button in disabled state. Default value is 'ui-igedit-spinupperimagedisabled'.</class>
+    <class name="spinUpperImageHover" value="ui-igedit-spinupperimagehover">Class applied to the SPAN element which represents image on upper spin button in mouse-over state. Default value is 'ui-igedit-spinupperimagehover'.</class>
+    <class name="spinUpperImagePressed" value="ui-igedit-spinupperimagepressed">Class applied to the SPAN element which represents image on upper spin button in pressed state. Default value is 'ui-igedit-spinupperimagepressed'.</class>
+    <class name="textArea" value="ui-igedit-textarea">Class applied to the TEXTAREA element. Default value is 'ui-igedit-textarea'.</class>
+  </classes>
+  <methods>
+    <method name="addListItem" inherited="true">
+      <description>Adds item to list.</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igPercentEditor("addListItem", "New Item", 0);
+      ]]></codeSamples>
+      <param name="item" type="object" optional="false">				Item for list. It can be string, number or Date object.</param>
+      <param name="index" type="number" optional="true">				Index within current list where item is inserted. If parameter is missing or too large or negative, then item is appended to list.</param>
+      <returns returnType="object">				Returns reference to this igEditor.</returns>
+    </method>
+    <method name="addListItems" inherited="true">
+      <description>Adds several items to list.</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igPercentEditor("addListItems", ["red", "blue"], 0);
+      
+      ]]></codeSamples>
+      <param name="items" type="object" optional="false">				Array of items.</param>
+      <param name="index" type="number" optional="true">				Index within current list where items are inserted. If parameter is missing or too large or negative, then items are appended to list.</param>
+      <returns returnType="object">				Returns reference to this igEditor.</returns>
+    </method>
+    <method name="clearListItems" inherited="true">
+      <description>Removes all items from list.</description>
+      <codeSamples><![CDATA[ 
+        $(".selector").igPercentEditor("clearListItems");
+      ]]></codeSamples>
+      <returns returnType="object">				Returns reference to this igEditor.</returns>
+    </method>
+    <method name="destroy" inherited="true">
+      <description>Destroys editor and return base element back to its pre-init state.</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igPercentEditor("destroy");
+      ]]></codeSamples>
+      <returns returnType="object">				Returns reference to this igEditor.</returns>
+    </method>
+    <method name="dropDownElement" inherited="true">
+      <description>Gets reference to jquery object which is used as container of drop-down.<![CDATA[<br/>]]>returnType="$" Returns reference to jquery object or null. That can be container of list items or in case of igDatePicker it can be calendar of jquery.datepicker.</description>
+      <codeSamples><![CDATA[ 
+      var container = $(".selector").igPercentEditor("dropDownElement");
+      ]]></codeSamples>
+    </method>
+    <method name="dropDownVisible" inherited="true">
+      <description>Gets sets visibility of drop-down list.<![CDATA[<br/>]]>returnType="bool|object" If parameter is defined, then returns reference to this igCombo, otherwise, returns true if drop down is visible and false if drop down is hidden.</description>
+      <codeSamples><![CDATA[ 
+        //Get
+        var isVisible = $(".selector").igPercentEditor("dropDownVisible");
+
+        //Set
+        $(".selector").igPercentEditor("dropDownVisible", true);
+        ]]></codeSamples>
+      <param name="showHide" type="bool" optional="true">				Value true will show dropdown, false - hide dropdown. .</param>
+    </method>
+    <method name="field" inherited="true">
+      <description>Gets reference to jquery object which is used as edit field.<![CDATA[<br/>]]>returnType="$" Returns reference to jquery object. That can be INPUT or TEXTAREA.</description>
+      <codeSamples><![CDATA[ 
+      var field = $(".selector").igPercentEditor("field");
+      ]]></codeSamples>
+    </method>
+    <method name="findListItemIndex" inherited="true">
+      <description>Finds index of list item by text.</description>
+      <codeSamples><![CDATA[ 
+        var index = $(".selector").igPercentEditor("findListItemIndex", "search value", true);     
+        ]]></codeSamples>
+      <param name="text" type="string" optional="false">				Text to search.</param>
+      <param name="ignoreCase" type="bool" optional="true">				Value true sets request to ignore case.</param>
+      <param name="partial" type="bool" optional="true">				Value true will perform partial search rather than full match.</param>
+      <param name="contains" type="bool" optional="true">				Value true will perform search anywhere within text of item, otherwise starts-with search is used.</param>
+      <returns returnType="number">				Returns index of item or -1.</returns>
+    </method>
+    <method name="getRegionalOption" inherited="true">
+      <description>Gets calculated value of regional option used by numeric and date editors.</description>
+      <codeSamples><![CDATA[ 
+            var dayNames = $(".selector").igPercentEditor("getRegionalOption", "dayNames");
+      ]]></codeSamples>
+      <param name="name" type="string" optional="false">				Name of regional option, such as "monthNames", "dateLongPattern", "currencySymbol", etc.</param>
+      <returns returnType="string">				Returns value of option used by editor.</returns>
+    </method>
+    <method name="getSelectedListItem" inherited="true">
+      <description>Gets reference to selected item in list.<![CDATA[<br/>]]>returnType="string|number|date|object" Returns reference to selected item or null.</description>
+      <codeSamples><![CDATA[ 
+      var item = $(".selector").igPercentEditor("getSelectedListItem");
+      ]]></codeSamples>
+    </method>
+    <method name="getSelectedText" inherited="true">
+      <description>Gets selected text in editor.</description>
+      <codeSamples><![CDATA[ 
+      var text = $(".selector").igPercentEditor("getSelectedText");
+      ]]></codeSamples>
+      <returns returnType="string">				Returns selected text.</returns>
+    </method>
+    <method name="getSelection" inherited="true">
+      <description>Gets left or right edge of selection. That method can be used only when editor has focus.</description>
+      <codeSamples><![CDATA[
+      $(".selector").igPercentEditor("getSelection",true);
+      ]]></codeSamples>
+      <param name="start" type="bool" optional="true">				If true then left edge of selection is returned. Otherwise, right edge selection is returned.</param>
+      <returns returnType="number">				Position of left or right edge of selection.</returns>
+    </method>
+    <method name="getValueByMode" inherited="true">
+      <description>Get value in editor by dataMode.<![CDATA[<br/>]]>returnType="string|number|date|object" Returns value in editor or null.</description>
+      <codeSamples><![CDATA[ 
+        var textValue = $(".selector").igPercentEditor("getValueByMode", "text");      
+        ]]></codeSamples>
+      <param name="mode" type="string" optional="false">				The value of dataMode option supported by editor. It can be string or number. For example, in case of numeric editors that can be a number in range from -1 to 11, or string such as "text", "double", "byte", etc.</param>
+      <param name="v" type="object" optional="true">				Internal use only.</param>
+      <param name="getVal" type="object" optional="true">				Internal use only.</param>
+    </method>
+    <method name="hasFocus" inherited="true">
+      <description>Checks if editor has focus.</description>
+      <codeSamples><![CDATA[       
+        var focus = $(".selector").igPercentEditor("hasFocus");
+        ]]></codeSamples>
+      <returns returnType="bool">				Returns true if editor has focus.</returns>
+    </method>
+    <method name="hasInvalidMessage" inherited="true">
+      <description>Checks if invalid message is displayed.</description>
+      <codeSamples><![CDATA[ 
+      var hasInvalidMessage = $(".selector").igPercentEditor("hasInvalidMessage");      
+      ]]></codeSamples>
+      <returns returnType="bool">				Returns true if message is displayed.</returns>
+    </method>
+    <method name="hide" inherited="true">
+      <description>Hides editor.</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igPercentEditor("hide");
+      ]]></codeSamples>
+      <returns returnType="object">				Returns reference to this igEditor.</returns>
+    </method>
+    <method name="isValid" inherited="true">
+      <description>Checks if value in editor is value. Note: that method may fail if editor has focus (in edit mode).</description>
+      <codeSamples><![CDATA[ 
+      var isValid = $(".selector").igPercentEditor("isValid");
+      ]]></codeSamples>
+      <returns returnType="bool">				Returns true if value is valid, false - value is invalid.</returns>
+    </method>
+    <method name="mainElement" inherited="true">
+      <description>Gets reference to jquery object which is used as top/outer element of igEditor.<![CDATA[<br/>]]>returnType="$" Returns reference to jquery object.</description>
+      <codeSamples><![CDATA[ 
+      var element = $(".selector").igPercentEditor("mainElement");
+      ]]></codeSamples>
+    </method>
+    <method name="paste" inherited="true">
+      <description>Paste text at location of caret. Note: method raises the "textChanged" event.</description>
+      <codeSamples><![CDATA[
+        $(".selector").igPercentEditor("paste","text");
+        ]]></codeSamples>
+      <param name="txt" type="string" optional="false">				New text to paste.</param>
+      <param name="flag" type="bool" optional="true">				Internal use only.</param>
+      <returns returnType="object">				Returns reference to this igEditor.</returns>
+    </method>
+    <method name="remove" inherited="true">
+      <description>Removes editor from its parent element, but keeps the rest of functionality.</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igPercentEditor("remove");
+      ]]></codeSamples>
+      <returns returnType="object">				Returns reference to this igEditor.</returns>
+    </method>
+    <method name="removeListItem" inherited="true">
+      <description>Removes item from list.</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igPercentEditor("removeListItem", "red");]]></codeSamples>
+      <param name="item" type="object" optional="false">				Current item in list. It can be string, number or Date object.</param>
+      <returns returnType="object">				Returns reference to this igEditor.</returns>
+    </method>
+    <method name="removeListItemAt" inherited="true">
+      <description>Removes item from list at index.</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igPercentEditor("removeListItemAt", 0);
+      ]]></codeSamples>
+      <param name="index" type="number" optional="false">				Index of item. If it is negative number, then last item in list is removed.</param>
+      <returns returnType="object">				Returns reference to this igEditor.</returns>
+    </method>
+    <method name="select" inherited="true">
+      <description>Selects text in editor. If parameters are equal, then than method sets location of caret. That method has effect only when editor has focus.</description>
+      <codeSamples><![CDATA[
+        $(".selector").igPercentEditor("select",1,5);
+        ]]></codeSamples>
+      <param name="sel0" type="number" optional="true">				Left edge of selection. If parameter is missing, then all text is selected.</param>
+      <param name="sel1" type="number" optional="true">				Right edge of selection. If parameter is missing, then value of first parameter is used.</param>
+      <param name="val" type="string" optional="true">				Internal use only (new text).</param>
+      <returns returnType="object">				Returns reference to this igEditor.</returns>
+    </method>
+    <method name="selectedListIndex" inherited="true">
+      <description>Gets sets selected index of list item.</description>
+      <codeSamples><![CDATA[ 
+        //Get
+        var index = $(".selector").igPercentEditor("selectedListIndex");
+
+        //Set
+        $(".selector").igPercentEditor("selectedListIndex", 1);
+        ]]></codeSamples>
+      <param name="index" type="number" optional="true">				Index of item.</param>
+      <returns returnType="number">				Returns index of selected item if parameter is undefined.</returns>
+    </method>
+    <method name="setFocus" inherited="true">
+      <description>Set focus to editor with delay.</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igPercentEditor("setFocus", true);
+      ]]></codeSamples>
+      <param name="delay" type="number" optional="true">				Delay in milliseconds. If parameter is missing, then 0 is used. If parameter is -1, then focus is set without delay.</param>
+      <returns returnType="object">				Returns reference to this igEditor.</returns>
+    </method>
+    <method name="show" inherited="true">
+      <description>Shows editor (if it was hidden).</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igPercentEditor("show");]]></codeSamples>
+      <returns returnType="object">				Returns reference to this igEditor.</returns>
+    </method>
+    <method name="spin" inherited="true">
+      <description>Increments of decrements value in editor according to the parameter.<![CDATA[<br/>]]>If editor has listItems, then that method increments or decrements selected index in list and sets value in editor to new selected item.<![CDATA[<br/>]]>In this case if delta is positive, then list selected index in incremented by 1 and if delta is negative then selected index is decremented by 1.</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igPercentEditor("spin", 1);
+      ]]></codeSamples>
+      <param name="delta" type="number" optional="false">				Value to increment or decrement current value in editor.</param>
+      <returns returnType="object">				Returns reference to this igEditor.</returns>
+    </method>
+    <method name="text" inherited="true">
+      <description>Gets sets text in editor.<![CDATA[<br/>]]>returnType="string|object" Returns text in editor if parameter is undefined. Otherwise, it returns reference to this igEditor.</description>
+      <codeSamples><![CDATA[ 
+        //Get
+        var text = $(".selector").igPercentEditor("text");
+
+        //Set
+        $(".selector").igPercentEditor("text", "new text");
+        ]]></codeSamples>
+      <param name="val" type="string" optional="true">				New text for editor.</param>
+      <param name="flag" type="number" optional="true">				Internal use only.</param>
+    </method>
+    <method name="validate" inherited="true">
+      <description>Triggers validation of editor and show error message. That method has effect only when validation is enabled.</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igPercentEditor("validate");
+      ]]></codeSamples>
+      <param name="noLabel" type="bool" optional="true">				Value of true will allow to skip error message if validation failed.</param>
+      <returns returnType="bool">				Returns true if value is valid, false - if value is invalid and error message was displayed.</returns>
+    </method>
+    <method name="validator" inherited="true">
+      <description>Gets reference to igValidator used by igEditor.</description>
+      <codeSamples><![CDATA[
+          var validator = $(".selector").igPercentEditor("validator");
+      ]]></codeSamples>
+      <returns returnType="object">				Returns reference to igValidator or null.</returns>
+    </method>
+    <method name="value" inherited="true">
+      <description>Gets sets value in editor.<![CDATA[<br/>]]>returnType="string|number|date|object" Returns value in editor if parameter is undefined. Otherwise, it returns reference to this igEditor.</description>
+      <codeSamples><![CDATA[ 
+        //Get
+        var editorVal = $(".selector").igPercentEditor("value");
+
+        //Set
+        $(".selector").igPercentEditor("value", 42);
+        ]]></codeSamples>
+      <param name="val" type="object" optional="true">				New value for editor. It can be string, number or Date object.</param>
+    </method>
+  </methods>
+</widget>

@@ -1,0 +1,227 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorksheetRegion" version="">
+  <overview>
+    <description>Represents a rectangular region of cells on a worksheet.</description>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.WorksheetRegion" isConstructor="true" overloadId="0">
+      <description><![CDATA[Initializes a new instance of the <a href="ig.excel.WorksheetRegion.html">WorksheetRegion</a> class.]]></description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">worksheet is null.</exception>
+        <exception name="ig.InvalidOperationException">firstRow is greater than lastRow or 
+    firstColumn is greater than lastColumn.</exception>
+        <exception name="ig.ArgumentOutOfRangeException">Any row or column indices specified are outside the valid row or column ranges.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="worksheet" type="ig.excel.Worksheet" optional="false">The worksheet on which the region resides.</param>
+      <param name="firstRow" type="number" optional="false">The index of the first row of the region.</param>
+      <param name="firstColumn" type="number" optional="false">The index of the first column of the region.</param>
+      <param name="lastRow" type="number" optional="false">The index of the last row of the region.</param>
+      <param name="lastColumn" type="number" optional="false">The index of the last row column of the region.</param>
+    </method>
+    <method name="applyArrayFormula">
+      <description>Applies a array formula to the region of cells.</description>
+      <remarks><![CDATA[<p class="body">
+    value is parsed based on the <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> of the <a href="ig.excel.Workbook.html">Workbook</a>
+    to which the region belongs. If the region's <a href="ig.excel.WorksheetRegion.html#methods:worksheet">WorksheetRegion.worksheet</a> has been removed from its parent collection,
+    the A1 CellReferenceMode will be used to parse the formula.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.ArrayFormula" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">value is null or empty.</exception>
+        <exception name="ig.excel.FormulaParseException">value is not a valid formula.</exception>
+        <exception name="ig.InvalidOperationException">The region contains another array formula or data table which extends outside the region.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">The array formula to parse and apply to the region.</param>
+    </method>
+    <method name="applyFormula">
+      <description>Applies a formula to the region of cells.</description>
+      <remarks><![CDATA[<p class="body">
+    value is parsed based on the <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> of the <a href="ig.excel.Workbook.html">Workbook</a>
+    to which the region belongs. If the region's <a href="ig.excel.WorksheetRegion.html#methods:worksheet">WorksheetRegion.worksheet</a> has been removed from its parent collection,
+    the A1 CellReferenceMode will be used to parse the formula.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Formula" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">value is null or empty.</exception>
+        <exception name="ig.excel.FormulaParseException">value is not a valid formula.</exception>
+        <exception name="ig.InvalidOperationException">The region contains an array formula or data table which extends outside the region.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">The formula to parse and apply to the region.</param>
+    </method>
+    <method name="equals">
+      <description><![CDATA[Determines whether the specified value equals this <a href="ig.excel.WorksheetRegion.html">WorksheetRegion</a>.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="obj" type="object" optional="false">The value to test for equality.</param>
+    </method>
+    <method name="firstColumn">
+      <description>Gets the index of the first column in the region.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The index of the first column in the region.</returns>
+    </method>
+    <method name="firstRow">
+      <description>Gets the index of the first row in the region.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The index of the first row in the region.</returns>
+    </method>
+    <method name="formatAsTable" overloadId="0">
+      <description><![CDATA[Formats the region as a table and adds an associated <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> to the <a href="ig.excel.Worksheet.html#methods:tables.0">Worksheet.tables</a> 
+    collection.]]></description>
+      <remarks><![CDATA[<p class="body">
+    When the table is created, the <a href="ig.excel.Workbook.html#methods:defaultTableStyle.0">Workbook.defaultTableStyle</a> will be applied to the <seealso cref="P:Infragistics.Documents.Excel.WorksheetTable.Style"/> 
+    value.
+    </p>
+    <p class="body">
+    When the table is created, the column names will be taken from the cells in the header row if tableHasHeaders 
+    is True. If it is False, the column names will be generated and the cells for the header row will be inserted into the worksheet.
+    </p>
+    <p class="body">
+    The column names are unique within the owning WorksheetTable. If, when the table is created, there are two or more columns with 
+    the same name, the second and subsequent duplicate column names will have a number appended to make them unique. If any cells in 
+    the header row have a non-string value, their value will be changed to a string (the current display text of the cell). If any 
+    cells in the header row have no value, they will be given a generated column name.
+    </p>
+    <p class="body">
+    If the region partially contains any merged cell regions, they will be removed from the worksheet and the table region will be expanded 
+    to include all cells from the merged region.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" />
+        <seealso type="ig.excel.Worksheet" method="tables" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="name" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTable" method="isHeaderRowVisible" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableCollection" method="add" overloadId="1" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[The region contains one or more cells from another <a href="ig.excel.WorksheetTable.html">WorksheetTable</a>.]]></exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[The region contains one or more cells which have a multi-cell <a href="ig.excel.ArrayFormula.html">ArrayFormula</a> applied.]]></exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[The region contains one or more cells which are part of a <a href="ig.excel.WorksheetDataTable.html">WorksheetDataTable</a>.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="tableHasHeaders" type="boolean" optional="false">A value which indicates whether the top row of the region contains the headers for the table.</param>
+      <returns returnType="ig.excel.WorksheetTable"><![CDATA[The <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> created the represent the formatted table for the region.]]></returns>
+    </method>
+    <method name="formatAsTable" overloadId="1">
+      <description><![CDATA[Formats the region as a table and adds an associated <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> to the <a href="ig.excel.Worksheet.html#methods:tables.0">Worksheet.tables</a> 
+    collection.]]></description>
+      <remarks><![CDATA[<p class="body">
+    When the table is created, the specified tableStyle will be applied to the <seealso cref="P:Infragistics.Documents.Excel.WorksheetTable.Style"/> 
+    value.
+    </p>
+    <p class="body">
+    When the table is created, the column names will be taken from the cells in the header row if tableHasHeaders 
+    is True. If it is False, the column names will be generated and the cells for the header row will be inserted into the worksheet.
+    </p>
+    <p class="body">
+    The column names are unique within the owning WorksheetTable. If, when the table is created, there are two or more columns with 
+    the same name, the second and subsequent duplicate column names will have a number appended to make them unique. If any cells in 
+    the header row have a non-string value, their value will be changed to a string (the current display text of the cell). If any 
+    cells in the header row have no value, they will be given a generated column name.
+    </p>
+    <p class="body">
+    If the region partially contains any merged cell regions, they will be removed from the worksheet and the table region will be expanded 
+    to include all cells from the merged region.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTable" />
+        <seealso type="ig.excel.Worksheet" method="tables" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableColumn" method="name" overloadId="0" />
+        <seealso type="ig.excel.Workbook" method="customTableStyles" overloadId="0" />
+        <seealso type="ig.excel.Workbook" method="standardTableStyles" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTable" method="style" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTable" method="isHeaderRowVisible" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTableCollection" method="add" overloadId="1" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException"><![CDATA[The specified tableStyle does not exist in the <a href="ig.excel.Workbook.html#methods:customTableStyles.0">Workbook.customTableStyles</a> or 
+    <a href="ig.excel.Workbook.html#methods:standardTableStyles.0">Workbook.standardTableStyles</a> collections.]]></exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[The region contains one or more cells from another <a href="ig.excel.WorksheetTable.html">WorksheetTable</a>.]]></exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[The region contains one or more cells which have a multi-cell <a href="ig.excel.ArrayFormula.html">ArrayFormula</a> applied.]]></exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[The region contains one or more cells which are part of a <a href="ig.excel.WorksheetDataTable.html">WorksheetDataTable</a>.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="tableHasHeaders" type="boolean" optional="false">A value which indicates whether the top row of the region contains the headers for the table.</param>
+      <param name="tableStyle" type="ig.excel.WorksheetTableStyle" optional="false"><![CDATA[The <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> to apply to the table or null to use the <a href="ig.excel.Workbook.html#methods:defaultTableStyle.0">Workbook.defaultTableStyle</a>.]]></param>
+      <returns returnType="ig.excel.WorksheetTable"><![CDATA[The <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> created the represent the formatted table for the region.]]></returns>
+    </method>
+    <method name="getBoundsInTwips" overloadId="0">
+      <description>Gets the bounds of the region in twips (1/20th of a point).</description>
+      <remarks><![CDATA[<p class="body">
+    The bounds returned by this method are only valid with the current configuration of the worksheet.
+    If any rows or columns before the region are resized, these bounds will no longer reflect the 
+    position of the region.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="object">The bounds of the region on its worksheet. This will be an object with numeric values for properties 'x', 'y', 'width', 'height', 'left', 'top', 'right', and 'bottom'.</returns>
+    </method>
+    <method name="getBoundsInTwips" overloadId="1">
+      <description>Gets the bounds of the region in twips (1/20th of a point).</description>
+      <remarks><![CDATA[<p class="body">
+    The bounds returned by this method are only valid with the current configuration of the worksheet.
+    If any rows or columns before the region are resized, these bounds will no longer reflect the 
+    position of the region.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="options" type="ig.excel.PositioningOptions" optional="false">The options to use when getting the bounds of the region.</param>
+      <returns returnType="object">The bounds of the region on its worksheet. This will be an object with numeric values for properties 'x', 'y', 'width', 'height', 'left', 'top', 'right', and 'bottom'.</returns>
+    </method>
+    <method name="getHashCode">
+      <description><![CDATA[Gtes the hash code for the <a href="ig.excel.WorksheetRegion.html">WorksheetRegion</a>.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="lastColumn">
+      <description>Gets the index of the last column in the region.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The index of the last column in the region.</returns>
+    </method>
+    <method name="lastRow">
+      <description>Gets the index of the last row in the region.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The index of the last row in the region.</returns>
+    </method>
+    <method name="toString" overloadId="0">
+      <description>Gets the string representation of the range of cells in the region.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">The string representation of the range of cells in the region.</returns>
+    </method>
+    <method name="toString" overloadId="1">
+      <description>Gets the string representation of the range of cells in the region.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">The mode used to generate cell references.</param>
+      <param name="includeWorksheetName" type="boolean" optional="false">The value indicating whether to include the worksheet name in the range address.</param>
+      <returns returnType="string">The string representation of the range of cells in the region.</returns>
+    </method>
+    <method name="toString" overloadId="2">
+      <description>Gets the string representation of the range of cells in the region.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">The mode used to generate cell references.</param>
+      <param name="includeWorksheetName" type="boolean" optional="false">The value indicating whether to include the worksheet name in the range address.</param>
+      <param name="useRelativeColumn" type="boolean" optional="false">The value indicating whether to use a relative column address for the cells in the range.</param>
+      <param name="useRelativeRow" type="boolean" optional="false">The value indicating whether to use a relative row address for the cells in the range.</param>
+      <returns returnType="string">The string representation of the range of cells in the region.</returns>
+    </method>
+    <method name="worksheet">
+      <description>Gets the worksheet on which the region resides.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.Worksheet">The worksheet on which the region resides or null if the region has been shifted off the worksheet.</returns>
+    </method>
+  </methods>
+</class>

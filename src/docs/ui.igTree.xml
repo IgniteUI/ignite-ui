@@ -1,0 +1,993 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<widget name="ui.igTree" version="16.2.20162.105">
+	<overview>
+		<description><![CDATA[
+								<p>The igTree control is a jQuery tree control which supports node images, checkboxes, and load-on-demand functionality. Further information regarding the classes, options, events, methods and themes of this API are available under the associated tabs above.</p>
+						
+				<p>The following code snippet demonstrates how to initialize the igTree control.</p>
+				<a href="http://www.igniteui.com/help/igtree-overview" target="_blank">Click here for more information
+				on how to get started using this API</a>. For details on how to reference the required scripts and themes for the igTree control read, 
+				<a href="http://www.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Using JavaScript Resources in Ignite UI</a> and <a href="http://www.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Styling and Theming Ignite UI</a>.<p></p>
+			]]></description>
+		<screenshot src="images/igTree.jpg" />
+		<codeSamples><![CDATA[
+<!doctype html>
+<html>
+<head>
+		<!-- Infragistics Combined CSS -->
+		<link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+		<link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+		<!-- jQuery Core -->
+		<script src="js/jquery.js" type="text/javascript"></script>
+		<!-- jQuery UI -->
+		<script src="js/jquery-ui.js" type="text/javascript"></script>    
+		<!-- Infragistics Combined Scripts -->
+	<script src="js/infragistics.core.js" type="text/javascript"></script>
+	<script src="js/infragistics.lob.js" type="text/javascript"></script>
+	<script type="text/javascript">
+		var data = [
+		{ "Text": "IG Touring", "Value": "IG Touring", "Trips": [
+			{ "Text": "Rome", "Value": "Rome", "Packages": [
+				{ "Duration": "One Week", "Price": "$1178" }, 
+				{ "Duration": "Two Weeks", "Price": "$1997"}] }, 
+			{ "Text": "Paris", "Value": "Paris", "Packages": [
+				{ "Duration": "One Week", "Price": "$1549.99" }, 
+				{ "Duration": "Two Weeks", "Price": "$2799.99"}] 
+			} 
+		]}];
+		$(function () {
+			//tree initialization
+						$("#tree").igTree({
+								singleBranchExpand: true,
+								bindings: {
+										textKey: 'Text',
+										valueKey: 'Value',
+										childDataProperty: 'Trips',
+										bindings: {
+												textKey: 'Text',
+												valueKey: 'Value',
+												childDataProperty: 'Packages',
+												bindings: {
+														textKey: 'Duration',
+														valueKey: 'Price'
+												}
+										}
+								},
+								dataSource: data
+						});
+		});
+		</script>
+</head>
+<body>
+	<div id="tree"></div>
+</body>
+</html>
+	]]></codeSamples>
+		<relatedSamples>
+			<!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+			<link title="JSON Binding" src="http://www.igniteui.com/tree/json-binding" />
+			<link title="HTML Binding" src="http://www.igniteui.com/tree/html-binding" />
+			<link title="XML Binding" src="http://www.igniteui.com/tree/xml-binding" />
+			<link title="ASP.NET MVC Helper" src="http://www.igniteui.com/tree/aspnet-mvc-helper" />
+			<link title="ASP.NET MVC Load-on-Demand" src="http://www.igniteui.com/tree/aspnet-mvc-load-on-demand" />
+			<link title="KnockoutJS Binding" src="http://www.igniteui.com/tree/bind-tree-with-ko" />
+			<link title="Drag and Drop - Single Tree" src="http://www.igniteui.com/tree/drag-and-drop-single-tree" />
+			<link title="Drag and Drop - Multiple Trees" src="http://www.igniteui.com/tree/drag-and-drop-multiple-trees" />
+			<link title="API and Events" src="http://www.igniteui.com/tree/api-and-events" />
+		</relatedSamples>
+		<relatedTopics>
+			<!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+			<link title="Getting Started with igTree" src="http://www.igniteui.com/help/igtree-getting-started" />
+			<link title="Data Binding igTree" src="http://www.igniteui.com/help/igtree-data-binding" />
+			<link title="Configure Node Images in igTree" src="http://www.igniteui.com/help/igtree-configure-node-images" />
+			<link title="Configure Checkboxes and Selection in igTree" src="http://www.igniteui.com/help/igtree-configure-checkboxes-and-selection" />
+		</relatedTopics>
+	</overview>
+	<dependencies>
+		<dependency>jquery-1.4.4.js</dependency>
+		<dependency>jquery.ui.core.js</dependency>
+		<dependency>jquery.ui.widget.js</dependency>
+		<dependency>jquery.ui.mouse.js</dependency>
+		<dependency>jquery.ui.draggable.js</dependency>
+		<dependency>jquery.ui.droppable.js</dependency>
+		<dependency>infragistics.templating.js</dependency>
+		<dependency>infragistics.util.js</dependency>
+		<dependency>infragistics.datasource.js</dependency>
+		<dependency>infragistics.ui.tree-en.js</dependency>
+	</dependencies>
+	<options>
+		<option name="animationDuration" type="number" defValue="200">
+			<description>Gets/Sets the duration of each animation such as the expand/collapse.</description>
+			<codeSamples>
+				<![CDATA[ 
+			Move to GitHub
+				]]></codeSamples>
+		</option>
+		<option name="bindings" type="object" defValue="{}">
+			<description>Gets the data binding properties and keys. The igTree uses these to extract the corresponding data from the dataSource.</description>
+			<codeSamples>
+				<![CDATA[ 
+			Move to GitHub
+			]]></codeSamples>
+			<children>
+				<option name="bindings" type="object" defValue="{}">
+					<description>Gets the next layer of bindings in a recursive fashion.</description>
+					<codeSamples>
+						<![CDATA[
+			Move to GitHub
+		]]></codeSamples>
+				</option>
+				<option name="childDataProperty" type="string" defValue="Nodes">
+					<description>Gets the name of the data source property that holds the child data of the current layer node.</description>
+					<codeSamples>
+						<![CDATA[ 
+			Move to GitHub
+			]]></codeSamples>
+				</option>
+				<option name="childDataXPath" type="string" defValue="Children">
+					<description>Gets the XPath to the child data node. Used in client-only binding directly to XML.</description>
+					<codeSamples>
+						<![CDATA[
+			Move to GitHub
+			]]></codeSamples>
+				</option>
+				<option name="expandedKey" type="string" defValue="Expanded">
+					<description>Gets the name of the data source property the value of which would indicate that the<![CDATA[<br/>]]>								node is expanded on initial load.</description>
+					<codeSamples>
+						<![CDATA[ 
+			Move to GitHub
+			]]></codeSamples>
+				</option>
+				<option name="imageUrlKey" type="string" defValue="ImageUrl">
+					<description>Gets the name of the data source property the value of which would be used as a URL for the node image.</description>
+					<codeSamples>
+						<![CDATA[
+			Move to GitHub
+			]]></codeSamples>
+				</option>
+				<option name="imageUrlXPath" type="string" defValue="@ImageUrl">
+					<description>Gets the XPath to the image URL attribute/node. Used in client-only binding directly to XML.</description>
+					<codeSamples>
+						<![CDATA[
+			Move to GitHub
+			]]></codeSamples>
+				</option>
+				<option name="navigateUrlKey" type="string" defValue="NavigateUrl">
+					<description>Gets the name of the data source property the value of which would be used as an href attribute for the node anchor.</description>
+					<codeSamples>
+						<![CDATA[
+			Move to GitHub
+			]]></codeSamples>
+				</option>
+				<option name="navigateUrlXPath" type="string" defValue="@NavigateUrl">
+					<description>Gets the XPath to the navigate URL attribute/node. Used in client-only binding directly to XML.</description>
+					<codeSamples>
+						<![CDATA[
+			Move to GitHub
+			]]></codeSamples>
+				</option>
+				<option name="nodeContentTemplate" type="string" defValue="null">
+					<description>Gets the node content template for the current layer of bindings. The igTree utilizes igTemplating<![CDATA[<br/>]]>								for generating node content templates. A good example of how to setup templating can be found here <![CDATA[<a href="http://www.infragistics.com/community/blogs/marina_stoyanova/archive/2014/06/17/how-to-use-templates-to-style-the-different-nodes-of-the-ignite-ui-tree-control.aspx" target="_blank">http://www.infragistics.com/community/blogs/marina_stoyanova/archive/2014/06/17/how-to-use-templates-to-style-the-different-nodes-of-the-ignite-ui-tree-control.aspx</a>]]>.</description>
+					<codeSamples>
+						<![CDATA[
+			Move to GitHub         
+					]]></codeSamples>
+				</option>
+				<option name="primaryKey" type="string" defValue="null">
+					<description>Gets the name of the data source property the value of which is the primary key attribute<![CDATA[<br/>]]>								for the data. This property is used when load on demand is enabled and if specified the node paths<![CDATA[<br/>]]>								would be generated using primary keys instead of indices.</description>
+					<codeSamples>
+						<![CDATA[
+			Move to GitHub 
+				]]></codeSamples>
+				</option>
+				<option name="searchFieldXPath" type="string" defValue="Nodes">
+					<description>Gets the XPath to the root data node. Used in client-only binding directly to XML.</description>
+					<codeSamples>
+						<![CDATA[
+			Move to GitHub 
+			]]></codeSamples>
+				</option>
+				<option name="targetKey" type="string" defValue="Target">
+					<description>Gets the name of the data source property the value of which would be used as a target<![CDATA[<br/>]]>								attribute for the node anchor.</description>
+					<codeSamples>
+						<![CDATA[
+			Move to GitHub
+			]]></codeSamples>
+				</option>
+				<option name="textKey" type="string" defValue="Text">
+					<description>Gets the name of the data source property the value of which would be the node text.</description>
+					<codeSamples>
+						<![CDATA[
+			Move to GitHub
+		 ]]></codeSamples>
+				</option>
+				<option name="textXPath" type="string" defValue="@Text">
+					<description>Gets the XPath to the text attribute/node. Used in client-only binding directly to XML.</description>
+					<codeSamples>
+						<![CDATA[
+			Move to GitHub
+			]]></codeSamples>
+				</option>
+				<option name="valueKey" type="string" defValue="Value">
+					<description>Gets the name of the data source property the value of which would be the node value.</description>
+					<codeSamples>
+						<![CDATA[
+			Move to GitHub
+			]]></codeSamples>
+				</option>
+				<option name="valueXPath" type="string" defValue="@Value">
+					<description>Gets the XPath to the value attribute/node. Used in client-only binding directly to XML.</description>
+					<codeSamples>
+						<![CDATA[
+			Move to GitHub
+			]]></codeSamples>
+				</option>
+			</children>
+		</option>
+		<option name="checkboxMode" type="enumeration" defValue="off">
+			<choices>
+				<choice name="off" type="string">
+					<description>Checkboxes are turned off and are not rendered for the tree.</description>
+				</choice>
+				<choice name="biState" type="string">
+					<description>Checkboxes are rendered and support two states (checked and unchecked). Checkboxes do not cascade down or up in this mode.</description>
+				</choice>
+				<choice name="triState" type="string">
+					<description>Checkboxes are rendered and support three states (checked, partial and unchecked). Checkboxes cascade up and down in this mode.</description>
+				</choice>
+			</choices>
+			<description>Gets the behavior and type of the checkboxes rendered for the tree nodes. Can be set only at initialization.</description>
+			<codeSamples>
+				<![CDATA[
+						Move to GitHub
+]]></codeSamples>
+		</option>
+		<option name="dataSource" type="object" defValue="null">
+			<description>Gets/Sets the igTree data source. Accepts any valid data source accepted by $.ig.DataSource, or an instance of an $.ig.DataSource itself.<![CDATA[<br/>]]>				Once the data source is initialized, this option becomes an instance of the $.ig.HierarchicalDataSource.</description>
+			<codeSamples>
+				<![CDATA[ 
+			Move to GitHub
+				 ]]></codeSamples>
+		</option>
+		<option name="dataSourceType" type="enumeration" defValue="null">
+			<choices>
+			</choices>
+			<description>Gets the type of the data source. Delegates the value to $.ig.DataSource.settings.type. Explicitly set data source type (such as "json"). Please refer to the documentation of $.ig.DataSource.settings.type.</description>
+			<codeSamples>
+				<![CDATA[ 
+			Move to GitHub
+				]]></codeSamples>
+		</option>
+		<option name="dataSourceUrl" type="enumeration" defValue="null">
+			<choices>
+			</choices>
+			<description>Gets/Sets a remote URL accepted by $.ig.DataSource in order to request data from it.</description>
+			<codeSamples>
+				<![CDATA[ 
+			Move to GitHub
+			 ]]></codeSamples>
+		</option>
+		<option name="defaultNodeTarget" type="string" defValue="_self">
+			<description>Gets the default target attribute value for the node anchors.</description>
+			<codeSamples>
+				<![CDATA[  
+			Move to GitHub
+						]]></codeSamples>
+		</option>
+		<option name="dragAndDrop" type="bool" defValue="false">
+			<description>Gets/Sets whether drag and drop functionality is enabled.</description>
+			<codeSamples>
+				<![CDATA[  
+			Move to GitHub
+						]]></codeSamples>
+		</option>
+		<option name="dragAndDropSettings" type="object" defValue="{}">
+			<description>Gets/Sets specific settings for the drag and drop functionality.</description>
+			<codeSamples>
+				<![CDATA[  
+			Move to GitHub
+						]]></codeSamples>
+			<children>
+				<option name="allowDrop" type="bool" defValue="false">
+					<description>Gets whether the widget will accept drag and drop from other controls.</description>
+					<codeSamples>
+						<![CDATA[
+			Move to GitHub
+										]]></codeSamples>
+				</option>
+				<option name="containment" type="enumeration" defValue="false">
+					<choices>
+						<choice name="selector" type="object">
+							<description>
+							</description>
+						</choice>
+						<choice name="element" type="object">
+							<description>
+							</description>
+						</choice>
+						<type name="string">
+							<description>Possible values: "parent", "document", "window".</description>
+						</type>
+						<type name="array">
+							<description>An array defining a bounding box in the form [ x1, y1, x2, y2 ].</description>
+						</type>
+					</choices>
+					<description>Gets the containment for the drag helper. The area inside of which the					helper is contained would be scrollable while dragging.					selector The draggable element will be contained to the bounding box of the first element found by the selector. If no element is found, no containment will be set.					element The draggable element will be contained to the bounding box of this element.</description>
+					<codeSamples>
+						<![CDATA[  
+			Move to GitHub
+										]]></codeSamples>
+				</option>
+				<option name="copyAfterMarkup" type="string" defValue="&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;/span&gt;&lt;strong&gt;Copy after&lt;/strong&gt; {0}&lt;/p&gt;&lt;/div&gt;">
+					<description>Gets the HTML markup for the "copy after" helper.</description>
+					<codeSamples>
+						<![CDATA[
+			Move to GitHub
+										]]></codeSamples>
+				</option>
+				<option name="copyBeforeMarkup" type="string" defValue="&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;/span&gt;&lt;strong&gt;Copy before&lt;/strong&gt; {0}&lt;/p&gt;&lt;/div&gt;">
+					<description>Gets the HTML markup for the "copy before" helper.</description>
+					<codeSamples>
+						<![CDATA[  
+			Move to GitHub
+										]]></codeSamples>
+				</option>
+				<option name="copyBetweenMarkup" type="string" defValue="&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;/span&gt;&lt;strong&gt;Copy between&lt;/strong&gt; {0} and {1}&lt;/p&gt;&lt;/div&gt;">
+					<description>Gets the HTML markup for the "copy between" helper.</description>
+					<codeSamples>
+						<![CDATA[  
+			Move to GitHub
+										]]></codeSamples>
+				</option>
+				<option name="copyToMarkup" type="string" defValue="&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;/span&gt;&lt;strong&gt;Copy to&lt;/strong&gt; {0}&lt;/p&gt;&lt;/div&gt;">
+					<description>Gets the HTML markup for the "copy to" helper.</description>
+					<codeSamples>
+						<![CDATA[  
+			Move to GitHub
+										]]></codeSamples>
+				</option>
+				<option name="customDropValidation" type="enumeration" defValue="null">
+					<choices>
+					</choices>
+					<description>Gets the method for custom drop point validation. Returning true from this function would render the drop point valid, while false would make it invalid.</description>
+					<codeSamples>
+						<![CDATA[  
+			Move to GitHub
+										]]></codeSamples>
+				</option>
+				<option name="dragAndDropMode" type="enumeration" defValue="default">
+					<choices>
+						<choice name="default" type="string">
+							<description>Performs "copy" when holding the Ctrl key, otherwise "move" is performed.</description>
+						</choice>
+						<choice name="copy" type="string">
+							<description>Makes a copy of the dragged node at the drop location.</description>
+						</choice>
+						<choice name="move" type="string">
+							<description>Moves the dragged node at the drop location.</description>
+						</choice>
+					</choices>
+					<description>Gets the drag and drop mode.</description>
+					<codeSamples>
+						<![CDATA[
+			Move to GitHub
+										]]></codeSamples>
+				</option>
+				<option name="dragOpacity" type="number" defValue="0.75">
+					<description>Gets the opacity of the drag helper: 0 is fully transparent while 1 is fully opaque.</description>
+					<codeSamples>
+						<![CDATA[  
+			Move to GitHub
+										]]></codeSamples>
+				</option>
+				<option name="dragStartDelay" type="number" defValue="200">
+					<description>Gets the delay between mousedown and the start of the actual drag. Smaller values make the nodes<![CDATA[<br/>]]>									more sensitive to drag and may interfere with selection.</description>
+					<codeSamples>
+						<![CDATA[  
+			Move to GitHub										
+										]]></codeSamples>
+				</option>
+				<option name="expandDelay" type="number" defValue="1000">
+					<description>Gets the delay after hovering a parent node before expanding that node during drag with expandOnDragOver: true.</description>
+					<codeSamples>
+						<![CDATA[  
+				Move to GitHub
+										]]></codeSamples>
+				</option>
+				<option name="expandOnDragOver" type="bool" defValue="true">
+					<description>Gets whether when dragging over a collapsed node with children will trigger the node to expand.</description>
+					<codeSamples><![CDATA[  ]]></codeSamples>
+				</option>
+				<option name="helper" type="enumeration" defValue="default">
+					<choices>
+						<type name="function">
+							<description>A function that will return a DOMElement to use while dragging.</description>
+						</type>
+						<choice name="default" type="string">
+							<description>would render the default igTree helper.</description>
+						</choice>
+					</choices>
+					<description>Gets the type of helper to be rendered for the drag operation.</description>
+					<codeSamples>
+						<![CDATA[ 
+				Move to GitHub
+										]]></codeSamples>
+				</option>
+				<option name="invalidMoveToMarkup" type="string" defValue="&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;/span&gt;&lt;strong&gt;{0}&lt;/strong&gt;&lt;/p&gt;&lt;/div&gt;">
+					<description>Gets the HTML markup for the invalid helper.</description>
+					<codeSamples>
+						<![CDATA[  
+				Move to GitHub
+										]]></codeSamples>
+				</option>
+				<option name="moveAfterMarkup" type="string" defValue="&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;/span&gt;&lt;strong&gt;Move after&lt;/strong&gt; {0}&lt;/p&gt;&lt;/div&gt;">
+					<description>Gets the HTML markup for the "move after" helper.</description>
+					<codeSamples>
+						<![CDATA[  
+				Move to GitHub
+										]]></codeSamples>
+				</option>
+				<option name="moveBeforeMarkup" type="string" defValue="&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;/span&gt;&lt;strong&gt;Move before&lt;/strong&gt; {0}&lt;/p&gt;&lt;/div&gt;">
+					<description>Gets the HTML markup for the "move before" helper.</description>
+					<codeSamples>
+						<![CDATA[  
+				Move to GitHub
+										]]></codeSamples>
+				</option>
+				<option name="moveBetweenMarkup" type="string" defValue="&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;/span&gt;&lt;strong&gt;Move between&lt;/strong&gt; {0} and {1}&lt;/p&gt;&lt;/div&gt;">
+					<description>Gets the HTML markup for the "move between" helper.</description>
+					<codeSamples>
+						<![CDATA[ 
+				Move to GitHub
+										]]></codeSamples>
+				</option>
+				<option name="moveToMarkup" type="string" defValue="&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;/span&gt;&lt;strong&gt;Move to&lt;/strong&gt; {0}&lt;/p&gt;&lt;/div&gt;">
+					<description>Gets the HTML markup for the "move to" helper.</description>
+					<codeSamples>
+						<![CDATA[  
+				Move to GitHub
+										]]></codeSamples>
+				</option>
+				<option name="revert" type="bool" defValue="true">
+					<description>Gets whether the helper would revert to its original position upon an invalid drop.</description>
+					<codeSamples>
+						<![CDATA[  
+				Move to GitHub
+										]]></codeSamples>
+				</option>
+				<option name="revertDuration" type="number" defValue="500">
+					<description>Gets the duration of the revert animation.</description>
+					<codeSamples><![CDATA[  
+				Move to GitHub
+										]]></codeSamples>
+				</option>
+				<option name="zIndex" type="number" defValue="10">
+					<description>Gets the z-index that would be set for the drag helper.</description>
+					<codeSamples>
+						<![CDATA[  
+				Move to GitHub
+										]]></codeSamples>
+				</option>
+			</children>
+		</option>
+		<option name="height" type="enumeration" defValue="null">
+			<choices>
+				<type name="string">
+					<description>The widget height can be set in pixels (px) and percentage (%).</description>
+				</type>
+				<type name="number">
+					<description>The widget height can be set as a number in pixels.</description>
+				</type>
+				<choice name="null" type="object">
+					<description>No height will be applied to the container and it will be rendered default for the browser rendering engine.</description>
+				</choice>
+			</choices>
+			<description>Gets/Sets how the height of of the control container.</description>
+			<codeSamples>
+				<![CDATA[ 
+				Move to GitHub
+				]]></codeSamples>
+		</option>
+		<option name="hotTracking" type="bool" defValue="true">
+			<description>Gets/Sets whether nodes are hoverable. Setting this option to false would make the tree to not apply hover styles on the nodes when they are hovered.</description>
+			<codeSamples>
+				<![CDATA[ 
+				Move to GitHub
+			]]></codeSamples>
+		</option>
+		<option name="initialExpandDepth" type="number" defValue="-1">
+			<description>Gets the initial depth the igTree is going to be expanded to upon initial render.</description>
+			<codeSamples>
+				<![CDATA[ 
+				Move to GitHub
+			 ]]></codeSamples>
+		</option>
+		<option name="leafNodeImageClass" type="enumeration" defValue="null">
+			<choices>
+				<type name="string">
+					<description>Specified class with a CSS sprite that would be rendered for each node that has no children (If you define both leafNodeImageUrl and leafNodeImageClass the leafNodeImageUrl would take priority).</description>
+				</type>
+				<choice name="null" type="object">
+					<description>
+					</description>
+				</choice>
+			</choices>
+			<description>Gets/Sets the CSS class applied to all leaf nodes.</description>
+			<codeSamples>
+				<![CDATA[ 
+				Move to GitHub
+	]]></codeSamples>
+		</option>
+		<option name="leafNodeImageTooltip" type="enumeration" defValue="null">
+			<choices>
+				<type name="string">
+					<description>Specified a tooltip that would be rendered for each node that has no children.</description>
+				</type>
+				<choice name="null" type="object">
+					<description>
+					</description>
+				</choice>
+			</choices>
+			<description>Gets/Sets the tooltip applied to all leaf node images.</description>
+			<codeSamples>
+				<![CDATA[ 
+				Move to GitHub
+ ]]></codeSamples>
+		</option>
+		<option name="leafNodeImageUrl" type="enumeration" defValue="null">
+			<choices>
+				<type name="string">
+					<description>Image with the specified URL will be rendered for each node that has no children (If you define both leafNodeImageUrl and leafNodeImageClass the leafNodeImageUrl would take priority).</description>
+				</type>
+				<choice name="null" type="object">
+					<description>
+					</description>
+				</choice>
+			</choices>
+			<description>Gets/Sets the image url applied to all leaf nodes.</description>
+			<codeSamples>
+				<![CDATA[
+				Move to GitHub
+	]]></codeSamples>
+		</option>
+		<option name="loadOnDemand" type="bool" defValue="false">
+			<description>Gets whether all the data would be bound initially or each child collection would be bound upon expand.</description>
+			<codeSamples>
+				<![CDATA[ 
+				Move to GitHub
+	 ]]></codeSamples>
+		</option>
+		<option name="parentNodeImageClass" type="enumeration" defValue="null">
+			<choices>
+				<type name="string">
+					<description>Specified class with a CSS sprite that would be rendered for each node that has children (If you define both parentNodeImageUrl and parentNodeImageClass the parentNodeImageUrl would take priority).</description>
+				</type>
+				<choice name="null" type="object">
+					<description>
+					</description>
+				</choice>
+			</choices>
+			<description>Gets/Sets the CSS class applied to all parent nodes.</description>
+			<codeSamples>
+				<![CDATA[ 
+				Move to GitHub
+	]]></codeSamples>
+		</option>
+		<option name="parentNodeImageTooltip" type="enumeration" defValue="null">
+			<choices>
+				<type name="string">
+					<description>Specified a tooltip that would be rendered for each node that has children.</description>
+				</type>
+				<choice name="null" type="object">
+					<description>
+					</description>
+				</choice>
+			</choices>
+			<description>Gets/Sets the tooltip applied to all parent node images.</description>
+			<codeSamples>
+				<![CDATA[ 
+				Move to GitHub
+	]]></codeSamples>
+		</option>
+		<option name="parentNodeImageUrl" type="enumeration" defValue="null">
+			<choices>
+				<type name="string">
+					<description>Image with the specified URL will be rendered for each node that has children (If you define both parentNodeImageUrl and parentNodeImageClass the parentNodeImageUrl would take priority).</description>
+				</type>
+				<choice name="null" type="object">
+					<description>
+					</description>
+				</choice>
+			</choices>
+			<description>Gets/Set the image url applied to all parent nodes.</description>
+			<codeSamples>
+				<![CDATA[ 
+				Move to GitHub
+	]]></codeSamples>
+		</option>
+		<option name="pathSeparator" type="string" defValue="_">
+			<description>Gets the node data-path attribute separator character.</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+		</option>
+		<option name="requestType" type="string" defValue="GET">
+			<description>Gets the HTTP verb used for remote requests. Specifies the HTTP verb to be used to issue the requests to the dataSourceUrl.</description>
+			<codeSamples>
+				<![CDATA[ 
+				Move to GitHub
+		 ]]></codeSamples>
+		</option>
+		<option name="responseContentType" type="string" defValue="null">
+			<description>Gets the type of the content in a remote data source response. Content type of the response from the dataSourceUrl. See <![CDATA[<a href="http://api.jquery.com/jQuery.ajax/" target="_blank">http://api.jquery.com/jQuery.ajax/</a>]]> =&amp;gt; contentType.</description>
+			<codeSamples>
+				<![CDATA[ 
+				Move to GitHub
+ ]]></codeSamples>
+		</option>
+		<option name="responseDataKey" type="enumeration" defValue="null">
+			<choices>
+				<type name="string">
+					<description>Specifies the name of the property in which data records are held if the response is wrapped.</description>
+				</type>
+				<choice name="null" type="object">
+					<description>
+					</description>
+				</choice>
+			</choices>
+			<description>Gets the JSON key at which a remote data source will write the data. Delegates the value to $.ig.DataSource.settings.responseDataKey. Please refer to the documentation of $.ig.DataSource.settings.responseDataKey.</description>
+			<codeSamples>
+				<![CDATA[ 
+				Move to GitHub
+			]]></codeSamples>
+		</option>
+		<option name="responseDataType" type="enumeration" defValue="null">
+			<choices>
+				<type name="string">
+					<description>Response type when a URL is set as the data source. See <![CDATA[<a href="http://api.jquery.com/jQuery.ajax/" target="_blank">http://api.jquery.com/jQuery.ajax/</a>]]> =&amp;gt; dataType .</description>
+				</type>
+				<choice name="null" type="object">
+					<description>
+					</description>
+				</choice>
+			</choices>
+			<description>Gets the data type of the remote data source response. Delegates the value to $.ig.DataSource.settings.responseDataType. Please refer to the documentation of $.ig.DataSource.settings.responseDataType.</description>
+			<codeSamples>
+				<![CDATA[ 
+				Move to GitHub
+			]]></codeSamples>
+		</option>
+		<option name="singleBranchExpand" type="bool" defValue="false">
+			<description>Gets/Sets one or more branches to be expanded at a time. If set to true then only one branch at each level of the tree can be expanded at a time. Otherwise multiple branches can be expanded at a time.</description>
+			<codeSamples>
+				<![CDATA[ 
+				Move to GitHub
+			]]></codeSamples>
+		</option>
+		<option name="updateUrl" type="string" defValue="null">
+			<description>Gets the URL to which updating requests will be made.</description>
+			<codeSamples>
+				<![CDATA[ 
+			Move to GitHub
+]]></codeSamples>
+		</option>
+		<option name="width" type="enumeration" defValue="null">
+			<choices>
+				<type name="string">
+					<description>The widget width can be set in pixels (px) and percentage (%).</description>
+				</type>
+				<type name="number">
+					<description>The widget width can be set as a number in pixels.</description>
+				</type>
+				<choice name="null" type="object">
+					<description>No width will be applied to the container and it will be rendered by default for the browser rendering engine.</description>
+				</choice>
+			</choices>
+			<description>Gets/Sets the width of the control container.</description>
+			<codeSamples>
+				<![CDATA[ 
+			Move to GitHub
+			 ]]></codeSamples>
+		</option>
+	</options>
+	<events>
+		<event name="dataBinding" cancel="false">
+			<description>Fired before databinding is performed.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the tree performing databinding.</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+		</event>
+		<event name="dataBound" cancel="false">
+			<description>Fired after databinding is finished.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the tree performing the databinding.<![CDATA[<br/>]]>				Use ui.dataView to get a reference to the data the tree has been databound to.</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+		</event>
+		<event name="drag" cancel="true">
+			<description>Fired on node drag.<![CDATA[<br/>]]>				Use ui.binding to gets a reference to the binding object for the level at which the dragged node is located.<![CDATA[<br/>]]>				Use ui.data	to get a reference to the node data.<![CDATA[<br/>]]>				Use ui.element to get a reference to the node element.<![CDATA[<br/>]]>				Use ui.helper to get a reference to the helper.<![CDATA[<br/>]]>				Use ui.offset to get a reference to the offset.<![CDATA[<br/>]]>				Use ui.orginalPosition to get a reference to the original position of the draggable element (the node).<![CDATA[<br/>]]>				Use ui.path	to get the node data-path attribute.<![CDATA[<br/>]]>				Use ui.position to get a reference to the current position of the draggable element.</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+		</event>
+		<event name="dragStart" cancel="true">
+			<description>Fired on node drag start.<![CDATA[<br/>]]>				Use ui.binding to gets a reference to the bindings object for the level at which the dragged node is located.<![CDATA[<br/>]]>				Use ui.data	to get a reference to the node data.<![CDATA[<br/>]]>				Use ui.element to get a reference to the node element.<![CDATA[<br/>]]>				Use ui.helper to get a reference to the helper.<![CDATA[<br/>]]>				Use ui.offset to get a reference to the offset.<![CDATA[<br/>]]>				Use ui.orginalPosition to get a reference to the original position of the draggable element (the node).<![CDATA[<br/>]]>				Use ui.path	to get the node data-path attrubte.<![CDATA[<br/>]]>				Use ui.position to get a reference to the current position of the draggable element.</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+		</event>
+		<event name="dragStop" cancel="false">
+			<description>Fired after a drag operation has completed.<![CDATA[<br/>]]>				Use ui.helper to get a reference to the helper.<![CDATA[<br/>]]>				Use ui.offset to get a reference to the offset.<![CDATA[<br/>]]>				Use ui.orginalPosition to get a reference to the original position of the draggable element (the node).<![CDATA[<br/>]]>				Use ui.position to get a reference to the current position of the draggable element.</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+		</event>
+		<event name="nodeCheckstateChanged" cancel="false">
+			<description>Fired after the checkstate of a node is changed.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the tree.<![CDATA[<br/>]]>				Use ui.node to get a reference to the node object the checkbox of which is being interacted with.<![CDATA[<br/>]]>				Use ui.newState to get the new state that is already applied to the checkbox.<![CDATA[<br/>]]>				Use ui.newCheckedNodes to get the collection of all checked nodes.<![CDATA[<br/>]]>				Use ui.newPartiallyCheckedNodes to get the collection of all partially checked nodes.</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+		</event>
+		<event name="nodeCheckstateChanging" cancel="true">
+			<description>Fired before the checkbox state of a node is changed.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the tree.<![CDATA[<br/>]]>				Use ui.node to get a reference to the node object the checkbox of which is being interacted with.<![CDATA[<br/>]]>				Use ui.currentState to get the current state of the checkbox.<![CDATA[<br/>]]>				Use ui.newState to get the new state that is going to be applied to the checkbox.<![CDATA[<br/>]]>				Use ui.currentCheckedNodes to get the collection of all checked nodes before the new state is applied.</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+		</event>
+		<event name="nodeClick" cancel="false">
+			<description>Fired on node click.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the tree.<![CDATA[<br/>]]>				Use ui.node to get a reference to the node object being clicked.</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+		</event>
+		<event name="nodeCollapsed" cancel="false">
+			<description>Fired after a node is collapsed.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the tree.<![CDATA[<br/>]]>				Use ui.node to get a reference to the collapsed node object.</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+		</event>
+		<event name="nodeCollapsing" cancel="true">
+			<description>Fired before a node is collapsed.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the tree.<![CDATA[<br/>]]>				Use ui.node to get a reference to the node object about to collapse.</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+		</event>
+		<event name="nodeDoubleClick" cancel="false">
+			<description>Fired on node double click.<![CDATA[<br/>]]>				Use ui.path to get the data-path attribute of the double clicked node.<![CDATA[<br/>]]>				Use ui.element to get a reference to the jQuery element of the double clicked node.<![CDATA[<br/>]]>				Use ui.data to get the node data.<![CDATA[<br/>]]>				Use ui.binding to get a reference to the bindings object for the level at which the double clicked node is located.</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+		</event>
+		<event name="nodeDropped" cancel="false">
+			<description>Fired after a node is dropped.<![CDATA[<br/>]]>				Use ui.binding to gets a reference to the binding object for the level at which the target node is located.<![CDATA[<br/>]]>				Use ui.data	to get a reference to the target node data.<![CDATA[<br/>]]>				Use ui.draggable to get a reference to the draggable element (the node).<![CDATA[<br/>]]>				Use ui.element to get a reference to the element.<![CDATA[<br/>]]>				Use ui.helper to get a reference to the helper.<![CDATA[<br/>]]>				Use ui.offset to get a reference to the offset.<![CDATA[<br/>]]>				Use ui.path	to get the target node data-path attribute.<![CDATA[<br/>]]>				Use ui.position to get a reference to the current position of the draggable element.</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+		</event>
+		<event name="nodeDropping" cancel="true">
+			<description>Fired before a node is dropped.<![CDATA[<br/>]]>				Use ui.binding to gets a reference to the binding object for the level at which the target node is located.<![CDATA[<br/>]]>				Use ui.data	to get a reference to the target node data.<![CDATA[<br/>]]>				Use ui.draggable to get a reference to the draggable element (the node).<![CDATA[<br/>]]>				Use ui.element to get a reference to the node element.<![CDATA[<br/>]]>				Use ui.helper to get a reference to the helper.<![CDATA[<br/>]]>				Use ui.offset to get a reference to the offset.<![CDATA[<br/>]]>				Use ui.path	to get the target node data-path attribute.<![CDATA[<br/>]]>				Use ui.position to get a reference to the current position of the draggable element.</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+		</event>
+		<event name="nodeExpanded" cancel="false">
+			<description>Fired after a node is expanded.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the tree.<![CDATA[<br/>]]>				Use ui.node to get a reference to the expanded node object.</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+		</event>
+		<event name="nodeExpanding" cancel="true">
+			<description>Fired before a node is expanded.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the tree.<![CDATA[<br/>]]>				Use ui.node to get a reference to the node object about to expand.</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+		</event>
+		<event name="nodePopulated" cancel="false">
+			<description>Fired after the children of a node are populated in the case of load on demand.<![CDATA[<br/>]]>				Use ui.path to get the data-path atrribute of the populated node.<![CDATA[<br/>]]>				Use ui.element to get a reference to the jQuery element of the populated node.<![CDATA[<br/>]]>				Use ui.data to get the node data.<![CDATA[<br/>]]>				Use ui.binding to get a reference to the bindings object for the level at which the populated node is located.</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+		</event>
+		<event name="nodePopulating" cancel="true">
+			<description>Fired before the children of a node are populated in the case of load on demand.<![CDATA[<br/>]]>				Use ui.path to get the data-path attribute of the node being populated.<![CDATA[<br/>]]>				Use ui.element to get a reference to the jQuery element of the node being populated.<![CDATA[<br/>]]>				Use ui.data to get the node data.<![CDATA[<br/>]]>				Use ui.binding to get a reference to the bindings object for the level at which the populating node is located.</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+		</event>
+		<event name="rendered" cancel="false">
+			<description>Fired after rendering of the tree has finished.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the tree.</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+		</event>
+		<event name="rendering" cancel="false">
+			<description>Fired before rendering of the tree begins.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the tree performing rendering.<![CDATA[<br/>]]>				Use ui.dataView to get a reference to the data the tree is going to render.</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+		</event>
+		<event name="selectionChanged" cancel="false">
+			<description>Fired after a new node is selected.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the tree.<![CDATA[<br/>]]>				Use ui.selectedNodes to get a reference to the selected nodes.<![CDATA[<br/>]]>				Use ui.newNodes to get a reference to the newly added nodes to the selection.</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+		</event>
+		<event name="selectionChanging" cancel="true">
+			<description>Fired before a new node is selected.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the tree.<![CDATA[<br/>]]>				Use ui.selectedNodes to get a reference to currently selected nodes.<![CDATA[<br/>]]>				Use ui.newNodes to get a reference to the new nodes getting selected.</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+		</event>
+	</events>
+	<classes>
+		<class name="checkbox" value="ui-state-default ui-corner-all ui-igcheckbox-normal">Classes applied to the checkbox container.</class>
+		<class name="checkboxOff" value="ui-icon ui-icon-check ui-igcheckbox-normal-off">Classes defining the unchecked state of the checkbox.</class>
+		<class name="checkboxOn" value="ui-icon ui-icon-check ui-igcheckbox-normal-on">Classes defining the checked state of the checkbox.</class>
+		<class name="checkboxPartial" value="ui-icon ui-icon-check ui-state-disabled ui-igcheckbox-normal-on">Classes defining the partially checked state of the checkbox.</class>
+		<class name="collapseIcon" value="ui-icon ui-icon-triangle-1-s">Classes defining the css sprite icon for collapsed node.</class>
+		<class name="copyMarkupIcon" value="ui-icon ui-icon-plus">Classes defining the copy drop indicator icon.</class>
+		<class name="dropIndicator" value="ui-widget ui-igtree-dropindicator ui-state-highlight ui-corner-all">Classes applied to the drop indicator container.</class>
+		<class name="expandIcon" value="ui-icon ui-icon-triangle-1-e">Classes defining the css sprite icon for expanded node.</class>
+		<class name="insertLine" value="ui-state-default ui-igtree-insertline">Classes applied to the insert line container.</class>
+		<class name="invalidDropIndicator" value="ui-widget ui-igtree-dropindicator ui-state-error ui-corner-all">Classes applied to the invalid drop indicator container.</class>
+		<class name="invalidMoveMarkupIcon" value="ui-icon ui-icon-cancel">Classes defining the invalid move to drop indicator icon.</class>
+		<class name="moveMarkupIcon" value="ui-icon ui-icon-arrowthick-1-e">Classes defining the move to drop indicator icon.</class>
+		<class name="nodeActive" value="ui-state-focus">Class defining the focus state style of the node.</class>
+		<class name="nodeAnchor" value="ui-corner-all">Classes applied to the node anchor.</class>
+		<class name="nodeExpander" value="ui-igtree-expander">Class applied to the expand/collapse node container.</class>
+		<class name="nodeHightlight" value="ui-state-highlight">Class defining the highlight state style of the node.</class>
+		<class name="nodeHovered" value="ui-state-hover">Class defining the hover state style of the node.</class>
+		<class name="nodeNoChildren" value="ui-igtree-node-nochildren">Class applied nodes that have no children and thus no expander image.</class>
+		<class name="nodeNormal" value="ui-state-default">Class defining the default state style of the node.</class>
+		<class name="nodeSelected" value="ui-state-active">Class defining the selected state style of the node.</class>
+		<class name="parentNode" value="ui-igtree-parentnode">Class applied to nodes that have children.</class>
+		<class name="tree" value="ui-widget ui-igtree">Classes applied to the top container element.</class>
+		<class name="treeCollection" value="ui-igtree-collection">Class applied to the node collection element.</class>
+		<class name="treeNode" value="ui-igtree-node">Class applied to every node element in the tree.</class>
+		<class name="treeRoot" value="ui-igtree-root ui-widget-content">Class applied to the root ul element in the tree.</class>
+		<class name="treeRootNode" value="ui-igtree-noderoot">Class applied to every node element that is a root node in the tree.</class>
+	</classes>
+	<methods>
+		<method name="addNode">
+			<description>Adds a new array of nodes to the tree. New nodes are appended to the root or to a specified parent node, at a specified index.</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+			<param name="node" type="object" optional="false">				Specifies the data used to create the new nodeс.</param>
+			<param name="parent" type="object" optional="true">				Specifies the element of the parent node the nodes are to be appended to.</param>
+			<param name="nodeIndex" type="number" optional="true">				Specifies the index at which the nodes to be inserted.</param>
+		</method>
+		<method name="applyChangesToNode">
+			<description>Performs a UI update on the provided node element with the provided data.</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+			<param name="element" type="object" optional="false">				Specifies the node to be updated.</param>
+			<param name="data" type="object" optional="false">Specifies the new data item the node would update according to.</param>
+		</method>
+		<method name="checkedNodes">
+			<description>Retrieves all the node objects for the nodes that have their checkboxes checked.</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+			<returns returnType="array">				Returns an array of node objects for all the checked nodes.</returns>
+		</method>
+		<method name="checkState">
+			<description>Returns the specified node checkstate.</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+			<param name="node" type="object" optional="false">				Specifies the node element.</param>
+			<returns returnType="string">				The checkbox state of the node. "on" if checked, "partial" if partially checked, "off" if unchecked.</returns>
+		</method>
+		<method name="children">
+			<description>Retrieves a node object collection of the immediate children of the provided node element.</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+			<param name="parent" type="object" optional="false">				Specifies the node element.</param>
+			<returns returnType="array">				Node Object description: { path: "node_path", element: jQuery LI Element, data: data, binding: binding }.</returns>
+		</method>
+		<method name="childrenByPath">
+			<description>Retrieves a node object collection of the immediate children of the node with the provided path.</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+			<param name="path" type="string" optional="false">				Specifies the path of the node the children of which are to be retrieved.</param>
+			<returns returnType="array">				Node Object description: { path: "node_path", element: jQuery LI Element, data: data, binding: binding }.</returns>
+		</method>
+		<method name="clearSelection">
+			<description>Deselects all the selected nodes.</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+		</method>
+		<method name="collapse">
+			<description>Collapses the specified node.</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+			<param name="node" type="object" optional="false">				Specifies the node element to collapse.</param>
+		</method>
+		<method name="dataBind">
+			<description>Performs databinding on the igTree.</description>
+			<codeSamples><![CDATA[]]></codeSamples>
+		</method>
+		<method name="deselect">
+			<description>Deselects the specified node.</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+			<param name="node" type="object" optional="false">				Specifies the node element to be deselected.</param>
+		</method>
+		<method name="destroy">
+			<description>Destructor for the igTree widget.</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+		</method>
+		<method name="expand">
+			<description>Expands the specified node.</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+			<param name="node" type="object" optional="false">				Specifies the node element to expand.</param>
+		</method>
+		<method name="expandToNode">
+			<description>Expands the tree down to the specified node and selects the node if specified.</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+			<param name="node" type="object" optional="false">				Specifies the node element down to which the tree would be expanded.</param>
+			<param name="toSelect" type="bool" optional="true">				Specifies the whether to select the node after expanding to it.</param>
+		</method>
+		<method name="findImmediateNodesByText">
+			<description>Retrieves all node objects for the immediate children of the specified parent with the specified text (case sensitive).</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+			<param name="text" type="string" optional="false">				The text to search for.</param>
+			<param name="parent" type="object" optional="true">				The node element the children of which would be searched.</param>
+			<returns returnType="array">				Node Object description: { path: "node_path", element: jQuery LI Element, data: data, binding: binding }.</returns>
+		</method>
+		<method name="findNodesByText">
+			<description>Retrieves all node objects with the specified text (case sensitive).</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+			<param name="text" type="string" optional="false">				The text to search for.</param>
+			<param name="parent" type="object" optional="true">				The node element to start the search from. If not specified then search would start from the root of the tree.</param>
+			<returns returnType="array">				Node Object description: { path: "node_path", element: jQuery LI Element, data: data, binding: binding }.</returns>
+		</method>
+		<method name="isChecked">
+			<description>Returns true if the provided node element has its checkbox checkstate checked and false otherwise.</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+			<param name="node" type="object" optional="false">				Specifies the node element.</param>
+			<returns returnType="bool">				True if the node is checked, false otherwise.</returns>
+		</method>
+		<method name="isExpanded">
+			<description>Returns true if the provided node element is expanded and false otherwise.</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+			<param name="node" type="object" optional="false">				Specifies the node element.</param>
+			<returns returnType="bool">				True if the node is selected, false otherwise.</returns>
+		</method>
+		<method name="isSelected">
+			<description>Returns true if the provided node element is selected and false otherwise.</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+			<param name="node" type="object" optional="false">				Specifies the node element.</param>
+			<returns returnType="bool">				True if the node is selected, false otherwise.</returns>
+		</method>
+		<method name="nodeByIndex">
+			<description>Retrieves the n-th jQuery node element child of the specified parent.</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+			<param name="index" type="number" optional="false">				Specifies the index the node at which to be retrieved.</param>
+			<param name="parent" type="object" optional="true">				The parent node element to start the search from.</param>
+			<returns returnType="object">				The node element at the specified index.</returns>
+		</method>
+		<method name="nodeByPath">
+			<description>Retrieves the jQuery element of the node with the specified path.</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+			<param name="nodePath" type="string" optional="false">				Specifies the path to the required node.</param>
+			<returns returnType="object">				Returns the jQuery selected node element with the specified path. The length property would be 0 if node isn't found.</returns>
+		</method>
+		<method name="nodeDataFor">
+			<description>Returns the data for the node with specified path.</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+			<param name="path" type="string" optional="false">				Specifies the node path for which the data is returned.</param>
+			<returns returnType="object">				The JSON object holding the node data.</returns>
+		</method>
+		<method name="nodeFromElement">
+			<description>Retrieves a node object for the specified node element.</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+			<param name="element" type="object" optional="false">				Specifies the node element.</param>
+			<returns returnType="object">				Node Object description: { path: "node_path", element: jQuery LI Element, data: data, binding: binding }.</returns>
+		</method>
+		<method name="nodesByValue">
+			<description>Retrieves the jQuery element of the node with the specified value.</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+			<param name="value" type="string" optional="false">				Specifies the value of the required node.</param>
+			<returns returnType="object">				Returns the jQuery object of the node element with the specified value. The length property would be 0 if node isn't found.</returns>
+		</method>
+		<method name="parentNode">
+			<description>Retrieves the parent node element of the specified node element.</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+			<param name="node" type="object" optional="false">				Specifies the jQuery selected node element to collapse.</param>
+			<returns returnType="object">				Returns the parent node element, null if the node provided as parameter is a root level node.</returns>
+		</method>
+		<method name="partiallyCheckedNodes">
+			<description>Retrieves all the node objects for the nodes that have their checkboxes partially checked.</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+			<returns returnType="array">				Returns an array of node objects of all the partially checked nodes.</returns>
+		</method>
+		<method name="removeAt">
+			<description>Removes the node with with the specified path and all of its children.</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+			<param name="path" type="string" optional="false">				Specifies the path of the node to be removed.</param>
+		</method>
+		<method name="removeNodesByValue">
+			<description>Removing all the nodes with the specified value.</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+			<param name="value" type="string" optional="false">				Specifies the value of the nodes to be removed.</param>
+		</method>
+		<method name="select">
+			<description>Selects a node.</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+			<param name="node" type="object" optional="false">				Specifies the node element to be selected.</param>
+			<param name="event" type="object" optional="true">				Indicates the browser event which triggered this action, if this is not an API call.</param>
+		</method>
+		<method name="selectedNode">
+			<description>Retrieves the node object for the selected node.</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+			<returns returnType="object">				Node Object description: { path: "node_path", element: jQuery LI Element, data: data, binding: binding }.</returns>
+		</method>
+		<method name="toggle">
+			<description>Toggles the collapse/expand state for the specified node.</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+			<param name="node" type="object" optional="false">				Specifies the node element the checkbox of which would be toggled.</param>
+			<param name="event" type="object" optional="true">				Indicates the browser event which triggered this action, if this is not an API call.</param>
+		</method>
+		<method name="toggleCheckstate">
+			<description>Toggles the checkstate of a node if checkboxMode is not set to off, otherwise does nothing.</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+			<param name="node" type="object" optional="false">				Specifies the node element the checkbox of which would be toggled.</param>
+			<param name="event" type="object" optional="true">				Indicates the browser event which triggered this action, if this is not an API call.</param>
+		</method>
+		<method name="transactionLog">
+			<description>Returns the transaction log stack.</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+			<returns returnType="array">				The transaction log stack.</returns>
+		</method>
+		<method name="uncheckedNodes">
+			<description>Retrieves all the node objects for the nodes that have their checkboxes unchecked.</description>
+			<codeSamples><![CDATA[Move to GitHub]]></codeSamples>
+			<returns returnType="array">				Returns an array of node objects for all the unchecked nodes.</returns>
+		</method>
+	</methods>
+</widget>

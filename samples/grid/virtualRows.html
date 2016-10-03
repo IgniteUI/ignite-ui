@@ -1,0 +1,382 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+	<head>
+		<script>
+			
+		//	window.addEventListener("MozAfterPaint", flickerFix, false);
+			
+		//	var drawing = true;
+			
+		//	function flickerFix(e)
+		//	{
+		//		drawing = true;
+		//	}
+	
+			var virtualizationMode = 0; // 0 - real time , 1 - defer (reload on mouse up )
+			var rowHeight=20;
+			var totalRows=10000;
+			var totalColumns=50;
+			var gridHeight=500;
+			var gridWidth=500;
+			var fixedColWidth=100;
+			
+			var scrollbarWidth = 17;
+			
+			var totalWidth=0;
+			
+			var virtualBufferCoef=1; // will build DOM for twice as much elements as it can display
+			var virtualBufferColumnCoef = 1;
+			
+			var oldScrollTop  = 0; // Firefox flickering fix
+			var oldScrollLeft = 0; // Firefox flickering fix 
+			
+			var input = document.createElement("input");
+			input.id = "inputEditor";
+			input.style.height=rowHeight+"px";
+			input.style.width = fixedColWidth + "px";
+			input.style.border = "solid 1px #aa0000";
+			input.style.paddingLeft = "0px";
+			input.style.paddingTop = "0px";
+			input.style.paddingBottom = "0px";
+			input.style.paddingRight = "0px";
+			input.style.margin = "0px";
+			input.style.visibility="hidden";
+			input.style.position="absolute";
+			input.onkeydown = onEndEdit;
+			var currentCell;
+			
+			var columnWidths;
+			var data;
+			var bgcolors;
+			
+			var domTds;
+			var domScrollContainer;
+			var domHorizontalScrollContainer;
+			var domDisplayContainer;
+			var virtualBufferRows;
+			var virtualBufferFirstRow;
+			var virtualBufferFirstColumn;
+			var virtualBufferColumns;
+			var reloadTimeout=null;
+			
+			function populateData() {
+				var value=1;
+				data=new Array();
+				bgcolors=new Array();
+				columnWidths=new Array();
+				for(var i=0;i<totalColumns;i++) {
+					columnWidths[i]=fixedColWidth;
+					totalWidth += fixedColWidth;
+				}
+				
+				for(var i=0;i<totalRows;i++) {
+					data[i]=new Array();
+					bgcolors[i]=new Array();
+					for(var j=0;j<totalColumns;j++) {
+						value++;
+						data[i][j]=value;
+						bgcolors[i][j]=(value%2)?"#ff6600":"00ff00";
+					}
+				}
+			}
+			
+			function reload() {
+			
+			//	if (drawing)
+			//	{
+				
+				var txtNode;
+				for(i=0;i<virtualBufferRows;i++) {
+				//	for(j=0;j<totalColumns;j++) {
+					for(j=0;j<virtualBufferColumns;j++) {
+						//domTds[i][j].innerHTML=""+data[virtualBufferFirstRow+i][virtualBufferFirstColumn+j];
+				//		domTds[i][j].removeChild(domTds[i][j].childNodes[0]);
+						if (virtualBufferFirstColumn == 0 && j==0)
+						{
+							domTds[i][j].removeChild(domTds[i][j].childNodes[0]);
+							txtNode=document.createTextNode("Row " + (virtualBufferFirstRow+i));
+							domTds[i][j].style.backgroundColor = "#000000";
+							domTds[i][j].style.color="#ffffff";
+							domTds[i][j].appendChild(txtNode);
+						} else
+						{
+							//txtNode=document.createTextNode(data[virtualBufferFirstRow+i][virtualBufferFirstColumn+j]);
+							domTds[i][j].style.color="#000000";
+							domTds[i][j].style.backgroundColor = "#ffffff";
+							domTds[i][j].innerHTML = data[virtualBufferFirstRow+i][virtualBufferFirstColumn+j];
+						}
+						//domTds[i][j].appendChild(txtNode);
+						
+						
+					//	domTds[i][j].style.backgroundColor=bgcolors[virtualBufferFirstRow+i][virtualBufferFirstColumn+j];
+					//	domTds[i][j].style.color="#ffffff";
+						//domTds[i][j].style.backgroundColor = "#ffffff";
+						domTds[i][j].style.border = "1px dotted #cccccc";
+						
+						if (i==0)
+						{
+							domTds[i][j].style.backgroundImage = "url('http://samples.infragistics.com/2010.2/WebFeatureBrowser/Styles/Windows7/images/ig_datagridheader.gif')";
+							domTds[i][j].innerHTML = "Col " + (virtualBufferFirstColumn+j);
+						}
+						
+						domTds[i][j].onmouseup = onEditCell;
+						domTds[i][j].i = i;
+						domTds[i][j].j = j;
+						domTds[i][j].datai = virtualBufferFirstRow+i;
+						domTds[i][j].dataj = virtualBufferFirstColumn+j;
+					}
+				}
+				//reloadTimeout=null;
+				
+			//	drawing=false;
+			//	}
+			}
+			
+			function onScroll() {
+				hideIndicator();
+				//debug(domScrollContainer.scrollTop+" of "+(domScrollContainer.scrollHeight-domScrollContainer.offsetHeight));
+				virtualBufferFirstRow=Math.round(domScrollContainer.scrollTop*totalRows/(domScrollContainer.scrollHeight-domScrollContainer.offsetHeight));
+				if(virtualBufferFirstRow>totalRows-virtualBufferRows) virtualBufferFirstRow=totalRows-virtualBufferRows;
+				
+				if (Math.abs(domScrollContainer.scrollTop - oldScrollTop) < 5 && navigator.userAgent.indexOf("Firefox") != -1 && navigator.userAgent.indexOf("IE") == -1)
+					return;
+
+				reload();
+				oldScrollTop = domScrollContainer.scrollTop;
+				//if(reloadTimeout) clearInterval(reloadTimeout);
+				//reloadTimeout=setInterval(reload, 50);
+			}
+			
+			function onHorizontalScroll() {
+				hideIndicator();
+				virtualBufferFirstColumn=Math.round(domHorizontalScrollContainer.scrollLeft*totalColumns/(domHorizontalScrollContainer.scrollWidth-domHorizontalScrollContainer.offsetWidth));
+				if(virtualBufferFirstColumn>totalColumns-virtualBufferColumns) virtualBufferFirstColumn=totalColumns-virtualBufferColumns;
+				
+				if (Math.abs(domHorizontalScrollContainer.scrollLeft - oldScrollLeft) < 5 && navigator.userAgent.indexOf("Firefox") != -1 && navigator.userAgent.indexOf("IE") == -1)
+					return;
+				reload();
+				oldScrollLeft = domHorizontalScrollContainer.scrollLeft;
+			}
+			
+			function buildVirtualTableDOM() {
+				virtualBufferFirstRow=0;
+				virtualBufferFirstColumn=0;
+				virtualBufferRows=gridHeight/rowHeight*virtualBufferCoef;
+				virtualBufferColumns = gridWidth/fixedColWidth*virtualBufferColumnCoef;
+				domScrollContainer=document.getElementById("domScrollContainer");
+				domHorizontalScrollContainer = document.getElementById("domHorizontalScrollContainer");
+				domDisplayContainer=document.getElementById("domDisplayContainer");
+				var domScrollContainerInner=document.createElement("div");
+				// calculate sizes
+				domScrollContainerInner.style.width="1px";
+				domScrollContainerInner.style.height=""+(totalRows*rowHeight)+"px";
+				domScrollContainer.style.width=scrollbarWidth + "px";
+				domScrollContainer.style.height=""+gridHeight+"px";
+				
+				// setup horizontal virtual scrolling
+				if (totalWidth > gridWidth)
+				{
+					domHorizontalScrollContainer.style.height = scrollbarWidth + "px";
+					domHorizontalScrollContainer.style.width = (gridWidth) + "px";
+					domHorizontalScrollContainer.style.maxWidth = (gridWidth) + "px";
+					domHorizontalScrollContainer.style.overflow = "scroll";
+					var domHorizontalScrollContainerInner=document.createElement("div");
+					// calculate sizes
+					domHorizontalScrollContainerInner.style.height="1px";
+					domHorizontalScrollContainerInner.style.width=""+totalWidth+"px";
+					domHorizontalScrollContainer.appendChild(domHorizontalScrollContainerInner);
+				}
+				
+				domDisplayContainer.style.height=""+gridHeight+"px";
+				domDisplayContainer.style.width = "" + gridWidth + "px";
+				domDisplayContainer.style.maxWidth = "" + gridWidth + "px";
+				domDisplayContainer.style.maxHeight=""+gridHeight+"px";
+				domScrollContainer.style.maxHeight=""+gridHeight+"px";
+				domScrollContainer.style.overflow="scroll";
+				domDisplayContainer.style.overflow="hidden";
+				
+				domScrollContainer.appendChild(domScrollContainerInner);
+				var table=document.createElement("table");
+				table.cellPadding="0";
+				table.cellSpacing="0";
+				table.border="0";
+			
+				var gridContainer = document.getElementById("gridContainer");
+				gridContainer.style.borderRadius="5px;"
+				gridContainer.style.webkitBorderRadius="5px";
+				gridContainer.style.border="1px solid #000000";
+				gridContainer.style.padding="5px";
+				gridContainer.style.width= (gridWidth+20)+"px";
+				
+				table.style.width = "" + (virtualBufferColumns*fixedColWidth) + "px";
+				
+				var tbody=document.createElement("tbody");
+				table.appendChild(tbody);
+				
+				domDisplayContainer.appendChild(table);
+				
+				// create headers
+				var headersTable = document.createElement("table");
+				var headersTbody=document.createElement("tbody");
+				headersTable.appendChild(headersTbody);
+				//headersTable.style.overflow="auto";
+				var tr=document.createElement("tr");
+				headersTbody.appendChild(tr);
+				
+				// generate headers
+				//var headerUrl = "url('http://samples.infragistics.com/2010.2/WebFeatureBrowser/Styles/Windows7/images/ig_datagridheader.gif')";
+				var headers = document.getElementById("headers");
+				
+				for (var i=0; i<totalColumns;i++)
+				{
+					var td = document.createElement("td");
+					tr.appendChild(td);
+				//	td.style.backgroundImage = headerUrl;
+					td.innerHTML = "Col " + i;
+				}
+				headers.style.overflow ="auto";
+			//	headers.appendChild(headersTable);
+				
+				domTds=new Array();
+				for(var i=0;i<virtualBufferRows;i++) {
+					var tr=document.createElement("tr");
+					tbody.appendChild(tr);
+					domTds[i]=new Array();
+				//	for(var j=0;j<totalColumns;j++) {
+					for(var j=0;j<virtualBufferColumns;j++) {
+						domTds[i][j]=document.createElement("td");
+						tr.appendChild(domTds[i][j]);
+						domTds[i][j].width=columnWidths[j];
+						domTds[i][j].height=rowHeight;
+						domTds[i][j].style.fontSize="12px";
+						domTds[i][j].style.fontFamily = "Verdana";
+						domTds[i][j].innerHTML="-";
+					}
+				}
+				reload();
+				if (virtualizationMode == 0)
+				{
+					domScrollContainer.onscroll=onScroll;
+					domHorizontalScrollContainer.onscroll = onHorizontalScroll;
+				} else
+				{
+					domScrollContainer.onmouseup = onScroll;
+					domHorizontalScrollContainer.onmouseup = onHorizontalScroll;
+					
+					domScrollContainer.onmousedown = onShowIndicator;
+					domHorizontalScrollContainer.onmousedown = onShowIndicator;
+				}
+				
+			}
+			
+			function onShowIndicator()
+			{
+				domDisplayContainer.style.backgroundColor = "#cccccc";
+			}
+			
+			function hideIndicator()
+			{
+				domDisplayContainer.style.backgroundColor ="";
+				
+				input.style.visibility='hidden';
+			}
+			
+			function onEditCell(e)
+			{
+				// save data
+				if (currentCell && input.value != '')
+				{
+					data[currentCell.datai][currentCell.dataj] = input.value;
+					currentCell.innerHTML = input.value;
+					input.value='';
+				}
+						document.body.appendChild(input);
+				//alert("clicked cell at: "  + e.srcElement.x + " ; " + e.srcElement.y);
+				
+				// place editor on cell
+			//	alert(e.clientY + " ; " + e.clientX);
+				input.style.visibility='visible';
+				input.style.display='';
+				
+				var event;
+				
+				if (navigator.userAgent.indexOf("IE") != -1)
+					event = window.event.srcElement;
+				else if (navigator.userAgent.indexOf("Firefox"))
+					event = e.target;
+				else
+					event = e.srcElement;
+				
+				/*
+				if (!e.srcElement)
+					e.srcElement = e.target;
+					
+				if (!e.target && !e.srcElement)
+					e.srcElement = window.event.srcElement;
+				*/
+				
+				//alert(domTds[event.x][event.y].getBoundingClientRect().top);
+				
+				input.style.top = domTds[event.i][event.j].getBoundingClientRect().top+ "px";
+				input.style.left = domTds[event.i][event.j].getBoundingClientRect().left + "px";
+				
+				currentCell = domTds[event.i][event.j];
+				input.focus();
+			}
+			
+			function onEndEdit(e)
+			{
+				// save data
+				if (!e)
+					e = window.event;
+					
+				if (e.keyCode !=13)
+				return;
+				
+				if (currentCell && input.value != '')
+				{
+					data[currentCell.datai][currentCell.dataj] = input.value;
+					currentCell.innerHTML = input.value;
+					input.value='';
+				}
+						document.body.appendChild(input);
+				//alert("clicked cell at: "  + e.srcElement.x + " ; " + e.srcElement.y);
+				
+				// place editor on cell
+			//	alert(e.clientY + " ; " + e.clientX);
+				input.style.visibility='hidden';
+			}
+			
+			function debug(message) {
+				document.getElementById("status").innerHTML=message;
+			}
+			
+			window.onload=function() {
+				debug("Populating "+totalRows+" rows ...");
+				populateData();
+				debug("Building DOM ...");
+				buildVirtualTableDOM();
+				debug("Done.");
+			}
+		</script>
+	</head>
+	<body>
+		<div id="status"></div>
+		<div id="gridContainer">
+			<table border="0" cellspacing="0" cellpadding="0">
+			<tr>
+				<td><div id="headers"></div></td>
+				<td></td>
+			</tr>
+				<tr>
+					<td><div id="domDisplayContainer"></td>
+					<td><div id="domScrollContainer"></div></td>
+				</tr>
+				<tr>
+				<td><div id="domHorizontalScrollContainer"></div></td>
+				<td></td>
+				</tr>
+			</table>
+		</div>
+	</body>
+</html>

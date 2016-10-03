@@ -1,0 +1,129 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Infragistics jQuery igHierarchicalGrid XML Binding</title>
+    <script type="text/javascript" src="http://code.jquery.com/jquery-1.4.4.js"></script>
+    <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.2/jquery-ui.js"></script>
+
+    <script type="text/javascript" src="../../../Source/ClientUI/js/infragistics.loader.js"></script>
+    
+    <script type="text/javascript">
+        function loadXMLDoc(dname) {
+            if (window.XMLHttpRequest) {
+                xhttp = new XMLHttpRequest();
+            }
+            else {
+                xhttp = new ActiveXObject("Microsoft.XMLHTTP");
+            }
+            xhttp.open("GET", dname, false);
+            xhttp.send();
+            return xhttp.responseText;
+        }
+        
+        function loadXMLDocLocal(filename) {
+            var xmlDoc = null;
+
+            if (window.ActiveXObject)
+            {
+                xmlDoc = new ActiveXObject("Microsoft.XMLDOM");
+
+                if (xmlDoc == null)
+                    throw new Error('Microsoft.XMLDOM ActiveX object is not supported');
+
+                xmlDoc.async = "false";
+                xmlDoc.load(filename);
+
+                if (xmlDoc.parseError != null && xmlDoc.parseError.errorCode != 0)
+                    throw new Error('An error occured while parsing the file: "' + filename + '". Error code: ' + xmlDoc.parseError.errorCode + '. Reason: ' + xmlDoc.parseError.reason);
+            }
+            else if (document.implementation && document.implementation.createDocument)
+            {
+                xmlDoc = document.implementation.createDocument("", "", null);
+                xmlDoc.async = false;
+                xmlDoc.load(filename);
+            }
+            else
+                throw new Error('The browser cannot parse xml documents');
+
+            return xmlDoc;
+        }
+
+        $.ig.loader({
+            scriptPath: '../../../Source/ClientUI/js/',
+            cssPath: '../../../Source/ClientUI/css/',
+            resources: 'igHierarchicalGrid',
+            ready: function () {
+
+                data = loadXMLDocLocal('../tree/data/TreeSampleData.xml');
+                /*
+                USING $.ig.HierarchicalDataSource IS NOT WORKING
+                var hds = new $.ig.HierarchicalDataSource({
+                dataSource: data,
+                type: "xml",
+                schema: xmlSchema,
+                defaultChildrenDataProperty: "Folder",
+                localSchemaTransform: true
+                });
+                */
+
+                var xmlSchema = new $.ig.DataSchema("xml", {
+                    fields: [
+                            { name: "Text", xpath: "@Text" },
+                            { name: "Value", xpath: "@Value" },
+                            { name: "ImageUrl", xpath: "@ImageUrl" },
+                            { name: "Folder", xpath: "Folder" }
+                    ],
+                    searchField: "Folders",
+                    childDataProperty: "Folder"
+                });
+
+                var ds = new $.ig.XmlDataSource({
+                    dataSource: data,
+                    schema: xmlSchema
+                });
+
+                ds.dataBind();
+                $("#grid1").igHierarchicalGrid({
+                    dataSource: ds.data(),
+                    columns: [
+                        { headerText: "Text", key: "Text" },
+                        { headerText: "Value", key: "Value" },
+                        { headerText: "ImageUrl", key: "ImageUrl" }
+                    ],
+                    columnLayouts: [{
+                        key: "Folder",
+                        autoGenerateColumns: false,
+                        columns: [
+                            { headerText: "Text", key: "Text" },
+                            { headerText: "Value", key: "Value" },
+                            { headerText: "ImageUrl", key: "ImageUrl" }
+                        ],
+                        columnLayouts: [{
+                            key: "Folder",
+                            autoGenerateColumns: false,
+                            columns: [
+                                { headerText: "Text", key: "Text" },
+                                { headerText: "Value", key: "Value" },
+                                { headerText: "ImageUrl", key: "ImageUrl" }
+                            ],
+                            columnLayouts: [{
+                                key: "Folder",
+                                autoGenerateColumns: false,
+                                columns: [
+                                    { headerText: "Text", key: "Text" },
+                                    { headerText: "Value", key: "Value" },
+                                    { headerText: "ImageUrl", key: "ImageUrl" }
+                                ]
+                            }]
+                        }]
+                    }]
+                });
+            }
+        });
+    </script>
+</head>
+
+<body>
+    <table id="grid1"></table>
+</body>
+</html>

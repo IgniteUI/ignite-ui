@@ -1,0 +1,88 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.FormattedTextParagraphCollection" version="">
+  <overview>
+    <description><![CDATA[A collection of <a href="ig.excel.FormattedTextParagraph.html">FormattedTextParagraph</a> instances in FormattedText.]]></description>
+    <seealsos>
+      <seealso type="ig.excel.FormattedText" method="paragraphs" overloadId="0" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="add">
+      <description><![CDATA[Adds a paragraph with the specified text and returns the <a href="ig.excel.FormattedTextParagraph.html">FormattedTextParagraph</a> 
+    representing the new paragraph.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="paragraphText" type="string" optional="false">The text in the paragraph.</param>
+      <returns returnType="ig.excel.FormattedTextParagraph">The FormattedTextParagraph representing the new paragraph.</returns>
+    </method>
+    <method name="clear">
+      <description>Removes all paragraphs from the formatted text.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="contains">
+      <description>Determines whether the specified paragraph exists in the collection.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="paragraph" type="ig.excel.FormattedTextParagraph" optional="false">The paragraph to find in the collection.</param>
+      <returns returnType="boolean">True if the paragraph exists in the collection; False otherwise.</returns>
+    </method>
+    <method name="count">
+      <description>Gets the number of paragraphs in the collection.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="getEnumerator">
+      <description>Gets the enumerator to iterate over all paragraphs.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="indexOf">
+      <description>Gets the zero-based index of the specified paragraph in the collection.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="paragraph" type="ig.excel.FormattedTextParagraph" optional="false">The paragraph to find in the collection.</param>
+      <returns returnType="number">The zero-based index of the paragraph in the collection or -1 if the paragraph doesn't exist in the collection.</returns>
+    </method>
+    <method name="insert">
+      <description><![CDATA[Inserts a paragraph with the specified text and returns the <a href="ig.excel.FormattedTextParagraph.html">FormattedTextParagraph</a> 
+    representing the new paragraph.]]></description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">index is less than zero or greater than the number of paragraphs in the collection.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">The zero-based index in the collection where the paragraph should be inserted.</param>
+      <param name="paragraphText" type="string" optional="false">The text in the paragraph.</param>
+      <returns returnType="ig.excel.FormattedTextParagraph">The FormattedTextParagraph representing the new paragraph.</returns>
+    </method>
+    <method name="item">
+      <description>Gets the paragraph at the specified zero-based index.</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">index is less than zero or greater than or equal to the number of paragraphs in the collection.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">The zero-based index of the paragraph to get.</param>
+      <returns returnType="ig.excel.FormattedTextParagraph"><![CDATA[The <a href="ig.excel.FormattedTextParagraph.html">FormattedTextParagraph</a> representing the paragraph at the specified index.]]></returns>
+    </method>
+    <method name="remove">
+      <description>Removes the specified paragraph from the collection.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="paragraph" type="ig.excel.FormattedTextParagraph" optional="false">The paragraph to remove from the collection.</param>
+      <returns returnType="boolean">True if the paragraph was in the collection and was removed; False otherwise.</returns>
+    </method>
+    <method name="removeAt">
+      <description>Removes the paragraph at the specified zero-based index in the collection.</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">index is less than zero or greater than or equal to the number of paragraphs in the collection.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">The zero-based index of the paragraph to remove.</param>
+    </method>
+  </methods>
+</class>

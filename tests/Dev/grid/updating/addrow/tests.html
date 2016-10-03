@@ -1,0 +1,592 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta charset="UTF-8" />
+	<title>Infragistics jQuery Client Grid - igGridUpdating QUnit tests </title>
+	<link type="text/css" href="../../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.validator.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.combo.css" rel="stylesheet" />
+
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery/dist/jquery.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery-tmpl/jquery.tmpl.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery-ui/jquery-ui.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.templating.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.dataSource-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.validator-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.editors-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.notifier-en.js"></script>
+
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.popover.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.notifier.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.featurechooser.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.dataSource.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.framework.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.shared.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.validator.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.paging.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.hiding.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.filtering.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.combo.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.combo-en.js"></script>
+	<!--The control source is instrumented and used by the Istnabul to generated code coverage.
+	To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instrument'. -->
+	<!--<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.updating.js"></script>-->
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.updating.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.shared.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.editors.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.js"></script>
+
+	<script type="text/javascript">
+		var data = [
+			{ "ID": 1, "Units": 100, "Description": "Laptop", "Price": "$1000", "DateCol": "1/1/3333" },
+			{ "ID": 2, "Units": 15, "Description": "Hamburger" },
+			{ "ID": 3, "Units": 4.356, "Description": "Beer", "Price": "$1000" },
+			{ "ID": null, "Units": null, "Description": null, "Price": null },
+			{ "ID": null, "Units": "65", "Description": "trainers", "Price": "$1000", "DateCol": "1/1/2222" }
+		];
+		var rowCnt = 0;
+		var ds = [
+			{ "col1": "ABC", "_rowId": rowCnt++, col2: new Date(), col3: true },
+			{ "col1": "ABC", "_rowId": rowCnt++, col2: new Date(), col3: false },
+			{ "col1": "ABC", "_rowId": rowCnt++, col2: new Date(), col3: true },
+			{ "col1": "ABC", "_rowId": rowCnt++, col2: new Date(), col3: false },
+			{ "col1": "ABC", "_rowId": rowCnt++, col2: new Date(), col3: true },
+			{ "col1": "ABC", "_rowId": rowCnt++, col2: new Date(), col3: false },
+			{ "col1": "ABC", "_rowId": rowCnt++, col2: new Date(), col3: true },
+			{ "col1": "ABC", "_rowId": rowCnt++, col2: new Date(), col3: false },
+			{ "col1": "ABC", "_rowId": rowCnt++, col2: new Date(), col3: true },
+			{ "col1": "ABC", "_rowId": rowCnt++, col2: new Date(), col3: false },
+			{ "col1": "ABC", "_rowId": rowCnt++, col2: new Date(), col3: true },
+			{ "col1": "ABC", "_rowId": rowCnt++, col2: new Date(), col3: false },
+			{ "col1": "ABC", "_rowId": rowCnt++, col2: new Date(), col3: true },
+			{ "col1": "ABC", "_rowId": rowCnt++, col2: new Date(), col3: false },
+			{ "col1": "ABC", "_rowId": rowCnt++, col2: new Date(), col3: true },
+			{ "col1": "ABC", "_rowId": rowCnt++, col2: new Date(), col3: false },
+			{ "col1": "ABC", "_rowId": rowCnt++, col2: new Date(), col3: true }
+		];
+
+		$(document).ready(function () {
+			var initialized = false;
+
+			function loadTestbeds() {
+				$("#grid1").igGrid({
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "ID", key: "ID", width: "80px" },
+						{ headerText: "Units", key: "Units", width: "80px", dataType: "number" },
+						{ headerText: "Description", key: "Description", width: "150px", dataType: "string" },
+						{ headerText: "Date", key: "DateCol", width: "80px", dataType: "date" },
+						{ headerText: "Price", key: "Price", width: "70px", dataType0: "integer" }
+					],
+					primaryKey: "ID",
+					dataSource: data,
+					width: "480px",
+					features: [
+						{
+							name: "Updating",
+							columnSettings: [
+								{ columnKey: "ID", editorType: "numeric", defaultValue: 12, editorOptions: { buttonType: "spin", maxValue: 99 } },
+								{ columnKey: "Description", readOnly: true },
+								{ columnKey: "DateCol", editorType: "datepicker" },
+								{ columnKey: "Price", editorType: "currency", editorOptions: { buttonType: "spin" } }
+							]
+						}
+					]
+				});
+
+				$("#grid2").igGrid({
+					"primaryKey": "_rowId",
+					"width": "600px",
+					"autoGenerateColumns": false,
+					"autoCommit": true,
+					"dataSource": ds,
+					"columns": [
+						{ "headerText": "rowId(PK)", "key": "_rowId", "dataType": "number" },
+						{ "key": "col1", "headerText": "Text", "dataType": "string" },
+						{ "key": "col2", "headerText": "Date", "dataType": "date" },
+						{ "key": "col3", "headerText": "Check", "dataType": "bool", format: "checkbox" }
+					],
+					"features": [
+						{
+							"name": "Updating",
+							"enableAddRow": true,
+							"enableDeleteRow": false,
+							"showDoneCancelButtons": false,
+							"editMode": "cell"
+						}, {
+							name: "Filtering"
+						},
+						{
+							name: "Paging",
+							pageSize: 5
+						}
+					]
+				});
+
+				$("#grid3").igGrid({
+					autoGenerateColumns: false,
+					defaultColumnWidth: '150px',
+					columns: [
+						{ headerText: "ID", key: "ID", width: "80px" },
+						{ headerText: "Units", key: "Units", width: "80px", dataType: "number" },
+						{
+							headerText: "Description", key: "Description", width: "150px", dataType: "string", formatter: function (val) {
+								return val;
+							}
+						},
+						{ headerText: "Date", key: "DateCol", width: "80px", dataType: "date" },
+						{ headerText: "Price", key: "Price", width: "70px", dataType0: "integer" }
+					],
+					dataSource: data,
+					primaryKey: "ID",
+					height: '400px',
+					features: [
+						{
+							"name": "Updating",
+							"enableAddRow": true,
+							"enableDeleteRow": false,
+							"showDoneCancelButtons": false,
+							"editMode": "cell"
+						}
+					]
+				});
+
+				var northwindProductsJSON = [
+					{ "ID": 0, "Name": "Bread", "Description": "Whole grain bread", "ReleaseDate": "\/Date(694224000000)\/", "DiscontinuedDate": null, "Rating": 4, "Price": "2.5", "Category": { "ID": 0, "Name": "Food" } },
+					{ "ID": 1, "Name": "Milk", "Description": "Low fat milk", "ReleaseDate": "\/Date(812505600000)\/", "DiscontinuedDate": null, "Rating": 3, "Price": "3.5", "Category": { "ID": 1, "Name": "Beverages" } },
+					{ "ID": 2, "Name": "Vint Soda", "Description": "Americana Variety - Mix of 6 flavors", "ReleaseDate": "\/Date(970358400000)\/", "DiscontinuedDate": null, "Rating": 3, "Price": "20.9", "Category": { "ID": 1, "Name": "Beverages" } },
+					{ "ID": 3, "Name": "Havina Cola", "Description": "The Original Key Lime Cola", "ReleaseDate": "\/Date(1128124800000)\/", "DiscontinuedDate": "\/Date(1159660800000)\/", "Rating": 3, "Price": "19.9", "Category": { "ID": 1, "Name": "Beverages" } },
+					{ "ID": 4, "Name": "Fruit Punch", "Description": "Mango flavor, 8.3 Ounce Cans (Pack of 24)", "ReleaseDate": "\/Date(1041724800000)\/", "DiscontinuedDate": null, "Rating": 3, "Price": "22.99", "Category": { "ID": 1, "Name": "Beverages" } },
+					{ "ID": 5, "Name": "Cranberry Juice", "Description": "16-Ounce Plastic Bottles (Pack of 12)", "ReleaseDate": "\/Date(1154649600000)\/", "DiscontinuedDate": null, "Rating": 3, "Price": "22.8", "Category": { "ID": 1, "Name": "Beverages" }, },
+					{ "ID": 6, "Name": "Pink Lemonade", "Description": "36 Ounce Cans (Pack of 3)", "ReleaseDate": "\/Date(1162684800000)\/", "DiscontinuedDate": null, "Rating": 3, "Price": "18.8", "Category": { "ID": 1, "Name": "Beverages" }, },
+					{ "ID": 7, "Name": "DVD Player", "Description": "1080P Upconversion DVD Player", "ReleaseDate": "\/Date(1163548800000)\/", "DiscontinuedDate": null, "Rating": 3, "Price": "35.88", "Category": { "ID": 2, "Name": "Electronics" } },
+					{ "ID": 8, "Name": "LCD HDTV", "Description": "42 inch 1080p LCD with Built-in Blu-ray Disc Player", "ReleaseDate": "\/Date(1210204800000)\/", "DiscontinuedDate": null, "Rating": 3, "Price": "1088.8", "Category": { "ID": 2, "Name": "Electronics" } }
+				];
+				var northWindCategoriesJSON = [
+					{ "ID": 0, "Name": "Food" },
+					{ "ID": 1, "Name": "Beverages" },
+					{ "ID": 2, "Name": "Electronics" }
+				];
+
+				$("#mappedGrid").igGrid({
+					autoCommit: false,
+					height: "800px",
+					primaryKey: "ID",
+					width: '800px',
+					columns: [
+						 { headerText: "", key: "ID", dataType: "number", width: "200px" },
+						 { headerText: "Name", key: "Name", dataType: "string", width: "200px" },
+						 { headerText: "Description", key: "Description", dataType: "string", width: "200px" },
+						 {
+						 	headerText: "Category", key: "Category", dataType: "object", width: "200px", mapper: function (record) {
+						 		return record.Category.Name;
+						 	}
+						 }
+					],
+					autoGenerateColumns: false,
+					dataSource: northwindProductsJSON,
+					features: [
+						{
+							name: "Updating",
+							editMode: "cell",
+							columnSettings: [
+								{
+									columnKey: "Category",
+									editorType: "combo",
+									editorOptions: {
+										dataSource: northWindCategoriesJSON,
+										textKey: "Name",
+										valueKey: "ID",
+										mode: "dropdown"
+									}
+								}
+							]
+						}
+					]
+				});
+			}
+
+			module("igGridUpdating AddNewRow", {
+				setup: function () {
+					//pause testing until grids are initialized
+					if (!initialized) {
+						stop();
+						loadTestbeds();
+						setTimeout(function () { start(); }, 100);
+						initialized = true;
+					}
+				},
+				teardown: function () {
+				}
+			});
+
+			var val,
+				testId1 = "igGridUpdating add new row",
+				testId2 = "igGridUpdating add new row rollback",
+				testId3 = "igGridUpdating update row rollback",
+				testId4 = "igGridUpdating new row added null formatting";
+			testId5 = "Test adding a row after hiding and showing columns";
+			test(testId1, 18, function () {
+				var oldRows, newRows, updating, bool, tbl$, td$, add$, elem$, main$;
+				updating = $("#grid1").data("igGridUpdating");
+				tbl$ = updating.element;
+				main$ = tbl$.parent().parent();
+				equal(main$.length, 1, "Grid element found");
+				oldRows = tbl$.find("tr").length;
+				bool = updating.isEditing();
+				equal(bool, false, "No editing on start");
+				elem$ = main$.find(".ui-iggrid-cancelicon");
+				equal(elem$.length === 0, true, "No cancel button in grid on start");
+				td$ = main$.find(".ui-iggrid-addrow").find("td");
+				equal(td$.length === 1, true, "Add new row TD found");
+				equal(td$[0].offsetWidth > 10, true, "Add new row TD is visible");
+				bool = updating.startAddRowEdit();
+				add$ = td$.parent().parent();
+				elem$ = add$.find(".ui-iggrid-editingcell");
+				equal(elem$.length === 4, true, "Add new row has 4 editing cells");
+				equal(bool, true, "Add new row editing started");
+				bool = updating.isEditing();
+				equal(bool, true, "Editing started");
+				equal(td$[0].offsetWidth === 0, true, "Add new row TD became invisible");
+				if (elem$.length === 4) {
+					equal(elem$[0].offsetWidth > 10, true, "Add new row has visible editing cell in 1st column");
+					equal(elem$[2].offsetWidth > 10, true, "Add new row has visible editing cell in 3rd column");
+				}
+				elem$ = add$.find(".ui-igedit");
+				equal(elem$.length > 2, true, "Add new row has editors");
+				if (elem$.length > 2) {
+					equal(elem$[0].offsetWidth > 10, true, "Add new row has visible editors");
+				}
+				elem$ = add$.find(".ui-igedit-spinupperimage");
+				equal(elem$.length > 1, true, "Add new row has igEditor with spin buttons");
+				elem$ = main$.find(".ui-iggrid-cancelicon");
+				equal(elem$.length === 1, true, "Cancel button found");
+				equal(elem$[0].offsetWidth > 10, true, "Cancel button is visible");
+				updating.endEdit(true);
+				newRows = tbl$.find("tr").length;
+				equal(oldRows + 1, newRows, "Row was added");
+				equal(td$[0].offsetWidth > 10, true, "Add new row TD became visible");
+				elem$ = add$.find(".ui-iggrid-editingcell");
+				if (elem$.length === 5) {
+					equal(elem$[0].offsetWidth, 0, "Add new row has again invisible editing cell in 1st column");
+					equal(elem$[2].offsetWidth, 0, "Add new row has again invisible editing cell in 3rd column");
+				}
+			});
+			test(testId2, 7, function () {
+				var pendingTrans;
+				$("#grid1").igGrid("rollback", null, true);
+				// add two new rows
+				$("#grid1").igGridUpdating("addRow", { "ID": 100, "Units": 100, "Description": "Laptop", "Price": "$1000", "DateCol": new Date() });
+				$("#grid1").igGridUpdating("addRow", { "ID": 200, "Units": 100, "Description": "Laptop", "Price": "$1000", "DateCol": new Date() });
+				strictEqual($("#grid1").igGrid("rows").length, 7, "Test the number of rows against the expected one after 2 addRow calls");
+				// test roll back for first
+				pendingTrans = $("#grid1").igGrid("pendingTransactions");
+				// ensure two transactions
+				strictEqual(pendingTrans.length, 2, "Test the number of pending transacations against the expected one after 2 addRow calls");
+				// rollback the first one
+				$("#grid1").igGrid("rollback", pendingTrans[0].rowId, true);
+				// test the number of rows
+				strictEqual($("#grid1").igGrid("rows").length, 6, "Test the number of rows against the expected one after 2 addRow calls and one rollback");
+				// test the number of transactions
+				strictEqual(pendingTrans.length, 1, "Test the number of pending transacations against the expected one after 2 addRow calls and one rollback");
+				// test the zebra style
+				ok($("#grid1").igGrid("rows").last().hasClass("ui-iggrid-modifiedrecord"), "Test the correctness of the zebra style after first pending add new row rollback");
+				// roll back for second one
+				$("#grid1").igGrid("rollback", pendingTrans[0].rowId, true);
+				strictEqual($("#grid1").igGrid("rows").length, 5, "Test the number of rows against the expected one after 2 addRow calls and two rollbacks");
+				strictEqual(pendingTrans.length, 0, "Test the number of pending transacations against the expected one after 2 addRow calls and two rollbacks");
+				// no need to retest zebra style
+			});
+			test(testId3, 8, function () {
+				var pendingTrans;
+				$("#grid1").igGrid("rollback", null, true);
+				// add two new rows
+				$("#grid1").igGridUpdating("updateRow", 2, { "ID": 2, "Units": 9999, "Description": "Hamburger", "Price": "$1000", "DateCol": new Date() });
+				$("#grid1").igGridUpdating("updateRow", 3, { "ID": 3, "Units": 15, "Description": "DESC", "Price": "$1000", "DateCol": new Date() });
+				// test roll back for first
+				pendingTrans = $("#grid1").igGrid("pendingTransactions");
+				// ensure two transactions
+				strictEqual(pendingTrans.length, 2, "Test the number of pending transacations against the expected one after 2 updateRow calls");
+				// rollback the first one
+				$("#grid1").igGrid("rollback", pendingTrans[0].rowId, true);
+				// test the rollbacked row values
+				strictEqual($("#grid1").igGrid("rows").eq(1).children().eq(1).text(), "15", "Test that rollback will correctly change the row values");
+				strictEqual($("#grid1").igGrid("rows").eq(1).children().eq(2).text(), "Hamburger", "Test that rollback will correctly change the row values");
+				strictEqual($("#grid1").igGrid("rows").eq(2).children().eq(2).text(), "DESC", "Test that rollback will correctly change the row values only for the rollbacked transaction");
+				// test that the modified record is cleared
+				ok(!$("#grid1").igGrid("rows").eq(1).hasClass("ui-iggrid-modifiedrecord"), "Test that rollback removes the modified row style");
+				// remove the last transaction
+				$("#grid1").igGrid("rollback", pendingTrans[0].rowId, true);
+				// double check the transaction size
+				strictEqual(pendingTrans.length, 0, "Test the number of pending transacations against the expected one after 2 updateRow calls and 2 rollbacks");
+				// test the row values and modified style
+				strictEqual($("#grid1").igGrid("rows").eq(2).children().eq(2).text(), "Beer", "Test that rollback will correctly change the row values only");
+				ok(!$("#grid1").igGrid("rows").eq(2).hasClass("ui-iggrid-modifiedrecord"), "Test that rollback clears the modified row style for the second transaction row.");
+			});
+			test("Test adding new row when there is a column with mapper with combo editor", function () {
+				//enter edit mode for the adding row
+				$("#mappedGrid").igGridUpdating("startAddRowEdit");
+
+				//fill value in combo
+				var combo = $("#mappedGrid_container").find("span.ui-igcombo-wrapper");
+				$(combo).igCombo("value", 2);
+
+				//Click Done
+				$("#mappedGrid_updating_done").click();
+
+				//Verify Transaction
+
+				equal($("#mappedGrid").igGrid("allTransactions")[0].row.Category.Name, "Electronics", "Check if transaction contains correct values.");
+				equal($("#mappedGrid").igGrid("allTransactions")[0].row.Category.ID, 2, "Check if transaction contains correct values.");
+
+				//Verify Rendered values
+				equal($("#mappedGrid").find("tbody tr").last().find("td[aria-describedby='mappedGrid_Category']").text(), "Electronics", "Check if rendered cell contains the value returned by the mapper");
+
+				//Commit
+				$("#mappedGrid").igGrid("commit");
+				//Verify Rendered values after commit
+				equal($("#mappedGrid").find("tbody tr").last().find("td[aria-describedby='mappedGrid_Category']").text(), "Electronics", "Check if rendered cell contains the value returned by the mapper.");
+			});
+
+			test("Test adding new row when there is a column with mapper with combo editor, with multiple selection", function () {
+				stop();
+				//recreate grid
+				$("#mappedGrid").igGrid("destroy");
+				var dsArray = [
+					{ "ID": 0, "Name": "Bread", "Description": "Whole grain bread", "ReleaseDate": "\/Date(694224000000)\/", "DiscontinuedDate": null, "Rating": 4, "Price": "2.5", "Category": [{ "ID": 0, "Name": "Food" }, { "ID": 2, "Name": "Electronics" }] },
+					{ "ID": 1, "Name": "Milk", "Description": "Low fat milk", "ReleaseDate": "\/Date(812505600000)\/", "DiscontinuedDate": null, "Rating": 3, "Price": "3.5", "Category": [{ "ID": 1, "Name": "Beverages" }] },
+					{ "ID": 2, "Name": "Vint Soda", "Description": "Americana Variety - Mix of 6 flavors", "ReleaseDate": "\/Date(970358400000)\/", "DiscontinuedDate": null, "Rating": 3, "Price": "20.9", "Category": [{ "ID": 1, "Name": "Beverages" }] },
+					{ "ID": 3, "Name": "Havina Cola", "Description": "The Original Key Lime Cola", "ReleaseDate": "\/Date(1128124800000)\/", "DiscontinuedDate": "\/Date(1159660800000)\/", "Rating": 3, "Price": "19.9", "Category": [{ "ID": 1, "Name": "Beverages" }] },
+					{ "ID": 4, "Name": "Fruit Punch", "Description": "Mango flavor, 8.3 Ounce Cans (Pack of 24)", "ReleaseDate": "\/Date(1041724800000)\/", "DiscontinuedDate": null, "Rating": 3, "Price": "22.99", "Category": [{ "ID": 1, "Name": "Beverages" }] },
+					{ "ID": 5, "Name": "Cranberry Juice", "Description": "16-Ounce Plastic Bottles (Pack of 12)", "ReleaseDate": "\/Date(1154649600000)\/", "DiscontinuedDate": null, "Rating": 3, "Price": "22.8", "Category": [{ "ID": 1, "Name": "Beverages" }] },
+					{ "ID": 6, "Name": "Pink Lemonade", "Description": "36 Ounce Cans (Pack of 3)", "ReleaseDate": "\/Date(1162684800000)\/", "DiscontinuedDate": null, "Rating": 3, "Price": "18.8", "Category": [{ "ID": 1, "Name": "Beverages" }] },
+					{ "ID": 7, "Name": "DVD Player", "Description": "1080P Upconversion DVD Player", "ReleaseDate": "\/Date(1163548800000)\/", "DiscontinuedDate": null, "Rating": 3, "Price": "35.88", "Category": [{ "ID": 2, "Name": "Electronics" }] },
+					{ "ID": 8, "Name": "LCD HDTV", "Description": "42 inch 1080p LCD with Built-in Blu-ray Disc Player", "ReleaseDate": "\/Date(1210204800000)\/", "DiscontinuedDate": null, "Rating": 3, "Price": "1088.8", "Category": [{ "ID": 2, "Name": "Electronics" }] }
+				];
+				var northWindCategoriesJSON = [
+					{ "ID": 0, "Name": "Food" },
+					{ "ID": 1, "Name": "Beverages" },
+					{ "ID": 2, "Name": "Electronics" }
+				];
+
+				$("#mappedGrid").igGrid({
+					primaryKey: "ID",
+					columns: [
+						{ headerText: "", key: "ID", dataType: "number", width: "200px" },
+						{ headerText: "Name", key: "Name", dataType: "string", width: "200px" },
+						{ headerText: "Description", key: "Description", dataType: "string", width: "200px" },
+						{
+							headerText: "Category", key: "Category", dataType: "object", width: "200px", mapper: function (record) {
+								var array = record.Category;
+								var result = "";
+								$(array).each(function () {
+									result += this.Name + ", ";
+								});
+								return result;
+							}
+						}
+					],
+					autoGenerateColumns: false,
+					dataSource: dsArray,
+					features: [{
+						name: "Updating",
+						columnSettings: [
+							{
+								columnKey: "Category",
+								editorType: "combo",
+								editorOptions: {
+									dataSource: northWindCategoriesJSON,
+									textKey: "Name",
+									valueKey: "ID",
+									multiSelection: {
+										enabled: true
+									}
+								}
+							}
+						]
+					}]
+				});
+
+				setTimeout(function () {
+					start();
+
+					$("#mappedGrid").igGridUpdating("startAddRowEdit");
+
+					//fill value in combo
+					var combo = $("#mappedGrid_container").find("span.ui-igcombo-wrapper");
+					$(combo).igCombo("value", [1, 2]);
+
+					//Click Done
+					$("#mappedGrid_updating_done").click();
+
+					//Verify Transaction
+					var transactionVal = $("#mappedGrid").igGrid("allTransactions")[0].row.Category;
+
+					equal(transactionVal.length, 2, "There should be two items in the array.");
+
+					equal(transactionVal[0].Name, "Beverages", "Check if transaction contains correct values.");
+					equal(transactionVal[0].ID, 1, "Check if transaction contains correct values.");
+
+					equal(transactionVal[1].Name, "Electronics", "Check if transaction contains correct values.");
+					equal(transactionVal[1].ID, 2, "Check if transaction contains correct values.");
+
+					//Verify Rendered values
+					equal($("#mappedGrid").find("tbody tr").last().find("td[aria-describedby='mappedGrid_Category']").text(), "Beverages, Electronics, ", "Check if rendered cell contains the value returned by the mapper");
+
+					//Commit
+					$("#mappedGrid").igGrid("commit");
+					//Verify Rendered values after commit
+					equal($("#mappedGrid").find("tbody tr").last().find("td[aria-describedby='mappedGrid_Category']").text(), "Beverages, Electronics, ", "Check if rendered cell contains the value returned by the mapper.");
+
+				}, 200);
+			});
+
+			//bug 186504:Added row is not displayed whether it's filtered in or out if paging is enabled.
+			test("Test added row visibility with paging and filtering", function () {
+				//filter checkbox column by false
+				$("#grid2").igGridFiltering("filter", ([{ fieldName: "col3", cond: "true", logic: "AND" }]));
+				//add new row
+				$("#grid2").igGridUpdating("addRow", { "col1": "Added", "_rowId": 100, col2: new Date(), col3: false });
+				stop();
+				setTimeout(function () {
+					start();
+					//check if last row is the added row
+					var row = $("#grid2").igGrid("rows").last();
+					var id = row.attr("data-id");
+					equal(id, 100, "The id of the last row should be: 100.Actual: " + id);
+					var col1Value = $("#grid2").igGrid("getCellValue", id, "col1");
+					equal(col1Value, "Added", "The value of the first cell should be: Added. Actual:" + col1Value);
+				}, 100);
+			});
+			//bug 187148:Return value of the formatter function is not consistent for null data.
+			test(testId4, function () {
+				//  Add new row with null value.
+				$("#grid3").igGridUpdating("addRow", { "ID": 13, "Units": 13.13, "Description": null, "Price": "$13" });
+				//  Check if null is formatted correctly.
+				equal($("#grid3").igGrid("rows").eq(5).children("td:eq(2)").text(), "null", "Test that adding a new row correctly formats null values");
+				equal($("#grid3").igGrid("getCellValue", 13, "Description"), null);
+				equal($("#grid3").igGrid("getCellText", 13, "Description"), "null");
+			});
+			//T.B. bug - 212626("When you hide 2 columns and show another column - clicking on "Add new row" button throws a JavaScript error")
+			test(testId5, function () {
+				var result = true;
+				try {
+					$('<table id="testAddRowWithHiding"></table>').appendTo(document.body).igGrid({
+						rowVirtualization: true,
+						virtualization: false,
+						avgRowHeight: 60,
+						virtualizationMode: 'continuous',
+						dataSource: data,
+						primaryKey: "ID",
+						width: 600,
+						height: 500,
+						columns: [
+							{ headerText: "ID", key: "ID", width: "80px" },
+							{ headerText: "Units", key: "Units", width: "80px", dataType: "number" },
+							{ headerText: "Description", key: "Description", width: "150px", dataType: "string" },
+							{ headerText: "Date", key: "DateCol", width: "80px", dataType: "date" },
+							{ headerText: "Price", key: "Price", width: "70px", dataType0: "integer" }
+						],
+						features: [
+							{
+								name: "Updating"
+							},
+							{
+								name: "Hiding"
+							}
+						]
+					});
+					$("#testAddRowWithHiding").igGridHiding("hideColumn", "ID", false, function () {
+						$("#testAddRowWithHiding").igGridHiding("hideColumn", "Units", false, function () {
+							$("#testAddRowWithHiding").igGridHiding("showColumn", "ID", false, function () {
+								$("#testAddRowWithHiding").igGridUpdating("startAddRowEdit");
+							});
+						});
+					});
+				} catch (e) {
+					result = false;
+				} finally {
+					equal(result, true, "No error is thrown");
+				}
+				$("#testAddRowWithHiding").remove();
+			});
+			//bug 222954
+			test("Test calling addRow API method without primary key value", function () {
+				//Add new row without PK value.
+				$("#grid3").igGridUpdating("addRow", { "Units": 1001, "Description": "Custom", "Price": "$13" });
+				equal($("#grid3").igGrid("rows").length, 7, "New row should be addded.");
+				equal($("#grid3").igGrid("rows").eq(6).children("td:eq(0)").text(), "7", "PK value should be generated based on the row's count.");
+			});
+			// test #226001. Check if changing read-only runtime updates the new row UI
+			test("Test for bug #226001. Check if changing read-only for columns updates the new row UI.", 5, function () {
+				var grid = $("<table></table>").attr("id", "gridRO").appendTo(document.body), nr;
+				grid.igGrid({
+					autoGenerateColumns: false,
+					primaryKey: "ProductID",
+					width: "700px",
+					height: "500px",
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number" },
+						{ headerText: "Stock", key: "UnitsInStock", dataType: "number" },
+						{ headerText: "Description", key: "ProductDescription", dataType: "string" },
+						{ headerText: "UnitPrice", key: "UnitPrice", dataType: "number", format: "#.##" },
+						{ headerText: "DateAdded", key: "DateAdded", dataType: "date", format: "dateTime" }
+					],
+					dataSource: [
+						{ "ProductID": 1, "UnitsInStock": 989, "ProductDescription": "hhiivm", "UnitPrice": 661.3712164859154, "DateAdded": "2006-12-25T17:29:46.108" },
+						{ "ProductID": 2, "UnitsInStock": 853, "ProductDescription": "v", "UnitPrice": 351.86312736564463, "DateAdded": "1997-06-18T07:28:54.737" }
+					],
+					features: [
+						{
+							name: "Updating",
+							columnSettings: [
+								{ columnKey: "ProductID", readOnly: true },
+								{ columnKey: "UnitsInStock", readOnly: true }
+							]
+						}
+					]
+				});
+				// ensure initial state
+				nr = grid.igGrid("headersTable").find("[data-new-row]");
+				grid.igGridUpdating("startAddRowEdit");
+				equal(nr.children().eq(0).attr("aria-readonly"), "true", "The initial ro state is correct");
+				equal(nr.children().eq(1).attr("aria-readonly"), "true", "The initial ro state is correct");
+				grid.igGridUpdating("option", "columnSettings", [
+					{ columnKey: "ProductID", readOnly: true }
+				]);
+				nr = grid.igGrid("headersTable").find("[data-new-row]");
+				equal(nr.children().eq(0).attr("aria-readonly"), "true", "The post change ro state is correct");
+				equal(nr.children().eq(1).attr("aria-readonly"), "false", "The post change ro state is correct");
+				// also ensure if entering edit mode is possible
+				grid.igGridUpdating("startAddRowEdit");
+				equal(grid.igGridUpdating("isEditing"), true, "Editing started correctly");
+				grid.igGrid("destroy").remove();
+			});
+		});
+	</script>
+	<script type="text/javascript" src="../../../testswarm/inject.js"></script>
+</head>
+<body>
+	<div style="float: left;">
+		<table id="grid1"></table>
+		<table id="grid2"></table>
+		<table id="grid3"></table>
+		<table id="mappedGrid"></table>
+	</div>
+	<div style="float: right; width: 400px; overflow: auto;">
+		<h1 id="qunit-header">Test results</h1>
+		<h2 id="qunit-banner"></h2>
+		<h2 id="qunit-userAgent"></h2>
+		<ol id="qunit-tests"></ol>
+	</div>
+
+</body>
+</html>

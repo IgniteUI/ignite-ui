@@ -1,0 +1,360 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.DataValidationRuleCollection" version="">
+  <overview>
+    <description><![CDATA[A collection of <a href="ig.excel.DataValidationRule.html">DataValidationRule</a> instances in a worksheet.]]></description>
+    <seealsos>
+      <seealso type="ig.excel.Worksheet" method="dataValidationRules" overloadId="0" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="add" overloadId="0">
+      <description><![CDATA[Applies an <a href="ig.excel.AnyValueDataValidationRule.html">AnyValueDataValidationRule</a> to a <a href="ig.excel.WorksheetCell.html">WorksheetCell</a>.]]></description>
+      <seealsos>
+        <seealso type="ig.excel.DataValidationRuleCollection" method="add" overloadId="5" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">Occurs when rule is null.</exception>
+        <exception name="ig.ArgumentNullException">Occurs when cell is null.</exception>
+        <exception name="ig.ArgumentException">Occurs when the cell is from a worksheet other than this collection.</exception>
+        <exception name="ig.ArgumentException">Occurs when the rule already applied to another worksheet.</exception>
+        <exception name="ig.ArgumentException">Occurs when the rule is invalid based on its rule type's requirements.</exception>
+        <exception name="ig.ArgumentException">Occurs when the cell already has a data validation rule applied to it.</exception>
+        <exception name="ig.ArgumentException">Occurs when the cell is a total cell of a table.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="rule" type="ig.excel.AnyValueDataValidationRule" optional="false">The data validation rule to apply to the cell.</param>
+      <param name="cell" type="ig.excel.WorksheetCell" optional="false">The cell to which the data validation rule should be applied.</param>
+    </method>
+    <method name="add" overloadId="1">
+      <description><![CDATA[Applies an <a href="ig.excel.AnyValueDataValidationRule.html">AnyValueDataValidationRule</a> to the cells in a <a href="ig.excel.WorksheetRegion.html">WorksheetRegion</a>.]]></description>
+      <seealsos>
+        <seealso type="ig.excel.DataValidationRuleCollection" method="add" overloadId="5" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">Occurs when rule is null.</exception>
+        <exception name="ig.ArgumentNullException">Occurs when region is null.</exception>
+        <exception name="ig.ArgumentException">Occurs when the region is from a worksheet other than this collection.</exception>
+        <exception name="ig.ArgumentException">Occurs when the rule already applied to another worksheet.</exception>
+        <exception name="ig.ArgumentException">Occurs when the rule is invalid based on its rule type's requirements.</exception>
+        <exception name="ig.ArgumentException">Occurs when the one or more of the cells in the region already have a data validation rule applied to it.</exception>
+        <exception name="ig.ArgumentException">Occurs when the one or more of the cells in the region is a total cell of a table.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="rule" type="ig.excel.AnyValueDataValidationRule" optional="false">The data validation rule to apply to the region.</param>
+      <param name="region" type="ig.excel.WorksheetRegion" optional="false">The region to which the data validation rule should be applied.</param>
+    </method>
+    <method name="add" overloadId="10">
+      <description><![CDATA[Applies an <a href="ig.excel.TwoConstraintDataValidationRule.html">TwoConstraintDataValidationRule</a> to a <a href="ig.excel.WorksheetCell.html">WorksheetCell</a>.]]></description>
+      <seealsos>
+        <seealso type="ig.excel.DataValidationRuleCollection" method="add" overloadId="5" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">Occurs when rule is null.</exception>
+        <exception name="ig.ArgumentNullException">Occurs when cell is null.</exception>
+        <exception name="ig.ArgumentException">Occurs when the cell is from a worksheet other than this collection.</exception>
+        <exception name="ig.ArgumentException">Occurs when the rule already applied to another worksheet.</exception>
+        <exception name="ig.ArgumentException">Occurs when the rule is invalid based on its rule type's requirements.</exception>
+        <exception name="ig.ArgumentException">Occurs when the cell already has a data validation rule applied to it.</exception>
+        <exception name="ig.ArgumentException">Occurs when the cell is a total cell of a table.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="rule" type="ig.excel.TwoConstraintDataValidationRule" optional="false">The data validation rule to apply to the cell.</param>
+      <param name="cell" type="ig.excel.WorksheetCell" optional="false">The cell to which the data validation rule should be applied.</param>
+    </method>
+    <method name="add" overloadId="11">
+      <description><![CDATA[Applies an <a href="ig.excel.TwoConstraintDataValidationRule.html">TwoConstraintDataValidationRule</a> to the cells in a <a href="ig.excel.WorksheetRegion.html">WorksheetRegion</a>.]]></description>
+      <seealsos>
+        <seealso type="ig.excel.DataValidationRuleCollection" method="add" overloadId="5" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">Occurs when rule is null.</exception>
+        <exception name="ig.ArgumentNullException">Occurs when region is null.</exception>
+        <exception name="ig.ArgumentException">Occurs when the region is from a worksheet other than this collection.</exception>
+        <exception name="ig.ArgumentException">Occurs when the rule already applied to another worksheet.</exception>
+        <exception name="ig.ArgumentException">Occurs when the rule is invalid based on its rule type's requirements.</exception>
+        <exception name="ig.ArgumentException">Occurs when the one or more of the cells in the region already have a data validation rule applied to it.</exception>
+        <exception name="ig.ArgumentException">Occurs when the one or more of the cells in the region is a total cell of a table.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="rule" type="ig.excel.TwoConstraintDataValidationRule" optional="false">The data validation rule to apply to the region.</param>
+      <param name="region" type="ig.excel.WorksheetRegion" optional="false">The region to which the data validation rule should be applied.</param>
+    </method>
+    <method name="add" overloadId="2">
+      <description><![CDATA[Applies an <a href="ig.excel.CustomDataValidationRule.html">CustomDataValidationRule</a> to a <a href="ig.excel.WorksheetCell.html">WorksheetCell</a>.]]></description>
+      <seealsos>
+        <seealso type="ig.excel.DataValidationRuleCollection" method="add" overloadId="5" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">Occurs when rule is null.</exception>
+        <exception name="ig.ArgumentNullException">Occurs when cell is null.</exception>
+        <exception name="ig.ArgumentException">Occurs when the cell is from a worksheet other than this collection.</exception>
+        <exception name="ig.ArgumentException">Occurs when the rule already applied to another worksheet.</exception>
+        <exception name="ig.ArgumentException">Occurs when the rule is invalid based on its rule type's requirements.</exception>
+        <exception name="ig.ArgumentException">Occurs when the cell already has a data validation rule applied to it.</exception>
+        <exception name="ig.ArgumentException">Occurs when the cell is a total cell of a table.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="rule" type="ig.excel.CustomDataValidationRule" optional="false">The data validation rule to apply to the cell.</param>
+      <param name="cell" type="ig.excel.WorksheetCell" optional="false">The cell to which the data validation rule should be applied.</param>
+    </method>
+    <method name="add" overloadId="3">
+      <description><![CDATA[Applies an <a href="ig.excel.CustomDataValidationRule.html">CustomDataValidationRule</a> to the cells in a <a href="ig.excel.WorksheetRegion.html">WorksheetRegion</a>.]]></description>
+      <seealsos>
+        <seealso type="ig.excel.DataValidationRuleCollection" method="add" overloadId="5" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">Occurs when rule is null.</exception>
+        <exception name="ig.ArgumentNullException">Occurs when region is null.</exception>
+        <exception name="ig.ArgumentException">Occurs when the region is from a worksheet other than this collection.</exception>
+        <exception name="ig.ArgumentException">Occurs when the rule already applied to another worksheet.</exception>
+        <exception name="ig.ArgumentException">Occurs when the rule is invalid based on its rule type's requirements.</exception>
+        <exception name="ig.ArgumentException">Occurs when the one or more of the cells in the region already have a data validation rule applied to it.</exception>
+        <exception name="ig.ArgumentException">Occurs when the one or more of the cells in the region is a total cell of a table.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="rule" type="ig.excel.CustomDataValidationRule" optional="false">The data validation rule to apply to the region.</param>
+      <param name="region" type="ig.excel.WorksheetRegion" optional="false">The region to which the data validation rule should be applied.</param>
+    </method>
+    <method name="add" overloadId="4">
+      <description>Applies a data validation rule to the a set of references.</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">Occurs when rule is null.</exception>
+        <exception name="ig.ArgumentNullException">Occurs when references is null.</exception>
+        <exception name="ig.ArgumentException">Occurs when the references are from a worksheet other than this collection.</exception>
+        <exception name="ig.ArgumentException">Occurs when the rule already applied to another worksheet.</exception>
+        <exception name="ig.ArgumentException">Occurs when the rule is invalid based on its rule type's requirements.</exception>
+        <exception name="ig.ArgumentException">Occurs when the one or more of the cells in the references collection are in the totals row of a table.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="rule" type="ig.excel.DataValidationRule" optional="false">The data validation rule to apply to the set of references.</param>
+      <param name="references" type="ig.excel.WorksheetReferenceCollection" optional="false">The reference to which the data validation rule should be applied.</param>
+    </method>
+    <method name="add" overloadId="5">
+      <description>Applies a data validation rule to the a set of references.</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">Occurs when rule is null.</exception>
+        <exception name="ig.ArgumentNullException">Occurs when references is null.</exception>
+        <exception name="ig.ArgumentException">Occurs when the references are from a worksheet other than this collection.</exception>
+        <exception name="ig.ArgumentException">Occurs when the rule already applied to another worksheet.</exception>
+        <exception name="ig.ArgumentException">Occurs when the rule is invalid based on its rule type's requirements.</exception>
+        <exception name="ig.ArgumentException">Occurs when overwriteExistingRules is False and the one or more of the cells in the references 
+    collection already have a data validation rule applied to it.</exception>
+        <exception name="ig.ArgumentException">Occurs when the one or more of the cells in the references collection are in the totals row of a table.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="rule" type="ig.excel.DataValidationRule" optional="false">The data validation rule to apply to the set of references.</param>
+      <param name="references" type="ig.excel.WorksheetReferenceCollection" optional="false">The reference to which the data validation rule should be applied.</param>
+      <param name="overwriteExistingRules" type="boolean" optional="false">Indicates whether cells in the references collection which already have data validation rules should have the rules overwritten.</param>
+    </method>
+    <method name="add" overloadId="6">
+      <description><![CDATA[Applies an <a href="ig.excel.ListDataValidationRule.html">ListDataValidationRule</a> to a <a href="ig.excel.WorksheetCell.html">WorksheetCell</a>.]]></description>
+      <seealsos>
+        <seealso type="ig.excel.DataValidationRuleCollection" method="add" overloadId="5" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">Occurs when rule is null.</exception>
+        <exception name="ig.ArgumentNullException">Occurs when cell is null.</exception>
+        <exception name="ig.ArgumentException">Occurs when the cell is from a worksheet other than this collection.</exception>
+        <exception name="ig.ArgumentException">Occurs when the rule already applied to another worksheet.</exception>
+        <exception name="ig.ArgumentException">Occurs when the rule is invalid based on its rule type's requirements.</exception>
+        <exception name="ig.ArgumentException">Occurs when the cell already has a data validation rule applied to it.</exception>
+        <exception name="ig.ArgumentException">Occurs when the cell is a total cell of a table.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="rule" type="ig.excel.ListDataValidationRule" optional="false">The data validation rule to apply to the cell.</param>
+      <param name="cell" type="ig.excel.WorksheetCell" optional="false">The cell to which the data validation rule should be applied.</param>
+    </method>
+    <method name="add" overloadId="7">
+      <description><![CDATA[Applies an <a href="ig.excel.ListDataValidationRule.html">ListDataValidationRule</a> to the cells in a <a href="ig.excel.WorksheetRegion.html">WorksheetRegion</a>.]]></description>
+      <seealsos>
+        <seealso type="ig.excel.DataValidationRuleCollection" method="add" overloadId="5" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">Occurs when rule is null.</exception>
+        <exception name="ig.ArgumentNullException">Occurs when region is null.</exception>
+        <exception name="ig.ArgumentException">Occurs when the region is from a worksheet other than this collection.</exception>
+        <exception name="ig.ArgumentException">Occurs when the rule already applied to another worksheet.</exception>
+        <exception name="ig.ArgumentException">Occurs when the rule is invalid based on its rule type's requirements.</exception>
+        <exception name="ig.ArgumentException">Occurs when the one or more of the cells in the region already have a data validation rule applied to it.</exception>
+        <exception name="ig.ArgumentException">Occurs when the one or more of the cells in the region is a total cell of a table.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="rule" type="ig.excel.ListDataValidationRule" optional="false">The data validation rule to apply to the region.</param>
+      <param name="region" type="ig.excel.WorksheetRegion" optional="false">The region to which the data validation rule should be applied.</param>
+    </method>
+    <method name="add" overloadId="8">
+      <description><![CDATA[Applies an <a href="ig.excel.OneConstraintDataValidationRule.html">OneConstraintDataValidationRule</a> to a <a href="ig.excel.WorksheetCell.html">WorksheetCell</a>.]]></description>
+      <seealsos>
+        <seealso type="ig.excel.DataValidationRuleCollection" method="add" overloadId="5" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">Occurs when rule is null.</exception>
+        <exception name="ig.ArgumentNullException">Occurs when cell is null.</exception>
+        <exception name="ig.ArgumentException">Occurs when the cell is from a worksheet other than this collection.</exception>
+        <exception name="ig.ArgumentException">Occurs when the rule already applied to another worksheet.</exception>
+        <exception name="ig.ArgumentException">Occurs when the rule is invalid based on its rule type's requirements.</exception>
+        <exception name="ig.ArgumentException">Occurs when the cell already has a data validation rule applied to it.</exception>
+        <exception name="ig.ArgumentException">Occurs when the cell is a total cell of a table.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="rule" type="ig.excel.OneConstraintDataValidationRule" optional="false">The data validation rule to apply to the cell.</param>
+      <param name="cell" type="ig.excel.WorksheetCell" optional="false">The cell to which the data validation rule should be applied.</param>
+    </method>
+    <method name="add" overloadId="9">
+      <description><![CDATA[Applies an <a href="ig.excel.OneConstraintDataValidationRule.html">OneConstraintDataValidationRule</a> to the cells in a <a href="ig.excel.WorksheetRegion.html">WorksheetRegion</a>.]]></description>
+      <seealsos>
+        <seealso type="ig.excel.DataValidationRuleCollection" method="add" overloadId="5" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">Occurs when rule is null.</exception>
+        <exception name="ig.ArgumentNullException">Occurs when region is null.</exception>
+        <exception name="ig.ArgumentException">Occurs when the region is from a worksheet other than this collection.</exception>
+        <exception name="ig.ArgumentException">Occurs when the rule already applied to another worksheet.</exception>
+        <exception name="ig.ArgumentException">Occurs when the rule is invalid based on its rule type's requirements.</exception>
+        <exception name="ig.ArgumentException">Occurs when the one or more of the cells in the region already have a data validation rule applied to it.</exception>
+        <exception name="ig.ArgumentException">Occurs when the one or more of the cells in the region is a total cell of a table.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="rule" type="ig.excel.OneConstraintDataValidationRule" optional="false">The data validation rule to apply to the region.</param>
+      <param name="region" type="ig.excel.WorksheetRegion" optional="false">The region to which the data validation rule should be applied.</param>
+    </method>
+    <method name="clear">
+      <description><![CDATA[Removes all data validation rules from the <a href="ig.excel.DataValidationRuleCollection.html#methods:worksheet">DataValidationRuleCollection.worksheet</a>.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="contains" overloadId="0">
+      <description><![CDATA[Determines whether the specified data validation rule exists on the <a href="ig.excel.DataValidationRuleCollection.html#methods:worksheet">DataValidationRuleCollection.worksheet</a>.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="rule" type="ig.excel.DataValidationRule" optional="false">The rule to test.</param>
+      <returns returnType="boolean">True if the rule is applied to one or more cells on the Worksheet; False otherwise.</returns>
+    </method>
+    <method name="contains" overloadId="1">
+      <description>Determines whether the specified cell has a data validation rule applied to it.</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">Occurs when cell is null.</exception>
+        <exception name="ig.ArgumentException">Occurs when the cell is from a worksheet other than this collection.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="cell" type="ig.excel.WorksheetCell" optional="false">The cell to test.</param>
+      <returns returnType="boolean">True if the cell has a data validation rule applied; False otherwise.</returns>
+    </method>
+    <method name="contains" overloadId="2">
+      <description>Determines whether the specified references collection has a data validation rule applied to any of it's cells.</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">Occurs when references is null.</exception>
+        <exception name="ig.ArgumentException">Occurs when the references are from a worksheet other than this collection.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="references" type="ig.excel.WorksheetReferenceCollection" optional="false">The references collection to test.</param>
+      <returns returnType="boolean">True if the any cell from the references collection has a data validation rule applied; False otherwise.</returns>
+    </method>
+    <method name="contains" overloadId="3">
+      <description>Determines whether the specified region has a data validation rule applied to any of it's cells.</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">Occurs when region is null.</exception>
+        <exception name="ig.ArgumentException">Occurs when the region is from a worksheet other than this collection.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="region" type="ig.excel.WorksheetRegion" optional="false">The region to test.</param>
+      <returns returnType="boolean">True if the any cell from the region has a data validation rule applied; False otherwise.</returns>
+    </method>
+    <method name="count">
+      <description><![CDATA[Gets the number of data validation rules applied on the <a href="ig.excel.DataValidationRuleCollection.html#methods:worksheet">DataValidationRuleCollection.worksheet</a>.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="findRule" overloadId="0">
+      <description>Find the data validation rule applied to the specified cell.</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">Occurs when cell is null.</exception>
+        <exception name="ig.ArgumentException">Occurs when the cell is from a worksheet other than this collection.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="cell" type="ig.excel.WorksheetCell" optional="false">The cell to test.</param>
+      <returns returnType="ig.excel.DataValidationRule"><![CDATA[A <a href="ig.excel.DataValidationRule.html">DataValidationRule</a>-derived instance or null if the cell has no rule applied.]]></returns>
+    </method>
+    <method name="item" overloadId="0">
+      <description>Gets the references which have the data validation rule applied to it.</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">Occurs when the rule is null.</exception>
+        <exception name="ig.excel.KeyNotFoundException"><![CDATA[Occurs when the property is retrieved and the rule is not applied to the <a href="ig.excel.DataValidationRuleCollection.html#methods:worksheet">DataValidationRuleCollection.worksheet</a>.]]></exception>
+        <exception name="ig.ArgumentException">Occurs when the property is set and the value is from a Worksheet other than this collection.</exception>
+        <exception name="ig.ArgumentException">Occurs when the property is set and the rule is invalid based on its rule type's requirements.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="rule" type="ig.excel.DataValidationRule" optional="false">A data validation rule.</param>
+    </method>
+    <method name="item" overloadId="1">
+      <description>Sets the references which have the data validation rule applied to it.</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">Occurs when the rule is null.</exception>
+        <exception name="ig.excel.KeyNotFoundException"><![CDATA[Occurs when the property is retrieved and the rule is not applied to the <a href="ig.excel.DataValidationRuleCollection.html#methods:worksheet">DataValidationRuleCollection.worksheet</a>.]]></exception>
+        <exception name="ig.ArgumentException">Occurs when the property is set and the value is from a Worksheet other than this collection.</exception>
+        <exception name="ig.ArgumentException">Occurs when the property is set and the rule is invalid based on its rule type's requirements.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="rule" type="ig.excel.DataValidationRule" optional="false">A data validation rule.</param>
+      <param name="value" type="ig.excel.WorksheetReferenceCollection" optional="false">
+      </param>
+    </method>
+    <method name="remove" overloadId="0">
+      <description><![CDATA[Removes the specified rule from the <a href="ig.excel.DataValidationRuleCollection.html#methods:worksheet">DataValidationRuleCollection.worksheet</a>.]]></description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">Occurs when rule is null.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="rule" type="ig.excel.DataValidationRule" optional="false">The rule which should be removed.</param>
+      <returns returnType="boolean">True if the rule was contained on the Worksheet before removal; False otherwise.</returns>
+    </method>
+    <method name="remove" overloadId="1">
+      <description>Removes the data validation rule form the cell if one is applied.</description>
+      <remarks><![CDATA[<p class="body">
+    If the rule is only applied to the specified cell, it will be removed from the collection.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">Occurs when cell is null.</exception>
+        <exception name="ig.ArgumentException">Occurs when the cell is from a worksheet other than this collection.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="cell" type="ig.excel.WorksheetCell" optional="false">The cell which should have its data validation rule cleared.</param>
+      <returns returnType="boolean">True if the data validation rule was found and removed from the cell; False if the cell had no data validation rule applied.</returns>
+    </method>
+    <method name="remove" overloadId="2">
+      <description>Removes the data validation rule form all cells in the specified collection.</description>
+      <remarks><![CDATA[<p class="body">
+    If any rules in the collection are not applied to any cells after this operation, they will be removed from the collection.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">Occurs when references is null.</exception>
+        <exception name="ig.ArgumentException">Occurs when the references are from a worksheet other than this collection.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="references" type="ig.excel.WorksheetReferenceCollection" optional="false">The collection of references which should have its data validation rules cleared.</param>
+      <returns returnType="boolean">True if the data validation rule was found and removed from any cells in the collection; False if the cells had no data validation rule applied.</returns>
+    </method>
+    <method name="remove" overloadId="3">
+      <description>Removes the data validation rule form all cells in the specified region.</description>
+      <remarks><![CDATA[<p class="body">
+    If any rules in the collection are not applied to any cells after this operation, they will be removed from the collection.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">Occurs when region is null.</exception>
+        <exception name="ig.ArgumentException">Occurs when the region is from a worksheet other than this collection.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="region" type="ig.excel.WorksheetRegion" optional="false">The region which should have its data validation rules cleared.</param>
+      <returns returnType="boolean">True if the data validation rule was found and removed from any cells in the region; False if the region had no data validation rule applied.</returns>
+    </method>
+  </methods>
+</class>

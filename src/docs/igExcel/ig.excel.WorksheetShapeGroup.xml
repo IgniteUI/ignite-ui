@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorksheetShapeGroup" version="">
+  <overview>
+    <description>Represents a group of shapes in a worksheet.  This group is also a shape which can be 
+    positioned and contained within another group or on a worksheet.</description>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.WorksheetShapeGroup" isConstructor="true" overloadId="0">
+      <description><![CDATA[Creates a new <a href="ig.excel.WorksheetShapeGroup.html">WorksheetShapeGroup</a> instance.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="shapes" overloadId="0">
+      <description>Gets the collection of shapes contained in the group.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorksheetShapeCollection">The collection of shapes contained in the group.</returns>
+    </method>
+    <method name="shapes" overloadId="1">
+      <description>Gets the shape at the specified index in the collection.</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[index is less than zero or index is greater than or equal to <a href="ig.excel.WorksheetShapeCollection.html#methods:count">WorksheetShapeCollection.count</a>.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">The zero-based index of the shape to get.</param>
+      <returns returnType="ig.excel.WorksheetShape">The shape at the specified index.</returns>
+    </method>
+  </methods>
+</class>

@@ -1,0 +1,105 @@
+/* css for grid widget */
+.ui-iggrid {
+
+	background-color:#FFFFFF;
+	background-repeat:repeat-x;
+	font-size:11px;
+	border:solid 1px #999999;
+	font-family: verdana;
+	color:Black;
+}
+
+.ui-iggrid .ui-iggrid-header {
+
+	background-color:#6EA3CC;
+	background-repeat:repeat-x;
+	background-image: url(images/igg_header.gif);
+	background-position:0 50%;
+	height: 25px;
+	color: White;
+}
+
+.ui-iggrid .ui-iggrid-headercaption {
+
+	font-size: 12px;
+	padding-left:8px;
+	overflow: hidden;
+	text-align:left;
+
+}
+
+.ui-iggrid .ui-iggrid-footer {
+
+	background-color:#F0F0F0;
+	height: 21px;
+	line-height: 21px;
+}
+
+.ui-iggrid .ui-iggrid-footercaption {
+	font-weight:normal;
+	font-size:10px;
+	padding-left:8px;
+	overflow: hidden;
+	text-align:left;
+}
+
+.ui-ig-record
+{
+	background-color:White;
+	font-size:11px;
+	font-family: verdana;
+	padding-left:1px;
+}
+
+.ui-iggrid-pager
+{
+	background-color:#F0F0F0;
+	padding-top:10px;
+	/*padding-right:10px;*/
+	padding-bottom:10px;
+	text-align:right;
+}
+
+
+.ui-iggrid-pagelink
+{
+	padding-right:10px;
+	cursor:hand;
+	color:DimGray;
+	text-decoration:underline;
+	cursor: pointer;
+}
+
+.ui-ig-altrecord
+{
+	border-top:solid 1px #E3EFFF;
+	border-right:solid 0px #FFFFFF;
+	border-bottom:solid 1px #E3EFFF;
+	border-left:solid 0px #FFFFFF;
+}
+
+.ui-iggrid-pagelinkcurrent
+{
+	padding-right:10px;
+}
+
+
+tbody.ui-iggrid-record > tr > td {
+
+	background-color:White;
+	border-top:solid 1px #D8D8D8;
+	padding:5px 8px 5px 8px;
+	overflow: hidden;
+	height: 20px;
+	text-align:left;
+	vertical-align:middle;
+
+}
+
+tbody>tr.ui-iggrid-altrecord>td
+{
+	background-color:#EBF6FF;
+	padding:5px 8px 5px 8px;
+	text-align:left;
+	vertical-align:middle;
+}

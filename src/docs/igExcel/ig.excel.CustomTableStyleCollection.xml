@@ -1,0 +1,111 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.CustomTableStyleCollection" version="">
+  <overview>
+    <description><![CDATA[A collection of custom <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> instances which can be applied to a <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> in the 
+    <a href="ig.excel.CustomTableStyleCollection.html#methods:workbook">CustomTableStyleCollection.workbook</a>.]]></description>
+    <seealsos>
+      <seealso type="ig.excel.Workbook" method="defaultTableStyle" overloadId="0" />
+      <seealso type="ig.excel.Workbook" method="customTableStyles" overloadId="0" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="add">
+      <description><![CDATA[Adds a custom <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> to the collection.]]></description>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetTableStyle" method="isCustom" />
+        <seealso type="ig.excel.WorksheetTableStyle" method="name" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">style is null.</exception>
+        <exception name="ig.ArgumentException">style is a standard table style.</exception>
+        <exception name="ig.ArgumentException">style is already in a CustomTableStyleCollection.</exception>
+        <exception name="ig.ArgumentException">style has a name which matches one of the other custom table styles in the collection.
+    Names are compared case-insensitively.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="style" type="ig.excel.WorksheetTableStyle" optional="false">The custom table style to add to the collection.</param>
+    </method>
+    <method name="clear">
+      <description>Clears the collection.</description>
+      <remarks><![CDATA[<p class="body">
+    If any <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> instances in the workbook have their style removed due to this operation, their style 
+    will be set to the <a href="ig.excel.Workbook.html#methods:defaultTableStyle.0">Workbook.defaultTableStyle</a>.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="contains">
+      <description><![CDATA[Determines whether the specified <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> is contained in the collection.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="style" type="ig.excel.WorksheetTableStyle" optional="false">The table style to find in the collection.</param>
+      <returns returnType="boolean">True if the style is in the collection; False otherwise.</returns>
+    </method>
+    <method name="count">
+      <description><![CDATA[Gets the number of custom <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> instances in the collection.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="indexOf">
+      <description>Gets the index of the specified style in the collection.</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">style is null.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="style" type="ig.excel.WorksheetTableStyle" optional="false">The style to find in the collection.</param>
+      <returns returnType="number">The 0-based index of the specified style in the collection or -1 if the style is not in the collection.</returns>
+    </method>
+    <method name="item">
+      <description><![CDATA[Gets the <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> at the specified index.]]></description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[index is less than 0 or greater than or equal to <a href="ig.excel.CustomTableStyleCollection.html#methods:count">CustomTableStyleCollection.count</a>.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">The index at which to get the WorksheetTableStyle.</param>
+      <returns returnType="ig.excel.WorksheetTableStyle">The WorksheetTableStyle instance at the specified index.</returns>
+    </method>
+    <method name="item">
+      <description><![CDATA[Gets the <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> with the specified name.]]></description>
+      <remarks><![CDATA[<p class="body">
+    Table style names are compared case-insensitively.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">The name of the WorksheetTableStyle to find.</param>
+      <returns returnType="ig.excel.WorksheetTableStyle">The WorksheetTableStyle instance with the specified name or null if a table style with that name does not exist.</returns>
+    </method>
+    <method name="remove">
+      <description><![CDATA[Removes the specified <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> from the collection.]]></description>
+      <remarks><![CDATA[<p class="body">
+    If any <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> instances in the workbook have their style removed due to this operation, their style 
+    will be set to the <a href="ig.excel.Workbook.html#methods:defaultTableStyle.0">Workbook.defaultTableStyle</a>.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">style is null.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="style" type="ig.excel.WorksheetTableStyle" optional="false">The table style to remove from the collection.</param>
+      <returns returnType="boolean">True if the style was in the collection and therefore removed; False otherwise.</returns>
+    </method>
+    <method name="removeAt">
+      <description><![CDATA[Removes the <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> at the specified index.]]></description>
+      <remarks><![CDATA[<p class="body">
+    If any <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> instances in the workbook have their style removed due to this operation, their style 
+    will be set to the <a href="ig.excel.Workbook.html#methods:defaultTableStyle.0">Workbook.defaultTableStyle</a>.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[index is less than 0 or greater than or equal to <a href="ig.excel.CustomTableStyleCollection.html#methods:count">CustomTableStyleCollection.count</a>.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">The index of the table style to remove.</param>
+    </method>
+  </methods>
+</class>

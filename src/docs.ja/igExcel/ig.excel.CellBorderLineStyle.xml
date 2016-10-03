@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.CellBorderLineStyle" version="" isEnum="true">
+  <overview>
+    <description>異なるセル境界線のスタイルを表します。</description>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="dashDot" type="ig.excel.CellBorderLineStyle" isStatic="true" defValue="9">
+      <description>境界線 - 一点鎖線</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="dashDotDot" type="ig.excel.CellBorderLineStyle" isStatic="true" defValue="11">
+      <description>境界線 - 二点鎖線</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="dashed" type="ig.excel.CellBorderLineStyle" isStatic="true" defValue="3">
+      <description>境界線 - 破線</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="default" type="ig.excel.CellBorderLineStyle" isStatic="true" defValue="-1">
+      <description>デフォルトの境界線スタイルを使用します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="dotted" type="ig.excel.CellBorderLineStyle" isStatic="true" defValue="4">
+      <description>境界線 - 点線</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="double" type="ig.excel.CellBorderLineStyle" isStatic="true" defValue="6">
+      <description>境界線 - 二重線</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="hair" type="ig.excel.CellBorderLineStyle" isStatic="true" defValue="7">
+      <description>境界線 - 小さい点線</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="medium" type="ig.excel.CellBorderLineStyle" isStatic="true" defValue="2">
+      <description>境界線 - 中太線</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="mediumDashDot" type="ig.excel.CellBorderLineStyle" isStatic="true" defValue="10">
+      <description>境界線 - 中太の一点鎖線</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="mediumDashDotDot" type="ig.excel.CellBorderLineStyle" isStatic="true" defValue="12">
+      <description>境界線 - 中太の二点鎖線</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="mediumDashed" type="ig.excel.CellBorderLineStyle" isStatic="true" defValue="8">
+      <description>境界線 - 大きい点線</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="none" type="ig.excel.CellBorderLineStyle" isStatic="true" defValue="0">
+      <description>境界線なし</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="slantedDashDot" type="ig.excel.CellBorderLineStyle" isStatic="true" defValue="13">
+      <description>境界線 - 傾斜した一点鎖線</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="thick" type="ig.excel.CellBorderLineStyle" isStatic="true" defValue="5">
+      <description>境界線 - 太線</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="thin" type="ig.excel.CellBorderLineStyle" isStatic="true" defValue="1">
+      <description>境界線 - 細線</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

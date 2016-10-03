@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.IExcelCalcFormula" version="">
+  <overview>
+    <description>数式オブジェクトによって実装されるインタフェイス。</description>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="addDynamicReferenceI">
+      <description>数式の参照に数式の評価時に作成された参照を追加します。</description>
+      <remarks><![CDATA[<p class="body">
+    数式は数式の参照または自動な参照コレクションにもう含まれている場合は効力はありません。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="reference" type="ig.excel.IExcelCalcReference" optional="false">数式の自動参照コレクションに追加する参照です。</param>
+    </method>
+    <method name="baseReference">
+      <description>数式に関連付けられた基本参照。</description>
+      <remarks><![CDATA[<p class="body">数式に関連付けられた基本参照。たとえば、列数式の場合、BaseReference は列参照となります。</p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="dynamicReferences">
+      <description>数式の前回の評価の時に作成されたコレクションを取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="evaluate">
+      <description>コンパイルされた式を、指定した基本参照に対して評価します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="reference" type="ig.excel.IExcelCalcReference" optional="false">相対参照を絶対参照に解決する際に使用する基本参照。</param>
+      <returns returnType="ig.excel.ExcelCalcValue"><![CDATA[式評価の結果を含む <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a> を返します。]]></returns>
+    </method>
+    <method name="formulaString">
+      <description>数式文字列。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="hasAlwaysDirty">
+      <description>数式が常にdirty関数を含むかどうかを返します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="staticReferences">
+      <description>数式のトークン文字列に含まれる参照のコレクションを返します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.IExcelCalcReferenceCollection"><![CDATA[<a href="ig.excel.IExcelCalcReference.html">IExcelCalcReference</a> のコレクション。]]></returns>
+    </method>
+  </methods>
+</class>

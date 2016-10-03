@@ -1,0 +1,67 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.CustomViewDisplayOptions" version="">
+  <overview>
+    <description>Class which exposes the worksheet display options which can only be controlled through the custom view.</description>
+    <seealsos>
+      <seealso type="ig.excel.CustomView" method="getDisplayOptions" />
+      <seealso type="ig.excel.WorksheetDisplayOptions" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="magnificationInCurrentView" overloadId="0">
+      <description><![CDATA[Gets the magnification level of the worksheet in the current <a href="ig.excel.DisplayOptions.html#methods:view.0">DisplayOptions.view</a>.]]></description>
+      <remarks><![CDATA[<p class="body">
+    Magnifications are stored as percentages of the normal viewing magnification. A value of 100 indicates normal magnification
+    whereas a value of 200 indicates a zoom that is twice the normal viewing magnification.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetDisplayOptions" method="magnificationInNormalView" overloadId="0" />
+        <seealso type="ig.excel.WorksheetDisplayOptions" method="magnificationInPageBreakView" overloadId="0" />
+        <seealso type="ig.excel.WorksheetDisplayOptions" method="magnificationInPageLayoutView" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">The assigned value is outside the valid range of magnification levels for a worksheet. The level must be between 10 and 400.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The magnification level of the worksheet in the current View.</returns>
+    </method>
+    <method name="magnificationInCurrentView" overloadId="1">
+      <description><![CDATA[Sets the magnification level of the worksheet in the current <a href="ig.excel.DisplayOptions.html#methods:view.0">DisplayOptions.view</a>.]]></description>
+      <remarks><![CDATA[<p class="body">
+    Magnifications are stored as percentages of the normal viewing magnification. A value of 100 indicates normal magnification
+    whereas a value of 200 indicates a zoom that is twice the normal viewing magnification.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorksheetDisplayOptions" method="magnificationInNormalView" overloadId="0" />
+        <seealso type="ig.excel.WorksheetDisplayOptions" method="magnificationInPageBreakView" overloadId="0" />
+        <seealso type="ig.excel.WorksheetDisplayOptions" method="magnificationInPageLayoutView" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">The assigned value is outside the valid range of magnification levels for a worksheet. The level must be between 10 and 400.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">The magnification level of the worksheet in the current View.</returns>
+    </method>
+    <method name="resetCore">
+      <description>Resets the display options to their default settings.</description>
+      <remarks><![CDATA[<p class="body">
+    The defaults used for each setting are the same defaults with which Microsoft Excel creates a blank worksheet.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+  </methods>
+</class>

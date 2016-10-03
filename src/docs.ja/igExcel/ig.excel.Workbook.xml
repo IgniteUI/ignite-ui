@@ -1,0 +1,1051 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.Workbook" version="">
+  <overview>
+    <description>Microsoft Excel ワークブックを表します。</description>
+    <remarks><![CDATA[<p class="body">各ワークブックは１つまたは複数のワークシート (<a href="ig.excel.Worksheet.html">Worksheet</a>) で構成されています。デフォルト コンストラクターは空のワークブックを作成します。</p>]]></remarks>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="maxExcel2007CellFormatCount" type="number" isStatic="true" defValue="64000">
+      <description>Excel 2007 ファイル形式で許可されている、ワークブック内の最大のセル書式数。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="maxExcel2007ColumnCount" type="number" isStatic="true" defValue="16384">
+      <description>Excel 2007 ファイル形式で許可されている、ワークシート内の最大の列数。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="maxExcel2007RowCount" type="number" isStatic="true" defValue="1048576">
+      <description>Excel 2007 ファイル形式で許可されているワークシート内の最大の行数。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="maxExcelCellFormatCount" type="number" isStatic="true" defValue="4000">
+      <description>Excel 97-2003 ファイル形式で許可されている、ワークブック内の最大のセル書式数。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="maxExcelColumnCount" type="number" isStatic="true" defValue="256">
+      <description>Excel 97-2003 ファイル形式で許可されている、ワークシート内の最大の列数。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="maxExcelRowCount" type="number" isStatic="true" defValue="65536">
+      <description>Excel 97-2003 ファイル形式で許可されている、ワークシート内の最大の行数。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="maxExcelWorkbookFonts" type="number" isStatic="true" defValue="512">
+      <description>Excel で許可されるワークブックのフォントの最大数です。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+  <methods>
+    <method name="ig.excel.Workbook" isConstructor="true" overloadId="0">
+      <description><![CDATA[<a href="ig.excel.Workbook.html">Workbook</a> クラスの新しいインスタンスを作成します。]]></description>
+      <remarks><![CDATA[<p class="body">
+    作成された新しいワークブックは空です。<a href="ig.excel.Worksheet.html">Worksheet</a> を少なくとも 1 つ追加していなければワークブックを保存できません。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="worksheets" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="ig.excel.Workbook" isConstructor="true" overloadId="1">
+      <description><![CDATA[<a href="ig.excel.Workbook.html">Workbook</a> クラスの新しいインスタンスを作成します。]]></description>
+      <remarks><![CDATA[<p class="body">
+    作成された新しいワークブックは空です。<a href="ig.excel.Worksheet.html">Worksheet</a> を少なくとも 1 つ追加していなければワークブックを保存できません。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="worksheets" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[書式が <a href="ig.excel.WorkbookFormat.html">WorkbookFormat</a> 列挙体で定義されていません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="format" type="ig.excel.WorkbookFormat" optional="false">形式制限の設定と保存をする時に使用するファイル形式です。</param>
+    </method>
+    <method name="calculationMode" overloadId="0">
+      <description>参照される値が変更される時に数式が再計算される方法を示す値を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    これが Manual の値に設定されている場合、<a href="ig.excel.Workbook.html#methods:recalculateBeforeSave.0">Workbook.recalculateBeforeSave</a> プロパティは数式がファイルを保存する直前に再計算されるかどうかを決定します。そうでなければ、このプロパティは無視されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="recalculateBeforeSave" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[割り当てた値が <a href="ig.excel.Workbook.html#methods:calculationMode.0">Workbook.calculationMode</a> 列挙体で定義されていません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.CalculationMode">参照される値が変更される時に数式が再計算される方法を示す値。</returns>
+    </method>
+    <method name="calculationMode" overloadId="1">
+      <description>参照される値が変更される時に数式が再計算される方法を示す値を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    これが Manual の値に設定されている場合、<a href="ig.excel.Workbook.html#methods:recalculateBeforeSave.0">Workbook.recalculateBeforeSave</a> プロパティは数式がファイルを保存する直前に再計算されるかどうかを決定します。そうでなければ、このプロパティは無視されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="recalculateBeforeSave" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[割り当てた値が <a href="ig.excel.Workbook.html#methods:calculationMode.0">Workbook.calculationMode</a> 列挙体で定義されていません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.CalculationMode" optional="false">
+      </param>
+      <returns returnType="ig.excel.CalculationMode">参照される値が変更される時に数式が再計算される方法を示す値。</returns>
+    </method>
+    <method name="cellReferenceMode" overloadId="0">
+      <description>ワークブックのセルが参照される方法を示す値を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    このプロパティの値は、Microsoft Excel で開かれる時にワークブックの行ラベルと列ラベルに影響を及ぼします。
+    さらに、これは異なるセルを参照する数式の表示に影響を及ぼします。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[割り当てた値が <a href="ig.excel.Workbook.html#methods:cellReferenceMode.0">Workbook.cellReferenceMode</a> 列挙体で定義されていません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.CellReferenceMode">ワークブックのセルが参照される方法を示す値。</returns>
+    </method>
+    <method name="cellReferenceMode" overloadId="1">
+      <description>ワークブックのセルが参照される方法を示す値を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    このプロパティの値は、Microsoft Excel で開かれる時にワークブックの行ラベルと列ラベルに影響を及ぼします。
+    さらに、これは異なるセルを参照する数式の表示に影響を及ぼします。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[割り当てた値が <a href="ig.excel.Workbook.html#methods:cellReferenceMode.0">Workbook.cellReferenceMode</a> 列挙体で定義されていません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.CellReferenceMode" optional="false">
+      </param>
+      <returns returnType="ig.excel.CellReferenceMode">ワークブックのセルが参照される方法を示す値。</returns>
+    </method>
+    <method name="characterWidth256thsToPixels">
+      <description>平均文字幅の 1/256 の単位をピクセルへ変換します。</description>
+      <remarks><![CDATA[<p class="body">
+    デフォルト フォントの高さを基にした平均文字幅の 1/256 の単位。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="pixelsToCharacterWidth256ths" />
+        <seealso type="ig.excel.WorksheetColumn" method="width" overloadId="0" />
+        <seealso type="ig.excel.Worksheet" method="defaultColumnWidth" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="characterWidth256ths" type="number" optional="false">平均文字幅の1/256 の単位数。</param>
+      <returns returnType="number">characterWidth256ths 値に相当するピクセル数。</returns>
+    </method>
+    <method name="clearConnectionData">
+      <description><![CDATA[<a href="ig.excel.Workbook.html">Workbook</a> から外部のデータ接続を作成します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="clearPivotTableData">
+      <description><![CDATA[すべてのピボット テーブルおよび関連したスライサーを <a href="ig.excel.Workbook.html">Workbook</a> からクリアします。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="createNewWorkbookFont">
+      <description>新しいワークブック フォントを作成する Factory メソッド。</description>
+      <remarks><![CDATA[<p class="body"><a href="ig.excel.IWorkbookFont.html">IWorkbookFont</a> は Excel ワークブックで使用されるフォントを表します。
+    Excel ブックの多くの部分で同じ複雑な (複数のプロパティが共通の) フォント書式設定を使用する場合は、このメソッドを次のように使用します。
+    <ol>
+    <li class="taskitem"><span class="taskitemtext"><a href="ig.excel.Workbook.html#methods:createNewWorkbookFont">Workbook.createNewWorkbookFont</a> で新しいフォント書式設定を作成します。</span></li>
+    <li class="taskitem"><span class="taskitemtext">指定されたフォント書式設定にすべての必要なプロパティを設定します。</span></li>
+    <li class="taskitem"><span class="taskitemtext"><a href="ig.excel.IWorkbookFont.html#methods:setFontFormatting">IWorkbookFont.setFontFormatting</a> メソッドでフォント書式設定を使用するすべての Excel オブジェクトにそのフォント書式設定を適用します。</span></li>
+    </ol></p>
+    <p class="body">この手順を使用すると、複雑なフォント書式のコーディングが簡単になり、作成されたプログラムの速度も向上します。どのような方法を使用してもフォント書式は内部的にキャッシュされるため、この手順を使用してもワークブック内のフォント書式の総数は減りません。</p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.IWorkbookFont">作成されたExcelフォントオブジェクト。</returns>
+    </method>
+    <method name="createNewWorksheetCellFormat">
+      <description>新しいワークシートセル書式を作成します。</description>
+      <remarks><![CDATA[<p class="body"><a href="ig.excel.IWorksheetCellFormat.html">IWorksheetCellFormat</a> はセル固有の書式設定（フォント、数値書式、外観など）を表します。Excel ワークブック内のセル書式の総数は <a href="ig.excel.Workbook.html#options:maxExcelCellFormatCount">Workbook.maxExcelCellFormatCount</a> に制限されます。 
+    Excel ブックの多くの部分で同じ複雑な (複数のプロパティが共通の) セル書式設定を使用する場合は、このメソッドを次のように使用します。
+    <ol>
+    <li class="taskitem"><span class="taskitemtext"><a href="ig.excel.Workbook.html#methods:createNewWorksheetCellFormat">Workbook.createNewWorksheetCellFormat</a> で新しいセル書式設定を作成します。</span></li>
+    <li class="taskitem"><span class="taskitemtext">指定されたセル書式設定にすべての必要なプロパティを設定します。</span></li>
+    <li class="taskitem"><span class="taskitemtext"><a href="ig.excel.IWorksheetCellFormat.html#methods:setFormatting">IWorksheetCellFormat.setFormatting</a> メソッドでセル書式設定を使用するすべての Excel オブジェクトにそのフォント書式設定を適用します。</span></li>
+    </ol></p>
+    <p class="body">この手順を使用すると、複雑なセル書式のコーディングが簡単になり、作成されたプログラムの速度も向上します。どのような方法を使用してもセル書式は内部的にキャッシュされるため、この手順を使用してもワークブック内のセル書式の総数は減りません。</p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.IWorksheetCellFormat">作成されたセル フォーマット。</returns>
+    </method>
+    <method name="culture" overloadId="0">
+      <description>カルチャを意識した変換または比較をじっこするう際にワークブックの現在のカルチャとして使用するためのカルチャを取得します。</description>
+      <remarks><![CDATA[<p class="note">
+    <b>注:</b> カルチャがワークブック ファイルに保存または読み込まれない場合、ワークブックに関連付けられているか所有されているオブジェクトへアクセスおよび操作する際にのみ使用されます。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">ワークブックの現在のカルチャまたはスレッドの現在のカルチャを使用する場合 Null。</returns>
+    </method>
+    <method name="culture" overloadId="1">
+      <description>カルチャを意識した変換または比較をじっこするう際にワークブックの現在のカルチャとして使用するためのカルチャを設定します。</description>
+      <remarks><![CDATA[<p class="note">
+    <b>注:</b> カルチャがワークブック ファイルに保存または読み込まれない場合、ワークブックに関連付けられているか所有されているオブジェクトへアクセスおよび操作する際にのみ使用されます。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+      </param>
+      <returns returnType="string">ワークブックの現在のカルチャまたはスレッドの現在のカルチャを使用する場合 Null。</returns>
+    </method>
+    <method name="currentFormat">
+      <description>ワークブックの現在のフォーマットを取得します。これは、保存や形式の制限を設定するために使用される形式です。</description>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="setCurrentFormat" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="customTableStyles" overloadId="0">
+      <description>このワークブック内のカスタム テーブルのコレクションを取得します。</description>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="defaultTableStyle" overloadId="0" />
+        <seealso type="ig.excel.Workbook" method="standardTableStyles" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="customTableStyles" overloadId="1">
+      <description><![CDATA[指定したインデックスにある <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> を取得します。]]></description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[インデックスが 0 未満、または <a href="ig.excel.CustomTableStyleCollection.html#methods:count">CustomTableStyleCollection.count</a> 以上の値です。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">取得したい WorksheetTableStyle の位置を示すインデックス。</param>
+      <returns returnType="ig.excel.WorksheetTableStyle">指定したインデックスにある WorksheetTableStyle インスタンス。</returns>
+    </method>
+    <method name="customTableStyles" overloadId="2">
+      <description><![CDATA[指定した名前を持つ <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> を取得します。]]></description>
+      <remarks><![CDATA[<p class="body">
+    テーブル スタイル名は大文字と小文字を区別せずに比較されます。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">調べたい WorksheetTableStyle の名前。</param>
+      <returns returnType="ig.excel.WorksheetTableStyle">指定した名前の WorksheetTableStyle インスタンスが返されます。この名前のテーブル スタイルが存在しない場合には null 値が返されます。</returns>
+    </method>
+    <method name="customViews" overloadId="0">
+      <description>ワークブックのカスタム表示のコレクションを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    各カスタム表示は表示設定を保存し、オプションで設定を印刷します。これは <a href="ig.excel.CustomView.html#methods:apply">CustomView.apply</a> メソッドを呼び出すことによって、Microsoft Excel UI および Excel アセンブリの両方から後でワークブックおよびそのワークシートに 1 つの操作として適用できます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.CustomView" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.CustomViewCollection">ワークブックのカスタム表示のコレクション。</returns>
+    </method>
+    <method name="customViews" overloadId="1">
+      <description>指定したインデックスにあるカスタム表示を取得します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[インデックスは 0 未満であるか、または、インデックスが <a href="ig.excel.CustomViewCollection.html#methods:count">CustomViewCollection.count</a> 以上です。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">取得するためのカスタム表示の 0 から始まるインデックス番号。</param>
+      <returns returnType="ig.excel.CustomView">指定したインデックスにあるカスタム表示。</returns>
+    </method>
+    <method name="dateSystem" overloadId="0">
+      <description>Microsoft Excel によって内部的に使用される日付システムを取得します。</description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[割り当てた値が <a href="ig.excel.Workbook.html#methods:dateSystem.0">Workbook.dateSystem</a> 列挙体で定義されていません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.DateSystem">Microsoft Excel によって内部的に使用される日付システム。</returns>
+    </method>
+    <method name="dateSystem" overloadId="1">
+      <description>Microsoft Excel によって内部的に使用される日付システムを設定します。</description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[割り当てた値が <a href="ig.excel.Workbook.html#methods:dateSystem.0">Workbook.dateSystem</a> 列挙体で定義されていません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.DateSystem" optional="false">
+      </param>
+      <returns returnType="ig.excel.DateSystem">Microsoft Excel によって内部的に使用される日付システム。</returns>
+    </method>
+    <method name="defaultTableStyle" overloadId="0">
+      <description>ワークブック内のテーブルのデフォルトのスタイルを取得または取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    これは、<a href="ig.excel.Workbook.html#methods:customTableStyles.0">Workbook.customTableStyles</a> または <a href="ig.excel.Workbook.html#methods:standardTableStyles.0">Workbook.standardTableStyles</a> コレクション内の任意の <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> に設定できます。
+    </p>
+    <p class="body">
+    これは決して null 値を返しません。null に設定された場合、これは TableStyleMedium2 テーブル スタイルにリセットされます。
+    </p>
+    <p class="body">
+    この値が変更された場合、ワークブック内の既存のテーブルには適用されません。新しく作成されたテーブルのみが、ワークブック内のデフォルトのテーブル スタイルを使用します。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="customTableStyles" overloadId="0" />
+        <seealso type="ig.excel.Workbook" method="standardTableStyles" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTable" method="style" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException"><![CDATA[指定した値が、<a href="ig.excel.Workbook.html#methods:customTableStyles.0">Workbook.customTableStyles</a> または <a href="ig.excel.Workbook.html#methods:standardTableStyles.0">Workbook.standardTableStyles</a> コレクションに存在しません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="defaultTableStyle" overloadId="1">
+      <description>ワークブック内のテーブルのデフォルトのスタイルを設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    これは、<a href="ig.excel.Workbook.html#methods:customTableStyles.0">Workbook.customTableStyles</a> または <a href="ig.excel.Workbook.html#methods:standardTableStyles.0">Workbook.standardTableStyles</a> コレクション内の任意の <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> に設定できます。
+    </p>
+    <p class="body">
+    これは決して null 値を返しません。null に設定された場合、これは TableStyleMedium2 テーブル スタイルにリセットされます。
+    </p>
+    <p class="body">
+    この値が変更された場合、ワークブック内の既存のテーブルには適用されません。新しく作成されたテーブルのみが、ワークブック内のデフォルトのテーブル スタイルを使用します。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="customTableStyles" overloadId="0" />
+        <seealso type="ig.excel.Workbook" method="standardTableStyles" overloadId="0" />
+        <seealso type="ig.excel.WorksheetTable" method="style" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException"><![CDATA[指定した値が、<a href="ig.excel.Workbook.html#methods:customTableStyles.0">Workbook.customTableStyles</a> または <a href="ig.excel.Workbook.html#methods:standardTableStyles.0">Workbook.standardTableStyles</a> コレクションに存在しません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.WorksheetTableStyle" optional="false">
+      </param>
+    </method>
+    <method name="documentProperties">
+      <description>ワークブック文書に関連付けられたプロパティを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    文書プロパティは、ワークブックの作者、タイトル、題名などのワークブックのコンテンツの詳細を提供する情報のピースです。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.DocumentProperties">ワークブック文書に関連付けられたプロパティ。</returns>
+    </method>
+    <method name="getMaxColumnCount" isStatic="true">
+      <description>指定した書式でサポートされる列数を返します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="format" type="ig.excel.WorkbookFormat" optional="false">ワークブックに使用されるフォーマット。</param>
+      <returns returnType="number">書式でサポートされる最大列数。</returns>
+    </method>
+    <method name="getMaxRowCount" isStatic="true">
+      <description>指定した書式でサポートされる行数を返します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="format" type="ig.excel.WorkbookFormat" optional="false">ワークブックに使用されるフォーマット。</param>
+      <returns returnType="number">書式でサポートされる最大行数。</returns>
+    </method>
+    <method name="getTable">
+      <description>指定した名前を持つテーブルを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    テーブル名は大文字と小文字を区別せずに比較されます。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">取得するテーブルの名前。</param>
+      <returns returnType="ig.excel.WorksheetTable"><![CDATA[指定した名前を持つテーブルが存在する場合は <a href="ig.excel.WorksheetTable.html">WorksheetTable</a> インスタンス、そうでなければ null。]]></returns>
+    </method>
+    <method name="getWorkbookFormat" isStatic="true">
+      <description>指定したファイルのファイル拡張子に基づいて WorkbookFormat を返します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="fileName" type="string" optional="false">Excel ファイルのファイル名。</param>
+      <returns returnType="ig.excel.WorkbookFormat">ファイルのファイル拡張子に基づくワークブック形式、または正しい形式が確定できない場合は、null。</returns>
+    </method>
+    <method name="hasProtectionPassword">
+      <description>Workbook がパスワードを使用して保護されるかどうかを示すブール値を返します。</description>
+      <remarks><![CDATA[<p class="body">Workbook を保護するとき、パスワードはオプションです。Workbook が現在に保護され (<a href="ig.excel.Workbook.html#methods:isProtected">Workbook.isProtected</a> 参照)、保護が設定したときにパスワードが指定された場合、HasProtectionPassword は True を返します。パスワードを使用せずに Workbook を保護するには、パスワードの必要がない <a href="ig.excel.Workbook.html#methods:protect">Workbook.protect</a> メソッドを使用できます。</p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="isProtected" />
+        <seealso type="ig.excel.Workbook" method="protection" />
+        <seealso type="ig.excel.WorkbookProtection" />
+        <seealso type="ig.excel.Workbook" method="protect" />
+        <seealso type="ig.excel.Workbook" method="unprotect" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="isProtected">
+      <description>Workbook が保護されているかどうかを示すブール値を返します。</description>
+      <remarks><![CDATA[<p class="body">Workbook が保護されている場合、IsProtected プロパティは True を返します。Workbook が保護されている場合、表示される Worksheet、順序、Workbook のウィンドウのプロパティは <a href="ig.excel.Workbook.html#methods:protection">Workbook.protection</a> の値に基づいて制限される可能性があります。</p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="hasProtectionPassword" />
+        <seealso type="ig.excel.Workbook" method="protection" />
+        <seealso type="ig.excel.WorkbookProtection" />
+        <seealso type="ig.excel.Workbook" method="protect" />
+        <seealso type="ig.excel.Workbook" method="unprotect" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="isSaving">
+      <description><![CDATA[<a href="ig.excel.Workbook.html">Workbook</a> が保存されているかどうかを示す値を取得または設定します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="isValidFunctionName">
+      <description>ワークブックが保存された時に指定した機能を Microsoft Excel が認識および解決するかどうかを示す値を取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="functionName" type="string" optional="false">大文字と小文字を区別しない機能。</param>
+      <returns returnType="boolean">Microsoft Excel が機能を認識する場合は True。そうでない場合は、False。</returns>
+    </method>
+    <method name="isWorkbookEncrypted" isStatic="true">
+      <description>指定したストリームにあるワークブックは開くパスワードと暗号化されるかどうかを決定します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">stream が null の場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="stream" type="object" optional="false">暗号化のために確認するストリーム。</param>
+      <returns returnType="boolean">ストリームは暗号化されたワークブックを含む場合は True。それ以外の場合は False。</returns>
+    </method>
+    <method name="iterativeCalculationsEnabled" overloadId="0">
+      <description>循環参照の数式を計算中に繰り返しが許可されるかどうかを示す値を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    繰り返し計算が有効である場合、数式は循環参照の使用が許されるか、それが属するセルを直接または間接的に参照します。Microsoft Excel は、<a href="ig.excel.Workbook.html#methods:maxRecursionIterations.0">Workbook.maxRecursionIterations</a> を繰り返した後、またはすべての数式値が 2 つの繰り返しの間の <a href="ig.excel.Workbook.html#methods:maxChangeInIteration.0">Workbook.maxChangeInIteration</a> より少ない回数で変更すると、数式の繰り返し計算を停止します。
+    </p>
+    <p class="body">
+    反復計算が無効である場合、循環参照は許可されず、それが直接または間接的に属するセルを参照する数式は、Microsoft Excel でエラー メッセージを表示して、セルは <a href="ig.excel.ErrorValue.html#methods:circularity">Circularity</a> エラーを含みます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.ErrorValue" method="circularity" />
+        <seealso type="ig.excel.Workbook" method="maxChangeInIteration" overloadId="0" />
+        <seealso type="ig.excel.Workbook" method="maxRecursionIterations" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">再帰数式の計算中に繰り返しが許可されるかどうかを示す値。</returns>
+    </method>
+    <method name="iterativeCalculationsEnabled" overloadId="1">
+      <description>循環参照の数式を計算中に繰り返しが許可されるかどうかを示す値を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    繰り返し計算が有効である場合、数式は循環参照の使用が許されるか、それが属するセルを直接または間接的に参照します。Microsoft Excel は、<a href="ig.excel.Workbook.html#methods:maxRecursionIterations.0">Workbook.maxRecursionIterations</a> を繰り返した後、またはすべての数式値が 2 つの繰り返しの間の <a href="ig.excel.Workbook.html#methods:maxChangeInIteration.0">Workbook.maxChangeInIteration</a> より少ない回数で変更すると、数式の繰り返し計算を停止します。
+    </p>
+    <p class="body">
+    反復計算が無効である場合、循環参照は許可されず、それが直接または間接的に属するセルを参照する数式は、Microsoft Excel でエラー メッセージを表示して、セルは <a href="ig.excel.ErrorValue.html#methods:circularity">Circularity</a> エラーを含みます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.ErrorValue" method="circularity" />
+        <seealso type="ig.excel.Workbook" method="maxChangeInIteration" overloadId="0" />
+        <seealso type="ig.excel.Workbook" method="maxRecursionIterations" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+      <returns returnType="boolean">再帰数式の計算中に繰り返しが許可されるかどうかを示す値。</returns>
+    </method>
+    <method name="load" isStatic="true" overloadId="0">
+      <description>Uint8Array または Base 64 エンコーディング文字列からワークブックを読み込みます。</description>
+      <remarks><![CDATA[<p class="body">
+    ワークブックを読み込んでいるとき、形式を決定するためにファイルのコンテンツが検証されます。 
+    結果のワークブックの <a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a> が、読み込まれたワークブックの形式を示します。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentException">data は、有効な Microsoft Excel ファイル コンテンツを含みません。</exception>
+        <exception name="ig.ArgumentException">このファイル形式は、指定したファイルから確定できません。</exception>
+        <exception name="ig.InvalidOperationException">ワークブック データの書式はサポートされていない書式です。</exception>
+        <exception name="ig.NotSupportedException"><![CDATA[ワークブックは、Excel 2007 形式で読み込まれていて、CLR 2.0Excel アセンブリが使用されています。このケースでは、<a href="ig.documentsCore.IPackageFactory.html">IPackageFactory</a> を取得するオーバーロードを使用することにより Excel 2007 ファイル パッケージにアクセスできます。]]></exception>
+        <exception name="ig.documentsCore.DocumentEncryptedException">ワークブックが暗号化されたときに発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="data" type="object" optional="false">ワークブックを読み込むデータ。</param>
+      <param name="loadOptions" type="ig.excel.WorkbookLoadOptions" optional="false">ストリームを読み込むために使用されるオプション。デフォルト オプションを使用する場合は null。</param>
+      <param name="successCallback" type="function" optional="false">
+        <callbackParameters>
+          <param type="ig.excel.Workbook" optional="false" />
+        </callbackParameters>
+        <description>ワークブックが正常に読み込んだときに呼び出す関数。</description>
+      </param>
+      <param name="failCallback" type="function" optional="false">
+        <callbackParameters>
+          <param type="ig.Error" optional="false" />
+        </callbackParameters>
+        <description>ワークブックの読み込みがエラーを発生されたときに呼び出す関数。</description>
+      </param>
+    </method>
+    <method name="load" isStatic="true" overloadId="1">
+      <description>Uint8Array または Base 64 エンコーディング文字列からワークブックを読み込みます。</description>
+      <remarks><![CDATA[<p class="body">
+    ワークブックを読み込んでいるとき、形式を決定するためにファイルのコンテンツが検証されます。 
+    結果のワークブックの <a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a> が、読み込まれたワークブックの形式を示します。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentException">data は、有効な Microsoft Excel ファイル コンテンツを含みません。</exception>
+        <exception name="ig.ArgumentException">このファイル形式は、指定したファイルから確定できません。</exception>
+        <exception name="ig.InvalidOperationException">ワークブック データの書式はサポートされていない書式です。</exception>
+        <exception name="ig.NotSupportedException"><![CDATA[ワークブックは、Excel 2007 形式で読み込まれていて、CLR 2.0Excel アセンブリが使用されています。このケースでは、<a href="ig.documentsCore.IPackageFactory.html">IPackageFactory</a> を取得するオーバーロードを使用することにより Excel 2007 ファイル パッケージにアクセスできます。]]></exception>
+        <exception name="ig.documentsCore.DocumentEncryptedException">ワークブックが暗号化されたときに発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="data" type="object" optional="false">ワークブックを読み込むデータ。</param>
+      <param name="successCallback" type="function" optional="false">
+        <callbackParameters>
+          <param type="ig.excel.Workbook" optional="false" />
+        </callbackParameters>
+        <description>ワークブックが正常に読み込んだときに呼び出す関数。</description>
+      </param>
+      <param name="failCallback" type="function" optional="false">
+        <callbackParameters>
+          <param type="ig.Error" optional="false" />
+        </callbackParameters>
+        <description>ワークブックの読み込みがエラーを発生されたときに呼び出す関数。</description>
+      </param>
+    </method>
+    <method name="maxChangeInIteration" overloadId="0">
+      <description>繰り返しを終了する繰り返し間の数式で値の最大変更を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    このプロパティは <a href="ig.excel.Workbook.html#methods:iterativeCalculationsEnabled.0">Workbook.iterativeCalculationsEnabled</a> が True の場合のみ有効です。そうでなければ、これは無視されます。
+    </p>
+    <p class="body">
+    繰り返し計算または循環参照が有効である場合、このプロパティは数式で繰り返しの計算を終了させる 2 つの繰り返しの数式のすべての値で最大の変更を決定します。繰り返しの計算は、数式が <a href="ig.excel.Workbook.html#methods:maxRecursionIterations.0">Workbook.maxRecursionIterations</a> 回繰り返された場合も停止します。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="iterativeCalculationsEnabled" overloadId="0" />
+        <seealso type="ig.excel.Workbook" method="maxRecursionIterations" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">繰り返しを終了する繰り返し間の数式で値の最大変更。</returns>
+    </method>
+    <method name="maxChangeInIteration" overloadId="1">
+      <description>繰り返しを終了する繰り返し間の数式で値の最大変更を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    このプロパティは <a href="ig.excel.Workbook.html#methods:iterativeCalculationsEnabled.0">Workbook.iterativeCalculationsEnabled</a> が True の場合のみ有効です。そうでなければ、これは無視されます。
+    </p>
+    <p class="body">
+    繰り返し計算または循環参照が有効である場合、このプロパティは数式で繰り返しの計算を終了させる 2 つの繰り返しの数式のすべての値で最大の変更を決定します。繰り返しの計算は、数式が <a href="ig.excel.Workbook.html#methods:maxRecursionIterations.0">Workbook.maxRecursionIterations</a> 回繰り返された場合も停止します。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="iterativeCalculationsEnabled" overloadId="0" />
+        <seealso type="ig.excel.Workbook" method="maxRecursionIterations" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">繰り返しを終了する繰り返し間の数式で値の最大変更。</returns>
+    </method>
+    <method name="maxColumnCount">
+      <description><![CDATA[<a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a> に基づいて各ワークシートの列の最大数を取得します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="maxRecursionIterations" overloadId="0">
+      <description>数式が繰り返し計算される最大回数を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    このプロパティは <a href="ig.excel.Workbook.html#methods:iterativeCalculationsEnabled.0">Workbook.iterativeCalculationsEnabled</a> が True の場合のみ有効です。そうでなければ、これは無視されます。
+    </p>
+    <p class="body">
+    繰り返しの計算または循環参照が有効である場合、このプロパティは計算が繰り返される時に許可される繰り返しの回数を決定します。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="iterativeCalculationsEnabled" overloadId="0" />
+        <seealso type="ig.excel.Workbook" method="maxChangeInIteration" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">指定される値は、1 および 32767 の有効範囲の外です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">数式が繰り返し計算される最大回数。</returns>
+    </method>
+    <method name="maxRecursionIterations" overloadId="1">
+      <description>数式が繰り返し計算される最大回数を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    このプロパティは <a href="ig.excel.Workbook.html#methods:iterativeCalculationsEnabled.0">Workbook.iterativeCalculationsEnabled</a> が True の場合のみ有効です。そうでなければ、これは無視されます。
+    </p>
+    <p class="body">
+    繰り返しの計算または循環参照が有効である場合、このプロパティは計算が繰り返される時に許可される繰り返しの回数を決定します。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="iterativeCalculationsEnabled" overloadId="0" />
+        <seealso type="ig.excel.Workbook" method="maxChangeInIteration" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">指定される値は、1 および 32767 の有効範囲の外です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="number" optional="false">
+      </param>
+      <returns returnType="number">数式が繰り返し計算される最大回数。</returns>
+    </method>
+    <method name="maxRowCount">
+      <description><![CDATA[<a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a> に基づいて各ワークシートの行の最大数を取得します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="namedReferences" overloadId="0">
+      <description>このワークブック内の名前付き参照のコレクションを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    名前付き参照は通常、名前によってセルまたはセルの範囲を参照するために使用されます。
+    名前付き参照の名前は、セルまたはセル範囲を明示的に命名する代わりに数式によって使用されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.NamedReference" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.NamedReferenceCollection">このワークブック内の名前付き参照のコレクション。</returns>
+    </method>
+    <method name="namedReferences" overloadId="1">
+      <description>指定したインデックスにある名前付き参照を取得します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[インデックスは 0 未満であるか、または、インデックスが <a href="ig.excel.NamedReferenceCollection.html#methods:count">NamedReferenceCollection.count</a> 以上です。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">取得する名前付き参照の 0 から始まるインデックス。</param>
+      <returns returnType="ig.excel.NamedReference">指定したインデックスにある名前付き参照。</returns>
+    </method>
+    <method name="palette" overloadId="0">
+      <description>保存済みのファイルを Microsoft Excel 2003 およびそれ以前のバージョンで開いたときに使用される色パレットを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    Microsoft Excel 2003 およびそれ以前のバージョンでファイルを開いたときに、セルおよび形状で使用される実際の色が表示されない場合があります。 
+    その代わりに、パレット内の最も近い色が表示されます。このため、古いバージョンの Excel で色をできる限り正確に維持するために、パレットは必要に応じてカスタマイズできます。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="palette" overloadId="1">
+      <description>パレットの色を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    パレットに色が設定されると、<a href="ig.excel.WorkbookColorPalette.html#methods:isCustom">WorkbookColorPalette.isCustom</a> は True を返します。パレットをリセットするには、<a href="ig.excel.WorkbookColorPalette.html#methods:reset">WorkbookColorPalette.reset</a> メソッドを使用します。
+    </p>
+    <p class="body">
+    パレットに追加される色は不透明でなければなりません。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorkbookColorPalette" method="isCustom" />
+        <seealso type="ig.excel.WorkbookColorPalette" method="reset" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">index が、0 未満、または 55 を超える値です。</exception>
+        <exception name="ig.ArgumentException">割り当てられた値は色がない状態かシステム カラーまたは不透明でない色です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">取得または設定したいパレットの色を表すインデックス。</param>
+    </method>
+    <method name="palette" overloadId="2">
+      <description>パレットの色を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    パレットに色が設定されると、<a href="ig.excel.WorkbookColorPalette.html#methods:isCustom">WorkbookColorPalette.isCustom</a> は True を返します。パレットをリセットするには、<a href="ig.excel.WorkbookColorPalette.html#methods:reset">WorkbookColorPalette.reset</a> メソッドを使用します。
+    </p>
+    <p class="body">
+    パレットに追加される色は不透明でなければなりません。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorkbookColorPalette" method="isCustom" />
+        <seealso type="ig.excel.WorkbookColorPalette" method="reset" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">index が、0 未満、または 55 を超える値です。</exception>
+        <exception name="ig.ArgumentException">割り当てられた値は色がない状態かシステム カラーまたは不透明でない色です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">取得または設定したいパレットの色を表すインデックス。</param>
+      <param name="value" type="string" optional="false">
+      </param>
+    </method>
+    <method name="pixelsToCharacterWidth256ths">
+      <description>平均文字幅の 1/256 のピクセル単位へ変換します。</description>
+      <remarks><![CDATA[<p class="body">
+    デフォルト フォントの高さを基にした平均文字幅の 1/256 の単位。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="characterWidth256thsToPixels" />
+        <seealso type="ig.excel.WorksheetColumn" method="width" overloadId="0" />
+        <seealso type="ig.excel.Worksheet" method="defaultColumnWidth" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="pixels" type="number" optional="false">ピクセル数。</param>
+      <returns returnType="number">pixels 値に相当する 平均文字幅の1/256 の単位数。</returns>
+    </method>
+    <method name="precision" overloadId="0">
+      <description>セルの値を取得する時に使用する精度を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    精度はセルの実際の値またはセルの表示値を使用するかどうかを決定します。
+    これらは通常は同じですが、セルの書式は表示された値では精度を失う場合があります。たとえば、セルの値が 18.975 で、通貨書式がセルで使用される場合、表示値は 18.98 になります。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">割り当てた値が Precision 列挙体で定義されていません。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.Precision">セルの値を取得する時に使用する精度。</returns>
+    </method>
+    <method name="precision" overloadId="1">
+      <description>セルの値を取得する時に使用する精度を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    精度はセルの実際の値またはセルの表示値を使用するかどうかを決定します。
+    これらは通常は同じですが、セルの書式は表示された値では精度を失う場合があります。たとえば、セルの値が 18.975 で、通貨書式がセルで使用される場合、表示値は 18.98 になります。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException">割り当てた値が Precision 列挙体で定義されていません。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.Precision" optional="false">
+      </param>
+      <returns returnType="ig.excel.Precision">セルの値を取得する時に使用する精度。</returns>
+    </method>
+    <method name="protect">
+      <description>パスワードを使用せずに Workbook を保護します。</description>
+      <remarks><![CDATA[<p class="body">Workbook がパスワードを使用せずに保護される場合、エンド ユーザーは Excel で Workbook の保護をパスワードを入力せずに解除できます。Workbook をコードで保護を解除するには、<a href="ig.excel.Workbook.html#methods:unprotect">Workbook.unprotect</a> メソッドを使用できます。</p>
+    <p class="body">Workbook が保護される場合、この Workbook の <a href="ig.excel.Workbook.html#methods:protection">Workbook.protection</a> プロパティの <a href="ig.excel.WorkbookProtection.html">WorkbookProtection</a> インスタンスのプロパティの値は無効な操作を示します。</p>
+    <p class="note"><b>注:</b> <a href="ig.excel.Workbook.html#methods:isProtected">Workbook.isProtected</a> が既に True の場合、メソッドは無視されます。</p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="hasProtectionPassword" />
+        <seealso type="ig.excel.Workbook" method="isProtected" />
+        <seealso type="ig.excel.Workbook" method="protection" />
+        <seealso type="ig.excel.WorkbookProtection" />
+        <seealso type="ig.excel.Workbook" method="unprotect" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="allowEditStructure" type="boolean" optional="true"><![CDATA[<a href="ig.excel.WorkbookProtection.html#methods:allowEditStructure">WorkbookProtection.allowEditStructure</a> の新しい値を示すオプションのブール値。]]></param>
+      <param name="allowEditWindows" type="boolean" optional="true"><![CDATA[<a href="ig.excel.WorkbookProtection.html#methods:allowEditWindows">WorkbookProtection.allowEditWindows</a> の新しい値を示すオプションのブール値。]]></param>
+    </method>
+    <method name="protection">
+      <description>Workbook が保護されるときに使用される情報を提供するオブジェクトを返します。</description>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="hasProtectionPassword" />
+        <seealso type="ig.excel.Workbook" method="isProtected" />
+        <seealso type="ig.excel.WorkbookProtection" />
+        <seealso type="ig.excel.Workbook" method="protect" />
+        <seealso type="ig.excel.Workbook" method="unprotect" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="recalculate" overloadId="0">
+      <description>ワークブックにすべての計算が保留されているダーティ数式を再計算します。</description>
+      <remarks><![CDATA[<p class="body">
+    <a href="ig.excel.Workbook.html#methods:calculationMode.0">Workbook.calculationMode</a> が Manual の場合に使用できます。Manual モードでは、セルがダーティされると Recalculate が呼び出されるか <a href="ig.excel.Workbook.html#methods:recalculateBeforeSave.0">Workbook.recalculateBeforeSave</a> が True、およびワークブックが保存されるまでは、そのセルを参照する数式は再計算されません。
+    </p>
+    <p class="body">
+    ダーティではない数式の再計算を実行するには、<a href="ig.excel.Workbook.html#methods:recalculate.1">Workbook.recalculate</a> オーバーロードを使用して includeNonDirtyFormulas パラメーターを True に設定します。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="calculationMode" overloadId="0" />
+        <seealso type="ig.excel.Workbook" method="recalculateBeforeSave" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="recalculate" overloadId="1">
+      <description>ワークブックの全ての数式を再計算します。</description>
+      <remarks><![CDATA[<p class="body">
+    <a href="ig.excel.Workbook.html#methods:calculationMode.0">Workbook.calculationMode</a> が Manual の場合に使用できます。Manual モードでは、セルがダーティされると Recalculate が呼び出されるか <a href="ig.excel.Workbook.html#methods:recalculateBeforeSave.0">Workbook.recalculateBeforeSave</a> が True、およびワークブックが保存されるまでは、そのセルを参照する数式は再計算されません。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="calculationMode" overloadId="0" />
+        <seealso type="ig.excel.Workbook" method="recalculateBeforeSave" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="includeNonDirtyFormulas" type="boolean" optional="false">保留中の評価があるかどうかと関係なくワークブックのすべての数式を再計算するには True を設定します。ダーティ数式のみを計算するには False を設定します。</param>
+    </method>
+    <method name="recalculateBeforeSave" overloadId="0">
+      <description>ワークブックが保存前にすべての数式を再計算するかどうかを示す値を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    このプロパティは、<a href="ig.excel.Workbook.html#methods:calculationMode.0">Workbook.calculationMode</a> が Manual の場合に限って適用されます。そうでなければ、これは無視されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="recalculate" overloadId="0" />
+        <seealso type="ig.excel.Workbook" method="calculationMode" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">ワークブックが保存前にすべての数式を再計算するかどうかを示す値。</returns>
+    </method>
+    <method name="recalculateBeforeSave" overloadId="1">
+      <description>ワークブックが保存前にすべての数式を再計算するかどうかを示す値を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    このプロパティは、<a href="ig.excel.Workbook.html#methods:calculationMode.0">Workbook.calculationMode</a> が Manual の場合に限って適用されます。そうでなければ、これは無視されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="recalculate" overloadId="0" />
+        <seealso type="ig.excel.Workbook" method="calculationMode" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+      <returns returnType="boolean">ワークブックが保存前にすべての数式を再計算するかどうかを示す値。</returns>
+    </method>
+    <method name="registerUserDefinedFunction">
+      <description><![CDATA[1 つの <a href="ig.excel.ExcelCalcFunction.html">ExcelCalcFunction</a> インスタンスを登録します。]]></description>
+      <remarks><![CDATA[<p class="body">
+    <a href="ig.excel.ExcelCalcFunction.html">ExcelCalcFunction</a> クラスをサブクラス化することによって、数式で使用するカスタム関数を作成できます。  
+    インスタンス化された派生クラスを数式から利用できるようにするためには、RegisterUserDefinedFunction メソッドを使用して派生クラスを登録する必要があります。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="userDefinedFunction" type="ig.excel.ExcelCalcFunction" optional="false">登録するユーザー定義関数のインスタンス。</param>
+      <returns returnType="boolean">型が正常に登録された場合は True、登録が失敗した場合は False を返します。</returns>
+    </method>
+    <method name="resumeCalculations">
+      <description>数式の計算を再開します。</description>
+      <remarks><![CDATA[<p class="body">
+    これが呼び出された時に全ての計算が中断されていない場合には、効果がなくなります。
+    </p>
+    <p class="body">
+    <a href="ig.excel.Workbook.html#methods:suspendCalculations">Workbook.suspendCalculations</a> を呼び出す度に、ResumeCalculations を呼ぶ出す必要があります。ResumeCalculations の呼び出し数が、SuspendCalculations の呼び出し数以上になると計算が再開します。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="suspendCalculations" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="save" overloadId="0">
+      <description>ワークブックを Uint8Array に書き出します。</description>
+      <remarks><![CDATA[<p class="body">
+    ワークブックは <a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a> で指定された書式で書き出されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="isSaving" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[ワークブックには、<a href="ig.excel.Workbook.html#methods:worksheets.0">Workbook.worksheets</a> コレクションにワークシートはありません。]]></exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[このワークブックに <a href="ig.excel.DisplayOptions.html#methods:visibility.0">DisplayOptions.visibility</a> が Visible に設定されている Worksheets コレクションはありません。]]></exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[ワークブックの <a href="ig.excel.Workbook.html#methods:customViews.0">Workbook.customViews</a> コレクションの <a href="ig.excel.CustomView.html">CustomView</a> は、すべてのワークシートが非表示です。
+    すくなくともひとつのワークシートがすべてのカスタム表示で表示可能でなければなりません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="saveOptions" type="ig.excel.WorkbookSaveOptions" optional="false">ストリームを保存するために使用されるオプション。デフォルト オプションを使用する場合は null。</param>
+      <param name="successCallback" type="function" optional="false">
+        <callbackParameters>
+          <param type="object" optional="false" />
+        </callbackParameters>
+        <description>ワークブックが Uint8Array または base-64 エンコードされる文字列へ正常に保存されたときに呼び出す関数。</description>
+      </param>
+      <param name="failCallback" type="function" optional="false">
+        <callbackParameters>
+          <param type="ig.Error" optional="false" />
+        </callbackParameters>
+        <description>ワークブックの保存がエラーを発生されたときに呼び出す関数。</description>
+      </param>
+    </method>
+    <method name="save" overloadId="1">
+      <description>ワークブックを Uint8Array に書き出します。</description>
+      <remarks><![CDATA[<p class="body">
+    ワークブックは <a href="ig.excel.Workbook.html#methods:currentFormat">Workbook.currentFormat</a> で指定された書式で書き出されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="isSaving" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException"><![CDATA[ワークブックには、<a href="ig.excel.Workbook.html#methods:worksheets.0">Workbook.worksheets</a> コレクションにワークシートはありません。]]></exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[このワークブックに <a href="ig.excel.DisplayOptions.html#methods:visibility.0">DisplayOptions.visibility</a> が Visible に設定されている Worksheets コレクションはありません。]]></exception>
+        <exception name="ig.InvalidOperationException"><![CDATA[ワークブックの <a href="ig.excel.Workbook.html#methods:customViews.0">Workbook.customViews</a> コレクションの <a href="ig.excel.CustomView.html">CustomView</a> は、すべてのワークシートが非表示です。
+    すくなくともひとつのワークシートがすべてのカスタム表示で表示可能でなければなりません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="successCallback" type="function" optional="false">
+        <callbackParameters>
+          <param type="object" optional="false" />
+        </callbackParameters>
+        <description>ワークブックが Uint8Array または base-64 エンコードされる文字列へ正常に保存されたときに呼び出す関数。</description>
+      </param>
+      <param name="failCallback" type="function" optional="false">
+        <callbackParameters>
+          <param type="ig.Error" optional="false" />
+        </callbackParameters>
+        <description>ワークブックの保存がエラーを発生されたときに呼び出す関数。</description>
+      </param>
+    </method>
+    <method name="saveExternalLinkedValues" overloadId="0">
+      <description>外部のワークブックからリンクされる値を保存するかどうかを示す値を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    この値は、Microsoft Excel でワークブックが開かれた時に限って使用されます。外部値を参照して Excel アセンブリからワークブックを保存する場合、外部にリンクされた値は保存されません。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">外部のワークブックからリンクされる値を保存するかどうかを示す値。</returns>
+    </method>
+    <method name="saveExternalLinkedValues" overloadId="1">
+      <description>外部のワークブックからリンクされる値を保存するかどうかを示す値を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    この値は、Microsoft Excel でワークブックが開かれた時に限って使用されます。外部値を参照して Excel アセンブリからワークブックを保存する場合、外部にリンクされた値は保存されません。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+      <returns returnType="boolean">外部のワークブックからリンクされる値を保存するかどうかを示す値。</returns>
+    </method>
+    <method name="screenDpi" overloadId="0">
+      <description>ワークブックの行および列のサイズを計算するときに使用する Dpi を取得します。空の場合、システム Dpi が使用されます。</description>
+      <exceptions>
+        <exception name="ig.ArgumentException">指定した値は空ではなく、2 つの正の値がない場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="object">これは、'width' および 'height' プロパティで数値があるオブジェクトです。</returns>
+    </method>
+    <method name="screenDpi" overloadId="1">
+      <description>ワークブックの行および列のサイズを計算するときに使用する Dpi を設定します。空の場合、システム Dpi が使用されます。</description>
+      <exceptions>
+        <exception name="ig.ArgumentException">指定した値は空ではなく、2 つの正の値がない場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="object" optional="false">これは、'width' および 'height' プロパティで数値があるオブジェクトです。例: { width: 1, height: 2 }。</param>
+      <returns returnType="object">これは、'width' および 'height' プロパティで数値があるオブジェクトです。</returns>
+    </method>
+    <method name="setCurrentFormat">
+      <description>ワークブックの現在フォーマットを設定します。</description>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="currentFormat" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[書式が <a href="ig.excel.WorkbookFormat.html">WorkbookFormat</a> 列挙体で定義されていません。]]></exception>
+        <exception name="ig.InvalidOperationException">ワークブックは format が設定した制限を超えるデータを含みます。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="format" type="ig.excel.WorkbookFormat" optional="false">形式制限の設定と保存をする時に使用するファイル形式です。</param>
+    </method>
+    <method name="shouldRemoveCarriageReturnsOnSave" overloadId="0">
+      <description>ワークブックが Excel ファイルへ保存される時にセルの文字列の値から改行文字が削除される必要があるかどうかを示す値を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    Microsoft Excel 2003 では、復帰文字がボックスとして表示されます。殆どの場合には改行文字を表示する必要はなく、削除されてもセル内のテキスト レイアウトに影響はありません。このプロパティのデフォルトは True です。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">保存したワークブックは、セルの値から復帰文字を含まない場合は True。セルに設定されている文字列の値をエクスポートする場合は、False。</returns>
+    </method>
+    <method name="shouldRemoveCarriageReturnsOnSave" overloadId="1">
+      <description>ワークブックが Excel ファイルへ保存される時にセルの文字列の値から改行文字が削除される必要があるかどうかを示す値を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    Microsoft Excel 2003 では、復帰文字がボックスとして表示されます。殆どの場合には改行文字を表示する必要はなく、削除されてもセル内のテキスト レイアウトに影響はありません。このプロパティのデフォルトは True です。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+      <returns returnType="boolean">保存したワークブックは、セルの値から復帰文字を含まない場合は True。セルに設定されている文字列の値をエクスポートする場合は、False。</returns>
+    </method>
+    <method name="standardTableStyles" overloadId="0">
+      <description>ワークブック内のプリセットのテーブル スタイルの読み取り専用コレクションを取得します。</description>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="defaultTableStyle" overloadId="0" />
+        <seealso type="ig.excel.Workbook" method="customTableStyles" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="standardTableStyles" overloadId="1">
+      <description><![CDATA[指定したインデックスにある <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> を取得します。]]></description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[index が 0 未満、または <a href="ig.excel.StandardTableStyleCollection.html#methods:count">StandardTableStyleCollection.count</a> 以上の値です。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">取得したい WorksheetTableStyle の位置を示すインデックス。</param>
+      <returns returnType="ig.excel.WorksheetTableStyle">指定したインデックスにある WorksheetTableStyle インスタンス。</returns>
+    </method>
+    <method name="standardTableStyles" overloadId="2">
+      <description><![CDATA[指定した名前を持つ <a href="ig.excel.WorksheetTableStyle.html">WorksheetTableStyle</a> を取得します。]]></description>
+      <remarks><![CDATA[<p class="body">
+    テーブル スタイル名は大文字と小文字を区別せずに比較されます。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">調べたい WorksheetTableStyle の名前。</param>
+      <returns returnType="ig.excel.WorksheetTableStyle">指定した名前の WorksheetTableStyle インスタンスが返されます。この名前のテーブル スタイルが存在しない場合には null 値が返されます。</returns>
+    </method>
+    <method name="styles" overloadId="0">
+      <description>このワークブック内のカスタム スタイルのコレクションを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    このコレクションは、Excel ワークブックにカスタムスタイルを追加するために使用します。ユーザーは Excel ワークブックのさまざまな部分にそのスタイルを適用することで、複雑な書式設定を容易に設定できます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.WorkbookStyle" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorkbookStyleCollection">このワークブック内のカスタム スタイルのコレクション。</returns>
+    </method>
+    <method name="styles" overloadId="1">
+      <description>指定したインデックスでスタイルを取得します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[インデックスは 0 未満であるか、または、インデックスが <a href="ig.excel.WorkbookStyleCollection.html#methods:count">WorkbookStyleCollection.count</a> 以上です。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">取得するスタイルの 0 から始まるインデックス。</param>
+      <returns returnType="ig.excel.WorkbookStyle">指定されたインデックスにあるスタイル。</returns>
+    </method>
+    <method name="styles" overloadId="2">
+      <description>指定した名前のスタイルを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    スタイル名は大文字と小文字を区別せずに比較されます。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">name は null です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">取得するスタイルの名前。</param>
+      <returns returnType="ig.excel.WorkbookStyle">指定した名前のスタイルが存在する場合にはそのスタイルが返され、その名前のスタイルが存在しない場合には null 値が返されます。</returns>
+    </method>
+    <method name="suspendCalculations">
+      <description>数式の計算を一時的に中断します。</description>
+      <remarks><![CDATA[<p class="body">
+    これは、さまざまな数式を追加したりワークブックの膨大なデータを変更したりする場合に一度だけ使用されます。それによりセルがダーティーされるたびに数式が計算されることがなくなります。
+    </p>
+    <p class="body">
+    <a href="ig.excel.Workbook.html#methods:resumeCalculations">Workbook.resumeCalculations</a> を呼び出す度に、ResumeCalculations を呼ぶ出す必要があります。ResumeCalculations の呼び出し数が、SuspendCalculations の呼び出し数以上になると計算が再開します。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="resumeCalculations" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="unprotect">
+      <description>Workbook 保護を解除します。</description>
+      <seealsos>
+        <seealso type="ig.excel.Workbook" method="isProtected" />
+        <seealso type="ig.excel.Workbook" method="hasProtectionPassword" />
+        <seealso type="ig.excel.Workbook" method="protect" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="validateFormatStrings" overloadId="0">
+      <description>設定される時に書式文字列の検証を実行するかどうかを示す値を取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    後方互換性を維持するためにこの値はデフォルトで False です。
+    </p>
+    <p class="body">
+    True の場合、<a href="ig.excel.IWorksheetCellFormat.html#methods:formatString.0">IWorksheetCellFormat.formatString</a> プロパティが設定されると書式文字列の検証が実行されます。無効な書式文字列は例外の原因になります。False の場合、無効な書式文字列が許可されますが、セルの表示テキストが要求されると、その時には例外がスローされます。無効な書式文字列が許可され、ワークブックが保存されて Microsoft Excel で開かれる場合、エラーを表示します。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="formatString" overloadId="0" />
+        <seealso type="ig.excel.WorksheetCell" method="getText" overloadId="0" />
+        <seealso type="ig.excel.WorksheetCell" method="getText" overloadId="1" />
+        <seealso type="ig.excel.WorksheetRow" method="getCellText" overloadId="0" />
+        <seealso type="ig.excel.WorksheetRow" method="getCellText" overloadId="1" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="validateFormatStrings" overloadId="1">
+      <description>設定される時に書式文字列の検証を実行するかどうかを示す値を設定します。</description>
+      <remarks><![CDATA[<p class="body">
+    後方互換性を維持するためにこの値はデフォルトで False です。
+    </p>
+    <p class="body">
+    True の場合、<a href="ig.excel.IWorksheetCellFormat.html#methods:formatString.0">IWorksheetCellFormat.formatString</a> プロパティが設定されると書式文字列の検証が実行されます。無効な書式文字列は例外の原因になります。False の場合、無効な書式文字列が許可されますが、セルの表示テキストが要求されると、その時には例外がスローされます。無効な書式文字列が許可され、ワークブックが保存されて Microsoft Excel で開かれる場合、エラーを表示します。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="formatString" overloadId="0" />
+        <seealso type="ig.excel.WorksheetCell" method="getText" overloadId="0" />
+        <seealso type="ig.excel.WorksheetCell" method="getText" overloadId="1" />
+        <seealso type="ig.excel.WorksheetRow" method="getCellText" overloadId="0" />
+        <seealso type="ig.excel.WorksheetRow" method="getCellText" overloadId="1" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="boolean" optional="false">
+      </param>
+    </method>
+    <method name="windowOptions">
+      <description>さまざまなワークブック レベルの表示プロパティを制御するオプションを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    ウィンドウ オプションは、Microsoft Excel のワークブックを表示する子 MDIウィンドウのプロパティを制御します。
+    これらは選択したワークシートに基づき変更しないワークブックの表示オプションも制御します。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.CustomView" method="windowOptions" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorkbookWindowOptions">さまざまなワークブック レベルの表示プロパティを制御するオプション。</returns>
+    </method>
+    <method name="worksheets" overloadId="0">
+      <description>このワークブック内のワークシートのコレクションを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    <a href="ig.excel.WindowOptions.html#methods:selectedWorksheet.0">WindowOptions.SelectedWorksheet</a> を使用して選択するワークシートを設定します。選択したワークシートは、Microsoft Excel でワークブックを開いた時に表示されるワークシートです。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.WorksheetCollection">このワークブック内のワークシートのコレクション。</returns>
+    </method>
+    <method name="worksheets" overloadId="1">
+      <description>指定したインデックスでワークシートを取得します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[インデックスは 0 未満であるか、または、インデックスが <a href="ig.excel.WorksheetCollection.html#methods:count">WorksheetCollection.count</a> 以上です。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">取得するワークシートの 0 から始まるインデックス。</param>
+      <returns returnType="ig.excel.Worksheet">指定されたインデックスにあるワークシート。</returns>
+    </method>
+    <method name="worksheets" overloadId="2">
+      <description>指定した名前を持つワークシートを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    ワークシート名は大文字と小文字を区別せずに比較されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.Worksheet" method="name" overloadId="0" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">指定した名前のワークシートはコレクションに存在しません。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">取得するワークシートの名前。</param>
+      <returns returnType="ig.excel.Worksheet">指定した名前付きのワークシート。</returns>
+    </method>
+  </methods>
+</class>

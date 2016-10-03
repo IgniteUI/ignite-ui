@@ -1,0 +1,140 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.OlapResultAxisMember" version="">
+  <overview>
+    <description>
+      Represents a member object within $.ig.OlapResultTuple.
+    </description>
+    <screenshot src="images/clear.png" />
+    <codeSamples><![CDATA[
+<!doctype html>
+<html>
+<head>
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Combined Scripts -->
+    <script src="js/infragistics.core.js" type="text/javascript"></script>
+    <script src="js/infragistics.lob.js" type="text/javascript"></script>
+    <script type="text/javascript">
+        $.support.cors = true;                
+        $(function () {
+            var dataSource = new $.ig.OlapXmlaDataSource({
+                serverUrl: "http://sampledata.infragistics.com/olap/msmdpump.dll",
+                catalog: "Adventure Works DW Standard Edition",
+                cube: "Adventure Works",
+                rows: "[Date].[Calendar]",
+                measures: "[Measures].[Customer Count], [Measures].[Internet Order Count]"
+            });
+			
+            dataSource.initialize().done(function(metadataTree) {
+                // the result of the pre-loaded rows, columns, filters and measures is evaluated as part of initialization 
+                var result = dataSource.result();
+            
+                // get column and row result axes of evaluated result
+                var columnsAxis = result.axes().item(0);
+                var rowsAxis = result.axes().item(1);
+            
+                // iterate through column axis tuples collection
+                var columnTuples = columnsAxis.tuples();
+                for (var i = 0; i < columnsAxis.tuples().count(); i++){
+                    var tuple = columnsAxis.tuples().item(i);
+                    
+                    // iterate through tuples' members collection
+                    for (var j = 0; j < tuple.members().count(); j++){
+                        var axisMember = tuple.members().item(j);
+                    }
+                }
+            });
+        });
+    </script>
+</head>
+<body>
+</body>
+</html>
+    ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <link title="igOlapXmlaDataSource Overview" src="http://www.igniteui.com/help/igolapxmladatasource-overview" />
+      <link title="igOlapFlatDataSource Overview" src="http://www.igniteui.com/help/igolapflatdatasource-overview" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <methods>
+    <method name="caption">
+      <description>Returns the caption of the axis member used when displaying the name of the axis member to the user.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+      </param>
+      <returns returnType="string">The caption of the axis member.</returns>
+    </method>
+    <method name="childCount">
+      <description>Returns the count of children members this member has.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+      </param>
+      <returns returnType="number">The count of children members this member has.</returns>
+    </method>
+    <method name="displayInfo">
+      <description>A bitmap of the information projected by childCount, drilledDown and parentSameAsPrev properties.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+      </param>
+      <returns returnType="number">A bitmap of the information projected by childCount, drilledDown and parentSameAsPrev properties.</returns>
+    </method>
+    <method name="drilledDown">
+      <description>Returns a value that indicates whether at least one child of this member appears on the axis, immediately following all occurrences of that member. This can be used by applications to display a "+" or a "-" next to the member.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+      </param>
+      <returns returnType="bool">A value that indicates whether at least one child of this member appears on the axis, immediately following all occurrences of that member.</returns>
+    </method>
+    <method name="hierarchyUniqueName">
+      <description>Returns the unique name of the hierarchy that contains the level.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+      </param>
+      <returns returnType="string">The unique name of the hierarchy that contains the level.</returns>
+    </method>
+    <method name="levelNumber">
+      <description>Returns the distance of member parent level from the root of the level. Root level is zero (0).</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+      </param>
+      <returns returnType="number">The distance of member parent level from the root of the level. Root level is zero (0).</returns>
+    </method>
+    <method name="levelUniqueName">
+      <description>Returns the unique name of the level this member belongs to.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+      </param>
+      <returns returnType="string">The unique name of the level this member belongs to.</returns>
+    </method>
+    <method name="parentSameAsPrev">
+      <description>Returns a value that indicates whether the parent of this member is the same as the parent of the member preceding all occurrences of the current member.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+      </param>
+      <returns returnType="bool">A value that indicates whether the parent of this member is the same as the parent of the member preceding all occurrences of the current member.</returns>
+    </method>
+    <method name="properties">
+      <description>Returns a key value map of the members' properties. By default only 'PARENT_UNIQUE_NAME' and 'CHILDREN_CARDINALITY' properties are available.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+      </param>
+      <returns returnType="object">A key value map of the cell's properties.</returns>
+    </method>
+    <method name="uniqueName">
+      <description>Returns the unique name of the axis member.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="value" type="object" optional="false">
+      </param>
+      <returns returnType="string">The unique name of the axis member.</returns>
+    </method>
+  </methods>
+</class>

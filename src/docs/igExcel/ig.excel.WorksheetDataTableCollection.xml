@@ -1,0 +1,80 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorksheetDataTableCollection" version="">
+  <overview>
+    <description><![CDATA[A collection of <a href="ig.excel.WorksheetDataTable.html">WorksheetDataTable</a> instances on a worksheet.]]></description>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="add">
+      <description>Creates a new data table and adds it to the collection.</description>
+      <remarks><![CDATA[<p class="body">
+    The input cells specified must be different cell references and at least one must be non-null.
+    See the <a href="ig.excel.WorksheetDataTable.html">WorksheetDataTable</a> overview for more information on data tables.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">cellsInTable is null.</exception>
+        <exception name="ig.ArgumentException">cellsInTable is a region which does not belongs to the worksheet which owns this collection.</exception>
+        <exception name="ig.ArgumentException">columnInputCell is not null but does not belong to the worksheet which owns this collection.</exception>
+        <exception name="ig.ArgumentException">rowInputCell is not null but does not belong to the worksheet which owns this collection.</exception>
+        <exception name="ig.InvalidOperationException">Both columnInputCell and rowInputCell are null.</exception>
+        <exception name="ig.InvalidOperationException">columnInputCell and rowInputCell are the same cell.</exception>
+        <exception name="ig.InvalidOperationException">columnInputCell or rowInputCell are contained in the 
+    cellsInTable region.</exception>
+        <exception name="ig.InvalidOperationException">One or more of the interior cells of the cellsInTable region (all cells except the left-most column 
+    and top row) is an interior cell of another data table or is a cell in an array formula, and the entire 
+    range of that other entity extends outside the interior cells of cellsInTable.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="cellsInTable" type="ig.excel.WorksheetRegion" optional="false">The region of cells in the data table.</param>
+      <param name="columnInputCell" type="ig.excel.WorksheetCell" optional="false">The cell used as the column-input cell in the data table.</param>
+      <param name="rowInputCell" type="ig.excel.WorksheetCell" optional="false">The cell used as the row-input cell in the data table.</param>
+      <returns returnType="ig.excel.WorksheetDataTable">The newly created data table.</returns>
+    </method>
+    <method name="clear">
+      <description>Clears all data tables from the collection.</description>
+      <remarks><![CDATA[<p class="body">
+    Once a data table is removed from the collection, it can no longer be used.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="count">
+      <description>Gets the number of data tables in the collection.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">The number of data tables in the collection.</returns>
+    </method>
+    <method name="item">
+      <description>Gets the data table at the specified index in the collection.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">The zero-based index of the data table to get.</param>
+      <returns returnType="ig.excel.WorksheetDataTable">The data table at the specified index.</returns>
+    </method>
+    <method name="remove">
+      <description>Removes the specified data table from the collection.</description>
+      <remarks><![CDATA[<p class="body">
+    Once a data table is removed from the collection, it can no longer be used.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="dataTable" type="ig.excel.WorksheetDataTable" optional="false">The data table to remove from the collection.</param>
+      <returns returnType="boolean">True if the dataTable was successfully removed; False if the dataTable was not in the collection.</returns>
+    </method>
+    <method name="removeAt">
+      <description>Removes the data table at the specified index from the collection.</description>
+      <remarks><![CDATA[<p class="body">
+    Once a data table is removed from the collection, it can no longer be used.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">The zero-based index of the data table to remove from the collection.</param>
+    </method>
+  </methods>
+</class>

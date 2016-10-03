@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Category Series demo</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=9">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+	<script type="text/javascript" src="http://code.jquery.com/jquery-1.4.3.js"></script>
+	<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.2/jquery-ui.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/infragistics.loader.js"></script>
+
+    <script id="ttt1" type="text/x-jquery-tmpl">
+			<span>${series.name}: ${item.Value1}</span>
+    </script>
+    <script id="ttt2" type="text/x-jquery-tmpl">
+			<span>${series.name}: ${item.Value2}</span>
+    </script>
+    <script id="ttt3" type="text/x-jquery-tmpl">
+			<span>${series.name}: ${item.Value3}</span>
+    </script>
+
+   <script type="text/javascript">
+  	$.ig.loader({
+  		scriptPath: "../../../Source/ClientUI/js/",
+  		cssPath: "../../../Source/ClientUI/css/",
+  		resources: "igDataChart.Stacked",
+  		ready: function () {
+         var getData = function (num) {
+             var data = [];
+             for (var i = 0; i < num; i++) {
+                 var val1 = Math.round(Math.random() * 100);
+                 var val2 = Math.round(Math.random() * 100);
+                 var val3 = Math.round(Math.random() * 100);
+                 data[i] = { Label: "Bar " + (i + 1), Value1: val1, Value2: val2, Value3: val3 };
+             }
+             return data;
+         };
+         $("#chart").igDataChart({
+             width: "400px",
+             height: "400px",
+				 dataSource: getData(10),
+				 legend: { element: "legend" },
+             axes: [{
+                 name: "yAxis",
+                 type: "categoryY",
+                 label: "Label"
+             }, {
+                 name: "xAxis",
+                 type: "numericX"
+             }],
+             series: [{
+					name: "parent",
+               type: "stackedBar",
+               xAxis: "xAxis",
+               yAxis: "yAxis",
+					series: [{
+						  name: "series1",
+						  title: "BMW",
+						  type: "stackedFragment",
+						  showTooltip: true,
+						  tooltipTemplate: "ttt1",
+						  valueMemberPath: "Value1"
+					 }, {
+						  name: "series2",
+						  title: "Audi",
+						  type: "stackedFragment",
+						  showTooltip: true,
+						  tooltipTemplate: "ttt2",
+						  valueMemberPath: "Value2"
+					 }, {
+						  name: "series3",
+						  title: "Mazda",
+						  showTooltip: true,
+						  tooltipTemplate: "ttt3",
+						  type: "stackedFragment",
+						  valueMemberPath: "Value3"
+					 }]
+				 }],
+             horizontalZoomable: true,
+             verticalZoomable: true,
+             windowResponse: "immediate"
+         });
+         $("#generateData").click(function () {
+             $("#chart").igDataChart({
+                 dataSource: getData(parseInt($("#dataSize").val()))
+             });
+         });
+         var isInverted = false;
+         $("#invertX").click(function () {
+             isInverted = !isInverted;
+             $("#chart").igDataChart({
+                 axes: [{ name: "xAxis", isInverted: isInverted}]
+             });
+         });
+         $("#seriesType").change(function (e) {
+             $("#chart").igDataChart("option", "series", [{ name: "parent", remove: true}]);
+             $("#chart").igDataChart("option", "series", [{
+                 name: "parent",
+                 title: "Test Series",
+                 type: $(this).val(),
+                 xAxis: "xAxis",
+                 yAxis: "yAxis",
+                 series: [{
+							  name: "series1",
+							  title: "BMW",
+							  type: "stackedFragment",
+							  showTooltip: true,
+							  tooltipTemplate: "ttt1",
+							  valueMemberPath: "Value1"
+						 }, {
+							  name: "series2",
+							  title: "Audi",
+							  type: "stackedFragment",
+							  showTooltip: true,
+							  tooltipTemplate: "ttt2",
+							  valueMemberPath: "Value2"
+						 }, {
+							  name: "series3",
+							  title: "Mazda",
+							  type: "stackedFragment",
+							  showTooltip: true,
+							  tooltipTemplate: "ttt3",
+							  valueMemberPath: "Value3"
+						 }]
+             }]);
+         });
+		}
+	});
+   </script>
+
+</head>
+<body>
+    <table>
+        <tr>
+            <td>
+                <div id="chart"></div>
+            </td>
+            <td style="vertical-align: top">
+                <div id="legend" style="width: 100px; height: 200px;"></div>
+            </td>
+        </tr>
+    </table>
+    <input type="button" id="invertX" value="invert x" />
+    <select id="seriesType">
+       <option value="stacked100Bar">Stacked 100 Bar</option>
+       <option value="stackedBar" selected="selected">Stacked Bar</option>
+     </select>
+</body>
+</html>

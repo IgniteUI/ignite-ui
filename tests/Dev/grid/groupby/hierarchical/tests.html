@@ -1,0 +1,208 @@
+<!DOCTYPE html PUBLIC "//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<title>Test Hierarchical GroupBy</title>
+	<link type="text/css" href="../../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
+
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery/dist/jquery.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery-tmpl/jquery.tmpl.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery-ui/jquery-ui.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.js"></script>
+
+
+	<link type="text/css" href="../../../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.tree.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
+
+	<!--<script type="text/javascript" src="../../qunit/jquery.js"></script>
+	<script type="text/javascript" src="../../qunit/jquery.tmpl.js"></script>
+	<script type="text/javascript" src="../../qunit/jquery-ui.js"></script>-->
+
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.dataSource-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.editors-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.validator-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.tree-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.popover-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.notifier-en.js"></script>
+
+
+	<!--JS Debug-->
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+	<!--<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.dataSource.js"></script>-->
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.dataSource.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.shared.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.popover.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.notifier.js"></script>
+	<!--<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.framework.js"></script>-->
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.framework.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.shared.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.editors.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.validator.js"></script>
+	<!--<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.hierarchical.js"></script>-->
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.hierarchical.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.updating.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.tooltips.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.summaries.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.sorting.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.selection.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.rowselectors.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.resizing.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.paging.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.hiding.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.featurechooser.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.filtering.js"></script>
+	<!--<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.filtering.js"></script>-->
+	<!--The control source is instrumented and used by the Istnabul to generated code coverage.
+	To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instrument'. -->
+	<!--<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.groupby.js"></script>-->
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.groupby.js"></script>
+
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.tree.js"></script>
+	<script type="text/javascript" src="../common.js"></script>
+	<script type="text/javascript" src="../DB.js"></script>
+	<script type="text/javascript">
+		$(function () {
+			module("Hierarchical GroupBy ", {
+				setup: function () {
+					createHierarchicalGrid();
+				},
+				teardown: function () {
+				}
+			});
+			test("Basic tests", function () {
+				var gb = $("#grid").data("igGridGroupBy"), $trs, data;
+				gb.groupByColumn("CustomerID");
+				gb.groupByColumn("CustomerID", "CustomerAddresses");
+
+				/* Test getGroupedData*/
+				// Test
+				data = gb.getGroupedData(
+						gb.grid.dataSource.data(), 
+						"CustomerID",
+						1);
+				ok(data.length === 1 &&
+					data[0].CustomerID === 1,
+					"Test getGroupedData");
+
+				$trs = getRows();
+				ok($trs.length === 50 &&
+					$trs.siblings("[data-grouprow]").length === 25,
+					"Test count of all rendered records and groupby records in root layout");
+				ok($trs.first().find(">td").eq(1).text() === "CustomerID: 1 (1)" &&
+					$trs.eq(1).find(">td").eq(2).text() === "1" &&
+					$trs.last().find(">td").eq(2).text() === "25",
+					"Test content of rendered rows in root layout");
+				toggleHGridRow("grid", 1);
+				stop();
+				setTimeout(function () {
+					var gridId = "grid_1_CustomerAddresses_child",
+						$trs = getRows(null, null, gridId);
+					equal($trs.length,
+						2,
+						"Test count of rendered rows in first layout");
+					ok($trs.first().find(">td").eq(1).text() === "CustomerID: 1 (1)" &&
+						$trs.eq(1).find(">td").eq(2).text() === "1",
+						"Test content of rendered rows in root layout");
+					// change sort direction of CustomerID
+					$("li[data-key=\"CustomerID\"]").mouseup();
+					$trs = getRows(null, null);
+					ok($trs.first().find(">td").eq(1).text() === "CustomerID: 25 (1)" &&
+						$trs.eq(1).find(">td").eq(2).text() === "25" && 
+						$trs.last().find(">td").eq(2).text() === "1",
+						"Test content of rendered rows in root layout");
+					start();
+				}, 500);
+
+			});
+			test("Group column using dialog", function () {
+				// test content of dropdown holding tree with grid hierarchical layouts
+				var $trs, gb = $("#grid").data("igGridGroupBy");
+				openGroupByDialog();
+				equal($(".ui-igtree-collection").find("li").length,
+					6,
+					"Test count of rendered LI for hierarchical layouts");
+				$("[data-path='0_0']").find("a").first().click();
+				$(".ui-iggrid-dialog-list-ungroupedcolumns")
+					.find("li")
+					.eq(0).click();
+				$("[data-path='0_0_0']").find("a").click();
+				$(".ui-iggrid-dialog-list-ungroupedcolumns")
+					.find("li")
+					.eq(0).click();
+
+				$("#grid_groupby_modalDialog_footer_buttonok").click()
+				$trs = getRows();
+				ok($trs.length === 25 &&
+					!$trs.siblings("[data-grouprow]").length,
+					"It should be rendered 25 data records(Group records for root layout should not be rendered)");
+				equal($(".ui-iggrid-grouparealist").find("li").length, 2, "There should be 2 grouped columns");
+				toggleHGridRow("grid", 1);
+				// test public API
+				ok(gb.checkColumnIsGrouped("CustomerID", "CustomerAddresses") === true,
+					"Test checkColumnIsGrouped for a layout");
+				ok(gb.checkColumnIsGrouped("ContactID", "ContactCreditCards") === true,
+					"Test checkColumnIsGrouped for a layout");
+
+				stop();
+				setTimeout(function () {
+					var gridId = "grid_1_CustomerAddresses_child",
+						$trs = getRows(null, null, gridId);
+					equal($trs.length,
+						2,
+						"Test count of rendered rows in first layout");
+					ok($trs.first().find(">td").eq(1).text() === "CustomerID: 1 (1)" &&
+						$trs.eq(1).find(">td").eq(2).text() === "1",
+						"Test content of rendered rows in first layout");
+					/// test ungroup all
+					gb.ungroupAll();
+					start();
+					equal($("#grid_groupbyarea").find("ul>li").length,
+						0,
+						"There should not be rendered any LIs in group area");
+				}, 500);
+			});
+			module("Hierarchical GroupBy ", {
+				setup: function () {
+					createHierarchicalGrid({
+						features: [
+							{
+								name: "GroupBy",
+								inherit: false
+							}
+						]
+					});
+				},
+				teardown: function () {
+				}
+			});
+			test("Test", function () {
+				var gb = $("#grid").data("igGridGroupBy");
+				openGroupByDialog();
+				gb.openDropDown();
+				stop();
+				setTimeout(function () {
+					start();
+					ok($("#grid_groupby_modalDialog_layoutsDD")
+						.is(":visible") &&
+						$("#grid_groupby_modal_treeLayouts")
+						.find("ul>li").length === 1);
+				}, 1000);
+			});
+		});
+	</script>
+</head>
+<body>
+	<div id="testbed" style="float: left;"></div>
+	<div style="float:right;width:400px;overflow:auto;">
+		<h1 id="qunit-header">Test results</h1>
+		<h2 id="qunit-banner"></h2>
+		<h2 id="qunit-userAgent"></h2>
+		<ol id="qunit-tests"></ol>
+	</div>
+</body>
+</html>

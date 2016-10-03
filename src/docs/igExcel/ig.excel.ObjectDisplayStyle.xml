@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.ObjectDisplayStyle" version="" isEnum="true">
+  <overview>
+    <description>Represents the various way objects and shapes are displayed in the workbook.</description>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="hideAll" type="ig.excel.ObjectDisplayStyle" isStatic="true" defValue="2">
+      <description>No objects or shapes are shown.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="showAll" type="ig.excel.ObjectDisplayStyle" isStatic="true" defValue="0">
+      <description>All object are be shown.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="showPlaceholders" type="ig.excel.ObjectDisplayStyle" isStatic="true" defValue="1">
+      <description>Placeholders are shown in place of objects.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

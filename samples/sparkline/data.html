@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html style="height:100%;">
+<head>
+	<title>Area Series</title>
+	<meta http-equiv="X-UA-Compatible" content="IE=9" >
+
+	<script type="text/javascript" src="http://code.jquery.com/jquery-1.4.3.js"></script>
+	<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.2/jquery-ui.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/infragistics.loader.js"></script>
+
+	<script type="text/javascript">
+	var sparkline, row, val, num = 15,
+		netFlix = false,
+		valueMemberPathO = "AverageRating",
+		valueMemberPath = "Value",
+		labelMemberPath = "Label",
+		labelMemberPathO = "Name",
+		data5 = [], data7 = [], data10 = [], data15 = [],
+		dataO = "http://odata.netflix.com/Catalog/Titles?$format=json&$callback=?";
+	for (var i = 0; i < num; i++) {
+		val = Math.floor(Math.random() * 10000) / 1000;
+		row = { Label: i.toString(), Value: val, ValStr: (Math.floor(val * 10) / 10).toString() };
+		if (i < 5) {
+			data5[i] = row;
+		}
+		if (i < 10) {
+			data10[i] = row;
+		}
+		if (i < 7) {
+			data7[i] = val;
+		}
+		data15[i] = row;
+	}
+	function getItem() {
+		var val = parseFloat($("#itemValue").val());
+		if (isNaN(val)) {
+			val = 12.345;
+		}
+		return { Value: val, ValStr: (Math.floor(val * 10) / 10).toString(), Label: $("#itemLabel").val() };
+	}
+  	$.ig.loader({
+  		scriptPath: "../../../Source/ClientUI/js/",
+  		cssPath: "../../../Source/ClientUI/css/",
+  		resources: "igSparkline",
+  		ready: function () {
+			var sparkline = $("#chart").igSparkline({
+				dataSource: data10,
+				valueMemberPath: valueMemberPath,
+				labelMemberPath: labelMemberPath,
+				markerVisibility: "visible",
+				horizontalAxisVisibility: "visible",
+				verticalAxisVisibility: "visible",
+				trendLineType: "cubicFit",
+				trendLineVisibility: "visible",
+				normalRangeVisibility: "visible",
+				normalRangeMinimum: 2.5,
+				normalRangeMaximum: 3.5,
+				tooltipTemplate: "Low:${Low}<br>High:${High}"
+			});
+			$("#data").change(function (e, ui) {
+				var val, sel = this.selectedIndex;
+				if (netFlix) {
+					sparkline.igSparkline("option", "valueMemberPath", valueMemberPath);
+					sparkline.igSparkline("option", "labelMemberPath", labelMemberPath);
+					sparkline.igSparkline("option", "responseDataKey", null);
+					sparkline.igSparkline("option", "maxRecCount", null);
+					netFlix = false;
+				}
+				if (sel === 0) {
+					val = data10;
+				}
+				if (sel === 1) {
+					val = data15;
+				}
+				if (sel === 2) {
+					val = data5;
+				}
+				if (sel === 3) {
+					val = data7;
+				}
+				if (sel === 4) {
+					val = null;
+				}
+				if (sel === 5) {
+					netFlix = true;
+					val = dataO;
+					sparkline.igSparkline("option", "valueMemberPath", valueMemberPathO);
+					sparkline.igSparkline("option", "labelMemberPath", labelMemberPathO);
+					sparkline.igSparkline("option", "responseDataKey", "d.results");
+					sparkline.igSparkline("option", "maxRecCount", 12);
+				}
+				sparkline.igSparkline("option", "dataSource", val);
+				$("#netflix").css("visibility", netFlix ? "visible" : "hidden");
+			});
+			$("#addItem").click(function (e, ui) {
+				sparkline.igSparkline("addItem", getItem());
+			});
+			$("#insertItem").click(function (e, ui) {
+				var val = parseInt($("#insertIndex").val(), 10);
+				sparkline.igSparkline("insertItem", getItem(), isNaN(val) || val < 0 ? 0 : val);
+			});
+			$("#setItem").click(function (e, ui) {
+				var val = parseInt($("#setIndex").val(), 10);
+				sparkline.igSparkline("setItem", isNaN(val) || val < 0 ? 0 : val, getItem());
+			});
+			$("#delete1").click(function (e, ui) {
+				var val = parseInt($("#deleteIndex").val(), 10);
+				sparkline.igSparkline("removeItem", isNaN(val) || val < 0 ? 0 : val);
+			});
+			$("#findItem").click(function (e, ui) {
+				var val = parseInt($("#findIndex").val(), 10);
+				if (isNaN(val) || val < 0)
+					val = 0;
+				var str = "", item = sparkline.igSparkline("getDataItem", val);
+				for (var key in item) {
+					str += key + ":" + item[key] + "\n";
+				}
+				alert(str);
+			});
+		}
+	});
+	</script>
+</head>
+<body>
+	<div id="chart" style="width:600px; height: 400px;"></div>
+	Data:<select id="data">
+		<option selected="selected">10 objects</option>
+		<option>15 objects</option>
+		<option>5 objects</option>
+		<option>7 numbers</option>
+		<option>null</option>
+		<option>netflix</option>
+	</select>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	<input type="button" value="Get Item at index #" id="findItem" /><input id="findIndex" value="2" style="width:20px" />
+	<br />
+	<br />
+	<span id="netflix" style="visibility:hidden; color:#c00000;">Note: add/insert/set/delete data are not available for remote data source</span>
+	<br />
+	<span style="border:1px solid #c0c0c0; padding:5px;display:inline-block;">
+		Item Value:<input id="itemValue" value="12.3456" style="width:80px;margin-bottom:5px;" /> &nbsp;&nbsp;&nbsp;&nbsp;
+		Item Label:<input id="itemLabel" value="12" style="width:80px" />
+		<br />
+		<input type="button" value="Add Item" id="addItem" />&nbsp;
+		<input type="button" value="Insert Item at index 3" id="insertItem" /><input id="insertIndex" value="2" style="width:20px" />&nbsp;&nbsp;
+		<input type="button" value="Set Item at index #" id="setItem" /><input id="setIndex" value="1" style="width:20px" />
+	</span>
+	<br />
+	<br />
+	<input type="button" value="Delete Row at index #" id="delete1" /><input id="deleteIndex" value="1" style="width:20px" />
+</body>
+</html>

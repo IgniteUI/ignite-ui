@@ -1,0 +1,194 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorkbookColorInfo" version="">
+  <overview>
+    <description>An immutable object which represents a color in a Microsoft Excel workbook.</description>
+    <seealsos>
+      <seealso type="ig.excel.IWorksheetCellFormat" method="bottomBorderColorInfo" overloadId="0" />
+      <seealso type="ig.excel.IWorksheetCellFormat" method="diagonalBorderColorInfo" overloadId="0" />
+      <seealso type="ig.excel.IWorksheetCellFormat" method="leftBorderColorInfo" overloadId="0" />
+      <seealso type="ig.excel.IWorksheetCellFormat" method="rightBorderColorInfo" overloadId="0" />
+      <seealso type="ig.excel.IWorksheetCellFormat" method="topBorderColorInfo" overloadId="0" />
+      <seealso type="ig.excel.IWorkbookFont" method="colorInfo" overloadId="0" />
+      <seealso type="ig.excel.CellFillPattern" method="backgroundColorInfo" />
+      <seealso type="ig.excel.CellFillPattern" method="patternColorInfo" />
+      <seealso type="ig.excel.CellFillGradientStop" method="colorInfo" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.WorkbookColorInfo" isConstructor="true" overloadId="1">
+      <description><![CDATA[Creates a new <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a> with the specified Color.]]></description>
+      <exceptions>
+        <exception name="ig.ArgumentException">color is the empty Color or has a non-opaque alpha channel.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="color" type="string" optional="false">The color which should be displayed when the WorkbookColorInfo is used.</param>
+    </method>
+    <method name="ig.excel.WorkbookColorInfo" isConstructor="true" overloadId="2">
+      <description><![CDATA[Creates a new <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a> with the specified Color and tint.]]></description>
+      <exceptions>
+        <exception name="ig.ArgumentException">color is the empty Color or has a non-opaque alpha channel.</exception>
+        <exception name="ig.ArgumentOutOfRangeException">tint is outside the range of -1.0 to 1.0, inclusive.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="color" type="string" optional="false">The base color which should be displayed when the WorkbookColorInfo is used.</param>
+      <param name="tint" type="number" optional="false">The tint to apply to the base color, from -1.0 (100% darken) to 1.0 (100% lighten).</param>
+    </method>
+    <method name="ig.excel.WorkbookColorInfo" isConstructor="true" overloadId="3">
+      <description><![CDATA[Creates a new <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a> with the specified theme color.]]></description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[themeColorType is not defined in the <a href="ig.excel.WorkbookThemeColorType.html">WorkbookThemeColorType</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="themeColorType" type="ig.excel.WorkbookThemeColorType" optional="false">The type of theme color which should be displayed when the WorkbookColorInfo is used.</param>
+    </method>
+    <method name="ig.excel.WorkbookColorInfo" isConstructor="true" overloadId="4">
+      <description><![CDATA[Creates a new <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a> with the specified theme color and tint.]]></description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[themeColorType is not defined in the <a href="ig.excel.WorkbookThemeColorType.html">WorkbookThemeColorType</a> enumeration.]]></exception>
+        <exception name="ig.ArgumentOutOfRangeException">tint is outside the range of -1.0 to 1.0, inclusive.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="themeColorType" type="ig.excel.WorkbookThemeColorType" optional="false">The type of theme color which should be the base color when the WorkbookColorInfo is used.</param>
+      <param name="tint" type="number" optional="false">The tint to apply to the base color, from -1.0 (100% darken) to 1.0 (100% lighten).</param>
+    </method>
+    <method name="automatic" isStatic="true">
+      <description>Gets the automatic color, which is the window text system color.</description>
+      <seealsos>
+        <seealso type="ig.excel.WorkbookColorInfo" method="isAutomatic" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="color">
+      <description><![CDATA[Gets the base color associated of the <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a>.]]></description>
+      <seealsos>
+        <seealso type="ig.excel.WorkbookColorInfo" method="tint" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="equals">
+      <description><![CDATA[Determines whether the <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a> is equal to the specified object.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="obj" type="object" optional="false">The object to test for equality.</param>
+      <returns returnType="boolean">True if the object is equal to this instance; False otherwise.</returns>
+    </method>
+    <method name="getHashCode">
+      <description><![CDATA[Gets the hash code for the <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a>.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">A number which can be used to hash this instance.</returns>
+    </method>
+    <method name="getResolvedColor" overloadId="0">
+      <description><![CDATA[Gets the actual color which will be seen in Microsoft Excel if the <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a> is used.]]></description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException"><![CDATA[The <a href="ig.excel.WorkbookColorInfo.html#methods:themeColorType">WorkbookColorInfo.themeColorType</a> is not null. When the ThemeColorType is set, the <a href="ig.excel.WorkbookColorInfo.html#methods:getResolvedColor.1">WorkbookColorInfo.getResolvedColor</a> method must be called with 
+    a non-null <a href="ig.excel.Workbook.html">Workbook</a>.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string"><![CDATA[A Color which combines the <a href="ig.excel.WorkbookColorInfo.html#methods:color">WorkbookColorInfo.color</a> and <a href="ig.excel.WorkbookColorInfo.html#methods:tint">WorkbookColorInfo.tint</a> if it is set.]]></returns>
+    </method>
+    <method name="getResolvedColor" overloadId="1">
+      <description><![CDATA[Gets the actual color which will be seen in Microsoft Excel if the <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a> is used.]]></description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException"><![CDATA[workbook is null and <a href="ig.excel.WorkbookColorInfo.html#methods:themeColorType">WorkbookColorInfo.themeColorType</a> is not null. When the ThemeColorType is set, the method must be called with a 
+    non-null <a href="ig.excel.Workbook.html">Workbook</a>.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="workbook" type="ig.excel.Workbook" optional="false">The workbook in which the WorkbookColorInfo is used.</param>
+      <returns returnType="string"><![CDATA[A Color which combines the <a href="ig.excel.WorkbookColorInfo.html#methods:color">WorkbookColorInfo.color</a>, <a href="ig.excel.WorkbookColorInfo.html#methods:themeColorType">WorkbookColorInfo.themeColorType</a>, and/or <a href="ig.excel.WorkbookColorInfo.html#methods:tint">WorkbookColorInfo.tint</a>, depending on what is set.]]></returns>
+    </method>
+    <method name="isAutomatic">
+      <description><![CDATA[Gets the value which indicates whether the <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a> is automatic, or the window text system color.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="l_op_Equality" isStatic="true">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="a" type="ig.excel.WorkbookColorInfo" optional="false">
+      </param>
+      <param name="b" type="ig.excel.WorkbookColorInfo" optional="false">
+      </param>
+    </method>
+    <method name="l_op_Implicit_WorkbookColorInfo_Color" isStatic="true">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="color" type="string" optional="false">
+      </param>
+    </method>
+    <method name="l_op_Implicit_WorkbookColorInfo_WorkbookThemeColorType" isStatic="true">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="themeColorType" type="ig.excel.WorkbookThemeColorType" optional="false">
+      </param>
+    </method>
+    <method name="l_op_Inequality" isStatic="true">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="a" type="ig.excel.WorkbookColorInfo" optional="false">
+      </param>
+      <param name="b" type="ig.excel.WorkbookColorInfo" optional="false">
+      </param>
+    </method>
+    <method name="op_Equality" isStatic="true">
+      <description><![CDATA[Determines whether two <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a> instances are equal.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="a" type="ig.excel.WorkbookColorInfo" optional="false">The first WorkbookColorInfo instance.</param>
+      <param name="b" type="ig.excel.WorkbookColorInfo" optional="false">The second WorkbookColorInfo instance.</param>
+      <returns returnType="boolean">True if the WorkbookColorInfo instances are equal; False otherwise.</returns>
+    </method>
+    <method name="op_Implicit" isStatic="true" overloadId="0">
+      <description><![CDATA[Converts from a <a href="ig.excel.WorkbookColorInfo.html#methods:themeColorType">WorkbookColorInfo.themeColorType</a> to a <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a>.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="themeColorType" type="ig.excel.WorkbookThemeColorType" optional="false">The theme color type to use in the WorkbookColorInfo.</param>
+      <returns returnType="ig.excel.WorkbookColorInfo">The WorkbookColorInfo containing the specified theme color type.</returns>
+    </method>
+    <method name="op_Implicit" isStatic="true" overloadId="1">
+      <description><![CDATA[Converts from a Color to a <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a>.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="color" type="string" optional="false">The color to use in the WorkbookColorInfo.</param>
+      <returns returnType="ig.excel.WorkbookColorInfo">The WorkbookColorInfo containing the specified color.</returns>
+    </method>
+    <method name="op_Inequality" isStatic="true">
+      <description><![CDATA[Determines whether two <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a> instances are unequal.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="a" type="ig.excel.WorkbookColorInfo" optional="false">The first WorkbookColorInfo instance.</param>
+      <param name="b" type="ig.excel.WorkbookColorInfo" optional="false">The second WorkbookColorInfo instance.</param>
+      <returns returnType="boolean">True if the WorkbookColorInfo instances are unequal; False otherwise.</returns>
+    </method>
+    <method name="themeColorType">
+      <description><![CDATA[Gets the base theme color associated of the <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a>.]]></description>
+      <seealsos>
+        <seealso type="ig.excel.WorkbookColorInfo" method="tint" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="tint">
+      <description>Gets the to apply to the base color, from -1.0 (100% darken) to 1.0 (100% lighten).</description>
+      <seealsos>
+        <seealso type="ig.excel.WorkbookColorInfo" method="color" />
+        <seealso type="ig.excel.WorkbookColorInfo" method="themeColorType" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="toString">
+      <description><![CDATA[Gets the string representation of the <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a>.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">
+      </returns>
+    </method>
+  </methods>
+</class>

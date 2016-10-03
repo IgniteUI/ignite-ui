@@ -1,0 +1,544 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<title>Responsive Prototype</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /> 
+	<script type="text/javascript" src="http://code.jquery.com/jquery-1.7.2.min.js"></script>
+	<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.9.2/jquery-ui.js"></script>
+	<script type="text/javascript" src="http://modernizr.com/downloads/modernizr-latest.js"></script>
+	<script src="../../../Source/ClientUI/js/infragistics.loader.js" type="text/javascript"></script>
+	
+	<script type="text/javascript">
+		var dataSrc = {
+			"Records": [{
+				"ProductID": 1,
+				"ProductName": "Adjustable Race",
+				"ProductNumber": "AR-5381",
+				"Color": null,
+				"Size": null,
+				"ProductLine": null,
+				"ListPrice": 0.0000
+			}, {
+				"ProductID": 2,
+				"ProductName": "Bearing Ball",
+				"ProductNumber": "BA-8327",
+				"Color": null,
+				"Size": null,
+				"ProductLine": null,
+				"ListPrice": 0.0000
+			}, {
+				"ProductID": 3,
+				"ProductName": "BB Ball Bearing",
+				"ProductNumber": "BE-2349",
+				"Color": null,
+				"Size": null,
+				"ProductLine": null,
+				"ListPrice": 0.0000
+			}, {
+				"ProductID": 4,
+				"ProductName": "Headset Ball Bear",
+				"ProductNumber": "BE-2908",
+				"Color": null,
+				"Size": null,
+				"ProductLine": null,
+				"ListPrice": 0.0000
+			}, {
+				"ProductID": 316,
+				"ProductName": "Blade",
+				"ProductNumber": "BL-2036",
+				"Color": null,
+				"Size": null,
+				"ProductLine": null,
+				"ListPrice": 0.0000
+			}, {
+				"ProductID": 317,
+				"ProductName": "LL Crankarm",
+				"ProductNumber": "CA-5965",
+				"Color": "Black",
+				"Size": null,
+				"ProductLine": null,
+				"ListPrice": 0.0000
+			}, {
+				"ProductID": 318,
+				"ProductName": "ML Crankarm",
+				"ProductNumber": "CA-6738",
+				"Color": "Black",
+				"Size": null,
+				"ProductLine": null,
+				"ListPrice": 0.0000
+			}, {
+				"ProductID": 319,
+				"ProductName": "HL Crankarm",
+				"ProductNumber": "CA-7457",
+				"Color": "Black",
+				"Size": null,
+				"ProductLine": null,
+				"ListPrice": 0.0000
+			}, {
+				"ProductID": 320,
+				"ProductName": "Chainring Bolts",
+				"ProductNumber": "CB-2903",
+				"Color": "Silver",
+				"Size": null,
+				"ProductLine": null,
+				"ListPrice": 0.0000
+			}, {
+				"ProductID": 321,
+				"ProductName": "Chainring Nut",
+				"ProductNumber": "CN-6137",
+				"Color": "Silver",
+				"Size": null,
+				"ProductLine": null,
+				"ListPrice": 0.0000
+			}, {
+				"ProductID": 322,
+				"ProductName": "Chainring",
+				"ProductNumber": "CR-7833",
+				"Color": "Black",
+				"Size": null,
+				"ProductLine": null,
+				"ListPrice": 0.0000
+			}, {
+				"ProductID": 323,
+				"ProductName": "Crown Race",
+				"ProductNumber": "CR-9981",
+				"Color": null,
+				"Size": null,
+				"ProductLine": null,
+				"ListPrice": 0.0000
+			}, {
+				"ProductID": 324,
+				"ProductName": "Chain Stays",
+				"ProductNumber": "CS-2812",
+				"Color": null,
+				"Size": null,
+				"ProductLine": null,
+				"ListPrice": 0.0000
+			}, {
+				"ProductID": 325,
+				"ProductName": "Decal 1",
+				"ProductNumber": "DC-8732",
+				"Color": null,
+				"Size": null,
+				"ProductLine": null,
+				"ListPrice": 0.0000
+			}, {
+				"ProductID": 326,
+				"ProductName": "Decal 2",
+				"ProductNumber": "DC-9824",
+				"Color": null,
+				"Size": null,
+				"ProductLine": null,
+				"ListPrice": 0.0000
+			}, {
+				"ProductID": 327,
+				"ProductName": "Down Tube",
+				"ProductNumber": "DT-2377",
+				"Color": null,
+				"Size": null,
+				"ProductLine": null,
+				"ListPrice": 0.0000
+			}, {
+				"ProductID": 328,
+				"ProductName": "Mountain End Caps",
+				"ProductNumber": "EC-M092",
+				"Color": null,
+				"Size": null,
+				"ProductLine": null,
+				"ListPrice": 0.0000
+			}, {
+				"ProductID": 329,
+				"ProductName": "Road End Caps",
+				"ProductNumber": "EC-R098",
+				"Color": null,
+				"Size": null,
+				"ProductLine": null,
+				"ListPrice": 0.0000
+			}, {
+				"ProductID": 330,
+				"ProductName": "Touring End Caps",
+				"ProductNumber": "EC-T209",
+				"Color": null,
+				"Size": null,
+				"ProductLine": null,
+				"ListPrice": 0.0000
+			}, {
+				"ProductID": 331,
+				"ProductName": "Fork End",
+				"ProductNumber": "FE-3760",
+				"Color": null,
+				"Size": null,
+				"ProductLine": null,
+				"ListPrice": 0.0000
+			}, {
+				"ProductID": 332,
+				"ProductName": "Freewheel",
+				"ProductNumber": "FH-2981",
+				"Color": "Silver",
+				"Size": null,
+				"ProductLine": null,
+				"ListPrice": 0.0000
+			}, {
+				"ProductID": 341,
+				"ProductName": "Flat Washer 1",
+				"ProductNumber": "FW-1000",
+				"Color": null,
+				"Size": null,
+				"ProductLine": null,
+				"ListPrice": 0.0000
+			}, {
+				"ProductID": 342,
+				"ProductName": "Flat Washer 6",
+				"ProductNumber": "FW-1200",
+				"Color": null,
+				"Size": null,
+				"ProductLine": null,
+				"ListPrice": 0.0000
+			}, {
+				"ProductID": 343,
+				"ProductName": "Flat Washer 2",
+				"ProductNumber": "FW-1400",
+				"Color": null,
+				"Size": null,
+				"ProductLine": null,
+				"ListPrice": 0.0000
+			}, {
+				"ProductID": 344,
+				"ProductName": "Flat Washer 9",
+				"ProductNumber": "FW-3400",
+				"Color": null,
+				"Size": null,
+				"ProductLine": null,
+				"ListPrice": 0.0000
+			}, {
+				"ProductID": 345,
+				"ProductName": "Flat Washer 4",
+				"ProductNumber": "FW-3800",
+				"Color": null,
+				"Size": null,
+				"ProductLine": null,
+				"ListPrice": 0.0000
+			}, {
+				"ProductID": 346,
+				"ProductName": "Flat Washer 3",
+				"ProductNumber": "FW-5160",
+				"Color": null,
+				"Size": null,
+				"ProductLine": null,
+				"ListPrice": 0.0000
+			}, {
+				"ProductID": 347,
+				"ProductName": "Flat Washer 8",
+				"ProductNumber": "FW-5800",
+				"Color": null,
+				"Size": null,
+				"ProductLine": null,
+				"ListPrice": 0.0000
+			}, {
+				"ProductID": 348,
+				"ProductName": "Flat Washer 5",
+				"ProductNumber": "FW-7160",
+				"Color": null,
+				"Size": null,
+				"ProductLine": null,
+				"ListPrice": 0.0000
+			}, {
+				"ProductID": 349,
+				"ProductName": "Flat Washer 7",
+				"ProductNumber": "FW-9160",
+				"Color": null,
+				"Size": null,
+				"ProductLine": null,
+				"ListPrice": 0.0000
+			}, {
+				"ProductID": 350,
+				"ProductName": "Fork Crown",
+				"ProductNumber": "FC-3654",
+				"Color": null,
+				"Size": null,
+				"ProductLine": null,
+				"ListPrice": 0.0000
+			}, {
+				"ProductID": 351,
+				"ProductName": "Front Derailleur Cage",
+				"ProductNumber": "FC-3982",
+				"Color": "Silver",
+				"Size": null,
+				"ProductLine": null,
+				"ListPrice": 0.0000
+			}, {
+				"ProductID": 352,
+				"ProductName": "Front Derailleur Linkage",
+				"ProductNumber": "FL-2301",
+				"Color": "Silver",
+				"Size": null,
+				"ProductLine": null,
+				"ListPrice": 0.0000
+			}, {
+				"ProductID": 355,
+				"ProductName": "Guide Pulley",
+				"ProductNumber": "GP-0982",
+				"Color": null,
+				"Size": null,
+				"ProductLine": null,
+				"ListPrice": 0.0000
+			}, {
+				"ProductID": 356,
+				"ProductName": "LL Grip Tape",
+				"ProductNumber": "GT-0820",
+				"Color": null,
+				"Size": null,
+				"ProductLine": null,
+				"ListPrice": 0.0000
+			}, {
+				"ProductID": 357,
+				"ProductName": "ML Grip Tape",
+				"ProductNumber": "GT-1209",
+				"Color": null,
+				"Size": null,
+				"ProductLine": null,
+				"ListPrice": 0.0000
+			}, {
+				"ProductID": 358,
+				"ProductName": "HL Grip Tape",
+				"ProductNumber": "GT-2908",
+				"Color": null,
+				"Size": null,
+				"ProductLine": null,
+				"ListPrice": 0.0000
+			}, {
+				"ProductID": 359,
+				"ProductName": "Thin-Jam Hex Nut 9",
+				"ProductNumber": "HJ-1213",
+				"Color": null,
+				"Size": null,
+				"ProductLine": null,
+				"ListPrice": 0.0000
+			}, {
+				"ProductID": 360,
+				"ProductName": "Thin-Jam Hex Nut 10",
+				"ProductNumber": "HJ-1220",
+				"Color": null,
+				"Size": null,
+				"ProductLine": null,
+				"ListPrice": 0.0000
+			}, {
+				"ProductID": 361,
+				"ProductName": "Thin-Jam Hex Nut 1",
+				"ProductNumber": "HJ-1420",
+				"Color": null,
+				"Size": null,
+				"ProductLine": null,
+				"ListPrice": 0.0000
+			}, {
+				"ProductID": 362,
+				"ProductName": "Thin-Jam Hex Nut 2",
+				"ProductNumber": "HJ-1428",
+				"Color": null,
+				"Size": null,
+				"ProductLine": null,
+				"ListPrice": 0.0000
+			}, {
+				"ProductID": 363,
+				"ProductName": "Thin-Jam Hex Nut 15",
+				"ProductNumber": "HJ-3410",
+				"Color": null,
+				"Size": null,
+				"ProductLine": null,
+				"ListPrice": 0.0000
+			}, {
+				"ProductID": 364,
+				"ProductName": "Thin-Jam Hex Nut 16",
+				"ProductNumber": "HJ-3416",
+				"Color": null,
+				"Size": null,
+				"ProductLine": null,
+				"ListPrice": 0.0000
+			}, {
+				"ProductID": 365,
+				"ProductName": "Thin-Jam Hex Nut 5",
+				"ProductNumber": "HJ-3816",
+				"Color": null,
+				"Size": null,
+				"ProductLine": null,
+				"ListPrice": 0.0000
+			}, {
+				"ProductID": 366,
+				"ProductName": "Thin-Jam Hex Nut 6",
+				"ProductNumber": "HJ-3824",
+				"Color": null,
+				"Size": null,
+				"ProductLine": null,
+				"ListPrice": 0.0000
+			}]
+		};
+	</script>
+	
+	<script type="text/javascript">
+		(function ($) {
+			"use strict";
+			$.widget("ui.igResponsiveContainer", {
+				options: {
+					pollingInterval: 500
+				},
+				_createWidget: function (options, element) {
+					this._callbacks = [];
+					this._element = element;
+					this._pollerHandler = $.proxy(this._pollerTick, this);
+					this._startPoller();
+					this._width = this._getCurrentWidth();
+					this._height = this._getCurrentHeight();
+					$.Widget.prototype._createWidget.apply(this, arguments);
+				},
+				addCallback: function (callback, owner, reactionStep, reactionDirection) {
+					this._callbacks.push({
+						callback: callback,
+						owner: owner,
+						step: reactionStep,
+						left: reactionDirection === "xy" || reactionDirection === "x",
+						top: reactionDirection === "xy" || reactionDirection === "y",
+						cWidth: this._getCurrentWidth(),
+						cHeight: this._getCurrentHeight()
+					});
+				},
+				_startPoller: function () {
+					setTimeout(this._pollerHandler, this.options.pollingInterval);
+				},
+				_pollerTick: function () {
+					var self = this, nw = this._getCurrentWidth(), nh = this._getCurrentHeight(),
+						deltaW = this._width - nw, deltaH = this._height - nh, cb;
+					for (i = 0; i < this._callbacks.length; i++) {
+						cb = this._callbacks[i];
+						// check if callback should be called
+						if (Math.abs(cb.cWidth - nw) > cb.step) {
+							cb.callback.apply(cb.owner, [nw]);
+							cb.cWidth = nw;
+						}
+					}
+					this._width = nw;
+					this._height = nh;
+					setTimeout(this._pollerHandler, this.options.pollingInterval);
+				},
+				_getCurrentWidth: function () {
+					return this._element.offsetWidth;
+				},
+				_getCurrentHeight: function () {
+					return this._element.offsetHeight;
+				}
+			});
+			$.extend($.ui.igResponsiveContainer, {version: '<build_number>'});
+			
+			"use strict";
+			$.widget("ui.igGridResponsive", {
+				options: {
+					enableVerticalRendering: true,
+					numberOfColumnsBeforeVerticalRendering: 2,
+					columnSettings: [
+						{
+							columnKey: null,
+							columnIndex: -1,
+							widthToHide: 150
+						}
+					]
+				},
+				_attachResizingCallbacks: function () {
+					this._responsive.addCallback(this._containerResized, this, 20, "x");
+				},
+				_renderRecord: function (data, index) {
+					var i = 0, str;
+					if (this.grid._visibleColumns().length > this.options.numberOfColumnsBeforeVerticalRendering) {
+						this.grid.headersTable().css("position", "");
+						this.grid.headersTable().css("top", "");
+						return this._originalRenderRecord(data, index);
+					}
+					str = "";
+					this.grid.headersTable().css("position", "absolute");
+					this.grid.headersTable().css("top", "-100px");
+					for (i = 0; i < this.grid.options.columns.length; i++) {
+						str += '<tr';
+						if (i % 2 !== 0 && this.grid.options.alternateRowStyles) {
+							str += ' class="' + this.grid.css.recordAltClass + '"';
+						}
+						str += '>';
+						str += "<td";
+						if (i === this.grid.options.columns.length - 1) {
+							str += ' style="border-bottom-color: #000000;"';
+						}
+						str += ">";
+						str += this.grid.options.columns[i].headerText + "</td>";
+						str += "<td" 
+						if (i === this.grid.options.columns.length - 1) {
+							str += ' style="border-bottom-color: #000000;"';
+						}
+						str += ">";
+						str += data[this.grid.options.columns[i].key] + "</td>";
+						str += "</tr>";
+					}
+					return str;
+				},
+				_containerResized: function (newWidth) {
+					var lc = this.grid._visibleColumns()[this.grid._visibleColumns().length - 1];
+					if ($("#" + this.grid.id() + "_" + lc.key).outerWidth() < 150 && this.grid._visibleColumns().length > 2) {
+						this.grid.element.igGridHiding("hideColumn", lc.key);
+						return;
+					}
+					if (this.grid.element.outerWidth() / (this.grid._visibleColumns().length + 1) > 150) {
+						if (this.grid._visibleColumns().length < this.grid.options.columns.length) {
+							this.grid.element.igGridHiding("showColumn", this.grid.options.columns[this.grid._visibleColumns().length].key);
+						}
+					}
+				},
+				_injectGrid: function (gridInstance, isRebind) {
+					if (isRebind === true) {
+						return;
+					}
+					this.grid = gridInstance;
+					this._originalRenderRecord = $.proxy(this.grid._renderRecord, this.grid);
+					this._newRenderRecord = $.proxy(this._renderRecord, this);
+					this.grid._renderRecord = this._newRenderRecord;
+					//this._responsiveCallbackHandler = $.proxy(this._containerResized, this);
+					this._responsive = this.grid.element.data("igResponsiveContainer");
+					this._attachResizingCallbacks();
+				}
+			});
+			$.extend($.ui.igGridResponsive, {version: '<build_number>'});
+		}(jQuery));
+	</script>
+	
+	<script type="text/javascript">
+		$.ig.loader({
+			scriptPath: "../../../Source/ClientUI/js/",
+			cssPath: "../../../Source/ClientUI/css/",
+			resources: "igGrid.Hiding"
+		});
+        $.ig.loader(function () {
+			$("#grid1").igResponsiveContainer().igGrid({
+				autoGenerateColumns: false,
+				defaultColumnWidth: "20%",
+				columns: [
+					{ headerText: "Product ID", key: "ProductID", dataType: "number" },
+					{ headerText: "Product Name", key: "ProductName", dataType: "string" },
+					{ headerText: "Product Number", key: "ProductNumber", dataType: "string" },
+					{ headerText: "Color", key: "Color", dataType: "string" },
+					{ headerText: "List Price", key: "ListPrice", dataType: "number" }
+				],
+				width: '100%',
+				height: '520px',
+				dataSource: dataSrc,
+				responseDataKey: "Records",
+				features: [
+					{
+						name: "Hiding"
+					},
+					{
+						name: "Responsive"
+					}
+				]
+			});
+		});
+	</script>
+</head>
+<body>
+	<table id="grid1"></table>
+</body>
+</html>

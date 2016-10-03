@@ -1,0 +1,93 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorksheetHyperlinkCollection" version="">
+  <overview>
+    <description><![CDATA[A collection of <a href="ig.excel.WorksheetHyperlink.html">WorksheetHyperlink</a> instances in a <a href="ig.excel.Worksheet.html">Worksheet</a>.]]></description>
+    <seealsos>
+      <seealso type="ig.excel.Worksheet" method="hyperlinks" overloadId="0" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="add">
+      <description>Adds the specified hyperlink to the collection.</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">Occurs when the hyperlink is null.</exception>
+        <exception name="ig.ArgumentException"><![CDATA[Occurs when the hyperlink already belongs to a <a href="ig.excel.Worksheet.html#methods:hyperlinks.0">Worksheet.hyperlinks</a> collection.]]></exception>
+        <exception name="ig.ArgumentException">Occurs when the hyperlink has a source cell or region from a different worksheet than the owner 
+    of the collection.</exception>
+        <exception name="ig.ArgumentException">Occurs when the hyperlink was created with a string address which cannot be parsed in the cell 
+    reference mode of the owning workbook.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="hyperlink" type="ig.excel.WorksheetHyperlink" optional="false">The hyperlink to add to the collection.</param>
+    </method>
+    <method name="clear">
+      <description>Clears all hyperlinks from the collection.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="contains">
+      <description>Determines whether a hyperlink is in the collection.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="hyperlink" type="ig.excel.WorksheetHyperlink" optional="false">The hyperlink to locate in the collection.</param>
+      <returns returnType="boolean">True if the hyperlink is found; False otherwise.</returns>
+    </method>
+    <method name="count">
+      <description><![CDATA[Gets the number of hyperlinks on the <a href="ig.excel.Worksheet.html">Worksheet</a>.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="getEnumerator">
+      <description>Gets an enumerator which can iterator all hyperlinks in the collection.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="insert">
+      <description>Inserts the specified hyperlink in the collection.</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[index is less than zero or index is greater than <a href="ig.excel.WorksheetHyperlinkCollection.html#methods:count">WorksheetHyperlinkCollection.count</a>.]]></exception>
+        <exception name="ig.ArgumentNullException">Occurs when the hyperlink is null.</exception>
+        <exception name="ig.ArgumentException"><![CDATA[Occurs when the hyperlink already belongs to a <a href="ig.excel.Worksheet.html#methods:hyperlinks.0">Worksheet.hyperlinks</a> collection.]]></exception>
+        <exception name="ig.ArgumentException">Occurs when the hyperlink has a source cell or region from a different worksheet than the owner 
+    of the collection.</exception>
+        <exception name="ig.ArgumentException">Occurs when the hyperlink was created with a string address which cannot be parsed in the cell 
+    reference mode of the owning workbook.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">The 0-based index in the collection where the hyperlink should be inserted.</param>
+      <param name="hyperlink" type="ig.excel.WorksheetHyperlink" optional="false">The hyperlink to insert in the collection.</param>
+    </method>
+    <method name="item">
+      <description>Gets the hyperlink at the specified index in the collection.</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[index is less than zero or index is greater than or equal to <a href="ig.excel.WorksheetHyperlinkCollection.html#methods:count">WorksheetHyperlinkCollection.count</a>.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">The zero-based index of the hyperlink to get.</param>
+      <returns returnType="ig.excel.WorksheetHyperlink">The hyperlink at the specified index.</returns>
+    </method>
+    <method name="remove">
+      <description>Removes the specified hyperlink from the collection.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="hyperlink" type="ig.excel.WorksheetHyperlink" optional="false">The hyperlink to remove from the collection.</param>
+      <returns returnType="boolean">True if the hyperlink was successfully removed from the collection; 
+    False if the hyperlink did not exist in the collection.</returns>
+    </method>
+    <method name="removeAt">
+      <description>Removes the hyperlink at the specified index from the collection.</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[index is less than zero or index is greater than or equal to <a href="ig.excel.WorksheetHyperlinkCollection.html#methods:count">WorksheetHyperlinkCollection.count</a>.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">The index of the hyperlink to remove from the collection.</param>
+    </method>
+  </methods>
+</class>

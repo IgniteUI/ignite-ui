@@ -1,0 +1,605 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<widget name="ui.igValidator" version="15.2.20152.420">
+  <overview>
+    <description><![CDATA[
+                <p>The igValidator control provides validation support for the array of Ignite UI editor controls. Further information regarding the classes, options, events, methods and themes of this API are available under the associated tabs above.</p>
+                <p>The igValidator control is a jQuery UI widget that handles validation for the <a href="ui.igeditor.html">igEditors</a>. For more details on the igValidator control’s API, refer to the base igEditor control’s API documentation.</p>
+            
+        <p>The following code snippet demonstrates how to initialize the igValidator control.</p>
+        For details on how to reference the required scripts and themes for the igValidator control read, 
+        <a href="http://www.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Using JavaScript Resources in Ignite UI</a> and <a href="http://www.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Styling and Theming Ignite UI</a>.<p></p>
+      ]]></description>
+    <screenshot src="images/igValidator.jpg" />
+    <codeSamples><![CDATA[
+       <!doctype html>
+        <html>
+        <head>
+            <!-- Infragistics Combined CSS -->
+            <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+            <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+            <!-- jQuery Core -->
+            <script src="js/jquery.js" type="text/javascript"></script>
+            <!-- jQuery UI -->
+            <script src="js/jquery-ui.js" type="text/javascript"></script>            
+            <!-- Infragistics Combined Scripts -->
+            <script src="js/infragistics.core.js" type="text/javascript"></script>
+            <script src="js/infragistics.lob.js" type="text/javascript"></script>
+            <script type="text/javascript">
+                $(function(){
+                     $("#validator").igValidator({
+                          width: 200,
+                          required:true
+                     });
+                });
+            </script>
+        </head>
+        <body>
+           <input id="validator" />
+        </body>
+        </html>
+      ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      <link title="Validation" src="http://www.igniteui.com/editors/validation" />
+      <link title="Data Annotation Validation" src="http://www.igniteui.com/editors/data-annotation-validation" />
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+  </dependencies>
+  <options>
+    <option name="alignment" type="string" defValue="null">
+      <description>Gets or sets location of error label relative to target element.<![CDATA[<br/>]]>				Supported value: "bottom", "left" and "right".<![CDATA[<br/>]]>				Default value comes from corresponding member in $.ui.igValidator.defaults object, which is "bottom".</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igValidator({
+            alignment: "bottom"
+        });
+        
+        //Get
+        var alignment = $(".selector").igValidator("option", "alignment");
+
+        //Set
+        $(".selector").igValidator("option", "alignment", "bottom");
+      ]]></codeSamples>
+    </option>
+    <option name="animationHide" type="number" defValue="null">
+      <description>Gets or sets duration of hide animation in milliseconds.<![CDATA[<br/>]]>				Default value comes from corresponding member in $.ui.igValidator.defaults object, which is 300.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igValidator({
+            animationHide : 400
+        });
+
+        //Get
+        var animation = $(".selector").igValidator("option", "animationHide");
+
+        //Set
+        $(".selector").igValidator("option", "animationHide", 400);
+        ]]></codeSamples>
+    </option>
+    <option name="animationShow" type="number" defValue="null">
+      <description>Gets or sets duration of show animation in milliseconds.<![CDATA[<br/>]]>				Default value comes from corresponding member in $.ui.igValidator.defaults object, which is 300.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igValidator({
+            animationShow : 400
+        });
+
+        //Get
+        var animation = $(".selector").igValidator("option", "animationShow");
+
+        //Set
+        $(".selector").igValidator("option", "animationShow", 400);]]></codeSamples>
+    </option>
+    <option name="bodyAsParent" type="bool" defValue="true">
+      <description>Gets or sets parent/location of error message.<![CDATA[<br/>]]>				Value true: use the document.body as parent for error-message.<![CDATA[<br/>]]>				Value false: insert error-message in parent of target element.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igValidator({
+            bodyAsParent : false
+        });
+
+        //Get
+        var bodyLocation = $(".selector").igValidator("option", "bodyAsParent");
+
+        //Set
+        $(".selector").igValidator("option", "bodyAsParent", false);
+        ]]></codeSamples>
+    </option>
+    <option name="checkboxesName" type="bool" defValue="false">
+      <description>Gets or sets option to use the name attribute of checkboxes in order to validate ranges.<![CDATA[<br/>]]>				That option has effect only when the target is checkbox. The value of true will use the "name" attribute of target to validate all checkboxes with that name.<![CDATA[<br/>]]>				In this case the "required" option will be used to check if at least one checkboxes is checked and the "min/maxLength" options will be used for range validations.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igValidator({
+            checkboxesName : true
+        });
+
+        //Get
+        var validateRanges = $(".selector").igValidator("option", "checkboxesName");
+
+        //Set
+        $(".selector").igValidator("option", "checkboxesName", true);
+        ]]></codeSamples>
+    </option>
+    <option name="element" type="domelement" defValue="null">
+      <description>Gets or sets reference to html element, which is used to process mousedown and mouseup events in order to trigger validation.</description>
+      <codeSamples><![CDATA[
+        
+        //create the dom element
+        var delement=document.getElementById(".selector");
+
+        $(".selector").igValidator({
+            element: delement
+        });
+		
+        //Get
+        var domelement = $(".selector").igValidator("option", "element");
+	
+        //Set
+        $(".selector").igValidator("option", "element", delement);
+		]]></codeSamples>
+    </option>
+    <option name="enableTargetErrorCss" type="bool" defValue="null">
+      <description>Gets or sets ability to apply error css to target element.<![CDATA[<br/>]]>				Default value comes from corresponding member in $.ui.igValidator.defaults object, which is true.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igValidator({
+            enableTargetErrorCss : true
+        });
+
+        //Get
+        var errorCssEnabled = $(".selector").igValidator("option", "enableTargetErrorCss");
+
+        //Set
+        $(".selector").igValidator("option", "enableTargetErrorCss", true);
+        ]]></codeSamples>
+    </option>
+    <option name="errorLabel" type="domelement" defValue="null">
+      <description>Gets or sets custom jquery element, which innerHTML will be used to show error message. That can be SPAN, LABEL or DIV.</description>
+      <codeSamples><![CDATA[         
+        //Initialize
+        $(".selector").igValidator({
+            errorLabel : "Error"
+        });
+
+        //Get
+        var label = $(".selector").igValidator("option", "errorLabel");
+
+        //Set
+        $(".selector").igValidator("option", "errorLabel", "Error"); ]]></codeSamples>
+    </option>
+    <option name="errorMessage" type="string" defValue="null">
+      <description>Gets or sets text for error-message which overrides all possible specific error-messages.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igValidator({
+            errorMessage : "An error occurred."
+        });
+
+        //Get
+        var errorText = $(".selector").igValidator("option", "errorMessage");
+
+        //Set
+        $(".selector").igValidator("option", "errorMessage", "An error occurred.");]]></codeSamples>
+    </option>
+    <option name="formSubmit" type="bool" defValue="null">
+      <description>Gets or sets triggering validation when application called form.submit().<![CDATA[<br/>]]>				Default value comes from corresponding member in $.ui.igValidator.defaults object, which is false.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igValidator({
+            formSubmit : true
+        });
+
+        //Get
+        var formSubmit = $(".selector").igValidator("option", "formSubmit");
+
+        //Set
+        $(".selector").igValidator("option", "formSubmit", true);
+        ]]></codeSamples>
+    </option>
+    <option name="keepFocus" type="enumeration" defValue="null">
+      <choices>
+        <choice name="never" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="0" type="number">
+          <description>
+          </description>
+        </choice>
+        <choice name="once" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="1" type="number">
+          <description>
+          </description>
+        </choice>
+        <choice name="always" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="2" type="number">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>Gets or sets option to set focus back to editor when validation failed. Default value comes from corresponding member in $.ui.igValidator.defaults object, which is undefined. .</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igValidator({
+            keepFocus : "string"
+        });
+
+        //Get
+        var keepFocus = $(".selector").igValidator("option", "keepFocus");
+
+        //Set
+        $(".selector").igValidator("option", "keepFocus", "string");
+        ]]></codeSamples>
+    </option>
+    <option name="locale" type="object" defValue="null">
+      <description>Gets or sets object that contains custom settings.</description>
+      <codeSamples><![CDATA[
+        //create a custom object
+        customobject={
+            defaultMessage: "You see this message"
+        }
+			
+        $(".selector").igValidator({
+            locale:customobject
+        });
+		
+        //Get
+        var objectlocale = $(".selector").igValidator("option", "locale");
+	
+        //Set
+        $(".selector").igValidator("option", "locale", customobject);
+        
+        
+      ]]></codeSamples>
+    </option>
+    <option name="max" type="number" defValue="null">
+      <description>Gets or sets validation for maximum number.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igValidator({
+            max : 1000
+        });
+
+        //Get
+        var maxNum = $(".selector").igValidator("option", "max");
+
+        //Set
+        $(".selector").igValidator("option", "max", 1000);
+        ]]></codeSamples>
+    </option>
+    <option name="maxLength" type="number" defValue="-1">
+      <description>Gets or sets maximum length of text or maximum number of selected items.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igValidator({
+            maxLength : 20
+        });
+
+        //Get
+        var maxTextLength = $(".selector").igValidator("option", "maxLength");
+
+        //Set
+        $(".selector").igValidator("option", "maxLength", 20);
+        ]]></codeSamples>
+    </option>
+    <option name="min" type="number" defValue="null">
+      <description>Gets or sets validation for minimum number.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igValidator({
+            min : 0
+        });
+
+        //Get
+        var minNum = $(".selector").igValidator("option", "min");
+
+        //Set
+        $(".selector").igValidator("option", "min", 0);
+        ]]></codeSamples>
+    </option>
+    <option name="minLength" type="number" defValue="-1">
+      <description>Gets or sets minimum length of text or minimum number of selected items.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igValidator({
+            minLength : 5
+        });
+
+        //Get
+        var minTextLength = $(".selector").igValidator("option", "minLength");
+
+        //Set
+        $(".selector").igValidator("option", "minLength", 5);
+        ]]></codeSamples>
+    </option>
+    <option name="onblur" type="bool" defValue="null">
+      <description>Gets or sets triggering validation when editor lost focus.<![CDATA[<br/>]]>				Default value comes from corresponding member in $.ui.igValidator.defaults object, which is true.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igValidator({
+            onblur : true
+        });
+
+        //Get
+        var validateOnBlur = $(".selector").igValidator("option", "onblur");
+
+        //Set
+        $(".selector").igValidator("option", "onblur", true);      ]]></codeSamples>
+    </option>
+    <option name="onchange" type="bool" defValue="null">
+      <description>Gets or sets triggering validation when value in editor was changed.<![CDATA[<br/>]]>				Default value comes from corresponding member in $.ui.igValidator.defaults object, which is true.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igValidator({
+            onchange : true
+        });
+
+        //Get
+        var validateOnChange = $(".selector").igValidator("option", "onchange");
+
+        //Set
+        $(".selector").igValidator("option", "onchange", true);
+        ]]></codeSamples>
+    </option>
+    <option name="onsubmit" type="bool" defValue="null">
+      <description>Gets or sets triggering validation when form gets onsubmit event.<![CDATA[<br/>]]>				Default value comes from corresponding member in $.ui.igValidator.defaults object, which is true.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igValidator({
+            onsubmit : true
+        });
+
+        //Get
+        var validateOnSubmit = $(".selector").igValidator("option", "onsubmit");
+
+        //Set
+        $(".selector").igValidator("option", "onsubmit", true);
+        ]]></codeSamples>
+    </option>
+    <option name="regExp" type="enumeration" defValue="null">
+      <choices>
+        <choice name="string" type="string">
+          <description>A string containing regular expression.</description>
+        </choice>
+        <choice name="object" type="object">
+          <description>A RegExp object.</description>
+        </choice>
+      </choices>
+      <description>Gets or sets regular expression which is used to validate value in text editor.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igValidator({
+            regExp : "^\\d*\\.{0,1}\\d+$"
+        });
+
+        //Get
+        var regEx = $(".selector").igValidator("option", "regExp");
+
+        //Set
+        $(".selector").igValidator("option", "regExp", "^\\d*\\.{0,1}\\d+$");      ]]></codeSamples>
+    </option>
+    <option name="required" type="bool" defValue="false">
+      <description>Gets or sets option to validate if value was entered (not empty text, selected item, etc.).</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igValidator({
+            required : true
+        });
+
+        //Get
+        var isRequired = $(".selector").igValidator("option", "required");
+
+        //Set
+        $(".selector").igValidator("option", "required", true);
+        ]]></codeSamples>
+    </option>
+    <option name="showIcon" type="bool" defValue="null">
+      <description>Gets or sets visibility of icon on error message.<![CDATA[<br/>]]>				Default value comes from corresponding member in $.ui.igValidator.defaults object, which is true.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igValidator({
+            showIcon : true
+        });
+
+        //Get
+        var isIconShown = $(".selector").igValidator("option", "showIcon");
+
+        //Set
+        $(".selector").igValidator("option", "showIcon", true);
+        ]]></codeSamples>
+    </option>
+    <option name="theme" type="string" defValue="null">
+      <description>Gets or sets selector for css classes.<![CDATA[<br/>]]>				That option allows replacing all default css styles of validator by custom values.<![CDATA[<br/>]]>				Application should provide css classes for all members defined in the css options with "theme" selector.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igValidator({
+            theme : "redmond"
+        });
+
+        //Get
+        var theme = $(".selector").igValidator("option", "theme");
+
+        //Set
+        $(".selector").igValidator("option", "theme", "redmond");
+        ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="checkValue" cancel="true">
+      <description>Event which is raised on validation before default validation logic is applied.<![CDATA[<br/>]]>				Return false in order to consider value as invalid and to display error message with ui.message.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.message to get text of message.<![CDATA[<br/>]]>				Use ui.value to get current value in target.</description>
+      <codeSamples><![CDATA[
+        $(document).delegate(".selector", "igvalidatorcheckvalue", function (evt, ui) {
+
+            //gets text of message
+            ui.message;
+            //gets current value in target
+            ui.value;
+
+        });
+
+        //Initialize
+        $(".selector").igEditor({
+            checkValue: function (evt, ui) {
+            ...
+            }
+        });
+        ]]></codeSamples>
+    </event>
+    <event name="errorHidden" cancel="false">
+      <description>Event which is raised after error message was hidden.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.message to get text of message.</description>
+      <codeSamples><![CDATA[
+        $(document).delegate(".selector", "igvalidatorerrorhidden", function (evt, ui) {
+
+            //gets text of message
+            ui.message;
+
+        });
+
+        //Initialize
+        $(".selector").igEditor({
+            errorHidden: function (evt, ui) {
+            ...
+            }
+        });
+        ]]></codeSamples>
+    </event>
+    <event name="errorHiding" cancel="true">
+      <description>Event which is raised before error message is hidden.<![CDATA[<br/>]]>				Return false in order to keep error message displayed.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.message to get text of message.</description>
+      <codeSamples><![CDATA[
+        $(document).delegate(".selector", "igvalidatorerrorhiding", function (evt, ui) {
+
+            //gets text of message
+            ui.message;
+
+        });
+
+        //Initialize
+        $(".selector").igEditor({
+            errorHiding: function (evt, ui) {.
+            ...
+            }
+        });
+        ]]></codeSamples>
+    </event>
+    <event name="errorShowing" cancel="true">
+      <description>Event which is raised before error message is displayed.<![CDATA[<br/>]]>				Return false in order to prevent error message display.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.message to get text of message.</description>
+      <codeSamples><![CDATA[
+         $(document).delegate(".selector", "igvalidatorerrorshowing", function (evt, ui) {
+
+            //gets text of message
+            ui.message;
+
+        });
+
+        //Initialize
+        $(".selector").igEditor({
+            errorShowing: function (evt, ui) {
+            ...
+            }
+        });
+        ]]></codeSamples>
+    </event>
+    <event name="errorShown" cancel="false">
+      <description>Event which is raised after error message was displayed.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.message to get text of message.</description>
+      <codeSamples><![CDATA[
+        $(document).delegate(".selector", "igvalidatorerrorshown", function (evt, ui) {
+
+            //gets text of message
+            ui.message;
+
+        });
+
+        //Initialize
+        $(".selector").igEditor({
+            errorShown: function (evt, ui) {
+            ...
+            }
+        });
+        ]]></codeSamples>
+    </event>
+    <event name="validation" cancel="true">
+      <description>Event which is raised after value was validated but before any action takes effect.<![CDATA[<br/>]]>				Return false to keep possible old/current error message unchanged, and possible new error message is not displayed.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.message to get text of message.<![CDATA[<br/>]]>				Use ui.invalid to get state, where true is invalid and false is valid.</description>
+      <codeSamples><![CDATA[ 
+        $(document).delegate(".selector", "igvalidatorvalidation", function (evt, ui) {
+
+          //gets text of message
+          ui.message;
+          //gets state where true is invalid and false is valid
+          ui.invalid;
+      });
+
+      //Initialize
+      $(".selector").igEditor({
+          validation: function (evt, ui) {
+          ...
+          }
+      });
+      ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="icon" value="ui-igvalidator-icon ui-icon ui-icon-alert">Classes applied to the SPAN on error-label which contains image. Default value is 'ui-igvalidator-icon ui-icon ui-icon-alert'.</class>
+    <class name="label" value="ui-igvalidator ui-widget ui-state-error ui-corner-all">Classes applied to the SPAN element of error-label which shows message. Default value is 'ui-igvalidator ui-widget ui-state-error ui-corner-all'.</class>
+    <class name="target" value="ui-igvalidator-target">Class applied to the target element when validation failed. Default value is 'ui-igvalidator-target'.</class>
+  </classes>
+  <methods>
+    <method name="destroy">
+      <description>Destroys igValidator.</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igValidator("destroy");
+      ]]></codeSamples>
+      <returns returnType="object">				Returns reference to this igValidator.</returns>
+    </method>
+    <method name="getLocaleOption">
+      <description>Gets calculated value of locale option used by validator.</description>
+      <codeSamples><![CDATA[ 
+      var localeString = $(".selector").igValidator("getLocaleOption");
+      ]]></codeSamples>
+      <param name="name" type="string" optional="false">				Name of locale option such as "requiredMessage", "minMessage", etc.</param>
+      <returns returnType="string">				Returns value of locale option.</returns>
+    </method>
+    <method name="hide">
+      <description>Hide possible error message.</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igValidator("hide", true);
+      ]]></codeSamples>
+      <param name="keepCss" type="bool" optional="true">				True: keep error-css applied to target, false: remove error-css from target.</param>
+    </method>
+    <method name="isMessageDisplayed">
+      <description>Checks if message is displayed.</description>
+      <codeSamples><![CDATA[ 
+        var messageDisplayed = $(".selector").igValidator("isMessageDisplayed");
+      ]]></codeSamples>
+      <returns returnType="bool">				Returns true if message is displayed, false if message is not displayed.</returns>
+    </method>
+    <method name="isValidState">
+      <description>Checks if target element in valid state.</description>
+      <codeSamples><![CDATA[ 
+      var isValid = $(".selector").igValidator("isValidState");
+      ]]></codeSamples>
+      <returns returnType="bool">				Returns true if target in valid state, false if target invalid.</returns>
+    </method>
+    <method name="validate">
+      <description>Trigger validation.<![CDATA[<br/>]]>returnType="number|object" Possible values:<![CDATA[<br/>]]>1 - application canceled error message.<![CDATA[<br/>]]>2 - error message is displayed<![CDATA[<br/>]]>Any other value or undefined means that target is valid.</description>
+      <codeSamples><![CDATA[
+      var validate = $(".selector").igValidator("validate");
+      ]]></codeSamples>
+      <param name="e" type="object" optional="true">				Reference to browser event.</param>
+      <param name="submit" type="number" optional="true">				Value 1 is used when validation was triggered by submit.</param>
+      <param name="check" type="bool" optional="true">				Internal use only: check if value is valid and do not show any error message or styles.</param>
+    </method>
+  </methods>
+</widget>

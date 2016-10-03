@@ -1,0 +1,72 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>Infragistics jQuery Tree oData Binding</title>
+    <script type="text/javascript" src="http://code.jquery.com/jquery-1.4.4.js"></script>
+	<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.2/jquery-ui.js"></script>
+
+	<script type="text/javascript" src="../../../Source/ClientUI/js/infragistics.loader.js"></script>
+	
+    <script type="text/javascript">
+		$.ig.loader({
+			scriptPath: '../../../Source/ClientUI/js/',
+			cssPath: '../../../Source/ClientUI/css/',
+			resources: 'igTree',
+			ready: function () {
+			
+				var url = 'http://services.odata.org/OData/OData.svc/Categories?$format=json&$callback=?';
+				//var jsonp = new $.ig.JSONPDataSource({dataSource: url, responseDataKey: "d"});
+				
+				$("#tree1").igTree({
+					width: 200,
+					height: 300
+				});
+				
+				$('#expand').click(function (event) {
+					$('#tree1').igTree('expandToNode', '1_3_0');
+				});
+				
+				$('#expand1').click(function (event) {
+					window.northwindDataSource1 = new $.ig.JSONPDataSource({
+						dataSource: "http://services.odata.org/Northwind/Northwind.svc/Customers?$format=json&$select=CustomerID,CompanyName,ContactName&$callback=?",
+						responseDataKey: "value"
+					}).dataBind();
+					
+					$('#tree1').igTree('option', 'dataSource', northwindDataSource1);
+				});
+				
+				$('#expand2').click(function (event) {
+					try {
+						$('#tree1').igTree('option', 'bindings', {
+							textKey: "CompanyName",
+							valueKey: "CompanyID"
+						});
+					} catch (e) {
+						console.log(e);
+						$('#tree1').igTree('destroy');
+						$('#tree1').igTree({
+							dataSource: northwindDataSource1,
+							bindings: {
+								textKey: "CompanyName",
+								valueKey: "CompanyID"
+							}
+						});
+					}
+				});
+			}
+		});
+    </script>
+</head>
+
+<body>
+	<div id="themeSwitcher">
+	</div>
+	<div>Tree 1</div>
+	<input type="button" id="expand" value="Expand: beverages -> fruit punch -> exotic liquids" />
+	<input type="button" id="expand1" value="NW DataSource" />
+	<input type="button" id="expand2" value="NW DataSource -> Bindings" />
+    <div id="tree1">
+		
+    </div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta charset="UTF-8" />
+	<title>Infragistics jQuery Client Grid - (Netflix) Row Templating, JSONP, custom filtering </title>
+
+	<script type="text/javascript" src="http://code.jquery.com/jquery-1.4.3.js"></script>
+	<script type="text/javascript" src="http://ajax.microsoft.com/ajax/jquery.templates/beta1/jquery.tmpl.js"></script>
+	<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.2/jquery-ui.js"></script>
+
+	<script type="text/javascript" src="../../../Source/ClientUI/js/infragistics.loader.js"></script>
+
+	<link type="text/css" href="../demos.css" rel="stylesheet" />
+
+	<script type="text/javascript">
+
+		$.ig.loader({
+			scriptPath: '../../../Source/ClientUI/js/',
+			cssPath: '../../../Source/ClientUI/css/',
+			resources: 'igGrid.Paging.Sorting.Filtering',
+			ready: function () {
+
+				var url = "http://odata.netflix.com/Catalog/Titles?$format=json&$callback=?";
+				//var jsonp = new $.ig.RemoteDataSource({responseDataType: "jsonp", dataSource: url, responseDataKey: "d.results"});
+				// Shorthand alternative
+				var jsonp = new $.ig.JSONPDataSource({ dataSource: url, responseDataKey: "d.results" });
+
+				$("#netflixGrid").igGrid({
+					virtualization: false,
+					autoGenerateColumns: false,
+					rowTemplate: "<tr><td> ${Name} </td> <td> <img width='110' height='150' src='${BoxArt.LargeUrl}'></img></td><td> <p> {{html Synopsis}} </p> </td></tr>",
+					columns: [
+				{ headerText: "Movie Name", key: "Name", width: "150px" },
+				{ headerText: "Image", key: "BoxArt", width: "300px" },
+				{ headerText: "Movie Synopsis", key: "Synopsis", width: "400px" }
+			],
+					responseDataKey: "d.results",
+					dataSource: jsonp, 
+					caption: "NetFlix OData , JSONP, paging, sorting",
+					height: '400px',
+					features: [
+				{
+					name: 'Paging',
+					pageSize: 20
+				},
+				{
+					name: 'Sorting'
+				},
+				{
+					name: 'Filtering',
+					filterDropDownItemIcons: false,
+					filterDropDownWidth: 200
+				}
+			]
+				});
+				
+				$("#button1").bind("click", function () {
+				
+					$("#netflixGrid").igGrid("dataBind");
+				});
+			}
+		});
+	</script>
+</head>
+<body>
+<input type="button" value="Rebind the grid" id="button1"></input>
+<table id="netflixGrid"></table>
+
+</body>
+</html>
+

@@ -1,0 +1,1031 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<widget name="mobile.igListViewSorting" version="&lt;build_number&gt;">
+  <overview>
+    <description><![CDATA[
+    <p>igListView コントロールは、プリセットの定義済みの並べ替え機能を提供します。プリセットは自動生成するか手動で定義します。特定のプリセットまたは igListView コントロールの全体でグローバル プリセットを使用してグループ化を適用する場合、並べ替えはグループ化をサポートします。並べ替えは、ローカル (ページ) またはリモート (サーバー) に構成できます。</p>
+    <p>igListView コントロールは、標準 jQuery 初期化とともにマークアップ ベース初期化と構成を使用する jQuery Mobile アプローチを順守します。igListView コントロールの HTML data-* 属性の詳細については、<a href="http://jp.igniteui.com/help/iglistview-data-attributes-reference" target="_blank">igListView データ属性リファレンス</a>を参照してください。</p>
+<p>以下のコードは、並べ替え機能が有効な igListView コントロールの初期化方法を示します。</p>
+この API を使用した作業方法の詳細については<a href="http://jp.igniteui.com/help/iglistview-overview" target="_blank">ここ</a>をクリックしてください。igList コントロールに必要なスクリプトおよびテーマの参照方法については、 
+        <a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Ignite UI での JavaScript リソースの使用</a>および <a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Ignite UI のスタイルとテーマの設定</a>を参照してください。
+    ]]></description>
+    <screenshot src="images/igListViewSorting.jpg" />
+    <codeSamples><![CDATA[ 
+        <!doctype html>
+        <html>
+        <head>
+            <!-- jQuery Mobile Styles -->
+            <link rel="stylesheet" href="../content/jqm/jquery.mobile.structure.min.css" />
+            <!-- jQuery Core -->
+            <script type="text/javascript" src="js/jquery.js"></script>
+            <!-- jQuery Mobile Core -->
+            <script type="text/javascript" src="js/jquery.mobile.js"><script>
+            <!-- Infragistics mobile loader -->
+            <script type="text/javascript" src="js/infragistics.mobile.loader.js"></script>
+            <script type="text/javascript">
+                var northwindEmployees = [
+                    { "ID": 1, "Name": "Davolio, Nancy", "Title": "Sales Representative", "ImageUrl": "../content/images/nw/employees/1.png", "Phone": "(206) 555-9857", "PhoneUrl": "tel:(206) 555-9857" },
+                    { "ID": 2, "Name": "Fuller, Andrew", "Title": "Vice President, Sales", "ImageUrl": "../content/images/nw/employees/2.png", "Phone": "(206) 555-9482", "PhoneUrl": "tel:(206) 555-9482" },
+                    { "ID": 3, "Name": "Leverling, Janet", "Title": "Sales Representative", "ImageUrl": "../content/images/nw/employees/3.png", "Phone": "(206) 555-3412", "PhoneUrl": "tel:(206) 555-3412" },
+                    { "ID": 4, "Name": "Peacock, Margaret", "Title": "Sales Representative", "ImageUrl": "../content/images/nw/employees/4.png", "Phone": "(206) 555-8122", "PhoneUrl": "tel:(206) 555-8122" },
+                    { "ID": 5, "Name": "Buchanan, Steven", "Title": "Sales Manager", "ImageUrl": "../content/images/nw/employees/5.png", "Phone": "(71) 555-4848", "PhoneUrl": "tel:(71) 555-4848" },
+                    { "ID": 6, "Name": "Suyama, Michael", "Title": "Sales Representative", "ImageUrl": "../content/images/nw/employees/6.png", "Phone": "(71) 555-7773", "PhoneUrl": "tel:(71) 555-7773" },
+                    { "ID": 7, "Name": "King, Robert", "Title": "Sales Representative", "ImageUrl": "../content/images/nw/employees/7.png", "Phone": "(71) 555-5598", "PhoneUrl": "tel:(71) 555-5598" },
+                    { "ID": 8, "Name": "Callahan, Laura", "Title": "Inside Sales Coordinator", "ImageUrl": "../content/images/nw/employees/8.png", "Phone": "(206) 555-1189", "PhoneUrl": "tel:(206) 555-1189" },
+                    { "ID": 9, "Name": "Dodsworth, Anne", "Title": "Sales Representative", "ImageUrl": "../content/images/nw/employees/9.png", "Phone": "(71) 555-4444", "PhoneUrl": "tel:(71) 555-4444" }
+                ];
+            </script>
+            <script type="text/javascript">
+                $.ig.loader({
+                    scriptPath: "js",
+                    cssPath: "css",
+                    resources: "igmList.Sorting",
+                    theme: "ios"
+                });
+            </script>
+        </head>
+        <body>
+            <ul id="contactsListView"
+                data-role="iglistview"
+                data-icon-mode="thumbnail"
+                data-data-source="northwindEmployees" 
+                data-bindings-header-key="Name"
+                data-bindings-primary-key="ID"
+                data-bindings-text-key="Phone"
+                data-bindings-image-url-key="ImageUrl"
+                data-sorting="true" 
+                data-sorting-type="local"
+                data-sorting-sort-presets-label="Sorting Contact Name" 
+                data-sorting-auto-generate-sort-presets="false"
+                data-sorting-sort-state="0"
+                data-sorting-presets='[ {"text":"Ascending","sortedFields":[ {"fieldName":"Name","direction":"asc"} ]}, {"text":"Descending", "sortedFields":[ {"fieldName":"Name","direction":"desc"} ]} ]'>
+            </ul>
+        </body>
+        </html>
+    ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      <link title="並べ替えとグループ化のプリセット" src="http://jp.igniteui.com/mobile-list-view/sort-group-presets" />
+      <link title="リモート機能" src="http://jp.igniteui.com/mobile-list-view/remote-features" />
+      <link title="カスタム グループ" src="http://jp.igniteui.com/mobile-list-view/custom-groups" />
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      <link title="igListView の概要" src="http://jp.igniteui.com/help/iglistview-overview" />
+      <link title="igListView の Web ページへの追加" src="http://jp.igniteui.com/help/iglistview-adding-iglistview-to-a-web-page" />
+      <link title="並べ替えの構成" src="http://jp.igniteui.com/help/iglistview-configuring-sorting" />
+      <link title="グループ化の構成" src="http://jp.igniteui.com/help/iglistview-configuring-grouping" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.7.2.js</dependency>
+    <dependency>jquery.mobile-1.2.0.js</dependency>
+    <dependency>infragistics.mobileui.list.js</dependency>
+    <dependency>infragistics.datasource.js</dependency>
+    <dependency>infragistics.ui.shared.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="autoGenerateSortPresets" type="bool" defValue="true">
+      <description>True でプリセット配列が null の時、バインディングごとにプリセットが生成されます。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "Sorting",
+                        autoGenerateSortPresets: true
+                    }
+                ]
+            });
+            
+            //Get
+            var autoGenerateSortPresets = $(".selector").igListViewSorting("option", "autoGenerateSortPresets");
+      ]]></codeSamples>
+    </option>
+    <option name="caseSensitive" type="bool" defValue="false">
+      <description>並べ替えの大文字と小文字の区別。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "Sorting",
+                        caseSensitive: true
+                    }
+                ]
+            });
+            
+            //Get
+            var caseSensitive = $(".selector").igListViewSorting("option", "caseSensitive");
+      ]]></codeSamples>
+    </option>
+    <option name="countTheme" type="string" defValue="c">
+      <description>リスト区分線でカウント バブルに適用する見本。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "Sorting",
+                        countTheme: "c"
+                    }
+                ]
+            });
+            
+            //Get
+            var countTheme = $(".selector").igListViewSorting("option", "countTheme");
+      ]]></codeSamples>
+    </option>
+    <option name="customSortFunction" type="function" defValue="null">
+      <description>並べ替えられるデータ、データ ソース フィールド定義の配列、および使用する並べ替え方向 (オプション) の 3 つのパラメーターを使用するカスタムの並べ替え関数。関数は並べ替えられたデータ配列を返す必要があります。</description>
+      <codeSamples><![CDATA[ 
+            var myCustomFunc = function(data, fields, direction) {
+                function myCompareFunc(obj1, obj2) {
+                    if (direction == "descending")
+                    {
+                        return obj2[fields[0].fieldName] - obj1[fields[0].fieldName];
+                    }
+                    return obj1[fields[0].fieldName] - obj2[fields[0].fieldName];
+                }
+                var result = data.sort(myCompareFunc);
+                return result;
+            }
+            
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "Sorting",
+                        customSortFunction: myCustomFunc
+                    }
+                ]
+            });
+            
+            //Get
+            var customSortFunction = $(".selector").igListViewSorting("option", "customSortFunction");
+      ]]></codeSamples>
+    </option>
+    <option name="dividerTemplate" type="string" defValue="null">
+      <description>リスト項目を描画するために使用される、IG スタイル テンプレート。&apos;Count&apos; および &apos;Name&apos; キー/値の組み合わせを含むデータ オブジェクトで描画します。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "Sorting",
+                        dividerTemplate: "<div>${Name} - ${Count} {{if ${Count} == 1}}Item{{else}}Items{{/if}}</div>"
+                    }
+                ]
+            });
+            
+            //Get
+            var dividerTemplate = $(".selector").igListViewSorting("option", "dividerTemplate");
+      ]]></codeSamples>
+    </option>
+    <option name="groupComparerFunction" type="function" defValue="null">
+      <description>カスタム グループを関数で指定します。これは同じグループにある場合、比較してブール値か返すために 1 番目と 2 番目の値を受け入れます。</description>
+      <codeSamples><![CDATA[ 
+            //Logic to sort by first letter
+            function byFirstLetter(val1, val2) {
+                if (val1 === null && val2 === null)
+                    return true;
+                if (val1 === null || val2 === null)
+                    return false;
+                return typeof val1 === "string" &&
+            typeof val2 === "string" &&
+            val1.toUpperCase().charCodeAt(0) === val2.toUpperCase().charCodeAt(0);
+            }
+            
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "Sorting",
+                        groupComparerFunction: byFirstLetter
+                    }
+                ]
+            });
+            
+            //Get
+            var groupComparerFunction = $(".selector").igListViewSorting("option", "groupComparerFunction");
+      ]]></codeSamples>
+    </option>
+    <option name="groupingSettings" type="object" defValue="{}">
+      <description>グループ化をデフォルト フィールドおよびすべてのプリセットに表示する方法を制御する設定のグループ。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "Sorting",
+                        groupingSettings: {
+                            enableCollapsibleDividers: true,
+                            collapsedCueText: "Collapsed Group: {0}",
+                            collapsedIcon: "arrow-r",
+                            expandedCueText: "Expanded Group: {0}",
+                            expandedIcon: "arrow-l",
+                            initialExpandedState: "collapsed",
+                            showCountBubble: true
+                        }
+                    }
+                ]
+            });
+          
+            //Get
+            var groupingSettings = $(".selector").igListViewSorting("option", "groupingSettings");
+            ]]></codeSamples>
+      <children>
+        <option name="collapsedCueText" type="string" defValue="null">
+          <description>グループが縮小されるときにキュー テキストとして使用する文字列。{0} はグループ名で置き換えられます。</description>
+          <codeSamples><![CDATA[                     
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "Sorting",
+                        groupingSettings: {
+                            collapsedCueText: "Collapsed Group: {0}"
+                        }
+                    }
+                ]
+            });
+          
+            //Get
+            var groupingSettings = $(".selector").igListViewSorting("option", "groupingSettings");
+            var collapsedCueText = groupingSettings.collapsedCueText;
+          ]]></codeSamples>
+        </option>
+        <option name="collapsedIcon" type="string" defValue="plus">
+          <description>縮小されるときに縮小可能なグループ区分線に使用するアイコン。</description>
+          <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "Sorting",
+                        groupingSettings: {
+                            collapsedIcon: "arrow-r"
+                        }
+                    }
+                ]
+            });
+          
+            //Get
+            var groupingSettings = $(".selector").igListViewSorting("option", "groupingSettings");
+            var collapsedIcon = groupingSettings.collapsedIcon;
+          ]]></codeSamples>
+        </option>
+        <option name="enableCollapsibleDividers" type="bool" defValue="false">
+          <description>グループ区分線が縮小可能として描画されるかどうか。</description>
+          <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "Sorting",
+                        groupingSettings: {
+                            enableCollapsibleDividers: true
+                        }
+                    }
+                ]
+            });
+          
+            //Get
+            var groupingSettings = $(".selector").igListViewSorting("option", "groupingSettings");
+            var enableCollapsibleDividers = groupingSettings.enableCollapsibleDividers;          
+            ]]></codeSamples>
+        </option>
+        <option name="expandedCueText" type="string" defValue="null">
+          <description>グループが展開されるときにキュー テキストとして使用する文字列。{0} はグループ名で置き換えられます。</description>
+          <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "Sorting",
+                        groupingSettings: {
+                            expandedCueText: "Expanded Group: {0}"
+                        }
+                    }
+                ]
+            });
+          
+            //Get
+            var groupingSettings = $(".selector").igListViewSorting("option", "groupingSettings");
+            var expandedCueText = groupingSettings.expandedCueText;              
+          ]]></codeSamples>
+        </option>
+        <option name="expandedIcon" type="string" defValue="minus">
+          <description>展開されるときに展開可能なグループ区分線に使用するアイコン。</description>
+          <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "Sorting",
+                        groupingSettings: {
+                            expandedIcon: "arrow-l"
+                        }
+                    }
+                ]
+            });
+          
+            //Get
+            var groupingSettings = $(".selector").igListViewSorting("option", "groupingSettings");
+            var expandedIcon = groupingSettings.expandedIcon;      
+            ]]></codeSamples>
+        </option>
+        <option name="initialExpandedState" type="enumeration" defValue="expanded">
+          <choices>
+            <choice name="collapsed" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="expanded" type="string">
+              <description>
+              </description>
+            </choice>
+          </choices>
+          <description>グループ区分線が最初に展開または縮小で表示されるかどうか。</description>
+          <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "Sorting",
+                        groupingSettings: {
+                            initialExpandedState: "collapsed"
+                        }
+                    }
+                ]
+            });
+          
+            //Get
+            var groupingSettings = $(".selector").igListViewSorting("option", "groupingSettings");
+            var initialExpandedState = groupingSettings.initialExpandedState;   
+            ]]></codeSamples>
+        </option>
+        <option name="showCountBubble" type="bool" defValue="true">
+          <description>区分線がテンプレート化されていない場合、カウント バブルを表示するかどうか。</description>
+          <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "Sorting",
+                        groupingSettings: {
+                            showCountBubble: true
+                        }
+                    }
+                ]
+            });
+          
+            //Get
+            var groupingSettings = $(".selector").igListViewSorting("option", "groupingSettings");
+            var showCountBubble = groupingSettings.showCountBubble;             
+            ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="groupNameFunction" type="function" defValue="null">
+      <description>カスタム グループ名関数を指定します。これは、グループの値を受け取り、表示する名前を返します。</description>
+      <codeSamples><![CDATA[ 
+            //Logic determines group names
+            function returnFirstLetter(val) {
+                if (!val || val.length === 0)
+                    return "Empty";
+                return val.toUpperCase()[0];
+            }
+            
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "Sorting",
+                        groupNameFunction: returnFirstLetter
+                    }
+                ]
+            });
+            
+            //Get
+            var groupNameFunction = $(".selector").igListViewSorting("option", "groupNameFunction");
+      ]]></codeSamples>
+    </option>
+    <option name="listDividerTheme" type="string" defValue="b">
+      <description>(グループ化の場合) リスト区分線に適用される見本。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "Sorting",
+                        listDividerTheme: "b"
+                    }
+                ]
+            });
+            
+            //Get
+            var listDividerTheme = $(".selector").igListViewSorting("option", "listDividerTheme");
+      ]]></codeSamples>
+    </option>
+    <option name="presets" type="array" elementType="object" defValue="[]">
+      <description>事前設定並べ替えオプションのリスト。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "Sorting",
+                        presets: [
+                            {
+                                text: "Category",
+                                showGrouping: false,
+                                sortedFields: [
+                                    {
+                                        fieldName: "CategoryName",
+                                        direction: "asc"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            });
+            
+            //Get
+            var presets = $(".selector").igListViewSorting("option", "presets");
+      ]]></codeSamples>
+      <children>
+        <option name="groupComparerFunction" type="function" defValue="null">
+          <description>カスタム グループを関数で指定します。これは同じグループにある場合、比較してブール値か返すために 1 番目と 2 番目の値を受け入れます。</description>
+          <codeSamples><![CDATA[ 
+            //Logic to sort by first letter
+            function byFirstLetter(val1, val2) {
+                if (val1 === null && val2 === null)
+                    return true;
+                if (val1 === null || val2 === null)
+                    return false;
+                return typeof val1 === "string" &&
+                typeof val2 === "string" &&
+                val1.toUpperCase().charCodeAt(0) === val2.toUpperCase().charCodeAt(0);
+            }
+            
+            //Logic determines group names
+            function returnFirstLetter(val) {
+                if (!val || val.length === 0)
+                    return "Empty";
+                return val.toUpperCase()[0];
+            }
+            
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "Sorting",
+                        presets: [
+                            {
+                                text: "Category",
+                                showGrouping: false,
+                                groupComparerFunction: byFirstLetter,
+                                groupNameFunction: returnFirstLetter,
+                                sortedFields: [
+                                    {
+                                        fieldName: "CategoryName",
+                                        direction: "asc"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            });
+            
+            //Get
+            var presets = $(".selector").igListViewSorting("option", "presets");
+          ]]></codeSamples>
+        </option>
+        <option name="groupNameFunction" type="function" defValue="null">
+          <description>表示されるグループ名を返すカスタム グループ名の関数値を指定します。</description>
+          <codeSamples><![CDATA[ 
+            //Logic to sort by first letter
+            function byFirstLetter(val1, val2) {
+                if (val1 === null && val2 === null)
+                    return true;
+                if (val1 === null || val2 === null)
+                    return false;
+                return typeof val1 === "string" &&
+                typeof val2 === "string" &&
+                val1.toUpperCase().charCodeAt(0) === val2.toUpperCase().charCodeAt(0);
+            }
+            
+            //Logic determines group names
+            function returnFirstLetter(val) {
+                if (!val || val.length === 0)
+                    return "Empty";
+                return val.toUpperCase()[0];
+            }
+            
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "Sorting",
+                        presets: [
+                            {
+                                text: "Category",
+                                showGrouping: false,
+                                groupComparerFunction: byFirstLetter,
+                                groupNameFunction: returnFirstLetter,
+                                sortedFields: [
+                                    {
+                                        fieldName: "CategoryName",
+                                        direction: "asc"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            });
+            
+            //Get
+            var presets = $(".selector").igListViewSorting("option", "presets");
+          ]]></codeSamples>
+        </option>
+        <option name="showGrouping" type="bool" defValue="false">
+          <description>このプリセットで最初の並び替えフィールドがリストに挿入されたグループを持つかどうか。</description>
+          <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "Sorting",
+                        presets: [
+                            {
+                                text: "Category",
+                                showGrouping: false,
+                                sortedFields: [
+                                    {
+                                        fieldName: "CategoryName",
+                                        direction: "asc"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            });
+            
+            //Get
+            var presets = $(".selector").igListViewSorting("option", "presets");
+          ]]></codeSamples>
+        </option>
+        <option name="sortedFields" type="array" elementType="object" defValue="[]">
+          <description>並べ替え対象フィールドと方向を示すキー/値ペア (fieldName と direction) のリスト。</description>
+          <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "Sorting",
+                        presets: [
+                            {
+                                text: "Category",
+                                showGrouping: false,
+                                sortedFields: [
+                                    {
+                                        fieldName: "CategoryName",
+                                        direction: "asc"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            });
+            
+            //Get
+            var presets = $(".selector").igListViewSorting("option", "presets");
+          ]]></codeSamples>
+          <children>
+            <option name="direction" type="enumeration" defValue="">
+              <choices>
+                <choice name="none" type="string">
+                  <description>
+                  </description>
+                </choice>
+                <choice name="asc" type="string">
+                  <description>
+                  </description>
+                </choice>
+                <choice name="desc" type="string">
+                  <description>
+                  </description>
+                </choice>
+              </choices>
+              <description>特定のフィールドの並べ替え方向。</description>
+              <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "Sorting",
+                        presets: [
+                            {
+                                text: "Category",
+                                showGrouping: false,
+                                sortedFields: [
+                                    {
+                                        fieldName: "CategoryName",
+                                        direction: "asc"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            });
+            
+            //Get
+            var presets = $(".selector").igListViewSorting("option", "presets");
+              ]]></codeSamples>
+            </option>
+            <option name="fieldName" type="string" defValue="">
+              <description>並べ替えるフィールドの名前。</description>
+              <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "Sorting",
+                        presets: [
+                            {
+                                text: "Category",
+                                showGrouping: false,
+                                sortedFields: [
+                                    {
+                                        fieldName: "CategoryName",
+                                        direction: "asc"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            });
+            
+            //Get
+            var presets = $(".selector").igListViewSorting("option", "presets");
+              ]]></codeSamples>
+            </option>
+          </children>
+        </option>
+        <option name="text" type="string" defValue="">
+          <description>並べ替えプリセットに表示するテキスト。</description>
+          <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "Sorting",
+                        presets: [
+                            {
+                                text: "Category",
+                                showGrouping: false,
+                                sortedFields: [
+                                    {
+                                        fieldName: "CategoryName",
+                                        direction: "asc"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            });
+            
+            //Get
+            var presets = $(".selector").igListViewSorting("option", "presets");
+          ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="presetTheme" type="string" defValue="c">
+      <description>並べ替えプリセットに適用する見本。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "Sorting",
+                        presetTheme: "c"
+                    }
+                ]
+            });
+            
+            //Get
+            var presetTheme = $(".selector").igListViewSorting("option", "presetTheme");
+      ]]></codeSamples>
+    </option>
+    <option name="showGrouping" type="bool" defValue="false">
+      <description>最初の並び替えフィールドがリストに挿入されたグループを持つかどうか。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "Sorting",
+                        showGrouping: "true"
+                    }
+                ]
+            });
+            
+            //Get
+            var showGrouping = $(".selector").igListViewSorting("option", "showGrouping");
+      ]]></codeSamples>
+    </option>
+    <option name="sortedFields" type="array" elementType="object" defValue="[]">
+      <description>並べ替え対象フィールドと方向を示すキー/値ペア (fieldName と direction) のリスト。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "Sorting",
+                        sortedFields: [
+                            {
+                                fieldName: "Name",
+                                direction: "asc"
+                            }
+                        ]
+                    }
+                ]
+            });
+            
+            //Get
+            var sortedFields = $(".selector").igListViewSorting("option", "sortedFields");
+      ]]></codeSamples>
+      <children>
+        <option name="direction" type="enumeration" defValue="">
+          <choices>
+            <choice name="none" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="asc" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="desc" type="string">
+              <description>
+              </description>
+            </choice>
+          </choices>
+          <description>特定のフィールドの並べ替え方向。</description>
+          <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "Sorting",
+                        sortedFields: [
+                            {
+                                fieldName: "Name",
+                                direction: "asc"
+                            }
+                        ]
+                    }
+                ]
+            });
+            
+            //Get
+            var sortedFields = $(".selector").igListViewSorting("option", "sortedFields");
+          ]]></codeSamples>
+        </option>
+        <option name="fieldName" type="string" defValue="">
+          <description>並べ替えるフィールドの名前。</description>
+          <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "Sorting",
+                        sortedFields: [
+                            {
+                                fieldName: "Name",
+                                direction: "asc"
+                            }
+                        ]
+                    }
+                ]
+            });
+            
+            //Get
+            var sortedFields = $(".selector").igListViewSorting("option", "sortedFields");
+          ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="sortPresetsLabel" type="string" defValue="null">
+      <description>並べ替えプリセットの上に表示されるテキスト。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "Sorting",
+                        sortPresetsLabel: "Sort by:"
+                    }
+                ]
+            });
+            
+            //Get
+            var sortPresetsLabel = $(".selector").igListViewSorting("option", "sortPresetsLabel");
+      ]]></codeSamples>
+    </option>
+    <option name="sortState" type="string" defValue="default">
+      <description>選択された状態で開始するプリセットの番号。デフォルトの場合は「デフォルト」 (選択されているプリセットがありません)。API で並べ替える場合、「custom」に設定します。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "Sorting",
+                        sortState: "default"
+                    }
+                ]
+            });
+            
+            //Get
+            var sortState = $(".selector").igListViewSorting("option", "sortState");
+      ]]></codeSamples>
+    </option>
+    <option name="sortUrlKey" type="string" defValue="null">
+      <description>並べ替えの式を URL 内でエンコードする方法を指定する URL パラメーター名。OData conventions. ex: ?sort(col1)=asc を使用します。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "Sorting",
+                        sortUrlKey: "sort"
+                    }
+                ]
+            });
+            
+            //Get
+            var sortUrlKey = $(".selector").igListViewSorting("option", "sortUrlKey");
+      ]]></codeSamples>
+    </option>
+    <option name="sortUrlKeyAscValue" type="string" defValue="null">
+      <description>昇順の並べ替えの URL パラメーター値。OData 規約を使用します。例: ?sort(col1)=asc。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "Sorting",
+                        sortUrlKeyAscValue: "asc"
+                    }
+                ]
+            });
+            
+            //Get
+            var sortUrlKeyAscValue = $(".selector").igListViewSorting("option", "sortUrlKeyAscValue");
+      ]]></codeSamples>
+    </option>
+    <option name="sortUrlKeyDescValue" type="string" defValue="null">
+      <description>降順の並べ替えの URL パラメーター値。OData 規約を使用します。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "Sorting",
+                        sortUrlKeyDescValue: "desc"
+                    }
+                ]
+            });
+            
+            //Get
+            var sortUrlKeyDescValue = $(".selector").igListViewSorting("option", "sortUrlKeyDescValue");
+      ]]></codeSamples>
+    </option>
+    <option name="type" type="enumeration" defValue="null">
+      <choices>
+        <choice name="remote" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="local" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>ローカルまたはリモート並べ替えを定義。</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "Sorting",
+                        type: "local"
+                    }
+                ]
+            });
+            
+            //Get
+            var type = $(".selector").igListViewSorting("option", "type");
+      ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="presetChanged" cancel="false">
+      <description>イベントは、プリセットが変更され、データが再描画された後に発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igListViewSorting への参照を取得します。<![CDATA[<br/>]]>			ui.owner.list を使用して、igList への参照を取得します。<![CDATA[<br/>]]>			ui.state を使用して、新しい sortState を取得します。</description>
+      <codeSamples><![CDATA[ 
+            //Delegate
+            $(document).delegate(".selector", "iglistviewsortingpresetchanged", function (evt, ui) {
+                //return reference to igListViewSorting object
+                ui.owner;
+                //return reference to igList object
+                ui.owner.list;
+                //return the new sortState setting
+                ui.state;
+            });
+
+            //Initialize
+            $(".selector").igListView({
+                features: [{
+                    name: "Sorting",
+                    presetChanged: function (evt, ui) {...}
+                }]
+            });
+      ]]></codeSamples>
+    </event>
+    <event name="presetChanging" cancel="true">
+      <description>イベントは、フィルターの並べ替えプリセットが変更される前に発生します。<![CDATA[<br/>]]>			並べ替えプリセットの変更をキャンセルするには、False を返します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igListViewSorting への参照を取得します。<![CDATA[<br/>]]>			ui.owner.list を使用して、igList への参照を取得します。<![CDATA[<br/>]]>			ui.state を使用して、新しい sortState を取得します。</description>
+      <codeSamples><![CDATA[ 
+            //Delegate
+            $(document).delegate(".selector", "iglistviewsortingpresetchanging", function (evt, ui) {
+                //return reference to igListViewSorting object
+                ui.owner;
+                //return reference to igList object
+                ui.owner.list;
+                //return the new sortState setting
+                ui.state;
+            });
+
+            //Initialize
+            $(".selector").igListView({
+                features: [{
+                    name: "Sorting",
+                    presetChanging: function (evt, ui) {...}
+                }]
+            });
+      ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="collapsibleDivider" value="ui-li-has-count">縮小可能な場合、グループ区分線に適用するクラス。</class>
+    <class name="count" value="ui-li-count ui-btn-up-{0} ui-btn-corner-all ui-btn">区分線でカウント バブルに適用されるクラス。{0} は countTheme によって置き換えます。</class>
+    <class name="firstCollapsibleContainer" value="ui-iglist-collapsible">縮小可能な区分線に変換された最初の div に適用するクラス。</class>
+    <class name="insetBottomItem" value="ui-corner-bottom">listView がインセットの場合、グループの下項目に適用する追加のクラス。</class>
+    <class name="insetDivider" value="ui-corner-all">listView がインセットの場合、区分線に適用する追加のクラス。</class>
+    <class name="insetTopItem" value="ui-corner-top">listView がインセットの場合、グループの上項目に適用する追加のクラス。</class>
+    <class name="listDivider" value="ui-li ui-li-divider ui-btn ui-bar-{0} ui-li-has-count">グループ ヘッダーを表示するために使用される区分線要素に適用されるクラス。{0} は listDividerTheme によって置き換えます。</class>
+    <class name="preset" value="ui-btn-inline ui-iglist-preset ui-btn">検索領域でプリセットを選択するための要素に適用されるクラス。</class>
+    <class name="presetFooterText" value="ui-iglist-tray-footer-item ig-tray-sort-preset">検索領域でプリセットを選択するための要素に適用されるクラス。</class>
+    <class name="presetHidden" value="ui-iglist-preset-hidden">水平方向に部分的に表示する以外にスクロールされた場合、プリセット要素に適用されるクラス。</class>
+    <class name="presetSelected" value="ui-iglist-preset-selected">選択して適用する場合、プリセット要素に適用されるクラス。</class>
+    <class name="separatorFooterText" value="ui-iglist-tray-footer-sep">検索トレーのフッターで (項目の間の) ブレットおよび「並べ替え:」ラベルを含む要素に適用されるクラス。</class>
+    <class name="sortPresets" value="ui-iglist-sort-presets">すべての並べ替えのプリセット オプションを含む要素に適用されるクラス。</class>
+  </classes>
+  <methods>
+    <method name="destroy">
+      <description>トレーのすべての要素を削除することによって igListViewSorting 機能を破棄します。</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igListViewSorting("destroy");
+      ]]></codeSamples>
+    </method>
+    <method name="group">
+      <description>リストを並べ替えて、グループ化します。オプションにカスタム グループ比較演算子および名前関数を使用します。</description>
+      <codeSamples><![CDATA[ 
+            $(".selector").igListViewSorting("group", [{fieldName: "CategoryName", direction: "asc"}], "asc", "Grouped by 'CategoryName'");
+      ]]></codeSamples>
+      <param name="fields" type="object" optional="false">			並べ替えたフィールド定義の配列。各オブジェクトはキー/値ペアで、&apos;fieldName&apos; が必須で、&apos;direction&apos; はオプションです。</param>
+      <param name="defaultDirection" type="object" optional="false">			方向が定義されていない場合、並べ替えた各フィールドで昇順または降順を使用するかどうか。</param>
+      <param name="trayText" type="string" optional="false">検索トレーのフッターに表示するテキスト。</param>
+      <param name="groupComparerFunction" type="function" optional="false">カスタム グループの比較演算子関数として使用する関数 (または関数の名前)。</param>
+      <param name="groupNameFunction" type="function" optional="false">カスタム グループの名前関数として使用する関数 (または関数の名前)。</param>
+    </method>
+    <method name="sort">
+      <description>リストを並べ替えます。オプションにデフォルトの方向および検索トレー フッターに挿入するテキストを指定できます。</description>
+      <codeSamples><![CDATA[ 
+            $(".selector").igListViewSorting("sort", [{fieldName: "CategoryName", direction: "asc"}], "asc", "Sorted by 'CategoryName'");
+      ]]></codeSamples>
+      <param name="fields" type="object" optional="false">			並べ替えたフィールド定義の配列。各オブジェクトはキー/値ペアで、&apos;fieldName&apos; が必須で、&apos;direction&apos; はオプションです。</param>
+      <param name="defaultDirection" type="object" optional="false">			方向が定義されていない場合、並べ替えた各フィールドで昇順または降順を使用するかどうか。</param>
+      <param name="trayText" type="string" optional="false">検索トレーのフッターに表示するテキスト。</param>
+    </method>
+  </methods>
+</widget>

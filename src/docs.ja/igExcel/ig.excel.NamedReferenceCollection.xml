@@ -1,0 +1,202 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.NamedReferenceCollection" version="">
+  <overview>
+    <description><![CDATA[ワークシートの <a href="ig.excel.NamedReference.html">NamedReference</a> インスタンスのコレクション。]]></description>
+    <seealsos>
+      <seealso type="ig.excel.NamedReference" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="add" overloadId="0">
+      <description><![CDATA[コレクションの関連する <a href="ig.excel.NamedReferenceCollection.html#methods:workbook">NamedReferenceCollection.workbook</a> のコレクションに対する範囲で名前付き参照を追加します。]]></description>
+      <remarks><![CDATA[<p class="body">
+    所有する <a href="ig.excel.NamedReferenceCollection.html#methods:workbook">NamedReferenceCollection.workbook</a> の <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> は、数式を解析するために使用されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.NamedReferenceBase" method="scope" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">name が null または空です。</exception>
+        <exception name="ig.ArgumentNullException">formula は null または空です。</exception>
+        <exception name="ig.ArgumentException">name は 255 文字よりも長いです。</exception>
+        <exception name="ig.ArgumentException">name は無効です。名前は文字、下線（_）、またはバックスラッシュ（\）で始まる必要があります。
+    名前のすべての他の文字は、文字、数字、ピリオド、下線（_）またはバックスラッシュ（\）でなければなりません。
+    名前は A1 セル参照にできません（1 から 3 文字が 1 から 6 の数によって続く）。さらに、名前は 'r', 'R', 'c', or 'C' または R1C1 セル参照モードで行または列参照で開始できません ('R' が 1 から 6 の数字によって続くか、'C' が 1 から 6 の数字によって続く)。</exception>
+        <exception name="ig.ArgumentException"><![CDATA[formula は有効な数式ではありません。内部例外には、数式が有効でなかった理由を説明する <a href="ig.excel.FormulaParseException.html">FormulaParseException</a> が含まれます。]]></exception>
+        <exception name="ig.InvalidOperationException">name は、ワークブックの範囲も持つ他の名前付き参照で使用されます。 
+    名前付き参照名は大文字と小文字を区別せずに比較されます。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">名前付き参照を指定するための名前。</param>
+      <param name="formula" type="string" optional="false">名前付き参照を指定するための数式。</param>
+      <returns returnType="ig.excel.NamedReference">コレクションに追加された名前付き参照。</returns>
+    </method>
+    <method name="add" overloadId="1">
+      <description><![CDATA[コレクションの関連する <a href="ig.excel.NamedReferenceCollection.html#methods:workbook">NamedReferenceCollection.workbook</a> のコレクションに対する範囲で名前付き参照を追加します。]]></description>
+      <seealsos>
+        <seealso type="ig.excel.NamedReferenceBase" method="scope" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">name が null または空です。</exception>
+        <exception name="ig.ArgumentNullException">formula は null または空です。</exception>
+        <exception name="ig.ArgumentException">name は 255 文字よりも長いです。</exception>
+        <exception name="ig.ArgumentException">name は無効です。名前は文字、下線（_）、またはバックスラッシュ（\）で始まる必要があります。
+    名前のすべての他の文字は、文字、数字、ピリオド、下線（_）またはバックスラッシュ（\）でなければなりません。
+    名前は A1 セル参照にできません（1 から 3 文字が 1 から 6 の数によって続く）。さらに、名前は 'r', 'R', 'c', or 'C' または R1C1 セル参照モードで行または列参照で開始できません ('R' が 1 から 6 の数字によって続くか、'C' が 1 から 6 の数字によって続く)。</exception>
+        <exception name="ig.ArgumentException"><![CDATA[formula は有効な数式ではありません。内部例外には、数式が有効でなかった理由を説明する <a href="ig.excel.FormulaParseException.html">FormulaParseException</a> が含まれます。]]></exception>
+        <exception name="ig.InvalidOperationException">name は、ワークブックの範囲も持つ他の名前付き参照で使用されます。 
+    名前付き参照名は大文字と小文字を区別せずに比較されます。</exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[cellReferenceMode が <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> 列挙体で定義されていないです。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">名前付き参照を指定するための名前。</param>
+      <param name="formula" type="string" optional="false">名前付き参照を指定するための数式。</param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">数式のセル参照を解釈するために使用されるモード。</param>
+      <returns returnType="ig.excel.NamedReference">コレクションに追加された名前付き参照。</returns>
+    </method>
+    <method name="add" overloadId="2">
+      <description>コレクションにワークシートの範囲の名前付き参照を追加します。</description>
+      <seealsos>
+        <seealso type="ig.excel.NamedReferenceBase" method="scope" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">name が null または空です。</exception>
+        <exception name="ig.ArgumentNullException">formula は null または空です。</exception>
+        <exception name="ig.ArgumentNullException">worksheet は null です。</exception>
+        <exception name="ig.ArgumentException">name は 255 文字よりも長いです。</exception>
+        <exception name="ig.ArgumentException">name は無効です。名前は文字、下線（_）、またはバックスラッシュ（\）で始まる必要があります。
+    名前のすべての他の文字は、文字、数字、ピリオド、下線（_）またはバックスラッシュ（\）でなければなりません。
+    名前は A1 セル参照にできません（1 から 3 文字が 1 から 6 の数によって続く）。さらに、名前は 'r', 'R', 'c', or 'C' または R1C1 セル参照モードで行または列参照で開始できません ('R' が 1 から 6 の数字によって続くか、'C' が 1 から 6 の数字によって続く)。</exception>
+        <exception name="ig.ArgumentException"><![CDATA[formula は有効な数式ではありません。内部例外には、数式が有効でなかった理由を説明する <a href="ig.excel.FormulaParseException.html">FormulaParseException</a> が含まれます。]]></exception>
+        <exception name="ig.ArgumentException">worksheet は、このコレクションを所有するワークブックに属しません。</exception>
+        <exception name="ig.InvalidOperationException">name は、指定したワークシートの範囲も持つ他の名前付き参照で使用されます。名前付き参照名は大文字と小文字を区別せずに比較されます。</exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[cellReferenceMode が <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> 列挙体で定義されていないです。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">名前付き参照を指定するための名前。</param>
+      <param name="formula" type="string" optional="false">名前付き参照を指定するための数式。</param>
+      <param name="cellReferenceMode" type="ig.excel.CellReferenceMode" optional="false">数式のセル参照を解釈するために使用されるモード。</param>
+      <param name="worksheet" type="ig.excel.Worksheet" optional="false">名前付き参照の範囲。</param>
+      <returns returnType="ig.excel.NamedReference">コレクションに追加された名前付き参照。</returns>
+    </method>
+    <method name="add" overloadId="3">
+      <description>コレクションにワークシートの範囲の名前付き参照を追加します。</description>
+      <remarks><![CDATA[<p class="body">
+    所有する <a href="ig.excel.NamedReferenceCollection.html#methods:workbook">NamedReferenceCollection.workbook</a> の <a href="ig.excel.CellReferenceMode.html">CellReferenceMode</a> は、数式を解析するために使用されます。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.NamedReferenceBase" method="scope" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">name が null または空です。</exception>
+        <exception name="ig.ArgumentNullException">formula は null または空です。</exception>
+        <exception name="ig.ArgumentNullException">worksheet は null です。</exception>
+        <exception name="ig.ArgumentException">name は 255 文字よりも長いです。</exception>
+        <exception name="ig.ArgumentException">name は無効です。名前は文字、下線（_）、またはバックスラッシュ（\）で始まる必要があります。
+    名前のすべての他の文字は、文字、数字、ピリオド、下線（_）またはバックスラッシュ（\）でなければなりません。
+    名前は A1 セル参照にできません（1 から 3 文字が 1 から 6 の数によって続く）。さらに、名前は 'r', 'R', 'c', or 'C' または R1C1 セル参照モードで行または列参照で開始できません ('R' が 1 から 6 の数字によって続くか、'C' が 1 から 6 の数字によって続く)。</exception>
+        <exception name="ig.ArgumentException"><![CDATA[formula は有効な数式ではありません。内部例外には、数式が有効でなかった理由を説明する <a href="ig.excel.FormulaParseException.html">FormulaParseException</a> が含まれます。]]></exception>
+        <exception name="ig.ArgumentException">worksheet は、このコレクションを所有するワークブックに属しません。</exception>
+        <exception name="ig.InvalidOperationException">name は、指定したワークシートの範囲も持つ他の名前付き参照で使用されます。名前付き参照名は大文字と小文字を区別せずに比較されます。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">名前付き参照を指定するための名前。</param>
+      <param name="formula" type="string" optional="false">名前付き参照を指定するための数式。</param>
+      <param name="worksheet" type="ig.excel.Worksheet" optional="false">名前付き参照の範囲。</param>
+      <returns returnType="ig.excel.NamedReference">コレクションに追加された名前付き参照。</returns>
+    </method>
+    <method name="clear">
+      <description>コレクションからすべての名前付き参照をクリアします。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="contains">
+      <description>名前付き参照がコレクションにあるかどうかを決定します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="namedReference" type="ig.excel.NamedReference" optional="false">このコレクションで見つけ出す名前付き参照。</param>
+      <returns returnType="boolean">名前付き参照が見つかった場合は True、そうでなければ False。</returns>
+    </method>
+    <method name="count">
+      <description>コレクション内の名前付き参照の数を取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">コレクション内の名前付き参照の数。</returns>
+    </method>
+    <method name="find" overloadId="0">
+      <description><![CDATA[コレクションの関連する <a href="ig.excel.Workbook.html">Workbook</a> でコレクションの名前付き参照を検索します。]]></description>
+      <remarks><![CDATA[<p class="body">
+    名前付き参照名は大文字と小文字を区別せずに比較されます。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">name が null または空です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">検索の名前付き参照の名前。</param>
+      <returns returnType="ig.excel.NamedReference">指定した名前のある名前付き参照、または名前付き参照が見つからなかった場合は null。</returns>
+    </method>
+    <method name="find" overloadId="1">
+      <description>指定したワークシートの範囲でコレクションの名前付き参照を検索します。</description>
+      <remarks><![CDATA[<p class="body">
+    名前付き参照名は大文字と小文字を区別せずに比較されます。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">name が null または空です。</exception>
+        <exception name="ig.ArgumentNullException">worksheetScope は null です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">検索の名前付き参照の名前。</param>
+      <param name="worksheetScope" type="ig.excel.Worksheet" optional="false">見つかった名前付き参照が範囲を持つ必要があるワークシート。</param>
+      <returns returnType="ig.excel.NamedReference">指定した名前のある名前付き参照、または名前付き参照が見つからなかった場合は null。</returns>
+    </method>
+    <method name="findAll">
+      <description>指定した名前でコレクション内のすべての名前付き参照を検索します。</description>
+      <remarks><![CDATA[<p class="body">
+    名前付き参照名は大文字と小文字を区別せずに比較されます。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">name が null または空です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">検索の名前付き参照の名前。</param>
+      <returns returnType="ig.excel.NamedReference[]"><![CDATA[指定した名前のある <a href="ig.excel.NamedReference.html">NamedReference</a> インスタンスの配列。]]></returns>
+    </method>
+    <method name="item">
+      <description>指定したインデックスにある名前付き参照を取得します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[index が 0 未満であるか、または <a href="ig.excel.NamedReferenceCollection.html#methods:count">NamedReferenceCollection.count</a> 以上です。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">取得する名前付き参照の 0 から始まるインデックス。</param>
+      <returns returnType="ig.excel.NamedReference">指定したインデックスにある名前付き参照。</returns>
+    </method>
+    <method name="remove">
+      <description>指定した名前付き参照をコレクションから削除します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="namedReference" type="ig.excel.NamedReference" optional="false">このコレクションから削除するための名前付き参照。</param>
+      <returns returnType="boolean">名前付き参照がコレクションに存在していたか削除された場合は True、そうでなければ False。</returns>
+    </method>
+    <method name="removeAt">
+      <description>コレクション内の指定したインデックスで名前付き参照を削除します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[index が 0 未満であるか、または <a href="ig.excel.NamedReferenceCollection.html#methods:count">NamedReferenceCollection.count</a> 以上です。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">コレクションに含まれる名前付き参照の 0 から始まるインデックス番号。</param>
+    </method>
+    <method name="workbook">
+      <description>このコレクションに関連付けられたワークブックを取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.Workbook">このコレクションに関連付けられたワークブック。</returns>
+    </method>
+  </methods>
+</class>

@@ -1,0 +1,114 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.IExcelCalcReference" version="">
+  <overview>
+    <description>The Primary Reference Inteface.</description>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="absoluteName">
+      <description>Gets the fully qualified unique name for the referenced element.  Read Only.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="containsReference">
+      <description>Returns true if this reference contains inReference</description>
+      <remarks>This method is used by the calculation engine to determine if the passed in reference
+    is either a child of this reference or a more fully scoped version of this reference.  
+    Each element in this reference is compared with the corresponding element in the input 
+    reference.  If the identifiers are the same, and if this scope contains the input scope, then
+    the input reference is contained by this reference.  If the input reference is longer than 
+    this reference and the common element are contained, then the input reference is contained.</remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="inReference" type="ig.excel.IExcelCalcReference" optional="false">The contained candidate.</param>
+      <returns returnType="boolean">true if inReference is contained by this reference.</returns>
+    </method>
+    <method name="context">
+      <description>Returns a context for the Reference.</description>
+      <remarks><![CDATA[<p class="body">Returns a meaningful object context for the reference. This could be an UltraGridCell, UltraGridColumn, NamedReference, Control, etc.</p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="createReference">
+      <description>Create a new reference relative to this reference.</description>
+      <remarks><![CDATA[A reference string may be external or internal.  
+    <p>A external reference has the form "//object_name/object_specific_part".  
+    The control identified by object_name must implement <a href="ig.excel.IExcelCalcReference.html">IExcelCalcReference</a> and be able to 
+    parse object_specific_part.</p>
+    <p>An internal reference is a reference within the same control that implements this 
+    instance of the interface.  An internal reference can be absolute or relative.  Absolute 
+    references must begin with the "/" character.  Such references must be created relative to
+    the root object in the control.  Relative references are created relative to this reference.</p>
+    <p>Note that in complex reference models, multiple reference strings may point to the same
+    underlying object.  The reference string used to create the reference must be available to
+    other methods such as ResolveReference, References and MarkRelativeIndicies.  Consequently, if the reference 
+    string is relative, a proxy reference object should be returned that retains the relative
+    reference string.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="referenceString" type="string" optional="false">The reference string.</param>
+      <returns returnType="ig.excel.IExcelCalcReference">The new reference.</returns>
+    </method>
+    <method name="elementName">
+      <description>Gets the unqualified name of this referenced element.  Read Only.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="formula">
+      <description><![CDATA[Gets the <a href="ig.excel.IExcelCalcFormula.html">IExcelCalcFormula</a>, if any, associated with this Reference.  If this reference 
+    can not contain a formula then null is returned.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="isEnumerable">
+      <description>Returns true if this reference is enumerable.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="isSubsetReference">
+      <description>Returns true if inReference is a proper subset of this reference</description>
+      <remarks>This method is used by the calculation engine to determine if the passed in reference
+    is fully contained by this reference.  
+    Each element in this reference is compared with the corresponding element in the input 
+    reference.  If the identifiers are the same, and if this scope entirely contains the input scope, then
+    the input reference is a proper subset this reference.</remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="inReference" type="ig.excel.IExcelCalcReference" optional="false">The subset candidate.</param>
+      <returns returnType="boolean">true if inReference is contained by this reference.</returns>
+    </method>
+    <method name="normalizedAbsoluteName">
+      <description>Returns the normalized absolute name. Calculation engine makes use of normalized
+    absolute names of references to compare two references and search for references.
+    This property should return the absolute name with case insensitive parts of
+    the absolute names converted to lower case.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="references">
+      <description>Return a collection of references if this Reference is enumerable.  An exception is
+    thrown if this reference is not enumerable.</description>
+      <remarks>The collection returned by this method must be constrained to the scope specified by the 
+    original string used to create the reference.  For example, if the original reference string
+    was [Customers(State="MA")/Total], then the collection should be constrained to the Total cells
+    for all customers that have State = "MA".</remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.IExcelCalcReferenceCollection">A Reference collection.</returns>
+    </method>
+    <method name="value" overloadId="0">
+      <description><![CDATA[Gets the <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a>, if any, associated with this Reference.  If this reference 
+    does not contain a Value then a <a href="ig.excel.ExcelCalcErrorValue.html">ExcelCalcErrorValue</a> is returned.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="value" overloadId="1">
+      <description><![CDATA[Sets the <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a>, if any, associated with this Reference.  If this reference 
+    does not contain a Value then a <a href="ig.excel.ExcelCalcErrorValue.html">ExcelCalcErrorValue</a> is returned.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.ExcelCalcValue" optional="false">
+      </param>
+    </method>
+  </methods>
+</class>

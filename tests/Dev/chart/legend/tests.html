@@ -1,0 +1,314 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<link type="text/css" href="../../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+<!--
+	<link type="text/css" href="../../../../Source/ClientUI/themes/ig/jquery.ui.custom.css" rel="stylesheet" />	
+-->
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.chart.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../Source/ClientUI/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
+	
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/jquery/dist/jquery.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/jquery-ui/jquery-ui.js"></script>
+	<link type="text/css" href="../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
+	<script type="text/javascript" src="../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.js"></script>
+	
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.dataSource.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.shared.js"></script>
+	
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.dvcommonwidget-en.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ext_core.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ext_collections.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ext_ui.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.dv_core.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.dv_geometry.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.datachart_core.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.datachart_categorycore.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.datachart_extendedaxes.js"></script>
+
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.datachart_category.js"></script>
+
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.legend.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.chartlegend.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.dvcommonwidget.js"></script>
+
+	<!--The control source is instrumented and used by the Istnabul to generated code coverage.
+	To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instrument'. -->
+	<!--<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.chart.js"></script>-->
+	<script src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.chart.js"></script>
+	<script type="text/javascript">
+	// datasource
+	var sData='', fired = false;
+	var	chartOptions = {
+		red : 255,
+		gap: 5, //deltaDevour 
+		searchArea: 10, //vertical searchArea that we serach for point
+		blue : 0,
+		green : 0,
+		minVal : 0,
+		maxVal : 100,
+		width : 500,
+		height : 500,
+		newItem : { Label: "InsertedItem", Value: 10 }
+	};
+	
+	chartOptions.seriesBrush = 'rgb(' + chartOptions.red  + ', ' + chartOptions.green + ', ' + chartOptions.blue + ')';
+	chartOptions.currData = generateData(10);
+	chartOptions.vScale = chartOptions.height / chartOptions.maxVal;
+	chartOptions.hScale = chartOptions.width / (chartOptions.currData.length - 1);
+	chartOptions.newTop = chartOptions.height - chartOptions.newItem.Value*chartOptions.vScale;
+	chartOptions.points = getPoints();
+	
+	function getPoints(){
+		var points = [];
+		for(var i = 0; i < chartOptions.currData.length; i++){
+			points[i] = {
+				x: chartOptions.hScale*i,
+				y: chartOptions.currData[i].Value*chartOptions.vScale,
+				top: chartOptions.height - chartOptions.currData[i].Value*chartOptions.vScale
+			};
+			if(i === chartOptions.currData.length -1){
+				points[i].x = chartOptions.hScale*i - 1;
+			}
+			if(i === 0){
+				points[i].x = 1;
+			}
+		}
+		return points;
+	}
+	
+	var legendMouseEvents = function(ui, args) {
+		fired = true;
+		ok(args.chart === $('#chart1').data('igDataChart').options, 'chart argument options');
+		ok(args.series.name === "series2", 'series argument optoins');
+		ok(args.legend === $('#legend1').data('igChartLegend').options, 'legend argument options')
+	}
+	
+	var legendOptions = { 
+		element: "legend1", 
+		width: 100, 
+		height: 100,
+		legendItemMouseEnter: legendMouseEvents,
+		legendItemMouseLeave: legendMouseEvents,
+		legendItemMouseLeftButtonUp: legendMouseEvents,
+		legendItemMouseLeftButtonDown: legendMouseEvents
+	}
+	
+	$(function () {
+			
+			$("#chart1").igDataChart({
+				width: chartOptions.width,
+				height: chartOptions.height,
+				dataSource: chartOptions.currData,
+				axes: [{
+					
+					name: "xAxis",
+					type: "categoryX",
+					label: "Label",
+					majorStroke: 'rgba(0,0,0,0)',
+					labelVisibility: "collapsed"
+					
+				},
+				{
+					name: "yAxis",
+					type: "numericY",
+					majorStroke: 'rgba(0,0,0,0)',
+					minimumValue: chartOptions.minVal,
+					maximumValue: chartOptions.maxVal,
+					labelVisibility: "collapsed"
+				}],
+				series: [{
+					name: "series1",
+					title: "Test Series",
+					type: "line",
+					xAxis: "xAxis",
+					yAxis: "yAxis",
+					valueMemberPath: "Value",
+					brush: chartOptions.seriesBrush,
+					thickness: 1
+				}],
+				legend: legendOptions,
+				horizontalZoomable: true,
+				verticalZoomable: true,
+				windowResponse: "immediate",
+				overviewPlusDetailVisibility: "visible"
+			});
+		
+			
+
+			asyncTest("initialize chart", function () {
+				ok($('#chart1').data().igDataChart, 'init chart');
+				setTimeout(function () { start(); }, 500);
+			});
+			
+			module("chart legend");
+			asyncTest("new legend item", function () {
+				$('#chart1').igDataChart("option", "series", [{
+					name: "series2",
+					title: "new series",
+					type: "area",
+					xAxis: "xAxis",
+					yAxis: "yAxis",
+					valueMemberPath: "Value1"
+				}]);
+				
+				var table = $('#legend1').children('table');
+				var legItem = $(table).children('tr')[1];
+				ok(legItem, 'second item not added');
+				var text = $(legItem).children('td')[1];
+				ok($(text).text() === "new series", 'new series legend item text applied');
+				
+				setTimeout(function() { start();}, 500);
+				
+			});
+			
+			asyncTest("new legend item text", function () {
+				$('#chart1').igDataChart("option", "series", [{
+					name: "series2",
+					title: "new title"
+				}]);
+				
+				var table = $('#legend1').children('table');
+				var legItem = $(table).children('tr')[1];
+				var text = $(legItem).children('td')[1];
+				ok($(text).text() === "new title", 'new series legend item text applied');
+				setTimeout(function() { start();}, 500);
+			});
+			
+			legendTests();
+			module("chart legend api");
+			
+			asyncTest("destroy legend", function () {
+				$('#legend1').igChartLegend('destroy');
+				ok( typeof($('#legend1').data('igChartLegend')) === "undefined", 'destroy legend');
+				setTimeout(function() { start();}, 500);
+			});
+			
+			asyncTest("create legend", function () {
+				expect(0);
+				fired = false;
+				$('#chart1').igDataChart('option', 'series', [{name: 'series1', legend: legendOptions}]);
+				$('#chart1').igDataChart('option', 'series', [{name: 'series2', legend: legendOptions}]);
+				setTimeout(function() { legendTests();}, 500);
+				
+				
+				setTimeout(function() { start();}, 500);
+			});
+		
+	});
+	
+	
+	function legendTests() {
+	
+			asyncTest("initialize legend", function () {
+
+				ok($('#legend1').data().igChartLegend, 'init legend');
+			
+				ok($('#legend1').width() === 100, 'legend width');
+				ok($('#legend1').height() === 100, 'legend width');
+				checkClass($('#legend1'), "ui-corner-all");//"ui-chart-legend-items-list");
+				checkClass($('#legend1'), "ui-widget-content");
+				checkClass($('#legend1'), "ui-chart-legend");
+				
+				var table = $('#legend1').children('table');
+				
+				checkClass($(table), "ui-chart-legend-items-list");
+				
+				$.each($(table).children(), function(i, elem) {
+					if($(elem).is('tr')) {
+						checkClass($(elem), "ui-chart-legend-item");
+						var badge = $(elem).children('td')[0];
+						checkClass($(badge), "ui-chart-legend-item-badge");
+						var text = $(elem).children('td')[1];
+						checkClass($(text), "ui-chart-legend-item-text");
+					}
+				});
+				
+				setTimeout(function () { start();}, 500);
+			});
+			
+			module("chart legend events");
+			
+			asyncTest("mouse enter", function () {
+				fired = false;
+				var event = jQuery.Event("mousemove");
+				
+				var table = $('#legend1').children('table');
+				var legItem = $(table).children('tr')[1] || $(table).children('tbody').children('tr')[1];
+				event.target = legItem;
+				$(legItem).trigger(event);
+				ok(fired, 'mouse enter event fired');
+				setTimeout(function() { start();}, 500);
+			});
+			
+			asyncTest("mouse leave", function () {
+				fired = false;
+				var event = jQuery.Event("mouseleave");
+				
+				var table = $('#legend1').children('table');
+				var legItem = $(table).children('tr')[1] || $(table).children('tbody').children('tr')[1];
+				event.target = legItem;
+				$(legItem).trigger(event);
+				ok(fired, 'mouse leave event fired');
+				setTimeout(function() { start();}, 500);
+			});
+
+			asyncTest("mouse down", function () {
+				fired = false;
+				var event = jQuery.Event("mousedown");
+				
+				var table = $('#legend1').children('table');
+				var legItem = $(table).children('tr')[1] || $(table).children('tbody').children('tr')[1];
+				event.target = legItem;
+				$(legItem).trigger(event);
+				ok(fired, 'mouse down event fired');
+				setTimeout(function() { start();}, 500);
+			});
+			
+			asyncTest("mouse up", function () {
+				fired = false;
+				var event = jQuery.Event("mouseup");
+				
+				var table = $('#legend1').children('table');
+				var legItem = $(table).children('tr')[1] || (table).children('tbody').children('tr')[1];
+				event.target = legItem;
+				$(legItem).trigger(event);
+				ok(fired, 'mouse up event fired');
+				setTimeout(function() { start();}, 500);
+			});
+	
+	}
+	
+		function generateData(num){
+			var data = [], curVal;
+
+            for (var i = 0; i < num; i++) {
+				curVal = Math.round(Math.random() * 100.0);
+				newVal = Math.round(Math.random() * 100.0);
+				data[i] = { Label: "Label " + i.toString(), Value: curVal, Value1: newVal };
+				sData += data[i].toString();
+            }
+			return data;	
+		}
+		
+		function checkClass(cont, classToCheck) {
+			ok(cont.hasClass(classToCheck), 'The control with id: ' + cont[0].id + ' does not contain the class: ' + classToCheck);
+		}
+		
+    </script>
+</head>
+<body>
+	<div style="float: right; width: 400px; overflow: auto;">
+		<h1 id="qunit-header">Test results</h1>
+		<h2 id="qunit-banner"></h2>
+		<h2 id="qunit-userAgent"></h2>
+		<ol id="qunit-tests"></ol>
+	</div>
+	<div style="float: left;">
+
+		<div id="chart1"></div>
+		<div id="legend1"></div>
+	</div>
+</body>
+</html>

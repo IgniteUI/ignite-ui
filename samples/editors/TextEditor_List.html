@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<link type="text/css" href="http://localhost/ig_ui16.2/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+
+	<link type="text/css" href="http://localhost/ig_ui16.2/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
+	<link type="text/css" href="http://localhost/ig_ui16.2/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
+	<link type="text/css" href="http://localhost/ig_ui16.2/css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
+	<link type="text/css" href="http://localhost/ig_ui16.2/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+
+	<script type="text/javascript" src="https://code.jquery.com/jquery-1.10.1.min.js"></script>
+	<script type="text/javascript" src="https://code.jquery.com/ui/1.9.1/jquery-ui.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui16.2/js/modules/infragistics.util.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui16.2/js/modules/i18n/infragistics.ui.popover-en.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui16.2/js/modules/i18n/infragistics.ui.notifier-en.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui16.2/js/modules/i18n/infragistics.ui.editors-en.js"></script>
+
+	<script type="text/javascript" src="http://localhost/ig_ui16.2/js/modules/infragistics.ui.popover.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui16.2/js/modules/infragistics.ui.notifier.js"></script>
+	<script type="text/javascript" src="http://localhost/ig_ui16.2/js/modules/infragistics.ui.editors.js"></script>
+
+	<script type="text/javascript" src="http://localhost/ig_ui16.2/js/modules/i18n/regional/infragistics.ui.regional-i18n.js"></script>
+	
+	
+	<style>
+	.a {
+		float:right;
+		width: 50px;
+		background-color:#ff3030;
+		height: 50px;
+		}
+	.b {
+		height: 50px;
+		width: auto;
+		background-color: #3030ff;
+	} 
+	</style>
+	
+	<script type="text/javascript">
+		$(document).ready(function () {
+			var listData = []
+			for (var i = 1; i < 30; i ++ ) {
+				listData.push("item" + i);
+			}
+			$("#listEditor").igTextEditor({
+					buttonType: "dropdown,spin,clear",
+					width: 400,
+					//mode: "disabled",
+					placeHolder: "Please Empty",
+					listItems: ["item1", "item2", " "]
+				});
+			$('#divEditor').igTextEditor({
+				width: "180",
+				buttonType: "dropdown",
+				listItems: listData,
+				//mode: "disabled",
+				name: "firstName",
+				placeHolder: "Enter Val",
+				listMaxHeight: 100,
+				excludeKeys: "",
+				includeKeys: "sx",
+				dropDownAnimationDuration: 500,
+				value: "test val",
+				//listItemHoverDuration: 100,
+				keydown: function (evt, ui) {
+					console.log("key down");
+					//return false;
+
+				},
+				keypress: function () {
+					console.log("key press");
+					//return false;
+				},
+				blur: function () {
+					console.log("Editor Blur");
+				},
+				rendered: function (evt, ui) {
+					console.log("rendered");
+				}
+			});
+
+			//$('#divEditor').keydown(function () {
+			//	return false;
+			//});
+			//$('#divBaseEditor').igBaseEditor({
+			//	disabled: true
+				
+			//});
+			//$('#divEditor').on("igtexteditorfocus", function(evt, ui) {
+			//	$('#divEditor').igTextEditor( "option", "disabled", true );
+			//});
+			
+			//$('#divBaseEditor').on("igbaseeditorrendering", function(ui) {
+			//	console.log("Rendering Texteditor");
+			//});
+
+			
+			//Numeric
+			
+			
+			$('#change').on('click', function () {
+				$('#divEditor').igTextEditor("option", "value", "New Value");
+			});
+			$("#allEditor").igTextEditor({
+				selectionOnFocus: "selectAll"
+			});
+			$("#atStartEditor").igTextEditor({
+				selectionOnFocus: "atStart"
+			});
+			$("#atEndEditor").igTextEditor({
+				selectionOnFocus: "atEnd"
+			});
+			$("#defaultEditor").igTextEditor({
+				selectionOnFocus: "browserDefault"
+			});
+			$("#readonlyEditor").igTextEditor({
+				value: "read",
+				mode: "readOnly"
+			}); 
+			$("#disabledEditor").igTextEditor({
+				value: "Initial Value",
+				placeHolder: "Enter Value",
+				width: "100%",
+				inputName: "myItem",
+				dropDownAttachedToBody: true, 
+				buttonType: "dropdown,clear",
+				listItems: listData,							
+			});
+
+			$("#textEditorButtons").igTextEditor({
+				value: "Text Editor Buttons",
+				placeHolder: "Enter Value",
+				width: "300",
+				inputName: "myItem1",
+				visibleItemsCount: 2,
+				//buttonType: "dropdown,clear,spin",
+				listItems: listData,	
+				keydown: function (evt, ui) {
+					console.log(ui.key);
+				}
+			});
+			$("#spinWrapAroundTextEditor").igTextEditor({
+				value: "Text Editor Buttons",
+				placeHolder: "Enter Value",
+				width: "400",
+				valueChanged: function (evt, ui) {
+					console.log("The value has been changed");
+				},
+				isLimitedToListValues: true,
+				visibleItemsCount: 5,
+				spinWrapAround: true,
+				buttonType: "spin",
+				listItems: listData
+			});
+			$("#textEditorSpinButtons").igTextEditor({
+				value: "Text Editor Buttons",
+				placeHolder: "Enter Value",
+				width: "400",
+				inputName: "myItem1",
+				visibleItemsCount: 5,
+
+				buttonType: "clear,spin",
+				listItems: listData,
+				keydown: function (evt, ui) {
+					console.log(ui.key);
+				}
+			});
+			$("#multilineEditor").igTextEditor({
+				placeHolder: "Enter Value",
+				width: "400",
+				height: 300,
+				inputName: "myTextArea",
+				visibleItemsCount: 5,
+				textMode: "multiline",
+				buttonType: "clear,spin",
+				listItems: listData,
+				keydown: function (evt, ui) {
+					console.log(ui.key);
+				}
+			});
+			$("#divTextArea").igTextEditor({
+				placeHolder: "Enter Value",
+				width: "400",
+				height: 300,
+				inputName: "myDivTextArea",
+				preventSubmitOnEnter: true,
+				visibleItemsCount: 5,
+				textMode: "multiline",
+				buttonType: "clear,spin",
+				listItems: listData,
+				keydown: function (evt, ui) {
+					console.log(ui.key);
+				}
+			});
+			$("#passwordInput").igTextEditor({
+				placeHolder: "Enter Password",
+				width: "200",
+				inputName: "myinputPass",
+				
+				textMode: "password",
+				keydown: function (evt, ui) {
+					console.log(ui.key);
+				}
+			});
+			$("#passwordRegularInput").igTextEditor({
+				placeHolder: "Enter Password/Prevent",
+				width: "300",
+				preventSubmitOnEnter: true, 
+				inputName: "myRegularinputPass",
+				buttonType: "clear,spin",
+				listItems: listData,
+				textMode: "password",
+				keydown: function (evt, ui) {
+					console.log(ui.key);
+				}
+			});
+			$("#divpassword").igTextEditor({
+				placeHolder: "Enter Password",
+				width: "200",
+				
+				inputName: "mydivPass",
+
+				textMode: "password",
+				keydown: function (evt, ui) {
+					console.log(ui.key);
+				}
+			});
+			$("#textEditorListOrientationAuto").igTextEditor({
+				placeHolder: "Orientation Auto",
+				width: "300",
+				
+				listItems: listData,
+				
+			});
+			$("#textEditorListOrientationAuto1").igTextEditor({
+				placeHolder: "Orientation Auto",
+				width: "300",
+
+				listItems: listData,
+
+			});
+			$("#textEditorListOrientationTop").igTextEditor({
+				placeHolder: "Orientation Top",
+				width: "300",
+				dropDownOrientation: "top",
+				listItems: listData
+			});
+			$("#textEditorListOrientationBottom").igTextEditor({
+				placeHolder: "Orientation Bottom",
+				width: "300",
+				dropDownOrientation: "bottom",
+				listItems: listData,
+				dropDownListOpening: function (evt, ui) {
+					var s = evt;
+				}
+			});
+			$("#maxLengthEditor").igTextEditor({
+				placeHolder: "Max length 6",
+				width: "300",
+				maxLength: 6
+				
+			});
+			$("#readonlyManipulator").click(function () {
+				if( $(this).is(':checked') ) {
+					$("#disabledEditor").igTextEditor("option", "readOnly", true);
+				} else {
+					$("#disabledEditor").igTextEditor("option", "readOnly", false);
+				}
+			});
+			$("#disabledManipulator").click(function () {
+				if( $(this).is(':checked') ) {
+					$("#disabledEditor").igTextEditor("option", "disabled", true);
+				} else {
+					$("#disabledEditor").igTextEditor("option", "disabled", false);
+				}
+			});
+
+			$("form").submit(function (event) {
+				//console.log($(this).serialize());
+				//event.stopPropagation();
+				//event.preventDefault();
+				//return;
+			});
+		});
+	</script>
+</head>
+<body>
+	<span>Div Editor</span>
+	<br />
+	<div id="divEditor">
+	</div>	
+	<div id="listEditor" ></div>
+	<br />
+	<input type="button" value="Change" id="change" />
+
+	<span>all</span>
+	<input id="allEditor" type="text"/>
+	<span>atStart</span>
+	<input id="atStartEditor" type="text" />
+	<span>atEnd</span>
+	<input id="atEndEditor" type="text" />
+	<span>browserDefault</span>
+	<input id="defaultEditor" type="text" />
+	
+	
+	<br />
+	<span>Modes</span>
+	<input id="readonlyEditor" type="text" />
+	<form  id="registerSubmit" method="post">
+	<br />
+	<br />
+		<br />
+	<br />
+	<span>Regular Input</span>
+
+	<input id="justInput" name="justInput" type="text" />
+	<br />
+	
+	<br />
+	<br />
+		<br />
+		<span>TextArea</span>
+		<br />
+		<textarea id="multilineEditor" rows="4" cols="50">
+			At w3schools.com you will learn how to make a website. We offer free tutorials in all web development technologies.
+		</textarea>
+		<br />
+		<br />
+		
+		<br />
+	<br />
+	<br />
+	<br />
+	<br /><br />
+	<span>TextEditor</span>
+	<br />
+	<div style="width: 60%">
+		<span id="disabledEditor" name="FirstName"></span>
+	</div>
+	<div id='textEditorButtons'>
+	</div>
+	<br />
+		<br /><br /><br /><br /><br />
+		<br />
+		<span>password</span>
+		<br />
+		<input type="password" id="passwordInput" />
+		<br />
+		<br />
+		<span>regular input password</span>
+		<br />
+		<input type="text" id="passwordRegularInput" />
+		<br />
+		<span>Div password</span>
+		<br />
+		<div id="divpassword">
+		</div>
+		<br />
+		<span>input password</span>
+		<br />
+		<input type="password" name="darjavenPass" />
+		<br />
+				<span>Div TextArea</span>
+		<br />
+		<div id="divTextArea">
+		</div>
+		<br />
+		<br />
+		<textarea id="multilineEditor" rows="4" cols="50">
+			Submit Enter
+		</textarea>
+	<!--
+	<input id="readonlyManipulator" type="checkbox" value="ReadOnly" /><label>ReadOnly</label>
+	<input id="disabledManipulator" type="checkbox" value="Disabled" /><label>disabled</label>-->
+	<input type='submit' value="Submit" /> 
+	</form>
+	<br />
+	<br />
+	<span>Spin Buttons</span>
+	<br />
+	<div id='textEditorSpinButtons'>
+	</div>
+	<br />
+	<br />
+	<span>SpinWrapAround -> true</span>
+	<br />
+
+	<div id="spinWrapAroundTextEditor"></div>
+	<br />
+	<br /><br />
+	<br />
+	<br />
+	<br />
+	<span>List Orientation- Auto</span>
+	<br />
+	<div id='textEditorListOrientationAuto'>
+	</div>
+	<br />
+	<br />
+	<br /><br />
+	<br />
+	<br />
+	<span>List Orientation- Bottom</span>
+	<br />
+	<div id='textEditorListOrientationBottom'>
+	</div>
+	<br />
+	<br />
+	<br />
+	<br /><br />
+	<br />
+	<br />
+	<span>List Orientation- Top</span>
+	<br />
+	<div id='textEditorListOrientationTop'>
+	</div>
+	<br />
+	<br />
+	<br />
+	<br /><br />
+	<br />
+
+	<br />
+	<span>List Orientation- Auto</span>
+	<br />
+	<input type="text"  id='textEditorListOrientationAuto1' />
+	
+	<br />
+	<br />
+	<span>maxLength 6</span>
+	<br />
+	<br /><br />
+	<input type="text" id="maxLengthEditor" />
+	<br />
+	<br />
+	<br />
+</body>
+</html>

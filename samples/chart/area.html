@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Area Series</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=9" >
+
+    <link href="ui-lightness/jquery-ui-1.8.14.custom.css" rel="stylesheet" type="text/css" />
+    <link href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.chart.css" rel="stylesheet" type="text/css" />
+	
+	
+
+	<script type="text/javascript" src="http://code.jquery.com/jquery-1.4.3.js"></script>
+	<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.2/jquery-ui.js"></script>
+	
+    <script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+	
+    <script type="text/javascript" src="Scripts/ext.debug.js"></script>
+    <script type="text/javascript" src="Scripts/DV.Shared.debug.js"></script>
+    <script type="text/javascript" src="Scripts/DataChart.debug.js"></script>
+	
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.chart.js"></script>
+	
+    <script type="text/javascript">
+	$(function () {
+
+			var tooltip = $("#tooltip");
+            tooltip.hide();
+            tooltip.updateToolTip = function (context) {
+                var tip = $(this);
+                $(this).find("#tooltipLabel").text(context.Label);
+                $(this).find("#tooltipValue").text(Math.round(context.Value * 1000)/ 1000);
+                tip.show();
+            }
+            tooltip.hideToolTip = function () {
+                var tip = $(this);
+                tip.hide();
+            }
+
+            var currData = null;
+            var doGeneration = function () {
+                var num = parseInt($("#dataSize").val())
+                //alert(num);
+                var data = [];
+                var curr = 10;
+                for (var i = 0; i < num; i++) {
+                    if (Math.random() > .5) {
+                        curr += Math.random() * 2.0;
+                    } else {
+                        curr -= Math.random() * 2.0;
+                    }
+                    data[i] = { Label: i.toString(), Value: curr };
+                }
+                currData = data;
+            }
+
+            doGeneration();
+
+		$("#chart").igChart({
+				width:'500px',
+				height: '500px',
+				axes: [{
+						type : "categoryX",
+						name: "kura",
+						itemSource: currData,
+						label: "Label"
+					},
+					{
+						name: "puti",
+						type:"numericY",
+						itemSource: null
+					}
+				],
+				series: [{
+						type : "area",
+						xAxis: "kura",
+						yAxis: "puti",
+						itemSource: currData,
+						valueMemberPath : "Value",
+						thickness : 2.0
+					}]
+			});
+			
+        });
+    </script>
+</head>
+<body>
+<div class="page">
+	<div class="header">
+
+		<div class="title">
+			<h1>Area Series demo</h1>
+		</div>
+		<div class="clear"></div>
+	</div>
+
+	<div class="main">
+		<p>Below is a sample of an area series running in pure JavaScript which shares most of its logic with the Silverlight xamDataChart. </p>
+	<div>
+		<div id="tooltip" style="background-color: #FFFFFF; border: black solid 1px; padding: 3px 3px 3px 3px">
+		    <span id="tooltipValue" style="font-family: Arial; font-size: 11px">test</span>
+		</div>
+
+		<div id="chart"></div>
+	</div>
+	<input type="text" id="dataSize" value="10"/>
+	<input type="button" id="Button1" value="generate data" />
+	<input type="button" id="Button2" value="assign data" />
+</div>
+</body>
+</html>

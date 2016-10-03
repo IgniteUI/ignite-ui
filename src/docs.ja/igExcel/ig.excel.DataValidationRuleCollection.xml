@@ -1,0 +1,359 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.DataValidationRuleCollection" version="">
+  <overview>
+    <description><![CDATA[ワークシートの <a href="ig.excel.DataValidationRule.html">DataValidationRule</a> インスタンスのコレクション。]]></description>
+    <seealsos>
+      <seealso type="ig.excel.Worksheet" method="dataValidationRules" overloadId="0" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="add" overloadId="0">
+      <description><![CDATA[<a href="ig.excel.AnyValueDataValidationRule.html">AnyValueDataValidationRule</a> を <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> に適用します。]]></description>
+      <seealsos>
+        <seealso type="ig.excel.DataValidationRuleCollection" method="add" overloadId="5" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">ルールが null の場合に発生します。</exception>
+        <exception name="ig.ArgumentNullException">セルが null の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">セルが、このコレクション以外のワークシートにある場合に発生します。</exception>
+        <exception name="ig.ArgumentException">ルールがすでに別のワークシートに適用されている場合に発生します。</exception>
+        <exception name="ig.ArgumentException">ルール タイプの要件に元づいてルールが無効な場合に発生します。</exception>
+        <exception name="ig.ArgumentException">セルにすでにデータの入力規則ルールが適用されている場合に発生します。</exception>
+        <exception name="ig.ArgumentException">セルがテーブルの集計セルである場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="rule" type="ig.excel.AnyValueDataValidationRule" optional="false">セルに適用するデータの入力規則ルール。</param>
+      <param name="cell" type="ig.excel.WorksheetCell" optional="false">このデータの入力規則ルールを適用するセル。</param>
+    </method>
+    <method name="add" overloadId="1">
+      <description><![CDATA[<a href="ig.excel.AnyValueDataValidationRule.html">AnyValueDataValidationRule</a> を <a href="ig.excel.WorksheetRegion.html">WorksheetRegion</a> 内のセルに適用します。]]></description>
+      <seealsos>
+        <seealso type="ig.excel.DataValidationRuleCollection" method="add" overloadId="5" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">ルールが null の場合に発生します。</exception>
+        <exception name="ig.ArgumentNullException">領域が null の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">領域が、このコレクション以外のワークシートにある場合に発生します。</exception>
+        <exception name="ig.ArgumentException">ルールがすでに別のワークシートに適用されている場合に発生します。</exception>
+        <exception name="ig.ArgumentException">ルール タイプの要件に元づいてルールが無効な場合に発生します。</exception>
+        <exception name="ig.ArgumentException">領域の中の 1 つ以上のセルにすでにデータの入力規則ルールが適用されている場合に発生します。</exception>
+        <exception name="ig.ArgumentException">領域の中の 1 つ以上のセルがテーブルの集計セルである場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="rule" type="ig.excel.AnyValueDataValidationRule" optional="false">領域に適用するデータの入力規則ルール。</param>
+      <param name="region" type="ig.excel.WorksheetRegion" optional="false">データの入力規則ルールを適用する領域。</param>
+    </method>
+    <method name="add" overloadId="10">
+      <description><![CDATA[<a href="ig.excel.TwoConstraintDataValidationRule.html">TwoConstraintDataValidationRule</a> を <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> に適用します。]]></description>
+      <seealsos>
+        <seealso type="ig.excel.DataValidationRuleCollection" method="add" overloadId="5" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">ルールが null の場合に発生します。</exception>
+        <exception name="ig.ArgumentNullException">セルが null の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">セルが、このコレクション以外のワークシートにある場合に発生します。</exception>
+        <exception name="ig.ArgumentException">ルールがすでに別のワークシートに適用されている場合に発生します。</exception>
+        <exception name="ig.ArgumentException">ルール タイプの要件に元づいてルールが無効な場合に発生します。</exception>
+        <exception name="ig.ArgumentException">セルにすでにデータの入力規則ルールが適用されている場合に発生します。</exception>
+        <exception name="ig.ArgumentException">セルがテーブルの集計セルである場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="rule" type="ig.excel.TwoConstraintDataValidationRule" optional="false">セルに適用するデータの入力規則ルール。</param>
+      <param name="cell" type="ig.excel.WorksheetCell" optional="false">このデータの入力規則ルールを適用するセル。</param>
+    </method>
+    <method name="add" overloadId="11">
+      <description><![CDATA[<a href="ig.excel.TwoConstraintDataValidationRule.html">TwoConstraintDataValidationRule</a> を <a href="ig.excel.WorksheetRegion.html">WorksheetRegion</a> 内のセルに適用します。]]></description>
+      <seealsos>
+        <seealso type="ig.excel.DataValidationRuleCollection" method="add" overloadId="5" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">ルールが null の場合に発生します。</exception>
+        <exception name="ig.ArgumentNullException">領域が null の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">領域が、このコレクション以外のワークシートにある場合に発生します。</exception>
+        <exception name="ig.ArgumentException">ルールがすでに別のワークシートに適用されている場合に発生します。</exception>
+        <exception name="ig.ArgumentException">ルール タイプの要件に元づいてルールが無効な場合に発生します。</exception>
+        <exception name="ig.ArgumentException">領域の中の 1 つ以上のセルにすでにデータの入力規則ルールが適用されている場合に発生します。</exception>
+        <exception name="ig.ArgumentException">領域の中の 1 つ以上のセルがテーブルの集計セルである場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="rule" type="ig.excel.TwoConstraintDataValidationRule" optional="false">領域に適用するデータの入力規則ルール。</param>
+      <param name="region" type="ig.excel.WorksheetRegion" optional="false">データの入力規則ルールを適用する領域。</param>
+    </method>
+    <method name="add" overloadId="2">
+      <description><![CDATA[<a href="ig.excel.CustomDataValidationRule.html">CustomDataValidationRule</a> を <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> に適用します。]]></description>
+      <seealsos>
+        <seealso type="ig.excel.DataValidationRuleCollection" method="add" overloadId="5" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">ルールが null の場合に発生します。</exception>
+        <exception name="ig.ArgumentNullException">セルが null の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">セルが、このコレクション以外のワークシートにある場合に発生します。</exception>
+        <exception name="ig.ArgumentException">ルールがすでに別のワークシートに適用されている場合に発生します。</exception>
+        <exception name="ig.ArgumentException">ルール タイプの要件に元づいてルールが無効な場合に発生します。</exception>
+        <exception name="ig.ArgumentException">セルにすでにデータの入力規則ルールが適用されている場合に発生します。</exception>
+        <exception name="ig.ArgumentException">セルがテーブルの集計セルである場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="rule" type="ig.excel.CustomDataValidationRule" optional="false">セルに適用するデータの入力規則ルール。</param>
+      <param name="cell" type="ig.excel.WorksheetCell" optional="false">このデータの入力規則ルールを適用するセル。</param>
+    </method>
+    <method name="add" overloadId="3">
+      <description><![CDATA[<a href="ig.excel.CustomDataValidationRule.html">CustomDataValidationRule</a> を <a href="ig.excel.WorksheetRegion.html">WorksheetRegion</a> 内のセルに適用します。]]></description>
+      <seealsos>
+        <seealso type="ig.excel.DataValidationRuleCollection" method="add" overloadId="5" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">ルールが null の場合に発生します。</exception>
+        <exception name="ig.ArgumentNullException">領域が null の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">領域が、このコレクション以外のワークシートにある場合に発生します。</exception>
+        <exception name="ig.ArgumentException">ルールがすでに別のワークシートに適用されている場合に発生します。</exception>
+        <exception name="ig.ArgumentException">ルール タイプの要件に元づいてルールが無効な場合に発生します。</exception>
+        <exception name="ig.ArgumentException">領域の中の 1 つ以上のセルにすでにデータの入力規則ルールが適用されている場合に発生します。</exception>
+        <exception name="ig.ArgumentException">領域の中の 1 つ以上のセルがテーブルの集計セルである場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="rule" type="ig.excel.CustomDataValidationRule" optional="false">領域に適用するデータの入力規則ルール。</param>
+      <param name="region" type="ig.excel.WorksheetRegion" optional="false">データの入力規則ルールを適用する領域。</param>
+    </method>
+    <method name="add" overloadId="4">
+      <description>データの入力規則ルールを一連の参照に適用します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">ルールが null の場合に発生します。</exception>
+        <exception name="ig.ArgumentNullException">参照が null の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">参照が、このコレクション以外のワークシートにある場合に発生します。</exception>
+        <exception name="ig.ArgumentException">ルールがすでに別のワークシートに適用されている場合に発生します。</exception>
+        <exception name="ig.ArgumentException">ルール タイプの要件に元づいてルールが無効な場合に発生します。</exception>
+        <exception name="ig.ArgumentException">参照の中の 1 つ以上のセルがテーブルの集計行内にある場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="rule" type="ig.excel.DataValidationRule" optional="false">一連の参照に適用するデータの入力規則ルール。</param>
+      <param name="references" type="ig.excel.WorksheetReferenceCollection" optional="false">このデータの入力規則ルールを適用する参照。</param>
+    </method>
+    <method name="add" overloadId="5">
+      <description>データの入力規則ルールを一連の参照に適用します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">ルールが null の場合に発生します。</exception>
+        <exception name="ig.ArgumentNullException">参照が null の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">参照が、このコレクション以外のワークシートにある場合に発生します。</exception>
+        <exception name="ig.ArgumentException">ルールがすでに別のワークシートに適用されている場合に発生します。</exception>
+        <exception name="ig.ArgumentException">ルール タイプの要件に元づいてルールが無効な場合に発生します。</exception>
+        <exception name="ig.ArgumentException">overwriteExistingRules が False で、参照コレクションの中の 1 つ以上のセルにすでにデータの入力規則ルールが適用されている場合に発生します。</exception>
+        <exception name="ig.ArgumentException">参照の中の 1 つ以上のセルがテーブルの集計行内にある場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="rule" type="ig.excel.DataValidationRule" optional="false">一連の参照に適用するデータの入力規則ルール。</param>
+      <param name="references" type="ig.excel.WorksheetReferenceCollection" optional="false">このデータの入力規則ルールを適用する参照。</param>
+      <param name="overwriteExistingRules" type="boolean" optional="false">参照コレクション内の、すでにデータの入力規則ルールがあるセルのルールを上書きするかどうかを示します。</param>
+    </method>
+    <method name="add" overloadId="6">
+      <description><![CDATA[<a href="ig.excel.ListDataValidationRule.html">ListDataValidationRule</a> を <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> に適用します。]]></description>
+      <seealsos>
+        <seealso type="ig.excel.DataValidationRuleCollection" method="add" overloadId="5" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">ルールが null の場合に発生します。</exception>
+        <exception name="ig.ArgumentNullException">セルが null の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">セルが、このコレクション以外のワークシートにある場合に発生します。</exception>
+        <exception name="ig.ArgumentException">ルールがすでに別のワークシートに適用されている場合に発生します。</exception>
+        <exception name="ig.ArgumentException">ルール タイプの要件に元づいてルールが無効な場合に発生します。</exception>
+        <exception name="ig.ArgumentException">セルにすでにデータの入力規則ルールが適用されている場合に発生します。</exception>
+        <exception name="ig.ArgumentException">セルがテーブルの集計セルである場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="rule" type="ig.excel.ListDataValidationRule" optional="false">セルに適用するデータの入力規則ルール。</param>
+      <param name="cell" type="ig.excel.WorksheetCell" optional="false">このデータの入力規則ルールを適用するセル。</param>
+    </method>
+    <method name="add" overloadId="7">
+      <description><![CDATA[<a href="ig.excel.ListDataValidationRule.html">ListDataValidationRule</a> を <a href="ig.excel.WorksheetRegion.html">WorksheetRegion</a> 内のセルに適用します。]]></description>
+      <seealsos>
+        <seealso type="ig.excel.DataValidationRuleCollection" method="add" overloadId="5" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">ルールが null の場合に発生します。</exception>
+        <exception name="ig.ArgumentNullException">領域が null の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">領域が、このコレクション以外のワークシートにある場合に発生します。</exception>
+        <exception name="ig.ArgumentException">ルールがすでに別のワークシートに適用されている場合に発生します。</exception>
+        <exception name="ig.ArgumentException">ルール タイプの要件に元づいてルールが無効な場合に発生します。</exception>
+        <exception name="ig.ArgumentException">領域の中の 1 つ以上のセルにすでにデータの入力規則ルールが適用されている場合に発生します。</exception>
+        <exception name="ig.ArgumentException">領域の中の 1 つ以上のセルがテーブルの集計セルである場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="rule" type="ig.excel.ListDataValidationRule" optional="false">領域に適用するデータの入力規則ルール。</param>
+      <param name="region" type="ig.excel.WorksheetRegion" optional="false">データの入力規則ルールを適用する領域。</param>
+    </method>
+    <method name="add" overloadId="8">
+      <description><![CDATA[<a href="ig.excel.OneConstraintDataValidationRule.html">OneConstraintDataValidationRule</a> を <a href="ig.excel.WorksheetCell.html">WorksheetCell</a> に適用します。]]></description>
+      <seealsos>
+        <seealso type="ig.excel.DataValidationRuleCollection" method="add" overloadId="5" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">ルールが null の場合に発生します。</exception>
+        <exception name="ig.ArgumentNullException">セルが null の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">セルが、このコレクション以外のワークシートにある場合に発生します。</exception>
+        <exception name="ig.ArgumentException">ルールがすでに別のワークシートに適用されている場合に発生します。</exception>
+        <exception name="ig.ArgumentException">ルール タイプの要件に元づいてルールが無効な場合に発生します。</exception>
+        <exception name="ig.ArgumentException">セルにすでにデータの入力規則ルールが適用されている場合に発生します。</exception>
+        <exception name="ig.ArgumentException">セルがテーブルの集計セルである場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="rule" type="ig.excel.OneConstraintDataValidationRule" optional="false">セルに適用するデータの入力規則ルール。</param>
+      <param name="cell" type="ig.excel.WorksheetCell" optional="false">このデータの入力規則ルールを適用するセル。</param>
+    </method>
+    <method name="add" overloadId="9">
+      <description><![CDATA[<a href="ig.excel.OneConstraintDataValidationRule.html">OneConstraintDataValidationRule</a> を <a href="ig.excel.WorksheetRegion.html">WorksheetRegion</a> 内のセルに適用します。]]></description>
+      <seealsos>
+        <seealso type="ig.excel.DataValidationRuleCollection" method="add" overloadId="5" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">ルールが null の場合に発生します。</exception>
+        <exception name="ig.ArgumentNullException">領域が null の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">領域が、このコレクション以外のワークシートにある場合に発生します。</exception>
+        <exception name="ig.ArgumentException">ルールがすでに別のワークシートに適用されている場合に発生します。</exception>
+        <exception name="ig.ArgumentException">ルール タイプの要件に元づいてルールが無効な場合に発生します。</exception>
+        <exception name="ig.ArgumentException">領域の中の 1 つ以上のセルにすでにデータの入力規則ルールが適用されている場合に発生します。</exception>
+        <exception name="ig.ArgumentException">領域の中の 1 つ以上のセルがテーブルの集計セルである場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="rule" type="ig.excel.OneConstraintDataValidationRule" optional="false">領域に適用するデータの入力規則ルール。</param>
+      <param name="region" type="ig.excel.WorksheetRegion" optional="false">データの入力規則ルールを適用する領域。</param>
+    </method>
+    <method name="clear">
+      <description><![CDATA[すべてのデータの入力規則ルールを <a href="ig.excel.DataValidationRuleCollection.html#methods:worksheet">DataValidationRuleCollection.worksheet</a> から削除します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="contains" overloadId="0">
+      <description><![CDATA[指定したデータの入力規則ルールが <a href="ig.excel.DataValidationRuleCollection.html#methods:worksheet">DataValidationRuleCollection.worksheet</a> に存在するかどうかを判定します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="rule" type="ig.excel.DataValidationRule" optional="false">テストするルール。</param>
+      <returns returnType="boolean">ワークシートの 1 つ以上のセルにルールが適用されている場合は True、そうでない場合は False。</returns>
+    </method>
+    <method name="contains" overloadId="1">
+      <description>指定したセルにデータの入力規則ルールが適用されているかどうかを判定します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">セルが null の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">セルが、このコレクション以外のワークシートにある場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="cell" type="ig.excel.WorksheetCell" optional="false">テストするセル。</param>
+      <returns returnType="boolean">セルにデータの入力規則ルールが適用されている場合は True、そうでない場合は False。</returns>
+    </method>
+    <method name="contains" overloadId="2">
+      <description>指定した参照コレクションのいずれかのセルにデータの入力規則ルールが適用されているかどうかを判定します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">参照が null の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">参照が、このコレクション以外のワークシートにある場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="references" type="ig.excel.WorksheetReferenceCollection" optional="false">テストする参照コレクション。</param>
+      <returns returnType="boolean">参照コレクションのいずれかのセルにデータの入力規則ルールが適用されている場合は True、そうでない場合は False。</returns>
+    </method>
+    <method name="contains" overloadId="3">
+      <description>指定した領域のいずれかのセルにデータの入力規則ルールが適用されているかどうかを判定します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">領域が null の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">領域が、このコレクション以外のワークシートにある場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="region" type="ig.excel.WorksheetRegion" optional="false">テストする領域。</param>
+      <returns returnType="boolean">領域のいずれかのセルにデータの入力規則ルールが適用されている場合は True、そうでない場合は False。</returns>
+    </method>
+    <method name="count">
+      <description><![CDATA[<a href="ig.excel.DataValidationRuleCollection.html#methods:worksheet">DataValidationRuleCollection.worksheet</a> に適用されているデータの入力規則ルールの数を取得します。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="findRule" overloadId="0">
+      <description>指定したセルに適用されているデータの入力規則ルールを探します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">セルが null の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">セルが、このコレクション以外のワークシートにある場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="cell" type="ig.excel.WorksheetCell" optional="false">テストするセル。</param>
+      <returns returnType="ig.excel.DataValidationRule"><![CDATA[<a href="ig.excel.DataValidationRule.html">DataValidationRule</a> から派生したインスタンスか、セルにルールが適用されていない場合は null。]]></returns>
+    </method>
+    <method name="item" overloadId="0">
+      <description>データの入力規則ルールが適用されている参照を取得します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">ルールが null 値の場合に発生します。</exception>
+        <exception name="ig.excel.KeyNotFoundException"><![CDATA[プロパティが取得され、ルールが <a href="ig.excel.DataValidationRuleCollection.html#methods:worksheet">DataValidationRuleCollection.worksheet</a> に適用されていない場合に発生します。]]></exception>
+        <exception name="ig.ArgumentException">プロパティが設定され、値がこのコレクション以外のワークシートからのものである場合に発生します。</exception>
+        <exception name="ig.ArgumentException">プロパティが設定されており、ルールがそのルール タイプの要件に基づいて無効な場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="rule" type="ig.excel.DataValidationRule" optional="false">データの入力規則ルール。</param>
+    </method>
+    <method name="item" overloadId="1">
+      <description>データの入力規則ルールが適用されている参照を設定します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">ルールが null 値の場合に発生します。</exception>
+        <exception name="ig.excel.KeyNotFoundException"><![CDATA[プロパティが取得され、ルールが <a href="ig.excel.DataValidationRuleCollection.html#methods:worksheet">DataValidationRuleCollection.worksheet</a> に適用されていない場合に発生します。]]></exception>
+        <exception name="ig.ArgumentException">プロパティが設定され、値がこのコレクション以外のワークシートからのものである場合に発生します。</exception>
+        <exception name="ig.ArgumentException">プロパティが設定されており、ルールがそのルール タイプの要件に基づいて無効な場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="rule" type="ig.excel.DataValidationRule" optional="false">データの入力規則ルール。</param>
+      <param name="value" type="ig.excel.WorksheetReferenceCollection" optional="false">
+      </param>
+    </method>
+    <method name="remove" overloadId="0">
+      <description><![CDATA[指定したルールを <a href="ig.excel.DataValidationRuleCollection.html#methods:worksheet">DataValidationRuleCollection.worksheet</a> から削除します。]]></description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">ルールが null の場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="rule" type="ig.excel.DataValidationRule" optional="false">削除するルール。</param>
+      <returns returnType="boolean">削除前にルールが Worksheet に含まれていた場合は True、そうでない場合は False。</returns>
+    </method>
+    <method name="remove" overloadId="1">
+      <description>データの入力規則ルールが適用されている場合、セルから削除します。</description>
+      <remarks><![CDATA[<p class="body">
+    ルールが指定したセルのみに適用されている場合、ルールはコレクションから削除されます。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">セルが null の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">セルが、このコレクション以外のワークシートにある場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="cell" type="ig.excel.WorksheetCell" optional="false">データの入力規則ルールをクリアするセル。</param>
+      <returns returnType="boolean">データの入力規則ルールが見つかりセルから削除された場合は True、セルにデータの入力規則ルールが適用されていない場合は False。</returns>
+    </method>
+    <method name="remove" overloadId="2">
+      <description>指定したコレクションのすべてのセルからデータの入力規則ルールを削除します。</description>
+      <remarks><![CDATA[<p class="body">
+    この操作の後、コレクション中のいずれかのルールがどのセルにも適用されていない場合、そのルールはコレクションから削除されます。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">参照が null の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">参照が、このコレクション以外のワークシートにある場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="references" type="ig.excel.WorksheetReferenceCollection" optional="false">データの入力規則ルールをクリアするコレクション参照。</param>
+      <returns returnType="boolean">データの入力規則ルールが見つかりコレクション中のいずれかのセルから削除された場合は True、セルにデータの入力規則ルールが適用されていない場合は False。</returns>
+    </method>
+    <method name="remove" overloadId="3">
+      <description>指定した領域のすべてのセルからデータの入力規則ルールを削除します。</description>
+      <remarks><![CDATA[<p class="body">
+    この操作の後、コレクション中のいずれかのルールがどのセルにも適用されていない場合、そのルールはコレクションから削除されます。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">領域が null の場合に発生します。</exception>
+        <exception name="ig.ArgumentException">領域が、このコレクション以外のワークシートにある場合に発生します。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="region" type="ig.excel.WorksheetRegion" optional="false">データの入力規則ルールをクリアする領域。</param>
+      <returns returnType="boolean">データの入力規則ルールが見つかり領域中のいずれかのセルから削除された場合は True、領域にデータの入力規則ルールが適用されていない場合は False。</returns>
+    </method>
+  </methods>
+</class>

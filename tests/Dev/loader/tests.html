@@ -1,0 +1,228 @@
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8" />
+
+    <title>Infragistics jQuery Client Loader QUnit tests</title>
+
+    <link type="text/css" href="../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
+
+    <script type="text/javascript" src="../../../Builds/JavaScript/bower_components/jquery/dist/jquery.js"></script>
+    <script type="text/javascript" src="../../../Builds/JavaScript/bower_components/jquery-tmpl/jquery.tmpl.js"></script>
+    <script type="text/javascript" src="../../../Builds/JavaScript/bower_components/jquery-ui/jquery-ui.js"></script>
+    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/angularjs/1.3.5/angular.min.js"></script>
+    <script type="text/javascript" src="../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.js"></script>
+    <!--The control source is instrumented and used by the Istnabul to generated code coverage.
+    To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instrument'. -->
+    <!--<script type="text/javascript" src="../../../Source/ClientUI/js/infragistics.loader.js"></script>-->
+    <script type="text/javascript" src="../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.loader.js"></script>
+</head>
+<body>
+    <script>
+        $(document).ready(function () {
+            var errors = [], jsPath = "../../../Source/ClientUI/js/", testId_1, testId_2, testId_3, testId_4, testId_5;
+            window.onerror = function (e) {
+                errors.push(e.message);
+            };
+
+            /*  igLoader Common  */
+            module("igLoader Common", {
+            });
+
+            testId_1 = "test 1: test load single resource ";
+
+            test(testId_1, function () {
+                var expectedOrder = ["infragistics.util-en.js", "infragistics.util.js", "infragistics.datasource-en.js",
+                "infragistics.datasource.js", "infragistics.templating-en.js", "infragistics.templating.js", "infragistics.shared-en.js", "infragistics.ui.shared.js","infragistics.ui.scroll-en.js", "infragistics.ui.scroll.js", "infragistics.ui.grid-en.js",
+                "infragistics.ui.grid.framework.js", "infragistics.ui.treegrid-en.js", "infragistics.ui.treegrid.js", "infragistics.ui.popover-en.js", "infragistics.ui.popover.js", "infragistics.ui.notifier-en.js", "infragistics.ui.notifier.js", "infragistics.ui.validator-en.js", "infragistics.ui.validator.js", "infragistics.ui.editors-en.js",
+                "infragistics.ui.editors.js", "infragistics.ui.grid.shared.js", "infragistics.ui.grid.featurechooser.js", "infragistics.ui.grid.filtering.js",
+                 "infragistics.ui.treegrid.filtering.js"],
+                    scripts, actualPaths = [];
+                stop();
+                errors = [];
+                $.ig.loader({
+                    scriptPath: jsPath,
+                    cssPath: "../../../Source/ClientUI/css/",
+                    resources: "igTreeGrid.Filtering",
+                    ready: function () {
+                        start();
+
+                        //check if widgets are loaded
+                        ok($.ui.igTreeGrid !== undefined, "The igTreeGrid widget should be available on the page");
+                        ok($.ui.igTreeGridFiltering !== undefined, "The igTreeGridFiltering widget should be available on the page");
+
+                        ok($.ui.igGrid !== undefined, "The igGrid widget should be available on the page");
+                        ok($.ui.igGridFiltering !== undefined, "The igGridFiltering widget should be available on the page");
+
+                        //check scripts order
+
+                        scripts = $(document).find("head > script");
+                        scripts.each(function () {
+                            if (this.src.indexOf("Source/ClientUI/js/") > -1)
+                            {
+                                var array = this.src.split("/");
+                                actualPaths.push(array[array.length - 1]);
+                            }
+                        });
+                        for (var i = 0; i <expectedOrder.length; i++) {
+                            equal(expectedOrder[i], actualPaths[i], "The script :'" + expectedOrder[i] + "' is loaded in the correct place");
+                        }
+
+                        //check if there are any errors on page
+                        equal(errors.length, 0, "There should be no errors on the page");
+                    }
+                });
+
+            });
+
+
+            testId_2 = "test 2: test load multiple resources";
+
+            test(testId_2, function () {
+                stop();
+                errors = [];
+                var scripts,  actualPaths = [], expectedScripts = ["infragistics.ui.treegrid.js", "infragistics.ui.grid.sorting.js", "infragistics.ui.treegrid.sorting.js", "infragistics.ui.grid.hierarchical.js", "infragistics.ui.dialog.js"];
+                $.ig.loader({
+                    scriptPath: jsPath,
+                    cssPath: "../../../Source/ClientUI/css/",
+                    resources: "igTreeGrid.Sorting, igHierarchicalGrid, igDialog",
+                    ready: function () {
+                        start();
+
+                        //check if widgets are loaded
+                        ok($.ui.igTreeGrid !== undefined, "The igTreeGrid widget should be available on the page");
+                        ok($.ui.igTreeGridSorting !== undefined, "The igTreeGridSorting widget should be available on the page");
+
+                        ok($.ui.igGrid !== undefined, "The igGrid widget should be available on the page");
+                        ok($.ui.igGridSorting !== undefined, "The igGridSorting widget should be available on the page");
+
+                        ok($.ui.igHierarchicalGrid !== undefined, "The igHierarchicalGrid widget should be available on the page");
+                        ok($.ui.igDialog !== undefined, "The igDialog widget should be available on the page");
+
+                        //check if expected scripts are loaded
+                        scripts = $(document).find("head > script");
+                        scripts.each(function () {
+                            if (this.src.indexOf("Source/ClientUI/js/") > -1) {
+                                var array = this.src.split("/");
+                                actualPaths.push(array[array.length - 1]);
+                            }
+                        });
+                        for (var i = 0; i < expectedScripts.length; i++) {
+                            ok(actualPaths.contains(expectedScripts[i]), "The loaded scripts should contain: " + expectedScripts[i]);
+                        }
+
+                        //check if there are any errors on page
+                        equal(errors.length, 0, "There should be no errors on the page");
+                    }
+                });
+
+            });
+
+
+            testId_3 = "test 3: test load all resources. ";
+
+            test(testId_3, function () {
+                stop();
+                errors = [];
+                var scripts, actualPaths = [],
+                    expectedScripts = ["infragistics.ui.treegrid.js", "infragistics.ui.treegrid.sorting.js", "infragistics.ui.treegrid.filtering.js",
+                        "infragistics.ui.treegrid.updating.js", "infragistics.ui.treegrid.hiding.js", "infragistics.ui.treegrid.paging.js", "infragistics.ui.treegrid.tooltips.js",
+                    "infragistics.ui.treegrid.multicolumnheaders.js", "infragistics.ui.treegrid.selection.js", "infragistics.dvcommonwidget-en.js", "infragistics.dv_core.js", "infragistics.dvcommonwidget.js", "infragistics.templating.js",
+                    "infragistics.ui.chart.js", "infragistics.datachart_category.js", "infragistics.datachart_financial.js"];
+
+                $.ig.loader({
+                    scriptPath: jsPath,
+                    cssPath: "../../../Source/ClientUI/css/",
+                    resources: "igTreeGrid.*, igDataChart.*",
+                    ready: function () {
+                        start();
+
+                        //check if widgets are loaded
+                        ok($.ui.igTreeGrid !== undefined, "The igTreeGrid widget should be available on the page");
+                        ok($.ui.igTreeGridSorting !== undefined, "The igTreeGridSorting widget should be available on the page");
+
+                        ok($.ui.igDataChart !== undefined, "The igDataChart widget should be available on the page");
+
+
+                        //check if expected scripts are loaded
+                        scripts = $(document).find("head > script");
+                        scripts.each(function () {
+                            if (this.src.indexOf("Source/ClientUI/js/") > -10) {
+                                var array = this.src.split("/");
+                                actualPaths.push(array[array.length - 1]);
+                            }
+                        });
+                        for (var i = 0; i < expectedScripts.length; i++) {
+                            ok(actualPaths.contains(expectedScripts[i]), "The loaded scripts should contain: " + expectedScripts[i]);
+                        }
+
+                        //check if there are any errors on page
+                        equal(errors.length, 0, "There should be no errors on the page");
+                    }
+                });
+            });
+
+            //bug 193265: Loaded callback is fired before the resource is actually loaded
+            testId_4 = "test 4: test load resources on demand with nested initialization ";
+
+            test(testId_4, function () {
+                stop();
+
+                var scripts, actualPaths = [],
+                    expectedScripts = ["infragistics.util-en.js", "infragistics.util.js", "infragistics.ui.scroll.js",
+                        "infragistics.ui.validator-en.js", "infragistics.ui.validator.js", "infragistics.ui.editors-en.js",
+                    "infragistics.ui.editors.js", "igniteui-angular.js"];
+
+                $.ig.loader({
+                    scriptPath: jsPath,
+                    cssPath: "../../../Source/ClientUI/css/",
+                    resources: "igEditors",
+                    ready: function () {
+                        $.ig.loader({
+                            scriptPath: jsPath,
+                            cssPath: "../../../Source/ClientUI/css/",
+                            resources: "extensions/igniteui-angular.js",
+                            ready: function () {
+                                start();
+                                //check if expected scripts are loaded
+                                scripts = $(document).find("head > script");
+                                scripts.each(function () {
+                                    if (this.src.indexOf("Source/ClientUI/js/") > -10) {
+                                        var array = this.src.split("/");
+                                        actualPaths.push(array[array.length - 1]);
+                                    }
+                                });
+                                for (var i = 0; i < expectedScripts.length; i++) {
+                                    ok(actualPaths.contains(expectedScripts[i]), "The loaded scripts should contain: " + expectedScripts[i]);
+                                }
+
+                            }
+                        });
+                    }
+                });
+
+            });
+
+            //testId_5 = "test 5: test load resources on demand with separate initialization ";
+            //test(testId_5, function () {
+
+            //});
+
+            //testId_6 = "test 6: test using chained methods";
+            //test(testId_5, function () {
+
+            //});
+
+        });
+
+    </script>
+    <div style="float: right; width: 400px; overflow: auto; vertical-align: top;">
+        <h1 id="qunit-header">Test results</h1>
+        <h2 id="qunit-banner"></h2>
+        <h2 id="qunit-userAgent"></h2>
+        <ol id="qunit-tests"></ol>
+    </div>
+    <div id="container" style="float: left;">
+    </div>
+</body>
+</html>

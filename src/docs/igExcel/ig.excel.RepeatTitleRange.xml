@@ -1,0 +1,68 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.RepeatTitleRange" version="">
+  <overview>
+    <description><![CDATA[Represents a range of contiguous rows or columns which should be repeated at the top or left or printed pages of the <a href="ig.excel.Worksheet.html">Worksheet</a>.]]></description>
+    <seealsos>
+      <seealso type="ig.excel.PrintOptions" method="columnsToRepeatAtLeft" overloadId="0" />
+      <seealso type="ig.excel.PrintOptions" method="rowsToRepeatAtTop" overloadId="0" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.RepeatTitleRange" isConstructor="true">
+      <description><![CDATA[Creates a new <a href="ig.excel.RepeatTitleRange.html">RepeatTitleRange</a> instance.]]></description>
+      <remarks><![CDATA[<p class="body">
+    The order of the startIndex and endIndex does not matter. In other words, if startIndex is greater 
+    than endIndex, they will be swapped when they are stored.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.RowColumnBase" method="index" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">Occurs when either startIndex or endIndex is less than 0.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="startIndex" type="number" optional="false">The index of the first row or column in the range.</param>
+      <param name="endIndex" type="number" optional="false">The index of the last row or column in the range.</param>
+    </method>
+    <method name="endIndex">
+      <description>Gets the index of the last row or column in the range.</description>
+      <seealsos>
+        <seealso type="ig.excel.RowColumnBase" method="index" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="equals">
+      <description><![CDATA[Determines whether the specified value equals this <a href="ig.excel.RepeatTitleRange.html">RepeatTitleRange</a>.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="obj" type="object" optional="false">The value to test for equality.</param>
+    </method>
+    <method name="getHashCode">
+      <description><![CDATA[Gtes the hash code for the <a href="ig.excel.RepeatTitleRange.html">RepeatTitleRange</a>.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="startIndex">
+      <description>Gets the index of the first row or column in the range.</description>
+      <seealsos>
+        <seealso type="ig.excel.RowColumnBase" method="index" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="toString">
+      <description>Gets the string representation of the range.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">The string representation of the range.</returns>
+    </method>
+  </methods>
+</class>

@@ -1,0 +1,82 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta charset="UTF-8" />
+	<title>Trirand jqGrid performance sample binding to MySQL World database </title>
+<link rel="stylesheet" type="text/css" media="screen" href="themes/redmond/jquery-ui-1.8.2.custom.css" />
+<link rel="stylesheet" type="text/css" media="screen" href="themes/ui.jqgrid.css" />
+<link rel="stylesheet" type="text/css" media="screen" href="themes/ui.multiselect.css" />
+<script src="js/jquery-1.4.2.min.js" type="text/javascript"></script>
+<script src="js/jquery-ui-1.8.2.custom.min.js" type="text/javascript"></script>
+<script src="js/jquery.layout.js" type="text/javascript"></script>
+<script src="js/i18n/grid.locale-en.js" type="text/javascript"></script>
+<script type="text/javascript">
+	$.jgrid.no_legacy_api = true;
+	$.jgrid.useJSON = true;
+</script>
+<script src="js/ui.multiselect.js" type="text/javascript"></script>
+<script src="js/jquery.jqGrid.js" type="text/javascript"></script>
+
+
+	<script type="text/javascript">
+
+		
+		var milliseconds1;
+		
+		function start()
+		{
+			var date1 = new Date(); 
+			milliseconds1 = date1.getTime(); 
+		}
+		
+		function end()
+		{
+			var date2 = new Date(); 
+			var milliseconds2 = date2.getTime(); 
+
+			var difference = milliseconds2 - milliseconds1; 
+			alert(difference); 
+		}
+		
+		jQuery(document).ready(function () {
+
+			$("#grid1").jqGrid({
+				url: '/jqgrid-server.php',
+				viewrecords:true,
+				datatype: 'json',
+				colNames:['Country Code ','Country Name', 'Continent', 'Region','Head of State','GNP','Population', 'Life Expectancy'],
+				colModel: [
+				{ name: "Code", index: "Code", width: 100 },
+				{ name: "Name", index: "Name", width: 80},
+				{ name: "Continent", index: "Continent", width: 150 },
+				{ name: "Region", index: "Region", width: 100 },
+				{ name: "HeadOfState", index: "HeadOfState", width: 100 },
+				{ name: "GNP", index: "GNP", width: 100},
+				{ name: "Population", index: "Population", width: 100},
+				{ name: "LifeExpectancy", index: "LifeExpectancy", width: 100 }
+			],
+			beforeRequest: start,
+			gridComplete: end,
+			rowNum:239,
+			height:800
+			});
+
+			//AJAX loading indicator
+			$("#loading").css('font-family', 'Verdana').css('font-size', '18px').css('color', 'green');
+			$("#loading").ajaxStart(function () {
+				$(this).show();
+			});
+
+			$("#loading").ajaxComplete(function () {
+				$(this).hide();
+			});
+		});
+	</script>
+</head>
+<body>
+<div id="loading"> Loading ... </div>
+<table id="grid1"></table>
+
+</body>
+</html>
+

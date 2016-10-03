@@ -1,0 +1,117 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.FormattedText" version="">
+  <overview>
+    <description>1 つのシェイプで複数の段落と複合型の書式設定を備えたテキストです。</description>
+    <remarks><![CDATA[<p class="body">
+    文字列の書式は、Microsoft Excel と同様の方式で制御されます。Excel では、ユーザーはテキストの一部分を選択し、選択したテキストのさまざまな書式プロパティを設定します。 
+    </p>
+    <p class="body">
+    FormattedText では、<a href="ig.excel.FormattedText.html#methods:getFont.0">FormattedText.getFont</a> または <a href="ig.excel.FormattedText.html#methods:getFont.1">FormattedText.getFont</a> を呼び出すことによってテキストの一部分を「selected」(選択状態) に設定します。その後、返された <a href="ig.excel.FormattedTextFont.html">FormattedTextFont</a> に対して書式のプロパティが設定され、こうしたプロパティはフォントの選択範囲に含まれるすべての文字に設定されます。
+    </p>
+    <p class="body">
+    <a href="ig.excel.FormattedTextFont.html">FormattedTextFont</a> の書式設定プロパティを取得すると、フォントの選択範囲にある最初の文字の書式が返されます。
+    </p>]]></remarks>
+    <seealsos>
+      <seealso type="ig.excel.WorksheetShapeWithText" method="text" overloadId="0" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.FormattedText" isConstructor="true" overloadId="1">
+      <description><![CDATA[<a href="ig.excel.FormattedText.html">FormattedText</a> クラスの新しいインスタンスを作成します。]]></description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">unformattedString は null です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="unformattedString" type="string" optional="false"><![CDATA[このシェイプに表示される文字列です。文字列の各行は、<a href="ig.excel.FormattedText.html#methods:paragraphs.0">FormattedText.paragraphs</a> コレクションの別個の段落に配置されます。]]></param>
+    </method>
+    <method name="clone">
+      <description><![CDATA[このコピーである新しい <a href="ig.excel.FormattedText.html">FormattedText</a> を作成します。]]></description>
+      <remarks><![CDATA[<p class="body">
+    同じ書式付きテキストを複数のシェイプで使用する必要がある場合にはこれを使用します。
+    FormattedText クラスを同時に複数のシェイプの <a href="ig.excel.WorksheetShapeWithText.html#methods:text.0">WorksheetShapeWithText.text</a> として使用することはできません。すでに特定のシェイプのテキストとして使用されている FormattedText を別のシェイプのテキストとして使用する必要がある場合には、その FormattedText のクローンを作成し、そのクローンを当該のシェイプのテキストとして指定してください。
+    </p>
+    <p class="body">
+    FormattedText のクローンは、複製元の FormattedText の設定値をコピーしただけものです。
+    このインスタンスがクローンされて変更されると、クローンは変更されず、これがクローンされた時の状態のままになります。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.FormattedText">この FormattedText をコピーして新規に作成した FormattedText インスタンス。</returns>
+    </method>
+    <method name="getFont" overloadId="0">
+      <description>指定した開始インデックスから文字列の終わりまでの文字列の書式プロパティを制御するフォントを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    開始インデックスが書式化されていない文字列の長さ以上の場合、例外はスローされません。返された <a href="ig.excel.FormattedTextFont.html">FormattedTextFont</a> の書式プロパティのひとつが設定されると後で例外がスローされます。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">startIndex はゼロ未満です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="startIndex" type="number" optional="false">返されるフォント制御の最初の文字のインデックス。</param>
+      <returns returnType="ig.excel.FormattedTextFont">この文字列の末尾部分の書式を決定する FormattedTextFont インスタンス。</returns>
+    </method>
+    <method name="getFont" overloadId="1">
+      <description>指定した文字数の指定した開始インデックスから文字列の書式プロパティを制御するフォントを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    開始インデックスが書式化されていない文字列の長さ以上の場合、例外はスローされません。返された <a href="ig.excel.FormattedTextFont.html">FormattedTextFont</a> の書式プロパティのひとつが設定されると後で例外がスローされます。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">startIndex はゼロ未満です。</exception>
+        <exception name="ig.ArgumentOutOfRangeException">length は 1 より小さいです。ゼロの長さの文字列は書式化されたフォントによって制御できません。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="startIndex" type="number" optional="false">返されるフォント制御の最初の文字のインデックス。</param>
+      <param name="length" type="number" optional="false">返されるフォントによって制御される開始インデックスの後の文字数。</param>
+      <returns returnType="ig.excel.FormattedTextFont">この文字列の一部分の書式を決定する FormattedTextFont インスタンス。</returns>
+    </method>
+    <method name="getFormattingRuns">
+      <description>文字列の最初文字に開始する同様な書式設定の接続ブロックを表す書式設定ランのコレクションを取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="paragraphs" overloadId="0">
+      <description>書式付きテキストの段落を取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="paragraphs" overloadId="1">
+      <description>0 から始まるインデックスを指定して段落を取得します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">index が 0 未満、またはコレクションに含まれる段落数以上の値です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">取得する段落の 0 から始まるインデックス。</param>
+      <returns returnType="ig.excel.FormattedTextParagraph"><![CDATA[指定されたインデックスにある段落を表す <a href="ig.excel.FormattedTextParagraph.html">FormattedTextParagraph</a>。]]></returns>
+    </method>
+    <method name="toString">
+      <description><![CDATA[<a href="ig.excel.FormattedText.html">FormattedText</a> を表す文字列を返します。この文字列は書式設定のない文字列です。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">この FormattedText を表す文字列です。</returns>
+    </method>
+    <method name="verticalAlignment" overloadId="0">
+      <description>親シェイプ内における書式付きテキストの垂直方向の配置を取得します。</description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[指定した値が <a href="ig.excel.VerticalTextAlignment.html">VerticalTextAlignment</a> 列挙体に定義されていません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="verticalAlignment" overloadId="1">
+      <description>親シェイプ内における書式付きテキストの垂直方向の配置を設定します。</description>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[指定した値が <a href="ig.excel.VerticalTextAlignment.html">VerticalTextAlignment</a> 列挙体に定義されていません。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.VerticalTextAlignment" optional="false">
+      </param>
+    </method>
+  </methods>
+</class>

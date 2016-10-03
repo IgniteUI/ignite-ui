@@ -1,0 +1,196 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <link type="text/css" href="../../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
+	
+    <script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery/dist/jquery.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.js"></script>
+	
+    <script type="text/javascript" src="carData.js"></script>
+    <script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+    <!--The control source is instrumented and used by the Istnabul to generated code coverage. 
+	To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instr'. -->
+    <!--<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.datasource.js"></script>
+    <script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.olapflatdatasource.js"></script>-->
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.datasource.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.olapflatdatasource.js"></script>
+    <style>
+        body {
+            font-size: 0.90em;
+        }
+    </style>
+    <!-- unit tests -->
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+            var sumAggregator = function (propName, precision) {
+                return $.ig.OlapUtilities.prototype.sumAggregator(propName, precision);
+            }
+			
+			var avgAggregator = function(propName, precision) {
+				return $.ig.OlapUtilities.prototype.avgAggregator(propName, precision);
+			}
+
+            var dataSourceOptions = {
+                dataSource: carData,
+                rows: "[SalesPerson].[Seller]",
+                columns: "[VehicleModel].[Vehicle]",
+                measures: "[Measures].[Units]",
+
+                metadata: {
+                    cube: {
+                        name: "CubeName",
+                        caption: "Cars Data",
+
+                        measuresDimension: {
+                            caption: "Measures Node",
+                            measures: [
+                                { caption: "Units (Sum)", name: "Units", aggregator: sumAggregator("Units") },
+								{ caption: "Interest (Avg)", name: "Interest", aggregator: avgAggregator("Interest") },
+                            ]
+                        },
+
+                        dimensions: [
+                            {
+                                caption: "Vehicle Model", name: "VehicleModel",
+                                hierarchies: [
+                                    {
+                                        caption: "Vehicle",
+                                        name: "Vehicle",
+                                        levels: [
+								        	{ name: "AllCars", caption: "All Cars", memberProvider: function (item) { return "All Cars"; } },
+								        	{ name: "Brands", caption: "Brands", memberProvider: function (item) { return item.Vehicle.Brand; } },
+								        	{ name: "Models", caption: "Models", memberProvider: function (item) { return item.Vehicle.Model; } }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                caption: "Sales Person", name: "SalesPerson",
+                                hierarchies: [
+                                    {
+                                        caption: "Seller",
+                                        name: "Seller",
+                                        levels: [
+                                            { name: "AllCars", caption: "All Cars", memberProvider: function (item) { return "All Cars"; } },
+                                            { name: "Sellers", caption: "Sellers", memberProvider: function (item) { return item.Seller; } }
+                                        ]
+                                    },
+                                ]
+                            }
+                        ]
+                    }
+                }
+            };
+            
+            // start tests
+            module('ig.FlatDataSource aggregators');
+            var testId1 = '1. test cell values calculations in the result';
+            test(testId1, function () {
+                expect(96);
+                stop();
+
+                var dataSource = new $.ig.OlapFlatDataSource(dataSourceOptions);
+                var promise = dataSource.initialize();
+
+                promise.done(function (metadataTree) {
+                    var r = dataSource.result();
+
+                    dataSource.expandTupleMember("Axis0", 0, 0);
+                    dataSource.expandTupleMember("Axis1", 0, 0);
+
+                    dataSource.update()
+                        .done(function (result) {
+                            var i;
+                            var count = result.axes().item(0).tuples().count();
+                            for (i = 1; i < count; i++) {
+                                dataSource.expandTupleMember("Axis0", i, 0);
+
+                                dataSource.update()
+                                    .done(function (result) {
+                                        if (i == count - 1) {
+                                            var j;
+                                            for (j = 0; j < result.cells().count(); j++) {
+                                                var cell = result.cells().item(j);
+                                                var cellValue = cell.properties().item("Value");
+                                                equal(cellValue, sumCellValues[j].value, "Incorrect value for cell index:" + j + ", value:" + cellValue + ", cellOrdinal:" + cell.cellOrdinal());
+                                                equal(cell.cellOrdinal(), sumCellValues[j].cellOrdinal, "Incorrect ordinal for cell index=" + j + ", value:" + cellValue + ", cellOrdinal:" + cell.cellOrdinal());
+                                            }
+                                            start();
+                                        }
+                                    })
+                                    .fail(function (result) {
+                                        ok(false, "The update should not fail");
+                                        start();
+                                    });
+                            }
+
+
+                        })
+                        .fail(function (result) {
+                            ok(false, "The update should not fail");
+                            start();
+                        });
+                })
+                .fail(function (metadataTree) {
+                    ok(false, "The initialization should not fail");
+                    start();
+                });
+            });
+
+            var testId2 = '2. test cell values average calculations in the result';
+            test(testId2, function () {
+                expect(14);
+                stop();
+
+                dataSourceOptions.measures = "[Measures].[Interest]";
+                var dataSource = new $.ig.OlapFlatDataSource(dataSourceOptions);
+                var promise = dataSource.initialize();
+
+                promise.done(function (metadataTree) {
+                    var r = dataSource.result();
+
+                    // expand rows axis only
+                    dataSource.expandTupleMember("Axis1", 0, 0);
+
+                    dataSource.update()
+                        .done(function (result) {
+							// verify cell values against values stored in avgCellValues object
+                            var j;
+                            for (j = 0; j < result.cells().count(); j++) {
+                                var cell = result.cells().item(j);
+                                var cellValue = cell.properties().item("Value");
+                                equal(cellValue, avgCellValues[j].value, "Incorrect value for cell index:" + j + ", value:" + cellValue + ", cellOrdinal:" + cell.cellOrdinal());
+                                equal(cell.cellOrdinal(), avgCellValues[j].cellOrdinal, "Incorrect ordinal for cell index=" + j + ", value:" + cellValue + ", cellOrdinal:" + cell.cellOrdinal());
+                            }
+							start();
+                        })
+                        .fail(function (result) {
+                            ok(false, "The update should not fail");
+                            start();
+                        });
+                })
+                .fail(function (metadataTree) {
+                    ok(false, "The initialization should not fail");
+                    start();
+                });
+            });
+        });
+        //
+        QUnit.log = function (result, message) {
+            if (window.console && window.console.log) {
+                window.console.log(result + ' :: ' + message);
+            }
+        };
+    </script>
+</head>
+<body>
+    <div>
+        <h1 id="qunit-header">Test results</h1>
+        <h2 id="qunit-banner"></h2>
+        <h2 id="qunit-userAgent"></h2>
+        <ol id="qunit-tests">
+        </ol>
+    </div>
+</body>
+</html>

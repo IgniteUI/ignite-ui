@@ -1,0 +1,366 @@
+.ui-ightmleditor-content 
+{
+	padding: 0 7px 0 5px;
+	position: relative;
+}
+.ui-ightmleditor-content iframe
+{
+	background-color: white;
+	background-image: none;	
+	border-width: 1px;
+	
+	display:block;
+	width:100%;
+	position:relative;
+	margin: 0;
+}
+.ui-ightmleditor-content textarea 
+{
+	resize: none;
+	box-sizing: border-box;
+	border-width: 1px;
+	display:none;
+	width: 100%;
+	overflow: auto;
+	overflow-x: auto;
+	overflow-y: auto;
+}
+.ui-ightmleditor-content > div
+{
+	background-color: white;
+	margin: 5px;
+	padding: 5px;
+	border-top-width:	2px;
+	border-right-width:	2px;
+	border-bottom-width:	2px;
+	border-left-width:	2px;
+	border-top-color:	#333333;
+	border-right-color:	#333333;
+	border-bottom-color:	#333333;
+	border-left-color:	#333333;
+	border-top-style:	inset;
+	border-left-style:	inset;
+	overflow: auto;
+}
+
+.ui-ightmleditor .ui-igtoolbars-holder {
+	padding:5px 5px 1px 5px;
+    display:inline-table;
+    border-spacing: 0.3em;
+}
+
+.ui-ightmleditor-toolbar
+{
+	margin: 5px 5px 0;
+}
+.ui-ightmleditor .ui-igtoolbar .ui-button {
+	width:18px;
+	height:18px;
+}
+      
+.ui-ightmleditor .ui-igtoolbar .ui-igcombo 
+{
+    vertical-align:middle;
+}  
+
+/* Buttons START*/
+
+	.ui-ightmleditor .ui-button-text{
+		padding-bottom	: 2px;
+		padding-left	: 6px;
+		padding-right	: 6px;
+		padding-top		: 2px;
+	}
+
+	.ui-ightmleditor .ui-button-icon-only .ui-button-text, 
+	.ui-ightmleditor .ui-button-icons-only .ui-button-text {
+		padding:0;
+	}
+	
+.ui-igbutton .ui-igbutton-bold 
+{
+	background-image: url(images/igHtmlEditor/text_bold.png);
+}
+
+.ui-igbutton .ui-igbutton-italic 
+{
+	background-image: url(images/igHtmlEditor/text_italic.png);
+}
+
+.ui-igbutton .ui-igbutton-underline 
+{
+	background-image: url(images/igHtmlEditor/text_underline.png);
+}
+
+.ui-igbutton .ui-igbutton-justifyleft 
+{
+	background-image: url(images/igHtmlEditor/text_align_left.png);
+}
+
+.ui-igbutton .ui-igbutton-justifycenter
+{
+	background-image: url(images/igHtmlEditor/text_align_center.png);
+}
+
+.ui-igbutton .ui-igbutton-justifyright
+{
+	background-image: url(images/igHtmlEditor/text_align_right.png);
+}
+
+.ui-igbutton .ui-igbutton-justifyfull 
+{
+	background-image: url(images/igHtmlEditor/text_align_justify.png);
+}
+.ui-igbutton .ui-igbutton-strikethrough
+{
+	background-image: url(images/igHtmlEditor/text_strikethrough.png);
+}
+
+.ui-igbutton .ui-igbutton-orderedlist
+{
+	background-image: url(images/igHtmlEditor/text_list_numbers.png);
+}
+
+.ui-igbutton .ui-igbutton-unorderedlist
+{
+	background-image: url(images/igHtmlEditor/text_list_bullets.png);
+}
+
+.ui-igbutton .ui-igbutton-horizontalrule
+{
+	background-image: url(images/igHtmlEditor/text_horizontalrule.png);
+}
+
+.ui-igbutton .ui-igbutton-viewsource
+{
+	background-image: url(images/igHtmlEditor/html_go.png);
+}
+
+.ui-igbutton .ui-igbutton-addimage
+{
+	background-image: url(images/igHtmlEditor/image_add.png);
+}
+
+.ui-igbutton .ui-igbutton-indent
+{
+	background-image: url(images/igHtmlEditor/text_indent.png);
+}
+
+.ui-igbutton .ui-igbutton-removeindent
+{
+	background-image: url(images/igHtmlEditor/text_indent_remove.png);
+}
+
+.ui-igbutton .ui-igbutton-link
+{
+	background-image: url(images/igHtmlEditor/link.png);
+}
+.ui-igbutton .ui-igbutton-unlink
+{
+	background-image: url(images/igHtmlEditor/link_break.png);
+}
+
+.ui-igbutton .ui-igbutton-addlink
+{
+	background-image: url(images/igHtmlEditor/link_add.png);
+}
+
+.ui-igbutton .ui-igbutton-table
+{
+	background-image: url(images/igHtmlEditor/table.png);
+}
+
+.ui-igbutton .ui-igbutton-addrow
+{
+	background-image: url(images/igHtmlEditor/table_row_insert.png);
+}
+
+.ui-igbutton .ui-igbutton-removerow
+{
+	background-image: url(images/igHtmlEditor/table_row_delete.png);
+}
+
+.ui-igbutton .ui-igbutton-addcolumn
+{
+	background-image: url(images/igHtmlEditor/table-insert-column-icon.png);
+}
+
+.ui-igbutton .ui-igbutton-removecolumn
+{
+	background-image: url(images/igHtmlEditor/table-delete-column-icon.png);
+}
+
+.ui-igbutton .ui-igbutton-cut
+{
+	background-image: url(images/igHtmlEditor/cut.png);
+}
+
+.ui-igbutton .ui-igbutton-copy
+{
+	background-image: url(images/igHtmlEditor/page_copy.png);
+}
+
+.ui-igbutton .ui-igbutton-paste
+{
+	background-image: url(images/igHtmlEditor/page_paste.png);
+}
+
+.ui-igbutton .ui-igbutton-all-caps
+{
+	background-image: url(images/igHtmlEditor/text_allcaps.png);
+}
+/* END */
+
+/* igTablePropertiesDialog START */
+.ui-igTablePropertiesDialog-fields
+{
+	list-style: none outside none;
+	margin: 3px 15px;
+	padding: 0;
+}
+
+.ui-igTablePropertiesDialog-fields li
+{
+	width: 50%;
+	float: left;
+	padding-bottom: 4px;
+}
+
+.ui-igTablePropertiesDialog-fields label
+{
+	display: block;
+	font-weight: bold;
+	padding-bottom: 2px;
+}
+/* END */
+
+/* igPathFinder CSS*/
+.ui-igPathFinder
+{
+	margin: 5px;
+	font-size:0.75em;
+}
+	.ui-igPathFinder .ui-button
+	{
+		
+		padding:0;
+		margin:0;
+	}
+.ui-igPathFinder ul
+{
+	padding: 0;
+	margin: 0;
+	list-style: none;
+	width: 100%;
+}
+.ui-igPathFinder li
+{
+	padding: 0 3px;
+	float: left;
+	margin: 0 2px;
+	cursor: pointer;
+}
+
+/* END */
+
+/* DIALOGS */
+.ui-ightmleditor-dialog{
+}
+	.ui-ightmleditor-dialog .ui-igdialog-content {
+		padding:1em;
+	}
+	.ui-ightmleditor-dialog .layoutList label{
+		display: inline-block;
+		line-height: 0.8em;
+		vertical-align: top;
+	}
+	
+	.ui-ightmleditor-dialog .layoutList{
+		margin: 0;
+		padding: 0;
+	}
+		.ui-ightmleditor-dialog .layoutList li{
+			list-style: none;
+			padding: 5px;
+			margin: 0;
+			display:block;
+		}
+		
+	.ui-ightmleditor-dialog .layoutList input{
+		display:inline-block;
+		width:100%;
+		margin-bottom:0.5em;
+	}
+	
+	.ui-ightmleditor-dialog .layoutList select{
+		display:block;
+		width:100%;
+		margin-bottom:0.5em;
+	}
+	
+	
+	
+/* igImageProperties Dialog*/
+.ui-igimagepropertiesdialog label
+{
+	line-height: 1.91em;
+	padding-right: 3px;
+	vertical-align: middle;
+}
+.ui-igimagepropertiesdialog-size-lbls
+{
+	float: left;
+	width: 20%;
+}
+.image-dialog div
+{
+	padding-bottom: 7px;
+}
+.ui-igimagepropertiesdialog-aspect-ratio
+{
+	left: 142px;
+	position: absolute;
+	top: 123px;
+}
+.ui-igimagepropertiesdialog-form
+{
+	position:relative;
+	padding: 5px;
+}
+.ui-igimagepropertiesdialog-form label
+{
+	display: block;
+}
+.ui-igimagepropertiesdialog-form-input
+{
+	width: 228px;
+}
+#imagePreview
+{
+	text-align: center;
+}
+#imageSrc
+{
+	width: 239px;
+}
+/* END */
+
+/* igTableProprties Dialog */
+.ui-igtablepropertiesdialog-cols-rows-num
+{
+	float: left;
+}
+
+.ui-igtablepropertiesdialog-cols-rows-num input
+{
+	width: 44px;
+}
+
+.ui-igtablepropertiesdialog-sample-table td 
+{
+	height: 10px;
+	width: 10px;
+	cursor: pointer;
+	background-color: white;
+}
+/* END */

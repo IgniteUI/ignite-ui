@@ -1,0 +1,329 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<widget name="ui.igChartLegend" version="16.1.20161.156">
+  <overview>
+    <description><![CDATA[
+                <p>igChartLegend コントロールは、シリーズの名前またはチャート プロット エリアで表現されるその要素を表示する jQuery UI ウィジェットです。この API のクラス、オプション、イベント、メソッド、およびテーマの詳細は、上記の関連するタブの下に表示されます。</p>
+        <p>次のコード スニペットは igChartLegend コントロールの初期化方法を示しています。</p>
+        igChartLegend コントロールに必要なスクリプトおよびテーマの参照方法についての詳細は、
+        <a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Ignite UI での JavaScript リソースの使用</a>および <a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Ignite UI のスタイルとテーマの設定</a>をお読みください。<p></p>
+      ]]></description>
+    <screenshot src="images/igChartLegend.jpg" />
+    <codeSamples><![CDATA[
+<!doctype html>
+<html>
+<head>
+    <title>Ignite UI igChartLegend</title>
+    <!-- Infragistics Combined CSS -->
+    <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+    <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Combined Scripts -->
+    <script src="js/infragistics.core.js" type="text/javascript"></script>
+	  <script src="js/infragistics.dv.js" type="text/javascript"></script>
+
+    <script type="text/javascript">
+        $(function () {
+            var data = [
+                  { "DateString": "1/2/2010", "Open": 1000, "High": 1019.75, "Low": 967.75, "Close": 995 },
+                  { "DateString": "1/2/2010", "Open": 995, "High": 1016.75, "Low": 975, "Close": 1004 },
+                  { "DateString": "1/2/2010", "Open": 925.5, "High": 1000.25, "Low": 912.75, "Close": 999.25 },
+                  { "DateString": "1/2/2010", "Open": 940.25, "High": 1040.25, "Low": 920.75, "Close": 975.25 },
+                  { "DateString": "1/2/2010", "Open": 1020.5, "High": 1060.25, "Low": 999.75, "Close": 1050.25 }
+              ];
+
+            $("#chart").igDataChart({
+                width: "500px",
+                height: "250px",
+                dataSource: data,
+                axes: [{
+                    name: "xAxis",
+                    type: "categoryX",
+                    label: "Label",
+                    labelVisibility: "collapsed"
+                }, {
+                    name: "yAxis",
+                    type: "numericY",
+                    labelVisibility: "collapsed"
+                }],
+                series: [{
+                    name: "series",
+                    dataSource: data,
+                    title: "Price Series",
+                    type: "financial",
+                    xAxis: "xAxis",
+                    yAxis: "yAxis",
+                    openMemberPath: "Open",
+                    highMemberPath: "High",
+                    lowMemberPath: "Low",
+                    closeMemberPath: "Close",
+                    trendLineBrush: "rgba(68, 172, 214, .8)",
+                    trendLineType: "exponentialAverage",
+                    legend: {
+                        element: "legend"
+                    }
+                }],
+                horizontalZoomable: true,
+                verticalZoomable: true,
+                windowResponse: "immediate"
+            });
+        });
+    </script>
+</head>
+<body>
+    <table>
+        <tr>
+            <td>
+                <div id="chart"></div>
+            </td>
+            <td>
+                <div id="legend"></div>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>
+	]]></codeSamples>
+    <relatedSamples>
+      <link title="凡例の共有" src="http://jp.igniteui.com/data-chart/bar-and-column-series" />
+    </relatedSamples>
+    <relatedTopics>
+      <link title="igDataChart 概要" src="http://jp.igniteui.com/help/igdatachart-overview" />
+      <link title="igPieChart 概要" src="http://jp.igniteui.com/help/igpiechart-overview" />
+      <link title="構成可能な視覚要素 (igDataChart)" src="http://jp.igniteui.com/help/igdatachart-visual-elements" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.dv.core.js</dependency>
+    <dependency>infragistics.chart_funnelchart.js</dependency>
+  </dependencies>
+  <options>
+    <option name="height" type="enumeration" defValue="null">
+      <choices>
+      </choices>
+      <description>凡例の高さ。ピクセル、文字列 (px)、またはパーセンテージ (%) で数字として設定できます。</description>
+      <codeSamples><![CDATA[
+// Initialize
+$(".selector").igChartLegend({
+    height: "100px"
+});
+        
+// Get
+var height = $(".selector").igChartLegend("option", "height");
+        
+// Set
+$(".selector").igChartLegend("option", "height", "100px");
+	  ]]></codeSamples>
+    </option>
+    <option name="theme" type="string" defValue="c">
+      <description>このウィジェットをスタイルするために使用される見本。</description>
+      <codeSamples><![CDATA[
+// Initialize
+$(".selector").igChartLegend({
+    theme: "metro"
+});
+  
+// Get
+var theme = $(".selector").igChartLegend("option", "theme");
+      ]]></codeSamples>
+    </option>
+    <option name="type" type="enumeration" defValue="legend">
+      <choices>
+        <choice name="item" type="string">
+          <description>凡例を項目の凡例として指定します。igPieChart コントロール内の各パイに対して凡例の項目を表示します。</description>
+        </choice>
+        <choice name="legend" type="string">
+          <description>凡例を凡例として指定します。これは、igDataChart コントロールのすべてのタイプのシリーズによってサポートされます。</description>
+        </choice>
+        <choice name="scale" type="string">
+          <description>凡例をスケール項目の凡例として指定します。バブル シリーズの色/サイズ スケールを表示します。</description>
+        </choice>
+      </choices>
+      <description>凡例のタイプ。</description>
+      <codeSamples><![CDATA[
+// Initialize
+$(".selector").igChartLegend({
+    type: "item"
+});
+        
+// Get
+var type = $(".selector").igChartLegend("option", "type");
+        
+// Set
+$(".selector").igChartLegend("option", "type", "item");
+	  ]]></codeSamples>
+    </option>
+    <option name="width" type="enumeration" defValue="null">
+      <choices>
+      </choices>
+      <description>凡例の幅。ピクセル、文字列 (px)、またはパーセンテージ (%) で数字として設定できます。</description>
+      <codeSamples><![CDATA[
+// Initialize
+$(".selector").igChartLegend({
+    width: "250px"
+});
+        
+// Get
+var width = $(".selector").igChartLegend("option", "width");
+        
+// Set
+$(".selector").igChartLegend("option", "width", "250px");
+	  ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="legendItemMouseEnter" cancel="false">
+      <description>マウス ポインターがこの凡例の要素に入ったときに発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			現在の凡例オブジェクトへの参照を取得するには ui.legend を使用します。<![CDATA[<br/>]]>			チャート オーナー オブジェクトへの参照を取得するには ui.chart を使用します。<![CDATA[<br/>]]>			現在のシリーズ オーナー オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			凡例の項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ オーナー  ブラシを取得するには ui.actualSeriesBrush を使用します。<![CDATA[<br/>]]>			イベントに関連するチャート項目への参照を取得するために ui.item を使用します。</description>
+      <codeSamples><![CDATA[
+// Delegate
+$(document).delegate(".selector", "igchartlegendlegenditemmouseenter", function (evt, ui) {
+    // Get reference to the current legend object.
+    ui.legend;
+    
+    // Get reference to the chart owner object.
+    ui.chart;
+    
+    // Get reference to tge current series owner object.
+    ui.series;
+    
+    // Get legend item brush.
+    ui.actualItemBrush;
+    
+    // Get series owner brush.
+    ui.actualSeriesBrush;
+});
+ 
+// Initialize
+$(".selector").igChartLegend({
+    legendItemMouseEnter: function (evt, ui) {
+
+    }
+});
+      ]]></codeSamples>
+    </event>
+    <event name="legendItemMouseLeave" cancel="false">
+      <description>マウス ポインターがこの凡例の要素から出たときに発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			現在の凡例オブジェクトへの参照を取得するには ui.legend を使用します。<![CDATA[<br/>]]>			チャート オーナー オブジェクトへの参照を取得するには ui.chart を使用します。<![CDATA[<br/>]]>			現在のシリーズ オーナー オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			凡例の項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ オーナー  ブラシを取得するには ui.actualSeriesBrush を使用します。<![CDATA[<br/>]]>			イベントに関連するチャート項目への参照を取得するために ui.item を使用します。</description>
+      <codeSamples><![CDATA[
+// Delegate
+$(document).delegate(".selector", "igchartlegendlegenditemmouseleave", function (evt, ui) {
+    // Get reference to the current legend object.
+    ui.legend;
+    
+    // Get reference to the chart owner object.
+    ui.chart;
+    
+    // Get reference to tge current series owner object.
+    ui.series;
+    
+    // Get legend item brush.
+    ui.actualItemBrush;
+    
+    // Get series owner brush.
+    ui.actualSeriesBrush;
+});
+ 
+// Initialize
+$(".selector").igChartLegend({
+    legendItemMouseLeave: function (evt, ui) {
+
+    }
+});
+      ]]></codeSamples>
+    </event>
+    <event name="legendItemMouseLeftButtonDown" cancel="false">
+      <description>マウス ポインターがこの凡例の要素の上にある間に左のマウス ボタンが押されると発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			現在の凡例オブジェクトへの参照を取得するには ui.legend を使用します。<![CDATA[<br/>]]>			チャート オーナー オブジェクトへの参照を取得するには ui.chart を使用します。<![CDATA[<br/>]]>			現在のシリーズ オーナー オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			凡例の項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ オーナー  ブラシを取得するには ui.actualSeriesBrush を使用します。<![CDATA[<br/>]]>			イベントに関連するチャート項目への参照を取得するために ui.item を使用します。</description>
+      <codeSamples><![CDATA[
+// Delegate
+$(document).delegate(".selector", "igchartlegendlegenditemmouseleftbuttondown", function (evt, ui) {
+    // Get reference to the current legend object.
+    ui.legend;
+    
+    // Get reference to the chart owner object.
+    ui.chart;
+    
+    // Get reference to tge current series owner object.
+    ui.series;
+    
+    // Get legend item brush.
+    ui.actualItemBrush;
+    
+    // Get series owner brush.
+    ui.actualSeriesBrush;
+});
+ 
+// Initialize
+$(".selector").igChartLegend({
+    legendItemMouseLeftButtonDown: function (evt, ui) {
+
+    }
+});
+      ]]></codeSamples>
+    </event>
+    <event name="legendItemMouseLeftButtonUp" cancel="false">
+      <description>マウス ポインターがこの凡例の要素の上にある間に左のマウス ボタンが離されると発生します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			現在の凡例オブジェクトへの参照を取得するには ui.legend を使用します。<![CDATA[<br/>]]>			チャート オーナー オブジェクトへの参照を取得するには ui.chart を使用します。<![CDATA[<br/>]]>			現在のシリーズ オーナー オブジェクトへの参照を取得するには ui.series を使用します。<![CDATA[<br/>]]>			凡例の項目ブラシを取得するには ui.actualItemBrush を使用します。<![CDATA[<br/>]]>			シリーズ オーナー  ブラシを取得するには ui.actualSeriesBrush を使用します。<![CDATA[<br/>]]>			イベントに関連するチャート項目への参照を取得するために ui.item を使用します。</description>
+      <codeSamples><![CDATA[
+// Delegate
+$(document).delegate(".selector", "igchartlegendlegenditemmouseleftbuttonup", function (evt, ui) {
+    // Get reference to the current legend object.
+    ui.legend;
+    
+    // Get reference to the chart owner object.
+    ui.chart;
+    
+    // Get reference to tge current series owner object.
+    ui.series;
+    
+    // Get legend item brush.
+    ui.actualItemBrush;
+    
+    // Get series owner brush.
+    ui.actualSeriesBrush;
+});
+ 
+// Initialize
+$(".selector").igChartLegend({
+    legendItemMouseLeftButtonUp: function (evt, ui) {
+
+    }
+});
+      ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="legend" value="ui-corner-all ui-widget-content ui-chart-legend">親要素に適用されるクラス。</class>
+    <class name="legendItem" value="ui-chart-legend-item">凡例項目の tr 要素に適用されるクラス。</class>
+    <class name="legendItemBadge" value="ui-chart-legend-item-badge">凡例項目印の td 要素に適用されるクラス。</class>
+    <class name="legendItemsList" value="ui-chart-legend-items-list">凡例項目の table 要素に適用されるクラス。</class>
+    <class name="legendItemText" value="ui-chart-legend-item-text">凡例項目印の td 要素に適用されるクラス。</class>
+  </classes>
+  <methods>
+    <method name="destroy">
+      <description>ウィジェットを破棄します。</description>
+      <codeSamples><![CDATA[
+	  $(".selector").igChartLegend("destroy");
+	  ]]></codeSamples>
+    </method>
+    <method name="exportVisualData">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="id">
+      <description>凡例を含む DOM 要素の ID を返します。</description>
+      <codeSamples><![CDATA[
+	  var parentDivId = $(".selector").igChartLegend("id");
+	  ]]></codeSamples>
+      <returns returnType="string">				.</returns>
+    </method>
+    <method name="widget">
+      <description>凡例を含む要素を返します。</description>
+      <codeSamples><![CDATA[ var parentDiv = $(".selector").igChartLegend("widget"); ]]></codeSamples>
+    </method>
+  </methods>
+</widget>

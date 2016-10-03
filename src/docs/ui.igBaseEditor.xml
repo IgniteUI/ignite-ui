@@ -1,0 +1,202 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<widget name="ui.igBaseEditor" version="16.2.20162.105">
+  <overview>
+    <description>
+    </description>
+    <screenshot src="" />
+    <codeSamples><![CDATA[  ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>jquery.ui-1.9.0.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.ui.popover.js</dependency>
+    <dependency>infragistics.ui.notifier.js</dependency>
+  </dependencies>
+  <options>
+    <option name="allowNullValue" type="bool" defValue="false">
+      <description>Gets/Sets ability to prevent null value.<![CDATA[<br/>]]>				If that option is false, and editor has no value, then value is set to an empty string.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="disabled" type="bool" defValue="false">
+      <description>Gets/Sets the disabled attribute.Does not allow editing. Disables all the buttons and iteracitons applied. On submit the current value is not sent into the request.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="height" type="enumeration" defValue="null">
+      <choices>
+        <type name="string">
+          <description>The height can be set in pixels (px) and percentage (%).</description>
+        </type>
+        <type name="number">
+          <description>The height can be set as a number in pixels.</description>
+        </type>
+        <choice name="null" type="object">
+          <description>will fit the editor inside its parent container, if no other heights are defined.</description>
+        </choice>
+      </choices>
+      <description>Gets/Sets how the height of the control can be set.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="inputName" type="string" defValue="null">
+      <description>Sets the name attribute of the value input. This input is used to sent the value to the server. In case the target element is input and it has name attribute, but the developer has set the inputName option, so this option overwrites the value input and removes the attribute from the element.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="nullValue" type="enumeration" defValue="null">
+      <choices>
+      </choices>
+      <description>Gets/Sets the representation of null value. In case of default the value for the input is set to null, which makes the input to hold an empty string.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="readOnly" type="bool" defValue="false">
+      <description>Gets/Sets the readonly attribute. Does not allow editing. Disables all the buttons and iteracitons applied. On submit the current value is sent into the request.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="tabIndex" type="number" defValue="null">
+      <description>Gets/Sets value in tabIndex for editor.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="validatorOptions" type="object" defValue="null">
+      <description>Gets/Sets options supported by the igValidator widget.<![CDATA[<br/>]]>				Note: Validation rules of igValidator, such as min and max value/length are applied separately triggering errors,<![CDATA[<br/>]]>				while similar options of the editor work to prevent wrong values from being entered.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="value" type="object" defValue="null">
+      <description>Gets/Sets value in editor. The effect of setting/getting that option depends on type of editor and on dataMode options for every type of editor.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="width" type="enumeration" defValue="null">
+      <choices>
+        <type name="string">
+          <description>The widget width can be set in pixels (px) and percentage (%).</description>
+        </type>
+        <type name="number">
+          <description>The widget width can be set as a number in pixels.</description>
+        </type>
+        <choice name="null" type="object">
+          <description>will stretch to fit data, if no other widths are defined.</description>
+        </choice>
+      </choices>
+      <description>Gets/Sets how the width of the control can be set.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="blur" cancel="false">
+      <description>Event which is raised when input field of editor loses focus.<![CDATA[<br/>]]>				Function takes argument evt.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="focus" cancel="false">
+      <description>Event which is raised when input field of editor gets focus.<![CDATA[<br/>]]>				Function takes argument evt.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="mousedown" cancel="false">
+      <description>Event which is raised on mousedown at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.elementType to obtain type of html element under mouse, such as field, button, spinUpper, spinLower or item#.<![CDATA[<br/>]]>				Use ui.id and ui.elementType to obtain flag which represents html element under mouse.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="mousemove" cancel="false">
+      <description>Event which is raised on mousemove at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.elementType to obtain type of html element under mouse, such as field, button, spinUpper, spinLower or item#.<![CDATA[<br/>]]>				Use ui.id and ui.elementType to obtain flag which represents html element under mouse.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="mouseout" cancel="false">
+      <description>Event which is raised on mouseleave at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.elementType to obtain type of html element under mouse, such as field, button, spinUpper, spinLower or item#.<![CDATA[<br/>]]>				Use ui.id and ui.elementType to obtain flag which represents html element under mouse.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="mouseover" cancel="false">
+      <description>Event which is raised on mouseover at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.elementType to obtain type of html element under mouse, such as field, button, spinUpper, spinLower or item#.<![CDATA[<br/>]]>				Use ui.id and ui.elementType to obtain flag which represents html element under mouse.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="mouseup" cancel="false">
+      <description>Event which is raised on mouseup at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.elementType to obtain type of html element under mouse, such as field, button, spinUpper, spinLower or item#.<![CDATA[<br/>]]>				Use ui.id and ui.elementType to obtain flag which represents html element under mouse.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="rendered" cancel="false">
+      <description>Event which is raised after rendering of the editor completes.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the editor performing rendering.<![CDATA[<br/>]]>				Use ui.element to get a reference to the editor element.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="rendering" cancel="false">
+      <description>Event which is raised before rendering of the editor completes.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the editor performing rendering.<![CDATA[<br/>]]>				Use ui.element to get a reference to the editor element.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="valueChanged" cancel="false">
+      <description>Event which is raised after value in editor was changed. It can be raised on lost focus or on spin events.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.newValue to obtain the new value.<![CDATA[<br/>]]>				Use ui.originalValue to obtain the original value.<![CDATA[<br/>]]>				Use ui.editorInput to obtain reference to the editor input.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+    <event name="valueChanging" cancel="true">
+      <description>Event which is raised before value in editor was changed.<![CDATA[<br/>]]>				Return false in order to cancel change.<![CDATA[<br/>]]>				It can be raised on lost focus or on spin events.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.newValue to obtain the new value.<![CDATA[<br/>]]>				Use ui.oldValue to obtain the old value.<![CDATA[<br/>]]>				Use ui.editorInput to obtain reference to the editor input.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="active" value="ui-state-active">Class applied to the top element when editor is active. Default value is 'ui-state-active'.</class>
+    <class name="container" value="ui-igedit ui-igedit-container ui-widget ui-corner-all ui-state-default">Class applied to the top element when editor is rendered in container. Default value is 'ui-igedit ui-igedit-container ui-widget ui-corner-all ui-state-default'.</class>
+    <class name="disabled" value="ui-state-disabled">Classes applied to the editing element in disabled state. Default value is 'ui-igedit-disabled ui-state-disabled'.</class>
+    <class name="editor" value="ui-igedit-input">Class applied to the main/top element. Default value is 'ui-igedit-input'.</class>
+    <class name="focus" value="ui-state-focus">Class applied to the top element when editor is on focus. Default value is 'ui-state-focus'.</class>
+    <class name="hover" value="ui-state-hover">Class applied to the top element when editor is hovered. Default value is 'ui-state-hover'.</class>
+  </classes>
+  <methods>
+    <method name="destroy">
+      <description>Destructor of the widget.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="editorContainer">
+      <description>Gets reference to jquery object which is used as top/outer element of igEditor.<![CDATA[<br/>]]>returnType="$" The container editor element.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="field">
+      <description>Gets the visual editor element.<![CDATA[<br/>]]>returnType="$" The visual editor element.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="hasFocus">
+      <description>Checks if editor has focus.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="bool">				Returns if the editor is focused or not.</returns>
+    </method>
+    <method name="hide">
+      <description>Hides editor.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="inputName">
+      <description>Gets/Sets name attribute applied to the editor element.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="newValue" type="string" optional="true">				The new input name.</param>
+      <returns returnType="string">				Current input name.</returns>
+    </method>
+    <method name="isValid">
+      <description>Checks if value in editor is valid. Note: This function will not trigger automatic notifications.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="bool">				Whether editor value is valid or not.</returns>
+    </method>
+    <method name="setFocus">
+      <description>Set focus to editor with delay.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="delay" type="number" optional="true">				The delay before focusing the editor.</param>
+    </method>
+    <method name="show">
+      <description>Shows editor.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </method>
+    <method name="validate">
+      <description>Triggers validation of editor and show potential warning message. If validatorOptions are set will also call validate on the igValidator.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="bool">				Whether editor value is valid or not.</returns>
+    </method>
+    <method name="validator">
+      <description>Gets reference to igValidator used by the editor.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="object">				Returns reference to igValidator or null.</returns>
+    </method>
+    <method name="value">
+      <description>
+      </description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="newValue" type="object" optional="false">
+      </param>
+    </method>
+  </methods>
+</widget>

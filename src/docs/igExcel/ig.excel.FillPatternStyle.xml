@@ -1,0 +1,99 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.FillPatternStyle" version="" isEnum="true">
+  <overview>
+    <description>Enumeration for fill pattern styles. Default value is used in property override situations.</description>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="default" type="ig.excel.FillPatternStyle" isStatic="true" defValue="-1">
+      <description>Obsolete. Use None instead.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="diagonalCrosshatch" type="ig.excel.FillPatternStyle" isStatic="true" defValue="9">
+      <description>Diagonal crosshatch fill pattern.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="diagonalStripe" type="ig.excel.FillPatternStyle" isStatic="true" defValue="8">
+      <description>Diagonal stripe fill pattern.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="gray12percent" type="ig.excel.FillPatternStyle" isStatic="true" defValue="17">
+      <description>"12.5% gray" fill pattern.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="gray25percent" type="ig.excel.FillPatternStyle" isStatic="true" defValue="4">
+      <description>"25% gray" fill pattern.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="gray50percent" type="ig.excel.FillPatternStyle" isStatic="true" defValue="2">
+      <description>"50% gray" fill pattern.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="gray6percent" type="ig.excel.FillPatternStyle" isStatic="true" defValue="18">
+      <description>"6.25% gray" fill pattern.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="gray75percent" type="ig.excel.FillPatternStyle" isStatic="true" defValue="3">
+      <description>"75% gray" fill pattern.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="horizontalStripe" type="ig.excel.FillPatternStyle" isStatic="true" defValue="5">
+      <description>Horizontal stripe fill pattern.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="none" type="ig.excel.FillPatternStyle" isStatic="true" defValue="0">
+      <description>No fill pattern.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="reverseDiagonalStripe" type="ig.excel.FillPatternStyle" isStatic="true" defValue="7">
+      <description>Reverse diagonal stripe fill pattern.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="solid" type="ig.excel.FillPatternStyle" isStatic="true" defValue="1">
+      <description>Solid fill pattern with fill pattern foreground color.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="thickDiagonalCrosshatch" type="ig.excel.FillPatternStyle" isStatic="true" defValue="10">
+      <description>Thick diagonal crosshatch fill pattern.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="thinDiagonalCrosshatch" type="ig.excel.FillPatternStyle" isStatic="true" defValue="16">
+      <description>Thin diagonal crosshatch fill pattern.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="thinDiagonalStripe" type="ig.excel.FillPatternStyle" isStatic="true" defValue="14">
+      <description>Thin diagonal stripe fill pattern.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="thinHorizontalCrosshatch" type="ig.excel.FillPatternStyle" isStatic="true" defValue="15">
+      <description>Thin horizontal crosshatch fill pattern.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="thinHorizontalStripe" type="ig.excel.FillPatternStyle" isStatic="true" defValue="11">
+      <description>Thin horizontal stripe fill pattern.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="thinReverseDiagonalStripe" type="ig.excel.FillPatternStyle" isStatic="true" defValue="13">
+      <description>Thin reverse diagonal stripe fill pattern.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="thinVerticalStripe" type="ig.excel.FillPatternStyle" isStatic="true" defValue="12">
+      <description>Thin vertical stripe fill pattern.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="verticalStripe" type="ig.excel.FillPatternStyle" isStatic="true" defValue="6">
+      <description>Vertical stripe fill pattern.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

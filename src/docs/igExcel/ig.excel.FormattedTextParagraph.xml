@@ -1,0 +1,66 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.FormattedTextParagraph" version="">
+  <overview>
+    <description>Represents a paragraph in FormattedText.</description>
+    <seealsos />
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="alignment" overloadId="0">
+      <description>Gets the alignment of the paragraph.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="alignment" overloadId="1">
+      <description>Sets the alignment of the paragraph.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.HorizontalTextAlignment" optional="false">
+      </param>
+    </method>
+    <method name="formattedText">
+      <description>Gets the owning FormattedText to which the paragraph belongs or null if the 
+    paragraph has been removed from its owning formatted text.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="startIndex">
+      <description>Gets the zero-based index of the paragraph's first character in the overall formatted text.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="unformattedString" overloadId="0">
+      <description>Gets the raw string of the paragraph.</description>
+      <remarks><![CDATA[<p class="body">
+    If the new unformatted string assigned is shorter than the previous unformatted string, all formatting
+    outside the range of the new value will be lost.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">The value assigned is a null string.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">The unformatted string.</returns>
+    </method>
+    <method name="unformattedString" overloadId="1">
+      <description>Sets the raw string of the paragraph.</description>
+      <remarks><![CDATA[<p class="body">
+    If the new unformatted string assigned is shorter than the previous unformatted string, all formatting
+    outside the range of the new value will be lost.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">The value assigned is a null string.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="string" optional="false">
+      </param>
+      <returns returnType="string">The unformatted string.</returns>
+    </method>
+  </methods>
+</class>

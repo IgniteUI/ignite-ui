@@ -1,0 +1,573 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<widget name="ui.igTreeGridTooltips" version="16.2.20162.105">
+  <overview>
+    <description><![CDATA[
+      <p>The igTreeGrid includes a Tooltips feature which allows tooltips to appear when the user hovers the mouse pointer over a grid cell. Tooltips are configurable to adjust duration and visibility options. Further information regarding the classes, options, events, methods and themes of this API are available under the associated tabs above.</p>
+      <p>
+          <a href="http://www.igniteui.com/help/igtreegrid-overview" target="_blank">Click here for more information on how to get started using this API</a>. For details on how to reference the required scripts and themes for the igTreeGrid control read,
+          <a href="http://www.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Using JavaScript Resources in Ignite UI</a> and <a href="http://www.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Styling and Theming Ignite UI</a>.
+      </p>
+    ]]></description>
+    <screenshot src="images/igTreeGridTooltips.png" />
+    <codeSamples><![CDATA[ 
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <!-- Infragistics Combined CSS -->
+            <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+            <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+
+            <!-- jQuery Core -->
+            <script src="js/jquery.js" type="text/javascript"></script>
+
+            <!-- jQuery UI -->
+            <script src="js/jquery-ui.js" type="text/javascript"></script>
+
+            <!-- Infragistics Combined Scripts -->
+            <script src="js/infragistics.core.js" type="text/javascript"></script>
+            <script src="js/infragistics.lob.js" type="text/javascript"></script>
+
+            <script type="text/javascript">
+                var employees = [
+                    { "employeeId": 0, "supervisorId": -1, "firstName": "Andrew", "lastName": "Fuller" },
+                    { "employeeId": 1, "supervisorId": -1, "firstName": "Jonathan", "lastName": "Smith" },
+                    { "employeeId": 2, "supervisorId": -1, "firstName": "Nancy", "lastName": "Davolio" },
+                    { "employeeId": 3, "supervisorId": -1, "firstName": "Steven", "lastName": "Buchanan" },
+
+                    // Andrew Fuller's direct reports
+                    { "employeeId": 4, "supervisorId": 0, "firstName": "Janet", "lastName": "Leverling" },
+                    { "employeeId": 5, "supervisorId": 0, "firstName": "Laura", "lastName": "Callahan" },
+                    { "employeeId": 6, "supervisorId": 0, "firstName": "Margaret", "lastName": "Peacock" },
+                    { "employeeId": 7, "supervisorId": 0, "firstName": "Michael", "lastName": "Suyama" },
+
+                    // Janet Leverling's direct reports
+                    { "employeeId": 8, "supervisorId": 4, "firstName": "Anne", "lastName": "Dodsworth" },
+                    { "employeeId": 9, "supervisorId": 4, "firstName": "Danielle", "lastName": "Davis" },
+                    { "employeeId": 10, "supervisorId": 4, "firstName": "Robert", "lastName": "King" },
+
+                    // Nancy Davolio's direct reports
+                    { "employeeId": 11, "supervisorId": 2, "firstName": "Peter", "lastName": "Lewis" },
+                    { "employeeId": 12, "supervisorId": 2, "firstName": "Ryder", "lastName": "Zenaida" },
+                    { "employeeId": 13, "supervisorId": 2, "firstName": "Wang", "lastName": "Mercedes" },
+
+                    // Steve Buchanan's direct reports
+                    { "employeeId": 14, "supervisorId": 3, "firstName": "Theodore", "lastName": "Zia" },
+                    { "employeeId": 15, "supervisorId": 3, "firstName": "Lacota", "lastName": "Mufutau" },
+
+                    // Lacota Mufutau's direct reports
+                    { "employeeId": 16, "supervisorId": 15, "firstName": "Jin", "lastName": "Elliott" },
+                    { "employeeId": 17, "supervisorId": 15, "firstName": "Armand", "lastName": "Ross" },
+                    { "employeeId": 18, "supervisorId": 15, "firstName": "Dane", "lastName": "Rodriquez" },
+
+                    // Dane Rodriquez's direct reports
+                    { "employeeId": 19, "supervisorId": 18, "firstName": "Declan", "lastName": "Lester" },
+                    { "employeeId": 20, "supervisorId": 18, "firstName": "Bernard", "lastName": "Jarvis" },
+
+                    // Bernard Jarvis' direct report
+                    { "employeeId": 21, "supervisorId": 20, "firstName": "Jeremy", "lastName": "Donaldson" }
+                ];
+
+               $(function () {
+                   $("#treegrid").igTreeGrid({
+                       dataSource: employees,
+                       primaryKey: "employeeId",
+                       foreignKey: "supervisorId",
+                       autoGenerateColumns: false,
+                       columns: [
+                           { headerText: "ID", key: "employeeId", width: "150px", dataType: "number" },
+                           { headerText: "First", key: "firstName", width: "150px", dataType: "string" },
+                           { headerText: "Last", key: "lastName", width: "150px", dataType: "string" }
+                       ],
+                       features: [
+                           {
+                               name: "Tooltips",
+                               columnSettings: [
+                                   { columnKey: "employeeId", allowTooltips: false },
+                                   { columnKey: "firstName", allowTooltips: true },
+                                   { columnKey: "lastName", allowTooltips: true }
+                               ],
+                               visibility: "always",
+                               showDelay: 1000,
+                               hideDelay: 500
+                           }
+                       ]
+                   });
+               });
+            </script>
+        </head>
+        <body>
+            <div id="treegrid"></div>
+        </body>
+        </html>
+    ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      <link title="igTreeGrid Overview" src="http://www.igniteui.com/help/igtreegrid-overview" />
+      <link title="Features Overview (igTreeGrid)" src="http://www.igniteui.com/help/igtreegrid-features-overview" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.datasource.js</dependency>
+    <dependency>infragistics.ui.shared.js</dependency>
+    <dependency>infragistics.ui.treegrid.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.ui.grid.framework.js</dependency>
+    <dependency>infragistics.ui.grid.tooltips.js</dependency>
+  </dependencies>
+  <options>
+    <option name="columnSettings" type="object" elementType="object" defValue="[]" inherited="true">
+      <description>A list of custom column settings that specify custom tooltip settings for a specific column (whether tooltips are enabled / disabled).</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igTreeGrid({
+            features: [
+                {
+                    name: "Tooltips",
+                    columnSettings: [
+                        { columnKey: "Name", allowTooltips: true },
+						{ columnKey: "BoxArt", allowTooltips: false }
+                    ]
+                }
+            ]
+        });
+        
+        //Get
+        var arrayOfColumnSettings = $(".selector").igTreeGridTooltips("option", "columnSettings");
+        
+        //Set
+        $(".selector").igTreeGridTooltips("option", "columnSettings", arrayOfColumnSettings);
+      ]]></codeSamples>
+      <children>
+        <option name="allowTooltips" type="bool" defValue="true">
+          <description>Enables / disables tooltips on the specified column. By default tooltips are displayed for each column. Note: This option is mandatory.</description>
+          <codeSamples><![CDATA[ 
+          	//Initialize
+			      $(".selector").igTreeGrid({
+				      features: [
+					      {
+						      name: "Tooltips",
+						      columnSettings: [
+							      { columnKey: "Name", allowTooltips: true },
+						      ]
+					      }
+				      ]
+			      });	
+			      //Get
+				    var tooltipsSettings = $(".selector").igTreeGridTooltips("option", "columnSettings");
+				    var allowTooltipFirstColumn = tooltipsSettings[0].allowResizing;
+				
+			      //Set
+				    //get the array of column settings
+				    var tooltipsSettings = $(".selector").igTreeGridTooltips("option", "columnSettings");	
+				    //set new value for the first column
+				    tooltipsSettings[0].allowTooltips = false;
+				    $(".selector").igTreeGridTooltips("option", "columnSettings", tooltipsSettings);
+          ]]></codeSamples>
+        </option>
+        <option name="columnIndex" type="number" defValue="-1">
+          <description>Either key or index must be set in every column setting.</description>
+          <codeSamples><![CDATA[ 
+            //Initialize
+			      $(".selector").igTreeGrid({
+				      features: [
+					      {
+						      name: "Tooltips",
+						      columnSettings: [
+							      { columnIndex: 0, allowTooltips: true },
+						      ]
+					      }
+				      ]
+			      });
+          ]]></codeSamples>
+        </option>
+        <option name="columnKey" type="string" defValue="null">
+          <description>Either key or index must be set in every column setting.</description>
+          <codeSamples><![CDATA[ 
+            //Initialize
+			      $(".selector").igTreeGrid({
+				      features: [
+					      {
+						      name: "Tooltips",
+						      columnSettings: [
+							      { columnKey: "Name", allowTooltips: true },
+						      ]
+					      }
+				      ]
+			      });
+          ]]></codeSamples>
+        </option>
+        <option name="maxWidth" type="number" defValue="null">
+          <description>Specifies the maximum width (in pixels) of the tooltip when shown for the specified column. If unset the width of the column will be used instead.</description>
+          <codeSamples><![CDATA[ 
+            //Initialize
+			      $(".selector").igTreeGrid({
+				      features: [
+					      {
+						      name: "Tooltips",
+						      columnSettings: [
+							      { columnKey: "Name", maxWidth: 200 }
+						      ]
+					      }
+				      ]
+			      });
+          ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="cursorLeftOffset" type="number" defValue="10" inherited="true">
+      <description>Sets the left position of the tooltip relative to the mouse cursor.</description>
+      <codeSamples><![CDATA[  
+        //Initialize
+        $(".selector").igTreeGrid({
+            features: [
+                {
+                    name: "Tooltips",
+                    cursorLeftOffset: 30
+                }
+            ]
+        });
+        
+        //Get
+        var accessibility = $(".selector").igTreeGridTooltips("option", "cursorLeftOffset");
+        
+        //Set
+        $(".selector").igTreeGridTooltips("option", "cursorLeftOffset", 30);
+      ]]></codeSamples>
+    </option>
+    <option name="cursorTopOffset" type="number" defValue="15" inherited="true">
+      <description>Sets the top position of the tooltip relative to the mouse cursor.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igTreeGrid({
+            features: [
+                {
+                    name: "Tooltips",
+                    cursorTopOffset: 50
+                }
+            ]
+        });
+        
+        //Get
+        var accessibility = $(".selector").igTreeGridTooltips("option", "cursorTopOffset");
+        
+        //Set
+        $(".selector").igTreeGridTooltips("option", "cursorTopOffset", 50);
+      ]]></codeSamples>
+    </option>
+    <option name="fadeTimespan" type="number" defValue="150" inherited="true">
+      <description>Sets the time tooltip fades in and out when showing/hiding.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igTreeGrid({
+            features: [
+                {
+                    name: "Tooltips",
+                    fadeTimespan: 300
+                }
+            ]
+        });
+        
+        //Get
+        var accessibility = $(".selector").igTreeGridTooltips("option", "fadeTimespan");
+        
+        //Set
+        $(".selector").igTreeGridTooltips("option", "fadeTimespan", 300);
+      ]]></codeSamples>
+    </option>
+    <option name="hideDelay" type="number" defValue="300" inherited="true">
+      <description>Type="integer" The time in milliseconds after which tooltip hides when mouse<![CDATA[<br/>]]>			cursor gets outside of the cell.</description>
+      <codeSamples><![CDATA[
+       //Initialize
+            $(".selector").igTreeGrid({
+                features: [
+                    {
+                        name: "Tooltips",
+                        hideDelay: 1000
+                    }
+                ]
+            });
+        
+            //Get
+            var accessibility = $(".selector").igTreeGridTooltips("option", "hideDelay");
+        
+            //Set
+            $(".selector").igTreeGridTooltips("option", "hideDelay", 1000);
+      ]]></codeSamples>
+    </option>
+    <option name="inherit" type="bool" defValue="false" inherited="true">
+      <description>Enables/disables feature inheritance for the child layouts. NOTE: It only applies for igHierarchicalGrid.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="showDelay" type="number" defValue="500" inherited="true">
+      <description>The time in milliseconds after which tooltip will show when<![CDATA[<br/>]]>			mouse cursor is hovered over a cell.</description>
+      <codeSamples><![CDATA[ 
+          //Initialize
+            $(".selector").igTreeGrid({
+                features: [
+                    {
+                        name: "Tooltips",
+                        showDelay: 2000
+                    }
+                ]
+            });
+        
+            //Get
+            var accessibility = $(".selector").igTreeGridTooltips("option", "showDelay");
+        
+            //Set
+            $(".selector").igTreeGridTooltips("option", "showDelay", 2000);
+      ]]></codeSamples>
+    </option>
+    <option name="style" type="enumeration" defValue="tooltip" inherited="true">
+      <choices>
+        <choice name="tooltip" type="string">
+          <description>The tooltip will be positioned according to the mouse cursor. Will render the tooltip content as plain text.</description>
+        </choice>
+        <choice name="popover" type="string">
+          <description>The tooltip will be positioned according to the target element with an arrow pointing the element. This style is more suitable for touch-supported environments. Will render the tooltip content as HTML.</description>
+        </choice>
+      </choices>
+      <description>controls the tooltip's style.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+            $(".selector").igTreeGrid({
+                features: [
+                    {
+                        name: "Tooltips",
+                        style: "popover"
+                    }
+                ]
+            });
+        
+            //Get
+            var style = $(".selector").igTreeGridTooltips("option", "style");
+        
+            //Set
+            $(".selector").igTreeGridTooltips("option", "style", "popover");
+      ]]></codeSamples>
+    </option>
+    <option name="visibility" type="enumeration" defValue="overflow" inherited="true">
+      <choices>
+        <choice name="always" type="string">
+          <description>tooltips always show for hovered elements.</description>
+        </choice>
+        <choice name="never" type="string">
+          <description>tooltips do not show automatically.</description>
+        </choice>
+        <choice name="overflow" type="string">
+          <description>tooltips show only when the underlying data overflows its container.</description>
+        </choice>
+      </choices>
+      <description>determines the tooltip visibility option.</description>
+      <codeSamples><![CDATA[ 
+       //Initialize
+            $(".selector").igTreeGrid({
+                features: [
+                    {
+                        name: "Tooltips",
+                        visibility: "always"
+                    }
+                ]
+            });
+        
+            //Get
+            var accessibility = $(".selector").igTreeGridTooltips("option", "visibility");
+        
+            //Set
+            $(".selector").igTreeGridTooltips("option", "visibility", "always");
+      ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="tooltipHidden" cancel="false" inherited="true">
+      <description>Event fired after a tooltip is hidden<![CDATA[<br/>]]>			use args.owner to get a reference to the widget<![CDATA[<br/>]]>			use args.tooltip to get the string displayed in the tooltip<![CDATA[<br/>]]>			use args.value to get the value of the cell the tooltip was displayed for<![CDATA[<br/>]]>			use args.element to get a reference to the cell the tooltip was displayed for<![CDATA[<br/>]]>			use args.index to get the row index of the cell the tooltip was displayed for<![CDATA[<br/>]]>			use args.columnKey to get the column key of the cell the tooltip was displayed for<![CDATA[<br/>]]>			use args.columnIndex to get the column index of the cell the tooltip was displayed for.</description>
+      <codeSamples><![CDATA[
+       //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name: "Tooltips",
+                    tooltipHidden : function(evt, args) {...}
+                }
+            ]
+		});
+        
+        //Bind after initialization
+		 $(document).delegate(".selector", "igTreeGridtooltipstooltiphidden", function (evt, args) {
+			//return the triggered event
+            evt;
+            
+            // get a reference to the widget			
+            args.owner;
+                     
+            // get the string displayed in the tooltip
+            args.tooltip;
+			
+			// get the value of the cell the tooltip was displayed for
+			args.value; 
+			
+			// get a reference to the cell the tooltip was displayed for
+			args.element; 
+			
+			// get the row index of the cell the tooltip was displayed for
+			args.index; 
+ 
+			// get the column key of the cell the tooltip was displayed for
+			args.columnKey;
+ 
+			// get the column index of the cell the tooltip was displayed for
+			args.columnIndex;		 
+		 } );
+      ]]></codeSamples>
+    </event>
+    <event name="tooltipHiding" cancel="true" inherited="true">
+      <description>Event fired when the mouse has left an element and the tooltip is about to hide<![CDATA[<br/>]]>			use args.owner to get a reference to the widget<![CDATA[<br/>]]>			use args.tooltip to get the string displayed in the tooltip<![CDATA[<br/>]]>			use args.value to get the value of the cell the tooltip is displayed for<![CDATA[<br/>]]>			use args.element to get a reference to the cell the tooltip is displayed for<![CDATA[<br/>]]>			use args.index to get the row index of the cell the tooltip is displayed for<![CDATA[<br/>]]>			use args.columnKey to get the column key of the cell the tooltip is displayed for<![CDATA[<br/>]]>			use args.columnIndex to get the column index of the cell the tooltip is displayed for.</description>
+      <codeSamples><![CDATA[ 
+          //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name: "Tooltips",
+                    tooltipHiding : function(evt, args) {...}
+                }
+            ]
+		});
+        
+       //Bind after initialization
+		 $(document).delegate(".selector", "igtreegridtooltipstooltiphidding", function (evt, args) {
+			//return the triggered event
+            evt;
+            
+            // get a reference to the widget			
+            args.owner;
+            
+            // get the string displayed in the tooltip
+            args.tooltip;
+			
+			// get the value of the cell the tooltip was displayed for
+			args.value; 
+			
+			// get a reference to the cell the tooltip was displayed for
+			args.element; 
+			
+			// get the row index of the cell the tooltip was displayed for
+			args.index; 
+ 
+			// get the column key of the cell the tooltip was displayed for
+			args.columnKey;
+ 
+			// get the column index of the cell the tooltip was displayed for
+			args.columnIndex;
+		 } );
+      ]]></codeSamples>
+    </event>
+    <event name="tooltipShowing" cancel="true" inherited="true">
+      <description>Event fired when the mouse has hovered on an element long enough to display a tooltip<![CDATA[<br/>]]>			use args.owner to get a reference to the widget<![CDATA[<br/>]]>			use args.tooltip to get or set the string to be displayed<![CDATA[<br/>]]>			use args.value to get the value of the cell the tooltip is displayed for<![CDATA[<br/>]]>			use args.element to get a reference to the cell the tooltip is displayed for<![CDATA[<br/>]]>			use args.index to get the row index of the cell the tooltip is displayed for<![CDATA[<br/>]]>			use args.columnKey to get the column key of the cell the tooltip is displayed for<![CDATA[<br/>]]>			use args.columnIndex to get the column index of the cell the tooltip is displayed for.</description>
+      <codeSamples><![CDATA[
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name: "Tooltips",
+                    tooltipShowing : function(evt, args) {...}
+                }
+            ]
+		});
+        
+       //Bind after initialization
+		 $(document).delegate(".selector", "igtreegridtooltipstooltipshowing", function (evt, args) {
+		 	//return the triggered event
+            evt;
+            
+            // get a reference to the widget			
+            args.owner;
+            
+            // get the string displayed in the tooltip
+            args.tooltip;
+			
+			// get the value of the cell the tooltip was displayed for
+			args.value; 
+			
+			// get a reference to the cell the tooltip was displayed for
+			args.element; 
+			
+			// get the row index of the cell the tooltip was displayed for
+			args.index; 
+ 
+			// get the column key of the cell the tooltip was displayed for
+			args.columnKey;
+ 
+			// get the column index of the cell the tooltip was displayed for
+			args.columnIndex;
+		 } ); 
+      ]]></codeSamples>
+    </event>
+    <event name="tooltipShown" cancel="false" inherited="true">
+      <description>Event fired after a tooltip is shown<![CDATA[<br/>]]>			use args.owner to get a reference to the widget<![CDATA[<br/>]]>			use args.tooltip to get the string displayed in the tooltip<![CDATA[<br/>]]>			use args.value to get the value of the cell the tooltip is displayed for<![CDATA[<br/>]]>			use args.element to get a reference to the cell the tooltip is displayed for<![CDATA[<br/>]]>			use args.index to get the row index of the cell the tooltip is displayed for<![CDATA[<br/>]]>			use args.columnKey to get the column key of the cell the tooltip is displayed for<![CDATA[<br/>]]>			use args.columnIndex to get the column index of the cell the tooltip is displayed for.</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name: "Tooltips",
+                    tooltipShown : function(evt, args) {...}
+                }
+            ]
+		});
+        
+        //Bind after initialization
+		 $(document).delegate(".selector", "igtreegridtooltipstooltipshown", function (evt, args) {
+		 	//return the triggered event
+            evt;
+            
+            // get a reference to the widget			
+            args.owner;
+            
+            // get the string displayed in the tooltip
+            args.tooltip;
+			
+			// get the value of the cell the tooltip was displayed for
+			args.value; 
+			
+			// get a reference to the cell the tooltip was displayed for
+			args.element; 
+			
+			// get the row index of the cell the tooltip was displayed for
+			args.index; 
+ 
+			// get the column key of the cell the tooltip was displayed for
+			args.columnKey;
+ 
+			// get the column index of the cell the tooltip was displayed for
+			args.columnIndex;
+		 } ); 
+      ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="tooltip" value="ui-iggrid-tooltip">Classes applied to the tooltip widget.</class>
+    <class name="tooltipContent" value="ui-iggrid-tooltip-content">Classes applied to the tooltip container.</class>
+  </classes>
+  <methods>
+    <method name="destroy">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ 
+        $(".selector").igTreeGridTooltips("destroy"); 
+      ]]></codeSamples>
+    </method>
+    <method name="id" inherited="true">
+      <description>Returns the ID of the parent div element bounding the ruler and the tooltip container.</description>
+      <codeSamples><![CDATA[ 
+       $(".selector").igTreeGridTooltips("id"); 
+      ]]></codeSamples>
+      <returns returnType="string">				.</returns>
+    </method>
+  </methods>
+</widget>

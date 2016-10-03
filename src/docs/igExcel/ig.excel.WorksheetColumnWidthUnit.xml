@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.WorksheetColumnWidthUnit" version="" isEnum="true">
+  <overview>
+    <description>Represents the various units in which a column width can be represented.</description>
+    <seealsos>
+      <seealso type="ig.excel.Worksheet" method="getDefaultColumnWidth" />
+      <seealso type="ig.excel.Worksheet" method="setDefaultColumnWidth" overloadId="0" />
+      <seealso type="ig.excel.WorksheetColumn" method="getWidth" />
+      <seealso type="ig.excel.WorksheetColumn" method="setWidth" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="character" type="ig.excel.WorksheetColumnWidthUnit" isStatic="true" defValue="0">
+      <description>The column width is represented in units of the '0' digit character width, including column padding. The digit is 
+    measured with the default font for the workbook. The padding is a few pixels on either side of the column plus an 
+    additional pixel for the gridline.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="character256th" type="ig.excel.WorksheetColumnWidthUnit" isStatic="true" defValue="1">
+      <description><![CDATA[The column width is represented in 256ths of the '0' digit character width, including column padding, which means this 
+    value will be 256 times the width expressed in Character units. The digit is measured with the default font for the 
+    workbook. The padding is a few pixels on either side of the column plus an additional pixel for the gridline. These 
+    units are the units in which the <a href="ig.excel.WorksheetColumn.html#methods:width.0">WorksheetColumn.width</a> and <a href="ig.excel.Worksheet.html#methods:defaultColumnWidth.0">Worksheet.defaultColumnWidth</a> 
+    properties are expressed.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="characterPaddingExcluded" type="ig.excel.WorksheetColumnWidthUnit" isStatic="true" defValue="2">
+      <description>The column width is represented in units of the '0' digit character width, excluding padding. The digit is measured with 
+    the default font for the workbook. These units are the units in which Microsoft Excel displays column widths to the user
+    and accepts new column widths from the user in the 'Column Width' dialog.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="pixel" type="ig.excel.WorksheetColumnWidthUnit" isStatic="true" defValue="3">
+      <description>The column width is represented in pixels.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="point" type="ig.excel.WorksheetColumnWidthUnit" isStatic="true" defValue="4">
+      <description>The column width is represented in points.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="twip" type="ig.excel.WorksheetColumnWidthUnit" isStatic="true" defValue="5">
+      <description>The column width is represented in twips (20ths of a point).</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

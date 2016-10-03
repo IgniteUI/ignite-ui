@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.Orientation" version="" isEnum="true">
+  <overview>
+    <description>Represents the page orientations available when a worksheet is printed.</description>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="default" type="ig.excel.Orientation" isStatic="true" defValue="2">
+      <description>The page is printed with the default setting.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="landscape" type="ig.excel.Orientation" isStatic="true" defValue="0">
+      <description>The page is printed with the larger dimension horizontal.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+    <option name="portrait" type="ig.excel.Orientation" isStatic="true" defValue="1">
+      <description>The page is printed with the larger dimension vertical.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </option>
+  </options>
+</class>

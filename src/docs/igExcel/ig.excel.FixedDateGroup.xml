@@ -1,0 +1,103 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.FixedDateGroup" version="">
+  <overview>
+    <description>Represents a fixed range of dates.</description>
+    <seealsos>
+      <seealso type="ig.excel.FixedValuesFilter" method="dateGroups" overloadId="0" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.FixedDateGroup" isConstructor="true">
+      <description><![CDATA[Creates a new <a href="ig.excel.FixedDateGroup.html">FixedDateGroup</a> instance.]]></description>
+      <remarks><![CDATA[<p class="body">
+    type indicates the precision of value, which defines the range of accepted dates in the group.
+    For example, if the type is Hour and value is 12/19/2011 1:29:13 PM, the date range allowed by the <a href="ig.excel.FixedDateGroup.html">FixedDateGroup</a>
+    would be 12/19/2011 1:00:00 PM to 12/19/2011 1:59:59 PM.
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[type is not defined in the <a href="ig.excel.FixedDateGroupType.html">FixedDateGroupType</a> enumeration.]]></exception>
+        <exception name="ig.ArgumentException">value cannot be defined in the Excel.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="type" type="ig.excel.FixedDateGroupType" optional="false">The type, or precision, of the group.</param>
+      <param name="value" type="ig.Date" optional="false">The reference date which determines range of accepted dates.</param>
+    </method>
+    <method name="end">
+      <description><![CDATA[Gets the exclusive end date of the accepted date range with a <a href="ig.excel.CalendarType.html">CalendarType</a> of None.]]></description>
+      <seealsos>
+        <seealso type="ig.excel.FixedDateGroup" method="start" />
+        <seealso type="ig.excel.FixedDateGroup" method="getRange" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="equals">
+      <description><![CDATA[Determines whether the <a href="ig.excel.FixedDateGroup.html">FixedDateGroup</a> is equal to the specified object.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="obj" type="object" optional="false">The object to test for equality.</param>
+      <returns returnType="boolean">True if the object is equal to this instance; False otherwise.</returns>
+    </method>
+    <method name="getHashCode">
+      <description><![CDATA[Gets the hash code for the <a href="ig.excel.FixedDateGroup.html">FixedDateGroup</a>.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">A number which can be used to hash this instance.</returns>
+    </method>
+    <method name="getRange" overloadId="0">
+      <description>Gets the accepted date range based on the specified calendar type.</description>
+      <seealsos>
+        <seealso type="ig.excel.FixedDateGroup" method="start" />
+        <seealso type="ig.excel.FixedDateGroup" method="end" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[calendarType is not defined in the <a href="ig.excel.CalendarType.html">CalendarType</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="calendarType" type="ig.excel.CalendarType" optional="false">The calendar type in which to get the accepted date range.</param>
+      <returns returnType="ig.excel.DateRange"><![CDATA[A <a href="ig.excel.DateRange.html">DateRange</a> where the start is the inclusive start date of the accepted date range and the end is 
+    the exclusive end date.]]></returns>
+    </method>
+    <method name="start">
+      <description><![CDATA[Gets the inclusive start date of the accepted date range with a <a href="ig.excel.CalendarType.html">CalendarType</a> of None.]]></description>
+      <seealsos>
+        <seealso type="ig.excel.FixedDateGroup" method="end" />
+        <seealso type="ig.excel.FixedDateGroup" method="getRange" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="type">
+      <description>Gets the type, or precision, of the group.</description>
+      <remarks><![CDATA[<p class="body">
+    The group type indicates the precision of the <a href="ig.excel.FixedDateGroup.html#methods:value">FixedDateGroup.value</a>, which defines the range of accepted dates in the group.
+    For example, if the Type is Hour and the Value is 12/19/2011 1:29:13 PM, the date range allowed by the <a href="ig.excel.FixedDateGroup.html">FixedDateGroup</a>
+    would be 12/19/2011 1:00:00 PM to 12/19/2011 1:59:59 PM.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.FixedDateGroup" method="value" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="value">
+      <description>Gets the reference date which determines range of accepted dates.</description>
+      <remarks><![CDATA[<p class="body">
+    <a href="ig.excel.FixedDateGroup.html#methods:type">FixedDateGroup.type</a> indicates the precision of the Value, which defines the range of accepted dates in the group.
+    For example, if the Type is Hour and the Value is 12/19/2011 1:29:13 PM, the date range allowed by the <a href="ig.excel.FixedDateGroup.html">FixedDateGroup</a>
+    would be 12/19/2011 1:00:00 PM to 12/19/2011 1:59:59 PM.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.FixedDateGroup" method="type" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+  </methods>
+</class>

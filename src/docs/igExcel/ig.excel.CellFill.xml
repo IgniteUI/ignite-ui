@@ -1,0 +1,238 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.CellFill" version="">
+  <overview>
+    <description>Abstract base class for the fill of a cell.</description>
+    <seealsos>
+      <seealso type="ig.excel.IWorksheetCellFormat" method="fill" overloadId="0" />
+      <seealso type="ig.excel.CellFillPattern" />
+      <seealso type="ig.excel.CellFillGradient" />
+      <seealso type="ig.excel.CellFillLinearGradient" />
+      <seealso type="ig.excel.CellFillRectangularGradient" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.CellFill" isConstructor="true">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="createLinearGradientFill" isStatic="true" overloadId="0">
+      <description>Creates a linear gradient that can be applied to a cell's fill.</description>
+      <seealsos>
+        <seealso type="ig.excel.CellFillLinearGradient" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">stops contains less than two gradient stops. There must be at least two stops to define the gradient.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="angle" type="number" optional="false">The angle, in degrees, of the direction of the linear gradient, going clockwise from the left-to-right direction.</param>
+      <param name="stops" type="ig.excel.CellFillGradientStop[]" optional="false" isParams="true">Two or more gradient stops which describe the color transitions and their positions within the gradient.</param>
+    </method>
+    <method name="createLinearGradientFill" isStatic="true" overloadId="1">
+      <description>Creates a linear gradient that can be applied to a cell's fill.</description>
+      <seealsos>
+        <seealso type="ig.excel.CellFillLinearGradient" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">colorInfo1 or colorInfo2 is an automatic or a system color.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="angle" type="number" optional="false">The angle, in degrees, of the direction of the linear gradient, going clockwise from the left-to-right direction.</param>
+      <param name="colorInfo1" type="ig.excel.WorkbookColorInfo" optional="false"><![CDATA[A <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a> which describes the color at the start of the gradient.]]></param>
+      <param name="colorInfo2" type="ig.excel.WorkbookColorInfo" optional="false"><![CDATA[A <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a> which describes the color at the end of the gradient.]]></param>
+    </method>
+    <method name="createLinearGradientFill" isStatic="true" overloadId="2">
+      <description>Creates a linear gradient that can be applied to a cell's fill.</description>
+      <seealsos>
+        <seealso type="ig.excel.CellFillLinearGradient" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">color1 or color2 are the empty or system colors or have a non-opaque alpha channel.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="angle" type="number" optional="false">The angle, in degrees, of the direction of the linear gradient, going clockwise from the left-to-right direction.</param>
+      <param name="color1" type="string" optional="false">The color at the start of the gradient.</param>
+      <param name="color2" type="string" optional="false">The color at the end of the gradient.</param>
+    </method>
+    <method name="createPatternFill" isStatic="true" overloadId="0">
+      <description>Creates a solid color or pattern fill that can be applied to a cell.</description>
+      <remarks><![CDATA[<p class="body">
+    backgroundColorInfo and patternColorInfo can be specified as null to use the default colors.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.CellFillPattern" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[patternStyle is Default or not defined in the <a href="ig.excel.FillPatternStyle.html">FillPatternStyle</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="backgroundColorInfo" type="ig.excel.WorkbookColorInfo" optional="false"><![CDATA[A <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a> which describes the background color of the cell, which will only be seen if the 
+    patternStyle is not None.]]></param>
+      <param name="patternColorInfo" type="ig.excel.WorkbookColorInfo" optional="false"><![CDATA[A <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a> which describes the pattern color of the cell, which will only be seen if the 
+    patternStyle is not None or Solid.]]></param>
+      <param name="patternStyle" type="ig.excel.FillPatternStyle" optional="false">The fill pattern for the cell.</param>
+    </method>
+    <method name="createPatternFill" isStatic="true" overloadId="1">
+      <description>Creates a solid color or pattern fill that can be applied to a cell.</description>
+      <seealsos>
+        <seealso type="ig.excel.CellFillPattern" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">backgroundColor or patternColor are the empty color or have a non-opaque alpha channel.</exception>
+        <exception name="ig.excel.InvalidEnumArgumentException"><![CDATA[patternStyle is Default or not defined in the <a href="ig.excel.FillPatternStyle.html">FillPatternStyle</a> enumeration.]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="backgroundColor" type="string" optional="false">The background color of the cell, which will only be seen if the patternStyle is not None.</param>
+      <param name="patternColor" type="string" optional="false">The pattern color of the cell, which will only be seen if the patternStyle is not None or Solid.</param>
+      <param name="patternStyle" type="ig.excel.FillPatternStyle" optional="false">The fill pattern for the cell.</param>
+    </method>
+    <method name="createRectangularGradientFill" isStatic="true" overloadId="0">
+      <description>Creates a rectangular gradient that can be applied to a cell's fill.</description>
+      <seealsos>
+        <seealso type="ig.excel.CellFillRectangularGradient" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">colorInfo1 or colorInfo2 is an automatic or a system color.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="colorInfo1" type="ig.excel.WorkbookColorInfo" optional="false"><![CDATA[A <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a> which describes the color at the inner rectangle (cell center) of the gradient.]]></param>
+      <param name="colorInfo2" type="ig.excel.WorkbookColorInfo" optional="false"><![CDATA[A <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a> which describes the color at the outer rectangle (cell edges) of the gradient.]]></param>
+    </method>
+    <method name="createRectangularGradientFill" isStatic="true" overloadId="1">
+      <description>Creates a rectangular gradient that can be applied to a cell's fill.</description>
+      <remarks><![CDATA[<p class="body">
+    The rectangular gradient is defined by specifying an inner rectangle and a set of gradient stops. The gradient goes from the 
+    edges of the inner rectangle to the edges of the cell. If the inner rectangle does not have a height or width of 0, the color
+    of the first gradient stop will be filled in the center of the inner rectangle.
+    </p>
+    <p class="body">
+    The inner rectangle is defined by the left, top, right, and 
+    bottom parameters. They are relative values ranging from 0.0 to 1.0 and they go from the top/left to the
+    bottom/right. So, for example, to specify a gradient that goes out from the center, all values would be 0.5. Or to specify a
+    gradient which goes out from the bottom-left corner of the cell, the following values would be used: left = 0.0, top = 1.0, 
+    right = 0.0, bottom = 1.0.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.CellFillRectangularGradient" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">left, top, right, or bottom are less than 0.0 or 
+    greater than 1.0.</exception>
+        <exception name="ig.ArgumentException">stops contains less than two gradient stops. There must be at least two stops to define the gradient.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="left" type="number" optional="false">The left edge of the inner rectangle of the gradient, ranging from 0.0 (the left of the cell) to 1.0 (the right of the cell).</param>
+      <param name="top" type="number" optional="false">The top edge of the inner rectangle of the gradient, ranging from 0.0 (the top of the cell) to 1.0 (the bottom of the cell).</param>
+      <param name="right" type="number" optional="false">The right edge of the inner rectangle of the gradient, ranging from 0.0 (the left of the cell) to 1.0 (the right of the cell).</param>
+      <param name="bottom" type="number" optional="false">The bottom edge of the inner rectangle of the gradient, ranging from 0.0 (the top of the cell) to 1.0 (the bottom of the cell).</param>
+      <param name="stops" type="ig.excel.CellFillGradientStop[]" optional="false" isParams="true">Two or more gradient stops which describe the color transitions and their positions within the gradient.</param>
+    </method>
+    <method name="createRectangularGradientFill" isStatic="true" overloadId="2">
+      <description>Creates a rectangular gradient that can be applied to a cell's fill.</description>
+      <remarks><![CDATA[<p class="body">
+    The rectangular gradient is defined by specifying an inner rectangle and a set of gradient stops. The gradient goes from the 
+    edges of the inner rectangle to the edges of the cell. If the inner rectangle does not have a height or width of 0, the color
+    of the first gradient stop will be filled in the center of the inner rectangle.
+    </p>
+    <p class="body">
+    The inner rectangle is defined by the left, top, right, and 
+    bottom parameters. They are relative values ranging from 0.0 to 1.0 and they go from the top/left to the
+    bottom/right. So, for example, to specify a gradient that goes out from the center, all values would be 0.5. Or to specify a
+    gradient which goes out from the bottom-left corner of the cell, the following values would be used: left = 0.0, top = 1.0, 
+    right = 0.0, bottom = 1.0.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.CellFillRectangularGradient" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">colorInfo1 or colorInfo2 is an automatic or a system color.</exception>
+        <exception name="ig.ArgumentOutOfRangeException">left, top, right, or bottom are less than 0.0 or 
+    greater than 1.0.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="left" type="number" optional="false">The left edge of the inner rectangle of the gradient, ranging from 0.0 (the left of the cell) to 1.0 (the right of the cell).</param>
+      <param name="top" type="number" optional="false">The top edge of the inner rectangle of the gradient, ranging from 0.0 (the top of the cell) to 1.0 (the bottom of the cell).</param>
+      <param name="right" type="number" optional="false">The right edge of the inner rectangle of the gradient, ranging from 0.0 (the left of the cell) to 1.0 (the right of the cell).</param>
+      <param name="bottom" type="number" optional="false">The bottom edge of the inner rectangle of the gradient, ranging from 0.0 (the top of the cell) to 1.0 (the bottom of the cell).</param>
+      <param name="colorInfo1" type="ig.excel.WorkbookColorInfo" optional="false"><![CDATA[A <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a> which describes the color at the inner rectangle of the gradient.]]></param>
+      <param name="colorInfo2" type="ig.excel.WorkbookColorInfo" optional="false"><![CDATA[A <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a> which describes the color at the outer rectangle (cell edges) of the gradient.]]></param>
+    </method>
+    <method name="createRectangularGradientFill" isStatic="true" overloadId="3">
+      <description>Creates a rectangular gradient that can be applied to a cell's fill.</description>
+      <remarks><![CDATA[<p class="body">
+    The rectangular gradient is defined by specifying an inner rectangle and a set of gradient stops. The gradient goes from the 
+    edges of the inner rectangle to the edges of the cell. If the inner rectangle does not have a height or width of 0, the color
+    of the first gradient stop will be filled in the center of the inner rectangle.
+    </p>
+    <p class="body">
+    The inner rectangle is defined by the left, top, right, and 
+    bottom parameters. They are relative values ranging from 0.0 to 1.0 and they go from the top/left to the
+    bottom/right. So, for example, to specify a gradient that goes out from the center, all values would be 0.5. Or to specify a
+    gradient which goes out from the bottom-left corner of the cell, the following values would be used: left = 0.0, top = 1.0, 
+    right = 0.0, bottom = 1.0.
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.CellFillRectangularGradient" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException">left, top, right, or bottom are less than 0.0 or 
+    greater than 1.0.</exception>
+        <exception name="ig.ArgumentException">color1 or color2 are empty or system colors or have a non-opaque alpha channel.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="left" type="number" optional="false">The left edge of the inner rectangle of the gradient, ranging from 0.0 (the left of the cell) to 1.0 (the right of the cell).</param>
+      <param name="top" type="number" optional="false">The top edge of the inner rectangle of the gradient, ranging from 0.0 (the top of the cell) to 1.0 (the bottom of the cell).</param>
+      <param name="right" type="number" optional="false">The right edge of the inner rectangle of the gradient, ranging from 0.0 (the left of the cell) to 1.0 (the right of the cell).</param>
+      <param name="bottom" type="number" optional="false">The bottom edge of the inner rectangle of the gradient, ranging from 0.0 (the top of the cell) to 1.0 (the bottom of the cell).</param>
+      <param name="color1" type="string" optional="false">The color at the inner rectangle of the gradient.</param>
+      <param name="color2" type="string" optional="false">The color at the outer rectangle (cell edges) of the gradient.</param>
+    </method>
+    <method name="createRectangularGradientFill" isStatic="true" overloadId="4">
+      <description>Creates a rectangular gradient that can be applied to a cell's fill.</description>
+      <seealsos>
+        <seealso type="ig.excel.CellFillRectangularGradient" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">color1 or color2 are empty or system colors or have a non-opaque alpha channel.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="color1" type="string" optional="false">The color at the inner rectangle (cell center) of the gradient.</param>
+      <param name="color2" type="string" optional="false">The color at the outer rectangle (cell edges) of the gradient.</param>
+    </method>
+    <method name="createSolidFill" isStatic="true" overloadId="0">
+      <description>Creates a solid color fill that can be applied to a cell.</description>
+      <seealsos>
+        <seealso type="ig.excel.CellFillPattern" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="solidColorInfo" type="ig.excel.WorkbookColorInfo" optional="false"><![CDATA[A <a href="ig.excel.WorkbookColorInfo.html">WorkbookColorInfo</a> which describes the solid color of the fill.]]></param>
+    </method>
+    <method name="createSolidFill" isStatic="true" overloadId="1">
+      <description>Creates a solid color fill that can be applied to a cell.</description>
+      <seealsos>
+        <seealso type="ig.excel.CellFillPattern" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentException">solidColor is the empty color or has a non-opaque alpha channel.</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="solidColor" type="string" optional="false">The solid color of the fill.</param>
+    </method>
+    <method name="noColor" isStatic="true">
+      <description>Gets the default cell fill, which is no background color.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+  </methods>
+</class>

@@ -1,0 +1,123 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.WorkbookStyleCollection" version="">
+  <overview>
+    <description>ワークブック スタイルのコレクション、または Microsoft Excel でセルに簡単に適用可能な複雑な書式。</description>
+    <seealsos>
+      <seealso type="ig.excel.WorkbookStyle" />
+    </seealsos>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="addUserDefinedStyle" overloadId="0">
+      <description>ユーザー定義の新しいスタイルをワークブックに追加します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">名前は null または空です。</exception>
+        <exception name="ig.ArgumentNullException">name は 255 文字よりも長いです。</exception>
+        <exception name="ig.ArgumentException">スタイルは name の名前で既に存在します。名前は大文字と小文字を区別せずに比較されます。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="styleFormat" type="ig.excel.IWorksheetCellFormat" optional="false">スタイルのセル書式。</param>
+      <param name="name" type="string" optional="false">Microsoft Excel でスタイルを識別する名前。</param>
+      <returns returnType="ig.excel.WorkbookStyle"><![CDATA[<a href="ig.excel.WorkbookStyle.html">WorkbookStyle</a> インスタンスとして追加されたユーザー定義スタイル。]]></returns>
+    </method>
+    <method name="addUserDefinedStyle" overloadId="1">
+      <description>ユーザー定義の新しいスタイルをワークブックに追加します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">名前は null または空です。</exception>
+        <exception name="ig.ArgumentNullException">name は 255 文字よりも長いです。</exception>
+        <exception name="ig.ArgumentException">スタイルは name の名前で既に存在します。名前は大文字と小文字を区別せずに比較されます。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">Microsoft Excel でスタイルを識別する名前。</param>
+      <returns returnType="ig.excel.WorkbookStyle"><![CDATA[<a href="ig.excel.WorkbookStyle.html">WorkbookStyle</a> インスタンスとして追加されたユーザー定義スタイル。]]></returns>
+    </method>
+    <method name="clear">
+      <description>コレクションから Normal スタイル以外のすべてのスタイルをクリアします。</description>
+      <seealsos>
+        <seealso type="ig.excel.WorkbookStyleCollection" method="normalStyle" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="contains">
+      <description>スタイルがコレクションにあるかどうかを決定します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="style" type="ig.excel.WorkbookStyle" optional="false">このコレクションで見つけ出すスタイル。</param>
+      <returns returnType="boolean">スタイルが見つかった場合は True、そうでなければ False。</returns>
+    </method>
+    <method name="count">
+      <description>このコレクション内のスタイルの数を取得します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">このコレクション内のスタイルの数。</returns>
+    </method>
+    <method name="item">
+      <description>指定したインデックスでスタイルを取得します。</description>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[インデックスは 0 未満であるか、または、インデックスが <a href="ig.excel.WorkbookStyleCollection.html#methods:count">WorkbookStyleCollection.count</a> 以上です。]]></exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">取得するスタイルの 0 から始まるインデックス。</param>
+      <returns returnType="ig.excel.WorkbookStyle">指定されたインデックスにあるスタイル。</returns>
+    </method>
+    <method name="item">
+      <description>指定した名前のスタイルを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    スタイル名は大文字と小文字を区別せずに比較されます。
+    </p>]]></remarks>
+      <exceptions>
+        <exception name="ig.ArgumentNullException">name は null です。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="name" type="string" optional="false">取得するスタイルの名前。</param>
+      <returns returnType="ig.excel.WorkbookStyle">指定した名前のスタイルが存在する場合にはそのスタイルが返され、その名前のスタイルが存在しない場合には null 値が返されます。</returns>
+    </method>
+    <method name="normalStyle">
+      <description>このワークブックの既定スタイルを取得します。</description>
+      <remarks><![CDATA[<p class="body">
+    別の親スタイルが指定されていない限り、標準スタイルがワークブックのすべてのセルおよび差分書式の親スタイルになります。
+    </p>]]></remarks>
+      <seealsos>
+        <seealso type="ig.excel.IWorksheetCellFormat" method="style" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="remove">
+      <description>指定したスタイルをコレクションから削除します。</description>
+      <seealsos>
+        <seealso type="ig.excel.WorkbookStyleCollection" method="normalStyle" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.InvalidOperationException">style は Normal スタイルです。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="style" type="ig.excel.WorkbookStyle" optional="false">コレクションから削除するスタイル。</param>
+      <returns returnType="boolean">スタイルの削除に成功した場合は True、スタイルがコレクションになかった場合は False。</returns>
+    </method>
+    <method name="removeAt" overloadId="0">
+      <description>指定したインデックスにあるスタイルをコレクションから削除します。</description>
+      <seealsos>
+        <seealso type="ig.excel.WorkbookStyleCollection" method="normalStyle" />
+      </seealsos>
+      <exceptions>
+        <exception name="ig.ArgumentOutOfRangeException"><![CDATA[インデックスは 0 未満であるか、または、インデックスが <a href="ig.excel.WorkbookStyleCollection.html#methods:count">WorkbookStyleCollection.count</a> 以上です。]]></exception>
+        <exception name="ig.InvalidOperationException">index で削除しようとしているスタイルは Normal スタイルです。</exception>
+      </exceptions>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="index" type="number" optional="false">コレクションに含まれるスタイルの 0 から始まるインデックス番号。</param>
+    </method>
+    <method name="reset" overloadId="0">
+      <description>スタイルをすべてクリアしてプリセット組み込みスタイルで追加することによって、このコレクションを元の状態にリセットします。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+  </methods>
+</class>

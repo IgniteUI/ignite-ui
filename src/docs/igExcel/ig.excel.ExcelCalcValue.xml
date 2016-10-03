@@ -1,0 +1,404 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<class name="ig.excel.ExcelCalcValue" version="">
+  <overview>
+    <description>Provides methods that manage a composite data type representing a value.</description>
+    <remarks><![CDATA[<p class="body">
+    An instance of this class may contain one of several base data types including doubles, singles, integers, booleans, strings, and error values.  
+    <p></p>
+    The class implements the IConvertible interface providing methods to perform conversions between the basic data types.  
+    <p></p>
+    Additionally the class provides methods to perform basic arithmetic operations and comparisons between <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a> objects.
+    </p>]]></remarks>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="ig.excel.ExcelCalcValue" isConstructor="true" overloadId="0">
+      <description><![CDATA[Initializes a new <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a>]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="object" optional="false"><![CDATA[Object to be represented by the <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a>.]]></param>
+    </method>
+    <method name="ig.excel.ExcelCalcValue" isConstructor="true" overloadId="1">
+      <description>Default constructor</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="areValuesEqual" isStatic="true">
+      <description><![CDATA[Indicates if the value of the specified <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a> is equivalent to the <a href="ig.excel.ExcelCalcValue.html#methods:value">ExcelCalcValue.value</a>]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="x" type="ig.excel.ExcelCalcValue" optional="false"><![CDATA[First <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a> to compare]]></param>
+      <param name="y" type="ig.excel.ExcelCalcValue" optional="false"><![CDATA[Second <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a> to compare]]></param>
+      <returns returnType="boolean">True if the values are the same; otherwise false is returned.</returns>
+    </method>
+    <method name="compareTo" overloadId="0">
+      <description><![CDATA[Compares current instance with the passed in <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a> instance. Returns 
+    -1, 1 or 0 depending on whether the current instance is less than, greater than
+    or equal to the passed in instance respectively.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.ExcelCalcValue" optional="false">The object that this instance should be compared against.</param>
+      <returns returnType="number">-1, 1 or 0 depending on whether the current instance is less than, greater than
+    or equal to the passed in instance respectively.</returns>
+    </method>
+    <method name="compareTo" isStatic="true" overloadId="1">
+      <description><![CDATA[Compares x and y <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a> instances and returns -1 if x is less than y, 
+    1 if x is greater than y and 0 if x and y are equal.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="x" type="ig.excel.ExcelCalcValue" optional="false">The first value to compare.</param>
+      <param name="y" type="ig.excel.ExcelCalcValue" optional="false">The value to compare with the first value.</param>
+      <returns returnType="number">-1, 1 or 0 depending on whether the current instance is less than, greater than
+    or equal to the passed in instance respectively.</returns>
+    </method>
+    <method name="dateTimeToExcelDate" isStatic="true" overloadId="0">
+      <description>Converts a DateTime to Excel's numerical representation of a date.</description>
+      <remarks><![CDATA[<p class="body">
+    When using the 1900 date system in Excel, dates before 3/1/1900 must be corrected, because Excel 
+    incorrectly assumes 1900 is a leap year. This overload assumes the 1900 date system is being used
+    as so it corrects the date values.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="workbook" type="ig.excel.Workbook" optional="false">
+      </param>
+      <param name="dateValue" type="ig.Date" optional="false">The DateTime value to convert to the Microsoft Excel date format.</param>
+    </method>
+    <method name="dateTimeToExcelDate" isStatic="true" overloadId="1">
+      <description>Converts a DateTime to Excel's numerical representation of a date.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="workbook" type="ig.excel.Workbook" optional="false">
+      </param>
+      <param name="dateValue" type="ig.Date" optional="false">The DateTime value to convert to the Microsoft Excel date format.</param>
+      <param name="shouldCorrect1900Dates" type="boolean" optional="false">When using the 1900 date system in Excel, dates before 3/1/1900 must be corrected, because Excel 
+    incorrectly assumes 1900 is a leap year. Pass False to disable this correction.</param>
+    </method>
+    <method name="excelDateToDateTime" isStatic="true" overloadId="0">
+      <description>Converts Excel's numerical representation of a date to a DateTime.</description>
+      <remarks><![CDATA[<p class="body">
+    When using the 1900 date system in Excel, dates before 3/1/1900 must be corrected, because Excel 
+    incorrectly assumes 1900 is a leap year. This overload assumes the 1900 date system is being used
+    as so it corrects the date values.
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="workbook" type="ig.excel.Workbook" optional="false">
+      </param>
+      <param name="excelDate" type="number" optional="false">The Microsoft Excel date format which should be converted to a DateTime.</param>
+    </method>
+    <method name="excelDateToDateTime" isStatic="true" overloadId="1">
+      <description>Converts Excel's numerical representation of a date to a DateTime.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="workbook" type="ig.excel.Workbook" optional="false">
+      </param>
+      <param name="excelDate" type="number" optional="false">The Microsoft Excel date format which should be converted to a DateTime.</param>
+      <param name="shouldCorrect1900Dates" type="boolean" optional="false">When using the 1900 date system in Excel, dates before 3/1/1900 must be corrected, because Excel 
+    incorrectly assumes 1900 is a leap year. Pass False to disable this correction.</param>
+    </method>
+    <method name="getResolvedValue" overloadId="0">
+      <description>Gets the resolved value of the reference. This method will walk down the reference chain recursively to get the resolved value of the reference that is not just another reference.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="object">
+      </returns>
+    </method>
+    <method name="getResolvedValue" overloadId="3">
+      <description>Gets the resolved value of the reference. This method will walk down the reference chain recursively to get the resolved value of the reference that is not just another reference.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="willUseValueInCalculations" type="boolean" optional="false">True if the value returned will actually be used in calculations; False if the value is being requested to inspect some aspect of it, such as its type.</param>
+    </method>
+    <method name="isArray">
+      <description>Returns whether this class instance contains an array value.</description>
+      <seealsos>
+        <seealso type="ig.excel.ExcelCalcValue" method="toArrayProxy" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">True if this instance class contains an array, else false.</returns>
+    </method>
+    <method name="isArrayGroup">
+      <description>Returns whether this class instance contains a group of array values.</description>
+      <seealsos>
+        <seealso type="ig.excel.ExcelCalcValue" method="toArrayProxyGroup" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">True if this instance class contains an array group, else false.</returns>
+    </method>
+    <method name="isBoolean">
+      <description>Returns whether this class instance contains a boolean value</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">True if this instance class contains a boolean, else false</returns>
+    </method>
+    <method name="isDateTime">
+      <description>Returns whether this class instance contains a DateTime value</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">True if this instance class contains a DateTime, else false</returns>
+    </method>
+    <method name="isDBNull">
+      <description>Returns whether this class instance contains a DBNull value</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">True if this instance class contains a null value, else false</returns>
+    </method>
+    <method name="isError">
+      <description>Returns whether this class instance contains an error value</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">True if this class instance contains an error, else false</returns>
+    </method>
+    <method name="isNull">
+      <description>Returns whether this class instance contains a null value</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">True if this instance class contains a null value, else false</returns>
+    </method>
+    <method name="isReference">
+      <description><![CDATA[Returns whether this class instance contains a <a href="ig.excel.IExcelCalcReference.html">IExcelCalcReference</a> value]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">True if this instance class contains a reference, else false</returns>
+    </method>
+    <method name="isSameValue">
+      <description><![CDATA[Indicates if the specified <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a> has the save <a href="ig.excel.ExcelCalcValue.html#methods:value">ExcelCalcValue.value</a> as this instance.]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.ExcelCalcValue" optional="false"><![CDATA[<a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a> to compare against.]]></param>
+      <returns returnType="boolean"><![CDATA[True if the <a href="ig.excel.ExcelCalcValue.html#methods:value">ExcelCalcValue.value</a> of both instances are equal; otherwise false.]]></returns>
+    </method>
+    <method name="isString">
+      <description>Returns whether this class instance contains a string value</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">True if this instance class contains a string, else false</returns>
+    </method>
+    <method name="toArrayProxy" overloadId="0">
+      <description><![CDATA[Convert this class instance's value to an <a href="ig.excel.ArrayProxy.html">ArrayProxy</a> data type.]]></description>
+      <seealsos>
+        <seealso type="ig.excel.ArrayProxy" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.ArrayProxy">An array equivalent to the value of this instance.</returns>
+    </method>
+    <method name="toArrayProxyGroup" overloadId="0">
+      <description>Convert this class instance's value to an array group data type.</description>
+      <seealsos>
+        <seealso type="ig.excel.ArrayProxy" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.ArrayProxy[]">An array group equivalent to the value of this instance.</returns>
+    </method>
+    <method name="toBoolean" overloadId="0">
+      <description>Convert this class instance's value to a boolean data type</description>
+      <remarks><![CDATA[<p class="body">
+    If there is no meaningful conversion, this method will throw an <b>InvalidCastException</b>
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="provider" type="ig.IFormatProvider" optional="false"><![CDATA[An <b>IFormatProvider</b> interface implementation that supplies culture-specific formatting information]]></param>
+      <returns returnType="boolean">A boolean floating-point equivalent to the value of this instance</returns>
+    </method>
+    <method name="toBoolean" overloadId="1">
+      <description>Convert this class instance's value to a boolean data type</description>
+      <seealsos>
+        <seealso type="ig.excel.ExcelCalcValue" method="toBoolean" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="boolean">A boolean floating-point equivalent to the value of this instance</returns>
+    </method>
+    <method name="toByte" overloadId="0">
+      <description>Convert this class instance's value to a byte data type</description>
+      <remarks><![CDATA[<p class="body">
+    If there is no meaningful conversion, this method will throw an <b>InvalidCastException</b>
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="provider" type="ig.IFormatProvider" optional="false"><![CDATA[An <b>IFormatProvider</b> interface implementation that supplies culture-specific formatting information]]></param>
+      <returns returnType="number">A 8-bit unsigned integer equivalent to the value of this instance</returns>
+    </method>
+    <method name="toByte" overloadId="1">
+      <description>Convert this class instance's value to a byte data type</description>
+      <seealsos>
+        <seealso type="ig.excel.ExcelCalcValue" method="toByte" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="toChar" overloadId="0">
+      <description>Convert this class instance's value to a char type</description>
+      <remarks><![CDATA[<p class="body">
+    If there is no meaningful conversion, this method will throw an <b>InvalidCastException</b>
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="provider" type="ig.IFormatProvider" optional="false"><![CDATA[An <b>IFormatProvider</b> interface implementation that supplies culture-specific formatting information]]></param>
+      <returns returnType="ig.String">A Unicode character equivalent to the value of this instance</returns>
+    </method>
+    <method name="toChar" overloadId="1">
+      <description>Convert this class instance's value to a char data type</description>
+      <seealsos>
+        <seealso type="ig.excel.ExcelCalcValue" method="toChar" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.String">A Unicode character equivalent to the value of this instance</returns>
+    </method>
+    <method name="toDateTime" overloadId="0">
+      <description>Convert this class instance's value to a DateTime data type</description>
+      <remarks><![CDATA[<p class="body">
+    If there is no meaningful conversion, this method will throw an <b>InvalidCastException</b>
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="provider" type="ig.IFormatProvider" optional="false"><![CDATA[An <b>IFormatProvider</b> interface implementation that supplies culture-specific formatting information]]></param>
+      <returns returnType="ig.Date"><![CDATA[A <b>DateTime</b> equivalent to the value of this instance]]></returns>
+    </method>
+    <method name="toDateTime" overloadId="1">
+      <description>Convert this class instance's value to a DateTime data type</description>
+      <seealsos>
+        <seealso type="ig.excel.ExcelCalcValue" method="toDateTime" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="toDecimal" overloadId="0">
+      <description>Convert this class instance's value to a decimal data type</description>
+      <remarks><![CDATA[<p class="body">
+    If there is no meaningful conversion, this method will throw an <b>InvalidCastException</b>
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="provider" type="ig.IFormatProvider" optional="false"><![CDATA[An <b>IFormatProvider</b> interface implementation that supplies culture-specific formatting information]]></param>
+      <returns returnType="number"><![CDATA[A <b>Decimal</b> equivalent to the value of this instance]]></returns>
+    </method>
+    <method name="toDecimal" overloadId="2">
+      <description>Convert this class instance's value to a decimal data type</description>
+      <seealsos>
+        <seealso type="ig.excel.ExcelCalcValue" method="toDecimal" overloadId="0" />
+        <seealso type="ig.excel.ExcelCalcValue" method="toDecimal" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number"><![CDATA[A <b>Decimal</b> equivalent to the value of this instance]]></returns>
+    </method>
+    <method name="toDouble" overloadId="0">
+      <description>Convert this class instance's value to a double data type</description>
+      <remarks><![CDATA[<p class="body">
+    If there is no meaningful conversion, this method will throw an <b>InvalidCastException</b>
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="provider" type="ig.IFormatProvider" optional="false"><![CDATA[An <b>IFormatProvider</b> interface implementation that supplies culture-specific formatting information]]></param>
+      <returns returnType="number">A double-precision floating-point equivalent to the value of this instance</returns>
+    </method>
+    <method name="toDouble" overloadId="3">
+      <description>Convert this class instance's value to a double data type</description>
+      <seealsos>
+        <seealso type="ig.excel.ExcelCalcValue" method="toDouble" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="toErrorValue">
+      <description><![CDATA[Convert this instance's value to an <a href="ig.excel.ExcelCalcErrorValue.html">ExcelCalcErrorValue</a>]]></description>
+      <remarks><![CDATA[<p class="body">
+    This method returns an <a href="ig.excel.ExcelCalcErrorValue.html">ExcelCalcErrorValue</a> whose error code is set this instance's error code.
+    <p></p>
+    If there this instance does not contain an error, a <a href="ig.excel.ExcelCalcErrorValue.html">ExcelCalcErrorValue</a> containing a default value is returned
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.ExcelCalcErrorValue"><![CDATA[A <a href="ig.excel.ExcelCalcErrorValue.html">ExcelCalcErrorValue</a> containing the equivalent error code to the value of this instance]]></returns>
+    </method>
+    <method name="toInt" overloadId="0">
+      <description>Convert this class instance's value to an int</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">A signed 32-bit integer value containing the equivalent value of this instance</returns>
+    </method>
+    <method name="toInt" overloadId="1">
+      <description>Convert this class instance's value to an int</description>
+      <remarks><![CDATA[<p class="body">
+    If there is no meaningful conversion to an integer this method will throw an <b>InvalidCastException</b>
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="provider" type="ig.IFormatProvider" optional="false"><![CDATA[An <b>IFormatProvider</b> interface implementation that supplies culture-specific formatting information]]></param>
+      <returns returnType="number">A signed 32-bit integer value containing the equivalent value of this instance</returns>
+    </method>
+    <method name="toInt16" overloadId="0">
+      <description>Convert this class instance's value to a short data type</description>
+      <remarks><![CDATA[<p class="body">
+    If there is no meaningful conversion, this method will throw an <b>InvalidCastException</b>
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="provider" type="ig.IFormatProvider" optional="false"><![CDATA[An <b>IFormatProvider</b> interface implementation that supplies culture-specific formatting information]]></param>
+      <returns returnType="number">A 16-bit signed integer floating-point equivalent to the value of this instance</returns>
+    </method>
+    <method name="toInt16" overloadId="1">
+      <description>Convert this class instance's value to a short data type</description>
+      <seealsos>
+        <seealso type="ig.excel.ExcelCalcValue" method="toInt16" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="toInt32" overloadId="0">
+      <description>Convert this class instance's value to a int data type</description>
+      <remarks><![CDATA[<p class="body">
+    If there is no meaningful conversion, this method will throw an <b>InvalidCastException</b>
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="provider" type="ig.IFormatProvider" optional="false"><![CDATA[An <b>IFormatProvider</b> interface implementation that supplies culture-specific formatting information]]></param>
+      <returns returnType="number">A 32-bit signed integer floating-point equivalent to the value of this instance</returns>
+    </method>
+    <method name="toInt32" overloadId="1">
+      <description>Convert this class instance's value to a int data type</description>
+      <seealsos>
+        <seealso type="ig.excel.ExcelCalcValue" method="toInt32" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="number">A 32-bit signed integer floating-point equivalent to the value of this instance</returns>
+    </method>
+    <method name="toInt64" overloadId="0">
+      <description>Convert this class instance's value to a long data type</description>
+      <remarks><![CDATA[<p class="body">
+    If there is no meaningful conversion, this method will throw an <b>InvalidCastException</b>
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="provider" type="ig.IFormatProvider" optional="false"><![CDATA[An <b>IFormatProvider</b> interface implementation that supplies culture-specific formatting information]]></param>
+      <returns returnType="number">A 64-bit signed integer equivalent to the value of this instance</returns>
+    </method>
+    <method name="toInt64" overloadId="1">
+      <description>Convert this class instance's value to a long data type</description>
+      <seealsos>
+        <seealso type="ig.excel.ExcelCalcValue" method="toInt64" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="toReference" overloadId="0">
+      <description><![CDATA[Convert this instance's value to a <a href="ig.excel.IExcelCalcReference.html">IExcelCalcReference</a>.]]></description>
+      <remarks><![CDATA[<p class="body">
+    The instance value's underlying data type must be reference to return a reference, else an error reference is returned.
+    <p></p>
+    If there is no meaningful conversion to a reference, this method will throw an <b>InvalidCastException</b>
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.IExcelCalcReference"><![CDATA[If this instance contains a object that implements the <a href="ig.excel.IExcelCalcReference.html">IExcelCalcReference</a> interface, this method returns the object instance, else an error reference is returned.]]></returns>
+    </method>
+    <method name="toSingle" overloadId="0">
+      <description>Convert this class instance's value to a float data type</description>
+      <remarks><![CDATA[<p class="body">
+    If there is no meaningful conversion, this method will throw an <b>InvalidCastException</b>
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="provider" type="ig.IFormatProvider" optional="false"><![CDATA[An <b>IFormatProvider</b> interface implementation that supplies culture-specific formatting information]]></param>
+      <returns returnType="number">A single-precision floating-point equivalent to the value of this instance</returns>
+    </method>
+    <method name="toSingle" overloadId="1">
+      <description>Convert this class instance's value to a float data type</description>
+      <seealsos>
+        <seealso type="ig.excel.ExcelCalcValue" method="toSingle" overloadId="0" />
+      </seealsos>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="toString" overloadId="0">
+      <description>Returns a string representation of this instance's value.</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="string">String representation of instance's value</returns>
+    </method>
+    <method name="toString1">
+      <description>Convert this class instance's value to a string instance data type</description>
+      <remarks><![CDATA[<p class="body">
+    If there is no meaningful conversion, this method will throw an <b>InvalidCastException</b>
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="provider" type="ig.IFormatProvider" optional="false"><![CDATA[An <b>IFormatProvider</b> interface implementation that supplies culture-specific formatting information]]></param>
+      <returns returnType="string">A string instance equivalent to the value of this instance</returns>
+    </method>
+    <method name="value">
+      <description>Return the underlying value</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+  </methods>
+</class>

@@ -1,0 +1,90 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<class name="ig.excel.IExcelCalcReference" version="">
+  <overview>
+    <description>主要な参照インターフェイス。</description>
+    <codeSamples><![CDATA[ ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options />
+  <methods>
+    <method name="absoluteName">
+      <description>被参照要素の一意の完全修飾名を取得します。読み取り専用。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="containsReference">
+      <description>この参照が inReference を含む場合 true を返します。</description>
+      <remarks>このメソッドは、パスイン参照の形態 (この参照の子項目であるか、この参照をフルスコープ化したものであるか) を判定するために計算エンジンで使用されるメソッドです。  
+    この参照内の各要素が入力参照内の対応する要素と比較されます。識別子が同じで、このスコープが入力スコープを含む場合、入力参照はこの参照に含まれています。識別子が同一で、このスコープが入力スコープを含む場合、 入力参照がこの参照によって含まれます。</remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="inReference" type="ig.excel.IExcelCalcReference" optional="false">含まれている候補。</param>
+      <returns returnType="boolean">含まれている候補。</returns>
+    </method>
+    <method name="context">
+      <description>参照のコンテキストを返します。</description>
+      <remarks><![CDATA[<p class="body">参照の有効なオブジェクトコンテキストを返します。これは、UltraGridCell、UltraGridColumn、NamedReference、Controlなどが可能です。</p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="createReference">
+      <description>この参照に相対して、新しい参照を作成します。</description>
+      <remarks><![CDATA[参照文字列は、外部と内部のどちらも可能です。  
+    <p>外部参照は、//object_name/object_specific_part の書式を持ちます。  
+    object_name で識別されるコントロールは、<a href="ig.excel.IExcelCalcReference.html">IExcelCalcReference</a> を実装し、object_specific_part を解析できる必要があります。</p>
+    <p>内部参照は、インタフェースのこのインスタンスを実装している同一コントロール内の参照です。内部参照は、絶対と相対のどちらも可能です。絶対参照は、"/" 文字で始める必要があります。この参照は、コントロールのルートオブジェクトに相対して作成する必要があります。相対参照は、この参照に相対して作成されます。</p>
+    <p>複雑な参照モデルでは、複数の参照文字列が同一の元のオブジェクトを 指すことができることに注意してください。参照の作成に使用する参照文字列は、 ResolveReference、References、および MarkRelativeIndicies などの他のメソッドが 使用できる必要があります。したがって、参照文字列が相対の場合、 相対参照文字列を保持するプロキシ参照オブジェクトが返されます。
+    </p>]]></remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="referenceString" type="string" optional="false">参照文字列。</param>
+      <returns returnType="ig.excel.IExcelCalcReference">新しい参照。</returns>
+    </method>
+    <method name="elementName">
+      <description>この参照要素の非修飾名を取得します。読み取り専用。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="formula">
+      <description><![CDATA[もしあれば、この Reference に関連付けられている <a href="ig.excel.IExcelCalcFormula.html">IExcelCalcFormula</a> を取得します。この参照に数式が含まれない場合は、null が返されます。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="isEnumerable">
+      <description>この参照が列挙可能な場合 true を返します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="isSubsetReference">
+      <description>inReference がこの参照の真のサブセットの場合、True を返します。</description>
+      <remarks>このメソッドは、この参照の完全性 (つまり、パスイン参照を完全に包含するものかどうか) を判定するために計算エンジンで使用されるメソッドです。  
+    この参照内の各要素が入力参照内の対応する要素と比較されます。識別子が同じで、このスコープが入力スコープを完全に含む場合、入力参照はこの参照の正しいサブセットです。</remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="inReference" type="ig.excel.IExcelCalcReference" optional="false">サブセット候補。</param>
+      <returns returnType="boolean">含まれている候補。</returns>
+    </method>
+    <method name="normalizedAbsoluteName">
+      <description>標準化された絶対名を返します。計算エンジンは参照の標準化された絶対名を使用して、２ つの参照の比較や参照の検索を行います。
+    このプロパティは、絶対名の大文字小文字が区別されない部分を小文字に変換した文字列を返します。</description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="references">
+      <description>この参照が列挙可能の場合、参照のコレクションを返します。この参照が列挙不可能な場合、例外がスローされます。</description>
+      <remarks>このメソッドによって返されたコレクションは、参照を作成するために使用された元の文字列に指定されたスコープに制限されます。たとえば、元に参照文字列が [Customers(State="MA")/Total] の場合、コレクションがすべての State = "MA" を持つ顧客の Total セルに制限されます。</remarks>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <returns returnType="ig.excel.IExcelCalcReferenceCollection">参照コレクション。</returns>
+    </method>
+    <method name="value" overloadId="0">
+      <description><![CDATA[もしあれば、この Reference に関連付けられている <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a> を取得します。この参照に値が含まれていない場合、<a href="ig.excel.ExcelCalcErrorValue.html">ExcelCalcErrorValue</a> が返されます。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+    </method>
+    <method name="value" overloadId="1">
+      <description><![CDATA[もしあれば、この Reference に関連付けられている <a href="ig.excel.ExcelCalcValue.html">ExcelCalcValue</a> を設定します。この参照に値が含まれていない場合、<a href="ig.excel.ExcelCalcErrorValue.html">ExcelCalcErrorValue</a> が返されます。]]></description>
+      <codeSamples><![CDATA[ ]]></codeSamples>
+      <param name="value" type="ig.excel.ExcelCalcValue" optional="false">
+      </param>
+    </method>
+  </methods>
+</class>

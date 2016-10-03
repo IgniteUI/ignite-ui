@@ -1,0 +1,436 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<widget name="ui.igRating" version="16.1.20161.156">
+  <overview>
+    <description><![CDATA[
+        <p>igRating コントロールは HTML 5 対応 jQuery ウィジェットです。このコントロールは、隣接した選択および精度オプションとともに、各種表示オプションおよびスタイルのオプションをサポートします。この API のクラス、オプション、イベント、メソッド、およびテーマの詳細は、上記の関連するタブの下に表示されます。</p>
+            
+        <p>次のコード スニペットは igRating コントロールの初期化方法を示しています。</p>
+        この API を使用した作業方法の詳細については<a href="http://jp.igniteui.com/help/igrating-overview" target="_blank">ここ</a>をクリックしてください。igRating コントロールの必要なスクリプトおよびテーマを参照する方法については、
+      <a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources">「Ignite UI で JavaScript リソースを使用する」</a>および <a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming">Ignite UI のスタイル設定とテーマ</a>を参照してください。<p></p>
+      ]]></description>
+    <screenshot src="images/igRating.jpg" />
+    <codeSamples><![CDATA[ 
+<!doctype html>
+<html>
+<head>
+    <!-- Infragistics Combined CSS -->
+    <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+    <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Combined Scripts -->
+	<script src="js/infragistics.core.js" type="text/javascript"></script>
+	<script src="js/infragistics.lob.js" type="text/javascript"></script>
+    <script type="text/javascript">
+    $(function () {
+	    $("#rating").igRating({
+		    voteCount: 7,
+		    value: 0.4,
+		    vertical: true,
+		    swapDirection: true
+	    });
+    });
+    </script>
+</head>
+<body>
+	<div id="rating"></div>
+</body>
+</html>
+        ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      <link title="基本的な使用方法" src="http://jp.igniteui.com/rating/basic-usage" />
+      <link title="ASP.NET MVC ヘルパー" src="http://jp.igniteui.com/rating/aspnet-mvc-helper" />
+      <link title="精度" src="http://jp.igniteui.com/rating/precision" />
+      <link title="カスタム スタイル" src="http://jp.igniteui.com/rating/custom-styles" />
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      <link title="igRating の概要" src="http://jp.igniteui.com/help/igrating-overview" />
+      <link title="igRating のスタイル設定およびテーマ設定" src="http://jp.igniteui.com/help/igrating-styling-and-theming" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.ui.rating-en.js</dependency>
+  </dependencies>
+  <options>
+    <option name="cssVotes" type="object" defValue="null">
+      <description>カスタムの CSS 投票を取得または設定します。<![CDATA[<br/>]]>				オブジェクトは 2 次元配列またはインデックス付きオブジェクトである必要があります。最初のレベル項目はインデックスの票の設定を表します。<![CDATA[<br/>]]>				項目の 2 番目のレベルは表を設定し、票の特定の状態のクラスを含みます。<![CDATA[<br/>]]>				2 番目のインデックスの項目 [0] は標準状態の投票の css クラスに使用されます。<![CDATA[<br/>]]>				2 番目のインデックスの項目 [1] は選択状態の投票の css クラスに使用されます。<![CDATA[<br/>]]>				2 番目のインデックスの項目 [2] はホバー状態の投票の css クラスに使用されます。<![CDATA[<br/>]]>				実例:<![CDATA[<br/>]]>				{ 1: { 0: &quot;normalCss&quot;, 1: &quot;selectedCss&quot;, 2: &quot;hoverCss&quot;} }<![CDATA[<br/>]]>				標準状態に <![CDATA[<a href="ui.igrating#theming:ui-igrating ui-state-default ui-widget-content" target="_blank">normalCss</a>]]>、ホバー状態に <![CDATA[<a href="ui.igrating#theming:ui-igrating-hover ui-state-hover" target="_blank">hoverCss</a>]]>、選択状態に <![CDATA[<a href="ui.igrating#theming:ui-igrating-voteselected" target="_blank">selectedCss</a>]]> で 2 番目の票のみカスタマイズします。<![CDATA[<br/>]]>				[[null, &apos;s1&apos;, &apos;h1&apos;], [null, &apos;s2&apos;, &apos;h2&apos;], [null, &apos;s3&apos;, &apos;h3&apos;]]<![CDATA[<br/>]]>				はクラス h# および s# で最初の 3 票の選択状態およびホバー状態をカスタマイズ</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igRating({
+            cssVotes : customCss
+        });
+
+        //Get
+        var css = $(".selector").igRating("option", "cssVotes");
+
+        //Set
+        $(".selector").igRating("option", "cssVotes", customCss);
+        
+        customCss = [
+            ["selected0", "selected1", "selected2"],
+            ["normal0", "normal1", "normal2"],
+            ["hovered0", "hovered1", "hovered2"]
+        ];
+        
+        <style type="text/css">
+           .normal0 { ... }
+           .normal1 { ... }
+           .normal2 { ... }
+           .selected0 { ... }
+           .selected1 { ... }
+           .selected2 { ... }
+           .hovered0 { ... }
+           .hovered1 { ... }
+           .hovered2 { ... }
+        </style>  
+        ]]></codeSamples>
+    </option>
+    <option name="focusable" type="bool" defValue="true">
+      <description>igRating がフォーカス可能かどうかを取得します。igRating を作成した後で、このオプションを変更することはサポートされていません。<![CDATA[<br/>]]>				値 true: フォーカスを取得でき、キーイベントを処理できます。<![CDATA[<br/>]]>				値 false: フォーカスを取得できません。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igRating({
+            focusable : false
+        });
+        
+        //Get
+        var focusable = $(".selector").igRating("option", "focusable");     
+      ]]></codeSamples>
+    </option>
+    <option name="precision" type="enumeration" defValue="whole">
+      <choices>
+        <choice name="exact" type="string">
+          <description>値はマウスの場所に対応します。</description>
+        </choice>
+        <choice name="half" type="string">
+          <description>値は投票の半分に丸められます。</description>
+        </choice>
+        <choice name="whole" type="string">
+          <description>値は投票の数に丸められます。</description>
+        </choice>
+      </choices>
+      <description>精度を取得または設定します。値と valueHover の精度。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igRating({
+            precision : "half"
+        });
+
+        //Get
+        var precision = $(".selector").igRating("option", "precision");
+
+        //Set
+        $(".selector").igRating("option", "precision", "half");
+        ]]></codeSamples>
+    </option>
+    <option name="precisionZeroVote" type="number" defValue="0.25">
+      <description>ゼロ値とみなされる投票サイズの部分を取得または設定します。<![CDATA[<br/>]]>				これは、精度が &quot;half&quot; または &quot;whole&quot; に設定されている場合のみ有効です。<![CDATA[<br/>]]>				ユーザーが最初の投票と (sizeOfVote * precisionZeroVote) の間をクリックする場合、値は 0 に設定されます。<![CDATA[<br/>]]>				同じことがマウス オーバーにも適用されます。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igRating({
+            precisionZeroVote : 0.5
+        });
+
+        //Get
+        var precisionZero = $(".selector").igRating("option", "precisionZeroVote");
+
+        //Set
+        $(".selector").igRating("option", "precisionZeroVote", 0.5);
+        ]]></codeSamples>
+    </option>
+    <option name="roundedDecimalPlaces" type="number" defValue="3">
+      <description>値と value-hover を丸めるために使用する小数点以下の桁数を取得または設定します。<![CDATA[<br/>]]>				負の値の場合、オプションが無効になり、値は丸められません。<![CDATA[<br/>]]>				注:<![CDATA[<br/>]]>				精度が &quot;whole&quot; または &quot;half&quot; で roundedDecimalPlaces が 0 から 2 の範囲に設定されている場合、3 を使用します。<![CDATA[<br/>]]>				valueAsPercent が有効で roundedDecimalPlaces が 0 に設定されている場合、1 を使用します。<![CDATA[<br/>]]>				15 より大きい場合は、15 を使用します。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igRating({
+            roundedDecimalPlaces : 2
+        });
+
+        //Get
+        var decimalPlaces = $(".selector").igRating("option", "roundedDecimalPlaces");
+
+        //Set
+        $(".selector").igRating("option", "roundedDecimalPlaces", 2);]]></codeSamples>
+    </option>
+    <option name="swapDirection" type="bool" defValue="false">
+      <description>選択された投票またはホバー状態の投票を取得します。igRating を作成した後で、このオプションを変更することはサポートされていません。<![CDATA[<br/>]]>				値 true: 左から右または上から下。<![CDATA[<br/>]]>				値 false: 右から左または下から上。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igRating({
+            swapDirection : true
+        });
+
+        //Get
+        var swap = $(".selector").igRating("option", "swapDirection");
+        ]]></codeSamples>
+    </option>
+    <option name="theme" type="string" defValue="null">
+      <description>CSS クラスのセレクターを取得または設定します。<![CDATA[<br/>]]>				このオプションは、すべてのデフォルト CSS スタイルをカスタム値に置き換えることを可能にします。<![CDATA[<br/>]]>				アプリケーションは、&quot;theme&quot; セレクターを持つ CSS オプションで定義されるすべてのメンバーの CSS クラスを提供する必要があります。</description>
+      <codeSamples><![CDATA[      
+        //Initialize
+        $(".selector").igRating({
+            theme : "redmond"
+        });
+
+        //Get
+        var theme = $(".selector").igRating("option", "theme");
+
+        //Set
+        $(".selector").igRating("option", "theme", "redmond");
+        
+        //CSS theme definition
+        .redmond .ui-igrating { ... }
+        .redmond .ui-igrating-active { ... }
+        .redmond .ui-igrating-hover { ... }
+        .redmond .ui-igrating-vote { ... }
+        .redmond .ui-igrating-voteselected { ... }
+        .redmond .ui-igrating-votehover { ... }
+        .redmond .ui-igrating-votedisabled { ... }
+        .redmond .ui-igrating-votedisabledselected { ... }
+        ]]></codeSamples>
+    </option>
+    <option name="validatorOptions" type="object" defValue="null">
+      <description>igValidator でサポートされるオプションを含むオブジェクトを取得または設定します。<![CDATA[<br/>]]>				onblur 検証は <![CDATA[<a href="ui.igrating#options:focusable" target="_blank">focusable</a>]]> オプションに基づきます。<![CDATA[<br/>]]>				例:<![CDATA[<br/>]]>				$('#rating1').igRating({ validatorOptions: { required: true, minValue: 0.2 } });。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igRating({
+            validatorOptions : {
+                onblur: true
+            }
+        });
+
+        //Get
+        var validatorOptions = $(".selector").igRating("option", "validatorOptions");
+
+        //Set
+        $(".selector").igRating("option", "validatorOptions", {onblur: true});
+        ]]></codeSamples>
+    </option>
+    <option name="value" type="enumeration" defValue="null">
+      <description>値 (選択された投票またはパーセント) を取得または設定します。値の型が文字列の場合、数値に解析できます。 <![CDATA[<a href="ui.igrating#options:valueAsPercent" target="_blank">valueAsPercent</a>]]> オプションに基づいて、value が選択される評価の数または評価のパーセンテージとして使用されます。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igRating({
+            value : 3
+        });
+
+        //Get
+        var value = $(".selector").igRating("option", "value");
+
+        //Set
+        $(".selector").igRating("option", "value", 3);
+        ]]></codeSamples>
+    </option>
+    <option name="valueAsPercent" type="bool" defValue="true">
+      <description>値と value-hover を評価するためのパーセントまたは投票数を取得または設定します。<![CDATA[<br/>]]>				値 true: 値はパーセントとして評価されます (0 から 1 の範囲)。<![CDATA[<br/>]]>				値 false: 値は選択された投票の数として評価されます (0 から voteCount の範囲)。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igRating({
+            valueAsPercent : false
+        });
+
+        //Get
+        var isPercent = $(".selector").igRating("option", "valueAsPercent");
+
+        //Set
+        $(".selector").igRating("option", "valueAsPercent", false);
+        ]]></codeSamples>
+    </option>
+    <option name="valueHover" type="enumeration" defValue="null">
+      <description>value-hover (ホバー状態の投票またはホバー状態の投票のパーセント) を取得または設定します。デフォルトは値と同じです。値の型が文字列の場合、数値に解析できます。<![CDATA[<a href="ui.igrating#options:valueAsPercent" target="_blank">valueAsPercent</a>]]> オプションに基づいて、valueHover がホバーされる評価の数またはホバーされる評価のパーセンテージとして使用されます。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igRating({
+            valueHover : 2
+        });
+
+        //Get
+        var hoverVal = $(".selector").igRating("option", "valueHover");
+
+        //Set
+        $(".selector").igRating("option", "valueHover", 2);
+        ]]></codeSamples>
+    </option>
+    <option name="vertical" type="bool" defValue="false">
+      <description>投票の水平または垂直方向を取得します。<![CDATA[<br/>]]>				igRating を作成した後で、このオプションを変更することはサポートされていません。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igRating({
+            vertical : true
+        });
+
+        //Get
+        var isVertical = $(".selector").igRating("option", "vertical");
+        ]]></codeSamples>
+    </option>
+    <option name="voteCount" type="number" defValue="5">
+      <description>投票の数を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igRating({
+            voteCount : 3
+        });
+
+        //Get
+        var count = $(".selector").igRating("option", "voteCount");
+
+        //Set
+        $(".selector").igRating("option", "voteCount", 3);
+        ]]></codeSamples>
+    </option>
+    <option name="voteHeight" type="number" defValue="0">
+      <description>投票のカスタム高さ (ピクセル単位) を取得または設定します。0 の場合は、実行時のスタイル値が使用されます。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igRating({
+            voteHeight : 38
+        });
+
+        //Get
+        var height = $(".selector").igRating("option", "voteHeight");
+
+        //Set
+        $(".selector").igRating("option", "voteHeight", 38);
+        ]]></codeSamples>
+    </option>
+    <option name="voteWidth" type="number" defValue="0">
+      <description>投票のカスタム幅 (ピクセル単位) を取得または設定します。0 の場合は、実行時のスタイル値が使用されます。</description>
+      <codeSamples><![CDATA[ 
+        //Initialize
+        $(".selector").igRating({
+            voteWidth : 64
+        });
+
+        //Get
+        var width = $(".selector").igRating("option", "voteWidth");
+
+        //Set
+        $(".selector").igRating("option", "voteWidth", 64);
+        ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="hoverChange" cancel="true">
+      <description>ホバー値が変更される前に発生するイベント。<![CDATA[<br/>]]>				アプリケーションが False を返す場合、操作はキャンセルされ、ホバー値は変更されません。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.value を使用して、新しい値を取得します。<![CDATA[<br/>]]>				ui.oldValue を使用して、古い値を取得します。</description>
+      <codeSamples><![CDATA[ 
+        //Bind after initialization
+		$(document).delegate(".selector", "igratinghoverchange", function (evt, ui) {
+            //return the triggered event
+            evt;
+            
+            //the value before the igRating was hovered 
+            ui.oldValue;
+            //the current hover value
+            ui.value;
+        });  
+        
+        //Initialize
+        $(".selector").igRating({
+            hoverChange : function(evt, ui) {...}
+		});
+      ]]></codeSamples>
+    </event>
+    <event name="valueChange" cancel="true">
+      <description>(選択された) 値が変更される前に発生するイベント。<![CDATA[<br/>]]>				アプリケーションが false を返す場合、操作はキャンセルされ、値は変更されません。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.value を使用して、新しい値を取得します。<![CDATA[<br/>]]>				ui.oldValue を使用して、古い値を取得します。</description>
+      <codeSamples><![CDATA[ 
+        //Bind after initialization
+		$(document).delegate(".selector", "igratingvaluechange", function (evt, ui) {
+            //return the triggered event
+            evt;
+            
+            //gets old value of the igRating widget
+            ui.oldValue;
+            //gets the current selected value of the igRating widget
+            ui.value;
+        });  
+        
+        //Initialize
+        $(".selector").igRating({
+            valueChange : function(evt, ui) {...}
+		});   
+      ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="active" value="ui-igrating-active">igRating にフォーカスがあるときに DIV コンテナー要素に適用されるクラス。デフォルト値は &apos;ui-igrating-active&apos; です。</class>
+    <class name="hover" value="ui-igrating-hover ui-state-hover">ホバー状態の投票のコンテナーに適用されるクラス。デフォルト値は &apos;ui-igrating-hover ui-state-hover&apos; です。</class>
+    <class name="normal" value="ui-igrating ui-state-default ui-widget-content">DIV コンテナー要素に適用されるクラス。デフォルト値は &apos;ui-igrating ui-state-default ui-widget-content&apos; です。</class>
+    <class name="selected" value="ui-igrating-selected ui-state-highlight">ホバー状態の投票のコンテナーに適用されるクラス。デフォルト値は &apos;ui-igrating-selected ui-state-highlight&apos; です。</class>
+    <class name="vote" value="ui-igrating-vote ui-icon ui-icon-star">投票の SPAN 要素に適用されるクラス。デフォルト値は &apos;ui-igrating-vote ui-icon ui-icon-star&apos; です。</class>
+    <class name="voteDisabled" value="ui-igrating-votedisabled ui-state-disabled">無効な状態の投票の SPAN 要素に適用されるクラス。デフォルト値は &apos;ui-igrating-votedisabled ui-state-disabled&apos; です。</class>
+    <class name="voteDisabledSelected" value="ui-igrating-votedisabledselected ui-state-disabled">igRating が無効のときに選択状態の投票の SPAN 要素に適用されるクラス。デフォルト値は &apos;ui-igrating-votedisabledselected ui-state-disabled&apos; です。</class>
+    <class name="voteHover" value="ui-igrating-votehover">ホバー状態の投票の SPAN 要素に適用されるクラス。デフォルト値は &apos;ui-igrating-votehover&apos; です。</class>
+    <class name="voteSelected" value="ui-igrating-voteselected">選択状態の投票の SPAN 要素に適用されるクラス。デフォルト値は &apos;ui-igrating-voteselected&apos; です。</class>
+  </classes>
+  <methods>
+    <method name="destroy">
+      <description>igRating ウィジェットを破棄します。</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igRating("destroy");
+      ]]></codeSamples>
+      <returns returnType="object">				この igRating への参照を返します。</returns>
+    </method>
+    <method name="focus">
+      <description>igRating にフォーカスを設定します。これは、options.focusable が有効なときのみ効果があります。</description>
+      <codeSamples><![CDATA[
+      $(".selector").igRating("focus");        
+      ]]></codeSamples>
+      <returns returnType="object">				この igRating への参照を返します。</returns>
+    </method>
+    <method name="hasFocus">
+      <description>igRating にフォーカスがあるかどうかをチェックします。</description>
+      <codeSamples><![CDATA[ 
+      var focused = $(".selector").igRating("hasFocus");
+      ]]></codeSamples>
+      <returns returnType="bool">				igRating にフォーカスがある場合、true を返します。</returns>
+    </method>
+    <method name="validate">
+      <description>トリガーを検証します。</description>
+      <codeSamples><![CDATA[ 
+        $(".selector").igRating("validate");
+      ]]></codeSamples>
+      <returns returnType="bool">すべてのチェックが成功した場合は True。検証が有効になっていない場合、null 値が可能です。</returns>
+    </method>
+    <method name="validator">
+      <description>igRating が使用する <![CDATA[<a href="ui.igvalidator" target="_blank">igValidator</a>]]> への参照を取得します。</description>
+      <codeSamples><![CDATA[ 
+        //get igValidator widget that is used by the igRating
+        var validator = $(".selector").igRating("validator");
+        
+        //destroy the igValidator widget that is used by the igRating
+        $(".selector").igRating("validator", "destroy");
+      ]]></codeSamples>
+      <param name="destroy" type="bool" optional="true">				バリデーターの破棄を要求します。</param>
+      <returns returnType="object">				igValidator への参照または null を返します。</returns>
+    </method>
+    <method name="value">
+      <description>(選択された) 値を取得または設定します。<![CDATA[<br/>]]>returnType=&quot;number|object&quot;。パラメーターが &quot;number&quot; でない場合、選択状態の CSS で描画される値が返されます。それ以外の場合は、igRating への参照が返されます。</description>
+      <codeSamples><![CDATA[ 
+        //Get
+        var value = $(".selector").igRating("value");
+
+        //Set
+        $(".selector").igRating("value", 4);
+        ]]></codeSamples>
+      <param name="val" type="number" optional="false">				選択状態の CSS で描画される新しい値。</param>
+    </method>
+    <method name="valueHover">
+      <description>ホバー値を取得または設定します。<![CDATA[<br/>]]>returnType=&quot;number|object&quot;。パラメーターが &quot;number&quot; でない場合、ホバー状態の CSS で描画される最近の値が返されます。それ以外の場合は、igRating への参照が返されます。</description>
+      <codeSamples><![CDATA[ 
+        //Get
+        var value = $(".selector").igRating("valueHover");
+
+        //Set
+        $(".selector").igRating("valueHover", 5);
+        ]]></codeSamples>
+      <param name="val" type="number" optional="true">				マウスがレーティングの上にホバーするときにホバー css で描画される新しい値。</param>
+    </method>
+  </methods>
+</widget>

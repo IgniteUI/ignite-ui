@@ -1,0 +1,238 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<meta charset="UTF-8" />
+	<title>Infragistics jQuery Hierarchical Client Grid - Basic example </title>
+	<script type="text/javascript" src="http://code.jquery.com/jquery-1.4.4.js"></script>
+	<script type="text/javascript" src="http://ajax.microsoft.com/ajax/jquery.templates/beta1/jquery.tmpl.js"></script>
+	<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.3/jquery-ui.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/infragistics.loader.js"></script>
+	<link type="text/css" href="../demos.css" rel="stylesheet" />
+	<style type="text/css">
+	.ui-iggrid {
+		float: left;
+	}
+	</style>
+	
+		<style type="text/css">
+		body {
+			font-size: 12px;
+		}
+	</style>
+
+	<script type="text/javascript">
+
+		$.ig.loader({
+			scriptPath: '../../../Source/ClientUI/js/',
+			cssPath: '../../../Source/ClientUI/css/',
+			resources: 'igHierarchicalGrid.Paging.Sorting.Filtering',
+			ready: function () {
+	
+				function rowExpanding (sender, args) {
+					$("#log").html($("#log").html() + " <br> rowExpanding ");
+				}
+			
+				function rowExpanded (sender, args) {
+					$("#log").html($("#log").html() + " <br> rowExpanded ");
+				}
+			
+				function rowCollapsing (sender, args) {
+					$("#log").html($("#log").html() + " <br> rowCollapsing ");
+				}
+				
+				function rowCollapsed (sender, args) {
+					$("#log").html($("#log").html() + " <br> rowCollapsed ");
+				}
+			
+				function childrenPopulating (sender, args) {
+					$("#log").html($("#log").html() + " <br> childrenPopulating: " + args.id);
+				}
+			
+				function childrenPopulated (sender, args) {
+					$("#log").html($("#log").html() + " <br> childrenPopulated: " + args.id);
+				}
+			
+				var startTime;
+			
+				$("#grid2").igHierarchicalGrid({
+					// autoGenerateColumns  on the parent level will be inherited by the child layouts and will function in the same way
+					// as the flat grid, for child layouts
+					autoGenerateColumns: false,
+					initialDataBindDepth: 0,
+					columns: [
+						{headerText:"Country Code", key:"Code", width: "100px", dataType:"string"},
+						{headerText:"Country Name", key:"Name", width: "200px" , dataType:"string"},
+						{headerText:"Continent", key:"Continent", width: "150px", dataType:"string" },
+						{headerText:"Region", key:"Region", width: "100px", dataType:"string" },
+						{headerText:"Head of State", key:"HeadOfState", width: "100px", dataType:"string" },
+						{headerText:"GNP", key:"GNP", width: "100px", dataType:"number" },
+						{headerText:"Population", key:"Population", width: "100px", dataType:"number" },
+						{headerText:"LifeExpectancy", key:"LifeExpectancy", width: "100px", dataType:"number" },
+					],
+					// need to achieve multi-band. that's why for every "parent" column that's supposed to be a key in the relationship
+					// we define an array of "layouts". every layout can have its own options which override the options of the default grid (root) 
+					// this structure is parsed and 
+					columnLayouts: [
+						{
+							// it is necessary to also identify by a unique name because we may want to have two identical layouts? 
+							key: "children",
+							autoGenerateColumns: false,
+							responseDataKey: 'records',
+							foreignKey: "CountryCode",
+							primaryKey: "ID",
+							height: 200,
+							width: 400,
+							features: [
+								/*
+								{
+									name: "Paging",
+									pageSize: 5,
+									type: "local"
+								},
+								*/
+							
+								{
+									name: "Sorting",
+									type: "remote",
+									sortUrlKey: 'sort',
+									sortUrlKeyAscValue: 'asc',
+									sortUrlKeyDescValue: 'desc'
+								},
+							
+								/*
+								{
+									name: "Filtering",
+									type: "remote",
+									mode: "advanced"
+								}
+								*/
+							],
+							// define child layout ("Band"). The column in which it is defined, defines the structure and relationship implicitly
+							columns: [
+								{key: "ID", headerText: "ID", dataType: "number" },
+								// what would be better, to define the foreign key in a "foreign key" property as part of the parent column
+								// or to mark inline the foren key column with a property like foreignKey: true ? 
+								{key: "CountryCode", headerText: "Country Code"},
+								{key: "Name", headerText: "City Name" }
+								// recursive, may have layouts here as well
+							],
+							// all *different* grid options can go here, inherited from the $.ui.igGrid widget !
+							// otherwise they are inherited from the root options
+						}
+					],
+					responseDataKey: 'records',
+					features: [
+						{
+							name: "Sorting",
+							type: "local",
+							sortUrlKey: 'sort',
+							sortUrlKeyAscValue: 'asc',
+							sortUrlKeyDescValue: 'desc',
+							//inherit: true
+						},
+				
+						{
+							name: "Paging",
+							type: "remote",
+							pageSizeUrlKey: 'psize',
+							pageIndexUrlKey: 'page',
+							recordCountKey: 'totalCount',
+							inherit: false
+						}
+						/*
+						{
+							name: "Selection",
+							inherit: true
+						}
+						*/
+					],
+					rowExpanding: rowExpanding,
+					rowExpanded: rowExpanded,
+					rowCollapsing: rowCollapsing,
+					rowCollapsed:  rowCollapsed,
+					childrenPopulating: childrenPopulating,
+					childrenPopulated: childrenPopulated,
+					height: 500,
+					//avgRowHeight: 50,
+					//rowVirtualization: true,
+					expandCollapseAnimations: true,
+					// same thing, should primaryKey be specified as a separate property here, or should the primary key column
+					// be marked with primaryKey: true (in the definition of the column itself
+					primaryKey: "Code",
+					dataSource: '/Samples/demos.dev/server/hierarchicalData.php'
+				});
+			
+				//$("#grid2").bind('ighierarchicalgridrowexpanding', rowExpanding);
+			
+				function start () {
+					startTime = new Date().getTime();
+				}
+			
+				function end () {
+					$("#log").text("data binding & rendering took: " + (new Date().getTime() - startTime)); 
+				}
+			
+			
+			}			
+		});
+		
+		function getRowCount () {
+			alert($("#grid2").igGrid('rows').length);
+		}
+		
+		function getRowAt() {
+			
+		}
+		
+		function toggle() {
+			$("#grid2").igHierarchicalGrid("toggle", $("#grid2").find("[rid=AFG]"));
+		}
+		
+		function expand() {
+			$("#grid2").igHierarchicalGrid("expand", $("#grid2").find("[rid=AFG]"));
+		}
+		function expanded() {
+			var e = $("#grid2").igHierarchicalGrid("expanded", $("#grid2").find("[rid=AFG]"));
+			$("#log").html($("#log").html() + " <br> expanded: " + e);
+		}
+		
+		function collapse() {
+			$("#grid2").igHierarchicalGrid("collapse", $("#grid2").find("[rid=AFG]"));
+		}
+		
+		function collapsed() {
+			var c = $("#grid2").igHierarchicalGrid("collapsed", $("#grid2").find("[rid=AFG]"));
+			$("#log").html($("#log").html() + " <br> collapsed: " + c);
+		}
+		
+		function populate() {
+			$("#grid2").igHierarchicalGrid("populate", $("#grid2").find("[rid=AFG]"));
+		}
+		
+		function populated() {
+			var p = $("#grid2").igHierarchicalGrid("populated", $("#grid2").find("[rid=AFG]"));
+			$("#log").html($("#log").html() + " <br> populated: " + p);
+		}
+	</script>
+</head>
+<body>
+
+<input type="button" value="getRowCount" onclick="getRowCount();"/>
+<input type="button" value="getRowIDAt" onclick="getRowAt();"/>
+
+<input type="button" value="toggle" onclick="toggle();"/>
+<input type="button" value="expand" onclick="expand();"/>
+<input type="button" value="expanded" onclick="expanded();"/>
+<input type="button" value="collapse" onclick="collapse();"/>
+<input type="button" value="collapsed" onclick="collapsed();"/>
+<input type="button" value="populate" onclick="populate();"/>
+<input type="button" value="populated" onclick="populated();"/>
+
+<table id="grid2"></table>
+
+<br>
+<br>
+<div id="log"></div>
+</body>
+</html>
+

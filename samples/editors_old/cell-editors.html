@@ -1,0 +1,275 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+   <title></title>
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/jquery.ui.all.css" rel="stylesheet" />
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.validator.css" rel="stylesheet" />
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+
+	<script type="text/javascript" src="http://code.jquery.com/jquery-1.4.2.js"></script>
+	<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.2/jquery-ui.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.validator.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.editors.js"></script>
+
+   <style type="text/css">
+    .title { font-family:Verdana; font-size:1.5em; font-weight:bold; }
+    .fonts { font-family:Verdana; font-size: 0.8em; }
+    .positionAbsoluteContainer{position:absolute;display:block;margin-left:-1px;margin-top:-1px;}
+    .ie7AlignmentFix{text-align:left !important;}
+    
+    .headerCss{background:#e0e0e0;border:1px solid #808080; height:30px;}
+    .dateColumn{background:#e0e0f0; border:1px solid #909090; height:25px; vertical-align:top;}
+    .currencyColumn{background:#e0f0e0; border:1px solid #909090; text-align:right; vertical-align:top;}
+    .maskColumn{background:#f0e0f0; border:1px solid #909090; vertical-align:top;}
+    .mask2Column{background:#f8e8f8; border:1px solid #909090; vertical-align:top;}
+    .datePickerColumn{background:#e0f0f0; border:1px solid #909090; vertical-align:top;}
+    .listColumn{background:#f0f0e0; border:1px solid #909090; vertical-align:top;}
+    .multilineColumn{background:#f0f0f0; border:1px solid #909090; vertical-align:top;}
+   </style>
+
+	<script type="text/javascript">
+	$(function()
+	{
+		$('#table1').click(function(evt)
+		{
+			var validator, css, editor, width, height, cellElem = evt.target, options, absolutePos = $('#absolutePos').attr('checked');
+			// igValidator options
+			validator = 
+			{
+				onblur: true,
+				keepFocus: 'always'
+			};
+			// flag to define type of editor
+			css = cellElem.className;
+			if (css === 'dateColumn')
+			{
+				options =
+				{
+					type: 'date',
+					validatorOptions: validator,
+					required: true,
+					button: 'spin',
+					dataMode: 'editmodetext'
+				};
+			}
+			else if (css === 'currencyColumn')
+			{
+				options =
+				{
+					type: 'currency',
+					validatorOptions: validator,
+					required: true,
+					dataMode: 'text',
+					button: 'spin'
+				};
+			}
+			else if (css === 'maskColumn')
+			{
+				options =
+				{
+					type: 'mask',
+					validatorOptions: validator,
+					showMaskOnFocus: true,
+					required: true,
+					inputMask: '(000) 000-0000',
+					dataMode: 'alltext'
+				};
+			}
+			else if (css === 'mask2Column')
+			{
+				options =
+				{
+					type: 'mask',
+					validatorOptions: validator,
+					required: true,
+					showMaskOnFocus: true,
+					inputMask: '(000) 000-0000',
+					dataMode: 'rawtext'
+				};
+			}
+			else if (css === 'datePickerColumn')
+			{
+				options =
+				{
+					type: 'datepicker',
+					validatorOptions: validator,
+					required: true,
+					dataMode: 'text',
+					dateInputFormat: 'MM/dd/yyyy',
+					dateDisplayFormat: 'MMM d, yyyy'
+				};
+			}
+			else if (css === 'listColumn')
+			{
+				options =
+				{
+					type: 'text',
+					validatorOptions: validator,
+					required: true,
+					listItems: ['one', 'two', 'three', 'four', 'five'],
+					readOnly: true,
+					spinOnReadOnly: true,
+					dropDownOnReadOnly: true,
+					nullText: '-select-',
+					button: 'dropdown'
+				};
+			}
+			else if (css === 'multilineColumn')
+			{
+				options =
+				{
+					type: 'text',
+					validatorOptions: validator,
+					required: true,
+					textMode: 'multiline'
+				};
+			}
+			else
+			{
+				return;
+			}
+			editor = cellElem;
+			cellElem = $(cellElem);
+			// get around alignment "features" of IE7
+			cellElem.addClass('ie7AlignmentFix');
+			// size of editor (cell element)
+			width = cellElem.innerWidth() + 1;
+			height = cellElem.innerHeight() + 1;
+			// request to create absolutely positioned wrapper for editor (SPAN between editor and TD)
+			if (absolutePos)
+			{
+				options.value = cellElem.attr('innerHTML');
+				absolutePos = $('<span />').addClass('positionAbsoluteContainer');
+				cellElem.prepend(absolutePos);
+				editor = absolutePos[0];
+			}
+			// create editor directly inside TD with flow-layout
+			else
+			{
+				// adjust for borders, padding, etc. of editor and cell
+				width -= 3;
+				height -= 2;
+				// can not use default display:inline for TD, because Chrome chokes on that.
+				options.display = '';
+			}
+			options.width = width;
+			options.height = height;
+			// process events which will end edit mode
+			options.blur = options.keydown = function (evt, ui)
+			{
+				setTimeout(function ()
+				{
+					// ui.owner contains reference to igEditor
+					var value, update = true, key = ui.key, owner = ui.owner;
+					if (key)
+					{
+						if ((key !== $.ui.keyCode.ENTER && key !== $.ui.keyCode.ESCAPE) || evt.shiftKey)
+						{
+							return;
+						}
+						update = key === $.ui.keyCode.ENTER;
+					}
+					// do not destroy if editor has invalid message
+					if (update && owner.hasInvalidMessage())
+					{
+						return;
+					}
+					// get value from editor
+					value = update ? owner.value() : undefined;
+					// destroy editor
+					owner.destroy();
+					// restore old alignment
+					cellElem.removeClass('ie7AlignmentFix');
+					// remove temporary wrapper with position:absolute
+					if (absolutePos)
+					{
+						absolutePos.remove();
+					}
+					// update cell in grid
+					if (value !== undefined)
+					{
+						cellElem.attr('innerHTML', value);
+					}
+				}, 0);
+			};
+			$(editor).igEditor(options).igEditor('setFocus');
+		});
+	});
+	</script>
+</head>
+<body>
+	<span class="title">Example to use igEditor as cell editor</span>
+	<br />
+	<br />
+	<span class="fonts">
+		Editor is created on double click of TD.
+		<br />
+		The className of TD is used as a flag to create editor of particular type (like date, mask, numeric, etc.)
+		<br />
+		The innerHTML of clicked TD is used as initial value of editor.
+		<br />
+		Editor is destroyed on blur and on Enter/Esc keys.
+		<br />
+		The blur and Enter key are considered as "update" events and innerHTML of TD is updated by the value of editor.
+	</span>
+	<table id="table1" class="fonts" style="border-collapse:collapse;margin-top:10px;" cellpadding="0" cellspacing="0">
+		<tr>
+			<th class="headerCss" style="width:100px;">Date</th>
+			<th class="headerCss" style="width:100px;">Currency</th>
+			<th class="headerCss" style="width:150px;">Mask (All)</th>
+			<th class="headerCss" style="width:150px;">Mask (Raw)</th>
+			<th class="headerCss" style="width:150px;">DatePicker</th>
+			<th class="headerCss" style="width:70px;">List</th>
+			<th class="headerCss" style="width:150px;">MultiLine</th>
+		</tr>
+		<tr>
+			<td class="dateColumn">6/6/2010</td>
+			<td class="currencyColumn">$123.45</td>
+			<td class="maskColumn">(123) 456-789</td>
+			<td class="mask2Column">123456789</td>
+			<td class="datePickerColumn">Dec 16, 2006</td>
+			<td class="listColumn">two</td>
+			<td class="multilineColumn">Cell value</td>
+		</tr>
+		<tr>
+			<td class="dateColumn"></td>
+			<td class="currencyColumn"></td>
+			<td class="maskColumn"></td>
+			<td class="mask2Column"></td>
+			<td class="datePickerColumn"></td>
+			<td class="listColumn"></td>
+			<td class="multilineColumn"></td>
+		</tr>
+		<tr>
+			<td class="dateColumn" style="height:80px;"></td>
+			<td class="currencyColumn"></td>
+			<td class="maskColumn"></td>
+			<td class="mask2Column"></td>
+			<td class="datePickerColumn"></td>
+			<td class="listColumn"></td>
+			<td class="multilineColumn"></td>
+		</tr>
+		<tr>
+			<td class="dateColumn"></td>
+			<td class="currencyColumn"></td>
+			<td class="maskColumn"></td>
+			<td class="mask2Column"></td>
+			<td class="datePickerColumn"></td>
+			<td class="listColumn"></td>
+			<td class="multilineColumn"></td>
+		</tr>
+		<tr>
+			<td class="dateColumn"></td>
+			<td class="currencyColumn"></td>
+			<td class="maskColumn"></td>
+			<td class="mask2Column"></td>
+			<td class="datePickerColumn"></td>
+			<td class="listColumn"></td>
+			<td class="multilineColumn"></td>
+		</tr>
+	</table>
+	<input id="absolutePos" type="checkbox" checked="checked" /><label  style="font-family:verdana;font-size:12px;" for="absolutePos">create a wrapper for editor which has absolute position (required for Chrome)</label>
+</body>
+</html>

@@ -1,0 +1,1452 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<widget name="ui.igLinearGauge" version="16.1.20161.156">
+  <overview>
+    <description><![CDATA[
+      igLinearGauge コントロールは、データをリニア ゲージ形式で視覚化する Ignite UI コントロールです。スケールおよび 1 つ以上の比較範囲と比較した主要な値をシンプルで簡潔に表示します。
+       ]]></description>
+    <screenshot src="images/igLinearGauge.png" />
+    <codeSamples><![CDATA[ 
+<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+
+    <!-- Ignite UI Required Combined CSS Files -->
+    <link href="../../igniteui/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link href="../../igniteui/css/structure/infragistics.css" rel="stylesheet" />
+
+    <!-- Used to style the API Viewer and Explorer UI -->
+    <link href="../../css/apiviewer.css" rel="stylesheet" type="text/css" />
+
+    <script src="../../js/modernizr.min.js"></script>
+    <script src="../../js/jquery.min.js"></script>
+    <script src="../../js/jquery-ui.min.js"></script>
+
+    <!-- Ignite UI Required Combined JavaScript Files -->
+    <script src="../../igniteui/js/infragistics.core.js"></script>
+    <script src="../../igniteui/js/infragistics.dv.js"></script>
+
+</head>
+<body> 
+
+    <div id="lineargauge" ></div> 
+
+    <script type="text/javascript">
+        $(function () {
+            $("#lineargauge").igLinearGauge({
+                height: "80px",
+                width: "100%",
+                value: 27,
+                maximumValue: 30,
+                ranges: [{startValue:0, endValue:22, name:"target"}]
+            });
+        });
+    </script>
+</body>
+</html>
+    ]]></codeSamples>
+    <relatedSamples>
+      <link title="基本構成" src="http://jp.igniteui.com/linear-gauge/basic-configuration" />
+      <link title="垂直方向" src="http://jp.igniteui.com/linear-gauge/vertical-horizontal-orientation" />
+    </relatedSamples>
+    <relatedTopics>
+      <link title="igLinearGauge の概要" src="http://jp.igniteui.com/help/iglineargauge-overview" />
+      <link title="igLinearGauge の HTML ページへの追加" src="http://jp.igniteui.com/help/iglineargauge-adding-to-an-html-page" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.8.3.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.dv.simple.core.js</dependency>
+    <dependency>infragistics.gauge_lineargauge.js</dependency>
+  </dependencies>
+  <options>
+    <option name="backingBrush" type="string" defValue="null">
+      <description>リニア ゲージのバッキングを塗りつぶすために使用するブラシを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    backingBrush: "#164F6D"
+});
+
+// Get
+var backingBrush = $(".selector").igLinearGauge("option", "backingBrush");
+
+// Set
+$(".selector").igLinearGauge("option", "backingBrush", "#164F6D");
+      ]]></codeSamples>
+    </option>
+    <option name="backingInnerExtent" type="number" defValue="0">
+      <description>リニア ゲージ バッキングの内部範囲を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    backingInnerExtent: 0.3
+});
+
+// Get
+var backingInnerExtent = $(".selector").igLinearGauge("option", "backingInnerExtent");
+
+// Set
+$(".selector").igLinearGauge("option", "backingInnerExtent", 0.3); 
+      ]]></codeSamples>
+    </option>
+    <option name="backingOuterExtent" type="number" defValue="1">
+      <description>リニア ゲージ バッキングの外部範囲を取得または設定します。</description>
+      <codeSamples><![CDATA[
+// Initialize
+$(".selector").igLinearGauge({
+    backingOuterExtent: 0.65
+});
+
+// Get
+var backingOuterExtent = $(".selector").igLinearGauge("option", "backingOuterExtent");
+
+// Set
+$(".selector").igLinearGauge("option", "backingOuterExtent", 0.65);
+      ]]></codeSamples>
+    </option>
+    <option name="backingOutline" type="string" defValue="null">
+      <description>バッキングのアウトラインを使用するブラシを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    backingOutline: "#164F6D"
+});
+
+// Get
+var backingOutline = $(".selector").igLinearGauge("option", "backingOutline");
+
+// Set
+$(".selector").igLinearGauge("option", "backingOutline", "#164F6D");
+       ]]></codeSamples>
+    </option>
+    <option name="backingStrokeThickness" type="number" defValue="2">
+      <description>バッキング アウトラインのストロークの太さを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    backingStrokeThickness: 3
+});
+
+// Get
+var backingStrokeThickness = $(".selector").igLinearGauge("option", "backingStrokeThickness");
+
+// Set
+$(".selector").igLinearGauge("option", "backingStrokeThickness", 3);
+      ]]></codeSamples>
+    </option>
+    <option name="font" type="string" defValue="null">
+      <description>フォントを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    font: "20px Georgia"
+});
+
+// Get
+var font = $(".selector").igLinearGauge("option", "font");
+
+// Set
+$(".selector").igLinearGauge("option", "font", "20px Georgia");
+      ]]></codeSamples>
+    </option>
+    <option name="fontBrush" type="string" defValue="null">
+      <description>ラベル フォントを使用するためのブラシを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    fontBrush: "#164F6D"
+});
+
+// Get
+var fontBrush = $(".selector").igLinearGauge("option", "fontBrush");
+
+// Set
+$(".selector").igLinearGauge("option", "fontBrush", "#164F6D"); 
+      ]]></codeSamples>
+    </option>
+    <option name="height" type="enumeration" defValue="null">
+      <choices>
+        <type name="string">
+          <description>ウィジェットの高さはピクセル (px) およびパーセント (%) で設定できます (%)。</description>
+        </type>
+        <type name="number">
+          <description>ウィジェットの高さは数値として設定できます。</description>
+        </type>
+      </choices>
+      <description>ゲージの高さ。ピクセル、文字列 (px)、またはパーセンテージ (%) で数字として設定できます。</description>
+      <codeSamples>
+        <![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    height: "150px"
+});
+
+// Get
+var height = $(".selector").igLinearGauge("option", "height");
+
+// Set
+$(".selector").igLinearGauge("option", "height", "150px");
+      ]]>
+      </codeSamples>
+    </option>
+    <option name="interval" type="number" defValue="0">
+      <description>スケールに使用する間隔を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    interval: 15
+});
+
+// Get
+var interval = $(".selector").igLinearGauge("option", "interval");
+
+// Set
+$(".selector").igLinearGauge("option", "interval", 15);
+      ]]></codeSamples>
+    </option>
+    <option name="isNeedleDraggingEnabled" type="bool" defValue="false">
+      <description>針のドラッグが有効かどうかを取得または設定します。</description>
+      <codeSamples>
+        <![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    isNeedleDraggingEnabled: true
+});
+
+// Get
+var isDraggingEnabled = $(".selector").igLinearGauge("option", "isNeedleDraggingEnabled");
+
+// Set
+$(".selector").igLinearGauge("option", "isNeedleDraggingEnabled", true);
+      ]]>
+      </codeSamples>
+    </option>
+    <option name="isScaleInverted" type="bool" defValue="false">
+      <description>スケールが反転されるかどうかを示す値を取得または設定します。<![CDATA[<br/>]]>	スケールが反転された場合、スケール値が右から左へ増加します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    isScaleInverted: true
+});
+
+// Get
+var isScaleInverted = $(".selector").igLinearGauge("option", "isScaleInverted");
+
+// Set
+$(".selector").igLinearGauge("option", "isScaleInverted", true);
+      ]]></codeSamples>
+    </option>
+    <option name="labelExtent" type="number" defValue="0">
+      <description>スケールの下から計測される、0 から 1 の値でラベルを配置する位置を取得または設定します。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、リニア ゲージのラベルを非表示できます。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    labelExtent: 0.65
+});
+
+// Get
+var labelExtent = $(".selector").igLinearGauge("option", "labelExtent");
+
+// Set
+$(".selector").igLinearGauge("option", "labelExtent", 0.65);
+      ]]></codeSamples>
+    </option>
+    <option name="labelInterval" type="number" defValue="0">
+      <description>ラベルの描画に使用する間隔を取得または設定します。このデフォルトは、スケールの目盛と同じ間隔です。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    labelInterval: 15
+});
+
+// Get
+var labelInterval = $(".selector").igLinearGauge("option", "labelInterval");
+
+// Set
+$(".selector").igLinearGauge("option", "labelInterval", 15);
+      ]]></codeSamples>
+    </option>
+    <option name="labelsPostInitial" type="number" defValue="0">
+      <description>ラベルの追加を開始するための値で、スケールの MinimumValue に追加されます。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    labelsPostInitial: 5000
+});
+
+// Get
+var labelsPostInitial = $(".selector").igLinearGauge("option", "labelsPostInitial");
+
+// Set
+$(".selector").igLinearGauge("option", "labelsPostInitial", 5000);
+      ]]></codeSamples>
+    </option>
+    <option name="labelsPreTerminal" type="number" defValue="0">
+      <description>スケールの MaximumValue から差し引かれた、ラベルの追加を停止する値。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    labelsPreTerminal: 5000
+});
+
+// Get
+var labelsPreTerminal = $(".selector").igLinearGauge("option", "labelsPreTerminal");
+
+// Set
+$(".selector").igLinearGauge("option", "labelsPreTerminal", 5000);
+      ]]></codeSamples>
+    </option>
+    <option name="maximumValue" type="number" defValue="100">
+      <description>スケールの最大値を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    maximumValue: 5000
+});
+
+// Get
+var maximumValue = $(".selector").igLinearGauge("option", "maximumValue");
+
+// Set
+$(".selector").igLinearGauge("option", "maximumValue", 5000);
+      ]]></codeSamples>
+    </option>
+    <option name="minimumValue" type="number" defValue="0">
+      <description>スケールの最小値を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    minimumValue: 500
+});
+
+// Get
+var minimumValue = $(".selector").igLinearGauge("option", "minimumValue");
+
+// Set
+$(".selector").igLinearGauge("option", "minimumValue", 500);
+      ]]></codeSamples>
+    </option>
+    <option name="minorTickBrush" type="string" defValue="null">
+      <description>副目盛に使用するブラシを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    minorTickBrush: "blue"
+});
+
+// Get
+var minorTickBrush = $(".selector").igLinearGauge("option", "minorTickBrush");
+
+// Set
+$(".selector").igLinearGauge("option", "minorTickBrush", "blue");
+      ]]></codeSamples>
+    </option>
+    <option name="minorTickCount" type="number" defValue="3">
+      <description>2 つの主要目盛間の補助目盛の数を取得または設定します。</description>
+      <codeSamples><![CDATA[
+// Initialize
+$(".selector").igLinearGauge({
+    minorTickCount: 5
+});
+
+// Get
+var minorTickCount = $(".selector").igLinearGauge("option", "minorTickCount");
+
+// Set
+$(".selector").igLinearGauge("option", "minorTickCount", 5);
+      ]]></codeSamples>
+    </option>
+    <option name="minorTickEndExtent" type="number" defValue="0.35">
+      <description>リニア ゲージの前/下から計測される、0 から 1 の値で副目盛の描画を停止する位置を取得または設定します。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、リニア ゲージの標準サイズを超えて拡張できます。</description>
+      <codeSamples><![CDATA[
+// Initialize
+$(".selector").igLinearGauge({
+    minorTickEndExtent: .5
+});
+
+// Get
+var minorTickEndExtent = $(".selector").igLinearGauge("option", "minorTickEndExtent");
+
+// Set
+$(".selector").igLinearGauge("option", "minorTickEndExtent", .5);
+      ]]></codeSamples>
+    </option>
+    <option name="minorTickStartExtent" type="number" defValue="0.05">
+      <description>リニア ゲージの前/下から計測される、0 から 1 の値で副目盛の描画を開始する位置を取得または設定します。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、リニア ゲージの標準サイズを超えて拡張できます。</description>
+      <codeSamples><![CDATA[
+// Initialize
+$(".selector").igLinearGauge({
+    minorTickStartExtent: .05
+});
+
+// Get
+var minorTickStartExtent = $(".selector").igLinearGauge("option", "minorTickStartExtent");
+
+// Set
+$(".selector").igLinearGauge("option", "minorTickStartExtent", .05);
+       ]]></codeSamples>
+    </option>
+    <option name="minorTickStrokeThickness" type="number" defValue="1">
+      <description>副メモリを描画がする際に使用するストロークの太さを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    minorTickStrokeThickness: 4
+});
+
+// Get
+var minorTickStrokeThickness = $(".selector").igLinearGauge("option", "minorTickStrokeThickness");
+
+// Set
+$(".selector").igLinearGauge("option", "minorTickStrokeThickness", 4);
+      ]]></codeSamples>
+    </option>
+    <option name="needleBreadth" type="number" defValue="6">
+      <description>針の幅を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+      // Initialize
+$(".selector").igLinearGauge({
+    needleBreadth: 4
+});
+
+// Get
+var needleBreadth = $(".selector").igLinearGauge("option", "needleBreadth");
+
+// Set
+$(".selector").igLinearGauge("option", "needleBreadth", 4);]]></codeSamples>
+    </option>
+    <option name="needleBrush" type="string" defValue="null">
+      <description>針要素のブラシを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    needleBrush: "green"
+});
+
+// Get
+var needleBrush = $(".selector").igLinearGauge("option", "needleBrush");
+
+// Set
+$(".selector").igLinearGauge("option", "needleBrush", "green");
+      ]]></codeSamples>
+    </option>
+    <option name="needleInnerBaseWidth" type="number" defValue="0">
+      <description>針の内部ベースの幅を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    needleInnerBaseWidth: .5
+});
+
+// Get
+var needleInnerBaseWidth = $(".selector").igLinearGauge("option", "needleInnerBaseWidth");
+
+// Set
+$(".selector").igLinearGauge("option", "needleInnerBaseWidth", .5);
+      ]]></codeSamples>
+    </option>
+    <option name="needleInnerExtent" type="number" defValue="0">
+      <description>0 から 1 の値でリニア ゲージの前/下から計測される、針ジオメトリの描画を開始する位置を取得または設定します。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、リニア ゲージの標準サイズを超えて拡張できます。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    needleInnerExtent: .5
+});
+
+// Get
+var needleInnerExtent = $(".selector").igLinearGauge("option", "needleInnerExtent");
+
+// Set
+$(".selector").igLinearGauge("option", "needleInnerExtent", .5);
+      ]]></codeSamples>
+    </option>
+    <option name="needleInnerPointExtent" type="number" defValue="0">
+      <description>針の内部ポイントの範囲を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    needleInnerPointExtent: .5
+});
+
+// Get
+var needleInnerPointExtent = $(".selector").igLinearGauge("option", "needleInnerPointExtent");
+
+// Set
+$(".selector").igLinearGauge("option", "needleInnerPointExtent", .5);
+      ]]></codeSamples>
+    </option>
+    <option name="needleInnerPointWidth" type="number" defValue="0">
+      <description>針の内部ポイントの幅を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    needleInnerPointWidth: .5
+});
+
+// Get
+var needleInnerPointWidth = $(".selector").igLinearGauge("option", "needleInnerPointWidth");
+
+// Set
+$(".selector").igLinearGauge("option", "needleInnerPointWidth", .5);
+      ]]></codeSamples>
+    </option>
+    <option name="needleName" type="string" defValue="null">
+      <description>針に使用される名前を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    needleName: "Value: "
+});
+
+// Get
+var needleName = $(".selector").igLinearGauge("option", "needleName");
+
+// Set
+$(".selector").igLinearGauge("option", "needleName", "Value: ");
+      ]]></codeSamples>
+    </option>
+    <option name="needleOuterBaseWidth" type="number" defValue="0">
+      <description>針の外部ベースの幅を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    needleOuterBaseWidth: .5
+});
+
+// Get
+var needleOuterBaseWidth = $(".selector").igLinearGauge("option", "needleOuterBaseWidth");
+
+// Set
+$(".selector").igLinearGauge("option", "needleOuterBaseWidth", .5);
+      ]]></codeSamples>
+    </option>
+    <option name="needleOuterExtent" type="number" defValue="0">
+      <description>リニア ゲージの前/下から計測される、0 から 1 の値で針ジオメトリの描画を停止する位置を取得または設定します。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、リニア ゲージの標準サイズを超えて拡張できます。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    needleOuterExtent: .5
+});
+
+// Get
+var needleOuterExtent = $(".selector").igLinearGauge("option", "needleOuterExtent");
+
+// Set
+$(".selector").igLinearGauge("option", "needleOuterExtent", .5);
+      ]]></codeSamples>
+    </option>
+    <option name="needleOuterPointExtent" type="number" defValue="0">
+      <description>針の外部ポイントの範囲を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    needleOuterPointExtent: .5
+});
+
+// Get
+var needleOuterPointExtent = $(".selector").igLinearGauge("option", "needleOuterPointExtent");
+
+// Set
+$(".selector").igLinearGauge("option", "needleOuterPointExtent", .5);
+      ]]></codeSamples>
+    </option>
+    <option name="needleOuterPointWidth" type="number" defValue="0">
+      <description>針の外部ポイントの幅を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    needleOuterPointWidth: .5
+});
+
+// Get
+var needleOuterPointWidth = $(".selector").igLinearGauge("option", "needleOuterPointWidth");
+
+// Set
+$(".selector").igLinearGauge("option", "needleOuterPointWidth", .5);
+      ]]></codeSamples>
+    </option>
+    <option name="needleOutline" type="string" defValue="null">
+      <description>針要素のアウトラインを描画するブラシを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    needleOutline: "green"
+});
+
+// Get
+var needleOutline = $(".selector").igLinearGauge("option", "needleOutline");
+
+// Set
+$(".selector").igLinearGauge("option", "needleOutline", "green");
+      ]]></codeSamples>
+    </option>
+    <option name="needleShape" type="enumeration" defValue="null">
+      <choices>
+        <choice name="custom" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="rectangle" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="triangle" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="needle" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="trapezoid" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>オプション数から針を描画する際に使用するための図形を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    needleShape: "triangle"
+});
+
+// Get
+var needleShape = $(".selector").igLinearGauge("option", "needleShape");
+
+// Set
+$(".selector").igLinearGauge("option", "needleShape", "trapezoid");
+      ]]></codeSamples>
+    </option>
+    <option name="needleStrokeThickness" type="number" defValue="1">
+      <description>実際の値要素を描画する際に使用するストロークの太さを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    needleStrokeThickness: .5
+});
+
+// Get
+var needleStrokeThickness = $(".selector").igLinearGauge("option", "needleStrokeThickness");
+
+// Set
+$(".selector").igLinearGauge("option", "needleStrokeThickness", .5);
+      ]]></codeSamples>
+    </option>
+    <option name="needleToolTipTemplate" type="string" defValue="null">
+      <description>針のツールチップ テンプレートを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+<script id="myNeedleToolTipTemplateScript" type="text/x-jquery-tmpl">
+    <div class='ui-lineargauge-needle-tooltip' style='background-color: ${itemBrush};'>
+        <span>${label}</span>
+    </div>
+</script>
+      
+// Initialize
+$(".selector").igLinearGauge({
+    showToolTip: true,
+    needleToolTipTemplate: "myNeedleToolTipTemplateScript"
+});
+
+// Get
+var needleToolTipTemplate = $(".selector").igLinearGauge("option", "needleToolTipTemplate");
+
+// Set
+$(".selector").igLinearGauge("option", "needleToolTipTemplate", "myNeedleToolTipTemplateScript");
+      ]]></codeSamples>
+    </option>
+    <option name="orientation" type="enumeration" defValue="horizontal">
+      <choices>
+        <choice name="horizontal" type="string">
+          <description>.</description>
+        </choice>
+        <choice name="vertical" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>スケールの向きを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    orientation: "vertical"
+});
+
+// Get
+var orientation = $(".selector").igLinearGauge("option", "orientation");
+
+// Set
+$(".selector").igLinearGauge("option", "orientation", "vertical");
+      ]]></codeSamples>
+    </option>
+    <option name="pixelScalingRatio" type="number" defValue="0">
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="rangeBrushes" type="object" defValue="null">
+      <description>リニア ゲージ範囲のパレットとして使用されるブラシのコレクションを取得または設定します。<![CDATA[<br/>]]>	提供された値は、css 色文字列またはグラデーションを定義する JavaScript オブジェクトの配列である必要があります。最初の要素は、コレクションの補間モードを指定する RGB または HSV の文字列に設定するオプションがあります。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    rangeBrushes: ["#164F6D", "green", "#AF3", "yellow"],
+});
+
+// Get
+var rangeBrushes = $(".selector").igLinearGauge("option", "rangeBrushes");
+
+// Set
+$(".selector").igLinearGauge("option", "rangeBrushes", ["#164F6D", "green", "#AF3", "yellow"]);
+      ]]></codeSamples>
+    </option>
+    <option name="rangeInnerExtent" type="number" defValue="0.05">
+      <description>0 から 1 の値でコントロールの前と下から計測された、描画を開始する位置を取得または設定します。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、リニア ゲージの標準サイズを超えて拡張できます。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    rangeInnerExtent: 0.4,
+});
+
+// Get
+var rangeInnerExtent = $(".selector").igLinearGauge("option", "rangeInnerExtent");
+
+// Set
+$(".selector").igLinearGauge("option", "rangeInnerExtent", 0.4);
+      ]]></codeSamples>
+    </option>
+    <option name="rangeOuterExtent" type="number" defValue="0.65">
+      <description>リニア ゲージの前/下から計測される、0 から 1 の値で範囲の描画を停止する位置を取得または設定します。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、リニア ゲージの標準サイズを超えて拡張できます。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    rangeOuterExtent: 0.4,
+});
+
+// Get
+var rangeOuterExtent = $(".selector").igLinearGauge("option", "rangeOuterExtent");
+
+// Set
+$(".selector").igLinearGauge("option", "rangeOuterExtent", 0.4);
+      ]]></codeSamples>
+    </option>
+    <option name="rangeOutlines" type="object" defValue="null">
+      <description>リニア ゲージ アウトラインのパレットとして使用されるブラシのコレクションを取得または設定します。<![CDATA[<br/>]]>	提供された値は、css 色文字列またはグラデーションを定義する JavaScript オブジェクトの配列である必要があります。最初の要素は、コレクションの補間モードを指定する RGB または HSV の文字列に設定するオプションがあります。</description>
+      <codeSamples><![CDATA[
+// Initialize
+$(".selector").igLinearGauge({
+    rangeOutlines: ["#164F6D", "green", "#AF3", "yellow"],
+});
+
+// Get
+var rangeOutlines = $(".selector").igLinearGauge("option", "rangeOutlines");
+
+// Set
+$(".selector").igLinearGauge("option", "rangeOutlines", ["#164F6D", "green", "#AF3", "yellow"]);
+      ]]></codeSamples>
+    </option>
+    <option name="ranges" type="array" elementType="object" defValue="[]">
+      <description>リニア ゲージで描画するためのスケールの範囲を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    ranges: [
+                    {
+                        name: 'bad',
+                        startValue: 0,
+                        endValue: 50
+                    },
+                    {
+                        name: 'acceptable',
+                        startValue: 50,
+                        endValue: 80
+                    },
+                    {
+                        name: 'good',
+                        startValue: 80,
+                        endValue: 100
+                    }
+    ]
+});
+
+// Get
+var ranges = $(".selector").igLinearGauge("option", "ranges");
+
+// Set
+$(".selector").igLinearGauge("option", "ranges", [
+                    {
+                        name: 'bad',
+                        startValue: 0,
+                        endValue: 50
+                    },
+                    {
+                        name: 'acceptable',
+                        startValue: 50,
+                        endValue: 80
+                    },
+                    {
+                        name: 'good',
+                        startValue: 80,
+                        endValue: 100
+                    }
+]);
+      ]]></codeSamples>
+      <children>
+        <option name="brush" type="string" defValue="null">
+          <description>範囲を塗りつぶすために使用するブラシを取得または設定します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igLinearGauge({
+    ranges: [
+        { name: "range1", brush: "rgba(164, 189, 41, 1)" }
+    ]
+});
+
+//Get
+var ranges = $(".selector").igLinearGauge("option", "ranges");
+var brush = ranges[0].brush;
+
+//Set
+$(".selector").igLinearGauge("option", "ranges", [{name: "range1", brush:"red" }]);
+          ]]></codeSamples>
+        </option>
+        <option name="endValue" type="number" defValue="0">
+          <description>スケールに沿って範囲を終了する値を取得または設定します。</description>
+          <codeSamples>
+            <![CDATA[ 
+//Initialize
+$(".selector").igLinearGauge({
+    ranges: [
+        { name: "range1", endValue: 50 }
+    ]
+});
+
+//Get
+var ranges = $(".selector").igLinearGauge("option", "ranges");
+var endValue = ranges[0].endValue;
+
+//Set
+$(".selector").igLinearGauge("option", "ranges", [{name: "range1", endValue: 50 }]);
+          ]]>
+          </codeSamples>
+        </option>
+        <option name="innerEndExtent" type="number" defValue="0">
+          <description>範囲の内側の移動を描画を終了するゲージの前/下からの距離 (0 から 1) を取得または設定します。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、ブレットグラフの標準幅/高さを超えて拡張できます。</description>
+          <codeSamples>
+            <![CDATA[ 
+//Initialize
+$(".selector").igLinearGauge({
+    ranges: [
+        { name: "range1", innerEndExtent: 0.2 }
+    ]
+});
+
+//Get
+var ranges = $(".selector").igLinearGauge("option", "ranges");
+var innerEndExtent = ranges[0].innerEndExtent;
+
+//Set
+$(".selector").igLinearGauge("option", "ranges", [{name: "range1", innerEndExtent: 0.2 }]);
+          ]]>
+          </codeSamples>
+        </option>
+        <option name="innerStartExtent" type="number" defValue="0">
+          <description>範囲の内側の移動を描画を開始するゲージの前/下からの距離 (0 から 1) を取得または設定します。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、ブレットグラフの標準幅/高さを超えて拡張できます。</description>
+          <codeSamples>
+            <![CDATA[ 
+//Initialize
+$(".selector").igLinearGauge({
+    ranges: [
+        { name: "range1", innerStartExtent: 0.2 }
+    ]
+});
+
+//Get
+var ranges = $(".selector").igLinearGauge("option", "ranges");
+var innerStartExtent = ranges[0].innerStartExtent;
+
+//Set
+$(".selector").igLinearGauge("option", "ranges", [{name: "range1", innerStartExtent: 0.2 }]);
+          ]]>
+          </codeSamples>
+        </option>
+        <option name="name" type="string" defValue="null">
+          <description>範囲の名前を取得または設定します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igLinearGauge({
+    ranges: [
+        { name: "range1" }
+    ]
+});
+
+//Get
+var ranges = $(".selector").igLinearGauge("option", "ranges");
+var name = ranges[0].name;
+          ]]></codeSamples>
+        </option>
+        <option name="outerEndExtent" type="number" defValue="0">
+          <description>範囲の外側の移動を描画を終了するゲージの前/下からの距離 (0 から 1) を取得または設定します。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、ブレットグラフの標準幅/高さを超えて拡張できます。</description>
+          <codeSamples>
+            <![CDATA[ 
+//Initialize
+$(".selector").igLinearGauge({
+    ranges: [
+        { name: "range1", outerEndExtent: 0.8 }
+    ]
+});
+
+//Get
+var ranges = $(".selector").igLinearGauge("option", "ranges");
+var outerEndExtent = ranges[0].outerEndExtent;
+
+//Set
+$(".selector").igLinearGauge("option", "ranges", [{name: "range1", outerEndExtent: 0.8 }]);
+          ]]>
+          </codeSamples>
+        </option>
+        <option name="outerStartExtent" type="number" defValue="0">
+          <description>範囲の外部スイープの描画を開始する、ブレットグラフの前/下から計測された距離 (0 から 1) を取得または設定します。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、ブレットグラフの標準幅/高さを超えて拡張できます。</description>
+          <codeSamples>
+            <![CDATA[ 
+//Initialize
+$(".selector").igLinearGauge({
+    ranges: [
+        { name: "range1", outerStartExtent: 0.8 }
+    ]
+});
+
+//Get
+var ranges = $(".selector").igLinearGauge("option", "ranges");
+var outerStartExtent = ranges[0].outerStartExtent;
+
+//Set
+$(".selector").igLinearGauge("option", "ranges", [{name: "range1", outerStartExtent: 0.8 }]);
+          ]]>
+          </codeSamples>
+        </option>
+        <option name="outline" type="string" defValue="null">
+          <description>範囲を描画する際に使用するアウトラインを取得または設定します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igLinearGauge({
+    ranges: [
+        { name: "range1", outline: "green" }
+    ]
+});
+
+//Get
+var ranges = $(".selector").igLinearGauge("option", "ranges");
+var outline = ranges[0].outline;
+
+//Set
+$(".selector").igLinearGauge("option", "ranges", [{ name: "range1", outline: "green" }]);
+          ]]></codeSamples>
+        </option>
+        <option name="startValue" type="number" defValue="0">
+          <description>スケールに沿って範囲を開始する値を取得または設定します。</description>
+          <codeSamples>
+            <![CDATA[ 
+//Initialize
+$(".selector").igLinearGauge({
+    ranges: [
+        { name: "range1", startValue: 20 }
+    ]
+});
+
+//Get
+var ranges = $(".selector").igLinearGauge("option", "ranges");
+var startValue = ranges[0].startValue;
+
+//Set
+$(".selector").igLinearGauge("option", "ranges", [{name: "range1", startValue: 20 }]);
+          ]]>
+          </codeSamples>
+        </option>
+        <option name="strokeThickness" type="number" defValue="0">
+          <description>この範囲のアウトラインを描画するときに使用するストロークの太さを取得または設定します。</description>
+          <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igLinearGauge({
+    ranges: [
+        { name: "range1", strokeThickness: 3 }
+    ]
+});
+
+//Get
+var ranges = $(".selector").igLinearGauge("option", "ranges");
+var strokeThickness = ranges[0].strokeThickness;
+
+//Set
+$(".selector").igLinearGauge("option", "ranges", [{ name: "range1", strokeThickness: 3 }]);
+          ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="rangeToolTipTemplate" type="string" defValue="null">
+      <description>範囲のツールチップ テンプレートを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+<script id="myRangeToolTipTemplateScript" type="text/x-jquery-tmpl">
+	<div class='ui-lineargauge-range-tooltip'  > 
+        <font color='${itemBrush}'>
+            ${item.name} : ${item.startValue}% - ${item.endValue}%
+        </font> 
+    </div>
+</script>
+      
+// Initialize
+$(".selector").igLinearGauge({
+    showToolTip: true,
+    rangeTooltipTemplate: "myRangeToolTipTemplateScript"
+});
+
+// Get
+var rangeToolTipTemplate = $(".selector").igLinearGauge("option", "rangeToolTipTemplate");
+
+// Set
+$(".selector").igLinearGauge("option", "rangeToolTipTemplate", "myRangeToolTipTemplateScript");
+      ]]></codeSamples>
+    </option>
+    <option name="scaleBrush" type="string" defValue="null">
+      <description>リニア ゲージのスケールを塗りつぶすために使用するブラシを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    scaleBrush: "green"
+});
+
+// Get
+var scaleBrush = $(".selector").igLinearGauge("option", "scaleBrush");
+
+// Set
+$(".selector").igLinearGauge("option", "scaleBrush", "green");
+      ]]></codeSamples>
+    </option>
+    <option name="scaleEndExtent" type="number" defValue="0.95">
+      <description>リニア ゲージの前/下から計測される、0 から 1 の値でスケールの描画を停止する位置を取得または設定します。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、リニア ゲージの標準サイズを超えて拡張できます。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    scaleEndExtent: .7
+});
+
+// Get
+var scaleEndExtent = $(".selector").igLinearGauge("option", "scaleEndExtent");
+
+// Set
+$(".selector").igLinearGauge("option", "scaleEndExtent", .7);
+      ]]></codeSamples>
+    </option>
+    <option name="scaleInnerExtent" type="number" defValue="0">
+      <description>0 から 1 の値で (方向が水平/垂直の場合に) コントロールの下/前から計測された、スケールの描画を開始する位置を取得または設定します。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、リニア ゲージの標準サイズを超えて拡張できます。</description>
+      <codeSamples><![CDATA[ 
+      // Initialize
+$(".selector").igLinearGauge({
+    scaleInnerExtent: .7
+});
+
+// Get
+var scaleInnerExtent = $(".selector").igLinearGauge("option", "scaleInnerExtent");
+
+// Set
+$(".selector").igLinearGauge("option", "scaleInnerExtent", .7);      
+      ]]></codeSamples>
+    </option>
+    <option name="scaleOuterExtent" type="number" defValue="0">
+      <description>(方向が水平/垂直の場合に) リニア ゲージの下/前から計測された、0 から 1 の値でスケールの描画を停止する位置を取得または設定します。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、リニア ゲージの標準サイズを超えて拡張できます。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    scaleOuterExtent: .7
+});
+
+// Get
+var scaleOuterExtent = $(".selector").igLinearGauge("option", "scaleOuterExtent");
+
+// Set
+$(".selector").igLinearGauge("option", "scaleOuterExtent", .7);
+      ]]></codeSamples>
+    </option>
+    <option name="scaleOutline" type="string" defValue="null">
+      <description>スケールのアウトラインを描画するブラシを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    scaleOutline: "green"
+});
+
+// Get
+var scaleOutline = $(".selector").igLinearGauge("option", "scaleOutline");
+
+// Set
+$(".selector").igLinearGauge("option", "scaleOutline", "green");
+      ]]></codeSamples>
+    </option>
+    <option name="scaleStartExtent" type="number" defValue="0.05">
+      <description>0 から 1 の値でリニア ゲージの前/下から計測される、スケールの描画を開始する位置を取得または設定します。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、リニア ゲージの標準サイズを超えて拡張できます。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    scaleStartExtent: .1
+});
+
+// Get
+var scaleStartExtent = $(".selector").igLinearGauge("option", "scaleStartExtent");
+
+// Set
+$(".selector").igLinearGauge("option", "scaleStartExtent", .1);
+      ]]></codeSamples>
+    </option>
+    <option name="scaleStrokeThickness" type="number" defValue="0">
+      <description>スケールのアウトラインのストロークの太さを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    scaleStrokeThickness: .3
+});
+
+// Get
+var scaleStrokeThickness = $(".selector").igLinearGauge("option", "scaleStrokeThickness");
+
+// Set
+$(".selector").igLinearGauge("option", "scaleStrokeThickness", .3);]]></codeSamples>
+    </option>
+    <option name="showToolTip" type="bool" defValue="false">
+      <description>ツールチップが有効されるかどうかを示す値を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    showToolTip: true
+});
+
+// Get
+var showToolTip = $(".selector").igLinearGauge("option", "showToolTip");
+
+// Set
+$(".selector").igLinearGauge("option", "showToolTip", true);
+      ]]></codeSamples>
+    </option>
+    <option name="showToolTipTimeout" type="number" defValue="0">
+      <description>ツールチップの表示を遅延するミリ秒を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    showToolTipTimeout: 2000
+});
+
+// Get
+var showToolTipTimeout = $(".selector").igLinearGauge("option", "showToolTipTimeout");
+
+// Set
+$(".selector").igLinearGauge("option", "showToolTipTimeout", 2000);
+      ]]></codeSamples>
+    </option>
+    <option name="tickBrush" type="string" defValue="null">
+      <description>主目盛に使用するブラシを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    tickBrush: "blue"
+});
+
+// Get
+var tickBrush = $(".selector").igLinearGauge("option", "tickBrush");
+
+// Set
+$(".selector").igLinearGauge("option", "tickBrush", "blue");
+      ]]></codeSamples>
+    </option>
+    <option name="tickEndExtent" type="number" defValue="0.65">
+      <description>リニア ゲージの前/下から計測される、0 から 1 の値で主目盛の描画を停止する位置を取得または設定します。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、リニア ゲージの標準サイズを超えて拡張できます。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    tickEndExtent: .5
+});
+
+// Get
+var tickEndExtent = $(".selector").igLinearGauge("option", "tickEndExtent");
+
+// Set
+$(".selector").igLinearGauge("option", "tickEndExtent", .5);
+      ]]></codeSamples>
+    </option>
+    <option name="ticksPostInitial" type="number" defValue="0">
+      <description>スケールの MinimumValue に追加された、メモリの追加を開始する値。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    ticksPostInitial: 50
+});
+
+// Get
+var ticksPostInitial = $(".selector").igLinearGauge("option", "ticksPostInitial");
+
+// Set
+$(".selector").igLinearGauge("option", "ticksPostInitial", 50);
+      ]]></codeSamples>
+    </option>
+    <option name="ticksPreTerminal" type="number" defValue="0">
+      <description>スケールの MinimumValue から差し引かれた、メモリの追加を停止する値。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    ticksPreTerminal: 50
+});
+
+// Get
+var ticksPreTerminal = $(".selector").igLinearGauge("option", "ticksPreTerminal");
+
+// Set
+$(".selector").igLinearGauge("option", "ticksPreTerminal", 50);
+      ]]></codeSamples>
+    </option>
+    <option name="tickStartExtent" type="number" defValue="0.05">
+      <description>リニア ゲージの前/下から計測される、0 から 1 の値で主目盛の描画を開始する位置を取得または設定します。<![CDATA[<br/>]]>	0.5 から 1 の間の値を使用し、リニア ゲージの標準サイズを超えて拡張できます。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    tickStartExtent: .05
+});
+
+// Get
+var tickStartExtent = $(".selector").igLinearGauge("option", "tickStartExtent");
+
+// Set
+$(".selector").igLinearGauge("option", "tickStartExtent", .05);]]></codeSamples>
+    </option>
+    <option name="tickStrokeThickness" type="number" defValue="2">
+      <description>メモリを描画する際に使用するストロークの太さを取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    tickStrokeThickness: 4
+});
+
+// Get
+var tickStrokeThickness = $(".selector").igLinearGauge("option", "tickStrokeThickness");
+
+// Set
+$(".selector").igLinearGauge("option", "tickStrokeThickness", 4);
+      ]]></codeSamples>
+    </option>
+    <option name="transitionDuration" type="number" defValue="0">
+      <description>リニア ゲージがアニメーション化する変更をミリ秒数を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    transitionDuration: 2000
+});
+
+// Get
+var transitionDuration = $(".selector").igLinearGauge("option", "transitionDuration");
+
+// Set
+$(".selector").igLinearGauge("option", "transitionDuration", 2000);
+      ]]></codeSamples>
+    </option>
+    <option name="value" type="number" defValue="0">
+      <description>針が配置する値を取得または設定します。</description>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    value: 50
+});
+
+// Get
+var value = $(".selector").igLinearGauge("option", "value");
+
+// Set
+$(".selector").igLinearGauge("option", "value", 50);
+      ]]></codeSamples>
+    </option>
+    <option name="width" type="enumeration" defValue="null">
+      <choices>
+        <type name="string">
+          <description>ウィジェットの幅をピクセル (px) またはパーセンテージ (%) に設定できます。</description>
+        </type>
+        <type name="number">
+          <description>ウィジェット幅は数値として設定できます。</description>
+        </type>
+      </choices>
+      <description>ゲージの幅。ピクセル、文字列 (px)、またはパーセンテージ (%) で数字として設定できます。</description>
+      <codeSamples>
+        <![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    width: "400px"
+});
+
+// Get
+var width = $(".selector").igLinearGauge("option", "width");
+
+// Set
+$(".selector").igLinearGauge("option", "width", "400px");
+      ]]>
+      </codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="alignLabel" cancel="false">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ 
+//Bind
+$(document).delegate(".selector", "iglineargaugealignlabel", function (evt, ui) {
+    // Get reference to igLinearGauge.
+    ui.owner;
+   
+    // Get the mimimum value of the gauge scale
+    ui.actualMinimumValue;
+     
+    // Get the maximum value of the gauge scale
+    ui.actualMaximumValue; 
+    
+    // Get the value on the gauge scale associated with the label.
+    ui.value;
+            
+    // Get whether the string value of the label.    
+    ui.label;
+            
+    //Get the width of the label.
+    ui.width;
+            
+    // Get the height of the label.
+    ui.height;
+            
+    // Get the X offset of the label on the gauge scale.
+    ui.offsetX;
+            
+    // Get the Y offset of the label on the gauge scale.
+    ui.offsetY;
+});
+  
+// Initialize
+$(".selector").igLinearGauge({
+    alignLabel: function(evt, ui) {...}
+});
+      ]]></codeSamples>
+    </event>
+    <event name="formatLabel" cancel="false">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ 
+//Bind
+$(document).delegate(".selector", "iglineargaugeformatlabel", function (evt, ui) {
+    // Get reference to igLinearGauge.
+    ui.owner;
+   
+    // Get the mimimum value of gauge scale
+    ui.actualMinimumValue;
+     
+    // Get the maximum value of gauge scale
+    ui.actualMaximumValue; 
+    
+    // Get the value on the gauge scale associated with the label.
+    ui.value;
+            
+    // Get whether the string value of the label.    
+    ui.label;
+});
+  
+// Initialize
+$(".selector").igLinearGauge({
+    formatLabel: function(evt, ui) {...}
+});
+      ]]></codeSamples>
+    </event>
+    <event name="valueChanged" cancel="false">
+      <description>
+        Value プロパティが変更されたときに発生します。
+      </description>
+      <codeSamples>
+        <![CDATA[ 
+//Bind
+$(document).delegate(".selector", "iglineargaugevaluechanged", function (evt, ui) {
+    // Get reference to igLinearGauge.
+    ui.owner;
+
+    // Get the previous value before the change.
+    ui.oldValue;
+
+    // Get the new value after the change.
+    ui.newValue;
+});
+  
+// Initialize
+$(".selector").igLinearGauge({
+    valueChanged: function(evt, ui) {...}
+});
+      ]]>
+      </codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="linearGauge" value="ui-lineargauge">メイン要素に適用されるクラス: ui-linearGauge ui-corner-all ui-widget-content。</class>
+    <class name="linearGaugeBacking" value="ui-lineargauge-backing">背景要素に background-color および border-color を適用するクラス。</class>
+    <class name="linearGaugeFillPalette" value="ui-lineargauge-range-fill-palette-n">リニア ゲージの n 番の範囲の塗りつぶしに background-image を適用するクラス。グラデーション色のみを設定できます。複数のパレットを定義できます。</class>
+    <class name="linearGaugeLabel" value="ui-lineargauge-label">テキスト要素に background-color を適用するクラス。</class>
+    <class name="linearGaugeMinorTick" value="ui-lineargauge-minortick">補助目盛要素に background-color を適用するクラス。</class>
+    <class name="linearGaugeNeedle" value="ui-lineargauge-needle">針要素に background-color および border-color を適用するクラス。</class>
+    <class name="linearGaugeOutlinePalette" value="ui-lineargauge-range-outline-palette-n">リニア ゲージの n 番の範囲のアウトラインに background-image を適用するクラス。グラデーション色のみを設定できます。複数のパレットを定義できます。</class>
+    <class name="linearGaugePalette" value="ui-lineargauge-range-palette-n">リニア ゲージの n 番の範囲に background-color および border-color を適用するクラス。複数のパレットを定義できます。</class>
+    <class name="linearGaugeTick" value="ui-lineargauge-tick">目盛要素に background-color を適用するクラス。</class>
+    <class name="tooltip" value="ui-lineargauge-tooltip ui-corner-all">ツールチップ要素に適用されるクラス: ui-lineargauge-tooltip ui-corner-all。</class>
+    <class name="unsupportedBrowserClass" value="ui-html5-non-html5-supported-message ui-helper-clearfix ui-html5-non-html5">linearGauge を HTML5 と互換性のないブラウザーで開いたときに表示されるメイン要素に適用されるクラス。</class>
+  </classes>
+  <methods>
+    <method name="addRange">
+      <description>新しい範囲をリニア ゲージに追加します。</description>
+      <codeSamples><![CDATA[ $(".selector").igLinearGauge("addRange", { name: "Range1", value: 10, endValue: 40, brush: "red" }); ]]></codeSamples>
+      <param name="value" type="object" optional="false">				追加する範囲オブジェクト。</param>
+    </method>
+    <method name="destroy">
+      <description>ウィジェットを破棄します。</description>
+      <codeSamples><![CDATA[ $(".selector").igLinearGauge("destroy"); ]]></codeSamples>
+    </method>
+    <method name="exportVisualData">
+      <description>リニア ゲージの描画方法についての情報を返します。</description>
+      <codeSamples><![CDATA[ $(".selector").igLinearGauge("exportVisualData"); ]]></codeSamples>
+      <returns returnType="object">			ビジュアル データを含む JavaScript オブジェクト。</returns>
+    </method>
+    <method name="flush">
+      <description>リニア ゲージの変更されたプロパティ値などのすべての保留中の変更をすぐに描画します。</description>
+      <codeSamples><![CDATA[ $(".selector").igLinearGauge("flush"); ]]></codeSamples>
+    </method>
+    <method name="getRangeNames">
+      <description>「\n」記号で区切られたすべての範囲の名前を含む文字列を返します。</description>
+      <codeSamples><![CDATA[ $(".selector").igLinearGauge("getRangeNames"); ]]></codeSamples>
+      <returns returnType="string">
+      </returns>
+    </method>
+    <method name="getValueForPoint">
+      <description>ゲージ内の境界線に特定のポイントのゲージのメイン スケールの値を取得します。</description>
+      <codeSamples><![CDATA[ $(".selector").igLinearGauge("getValueForPoint", "4", "5"); ]]></codeSamples>
+      <param name="x" type="object" optional="false">
+      </param>
+      <param name="y" type="object" optional="false">
+      </param>
+      <returns returnType="number">ゲージのメイン スケールの値。</returns>
+    </method>
+    <method name="needleContainsPoint">
+      <description>メイン ゲージの針境界ボックスが指定したポイントを含む場合に True を返します。それ以外の場合 False を返します。</description>
+      <codeSamples><![CDATA[ $(".selector").igLinearGauge("needleContainsPoint", "4", "5"); ]]></codeSamples>
+      <param name="x" type="number" optional="false">ポイントの x 座標。</param>
+      <param name="y" type="number" optional="false">ポイントの y 座標。</param>
+    </method>
+    <method name="removeRange">
+      <description>リニア ゲージから範囲を削除します。</description>
+      <codeSamples><![CDATA[ $(".selector").igLinearGauge("removeRange", { name: 'range1', remove: true }); ]]></codeSamples>
+      <param name="value" type="object" optional="false">				次のプロパティが設定される JS オブジェクト: name: nameOfTheRangeToRemove, remove: true。</param>
+    </method>
+    <method name="styleUpdated">
+      <description>ウィジェットの CSS スタイルを再ポールします。CSS スタイルが変更されたとき、このメソッドを使用します。</description>
+      <codeSamples><![CDATA[ $(".selector").igLinearGauge("styleUpdated"); ]]></codeSamples>
+    </method>
+    <method name="updateRange">
+      <description>リニア ゲージの指定した範囲を更新します。</description>
+      <codeSamples>
+				<![CDATA[ 
+				var range = {name: "range1", startValue: 0, endValue: 25, brush: "red"};
+				$("#lineargauge").igLinearGauge("updateRange", range);
+			]]></codeSamples>
+      <param name="value" type="object" optional="false">				更新する範囲オブジェクト。</param>
+    </method>
+  </methods>
+</widget>

@@ -1,0 +1,1265 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<widget name="mobile.igListViewFiltering" version="&lt;build_number&gt;">
+  <overview>
+    <description><![CDATA[
+    <p>The igListView Filtering feature is intended to provide filtering functionality in the igListView control. Supported in the control are search box and filter presets to achieve filtering in the list. Filtering can be configured for remote or local filtering. The igListView control adheres to the jQuery Mobile approach of using markup-based initialization and configuration along with the standard jQuery initialization. For more information on the igListView control’s HTML data-* attributes see <a href="http://www.igniteui.com/help/iglistview-data-attributes-reference" target="_blank">igListView Data Attribute Reference</a>.</p>
+    <p>The following code snippet demonstrates how to initialize the igListView control with filtering feature enabled.</p>
+    <a href="http://www.igniteui.com/help/iglistview-overview" target="_blank">Click here for more information
+    on how to get started using this API</a>. For details on how to reference the required scripts and themes for the igList control read, 
+    <a href="http://www.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Using JavaScript Resources in IgniteUI</a> and <a href="http://www.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Styling and Theming IgniteUI</a>.
+    ]]></description>
+    <screenshot src="images/igListViewFiltering.jpg" />
+    <codeSamples><![CDATA[ 
+        <!doctype html>
+        <html>
+        <head>
+            <!-- jQuery Mobile Styles -->
+            <link rel="stylesheet" href="../content/jqm/jquery.mobile.structure.min.css" />
+            <!-- jQuery Core -->
+            <script type="text/javascript" src="js/jquery.js"></script>
+            <!-- jQuery Mobile Core -->
+            <script type="text/javascript" src="js/jquery.mobile.js"><script>
+            <!-- Infragistics mobile loader -->
+            <script type="text/javascript" src="js/infragistics.mobile.loader.js"></script>
+            <script type="text/javascript">
+                var northwindEmployees = [
+                    { "ID": 1, "Name": "Davolio, Nancy", "Title": "Sales Representative", "ImageUrl": "../content/images/nw/employees/1.png", "Phone": "(206) 555-9857", "PhoneUrl": "tel:(206) 555-9857" },
+                    { "ID": 2, "Name": "Fuller, Andrew", "Title": "Vice President, Sales", "ImageUrl": "../content/images/nw/employees/2.png", "Phone": "(206) 555-9482", "PhoneUrl": "tel:(206) 555-9482" },
+                    { "ID": 3, "Name": "Leverling, Janet", "Title": "Sales Representative", "ImageUrl": "../content/images/nw/employees/3.png", "Phone": "(206) 555-3412", "PhoneUrl": "tel:(206) 555-3412" },
+                    { "ID": 4, "Name": "Peacock, Margaret", "Title": "Sales Representative", "ImageUrl": "../content/images/nw/employees/4.png", "Phone": "(206) 555-8122", "PhoneUrl": "tel:(206) 555-8122" },
+                    { "ID": 5, "Name": "Buchanan, Steven", "Title": "Sales Manager", "ImageUrl": "../content/images/nw/employees/5.png", "Phone": "(71) 555-4848", "PhoneUrl": "tel:(71) 555-4848" },
+                    { "ID": 6, "Name": "Suyama, Michael", "Title": "Sales Representative", "ImageUrl": "../content/images/nw/employees/6.png", "Phone": "(71) 555-7773", "PhoneUrl": "tel:(71) 555-7773" },
+                    { "ID": 7, "Name": "King, Robert", "Title": "Sales Representative", "ImageUrl": "../content/images/nw/employees/7.png", "Phone": "(71) 555-5598", "PhoneUrl": "tel:(71) 555-5598" },
+                    { "ID": 8, "Name": "Callahan, Laura", "Title": "Inside Sales Coordinator", "ImageUrl": "../content/images/nw/employees/8.png", "Phone": "(206) 555-1189", "PhoneUrl": "tel:(206) 555-1189" },
+                    { "ID": 9, "Name": "Dodsworth, Anne", "Title": "Sales Representative", "ImageUrl": "../content/images/nw/employees/9.png", "Phone": "(71) 555-4444", "PhoneUrl": "tel:(71) 555-4444" }
+                ];
+            </script>
+            <script type="text/javascript">
+                $.ig.loader({
+                    scriptPath: "js",
+                    cssPath: "css",
+                    resources: "igmList.Filtering",
+                    theme: "ios"
+                });
+            </script>
+        </head>
+        <body>
+            <ul id="contactsListView"
+                data-role="iglistview"
+                data-icon-mode="thumbnail"
+                data-data-source="northwindEmployees" 
+                data-bindings-header-key="Name"
+                data-bindings-primary-key="ID"
+                data-bindings-text-key="Phone"
+                data-bindings-image-url-key="ImageUrl"
+                data-filtering="true"
+                data-filtering-search-bar-place-holder="Filter Contacts...">
+            </ul>
+        </body>
+        </html>
+    ]]></codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      <link title="Search Filtering" src="http://samples.infragistics.com/jquery/mobile-list-view/search-filtering" />
+      <link title="Remote Sorting and Filtering" src="http://samples.infragistics.com/jquery/mobile-list-view/remote-sorting-and-filtering" />
+      <link title="Filter Presets" src="http://samples.infragistics.com/jquery/mobile-list-view/filter-presets" />
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      <link title="igListView Overview" src="http://www.igniteui.com/help/iglistview-overview" />
+      <link title="Adding igListView to a Web Page" src="http://www.igniteui.com/help/iglistview-adding-iglistview-to-a-web-page" />
+      <link title="Configuring Filtering" src="http://www.igniteui.com/help/iglistview-configuring-filtering" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.7.2.js</dependency>
+    <dependency>jquery.mobile-1.2.0.js</dependency>
+    <dependency>infragistics.mobileui.list.js</dependency>
+    <dependency>infragistics.datasource.js</dependency>
+    <dependency>infragistics.ui.shared.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+  </dependencies>
+  <options>
+    <option name="caseSensitive" type="enumeration" defValue="false">
+      <choices>
+        <choice name="true" type="bool">
+          <description>Enables filtering case sensitivity .</description>
+        </choice>
+        <choice name="false" type="bool">
+          <description>Disables filtering case sensitivity.</description>
+        </choice>
+      </choices>
+      <description>Enables/disables filtering case sensitivity.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                dataSource: northwindEmployees,
+                features: [
+                    {
+                        name: "Filtering",
+                        caseSensitive: true
+                    }
+                ]
+            });
+            
+            //Get
+            var caseSensitive = $(".selector").igListViewFiltering("option", "caseSensitive");
+    ]]></codeSamples>
+    </option>
+    <option name="filteredFields" type="array" elementType="object" defValue="[]">
+      <description>A list of key/value pairs (fieldName, searchValue, condition, logic) representing the filtered fields.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                dataSource: northwindEmployees,
+                features: [
+                    {
+                        name: "Filtering",
+                        filteredFields: [
+                            {
+                                fieldName: "Name",
+                                searchValue: "Davolio",
+                                condition: "contains"
+                            }
+                        ]
+                    }
+                ]
+            });
+            
+            //Get
+            var filteredFields = $(".selector").igListViewFiltering("option", "filteredFields");
+      ]]></codeSamples>
+      <children>
+        <option name="condition" type="enumeration" defValue="">
+          <choices>
+            <choice name="empty" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="notEmpty" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="null" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="notNull" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="equals" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="doesNotEqual" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="startsWith" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="contains" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="doesNotContain" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="endsWith" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="greaterThan" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="lessThan" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="greaterThanOrEqualTo" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="lessThanOrEqualTo" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="true" type="bool">
+              <description>
+              </description>
+            </choice>
+            <choice name="false" type="bool">
+              <description>
+              </description>
+            </choice>
+            <choice name="on" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="notOn" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="before" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="after" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="today" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="yesterday" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="thisMonth" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="lastMonth" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="nextMonth" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="thisYear" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="nextYear" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="lastYear" type="string">
+              <description>
+              </description>
+            </choice>
+          </choices>
+          <description>The condition to use to filter the given field.</description>
+          <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                dataSource: northwindEmployees,
+                features: [
+                    {
+                        name: "Filtering",
+                        filteredFields: [
+                            {
+                                fieldName: "Name",
+                                searchValue: "Davolio",
+                                condition: "contains"
+                            }
+                        ]
+                    }
+                ]
+            });
+            
+            //Get
+            var filteredFields = $(".selector").igListViewFiltering("option", "filteredFields");
+          ]]></codeSamples>
+        </option>
+        <option name="fieldName" type="string" defValue="">
+          <description>The name of the field to filter by.</description>
+          <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                dataSource: northwindEmployees,
+                features: [
+                    {
+                        name: "Filtering",
+                        filteredFields: [
+                            {
+                                fieldName: "Name",
+                                searchValue: "Davolio",
+                                condition: "contains"
+                            }
+                        ]
+                    }
+                ]
+            });
+            
+            //Get
+            var filteredFields = $(".selector").igListViewFiltering("option", "filteredFields");
+          ]]></codeSamples>
+        </option>
+        <option name="logic" type="enumeration" defValue="and">
+          <choices>
+            <choice name="AND" type="string">
+              <description>All conditions must be true for a record to be shown.</description>
+            </choice>
+            <choice name="OR" type="string">
+              <description>Just one condition must be true for a record to be shown.</description>
+            </choice>
+          </choices>
+          <description>Whether to use boolean AND or OR if there are multiple fields to filter by .</description>
+          <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                dataSource: northwindEmployees,
+                features: [
+                    {
+                        name: "Filtering",
+                        filteredFields: [
+                            {
+                                fieldName: "Name",
+                                searchValue: "Davolio",
+                                condition: "contains"
+                                logic: "AND"
+                            },
+                            {
+                                fieldName: "Title",
+                                searchValue: "Sales Representative",
+                                condition: "equals"
+                            }
+                        ]
+                    }
+                ]
+            });
+            
+            //Get
+            var filteredFields = $(".selector").igListViewFiltering("option", "filteredFields");
+          ]]></codeSamples>
+        </option>
+        <option name="searchValue" type="string" defValue="">
+          <description>The value to use for this field's filter (if applicable).</description>
+          <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                dataSource: northwindEmployees,
+                features: [
+                    {
+                        name: "Filtering",
+                        filteredFields: [
+                            {
+                                fieldName: "Name",
+                                searchValue: "Davolio",
+                                condition: "contains"
+                            }
+                        ]
+                    }
+                ]
+            });
+            
+            //Get
+            var filteredFields = $(".selector").igListViewFiltering("option", "filteredFields");
+          ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="filterExprUrlKey" type="string" defValue="null">
+      <description>URL key name that specifies how the filtering expressions will be encoded for remote requests, e.g. &amp;filter('col') = startsWith. Default is OData.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "Filtering",
+                        filterExprUrlKey : "filter"
+                    }
+                ]
+            });
+            
+            //Get
+            var filterExpr = $(".selector").igListViewFiltering("option", "filterExprUrlKey");
+      ]]></codeSamples>
+    </option>
+    <option name="filterPresetsLabel" type="string" defValue="null">
+      <description>The text that is displayed above the filter presets.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "Filtering",
+                        filterPresetsLabel : "Filter presets:"
+                    }
+                ]
+            });
+            
+            //Get
+            var presetsLabel = $(".selector").igListViewFiltering("option", "filterPresetsLabel");
+      ]]></codeSamples>
+    </option>
+    <option name="filterState" type="string" defValue="default">
+      <description>The index of the preset that should be used, 'default' for none.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "Filtering",
+                        filterState : "default"
+                    }
+                ]
+            });
+            
+            //Get
+            var filterState = $(".selector").igListViewFiltering("option", "filterState");
+      ]]></codeSamples>
+    </option>
+    <option name="presets" type="array" elementType="object" defValue="[]">
+      <description>A list of preset filtering options.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "Filtering",
+                        presets : [
+                            {
+                                text: "Sales",
+                                filteredFields: [
+                                    {
+                                        fieldName: "Title",
+                                        searchValue: "Sales Representative",
+                                        condition: "equals"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            });
+            
+            //Get
+            var presets = $(".selector").igListViewFiltering("option", "presets");
+      ]]></codeSamples>
+      <children>
+        <option name="filteredFields" type="array" elementType="object" defValue="[]">
+          <description>A list of key/value pairs (fieldName, searchValue, condition, logic) representing the filtered fields.</description>
+          <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "Filtering",
+                        presets : [
+                            {
+                                text: "Sales",
+                                filteredFields: [
+                                    {
+                                        fieldName: "Title",
+                                        searchValue: "Sales Representative",
+                                        condition: "equals"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            });
+            
+            //Get
+            var presets = $(".selector").igListViewFiltering("option", "presets");
+          ]]></codeSamples>
+          <children>
+            <option name="condition" type="enumeration" defValue="">
+              <choices>
+                <choice name="empty" type="string">
+                  <description>
+                  </description>
+                </choice>
+                <choice name="notEmpty" type="string">
+                  <description>
+                  </description>
+                </choice>
+                <choice name="null" type="string">
+                  <description>
+                  </description>
+                </choice>
+                <choice name="notNull" type="string">
+                  <description>
+                  </description>
+                </choice>
+                <choice name="equals" type="string">
+                  <description>
+                  </description>
+                </choice>
+                <choice name="doesNotEqual" type="string">
+                  <description>
+                  </description>
+                </choice>
+                <choice name="startsWith" type="string">
+                  <description>
+                  </description>
+                </choice>
+                <choice name="contains" type="string">
+                  <description>
+                  </description>
+                </choice>
+                <choice name="doesNotContain" type="string">
+                  <description>
+                  </description>
+                </choice>
+                <choice name="endsWith" type="string">
+                  <description>
+                  </description>
+                </choice>
+                <choice name="greaterThan" type="string">
+                  <description>
+                  </description>
+                </choice>
+                <choice name="lessThan" type="string">
+                  <description>
+                  </description>
+                </choice>
+                <choice name="greaterThanOrEqualTo" type="string">
+                  <description>
+                  </description>
+                </choice>
+                <choice name="lessThanOrEqualTo" type="string">
+                  <description>
+                  </description>
+                </choice>
+                <choice name="true" type="bool">
+                  <description>
+                  </description>
+                </choice>
+                <choice name="false" type="bool">
+                  <description>
+                  </description>
+                </choice>
+                <choice name="on" type="string">
+                  <description>
+                  </description>
+                </choice>
+                <choice name="notOn" type="string">
+                  <description>
+                  </description>
+                </choice>
+                <choice name="before" type="string">
+                  <description>
+                  </description>
+                </choice>
+                <choice name="after" type="string">
+                  <description>
+                  </description>
+                </choice>
+                <choice name="today" type="string">
+                  <description>
+                  </description>
+                </choice>
+                <choice name="yesterday" type="string">
+                  <description>
+                  </description>
+                </choice>
+                <choice name="thisMonth" type="string">
+                  <description>
+                  </description>
+                </choice>
+                <choice name="lastMonth" type="string">
+                  <description>
+                  </description>
+                </choice>
+                <choice name="nextMonth" type="string">
+                  <description>
+                  </description>
+                </choice>
+                <choice name="thisYear" type="string">
+                  <description>
+                  </description>
+                </choice>
+                <choice name="nextYear" type="string">
+                  <description>
+                  </description>
+                </choice>
+                <choice name="lastYear" type="string">
+                  <description>
+                  </description>
+                </choice>
+              </choices>
+              <description>The condition to use to filter the given field in this preset.</description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+            </option>
+            <option name="fieldName" type="string" defValue="">
+              <description>The name of the field to filter by.</description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+            </option>
+            <option name="logic" type="enumeration" defValue="and">
+              <choices>
+                <choice name="AND" type="string">
+                  <description>All conditions must be true for a record to be shown.</description>
+                </choice>
+                <choice name="OR" type="string">
+                  <description>Just one condition must be true for a record to be shown.</description>
+                </choice>
+              </choices>
+              <description>Whether to use boolean AND or OR if there are multiple fields to filter by .</description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+            </option>
+            <option name="searchValue" type="string" defValue="">
+              <description>The value to use for this field's filter (if applicable).</description>
+              <codeSamples><![CDATA[  ]]></codeSamples>
+            </option>
+          </children>
+        </option>
+        <option name="text" type="string" defValue="">
+          <description>The text to display in the filter preset.</description>
+          <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "Filtering",
+                        presets : [
+                            {
+                                text: "Sales",
+                                filteredFields: [
+                                    {
+                                        fieldName: "Title",
+                                        searchValue: "Sales Representative",
+                                        condition: "equals"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            });
+            
+            //Get
+            var presets = $(".selector").igListViewFiltering("option", "presets");
+          ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="searchBarAllFieldsCondition" type="enumeration" defValue="contains">
+      <choices>
+        <choice name="equals" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="doesNotEqual" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="startsWith" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="contains" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="doesNotContain" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="endsWith" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>The condition to use when switching keyword search back to all fields.  Should be a string filter.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
+    <option name="searchBarCondition" type="enumeration" defValue="contains">
+      <choices>
+        <choice name="empty" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="notEmpty" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="null" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="notNull" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="equals" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="doesNotEqual" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="startsWith" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="contains" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="doesNotContain" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="endsWith" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="greaterThan" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="lessThan" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="greaterThanOrEqualTo" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="lessThanOrEqualTo" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="true" type="bool">
+          <description>
+          </description>
+        </choice>
+        <choice name="false" type="bool">
+          <description>
+          </description>
+        </choice>
+        <choice name="on" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="notOn" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="before" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="after" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="today" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="yesterday" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="thisMonth" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="lastMonth" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="nextMonth" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="thisYear" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="nextYear" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="lastYear" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>The condition to use for filtering done with the keyword search input.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "Filtering",
+                        searchBarCondition: "contains"
+                    }
+                ]
+            });
+            
+            //Get
+            var searchBarCondition = $(".selector").igListViewFiltering("option", "searchBarCondition");
+      ]]></codeSamples>
+    </option>
+    <option name="searchBarEnabled" type="bool" defValue="true">
+      <description>Whether to enable the search bar in the tray.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "Filtering",
+                        searchBarEnabled: true
+                    }
+                ]
+            });
+            
+            //Get
+            var searchBarEnabled = $(".selector").igListViewFiltering("option", "searchBarEnabled");
+      ]]></codeSamples>
+    </option>
+    <option name="searchBarFieldName" type="string" defValue="">
+      <description>The field to search through for keyword search.  When empty, it will search all the fields.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "Filtering",
+                        searchBarFieldName: "Name"
+                    }
+                ]
+            });
+            
+            //Get
+            var searchBarFieldName = $(".selector").igListViewFiltering("option", "searchBarFieldName");
+      ]]></codeSamples>
+    </option>
+    <option name="searchBarFields" type="array" elementType="object" defValue="[]">
+      <description>A list of the fields in the source to allow end user keyword search configuration.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "Filtering",
+                        searchBarFields: [
+                            {
+                                text: "Name",
+                                fieldName: "Name",
+                                condition: "contains"
+                            }
+                        ]
+                    }
+                ]
+            });
+            
+            //Get
+            var searchBarFields = $(".selector").igListViewFiltering("option", "searchBarFields");
+      ]]></codeSamples>
+      <children>
+        <option name="condition" type="enumeration" defValue="">
+          <choices>
+            <choice name="empty" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="notEmpty" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="null" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="notNull" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="equals" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="doesNotEqual" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="startsWith" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="contains" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="doesNotContain" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="endsWith" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="greaterThan" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="lessThan" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="greaterThanOrEqualTo" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="lessThanOrEqualTo" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="true" type="bool">
+              <description>
+              </description>
+            </choice>
+            <choice name="false" type="bool">
+              <description>
+              </description>
+            </choice>
+            <choice name="on" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="notOn" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="before" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="after" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="today" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="yesterday" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="thisMonth" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="lastMonth" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="nextMonth" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="thisYear" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="nextYear" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="lastYear" type="string">
+              <description>
+              </description>
+            </choice>
+          </choices>
+          <description>The filtering condition to use when scoping the keyword search by this field.</description>
+          <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "Filtering",
+                        searchBarFields: [
+                            {
+                                text: "Name",
+                                fieldName: "Name",
+                                condition: "contains"
+                            }
+                        ]
+                    }
+                ]
+            });
+            
+            //Get
+            var searchBarFields = $(".selector").igListViewFiltering("option", "searchBarFields");
+          ]]></codeSamples>
+        </option>
+        <option name="fieldName" type="string" defValue="">
+          <description>The name of the field to filter by.</description>
+          <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "Filtering",
+                        searchBarFields: [
+                            {
+                                text: "Name",
+                                fieldName: "Name",
+                                condition: "contains"
+                            }
+                        ]
+                    }
+                ]
+            });
+            
+            //Get
+            var searchBarFields = $(".selector").igListViewFiltering("option", "searchBarFields");
+          ]]></codeSamples>
+        </option>
+        <option name="text" type="string" defValue="">
+          <description>The text to show in the scope option.</description>
+          <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "Filtering",
+                        searchBarFields: [
+                            {
+                                text: "Name",
+                                fieldName: "Name",
+                                condition: "contains"
+                            }
+                        ]
+                    }
+                ]
+            });
+            
+            //Get
+            var searchBarFields = $(".selector").igListViewFiltering("option", "searchBarFields");
+          ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="searchBarPlaceHolder" type="string" defValue="null">
+      <description>The placeholder to display in the search bar when it is empty.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "Filtering",
+                        searchBarPlaceHolder: "Search contacts..."
+                    }
+                ]
+            });
+            
+            //Get
+            var searchBarPlaceHolder = $(".selector").igListViewFiltering("option", "searchBarPlaceHolder");
+      ]]></codeSamples>
+    </option>
+    <option name="type" type="enumeration" defValue="null">
+      <choices>
+        <choice name="remote" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="local" type="string">
+          <description>
+          </description>
+        </choice>
+      </choices>
+      <description>Defines local or remote filtering.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igListView({
+                features: [
+                    {
+                        name: "Filtering",
+                        type: "local"
+                    }
+                ]
+            });
+            
+            //Get
+            var filterType = $(".selector").igListViewFiltering("option", "type");
+      ]]></codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="keywordChanged" cancel="false">
+      <description>Event fired after the keyword in the search bar has changed.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igListViewFiltering.<![CDATA[<br/>]]>			Use ui.owner.list to get reference to igList.<![CDATA[<br/>]]>			Use ui.value to get new value of textbox.</description>
+      <codeSamples><![CDATA[ 
+        //Delegate
+        $(document).delegate(".selector", "iglistviewfilteringkeywordchanged", function (evt, ui) {
+            //return the new value of the search box
+            ui.value;
+            //return reference to igListViewFiltering
+            ui.owner;
+            //return reference to igList
+            ui.owner.list;
+        });
+        
+        //Initialize
+        $(".selector").igListView({
+            features: [
+                {
+                    name: "Filtering",
+                    keywordChanged: function(evt, ui) {...}
+                }
+            ]
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="keywordChanging" cancel="true">
+      <description>Event fired before the keyword in the search bar has changed.<![CDATA[<br/>]]>			Return false in order to cancel hanging of filter preset.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igListViewFiltering.<![CDATA[<br/>]]>			Use ui.owner.list to get reference to igList.<![CDATA[<br/>]]>			Use ui.value to get new value of textbox.</description>
+      <codeSamples><![CDATA[ 
+        //Delegate
+        $(document).delegate(".selector", "iglistviewfilteringkeywordchanging", function (evt, ui) {
+            //return the new value of the search box
+            ui.value;
+            //return reference to igListViewFiltering
+            ui.owner;
+            //return reference to igList
+            ui.owner.list;
+        });
+        
+        //Initialize
+        $(".selector").igListView({
+            features: [
+                {
+                    name: "Filtering",
+                    keywordChanging: function(evt, ui) {...}
+                }
+            ]
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="presetChanged" cancel="false">
+      <description>Event fired after the preset has been changed and the data rerendered.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igListViewFiltering.<![CDATA[<br/>]]>			Use ui.owner.list to get reference to igList.<![CDATA[<br/>]]>			Use ui.state to get new filterState.</description>
+      <codeSamples><![CDATA[ 
+        //Delegate
+        $(document).delegate(".selector", "iglistviewfilteringpresetchanged", function (evt, ui) {
+            //return the new value of filterState option
+            ui.state;
+            //return reference to igListViewFiltering
+            ui.owner;
+            //return reference to igList
+            ui.owner.list;
+        });
+        
+        //Initialize
+        $(".selector").igListView({
+            features: [
+                {
+                    name: "Filtering",
+                    presetChanged: function(evt, ui) {...}
+                }
+            ]
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="presetChanging" cancel="true">
+      <description>Event fired before sort preset is changed in the filter.<![CDATA[<br/>]]>			Return false in order to cancel changing of filter preset.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igListViewFiltering.<![CDATA[<br/>]]>			Use ui.owner.list to get reference to igList.<![CDATA[<br/>]]>			Use ui.state to get new filterState.</description>
+      <codeSamples><![CDATA[ 
+        //Delegate
+        $(document).delegate(".selector", "iglistviewfilteringpresetchanging", function (evt, ui) {
+            //return the new value of filterState option
+            ui.state;
+            //return reference to igListViewFiltering
+            ui.owner;
+            //return reference to igList
+            ui.owner.list;
+        });
+        
+        //Initialize
+        $(".selector").igListView({
+            features: [
+                {
+                    name: "Filtering",
+                    presetChanging: function(evt, ui) {...}
+                }
+            ]
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="scopeChanged" cancel="false">
+      <description>Event fired after the scope preset has been changed and the data (possibly) rerendered.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igListViewFiltering.<![CDATA[<br/>]]>			Use ui.owner.list to get reference to igList.<![CDATA[<br/>]]>			Use ui.scopeField to get new field name that keyword search will scope by.<![CDATA[<br/>]]>			Use ui.condition to get the new condition that the keyword search will filter by.</description>
+      <codeSamples><![CDATA[ 
+        //Delegate
+        $(document).delegate(".selector", "iglistviewfilteringscopechanged", function (evt, ui) {
+            //return the new field name that will scope keyword search
+            ui.scopeField;
+            //return the new condition that the keyword search will filter by
+            ui.condition;
+            //return reference to igListViewFiltering
+            ui.owner;
+            //return reference to igList
+            ui.owner.list;
+        });
+        
+        //Initialize
+        $(".selector").igListView({
+            features: [
+                {
+                    name: "Filtering",
+                    scopeChanged: function(evt, ui) {...}
+                }
+            ]
+        });
+      ]]></codeSamples>
+    </event>
+    <event name="scopeChanging" cancel="true">
+      <description>Event fired before scope preset is changed in the filter.<![CDATA[<br/>]]>			Return false in order to cancel changing of filter preset.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igListViewFiltering.<![CDATA[<br/>]]>			Use ui.owner.list to get reference to igList.<![CDATA[<br/>]]>			Use ui.scopeField to get new field name that keyword search will scope by.<![CDATA[<br/>]]>			Use ui.condition to get/set the new condition that the keyword search will filter by.</description>
+      <codeSamples><![CDATA[ 
+        //Delegate
+        $(document).delegate(".selector", "iglistviewfilteringscopechanging", function (evt, ui) {
+            //return the new field name that will scope keyword search
+            ui.scopeField;
+            //return the new condition that the keyword search will filter by
+            ui.condition;
+            //return reference to igListViewFiltering
+            ui.owner;
+            //return reference to igList
+            ui.owner.list;
+        });
+        
+        //Initialize
+        $(".selector").igListView({
+            features: [
+                {
+                    name: "Filtering",
+                    scopeChanging: function(evt, ui) {...}
+                }
+            ]
+        });
+      ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="cancelButtonContainer" value="ui-igelastic-block ui-iglist-button-cancel-container">The class applied to the container that holds the keyword search text input.</class>
+    <class name="filterKeywordArea" value="ui-iglist-filter-key-word-area">The classes applied to the element holding the keyword search input.</class>
+    <class name="filterPresets" value="ui-iglist-filter-presets">The classes applied to the element holding all of the sort preset options.</class>
+    <class name="filterScopeOptions" value="ui-iglist-keyword-scope-options">The classes applied to the element holding all of the options to scope the keyword search.</class>
+    <class name="keywordFooterText" value="ui-iglist-tray-footer-item ig-tray-keyword">The classes applied to the element displaying the text in the keyword search input in the search tray footer.</class>
+    <class name="keywordInputContainer" value="ui-iglist-input-search-container">The class applied to the container that holds the keyword search text input.</class>
+    <class name="keywordInputContainerWithCancel" value="ui-igelastic-block">The class applied to the container that holds the keyword search text input when there is a cancel button.</class>
+    <class name="keywordSearchScopeHidden" value="ui-iglist-search-scope-hidden">The classes applied to the keyword search scope element when it is partially scrolled out of view horizontally.</class>
+    <class name="preset" value="ui-btn-inline ui-iglist-preset">The classes applied to the element to select a preset in the search area.</class>
+    <class name="presetFooterText" value="ui-iglist-tray-footer-item ig-tray-filter-preset">The classes applied to the element displaying the selected preset's text in the search tray footer.</class>
+    <class name="presetHidden" value="ui-iglist-preset-hidden">The classes applied to the preset element when it is partially scrolled out of view horizontally.</class>
+    <class name="presetSelected" value="ui-iglist-preset-selected">The classes applied to the preset element when it is selected and applied.</class>
+    <class name="separatorFooterText" value="ui-iglist-tray-footer-sep">The classes applied to the element in the search tray footer holding the bullet (between items) and the 'filtered by' label.</class>
+  </classes>
+  <methods>
+    <method name="destroy">
+      <description>Destroys the igListViewFiltering feature by removing all elements in the tray.</description>
+      <codeSamples><![CDATA[ 
+      $(".selector").igListViewFiltering("destroy");
+      ]]></codeSamples>
+    </method>
+    <method name="filter">
+      <description>Filters the list with the custom list of expressions given.  Should have the same properties as defined in filtered fields of presets.</description>
+      <codeSamples><![CDATA[ 
+        $(".selector").igListViewFiltering("filter", [{fieldName:"CategoryName", searchValue: "Seafood", condition: "equals"}], "Filtering for category 'Seafood'");
+      ]]></codeSamples>
+      <param name="fieldExpressions" type="array" optional="false">			An array of field expression definitions where each object is key/value pairs expecting keys 'fieldName', 'searchValue', 'condition', and 'logic' (optional).</param>
+      <param name="trayText" type="string" optional="false">The text to put in the search tray footer (if it exists).</param>
+    </method>
+  </methods>
+</widget>

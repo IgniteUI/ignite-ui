@@ -1,0 +1,1084 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<widget name="ui.igTreeGridHiding" version="16.1.20161.156">
+  <overview>
+    <description>
+      <![CDATA[
+      <p>igTreeGrid の列の非表示機能を使用すると、ユーザーは、グリッドの表示レイアウトから列を削除および復元できます。この API のクラス、オプション、イベント、メソッドおよびテーマに関する詳細は、上記の関連するタブを参照してください。</p>
+      <p>
+          <a href="http://jp.igniteui.com/help/igtreegrid-overview" target="_blank">この API を使用して作業を開始するための情報はここをクリックしてください</a>。igGrid コントロールの必要なスクリプトおよびテーマを参照する方法については、
+          <a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">「Ignite UI で JavaScript リソースを使用する」</a>および<a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">「Ignite UI のスタイル設定とテーマ」</a>を参照してください。
+      </p>
+    ]]>
+    </description>
+    <screenshot src="images/igTreeGridHiding.png" />
+    <codeSamples>
+      <![CDATA[ 
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <!-- Infragistics Combined CSS -->
+            <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+            <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+
+            <!-- jQuery Core -->
+            <script src="js/jquery.js" type="text/javascript"></script>
+
+            <!-- jQuery UI -->
+            <script src="js/jquery-ui.js" type="text/javascript"></script>
+
+            <!-- Infragistics Combined Scripts -->
+            <script src="js/infragistics.core.js" type="text/javascript"></script>
+            <script src="js/infragistics.lob.js" type="text/javascript"></script>
+
+            <script type="text/javascript">
+                var employees = [
+                    { "employeeId": 0, "supervisorId": -1, "firstName": "Andrew", "lastName": "Fuller" },
+                    { "employeeId": 1, "supervisorId": -1, "firstName": "Jonathan", "lastName": "Smith" },
+                    { "employeeId": 2, "supervisorId": -1, "firstName": "Nancy", "lastName": "Davolio" },
+                    { "employeeId": 3, "supervisorId": -1, "firstName": "Steven", "lastName": "Buchanan" },
+
+                    // Andrew Fuller's direct reports
+                    { "employeeId": 4, "supervisorId": 0, "firstName": "Janet", "lastName": "Leverling" },
+                    { "employeeId": 5, "supervisorId": 0, "firstName": "Laura", "lastName": "Callahan" },
+                    { "employeeId": 6, "supervisorId": 0, "firstName": "Margaret", "lastName": "Peacock" },
+                    { "employeeId": 7, "supervisorId": 0, "firstName": "Michael", "lastName": "Suyama" },
+
+                    // Janet Leverling's direct reports
+                    { "employeeId": 8, "supervisorId": 4, "firstName": "Anne", "lastName": "Dodsworth" },
+                    { "employeeId": 9, "supervisorId": 4, "firstName": "Danielle", "lastName": "Davis" },
+                    { "employeeId": 10, "supervisorId": 4, "firstName": "Robert", "lastName": "King" },
+
+                    // Nancy Davolio's direct reports
+                    { "employeeId": 11, "supervisorId": 2, "firstName": "Peter", "lastName": "Lewis" },
+                    { "employeeId": 12, "supervisorId": 2, "firstName": "Ryder", "lastName": "Zenaida" },
+                    { "employeeId": 13, "supervisorId": 2, "firstName": "Wang", "lastName": "Mercedes" },
+
+                    // Steve Buchanan's direct reports
+                    { "employeeId": 14, "supervisorId": 3, "firstName": "Theodore", "lastName": "Zia" },
+                    { "employeeId": 15, "supervisorId": 3, "firstName": "Lacota", "lastName": "Mufutau" },
+
+                    // Lacota Mufutau's direct reports
+                    { "employeeId": 16, "supervisorId": 15, "firstName": "Jin", "lastName": "Elliott" },
+                    { "employeeId": 17, "supervisorId": 15, "firstName": "Armand", "lastName": "Ross" },
+                    { "employeeId": 18, "supervisorId": 15, "firstName": "Dane", "lastName": "Rodriquez" },
+
+                    // Dane Rodriquez's direct reports
+                    { "employeeId": 19, "supervisorId": 18, "firstName": "Declan", "lastName": "Lester" },
+                    { "employeeId": 20, "supervisorId": 18, "firstName": "Bernard", "lastName": "Jarvis" },
+
+                    // Bernard Jarvis' direct report
+                    { "employeeId": 21, "supervisorId": 20, "firstName": "Jeremy", "lastName": "Donaldson" }
+                ];
+
+               $(function () {
+                   $("#treegrid").igTreeGrid({
+                       dataSource: employees,
+                       primaryKey: "employeeId",
+                       foreignKey: "supervisorId",
+                       autoGenerateColumns: false,
+                       columns: [
+                           { headerText: "ID", key: "employeeId", width: "150px", dataType: "number" },
+                           { headerText: "First", key: "firstName", width: "150px", dataType: "string" },
+                           { headerText: "Last", key: "lastName", width: "150px", dataType: "string" }
+                       ],
+                       features: [
+                         {
+                             name: "Hiding",
+                             columnSettings: [
+                             {
+                                columnKey: "employeeId",
+                                allowHiding: true,
+                                hidden: true
+                             },
+                             {
+                                columnKey: "lastName",
+                                allowHiding: false
+                             }
+                          ]
+                         }
+                     ]
+                   });
+               });
+            </script>
+        </head>
+        <body>
+            <div id="treegrid"></div>
+        </body>
+        </html>
+    ]]>
+    </codeSamples>
+    <relatedSamples>
+      <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+    </relatedSamples>
+    <relatedTopics>
+      <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      <link title="igTreeGrid の概要" src="http://jp.igniteui.com/help/igtreegrid-overview" />
+      <link title="機能の概要 (igTreeGrid)" src="http://jp.igniteui.com/help/igtreegrid-features-overview" />
+    </relatedTopics>
+  </overview>
+  <dependencies>
+    <dependency>jquery-1.9.1.js</dependency>
+    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.datasource.js</dependency>
+    <dependency>infragistics.ui.shared.js</dependency>
+    <dependency>infragistics.ui.treegrid.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.ui.grid.framework.js</dependency>
+    <dependency>infragistics.ui.grid.hiding.js</dependency>
+  </dependencies>
+  <options>
+    <option name="columnChooserAnimationDuration" type="number" defValue="200" inherited="true">
+      <description>モーダル ダイアログを表示/非表示にするためにアニメーション期間のミリ秒の時間を指定します。</description>
+      <codeSamples>
+        <![CDATA[ //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+                    columnChooserAnimationDuration: 300
+                }
+            ]
+        });
+        //Get
+        var duration = $(".selector").igTreeGridHiding("option", "columnChooserAnimationDuration");	 ]]></codeSamples>
+    </option>
+    <option name="columnChooserButtonApplyText" type="string" defValue="" inherited="true">
+      <description>モーダル ダイアログで変更を適用するボタンのテキストを指定します。</description>
+      <codeSamples>
+        <![CDATA[ /Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+                    columnChooserButtonApplyText: "Apply"
+                }
+            ]
+        });
+        //Get
+        var text = $(".selector").igTreeGridHiding("option", "columnChooserButtonApplyText"); ]]></codeSamples>
+    </option>
+    <option name="columnChooserButtonCancelText" type="string" defValue="" inherited="true">
+      <description>モーダル ダイアログで変更をキャンセルするボタンのテキストを指定します。</description>
+      <codeSamples>
+        <![CDATA[ //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+                    columnChooserButtonCancelText: "Cancel"
+                }
+            ]
+        });
+        //Get
+        var text = $(".selector").igTreeGridHiding("option", "columnChooserButtonCancelText"); ]]></codeSamples>
+    </option>
+    <option name="columnChooserCaptionText" type="string" defValue="" inherited="true">
+      <description>列チューザー ダイアログのキャプション。</description>
+      <codeSamples>
+        <![CDATA[ //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+                    columnChooserCaptionText: "New Caption"
+                }
+            ]
+        });
+        //Get
+        var columnChooserCaptionText = $(".selector").igTreeGridHiding("option", "columnChooserCaptionText");	  ]]></codeSamples>
+    </option>
+    <option name="columnChooserContainment" type="string" defValue="owner" inherited="true">
+      <description>コンテインメント動作を制御します。 <![CDATA[<br/>]]>				owner  列選択ダイアログはグリッド領域のみにドラッグ可能です。<![CDATA[<br/>]]>				window  列選択ダイアログはウィンドウ領域の全体にドラッグ可能です。</description>
+      <codeSamples>
+        <![CDATA[ //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+                    columnChooserContainment: "window"
+                }
+            ]
+        });
+        
+        //Get
+        var columnChooserContainment = $(".selector").igTreeGridHiding("option", "columnChooserContainment"); ]]></codeSamples>
+    </option>
+    <option name="columnChooserDisplayText" type="string" defValue="" inherited="true">
+      <description>列チューザー ダイアログを開始するために、ドロップ ダウンのツール メニュー (機能選択) で使用されるテキスト。</description>
+      <codeSamples>
+        <![CDATA[ //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+                    columnChooserDisplayText: "New Text"
+                }
+            ]
+        });
+        
+        //Get
+        var columnChooserDisplayText = $(".selector").igTreeGridHiding("option", "columnChooserDisplayText"); ]]></codeSamples>
+    </option>
+    <option name="columnChooserHeight" type="string" defValue="" inherited="true">
+      <description>デフォルトの列セレクターの高さ。</description>
+      <codeSamples>
+        <![CDATA[ //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+                    columnChooserHeight: 100
+                }
+            ]
+        });
+        //Get
+        var columnChooserHeight = $(".selector").igTreeGridHiding("option", "columnChooserHeight"); ]]></codeSamples>
+    </option>
+    <option name="columnChooserHideOnClick" type="bool" defValue="false" inherited="true">
+      <description>列を表示/非表示にするためにクリックして直接表示するか、それとも非表示にするかを指定します。columnChooserHideOnClick が false の場合、適用ボタンとキャンセルボタンがモーダル ダイアログの下側に表示されます。[適用] ボタンがクリックされた後で列が表示/非表示になります。</description>
+      <codeSamples>
+        <![CDATA[ //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+                    columnChooserHideOnClick: true
+                }
+            ]
+        });
+        //Get
+        var onClick = $(".selector").igTreeGridHiding("option", "columnChooserHideOnClick");  ]]></codeSamples>
+    </option>
+    <option name="columnChooserHideText" type="string" defValue="" inherited="true">
+      <description>列を非表示にするために列選択で使用されるテキスト。</description>
+      <codeSamples>
+        <![CDATA[  //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+                    columnChooserHideText: "Hide column"
+                }
+            ]
+        });
+        //Get
+        var text = $(".selector").igTreeGridHiding("option", "columnChooserHideText"); ]]></codeSamples>
+    </option>
+    <option name="columnChooserResetButtonLabel" type="string" defValue="" inherited="true">
+      <description>リセット ボタン用のテキストラベル。</description>
+      <codeSamples>
+        <![CDATA[ //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+                    columnChooserResetButtonLabel: "Reset"
+                }
+            ]
+        });
+        //Get
+        var text = $(".selector").igTreeGridHiding("option", "columnChooserResetButtonLabel"); ]]></codeSamples>
+    </option>
+    <option name="columnChooserShowText" type="string" defValue="" inherited="true">
+      <description>列を表示するために列選択で使用されるテキスト</description>
+      <codeSamples>
+        <![CDATA[ //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+                    columnChooserShowText: "Show Column"
+                }
+            ]
+        });
+        //Get
+        var text = $(".selector").igTreeGridHiding("option", "columnChooserShowText"); ]]></codeSamples>
+    </option>
+    <option name="columnChooserWidth" type="string" defValue="350" inherited="true">
+      <description>デフォルトの列セレクターの幅。</description>
+      <codeSamples>
+        <![CDATA[//Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+                    columnChooserWidth: 100
+                }
+            ]
+        });
+        //Get
+        var columnChooserWidth = $(".selector").igTreeGridHiding("option", "columnChooserWidth");  ]]></codeSamples>
+    </option>
+    <option name="columnHideText" type="string" defValue="" inherited="true">
+      <description>列を非表示にするために、ドロップ ダウンのツール メニュー (機能選択) で使用されるテキスト。</description>
+      <codeSamples>
+        <![CDATA[ //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+                    columnHideText: "Functionallity to hide the column"
+                }
+            ]
+        });
+		//Get
+        var columnHideText = $(".selector").igTreeGridHiding("option", "columnHideText"); ]]></codeSamples>
+    </option>
+    <option name="columnSettings" type="array" elementType="object" defValue="[]" inherited="true">
+      <description>非表示オプションを列ごとに指定する列設定のリスト。</description>
+      <codeSamples>
+        <![CDATA[ //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+                    columnSettings: [
+                        { columnKey: "employeeId", allowHiding: true },
+                    ]
+                }
+            ]
+        });
+		//Get
+        var columnSettings = $(".selector").igTreeGridHiding("option", "columnSettings");  ]]></codeSamples>
+      <children>
+        <option name="allowHiding" type="bool" defValue="true">
+          <description>列の非表示を許可します。</description>
+          <codeSamples>
+            <![CDATA[  //Initialize
+			$(".selector").igTreeGrid({
+				features: [
+					{
+						name: "Hiding",
+						columnSettings: [
+							{ columnIndex: 0, allowHiding: true },
+						]
+					}
+				]
+			});	
+			//Get
+				var columnSettings = $(".selector").igTreeGridHiding("option", "columnSettings");
+				var allowHiding = columnSettings[0].allowHiding; ]]></codeSamples>
+        </option>
+        <option name="columnIndex" type="number" defValue="null">
+          <description>列インデックス。列キーの代わりに使用できます。列設定の生成には列を常に識別子として使用することを推奨します。</description>
+          <codeSamples>
+            <![CDATA[     //Initialize
+			$(".selector").igTreeGrid({
+				features: [
+					{
+						name: "Hiding",
+						columnSettings: [
+							{ columnIndex: 0, allowHiding: true },
+						]
+					}
+				]
+			});	 ]]></codeSamples>
+        </option>
+        <option name="columnKey" type="string" defValue="null">
+          <description>列キー。これは、columnIndex が設定されていない場合に各列設定で必要なプロパティです。</description>
+          <codeSamples>
+            <![CDATA[    /Initialize
+			$(".selector").igTreeGrid({
+				features: [
+					{
+						name: "Hiding",
+						columnSettings: [
+							{ columnKey: "employeeId", allowHiding: true },
+						]
+					}
+				]
+			});	 ]]></codeSamples>
+        </option>
+        <option name="hidden" type="bool" defValue="false">
+          <description>列の初期表示状態 (表示/非表示) を設定します。</description>
+          <codeSamples>
+            <![CDATA[ //Initialize
+			$(".selector").igTreeGrid({
+				features: [
+					{
+						name: "Hiding",
+						columnSettings: [
+							{ columnKey: "employeeId", hidden: true },
+						]
+					}
+				]
+			}); ]]></codeSamples>
+        </option>
+      </children>
+    </option>
+    <option name="dialogWidget" type="string" defValue="igGridModalDialog" inherited="true">
+      <description>使用するダイアログ ウィジェットの名前。$.ui.igGridModalDialog から継承します。</description>
+      <codeSamples>
+        <![CDATA[ 
+				//create dialog widget that inherits from $.ui.igGridModalDialog
+				$.widget("ui.CustomDialog", $.ui.igGridModalDialog, {});
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Hiding",
+						dialogWidget: "CustomDialog"
+						}
+					]
+				});
+
+					//Get
+				var dialogWidget = $(".selector").igGridHiding("option", "dialogWidget");
+			 ]]>
+      </codeSamples>
+    </option>
+    <option name="dropDownAnimationDuration" type="number" defValue="500" inherited="true">
+      <description>ドロップダウン アニメーションの時間 (ミリ秒)。</description>
+      <codeSamples>
+        <![CDATA[ //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+                    dropDownAnimationDuration: 500
+                }
+            ]
+        });
+		//Get
+        var dropDownAnimationDuration = $(".selector").igTreeGridHiding("option", "dropDownAnimationDuration"); ]]></codeSamples>
+    </option>
+    <option name="hiddenColumnIndicatorHeaderWidth" type="number" defValue="7" inherited="true">
+      <description>ヘッダー内の非表示の列インジケーターの幅 (ピクセル)。</description>
+      <codeSamples>
+        <![CDATA[ //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+                    hiddenColumnIndicatorHeaderWidth: 15
+                }
+            ]
+        });
+		//Get
+        var hiddenColumnIndicatorHeaderWidth = $(".selector").igTreeGridHiding("option", "hiddenColumnIndicatorHeaderWidth"); ]]></codeSamples>
+    </option>
+    <option name="hiddenColumnIndicatorTooltipText" type="string" defValue="" inherited="true">
+      <description>非表示の列インジケーターのツールチップに表示されるテキスト。</description>
+      <codeSamples>
+        <![CDATA[//Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+                    hiddenColumnIndicatorTooltipText: "New Tooltip Text"
+                }
+            ]
+        });
+        //Get
+        var hiddenColumnIndicatorTooltipText = $(".selector").igTreeGridHiding("option", "hiddenColumnIndicatorTooltipText");  ]]></codeSamples>
+    </option>
+    <option name="inherit" type="bool" defValue="false" inherited="true">
+      <description>子レイアウトで機能継承を有効または無効にします。注: igHierarchicalGrid のみに適用します。</description>
+      <codeSamples>
+        <![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridhidingcolumnchooserbuttonapplyclick", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// reference to the igGridHiding widget.
+					ui.owner;
+
+					// reference to the grid widget.
+					ui.owner.grid;
+
+					// reference to the Column Chooser jQuery element.
+					ui.columnChooserElement;
+
+					// reference to array of columns identifiers which should be shown.
+					ui.columnsToShow;
+
+					// reference to array of columns identifiers which should be hidden.
+					ui.columnsToHide;
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Hiding",
+							columnChooserButtonApplyClick: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]>
+      </codeSamples>
+    </option>
+  </options>
+  <events>
+    <event name="columnChooserButtonApplyClick" cancel="false" inherited="true">
+      <description>列選択の [適用] ボタンがクリックされたときに発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnChooserElement を使用して、列の選択要素への参照を取得します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>			ui.columnsToShow を使用して表示する列識別子の配列を取得します。<![CDATA[<br/>]]>			ui.columnsToHide を使用して非表示にする列識別子の配列を取得します。</description>
+      <codeSamples>
+        <![CDATA[//Bind after initialization		
+		$(document).delegate(".selector", "igtreegridhidingcolumnchooserbuttonapplyclick", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // reference to the igTreeGridHiding widget.
+            ui.owner; 
+            
+            // reference to the grid widget.
+            ui.owner.grid; 
+            
+            // reference to the Column Chooser jQuery element.
+            ui.columnChooserElement;  
+            
+            // reference to array of columns identifiers which should be shown.
+            ui.columnsToShow; 
+            
+            // reference to array of columns identifiers which should be hidden.
+            ui.columnsToHide; 
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+					columnChooserButtonApplyClick: function(evt, ui){ ... }
+                }
+            ]
+        });  ]]></codeSamples>
+    </event>
+    <event name="columnChooserButtonResetClick" cancel="false" inherited="true">
+      <description>列セレクターの Reset ボタンをクリックすると、イベントが開始します<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnChooserElement を使用して、列の選択要素への参照を取得します。これは jQuery オブジェクトです。</description>
+      <codeSamples>
+        <![CDATA[//Bind after initialization		
+		$(document).delegate(".selector", "igtreegridhidingcolumnchooserbuttonresetclick", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // reference to the igTreeGridHiding widget.
+            ui.owner;
+            
+            // reference to the grid widget.
+            ui.owner.grid; 
+            
+            // reference to the Column Chooser jQuery element.
+            ui.columnChooserElement;  
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+					columnChooserButtonResetClick: function(evt, ui){ ... }
+                }
+            ]
+        });  ]]></codeSamples>
+    </event>
+    <event name="columnChooserClosed" cancel="false" inherited="true">
+      <description>列選択が閉じた後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnChooserElement を使用して、列の選択要素への参照を取得します。これは jQuery オブジェクトです。</description>
+      <codeSamples>
+        <![CDATA[ //Bind after initialization		
+		$(document).delegate(".selector", "igtreegridhidingcolumnchooserclosed", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // reference to the Column Chooser jQuery element.
+            ui.columnChooserElement;
+                      
+            // reference to the igTreeGridHiding widget
+            ui.owner;  
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+					columnChooserClosed: function(evt, ui){ ... }
+                }
+            ]
+        }); ]]></codeSamples>
+    </event>
+    <event name="columnChooserClosing" cancel="true" inherited="true">
+      <description>列選択が閉じる前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnChooserElement を使用して、列の選択要素への参照を取得します。これは jQuery オブジェクトです。</description>
+      <codeSamples>
+        <![CDATA[  //Bind after initialization		
+		$(document).delegate(".selector", "igtreegridhidingcolumnchooserclosing", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // reference to the Column Chooser jQuery element.
+            ui.columnChooserElement;
+                      
+            // reference to the igTreeGridHiding widget
+            ui.owner;    
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+					columnChooserClosing: function(evt, ui){ ... }
+                }
+            ]
+        }); ]]></codeSamples>
+    </event>
+    <event name="columnChooserContentsRendered" cancel="false" inherited="true">
+      <description>列選択のコンテンツが描画された後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnChooserElement を使用して、列の選択要素への参照を取得します。これは jQuery オブジェクトです。</description>
+      <codeSamples>
+        <![CDATA[ //Bind after initialization		
+		$(document).delegate(".selector", "igtreegridhidingcolumnchoosercontentsrendered", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // reference to the Column Chooser jQuery element.
+            ui.columnChooserElement;
+                      
+            // reference to the igTreeGridHiding widget
+            ui.owner;
+        
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+					columnChooserContentsRendered: function(evt, ui){ ... }
+                }
+            ]
+        }); ]]></codeSamples>
+    </event>
+    <event name="columnChooserContentsRendering" cancel="true" inherited="true">
+      <description>列選択のコンテンツが描画される前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnChooserElement を使用して、列の選択要素への参照を取得します。これは jQuery オブジェクトです。</description>
+      <codeSamples>
+        <![CDATA[  //Bind after initialization		
+		$(document).delegate(".selector", "igtreegridhidingcolumnchoosercontentsrendering", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // reference to the Column Chooser jQuery element.
+            ui.columnChooserElement;
+                      
+            // reference to the igTreeGridHiding widget
+            ui.owner;
+        
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+					columnChooserContentsRendering: function(evt, ui){ ... }
+                }
+            ]
+        }); ]]></codeSamples>
+    </event>
+    <event name="columnChooserMoving" cancel="true" inherited="true">
+      <description>列選択の位置が変わるたびに発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnChooserElement を使用して、列の選択要素への参照を取得します。これは jQuery オブジェクトです。<![CDATA[<br/>]]>			ui.originalPosition を使用して、ページを基準とした列の選択 DIV の元の位置を { top, left } として取得します。<![CDATA[<br/>]]>			ui.position を使用して、ページを基準とした列の選択 DIV の現在の位置を { top, left } として取得します。</description>
+      <codeSamples>
+        <![CDATA[ //Bind after initialization		
+		$(document).delegate(".selector", "igtreegridhidingcolumnchoosermoving", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // reference to the Column Chooser jQuery element.
+            ui.columnChooserElement;
+                      
+            // reference to the igTreeGridHiding widget
+            ui.owner;
+            
+            // current postion
+            ui.position;
+            
+            // previous position
+            ui.originalPosition;
+        
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+					columnChooserMoving: function(evt, ui){ ... }
+                }
+            ]
+        }); ]]></codeSamples>
+    </event>
+    <event name="columnChooserOpened" cancel="false" inherited="true">
+      <description>列選択が既に開いた後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnChooserElement を使用して、列の選択要素への参照を取得します。これは jQuery オブジェクトです。</description>
+      <codeSamples>
+        <![CDATA[  //Bind after initialization		
+		$(document).delegate(".selector", "igtreegridhidingcolumnchooseropened", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // reference to the Column Chooser jQuery element.
+            ui.columnChooserElement;
+                      
+            // reference to the igTreeGridHiding widget
+            ui.owner;   
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+					columnChooserOpened: function(evt, ui){ ... }
+                }
+            ]
+        }); ]]></codeSamples>
+    </event>
+    <event name="columnChooserOpening" cancel="true" inherited="true">
+      <description>列選択が開く前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnChooserElement を使用して、列の選択要素への参照を取得します。これは jQuery オブジェクトです。</description>
+      <codeSamples>
+        <![CDATA[ //Bind after initialization		
+		$(document).delegate(".selector", "igtreegridhidingcolumnchooseropening", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // reference to the Column Chooser jQuery element.
+            ui.columnChooserElement;
+                      
+            // reference to the igTreeGridHiding widget
+            ui.owner;
+        
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+					columnChooserOpening: function(evt, ui){ ... }
+                }
+            ]
+        }); ]]></codeSamples>
+    </event>
+    <event name="columnHidden" cancel="false" inherited="true">
+      <description>非表示が実行され結果が描画された後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して非表示の列インデックスを取得します。列のキーは数字の場合のみに値があります。<![CDATA[<br/>]]>			ui.columnKey を使用して非表示の列キーを取得します。列のキーは文字列の場合のみに値があります。</description>
+      <codeSamples>
+        <![CDATA[  //Bind after initialization		
+		$(document).delegate(".selector", "igtreegridhidingcolumnhidden", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // the index of the column, which is hidden
+            ui.columnIndex;
+            
+            // the key of the column, which is hidden
+            ui.columnKey;
+            
+            // reference to the igTreeGridHiding widget
+            ui.owner;
+        
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+					columnHidden: function(evt, ui){ ... }
+                }
+            ]
+        }); ]]></codeSamples>
+    </event>
+    <event name="columnHiding" cancel="true" inherited="true">
+      <description>非表示操作が実行される前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して非表示の列インデックスを取得します。列のキーは数字の場合のみに値があります。<![CDATA[<br/>]]>			ui.columnKey を使用して非表示の列キーを取得します。列のキーは文字列の場合のみに値があります。</description>
+      <codeSamples>
+        <![CDATA[ //Bind after initialization		
+		$(document).delegate(".selector", "igtreegridhidingcolumnhiding", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // the index of the column, which is going to be hidden
+            ui.columnIndex;
+            
+            // the key of the column, which is going to be hidden
+            ui.columnKey;
+            
+            // reference to the igTreeGridHiding widget
+            ui.owner;
+        
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+					columnHiding: function(evt, ui){ ... }
+                }
+            ]
+        }); ]]></codeSamples>
+    </event>
+    <event name="columnHidingRefused" cancel="false" inherited="true">
+      <description>固定または固定解除領域ですべての列を非表示するときに発生されるイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnKeys を使用して、列キーの配列を取得します。列のキーは文字列の場合のみに値があります。</description>
+      <codeSamples>
+        <![CDATA[//Bind after initialization		
+        $(document).delegate(".selector", "igtreegridhidingcolumnhidingrefused", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // array of column keys, which are refused to hide
+            ui.columnKeys;
+            
+            // reference to the igTreeGridHiding widget
+            ui.owner;
+        
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+                    columnHidingRefused: function(evt, ui){ ... }
+                },
+                {
+                    name: "ColumnFixing"
+                }
+            ]
+        });  ]]></codeSamples>
+    </event>
+    <event name="columnShowing" cancel="true" inherited="true">
+      <description>表示操作が実行される前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して表示されている列インデックスを取得します。<![CDATA[<br/>]]>			ui.columnKey を使用して表示されている列キーを取得します。</description>
+      <codeSamples>
+        <![CDATA[//Bind after initialization		
+		$(document).delegate(".selector", "igtreegridhidingcolumnshowing", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // the index of the column, which is going to be shown
+            ui.columnIndex;
+            
+            // the key of the column, which is going to be shown
+            ui.columnKey;
+            
+            // reference to the igTreeGridHiding widget
+            ui.owner;
+        
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+					columnShowing: function(evt, ui){ ... }
+                }
+            ]
+        });  ]]></codeSamples>
+    </event>
+    <event name="columnShowingRefused" cancel="false" inherited="true">
+      <description>固定領域に列を表示し、固定領域の幅はグリッドの幅より大きい場合に発生されるイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnKeys を使用して、列キーの配列を取得します。列のキーは文字列の場合のみに値があります。</description>
+      <codeSamples>
+        <![CDATA[//Bind after initialization		
+        $(document).delegate(".selector", "igtreegridshowingcolumnhidingrefused", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // array of column keys, which are refused to show
+            ui.columnKeys;
+            
+            // reference to the igTreeGridHiding widget
+            ui.owner;
+        
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+                    columnShowingRefused: function(evt, ui){ ... }
+                },
+                {
+                    name: "ColumnFixing"
+                }
+            ]
+        });  ]]></codeSamples>
+    </event>
+    <event name="columnShown" cancel="false" inherited="true">
+      <description>表示が実行され結果が描画された後に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.columnIndex を使用して表示されている列インデックスを取得します。<![CDATA[<br/>]]>			ui.columnKey を使用して表示されている列キーを取得します。</description>
+      <codeSamples>
+        <![CDATA[ //Bind after initialization		
+		$(document).delegate(".selector", "igtreegridhidingcolumnshown", function (evt, ui) { 
+            //return the triggered event
+            evt;
+            
+            // the index of the column, which is shown
+            ui.columnIndex;
+            
+            // the key of the column, which is shown
+            ui.columnKey;
+            
+            // reference to the igTreeGridHiding widget
+            ui.owner;
+        
+        });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+					columnShown: function(evt, ui){ ... }
+                }
+            ]
+        }); ]]></codeSamples>
+    </event>
+    <event name="multiColumnHiding" cancel="true" inherited="true">
+      <description>非表示操作が実行される前に発生するイベント。<![CDATA[<br/>]]>			ハンドラー関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igGridHiding ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			ui.owner.grid を使用して、igGrid ウィジェットへの参照を取得します。<![CDATA[<br/>]]>			非表示される列キーの配列を取得するには ui.columnKeys を使用します。列選択で [リセット] ボタンをクリックする場合、これは列キーの配列です。</description>
+      <codeSamples>
+        <![CDATA[//Bind after initialization		
+		    $(document).delegate(".selector", "igtreegridhidingmulticolumnhiding", function (evt, ui) { 
+              //return the triggered event
+              evt;
+            
+              // reference to the igTreeGridHiding widget
+              ui.owner;
+            
+              // reference to the igTreeGrid widget
+              ui.owner.grid;
+            
+              // array of the hidden column keys
+              ui.columnKeys;            
+          });
+        
+        //Initialize
+        $(".selector").igTreeGrid({
+            features : [
+                {
+                    name : "Hiding",
+					          multiColumnHiding: function(evt, ui){ ... }
+                }
+            ]
+        });        ]]></codeSamples>
+    </event>
+  </events>
+  <classes>
+    <class name="columnChooser" value="ui-dialog ui-draggable ui-resizable ui-iggrid-dialog ui-widget ui-widget-content ui-corner-all">列選択要素に適用されるクラス。</class>
+    <class name="columnChooserContent" value="ui-dialog-content ui-iggrid-columnchooser-content">列選択のダイアログ コンテンツに適用されるクラス。</class>
+    <class name="columnChooserHandleBar" value="ui-iggrid-columnchooser-handlebar">下部にある列チューザーのハンドルバーに適用されるクラス。</class>
+    <class name="columnChooserHeaderCaption" value="ui-dialog-titlebar ui-iggrid-columnchooser-caption ui-widget-header ui-corner-top ui-helper-reset ui-helper-clearfix">列選択ダイアログのヘッダー キャプション領域に適用されるクラス。</class>
+    <class name="columnChooserHeaderCaptionTitle" value="ui-dialog-title ui-iggrid-columnchooser-caption-title">列選択ダイアログのヘッダー キャプション タイトルに適用されるクラス。</class>
+    <class name="columnChooserHideButton" value="ui-iggrid-columnchooser-hidebutton">列選択の (単一の列を表示する) リスト項目の [非表示] ボタンに適用されるクラス。</class>
+    <class name="columnChooserItem" value="ui-iggrid-columnchooser-item ui-widget-content">列選択の (単一の列を表示する) リスト項目に適用されるクラス。</class>
+    <class name="columnChooserItemHidden" value="ui-iggrid-columnchooser-itemhidden">列が非表示される場合、列選択の (単一の列を表示する) リスト項目に適用されるクラス。</class>
+    <class name="columnChooserItemText" value="ui-iggrid-dialog-text">列選択の (単一の列を表示する) リスト項目の [表示] ボタンに適用されるクラス。</class>
+    <class name="columnChooserListItems" value="ui-iggrid-columnchooser-listitems">列選択の (すべての列を表示する) リストに適用されるクラス。</class>
+    <class name="featureChooserHidingIcon" value="ui-icon ui-iggrid-icon-hide">非表示機能の機能選択アイコンに適用されるクラス。</class>
+    <class name="featureChooserModalDialogIcon" value="ui-icon ui-iggrid-icon-column-chooser">列選択機能の機能選択アイコンに適用されるクラス。</class>
+    <class name="hiddenColumnIndicator" value="ui-iggrid-hiding-hiddencolumnindicator">ヘッダーの非表示の列インジケーターに適用されるクラス。</class>
+    <class name="hiddenColumnIndicatorMouseOver" value="ui-iggrid-hiding-indicator-mouseover">マウスがその上にある時に、ヘッダーの非表示の列インジケーターに適用されるクラス。</class>
+    <class name="hiddenColumnIndicatorSelected" value="ui-iggrid-hiding-indicator-selected">選択された (ユーザーがクリックし、ドロップダウンが表示されている) ときに、ヘッダーの非表示の列インジケーターに適用されるクラス。</class>
+    <class name="hiddenColumnsDropDown" value="ui-iggrid-hiding-dropdown-dialog ui-widget ui-widget-content ui-corner-all">非表示の列のドロップダウン div に適用されるクラス。</class>
+    <class name="hiddenColumnsDropDownItem" value="ui-iggrid-hiding-dropdown-ddlistitemicons ui-state-default">非表示の列のドロップダウン li に適用されるクラス。</class>
+    <class name="hiddenColumnsDropDownItemHover" value="ui-iggrid-hiding-dropdown-listitem-hover ui-state-active ui-state-hover">ホバー状態のときに、非表示の列のドロップダウン li に適用されるクラス。</class>
+    <class name="hiddenColumnsDropDownItemText" value="ui-iggrid-hiding-dropdown-ddlistitemtext">li 内の非表示の列のドロップダウン スパンに適用されるクラス。</class>
+    <class name="hiddenColumnsDropDownList" value="ui-iggrid-hiding-dropdown-list ui-menu">非表示の列のドロップダウン ul に適用されるクラス。</class>
+    <class name="hidingHeaderIndicator" value="ui-iggrid-hiding-indicator">非表示のヘッダー アイコンに適用されるクラス。</class>
+  </classes>
+  <methods>
+    <method name="destroy">
+      <description>非表示ウィジェットを破棄します。</description>
+      <codeSamples><![CDATA[ $(".selector").igTreeGridHiding("destroy");  ]]></codeSamples>
+    </method>
+    <method name="hideColumn" inherited="true">
+      <description>表示される列を非表示にします。列が非表示の場合、このメソッドは何もしません。<![CDATA[<br/>]]>注: このメソッドは非同期です。ただちに返し、以後のコードは並行して実行されます。ランタイム エラーを発生する場合があります。エラーを回避するには、メソッドによって提供されるコールバック パラメーターに以後のコードを挿入します。</description>
+      <codeSamples>
+        <![CDATA[ //Hide column with columnIndex 0
+		$(".selector").igTreeGridHiding("hideColumn", 0);
+    
+    //Hide multicolumnheader with key 'Root'
+		$(".selector").igTreeGridHiding("hideColumn", 'Root', true);
+    
+    //Hide column with key 'Name' with a callback function which executes after the column is hidden (hiding column operation is asynchronous)
+		$(".selector").igTreeGridHiding("hideColumn", 'Name', false, function () {
+      // Custom code which executes after the hide column operation is complete.
+    }); ]]></codeSamples>
+      <param name="column" type="object" optional="false">			列の識別子。数が提供した場合、列インデックスとして使用され、文字列が提供した場合、列キーとして使用されます。</param>
+      <param name="isMultiColumnHeader" type="bool" optional="true">			true の場合、列は multicolumnheader タイプです。列の識別子は文字列タイプです。</param>
+      <param name="callback" type="function" optional="true">			列を非表示したときに呼び出すカスタム関数を指定します (オプション)。</param>
+    </method>
+    <method name="hideColumnChooser" inherited="true">
+      <description>列選択ダイアログを非表示にします。非表示の場合、メソッドは何も行いません。</description>
+      <codeSamples><![CDATA[ $(".selector").igTreeGridHiding("hideColumnChooser"); ]]></codeSamples>
+    </method>
+    <method name="hideMultiColumns" inherited="true">
+      <description>配列によって指定される表示列を非表示にします。列が非表示の場合、このメソッドは何もしません。<![CDATA[<br/>]]>注: このメソッドは非同期です。ただちに返し、以後のコードは並行して実行されます。ランタイム エラーを発生する場合があります。エラーを回避するには、メソッドによって提供されるコールバック パラメーターに以後のコードを挿入します。</description>
+      <codeSamples>
+        <![CDATA[// the parameter is an array of the column keys
+      	$(".selector").igTreeGridHiding("hideMultiColumns", ['FirstName', 'Address', 'PhoneNumber'] );
+        
+        // the parameter is an array of the column index
+      	$(".selector").igTreeGridHiding("hideMultiColumns", [1, 3, 4] );
+        
+        // the parameters are an array of column keys and a callback function which executes after the columns are hidden
+        $(".selector").igTreeGridHiding("hideMultiColumns", ['FirstName', 'Address', 'PhoneNumber'], function () {
+        // Custom code which executes after the hide columns operation is complete.
+        });  ]]></codeSamples>
+      <param name="columns" type="array" optional="false">			列の識別子の配列。数が提供した場合、列インデックスとして使用され、文字列が提供した場合、列キーとして使用されます。</param>
+      <param name="callback" type="function" optional="true">			すべての列が非表示したときに呼び出すカスタム関数を指定します (オプション)。</param>
+    </method>
+    <method name="isToRenderButtonReset" inherited="true">
+      <description>列チューザー ダイアログのリセット ボタンが描画されるかどうかを取得します。</description>
+      <codeSamples><![CDATA[ $(".selector").igTreeGridHiding("isToRenderButtonReset");  ]]></codeSamples>
+    </method>
+    <method name="removeColumnChooserResetButton" inherited="true">
+      <description>列選択のモーダル ダイアログから [リセット] ボタンを削除します</description>
+      <codeSamples><![CDATA[ $(".selector").igTreeGridHiding("removeColumnChooserResetButton"); ]]></codeSamples>
+    </method>
+    <method name="renderColumnChooserResetButton" inherited="true">
+      <description>列チューザー ダイアログのリセット ボタンを描画します。</description>
+      <codeSamples><![CDATA[ $(".selector").igTreeGridHiding("renderColumnChooserResetButton"); ]]></codeSamples>
+    </method>
+    <method name="resetHidingColumnChooser" inherited="true">
+      <description>非表示 / 表示した列を、ダイアログの初期状態 (開いた状態) にリセットします 。</description>
+      <codeSamples><![CDATA[ $(".selector").igTreeGridHiding("resetHidingColumnChooser"); ]]></codeSamples>
+    </method>
+    <method name="showColumn" inherited="true">
+      <description>非表示の列を表示します。列が非表示でない場合、このメソッドは何もしません。<![CDATA[<br/>]]>注: このメソッドは非同期です。ただちに返し、以後のコードは並行して実行されます。ランタイム エラーを発生する場合があります。エラーを回避するには、メソッドによって提供されるコールバック パラメーターに以後のコードを挿入します。</description>
+      <codeSamples>
+        <![CDATA[ //Show column with columnIndex 0
+		$(".selector").igTreeGridHiding("showColumn", 0);
+    
+    //Show multicolumnheader with key 'Root'
+		$(".selector").igTreeGridHiding("showColumn", 'Root', true);
+    
+    //Show column with key 'Name' with a callback function which executes after the column is shown (showing column operation is asynchronous)
+		$(".selector").igTreeGridHiding("showColumn", 'Name', false, function () {
+      // Custom code which executes after the show column operation is complete.
+    }); ]]></codeSamples>
+      <param name="column" type="object" optional="false">			列の識別子。数が提供した場合、列インデックスとして使用され、文字列が提供した場合、列キーとして使用されます。</param>
+      <param name="isMultiColumnHeader" type="bool" optional="true">			true の場合、列は multicolumnheader タイプです。列の識別子は文字列タイプです。</param>
+      <param name="callback" type="function" optional="true">			列が表示したときに呼び出すカスタム関数を指定します (オプション)。</param>
+    </method>
+    <method name="showColumnChooser" inherited="true">
+      <description>列選択ダイアログを表示します。表示されている場合、メソッドは何も行いません。</description>
+      <codeSamples><![CDATA[ $(".selector").igTreeGridHiding("showColumnChooser"); ]]></codeSamples>
+    </method>
+    <method name="showMultiColumns" inherited="true">
+      <description>配列によって指定される表示列を表示にします。列が表示される場合、このメソッドは何もしません。<![CDATA[<br/>]]>注: このメソッドは非同期です。ただちに返し、以後のコードは並行して実行されます。ランタイム エラーを発生する場合があります。エラーを回避するには、メソッドによって提供されるコールバック パラメーターに以後のコードを挿入します。</description>
+      <codeSamples>
+        <![CDATA[ // the parameter is an array of the column keys
+      	$(".selector").igTreeGridHiding("showMultiColumns", ['FirstName', 'Address', 'PhoneNumber'] );
+        
+        // the parameter is an array of the column index
+      	$(".selector").igTreeGridHiding("showMultiColumns", [1, 3, 4] );
+        
+        // the parameters are an array of column keys and a callback function which executes after the columns are shown
+      	$(".selector").igTreeGridHiding("showMultiColumns", ['FirstName', 'Address', 'PhoneNumber'], function () {
+          // Custom code which executes after the show columns operation is complete.
+        }); ]]></codeSamples>
+      <param name="columns" type="array" optional="false">			列の識別子の配列。数が提供した場合、列インデックスとして使用され、文字列が提供した場合、列キーとして使用されます。</param>
+      <param name="callback" type="function" optional="true">			すべての列が表示したときに呼び出すカスタム関数を指定します (オプション)。</param>
+    </method>
+  </methods>
+</widget>

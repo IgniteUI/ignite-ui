@@ -1,0 +1,319 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<title></title>
+
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/jquery.ui.all.css" rel="stylesheet" />
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.validator.css" rel="stylesheet" />
+	<link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+	<style type="text/css">
+	td { vertical-align:top; border:1px solid #d0d0d0; }
+	.title { font-family:Verdana; font-size:1.5em; font-weight:bold; }
+	.fonts { font-family:Verdana; font-size: 0.8em; }
+	.showEvents { height:440px; width:370px; border:1px solid #808080; background:#f0f0f0; overflow:auto; padding-left:3px; white-space:nowrap; }
+	</style>
+
+	<script type="text/javascript" src="http://code.jquery.com/jquery-1.4.2.js"></script>
+	<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.2/jquery-ui.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.validator.js"></script>
+	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.editors.js"></script>
+
+	<script type="text/javascript">
+	$(function ()
+	{
+		var options = {}, events = 
+		{
+			mousedown: function (evt, ui)
+			{
+				showEvents('mousedown', 'Cancelable. Element:"' + ui.elementType + '", (id:' + ui.id + ')');
+			},
+			mouseup: function (evt, ui)
+			{
+				showEvents('mouseup', 'Element:"' + ui.elementType + '", (id:' + ui.id + ')');
+			},
+			mouseover: function (evt, ui)
+			{
+				showEvents('mouseover', 'Element:"' + ui.elementType + '", (id:' + ui.id + ')');
+			},
+			mouseleave: function (evt, ui)
+			{
+				showEvents('mouseleave', 'Element:"' + ui.elementType + '", (id:' + ui.id + ')');
+			},
+			mousemove: function (evt, ui)
+			{
+				showEvents('mousemove', 'Element:"' + ui.elementType + '", (id:' + ui.id + ')');
+			},
+			keydown: function (evt, ui)
+			{
+				showEvents('keydown', 'Cancelable. KeyCode:' + ui.key);
+			},
+			keypress: function (evt, ui)
+			{
+				showEvents('keypress', 'Cancelable. Key can be replaced. keyCode:' + ui.key); return filterEditor(evt.target, ui);
+			},
+			keydown: function (evt, ui)
+			{
+				showEvents('keydown', 'Cancelable. KeyCode:' + ui.key);
+			},
+			keyup: function (evt, ui)
+			{
+				showEvents('keyup', 'keyCode:' + ui.key);
+			},
+			focus: function (evt, ui)
+			{
+				showEvents('focus', '');
+			},
+			blur: function (evt, ui)
+			{
+				showEvents('blur', '');
+			},
+			valueChanging: function (evt, ui)
+			{
+				showEvents('valueChanging', 'Cancelable. Value:' + ui.value + ', old value:' + ui.oldValue);
+			},
+			valueChanged: function (evt, ui)
+			{
+				showEvents('valueChanged', 'id="' + ui.owner.field()[0].id + '". Value:' + ui.value + ', old value:' + ui.oldValue);
+			},
+			textChanged: function (evt, ui)
+			{
+				showEvents('textChanged', 'Text:' + ui.text+', old text:' + ui.oldText);
+			},
+			spin: function (evt, ui)
+			{
+				showEvents('spin', 'Cancelable. Delta:' + ui.delta);
+			},
+			hideDropDown: function (evt, ui)
+			{
+				showEvents('hideDropDown', 'Cancelable. Value:' + ui.value);
+			},
+			showDropDown: function (evt, ui)
+			{
+				showEvents('showDropDown', 'Cancelable. Event:' + evt.originalEvent.type);
+			},
+			buttonClick: function (evt, ui)
+			{
+				showEvents('buttonClick', 'Cancelable. Event:' + evt.originalEvent.type);
+			},
+			listSelecting: function (evt, ui)
+			{
+				showEvents('listSelecting', 'Cancelable. Index:' + ui.index + ', oldIndex:' + ui.oldIndex + '. Item:' + ui.item);
+			},
+			listSelected: function (evt, ui)
+			{
+				showEvents('listSelected', 'Index:' + ui.index + ', oldIndex:' + ui.oldIndex + '. Item:' + ui.item);
+			},
+			width: 170
+		};
+		options = $.extend({}, events);
+		options.button = 'dropdown';
+		options.listItems = ['abcd', 'bcde', 'aabbcc', 'abc123', 'bcd123', 'ABCD', 'XYZ', '123ABC'];
+		$('#text1').igTextEditor(options);
+		//
+		options = $.extend({}, events);
+		options.validatorOptions =
+		{
+			onblur: true,
+			keepFocus: 'once',
+			validation: function (evt, ui)
+			{
+				showEvents('validation', 'Cancelable. Invalid:' + ui.invalid + '. Message:' + ui.message);
+			},
+			errorShowing: function (evt, ui)
+			{
+				showEvents('errorShowing', 'Cancelable. Message:' + ui.message);
+			},
+			errorShown: function (evt, ui)
+			{
+				showEvents('errorShown', 'Message:' + ui.message);
+			},
+			errorHiding: function (evt, ui)
+			{
+				showEvents('errorHiding', 'Cancelable. Message:' + ui.message + (evt.originalEvent ? '. BrowserEvent:' + evt.originalEvent.type : ''));
+			},
+			errorHidden: function (evt, ui)
+			{
+				showEvents('errorHidden', 'Message:' + ui.message + (evt.originalEvent ? '. BrowserEvent:' + evt.originalEvent.type : ''));
+			}
+		};
+		options.required = true;
+		options.invalidValue = function (evt, ui)
+		{
+			showEvents('invalidValue', 'id="' + ui.owner.field()[0].id + '". Value can be set within event. Required entry.');
+		};
+		$('#text2').igTextEditor(options).igTextEditor('option', 'nullable', false);
+		//
+		options = $.extend({}, events);
+		options.dateInputPattern = 'dd/MM/yyyy HH:mm';
+		options.dateDisplayPattern = 'MMM d, yyyy, HH:mm';
+		options.minValue = new Date(1955, 1, 19);
+		options.maxValue = new Date(2055, 1, 19);
+		options.invalidValue = function (evt, ui)
+		{
+			showEvents('invalidValue', 'id="' + ui.owner.field()[0].id + '". Value can be modified within event. Text:' + ui.text + ', reason:' + ui.reason +
+				', y:' + ui.year + ', M:'+ui.month + ', d:' + ui.day + ', H:' + ui.hours + ', m:' + ui.minutes +
+				', suggested date:' + ui.date);
+		};
+		$('#date1').igDatePicker(options);
+		//
+		options = $.extend({}, events);
+		options.button = 'spin';
+		options.minValue = -10;
+		options.maxValue = 10000;
+		options.invalidValue = function (evt, ui)
+		{
+			showEvents('invalidValue', 'id="' + ui.owner.field()[0].id + '". Value can be modified within event. Text:' + ui.text + ', reason:' + ui.reason + ', suggested value:' + ui.value);
+		};
+		$('#currency1').igCurrencyEditor(options);
+		//
+		options = $.extend({}, events);
+		options.inputMask = 'N\\ame:>L<L???, \\Code:00-99';
+		options.showMaskOnFocus = true;
+		options.dataMode = 'rawtext';
+		options.button = 'clear';
+		options.invalidValue = function (evt, ui)
+		{
+			showEvents('invalidValue', 'id="' + ui.owner.field()[0].id + '". Value can be modified within event. Required positions not filled. Suggested value:' + ui.value);
+		};
+		$('#mask1').igMaskEditor(options);
+		//
+		options = $.extend({}, events);
+		options.button = 'clear';
+		$('#clear1').igEditor(options);
+		//
+		$('#clearList').click(function ()
+		{
+			$('#showEvents').attr('innerHTML', '');
+			eventCounter = 1;
+		});
+		//
+		$('#hexEditor').click(function ()
+		{
+			var hex = $('#filterEditor').attr('checked');
+			$('#editor1').igTextEditor({ 'includeKeys' : hex ? '0123456789ABCDEF' : '' }).igTextEditor({ 'toUpper' : hex }).igTextEditor({ 'maxLength' : hex ? 10 : 0 }).igTextEditor('value', '');
+		});
+	});
+	var eventCounter = 1;
+	function showEvents(name, val)
+	{
+		if (!$('#' + name).attr('checked'))
+		{
+			return;
+		}
+		var html = $('#showEvents').attr('innerHTML');
+		$('#showEvents').attr('innerHTML', html + eventCounter + '. ' + name + '. ' + val + '<br/>');
+		eventCounter++;
+	}
+	function filterEditor(elem, ui)
+	{
+		if (elem.id === 'editor1' && $('#filterEditor').attr('checked'))
+		{
+			var upper, ch = String.fromCharCode(ui.key);
+			upper = ch.toUpperCase(), lower = ch.toLowerCase();
+			if (upper === lower)
+				return false;
+			ui.key = upper.charCodeAt(0);
+		}
+	}
+	</script>
+</head>
+<body>
+	<span class="title">Processing events in igEditor</span>
+	<table cellpadding="15" cellspacing="0" style="border-collapse:collapse;margin-top:10px;">
+		<tr>
+			<td>
+				<span class="fonts">Text1&nbsp;&nbsp;&nbsp;&nbsp;<input id="filterEditor" type="checkbox" /><label for="filterEditor">LETTERS only</label></span>
+				<br />
+				<input id="text1" type="text" />
+				<br />
+				<br />
+				<span class="fonts">Text2 (required entry)</span>
+				<br />
+				<input id="text2" type="text" />
+				<br />
+				<br />
+				<span class="fonts">Date picker</span>
+				<br />
+				<input id="date1" type="text" />
+				<br />
+				<br />
+				<span class="fonts">Currency</span>
+				<br />
+				<input id="currency1" type="text" />
+				<br />
+				<br />
+				<span class="fonts">Mask with clear button</span>
+				<br />
+				<input id="mask1" type="text" />
+				<br />
+				<br />
+				<span class="fonts">Text with clear button</span>
+				<br />
+				<input id="clear1" type="text" value="click button" />
+			</td>
+			<td class="fonts">
+				Events to show:
+				<br />
+				<br />
+				<input id="valueChanged" type="checkbox" checked="checked" /><label for="valueChanged">valueChanged</label>
+				<br />
+				<input id="valueChanging" type="checkbox" /><label for="valueChanging">valueChanging</label>
+				<br />
+				<input id="textChanged" type="checkbox" /><label for="textChanged">textChanged</label>
+				<br />
+				<input id="invalidValue" type="checkbox" checked="checked" /><label for="invalidValue">invalidValue</label>
+				<br />
+				<input id="buttonClick" type="checkbox" /><label for="buttonClick">buttonClick</label>
+				<br />
+				<input id="showDropDown" type="checkbox" checked="checked" /><label for="showDropDown">showDropDown</label>
+				<br />
+				<input id="hideDropDown" type="checkbox" checked="checked" /><label for="hideDropDown">hideDropDown</label>
+				<br />
+				<input id="spin" type="checkbox" /><label for="spin">spin</label>
+				<br />
+				<input id="mousedown" type="checkbox" /><label for="mousedown">mousedown</label>
+				<br />
+				<input id="mouseup" type="checkbox" /><label for="mouseup">mouseup</label>
+				<br />
+				<input id="mouseover" type="checkbox" /><label for="mouseover">mouseover</label>
+				<br />
+				<input id="mouseleave" type="checkbox" /><label for="mouseleave">mouseleave</label>
+				<br />
+				<input id="mousemove" type="checkbox" /><label for="mousemove">mousemove</label>
+				<br />
+				<input id="keydown" type="checkbox" /><label for="keydown">keydown</label>
+				<br />
+				<input id="keypress" type="checkbox" /><label for="keypress">keypress</label>
+				<br />
+				<input id="keyup" type="checkbox" /><label for="keyup">keyup</label>
+				<br />
+				<input id="focus" type="checkbox" /><label for="focus">focus</label>
+				<br />
+				<input id="blur" type="checkbox" /><label for="blur">blur</label>
+				<br />
+				<input id="listSelecting" type="checkbox" /><label for="listSelecting">listSelecting</label>
+				<br />
+				<input id="listSelected" type="checkbox" /><label for="listSelected">listSelected</label>
+				<br />
+				<input id="errorShowing" type="checkbox" checked="checked" /><label for="errorShowing">igValidator:errorShowing</label>
+				<br />
+				<input id="errorShown" type="checkbox" /><label for="errorShown">igValidator:errorShown</label>
+				<br />
+				<input id="errorHiding" type="checkbox" checked="checked" /><label for="errorHiding">igValidator:errorHiding</label>
+				<br />
+				<input id="errorHidden" type="checkbox" /><label for="errorHidden">igValidator:errorHidden</label>
+				<br />
+				<input id="validation" type="checkbox" /><label for="validation">igValidator:validation</label>
+				<br />
+				<input type="button" id="clearList" value="Clear List" style="margin-top:5px;" />
+			</td>
+			<td class="fonts">
+				List of events:
+				<div class="showEvents" id="showEvents"></div>
+			</td>
+		</tr>
+	</table>
+</body>
+</html>
