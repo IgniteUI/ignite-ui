@@ -494,7 +494,7 @@
 				$(".selector").igGrid({
 					features: [{
 						name: "GroupBy",
-						summarySettings: {
+			summarySettings: {
 							multiSummaryDelimiter: " | ",
 							summaryFormat: "#0.00"
 						}
@@ -572,7 +572,7 @@
 					features: [
 						{
 							name: "GroupBy",
-							columnSettings: [
+			columnSettings: [
 								{ columnKey: "Name", isGroupBy: true },
 								{ columnKey: "BoxArt", allowGrouping: false }
 							]
@@ -709,8 +709,8 @@
 										{
 											columnKey: "ListPrice",
 											isGroupBy: true,
-											summaries: [
-												{
+					summaries: [
+						{
 													summaryFunction: "avg", text: " Average:"
 												},
 												{
@@ -726,7 +726,7 @@
 							]
 						});
 					```
-					*/
+							*/
 					summaries: [
 						{
 							/* type="avg|min|max|sum|count|custom" the summary function key
@@ -1126,7 +1126,7 @@
 			```
 			*/
 			modalDialogDropDownWidth: 200,
-			/* type="number" Specifies height of layouts dropdown in the GroupBy Dialog
+			/* type="number" Specifies width of layouts dropdown in the GroupBy Dialog
 			```
 				//Initialize
 				$(".selector").igGrid({
@@ -1987,30 +1987,30 @@
 			} else if (groupByAreaVisibility === "hidden") {
 				if (init) {
 					this.grid._initializeHeights();
-				}
+			}
 				return; /* group area is not visible */
 			}
 			groupbyarea
 				.attr("id", this.grid.element.attr("id") + "_groupbyarea")
 				.addClass(this.css.groupByArea);
 			this._setGroupAreaTextContent($("<span></span>")
-							.appendTo(groupbyarea)
-							.addClass(this.css.groupByAreaText)
+				.appendTo(groupbyarea)
+				.addClass(this.css.groupByAreaText)
 			);
 			groupbyarea.droppable({
-					accept: "th:not([ groupby-disabled ])",
-					hoverClass: groupby.css.groupByAreaDropHover,
-					drop: function (event, ui) {
-						var accepted, isdescendant;
-						isdescendant = ui.draggable.closest(".ui-iggrid-root").attr("id") === groupby.grid.id() ||
-							ui.draggable.closest(".ui-iggrid").find(".ui-iggrid-root").length > 0;
-						if (!groupby.grid.element.hasClass("ui-iggrid-root")) {
-							isdescendant = true;
+				accept: "th:not([ groupby-disabled ])",
+				hoverClass: groupby.css.groupByAreaDropHover,
+				drop: function (event, ui) {
+					var accepted, isdescendant;
+					isdescendant = ui.draggable.closest(".ui-iggrid-root").attr("id") === groupby.grid.id() ||
+						ui.draggable.closest(".ui-iggrid").find(".ui-iggrid-root").length > 0;
+					if (!groupby.grid.element.hasClass("ui-iggrid-root")) {
+						isdescendant = true;
 					}
-						accepted = ui.draggable.hasClass("ui-iggrid-header") && isdescendant;
-						if (accepted) {
-							/* invoke group by */
-							groupby._groupBy(event, ui.draggable);
+					accepted = ui.draggable.hasClass("ui-iggrid-header") && isdescendant;
+					if (accepted) {
+						/* invoke group by */
+						groupby._groupBy(event, ui.draggable);
 					}
 				}
 			});
@@ -2649,7 +2649,7 @@
 			var i, layouts, found = -1, j, gc = this._tempGroupedColumns, gcTemp, sexpr,
 				s = this._tempSortingExpr, settings, lobj;
 			sexpr = { fieldName: key, dir: dir, layout: layout, isGroupBy: true };
-			for (j = 0; j < s.length; j++) {
+				for (j = 0; j < s.length; j++) {
 					if (s[ j ].fieldName === key &&
 						(s[ j ].layout === layout ||
 								(!layout && !s[ j ].layout))) {
@@ -2675,7 +2675,7 @@
 					} else {
 						s.splice(found, 1);
 						this._addSortingExpression(s, sexpr);
-					}
+			}
 				} else {
 					this._addSortingExpression(s, sexpr);
 				}
@@ -2686,15 +2686,15 @@
 				this._allGroupedCols(gcTemp);
 				gc = gcTemp.slice(0);
 			}
-			/* M.H. 28 March 2012 Fix for bug #106952*/
-			for (i = 0; i < this._tempOrderedGroupedCols.length; i++) {
-				if (this._tempOrderedGroupedCols[ i ].key === key &&
-						((this._tempOrderedGroupedCols.layout && this._tempOrderedGroupedCols.layout === layout) ||
+				/* M.H. 28 March 2012 Fix for bug #106952*/
+				for (i = 0; i < this._tempOrderedGroupedCols.length; i++) {
+					if (this._tempOrderedGroupedCols[ i ].key === key &&
+							((this._tempOrderedGroupedCols.layout && this._tempOrderedGroupedCols.layout === layout) ||
 						(!this._tempOrderedGroupedCols.layout && !layout))) {
-					this._tempOrderedGroupedCols[ i ].dir = dir;
-					break;
+						this._tempOrderedGroupedCols[ i ].dir = dir;
+						break;
+					}
 				}
-			}
 			if (layout) {
 				/* find the layout and change the settings */
 				layouts = [  ];
@@ -3495,9 +3495,9 @@
 					/*M.K. persist virtual scroll top */
 					if (grid._persistVirtualScrollTop && grid._prevFirstVisibleTROffset) {
 						if (grid.options.virtualization !== true &&  grid.options.rowVirtualization !== true) {
-							grid.scrollContainer()[ 0 ].scrollTop = grid._prevFirstVisibleTROffset;
-						}
+						grid.scrollContainer()[ 0 ].scrollTop = grid._prevFirstVisibleTROffset;
 					}
+				}
 
 				scrollContainer = grid._virtualcontainer().length > 0 ?
 					grid._virtualcontainer() : grid.scrollContainer();
@@ -3608,8 +3608,8 @@
 				for (i = 0; i < len; i++) {
 					if (res[ i ].val === idval) {
 						res = res[ i ].recs;
-						break;
-					}
+					break;
+				}
 				}
 			}
 			this._gbData = gbData;
@@ -4195,8 +4195,8 @@
 								}
 							}
 							break;
-						}
 					}
+				}
 				}
 			}
 			/* remove from the ordered expressions */
@@ -4554,8 +4554,8 @@
 					.attr("title", this.options.collapseTooltip)
 						.removeClass(this.css.groupByExpandCellCollapsed)
 						.addClass(this.css.groupByExpandCellExpanded);
-				}
-			}
+					}
+					}
 			grid.container()
 				.find(".ui-iggrid-footer .ui-iggrid-results")
 				.data("overrideLabel", 0);
