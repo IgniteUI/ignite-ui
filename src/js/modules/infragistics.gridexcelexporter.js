@@ -1155,6 +1155,8 @@
 						columnKey: this._grid.options.columns[ columnIndex ].key,
 						columnIndex: columnIndex,
 						summary: summariesForColumn[ summaryIndex ],
+					    // D.G. 10 October 2016 BugFix 226866 Exposing summaryRowIndex
+                        summaryRowIndex: summaryIndex,
 						xlRowIndex: this._xlRowIndex
 					};
 					noCancel = this._handleEventCallback(this.callbacks.summaryExporting, args);

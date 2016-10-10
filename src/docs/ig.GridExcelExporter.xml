@@ -276,7 +276,8 @@
         </option>
         <option name="summaryExported" type="object" defValue="null">
           <description>Callback fired when cell exporting has end.<![CDATA[<br/>]]>			Function takes arguments sender and args.<![CDATA[<br/>]]>			Use args.headerText to get the igGrid column header text.<![CDATA[<br/>]]>			Use args.columnKey to get the igGrid column key.<![CDATA[<br/>]]>			Use args.columnIndex to get the igGrid column index.<![CDATA[<br/>]]>			Use args.summary to get a reference to the summary object.<![CDATA[<br/>]]>			Use args.xlRowIndex to get the worksheet row index.</description>
-          <codeSamples><![CDATA[ 
+          <codeSamples>
+                  <![CDATA[ 
             //Initialize
             $.ig.GridExcelExporter.exportGrid($(".selector"), {}, {
               summaryExported: function(sender, args) {
@@ -288,6 +289,8 @@
                 args.columnIndex;
                 //returns a reference to the summary object.
                 args.summary;
+                //returns a reference to the summary row index.
+                args.summaryRowIndex;
                 //returns the excel row index.
                 args.xlRowIndex
               }
@@ -308,6 +311,8 @@
                 args.columnIndex;
                 //returns a reference to the summary object.
                 args.summary;
+                //returns a reference to the summary row index.
+                args.summaryRowIndex;
                 //returns the excel row index.
                 args.xlRowIndex
               }
