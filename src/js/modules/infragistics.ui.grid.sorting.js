@@ -3085,7 +3085,7 @@
 
 				$("<span></span>")
 					.bind("click.hiding", function (event) {
-						modalDialog[ this.options.dialogWidget ]("closeModalDialog", true);
+						modalDialog[ self.options.dialogWidget ]("closeModalDialog", true);
 						event.preventDefault();
 						event.stopPropagation();
 						return false;
