@@ -9121,7 +9121,9 @@ $(".selector").igDataChart({
     </method>
     <method name="clearTileZoomCache">
       <description>Clears the tile zoom tile cache so that new tiles will be generated. Only applies if the viewer is using a tile based zoom.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[
+$(".selector").igDataChart("clearTileZoomCache");
+]]></codeSamples>
     </method>
     <method name="destroy">
       <description>Destroys the widget.</description>
@@ -9131,7 +9133,9 @@ $(".selector").igDataChart({
     </method>
     <method name="endTiledZoomingIfRunning">
       <description>Manually ends a tiled zoom if one is running.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[
+$(".selector").igDataChart("endTiledZoomingIfRunning");
+]]></codeSamples>
     </method>
     <method name="exportImage">
       <description>Exports the chart to a PNG image.</description>
@@ -9188,7 +9192,9 @@ $(".selector").igDataChart({
     </method>
     <method name="getItemSpan">
       <description>For a category plotted series, gets the current width of the items within the categories. This only returns a value if the items have some form of width (e.g. columns, bars, etc.) otherwise 0 is returned.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+var span = $(".selector").igDataChart("getItemSpan", "series1");
+]]></codeSamples>
       <param name="targetName" type="string" optional="false">			The name of the series to target.</param>
       <returns returnType="number">			The width of the items for this series within the categories.</returns>
     </method>
@@ -9287,28 +9293,36 @@ $(".selector").igDataChart({
     </method>
     <method name="getSeriesValueBoundingBox">
       <description>If possible, will return the best available value bounding box within the series that has the best value match for the world position provided.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+var bbox = $(".selector").igDataChart("getSeriesValueBoundingBox", "series1", { x: 0.5, y: 0.5 });
+]]></codeSamples>
       <param name="targetName" type="string" optional="false">			The name of the series to target.</param>
       <param name="worldPoint" type="object" optional="false">			The world position (in the form {x: [number from 0 to 1], y: [number from 0 to 1]} ) that represents a position in the space of the axes.</param>
       <returns returnType="object">			The bounding box in question, or empty if no valid position is available. This will be an object literal with top, left, width, and height properties.</returns>
     </method>
     <method name="getSeriesValueBoundingBoxFromSeriesPixel">
       <description>If possible, will return the best available value bounding box within the series that has the best value match for the given series pixel coordinate.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+var bbox = $(".selector").igDataChart("getSeriesValueBoundingBoxFromSeriesPixel", "series1", { x: 0.5, y: 0.5 });
+]]></codeSamples>
       <param name="targetName" type="string" optional="false">			The name of the series to target.</param>
       <param name="seriesPoint" type="object" optional="false">			The series pixel position (in the form {x: [number], y: [number]} ) that represents a position in the pixel space of the series.</param>
       <returns returnType="object">			The bounding box in question, or empty if no valid position is available. This will be an object literal with top, left, width, and height properties.</returns>
     </method>
     <method name="getSeriesValueFineGrainedBoundingBoxes">
       <description>If possible, will return the best available value fine grained bounding boxes within the series that have the best value match for the world position provided.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+var bbox = $(".selector").igDataChart("getSeriesValueFineGrainedBoundingBoxes", "series1", { x: 0.5, y: 0.5 });
+]]></codeSamples>
       <param name="targetName" type="string" optional="false">			The name of the series to target.</param>
       <param name="worldPoint" type="object" optional="false">			The world position (in the form {x: [number from 0 to 1], y: [number from 0 to 1]} ) that represents a position in the space of the axes.</param>
       <returns returnType="object">			The fine grained bounding boxes in question, or empty if no valid position is available. This will be an object literal with top, left, width, and height properties.</returns>
     </method>
     <method name="getSeriesValueFineGrainedBoundingBoxesFromSeriesPixel">
       <description>If possible, will return the best available value fine grained bounding boxes within the series that have the best value match for series pixel position provided.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+var bbox = $(".selector").igDataChart("getSeriesValueFineGrainedBoundingBoxesFromSeriesPixel", "series1", { x: 0.5, y: 0.5 });
+]]></codeSamples>
       <param name="targetName" type="string" optional="false">			The name of the series to target.</param>
       <param name="worldPoint" type="object" optional="false">			The series pixel position (in the form {x: [number], y: [number]} ) that represents a position in the pixel space of the series.</param>
       <returns returnType="object">			The fine grained bounding boxes in question, or empty if no valid position is available. This will be an object literal with top, left, width, and height properties.</returns>
@@ -9358,7 +9372,9 @@ $(".selector").igDataChart({
     </method>
     <method name="moveCursorPoint">
       <description>Moves the cursor point of the target annotation layer to the desired world coordinates.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[
+$(".selector").igDataChart("moveCursorPoint", "series1", { x: 0, y: 0 });
+]]></codeSamples>
       <param name="targetName" type="string" optional="false">			The name of the series to target.</param>
       <param name="worldPoint" type="object" optional="false">			The point to which to move the cursor. Should have an x property with type number and a y property with type number.</param>
       <returns returnType="object">			Returns a reference to this chart.</returns>
@@ -9406,14 +9422,11 @@ $(".selector").igDataChart({
     </method>
     <method name="notifyVisualPropertiesChanged">
       <description>Notifies the target series that something that affects its visual properties has changed and the visual output needs a repaint.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[
+$(".selector").igDataChart("notifyVisualPropertyChanged", "series1");
+]]></codeSamples>
       <param name="targetName" type="string" optional="false">				The name of the series to notify.</param>
       <returns returnType="object">				Returns a reference to this chart.</returns>
-    </method>
-    <method name="option">
-      <description>
-      </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
     <method name="print">
       <description>Creates a print preview page with the chart, hiding all other elements on the page.</description>
@@ -9439,7 +9452,9 @@ $(".selector").igDataChart("renderSeries", "xAxis", true);
     </method>
     <method name="replayTransitionIn">
       <description>Replays the transition in animation for a series, if applicable.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[
+$(".selector").igDataChart("replayTransitionIn", "series1");
+]]></codeSamples>
       <param name="targetName" type="string" optional="false">			The name of the series to target.</param>
       <returns returnType="object">			Returns a reference to this chart.</returns>
     </method>
@@ -9479,14 +9494,18 @@ $(".selector").igDataChart("renderSeries", "xAxis", true);
     </method>
     <method name="simulateHover">
       <description>Simulates a hover interaction over a given point in the viewport of a series.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+$(".selector").igDataChart("simulateHover", "series1", { x: 100, y: 100 });
+]]></codeSamples>
       <param name="targetName" type="string" optional="false">			The name of the series to target.</param>
       <param name="seriesPoint" type="object" optional="false">			The point at which to hover. Should have an x property with type number and a y property with type number.</param>
       <returns returnType="object">			Returns a reference to this chart.</returns>
     </method>
     <method name="startTiledZoomingIfNecessary">
       <description>Manually starts a tiled zoom if one isn't already running.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+$(".selector").igDataChart("startTiledZoomingIfNecessary");
+]]></codeSamples>
     </method>
     <method name="styleUpdated">
       <description>Notify the chart that styles it draws colors from may have been updated.</description>

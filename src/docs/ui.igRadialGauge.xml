@@ -6,7 +6,7 @@
       <p>The following code snippet demonstrates how to initialize the igRadialGauge.</p>
 
       For details on how to reference the required scripts and themes for the igRadialGauge control read,
-      <a href="http://www.igniteui.com/help/deployment-guide-javascript-resources">Using JavaScript Resources in Ignite UI</a> and <a href="http://www.igniteui.com/help/deployment-guide-styling-and-theming">Styling and Theming Ignite UI</a>.<p></p>
+      <a href="http://www.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Using JavaScript Resources in Ignite UI</a> and <a href="http://www.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Styling and Theming Ignite UI</a>.<p></p>
 
       ]]></description>
     <screenshot src="images/radial-api1.png" />

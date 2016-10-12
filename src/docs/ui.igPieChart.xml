@@ -726,7 +726,7 @@ $(".selector").igPieChart({
 var selectedItems = $(".selector").igPieChart("option", "selectedItems");
 
 // Set
-$(".selector").igPieChart("option", "selectedItem", [dataItem1, dataItem2, dataItem3]);
+$(".selector").igPieChart("option", "selectedItems", [dataItem1, dataItem2, dataItem3]);
 	  ]]></codeSamples>
     </option>
     <option name="selectedSlices" type="array" defValue="null">
@@ -1189,7 +1189,9 @@ $(".selector").igPieChart({
     </method>
     <method name="exportVisualData">
       <description>Exports visual data from the pie chart to aid in unit testing.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+var visualData = $(".selector").igPieChart("exportVisualData");
+ ]]></codeSamples>
     </method>
     <method name="id">
       <description>Returns the ID of parent element holding the chart.</description>
@@ -1205,11 +1207,6 @@ $(".selector").igPieChart({
 	    ]]></codeSamples>
       <param name="item" type="object" optional="false">				the new item that will be inserted in the data source.</param>
       <param name="index" type="number" optional="false">				The index in the data source where the new item will be inserted.</param>
-    </method>
-    <method name="option">
-      <description>
-      </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
     <method name="print">
       <description>Creates a print preview page with the chart, hiding all other elements on the page.</description>

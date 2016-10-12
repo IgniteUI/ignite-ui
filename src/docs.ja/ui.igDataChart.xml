@@ -9417,11 +9417,6 @@ $(".selector").igDataChart({
       <param name="targetName" type="string" optional="false">				通知する系列の名前。</param>
       <returns returnType="object">				このチャートへの参照を返します。</returns>
     </method>
-    <method name="option">
-      <description>
-      </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
-    </method>
     <method name="print">
       <description>チャートを表示する印刷プレビュー ページを作成し、ページのすべての他の要素を非表示にします。</description>
       <codeSamples><![CDATA[

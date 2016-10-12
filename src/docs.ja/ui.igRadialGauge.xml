@@ -6,7 +6,7 @@
       <p>以下のコード スニペットは、igRadialGauge を初期化する方法を示します。</p>
 
      igRadialGauge コントロールの必要なスクリプトおよびテーマを参照する方法については、
-      <a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources">「Ignite UI で JavaScript リソースを使用する」</a> および <a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming">Ignite UI のスタイル設定とテーマ</a>を参照してください。<p></p>
+      <a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">「Ignite UI で JavaScript リソースを使用する」</a> および <a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Ignite UI のスタイル設定とテーマ</a>を参照してください。<p></p>
 
       ]]></description>
     <screenshot src="images/radial-api1.png" />

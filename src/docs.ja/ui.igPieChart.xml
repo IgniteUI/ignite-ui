@@ -1200,11 +1200,6 @@ $(".selector").igPieChart({
       <param name="item" type="object" optional="false">				データ ソースに挿入される新しい項目。.</param>
       <param name="index" type="number" optional="false">				新しい項目が挿入されるデータ ソースのインデックス。</param>
     </method>
-    <method name="option">
-      <description>
-      </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
-    </method>
     <method name="print">
       <description>チャートを表示する印刷プレビュー ページを作成し、ページのすべての他の要素を非表示にします。</description>
       <codeSamples><![CDATA[
