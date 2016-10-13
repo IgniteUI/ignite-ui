@@ -136,7 +136,7 @@
 			local type="string" Sorting is performed locally by the [$.ig.DataSource](ig.datasource) component.
 			*/
 			type: null,
-			/* type="bool" Enables or disables the case sensitivity of the sorting. Works only for [local](ui.iggridsorting#options:type) sorting.
+			/* type="bool" Enables or disables the case sensitivity of the sorting. Works only for [local](ui.%%WidgetNameLowered%%#options:type) sorting.
 			```
 				// Initialize
 				$(".selector").%%ParentWidgetName%%({
@@ -588,7 +588,7 @@
 						});
 
 						//Get
-						var colSettings = $(".selector").igGridFiltering("option", "columnSettings");
+						var colSettings = $(".selector").%%WidgetName%%("option", "columnSettings");
 						var colKey = colSettings[0].columnKey;
 					```
 					*/
@@ -613,7 +613,7 @@
 						});
 
 						// Get
-						var colSettings = $(".selector").igGridFiltering("option", "columnSettings");
+						var colSettings = $(".selector").%%WidgetName%%("option", "columnSettings");
 						var colIndex = colSettings[0].columnIndex;
 					```
 					*/
@@ -903,17 +903,17 @@
 			/* cancel="true" Event fired before sorting is invoked for a certain column.
 			Return false in order to cancel column sorting.
 			Function takes arguments evt and ui.
-			Use ui.owner to get reference to igGridSorting.
-			Use ui.owner.grid to get reference to igGrid.
+			Use ui.owner to get reference to %%WidgetName%%.
+			Use ui.owner.grid to get reference to %%ParentWidgetName%%.
 			Use ui.columnKey to get column key.
 			Use ui.direction to get sorting direction.
 			Use ui.newExpressions to get sorting expressions.
 			```
 				//Delegate
 				$(document).delegate(".selector", "%%WidgetNameLowered%%columnsorting", function (evt, ui) {
-					//return reference to igGridSorting object
+					//return reference to %%WidgetName%% object
 					ui.owner;
-					//return reference igGrid object
+					//return reference to %%ParentWidgetName%% object
 					ui.owner.grid;
 					//return column key
 					ui.columnKey;
@@ -936,17 +936,17 @@
 			columnSorting: "columnSorting",
 			/* cancel="false" Event fired after the column has already been sorted and data - re-rendered.
 			Function takes arguments evt and ui.
-			Use ui.owner to get reference to igGridSorting.
-			Use ui.owner.grid to get reference to igGrid.
+			Use ui.owner to get reference to %%WidgetName%%.
+			Use ui.owner.grid to get reference to %%ParentWidgetName%%.
 			Use ui.columnKey to get column key.
 			Use ui.direction to get sorting direction.
 			Use ui.expressions to get sorted expressions.
 			```
 				//Delegate
 				$(document).delegate(".selector", "%%WidgetNameLowered%%columnsorted", function (evt, ui) {
-					//return reference to igGridSorting object
+					//return reference to %%WidgetName%% object
 					ui.owner;
-					//return reference igGrid object
+					//return reference to %%ParentWidgetName%% object
 					ui.owner.grid;
 					//return column key
 					ui.columnKey;
@@ -969,17 +969,17 @@
 			columnSorted: "columnSorted",
 			/* cancel="true" event fired before the modal dialog is opened.
 			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridSorting widget.
-			Use ui.owner.grid to get the reference to the igGrid widget.
+			Use ui.owner to get the reference to the %%WidgetName%% widget.
+			Use ui.owner.grid to get the reference to the %%ParentWidgetName%% widget.
 			Use ui.columnChooserElement to get a reference to the modal dialog element. This is a jQuery object.
 			```
 				// Delegate
 				$(document).delegate(".selector", "%%WidgetNameLowered%%modaldialogopening", function (evt, ui) {
 
-					// Get reference to igGridSorting object
+					// Get reference to %%WidgetName%% object
 					ui.owner;
 
-					// Get the reference to the igGrid widget.
+					// Get the reference to the %%ParentWidgetName%% widget.
 					ui.owner.grid;
 
 					// Get a reference to the modal dialog element. This is a jQuery object.
@@ -999,17 +999,17 @@
 			modalDialogOpening: "modalDialogOpening",
 			/* event fired after the modal dialog is already opened.
 			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridSorting widget.
-			Use ui.owner.grid to get the reference to the igGrid widget.
+			Use ui.owner to get the reference to the %%WidgetName%% widget.
+			Use ui.owner.grid to get the reference to the %%ParentWidgetName%% widget.
 			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.
 			```
 				// Delegate
 				$(document).delegate(".selector", "%%WidgetNameLowered%%modaldialogopened", function (evt, ui) {
 
-					// Get reference to igGridSorting object
+					// Get reference to %%WidgetName%% object
 					ui.owner;
 
-					// Get the reference to the igGrid widget.
+					// Get the reference to the %%ParentWidgetName%% widget.
 					ui.owner.grid;
 
 					// Get a reference to the modal dialog element. This is a jQuery object.
@@ -1029,8 +1029,8 @@
 			modalDialogOpened: "modalDialogOpened",
 			/* event fired every time the modal dialog changes its position.
 			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridSorting widget.
-			Use ui.owner.grid to get the reference to the igGrid widget.
+			Use ui.owner to get the reference to the %%WidgetName%% widget.
+			Use ui.owner.grid to get the reference to the %%ParentWidgetName%% widget.
 			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.
 			Use ui.originalPosition to get the original position of the modal dialog div as { top, left } object, relative to the page.
 			Use ui.position to get the current position of the modal dialog div as { top, left } object, relative to the page.
@@ -1038,10 +1038,10 @@
 				// Delegate
 				$(document).delegate(".selector", "%%WidgetNameLowered%%modaldialogmoving", function (evt, ui) {
 
-					// Get reference to igGridSorting object
+					// Get reference to %%WidgetName%% object
 					ui.owner;
 
-					// Get the reference to the igGrid widget.
+					// Get the reference to the %%ParentWidgetName%% widget.
 					ui.owner.grid;
 
 					// Get a reference to the modal dialog element. This is a jQuery object.
@@ -1067,17 +1067,17 @@
 			modalDialogMoving: "modalDialogMoving",
 			/* cancel="true" event fired before the modal dialog is closed.
 			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridSorting widget.
-			Use ui.owner.grid to get the reference to the igGrid widget.
+			Use ui.owner to get the reference to the %%WidgetName%% widget.
+			Use ui.owner.grid to get the reference to the %%ParentWidgetName%% widget.
 			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.
 			```
 				// Delegate
 				$(document).delegate(".selector", "%%WidgetNameLowered%%modaldialogclosing", function (evt, ui) {
 
-					// Get reference to igGridSorting object
+					// Get reference to %%WidgetName%% object
 					ui.owner;
 
-					// Get the reference to the igGrid widget.
+					// Get the reference to the %%ParentWidgetName%% widget.
 					ui.owner.grid;
 
 					// Get a reference to the modal dialog element. This is a jQuery object.
@@ -1097,17 +1097,17 @@
 			modalDialogClosing: "modalDialogClosing",
 			/* event fired after the modal dialog has been closed.
 			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridSorting widget.
-			Use ui.owner.grid to get the reference to the igGrid widget.
+			Use ui.owner to get the reference to the %%WidgetName%% widget.
+			Use ui.owner.grid to get the reference to the %%ParentWidgetName%% widget.
 			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.
 			```
 				// Delegate
 				$(document).delegate(".selector", "%%WidgetNameLowered%%modaldialogclosed", function (evt, ui) {
 
-					// Get reference to igGridSorting object
+					// Get reference to %%WidgetName%% object
 					ui.owner;
 
-					// Get the reference to the igGrid widget.
+					// Get the reference to the %%ParentWidgetName%% widget.
 					ui.owner.grid;
 
 					// Get a reference to the modal dialog element. This is a jQuery object.
@@ -1127,17 +1127,17 @@
 			modalDialogClosed: "modalDialogClosed",
 			/* cancel="true" event fired before the contents of the modal dialog are rendered.
 			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridSorting widget.
-			Use ui.owner.grid to get the reference to the igGrid widget.
+			Use ui.owner to get the reference to the %%WidgetName%% widget.
+			Use ui.owner.grid to get the reference to the %%ParentWidgetName%% widget.
 			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.
 			```
 				// Delegate
 				$(document).delegate(".selector", "%%WidgetNameLowered%%modaldialogcontentsrendering", function (evt, ui) {
 
-					// Get reference to igGridSorting object
+					// Get reference to %%WidgetName%% object
 					ui.owner;
 
-					// Get the reference to the igGrid widget.
+					// Get the reference to the %%ParentWidgetName%% widget.
 					ui.owner.grid;
 
 					// Get a reference to the modal dialog element. This is a jQuery object.
@@ -1157,17 +1157,17 @@
 			modalDialogContentsRendering: "modalDialogContentsRendering",
 			/* event fired after the contents of the modal dialog are rendered.
 			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridSorting widget.
-			Use ui.owner.grid to get the reference to the igGrid widget.
+			Use ui.owner to get the reference to the %%WidgetName%% widget.
+			Use ui.owner.grid to get the reference to the %%ParentWidgetName%% widget.
 			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.
 			```
 				// Delegate
 				$(document).delegate(".selector", "%%WidgetNameLowered%%modaldialogcontentsrendered", function (evt, ui) {
 
-					// Get reference to igGridSorting object
+					// Get reference to %%WidgetName%% object
 					ui.owner;
 
-					// Get the reference to the igGrid widget.
+					// Get the reference to the %%ParentWidgetName%% widget.
 					ui.owner.grid;
 
 					// Get a reference to the modal dialog element. This is a jQuery object.
@@ -1187,8 +1187,8 @@
 			modalDialogContentsRendered: "modalDialogContentsRendered",
 			/* cancel="true" event fired when sorting of column is changed in modal dialog. Column should be sorted
 			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridSorting widget.
-			Use ui.owner.grid to get the reference to the igGrid widget.
+			Use ui.owner to get the reference to the %%WidgetName%% widget.
+			Use ui.owner.grid to get the reference to the %%ParentWidgetName%% widget.
 			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.
 			Use ui.columnKey to get the column key
 			Use ui.isAsc to get whether column should be ascending or not. If true it should be ascending
@@ -1196,10 +1196,10 @@
 				// Delegate
 				$(document).delegate(".selector", "%%WidgetNameLowered%%modaldialogsortingchanged", function (evt, ui) {
 
-					// Get reference to igGridSorting object
+					// Get reference to %%WidgetName%% object
 					ui.owner;
 
-					// Get the reference to the igGrid widget.
+					// Get the reference to the %%ParentWidgetName%% widget.
 					ui.owner.grid;
 
 					// Get a reference to the modal dialog element. This is a jQuery object.
@@ -1225,18 +1225,18 @@
 			modalDialogSortingChanged: "modalDialogSortingChanged",
 			/* cancel="true" event fired when button to unsort column is clicked in modal dialog
 			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridSorting widget.
-			Use ui.owner.grid to get the reference to the igGrid widget.
+			Use ui.owner to get the reference to the %%WidgetName%% widget.
+			Use ui.owner.grid to get the reference to the %%ParentWidgetName%% widget.
 			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.
 			Use ui.columnKey to get the column key
 			```
 				//Delegate
 				$(document).delegate(".selector", "%%WidgetNameLowered%%modaldialogbuttonunsortclick", function (evt, ui) {
 
-					// Get reference to igGridSorting object
+					// Get reference to %%WidgetName%% object
 					ui.owner;
 
-					// Get the reference to the igGrid widget.
+					// Get the reference to the %%ParentWidgetName%% widget.
 					ui.owner.grid;
 
 					// Get a reference to the modal dialog element. This is a jQuery object.
@@ -1259,18 +1259,18 @@
 			modalDialogButtonUnsortClick: "modalDialogButtonUnsortClick",
 			/* cancel="true" event fired when column(which is not sorted) is clicked to be sorted in modal dialog
 			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridSorting widget.
-			Use ui.owner.grid to get the reference to the igGrid widget.
+			Use ui.owner to get the reference to the %%WidgetName%% widget.
+			Use ui.owner.grid to get the reference to the %%ParentWidgetName%% widget.
 			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.
 			Use ui.columnKey to get the column key
 			```
 				// Delegate
 				$(document).delegate(".selector", "%%WidgetNameLowered%%modaldialogsortclick", function (evt, ui) {
 
-					// Get reference to igGridSorting object
+					// Get reference to %%WidgetName%% object
 					ui.owner;
 
-					// Get the reference to the igGrid widget.
+					// Get the reference to the %%ParentWidgetName%% widget.
 					ui.owner.grid;
 
 					// Get a reference to the modal dialog element. This is a jQuery object.
@@ -1293,18 +1293,18 @@
 			modalDialogSortClick: "modalDialogSortClick",
 			/* cancel="true" event fired when button Apply in modal dialog is clicked
 			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridSorting widget.
-			Use ui.owner.grid to get the reference to the igGrid widget.
+			Use ui.owner to get the reference to the %%WidgetName%% widget.
+			Use ui.owner.grid to get the reference to the %%ParentWidgetName%% widget.
 			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.
 			Use ui.columnsToSort to get array of columns which should be sorted - array of objects of sort order - Asc/Desc and columnIdentifier
 			```
 				//Delegate
 				$(document).delegate(".selector", "%%WidgetNameLowered%%modaldialogbuttonapplyclick", function (evt, ui) {
 
-					// Get reference to igGridSorting object
+					// Get reference to %%WidgetName%% object
 					ui.owner;
 
-					// Get the reference to the igGrid widget.
+					// Get the reference to the %%ParentWidgetName%% widget.
 					ui.owner.grid;
 
 					// Get a reference to the modal dialog element. This is a jQuery object.
@@ -1326,17 +1326,17 @@
 			modalDialogButtonApplyClick: "modalDialogButtonApplyClick",
 			/* cancel="true" event fired when the button to reset sorting is clicked.
 			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridSorting widget.
-			Use ui.owner.grid to get the reference to the igGrid widget.
+			Use ui.owner to get the reference to the %%WidgetName%% widget.
+			Use ui.owner.grid to get the reference to the %%ParentWidgetName%% widget.
 			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.
 			```
 				//Delegate
 				$(document).delegate(".selector", "%%WidgetNameLowered%%modaldialogbuttonresetclick", function (evt, ui) {
 
-					// Get reference to igGridSorting object
+					// Get reference to %%WidgetName%% object
 					ui.owner;
 
-					// Get the reference to the igGrid widget.
+					// Get the reference to the %%ParentWidgetName%% widget.
 					ui.owner.grid;
 
 					// Get a reference to the modal dialog element. This is a jQuery object.

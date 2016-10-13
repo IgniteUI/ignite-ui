@@ -58,8 +58,8 @@
         events: {
             /* cancel="true" Event fired before a group collapsing operation is executed.
             The handler function takes arguments evt and ui.
-            Use ui.owner to get the reference to the igGridMultiColumnHeaders widget.
-            Use ui.owner.grid to get the reference to the igGrid widget.
+            Use ui.owner to get the reference to the %%WidgetName%% widget.
+            Use ui.owner.grid to get the reference to the %%ParentWidgetName%% widget.
             Use ui.column to get the column object for the current group that is collapsing.
             Use ui.element to get a reference to the jQuery object for the column being collapsing (th).
 			```
@@ -68,7 +68,7 @@
 					// return the triggered event
 					evt;
 
-					// a reference to the igGridMultiColumnHeaders widget
+					// a reference to the %%WidgetName%% widget
 					ui.owner;
 
 					// the column object for the current group that is collapsing
@@ -92,8 +92,8 @@
             groupCollapsing: "groupCollapsing",
             /* Event fired after the group collapsing has been executed and results are rendered.
             The handler function takes arguments evt and ui.
-            Use ui.owner to get the reference to the igGridMultiColumnHeaders widget.
-            Use ui.owner.grid to get the reference to the igGrid widget.
+            Use ui.owner to get the reference to the %%WidgetName%% widget.
+            Use ui.owner.grid to get the reference to the %%ParentWidgetName%% widget.
             Use ui.column to get the column object for the current group that is collapsed.
             Use ui.element to get a reference to the jQuery object for the column being collapsed (th).
 			```
@@ -102,7 +102,7 @@
 					// return the triggered event
 					evt;
 
-					// a reference to the igGridMultiColumnHeaders widget
+					// a reference to the %%WidgetName%% widget
 					ui.owner;
 
 					// the column object for the current group that is collapsed
@@ -126,8 +126,8 @@
             groupCollapsed: "groupCollapsed",
             /* cancel="true" Event fired before a group expanding operation is executed.
             The handler function takes arguments evt and ui.
-            Use ui.owner to get the reference to the igGridMultiColumnHeaders widget.
-            Use ui.owner.grid to get the reference to the igGrid widget.
+            Use ui.owner to get the reference to the %%WidgetName%% widget.
+            Use ui.owner.grid to get the reference to the %%ParentWidgetName%% widget.
             Use ui.column to get the column object for the current group that is expanding.
             Use ui.element to get a reference to the jQuery object for the column being expanded (th).
 			```
@@ -136,7 +136,7 @@
 					// return the triggered event
 					evt;
 
-					// a reference to the igGridMultiColumnHeaders widget
+					// a reference to the %%WidgetName%% widget
 					ui.owner;
 
 					// the column object for the current group that is expanding
@@ -160,8 +160,8 @@
             groupExpanding: "groupExpanding",
             /* Event fired after the group expanding has been executed and results are rendered.
             The handler function takes arguments evt and ui.
-            Use ui.owner to get the reference to the igGridMultiColumnHeaders widget.
-            Use ui.owner.grid to get the reference to the igGrid widget.
+            Use ui.owner to get the reference to the %%WidgetName%% widget.
+            Use ui.owner.grid to get the reference to the %%ParentWidgetName%% widget.
             Use ui.column to get the column object for the current group that is expanded.
             Use ui.element to get a reference to the jQuery object for the column being expanded (th).
 			```
@@ -170,7 +170,7 @@
 					// return the triggered event
 					evt;
 
-					// a reference to the igGridMultiColumnHeaders widget
+					// a reference to the %%WidgetName%% widget
 					ui.owner;
 
 					// the column object for the current group that is expanded

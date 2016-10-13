@@ -255,8 +255,8 @@
 			/* cancel="true" Event fired before row(s) are about to be selected (cancellable).
 			Return false in order to cancel selection changing.
 			Function takes arguments evt and ui.
-			Use ui.owner to get reference to igGridSelection.
-			Use ui.owner.grid to get reference to igGrid.
+			Use ui.owner to get reference to %%WidgetName%%.
+			Use ui.owner.grid to get reference to %%ParentWidgetName%%.
 			Use ui.row to get reference to row object.
 			Use ui.row.element to get reference to row DOM element.
 			Use ui.row.index to get row index.
@@ -267,9 +267,9 @@
 			```
 				//Delegate
 				$(document).delegate(".selector", "%%WidgetNameLowered%%rowselectionchanging", function (evt, ui) {
-					//return reference to igGridSelection object
+					//return reference to %%WidgetName%% object
 					ui.owner;
-					//return reference to igGrid object
+					//return reference to %%ParentWidgetName%% object
 					ui.owner.grid
 					//return reference to row object in format {index, element}
 					ui.row;
@@ -296,8 +296,8 @@
 			rowSelectionChanging: "rowSelectionChanging",
 			/* Event fired after row(s) are selected.
 			Function takes arguments evt and ui.
-			Use ui.owner to get reference to igGridSelection.
-			Use ui.owner.grid to get reference to igGrid.
+			Use ui.owner to get reference to %%WidgetName%%.
+			Use ui.owner.grid to get reference to %%ParentWidgetName%%.
 			Use ui.row to get reference to row object.
 			Use ui.row.element to get reference to row DOM element.
 			Use ui.row.index to get row index.
@@ -306,9 +306,9 @@
 			```
 				//Delegate
 				$(document).delegate(".selector", "%%WidgetNameLowered%%rowselectionchanged", function (evt, ui) {
-					//return reference to igGridSelection object
+					//return reference to %%WidgetName%% object
 					ui.owner;
-					//return reference to igGrid object
+					//return reference to %%ParentWidgetName%% object
 					ui.owner.grid
 					//return reference to row object in format {index, element}
 					ui.row;
@@ -336,8 +336,8 @@
 			/* cancel="true" Event fired before cell(s) are about to be selected (cancellable).
 			Return false in order to cancel cell selection changing.
 			Function takes arguments evt and ui.
-			Use ui.owner to get reference to igGridSelection.
-			Use ui.owner.grid to get reference to igGrid.
+			Use ui.owner to get reference to %%WidgetName%%.
+			Use ui.owner.grid to get reference to %%ParentWidgetName%%.
 			Use ui.cell to get reference to cell object.
 			Use ui.cell.element to get reference to cell DOM element.
 			Use ui.cell.columnKey to get reference to column key.
@@ -353,7 +353,7 @@
 			```
 				//Delegate
 				$(document).delegate(".selector", "%%WidgetNameLowered%%cellselectionchanging", function (evt, ui) {
-					//return reference to igGridSelection object
+					//return reference to %%WidgetName%% object
 					ui.owner;
 					//return reference to cell object
 					ui.cell;
@@ -376,8 +376,8 @@
 			cellSelectionChanging: "cellSelectionChanging",
 			/* cancel="true" Event fired after cell(s) are selected.
 			Function takes arguments evt and ui.
-			Use ui.owner to get reference to igGridSelection.
-			Use ui.owner.grid to get reference to igGrid.
+			Use ui.owner to get reference to %%WidgetName%%.
+			Use ui.owner.grid to get reference to %%ParentWidgetName%%.
 			Use ui.cell to get reference to cell object.
 			Use ui.cell.element to get reference to cell DOM element.
 			Use ui.cell.columnKey to get reference to column key.
@@ -389,7 +389,7 @@
 			```
 				//Delegate
 				$(document).delegate(".selector", "%%WidgetNameLowered%%cellselectionchanged", function (evt, ui) {
-					//return reference to igGridSelection object
+					//return reference to %%WidgetName%% object
 					ui.owner;
 					//return reference to cell object
 					ui.cell;
@@ -413,8 +413,8 @@
 			/* cancel="true" Event fired before a cell becomes active (focus style applied) (cancellable).
 			Return false in order to cancel active cell changing.
 			Function takes arguments evt and ui.
-			Use ui.owner to get reference to igGridSelection.
-			Use ui.owner.grid to get reference to igGrid.
+			Use ui.owner to get reference to %%WidgetName%%.
+			Use ui.owner.grid to get reference to %%ParentWidgetName%%.
 			Use ui.cell to get reference to cell object.
 			Use ui.cell.element to get reference to cell DOM element.
 			Use ui.cell.columnKey to get column key.
@@ -425,7 +425,7 @@
 			```
 				//Delegate
 				$(document).delegate(".selector", "%%WidgetNameLowered%%activecellchanging", function (evt, ui) {
-					//return reference to igGridSelection object
+					//return reference to %%WidgetName%% object
 					ui.owner;
 					//return reference to cell object
 					ui.cell;
@@ -446,8 +446,8 @@
 			activeCellChanging: "activeCellChanging",
 			/* Event fired after a cell becomes active (focus style applied).
 			Function takes arguments evt and ui.
-			Use ui.owner to get reference to igGridSelection.
-			Use ui.owner.grid to get reference to igGrid.
+			Use ui.owner to get reference to %%WidgetName%%.
+			Use ui.owner.grid to get reference to %%ParentWidgetName%%.
 			Use ui.cell to get reference to cell object.
 			Use ui.cell.element to get reference to cell DOM element.
 			Use ui.cell.columnKey to get column key.
@@ -458,7 +458,7 @@
 			```
 				//Delegate
 				$(document).delegate(".selector", "%%WidgetNameLowered%%activecellchanged", function (evt, ui) {
-					//return reference to igGridSelection object
+					//return reference to %%WidgetName%% object
 					ui.owner;
 					//return reference to cell object
 					ui.cell;
@@ -480,8 +480,8 @@
 			/* cancel="true" Event fired before a row becomes active (focus style applied) (cancellable).
 			Return false in order to cancel active row changing.
 			Function takes arguments evt and ui.
-			Use ui.owner to get reference to igGridSelection.
-			Use ui.owner.grid to get reference to igGrid.
+			Use ui.owner to get reference to %%WidgetName%%.
+			Use ui.owner.grid to get reference to %%ParentWidgetName%%.
 			Use ui.row to get reference to row object.
 			Use ui.row.element to get reference to active row DOM element.
 			Use ui.row.index to get active row index.
@@ -489,7 +489,7 @@
 			```
 				//Delegate
 				$(document).delegate(".selector", "%%WidgetNameLowered%%activerowchanging", function (evt, ui) {
-					//return reference to igGridSelection object
+					//return reference to %%WidgetName%% object
 					ui.owner;
 					//return reference to row object
 					ui.row;
@@ -510,8 +510,8 @@
 			activeRowChanging: "activeRowChanging",
 			/* Event fired after a row becomes active (focus style applied).
 			Function takes arguments evt and ui.
-			Use ui.owner to get reference to igGridSelection.
-			Use ui.owner.grid to get reference to igGrid.
+			Use ui.owner to get reference to %%WidgetName%%.
+			Use ui.owner.grid to get reference to %%ParentWidgetName%%.
 			Use ui.row to get reference to row object.
 			Use ui.row.element to get reference to active row DOM element.
 			Use ui.row.index to get active row index.
@@ -519,7 +519,7 @@
 			```
 				//Delegate
 				$(document).delegate(".selector", "%%WidgetNameLowered%%activerowchanged", function (evt, ui) {
-					//return reference to igGridSelection object
+					//return reference to %%WidgetName%% object
 					ui.owner;
 					//return reference to row object
 					ui.row;

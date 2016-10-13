@@ -418,7 +418,7 @@
 					//return the triggered event
 					evt;
 
-					// reference to the igGridHiding widget.
+					// reference to the %%WidgetName%% widget.
 					ui.owner;
 
 					// reference to the grid widget.
@@ -494,8 +494,8 @@
 		events: {
 			/* cancel="true" event fired before a hiding operation is executed.
 			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridHiding widget.
-			Use ui.owner.grid to get the reference to the igGrid widget.
+			Use ui.owner to get the reference to the %%WidgetName%% widget.
+			Use ui.owner.grid to get the reference to the %%ParentWidgetName%% widget.
 			Use ui.columnIndex to get the hidden column index. Has a value only if the column's key is a number.
 			Use ui.columnKey to get the hidden column key. Has a value only if the column's key is a string.
 			```
@@ -510,7 +510,7 @@
 					// the key of the column, which is going to be hidden
 					ui.columnKey;
 
-					// reference to the igGridHiding widget
+					// reference to the %%WidgetName%% widget
 					ui.owner;
 
 				});
@@ -529,8 +529,8 @@
 			columnHiding: "columnHiding",
 			/* event fired when trying to hide all columns in fixed or unfixed area.
 			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridHiding widget.
-			Use ui.owner.grid to get the reference to the igGrid widget.
+			Use ui.owner to get the reference to the %%WidgetName%% widget.
+			Use ui.owner.grid to get the reference to the %%ParentWidgetName%% widget.
 			Use ui.columnKeys array of column keys. Has a value only if the column's key is a string.
 			```
 				//Bind after initialization
@@ -541,7 +541,7 @@
 					// array of column keys, which are refused to hide
 					ui.columnKeys;
 
-					// reference to the igGridHiding widget
+					// reference to the %%WidgetName%% widget
 					ui.owner;
 
 				});
@@ -563,19 +563,19 @@
 			columnHidingRefused: "columnHidingRefused",
 			/* event fired when trying to show column(s) in fixed area and total width of fixed are will be larger than whole grid width.
 			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridHiding widget.
-			Use ui.owner.grid to get the reference to the igGrid widget.
+			Use ui.owner to get the reference to the %%WidgetName%% widget.
+			Use ui.owner.grid to get the reference to the %%ParentWidgetName%% widget.
 			Use ui.columnKeys array of column keys. Has a value only if the column's key is a string.
 			```
 				//Bind after initialization
-				$(document).delegate(".selector", "iggridshowingcolumnhidingrefused", function (evt, ui) {
+				$(document).delegate(".selector", "%%WidgetNameLowered%%columnshowingrefused", function (evt, ui) {
 					//return the triggered event
 					evt;
 
 					// array of column keys, which are refused to show
 					ui.columnKeys;
 
-					// reference to the igGridHiding widget
+					// reference to the %%WidgetName%% widget
 					ui.owner;
 
 				});
@@ -597,8 +597,8 @@
 			columnShowingRefused: "columnShowingRefused",
 			/* cancel="true" event fired before a hiding operation is executed.
 			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridHiding widget.
-			Use ui.owner.grid to get the reference to the igGrid widget.
+			Use ui.owner to get the reference to the %%WidgetName%% widget.
+			Use ui.owner.grid to get the reference to the %%ParentWidgetName%% widget.
 			Use ui.columnKeys to get array of the hidden column keys. In case when click on Reset button in column chooser then this is an array of column keys.
 			```
 				//Bind after initialization
@@ -606,10 +606,10 @@
 					//return the triggered event
 					evt;
 
-					// reference to the igGridHiding widget
+					// reference to the %%WidgetName%% widget
 					ui.owner;
 
-					// reference to the igGrid widget
+					// reference to the %%ParentWidgetName%% widget
 					ui.owner.grid;
 
 					// array of the hidden column keys
@@ -630,8 +630,8 @@
 			multiColumnHiding: "multiColumnHiding",
 			/* event fired after the hiding has been executed and results are rendered.
 			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridHiding widget.
-			Use ui.owner.grid to get the reference to the igGrid widget.
+			Use ui.owner to get the reference to the %%WidgetName%% widget.
+			Use ui.owner.grid to get the reference to the %%ParentWidgetName%% widget.
 			Use ui.columnIndex to get the hidden column index. Has a value only if the column's key is a number.
 			Use ui.columnKey to get the hidden column key. Has a value only if the column's key is a string.
 			```
@@ -646,7 +646,7 @@
 					// the key of the column, which is hidden
 					ui.columnKey;
 
-					// reference to the igGridHiding widget
+					// reference to the %%WidgetName%% widget
 					ui.owner;
 
 				});
@@ -665,8 +665,8 @@
 			columnHidden: "columnHidden",
 			/* cancel="true" event fired before a showing operation is executed.
 			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridHiding widget.
-			Use ui.owner.grid to get the reference to the igGrid widget.
+			Use ui.owner to get the reference to the %%WidgetName%% widget.
+			Use ui.owner.grid to get the reference to the %%ParentWidgetName%% widget.
 			Use ui.columnIndex to get the shown column index.
 			Use ui.columnKey to get the shown column key.
 			```
@@ -681,7 +681,7 @@
 					// the key of the column, which is going to be shown
 					ui.columnKey;
 
-					// reference to the igGridHiding widget
+					// reference to the %%WidgetName%% widget
 					ui.owner;
 
 				});
@@ -700,8 +700,8 @@
 			columnShowing: "columnShowing",
 			/* event fired after the showing has been executed and results are rendered.
 			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridHiding widget.
-			Use ui.owner.grid to get the reference to the igGrid widget.
+			Use ui.owner to get the reference to the %%WidgetName%% widget.
+			Use ui.owner.grid to get the reference to the %%ParentWidgetName%% widget.
 			Use ui.columnIndex to get the shown column index.
 			Use ui.columnKey to get the shown column key.
 			```
@@ -716,7 +716,7 @@
 					// the key of the column, which is shown
 					ui.columnKey;
 
-					// reference to the igGridHiding widget
+					// reference to the %%WidgetName%% widget
 					ui.owner;
 
 				});
@@ -735,8 +735,8 @@
 			columnShown: "columnShown",
 			/* cancel="true" event fired before the column chooser is opened.
 			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridHiding widget.
-			Use ui.owner.grid to get the reference to the igGrid widget.
+			Use ui.owner to get the reference to the %%WidgetName%% widget.
+			Use ui.owner.grid to get the reference to the %%ParentWidgetName%% widget.
 			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.
 			```
 				//Bind after initialization
@@ -747,7 +747,7 @@
 					// reference to the Column Chooser jQuery element.
 					ui.columnChooserElement;
 
-					// reference to the igGridHiding widget
+					// reference to the %%WidgetName%% widget
 					ui.owner;
 
 				});
@@ -766,8 +766,8 @@
 			columnChooserOpening: "columnChooserOpening",
 			/* event fired after the column chooser is already opened.
 			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridHiding widget.
-			Use ui.owner.grid to get the reference to the igGrid widget.
+			Use ui.owner to get the reference to the %%WidgetName%% widget.
+			Use ui.owner.grid to get the reference to the %%ParentWidgetName%% widget.
 			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.
 			```
 				//Bind after initialization
@@ -778,7 +778,7 @@
 					// reference to the Column Chooser jQuery element.
 					ui.columnChooserElement;
 
-					// reference to the igGridHiding widget
+					// reference to the %%WidgetName%% widget
 					ui.owner;
 				});
 
@@ -796,8 +796,8 @@
 			columnChooserOpened: "columnChooserOpened",
 			/* event fired every time the column chooser changes its position.
 			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridHiding widget.
-			Use ui.owner.grid to get the reference to the igGrid widget.
+			Use ui.owner to get the reference to the %%WidgetName%% widget.
+			Use ui.owner.grid to get the reference to the %%ParentWidgetName%% widget.
 			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.
 			Use ui.originalPosition to get the original position of the column chooser div as { top, left } object, relative to the page.
 			Use ui.position to get the current position of the column chooser div as { top, left } object, relative to the page.
@@ -810,7 +810,7 @@
 					// reference to the Column Chooser jQuery element.
 					ui.columnChooserElement;
 
-					// reference to the igGridHiding widget
+					// reference to the %%WidgetName%% widget
 					ui.owner;
 
 					// current postion
@@ -835,8 +835,8 @@
 			columnChooserMoving: "columnChooserMoving",
 			/* cancel="true" event fired before the column chooser is closed.
 			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridHiding widget.
-			Use ui.owner.grid to get the reference to the igGrid widget.
+			Use ui.owner to get the reference to the %%WidgetName%% widget.
+			Use ui.owner.grid to get the reference to the %%ParentWidgetName%% widget.
 			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.
 			```
 				//Bind after initialization
@@ -847,7 +847,7 @@
 					// reference to the Column Chooser jQuery element.
 					ui.columnChooserElement;
 
-					// reference to the igGridHiding widget
+					// reference to the %%WidgetName%% widget
 					ui.owner;
 				});
 
@@ -865,8 +865,8 @@
 			columnChooserClosing: "columnChooserClosing",
 			/* event fired after the column chooser has been closed.
 			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridHiding widget.
-			Use ui.owner.grid to get the reference to the igGrid widget.
+			Use ui.owner to get the reference to the %%WidgetName%% widget.
+			Use ui.owner.grid to get the reference to the %%ParentWidgetName%% widget.
 			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.
 			```
 				//Bind after initialization
@@ -877,7 +877,7 @@
 					// reference to the Column Chooser jQuery element.
 					ui.columnChooserElement;
 
-					// reference to the igGridHiding widget
+					// reference to the %%WidgetName%% widget
 					ui.owner;
 				});
 
@@ -895,8 +895,8 @@
 			columnChooserClosed: "columnChooserClosed",
 			/* cancel="true" event fired before the contents of the column chooser are rendered.
 			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridHiding widget.
-			Use ui.owner.grid to get the reference to the igGrid widget.
+			Use ui.owner to get the reference to the %%WidgetName%% widget.
+			Use ui.owner.grid to get the reference to the %%ParentWidgetName%% widget.
 			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.
 			```
 				//Bind after initialization
@@ -907,7 +907,7 @@
 					// reference to the Column Chooser jQuery element.
 					ui.columnChooserElement;
 
-					// reference to the igGridHiding widget
+					// reference to the %%WidgetName%% widget
 					ui.owner;
 
 				});
@@ -926,8 +926,8 @@
 			columnChooserContentsRendering: "columnChooserContentsRendering",
 			/* event fired after the contents of the column chooser are rendered.
 			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridHiding widget.
-			Use ui.owner.grid to get the reference to the igGrid widget.
+			Use ui.owner to get the reference to the %%WidgetName%% widget.
+			Use ui.owner.grid to get the reference to the %%ParentWidgetName%% widget.
 			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.
 			```
 				//Bind after initialization
@@ -938,7 +938,7 @@
 					// reference to the Column Chooser jQuery element.
 					ui.columnChooserElement;
 
-					// reference to the igGridHiding widget
+					// reference to the %%WidgetName%% widget
 					ui.owner;
 
 				});
@@ -957,8 +957,8 @@
 			columnChooserContentsRendered: "columnChooserContentsRendered",
 			/* event fired when button Apply in column chooser is clicked
 			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridHiding widget.
-			Use ui.owner.grid to get the reference to the igGrid widget.
+			Use ui.owner to get the reference to the %%WidgetName%% widget.
+			Use ui.owner.grid to get the reference to the %%ParentWidgetName%% widget.
 			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.
 			Use ui.columnsToShow to get array of columns identifiers which should be shown
 			Use ui.columnsToHide to get array of columns identifiers which should be hidden
@@ -966,8 +966,8 @@
 			columnChooserButtonApplyClick: "columnChooserButtonApplyClick",
 			/* event fired when button Reset in column chooser is clicked
 			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the igGridHiding widget.
-			Use ui.owner.grid to get the reference to the igGrid widget.
+			Use ui.owner to get the reference to the %%WidgetName%% widget.
+			Use ui.owner.grid to get the reference to the %%ParentWidgetName%% widget.
 			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.
 			```
 				//Bind after initialization
@@ -975,7 +975,7 @@
 					//return the triggered event
 					evt;
 
-					// reference to the igGridHiding widget.
+					// reference to the %%WidgetName%% widget.
 					ui.owner;
 
 					// reference to the grid widget.

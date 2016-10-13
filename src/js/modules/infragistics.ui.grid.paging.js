@@ -269,7 +269,7 @@
 			```
 			*/
 			showPageSizeDropDown: true,
-			/* type="string" Text rendered in front of the page size dropdown, when [showPageSizeDropDown](ui.iggridpaging#options:showPageSizeDropDown) is set to true.
+			/* type="string" Text rendered in front of the page size dropdown, when [showPageSizeDropDown](ui.%%WidgetNameLowered%%#options:showPageSizeDropDown) is set to true.
 			```
 				// Initialize
 				$(".selector").%%ParentWidgetName%%({
@@ -289,7 +289,7 @@
 			```
 			*/
 			pageSizeDropDownLabel: $.ig.GridPaging.locale.pageSizeDropDownLabel,
-			/* type="string" Trailing text for the page size dropdown, when [showPageSizeDropDown](ui.iggridpaging#options:showPageSizeDropDown) is set to true.
+			/* type="string" Trailing text for the page size dropdown, when [showPageSizeDropDown](ui.%%WidgetNameLowered%%#options:showPageSizeDropDown) is set to true.
 			```
 				//Initialize
 				$(".selector").%%ParentWidgetName%%({
@@ -309,7 +309,7 @@
 			```
 			*/
 			pageSizeDropDownTrailingLabel: $.ig.GridPaging.locale.pageSizeDropDownTrailingLabel,
-			/* type="above|inpager" Page size dropdown location, when [showPageSizeDropDown](ui.iggridpaging#options:showPageSizeDropDown) is set to true. Can be rendered above the grid header or inside the pager, next to the page links.
+			/* type="above|inpager" Page size dropdown location, when [showPageSizeDropDown](ui.%%WidgetNameLowered%%#options:showPageSizeDropDown) is set to true. Can be rendered above the grid header or inside the pager, next to the page links.
 			```
 				// Initialize
 				$(".selector").%%ParentWidgetName%%({
@@ -671,7 +671,7 @@
 			```
 			*/
 			lastPageTooltip: $.ig.GridPaging.locale.lastPageTooltip,
-			/* type="string" Tooltip text templates of buttons that navigate to a particular page. The format string follows the [igTemplating](http://www.igniteui.com/help/igtemplating-overview) style and syntax. See also the [pageCountLimit](ui.iggridpaging#options:pageCountLimit) option.
+			/* type="string" Tooltip text templates of buttons that navigate to a particular page. The format string follows the [igTemplating](http://www.igniteui.com/help/igtemplating-overview) style and syntax. See also the [pageCountLimit](ui.%%WidgetNameLowered%%#options:pageCountLimit) option.
 			```
 				//Initialize
 				$(".selector").%%ParentWidgetName%%({
@@ -733,7 +733,7 @@
 			```
 			*/
 			pageCountLimit: 10,
-			/* type="number" Number of page buttons, adjacent to and including the [active page](ui.iggridpaging#options:currentPageIndex), that are constantly visible. For the invisible pages, previous and next buttons are used.
+			/* type="number" Number of page buttons, adjacent to and including the [active page](ui.%%WidgetNameLowered%%#options:currentPageIndex), that are constantly visible. For the invisible pages, previous and next buttons are used.
 			```
 				//Initialize
 				$(".selector").%%ParentWidgetName%%({
@@ -832,8 +832,8 @@
 			/* cancel="true" Event fired before the page index is changed.
 			Return false in order to cancel page index changing.
 			Function takes arguments evt and ui.
-			Use ui.owner to get reference to igGridPaging.
-			Use ui.owner.grid to get reference to igGrid.
+			Use ui.owner to get reference to %%WidgetName%%.
+			Use ui.owner.grid to get reference to %%ParentWidgetName%%.
 			Use ui.currentPageIndex to get current page index.
 			Use ui.newPageIndex to get new page index.
 			```
@@ -842,10 +842,10 @@
 					//return browser event
 					evt.originalEvent;
 
-					//	Get a reference to the igGridPaging widget that fired the event
+					//	Get a reference to the %%WidgetName%% widget that fired the event
 					ui.owner;
 
-					//	Get a reference to the igGrid widget to which the idGridPaging is bound
+					//	Get a reference to the %%ParentWidgetName%% widget to which the %%WidgetName%% is bound
 					ui.owner.grid;
 
 					//	Get the current page index
@@ -867,8 +867,8 @@
 			pageIndexChanging: "pageIndexChanging",
 			/* Event fired after the page index is changed , but before grid data rebinds
 			Function takes arguments evt and ui.
-			Use ui.owner to get reference to igGridPaging.
-			Use ui.owner.grid to get reference to igGrid.
+			Use ui.owner to get reference to %%WidgetName%%.
+			Use ui.owner.grid to get reference to %%ParentWidgetName%%.
 			Use ui.pageIndex to get current page index.
 			```
 				//Bind after initialization
@@ -876,10 +876,10 @@
 					//return browser event
 					evt.originalEvent;
 
-					//	Get a reference to the igGridPaging widget that fired the event
+					//	Get a reference to the %%WidgetName%% widget that fired the event
 					ui.owner;
 
-					//	Get a reference to the igGrid widget to which the idGridPaging is bound
+					//	Get a reference to the %%ParentWidgetName%% widget to which the %%WidgetName%% is bound
 					ui.owner.grid;
 
 					//	Get the current page index
@@ -899,8 +899,8 @@
 			/* cancel="true" Event fired when the page size is about to be changed from the page size dropdown.
 			Return false in order to cancel page size changing.
 			Function takes arguments evt and ui.
-			Use ui.owner to get reference to igGridPaging.
-			Use ui.owner.grid to get reference to igGrid.
+			Use ui.owner to get reference to %%WidgetName%%.
+			Use ui.owner.grid to get reference to %%ParentWidgetName%%.
 			Use ui.currentPageSize to get current page size.
 			Use ui.newPageSize to get new page size.
 			```
@@ -909,10 +909,10 @@
 					//return browser event
 					evt.originalEvent;
 
-					//	Get a reference to the igGridPaging widget that fired the event
+					//	Get a reference to the %%WidgetName%% widget that fired the event
 					ui.owner;
 
-					//	Get a reference to the igGrid widget to which the idGridPaging is bound
+					//	Get a reference to the %%ParentWidgetName%% widget to which the %%WidgetName%% is bound
 					ui.owner.grid;
 
 					//	Get the current page size in the grid
@@ -934,8 +934,8 @@
 			pageSizeChanging: "pageSizeChanging",
 			/* Event fired after the page size is changed from the page size dropdown.
 			Function takes arguments evt and ui.
-			Use ui.owner to get reference to igGridPaging.
-			Use ui.owner.grid to get reference to igGrid.
+			Use ui.owner to get reference to %%WidgetName%%.
+			Use ui.owner.grid to get reference to %%ParentWidgetName%%.
 			Use ui.pageSize to get current page size.
 			```
 				//Bind after initialization
@@ -943,10 +943,10 @@
 					//return browser event
 					evt.originalEvent;
 
-					//	Get a reference to the igGridPaging widget that fired the event
+					//	Get a reference to the %%WidgetName%% widget that fired the event
 					ui.owner;
 
-					//	Get a reference to the igGrid widget to which the idGridPaging is bound
+					//	Get a reference to the %%ParentWidgetName%% widget to which the %%WidgetName%% is bound
 					ui.owner.grid;
 
 					//	Get the current page size in the grid
@@ -966,8 +966,8 @@
 			/* cancel="true" Event fired before the pager footer is rendered (the whole area below the grid records).
 			Return false in order to cancel pager footer rendering.
 			Function takes arguments evt and ui.
-			Use ui.owner to get reference to igGridPaging.
-			Use ui.owner.grid to get reference to igGrid.
+			Use ui.owner to get reference to %%WidgetName%%.
+			Use ui.owner.grid to get reference to %%ParentWidgetName%%.
 			Use ui.dataSource to get reference to grid's data source.
 			```
 				//Bind after initialization
@@ -975,10 +975,10 @@
 					//return browser event
 					evt.originalEvent;
 
-					//	Get a reference to the igGridPaging widget that fired the event
+					//	Get a reference to the %%WidgetName%% widget that fired the event
 					ui.owner;
 
-					//	Get a reference to the igGrid widget to which the idGridPaging is bound
+					//	Get a reference to the %%ParentWidgetName%% widget to which the %%WidgetName%% is bound
 					ui.owner.grid;
 
 					//	Get the data source of the grid
@@ -997,8 +997,8 @@
 			pagerRendering: "pagerRendering",
 			/* Event fired after the pager footer is rendered
 			Function takes arguments evt and ui.
-			Use ui.owner to get reference to igGridPaging.
-			Use ui.owner.grid to get reference to igGrid.
+			Use ui.owner to get reference to %%WidgetName%%.
+			Use ui.owner.grid to get reference to %%ParentWidgetName%%.
 			Use ui.dataSource to get reference to grid's data source.
 			```
 				//Bind after initialization
@@ -1006,10 +1006,10 @@
 					//return browser event
 					evt.originalEvent;
 
-					//	Get a reference to the igGridPaging widget that fired the event
+					//	Get a reference to the %%WidgetName%% widget that fired the event
 					ui.owner;
 
-					//	Get a reference to the igGrid widget to which the idGridPaging is bound
+					//	Get a reference to the %%ParentWidgetName%% widget to which the %%WidgetName%% is bound
 					ui.owner.grid;
 
 					//	Get the data source of the grid
