@@ -7531,6 +7531,8 @@
 		},
 		_updateHScrollbarVisibility: function () {
 			var o = this.options,
+				hasColVirt = ((o.virtualization === true && o.virtualizationMode === "fixed") ||
+								o.columnVirtualization === true),
 				$hScrollCntnrInner = this._getHScrollContainerInner(),
 				scrollerContainer = this._hscrollbar(),
 				visibleScroller = scrollerContainer.is(":visible"),
@@ -7539,7 +7541,8 @@
 				shouldInitHeights = false;
 			/* M.H. 30 June 2015 Fix for bug 201916: Rows are extended vertically to
 			full the grid height when row virtualization and column fixing are enabled. */
-			if (!scrollerContainer.length && o.virtualizationMode === "continuous") {
+			if (!scrollerContainer.length &&
+					(hasColVirt || o.virtualizationMode === "continuous")) {
 				scrollerContainer = this._vhorizontalcontainer();
 				visibleScroller = scrollerContainer.is(":visible");
 			}
@@ -7593,6 +7596,10 @@
 					shouldInitHeights = true;
 				}
 				scrollerContainer.css("display", "none");
+			}
+			if (hasColVirt) {
+				scrollerContainer.css("display", "");
+				shouldInitHeights = !visibleScroller;
 			}
 			shouldInitHeights = shouldInitHeights || (scrollerContainer.is(":visible") !== visibleScroller);
 			if (o.autoAdjustHeight && shouldInitHeights) {
