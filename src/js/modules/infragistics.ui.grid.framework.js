@@ -5465,6 +5465,7 @@
 				div.igScroll("option", scrollSettings);
 			} else {
 				div = this.scrollContainer();
+				groupbyAreaHeight = $(".ui-iggrid-groupbyarea", this.container()).outerHeight();
 
 				/**	S.K. 10 Aug 2016 Fix for bug 223233 Scrolling with mouse wheel is not working with Updating */
 				div.data("igScroll")._content = this.element;
@@ -5482,7 +5483,6 @@
 					div.igScroll("option", "scrollbarVParent", this._hscrollbar().parent());
 					div.igScroll("option", "scrollbarType", "custom");
 
-					groupbyAreaHeight = $(".ui-iggrid-groupbyarea", self.container()).height();
 					if (this.options.fixedHeaders) {
 						setTimeout(function () {
 							//Position the vertical scrollbar so it doesn't overlap with the fixed headers
@@ -5515,7 +5515,8 @@
 					if (div.data("igScroll")._vBarContainer && div.data("igScroll")._vBarContainer.length) {
 						div.data("igScroll")._vBarContainer
 							.insertAfter(div)
-							.css("top", -div.height() + "px")
+							.css("position", "absolute")
+							.css("top", this.headersTable().height() + groupbyAreaHeight + "px")
 							.css("height", div.height() + "px")
 							.css("z-index", 2)
 							.attr("touch-bar", "true");
@@ -5526,7 +5527,7 @@
 					if (div.data("igScroll")._vBarContainer && div.data("igScroll")._vBarContainer.length) {
 						div.data("igScroll")._vBarContainer
 							.insertAfter(div)
-							.css("top", self.headersTable().height() + "px")
+							.css("top", this.headersTable().height() + groupbyAreaHeight + "px")
 							.attr("touch-bar", "true");
 					}
 				}
