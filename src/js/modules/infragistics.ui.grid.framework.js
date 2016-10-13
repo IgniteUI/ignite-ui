@@ -5276,7 +5276,8 @@
 
 				/* Link igGrid virtual scrollbar */
 				div.igScroll("option", "scrollbarV", this._scrollContainer());
-				if (this.options.virtualizationMode === "fixed" && !this.options.columnVirtualization) {
+				if (this.options.virtualizationMode === "fixed" &&
+					!this.options.columnVirtualization && !this.options.virtualization) {
 					div.igScroll("option", "scrollbarH", this._hscrollbarcontent());
 				} else {
 					div.igScroll("option", "scrollbarH", this._vhorizontalcontainer());
