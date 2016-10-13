@@ -845,6 +845,7 @@
 					this.callbacks.keyDown(evt, ui, this.columnKey);
 				} else {
 					evt.originalEvent.stopPropagation();
+					evt.originalEvent.preventDefault();
 				}
 			}
 			if (this.userHandlers.keyDown) {
