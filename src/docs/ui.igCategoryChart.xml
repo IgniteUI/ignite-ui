@@ -51,6 +51,9 @@
     </relatedSamples>
     <relatedTopics>
       <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
+      <link title="Adding igCategoryChart" src="http://www.igniteui.com/help/categorychart-walkthrough" />
+      <link title="Binding to Data" src="http://www.igniteui.com/help/categorychart-binding-to-data" />
+      <link title="Why use igCategoryChart instead of igDataChart" src="http://www.igniteui.com/help/categorychart-why-use" />
     </relatedTopics>
   </overview>
   <dependencies>
