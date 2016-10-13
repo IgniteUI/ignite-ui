@@ -264,7 +264,34 @@
     </option>
     <option name="provider" type="object" defValue="">
       <description>Specifies a provider class which interfaces the widget that is being zoomed.<![CDATA[<br/>]]>				object Provider class to use. The provider should implement all methods in the $.ig.ZoombarProviderDefault class and is suggested to be extended from it.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+var customZoombarProvider = $.ig.ZoombarProviderDefault.extend({
+	// This function is called when the zoombar wants options from the target element.
+	getBaseOpts: function (options) {
+		return { width: 0, height: 0 }; // width and height are required
+	},
+	// This function is called when the zoombar wants to clone the target element.  This
+	// is where you will clone the target and append it to the container.  The zoombar
+	// renders this cloned element directly underneath the thumb.
+	createClone: function (container, options) {
+		return container;
+	},
+	// This function is called when the zoombar wants to resize the cloned container.
+	setSize: function (width, height) {
+
+	},
+	// This function is called when the zoombar thumb is updated.  'left' and 'right' are
+	// the left and right edges of the thumb as 0 - 1 values.
+	update: function (left, right) {
+
+	}
+});
+
+$(".selector").igZoombar({
+	target: ".selector",
+	provider: customZoombarProvider,
+});
+]]></codeSamples>
     </option>
     <option name="tabIndex" type="number" defValue="0">
       <description>Initial tabIndex for the Zoombar container elements.</description>
