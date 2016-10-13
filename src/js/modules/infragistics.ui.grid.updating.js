@@ -293,7 +293,7 @@
 				```
 				*/
 				required: null,
-				/* type="bool" Specifies if the column is read-only. In 'cell' and 'row' [editMode](ui.%%WidgetNameLowered%%#options:editMode) no editor will be created for read-only columns. In 'dialog' mode enabling [showReadonlyEditors](ui.%%WidgetNameLowered%%#options:rowEditDialogOptions.showReadonlyEditors) will display disabled editors for such columns.
+				/* type="bool" Specifies if the column is read-only. In 'cell' and 'row' [editMode](ui.iggridupdating#options:editMode) no editor will be created for read-only columns. In 'dialog' mode enabling [showReadonlyEditors](ui.iggridupdating#options:rowEditDialogOptions.showReadonlyEditors) will display disabled editors for such columns.
 				```
 					//Initialize
 					$("#grid").%%ParentWidgetName%%({
@@ -343,7 +343,7 @@
 				```
 				*/
 				validation: null,
-				/* type="object" Specifies the default value for the column when adding new rows. When in edit mode for adding a row the value will be pre-filled in the column's editor (if the column is not read-only). The value should be of the type specified for the column in the grid's [columns](ui.%%ParentWidgetName%%#options:columns) collection.
+				/* type="object" Specifies the default value for the column when adding new rows. When in edit mode for adding a row the value will be pre-filled in the column's editor (if the column is not read-only). The value should be of the type specified for the column in the grid's [columns](ui.iggrid#options:columns) collection.
 				```
 					//Initialize
 					$("#grid").%%ParentWidgetName%%({
@@ -387,9 +387,9 @@
 				//Set
 				$("#grid").%%WidgetName%%("option", "editMode", "dialog");
 			```
-				row type="string" Editors are shown for all columns that are not read-only. The editor of the clicked cell receives initial focus. Done and Cancel buttons may be displayed based on the [showDoneCancelButtons](ui.%%WidgetNameLowered%%#options:showDoneCancelButtons) property.
+				row type="string" Editors are shown for all columns that are not read-only. The editor of the clicked cell receives initial focus. Done and Cancel buttons may be displayed based on the [showDoneCancelButtons](ui.iggridupdating#options:showDoneCancelButtons) property.
 				cell type="string" An editor is shown for the cell entering edit mode. The Done and Cancel buttons are not supported for this mode.
-				dialog type="string" A popup dialog is used with seperate settings available through the [rowEditDialogOptions](ui.%%WidgetNameLowered%%#options:rowEditDialogOptions) property.
+				dialog type="string" A popup dialog is used with seperate settings available through the [rowEditDialogOptions](ui.iggridupdating#options:rowEditDialogOptions) property.
 				none type="string" Editing through the UI is disabled.
 			*/
 			editMode: "row",
@@ -413,7 +413,7 @@
 			```
 			*/
 			enableDeleteRow: true,
-			/* type="bool" Specifies if adding rows through the UI is enabled. When enabled an additional row is rendered at the bottom of the grid's header that works as a button. When the end-user clicks on it edit mode is initiated either through a dialog (when [editMode](ui.%%WidgetNameLowered%%#options:editMode) is 'dialog') or mimicking the look and feel of 'row' [editMode](ui.%%WidgetNameLowered%%#options:editMode) (when [editMode](ui.%%WidgetNameLowered%%#options:editMode) is 'row' or 'cell').
+			/* type="bool" Specifies if adding rows through the UI is enabled. When enabled an additional row is rendered at the bottom of the grid's header that works as a button. When the end-user clicks on it edit mode is initiated either through a dialog (when [editMode](ui.iggridupdating#options:editMode) is 'dialog') or mimicking the look and feel of 'row' [editMode](ui.iggridupdating#options:editMode) (when [editMode](ui.iggridupdating#options:editMode) is 'row' or 'cell').
 			```
 				//Initialize
 				$("#grid").%%ParentWidgetName%%({
@@ -453,7 +453,7 @@
 			```
 			*/
 			validation: false,
-			/* type="string" Specifies the label for the Done editing button (only applicable when the [showDoneCancelButtons](ui.%%WidgetNameLowered%%#options:showDoneCancelButtons) option is enabled). If not set, $.ig.GridUpdating.locale.doneLabel is used.
+			/* type="string" Specifies the label for the Done editing button (only applicable when the [showDoneCancelButtons](ui.iggridupdating#options:showDoneCancelButtons) option is enabled). If not set, $.ig.GridUpdating.locale.doneLabel is used.
 			```
 				//Initialize
 				$("#grid").%%ParentWidgetName%%({
@@ -473,7 +473,7 @@
 			```
 			*/
 			doneLabel: null,
-			/* type="string" Specifies the title for the Done editing button (only applicable when the [showDoneCancelButtons](ui.%%WidgetNameLowered%%#options:showDoneCancelButtons) option is enabled). If not set, $.ig.GridUpdating.locale.doneTooltip is used.
+			/* type="string" Specifies the title for the Done editing button (only applicable when the [showDoneCancelButtons](ui.iggridupdating#options:showDoneCancelButtons) option is enabled). If not set, $.ig.GridUpdating.locale.doneTooltip is used.
 			```
 				//Initialize
 				$("#grid").%%ParentWidgetName%%({
@@ -493,7 +493,7 @@
 			```
 			*/
 			doneTooltip: null,
-			/* type="string" Specifies the label for the Cancel editing button (only applicable when the [showDoneCancelButtons](ui.%%WidgetNameLowered%%#options:showDoneCancelButtons) option is enabled). If not set, $.ig.GridUpdating.locale.cancelLabel is used.
+			/* type="string" Specifies the label for the Cancel editing button (only applicable when the [showDoneCancelButtons](ui.iggridupdating#options:showDoneCancelButtons) option is enabled). If not set, $.ig.GridUpdating.locale.cancelLabel is used.
 			```
 				//Initialize
 				$("#grid").%%ParentWidgetName%%({
@@ -513,7 +513,7 @@
 			```
 			*/
 			cancelLabel: null,
-			/* type="string" Specifies the title for the Cancel editing button (only applicable when the [showDoneCancelButtons](ui.%%WidgetNameLowered%%#options:showDoneCancelButtons) option is enabled). If not set, $.ig.GridUpdating.locale.cancelTooltip is used.
+			/* type="string" Specifies the title for the Cancel editing button (only applicable when the [showDoneCancelButtons](ui.iggridupdating#options:showDoneCancelButtons) option is enabled). If not set, $.ig.GridUpdating.locale.cancelTooltip is used.
 			```
 				//Initialize
 				$("#grid").%%ParentWidgetName%%({
@@ -613,7 +613,7 @@
 			```
 			*/
 			deleteRowTooltip: null,
-			/* type="bool" Determines if the Done and Cancel buttons will be available as means to end edit mode for [editMode](ui.%%WidgetNameLowered%%#options:editMode) 'row' and when adding a new row.
+			/* type="bool" Determines if the Done and Cancel buttons will be available as means to end edit mode for [editMode](ui.iggridupdating#options:editMode) 'row' and when adding a new row.
 			```
 				//Initialize
 				$("#grid").%%ParentWidgetName%%({
@@ -633,7 +633,7 @@
 			```
 			*/
 			showDoneCancelButtons: true,
-			/* type="bool" Specifies if an exception should be thrown when the grid's data view changes while there are pending transactions in the data source. The data view changes when the data source performs a sorting, filtering, groupby or paging operation and the exception thrown will prevent the operation from succeeding. All pending transactions must be committed before a data view operation is able to complete. Committing transactions can be done manually through the grid's [commit](ui.%%ParentWidgetName%%#optionsmethods:commit) function or automatically by setting [autoCommit](ui.%%ParentWidgetName%%#options:autoCommit) to 'true'.
+			/* type="bool" Specifies if an exception should be thrown when the grid's data view changes while there are pending transactions in the data source. The data view changes when the data source performs a sorting, filtering, groupby or paging operation and the exception thrown will prevent the operation from succeeding. All pending transactions must be committed before a data view operation is able to complete. Committing transactions can be done manually through the grid's [commit](ui.iggrid#methods:commit) function or automatically by setting [autoCommit](ui.iggrid#options:autoCommit) to 'true'.
 			```
 				//Initialize
 				$("#grid").%%ParentWidgetName%%({
@@ -653,7 +653,7 @@
 			```
 			*/
 			enableDataDirtyException: true,
-			/* type="string|array" Specifies how end-users are able to start edit mode. Possible values: "click", "dblclick", "F2", "enter" and their combinations separated by coma or in array. The keyboard triggers have effect only if the grid cells can receive focus (the grid's [tabIndex](ui.%%ParentWidgetName%%#options:tabIndex) property should not have a negative value) or Selection is enabled. If "dblclick" is included, then "click" has no effect.
+			/* type="string|array" Specifies how end-users are able to start edit mode. Possible values: "click", "dblclick", "F2", "enter" and their combinations separated by coma or in array. The keyboard triggers have effect only if the grid cells can receive focus (the grid's [tabIndex](ui.iggrid#options:tabIndex) property should not have a negative value) or Selection is enabled. If "dblclick" is included, then "click" has no effect.
 			```
 				//Initialize
 				$("#grid").%%ParentWidgetName%%({
@@ -713,7 +713,7 @@
 			```
 			*/
 			excelNavigationMode: false,
-			/* type="function|string" Sets a custom function to be called when the AJAX request to the URL specified by the [updateUrl](ui.%%ParentWidgetName%%#options:updateUrl) property succeeds. The function will be called with arguments representing the data returned by the server.
+			/* type="function|string" Sets a custom function to be called when the AJAX request to the URL specified by the [updateUrl](ui.iggrid#options:updateUrl) property succeeds. The function will be called with arguments representing the data returned by the server.
 			```
 				//Initialize
 				$("#grid").%%ParentWidgetName%%({
@@ -737,7 +737,7 @@
 			```
 			*/
 			saveChangesSuccessHandler: null,
-			/* type="function|string" Sets a custom function to be called when the AJAX request to the URL specified by the [updateUrl](ui.%%ParentWidgetName%%#options:updateUrl) property fails. The function will be called with arguments representing the data returned by the server.
+			/* type="function|string" Sets a custom function to be called when the AJAX request to the URL specified by the [updateUrl](ui.iggrid#options:updateUrl) property fails. The function will be called with arguments representing the data returned by the server.
 			```
 				//Initialize
 				$("#grid").%%ParentWidgetName%%({
@@ -801,7 +801,7 @@
 			```
 			*/
 			wrapAround: true,
-			/* type="object" A list of options controlling the rendering behavior of the row edit dialog. If [editMode](ui.%%WidgetNameLowered%%#options:editMode) is not 'dialog' these have no effect.
+			/* type="object" A list of options controlling the rendering behavior of the row edit dialog. If [editMode](ui.iggridupdating#options:editMode) is not 'dialog' these have no effect.
 			```
 				<script id="dialogTemplate" type="text/html">
 					<table>
@@ -1268,7 +1268,7 @@
 				```
 				*/
 				showDoneCancelButtons: true,
-				/* type="string|null" Specifies a template to be rendered against the currently edited record (or up-to-date key-value pairs in the case of not yet created records). It may contain an element decorated with the 'data-render-tmpl' attribute to specify where the control should render the editors template specified in the [editorsTemplate](ui.%%WidgetNameLowered%%#options:rowEditDialogOptions.editorsTemplate) option. For custom dialogs, the elements can be decorated with 'data-editor-for-<columnKey>' attributes where columnKey is the key of the column that editor or input will be used to edit. If both dialogTemplate and [dialogTemplateSelector](ui.%%WidgetNameLowered%%#options:rowEditDialogOptions.dialogTemplateSelector) are specified, dialogTemplateSelector will be used.
+				/* type="string|null" Specifies a template to be rendered against the currently edited record (or up-to-date key-value pairs in the case of not yet created records). It may contain an element decorated with the 'data-render-tmpl' attribute to specify where the control should render the editors template specified in the [editorsTemplate](ui.iggridupdating#options:rowEditDialogOptions.editorsTemplate) option. For custom dialogs, the elements can be decorated with 'data-editor-for-<columnKey>' attributes where columnKey is the key of the column that editor or input will be used to edit. If both dialogTemplate and [dialogTemplateSelector](ui.iggridupdating#options:rowEditDialogOptions.dialogTemplateSelector) are specified, dialogTemplateSelector will be used.
 				The default template is '<table><colgroup><col></col><col></col></colgroup><tbody data-render-tmpl></tbody></table>'.
 				```
 					<script id="editorsTemplate" type="text/html">
@@ -1300,7 +1300,7 @@
 				```
 				*/
 				dialogTemplate: null,
-				/* type="string|null" Specifies a selector to a template rendered against the currently edited record (or up-to-date key-value pairs in the case of not yet created records). It may contain an element decorated with the 'data-render-tmpl' attribute to specify where the control should render the editors template specified in the [editorsTemplate](ui.%%WidgetNameLowered%%#options:rowEditDialogOptions.editorsTemplate) option. For custom dialogs, the elements can be decorated with 'data-editor-for-<columnKey>' attributes where columnKey is the key of the column that editor or input will be used to edit. If both [dialogTemplate](ui.%%WidgetNameLowered%%#options:rowEditDialogOptions.dialogTemplate) and dialogTemplateSelector are specified, dialogTemplateSelector will be used.
+				/* type="string|null" Specifies a selector to a template rendered against the currently edited record (or up-to-date key-value pairs in the case of not yet created records). It may contain an element decorated with the 'data-render-tmpl' attribute to specify where the control should render the editors template specified in the [editorsTemplate](ui.iggridupdating#options:rowEditDialogOptions.editorsTemplate) option. For custom dialogs, the elements can be decorated with 'data-editor-for-<columnKey>' attributes where columnKey is the key of the column that editor or input will be used to edit. If both [dialogTemplate](ui.iggridupdating#options:rowEditDialogOptions.dialogTemplate) and dialogTemplateSelector are specified, dialogTemplateSelector will be used.
 				The default template is '<table><colgroup><col></col><col></col></colgroup><tbody data-render-tmpl></tbody></table>'.
 					```
 						<script id="dialogTemplate" type="text/html">
@@ -1341,7 +1341,7 @@
 					```
 				*/
 				dialogTemplateSelector: null,
-				/* type="string" Specifies a template to be executed for each column in the grid's column collection (or just the read-write columns if [showReadonlyEditors](ui.%%WidgetNameLowered%%#options:rowEditDialogOptions.showReadonlyEditors) is false). Decorate the element to be used as an editor with 'data-editor-for-${key}'. The ${key} template tag should be replaced with the chosen templating engine's syntax for rendering values. If any editors for columns are specified in the dialog markup they will be exluded from the data the template will be rendered for. This property is ignored if [dialogTemplate](ui.%%WidgetNameLowered%%#options:rowEditDialogOptions.dialogTemplate) does not include an element with the 'data-render-tmpl' attribute. If both editorsTemplate and [editorsTemplateSelector](ui.%%WidgetNameLowered%%#options:rowEditDialogOptions.editorsTemplateSelector) are specified, editorsTemplateSelector will be used.
+				/* type="string" Specifies a template to be executed for each column in the grid's column collection (or just the read-write columns if [showReadonlyEditors](ui.iggridupdating#options:rowEditDialogOptions.showReadonlyEditors) is false). Decorate the element to be used as an editor with 'data-editor-for-${key}'. The ${key} template tag should be replaced with the chosen templating engine's syntax for rendering values. If any editors for columns are specified in the dialog markup they will be exluded from the data the template will be rendered for. This property is ignored if [dialogTemplate](ui.iggridupdating#options:rowEditDialogOptions.dialogTemplate) does not include an element with the 'data-render-tmpl' attribute. If both editorsTemplate and [editorsTemplateSelector](ui.iggridupdating#options:rowEditDialogOptions.editorsTemplateSelector) are specified, editorsTemplateSelector will be used.
 				The default template is '<tr><td>${headerText}</td><td><input data-editor-for-${key} /></td></tr>'
 				```
 					<script id="dialogTemplate" type="text/html">
@@ -1377,7 +1377,7 @@
 				```
 				*/
 				editorsTemplate: null,
-				/* type="string" Specifies a selector to a template to be executed for each column in the grid's column collection (or just the read-write columns if [showReadonlyEditors](ui.%%WidgetNameLowered%%#options:rowEditDialogOptions.showReadonlyEditors) is false). Decorate the element to be used as an editor with 'data-editor-for-${key}'. The ${key} template tag should be replaced with the chosen templating engine's syntax for rendering values. If any editors for columns are specified in the dialog markup they will be exluded from the data the template will be rendered for. This property is ignored if [dialogTemplate](ui.%%WidgetNameLowered%%#options:rowEditDialogOptions.dialogTemplate) does not include an element with the 'data-render-tmpl' attribute. If both [editorsTemplate](ui.%%WidgetNameLowered%%#options:rowEditDialogOptions.editorsTemplate) and editorsTemplateSelector are specified, editorsTemplateSelector will be used.
+				/* type="string" Specifies a selector to a template to be executed for each column in the grid's column collection (or just the read-write columns if [showReadonlyEditors](ui.iggridupdating#options:rowEditDialogOptions.showReadonlyEditors) is false). Decorate the element to be used as an editor with 'data-editor-for-${key}'. The ${key} template tag should be replaced with the chosen templating engine's syntax for rendering values. If any editors for columns are specified in the dialog markup they will be exluded from the data the template will be rendered for. This property is ignored if [dialogTemplate](ui.iggridupdating#options:rowEditDialogOptions.dialogTemplate) does not include an element with the 'data-render-tmpl' attribute. If both [editorsTemplate](ui.iggridupdating#options:rowEditDialogOptions.editorsTemplate) and editorsTemplateSelector are specified, editorsTemplateSelector will be used.
 				The default template is '<tr><td>${headerText}</td><td><input data-editor-for-${key} /></td></tr>'
 				```
 					<script id="dialogTemplate" type="text/html">
@@ -1446,8 +1446,8 @@
 			/* cancel="true" Event fired before row editing begins.
 			Return false in order to cancel editing.
 			Function takes arguments evt and ui.
-			Use ui.owner to get a reference to %%WidgetName%%.
-			Use ui.owner.grid to get a reference to %%ParentWidgetName%%.
+			Use ui.owner to get a reference to GridUpdating.
+			Use ui.owner.grid to get a reference to the grid.
 			Use ui.rowID to get the row's PK value.
 			Use ui.rowAdding to check if the edit mode is for adding a new row.
 			```
@@ -1480,8 +1480,8 @@
 			editRowStarting: "editRowStarting",
 			/* Event fired after row editing begins.
 			Function takes arguments evt and ui.
-			Use ui.owner to get a reference to %%WidgetName%%.
-			Use ui.owner.grid to get a reference to %%ParentWidgetName%%.
+			Use ui.owner to get a reference to GridUpdating.
+			Use ui.owner.grid to get a reference to the grid.
 			Use ui.rowID to get the row's PK value.
 			Use ui.rowAdding to check if the edit mode is for adding a new row.
 			```
@@ -1515,8 +1515,8 @@
 			/* cancel="true" Event fired before row editing ends.
 			Return false in order to prevent the grid from exiting edit mode.
 			Function takes arguments evt and ui.
-			Use ui.owner to get a reference to %%WidgetName%%.
-			Use ui.owner.grid to get a reference to %%ParentWidgetName%%.
+			Use ui.owner to get a reference to GridUpdating.
+			Use ui.owner.grid to get a reference to the grid.
 			Use ui.rowID to get the row's PK value.
 			Use ui.update to check if any of the values is changed which will cause update in the data source. Can be manually set to false to prevent this update.
 			Use ui.rowAdding to check if the edit mode is for adding a new row.
@@ -1561,8 +1561,8 @@
 			editRowEnding: "editRowEnding",
 			/* Event fired after row editing ends.
 			Function takes arguments evt and ui.
-			Use ui.owner to get a reference to %%WidgetName%%.
-			Use ui.owner.grid to get a reference to %%ParentWidgetName%%.
+			Use ui.owner to get a reference to GridUpdating.
+			Use ui.owner.grid to get a reference to the grid.
 			Use ui.rowID to get the row's PK value.
 			Use ui.update to check if any of the values is changed which will cause update in the data source.
 			Use ui.rowAdding to check if the edit mode is for adding a new row.
@@ -1608,8 +1608,8 @@
 			/* cancel="true" Event fired before cell editing begins (including when row editing opens editing for a cell).
 			Return false in order to cancel editing.
 			Function takes arguments evt and ui.
-			Use ui.owner to get a reference to %%WidgetName%%.
-			Use ui.owner.grid to get a reference to %%ParentWidgetName%%.
+			Use ui.owner to get a reference to GridUpdating.
+			Use ui.owner.grid to get a reference to the grid.
 			Use ui.rowID to get the row's PK value.
 			Use ui.columnIndex to get the index of the column.
 			Use ui.columnKey to get the key of the column.
@@ -1658,8 +1658,8 @@
 			editCellStarting: "editCellStarting",
 			/* Event fired after cell editing begins (including when row editing opens editing for a cell).
 			Function takes arguments evt and ui.
-			Use ui.owner to get a reference to %%WidgetName%%.
-			Use ui.owner.grid to get a reference to %%ParentWidgetName%%.
+			Use ui.owner to get a reference to GridUpdating.
+			Use ui.owner.grid to get a reference to the grid.
 			Use ui.rowID to get the row's PK value.
 			Use ui.columnIndex to get the index of the column.
 			Use ui.columnKey to get the key of the column.
@@ -1706,10 +1706,10 @@
 			*/
 			editCellStarted: "editCellStarted",
 			/* cancel="true" Event fired before cell editing ends (including when row editing closes editing for a cell).
-			Return false in order to prevent the grid from exiting edit mode (only functions if [editMode](ui.%%WidgetNameLowered%%#options:editMode) is 'cell').
+			Return false in order to prevent the grid from exiting edit mode (only functions if [editMode](ui.iggridupdating#options:editMode) is 'cell').
 			Function takes arguments evt and ui.
-			Use ui.owner to get a reference to %%WidgetName%%.
-			Use ui.owner.grid to get a reference to %%ParentWidgetName%%.
+			Use ui.owner to get a reference to GridUpdating.
+			Use ui.owner.grid to get a reference to the grid.
 			Use ui.rowID to get the row's PK value.
 			Use ui.columnIndex to get the index of the column.
 			Use ui.columnKey to get the key of the column.
@@ -1766,8 +1766,8 @@
 			editCellEnding: "editCellEnding",
 			/* Event fired after cell editing ends (including when row editing closes editing for a cell).
 			Function takes arguments evt and ui.
-			Use ui.owner to get a reference to %%WidgetName%%.
-			Use ui.owner.grid to get a reference to %%ParentWidgetName%%.
+			Use ui.owner to get a reference to GridUpdating.
+			Use ui.owner.grid to get a reference to the grid.
 			Use ui.rowID to get the row's PK value.
 			Use ui.columnIndex to get the index of the column.
 			Use ui.columnKey to get the key of the column.
@@ -1822,8 +1822,8 @@
 			/* cancel="true" Event fired before adding a new row.
 			Return false in order to cancel the adding of the new row to the data source.
 			Function takes arguments evt and ui.
-			Use ui.owner to get a reference to %%WidgetName%%.
-			Use ui.owner.grid to get a reference to %%ParentWidgetName%%.
+			Use ui.owner to get a reference to GridUpdating.
+			Use ui.owner.grid to get a reference to the grid.
 			Use ui.values[key] to get the value for the column with the specified key.
 			Use ui.oldValues[key] to get the default value (before editing) for the column with the specified key.
 			```
@@ -1856,8 +1856,8 @@
 			rowAdding: "rowAdding",
 			/* Event fired after adding a new row.
 			Function takes arguments evt and ui.
-			Use ui.owner to get a reference to %%WidgetName%%.
-			Use ui.owner.grid to get a reference to %%ParentWidgetName%%.
+			Use ui.owner to get a reference to GridUpdating.
+			Use ui.owner.grid to get a reference to the grid.
 			Use ui.values[key] to get the value for the column with the specified key.
 			Use ui.oldValues[key] to get the default value (before editing) for the column with the specified key.
 			```
@@ -1891,8 +1891,8 @@
 			/* cancel="true" Event fired before deleting a row.
 			Return false in order to cancel the row's deletion.
 			Function takes arguments evt and ui.
-			Use ui.owner to get a reference to %%WidgetName%%.
-			Use ui.owner.grid to get a reference to %%ParentWidgetName%%.
+			Use ui.owner to get a reference to GridUpdating.
+			Use ui.owner.grid to get a reference to the grid.
 			Use ui.element to get a jQuery object containing the TR element of the row to delete.
 			Use ui.rowID to get the row's PK value.
 			```
@@ -1925,8 +1925,8 @@
 			rowDeleting: "rowDeleting",
 			/* Event fired after a row is deleted.
 			Function takes arguments evt and ui.
-			Use ui.owner to get a reference to %%WidgetName%%.
-			Use ui.owner.grid to get a reference to %%ParentWidgetName%%.
+			Use ui.owner to get a reference to GridUpdating.
+			Use ui.owner.grid to get a reference to the grid.
 			Use ui.element to get a jQuery object containing the TR element of the deleted row.
 			Use ui.rowID to get the row's PK value.
 			```
@@ -1957,11 +1957,11 @@
 			```
 			*/
 			rowDeleted: "rowDeleted",
-			/* cancel="true" Event fired before the dataDirtyException is thrown. This can be controlled by the [enableDataDirtyException](ui.%%WidgetNameLowered%%#options:enableDataDirtyException) property. Any pending changes may be committed in the handler of this event in order to prevent dataDirtyException from being thrown.
+			/* cancel="true" Event fired before the dataDirtyException is thrown. This can be controlled by the [enableDataDirtyException](ui.iggridupdating#options:enableDataDirtyException) property. Any pending changes may be committed in the handler of this event in order to prevent dataDirtyException from being thrown.
 			Return false in order to prevent the exception.
 			Function takes arguments evt and ui.
-			Use ui.owner to get a reference to %%WidgetName%%.
-			Use ui.owner.grid to get a reference to %%ParentWidgetName%%.
+			Use ui.owner to get a reference to GridUpdating.
+			Use ui.owner.grid to get a reference to the grid.
 			```
 				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%datadirty", function (evt, ui) {
@@ -1987,8 +1987,8 @@
 			dataDirty: "dataDirty",
 			/* Event fired before editing starts for adding a new row, when Updating generates an automatic primary key for it.
 			Function takes arguments evt and ui.
-			Use ui.owner to get a reference to %%WidgetName%%.
-			Use ui.owner.grid to get a reference to %%ParentWidgetName%%.
+			Use ui.owner to get a reference to GridUpdating.
+			Use ui.owner.grid to get a reference to the grid.
 			Use ui.value to get the auto-generated primary key (the number of records in the data source + 1) or set a custom unique primary key for the new row.
 			```
 				//Bind after initialization
@@ -2017,8 +2017,8 @@
 			generatePrimaryKeyValue: "generatePrimaryKeyValue",
 			/* cancel="false" Event fired before the row edit dialog is opened.
 			Function takes arguments evt and ui.
-			Use ui.owner to get a reference to %%WidgetName%%.
-			Use ui.owner.grid to get a reference to %%ParentWidgetName%%.
+			Use ui.owner to get a reference to GridUpdating.
+			Use ui.owner.grid to get a reference to the grid.
 			Use ui.dialogElement to get reference to row edit dialog DOM element.
 			```
 				//Bind after initialization
@@ -2045,8 +2045,8 @@
 			rowEditDialogBeforeOpen: "rowEditDialogBeforeOpen",
 			/* cancel="false" Event fired after the row edit dialog is opened.
 			Function takes arguments evt and ui.
-			Use ui.owner to get a reference to %%WidgetName%%.
-			Use ui.owner.grid to get a reference to %%ParentWidgetName%%.
+			Use ui.owner to get a reference to GridUpdating.
+			Use ui.owner.grid to get a reference to the grid.
 			Use ui.dialogElement to get reference to row edit dialog DOM element.
 			```
 				//Bind after initialization
@@ -2073,8 +2073,8 @@
 			rowEditDialogAfterOpen: "rowEditDialogAfterOpen",
 			/* cancel="false" Event fired before the row edit dialog is closed.
 			Function takes arguments evt and ui.
-			Use ui.owner to get a reference to %%WidgetName%%.
-			Use ui.owner.grid to get a reference to %%ParentWidgetName%%.
+			Use ui.owner to get a reference to GridUpdating.
+			Use ui.owner.grid to get a reference to the grid.
 			Use ui.dialogElement to get reference to row edit dialog DOM element.
 			```
 				//Bind after initialization
@@ -2101,8 +2101,8 @@
 			rowEditDialogBeforeClose: "rowEditDialogBeforeClose",
 			/* cancel="false" Event fired after the row edit dialog is closed.
 			Function takes arguments evt and ui.
-			Use ui.owner to get a reference to %%WidgetName%%.
-			Use ui.owner.grid to get a reference to %%ParentWidgetName%%.
+			Use ui.owner to get a reference to GridUpdating.
+			Use ui.owner.grid to get a reference to the grid.
 			Use ui.dialogElement to get reference to row edit dialog DOM element.
 			```
 				//Bind after initialization
@@ -2129,8 +2129,8 @@
 			rowEditDialogAfterClose: "rowEditDialogAfterClose",
 			/* cancel="false" Event fired after the row edit dialog is rendered.
 			Function takes arguments evt and ui.
-			Use ui.owner to get a reference to %%WidgetName%%.
-			Use ui.owner.grid to get a reference to %%ParentWidgetName%%.
+			Use ui.owner to get a reference to GridUpdating.
+			Use ui.owner.grid to get a reference to the grid.
 			Use ui.dialogElement to get reference to row edit dialog DOM element.
 			```
 				//Bind after initialization
@@ -2327,7 +2327,7 @@
 			this._deleteRow(null, rowId, true);
 		},
 		startEdit: function (rowId, column, raiseEvents) {
-			/* Starts editing for the row or cell specified (depending on the [editMode](ui.%%WidgetNameLowered%%#options:editMode)).
+			/* Starts editing for the row or cell specified (depending on the [editMode](ui.iggridupdating#options:editMode)).
 			```
 				$("#grid").%%WidgetName%%("startEdit", 5, 5);
 			```
@@ -2492,7 +2492,7 @@
 			```
 				$("#grid").%%WidgetName%%("destroy");
 			```
-			returnType="object" Returns reference to the %%WidgetName%% instance.
+			returnType="object" Returns reference to the GridUpdating instance.
 			*/
 			if (this.options.enableAddRow) {
 				this._removeAddRow();

@@ -131,7 +131,7 @@
 				null type="object" will stretch vertically to fit data.
 			*/
 			height: null,
-			/* type="bool" If autoAdjustHeight is set to false, the [height](ui.%%WidgetName%%#options:height) will be set only on the scrolling container, and all other UI elements such as paging footer / filter row / headers will add on top of that, so the total height of the grid will be more than this value - the height of the scroll container (content area) will not be dynamically calculated. Setting this option to false will usually result in a lot better initial rendering performance for large data sets ( > 1000 rows rendered at once, no [virtualization](ui.%%WidgetName%%#options:virtualization) enabled), since no reflows will be made by browsers when accessing DOM properties such as offsetHeight.
+			/* type="bool" If autoAdjustHeight is set to false, the [height](ui.iggrid#options:height) will be set only on the scrolling container, and all other UI elements such as paging footer / filter row / headers will add on top of that, so the total height of the grid will be more than this value - the height of the scroll container (content area) will not be dynamically calculated. Setting this option to false will usually result in a lot better initial rendering performance for large data sets ( > 1000 rows rendered at once, no [virtualization]("ui.iggrid#options:virtualization") enabled), since no reflows will be made by browsers when accessing DOM properties such as offsetHeight.
 			```
 				// Initialize
 				$(".selector").%%WidgetName%%({
@@ -143,7 +143,7 @@
 			```
 			*/
 			autoAdjustHeight: true,
-			/* type="string|number" Used for [row virtualization](ui.%%WidgetName%%#options:rowVirtualization) in [fixed mode](ui.%%WidgetName%%#options:virtualizationMode). This is the average value in pixels (default) that will be used to calculate how many rows to render as the end user scrolls. Also all rows' height will be automatically set to this value.
+			/* type="string|number" Used for [row virtualization](ui.iggrid#options:rowVirtualization) in [fixed mode](ui.iggrid#options:virtualizationMode). This is the average value in pixels (default) that will be used to calculate how many rows to render as the end user scrolls. Also all rows' height will be automatically set to this value.
 			```
 				// Initialize
 				$(".selector").%%WidgetName%%({
@@ -157,7 +157,7 @@
 				number type="number" The avarage row height can be set in pixels as a number (25).
 			*/
 			avgRowHeight: 25,
-			/* type="string|number" Used for [column virtualization](ui.%%WidgetName%%#options:columnVirtualization) in [fixed mode](ui.%%WidgetName%%#options:virtualizationMode). This is the average value in pixels for a column width.
+			/* type="string|number" Used for [column virtualization](ui.iggrid#options:columnVirtualization) in [fixed mode](ui.iggrid#options:virtualizationMode). This is the average value in pixels for a column width.
 			```
 				// Initialize
 				$(".selector").%%WidgetName%%({
@@ -171,7 +171,7 @@
 				number type="number" The avarage column width can be set in pixels as a number (25).
 			*/
 			avgColumnWidth: null,
-			/* type="string|number" Default column width that will be set for all columns, that don't have [column width](ui.%%WidgetName%%#options:columns.width) defined.
+			/* type="string|number" Default column width that will be set for all columns, that don't have [column width](ui.iggrid#options:columns.width) defined.
 			```
 				// Initialize
 				$(".selector").%%WidgetName%%({
@@ -185,9 +185,9 @@
 				number type="number" The default column width can be set in pixels as a number (100).
 			*/
 			defaultColumnWidth: null,
-			/* type="bool" If no [columns](ui.%%WidgetName%%#options:columns) collection is defined, and autoGenerateColumns is set to true, [columns](ui.%%WidgetName%%#options:columns) will be inferred from the data source before the [dataRendering](ui.iggrid#events:dataRendering) event is fired. The inferred [columns](ui.%%WidgetName%%#options:columns) collection will be available to the developer for modification at [dataRendering](ui.iggrid#events:dataRendering). If autoGenerateColumns is not explicitly set and [columns](ui.%%WidgetName%%#options:columns) has at least one column defined then autoGenerateColumns is automatically set to false.
+			/* type="bool" If no [columns](ui.iggrid#options:columns) collection is defined, and autoGenerateColumns is set to true, [columns](ui.iggrid#options:columns) will be inferred from the data source before the [dataRendering](ui.iggrid#events:dataRendering) event is fired. The inferred [columns](ui.iggrid#options:columns) collection will be available to the developer for modification at [dataRendering](ui.iggrid#events:dataRendering). If autoGenerateColumns is not explicitly set and [columns](ui.iggrid#options:columns) has at least one column defined then autoGenerateColumns is automatically set to false.
 				If autoGenerateColumns is true and there are columns defined auto-generated columns will render after the explicitly defined ones.
-				Since auto-generated columns don't have width defined consider setting [defaultColumnWidth](ui.%%WidgetName%%#options:defaultColumnWidth) as well.
+				Since auto-generated columns don't have width defined consider setting [defaultColumnWidth](ui.iggrid#options:defaultColumnWidth) as well.
 			```
 				// Initialize
 				$(".selector").%%WidgetName%%({
@@ -242,7 +242,7 @@
 			```
 			*/
 			rowVirtualization: false,
-			/* type="bool" Enables virtualization for columns only. Column virtualization can work only in combination with fixed row virtalization. Setting columnVirtualization to true will automatically set [virtualization](ui.%%WidgetName%%#options:virtualization) to true and [virtualizationMode](ui.%%WidgetName%%#options:virtualizationMode) to "fixed".
+			/* type="bool" Enables virtualization for columns only. Column virtualization can work only in combination with fixed row virtalization. Setting columnVirtualization to true will automatically set [virtualization](ui.iggrid#options:virtualization) to true and [virtualizationMode](ui.iggrid#options:virtualizationMode) to "fixed".
 			```
 				// Initialize
 				$(".selector").%%WidgetName%%({
@@ -254,7 +254,7 @@
 			```
 			*/
 			columnVirtualization: false,
-			/* type="number" Number of pixels to scroll the grid by, when virtualization is enabled, and mouse wheel scrolling is performed over the virtual grid area. If "null" the step will be equal to the [avgRowHeight](ui.%%WidgetName%%#options:avgRowHeight).
+			/* type="number" Number of pixels to scroll the grid by, when virtualization is enabled, and mouse wheel scrolling is performed over the virtual grid area. If "null" the step will be equal to the [avgRowHeight](ui.iggrid#options:avgRowHeight).
 			```
 				// Initialize
 				$(".selector").%%WidgetName%%({
@@ -269,7 +269,7 @@
 			```
 			*/
 			virtualizationMouseWheelStep: null,
-			/* type="bool" If this option is set to true, the height of the grid row will be calculated automatically based on the [avgRowHeight](ui.%%WidgetName%%#options:avgRowHeight) and the visible virtual records. If no [avgRowHeight](ui.%%WidgetName%%#options:avgRowHeight) is specified, it will be calculated automatically at runtime.
+			/* type="bool" If this option is set to true, the height of the grid row will be calculated automatically based on the [avgRowHeight](ui.iggrid#options:avgRowHeight) and the visible virtual records. If no [avgRowHeight](ui.iggrid#options:avgRowHeight) is specified, it will be calculated automatically at runtime.
 			```
 				// Initialize
 				$(".selector").%%WidgetName%%({
@@ -281,7 +281,7 @@
 			```
 			*/
 			adjustVirtualHeights: false,
-			/* type="infragistics|jsRender" The templating engine that will be used to render the grid [column templates](ui.%%WidgetName%%#options:columns.template). [Here you can find](http://www.infragistics.com/community/blogs/marina_stoyanova/archive/2014/05/30/using-different-template-engines-with-ignite-ui-controls.aspx) how to use templating engines other than igTemplating and jsRender.
+			/* type="infragistics|jsRender" The templating engine that will be used to render the grid [column templates](ui.iggrid#options:columns.template). [Here you can find](http://www.infragistics.com/community/blogs/marina_stoyanova/archive/2014/05/30/using-different-template-engines-with-ignite-ui-controls.aspx) how to use templating engines other than igTemplating and jsRender.
 			```
 				// Initialize
 				$(".selector").%%WidgetName%%({
@@ -291,8 +291,8 @@
 				// Get
 				var templatingEngine = $(".selector").%%WidgetName%%("option", "templatingEngine");
 			```
-				infragistics type="string" The grid will use the Infragistics Templating engine to render its [column templates](ui.%%WidgetName%%#options:columns.template) and specific parts of the UI.
-				jsRender type="string" The grid will use jsRender to render its [column templates](ui.%%WidgetName%%#options:columns.template) and specific parts of the UI.
+				infragistics type="string" The grid will use the Infragistics Templating engine to render its [column templates](ui.iggrid#options:columns.template) and specific parts of the UI.
+				jsRender type="string" The grid will use jsRender to render its [column templates](ui.iggrid#options:columns.template) and specific parts of the UI.
 			*/
 			templatingEngine: "infragistics",
 			/* type="array" An array of column objects. Checkout the [Columns and Layout](http://www.igniteui.com/help/iggrid-columns-and-layout#defining-columns) topic for details on configuring the columns array.
@@ -417,7 +417,7 @@
 					*/
 					dataType: "string",
 					/* type="string|number" Width of the column in pixels or percentage. Can also be set as '*', in which case the width auto-size based on the content of the column cells (including the header text).
-						If width is not defined and [defaultColumnWidth](ui.%%WidgetName%%#options:defaultColumnWidth) is set, it is assumed for all columns.
+						If width is not defined and [defaultColumnWidth](ui.iggrid#options:defaultColumnWidth) is set, it is assumed for all columns.
 						```
 							// Initialize
 							$(".selector").%%WidgetName%%({
@@ -467,7 +467,7 @@
 					```
 					*/
 					template: null,
-					/* type="bool" Sets whether column data is derived from the datasource. If set to true, then the cells in this column are not bound to the data source. The data in this column is populated using [formula](ui.%%WidgetName%%#options:columns.formula), or using [unboundValues](ui.%%WidgetName%%#options:columns.unboundValues), or through the (setUnboundValues)(ui.iggrid#methods:setUnboundValues) API method. [Here's an overview of the unbound columns feature](http://www.igniteui.com/help/iggrid-unboundcolumns-overview)
+					/* type="bool" Sets whether column data is derived from the datasource. If set to true, then the cells in this column are not bound to the data source. The data in this column is populated using [formula](ui.iggrid#options:columns.formula), or using [unboundValues](ui.iggrid#options:columns.unboundValues), or through the (setUnboundValues)(ui.iggrid#methods:setUnboundValues) API method. [Here's an overview of the unbound columns feature](http://www.igniteui.com/help/iggrid-unboundcolumns-overview)
 					```
 						// Initialize
 						$(".selector").%%WidgetName%%({
@@ -626,7 +626,7 @@
                         ```
                         */
 						allowGroupCollapsing: false,
-					    /* type="never|always|parentcollapsed|parentexpanded" Sets when should the group be hidden. Applied only if the allowGroupCollapsing is set to true.
+						/* type="never|always|parentcollapsed|parentexpanded" Sets when should the group be hidden. Applied only if the allowGroupCollapsing is set to true.
                         ```
                             //Initialize
                             $(".selector").%%WidgetName%%({
@@ -695,7 +695,7 @@
 
 						// Get
 						// getMultiColumnHeaders method returns multicolumn headers array. if there aren't multicolumn headers returns undefined.
-						var columns = $(".selector").%%ParentWidgetName%%MultiColumnHeaders("getMultiColumnHeaders");
+						var columns = $(".selector").igGridMultiColumnHeaders("getMultiColumnHeaders");
 						var group = columns[0].group;
 					```
 					*/
@@ -704,7 +704,7 @@
 					This option has been deprecated as of the June 2016 service release.
 					Adjust span of multi column header cell. Use option rowSpan. */
 					rowspan: 0,
-					/* type="string|function" A reference to or the name of a JavaScript function, which will calculate the value of the current cell based on other cell values in the same row. Used with [unbound columns](ui.%%WidgetName%%#options:columns.unbound).
+					/* type="string|function" A reference to or the name of a JavaScript function, which will calculate the value of the current cell based on other cell values in the same row. Used with [unbound columns](ui.iggrid#options:columns.unbound).
 					```
 						// Initialize
 						$(".selector").%%WidgetName%%({
@@ -726,7 +726,7 @@
 					function type="function" Reference to the JavaScript function.
 					*/
 					formula: null,
-					/* type="array" Array of values which will be populated in the column cells at initialization, if the column is [unbound](ui.%%WidgetName%%#options:columns.unbound).
+					/* type="array" Array of values which will be populated in the column cells at initialization, if the column is [unbound](ui.iggrid#options:columns.unbound).
 					```
 						// Initialize
 						$(".selector").%%WidgetName%%({
@@ -772,7 +772,7 @@
 					```
 					*/
 					headerCssClass: null,
-					/* type="string" Space-separated list of CSS classes to be applied on the data cells of this column. The class is not applied if the column has a column [template](ui.%%WidgetName%%#options:columns.template) defined, which contains full <td> definition in the template.
+					/* type="string" Space-separated list of CSS classes to be applied on the data cells of this column. The class is not applied if the column has a column [template](ui.iggrid#options:columns.template) defined, which contains full <td> definition in the template.
 					```
 						<style>
 							.colStyle {
@@ -795,7 +795,7 @@
 					```
 					*/
 					columnCssClass: null,
-					/* type="string|function" This option is applicable only for columns with [dataType](ui.%%WidgetName%%#options:columns.dataType) of object. Reference to a function, or the name of the function, that will be used for complex data extraction from the data records, whose return value will be used for all data operations associated with this column and will be displayed as cell value. [Here you can find more examples of how to setup a column mapper](http://www.igniteui.com/help/iggrid-columns-and-layout#defining-mapper)
+					/* type="string|function" This option is applicable only for columns with [dataType](ui.iggrid#options:columns.dataType) of object. Reference to a function, or the name of the function, that will be used for complex data extraction from the data records, whose return value will be used for all data operations associated with this column and will be displayed as cell value. [Here you can find more examples of how to setup a column mapper](http://www.igniteui.com/help/iggrid-columns-and-layout#defining-mapper)
 					```
 						//Initialize
 						$(".selector").%%WidgetName%%({
@@ -1040,7 +1040,7 @@
 			```
 			*/
 			showFooter: true,
-			/* type="bool" Headers will be fixed if this option is set to true, and only the grid data will be scrollable. If [virtualization](ui.%%WidgetName%%#options:virtualization) is enabled, fixedHeaders will always act as if it's true, no matter which value is set.
+			/* type="bool" Headers will be fixed if this option is set to true, and only the grid data will be scrollable. If [virtualization](ui.iggrid#options:virtualization) is enabled, fixedHeaders will always act as if it's true, no matter which value is set.
 			```
 				//Initialize
 				$(".selector").%%WidgetName%%({
@@ -1052,7 +1052,7 @@
 			```
 			*/
 			fixedHeaders: true,
-			/* type="bool" Footers will be fixed if this option is set to true, and only the grid data will be scrollable. If [virtualization](ui.%%WidgetName%%#options:virtualization) is enabled, fixedFooters will always act as if it's true, no matter which value is set.
+			/* type="bool" Footers will be fixed if this option is set to true, and only the grid data will be scrollable. If [virtualization](ui.iggrid#options:virtualization) is enabled, fixedFooters will always act as if it's true, no matter which value is set.
 			```
 				//Initialize
 				$(".selector").%%WidgetName%%({
@@ -1132,7 +1132,7 @@
 			```
 			*/
 			tabIndex: 0,
-			/* type="bool" If this option is set to false, the data to which the grid is bound will be used "as is" with no additional transformations based on [columns](ui.%%WidgetName%%#options:columns) defined. Otherwise only the subset of data properties used in the [columns](ui.%%WidgetName%%#options:columns) defined will be extracted in a new object and used.
+			/* type="bool" If this option is set to false, the data to which the grid is bound will be used "as is" with no additional transformations based on [columns](ui.iggrid#options:columns) defined. Otherwise only the subset of data properties used in the [columns](ui.iggrid#options:columns) defined will be extracted in a new object and used.
 			```
 				//Initialize
 				$(".selector").%%WidgetName%%({
@@ -1184,7 +1184,7 @@
 				If a new row is added, and then deleted, there will be no transaction added to the log.
 				If a new row is added, edited, then deleted, there will be no transaction added to the log.
 				If several edits are made to a row or an individual cell, this should result in a single transaction.
-				Note: This option takes effect only when [autoCommit](ui.%%WidgetName%%#options:autoCommit) is set to false.
+				Note: This option takes effect only when [autoCommit](ui.iggrid#options:autoCommit) is set to false.
 			```
 				//Initialize
 				$(".selector").%%WidgetName%%({
@@ -1213,7 +1213,7 @@
 				false type="bool" auto formatting is disabled
 			*/
 			autoFormat: "date",
-			/* type="bool" Gets sets ability to render checkboxes and use checkbox editor when dataType of a column is "bool". Checkboxes are not rendered for boolean values in columns with a [column template](ui.%%WidgetName%%#options:columns.template).
+			/* type="bool" Gets sets ability to render checkboxes and use checkbox editor when dataType of a column is "bool". Checkboxes are not rendered for boolean values in columns with a [column template](ui.iggrid#options:columns.template).
 			```
 				//Initialize
 				$(".selector").%%WidgetName%%({
@@ -1465,7 +1465,7 @@
 			```
 			*/
 			jsonpRequest: false,
-			/* type="bool" Enables/disables grid adjusting its dimensions when its [width](ui.%%WidgetName%%#options:width) and/or [height](ui.%%WidgetName%%#options:height) is set in percent (%) and grid parent DOM container is resized.
+			/* type="bool" Enables/disables grid adjusting its dimensions when its [width](ui.iggrid#options:width) and/or [height](ui.iggrid#options:height) is set in percent (%) and grid parent DOM container is resized.
 			```
 				//Initialize
 				$(".selector").%%WidgetName%%({
@@ -1587,7 +1587,7 @@
 				```
 				*/
 				smoothing: false,
-				/* type="number" Sets or gets the modifier for how many pixels will be scrolled when using the mouse wheel once. This is used only for the [smooth scrolling behavior](ui.%%WidgetName%%#options:scrollSettings.smoothing).
+				/* type="number" Sets or gets the modifier for how many pixels will be scrolled when using the mouse wheel once. This is used only for the [smooth scrolling behavior](ui.iggrid#options:scrollSettings.smoothing).
 				```
 					//Initialize
 					$(".selector").%%WidgetName%%({
@@ -1604,7 +1604,7 @@
 				```
 				*/
 				smoothingStep: 1,
-				/* type="number" Sets or gets the modifier for how long the scroll ‘animation’ lasts when using the mouse wheel once. This is used only for the [smooth scrolling behavior](ui.%%WidgetName%%#options:scrollSettings.smoothing).
+				/* type="number" Sets or gets the modifier for how long the scroll ‘animation’ lasts when using the mouse wheel once. This is used only for the [smooth scrolling behavior](ui.iggrid#options:scrollSettings.smoothing).
 				```
 					//Initialize
 					$(".selector").%%WidgetName%%({
@@ -1687,7 +1687,7 @@
 			Use ui.rowKey to get the row key.
 			Use ui.colIndex to get column index of the DOM element.
 			Use ui.colKey to get the column key.
-			Use ui.owner to get reference to %%WidgetName%%.
+			Use ui.owner to get reference to the grid.
 			*/
 			cellClick: "cellClick",
 			/* Event fired when a cell is right clicked.
@@ -1719,7 +1719,7 @@
 			Use ui.colIndex to get column index of the DOM element.
 			Use ui.colKey to get the column key.
 			Use ui.row to get reference to row DOM element.
-			Use ui.owner to get reference to %%WidgetName%%.
+			Use ui.owner to get reference to the grid.
 			*/
 			cellRightClick: "cellRightClick",
 			/* cancel="true" Event fired before data binding takes place.
@@ -1737,7 +1737,7 @@
 			```
 			Return false in order to cancel data binding.
 			Function takes arguments evt and ui.
-			Use ui.owner to get reference to %%WidgetName%%.
+			Use ui.owner to get reference to the grid.
 			Use ui.dataSource to get reference to the igDataSource object.
 			*/
 			dataBinding: "dataBinding",
@@ -1755,7 +1755,7 @@
 				});
 			```
 			Function takes arguments evt and ui.
-			Use ui.owner to get reference to %%WidgetName%%.
+			Use ui.owner to get reference to the grid.
 			Use ui.dataSource to get reference to the igDataSource object.
 			*/
 			dataBound: "dataBound",
@@ -1779,7 +1779,7 @@
 				});
 			```
 			Function takes arguments evt and ui.
-			Use ui.owner to get reference to %%WidgetName%%.
+			Use ui.owner to get reference to the grid.
 			*/
 			rendering: "rendering",
 			/* Event fired after the whole grid widget has been rendered (including headers, footers, etc.).
@@ -1797,7 +1797,7 @@
 				});
 			```
 			Function takes arguments evt and ui.
-			Use ui.owner to get reference to %%WidgetName%%.
+			Use ui.owner to get reference to the grid.
 			*/
 			rendered: "rendered",
 			/* cancel="true" Event fired before the TBODY holding the data records starts its rendering.
@@ -1817,7 +1817,7 @@
 				});
 			```
 			Function takes arguments evt and ui.
-			Use ui.owner to get reference to %%WidgetName%%.
+			Use ui.owner to get reference to the grid.
 			*/
 			dataRendering: "dataRendering",
 			/* Event fired after all of the data records in the grid table body have been rendered.
@@ -1834,7 +1834,7 @@
 				});
 			```
 			Function takes arguments evt and ui.
-			Use ui.owner to get reference to %%WidgetName%%.
+			Use ui.owner to get reference to the grid.
 			*/
 			dataRendered: "dataRendered",
 			/* cancel="true" Event fired before the header starts its rendering.
@@ -1849,7 +1849,7 @@
 				});
 			```
 			Function takes arguments evt and ui.
-			Use ui.owner to get reference to %%WidgetName%%.
+			Use ui.owner to get reference to the grid.
 			*/
 			headerRendering: "headerRendering",
 			/* Event fired after the header has been rendered.
@@ -1865,7 +1865,7 @@
 				});
 			```
 			Function takes arguments evt and ui.
-			Use ui.owner to get reference to %%WidgetName%%.
+			Use ui.owner to get reference to the grid.
 			Use ui.table to get reference to headers table DOM element.
 			*/
 			headerRendered: "headerRendered",
@@ -1881,7 +1881,7 @@
 			```
 			Return false in order to cancel footer rendering.
 			Function takes arguments evt and ui.
-			Use ui.owner to get reference to %%WidgetName%%.
+			Use ui.owner to get reference to the grid.
 			*/
 			footerRendering: "footerRendering",
 			/* Event fired after the footer has been rendered.
@@ -1897,7 +1897,7 @@
 				});
 			```
 			Function takes arguments evt and ui.
-			Use ui.owner to get reference to %%WidgetName%%.
+			Use ui.owner to get reference to the grid.
 			Use ui.table to get reference to footers table DOM element.
 			*/
 			footerRendered: "footerRendered",
@@ -1916,7 +1916,7 @@
 				});
 			```
 			Function takes arguments evt and ui.
-			Use ui.owner to get reference to %%WidgetName%%.
+			Use ui.owner to get reference to the grid.
 			Use ui.columnKey to get column key.
 			Use ui.th to get reference to header cell DOM element.
 			*/
@@ -1938,7 +1938,7 @@
 				});
 			```
 			Function takes arguments evt and ui.
-			Use ui.owner to get reference to %%WidgetName%%.
+			Use ui.owner to get reference to the grid.
 			Use ui.tbody to get reference to grid's table body.
 			*/
 			rowsRendering: "rowsRendering",
@@ -1958,7 +1958,7 @@
 				});
 			```
 			Function takes arguments evt and ui.
-			Use ui.owner to get reference to %%WidgetName%%.
+			Use ui.owner to get reference to the grid.
 			Use ui.tbody to get reference to grid's table body.
 			*/
 			rowsRendered: "rowsRendered",
@@ -1980,7 +1980,7 @@
 				});
 			```
 			Function takes arguments evt and ui.
-			Use ui.owner to get reference to %%WidgetName%%.
+			Use ui.owner to get reference to the grid.
 			Use ui.schema to get reference to data source schema.
 			Use ui.dataSource to get reference to data source.
 			*/
@@ -1999,7 +1999,7 @@
 				});
 			```
 			Function takes arguments evt and ui.
-			Use ui.owner to get reference to %%WidgetName%%.
+			Use ui.owner to get reference to the grid.
 			*/
 			columnsCollectionModified: "columnsCollectionModified",
 			/*
@@ -2007,7 +2007,7 @@
 				such as data binding, paging, sorting, etc.
 				```
 					//Delegate
-					$(document).delegate(".selector", "%%WidgetName%%requesterror', function (evt, ui) {
+					$(document).delegate(".selector", 'iggridrequesterror', function (evt, ui) {
 						//return reference to %%WidgetName%%
 						ui.owner
 						//return error message coming from the server
@@ -2069,7 +2069,7 @@
 			/* S.S. May 23, 2014 - Bug #172064. As of jQuery UI 1.9.0 the widget options are not copied straight up
 			and the options.columns would end up pointing to the prototype.options.columns, therefore adding anything
 			in the array will change igGrid.prototype leading to unexpected behavior. The following is safe as we'll create
-			the array right after we ensure that it won't just end up being a reference to %%WidgetName%%.prototype.
+			the array right after we ensure that it won't just end up being a reference to the grid's prototype.
 			*/
 			var cols;
 			this.options.columns = null;
@@ -3790,7 +3790,7 @@
 			return i;
 		},
 		immediateChildrenWidgets: function () {
-			/* gets all immediate %%WidgetName%% children of the current grid
+			/* gets all immediate children of the current grid
 			```
 				var childrenWidgets = $(".selector").%%WidgetName%%("immediateChildrenWidgets");
 			```
@@ -3806,7 +3806,7 @@
 				});
 		},
 		childrenWidgets: function () {
-			/* gets all %%WidgetName%% children of the current grid, recursively
+			/* gets all children of the current grid, recursively
 			```
 				var allChildrenWidgets = $(".selector").%%WidgetName%%("childrenWidgets");
 			```
@@ -3818,7 +3818,7 @@
 				});
 		},
 		children: function () {
-			/* gets all %%WidgetName%% children's elements of the current grid, recursively
+			/* gets all children's elements of the current grid, recursively
 			```
 				var allChildren = $(".selector").%%WidgetName%%("children");
 			```
@@ -3827,7 +3827,7 @@
 			return this.element.find("tbody > tr > .ui-iggrid-childarea").find(".ui-iggrid-table");
 		},
 		immediateChildren: function () {
-			/* gets all immediate %%WidgetName%% children's elements of the current grid
+			/* gets all immediate children's elements of the current grid
 			```
 				var children = $(".selector").%%WidgetName%%("immediateChildren");
 			```
@@ -5486,7 +5486,7 @@
 
 					if (this.options.fixedHeaders) {
 						setTimeout(function () {
-							//Position the vertical scrollbar so it doesn't overlap with the fixed headers
+						//Position the vertical scrollbar so it doesn't overlap with the fixed headers
 							$(".igscroll-vcontainer", self.container())
 								.css("top", groupbyAreaHeight + self.headersTable().height() + "px");
 						}, 0);

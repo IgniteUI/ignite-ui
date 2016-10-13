@@ -572,7 +572,7 @@
 					features : [
 						{
 							name : "ColumnMoving",
-							dialogWidget: "CustomDialog"
+						dialogWidget: "CustomDialog"
 						}
 					]
 				});
@@ -666,7 +666,7 @@
 					//return the triggered event
 					evt;
 
-					// reference to the %%ParentWidgetName%%ColumnMoving widget.
+					// reference to the %%WidgetName%% widget.
 					args.owner;
 
 					// reference to the grid widget.
@@ -709,7 +709,7 @@
 					//return the triggered event
 					evt;
 
-					// reference to the %%ParentWidgetName%%ColumnMoving widget.
+					// reference to the %%WidgetName%% widget.
 					args.owner;
 
 					// reference to the grid widget.
@@ -752,7 +752,7 @@
 					//return the triggered event
 					evt;
 
-					// reference to the %%ParentWidgetName%%ColumnMoving widget.
+					// reference to the %%WidgetName%% widget.
 					args.owner;
 
 					// reference to the grid widget.
@@ -794,7 +794,7 @@
 					//return the triggered event
 					evt;
 
-					// reference to the %%ParentWidgetName%%ColumnMoving widget.
+					// reference to the %%WidgetName%% widget.
 					args.owner;
 
 					// reference to the grid widget.
@@ -833,7 +833,7 @@
 					//return the triggered event
 					evt;
 
-					// reference to the %%ParentWidgetName%%ColumnMoving widget.
+					// reference to the %%WidgetName%% widget.
 					args.owner;
 
 					// reference to the grid widget.
@@ -863,8 +863,8 @@
 			columnMoved: "columnMoved",
 			/* cancel="true" event fired before the moving dialog is opened.
 			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the %%ParentWidgetName%%ColumnMoving widget.
-			Use ui.owner.grid to get the reference to the %%ParentWidgetName%% widget.
+			Use ui.owner to get the reference to the widget.
+			Use ui.owner.grid to get the reference to the grid widget.
 			Use ui.movingDialogElement to get a reference to the moving dialog element. This is a jQuery object.
 			```
 				//Bind after initialization
@@ -872,7 +872,7 @@
 					//return the triggered event
 					evt;
 
-					// reference to the %%ParentWidgetName%%ColumnMoving widget.
+					// reference to the %%WidgetName%% widget.
 					ui.owner;
 
 					// reference to the grid widget.
@@ -896,8 +896,8 @@
 			movingDialogOpening: "movingDialogOpening",
 			/* event fired after the column chooser is already opened.
 			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the %%ParentWidgetName%%ColumnMoving widget.
-			Use ui.owner.grid to get the reference to the %%ParentWidgetName%% widget.
+			Use ui.owner to get the reference to the ColumnMoving widget.
+			Use ui.owner.grid to get the reference to the grid widget.
 			Use ui.movingDialogElement to get a reference to the moving dialog element. This is a jQuery object.
 			```
 				//Bind after initialization
@@ -905,7 +905,7 @@
 					//return the triggered event
 					evt;
 
-					// reference to the %%ParentWidgetName%%ColumnMoving widget.
+					// reference to the %%WidgetName%% widget.
 					ui.owner;
 
 					// reference to the grid widget.
@@ -929,8 +929,8 @@
 			movingDialogOpened: "movingDialogOpened",
 			/* event fired every time the moving dialog changes its position.
 			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the %%ParentWidgetName%%Moving widget.
-			Use ui.owner.grid to get the reference to the %%ParentWidgetName%% widget.
+			Use ui.owner to get the reference to the ColumnMoving widget.
+			Use ui.owner.grid to get the reference to the grid widget.
 			Use ui.movingDialogElement to get a reference to the moving dialog element. This is a jQuery object.
 			Use ui.originalPosition to get the original position of the moving dialog div as { top, left } object, relative to the page.
 			Use ui.position to get the current position of the moving dialog div as { top, left } object, relative to the page.
@@ -940,7 +940,7 @@
 					//return the triggered event
 					evt;
 
-					// reference to the %%ParentWidgetName%%ColumnMoving widget.
+					// reference to the %%WidgetName%% widget.
 					ui.owner;
 
 					// reference to the grid widget.
@@ -970,8 +970,8 @@
 			movingDialogDragged: "movingDialogDragged",
 			/* cancel="true" event fired before the moving dialog is closed.
 			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the %%WidgetName%% widget.
-			Use ui.owner.grid to get the reference to the %%ParentWidgetName%% widget.
+			Use ui.owner to get the reference to the ColumnMoving widget.
+			Use ui.owner.grid to get the reference to the grid widget.
 			Use ui.movingDialogElement to get a reference to the moving dialog element. This is a jQuery object.
 			```
 				//Bind after initialization
@@ -1003,8 +1003,8 @@
 			movingDialogClosing: "movingDialogClosing",
 			/* event fired after the moving dialog has been closed.
 			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the %%WidgetName%% widget.
-			Use ui.owner.grid to get the reference to the %%ParentWidgetName%% widget.
+			Use ui.owner to get the reference to the ColumnMoving widget.
+			Use ui.owner.grid to get the reference to the grid widget.
 			Use ui.movingDialogElement to get a reference to the moving dialog element. This is a jQuery object.
 			```
 				//Bind after initialization
@@ -1036,8 +1036,8 @@
 			movingDialogClosed: "movingDialogClosed",
 			/* cancel="true" event fired before the contents of the model dialog are rendered.
 			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the %%WidgetName%% widget.
-			Use ui.owner.grid to get the reference to the %%ParentWidgetName%% widget.
+			Use ui.owner to get the reference to the ColumnMoving widget.
+			Use ui.owner.grid to get the reference to the grid widget.
 			Use ui.movingDialog to get a reference to the Moving Dialog element. This is a jQuery object.
 			```
 				//Bind after initialization
@@ -1069,8 +1069,8 @@
 			movingDialogContentsRendering: "movingDialogContentsRendering",
 			/* event fired after the contents of the model dialog are rendered.
 			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the %%WidgetName%% widget.
-			Use ui.owner.grid to get the reference to the %%ParentWidgetName%% widget.
+			Use ui.owner to get the reference to the ColumnMoving widget.
+			Use ui.owner.grid to get the reference to the grid widget.
 			Use ui.movingDialog to get a reference to the Moving Dialog element. This is a jQuery object.
 			```
 				//Bind after initialization
@@ -1102,8 +1102,8 @@
 			movingDialogContentsRendered: "movingDialogContentsRendered",
 			/* event fired when move up button is pressed in the moving dialog
 			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the %%WidgetName%% widget.
-			Use ui.owner.grid to get the reference to the %%ParentWidgetName%% widget.
+			Use ui.owner to get the reference to the ColumnMoving widget.
+			Use ui.owner.grid to get the reference to the grid widget.
 			Use ui.movingDialog to get a reference to the Moving Dialog element. This is a jQuery object.
 			Use ui.columnKey to get the column key of the column that was being moved
 			Use ui.columnIndex to get the column index of the column that was being moved
@@ -1147,8 +1147,8 @@
 			movingDialogMoveUpButtonPressed: "movingDialogMoveUpButtonPressed",
 			/* event fired when move down button is pressed in the moving dialog
 			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the %%WidgetName%% widget.
-			Use ui.owner.grid to get the reference to the %%ParentWidgetName%% widget.
+			Use ui.owner to get the reference to the ColumnMoving widget.
+			Use ui.owner.grid to get the reference to the grid widget.
 			Use ui.movingDialog to get a reference to the Moving Dialog element. This is a jQuery object.
 			Use ui.columnKey to get the column key of the column that was being moved
 			Use ui.columnIndex to get the column index of the column that was being moved
@@ -1192,8 +1192,8 @@
 			movingDialogMoveDownButtonPressed: "movingDialogMoveDownButtonPressed",
 			/* cancel="true" event fired when column moving is initiated through dragging it in the moving dialog
 			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the %%WidgetName%% widget.
-			Use ui.owner.grid to get the reference to the %%ParentWidgetName%% widget.
+			Use ui.owner to get the reference to the ColumnMoving widget.
+			Use ui.owner.grid to get the reference to the grid widget.
 			Use ui.movingDialog to get a reference to the Moving Dialog element. This is a jQuery object.
 			Use ui.columnKey to get the column key of the column that was being moved
 			Use ui.columnIndex to get the column index of the column that was being moved
@@ -1237,8 +1237,8 @@
 			movingDialogDragColumnMoving: "movingDialogDragColumnMoving",
 			/* event fired when column moving is completed through dragging it in the moving dialog
 			The handler function takes arguments evt and ui.
-			Use ui.owner to get the reference to the %%WidgetName%% widget.
-			Use ui.owner.grid to get the reference to the %%ParentWidgetName%% widget.
+			Use ui.owner to get the reference to the ColumnMoving widget.
+			Use ui.owner.grid to get the reference to the grid widget.
 			Use ui.movingDialog to get a reference to the Moving Dialog element. This is a jQuery object.
 			Use ui.columnKey to get the column key of the column that was being moved
 			Use ui.columnIndex to get the column index of the column that was being moved

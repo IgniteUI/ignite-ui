@@ -157,7 +157,7 @@
 			```
 			*/
 			filterDropDownAnimations: "linear",
-		    /* type="number" Animation duration in milliseconds for the [filterDropDownAnimations](ui.%%WidgetNameLowered%%#options:filterDropDownAnimations). 
+			/* type="number" Animation duration in milliseconds for the [filterDropDownAnimations](ui.iggridfiltering#options:filterDropDownAnimations). 
 			```
 			// Initialize
 			$(".selector").%%ParentWidgetName%%({
@@ -419,7 +419,7 @@
 					lastYear type="string"
 					*/
 					condition: null,
-				    /* type="array" An array of strings that determine which [conditions](ui.%%WidgetNameLowered%%#options:columnSettings.condition) to display for this column. 
+					/* type="array" An array of strings that determine which [conditions](ui.iggridfiltering#options:columnSettings.condition) to display for this column. 
 					```
 					//Initialize
 					$(".selector").%%ParentWidgetName%%({
@@ -439,7 +439,7 @@
 					```
 					*/
 					conditionList: [],
-				    /* type="object" Initial filtering expressions - if set they will be applied on initialization together with the preset [condition](ui.%%WidgetNameLowered%%#options:columnSettings.condition). 
+					/* type="object" Initial filtering expressions - if set they will be applied on initialization together with the preset [condition](ui.iggridfiltering#options:columnSettings.condition). 
 					```
 					// Initialize
 					$(".selector").%%ParentWidgetName%%({
@@ -549,7 +549,7 @@
 			```
 			*/
 			filterDelay: 500,
-			/* type="simple|advanced" Default is 'simple' for non-virtualized grids, and 'advanced' when [virtualization](ui.%%ParentWidgetName%%#options:virtualization) is enabled.
+			/* type="simple|advanced" Default is 'simple' for non-virtualized grids, and 'advanced' when [virtualization](ui.iggrid#options:virtualization) is enabled.
 			```
 			// Initialize
 			$(".selector").%%ParentWidgetName%%({
@@ -571,7 +571,7 @@
 				advanced type="string" Allows to configure multiple filters from a dialog - Excel style.
 			*/
 			mode: null,
-			/* type="bool" Defines whether to render editors in advanced [mode](ui.%%WidgetNameLowered%%#options:mode). If false, no editors will be rendered in the advanced [mode](ui.%%WidgetNameLowered%%#options:mode). 
+			/* type="bool" Defines whether to render editors in advanced [mode](ui.iggridfiltering#options:mode). If false, no editors will be rendered in the advanced [mode](ui.iggridfiltering#options:mode). 
 			```
 			// Initialize
 			$(".selector").%%ParentWidgetName%%({
@@ -591,7 +591,7 @@
 			```
 			*/
 			advancedModeEditorsVisible: false,
-			/* type="left|right" Location of the advanced filtering button when [advancedModeEditorsVisible](ui.%%WidgetNameLowered%%#options:advancedModeEditorsVisible) is false (i.e. when the button is rendered in the header).
+			/* type="left|right" Location of the advanced filtering button when [advancedModeEditorsVisible](ui.iggridfiltering#options:advancedModeEditorsVisible) is false (i.e. when the button is rendered in the header).
 				```
 				// Initialize
 				$(".selector").%%ParentWidgetName%%({
@@ -613,7 +613,7 @@
 				right type="string"
 			*/
 			advancedModeHeaderButtonLocation: "left",
-			/* type="string|number" Default filter dialog width (used for Advanced filtering [mode](ui.%%WidgetNameLowered%%#options:mode)).
+			/* type="string|number" Default filter dialog width (used for Advanced filtering [mode](ui.iggridfiltering#options:mode)).
 				```
 				// Initialize
 				$(".selector").%%ParentWidgetName%%({
@@ -635,7 +635,7 @@
 				number type="number" The dialog window width in pixels as a number (370).
 			*/
 			filterDialogWidth: 430,
-			/* type="string|number" default filter dialog height (used for Advanced filtering [mode](ui.%%WidgetNameLowered%%#options:mode)).
+			/* type="string|number" default filter dialog height (used for Advanced filtering [mode](ui.iggridfiltering#options:mode)).
 				```
 				// Initialize
 				$(".selector").%%ParentWidgetName%%({
@@ -1196,7 +1196,7 @@
 			```
 			*/
 			showNullConditions: false,
-			/* type="string" Feature chooser text when filter is shown and filter [mode](ui.%%WidgetNameLowered%%#options:mode) is simple.
+			/* type="string" Feature chooser text when filter is shown and filter [mode](ui.iggridfiltering#options:mode) is simple.
 			```
 			// Initialize
 			$(".selector").%%ParentWidgetName%%({
@@ -1216,7 +1216,7 @@
 			```
 			*/
 			featureChooserText: $.ig.GridFiltering.locale.featureChooserText,
-			/* type="string" Feature chooser text when filter is hidden and filter [mode](ui.%%WidgetNameLowered%%#options:mode) is simple.
+			/* type="string" Feature chooser text when filter is hidden and filter [mode](ui.iggridfiltering#options:mode) is simple.
 			```
 			// Initialize
 			$(".selector").%%ParentWidgetName%%({
@@ -1236,7 +1236,7 @@
 			```
 			*/
 			featureChooserTextHide: $.ig.GridFiltering.locale.featureChooserTextHide,
-			/* type="string" Feature chooser text when filter [mode](ui.%%WidgetNameLowered%%#options:mode) is advanced.
+			/* type="string" Feature chooser text when filter [mode](ui.iggridfiltering#options:mode) is advanced.
 			```
 			// Initialize
 			$(".selector").%%ParentWidgetName%%({
@@ -1453,8 +1453,8 @@
 			/* cancel="true" Event fired before a filtering operation is executed (remote request or local).
 			Return false in order to cancel filtering operation.
 			Function takes arguments evt and ui.
-			Use ui.owner to get reference to %%ParentWidgetName%%Filtering.
-			Use ui.owner.grid to get reference to %%ParentWidgetName%%.
+			Use ui.owner to get reference to GridFiltering.
+			Use ui.owner.grid to get reference to the grid.
 			Use ui.columnIndex to get column index. Applicable only when filtering mode is "simple".
 			Use ui.columnKey to get column key. Applicable only when filtering mode is "simple".
 			Use ui.newExpressions to get filtering expressions. Filtering expressions could be changed in this event handler and after that data binding is applied. In this way the user could control filtering more easily before applying data-binding.
@@ -1465,7 +1465,7 @@
                     ui.columnKey;
                     //return column index
                     ui.columnIndex;
-                    //return reference to %%ParentWidgetName%%Filtering
+                    //return reference to %%WidgetName%%
                     ui.owner;
                     //return reference to %%ParentWidgetName%%
                     ui.owner.grid;
@@ -1487,8 +1487,8 @@
 			dataFiltering: "dataFiltering",
 			/* Event fired after the filtering has been executed and results are rendered.
 			Function takes arguments evt and ui.
-			Use ui.owner to get reference to %%ParentWidgetName%%Filtering.
-			Use ui.owner.grid to get reference to %%ParentWidgetName%%.
+			Use ui.owner to get reference to GridFiltering.
+			Use ui.owner.grid to get reference to igGrid.
 			Use ui.columnIndex to get column index. Applicable only when filtering mode is "simple".
 			Use ui.columnKey to get column key.Applicable only when filtering mode is "simple".
 			Use ui.expressions to get filtered expressions.
@@ -1499,7 +1499,7 @@
                      ui.columnKey;
                      //return column index
                      ui.columnIndex;
-                     //return reference to %%ParentWidgetName%%Filtering
+                     //return reference to %%WidgetName%%
                      ui.owner;
                      //return reference to %%ParentWidgetName%%
                      ui.owner.grid;
@@ -1522,13 +1522,13 @@
 			/* cancel="true" Event fired before the filter dropdown is opened for a specific column.
 			Return false in order to cancel dropdown opening.
 			Function takes arguments evt and ui.
-			Use ui.owner to get reference to %%ParentWidgetName%%Filtering.
-			Use ui.owner.grid to get reference to %%ParentWidgetName%%.
+			Use ui.owner to get reference to GridFiltering.
+			Use ui.owner.grid to get reference to the grid.
 			Use ui.dropDown to get reference to dropdown DOM element.
-            ```
+			            ```
                 //Delegate
                 $(document).delegate(".selector", "%%WidgetNameLowered%%dropdownopening", function (evt, ui) {
-                    //return reference to %%ParentWidgetName%%Filtering
+                    //return reference to %%WidgetName%%
                     ui.owner;
                     //return reference to %%ParentWidgetName%%
                     ui.owner.grid;
@@ -1550,8 +1550,8 @@
 			dropDownOpening: "dropDownOpening",
 			/* Event fired after the filter dropdown is opened for a specific column.
 			Function takes arguments evt and ui.
-			Use ui.owner to get reference to %%ParentWidgetName%%Filtering.
-			Use ui.owner.grid to get reference to %%ParentWidgetName%%.
+			Use ui.owner to get reference to GridFiltering.
+			Use ui.owner.grid to get reference to the grid.
 			Use ui.dropDown to get reference to dropdown DOM element.
             ```
                 //Delegate
@@ -1579,13 +1579,13 @@
 			/* cancel="true" Event fired before the filter dropdown starts closing.
 			Return false in order to cancel dropdown closing.
 			Function takes arguments evt and ui.
-			Use ui.owner to get reference to %%ParentWidgetName%%Filtering.
-			Use ui.owner.grid to get reference to %%ParentWidgetName%%.
+			Use ui.owner to get reference to GridFiltering.
+			Use ui.owner.grid to get reference to the grid.
 			Use ui.dropDown to get reference to dropdown DOM element.
             ```
                 //Delegate
                 $(document).delegate(".selector", "%%WidgetNameLowered%%dropdownclosing", function (evt, ui) {
-                    //return reference to %%ParentWidgetName%%Filtering
+                    //return reference to %%WidgetName%%
                     ui.owner;
                     //return reference to %%ParentWidgetName%%
                     ui.owner.grid;
@@ -1607,13 +1607,13 @@
 			dropDownClosing: "dropDownClosing",
 			/* Event fired after a filter column dropdown is completely closed.
 			Function takes arguments evt and ui.
-			Use ui.owner to get reference to %%ParentWidgetName%%Filtering.
-			Use ui.owner.grid to get reference to %%ParentWidgetName%%.
+			Use ui.owner to get reference to GridFiltering.
+			Use ui.owner.grid to get reference to the grid.
 			Use ui.dropDown to get reference to dropdown DOM element.
             ```
                 //Delegate
                 $(document).delegate(".selector", "%%WidgetNameLowered%%dropdownclosed", function (evt, ui) {
-                    //return reference to %%ParentWidgetName%%Filtering
+                    //return reference to %%WidgetName%%
                     ui.owner;
                     //return reference to %%ParentWidgetName%%
                     ui.owner.grid;
@@ -1636,13 +1636,13 @@
 			/* cancel="true" Event fired before the advanced filtering dialog is opened.
 			Return false in order to cancel filter dialog opening.
 			Function takes arguments evt and ui.
-			Use ui.owner to get reference to %%ParentWidgetName%%Filtering.
-			Use ui.owner.grid to get reference to %%ParentWidgetName%%.
+			Use ui.owner to get reference to GridFiltering.
+			Use ui.owner.grid to get reference to the grid.
 			Use ui.dialog to get reference to filtering dialog DOM element.
             ```
                 //Delegate
                 $(document).delegate(".selector", "%%WidgetNameLowered%%filterdialogopening", function (evt, ui) {
-                    //return reference to %%ParentWidgetName%%Filtering
+                    //return reference to %%WidgetName%%
                     ui.owner;
                     //return reference to %%ParentWidgetName%%
                     ui.owner.grid;
@@ -1664,13 +1664,13 @@
 			filterDialogOpening: "filterDialogOpening",
 			/* Event fired after the advanced filter dialog is already opened.
 			Function takes arguments evt and ui.
-			Use ui.owner to get reference to %%ParentWidgetName%%Filtering.
-			Use ui.owner.grid to get reference to %%ParentWidgetName%%.
+			Use ui.owner to get reference to GridFiltering.
+			Use ui.owner.grid to get reference to the grid.
 			Use ui.dialog to get reference to filtering dialog DOM element.
             ```
                 //Delegate
                 $(document).delegate(".selector", "%%WidgetNameLowered%%filterdialogopened", function (evt, ui) {
-                    //return reference to %%ParentWidgetName%%Filtering
+                    //return reference to %%WidgetName%%
                     ui.owner;
                     //return reference to %%ParentWidgetName%%
                     ui.owner.grid;
@@ -1692,15 +1692,15 @@
 			filterDialogOpened: "filterDialogOpened",
 			/* Event fired every time the advanced filter dialog changes its position.
 			Function takes arguments evt and ui.
-			Use ui.owner to get reference to %%ParentWidgetName%%Filtering.
-			Use ui.owner.grid to get reference to %%ParentWidgetName%%.
+			Use ui.owner to get reference to GridFiltering.
+			Use ui.owner.grid to get reference to the grid.
 			Use ui.dialog to get reference to filtering dialog DOM element.
 			Use ui.originalPosition to get the original position of the groupby dialog div as { top, left } object, relative to the page.
 			Use ui.position to get the current position of the groupby dialog div as { top, left } object, relative to the page.
             ```
                 //Delegate
                 $(document).delegate(".selector", "%%WidgetNameLowered%%filterdialogmoving", function (evt, ui) {
-                    //return reference to %%ParentWidgetName%%Filtering
+                    //return reference to %%WidgetName%%
                     ui.owner;
                     //return reference to %%ParentWidgetName%%
                     ui.owner.grid;
@@ -1723,13 +1723,13 @@
 			/* cancel="true" Event fired before a filter row is added to the advanced filter dialog.
 			Return false in order to cancel filter adding to the advanced filtering dialog.
 			Function takes arguments evt and ui.
-			Use ui.owner to get reference to %%ParentWidgetName%%Filtering.
-			Use ui.owner.grid to get reference to %%ParentWidgetName%%.
+			Use ui.owner to get reference to GridFiltering.
+			Use ui.owner.grid to get reference to the grid.
 			Use ui.filtersTableBody to get reference to filters table body DOM element.
             ```
                 //Delegate
                 $(document).delegate(".selector", "%%WidgetNameLowered%%filterdialogfilteradding", function (evt, ui) {
-                    //return reference to %%ParentWidgetName%%Filtering
+                    //return reference to %%WidgetName%%
                     ui.owner;
                     //return reference to %%ParentWidgetName%%
                     ui.owner.grid;
@@ -1751,13 +1751,13 @@
 			filterDialogFilterAdding: "filterDialogFilterAdding",
 			/* Event fired after a filter row is added to the advanced filter dialog.
 			Function takes arguments evt and ui.
-			Use ui.owner to get reference to %%ParentWidgetName%%Filtering.
-			Use ui.owner.grid to get reference to %%ParentWidgetName%%.
+			Use ui.owner to get reference to GridFiltering.
+			Use ui.owner.grid to get reference to the grid.
 			Use ui.filter to get reference to filters table row DOM element.
             ```
                 //Delegate
                 $(document).delegate(".selector", "%%WidgetNameLowered%%filterdialogfilteradded", function (evt, ui) {
-                    //return reference to %%ParentWidgetName%%Filtering
+                    //return reference to %%WidgetName%%
                     ui.owner;
                     //return reference to %%ParentWidgetName%%
                     ui.owner.grid;
@@ -1780,12 +1780,12 @@
 			/* cancel="true" Event fired before the advanced filter dialog is closed.
 			Return false in order to cancel filtering dialog closing.
 			Function takes arguments evt and ui.
-			Use ui.owner to get reference to %%ParentWidgetName%%Filtering.
-			Use ui.owner.grid to get reference to %%ParentWidgetName%%.
+			Use ui.owner to get reference to GridFiltering.
+			Use ui.owner.grid to get reference to the grid.
             ```
                 //Delegate
                 $(document).delegate(".selector", "%%WidgetNameLowered%%filterdialogclosing", function (evt, ui) {
-                    //return reference to %%ParentWidgetName%%Filtering
+                    //return reference to %%WidgetName%%
                     ui.owner;
                     //return reference to %%ParentWidgetName%%
                     ui.owner.grid;
@@ -1805,12 +1805,12 @@
 			filterDialogClosing: "filterDialogClosing",
 			/* Event fired after the advanced filter dialog has been closed.
 			Function takes arguments evt and ui.
-			Use ui.owner to get reference to %%ParentWidgetName%%Filtering.
-			Use ui.owner.grid to get reference to %%ParentWidgetName%%.
+			Use ui.owner to get reference to GridFiltering.
+			Use ui.owner.grid to get reference to the grid.
             ```
                 //Delegate
                 $(document).delegate(".selector", "%%WidgetNameLowered%%filterdialogclosed", function (evt, ui) {
-                    //return reference to %%ParentWidgetName%%Filtering
+                    //return reference to %%WidgetName%%
                     ui.owner;
                     //return reference to %%ParentWidgetName%%
                     ui.owner.grid;
@@ -1831,13 +1831,13 @@
 			/* cancel="true" Event fired before the contents of the advanced filter dialog are rendered.
 			Return false in order to cancel filtering dialog rendering.
 			Function takes arguments evt and ui.
-			Use ui.owner to get reference to %%ParentWidgetName%%Filtering.
-			Use ui.owner.grid to get reference to %%ParentWidgetName%%.
+			Use ui.owner to get reference to GridFiltering.
+			Use ui.owner.grid to get reference to the grid.
 			Use ui.dialogElement to get reference to filtering dialog DOM element.
             ```
                 //Delegate
                 $(document).delegate(".selector", "%%WidgetNameLowered%%filterdialogcontentsrendering", function (evt, ui) {
-                    //return reference to %%ParentWidgetName%%Filtering
+                    //return reference to %%WidgetName%%
                     ui.owner;
                     //return reference to %%ParentWidgetName%%
                     ui.owner.grid;
@@ -1859,13 +1859,13 @@
 			filterDialogContentsRendering: "filterDialogContentsRendering",
 			/* Event fired after the contents of the advanced filter dialog are rendered.
 			Function takes arguments evt and ui.
-			Use ui.owner to get reference to %%ParentWidgetName%%Filtering.
-			Use ui.owner.grid to get reference to %%ParentWidgetName%%.
+			Use ui.owner to get reference to GridFiltering.
+			Use ui.owner.grid to get reference to the grid.
 			Use ui.dialogElement to get reference to filtering dialog DOM element.
             ```
                 //Delegate
                 $(document).delegate(".selector", "%%WidgetNameLowered%%filterdialogcontentsrendered", function (evt, ui) {
-                    //return reference to %%ParentWidgetName%%Filtering
+                    //return reference to %%WidgetName%%
                     ui.owner;
                     //return reference to %%ParentWidgetName%%
                     ui.owner.grid;
@@ -1887,13 +1887,13 @@
 			filterDialogContentsRendered: "filterDialogContentsRendered",
 			/* Event fired when the OK button in the advanced filter dialog is pressed.
 			Function takes arguments evt and ui.
-			Use ui.owner to get reference to %%ParentWidgetName%%Filtering.
-			Use ui.owner.grid to get reference to %%ParentWidgetName%%.
-			Use ui.dialog to get reference to filtering dialog DOM element.	
+			Use ui.owner to get reference to GridFiltering.
+			Use ui.owner.grid to get reference to the grid.
+			Use ui.dialog to get reference to filtering dialog DOM element.
             ```
                 //Delegate
                 $(document).delegate(".selector", "%%WidgetNameLowered%%filterdialogfiltering", function (evt, ui) {
-                    //return reference to %%ParentWidgetName%%Filtering
+                    //return reference to %%WidgetName%%
                     ui.owner;
                     //return reference to %%ParentWidgetName%%
                     ui.owner.grid;
@@ -1911,7 +1911,7 @@
                     ]
                 });
             ```
-            */
+			*/
 			filterDialogFiltering: "filterDialogFiltering"
 		},
 		/*jscs:enable*/
@@ -2626,7 +2626,7 @@
 		},
 		/* M.H. 30 March 2012 Fix for bug #106217 */
 		toggleFilterRowByFeatureChooser: function (event) {
-			/* toggle filter row when mode is simple or [advancedModeEditorsVisible](ui.%%WidgetNameLowered%%#options:advancedModeEditorsVisible) is true. Otherwise show/hide advanced dialog.
+			/* toggle filter row when mode is simple or [advancedModeEditorsVisible](ui.iggridfiltering#options:advancedModeEditorsVisible) is true. Otherwise show/hide advanced dialog.
 				```
 				$(".buttonSelector").igButton({
 					labelText: $(".buttonSelector").val(),
