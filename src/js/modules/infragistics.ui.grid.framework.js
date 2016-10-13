@@ -495,13 +495,179 @@
 					```
 					*/
 					unbound: false,
-					/* type="object" Options used to configure collapsible column [groups](ui.%%WidgetName%%#options:columns.group). */
+				    /* type="object" Options used to configure collapsible column [groups](ui.%%WidgetName%%#options:columns.group).
+                    ```
+                        //Initialize
+                        $(".selector").%%WidgetName%%({
+                            columns: [
+                                {
+                                    headerText: "Company Information",
+                                    group: [
+                                        {
+                                            headerText: "Company Name", key: "CompanyName", dataType: "string", width: "150px",
+                                            groupOptions: {
+                                                hidden: "parentcollapsed"
+                                            }
+                                        },
+                                        {
+                                            headerText: "Contact Name", key: "ContactName", dataType: "string", width: "150px",
+                                            groupOptions: {
+                                                hidden: "parentcollapsed"
+                                            }
+                                        },
+                                        { headerText: "Contact Title", key: "ContactTitle", dataType: "string", width: "150px" }
+                                    ],
+                                    groupOptions: {
+                                        expanded: false,
+                                        allowGroupCollapsing: true
+                                    },
+                                    key: "companyInfo"
+                                }
+                            ],
+                            features: [
+                                {
+                                    name: "MultiColumnHeaders"
+                                }
+                            ],
+                            width: "500px"
+                        });
+                        
+                        //Get
+                        var columns = $(".selector").%%WidgetName%%MultiColumnHeaders("getMultiColumnHeaders");
+                        var groupOptions = columns[0].groupOptions;
+                    ```
+                    */
 					groupOptions: {
-						/* type="bool" Sets whether the group is expanded or collapsed. Applied only if the allowGroupCollapsing is set to true. */
+					    /* type="bool" Sets whether the group is expanded or collapsed. Applied only if the allowGroupCollapsing is set to true.
+                        ```
+                            //Initialize
+                            $(".selector").%%WidgetName%%({
+                                columns: [
+                                    {
+                                        headerText: "Company Information",
+                                        group: [
+                                            {
+                                                headerText: "Company Name", key: "CompanyName", dataType: "string", width: "150px",
+                                                groupOptions: {
+                                                    hidden: "parentcollapsed"
+                                                }
+                                            },
+                                            {
+                                                headerText: "Contact Name", key: "ContactName", dataType: "string", width: "150px",
+                                                groupOptions: {
+                                                    hidden: "parentcollapsed"
+                                                }
+                                            },
+                                            { headerText: "Contact Title", key: "ContactTitle", dataType: "string", width: "150px" }
+                                        ],
+                                        groupOptions: {
+                                            expanded: false,
+                                            allowGroupCollapsing: true
+                                        },
+                                        key: "companyInfo"
+                                    }
+                                ],
+                                features: [
+                                    {
+                                        name: "MultiColumnHeaders"
+                                    }
+                                ],
+                                width: "500px"
+                            });
+            
+                            //Get
+                            var columns = $(".selector").%%WidgetName%%MultiColumnHeaders("getMultiColumnHeaders");
+                            var groupOptions = columns[0].groupOptions;
+                            var expanded = groupOptions.expanded;
+                        ```
+                        */
 						expanded: true,
-						/* type="bool" Sets whether expansion indicators are visible in the group header. */
+					    /* type="bool" Sets whether expansion indicators are visible in the group header.
+                        ```
+                            //Initialize
+                            $(".selector").%%WidgetName%%({
+                                columns: [
+                                    {
+                                        headerText: "Company Information",
+                                        group: [
+                                            {
+                                                headerText: "Company Name", key: "CompanyName", dataType: "string", width: "150px",
+                                                groupOptions: {
+                                                    hidden: "parentcollapsed"
+                                                }
+                                            },
+                                            {
+                                                headerText: "Contact Name", key: "ContactName", dataType: "string", width: "150px",
+                                                groupOptions: {
+                                                    hidden: "parentcollapsed"
+                                                }
+                                            },
+                                            { headerText: "Contact Title", key: "ContactTitle", dataType: "string", width: "150px" }
+                                        ],
+                                        groupOptions: {
+                                            expanded: false,
+                                            allowGroupCollapsing: true
+                                        },
+                                        key: "companyInfo"
+                                    }
+                                ],
+                                features: [
+                                    {
+                                        name: "MultiColumnHeaders"
+                                    }
+                                ],
+                                width: "500px"
+                            });
+            
+                            //Get
+                            var columns = $(".selector").%%WidgetName%%MultiColumnHeaders("getMultiColumnHeaders");
+                            var groupOptions = columns[0].groupOptions;
+                            var allowGroupCollapsing = groupOptions.allowGroupCollapsing;
+                        ```
+                        */
 						allowGroupCollapsing: false,
-						/* type="never|always|parentcollapsed|parentexpanded" Sets when should the group be hidden. Applied only if the allowGroupCollapsing is set to true.
+					    /* type="never|always|parentcollapsed|parentexpanded" Sets when should the group be hidden. Applied only if the allowGroupCollapsing is set to true.
+                        ```
+                            //Initialize
+                            $(".selector").%%WidgetName%%({
+                                columns: [
+                                    {
+                                        headerText: "Company Information",
+                                        group: [
+                                            {
+                                                headerText: "Company Name", key: "CompanyName", dataType: "string", width: "150px",
+                                                groupOptions: {
+                                                    hidden: "parentcollapsed"
+                                                }
+                                            },
+                                            {
+                                                headerText: "Contact Name", key: "ContactName", dataType: "string", width: "150px",
+                                                groupOptions: {
+                                                    hidden: "parentcollapsed"
+                                                }
+                                            },
+                                            { headerText: "Contact Title", key: "ContactTitle", dataType: "string", width: "150px" }
+                                        ],
+                                        groupOptions: {
+                                            expanded: false,
+                                            allowGroupCollapsing: true
+                                        },
+                                        key: "companyInfo"
+                                    }
+                                ],
+                                features: [
+                                    {
+                                        name: "MultiColumnHeaders"
+                                    }
+                                ],
+                                width: "500px"
+                            });
+            
+                            //Get
+                            var columns = $(".selector").%%WidgetName%%MultiColumnHeaders("getMultiColumnHeaders");
+                            var groupOptions = columns[0].group[0].groupOptions;
+                            var hidden = groupOptions.hidden;
+                        ```
 							never type="string" never hide the group
 							always type="string" always hide the group
 							parentcollapsed type="string" hide the group when its parent group is collapsed
