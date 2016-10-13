@@ -1022,7 +1022,9 @@
 				allColumnsHaveWidth,
 				noCancel,
 				containerWidth,
-				isResized = true;
+				isResized = true,
+				columnWithAllowedResizing,
+				currColSettings;
 			/* in case of resizing column that has been autoadjusted(it has been last visible column and its "original" width is cached) */
 			delete visibleColumns[ columnIndex ].oWidth;
 			if (hasFixedCols) {
@@ -1057,9 +1059,16 @@
 			headerColumns = headersTable.find("> colgroup > col").not("[data-skip=true]");
 			columnSettings = this.options.columnSettings;
 			columnsLength = headerColumns.length;
+			columnWithAllowedResizing = headerColumns.length;
 			headerColStyleWidth = headerColumns[ visibleIndex ].style.width;
 			hasPercentageWidth = /%$/.test(headerColStyleWidth);
 			/* M.H. 19 Nov 2014 Fix for bug #185367: When user extends a column by draging, other columns are shrunk and collapsed regardress of the minimumWidth settings. */
+
+			$(headerColumns).each(function (ind) {
+				if (!columnSettings[ ind ].allowResizing) {
+					columnWithAllowedResizing--;
+				}
+			});
 			if (headerColStyleWidth === "") {
 				hasPercentageWidth = true;
 				headerColumns.each(function (ind, col) {
@@ -1178,11 +1187,16 @@
 						((shrinkColumns && widthToDistribute < -0.05) ||
 						(!shrinkColumns && widthToDistribute > 0.05))) {
 					/* calculate how much each column should receive */
-					widthPerColumn = widthToDistribute / (columnsLength - 1);
+					widthPerColumn = widthToDistribute / (columnWithAllowedResizing - 1);
 
 					for (i = startIndex; i < columnsLength; i++) {
 						/* ignore the resizedColumn and ready columns */
 						if (i !== columnIndex && !readyColumns[ i ]) {
+							currColSettings = this._findColumnSettingsByKey(this.grid._visibleColumns()[ i ].key);
+							if (!currColSettings.allowResizing) {
+								readyColumnsCount++;
+								continue;
+							}
 
 							/* taking into account the fact that due to rounding we may have less to distribute then the average per column */
 							if (shrinkColumns) {
@@ -1193,7 +1207,7 @@
 
 							actualColumnWidths[ i ] += widthUsed;
 
-							range = this._getRange(columnSettings[ i ]);
+							range = this._getRange(currColSettings);
 							coercedWidth = this._coerceRange(range, actualColumnWidths[ i ]);
 
 							/* as we are dealing with floating point values we should chech for equility within an Epsilon region */
