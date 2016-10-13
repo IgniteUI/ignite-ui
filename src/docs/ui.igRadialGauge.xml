@@ -785,15 +785,15 @@
     <option name="pixelScalingRatio" type="number" defValue="0">
       <codeSamples><![CDATA[ 
 // Initialize
-$(".selector").igLinearGauge({
+$(".selector").igRadialGauge({
     pixelScalingRatio: 2
 });
  
 // Get
-var pixelScalingRatio = $(".selector").igLinearGauge("option", "pixelScalingRatio");
+var pixelScalingRatio = $(".selector").igRadialGauge("option", "pixelScalingRatio");
 
 // Set
-$(".selector").igLinearGauge("option", "pixelScalingRatio", 2);
+$(".selector").igRadialGauge("option", "pixelScalingRatio", 2);
 	  ]]></codeSamples>
     </option>
     <option name="radiusMultiplier" type="number" defValue="1">
