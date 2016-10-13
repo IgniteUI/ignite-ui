@@ -599,7 +599,7 @@
 		]]></codeSamples>
     </option>
     <option name="groupByUrlKey" type="string" defValue="null">
-      <description>groupBy 式が URL 中でどのようにエンコードされるかを指定する URL パラメーター名。グリッドが OData サービスにバインドされる場合、並べ替えパレメーターの OData ルールが使用されます。たとえば、?groupby(col1)=asc。</description>
+      <description>groupBy 式が URL 中でどのようにエンコードされるかを指定する URL パラメーター名。グリッドが OData サービスにバインドされる場合、並べ替えパラメーターの OData ルールが使用されます。たとえば、?groupby(col1)=asc。</description>
       <codeSamples><![CDATA[ 
       //Initialize
       $(".selector").igGrid({
@@ -619,7 +619,7 @@
       ]]></codeSamples>
     </option>
     <option name="groupByUrlKeyAscValue" type="string" defValue="null">
-      <description>昇順のグループ化用の URL パラメーター値です。グリッドが OData サービスにバインドされる場合、並べ替えパレメーターの OData ルールが使用されます。たとえば、?groupBy(col1)=asc。</description>
+      <description>昇順のグループ化用の URL パラメーター値です。グリッドが OData サービスにバインドされる場合、並べ替えパラメーターの OData ルールが使用されます。たとえば、?groupBy(col1)=asc。</description>
       <codeSamples><![CDATA[ 
       //Initialize
       $(".selector").igGrid({
@@ -640,7 +640,7 @@
       ]]></codeSamples>
     </option>
     <option name="groupByUrlKeyDescValue" type="string" defValue="null">
-      <description>降順のグループ化用の URL パラメーター値です。グリッドが OData サービスにバインドされる場合、並べ替えパレメーターの OData ルールが使用されます。例: ?groupBy(col1)=desc。</description>
+      <description>降順のグループ化用の URL パラメーター値です。グリッドが OData サービスにバインドされる場合、並べ替えパラメーターの OData ルールが使用されます。例: ?groupBy(col1)=desc。</description>
       <codeSamples><![CDATA[ 
        //Initialize
       $(".selector").igGrid({
@@ -983,7 +983,7 @@
       ]]></codeSamples>
     </option>
     <option name="modalDialogDropDownAreaWidth" type="number" defValue="null">
-      <description>グループ化ダイアログでレイアウト ドロップダウンの高さを指定します。</description>
+      <description>グループ化ダイアログでレイアウト ドロップダウンの幅を指定します。</description>
       <codeSamples><![CDATA[ 
             //Initialize
 		    $(".selector").igGrid({
