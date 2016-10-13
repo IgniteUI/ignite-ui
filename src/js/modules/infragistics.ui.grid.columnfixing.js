@@ -3692,18 +3692,17 @@ this._updateGridWidth();
 				/* if defaultColumnWidth is set we should not check for each of the column widths */
 				if (dW) {
 					if ($.type(dW) === "string" && dW.indexOf("%") > 0) {
-					throw new Error($.ig.ColumnFixing.locale.defaultColumnWidthInPercentageNotSupported);
+						throw new Error($.ig.ColumnFixing.locale.defaultColumnWidthInPercentageNotSupported);
+					}
 				}
-				} else {
-					$.each(cols, function (ind, col) {
+				$.each(cols, function (ind, col) {
 					var w = col.width;
-					if (!w || ($.type(w) === "string" && w.indexOf("%") > 0)) {
+					if ((!w && !dW) || ($.type(w) === "string" && w.indexOf("%") > 0)) {
 						throw new Error(
 							$.ig.ColumnFixing.locale.columnsWidthShouldBeSetInPixels.replace("{key}",
 							col.key));
 					}
 				});
-			}
 				/*M.K. 1/9/2015 187174: Errors should be thrown when the grid is initialized with unsupported configurations */
 				$.each(cols, function (ind, col) {
 					if (col.unbound) {
