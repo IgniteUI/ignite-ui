@@ -7,9 +7,48 @@
 <p>For details on how to reference the required scripts and themes for the igPieChart control read, <a href="http://www.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Using JavaScript Resources in Ignite UI</a> and <a href="http://www.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Styling and Theming Ignite UI</a>.</p>
 	]]></description>
     <screenshot src="images/igCategoryChart.png" />
-    <codeSamples><![CDATA[  ]]></codeSamples>
+    <codeSamples>
+      <![CDATA[ 
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ignite UI igCategoryChart</title>
+    <!-- Infragistics Combined CSS -->
+    <link href="css/themes/infragistics/infragistics.theme.css" rel="stylesheet" type="text/css" />
+    <link href="css/structure/infragistics.css" rel="stylesheet" type="text/css" />
+    <!-- jQuery Core -->
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <!-- jQuery UI -->
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <!-- Infragistics Combined Scripts -->
+    <script src="js/infragistics.core.js" type="text/javascript"></script>
+    <script src="js/infragistics.dv.js" type="text/javascript"></script>
+	
+	<script type="text/javascript">
+		$(function () {
+			var tabularData = [
+				{ "Label": "1995", "Brazil": 161, "Indonesia": 197, "United States": 266, "India": 920, "China": 1297 },
+				{ "Label": "2005", "Brazil": 186, "Indonesia": 229, "United States": 295, "India": 1090, "China": 1216 },
+				{ "Label": "2015", "Brazil": 204, "Indonesia": 256, "United States": 322, "India": 1251, "China": 1361 },
+				{ "Label": "2025", "Brazil": 218, "Indonesia": 277, "United States": 351, "India": 1396, "China": 1394 }];
+			tabularData.__dataIntents = new Array();
+			tabularData.__dataIntents["Brazil"] = ["DontPlot"];
+
+			$("#chart").igCategoryChart({
+				dataSource: tabularData
+			});
+        });
+	</script>
+</head>
+<body>
+    <div id="chart"></div>
+</body>
+</html>
+    ]]></codeSamples>
     <relatedSamples>
       <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
+      <link title="Data Binding" src="http://www.igniteui.com/category-chart/databinding" />
+      <link title="Chart Types" src="http://www.igniteui.com/category-chart/charttypes" />
     </relatedSamples>
     <relatedTopics>
       <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
@@ -1307,7 +1346,18 @@ $(".selector").igCategoryChart("option", "xAxisLabelTextColor", "blue");
 	  ]]></codeSamples>
     </option>
     <option name="xAxisLabelTextStyle" type="object" defValue="null">
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	xAxisLabelTextStyle: "16pt Verdona"
+});
+        
+// Get
+var textStyle = $(".selector").igCategoryChart("option", "xAxisLabelTextStyle");
+        
+// Set
+$(".selector").igCategoryChart("option", "xAxisLabelTextStyle", "16pt Verdona");
+	  ]]></codeSamples>
     </option>
     <option name="xAxisLabelTopMargin" type="number" defValue="0">
       <codeSamples><![CDATA[ 
@@ -1725,7 +1775,7 @@ $(".selector").igCategoryChart({
 });
    
 // Get
-var textStyle = $(".selector").igCategoryChart("option", "xAxisTitleTopMargin");
+var margin = $(".selector").igCategoryChart("option", "xAxisTitleTopMargin");
    
 // Set
 $(".selector").igCategoryChart("option", "xAxisTitleTopMargin", 10);
@@ -1925,7 +1975,18 @@ $(".selector").igCategoryChart("option", "yAxisLabelTextColor", "blue");
 	  ]]></codeSamples>
     </option>
     <option name="yAxisLabelTextStyle" type="object" defValue="null">
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	yAxisLabelTextStyle: "16pt Verdona"
+});
+        
+// Get
+var textStyle = $(".selector").igCategoryChart("option", "yAxisLabelTextStyle");
+        
+// Set
+$(".selector").igCategoryChart("option", "yAxisLabelTextStyle", "16pt Verdona");
+	  ]]></codeSamples>
     </option>
     <option name="yAxisLabelTopMargin" type="number" defValue="0">
       <codeSamples><![CDATA[ 
@@ -1997,7 +2058,18 @@ $(".selector").igCategoryChart("option", "yAxisLabelVisibility", "visible");
     </option>
     <option name="yAxisLogarithmBase" type="number" defValue="10">
       <description>The base value to use in the log function when mapping the position of data items along the Y-axis.<![CDATA[<br/>]]>	This property is effective only when YAxisIsLogarithmic is true.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	yAxisLogarithmBase: 10
+});
+   
+// Get
+var logBase = $(".selector").igCategoryChart("option", "yAxisLogarithmBase");
+   
+// Set
+$(".selector").igCategoryChart("option", "yAxisLogarithmBase", 10);
+	  ]]></codeSamples>
     </option>
     <option name="yAxisMajorStroke" type="string" defValue="null">
       <description>The color to apply to major gridlines along the Y-axis.</description>
@@ -2031,11 +2103,33 @@ $(".selector").igCategoryChart("option", "yAxisMajorStrokeThickness", 5);
     </option>
     <option name="yAxisMaximumValue" type="number" defValue="0">
       <description>The data value corresponding to the top position on the Y-axis.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	yAxisMaximumValue: 100
+});
+   
+// Get
+var maxValue = $(".selector").igCategoryChart("option", "yAxisMaximumValue");
+   
+// Set
+$(".selector").igCategoryChart("option", "yAxisMaximumValue", 100);
+	  ]]></codeSamples>
     </option>
     <option name="yAxisMinimumValue" type="number" defValue="0">
       <description>The data value corresponding to the bottom position on the Y-axis.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igCategoryChart({
+	yAxisMinimumValue: 0
+});
+   
+// Get
+var minValue = $(".selector").igCategoryChart("option", "yAxisMinimumValue");
+   
+// Set
+$(".selector").igCategoryChart("option", "yAxisMinimumValue", 0);
+	  ]]></codeSamples>
     </option>
     <option name="yAxisMinorInterval" type="number" defValue="0">
       <description>Gets or sets the frequency of displayed minor lines along the Y-axis.</description>
@@ -2340,7 +2434,7 @@ $(".selector").igCategoryChart({
 });
    
 // Get
-var textStyle = $(".selector").igCategoryChart("option", "yAxisTitleTopMargin");
+var margin = $(".selector").igCategoryChart("option", "yAxisTitleTopMargin");
    
 // Set
 $(".selector").igCategoryChart("option", "yAxisTitleTopMargin", 10);
