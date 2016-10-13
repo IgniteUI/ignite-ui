@@ -8,7 +8,7 @@
         For details on how to reference the required scripts and themes for the igPieChart control read, 
         <a href="http://www.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Using JavaScript Resources in Ignite UI</a> and <a href="http://www.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Styling and Theming Ignite UI</a>.<p></p>
       ]]></description>
-    <screenshot src="images/igPieChart.jpg" />
+    <screenshot src="images/igPieChart.png" />
     <codeSamples><![CDATA[
 <!doctype html>
 <html>
