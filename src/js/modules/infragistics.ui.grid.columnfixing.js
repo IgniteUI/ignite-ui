@@ -1390,7 +1390,7 @@
 		checkFixingAllowed: function (columns) {
 			/* Checks whether column fixing is allowed for the specified columns. It should not be allowed if there is only one visible column in the unfixed area.
 			```
-				$(".selector").%%WidgetName%%("checkFixingAllowed", [0]);
+				$(".selector").%%WidgetName%%("checkFixingAllowed", columns[0]);
 			```
 			paramType="array" Array of columns and/or column identifiers - could be column indexes, column keys, column object or mixed.
 			returnType="bool" Returns whether column fixing can be performed for the specified columns.
@@ -1409,7 +1409,7 @@
 		checkUnfixingAllowed: function (columns) {
 			/* Checks whether unfixing is allowed for the specified columns. It should not be allowed if there is only one visible column in the fixed area.
 			```
-				$(".selector").%%WidgetName%%("checkUnfixingAllowed", [0]);
+				$(".selector").%%WidgetName%%("checkUnfixingAllowed", columns[0]);
 			```
 			paramType="array" Array of columns and/or column identifiers - could be column indexes, column keys, column object or mixed.
 			returnType="bool" Returns whether column unfixing can be performed for the specified columns.

@@ -65,7 +65,7 @@
 			*/
 			columnSettings: [
 				{
-					/* type="string" Column key. this is a required property in every column setting if columnIndex is not set.
+					/* type="string" Column key. This is a required property in every column setting if columnIndex is not set.
 					```
 						//Initialize
 						$(".selector").%%ParentWidgetName%%({

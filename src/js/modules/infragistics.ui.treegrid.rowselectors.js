@@ -44,7 +44,7 @@
 	$.widget("ui.igTreeGridRowSelectors", $.ui.igGridRowSelectors, {
 	    /* parentWidgetName="igTreeGrid"*/
 		options: {
-			/* type="sequential|hierarchical" determines row numbering format.
+			/* type="sequential|hierarchical" Determines row numbering format.
 			```
 				//Initialize
 				$(".selector").igTreeGrid({
