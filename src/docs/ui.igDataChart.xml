@@ -2,7 +2,7 @@
 <widget name="ui.igDataChart" version="16.2.20162.105">
   <overview>
     <description><![CDATA[
-                <p>The igDataChart control is a HTML 5 jQuery chart based on the <a href="http://www.infragistics.com/products/silverlight/data-chart/">Infragistics Silverlight Data Visualization xamDataChart™</a> control. Further information regarding the classes, options, events, methods and themes of this API are available under the associated tabs above.</p>
+                <p>The igDataChart control is a HTML 5 jQuery chart. Further information regarding the classes, options, events, methods and themes of this API are available under the associated tabs above.</p>
             
         <p>The following code snippet demonstrates how to initialize the igDataChart control.</p>
         For details on how to reference the required scripts and themes for the igDataChart control read, 
@@ -28,40 +28,54 @@
     <script type="text/javascript">
         $(function () {
             var data = [
-                  { "DateString": "1/1/2010", "Open": 1000, "High": 1019.75, "Low": 967.75, "Close": 995 },
-                  { "DateString": "1/2/2010", "Open": 995, "High": 1016.75, "Low": 975, "Close": 1004 },
-                  { "DateString": "1/3/2010", "Open": 925.5, "High": 1000.25, "Low": 912.75, "Close": 999.25 },
-                  { "DateString": "1/4/2010", "Open": 940.25, "High": 1040.25, "Low": 920.75, "Close": 975.25 },
-                  { "DateString": "1/5/2010", "Open": 1020.5, "High": 1060.25, "Low": 999.75, "Close": 1050.25 }
-              ];
-
+                 { "CountryName": "China", "Pop1995": 1216, "Pop2005": 1297, "Pop2015": 1361, "Pop2025": 1394 },
+                 { "CountryName": "India", "Pop1995": 920, "Pop2005": 1090, "Pop2015": 1251, "Pop2025": 1396 },
+                 { "CountryName": "United States", "Pop1995": 266, "Pop2005": 295, "Pop2015": 322, "Pop2025": 351 },
+                 { "CountryName": "Indonesia", "Pop1995": 197, "Pop2005": 229, "Pop2015": 256, "Pop2025": 277 },
+                 { "CountryName": "Brazil", "Pop1995": 161, "Pop2005": 186, "Pop2015": 204, "Pop2025": 218 }
+            ];
+ 
             $("#chart").igDataChart({
                 width: "700px",
                 height: "400px",
+
                 axes: [{
                     name: "xAxis",
                     type: "categoryX",
                     dataSource: data,
-                    label: "Label",
-                    labelVisibility: "collapsed"
+                    label: "CountryName",
                 }, {
                     name: "yAxis",
                     type: "numericY",
-                    labelVisibility: "visible"
                 }],
                 series: [{
-                    name: "series",
+                    name: "pop1995",
                     dataSource: data,
-                    title: "Price Series",
-                    type: "financial",
+                    valueMemberPath: "Pop1995",
+                    type: "column",
+                    xAxis: "xAxis",
+                    yAxis: "yAxis"
+                }, {
+                    name: "pop2005",
+                    dataSource: data,
+                    valueMemberPath: "Pop2005",
+                    type: "column",
                     xAxis: "xAxis",
                     yAxis: "yAxis",
-                    openMemberPath: "Open",
-                    highMemberPath: "High",
-                    lowMemberPath: "Low",
-                    closeMemberPath: "Close",
-                    trendLineBrush: "rgba(68, 172, 214, .8)",
-                    trendLineType: "exponentialAverage"
+                }, {
+                    name: "pop2015",
+                    dataSource: data,
+                    valueMemberPath: "Pop2015",
+                    type: "column",
+                    xAxis: "xAxis",
+                    yAxis: "yAxis",
+                }, {
+                    name: "pop2025",
+                    dataSource: data,
+                    valueMemberPath: "Pop2025",
+                    type: "column",
+                    xAxis: "xAxis",
+                    yAxis: "yAxis",
                 }]
             });
         });
