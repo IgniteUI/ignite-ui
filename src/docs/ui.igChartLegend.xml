@@ -25,50 +25,67 @@
     <script src="js/infragistics.core.js" type="text/javascript"></script>
 	  <script src="js/infragistics.dv.js" type="text/javascript"></script>
 
+    <script type="text/javascript" src="http://www.igniteui.com/data-files/world-energy-production.js"></script>
     <script type="text/javascript">
         $(function () {
-            var data = [
-                  { "DateString": "1/2/2010", "Open": 1000, "High": 1019.75, "Low": 967.75, "Close": 995 },
-                  { "DateString": "1/2/2010", "Open": 995, "High": 1016.75, "Low": 975, "Close": 1004 },
-                  { "DateString": "1/2/2010", "Open": 925.5, "High": 1000.25, "Low": 912.75, "Close": 999.25 },
-                  { "DateString": "1/2/2010", "Open": 940.25, "High": 1040.25, "Low": 920.75, "Close": 975.25 },
-                  { "DateString": "1/2/2010", "Open": 1020.5, "High": 1060.25, "Low": 999.75, "Close": 1050.25 }
-              ];
-
             $("#chart").igDataChart({
                 width: "500px",
-                height: "250px",
-                dataSource: data,
+                height: "500px",
+                dataSource: lastFiveYears,
+                title: "Energy Production Per Country",
+                subtitle: "The top five Total Primary Energy producers",
+                legend: { element: "legend" },
                 axes: [{
                     name: "xAxis",
                     type: "categoryX",
-                    label: "Label",
-                    labelVisibility: "collapsed"
+                    label: "Year",
+                    title: "Year"
                 }, {
                     name: "yAxis",
                     type: "numericY",
-                    labelVisibility: "collapsed"
+                    title: "Quadrillion Btu"
                 }],
                 series: [{
                     name: "series",
-                    dataSource: data,
-                    title: "Price Series",
-                    type: "financial",
+                    dataSource: lastFiveYears,
+                    title: "Canada",
+                    type: "column",
                     xAxis: "xAxis",
                     yAxis: "yAxis",
-                    openMemberPath: "Open",
-                    highMemberPath: "High",
-                    lowMemberPath: "Low",
-                    closeMemberPath: "Close",
-                    trendLineBrush: "rgba(68, 172, 214, .8)",
-                    trendLineType: "exponentialAverage",
-                    legend: {
-                        element: "legend"
-                    }
-                }],
-                horizontalZoomable: true,
-                verticalZoomable: true,
-                windowResponse: "immediate"
+                    valueMemberPath: "Canada",
+                }, {
+                    name: "series2",
+                    dataSource: lastFiveYears,
+                    title: "Saudi Arabia",
+                    type: "column",
+                    xAxis: "xAxis",
+                    yAxis: "yAxis",
+                    valueMemberPath: "SaudiArabia",
+                }, {
+                    name: "series3",
+                    dataSource: lastFiveYears,
+                    title: "Russia",
+                    type: "column",
+                    xAxis: "xAxis",
+                    yAxis: "yAxis",
+                    valueMemberPath: "Russia",
+                }, {
+                    name: "series4",
+                    dataSource: lastFiveYears,
+                    title: "United States",
+                    type: "column",
+                    xAxis: "xAxis",
+                    yAxis: "yAxis",
+                    valueMemberPath: "UnitedStates",
+                }, {
+                    name: "series5",
+                    dataSource: lastFiveYears,
+                    title: "China",
+                    type: "column",
+                    xAxis: "xAxis",
+                    yAxis: "yAxis",
+                    valueMemberPath: "China",
+                }]
             });
         });
     </script>
