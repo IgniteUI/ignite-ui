@@ -531,7 +531,7 @@
                             ],
                             width: "500px"
                         });
-                        
+
                         //Get
                         var columns = $(".selector").%%WidgetName%%MultiColumnHeaders("getMultiColumnHeaders");
                         var groupOptions = columns[0].groupOptions;
@@ -574,7 +574,7 @@
                                 ],
                                 width: "500px"
                             });
-            
+
                             //Get
                             var columns = $(".selector").%%WidgetName%%MultiColumnHeaders("getMultiColumnHeaders");
                             var groupOptions = columns[0].groupOptions;
@@ -618,7 +618,7 @@
                                 ],
                                 width: "500px"
                             });
-            
+
                             //Get
                             var columns = $(".selector").%%WidgetName%%MultiColumnHeaders("getMultiColumnHeaders");
                             var groupOptions = columns[0].groupOptions;
@@ -662,7 +662,7 @@
                                 ],
                                 width: "500px"
                             });
-            
+
                             //Get
                             var columns = $(".selector").%%WidgetName%%MultiColumnHeaders("getMultiColumnHeaders");
                             var groupOptions = columns[0].group[0].groupOptions;
@@ -5427,7 +5427,7 @@
 			var div, id = this.id(),
 				self = this,
 				scrollSettings = this.options.scrollSettings,
-				scrollableH;
+				scrollableH, groupbyAreaHeight;
 
 			/* Link proper elements to be synced by the igScroll and set if virtualization is used */
 			if (this.options.virtualization === true || this.options.rowVirtualization === true ||
@@ -5481,9 +5481,16 @@
 					div.igScroll("option", "scrollbarHParent", this._hscrollbar());
 					div.igScroll("option", "scrollbarVParent", this._hscrollbar().parent());
 					div.igScroll("option", "scrollbarType", "custom");
+
+					groupbyAreaHeight = $(".ui-iggrid-groupbyarea", self.container()).height();
 					if (this.options.fixedHeaders) {
-						//Position the vertical scrollbar so it doesn't overlap with the fixed headers
-						$(".igscroll-vcontainer").css("top", self.headersTable().height() + "px");
+						setTimeout(function () {
+							//Position the vertical scrollbar so it doesn't overlap with the fixed headers
+							$(".igscroll-vcontainer", self.container())
+								.css("top", groupbyAreaHeight + self.headersTable().height() + "px");
+						}, 0);
+					} else {
+						$(".igscroll-vcontainer", self.container()).css("top", groupbyAreaHeight + "px");
 					}
 				}
 				if (this._hscrollbarcontent()[ 0 ]) {
@@ -5492,6 +5499,11 @@
 				if ($.ig.util.isTouch && this._hscrollbar().attr("touch-bar") === "true" &&
 					this._hscrollbar().is(":visible")) {
 					this._fixedfooters().css("top", "-17px");
+					if (self.container().find(".ui-iggrid-pager").length) {
+						self.container().find(".ui-iggrid-pager")
+							.css("position", "relative")
+							.css("top", "-17px");
+					}
 				}
 				/* Render custom scrollbar when on touch and we have overflow auto */
 				if ($.ig.util.isTouch && !$.ig.util.isSafari &&
@@ -5527,7 +5539,7 @@
 			});
 		},
 		_enableVirtualTouchScrollbars: function (element) {
-			var scrollbarsWrapper;
+			var scrollbarsWrapper, vericalScrollContainer;
 			if ($.ig.util.isTouch && $.ig.util.getScrollWidth() === 0) {
 				/* We wrap the scrollbars in a div to keep their position relative to the igGrid scroll container */
 				scrollbarsWrapper = $("<div style='position:relative;'/>").appendTo(element.parent());
@@ -5537,9 +5549,10 @@
 				element.igScroll("option", "scrollbarVParent", scrollbarsWrapper);
 				element.igScroll("option", "scrollbarType", "custom");
 
-				$(".igscroll-vcontainer")
+				vericalScrollContainer = $(".igscroll-vcontainer", this.container());
+				vericalScrollContainer
 					.css("top", (-element.height()) + "px")
-					.css("left", element.width() - $(".igscroll-vcontainer").width() + "px");
+					.css("left", element.width() - vericalScrollContainer.width() + "px");
 			}
 		},
 		_touch: function () {

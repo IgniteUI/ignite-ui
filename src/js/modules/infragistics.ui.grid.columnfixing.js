@@ -608,7 +608,8 @@
 						}
 			var col, res, children, isGroupHeader, colKey, mch,
 				grid = this.grid, cols, aObj,
-				scrollContainer = this._containers.body.unfixedContainer;
+				scrollContainer = this._containers.body.unfixedContainer,
+				verticalSrollContainer;
 			isGroupHeader = this.isGroupHeader(colIdentifier);
 			res = {
 				error: this.internalErrors.none,
@@ -683,10 +684,11 @@
 				if (this.grid.options.virtualization === true || this.grid.options.rowVirtualization === true) {
 					/* Update the scrollWidth because when virtualization is on we linked the scrollbar as content because it is constantly changing and the width is not the actual of the content. */
 					scrollContainer.igScroll("option", "scrollWidth", this.grid._calculateContainerWidth());
-					if ($(".igscroll-vcontainer").length) {
-						$(".igscroll-vcontainer")
+					verticalSrollContainer = $(".igscroll-vcontainer", this.grid.container());
+					if (verticalSrollContainer.length) {
+						verticalSrollContainer
 							.css("top", (-scrollContainer.height()) + "px")
-							.css("left", scrollContainer.width() - $(".igscroll-vcontainer").width() + "px");
+							.css("left", scrollContainer.width() - verticalSrollContainer.width() + "px");
 					}
 				}
 			}
@@ -1577,7 +1579,8 @@
 			var grid = this.grid,
 				scrollContainer = this._containers.body.unfixedContainer,
                 fixedContainer = this._containers.body.fixedContainer,
-                scrollSettings = grid.options.scrollSettings;
+                scrollSettings = grid.options.scrollSettings,
+                verticalSrollContainer;
 
 			/* S.K. When fixing or unfixing scrollTop and scrollLeft should be 0. This means the same for initially fixed columns as well. */
 			scrollSettings.scrollTop = 0;
@@ -1587,13 +1590,14 @@
 				scrollContainer.igScroll("refresh");
 				scrollContainer.igScroll("option", "syncedElemsV", [ this._containers.body.fixedTable ]);
 
-				if (this.grid.options.virtualization === true || this.grid.options.rowVirtualization === true) {
+				if (grid.options.virtualization === true || grid.options.rowVirtualization === true) {
 					/* Update the scrollWidth because when virtualization is on we linked the scrollbar as content because it is constantly changing and the width is not the actual of the content. */
-					scrollContainer.igScroll("option", "scrollWidth", this.grid._calculateContainerWidth());
-					if ($(".igscroll-vcontainer").length) {
-						$(".igscroll-vcontainer")
+					scrollContainer.igScroll("option", "scrollWidth", grid._calculateContainerWidth());
+					verticalSrollContainer = $(".igscroll-vcontainer", grid.container());
+					if (verticalSrollContainer.length) {
+						verticalSrollContainer
 							.css("top", (-scrollContainer.height()) + "px")
-							.css("left", scrollContainer.width() - $(".igscroll-vcontainer").width() + "px");
+							.css("left", scrollContainer.width() - verticalSrollContainer.width() + "px");
 					}
 
 					/* Set igScroll settings when having virtualization after all is rendered*/
