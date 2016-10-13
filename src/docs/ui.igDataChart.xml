@@ -127,7 +127,17 @@
   <options>
     <option name="animateSeriesWhenAxisRangeChanges" type="bool" defValue="false">
       <description>Set to true in order to override the default behavior in which series do not animate if an axis range changes.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[  
+        //Initialize
+        $(".selector").igDataChart({
+            animateSeriesWhenAxisRangeChanges: true
+        });
+        
+        //Get
+        var animate= $(".selector").igDataChart("option", "animateSeriesWhenAxisRangeChanges");
+        
+        //Set
+        $(".selector").igDataChart("option", "animateSeriesWhenAxisRangeChanges", true); ]]></codeSamples>
     </option>
     <option name="autoMarginHeight" type="number" defValue="0">
       <description>Sets or gets the automatic height to add when automatically adding margins to the chart.</description>
@@ -416,10 +426,14 @@ $(".selector").igDataChart("option", "axes",
         <option name="dateTimeMemberPath" type="string" defValue="null">
           <description>Gets or sets the DateTime mapping property for the CategoryDateTimeXAxis.</description>
           <codeSamples><![CDATA[
-var data = [{ "Label": "2009", "Item1": "Value1", "Item2": 1000, "Item3": 1019.75}, 
-			{ "Label": "2010", "Item1": "Value2", "Item2": 1500, "Item3": 1180.25}, 
-			{ "Label": "2011", "Item1": "Value3", "Item2": 1200, "Item3": 1205.55}, 
-			{ "Label": "2012", "Item1": "Value4", "Item2": 1450, "Item3": 1144.65}];
+var data = [
+      { "Date": new Date(2011, 1, 1), "Value": 1000 },
+      { "Date": new Date(2011, 1, 2), "Value": 995 },
+      { "Date": new Date(2011, 1, 3), "Value": 925.5 },
+      { "Date": new Date(2011, 1, 4), "Value": 940.25 },
+      { "Date": new Date(2011, 1, 5), "Value": 1020.5 }
+  ];
+
 //    Initialization
 $(".selector").igDataChart({
         axes: [{
@@ -1987,7 +2001,29 @@ $(".selector").igDataChart("option", "axes", blue
         </option>
         <option name="useClusteringMode" type="bool" defValue="false">
           <description>Gets or sets whether the cateogory axis should use clustering display mode even if no series are present that would force clustering mode.</description>
-          <codeSamples><![CDATA[  ]]></codeSamples>
+          <codeSamples><![CDATA[
+//    Initialization
+$(".selector").igDataChart({
+    axes: [{
+        name: "xAxis",
+        type: "categoryX",
+        useClusteringMode: true
+    }]
+});
+
+//    Get
+var axes = $(".selector").igDataChart("option", "axes");
+axes[0].useClusteringMode;
+
+//    Set
+$(".selector").igDataChart("option", "axes", 
+    [{
+        name: "xAxis",
+        type: "categoryX",
+        useClusteringMode: true
+    }]
+);
+          ]]></codeSamples>
         </option>
       </children>
     </option>
@@ -2065,7 +2101,18 @@ $(".selector").igDataChart({
         </choice>
       </choices>
       <description>Gets or sets which type of hit testing the series should use.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[
+//	Initialization
+$(".selector").igDataChart({
+    contentHitTestMode: "auto"
+});
+		
+//	Get
+var mode= $(".selector").igDataChart("option", "contentHitTestMode");
+		
+//	Set
+$(".selector").igDataChart("option", "contentHitTestMode", "auto");
+	  ]]></codeSamples>
     </option>
     <option name="crosshairPoint" type="object" defValue="{}">
       <description>Gets or sets the cross hair point (in world coordinates)<![CDATA[<br/>]]>			Either or both of the crosshair point's X and Y may be set to double.NaN, in which<![CDATA[<br/>]]>			case the relevant crosshair line is hidden.</description>
@@ -2452,7 +2499,18 @@ $(".selector").igDataChart("option", "series",
     </option>
     <option name="isSurfaceInteractionDisabled" type="bool" defValue="false">
       <description>Set to true in order to disable any interactions with the plot surface.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[
+//	Initialization
+$(".selector").igDataChart({
+    isSurfaceInteractionDisabled: true
+});
+		
+//	Get
+var opValue = $(".selector").igDataChart("option", "isSurfaceInteractionDisabled");
+		
+//	Set
+$(".selector").igDataChart("option", "isSurfaceInteractionDisabled", true);
+]]></codeSamples>
     </option>
     <option name="leftMargin" type="number" defValue="0">
       <description>Sets or gets the left margin to use around the chart content in the canvas.</description>
@@ -2767,7 +2825,18 @@ var plotAreaBackground = $(".selector").igDataChart("option", "plotAreaBackgroun
     </option>
     <option name="preferHigherResolutionTiles" type="bool" defValue="false">
       <description>Sets whether the series viewer should prefer selecting higher resolution tiles over lower resolution tiles when performing tile zooming. Setting this to true will lower performance but increase quality.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igDataChart({
+    preferHigherResolutionTiles: true
+});
+
+//Get
+var preferHigherRes= $(".selector").igDataChart("option", "preferHigherResolutionTiles");
+
+//Set
+$(".selector").igDataChart("option", "preferHigherResolutionTiles", true);
+      ]]></codeSamples>
     </option>
     <option name="previewRect" type="object" defValue="null">
       <description>Gets or sets the preview rectangle.<![CDATA[<br/>]]>			The preview rectangle may be set to Rect.Empty, in which case the visible preview<![CDATA[<br/>]]>			strokePath is hidden.<![CDATA[<br/>]]>			The provided object should have numeric properties called left, top, width and height.</description>
@@ -3017,7 +3086,46 @@ $(".selector").igDataChart("series",
         </option>
         <option name="bandHighlightWidth" type="number" defValue="10.0">
           <description>Gets or sets the width to use for the highlight region if highlighting items in a grid aligned series (line, spline, etc), with a banded shape.</description>
-          <codeSamples><![CDATA[  ]]></codeSamples>
+          <codeSamples><![CDATA[
+//Initialization
+$(".selector").igDataChart({
+        axes: [{
+            name: "xAxis",
+            type: "categoryX",
+            label: "Label"
+        },
+        {
+            name: "yAxis",
+            type: "numericY"
+        }],
+        series: [{
+            name: "series1",
+            title: "Sales",
+            type: "column",
+            xAxis: "xAxis",
+            yAxis: "yAxis",
+            valueMemberPath: "Value1",
+            bandHighlightWidth: 5.0
+        }]
+    });
+
+//Get
+var series = $(".selector").igDataChart("option", "series");
+series[0].bandHighlightWidth;
+
+//Set
+$(".selector").igDataChart("option", "series", 
+        [{
+            name: "series1",
+            title: "Sales",
+            type: "column",
+            xAxis: "xAxis",
+            yAxis: "yAxis",
+            valueMemberPath: "Value1",
+            bandHighlightWidth: 5.0
+        }]
+    );
+          ]]></codeSamples>
         </option>
         <option name="brush" type="string" defValue="null">
           <description>Gets or sets the brush to use for the series.</description>
@@ -3475,7 +3583,41 @@ $(".selector").igDataChart("option", "series",
         </option>
         <option name="expectFunctions" type="bool" defValue="false">
           <description>Gets or sets whether the series should expect that its data source members need to be called as functions to get their values.</description>
-          <codeSamples><![CDATA[  ]]></codeSamples>
+          <codeSamples><![CDATA[
+// Initialization
+$(".selector").igDataChart({
+        axes: [{
+            name: "xAxis",
+            type: "categoryX",
+            label: "Label"
+        },
+        {
+            name: "yAxis",
+            type: "numericY"
+        }],
+        series: [{
+            name: "series1",
+            title: "Sales",
+            type: "area",
+            xAxis: "xAxis",
+            yAxis: "yAxis",
+            valueMemberPath: "Value1",
+            expectFunctions: false
+        }]
+    });
+
+// Get
+var series = $(".selector").igDataChart("option", "series");
+series[0].expectFunctions;
+
+// Set
+$(".selector").igDataChart("series", 
+        [{
+            name: "series1",
+            expectFunctions: false
+        }]
+    );
+          ]]></codeSamples>
         </option>
         <option name="fillMemberPath" type="string" defValue="null">
           <description>Gets or sets the fill mapping property for the current series object.</description>
@@ -3839,7 +3981,41 @@ $(".selector").igDataChart("option", "series",
             </choice>
           </choices>
           <description>Gets or sets which type of hit testing the series should use.</description>
-          <codeSamples><![CDATA[  ]]></codeSamples>
+          <codeSamples><![CDATA[
+// Initialization
+$(".selector").igDataChart({
+        axes: [{
+            name: "xAxis",
+            type: "categoryX",
+            label: "Label"
+        },
+        {
+            name: "yAxis",
+            type: "numericY"
+        }],
+        series: [{
+            name: "series1",
+            title: "Sales",
+            type: "area",
+            xAxis: "xAxis",
+            yAxis: "yAxis",
+            valueMemberPath: "Value1",
+            hitTestMode: auto
+        }]
+    });
+
+// Get
+var series = $(".selector").igDataChart("option", "series");
+series[0].hitTestMode;
+
+// Set
+$(".selector").igDataChart("series", 
+        [{
+            name: "series1",
+            hitTestMode: false
+        }]
+    );
+          ]]></codeSamples>
         </option>
         <option name="horizontalLineVisibility" type="bool" defValue="visible">
           <description>Gets or sets whether the horizontal crosshair portion of the layer should be visible.</description>
@@ -5780,7 +5956,61 @@ $(".selector").igDataChart("option", "series",
         </option>
         <option name="series" type="array" defValue="null">
           <description>Gets or sets the series for stacked charts. It should contain array of series objects. Each item in array should represent a series with  and it may have most options supported by top-level series object, such as xAxis, yAxis, valueMemberPath, etc.</description>
-          <codeSamples><![CDATA[  ]]></codeSamples>
+          <codeSamples><![CDATA[ 
+// Initialization
+$(".selector").igDataChart({
+	axes: [{
+		name: "xAxis",
+		type: "categoryX",
+		label: "Label",
+	}, {
+		name: "yAxis",
+		type: "numericY",
+	}],
+	series: [{
+		name: "series1",
+		type: "stackedColumn",
+		xAxis: "xAxis",
+		yAxis: "yAxis",
+		series: [{
+			name: "China",
+			type: "stackedFragment",
+			valueMemberPath: "China"
+		}, {
+			name: "United States",
+			type: "stackedFragment",
+			valueMemberPath: "UnitedStates"
+		}, {
+			name: "Russia",
+			type: "stackedFragment",
+			valueMemberPath: "Russia"
+		}, {
+			name: "Saudi Arabia",
+			type: "stackedFragment",
+			valueMemberPath: "SaudiArabia"
+		}, {
+			name: "Canada",
+			type: "stackedFragment",
+			valueMemberPath: "Canada"
+		}]
+	}]
+});
+
+// Get
+var series = $(".selector").igDataChart("option", "series");
+series[0].series;
+
+// Set
+$(".selector").igDataChart("series", [{
+	name: "series1",
+	series: [{
+		name: "United States",
+		type: "stackedFragment",
+		valueMemberPath: "UnitedStates"
+	}]
+}]);
+]]>
+</codeSamples>
         </option>
         <option name="shadowBlur" type="number" defValue="10">
           <description>Gets or sets the blur amount to use for the drop shadow.</description>
@@ -6031,7 +6261,37 @@ $(".selector").igDataChart("option", "series",
         </option>
         <option name="skipUnknownValues" type="bool" defValue="false">
           <description>Gets or sets whether the hover layer should skip unknown values when trying to find the closest values.</description>
-          <codeSamples><![CDATA[  ]]></codeSamples>
+          <codeSamples><![CDATA[
+//Initialization
+$(".selector").igDataChart({
+        axes: [{
+            name: "xAxis",
+            type: "categoryX",
+            label: "Label"
+        }, {
+            name: "yAxis",
+            type: "numericY"
+        }],
+        series: [{
+            name: "toolTipLayer1",
+            type: "itemToolTipLayer",
+            skipUnknownValues: true
+        }]
+    });
+
+//Get
+var series = $(".selector").igDataChart("option", "series");
+series[0].skipUnknownValues;
+
+//Set
+$(".selector").igDataChart("option", "series", 
+        [{
+            name: "toolTipLayer1",
+            type: "itemToolTipLayer",
+            skipUnknownValues: true
+        }]
+    );
+          ]]></codeSamples>
         </option>
         <option name="splineType" type="enumeration" defValue="natural">
           <choices>
@@ -7264,7 +7524,44 @@ $(".selector").igDataChart("option", "series",
         </option>
         <option name="useHighMarkerFidelity" type="bool" defValue="false">
           <description>Sets or Gets whether to increase marker fidelity for extreme data shapes that have lots of Y variation over short X intervals.</description>
-          <codeSamples><![CDATA[  ]]></codeSamples>
+          <codeSamples><![CDATA[
+//Initialization
+$(".selector").igDataChart({
+        axes: [{
+            name: "xAxis",
+            type: "numericX"
+        }, {
+            name: "yAxis",
+            type: "numericY"
+        }],
+        series: [{
+            name: "series1",
+            type: "scatter",
+            xAxis: "xAxis",
+            yAxis: "yAxis",
+            xMemberPath: "Index",
+            yMemberPath: "Value1",
+            useHighMarkerFidelity: true
+        }]
+    });
+
+//Get
+var series = $(".selector").igDataChart("option", "series");
+series[0].useHighMarkerFidelity;
+
+//Set
+$(".selector").igDataChart("option", "series", 
+        [{
+            name: "series1",
+            type: "scatter",
+            xAxis: "xAxis",
+            yAxis: "yAxis",
+            xMemberPath: "Index",
+            yMemberPath: "Value1",
+            useHighMarkerFidelity: true
+        }]
+    );
+          ]]></codeSamples>
         </option>
         <option name="useIndex" type="bool" defValue="false">
           <description>Sets if the current layer should take up a brush/ordering index in the series collection to derive its color automatically.</description>
@@ -8067,7 +8364,18 @@ var syncChannel = $(".selector").igDataChart("option", "syncChannel", "syncChart
     </option>
     <option name="syncrhonizeHorizontally" type="bool" defValue="false">
       <description>Whether the chart should be synchronized horizontally.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[
+		//	Initialization
+		$(".selector").igDataChart({
+                synchronizeHorizontally: false
+            });
+		
+		//	Get
+		var opValue = $(".selector").igDataChart("option", "synchronizeHorizontally");
+		
+		//	Set
+		$(".selector").igDataChart("option", "synchronizeHorizontally", false);
+	  ]]></codeSamples>
     </option>
     <option name="tetragramMarkerTemplate" type="object" defValue="null">
       <description>Gets or sets the template to use for tetragram markers on the chart.<![CDATA[<br/>]]>			Defines the marker template used for<![CDATA[<br/>]]>			series with a marker type of tetragram.<![CDATA[<br/>]]>			The provided object should have properties called render and optionally measure. See definition for option: legendItemBadgeTemplate.</description>
@@ -8303,7 +8611,18 @@ $(".selector").igDataChart({
     </option>
     <option name="useTiledZooming" type="bool" defValue="false">
       <description>Sets whether the series viewer should use cached tiles during zooms rather than the default live content.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[
+		//	Initialization
+		$(".selector").igDataChart({
+                useTiledZooming: true
+            });
+		
+		//	Get
+		var opValue = $(".selector").igDataChart("option", "useTiledZooming");
+		
+		//	Set
+		$(".selector").igDataChart("option", "useTiledZooming", true);
+	  ]]></codeSamples>
     </option>
     <option name="verticalZoomable" type="bool" defValue="false">
       <description>Gets or sets the current Chart's vertical zoomability.</description>
@@ -8464,7 +8783,18 @@ $(".selector").igDataChart("option", "windowRectMinWidth", 0.5);
     </option>
     <option name="zoomTileCacheSize" type="number" defValue="30">
       <description>Sets the maximum number of zoom tiles that the series viewer should cache while in tiled zooming mode.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[
+		//	Initialization
+		$(".selector").igDataChart({
+                zoomTileCacheSize: 30
+            });
+
+		//	Get
+		var opValue = $(".selector").igDataChart("option", "zoomTileCacheSize");
+
+		//	Set
+		$(".selector").igDataChart("option", "zoomTileCacheSize", 30);
+	  ]]></codeSamples>
     </option>
   </options>
   <events>
@@ -9452,6 +9782,13 @@ $(".selector").igDataChart("notifyVisualPropertyChanged", "series1");
 ]]></codeSamples>
       <param name="targetName" type="string" optional="false">				The name of the series to notify.</param>
       <returns returnType="object">				Returns a reference to this chart.</returns>
+    </method>
+    <method name="option">
+      <description>
+      </description>
+      <codeSamples><![CDATA[
+$(".selector").igDataChart("option");
+]]></codeSamples>
     </method>
     <method name="print">
       <description>Creates a print preview page with the chart, hiding all other elements on the page.</description>

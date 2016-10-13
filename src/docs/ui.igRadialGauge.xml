@@ -339,7 +339,16 @@
         </type>
       </choices>
       <description>The height of the gauge. It can be set as a number in pixels, string (px) or percentage (%).</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ //Initialize
+        $(".selector").igRadialGauge({
+            height: 250
+        });
+        
+        //Get
+        var height= $(".selector").igRadialGauge("option", "height");
+
+        //Set
+        $(".selector").igRadialGauge("option", "height", 250); ]]></codeSamples>
     </option>
     <option name="interval" type="number" defValue="0">
       <description>Gets or sets the interval to use for the scale.</description>
@@ -1256,7 +1265,16 @@ $(".selector").igRadialGauge("option", "pixelScalingRatio", 2);
         </type>
       </choices>
       <description>The width of the gauge. It can be set as a number in pixels, string (px) or percentage (%).</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ //Initialize
+        $(".selector").igRadialGauge({
+            width: 250
+        });
+        
+        //Get
+        var width= $(".selector").igRadialGauge("option", "width");
+
+        //Set
+        $(".selector").igRadialGauge("option", "width", 250); ]]></codeSamples>
     </option>
   </options>
   <events>
@@ -1397,7 +1415,9 @@ $(".selector").igRadialGauge({
     </method>
     <method name="getPointForValue">
       <description>Gets the point on the gauge for a given scale value and extent.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+var point = $(".selector").igRadialGauge("getPointForValue", 20, 0);
+ ]]></codeSamples>
       <param name="value" type="object" optional="false">
       </param>
       <param name="extent" type="object" optional="false">

@@ -417,7 +417,20 @@ $(".selector").igZoombar({
   <events>
     <event name="providerCreated" cancel="false">
       <description>Event fired after a provider is created based on the options.provider value. If an instance is passed as a value for the option the event won't fire.<![CDATA[<br/>]]>			Use the event when utilizing a custom provider to assign options such as the zoomed widget's instance so that the provider's API is usable when igZoombar initializes its rendering.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.provider to get the reference the created provider<![CDATA[<br/>]]>			Use ui.owner to get reference to igZoombar.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+        //Bind after initialization
+        $(document).delegate(".selector", "igzoombarprovidercreated", function (evt, ui) {
+            //Get the created provider
+            ui.provider
+            //Get reference to igZoombar
+            ui.owner
+        });
+        
+        //Initialize
+        $(".selector").igZoombar({
+            providerCreated: function (evt, ui) { ... }
+        });
+            ]]></codeSamples>
     </event>
     <event name="windowDragEnded" cancel="false">
       <description>Event fired when the user stops dragging the zoom window.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.zoomWindow.left to get the current zoom window left position as a fraction of the absolute width of the target<![CDATA[<br/>]]>			Use ui.zoomWindow.width to get the current zoom window width as a fraction of the absolute width of the target<![CDATA[<br/>]]>			Use ui.owner to get reference to igZoombar.</description>

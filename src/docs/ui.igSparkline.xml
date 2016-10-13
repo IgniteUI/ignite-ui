@@ -121,15 +121,48 @@ $(".selector").igSparkline("option", "brush", "#00FF00");      ]]></codeSamples>
     </option>
     <option name="dataSource" type="object" defValue="null" inherited="true">
       <description>Gets sets a valid data source.<![CDATA[<br/>]]>				That can be instance of array or primitives, array of objects, instance of $.ig.DataSource, or any other data accepted by $.ig.DataSource.<![CDATA[<br/>]]>				Note: if it is set to string and "dataSourceType" option is not set, then $.ig.JSONPDataSource is used.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igSparkline({
+    dataSource : data
+});
+  
+//Get
+var data = $(".selector").igSparkline("option", "dataSource");
+ 
+//Set
+$(".selector").igSparkline("option", "dataSource", data);
+ ]]></codeSamples>
     </option>
     <option name="dataSourceType" type="string" defValue="null" inherited="true">
       <description>Gets sets data source type (such as "json", "xml", etc). Please refer to the documentation of $.ig.DataSource and its type property.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igSparkline({
+    dataSourceType : "json"
+});
+  
+//Get
+var type = $(".selector").igSparkline("option", "dataSourceType");
+ 
+//Set
+$(".selector").igSparkline("option", "dataSourceType", "json");
+ ]]></codeSamples>
     </option>
     <option name="dataSourceUrl" type="string" defValue="null" inherited="true">
       <description>Gets sets url which is used for sending JSON on request for remote data.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igSparkline({
+    dataSourceUrl : "http://myhost/data"
+});
+  
+//Get
+var url = $(".selector").igSparkline("option", "dataSourceUrl");
+ 
+//Set
+$(".selector").igSparkline("option", "http://myhost/data");
+ ]]></codeSamples>
     </option>
     <option name="displayNormalRangeInFront" type="bool" defValue="true">
       <description>Gets or sets the position of the normal range on the sparkline.</description>
@@ -552,7 +585,18 @@ $(".selector").igSparkline("option", "markerVisibility", "visible");        ]]><
     </option>
     <option name="maxRecCount" type="number" defValue="null" inherited="true">
       <description>Gets sets maximum number of displayed records in chart.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igSparkline({
+    maxRecCount : 100
+});
+  
+//Get
+var count = $(".selector").igSparkline("option", "maxRecCount");
+  
+//Set
+$(".selector").igSparkline("option", "maxRecCount", 100);
+ ]]></codeSamples>
     </option>
     <option name="negativeBrush" type="string" defValue="null">
       <description>Gets or sets the negative brush of the sparkline.</description>
@@ -700,15 +744,48 @@ $(".selector").igSparkline("option", "pixelScalingRatio", 2);
     </option>
     <option name="responseDataKey" type="string" defValue="null" inherited="true">
       <description>See $.ig.DataSource. This is basically the property in the responses where data records are held, if the response is wrapped.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igSparkline({
+    responseDataKey : "d.results"
+});
+  
+//Get
+var key = $(".selector").igSparkline("option", "responseDataKey");
+  
+//Set
+$(".selector").igSparkline("option", "responseDataKey", "d.results");
+ ]]></codeSamples>
     </option>
     <option name="responseTotalRecCountKey" type="string" defValue="null" inherited="true">
       <description>See $.ig.DataSource. property in the response specifying the total number of records on the server.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igSparkline({
+    responseTotalRecCountKey : "total"
+});
+  
+//Get
+var key = $(".selector").igSparkline("option", "responseTotalRecCountKey");
+  
+//Set
+$(".selector").igSparkline("option", "responseTotalRecCountKey", "total");
+ ]]></codeSamples>
     </option>
     <option name="tooltipTemplate" type="string" defValue="null" inherited="true">
       <description>Gets sets template for tooltip associated with chart item.<![CDATA[<br/>]]>				Example: "Value: $(ValueMemberPathInDataSource)".</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+//Initialize
+$(".selector").igSparkline({
+    tooltipTemplate : "High: ${High}"
+});
+  
+//Get
+var template = $(".selector").igSparkline("option", "tooltipTemplate");
+  
+//Set
+$(".selector").igSparkline("option", "tooltipTemplate", "High: ${High}");
+ ]]></codeSamples>
     </option>
     <option name="trendLineBrush" type="string" defValue="null">
       <description>Gets or sets the trendline brush of the sparkline.</description>
@@ -946,7 +1023,7 @@ $(".selector").igSparkline({
       <codeSamples><![CDATA[ 
 //Delegate
 $(document).delegate(".selector", "igsparklinedatabound", function (evt, ui) {
-		// Get reference to igBaseChart.
+		// Get reference to igSparkline.
 		ui.owner;
 		
 		// Get reference to igSparkline's array data.
@@ -963,11 +1040,54 @@ $(".selector").igSparkline({
     </event>
     <event name="hideTooltip" cancel="true" inherited="true">
       <description>Event which is raised before tooltip is hidden.<![CDATA[<br/>]]>				Return false in order to cancel hiding and keep tooltip visible.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.item to obtain reference to item.<![CDATA[<br/>]]>				Use ui.element to obtain reference to jquery object which represents tooltip or value of ui.element from last updateTooltip event. Value of that member can be replaced by custom element.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+//Delegate
+$(document).delegate(".selector", "igsparklinehidetooltip", function (evt, ui) {
+    // Get reference to igSparkline.
+    ui.owner;
+     
+    // Get reference to the data object.
+    ui.item;
+     
+    // Get or set the jQuery object representing the tooltip.
+    ui.element;
+});
+  
+//Initialize
+$(".selector").igSparkline({
+    hideTooltip: function(evt, ui) {...}
+});
+ ]]></codeSamples>
     </event>
     <event name="updateTooltip" cancel="true" inherited="true">
       <description>Event which is raised before tooltip is updated.<![CDATA[<br/>]]>				Return false in order to cancel updating and hide tooltip.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.text to obtain html of tooltip. Value of that member can be modified. If modified value is null or empty string, then current content of tooltip keeps old value.<![CDATA[<br/>]]>				Use ui.item to obtain reference to item. Value of that member can be modified or replaced by custom item.<![CDATA[<br/>]]>				Use ui.x to obtain left position of tooltip in pixels relative to widget. Value of that member can be modified.<![CDATA[<br/>]]>				Use ui.y to obtain top position of tooltip in pixels relative to widget. Value of that member can be modified.<![CDATA[<br/>]]>				Use ui.element to obtain reference to jquery object which represents tooltip. Value of that member can be replaced by custom element.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+//Delegate
+$(document).delegate(".selector", "igsparklineupdatetooltip", function (evt, ui) {
+    // Get reference to igSparkline.
+    ui.owner;
+     
+    // Get or set the tooltip HTML.
+    ui.text;
+     
+    // Get reference to the data object.
+    ui.item;
+     
+    // Get or set the tooltip's left position relative to the widget in pixels.
+    ui.x;
+     
+    // Get or set the tooltip's top position relative to the widget in pixels.
+    ui.y;
+     
+    // Get or set the jQuery object representing the tooltip.
+    ui.element;
+});
+  
+//Initialize
+$(".selector").igSparkline({
+    updateTooltip: function(evt, ui) {...}
+});
+ ]]></codeSamples>
     </event>
   </events>
   <classes>
@@ -978,18 +1098,21 @@ $(".selector").igSparkline({
   <methods>
     <method name="addItem" inherited="true">
       <description>Adds a new item to the data source and notifies the chart.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ $(".selector").igSparkline("addItem", dataItem); ]]></codeSamples>
       <param name="item" type="object" optional="false">				The item that we want to add to the data source.</param>
       <returns returnType="object">				Returns a reference to this chart.</returns>
     </method>
     <method name="chart" inherited="true">
       <description>Get reference to chart object.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+// Not intended for use with derived widget       
+var chart = $(".selector").igSparkline("chart");
+ ]]></codeSamples>
       <returns returnType="object">				Returns reference to chart.</returns>
     </method>
     <method name="dataBind" inherited="true">
       <description>Binds data to the chart.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ $(".selector").igSparkline("dataBind"); ]]></codeSamples>
     </method>
     <method name="destroy">
       <description>
@@ -999,37 +1122,37 @@ $(".selector").igSparkline("destroy");       ]]></codeSamples>
     </method>
     <method name="findIndexOfItem" inherited="true">
       <description>Find index of item within actual data used by chart.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ var index = $(".selector").igSparkline("findIndexOfItem", item); ]]></codeSamples>
       <param name="item" type="object" optional="false">				The reference to item.</param>
       <returns returnType="number">				Returns -1 or index of item.</returns>
     </method>
     <method name="getData" inherited="true">
       <description>Get reference of actual data used by chart.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ var data = $(".selector").igSparkline("getData"); ]]></codeSamples>
       <returns returnType="array">				Returns null or reference to data.</returns>
     </method>
     <method name="getDataItem" inherited="true">
       <description>Get item within actual data used by chart. That is similar to this.getData()[ index ].</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ var item = $(".selector").igSparkline("getDataItem", 0); ]]></codeSamples>
       <param name="index" type="object" optional="false">				Index of data item.</param>
       <returns returnType="object">				Returns null or reference to data item.</returns>
     </method>
     <method name="insertItem" inherited="true">
       <description>Inserts a new item to the data source and notifies the chart.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ var chart = $(".selector").igSparkline("insertItem", item, 9); ]]></codeSamples>
       <param name="item" type="object" optional="false">				the new item that we want to insert in the data source.</param>
       <param name="index" type="number" optional="false">				The index in the data source where the new item will be inserted.</param>
       <returns returnType="object">				Returns a reference to this chart.</returns>
     </method>
     <method name="notifyClearItems" inherited="true">
       <description>Notifies the chart that the items have been cleared from an associated data source.<![CDATA[<br/>]]>It's not necessary to notify more than one target of a change if they share the same items source.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ var chart = $(".selector").igSparkline("notifyClearItems", dataSource); ]]></codeSamples>
       <param name="dataSource" type="object" optional="false">				The data source in which the change happened.</param>
       <returns returnType="object">				Returns a reference to this chart.</returns>
     </method>
     <method name="notifyInsertItem" inherited="true">
       <description>Notifies the target axis or series that an item has been inserted at the specified index in its data source.<![CDATA[<br/>]]>It's not necessary to notify more than one target of a change if they share the same items source.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ var chart = $(".selector").igSparkline("notifyInsertItem", dataSource, 9, newItem); ]]></codeSamples>
       <param name="dataSource" type="object" optional="false">				The data source in which the change happened.</param>
       <param name="index" type="number" optional="false">				The index in the items source where the new item has been inserted.</param>
       <param name="newItem" type="object" optional="false">				the new item that has been set in the collection.</param>
@@ -1037,7 +1160,7 @@ $(".selector").igSparkline("destroy");       ]]></codeSamples>
     </method>
     <method name="notifyRemoveItem" inherited="true">
       <description>Notifies the target axis or series that an item has been removed from the specified index in its data source.<![CDATA[<br/>]]>It's not necessary to notify more than one target of a change if they share the same items source.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ var chart = $(".selector").igSparkline("notifyRemoveItem", dataSource, 0, oldItem); ]]></codeSamples>
       <param name="dataSource" type="object" optional="false">				The data source in which the change happened.</param>
       <param name="index" type="number" optional="false">				The index in the items source from where the old item has been removed.</param>
       <param name="oldItem" type="object" optional="false">				the old item that has been removed from the collection.</param>
@@ -1045,7 +1168,7 @@ $(".selector").igSparkline("destroy");       ]]></codeSamples>
     </method>
     <method name="notifySetItem" inherited="true">
       <description>Notifies the chart that an item has been set in an associated data source.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ var chart = $(".selector").igSparkline("notifySetItem", dataSource, 0, newItem, oldItem); ]]></codeSamples>
       <param name="dataSource" type="object" optional="false">				The data source in which the change happened.</param>
       <param name="index" type="number" optional="false">				The index in the items source that has been changed.</param>
       <param name="newItem" type="object" optional="false">				the new item that has been set in the collection.</param>
@@ -1054,13 +1177,13 @@ $(".selector").igSparkline("destroy");       ]]></codeSamples>
     </method>
     <method name="removeItem" inherited="true">
       <description>Deletes an item from the data source and notifies the chart.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ var chart = $(".selector").igSparkline("removeItem", 0); ]]></codeSamples>
       <param name="index" type="number" optional="false">				The index in the data source from where the item will be been removed.</param>
       <returns returnType="object">				Returns a reference to this chart.</returns>
     </method>
     <method name="setItem" inherited="true">
       <description>Updates an item in the data source and notifies the chart.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ var chart = $(".selector").igSparkline("setItem", 0, item); ]]></codeSamples>
       <param name="index" type="number" optional="false">				The index of the item in the data source that we want to change.</param>
       <param name="item" type="object" optional="false">				The new item object that will be set in the data source.</param>
       <returns returnType="object">				Returns a reference to this chart.</returns>

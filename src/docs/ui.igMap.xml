@@ -3381,7 +3381,9 @@ $(".selector").igMap("addItem", {"Latitude": 42.2, "Longitude": 22.5 }, "series1
     </method>
     <method name="clearTileZoomCache">
       <description>Clears the tile zoom tile cache so that new tiles will be generated. Only applies if the viewer is using a tile based zoom..</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+$(".selector").igMap("clearTileZoomCache");
+ ]]></codeSamples>
     </method>
     <method name="destroy">
       <description>Destroys the widget.</description>
@@ -3391,7 +3393,9 @@ $(".selector").igMap("destroy");
     </method>
     <method name="endTiledZoomingIfRunning">
       <description>Manually ends a tiled zoom if one is running.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+$(".selector").igMap("endTiledZoomingIfRunning");
+ ]]></codeSamples>
     </method>
     <method name="exportImage">
       <description>Exports the map to a PNG image.</description>
@@ -3531,7 +3535,9 @@ var response = $(".selector").igMap("notifySetItem", series1DataSource, 1,
     <method name="option">
       <description>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+$(".selector").igMap("option");
+ ]]></codeSamples>
     </method>
     <method name="print">
       <description>Creates a print preview page with the map, hiding all other elements on the page.</description>
@@ -3591,7 +3597,9 @@ $(".selector").igMap("setItem", 5, {"Latitude": 42.2, "Longitude": 22.5 }, "seri
     </method>
     <method name="startTiledZoomingIfNecessary">
       <description>Manually starts a tiled zoom if one isn't already running.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+$(".selector").igMap("startTiledZoomingIfNecessary");
+ ]]></codeSamples>
     </method>
     <method name="styleUpdated">
       <description>Notify the map that styles it draws colors from may have been updated.</description>
@@ -3611,7 +3619,14 @@ var unscaled = $(".selector").igMap("unscaleValue", "series1", 50);
     </method>
     <method name="zoomToGeographic">
       <description>Zoom in to the geographic region specified, when possible (may need to wait fior map to be initialized).</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+$(".selector").igMap("zoomToGeographic", { 
+	left: 10,
+	top: 10,
+	width: 3,
+	height: 3
+});
+ ]]></codeSamples>
       <param name="rect" type="object" optional="false">The geographic area rectangle.</param>
       <returns returnType="object">Returns a reference to this igMap.</returns>
     </method>

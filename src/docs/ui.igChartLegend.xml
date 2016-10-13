@@ -330,19 +330,21 @@ $(".selector").igChartLegend({
     <method name="destroy">
       <description>Destroys the widget.</description>
       <codeSamples><![CDATA[
-	  $(".selector").igChartLegend("destroy");
-	  ]]></codeSamples>
+$(".selector").igChartLegend("destroy");
+]]></codeSamples>
     </method>
     <method name="exportVisualData">
       <description>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+var visualData = $(".selector").igChartLegend("exportVisualData");
+]]></codeSamples>
     </method>
     <method name="id">
       <description>Returns the ID of the DOM element holding the legend.</description>
       <codeSamples><![CDATA[
-	  var parentDivId = $(".selector").igChartLegend("id");
-	  ]]></codeSamples>
+var parentDivId = $(".selector").igChartLegend("id");
+]]></codeSamples>
       <returns returnType="string">				.</returns>
     </method>
     <method name="widget">

@@ -2635,7 +2635,7 @@ var item = $(".selector").igCategoryChart("getDataItem", 0);
       <description>
       </description>
       <codeSamples><![CDATA[ 
-$(".selector").igCategoryChart("id");
+var id = $(".selector").igCategoryChart("id");
 ]]></codeSamples>
     </method>
     <method name="insertItem" inherited="true">

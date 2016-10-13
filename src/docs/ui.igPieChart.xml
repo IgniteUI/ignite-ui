@@ -776,7 +776,7 @@ $(".selector").igPieChart("option", "selectedStyle", style);
       ]]></codeSamples>
     </option>
     <option name="selectionMode" type="string" defValue="single">
-	  <choices>
+      <choices>
         <choice name="single" type="string">
           <description>A single slice is allowed to be selected.</description>
         </choice>
@@ -1215,6 +1215,13 @@ var visualData = $(".selector").igPieChart("exportVisualData");
 	    ]]></codeSamples>
       <param name="item" type="object" optional="false">				the new item that will be inserted in the data source.</param>
       <param name="index" type="number" optional="false">				The index in the data source where the new item will be inserted.</param>
+    </method>
+    <method name="option">
+      <description>
+      </description>
+      <codeSamples><![CDATA[ 
+$(".selector").igPieChart("option");
+ ]]></codeSamples>
     </method>
     <method name="print">
       <description>Creates a print preview page with the chart, hiding all other elements on the page.</description>
