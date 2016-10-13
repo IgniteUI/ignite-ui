@@ -1495,7 +1495,7 @@
 			/* Event fired when a cell is clicked.
 			```
 				//Delegate
-				$(document).delegate(".selector", "iggridcellclick", function (evt, ui) {
+				$(document).delegate(".selector", "%%WidgetNameLowered%%cellclick", function (evt, ui) {
 					//return cell html element in the DOM
 					ui.cellElement;
 					//return row index
@@ -1559,7 +1559,7 @@
 			/* cancel="true" Event fired before data binding takes place.
 			```
 				//Delegate
-				$(document).delegate(".selector", "iggriddatabinding", function (evt, ui) {
+				$(document).delegate(".selector", "%%WidgetNameLowered%%databinding", function (evt, ui) {
 					//return reference to igGrid
 					ui.owner;
 				});
@@ -1578,7 +1578,7 @@
 			/* Event fired after data binding is complete.
 			```
 				//Delegate
-				$(document).delegate(".selector", "iggriddatabound", function (evt, ui) {
+				$(document).delegate(".selector", "%%WidgetNameLowered%%databound", function (evt, ui) {
 					//return reference to igGrid
 					ui.owner;
 				});
@@ -1602,7 +1602,7 @@
 			Return false in order to cancel grid rendering.
 			```
 				//Delegate
-				$(document).delegate(".selector", "iggridrendering", function (evt, ui) {
+				$(document).delegate(".selector", "%%WidgetNameLowered%%rendering", function (evt, ui) {
 					//return reference to igGrid
 					ui.owner;
 				});
@@ -1638,7 +1638,7 @@
 			Return false in order to cancel data records rendering.
 			```
 				//Delegate
-				$(document).delegate(".selector", "iggriddatarendering", function (evt, ui) {
+				$(document).delegate(".selector", "%%WidgetNameLowered%%datarendering", function (evt, ui) {
 					//return reference to igGrid
 					ui.owner;
 					//return grid's table body DOM element
@@ -1657,7 +1657,7 @@
 			/* Event fired after all of the data records in the grid table body have been rendered.
 			```
 				//Delegate
-				$(document).delegate(".selector", "iggriddatarendered", function (evt, ui) {
+				$(document).delegate(".selector", "%%WidgetNameLowered%%datarendered", function (evt, ui) {
 					//return reference to igGrid
 					ui.owner;
 				});
@@ -1759,7 +1759,7 @@
 			Return false in order to cancel rows rendering.
 			```
 				//Delegate
-				$(document).delegate(".selector", "iggridrowsrendering", function (evt, ui) {
+				$(document).delegate(".selector", "%%WidgetNameLowered%%rowsrendering", function (evt, ui) {
 					//return reference to igGrid
 					ui.owner;
 					//return grid's table body
@@ -1779,7 +1779,7 @@
 			/* Event fired after data rows are rendered.
 			```
 				//Delegate
-				$(document).delegate(".selector", "iggridrowsrendered", function (evt, ui) {
+				$(document).delegate(".selector", "%%WidgetNameLowered%%rowsrendered", function (evt, ui) {
 					//return reference to igGrid
 					ui.owner;
 					//return grid's table body DOM element
@@ -1799,7 +1799,7 @@
 			/* Event fired after $.ig.DataSource schema has been generated, in case it needs to be modified.
 			```
 				//Delegate
-				$(document).delegate(".selector", "iggridschemagenerated", function (evt, ui) {
+				$(document).delegate(".selector", "%%WidgetNameLowered%%schemagenerated", function (evt, ui) {
 					//return reference to igGrid
 					ui.owner;
 					//return data source schema
@@ -1822,7 +1822,7 @@
 			/* Event fired after the columns colection has been modified(e.g. a column is hidden)
 			```
 				//Delegate
-				$(document).delegate(".selector", "iggridcolumnscollectionmodified", function (evt, ui) {
+				$(document).delegate(".selector", "%%WidgetNameLowered%%columnscollectionmodified", function (evt, ui) {
 					//return reference to igGrid
 					ui.owner;
 				});
