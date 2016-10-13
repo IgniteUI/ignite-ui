@@ -69,17 +69,22 @@
     </relatedTopics>
   </overview>
   <dependencies>
-    <dependency>jquery-1.4.4.js</dependency>
-    <dependency>jquery.ui.core.js</dependency>
-    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>jquery.js</dependency>
+    <dependency>jquery-ui.js</dependency>
     <dependency>infragistics.util.js</dependency>
     <dependency>infragistics.datasource.js</dependency>
-    <dependency>infragistics.dv.core.js</dependency>
-    <dependency>infragistics.dvcommonwidget.js</dependency>
     <dependency>infragistics.templating.js</dependency>
-    <dependency>infragistics.ui.chartlegend.js</dependency>
+    <dependency>infragistics.ext_core.js</dependency>
+    <dependency>infragistics.ext_collections.js</dependency>
+    <dependency>infragistics.ext_ui.js</dependency>
+    <dependency>infragistics.dv_core.js</dependency>
+    <dependency>infragistics.dv_geometry.js</dependency>
+    <dependency>infragistics.datachart_core.js</dependency>
+    <dependency>infragistics.dvcommonwidget.js</dependency>
+    <dependency>infragistics.piechart.js</dependency>
+    <dependency>infragistics.doughnutchart.js</dependency>
     <dependency>infragistics.ui.basechart.js</dependency>
-    <dependency>infragistics.chart_piechart.js</dependency>
+    <dependency>infragistics.ui.doughnutchart.js</dependency>
   </dependencies>
   <options>
     <option name="allowSliceExplosion" type="bool" defValue="true">

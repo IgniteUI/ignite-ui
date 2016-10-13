@@ -55,12 +55,16 @@
     </relatedTopics>
   </overview>
   <dependencies>
-    <dependency>jquery-1.8.3.js</dependency>
-    <dependency>jquery.ui.core.js</dependency>
-    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>jquery.js</dependency>
+    <dependency>jquery-ui.js</dependency>
     <dependency>infragistics.util.js</dependency>
-    <dependency>infragistics.dv.simple.core.js</dependency>
-    <dependency>infragistics.gauge_lineargauge.js</dependency>
+    <dependency>infragistics.ext_core.js</dependency>
+    <dependency>infragistics.ext_collections.js</dependency>
+    <dependency>infragistics.ext_ui.js</dependency>
+    <dependency>infragistics.dv_core.js</dependency>
+    <dependency>infragistics.dv_geometry.js</dependency>
+    <dependency>infragistics.lineargauge.js</dependency>
+    <dependency>infragistics.ui.lineargauge.js</dependency>
   </dependencies>
   <options>
     <option name="backingBrush" type="string" defValue="null">

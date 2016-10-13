@@ -57,11 +57,25 @@
     </relatedTopics>
   </overview>
   <dependencies>
-    <dependency>jquery.js</dependency>
-    <dependency>jquery.ui.core.js</dependency>
-    <dependency>jquery.ui.widget.js</dependency>
-    <dependency>infragistics.util.js</dependency>
-    <dependency>infragistics.ui.basechart.js</dependency>
+      <dependency>jquery.js</dependency>
+      <dependency>jquery-ui.js</dependency>
+      <dependency>infragistics.util.js</dependency>
+      <dependency>infragistics.datasource.js</dependency>
+      <dependency>infragistics.templating.js</dependency>
+      <dependency>infragistics.ext_core.js</dependency>
+      <dependency>infragistics.ext_collections.js</dependency>
+      <dependency>infragistics.ext_ui.js</dependency>
+      <dependency>infragistics.dv_core.js</dependency>
+      <dependency>infragistics.dv_datasource.js</dependency>
+      <dependency>infragistics.dv_dataseriesadapter.js</dependency>
+      <dependency>infragistics.dv_geometry.js</dependency>
+      <dependency>infragistics.datachart_core.js</dependency>
+      <dependency>infragistics.datachart_categorycore.js</dependency>
+      <dependency>infragistics.dvcommonwidget.js</dependency>
+      <dependency>infragistics.ui.basechart.js</dependency>
+      <dependency>infragistics.datachart_category.js</dependency>
+      <dependency>infragistics.categorychart.js</dependency>
+      <dependency>infragistics.ui.categorychart.js</dependency>
   </dependencies>
   <options>
     <option name="bottomMargin" type="number" defValue="0">
