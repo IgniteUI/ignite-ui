@@ -855,7 +855,7 @@
 				event.originalEvent.touches[ 0 ].clientX, event.originalEvent.touches[ 0 ].clientY)
 			);
 			event.which = 1;
-			if (event.target.hasClass("ui-iggrid-selectedcell")) {
+			if (event.target.hasClass("ui-iggrid-selectedcell") && event.target.hasClass("ui-state-focus")) {
 				this._canDrag = true;
 			} else {
 				this._canDrag = false;
@@ -1081,6 +1081,7 @@
 			this._dragSelect = false;
 			this._firstDragCell = null;
 			this._isMouseDown = false;
+			this._mouseDownTarget = null;
 		},
 		/* cell style restoration */
 		_applyCellStyle: function (data, col) {
@@ -2771,6 +2772,7 @@
 			/* ensure mouse release is detected outside the grid */
 			$(document).bind("mouseup." + this.grid.id() + "_selection", this._releaseMouseHandler);
 			scrollCont.bind("scroll", this._releaseMouseHandler);
+			scrollCont.bind("igscrollscrolling", this._releaseMouseHandler);
 			/* focusing tbody elements makes possible to bind to the tbodies reducing
 			the possibility for event handling errors
 			this.grid.container().bind("keydown", this._keyDownHandler); */
