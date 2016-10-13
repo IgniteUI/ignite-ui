@@ -46,13 +46,13 @@
         $.ig.loader({
             scriptPath: "http://localhost/ig_ui/js/",
             cssPath: "http://localhost/ig_ui/css/",
-            resources: "igMap"
+            resources: "igMap,igOverviewPlusDetailPane"
         });
 
-        $.ig.loader(function () {
+        $(function () {
             $("#map").igMap({
-                width: "100%",
                 overviewPlusDetailPaneVisibility: "visible",
+                overviewPlusDetailPaneBackgroundImageUri: "http://www.igniteui.com/images/samples/maps/world.png",
                 backgroundContent: { type: "openStreet" },
                 series: [{
                     type: "geographicSymbol",
