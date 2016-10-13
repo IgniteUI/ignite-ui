@@ -7,8 +7,7 @@
 <p>For details on how to reference the required scripts and themes for the igPieChart control read, <a href="http://www.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Using JavaScript Resources in Ignite UI</a> and <a href="http://www.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Styling and Theming Ignite UI</a>.</p>
 	]]></description>
     <screenshot src="images/igCategoryChart.png" />
-    <codeSamples>
-      <![CDATA[ 
+    <codeSamples><![CDATA[ 
 <!DOCTYPE html>
 <html>
 <head>
@@ -74,7 +73,7 @@ var margin = $(".selector").igCategoryChart("option", "bottomMargin");
         
 // Set
 $(".selector").igCategoryChart("option", "bottomMargin", 20);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="brushes" type="object" defValue="null">
       <description>The palette of brushes to use for coloring the chart series.<![CDATA[<br/>]]>	The value provided should be an array of css color strings or JavaScript objects defining gradients. Optionally the first element can be a string reading "RGB" or "HSV" to specify the interpolation mode of the collection.</description>
@@ -89,7 +88,7 @@ var brushes = $(".selector").igCategoryChart("option", "brushes");
         
 // Set
 $(".selector").igCategoryChart("option", "brushes", [ "#ff0000", "#ffff00", "#00ffff" ]);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="chartType" type="enumeration" defValue="line">
       <choices>
@@ -137,7 +136,7 @@ var chartType = $(".selector").igCategoryChart("option", "chartType");
         
 // Set
 $(".selector").igCategoryChart("option", "chartType", "area");
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="dataSource" type="object" defValue="null" inherited="true">
       <description>Gets sets a valid data source.<![CDATA[<br/>]]>				That can be instance of array or primitives, array of objects, instance of $.ig.DataSource, or any other data accepted by $.ig.DataSource.<![CDATA[<br/>]]>				Note: if it is set to string and "dataSourceType" option is not set, then $.ig.JSONPDataSource is used.</description>
@@ -158,7 +157,7 @@ var dataSource = $(".selector").igCategoryChart("option", "dataSource");
         
 // Set
 $(".selector").igCategoryChart("option", "dataSource", data1);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="dataSourceType" type="string" defValue="null" inherited="true">
       <description>Gets sets data source type (such as "json", "xml", etc). Please refer to the documentation of $.ig.DataSource and its type property.</description>
@@ -173,7 +172,7 @@ var dataSourceType = $(".selector").igCategoryChart("option", "dataSourceType");
         
 // Set
 $(".selector").igCategoryChart("option", "dataSourceType", "array");
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="dataSourceUrl" type="string" defValue="null" inherited="true">
       <description>Gets sets url which is used for sending JSON on request for remote data.</description>
@@ -188,7 +187,7 @@ var dataUrl = $(".selector").igCategoryChart("option", "dataSourceUrl");
         
 // Set
 $(".selector").igCategoryChart("option", "dataSourceUrl", "http://www.example.com");
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="excludedProperties" type="object" defValue="null">
       <description>Gets or sets a set of property paths that should be excluded from consideration by the category chart.</description>
@@ -209,7 +208,7 @@ var excludedProps = $(".selector").igCategoryChart("option", "excludedProperties
         
 // Set
 $(".selector").igCategoryChart("option", "excludedProperties", [ "ID", "Discount" ]);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="height" type="number" defValue="null" inherited="true">
       <description>The height of the chart.</description>
@@ -224,7 +223,7 @@ var height = $(".selector").igCategoryChart("option", "height");
  
 // Set
 $(".selector").igCategoryChart("option", "height", 250);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="includedProperties" type="object" defValue="null">
       <description>Gets or sets a set of property paths that should be included for consideration by the category chart, leaving the remaineder excluded. If null, all properties will be considered.</description>
@@ -245,7 +244,7 @@ var includedProps = $(".selector").igCategoryChart("option", "includedProperties
         
 // Set
 $(".selector").igCategoryChart("option", "includedProperties", [ "ProductName", "Cost" ]);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="isHorizontalZoomEnabled" type="bool" defValue="null">
       <description>Determines if a horizontal zoom will occur when the user initiates a mouse wheel or mouse drag operation.</description>
@@ -260,7 +259,7 @@ var zoomEnabled = $(".selector").igCategoryChart("option", "isHorizontalZoomEnab
  
 // Set
 $(".selector").igCategoryChart("option", "isHorizontalZoomEnabled", true);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="isTransitionInEnabled" type="bool" defValue="null">
       <description>Gets or sets whether data series should transition into the plot area when a new data source is assigned.</description>
@@ -275,7 +274,7 @@ var transitionEnabled = $(".selector").igCategoryChart("option", "isTransitionIn
  
 // Set
 $(".selector").igCategoryChart("option", "isTransitionInEnabled", true);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="isVerticalZoomEnabled" type="bool" defValue="null">
       <description>Determines if a vertical zoom will occur when the user initiates a mouse wheel or mouse drag operation.</description>
@@ -290,7 +289,7 @@ var zoomEnabled = $(".selector").igCategoryChart("option", "isVerticalZoomEnable
  
 // Set
 $(".selector").igCategoryChart("option", "isVerticalZoomEnabled", true);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="itemsSource" type="object" defValue="null">
       <description>A collection of data items used to generate the chart.<![CDATA[<br/>]]>	The ItemsSource of a Category Chart can be a list of objects containing one or more numeric properties.  Additionally, if the objects in the list implement the IEnumerable interface, the Category Chart will attempt to delve into the sub-collections when reading through the datasource.  Databinding can be further configured by attributing the data item classes with the DataSeriesMemberIntentAttribute.</description>
@@ -311,7 +310,7 @@ var itemsSource = $(".selector").igCategoryChart("option", "itemsSource");
         
 // Set
 $(".selector").igCategoryChart("option", "itemsSource", data1);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="leftMargin" type="number" defValue="0">
       <codeSamples><![CDATA[ 
@@ -325,7 +324,7 @@ var margin = $(".selector").igCategoryChart("option", "leftMargin");
         
 // Set
 $(".selector").igCategoryChart("option", "leftMargin", 20);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="legend" type="object" defValue="null">
       <description>The legend to connect this chart to.<![CDATA[<br/>]]>	When the legend property is set, the chart will use it to display information about its series.  Legends can be shared by multiple chart controls.</description>
@@ -340,7 +339,7 @@ var legend = $(".selector").igCategoryChart("option", "legend");
  
 // Set
 $(".selector").igCategoryChart("option", "legend", { element: 'legend', type: 'legend' });
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="markerBrushes" type="object" defValue="null">
       <description>The palette of brushes to use for data point markers.<![CDATA[<br/>]]>	The value provided should be an array of css color strings or JavaScript objects defining gradients. Optionally the first element can be a string reading "RGB" or "HSV" to specify the interpolation mode of the collection.</description>
@@ -355,7 +354,7 @@ var brushes = $(".selector").igCategoryChart("option", "markerBrushes");
  
 // Set
 $(".selector").igCategoryChart("option", "markerBrushes", [ "#ff0000", "#ffff00", "#00ffff" ]);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="markerCollisionAvoidance" type="enumeration" defValue="null">
       <choices>
@@ -379,7 +378,7 @@ var collisionAvoidance = $(".selector").igCategoryChart("option", "markerCollisi
  
 // Set
 $(".selector").igCategoryChart("option", "markerCollisionAvoidance", "omit");
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="markerOutlines" type="object" defValue="null">
       <description>The palette of outlines to use for data point markers.<![CDATA[<br/>]]>	The value provided should be an array of css color strings or JavaScript objects defining gradients. Optionally the first element can be a string reading "RGB" or "HSV" to specify the interpolation mode of the collection.</description>
@@ -394,7 +393,7 @@ var outlines = $(".selector").igCategoryChart("option", "markerOutlines");
  
 // Set
 $(".selector").igCategoryChart("option", "markerOutlines", [ "#ff0000", "#ffff00", "#00ffff" ]);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="markerTypes" type="object" defValue="null">
       <description>Data point marker shapes to use for series in this chart.</description>
@@ -409,7 +408,7 @@ var markerTypes = $(".selector").igCategoryChart("option", "markerTypes");
  
 // Set
 $(".selector").igCategoryChart("option", "markerTypes", [ "triangle", "pentagon", "diamond" ]);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="maxRecCount" type="number" defValue="null" inherited="true">
       <description>Gets sets maximum number of displayed records in chart.</description>
@@ -424,7 +423,7 @@ var maxRecCount = $(".selector").igCategoryChart("option", "maxRecCount");
  
 // Set
 $(".selector").igCategoryChart("option", "maxRecCount", 1000);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="negativeBrushes" type="object" defValue="null">
       <description>The palette to use for negative items in waterfall series.<![CDATA[<br/>]]>	The value provided should be an array of css color strings or JavaScript objects defining gradients. Optionally the first element can be a string reading "RGB" or "HSV" to specify the interpolation mode of the collection.</description>
@@ -439,7 +438,7 @@ var brushes = $(".selector").igCategoryChart("option", "negativeBrushes");
  
 // Set
 $(".selector").igCategoryChart("option", "negativeBrushes", [ "#ff0000", "#ffff00", "#00ffff" ]);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="outlines" type="object" defValue="null">
       <description>The palette of brushes to use for outlines on the chart series.<![CDATA[<br/>]]>	The value provided should be an array of css color strings or JavaScript objects defining gradients. Optionally the first element can be a string reading "RGB" or "HSV" to specify the interpolation mode of the collection.</description>
@@ -454,7 +453,7 @@ var outlines = $(".selector").igCategoryChart("option", "outlines");
  
 // Set
 $(".selector").igCategoryChart("option", "outlines", [ "#ff0000", "#ffff00", "#00ffff" ]);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="resolution" type="number" defValue="1">
       <description>The rendering resolution for series in this chart.<![CDATA[<br/>]]>	Where n = Resolution, for every n horizontal pixels, combine all items into a single datapoint.  When Resolution = 0, all datapoints will be rendered as graphical objects.  Charts with a higher resolution will have faster performance.</description>
@@ -469,7 +468,7 @@ var resolution = $(".selector").igCategoryChart("option", "resolution");
  
 // Set
 $(".selector").igCategoryChart("option", "resolution", 2);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="responseDataKey" type="string" defValue="null" inherited="true">
       <description>See $.ig.DataSource. This is basically the property in the responses where data records are held, if the response is wrapped.</description>
@@ -484,7 +483,7 @@ var responseDataKey = $(".selector").igDataChart("option", "responseDataKey");
 
 // Set
 $(".selector").igDataChart("option", "responseDataKey", "Records");
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="responseTotalRecCountKey" type="string" defValue="null" inherited="true">
       <description>See $.ig.DataSource. property in the response specifying the total number of records on the server.</description>
@@ -499,7 +498,7 @@ var responseTotalRecCountKey = $(".selector").igDataChart("option", "responseTot
 
 // Set
 $(".selector").igDataChart("option", "responseTotalRecCountKey", "RecordCount");
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="rightMargin" type="number" defValue="0">
       <codeSamples><![CDATA[ 
@@ -513,7 +512,7 @@ var margin = $(".selector").igCategoryChart("option", "rightMargin");
         
 // Set
 $(".selector").igCategoryChart("option", "rightMargin", 20);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="subtitle" type="string" defValue="null">
       <description>Text to display below the Title, above the plot area.</description>
@@ -528,7 +527,7 @@ var subtitle = $(".selector").igCategoryChart("option", "subtitle");
         
 // Set
 $(".selector").igCategoryChart("option", "subtitle", "This is a subtitle");
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="subtitleAlignment" type="enumeration" defValue="center">
       <choices>
@@ -558,7 +557,7 @@ var alignment = $(".selector").igCategoryChart("option", "subtitleAlignment");
         
 // Set
 $(".selector").igCategoryChart("option", "subtitleAlignment", "center");
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="subtitleBottomMargin" type="number" defValue="0">
       <codeSamples><![CDATA[ 
@@ -572,7 +571,7 @@ var margin = $(".selector").igCategoryChart("option", "subtitleBottomMargin");
         
 // Set
 $(".selector").igCategoryChart("option", "subtitleBottomMargin", 10);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="subtitleLeftMargin" type="number" defValue="0">
       <codeSamples><![CDATA[ 
@@ -586,7 +585,7 @@ var margin = $(".selector").igCategoryChart("option", "subtitleLeftMargin");
         
 // Set
 $(".selector").igCategoryChart("option", "subtitleLeftMargin", 10);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="subtitleRightMargin" type="number" defValue="0">
       <codeSamples><![CDATA[ 
@@ -600,7 +599,7 @@ var margin = $(".selector").igCategoryChart("option", "subtitleRightMargin");
         
 // Set
 $(".selector").igCategoryChart("option", "subtitleRightMargin", 10);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="subtitleTextColor" type="object" defValue="null">
       <codeSamples><![CDATA[ 
@@ -614,7 +613,7 @@ var color = $(".selector").igCategoryChart("option", "subtitleTextColor");
         
 // Set
 $(".selector").igCategoryChart("option", "subtitleTextColor", "blue");
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="subtitleTextStyle" type="object" defValue="null">
       <codeSamples><![CDATA[ 
@@ -628,7 +627,7 @@ var textStyle = $(".selector").igCategoryChart("option", "subtitleTextStyle");
         
 // Set
 $(".selector").igCategoryChart("option", "subtitleTextStyle", "16pt Verdona");
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="subtitleTopMargin" type="number" defValue="0">
       <codeSamples><![CDATA[ 
@@ -642,7 +641,7 @@ var margin = $(".selector").igCategoryChart("option", "subtitleTopMargin");
         
 // Set
 $(".selector").igCategoryChart("option", "subtitleTopMargin", 10);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="thickness" type="number" defValue="1">
       <description>The thickness of the chart series.  Depending on the ChartType, this can be the main brush used, or just the outline.</description>
@@ -657,7 +656,7 @@ var thickness = $(".selector").igCategoryChart("option", "thickness");
         
 // Set
 $(".selector").igCategoryChart("option", "thickness", 5);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="title" type="string" defValue="null">
       <description>Text to display above the plot area.</description>
@@ -672,7 +671,7 @@ var title = $(".selector").igCategoryChart("option", "title");
         
 // Set
 $(".selector").igCategoryChart("option", "title", "This is a title");
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="titleAlignment" type="enumeration" defValue="center">
       <choices>
@@ -702,7 +701,7 @@ var alignment = $(".selector").igCategoryChart("option", "titleAlignment");
         
 // Set
 $(".selector").igCategoryChart("option", "titleAlignment", "center");
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="titleBottomMargin" type="number" defValue="0">
       <codeSamples><![CDATA[ 
@@ -716,7 +715,7 @@ var margin = $(".selector").igCategoryChart("option", "titleBottomMargin");
         
 // Set
 $(".selector").igCategoryChart("option", "titleBottomMargin", 10);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="titleLeftMargin" type="number" defValue="0">
       <codeSamples><![CDATA[ 
@@ -730,7 +729,7 @@ var margin = $(".selector").igCategoryChart("option", "titleLeftMargin");
         
 // Set
 $(".selector").igCategoryChart("option", "titleLeftMargin", 10);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="titleRightMargin" type="number" defValue="0">
       <codeSamples><![CDATA[ 
@@ -744,7 +743,7 @@ var margin = $(".selector").igCategoryChart("option", "titleRightMargin");
         
 // Set
 $(".selector").igCategoryChart("option", "titleRightMargin", 10);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="titleTextColor" type="object" defValue="null">
       <codeSamples><![CDATA[ 
@@ -758,7 +757,7 @@ var color = $(".selector").igCategoryChart("option", "titleTextColor");
         
 // Set
 $(".selector").igCategoryChart("option", "titleTextColor", "red");
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="titleTextStyle" type="object" defValue="null">
       <codeSamples><![CDATA[ 
@@ -772,7 +771,7 @@ var textStyle = $(".selector").igCategoryChart("option", "titleTextStyle");
         
 // Set
 $(".selector").igCategoryChart("option", "titleTextStyle", "24pt Verdona");
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="titleTopMargin" type="number" defValue="0">
       <codeSamples><![CDATA[ 
@@ -786,7 +785,7 @@ var margin = $(".selector").igCategoryChart("option", "titleTopMargin");
         
 // Set
 $(".selector").igCategoryChart("option", "titleTopMargin", 10);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="toolTip" type="object" defValue="null">
       <codeSamples><![CDATA[  ]]></codeSamples>
@@ -819,7 +818,7 @@ var template = $(".selector").igCategoryChart("option", "tooltipTemplate");
         
 // Set
 $(".selector").igCategoryChart("option", "tooltipTemplate", chartTooltip);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="topMargin" type="number" defValue="0">
       <codeSamples><![CDATA[ 
@@ -833,7 +832,7 @@ var margin = $(".selector").igCategoryChart("option", "topMargin");
         
 // Set
 $(".selector").igCategoryChart("option", "topMargin", 20);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="transitionDuration" type="number" defValue="0">
       <codeSamples><![CDATA[ 
@@ -847,7 +846,7 @@ var duration = $(".selector").igCategoryChart("option", "transitionDuration");
         
 // Set
 $(".selector").igCategoryChart("option", "transitionDuration", 500);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="transitionEasingFunction" type="object" defValue="null">
       <codeSamples><![CDATA[ 
@@ -861,7 +860,7 @@ var easingFunc = $(".selector").igCategoryChart("option", "transitionEasingFunct
         
 // Set
 $(".selector").igCategoryChart("option", "transitionEasingFunction", "cubic");
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="transitionInDuration" type="number" defValue="0">
       <codeSamples><![CDATA[ 
@@ -875,7 +874,7 @@ var duration = $(".selector").igCategoryChart("option", "transitionInDuration");
         
 // Set
 $(".selector").igCategoryChart("option", "transitionInDuration", 500);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="transitionInEasingFunction" type="object" defValue="null">
       <codeSamples><![CDATA[ 
@@ -889,7 +888,7 @@ var easingFunc = $(".selector").igCategoryChart("option", "transitionInEasingFun
         
 // Set
 $(".selector").igCategoryChart("option", "transitionInEasingFunction", "cubic");
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="transitionInMode" type="enumeration" defValue="null">
       <choices>
@@ -967,7 +966,7 @@ var mode = $(".selector").igCategoryChart("option", "transitionInMode");
         
 // Set
 $(".selector").igCategoryChart("option", "transitionInMode", "sweepFromRight");
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="transitionInSpeedType" type="enumeration" defValue="null">
       <choices>
@@ -1000,7 +999,7 @@ var speedType = $(".selector").igCategoryChart("option", "transitionInSpeedType"
         
 // Set
 $(".selector").igCategoryChart("option", "transitionInSpeedType", "indexScaled");
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="trendLineBrushes" type="object" defValue="null">
       <description>Palette to use for trendlines in this chart.<![CDATA[<br/>]]>	The value provided should be an array of css color strings or JavaScript objects defining gradients. Optionally the first element can be a string reading "RGB" or "HSV" to specify the interpolation mode of the collection.</description>
@@ -1015,7 +1014,7 @@ var brushes = $(".selector").igCategoryChart("option", "trendLineBrushes");
         
 // Set
 $(".selector").igCategoryChart("option", "trendLineBrushes", [ "#ff0000", "#ffff00", "#00ffff" ]);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="trendLineThickness" type="number" defValue="1.5">
       <description>The thickness to apply to trendlines.</description>
@@ -1030,7 +1029,7 @@ var thickness = $(".selector").igCategoryChart("option", "trendLineThickness");
         
 // Set
 $(".selector").igCategoryChart("option", "trendLineThickness", 5);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="trendLineType" type="enumeration" defValue="null">
       <choices>
@@ -1090,7 +1089,7 @@ var trendLineType = $(".selector").igCategoryChart("option", "trendLineType");
         
 // Set
 $(".selector").igCategoryChart("option", "trendLineType", "simpleAverage");
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="unknownValuePlotting" type="enumeration" defValue="null">
       <choices>
@@ -1114,7 +1113,7 @@ var unknownValuePlotting = $(".selector").igCategoryChart("option", "unknownValu
         
 // Set
 $(".selector").igCategoryChart("option", "unknownValuePlotting", "linearInterpolate");
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="width" type="number" defValue="null" inherited="true">
       <description>The width of the chart.</description>
@@ -1129,7 +1128,7 @@ var width = $(".selector").igCategoryChart("option", "width");
         
 // Set
 $(".selector").igCategoryChart("option", "width", 250);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="windowRect" type="object" defValue="null">
       <description>A rectangle representing the current scroll and zoom state of the chart.<![CDATA[<br/>]]>	WindowRect is expressed as a Rectangle with coordinates and sizes between 0 and 1.<![CDATA[<br/>]]>	The provided object should have numeric properties called left, top, width and height.</description>
@@ -1144,7 +1143,7 @@ var windowRect = $(".selector").igCategoryChart("option", "windowRect");
    
 // Set
 $(".selector").igCategoryChart("option", "windowRect", { left: 0, top: 0, width: 0.5, height: 0.5 });
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="xAxisExtent" type="number" defValue="0">
       <description>The distance between the X-axis and the bottom of the chart.</description>
@@ -1159,7 +1158,7 @@ var extent = $(".selector").igCategoryChart("option", "xAxisExtent");
    
 // Set
 $(".selector").igCategoryChart("option", "xAxisExtent", 10);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="xAxisFormatLabel" type="object" defValue="null">
       <description>A function which takes an context object and returns a formatted label for the X-axis.</description>
@@ -1176,7 +1175,7 @@ $(".selector").igCategoryChart({
 		return "ID " + item; // results: "ID 1", "ID 2" & "ID 3" labels
 	}
 });
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="xAxisGap" type="number" defValue="0">
       <description>Gets or sets the amount of space between adjacent categories for the X-axis.<![CDATA[<br/>]]>	The gap is silently clamped to the range [0, inf] when used.</description>
@@ -1191,7 +1190,7 @@ var gap = $(".selector").igCategoryChart("option", "xAxisGap");
    
 // Set
 $(".selector").igCategoryChart("option", "xAxisGap", 10);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="xAxisInterval" type="number" defValue="0">
       <description>Gets or sets the frequency of displayed labels along the X-axis.<![CDATA[<br/>]]>	The set value is a factor that determines which labels will be hidden. For example, an interval of 2 will display every other label.</description>
@@ -1206,7 +1205,7 @@ var interval = $(".selector").igCategoryChart("option", "xAxisInterval");
    
 // Set
 $(".selector").igCategoryChart("option", "xAxisInterval", 2);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="xAxisInverted" type="bool" defValue="null">
       <description>When true, inverts the direction of the X-axis, placing the first data items on the right side.</description>
@@ -1221,7 +1220,7 @@ var isInverted = $(".selector").igCategoryChart("option", "xAxisInverted");
    
 // Set
 $(".selector").igCategoryChart("option", "xAxisInverted", true);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="xAxisLabel" type="object" defValue="null">
       <description>The format for labels along the X-axis.</description>
@@ -1242,7 +1241,7 @@ var label = $(".selector").igCategoryChart("option", "xAxisLabel");
    
 // Set
 $(".selector").igCategoryChart("option", "xAxisLabel", "ProductName");
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="xAxisLabelAngle" type="number" defValue="0">
       <description>The angle of rotation for labels along the X-axis.</description>
@@ -1257,7 +1256,7 @@ var angle = $(".selector").igCategoryChart("option", "xAxisLabelAngle");
    
 // Set
 $(".selector").igCategoryChart("option", "xAxisLabelAngle", 30);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="xAxisLabelBottomMargin" type="number" defValue="0">
       <codeSamples><![CDATA[ 
@@ -1271,7 +1270,7 @@ var margin = $(".selector").igCategoryChart("option", "xAxisLabelBottomMargin");
    
 // Set
 $(".selector").igCategoryChart("option", "xAxisLabelBottomMargin", 10);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="xAxisLabelHorizontalAlignment" type="enumeration" defValue="center">
       <choices>
@@ -1301,7 +1300,7 @@ var alignment = $(".selector").igCategoryChart("option", "xAxisLabelHorizontalAl
    
 // Set
 $(".selector").igCategoryChart("option", "xAxisLabelHorizontalAlignment", "center");
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="xAxisLabelLeftMargin" type="number" defValue="0">
       <codeSamples><![CDATA[ 
@@ -1315,7 +1314,7 @@ var margin = $(".selector").igCategoryChart("option", "xAxisLabelLeftMargin");
    
 // Set
 $(".selector").igCategoryChart("option", "xAxisLabelLeftMargin", 10);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="xAxisLabelRightMargin" type="number" defValue="0">
       <codeSamples><![CDATA[ 
@@ -1329,7 +1328,7 @@ var margin = $(".selector").igCategoryChart("option", "xAxisLabelRightMargin");
    
 // Set
 $(".selector").igCategoryChart("option", "xAxisLabelRightMargin", 10);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="xAxisLabelTextColor" type="object" defValue="null">
       <codeSamples><![CDATA[ 
@@ -1343,7 +1342,7 @@ var textColor = $(".selector").igCategoryChart("option", "xAxisLabelTextColor");
    
 // Set
 $(".selector").igCategoryChart("option", "xAxisLabelTextColor", "blue");
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="xAxisLabelTextStyle" type="object" defValue="null">
       <codeSamples><![CDATA[ 
@@ -1357,7 +1356,7 @@ var textStyle = $(".selector").igCategoryChart("option", "xAxisLabelTextStyle");
         
 // Set
 $(".selector").igCategoryChart("option", "xAxisLabelTextStyle", "16pt Verdona");
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="xAxisLabelTopMargin" type="number" defValue="0">
       <codeSamples><![CDATA[ 
@@ -1371,7 +1370,7 @@ var margin = $(".selector").igCategoryChart("option", "xAxisLabelTopMargin");
    
 // Set
 $(".selector").igCategoryChart("option", "xAxisLabelTopMargin", 10);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="xAxisLabelVerticalAlignment" type="enumeration" defValue="top">
       <choices>
@@ -1401,7 +1400,7 @@ var alignment = $(".selector").igCategoryChart("option", "xAxisLabelVerticalAlig
    
 // Set
 $(".selector").igCategoryChart("option", "xAxisLabelVerticalAlignment", "center");
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="xAxisLabelVisibility" type="enumeration" defValue="null">
       <choices>
@@ -1425,7 +1424,7 @@ var visibility = $(".selector").igCategoryChart("option", "xAxisLabelVisibility"
    
 // Set
 $(".selector").igCategoryChart("option", "xAxisLabelVisibility", "visible");
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="xAxisMajorStroke" type="string" defValue="null">
       <description>The color to apply to major gridlines along the X-axis.</description>
@@ -1440,7 +1439,7 @@ var stroke = $(".selector").igCategoryChart("option", "xAxisMajorStroke");
    
 // Set
 $(".selector").igCategoryChart("option", "xAxisMajorStroke", "blue");
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="xAxisMajorStrokeThickness" type="number" defValue="0">
       <description>The thickness to apply to major gridlines along the X-axis.</description>
@@ -1455,7 +1454,7 @@ var thickness = $(".selector").igCategoryChart("option", "xAxisMajorStrokeThickn
    
 // Set
 $(".selector").igCategoryChart("option", "xAxisMajorStrokeThickness", 5);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="xAxisMinorInterval" type="number" defValue="0">
       <description>Gets or sets the frequency of displayed minor lines along the X-axis.<![CDATA[<br/>]]>	The set value is a factor that determines how the minor lines will be displayed.</description>
@@ -1470,7 +1469,7 @@ var interval = $(".selector").igCategoryChart("option", "xAxisMinorInterval");
    
 // Set
 $(".selector").igCategoryChart("option", "xAxisMinorInterval", 1);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="xAxisMinorStroke" type="string" defValue="null">
       <description>The color to apply to minor gridlines along the X-axis.</description>
@@ -1485,7 +1484,7 @@ var stroke = $(".selector").igCategoryChart("option", "xAxisMinorStroke");
    
 // Set
 $(".selector").igCategoryChart("option", "xAxisMinorStroke", "grey");
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="xAxisMinorStrokeThickness" type="number" defValue="0">
       <description>The thickness to apply to minor gridlines along the X-axis.</description>
@@ -1500,7 +1499,7 @@ var thickness = $(".selector").igCategoryChart("option", "xAxisMinorStrokeThickn
    
 // Set
 $(".selector").igCategoryChart("option", "xAxisMinorStrokeThickness", 5);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="xAxisOverlap" type="number" defValue="0">
       <description>Gets or sets the amount of overlap between adjacent categories for the X-axis.<![CDATA[<br/>]]>	The overlap is silently clamped to the range [-1, 1] when used.</description>
@@ -1515,7 +1514,7 @@ var overlap = $(".selector").igCategoryChart("option", "xAxisOverlap");
    
 // Set
 $(".selector").igCategoryChart("option", "xAxisOverlap", 0.5);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="xAxisStrip" type="string" defValue="null">
       <description>The color to apply to stripes along the X-axis.</description>
@@ -1530,7 +1529,7 @@ var strip = $(".selector").igCategoryChart("option", "xAxisStrip");
    
 // Set
 $(".selector").igCategoryChart("option", "xAxisStrip", "grey");
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="xAxisStroke" type="string" defValue="null">
       <description>The color to apply to the X-axis line.</description>
@@ -1545,7 +1544,7 @@ var stroke = $(".selector").igCategoryChart("option", "xAxisStroke");
    
 // Set
 $(".selector").igCategoryChart("option", "xAxisStroke", "blue");
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="xAxisStrokeThickness" type="number" defValue="0">
       <description>The thickness to apply to the X-axis line.</description>
@@ -1560,7 +1559,7 @@ var thickness = $(".selector").igCategoryChart("option", "xAxisStrokeThickness")
    
 // Set
 $(".selector").igCategoryChart("option", "xAxisStrokeThickness", 5);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="xAxisTickLength" type="number" defValue="0">
       <description>The length of tickmarks along the X-axis.</description>
@@ -1575,7 +1574,7 @@ var tickLength = $(".selector").igCategoryChart("option", "xAxisTickLength");
    
 // Set
 $(".selector").igCategoryChart("option", "xAxisTickLength", 5);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="xAxisTickStroke" type="string" defValue="null">
       <description>The color to apply to tickmarks along the X-axis.</description>
@@ -1590,7 +1589,7 @@ var stroke = $(".selector").igCategoryChart("option", "xAxisTickStroke");
    
 // Set
 $(".selector").igCategoryChart("option", "xAxisTickStroke", "blue");
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="xAxisTickStrokeThickness" type="number" defValue="0">
       <description>The thickness to apply to tickmarks along the X-axis.</description>
@@ -1605,7 +1604,7 @@ var thickness = $(".selector").igCategoryChart("option", "xAxisTickStrokeThickne
    
 // Set
 $(".selector").igCategoryChart("option", "xAxisTickStrokeThickness", 5);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="xAxisTitle" type="string" defValue="null">
       <description>Text to display below the X-axis.</description>
@@ -1620,7 +1619,7 @@ var title = $(".selector").igCategoryChart("option", "xAxisTitle");
    
 // Set
 $(".selector").igCategoryChart("option", "xAxisTitle", "This is an axis title");
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="xAxisTitleAlignment" type="enumeration" defValue="center">
       <choices>
@@ -1650,7 +1649,7 @@ var alignment = $(".selector").igCategoryChart("option", "xAxisTitleAlignment");
    
 // Set
 $(".selector").igCategoryChart("option", "xAxisTitleAlignment", "center");
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="xAxisTitleAngle" type="number" defValue="0">
       <description>The angle of rotation for the X-axis title.</description>
@@ -1665,7 +1664,7 @@ var angle = $(".selector").igCategoryChart("option", "xAxisTitleAngle");
    
 // Set
 $(".selector").igCategoryChart("option", "xAxisTitleAngle", 30);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="xAxisTitleBottomMargin" type="number" defValue="0">
       <codeSamples><![CDATA[ 
@@ -1679,7 +1678,7 @@ var margin = $(".selector").igCategoryChart("option", "xAxisTitleBottomMargin");
    
 // Set
 $(".selector").igCategoryChart("option", "xAxisTitleBottomMargin", 10);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="xAxisTitleExtent" type="number" defValue="0">
       <codeSamples><![CDATA[ 
@@ -1693,7 +1692,7 @@ var extent = $(".selector").igCategoryChart("option", "xAxisTitleExtent");
    
 // Set
 $(".selector").igCategoryChart("option", "xAxisTitleExtent", 10);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="xAxisTitleLeftMargin" type="number" defValue="0">
       <codeSamples><![CDATA[ 
@@ -1707,7 +1706,7 @@ var margin = $(".selector").igCategoryChart("option", "xAxisTitleLeftMargin");
    
 // Set
 $(".selector").igCategoryChart("option", "xAxisTitleLeftMargin", 10);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="xAxisTitleMargin" type="number" defValue="0">
       <codeSamples><![CDATA[ 
@@ -1721,7 +1720,7 @@ var margin = $(".selector").igCategoryChart("option", "xAxisTitleMargin");
    
 // Set
 $(".selector").igCategoryChart("option", "xAxisTitleMargin", 10);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="xAxisTitleRightMargin" type="number" defValue="0">
       <codeSamples><![CDATA[ 
@@ -1735,7 +1734,7 @@ var margin = $(".selector").igCategoryChart("option", "xAxisTitleRightMargin");
    
 // Set
 $(".selector").igCategoryChart("option", "xAxisTitleRightMargin", 10);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="xAxisTitleTextColor" type="string" defValue="null">
       <description>Text color for the X-axis title.</description>
@@ -1750,7 +1749,7 @@ var color = $(".selector").igCategoryChart("option", "xAxisTitleTextColor");
    
 // Set
 $(".selector").igCategoryChart("option", "xAxisTitleTextColor", "blue");
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="xAxisTitleTextStyle" type="string" defValue="null">
       <description>A string representing the text style of X-axis labels.</description>
@@ -1765,7 +1764,7 @@ var textStyle = $(".selector").igCategoryChart("option", "xAxisTitleTextStyle");
    
 // Set
 $(".selector").igCategoryChart("option", "xAxisTitleTextStyle", "26pt Times New Roman|Georgia|Serif");
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="xAxisTitleTopMargin" type="number" defValue="0">
       <codeSamples><![CDATA[ 
@@ -1779,7 +1778,7 @@ var margin = $(".selector").igCategoryChart("option", "xAxisTitleTopMargin");
    
 // Set
 $(".selector").igCategoryChart("option", "xAxisTitleTopMargin", 10);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="yAxisExtent" type="number" defValue="0">
       <description>The distance between the Y-axis and the left edge of the chart.</description>
@@ -1794,7 +1793,7 @@ var extent = $(".selector").igCategoryChart("option", "yAxisExtent");
    
 // Set
 $(".selector").igCategoryChart("option", "yAxisExtent", 10);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="yAxisFormatLabel" type="object" defValue="null">
       <description>A function which takes a context object and returns a formatted label for the Y-axis.</description>
@@ -1811,7 +1810,7 @@ $(".selector").igCategoryChart({
 		return item.toFixed(2).replace(/(\d)(?=(\d{3})+\.)/g, "$1,");
 	}
 });
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="yAxisInterval" type="number" defValue="0">
       <description>The distance between each labels and grid line along the Y-axis.</description>
@@ -1826,7 +1825,7 @@ var interval = $(".selector").igCategoryChart("option", "yAxisInterval");
    
 // Set
 $(".selector").igCategoryChart("option", "yAxisInterval", 2);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="yAxisInverted" type="bool" defValue="null">
       <description>When true, inverts the direction of the Y-axis, placing the minimum numeric value at the top of the axis.</description>
@@ -1841,7 +1840,7 @@ var isInverted = $(".selector").igCategoryChart("option", "yAxisInverted");
    
 // Set
 $(".selector").igCategoryChart("option", "yAxisInverted", true);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="yAxisIsLogarithmic" type="bool" defValue="null">
       <description>When true, the Y-axis will use a logarithmic scale, instead of a linear one.<![CDATA[<br/>]]>	Since log(-1) is imaginary and log(0) is undefined, it is recommended to enable this property only when the Y-axis minimum is greater than zero.</description>
@@ -1856,7 +1855,7 @@ var isInverted = $(".selector").igCategoryChart("option", "yAxisIsLogarithmic");
    
 // Set
 $(".selector").igCategoryChart("option", "yAxisIsLogarithmic", true);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="yAxisLabel" type="object" defValue="null">
       <description>The format for labels along the Y-axis.</description>
@@ -1871,7 +1870,7 @@ var label = $(".selector").igCategoryChart("option", "yAxisLabel");
    
 // Set
 $(".selector").igCategoryChart("option", "yAxisLabel", "{0:n}");
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="yAxisLabelAngle" type="number" defValue="0">
       <description>The angle of rotation for labels along the Y-axis.</description>
@@ -1886,7 +1885,7 @@ var angle = $(".selector").igCategoryChart("option", "yAxisLabelAngle");
    
 // Set
 $(".selector").igCategoryChart("option", "yAxisLabelAngle", 30);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="yAxisLabelBottomMargin" type="number" defValue="0">
       <codeSamples><![CDATA[ 
@@ -1900,7 +1899,7 @@ var margin = $(".selector").igCategoryChart("option", "yAxisLabelBottomMargin");
    
 // Set
 $(".selector").igCategoryChart("option", "yAxisLabelBottomMargin", 10);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="yAxisLabelHorizontalAlignment" type="enumeration" defValue="right">
       <choices>
@@ -1930,7 +1929,7 @@ var alignment = $(".selector").igCategoryChart("option", "yAxisLabelHorizontalAl
    
 // Set
 $(".selector").igCategoryChart("option", "yAxisLabelHorizontalAlignment", "center");
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="yAxisLabelLeftMargin" type="number" defValue="0">
       <codeSamples><![CDATA[ 
@@ -1944,7 +1943,7 @@ var margin = $(".selector").igCategoryChart("option", "yAxisLabelLeftMargin");
    
 // Set
 $(".selector").igCategoryChart("option", "yAxisLabelLeftMargin", 10);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="yAxisLabelRightMargin" type="number" defValue="0">
       <codeSamples><![CDATA[ 
@@ -1958,7 +1957,7 @@ var margin = $(".selector").igCategoryChart("option", "yAxisLabelRightMargin");
    
 // Set
 $(".selector").igCategoryChart("option", "yAxisLabelRightMargin", 10);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="yAxisLabelTextColor" type="object" defValue="null">
       <codeSamples><![CDATA[ 
@@ -1972,7 +1971,7 @@ var textColor = $(".selector").igCategoryChart("option", "yAxisLabelTextColor");
    
 // Set
 $(".selector").igCategoryChart("option", "yAxisLabelTextColor", "blue");
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="yAxisLabelTextStyle" type="object" defValue="null">
       <codeSamples><![CDATA[ 
@@ -1986,7 +1985,7 @@ var textStyle = $(".selector").igCategoryChart("option", "yAxisLabelTextStyle");
         
 // Set
 $(".selector").igCategoryChart("option", "yAxisLabelTextStyle", "16pt Verdona");
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="yAxisLabelTopMargin" type="number" defValue="0">
       <codeSamples><![CDATA[ 
@@ -2000,7 +1999,7 @@ var margin = $(".selector").igCategoryChart("option", "yAxisLabelTopMargin");
    
 // Set
 $(".selector").igCategoryChart("option", "yAxisLabelTopMargin", 10);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="yAxisLabelVerticalAlignment" type="enumeration" defValue="center">
       <choices>
@@ -2030,7 +2029,7 @@ var alignment = $(".selector").igCategoryChart("option", "yAxisLabelVerticalAlig
    
 // Set
 $(".selector").igCategoryChart("option", "yAxisLabelVerticalAlignment", "center");
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="yAxisLabelVisibility" type="enumeration" defValue="null">
       <choices>
@@ -2054,7 +2053,7 @@ var visibility = $(".selector").igCategoryChart("option", "yAxisLabelVisibility"
    
 // Set
 $(".selector").igCategoryChart("option", "yAxisLabelVisibility", "visible");
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="yAxisLogarithmBase" type="number" defValue="10">
       <description>The base value to use in the log function when mapping the position of data items along the Y-axis.<![CDATA[<br/>]]>	This property is effective only when YAxisIsLogarithmic is true.</description>
@@ -2069,7 +2068,7 @@ var logBase = $(".selector").igCategoryChart("option", "yAxisLogarithmBase");
    
 // Set
 $(".selector").igCategoryChart("option", "yAxisLogarithmBase", 10);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="yAxisMajorStroke" type="string" defValue="null">
       <description>The color to apply to major gridlines along the Y-axis.</description>
@@ -2084,7 +2083,7 @@ var stroke = $(".selector").igCategoryChart("option", "yAxisMajorStroke");
    
 // Set
 $(".selector").igCategoryChart("option", "yAxisMajorStroke", "blue");
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="yAxisMajorStrokeThickness" type="number" defValue="0">
       <description>The thickness to apply to major gridlines along the Y-axis.</description>
@@ -2099,7 +2098,7 @@ var thickness = $(".selector").igCategoryChart("option", "yAxisMajorStrokeThickn
    
 // Set
 $(".selector").igCategoryChart("option", "yAxisMajorStrokeThickness", 5);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="yAxisMaximumValue" type="number" defValue="0">
       <description>The data value corresponding to the top position on the Y-axis.</description>
@@ -2114,7 +2113,7 @@ var maxValue = $(".selector").igCategoryChart("option", "yAxisMaximumValue");
    
 // Set
 $(".selector").igCategoryChart("option", "yAxisMaximumValue", 100);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="yAxisMinimumValue" type="number" defValue="0">
       <description>The data value corresponding to the bottom position on the Y-axis.</description>
@@ -2129,7 +2128,7 @@ var minValue = $(".selector").igCategoryChart("option", "yAxisMinimumValue");
    
 // Set
 $(".selector").igCategoryChart("option", "yAxisMinimumValue", 0);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="yAxisMinorInterval" type="number" defValue="0">
       <description>Gets or sets the frequency of displayed minor lines along the Y-axis.</description>
@@ -2144,7 +2143,7 @@ var interval = $(".selector").igCategoryChart("option", "yAxisMinorInterval");
    
 // Set
 $(".selector").igCategoryChart("option", "yAxisMinorInterval", 1);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="yAxisMinorStroke" type="string" defValue="null">
       <description>The color to apply to minor gridlines along the Y-axis.</description>
@@ -2159,7 +2158,7 @@ var stroke = $(".selector").igCategoryChart("option", "yAxisMinorStroke");
    
 // Set
 $(".selector").igCategoryChart("option", "yAxisMinorStroke", "grey");
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="yAxisMinorStrokeThickness" type="number" defValue="0">
       <description>The thickness to apply to minor gridlines along the Y-axis.</description>
@@ -2174,7 +2173,7 @@ var thickness = $(".selector").igCategoryChart("option", "yAxisMinorStrokeThickn
    
 // Set
 $(".selector").igCategoryChart("option", "yAxisMinorStrokeThickness", 5);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="yAxisStrip" type="string" defValue="null">
       <description>The color to apply to stripes along the Y-axis.</description>
@@ -2189,7 +2188,7 @@ var strip = $(".selector").igCategoryChart("option", "yAxisStrip");
    
 // Set
 $(".selector").igCategoryChart("option", "yAxisStrip", "grey");
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="yAxisStroke" type="string" defValue="null">
       <description>The color to apply to the Y-axis line.</description>
@@ -2204,7 +2203,7 @@ var stroke = $(".selector").igCategoryChart("option", "yAxisStroke");
    
 // Set
 $(".selector").igCategoryChart("option", "yAxisStroke", "blue");
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="yAxisStrokeThickness" type="number" defValue="0">
       <description>The thickness to apply to the Y-axis line.</description>
@@ -2219,7 +2218,7 @@ var thickness = $(".selector").igCategoryChart("option", "yAxisStrokeThickness")
    
 // Set
 $(".selector").igCategoryChart("option", "yAxisStrokeThickness", 5);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="yAxisTickLength" type="number" defValue="0">
       <description>The length of tickmarks along the Y-axis.</description>
@@ -2234,7 +2233,7 @@ var tickLength = $(".selector").igCategoryChart("option", "yAxisTickLength");
    
 // Set
 $(".selector").igCategoryChart("option", "yAxisTickLength", 5);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="yAxisTickStroke" type="string" defValue="null">
       <description>The color to apply to tickmarks along the Y-axis.</description>
@@ -2249,7 +2248,7 @@ var stroke = $(".selector").igCategoryChart("option", "yAxisTickStroke");
    
 // Set
 $(".selector").igCategoryChart("option", "yAxisTickStroke", "blue");
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="yAxisTickStrokeThickness" type="number" defValue="0">
       <description>The thickness to apply to tickmarks along the Y-axis.</description>
@@ -2264,7 +2263,7 @@ var thickness = $(".selector").igCategoryChart("option", "yAxisTickStrokeThickne
    
 // Set
 $(".selector").igCategoryChart("option", "yAxisTickStrokeThickness", 5);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="yAxisTitle" type="string" defValue="null">
       <description>Text to display to the left of the Y-axis.</description>
@@ -2279,7 +2278,7 @@ var title = $(".selector").igCategoryChart("option", "yAxisTitle");
    
 // Set
 $(".selector").igCategoryChart("option", "yAxisTitle", "This is an axis title");
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="yAxisTitleAlignment" type="enumeration" defValue="center">
       <choices>
@@ -2309,7 +2308,7 @@ var alignment = $(".selector").igCategoryChart("option", "yAxisTitleAlignment");
    
 // Set
 $(".selector").igCategoryChart("option", "yAxisTitleAlignment", "center");
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="yAxisTitleAngle" type="number" defValue="0">
       <description>The angle of rotation for the Y-axis title.</description>
@@ -2324,7 +2323,7 @@ var angle = $(".selector").igCategoryChart("option", "yAxisTitleAngle");
    
 // Set
 $(".selector").igCategoryChart("option", "yAxisTitleAngle", 30);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="yAxisTitleBottomMargin" type="number" defValue="0">
       <codeSamples><![CDATA[ 
@@ -2338,7 +2337,7 @@ var margin = $(".selector").igCategoryChart("option", "yAxisTitleBottomMargin");
    
 // Set
 $(".selector").igCategoryChart("option", "yAxisTitleBottomMargin", 10);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="yAxisTitleExtent" type="number" defValue="0">
       <codeSamples><![CDATA[ 
@@ -2352,7 +2351,7 @@ var extent = $(".selector").igCategoryChart("option", "yAxisTitleExtent");
    
 // Set
 $(".selector").igCategoryChart("option", "yAxisTitleExtent", 10);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="yAxisTitleLeftMargin" type="number" defValue="0">
       <codeSamples><![CDATA[ 
@@ -2366,7 +2365,7 @@ var margin = $(".selector").igCategoryChart("option", "yAxisTitleLeftMargin");
    
 // Set
 $(".selector").igCategoryChart("option", "yAxisTitleLeftMargin", 10);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="yAxisTitleMargin" type="number" defValue="0">
       <codeSamples><![CDATA[ 
@@ -2380,7 +2379,7 @@ var margin = $(".selector").igCategoryChart("option", "yAxisTitleMargin");
    
 // Set
 $(".selector").igCategoryChart("option", "yAxisTitleMargin", 10);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="yAxisTitleRightMargin" type="number" defValue="0">
       <codeSamples><![CDATA[ 
@@ -2394,7 +2393,7 @@ var margin = $(".selector").igCategoryChart("option", "yAxisTitleRightMargin");
    
 // Set
 $(".selector").igCategoryChart("option", "yAxisTitleRightMargin", 10);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="yAxisTitleTextColor" type="string" defValue="null">
       <description>Text color for the Y-axis title.</description>
@@ -2409,7 +2408,7 @@ var color = $(".selector").igCategoryChart("option", "yAxisTitleTextColor");
    
 // Set
 $(".selector").igCategoryChart("option", "yAxisTitleTextColor", "blue");
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="yAxisTitleTextStyle" type="string" defValue="null">
       <description>A string representing the text style of Y-axis labels.</description>
@@ -2424,7 +2423,7 @@ var textStyle = $(".selector").igCategoryChart("option", "yAxisTitleTextStyle");
    
 // Set
 $(".selector").igCategoryChart("option", "yAxisTitleTextStyle", "26pt Times New Roman|Georgia|Serif");
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
     <option name="yAxisTitleTopMargin" type="number" defValue="0">
       <codeSamples><![CDATA[ 
@@ -2438,7 +2437,7 @@ var margin = $(".selector").igCategoryChart("option", "yAxisTitleTopMargin");
    
 // Set
 $(".selector").igCategoryChart("option", "yAxisTitleTopMargin", 10);
-	  ]]></codeSamples>
+]]></codeSamples>
     </option>
   </options>
   <events>
@@ -2447,69 +2446,60 @@ $(".selector").igCategoryChart("option", "yAxisTitleTopMargin", 10);
       <codeSamples><![CDATA[ 
 // Delegate
 $(document).delegate(".selector", "igcategorychartdatabinding", function (evt, ui) {
-     
-    // Get reference to chart widget.
+    // Get reference to igCategoryChart.
     ui.owner;
      
     // Get reference to instance of $.ig.DataSource.
     ui.dataSource;
 });
- 
+  
 // Initialize
 $(".selector").igCategoryChart({
-    dataBinding: function (evt, ui) {
- 
-    }
+    dataBinding: function(evt, ui) {...}
 });
-	  ]]></codeSamples>
+]]></codeSamples>
     </event>
     <event name="dataBound" cancel="false" inherited="true">
       <description>Event which is raised after data binding.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.data to obtain reference to array actual data which is displayed by chart.<![CDATA[<br/>]]>				Use ui.dataSource to obtain reference to instance of $.ig.DataSource.</description>
       <codeSamples><![CDATA[ 
 // Delegate
 $(document).delegate(".selector", "igcategorychartdatabound", function (evt, ui) {
-     
-    // Gets a reference to chart widget.
+    // Get reference to igCategoryChart.
     ui.owner;
      
-    // Gets a reference to array actual data which is displayed by chart.
+    // Get reference to igCategoryChart's array data.
     ui.data;
-	
-	// Gets a reference to instance of $.ig.DataSource.
-	ui.dataSource;
+     
+    // Get reference to instance of $.ig.DataSource.
+    ui.dataSource;
 });
- 
+  
 // Initialize
 $(".selector").igCategoryChart({
-    dataBound: function (evt, ui) {
- 
-    }
+    dataBound: function(evt, ui) {...}
 });
-	  ]]></codeSamples>
+]]></codeSamples>
     </event>
     <event name="hideTooltip" cancel="true" inherited="true">
       <description>Event which is raised before tooltip is hidden.<![CDATA[<br/>]]>				Return false in order to cancel hiding and keep tooltip visible.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.item to obtain reference to item.<![CDATA[<br/>]]>				Use ui.element to obtain reference to jquery object which represents tooltip or value of ui.element from last updateTooltip event. Value of that member can be replaced by custom element.</description>
       <codeSamples><![CDATA[ 
 // Delegate
 $(document).delegate(".selector", "igcategorycharthidetooltip", function (evt, ui) {
-     
-    // Gets a reference to chart widget.
+    // Get reference to igCategoryChart.
     ui.owner;
      
-    // Gets a reference to item.
+    // Get reference to the data object.
     ui.item;
-	
-	// Gets a reference to jquery object which represents tooltip or value of ui.element from last updateTooltip event.
-	ui.element;
+     
+    // Get or set the jQuery object representing the tooltip.
+    ui.element;
 });
- 
+  
 // Initialize
 $(".selector").igCategoryChart({
-    hideTooltip: function (evt, ui) {
- 
-    }
+    hideTooltip: function(evt, ui) {...}
 });
-	  ]]></codeSamples>
+]]></codeSamples>
     </event>
     <event name="propertyChanged" cancel="false">
       <description>
@@ -2524,44 +2514,39 @@ $(document).delegate(".selector", "igcategorychartpropertychanged", function (ev
  
 // Initialize
 $(".selector").igCategoryChart({
-    propertyChanged: function (evt, ui) {
- 
-    }
+    propertyChanged: function (evt, ui) {...}
 });
-	  ]]></codeSamples>
+]]></codeSamples>
     </event>
     <event name="updateTooltip" cancel="true" inherited="true">
       <description>Event which is raised before tooltip is updated.<![CDATA[<br/>]]>				Return false in order to cancel updating and hide tooltip.<![CDATA[<br/>]]>				Function takes first argument null and second argument ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to chart widget.<![CDATA[<br/>]]>				Use ui.text to obtain html of tooltip. Value of that member can be modified. If modified value is null or empty string, then current content of tooltip keeps old value.<![CDATA[<br/>]]>				Use ui.item to obtain reference to item. Value of that member can be modified or replaced by custom item.<![CDATA[<br/>]]>				Use ui.x to obtain left position of tooltip in pixels relative to widget. Value of that member can be modified.<![CDATA[<br/>]]>				Use ui.y to obtain top position of tooltip in pixels relative to widget. Value of that member can be modified.<![CDATA[<br/>]]>				Use ui.element to obtain reference to jquery object which represents tooltip. Value of that member can be replaced by custom element.</description>
       <codeSamples><![CDATA[ 
 // Delegate
 $(document).delegate(".selector", "igcategorychartupdatetooltip", function (evt, ui) {
-     
-    // Gets a reference to chart widget.
+    // Get reference to igCategoryChart.
     ui.owner;
-	
-	// Gets a reference to html of the tooltip.
-	ui.text;
-	
-	// Gets a reference to the item.
-	ui.item;
-	
-	// Gets the left position of tooltip in pixels relative to widget.
-	ui.x;
-	
-	// Gets the top position of tooltip in pixels relative to widget.
-	ui.y;
-	
-	// Gets a reference to jquery object which represents tooltip.
-	ui.element
+     
+    // Get or set the tooltip HTML.
+    ui.text;
+     
+    // Get reference to the data object.
+    ui.item;
+     
+    // Get or set the tooltip's left position relative to the widget in pixels.
+    ui.x;
+     
+    // Get or set the tooltip's top position relative to the widget in pixels.
+    ui.y;
+     
+    // Get or set the jQuery object representing the tooltip.
+    ui.element;
 });
- 
+  
 // Initialize
 $(".selector").igCategoryChart({
-    updateTooltip: function (evt, ui) {
- 
-    }
+    updateTooltip: function(evt, ui) {...}
 });
-	  ]]></codeSamples>
+]]></codeSamples>
     </event>
   </events>
   <classes>
@@ -2573,43 +2558,44 @@ $(".selector").igCategoryChart({
     <method name="addItem" inherited="true">
       <description>Adds a new item to the data source and notifies the chart.</description>
       <codeSamples><![CDATA[ 
-$(".selector").igCategoryChart("addItem", {"Item1": "Value1", "Item2": 1000, "Item3": 1019.75});
-	  ]]></codeSamples>
+$(".selector").igCategoryChart("addItem", dataItem);
+]]></codeSamples>
       <param name="item" type="object" optional="false">				The item that we want to add to the data source.</param>
       <returns returnType="object">				Returns a reference to this chart.</returns>
     </method>
     <method name="chart" inherited="true">
       <description>Get reference to chart object.</description>
       <codeSamples><![CDATA[ 
+// Not intended for use with derived widget       
 var chart = $(".selector").igCategoryChart("chart");
-	  ]]></codeSamples>
+]]></codeSamples>
       <returns returnType="object">				Returns reference to chart.</returns>
     </method>
     <method name="dataBind" inherited="true">
       <description>Binds data to the chart.</description>
       <codeSamples><![CDATA[ 
 $(".selector").igCategoryChart("dataBind");
-	  ]]></codeSamples>
+]]></codeSamples>
     </method>
     <method name="destroy">
       <description>
       </description>
       <codeSamples><![CDATA[ 
 $(".selector").igCategoryChart("destroy");
-	  ]]></codeSamples>
+]]></codeSamples>
     </method>
     <method name="exportVisualData">
       <description>
       </description>
       <codeSamples><![CDATA[ 
 var visualData = $(".selector").igCategoryChart("exportVisualData");
-	  ]]></codeSamples>
+]]></codeSamples>
     </method>
     <method name="findIndexOfItem" inherited="true">
       <description>Find index of item within actual data used by chart.</description>
       <codeSamples><![CDATA[ 
-var itemIndex = $(".selector").igCategoryChart("findIndexOfItem", {"Item1": "Value1", "Item2": 1000, "Item3": 1019.75});
-	  ]]></codeSamples>
+var index = $(".selector").igCategoryChart("findIndexOfItem", item);
+]]></codeSamples>
       <param name="item" type="object" optional="false">				The reference to item.</param>
       <returns returnType="number">				Returns -1 or index of item.</returns>
     </method>
@@ -2617,14 +2603,14 @@ var itemIndex = $(".selector").igCategoryChart("findIndexOfItem", {"Item1": "Val
       <description>Get reference of actual data used by chart.</description>
       <codeSamples><![CDATA[ 
 var data = $(".selector").igCategoryChart("getData");
-	  ]]></codeSamples>
+]]></codeSamples>
       <returns returnType="array">				Returns null or reference to data.</returns>
     </method>
     <method name="getDataItem" inherited="true">
       <description>Get item within actual data used by chart. That is similar to this.getData()[ index ].</description>
       <codeSamples><![CDATA[ 
 var item = $(".selector").igCategoryChart("getDataItem", 0);
-	  ]]></codeSamples>
+]]></codeSamples>
       <param name="index" type="object" optional="false">				Index of data item.</param>
       <returns returnType="object">				Returns null or reference to data item.</returns>
     </method>
@@ -2633,13 +2619,13 @@ var item = $(".selector").igCategoryChart("getDataItem", 0);
       </description>
       <codeSamples><![CDATA[ 
 $(".selector").igCategoryChart("id");
-	  ]]></codeSamples>
+]]></codeSamples>
     </method>
     <method name="insertItem" inherited="true">
       <description>Inserts a new item to the data source and notifies the chart.</description>
       <codeSamples><![CDATA[ 
-$(".selector").igCategoryChart("insertItem", {"Item1": "Value1", "Item2": 1000, "Item3": 1019.75}, 2);
-	  ]]></codeSamples>
+var chart = $(".selector").igCategoryChart("insertItem", item, 9);
+]]></codeSamples>
       <param name="item" type="object" optional="false">				the new item that we want to insert in the data source.</param>
       <param name="index" type="number" optional="false">				The index in the data source where the new item will be inserted.</param>
       <returns returnType="object">				Returns a reference to this chart.</returns>
@@ -2647,16 +2633,16 @@ $(".selector").igCategoryChart("insertItem", {"Item1": "Value1", "Item2": 1000, 
     <method name="notifyClearItems" inherited="true">
       <description>Notifies the chart that the items have been cleared from an associated data source.<![CDATA[<br/>]]>				It's not necessary to notify more than one target of a change if they share the same items source.</description>
       <codeSamples><![CDATA[ 
-$(".selector").igCategoryChart("notifyClearItems", dataSource);
-	  ]]></codeSamples>
+var chart = $(".selector").igCategoryChart("notifyClearItems", dataSource);
+]]></codeSamples>
       <param name="dataSource" type="object" optional="false">				The data source in which the change happened.</param>
       <returns returnType="object">				Returns a reference to this chart.</returns>
     </method>
     <method name="notifyInsertItem" inherited="true">
       <description>Notifies the target axis or series that an item has been inserted at the specified index in its data source.<![CDATA[<br/>]]>				It's not necessary to notify more than one target of a change if they share the same items source.</description>
       <codeSamples><![CDATA[ 
-$(".selector").igCategoryChart("notifyInsertItem", dataSource, 1, {"Item1": "Value1", "Item2": 1000, "Item3": 1019.75});
-	  ]]></codeSamples>
+var chart = $(".selector").igCategoryChart("notifyInsertItem", dataSource, 9, newItem);
+]]></codeSamples>
       <param name="dataSource" type="object" optional="false">				The data source in which the change happened.</param>
       <param name="index" type="number" optional="false">				The index in the items source where the new item has been inserted.</param>
       <param name="newItem" type="object" optional="false">				the new item that has been set in the collection.</param>
@@ -2665,8 +2651,8 @@ $(".selector").igCategoryChart("notifyInsertItem", dataSource, 1, {"Item1": "Val
     <method name="notifyRemoveItem" inherited="true">
       <description>Notifies the target axis or series that an item has been removed from the specified index in its data source.<![CDATA[<br/>]]>				It's not necessary to notify more than one target of a change if they share the same items source.</description>
       <codeSamples><![CDATA[ 
-$(".selector").igCategoryChart("notifyRemoveItem", dataSource, 1, {"Item1": "Value1", "Item2": 1000, "Item3": 1019.75});
-	  ]]></codeSamples>
+var chart = $(".selector").igBaseChart("notifyRemoveItem", dataSource, 0, oldItem);
+]]></codeSamples>
       <param name="dataSource" type="object" optional="false">				The data source in which the change happened.</param>
       <param name="index" type="number" optional="false">				The index in the items source from where the old item has been removed.</param>
       <param name="oldItem" type="object" optional="false">				the old item that has been removed from the collection.</param>
@@ -2676,7 +2662,7 @@ $(".selector").igCategoryChart("notifyRemoveItem", dataSource, 1, {"Item1": "Val
       <description>Notifies the chart that an item has been set in an associated data source.</description>
       <codeSamples><![CDATA[ 
 $(".selector").igCategoryChart("notifySetItem", dataSource, 1, {"Item1": "Value1", "Item2": 1000, "Item3": 1019.75}, {"Item1": "Value2", "Item2": 500, "Item3": 156.22});
-	  ]]></codeSamples>
+]]></codeSamples>
       <param name="dataSource" type="object" optional="false">				The data source in which the change happened.</param>
       <param name="index" type="number" optional="false">				The index in the items source that has been changed.</param>
       <param name="newItem" type="object" optional="false">				the new item that has been set in the collection.</param>
@@ -2686,16 +2672,16 @@ $(".selector").igCategoryChart("notifySetItem", dataSource, 1, {"Item1": "Value1
     <method name="removeItem" inherited="true">
       <description>Deletes an item from the data source and notifies the chart.</description>
       <codeSamples><![CDATA[ 
-$(".selector").igCategoryChart("removeItem", 1);
-	  ]]></codeSamples>
+$(".selector").igCategoryChart("removeItem", 0);
+]]></codeSamples>
       <param name="index" type="number" optional="false">				The index in the data source from where the item will be been removed.</param>
       <returns returnType="object">				Returns a reference to this chart.</returns>
     </method>
     <method name="setItem" inherited="true">
       <description>Updates an item in the data source and notifies the chart.</description>
       <codeSamples><![CDATA[ 
-$(".selector").igCategoryChart("removeItem", 1, {"Item1": "Value1", "Item2": 1000, "Item3": 1019.75});
-	  ]]></codeSamples>
+$(".selector").igCategoryChart("setItem", 0, item);
+]]></codeSamples>
       <param name="index" type="number" optional="false">				The index of the item in the data source that we want to change.</param>
       <param name="item" type="object" optional="false">				The new item object that will be set in the data source.</param>
       <returns returnType="object">				Returns a reference to this chart.</returns>
