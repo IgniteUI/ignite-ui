@@ -532,7 +532,7 @@
 				number type="number" The width can be set in pixels as a number.
 			*/
 			minimalVisibleAreaWidth: 30,
-			/* type="bool" Specify initial fixing of all non data columns. Non-data columns are columns in the grid rendered for specific features, like the row selectors feature. The column containing the row numbering is such a column. This option is applicable when [fixingDirection](ui.%%WidgetNameLowered%%#options:fixingDirection) is set to left. For a full column fixing configuration summary please refer to [this topic](http://www.igniteui.com/help/iggrid-columnfixing-configuring#configuration-summary).
+			/* type="bool" Specify initial fixing of all non data columns. Non-data columns are columns in the grid rendered for specific features, like the row selectors feature. The column containing the row numbering is such a column. This option is applicable when [fixingDirection](ui.iggridcolumnfixing#options:fixingDirection) is set to left. For a full column fixing configuration summary please refer to [this topic](http://www.igniteui.com/help/iggrid-columnfixing-configuring#configuration-summary).
 			```
 				//Initialize
 				$(".selector").%%ParentWidgetName%%({
@@ -1648,7 +1648,7 @@
 		},
 		/******** Non-data columns specific functions ********/
 		fixNonDataColumns: function () {
-			/* Fixes non-data columns (such as the row numbering column of row selectors) if any and if [fixingDirection](ui.%%WidgetNameLowered%%#options:fixingDirection) is left. Does nothing if the non-data columns are already fixed.
+			/* Fixes non-data columns (such as the row numbering column of row selectors) if any and if [fixingDirection](ui.iggridcolumnfixing#options:fixingDirection) is left. Does nothing if the non-data columns are already fixed.
 			```
 				$(".selector").%%WidgetName%%("fixNonDataColumns");
 			```
@@ -1695,7 +1695,7 @@
 			this.fixNonDataColumns();
 		},
 		unfixNonDataColumns: function () {
-			/* Unfixes non-data columns (such as the row numbering column of row selectors) if any and if [fixingDirection](ui.%%WidgetNameLowered%%#options:fixingDirection) is left. Does nothing if the non-data columns are already fixed.
+			/* Unfixes non-data columns (such as the row numbering column of row selectors) if any and if [fixingDirection](ui.iggridcolumnfixing#options:fixingDirection) is left. Does nothing if the non-data columns are already fixed.
 			```
 				$(".selector").%%WidgetName%%("unfixNonDataColumns");
 			```

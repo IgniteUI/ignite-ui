@@ -495,7 +495,7 @@
 					```
 					*/
 					unbound: false,
-				    /* type="object" Options used to configure collapsible column [groups](ui.%%WidgetName%%#options:columns.group).
+				    /* type="object" Options used to configure collapsible column [groups](ui.iggrid#options:columns.group).
                     ```
                         //Initialize
                         $(".selector").%%WidgetName%%({
