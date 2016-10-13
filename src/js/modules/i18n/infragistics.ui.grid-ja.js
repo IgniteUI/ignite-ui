@@ -175,8 +175,8 @@
 			    columnChooserCloseButtonTooltip: "閉じる",
 			    hideColumnIconTooltip: "非表示",
 			    featureChooserNotReferenced: "FeatureChooser への参照がありません。プロジェクトに infragistics.ui.grid.featurechooser.js を含めるか、結合スクリプト ファイルのいずれかを使用してください。",
-			    columnChooserShowText: "表示",
-			    columnChooserHideText: "非表示",
+			    columnChooserShowText: "非表示",
+			    columnChooserHideText: "表示",
 			    columnChooserResetButtonLabel: "リセット",
 			    columnChooserButtonApplyText: '適用',
 			    columnChooserButtonCancelText: 'キャンセル'
