@@ -2355,7 +2355,7 @@
 					.append(
 						$("<span></span>")
 							.addClass(self.css.hiddenColumnsDropDownItemText)
-							.text(self.grid.columnByKey(columnKey).headerText)
+							.html(self.grid.columnByKey(columnKey).headerText)
 					)
 					.appendTo(list);
 			});
