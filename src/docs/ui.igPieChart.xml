@@ -2,7 +2,7 @@
 <widget name="ui.igPieChart" version="16.2.20162.204">
   <overview>
     <description><![CDATA[
-                <p>The igPieChart control is a HTML 5 jQuery Chart based on <a href="http://www.infragistics.com/dotnet/netadvantage/silverlight/data-visualization/pie-chart.aspx#Overview">Infragistics Silverlight Data Visualization xamPieChart™</a> control. Further information regarding the classes, options, events, methods and themes of this API are available under the associated tabs above.</p>
+                <p>The igPieChart control is a HTML 5 jQuery Chart. Further information regarding the classes, options, events, methods and themes of this API are available under the associated tabs above.</p>
             
         <p>The following code snippet demonstrates how to initialize the igPieChart control.</p>
         For details on how to reference the required scripts and themes for the igPieChart control read, 
@@ -40,8 +40,8 @@
                 dataSource: data,
                 width: "500px",
                 height: "500px",
-                valueMemberPath: "Budget",
-                labelMemberPath: "Label",
+                dataValue: "Budget",
+                dataLabel: "Label",
                 explodedSlices: "0 1",
                 radiusFactor: .8,
                 legend: {
