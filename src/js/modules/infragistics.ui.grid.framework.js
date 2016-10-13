@@ -2117,10 +2117,11 @@
 			}
 		},
 		_setOption: function (key, value) {
-			var isScrolling, caption, tmp, cval;
+			var isScrolling, caption, tmp, cval, t = $.type(value);
 			/* handle new settings and update options hash */
 			/* A.T. fix for bug #118369 ensure setting an option with the same value does nothing */
-			if (value === this.options[ key ]) {
+			if (value === this.options[ key ] &&
+				t !== "array" && t !== "object") {
 				return;
 			}
 			cval = this.options[ key ];
