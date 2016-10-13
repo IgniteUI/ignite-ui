@@ -2,7 +2,7 @@
 <widget name="ui.igGridCellMerging" version="16.1.20161.156">
   <overview>
     <description><![CDATA[
-        <p>igGrid の結合セル機能は、隣接する列の同じ値を持つセルを結合します。同じ値を持つセルを結合できるため、列を並び替えた後に便利な機能です。
+        <p>igGrid の結合セル機能は、隣接する行の同じ値を持つセルを結合します。同じ値を持つセルを結合できるため、列を並び替えた後に便利な機能です。
 
 <p>以下のコード スニペットは、igGrid コントロールを初期化する方法を示します。</p>
         この API を使用して作業を開始する方法は<a href="http://jp.igniteui.com/help/iggrid-overview" target="_blank">
