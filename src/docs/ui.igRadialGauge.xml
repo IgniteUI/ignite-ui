@@ -783,7 +783,18 @@
         $(".selector").igRadialGauge("option", "needleStrokeThickness", "2"); ]]></codeSamples>
     </option>
     <option name="pixelScalingRatio" type="number" defValue="0">
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    pixelScalingRatio: 2
+});
+ 
+// Get
+var pixelScalingRatio = $(".selector").igLinearGauge("option", "pixelScalingRatio");
+
+// Set
+$(".selector").igLinearGauge("option", "pixelScalingRatio", 2);
+	  ]]></codeSamples>
     </option>
     <option name="radiusMultiplier" type="number" defValue="1">
       <description>Gets or sets the multiplying factor to apply to the normal radius of the gauge. <![CDATA[<br/>]]>	The radius of the gauge is defined by the minimum of the width and height of the control divided by 2.0. <![CDATA[<br/>]]>	This introduces a multiplicative factor to that value.</description>

@@ -673,7 +673,18 @@ $(".selector").igLinearGauge("option", "orientation", "vertical");
       ]]></codeSamples>
     </option>
     <option name="pixelScalingRatio" type="number" defValue="0">
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    pixelScalingRatio: 2
+});
+ 
+// Get
+var pixelScalingRatio = $(".selector").igLinearGauge("option", "pixelScalingRatio");
+
+// Set
+$(".selector").igLinearGauge("option", "pixelScalingRatio", 2);
+	  ]]></codeSamples>
     </option>
     <option name="rangeBrushes" type="object" defValue="null">
       <description>Gets or sets a collection of brushes to be used as the palette for linear gauge ranges.<![CDATA[<br/>]]>	The value provided should be an array of css color strings or JavaScript objects defining gradients. Optionally the first element can be a string reading "RGB" or "HSV" to specify the interpolation mode of the collection.</description>

@@ -676,7 +676,18 @@ var visibility = $(".selector").igSparkline("option", "normalRangeVisibility");
 $(".selector").igSparkline("option", "normalRangeVisibility", "visible");        ]]></codeSamples>
     </option>
     <option name="pixelScalingRatio" type="number" defValue="0">
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+    pixelScalingRatio: 2
+});
+ 
+// Get
+var pixelScalingRatio = $(".selector").igSparkline("option", "pixelScalingRatio");
+
+// Set
+$(".selector").igSparkline("option", "pixelScalingRatio", 2);
+	  ]]></codeSamples>
     </option>
     <option name="responseDataKey" type="string" defValue="null" inherited="true">
       <description>See $.ig.DataSource. This is basically the property in the responses where data records are held, if the response is wrapped.</description>
