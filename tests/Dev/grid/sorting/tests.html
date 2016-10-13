@@ -1307,6 +1307,47 @@
 
 				}, 200);
 			});
+
+			//bug #227092 - Custom dialog calls should be usable for closing the dialog
+			asyncTest("Test if a custom sorting dialog can be closed with the X button", 1, function () {
+				var grid = $("<table></table>").attr("id", "csdClose").appendTo(document.body), dialog;
+				grid.igGrid({
+					autoGenerateColumns: true,
+					width: "600px",
+					height: "200px",
+					defaultColumnWidth: "100px",
+					features: [
+						{
+							name: "Sorting",
+							mode: "multi",
+							modalDialogSortOnClick: true
+						}
+					],
+					dataSource: [
+						{ "ProductID": 1, "ProductGroup": "9001", "Name": "Adjustable Race", "ProductNumber": "AR-5381" },
+						{ "ProductID": 2, "ProductGroup": "9001", "Name": "Bearing Ball", "ProductNumber": "BA-8327" },
+						{ "ProductID": 3, "ProductGroup": "8010", "Name": "BB Ball Bearing", "ProductNumber": "BE-2349" }
+					]
+				});
+				grid.igGridSorting("openMultipleSortingDialog");
+				setTimeout(function () {
+					dialog = grid.closest(".ui-iggrid").children(".ui-iggrid-dialog");
+					try {
+						dialog.find("a.ui-dialog-titlebar-close").children().click();
+					} catch (e) {
+						start();
+						ok(false, "Close failed with exception: " + e);
+						grid.igGrid("destroy").remove();
+						return;
+					}
+					setTimeout(function () {
+						start();
+						ok(dialog.is(":hidden"), "The dialog closes correctly when pressing X.");
+						grid.igGrid("destroy").remove();
+					}, 300);
+				}, 300);
+			});
+
 			function CheckSorting(columnKey, isAsc) {
 				var classToCheck = ((isAsc || (isAsc === 'asc') || (isAsc === 'ascending')) ? "ui-icon-arrowthick-1-n" : "ui-icon-arrowthick-1-s");
 				ok($('#grid1_' + columnKey + '_multiplesorting_modalDialog_sortedcolumns_buttonascdesc span:eq(0)').hasClass(classToCheck), "Check column with key " + columnKey + " is properly sorted");
