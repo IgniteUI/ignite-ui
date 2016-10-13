@@ -4131,11 +4131,11 @@
 			/* therefore features such as filtering or sorting also need to add extra headers, etc.  */
 			this.grid._trigger("headerExtraCellsModified", null, { owner: this });
 			/* M.H. 17 May 2012 Fix for bug #111331 */
-			if (!layout) {
+			if (this.options.type === "remote" || !layout) {
 				this._addSortingExpression(this.grid.dataSource.settings.sorting.expressions, expr);
-				this._clearSortingSettings([ key ]);
 			}
 			if (!layout) {
+				this._clearSortingSettings([ key ]);
 				this._isgroup = true;
 			}
 			this._setExprFormatter(this.grid.dataSource.settings.sorting.expressions);
