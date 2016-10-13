@@ -1182,14 +1182,14 @@ $(".selector").igCategoryChart({
       <codeSamples><![CDATA[ 
 // Initialize
 $(".selector").igCategoryChart({
-	xAxisGap: 10
+	xAxisGap: 0.5
 });
    
 // Get
 var gap = $(".selector").igCategoryChart("option", "xAxisGap");
    
 // Set
-$(".selector").igCategoryChart("option", "xAxisGap", 10);
+$(".selector").igCategoryChart("option", "xAxisGap", 0.5);
 ]]></codeSamples>
     </option>
     <option name="xAxisInterval" type="number" defValue="0">
