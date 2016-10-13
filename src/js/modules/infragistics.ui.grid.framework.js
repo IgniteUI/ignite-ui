@@ -131,7 +131,7 @@
 				null type="object" will stretch vertically to fit data.
 			*/
 			height: null,
-			/* type="bool" If autoAdjustHeight is set to false, the [height](ui.%%WidgetName%%#options:height) will be set only on the scrolling container, and all other UI elements such as paging footer / filter row / headers will add on top of that, so the total height of the grid will be more than this value - the height of the scroll container (content area) will not be dynamically calculated. Setting this option to false will usually result in a lot better initial rendering performance for large data sets ( > 1000 rows rendered at once, no [virtualization]("ui.%%WidgetName%%#options:virtualization") enabled), since no reflows will be made by browsers when accessing DOM properties such as offsetHeight.
+			/* type="bool" If autoAdjustHeight is set to false, the [height](ui.%%WidgetName%%#options:height) will be set only on the scrolling container, and all other UI elements such as paging footer / filter row / headers will add on top of that, so the total height of the grid will be more than this value - the height of the scroll container (content area) will not be dynamically calculated. Setting this option to false will usually result in a lot better initial rendering performance for large data sets ( > 1000 rows rendered at once, no [virtualization](ui.%%WidgetName%%#options:virtualization) enabled), since no reflows will be made by browsers when accessing DOM properties such as offsetHeight.
 			```
 				// Initialize
 				$(".selector").%%WidgetName%%({
