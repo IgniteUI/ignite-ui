@@ -137,7 +137,7 @@
 					rating type="string" An igRating editor is created. Both the JS and CSS files used by ui.igRating should be available.
 				*/
 				editorType: null,
-				/* type="object" Specifies а custom editor provider instance. More information about editor providers can be found [here](http://www.igniteui.com/help/working-with-combo-editor-provider).
+				/* type="object" Specifies а custom editor provider instance. More information about editor providers can be found [here](http://www.igniteui.com/help/implementing-custom-editor-provider) and [here](http://www.igniteui.com/help/working-with-combo-editor-provider).
 					It should either extend $.ig.EditorProvider or have definitions for the following methods:
 					$.ig.EditorProvider = $.ig.EditorProvider|| $.ig.EditorProvider.extend({
 						createEditor: function (callbacks, key, editorOptions, tabIndex, format, element) {},
