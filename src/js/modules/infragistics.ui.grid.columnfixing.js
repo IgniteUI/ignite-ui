@@ -368,7 +368,7 @@
 					features : [
 						{
 							name : "ColumnFixing",
-			columnSettings: [
+							columnSettings: [
 				{
 									columnKey: "Name",
 									allowFixing: false,
