@@ -390,7 +390,7 @@
 						The value of "double" will be similar to "number", but with unlimited maximum number of decimal places.
 						The format patterns and rules for numbers and dates are defined in $.ig.regional.defaults object.
 						If dataType is "string" or not set, then format is rendered as it is with replacement of possible "{0}" flag by value in cell. Example, if format is set to "Name: {0}" and value in cell is "Bob", then value will appear as "Name: Bob"
-						If value is set to "checkbox", then checkboxes are used regardless of renderCheckboxes option of igGrid. That has effect only when dataType option of column is set to "bool".
+						If value is set to "checkbox", then checkboxes are used regardless of renderCheckboxes option of the grid. That has effect only when dataType option of column is set to "bool".
 					*/
 					format: null,
 					/* type="string|number|bool|date|object" Data type of the column cell values.
@@ -467,7 +467,7 @@
 					```
 					*/
 					template: null,
-					/* type="bool" Sets whether column data is derived from the datasource. If set to true, then the cells in this column are not bound to the data source. The data in this column is populated using [formula](ui.iggrid#options:columns.formula), or using [unboundValues](ui.iggrid#options:columns.unboundValues), or through the (setUnboundValues)(ui.iggrid#methods:setUnboundValues) API method. [Here's an overview of the unbound columns feature](http://www.igniteui.com/help/iggrid-unboundcolumns-overview)
+					/* type="bool" Sets whether column data is derived from the datasource. If set to true, then the cells in this column are not bound to the data source. The data in this column is populated using [formula](ui.iggrid#options:columns.formula), or using [unboundValues](ui.iggrid#options:columns.unboundValues), or through the [setUnboundValues](ui.iggrid#methods:setUnboundValues) API method. [Here's an overview of the unbound columns feature](http://www.igniteui.com/help/iggrid-unboundcolumns-overview)
 					```
 						// Initialize
 						$(".selector").%%WidgetName%%({
@@ -695,7 +695,7 @@
 
 						// Get
 						// getMultiColumnHeaders method returns multicolumn headers array. if there aren't multicolumn headers returns undefined.
-						var columns = $(".selector").igGridMultiColumnHeaders("getMultiColumnHeaders");
+						var columns = $(".selector").%%WidgetName%%MultiColumnHeaders("getMultiColumnHeaders");
 						var group = columns[0].group;
 					```
 					*/
@@ -929,9 +929,9 @@
 				var ds = $(".selector").%%WidgetName%%("option", "dataSource");
 
 				Note:
-				This code will return the original data source used when initializing the igGrid.
+				This code will return the original data source used when initializing the grid.
 				To get the igDataSource instance use the following syntax:
-				var igDs = $(".selector").data("igGrid").dataSource;
+				var igDs = $(".selector").data("%%WidgetName%%").dataSource;
 
 				//Set
 				$(".selector").%%WidgetName%%("option", "dataSource", ds);
