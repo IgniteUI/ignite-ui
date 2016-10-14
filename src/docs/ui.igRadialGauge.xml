@@ -2,7 +2,7 @@
 <widget name="ui.igRadialGauge" version="16.2.20162.105">
   <overview>
     <description><![CDATA[
-      <p>Make your data visualizations and dashboards more engaging with Radial Gauges that show off KPIs with rich style and interactivity. The round and semi-round gauges are powerful, easy to use, and highly configurable to present dashboards capable of displaying clocks, industrial panels, automotive dashboards, and even aircraft cockpits. The Ignite UI Radial Gauges are compatible with the NucliOS (for native iOS) and XAML (WPF and Silverlight) versions of the Gauge, offering visual and functional parity on multiple platforms.</p>
+      <p>Make your data visualizations and dashboards more engaging with Radial Gauges that show off KPIs with rich style and interactivity. The round and semi-round gauges are powerful, easy to use, and highly configurable to present dashboards capable of displaying clocks, industrial panels, automotive dashboards, and even aircraft cockpits.</p>
       <p>The following code snippet demonstrates how to initialize the igRadialGauge.</p>
 
       For details on how to reference the required scripts and themes for the igRadialGauge control read,
@@ -11,7 +11,7 @@
       ]]></description>
     <screenshot src="images/radial-api1.png" />
     <codeSamples><![CDATA[
-    <!doctype html>
+<!doctype html>
 <html>
 <head>
     <!-- Infragistics Combined CSS -->
@@ -26,80 +26,75 @@
     <script src="js/infragistics.dv.js" type="text/javascript"></script>
 </head>
 <body>
-<div id="radialgauge"></div>
+	<div id="radialgauge"></div>
 
     <script>
-
         $(function () {
             $("#radialgauge").igRadialGauge({
-                    height: "500px",
-                    width: "500px",
-                    minimumValue: "0",
-                    maximumValue: "10",
-                    value: "10",
+				height: "500px",
+				width: "500px",
+				minimumValue: "0",
+				maximumValue: "10",
+				value: "10",
 
-                    //Scale Settings
-                    scaleStartAngle: "180",
-                    scaleEndAngle: "0",
-                    scaleBrush: "transparent",
-                    
-                    //Backing Settings
-                    backingShape: "fitted",
-                    backingOutline: "rgba(22, 169, 231, 1)",
-                    backingBrush: "rgba(224, 224, 224, 1)",
-                   
-                    transitionDuration: "3000",
+				//Scale Settings
+				scaleStartAngle: "180",
+				scaleEndAngle: "0",
+				scaleBrush: "transparent",
+				
+				//Backing Settings
+				backingShape: "fitted",
+				backingOutline: "rgba(22, 169, 231, 1)",
+				backingBrush: "rgba(224, 224, 224, 1)",
+			   
+				transitionDuration: "3000",
 
-                    //Needle Settings
-                    needleShape: "needle",
-                    needlePivotShape: "circleOverlay",
-                    needleEndExtent: "0.55",
-                    needlePointFeatureExtent: "0.3",
-                    needlePivotWidthRatio: "0.2",
+				//Needle Settings
+				needleShape: "needle",
+				needlePivotShape: "circleOverlay",
+				needleEndExtent: "0.55",
+				needlePointFeatureExtent: "0.3",
+				needlePivotWidthRatio: "0.2",
 
-                    //TickMark Settings
-                    tickBrush: "rgba(160, 160, 160, 1)",
-                    minorTickBrush: "gray",
+				//TickMark Settings
+				tickBrush: "rgba(160, 160, 160, 1)",
+				minorTickBrush: "gray",
 
-                    //Label Settings
-                    labelExtent: "0.7"
-                    
-                });
+				//Label Settings
+				labelExtent: "0.7"
+				
+			});
 
-                $("#radialgauge").igRadialGauge("option", "ranges", [{ name: "range1", remove: true }]);
-                $("#radialgauge").igRadialGauge("option", "ranges", [{ name: "range2", remove: true }]);
-                $("#radialgauge").igRadialGauge("option", "ranges", [{ name: "range3", remove: true }]);
+			$("#radialgauge").igRadialGauge("option", "ranges", [{ name: "range1", remove: true }]);
+			$("#radialgauge").igRadialGauge("option", "ranges", [{ name: "range2", remove: true }]);
+			$("#radialgauge").igRadialGauge("option", "ranges", [{ name: "range3", remove: true }]);
 
-                $("#radialgauge").igRadialGauge("option", "ranges", [{
-                    name: "range1",
-                    brush: "rgba(164, 189, 41, 1)",
-                    startValue: "0",
-                    endValue: "3",
-                    outerStartExtent: "0.6",
-                    outerEndExtent: "0.63"
-                }, {
-                    name: "range2",
-                    brush: "rgba(253, 189, 72, 1)",
-                    startValue: "3",
-                    endValue: "7",
-                    outerStartExtent: "0.63",
-                    outerEndExtent: "0.66"
-                }, {
-                    name: "range3",
-                    brush: "rgba(211, 64, 75, 1)",
-                    startValue: "7",
-                    endValue: "10",
-                    outerStartExtent: "0.66",
-                    outerEndExtent: "0.69"
-                }]);
-            }
-                ]                
-            });
+			$("#radialgauge").igRadialGauge("option", "ranges", [{
+				name: "range1",
+				brush: "rgba(164, 189, 41, 1)",
+				startValue: "0",
+				endValue: "3",
+				outerStartExtent: "0.6",
+				outerEndExtent: "0.63"
+			}, {
+				name: "range2",
+				brush: "rgba(253, 189, 72, 1)",
+				startValue: "3",
+				endValue: "7",
+				outerStartExtent: "0.63",
+				outerEndExtent: "0.66"
+			}, {
+				name: "range3",
+				brush: "rgba(211, 64, 75, 1)",
+				startValue: "7",
+				endValue: "10",
+				outerStartExtent: "0.66",
+				outerEndExtent: "0.69"
+			}]);
         });
     </script>
 </body>
 </html>
-
     ]]></codeSamples>
     <relatedSamples>
       <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
