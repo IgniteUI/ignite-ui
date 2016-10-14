@@ -35,10 +35,15 @@
         $(function () {
             $("#lineargauge").igLinearGauge({
                 height: "80px",
-                width: "100%",
-                value: 27,
-                maximumValue: 30,
-                ranges: [{startValue:0, endValue:22, name:"target"}]
+                width: "700px",
+                value: 45,
+                maximumValue: 60,
+                ranges: [
+                    {startValue:0, endValue:12, name:"target1"},
+                    {startValue:12, endValue:24, name:"target2"},
+                    {startValue:24, endValue:36, name:"target3"},
+                    {startValue:36, endValue:48, name:"target4"},
+                    {startValue:48, endValue:60, name:"target5"}]
             });
         });
     </script>
