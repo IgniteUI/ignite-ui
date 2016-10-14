@@ -2007,7 +2007,7 @@
 				such as data binding, paging, sorting, etc.
 				```
 					//Delegate
-					$(document).delegate(".selector", 'iggridrequesterror', function (evt, ui) {
+					$(document).delegate(".selector", '%%WidgetNameLowered%%requesterror', function (evt, ui) {
 						//return reference to %%WidgetName%%
 						ui.owner
 						//return error message coming from the server
