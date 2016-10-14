@@ -410,8 +410,7 @@
 						}
 					]
 				});
-
-       /		/Bind after initialization
+				//Bind after initialization
 				$(document).delegate(".selector", "%%WidgetNameLowered%%tooltiphidding", function (evt, args) {
 					//return the triggered event
 					evt;
