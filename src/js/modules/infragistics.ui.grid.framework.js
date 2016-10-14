@@ -8406,7 +8406,7 @@
 				// returns the array of unbound values for the unbound column with key = "Total"
 				var unboundValues = $('.selector').%%WidgetName%%('getUnboundValues', 'Total');
 
-				// returns all unbound values in the igGrid
+				// returns all unbound values in the %%WidgetName%%
 				var allUnboundValues = $('.selector').%%WidgetName%%('getUnboundValues');
 
 				// returns null if BoundColumnKey is a key of a bound column
