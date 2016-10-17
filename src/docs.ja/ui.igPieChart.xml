@@ -7,7 +7,7 @@
         igPieChart コントロールに必要なスクリプトおよびテーマの参照方法についての詳細は、
         <a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Ignite UI での JavaScript リソースの使用</a>および <a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Ignite UI のスタイルとテーマの設定</a>をお読みください。<p></p>
       ]]></description>
-    <screenshot src="images/igPieChart.jpg" />
+    <screenshot src="images/igPieChart.png" />
     <codeSamples><![CDATA[
 <!doctype html>
 <html>
