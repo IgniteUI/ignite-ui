@@ -5501,7 +5501,10 @@
 			var scrollableH,
 				div = this.scrollContainer(),
 				self = this,
-				groupbyAreaHeight = $(".ui-iggrid-groupbyarea", this.container()).outerHeight();
+				groupbyAreaHeight = $(".ui-iggrid-groupbyarea", this.container()).outerHeight(),
+				pagingAreaHeight = $(".ui-iggrid-pagesizedropdowncontainerabove",
+										this.container()).outerHeight(),
+				aboveAreaHeight = pagingAreaHeight + groupbyAreaHeight;
 
 			/* Refresh and remove scrollbars if they are already rendered */
 			div.igScroll("option", "scrollbarType", "none");
@@ -5517,10 +5520,10 @@
 					setTimeout(function () {
 					//Position the vertical scrollbar so it doesn't overlap with the fixed headers
 						$(".igscroll-vcontainer", self.container())
-							.css("top", groupbyAreaHeight + self.headersTable().height() + "px");
+							.css("top", aboveAreaHeight + self.headersTable().height() + "px");
 					}, 0);
 				} else {
-					$(".igscroll-vcontainer", self.container()).css("top", groupbyAreaHeight + "px");
+					$(".igscroll-vcontainer", self.container()).css("top", aboveAreaHeight + "px");
 				}
 			}
 			if (this._hscrollbarcontent()[ 0 ]) {
@@ -5546,7 +5549,7 @@
 					div.data("igScroll")._vBarContainer
 						.insertAfter(div)
 						.css("position", "absolute")
-						.css("top", this.headersTable().height() + groupbyAreaHeight + "px")
+						.css("top", this.headersTable().height() + aboveAreaHeight + "px")
 						.css("height", div.height() + "px")
 						.css("z-index", 2)
 						.attr("touch-bar", "true");
@@ -5557,7 +5560,7 @@
 				if (div.data("igScroll")._vBarContainer && div.data("igScroll")._vBarContainer.length) {
 					div.data("igScroll")._vBarContainer
 						.insertAfter(div)
-						.css("top", this.headersTable().height() + groupbyAreaHeight + "px")
+						.css("top", this.headersTable().height() + aboveAreaHeight + "px")
 						.attr("touch-bar", "true");
 				}
 			}
