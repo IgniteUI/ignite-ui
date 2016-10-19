@@ -10782,8 +10782,12 @@
 			}
 		},
 		_onScrollContainerHandler: function (event) {
-			if ((this._vdisplaycontainer() && this._vdisplaycontainer().data("igScroll") === undefined) ||
-				(this.scrollContainer() && this.scrollContainer().data("igScroll") === undefined)) {
+			if ((this._vdisplaycontainer().length &&
+					(this._vdisplaycontainer().data("igScroll") === undefined ||
+					this._vdisplaycontainer().data("igScroll")._bMixedEnvironment)) ||
+				(this.scrollContainer().length &&
+					(this.scrollContainer().data("igScroll") === undefined ||
+					this.scrollContainer().data("igScroll")._bMixedEnvironment))) {
 				this._onScrollContainer(event);
 			}
 		},
