@@ -3,7 +3,7 @@
   <overview>
     <description><![CDATA[
       <p>
-        The igFunnelChart™ is a new funnel chart control that displays data in a funnel shape. 
+        The igFunnelChart™ is a funnel chart control that displays data in a funnel shape. 
         It displays sections in a top-down composition each representing the data as slices from largest value to the smallest value.
       </p>
       <p>
