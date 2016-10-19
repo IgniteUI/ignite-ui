@@ -1150,9 +1150,10 @@
 							break;
 					}
 
+				    // A.K. October 18th, 2016 Fixing Bug #227426 - summaryExporting/ed function args parameter contains wrong data
 					args = {
-						headerText: this._grid.options.columns[ columnIndex ].headerText,
-						columnKey: this._grid.options.columns[ columnIndex ].key,
+					    headerText: this._columnsToExport[columnIndex].headerText,
+					    columnKey: this._columnsToExport[columnIndex].key,
 						columnIndex: columnIndex,
 						summary: summariesForColumn[ summaryIndex ],
 					    // D.G. 10 October 2016 BugFix 226866 Exposing summaryRowIndex
