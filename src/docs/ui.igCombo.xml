@@ -710,7 +710,7 @@ var mode = $(".selector").igCombo("option", "mode");
 $(".selector").igCombo({     
       multiSelection: {
 			    enabled: true,
-			    addWithKeyModifier: false
+			    addWithKeyModifier: false,
 			    showCheckboxes: false,
 			    itemSeparator: ', '
 		  }
