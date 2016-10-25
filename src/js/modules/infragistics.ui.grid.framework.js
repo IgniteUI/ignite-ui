@@ -5434,6 +5434,10 @@
 					this.options.columnVirtualization) {
 				div = this._vdisplaycontainer();
 
+				if (!div.data("igScroll")._bMixedEnvironment) {
+					div.css("overflow", "hidden");
+				}
+
 				div.igScroll("option", "scrollOnlyVBar", true);
 				div.igScroll("option", "scrollbarType", "none");
 				if (this.options.showHeader && this.headersTable().length) {
@@ -5469,6 +5473,10 @@
 			} else {
 				div = this.scrollContainer();
 
+				if (!div.data("igScroll")._bMixedEnvironment)
+				{
+					div.css("overflow", "hidden");
+				}
 				/**	S.K. 10 Aug 2016 Fix for bug 223233 Scrolling with mouse wheel is not working with Updating */
 				div.data("igScroll")._content = this.element;
 				div.igScroll("refresh");
