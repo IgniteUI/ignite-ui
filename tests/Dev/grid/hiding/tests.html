@@ -987,6 +987,47 @@
 			start();
 		}, 1000);
 	});
+
+	//bug #225986
+	test("Test if hiding drop-down renders the headerText as raw html. ", function () {
+		var table = $("<table id='gridHeaderText'></table>");
+		table.appendTo("body");
+		$(table).igGrid({
+			autoCommit: true,
+			dataSource: [
+				{ "id": 1, "Name": "John Smith", "Age": 45 },
+				{ "id": 2, "Name": "Mary Johnson", "Age": 32 },
+				{ "id": 3, "Name": "Bob Ferguson", "Age": 27 }
+			],
+			width: 500,
+			height: 400,
+			primaryKey: "id",
+			columns: [
+				{ headerText: "id", key: "id", dataType: "number", width: 200 },
+				{ headerText: "<div class='headerCss''>Name <br> Name 2 <br></div>", key: "Name", dataType: "string", width: 200 },
+				{ headerText: "Age", key: "Age", dataType: "number", width: 200 }
+			],
+			features: [
+				{ name: "Hiding" }
+			]
+		});
+
+		$("#gridHeaderText").igGridHiding("hideColumn", "Name");
+		stop();
+
+		setTimeout(function () {
+			$("#gridHeaderText_Age").find("span[data-nonpaddedindicator]").mousedown();
+			setTimeout(function () {
+				start();
+				var child = $("div[data-hiding-inddropdown='gridHeaderText']").find("li > span").children().first();
+				equal(child.length, 1, "There should be 1 child element.");
+				equal(child[0].tagName, "DIV", "The element should contain a tag DIV");
+				equal(child[0].className, "headerCss", "The element should have class headerCss");
+				equal(child.first().html(), "Name <br> Name 2 <br>", "");
+			}, 800);
+		}, 200);
+	});
+
 	</script>
 </head>
 <body>
