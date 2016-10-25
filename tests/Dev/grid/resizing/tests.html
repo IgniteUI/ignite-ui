@@ -907,6 +907,58 @@
 			}, 300);
 		});
 
+		//bug 225962
+
+		test("Test that if widths are defined in percentage and a column has allowResize set to false, when resizing other columns that column does not change its width.", function () {
+			var cols = [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "10%" },
+						{ headerText: "Product Name", key: "Name", dataType: "string", width: "20%" },
+						{ headerText: "Product Number", key: "ProductNumber", dataType: "string", width: "20%" },
+						{ headerText: "Make Flag", key: "MakeFlag", dataType: "bool", width: "20%" },
+						{ headerText: "Finished Goods", key: "FinishedGoodsFlag", dataType: "bool", width: "20%" },
+						{ headerText: "Safety Stock Level", key: "SafetyStockLevel", dataType: "number", width: "10%" }
+			];
+			var initialCols = JSON.parse(JSON.stringify(cols));
+			$('<table id="allowResizeFalse"></table>').appendTo(document.body).igGrid(
+				{
+					autoGenerateColumns: false,
+					width: "100%",
+					height: "500px",
+					primaryKey: "ProductID",
+					columns: cols,
+					dataSource: adventureWorks,
+					features: [
+						{
+							name: "Resizing",
+							columnSettings: [{
+								columnKey: "ProductID",
+								allowResizing: false
+							}]
+						}
+					]
+				});
+				stop();
+
+				setTimeout(function () {
+					var currWidth = $("#allowResizeFalse").find("colgroup > col").first().css("width");
+					$("#allowResizeFalse").igGridResizing("resize", "Name", "30%");
+					setTimeout(function () {
+						start();
+						equal(currWidth, $("#allowResizeFalse").find("colgroup > col").first().css("width"), "Width for non-resizable column should not change.");
+						//width should be distributed between the remaining cols
+						var colsGroups = $("#allowResizeFalse").find("colgroup > col");
+						equal(Math.round(parseFloat($(colsGroups[1]).css("width"))), 30, "Name should have withd of exactly 30%.");
+						colsGroups.each(function (ind) {
+							if(ind > 1){
+								var w = $(this).css("width");
+								var initialWidth = initialCols[ind].width;
+								equal(parseFloat(w).toFixed(1), parseFloat(initialWidth) - 10 / 4, "Since Name column was extended with 10%, all columns(except the first one), should shrink by 2.5%(10% divided by 4 remaining columns)");
+							}
+						});
+					}, 400);
+				}, 300);
+		});
+
 		//	Increasing code coverage
 		module("multi-column headers integration; deferredResizing: true", {
 			setup: function () {
