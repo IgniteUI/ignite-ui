@@ -2681,11 +2681,12 @@
 			}
 
 			test( "igGrid Columns Setter Test 1: Apply the same columns in different order", function () {
-				var table = $( "#grid-columns-setter" );
-				var newCols = $.extend( true, [], ColumnsDefinition1 );
-				var firstColumn = newCols.pop();
-				newCols.push( firstColumn );
+				var table = $( "#grid-columns-setter" ), firstColumn, newCols;
 				table.igGrid( getCScommonOpts( ColumnsDefinition1 ) );
+				//Test bug 226810: The columns option is not applied if you pass as argument the currently existing columns array
+				newCols = table.data("igGrid").options.columns;
+				firstColumn = newCols.shift();
+				newCols.push( firstColumn );
 				table.igGrid( "option", "columns", newCols );
 				$.each( table.igGrid( "container" ).find( "thead tr[data-header-row] th" ), function ( index ) {
 					equal( $( this ).text(), newCols[index].headerText,
