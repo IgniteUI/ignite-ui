@@ -193,6 +193,49 @@
 						.find("ul>li").length === 1);
 				}, 1000);
 			});
+
+			//#225789
+			test("Test group/ungroup a child layout ", function (){
+				createHierarchicalGrid({
+					features: [
+						{
+							name: "GroupBy",
+							inherit: false
+						}
+					]
+				});
+				$("#grid").igGridGroupBy("groupByColumn", "AddressID", "CustomerAddresses");
+
+				stop();
+				setTimeout(function () {
+					//expand first row
+
+					$("#grid").find("tr[data-id=1]").find("span.ui-iggrid-expandbutton").mousedown();
+
+					setTimeout(function () {
+						start();
+						var childGrid = $("#grid_1_CustomerAddresses_child");
+						var groupedRows = childGrid.find("tr.ui-iggrid-groupedrow");
+						equal(groupedRows.length, 1 , "There should be 1 grouped row.");
+						equal(groupedRows.text(), "AddressID: 832 (1)", "Group text should be correct");
+
+						stop();
+						//ungroup
+						$("#grid_container").find(".ui-iggrid-groupbyremovebutton").parent().mouseenter();
+						$("#grid_container").find(".ui-iggrid-groupbyremovebutton").mouseup();
+						setTimeout(function () {
+							$("#grid").find("tr[data-id=1]").find("span.ui-iggrid-expandbutton").mousedown();
+							setTimeout(function () {
+								start();
+								var childGrid = $("#grid_1_CustomerAddresses_child");
+								var groupedRows = childGrid.find("tr.ui-iggrid-groupedrow");
+								equal(groupedRows.length, 0, "There should be 1 grouped row.");
+							}, 200);
+						}, 100);
+					}, 200);
+				}, 100);
+			
+			});
 		});
 	</script>
 </head>
