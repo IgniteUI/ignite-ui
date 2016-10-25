@@ -168,8 +168,12 @@
 				baseOptions: $.extend(true, {}, config)
 			});
 			$("#zoombar").igZoombar({
-				provider: chartProvider,
+				provider: $.ig.ZoombarProviderChartJS,
 				target: $("#canvas"),
+				providerCreated: function (evt, ui) {
+					ui.provider.settings.targetObject= window.myLine;
+					ui.provider.settings.baseOptions= $.extend(true, {}, config);
+				},
 				width: "75%",
 				height: "200px"
 			});
