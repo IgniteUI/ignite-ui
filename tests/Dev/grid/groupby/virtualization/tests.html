@@ -353,6 +353,66 @@
 					}, 500);
 				}, 500);
 			});
+
+			//#223252
+			test("Test if virtual grid can scroll to the bottom when there is a grouped column and a few of the groups are collapsed.", function () {
+				var grid = $('<table id="grid2"></table>').appendTo($('#testbed'));
+				grid.igGrid({
+					autoGenerateColumns: false,
+					autofitLastColumn: false,
+					renderCheckboxes: true,
+					width: "100%",
+					height: "400px",
+					rowVirtualization: true,
+					virtualizationMode: "continuous",
+					columns: [
+					   { headerText: "ProductName", key: "ProductName", dataType: "string", width: "15%" },
+					   { headerText: "ShipName", key: "ShipName", dataType: "string", width: "20%" },
+					   { headerText: "OrderDate", key: "OrderDate", dataType: "date", width: "10%" },
+					   { headerText: "ExtendedPrice", key: "ExtendedPrice", dataType: "number", format: "currency", width: "10%" },
+					   { headerText: "ShipAddress", key: "ShipAddress", dataType: "string", width: "15%" },
+					   { headerText: "ShipCity", key: "ShipCity", dataType: "string", width: "10%" },
+					   { headerText: "ShipCountry", key: "ShipCountry", dataType: "string", width: "10%" },
+					   { headerText: "ShipPostalCode", key: "ShipPostalCode", dataType: "string", width: "10%" }
+					],
+					dataSource: northwindInvoices,
+					features:
+					[
+						{
+							name: "GroupBy",
+							initialExpand:true
+						}
+					]
+				});
+				stop();
+				setTimeout(function () {
+					//groupBy
+					$("#grid2").igGridGroupBy("groupByColumn", "ShipName");
+
+					setTimeout(function () {
+						//collapse a few records
+						for (var i = 0; i < 5; i++) {
+							$("#grid2").igGridGroupBy("collapse", $($("#grid2").find("tr.ui-iggrid-groupedrow")[i]).attr("data-id"));
+						}
+
+						setTimeout(function () {
+							//start scrolling until bottom
+							var intertval = setInterval(function () {
+								var evt = jQuery.Event("DOMMouseScroll", { originalEvent: { deltaX: 0, deltaY: 1 } });
+								$("#grid2_displayContainer").trigger(evt);
+							}, 1);
+
+							setTimeout(function () {
+								start();
+								clearInterval(intertval);
+								//grid should be scrolled to the bottom
+								var scrContainer = $("#grid2_displayContainer")[0];
+								ok(scrContainer.scrollTop === (scrContainer.scrollHeight - scrContainer.offsetHeight), "Grid should be scrolled to the bottom but isn't.");
+							}, 2500);
+						}, 400);
+					}, 500);
+				}, 500);
+			});
 		});
 	</script>
 </head>
