@@ -12,7 +12,8 @@
         <a href="http://www.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Using JavaScript Resources in Ignite UI</a> and <a href="http://www.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Styling and Theming Ignite UI</a>.<p></p>
       ]]></description>
     <screenshot src="images/igTreeGridResizing.png" />
-    <codeSamples><![CDATA[ 
+    <codeSamples>
+          <![CDATA[ 
         <!doctype html>
         <html>
         <head>
@@ -96,7 +97,7 @@
             </script>
         </head>
         <body>
-            <div id="treegrid"></div>
+            <table id="treegrid"></table>
         </body>
         </html> 
 ]]></codeSamples>

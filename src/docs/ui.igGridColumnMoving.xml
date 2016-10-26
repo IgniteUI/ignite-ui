@@ -61,7 +61,7 @@
     </script>
 </head>
 <body>
-    <div id="gridColumnMoving"></div>
+    <table id="gridColumnMoving"></table>
 </body>
 </html>
     ]]></codeSamples>

@@ -75,7 +75,7 @@ The RWD mode supports having different grid adaptations for different device scr
     </script>
 </head>
 <body>
-    <div id="gridColumnMoving"></div>
+    <table id="gridColumnMoving"></table>
 </body>
 </html>
     ]]></codeSamples>

@@ -55,7 +55,7 @@
             </script>
         </head>
         <body>
-            <div id="gridFiltering"></div>
+            <table id="gridFiltering"></table>
         </body>
         </html>  
     ]]></codeSamples>

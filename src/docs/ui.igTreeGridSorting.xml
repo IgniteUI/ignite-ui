@@ -9,7 +9,8 @@
       </p>
     ]]></description>
     <screenshot src="images/igTreeGridSorting.png" />
-    <codeSamples><![CDATA[ 
+    <codeSamples>
+        <![CDATA[ 
       <!DOCTYPE html>
       <html>
       <head>
@@ -88,7 +89,7 @@
           </script>
       </head>
       <body>
-          <div id="treegrid"></div>
+          <table id="treegrid"></table>
       </body>
       </html>
     ]]></codeSamples>
