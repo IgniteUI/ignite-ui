@@ -7,6 +7,7 @@
 	<link type="text/css" href="../../../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
 	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
 	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.combo.css" rel="stylesheet" />
 	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" />
 	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.validator.css" rel="stylesheet" />
 	<link type="text/css" href="../../../../../Source/ClientUI/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
@@ -20,12 +21,15 @@
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.validator-en.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.editors-en.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.combo-en.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.popover-en.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.notifier-en.js"></script>
 	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.dataSource.js"></script>
 	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.framework.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.shared.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.validator.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.combo.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.templating.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.popover.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.notifier.js"></script>
 	<!--The control source is instrumented and used by the Istnabul to generated code coverage.
@@ -33,6 +37,11 @@
 	<!--<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.updating.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.shared.js"></script>-->
 	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.updating.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.selection.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.rowselectors.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.paging.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.featurechooser.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.filtering.js"></script>
 	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.shared.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.editors.js"></script>
 	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.js"></script>
@@ -1050,7 +1059,7 @@
 					autoGenerateColumns: false,
 					width: "600px",
 					height: "500px",
-					columns: [ 
+					columns: [
 						{ headerText: "Employee ID", key: "EmployeeID", dataType: "string", hidden: true },
 						{ headerText: "First Name", key: "FirstName", dataType: "string" },
 						{ headerText: "Last Name", key: "LastName", dataType: "string" },
@@ -1093,8 +1102,8 @@
 										nullable: false,
 										maxValue: new Date("December 31, 2035 00:00:00"),
 										datepickerOptions: {
-											minDate : new Date("June 24, 1999 00:00:00"), 
-											maxDate : new Date("December 31, 2035 00:00:00") 
+											minDate : new Date("June 24, 1999 00:00:00"),
+											maxDate : new Date("December 31, 2035 00:00:00")
 										}
 									}
 								}
@@ -1114,6 +1123,87 @@
 					grid.igGrid("destroy").remove();
 				}, 250);
 			});
+
+			//bug 227241
+			test("Test scrollTo for virtualization", 12, function () {
+				var grid = $("<table></table>").attr("id", "grid_vs").appendTo(document.body),
+					mockupData = [
+						{ ProductID: 1, Name: "Name 1", ReleaseDate: new Date(), ProductNumber: 15, Status1: 5, Status2: 1, Status3: 2 },
+						{ ProductID: 2, Name: "Name 2", ReleaseDate: new Date(), ProductNumber: 22, Status1: 1, Status2: 2, Status3: 2 },
+						{ ProductID: 3, Name: "Name 3", ReleaseDate: new Date(), ProductNumber: 25, Status1: 4, Status2: 2, Status3: 1 },
+						{ ProductID: 4, Name: "Name 4", ReleaseDate: new Date(), ProductNumber: 28, Status1: 1, Status2: 2, Status3: 4 },
+						{ ProductID: 5, Name: "Name 5", ReleaseDate: new Date(), ProductNumber: 33, Status1: 3, Status2: 3, Status3: 5 },
+						{ ProductID: 6, Name: "Name 6", ReleaseDate: new Date(), ProductNumber: 41, Status1: 5, Status2: 5, Status3: 1 },
+						{ ProductID: 7, Name: "Name 7", ReleaseDate: new Date(), ProductNumber: 55, Status1: 3, Status2: 3, Status3: 2 }
+					],
+					comboData = [
+						{ Status: 1 },
+						{ Status: 2 },
+						{ Status: 3 },
+						{ Status: 4 },
+						{ Status: 5 }
+					],
+					editor, scrollContainer, l, w;
+
+				grid.igGrid({
+					width: "400px",
+					height: "400px",
+					autoGenerateColumns: false,
+					primaryKey: "ProductID",
+					rowVirtualization: true,
+					virtualizationMode: "continuous",
+					columns: [
+						{ key: "ProductID", headerText: "ProductID", hidden: false, width: "150px" },
+						{ key: "Name", headerText: "Name", width: "150px" },
+						{ key: "ReleaseDate", headerText: "ReleaseDate", width: "150px" },
+						{ key: "ProductNumber", headerText: "Product Number", width: "150px" },
+						{ key: "Status1", headerText: "Status1", width: "150px" },
+						{ key: "Status2", headerText: "Status2", width: "150px" },
+						{ key: "Status3", headerText: "Status3", width: "150px" }
+					],
+					features: [
+						{
+							name: "Updating",
+							columnSettings: [
+								{ columnKey: "Status1", editorType: "combo", editorOptions: { dataSource: comboData, valueKey: "ID", textKey: "Status", mode: "dropdown" } },
+								{ columnKey: "Status2", editorType: "combo", editorOptions: { dataSource: comboData, valueKey: "ID", textKey: "Status", mode: "dropdown" } },
+								{ columnKey: "Status3", editorType: "combo", editorOptions: { dataSource: comboData, valueKey: "Status", textKey: "Status", mode: "dropdown" } }
+							]
+						},
+						{ name: "Selection", multipleSelection: true },
+						{ name: "RowSelectors", enableSelectAllForPaging: true, enableCheckBoxes: true, enableNumbering: true },
+						{ name: "Filtering" },
+						{ name: "Paging", pageSize: 6 }
+					],
+					dataSource: mockupData
+				});
+				grid.igGridUpdating("startEdit", 2, "Name");
+				scrollContainer = grid.data("igGrid")._vdisplaycontainer();
+				editor = grid.igGridUpdating("editorForKey", "Name");
+				while (editor && editor.length) {
+					l = editor.closest("td").position().left + scrollContainer.scrollLeft();
+					w = editor.closest("td").outerWidth();
+					ok(l >= scrollContainer.scrollLeft() &&
+						l <= scrollContainer.scrollLeft() + scrollContainer.width(), "The left edge of the editor is visible");
+					ok(l + w >= scrollContainer.scrollLeft() &&
+						l + w <= scrollContainer.scrollLeft() + scrollContainer.width(), "The right edge of the editor is visible");
+					emulateTab(false, false, editor.find("input"));
+					editor = grid.igGridUpdating("editorForCell", editor.closest("td").next());
+				}
+			});
+
+			function emulateTab(ctrl, shift, element) {
+				var keyDown = jQuery.Event("keydown"), keyUp = jQuery.Event("keyup");
+				element = $(element);
+				keyDown.ctrlKey = keyUp.ctrlKey = ctrl === true;
+				keyDown.shiftKey = keyUp.shiftKey = shift === true;
+				keyDown.originalEvent = {};
+				keyDown.originalEvent.preventDefault = function () { };
+				keyDown.originalEvent.originalTarget = keyDown.originalEvent.originalTarget = element;
+				keyDown.keyCode = keyUp.keyCode = $.ui.keyCode.TAB;
+				element.trigger(keyDown);
+				element.trigger(keyUp);
+			}
 		});
 	</script>
 	<script type="text/javascript" src="../../../testswarm/inject.js"></script>

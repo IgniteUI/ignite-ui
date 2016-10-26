@@ -5269,8 +5269,9 @@
 			}, 5);
 		},
 		_scrollTo: function (cell) {
-			var scrollContainer = this.grid.scrollContainer(),
-				/* need virtualization handling of vdisplaycontainer */
+			var gOpts = this.grid.options,
+				v = gOpts.virtualization || gOpts.rowVirtualization || gOpts.columnVirtualization,
+				scrollContainer = v ? this.grid._vdisplaycontainer() : this.grid.scrollContainer(),
 				cellPosition, ct, cl, paddingRight;
 			if (scrollContainer.length && scrollContainer.has(cell).length) {
 				/* we might need to adjust the scroll to make the whole cell visible */
