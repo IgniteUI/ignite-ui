@@ -128,17 +128,9 @@
   <options>
     <option name="animationDuration" type="number" defValue="500">
       <description>Gets sets the duration of the animations in the tile manager.</description>
-      <codeSamples><![CDATA[ 
-      //Initialize 
-      $(".selector").igTileManager({
-          animationDuration : 1000
-        });  
- 
-      //Get 
-      var animationDuration = $(".selector").igTileManager("option", "animationDuration");  
- 
-      //Set 
-      $(".selector").igTileManager("option", "animationDuration", 1000);
+      <codeSamples>
+        <![CDATA[ 
+        Moved to GitHub
       ]]></codeSamples>
     </option>
     <option name="cols" type="enumeration" defValue="null">
@@ -152,17 +144,9 @@
         </choice>
       </choices>
       <description>Gets sets the columns count in the container.</description>
-      <codeSamples><![CDATA[ 
-      //Initialize
-      $('.selector').igTileManager({ 
-        cols: 5  
-      });
-      
-      //Get
-      var cols = igTileManager("option", "cols");
-      
-      //Set
-      $igTileManager("option", "cols", 5); 
+      <codeSamples>
+        <![CDATA[ 
+        Moved to GitHub
       ]]></codeSamples>
     </option>
     <option name="columnHeight" type="enumeration" defValue="null">
@@ -179,17 +163,9 @@
         </choice>
       </choices>
       <description>The height of each column in the container.</description>
-      <codeSamples><![CDATA[
-      //Initialize
-      $('.selector').igTileManager({ 
-          columnHeight: 150  
-      });
-      
-      //Get
-      var columnHeight = igTileManager("option", "columnHeight");
-      
-      //Set
-      $igTileManager("option", "columnHeight", 150); 
+      <codeSamples>
+        <![CDATA[
+        Moved to GitHub
       ]]></codeSamples>
     </option>
     <option name="columnWidth" type="enumeration" defValue="null">
@@ -206,65 +182,29 @@
         </choice>
       </choices>
       <description>Gets sets the width of each column in the container.</description>
-      <codeSamples><![CDATA[
-      //Initialize
-      $('.selector').igTileManager({ 
-          columnWidth: 150  
-      });
-      
-      //Get
-      var columnWidth = igTileManager("option", "columnWidth");
-      
-      //Set
-      $igTileManager("option", "columnWidth", 150); 
+      <codeSamples>
+        <![CDATA[
+        Moved to GitHub
       ]]></codeSamples>
     </option>
     <option name="dataSource" type="object" defValue="null">
       <description>Specifies any valid data source accepted by $.ig.DataSource, or an instance of an $.ig.DataSource itself.</description>
       <codeSamples><![CDATA[  
-      //Initialize 
-      $(".selector").igTileManager({     
-          dataSource : data
-      });  
- 
-      //Get 
-      var data = $(".selector").igTileManager("option", "dataSource");
-          
-      //Set
-      var dataSource = data;
-      $(".selector").igTileManager("option", "dataSource", dataSource);
+        Moved to GitHub
       ]]></codeSamples>
     </option>
     <option name="dataSourceType" type="string" defValue="null">
       <description>Explicitly set data source type (such as "json"). Please refer to the documentation of $.ig.DataSource and its type property.</description>
-      <codeSamples><![CDATA[
-      //Initialize 
-      $(".selector").igTileManager({     
-          dataSourceType : "xml"
-      });  
- 
-      //Get
-      var type = $(".selector").igTileManager("option", "dataSourceType");
-          
-      //Set
-      var type = "xml";
-      $(".selector").igTileManager("option", "dataSourceType", type);
+      <codeSamples>
+        <![CDATA[
+        Moved to GitHub
       ]]></codeSamples>
     </option>
     <option name="dataSourceUrl" type="string" defValue="null">
       <description>Specifies a remote URL accepted by $.ig.DataSource in order to request data from it.</description>
-      <codeSamples><![CDATA[
-      //Initialize 
-      $(".selector").igTileManager({     
-          dataSourceUrl : "data.svc"
-      });  
- 
-      //Get 
-      var url = $(".selector").igTileManager("option", "dataSourceUrl");
-        
-      //Set
-      var url = "data.svc";
-      $(".selector").igTileManager("option", "dataSourceUrl", url);
+      <codeSamples>
+        <![CDATA[
+        Moved to GitHub
       ]]></codeSamples>
     </option>
     <option name="height" type="enumeration" defValue="null">
@@ -282,16 +222,7 @@
       </choices>
       <description>Gets sets the height of the container.</description>
       <codeSamples><![CDATA[
-      //Initialize 
-      $(".selector").igTileManager({     
-          height : 400
-      });  
- 
-      //Get 
-      var height = $(".selector").igTileManager("option", "height");  
- 
-      //Set 
-      $(".selector").igTileManager("option", "height", 400);
+        Moved to GitHub
       ]]></codeSamples>
     </option>
     <option name="items" type="enumeration" defValue="null">
@@ -305,55 +236,23 @@
         </choice>
       </choices>
       <description>Gets sets the tiles configurations. Every tile is described by rowSpan, colSpan, rowIndex and colIndex.                array An array with colSpan, rowSpan, colIndex, rowIndex configurations for each tile.                null Default tile configurations of rowSpan: 1 and colSpan: 1 will be used.</description>
-      <codeSamples><![CDATA[
-      //Initialize
-      $('.selector').igTileManager({
-	        items: [{ colSpan: 1, rowSpan: 1, colIndex: 0, rowIndex: 0 },
-                    { colSpan: 2, rowSpan: 1, colIndex: 1, rowIndex: 0 },
-                    { colSpan: 3, rowSpan: 2, colIndex: 0, rowIndex: 1 },
-                    { colSpan: 3, rowSpan: 1, colIndex: 0, rowIndex: 3 }]
-      });
-      
-      //Get
-      var items = igTileManager("option", "items");
-      
-      //Set
-      //Items configuration can be set when the new configuration matches the number of items in the old configuration
-      var items = [{ colSpan: 1, rowSpan: 1, colIndex: 0, rowIndex: 0 },
-                    { colSpan: 2, rowSpan: 1, colIndex: 1, rowIndex: 0 },
-                    { colSpan: 3, rowSpan: 2, colIndex: 0, rowIndex: 1 },
-                    { colSpan: 3, rowSpan: 1, colIndex: 0, rowIndex: 3 }];
-      igTileManager("option", "items", items);             
+      <codeSamples>
+        <![CDATA[
+        Moved to GitHub
       ]]></codeSamples>
     </option>
     <option name="marginLeft" type="number" defValue="0">
       <description>Gets sets the horizontal spacing between tiles.<![CDATA[<br/>]]>                number The horizontal spacing between tiles can be set as a number.</description>
-      <codeSamples><![CDATA[ 
-      //Initialize 
-      $(".selector").igTileManager({     
-          marginLeft : 15
-      });  
- 
-      //Get 
-      var marginLeft = $(".selector").igTileManager("option", "marginLeft");  
- 
-      //Set 
-      $(".selector").igTileManager("option", "marginLeft", 15);
+      <codeSamples>
+        <![CDATA[ 
+        Moved to GitHub
       ]]></codeSamples>
     </option>
     <option name="marginTop" type="number" defValue="0">
       <description>Gets sets the vertical spacing between tiles.<![CDATA[<br/>]]>                number The vertical spacing between tiles can be set as a number.</description>
-      <codeSamples><![CDATA[ 
-      //Initialize 
-      $(".selector").igTileManager({     
-          marginTop : 15
-      });  
- 
-      //Get 
-      var marginTop = $(".selector").igTileManager("option", "marginTop");  
- 
-      //Set 
-      $(".selector").igTileManager("option", "marginTop", 15);
+      <codeSamples>
+        <![CDATA[ 
+        Moved to GitHub
       ]]></codeSamples>
     </option>
     <option name="maximizedState" type="enumeration" defValue="null">
@@ -367,18 +266,9 @@
         </choice>
       </choices>
       <description>Gets sets the content of the tiles in maximized state.</description>
-      <codeSamples><![CDATA[
-      //Initialize
-      $('.selector').igTileManager({     
-          maximizedState : 'div'
-      });
-      
-      //Get
-      var maximizedState = $('.selector').igTileManager("option", "maximizedState");
-      
-      //Set
-      var maximizedState = 'div';
-      $('.selector').igTileManager("option", "maximizedState", maximizedState);
+      <codeSamples>
+        <![CDATA[
+        Moved to GitHub
       ]]></codeSamples>
     </option>
     <option name="maximizedTileIndex" type="enumeration" defValue="null">
@@ -392,22 +282,9 @@
         </choice>
       </choices>
       <description>Gets sets the index of which items configuration will be used for positioning and sizing of the maximized tile.</description>
-      <codeSamples><![CDATA[
-      //Initialize
-      $('.selector').igTileManager({
-            items: [{ colSpan: 1, rowSpan: 1, colIndex: 0, rowIndex: 0 },
-                 { colSpan: 2, rowSpan: 1, colIndex: 1, rowIndex: 0 },
-                 { colSpan: 3, rowSpan: 2, colIndex: 0, rowIndex: 1 }, /* items index : 2 */
-                 { colSpan: 3, rowSpan: 1, colIndex: 0, rowIndex: 3 }],
-            maximizedTileIndex: 2
-      });
-      
-      //Get
-      var maximizedTileIndex = $('.selector').igTileManager("option", "maximizedTileIndex");
-      
-      //Set
-      var index = 1;
-      $('.selector').igTileManager("option", "maximizedTileIndex", index);
+      <codeSamples>
+        <![CDATA[
+      Moved to GitHub
       ]]></codeSamples>
     </option>
     <option name="minimizedState" type="enumeration" defValue="null">
@@ -421,82 +298,37 @@
         </choice>
       </choices>
       <description>Gets sets the content of the tiles in minimized state.</description>
-      <codeSamples><![CDATA[
-      //Initialize
-      $('.selector').igTileManager({     
-          minimizedState : 'h1'
-      });
-        
-      //Get
-      var minimizedState = $('.selector').igTileManager("option", "minimizedState");
-      
-      //Set
-      var minimizedState = 'h1';
-      $('.selector').igTileManager("option", "minimizedState", minimizedState);
+      <codeSamples>
+        <![CDATA[
+       Moved to GitHub
       ]]></codeSamples>
     </option>
     <option name="preventMaximizingSelector" type="string" defValue="a, input">
       <description>Gets sets JQuery selector that specifies which elements will not trigger maximizing when clicked on.</description>
-      <codeSamples><![CDATA[ 
-      //Initialize
-      $('.selector').igTileManager({
-        preventMaximizingSelector : 'a, input'
-      });
-      
-      //Get
-      var selector = $('.selector').igTileManager("option", "preventMaximizingSelector"); 
-      
-      //Set
-      var selector = 'a, input';
-      $('.selector').igTileManager("option", "preventMaximizingSelector", selector);
+      <codeSamples>
+        <![CDATA[ 
+        Moved to GitHub
       ]]></codeSamples>
     </option>
     <option name="rearrangeItems" type="bool" defValue="true">
       <description>Gets sets whether the items will rearrange when the container is resized.</description>
-      <codeSamples><![CDATA[
-      //Initialize 
-      $(".selector").igTileManager({     
-          rearrangeItems : false
-      });  
- 
-      //Get 
-      var rearrangeItems = $(".selector").igTileManager("option", "rearrangeItems");  
- 
-      //Set 
-      $(".selector").igTileManager("option", "rearrangeItems", false);
-      
+      <codeSamples>
+        <![CDATA[
+      Moved to GitHub
       ]]></codeSamples>
     </option>
     <option name="requestType" type="string" defValue="GET">
       <description>Specifies the HTTP verb to be used to issue the request.</description>
-      <codeSamples><![CDATA[ 
-      //Initialize 
-      $(".selector").igTileManager({     
-              requestType : "get"
-      });
-      
-      //Get
-      var requestType = $('.selector').igTileManager("option", "requestType");
-      
-      //Set
-      var requestType = "get";
-      $('.selector').igTileManager("option", "requestType", requestType);
+      <codeSamples>
+        <![CDATA[ 
+      Moved to GitHub
       ]]></codeSamples>
     </option>
     <option name="responseContentType" type="string" defValue="null">
       <description>Content type of the response. See <![CDATA[<a href="http://api.jquery.com/jQuery.ajax/" target="_blank">http://api.jquery.com/jQuery.ajax/</a>]]> =&amp;gt; contentType.</description>
-      <codeSamples><![CDATA[
-      //Initialize
-      $(".selector").igTileManager({
-          responseContentType : 'application/x-www-form-urlencoded; charset=UTF-8'
-      )};
-      
-      //Get
-      var respContentType = $('.selector').igTileManager("option", "responseContentType");
-      
-      //Set
-      var respContentType = 'application/x-www-form-urlencoded; charset=UTF-8';
-      $('.selector').igTileManager("option", "responseContentType", respContentType);
+      <codeSamples>
+        <![CDATA[
+      Moved to GitHub
       ]]></codeSamples>
     </option>
     <option name="responseDataKey" type="enumeration" defValue="null">
@@ -510,34 +342,16 @@
         </choice>
       </choices>
       <description>see $.ig.DataSource.</description>
-      <codeSamples><![CDATA[  
-      //Initialize 
-      $('.selector').igTileManager({     
-          responseDataKey : "d.results"
-      });  
- 
-      //Get 
-      var responseDataKey = $('.selector').igTileManager("option", "responseDataKey"); 
-      
-      //Set
-      var responseDataKey = "d.results";
-      $('.selector').igTileManager("option", "responseDataKey", responseDataKey);
+      <codeSamples>
+        <![CDATA[  
+      Moved to GitHub
 ]]></codeSamples>
     </option>
     <option name="responseDataType" type="string" defValue="null">
       <description>String Explicitly set data source type (such as "json"). Please refer to the documentation of $.ig.DataSource and its type property.<![CDATA[<br/>]]>				null Option is ignored.</description>
-      <codeSamples><![CDATA[ 
-      //Initialize 
-      $('.selector').igTileManager({     
-          responseDataType : "json"
-      });  
- 
-      //Get 
-      var responseDataType = $('.selector').igTileManager("option", "responseDataType");
-      
-      //Set
-      var responseDataType = "json";
-      $('.selector').igTileManager("option", "responseDataType", responseDataType);
+      <codeSamples>
+        <![CDATA[ 
+      Moved to GitHub
       ]]></codeSamples>
     </option>
     <option name="rightPanelCols" type="enumeration" defValue="1">
@@ -551,18 +365,9 @@
         </choice>
       </choices>
       <description>Gets sets how many columns to be displayed in the right panel when the tiles are minimized.</description>
-      <codeSamples><![CDATA[ 
-      //Initialize
-      $('.selector').igTileManager({
-          rightPanelCols: 2
-      });
-      
-      //Get
-      var cols = $('.selector').igTileManager("option", "rightPanelCols"); 
-      
-      //Set
-      var cols = 2;
-      $('.selector').igTileManager("option", "rightPanelCols", cols);
+      <codeSamples>
+        <![CDATA[ 
+     Moved to GitHub
       ]]></codeSamples>
     </option>
     <option name="rightPanelTilesHeight" type="enumeration" defValue="null">
@@ -576,18 +381,9 @@
         </choice>
       </choices>
       <description>Gets sets the height of the minimized tiles in the right panel.</description>
-      <codeSamples><![CDATA[
-      //Initialize
-      $('.selector').igTileManager({
-          rightPanelTilesHeight: 100
-      });
-      
-      //Get
-      var height = $('.selector').igTileManager("option", "rightPanelTilesHeight"); 
-      
-      //Set
-      var height = 100;
-      $('.selector').igTileManager("option", "rightPanelTilesHeight", height);
+      <codeSamples>
+        <![CDATA[
+      Moved to GitHub
       ]]></codeSamples>
     </option>
     <option name="rightPanelTilesWidth" type="enumeration" defValue="null">
@@ -601,18 +397,9 @@
         </choice>
       </choices>
       <description>Gets sets the width of the minimized tiles in the right panel.</description>
-      <codeSamples><![CDATA[
-      //Initialize
-      $('.selector').igTileManager({
-          rightPanelTilesWidth: 100
-      });
-      
-      //Get
-      var width = $('.selector').igTileManager("option", "rightPanelTilesWidth"); 
-      
-      //Set
-      var width = 100;
-      $('.selector').igTileManager("option", "rightPanelTilesWidth", width);
+      <codeSamples>
+        <![CDATA[
+      Moved to GitHub
       ]]></codeSamples>
     </option>
     <option name="rows" type="enumeration" defValue="null">
@@ -626,200 +413,64 @@
         </choice>
       </choices>
       <description>Gets sets the rows count in the container.</description>
-      <codeSamples><![CDATA[
-      //Initialize
-      $('.selector').igTileManager({
-          rows: 5
-      });
-      
-      //Get
-      var rows = $('.selector').igTileManager("option", "rows"); 
-      
-      //Set
-      var rows = 5;
-      $('.selector').igTileManager("option", "rows", rows);
+      <codeSamples>
+        <![CDATA[
+      Moved to GitHub
       ]]></codeSamples>
     </option>
     <option name="showRightPanelScroll" type="bool" defValue="true">
       <description>Gets sets whether the right panel should show scrollbar when tiles are overflowing.</description>
-      <codeSamples><![CDATA[
-      //Initialize
-      $('.selector').igTileManager({
-          showRightPanelScroll: true
-      });
-      
-      //Get
-      var showRightScroll = $('.selector').igTileManager("option", "showRightPanelScroll"); 
-      
-      //Set
-      var showRightScroll = true;
-      $('.selector').igTileManager("option", "rightPanelTilesWidth", showRightScroll);
+      <codeSamples>
+        <![CDATA[
+      Moved to GitHub
        ]]></codeSamples>
     </option>
     <option name="splitterOptions" type="object" defValue="{}">
       <description>Gets sets container of variables which defines splitter functionality.</description>
-      <codeSamples><![CDATA[
-      //Initialize
-      $('.selector').igTileManager({
-          splitterOptions: {
-              enabled: true,
-              collapsed: false,
-              collapsible: true
-          }
-      });
-      
-      //Get
-      var splitterOptions = $(".selector").igTileManager("option", "splitterOptions");
-      
-      //Set
-      var splitterOptions = { enabled : false };
-      $(".selector").igTileManager("option", "splitterOptions", splitterOptions);
+      <codeSamples>
+        <![CDATA[
+       Moved to GitHub
       ]]></codeSamples>
       <children>
         <option name="collapsed" type="bool" defValue="false">
           <description>Gets sets whether the splitter should be initially collapsed.</description>
-          <codeSamples><![CDATA[
-          //Initialize
-          $('.selector').igTileManager({
-              splitterOptions: {
-                  collapsed: true
-              }
-          });
-          
-          //Get
-          var splitterOptions = $(".selector").igTileManager("option", "splitterOptions");
-          splitterOptions.collapsed;
+          <codeSamples>
+            <![CDATA[
+          Moved to GitHub
           ]]></codeSamples>
         </option>
         <option name="collapsible" type="bool" defValue="false">
           <description>Gets sets whether the splitter can be collapsed.</description>
-          <codeSamples><![CDATA[
-          //Initialize
-          $('.selector').igTileManager({
-              splitterOptions: {
-                  collapsible: true
-              }
-          });
-          
-          //Get
-          var splitterOptions = $(".selector").igTileManager("option", "splitterOptions");
-          splitterOptions.collapsible;
+          <codeSamples>
+            <![CDATA[
+           Moved to GitHub
           ]]></codeSamples>
         </option>
         <option name="enabled" type="bool" defValue="true">
           <description>Gets sets whether the splitter should be enabled.</description>
-          <codeSamples><![CDATA[
-          //Initialize
-          $('.selector').igTileManager({
-              splitterOptions: {
-                  enabled: true
-              }
-          });
-          
-          //Get
-          var splitterOptions = $(".selector").igTileManager("option", "splitterOptions");
-          splitterOptions.enabled;
-          
-          //Set
-          var splitterOptions = { enabled : false };
-          $(".selector").igTileManager("option", "splitterOptions", splitterOptions);
+          <codeSamples>
+            <![CDATA[
+           Moved to GitHub
           ]]></codeSamples>
         </option>
         <option name="events" type="object" defValue="{}">
           <description>Gets sets splitter events.</description>
-          <codeSamples><![CDATA[
-          //Initialize
-          $('.selector').igTileManager({
-              splitterOptions: {
-                  events: {
-                      collapsed: function(evt, ui) {
-                          //return reference to igSplitter
-                          ui.owner;
-                          // return index of collapsed panel
-                          ui.index;
-                      },
-						          expanded: function (evt, ui) {
-                          //return reference to igSplitter
-                          ui.owner;
-                          // return index of expanded panel
-                          ui.index;
-                      }
-					        }
-              }
-          });
-          
-          //Get
-          var splitterOptions = $(".selector").igTileManager("option", "splitterOptions");
-          splitterOptions.events;
-          
-          //Set
-          var splitterOptions = {
-              events : {
-                  collapsed: function(evt, ui) {...},
-						      expanded: function (evt, ui) {...}
-					    }
-          }
-          $(".selector").igTileManager("option", "splitterOptions", splitterOptions);
+          <codeSamples>
+            <![CDATA[
+           Moved to GitHub
           ]]></codeSamples>
           <children>
             <option name="collapsed" type="function" defValue="null">
               <description>Fired after collapsing is performed. Not cancellable.<![CDATA[<br/>]]>                        Function takes arguments evt and ui.<![CDATA[<br/>]]>                        Use ui.owner to get a reference to the splitter instance.<![CDATA[<br/>]]>                        Use ui.index to get an index of collased panel.</description>
-              <codeSamples><![CDATA[
-              //Initialize
-              $('.selector').igTileManager({
-                  splitterOptions: {
-                      events: {
-                          collapsed: function(evt, ui) {
-                              //return reference to igSplitter
-                              ui.owner;
-                              // return index of collapsed panel
-                              ui.index;
-                          }
-					            }
-                  }
-              });
-          
-              //Get
-              var splitterOptions = $(".selector").igTileManager("option", "splitterOptions");
-              splitterOptions.events.collapsed;
-          
-              //Set
-              var splitterOptions = {
-                  events : {
-                      collapsed: function(evt, ui) {...}
-					        }
-              }
-              $(".selector").igTileManager("option", "splitterOptions", splitterOptions);
+              <codeSamples>
+                <![CDATA[
+               Moved to GitHub
               ]]></codeSamples>
             </option>
             <option name="expanded" type="function" defValue="null">
               <description>Fired after expanding is performed. Not cancellable.<![CDATA[<br/>]]>                        Function takes arguments evt and ui.<![CDATA[<br/>]]>                        Use ui.owner to get a reference to the splitter instance.<![CDATA[<br/>]]>                        Use ui.index to get an index of expanded panel.</description>
               <codeSamples><![CDATA[
-              //Initialize
-              $('.selector').igTileManager({
-                  splitterOptions: {
-                      events: {
-						              expanded: function (evt, ui) {
-                              //return reference to igSplitter
-                              ui.owner;
-                              // return index of expanded panel
-                              ui.index;
-                          }
-					            }
-                  }
-              });
-          
-              //Get
-              var splitterOptions = $(".selector").igTileManager("option", "splitterOptions");
-              splitterOptions.events.expanded;
-          
-              //Set
-              var splitterOptions = {
-                  events : {
-						          expanded: function (evt, ui) {...}
-					        }
-              }
-              $(".selector").igTileManager("option", "splitterOptions", splitterOptions);
+               Moved to GitHub
               ]]></codeSamples>
             </option>
           </children>
@@ -835,193 +486,81 @@
           <description>The container width can be set as a number in pixels.</description>
         </type>
       </choices>
-      <codeSamples><![CDATA[
-      //Initialize
-      $('.selector').igTileManager({
-          width: 300
-      });
-      
-      //Get
-      var width = $('.selector').igTileManager("option", "width"); 
-      
-      //Set
-      $('.selector').igTileManager("option", "width", 300);
+      <codeSamples>
+        <![CDATA[
+      Moved to GitHub
       ]]></codeSamples>
     </option>
   </options>
   <events>
     <event name="dataBinding" cancel="true">
       <description>Fired before databinding is performed<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the tile manager performing databinding.<![CDATA[<br/>]]>				Use ui.dataSource to get a reference to the $.ig.DataSource the tile manager is to be databound to.</description>
-      <codeSamples><![CDATA[
-      //Bind
-      $(document).delegate(".selector", "igtilemanagerdatabinding", function (evt, ui) {
-          // reference to igTileManager
-          ui.owner;
-          //reference to dataSource
-          ui.dataSource;
-      });
- 
-      //Initialize
-      $(".selector").igTileManager({
-          dataBinding: function(evt, ui) {...}
-      });
+      <codeSamples>
+        <![CDATA[
+      Moved to GitHub
       ]]></codeSamples>
     </event>
     <event name="dataBound" cancel="false">
       <description>Fired after databinding is complete<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the tile manager performing databinding.<![CDATA[<br/>]]>				Use ui.dataView to get a reference to the data the tile manager is databound to.<![CDATA[<br/>]]>				Use ui.success to get see if the databinding was performed correctly.<![CDATA[<br/>]]>				Use ui.errorMessage to get the error message if the databinding failed.</description>
-      <codeSamples><![CDATA[
-      //Bind
-      $(document).delegate(".selector", "igtilemanagerdatabound", function (evt, ui) {
-          // reference to igTilemanager
-          ui.owner;
-          // reference to the data the tile has been databound to.
-          ui.dataView;
-      });
- 
-      //Initialize
-      $(".selector").igTileManager({
-          dataBound: function(evt, ui) {...}
-      });
+      <codeSamples>
+        <![CDATA[
+     Moved to GitHub
       ]]></codeSamples>
     </event>
     <event name="rendered" cancel="false">
       <description>Fired after rendering of the tile manager completes.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the tile manager performing rendering.</description>
-      <codeSamples><![CDATA[
-      //Bind
-      $(document).delegate(".selector", "igtilemanagerrendered", function (evt, ui) {
-          // reference to the tile.
-          ui.owner;
-      });
-      
-      //Initialize
-      $(".selector").igTileManager({
-          rendered: function(evt, ui) {...}
-      });
+      <codeSamples>
+        <![CDATA[
+      Moved to GitHub
       ]]></codeSamples>
     </event>
     <event name="rendering" cancel="true">
       <description>Fired before rendering of the tile manager begins.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the tile manager performing rendering.<![CDATA[<br/>]]>				Use ui.tiles to get a reference to the tiles the tile manager is going to render. If using data source this referes to the data provided.<![CDATA[<br/>]]>				Use ui.items to get a reference to the item configurations the tile manager has.</description>
-      <codeSamples><![CDATA[
-      //Bind
-      $(document).delegate(".selector", "igtilemanagerrendering", function (evt, ui) {
-          //reference to the tile.
-          ui.owner;
-          //reference to tiles
-          ui.tiles;
-          //reference to items
-          ui.items;
-      });
-      
-      //Initialize
-      $(".selector").igTileManager({
-          rendering: function(evt, ui) {...}
-      });
+      <codeSamples>
+        <![CDATA[
+     Moved to GitHub
       ]]></codeSamples>
     </event>
     <event name="tileMaximized" cancel="false">
       <description>Fired after a tile in the tile manager is maximized.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the tile manager the maximized tile belongs to.<![CDATA[<br/>]]>				Use ui.tile to get the jQuery element of the maximized tile.</description>
-      <codeSamples><![CDATA[
-      //Bind
-      $(document).delegate(".selector", "igtilemanagertilemaximized", function (evt, ui) {
-          //reference to the widget.
-          ui.owner;
-          //reference to the maximized tile
-          ui.tile;
-      });
-      
-      //Initialize
-      $(".selector").igTileManager({
-          tileMaximized: function(evt, ui) {...}
-      });
+      <codeSamples>
+        <![CDATA[
+       Moved to GitHub
       ]]></codeSamples>
     </event>
     <event name="tileMaximizing" cancel="true">
       <description>Fired before a tile in the tile manager is maximized.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the tile manager performing the maximizing the tile belongs to.<![CDATA[<br/>]]>				Use ui.tile to get the jQuery element of the tile being maximized<![CDATA[<br/>]]>                Use ui.minimizingTile to get reference to the tile that is minimizing simultaneously or null if no tile is minimizing.</description>
-      <codeSamples><![CDATA[
-      //Bind
-      $(document).delegate(".selector", "igtilemanagertilemaximizing", function (evt, ui) {
-          //reference to the widget.
-          ui.owner;
-          //reference to the tile that is going to be maximized.
-          ui.tile;
-          //reference to the tile that is going to be minimized or null if not any
-          ui.minimizingTile;
-      });
-      
-      //Initialize
-      $(".selector").igTileManager({
-          tileMaximizing: function(evt, ui) {...}
-      });
+      <codeSamples>
+        <![CDATA[
+       Moved to GitHub
       ]]></codeSamples>
     </event>
     <event name="tileMinimized" cancel="false">
       <description>Fired after a tile in the tile manager is minimized.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the tile manager the minimized tile belongs to.<![CDATA[<br/>]]>				Use ui.tile to get the jQuery element of the minimized tile.</description>
-      <codeSamples><![CDATA[
-      //Bind
-      $(document).delegate(".selector", "igtilemanagertileminimized", function (evt, ui) {
-          //reference to the widget
-          ui.owner;
-          //reference to the tile that was minimized
-          ui.tile;
-      });
-      
-      //Initialize
-      $(".selector").igTileManager({
-          tileMinimized: function(evt, ui) {...}
-      });
+      <codeSamples>
+        <![CDATA[
+       Moved to GitHub
       ]]></codeSamples>
     </event>
     <event name="tileMinimizing" cancel="true">
       <description>Fired before a tile in the tile manager is minimized.<![CDATA[<br/>]]>                Function takes arguments evt and ui.<![CDATA[<br/>]]>                Use ui.owner to get a reference to the tile manager performing the minimizing the tile belongs to.<![CDATA[<br/>]]>                Use ui.tile to get the jQuery element of the tile being minimized<![CDATA[<br/>]]>                Use ui.maximizingTile to get reference to the tile that is maximizing simultaneously or null if no tile is maximizing.</description>
-      <codeSamples><![CDATA[
-      //Bind
-      $(document).delegate(".selector", "igtilemanagertileminimizing", function (evt, ui) {
-          //reference to the widget.
-          ui.owner;
-          //reference to the tile that is going to be minimized
-          ui.tile;
-          //reference to the tile that is going to be maximized or null if not any
-          ui.maximizingTile;
-      });
-      
-      //Initialize
-      $(".selector").igTileManager({
-          tileMinimizing: function(evt, ui) {...}
-      });
+      <codeSamples>
+        <![CDATA[
+      Moved to GitHub
       ]]></codeSamples>
     </event>
     <event name="tileRendered" cancel="false">
       <description>Event fired after a tile has been rendered in the container<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the tile manager performing rendering.<![CDATA[<br/>]]>				Use ui.tile to get a reference to the rendered tile.</description>
-      <codeSamples><![CDATA[
-      //Bind
-      $(document).delegate(".selector", "igtilemanagertilerendered", function (evt, ui) {
-          //reference to the widget.
-          ui.owner;
-          //reference to the tile
-          ui.tile;
-      });
-      
-      //Initialize
-      $(".selector").igTileManager({
-          tileRendered: function(evt, ui) {...}
-      });
+      <codeSamples>
+        <![CDATA[
+      Moved to GitHub
       ]]></codeSamples>
     </event>
     <event name="tileRendering" cancel="true">
       <description>Event fired before a tile is rendered in the container<![CDATA[<br/>]]>                Function takes arguments evt and ui.<![CDATA[<br/>]]>                Use ui.owner to get a reference to the tile manager performing rendering.<![CDATA[<br/>]]>                Use ui.tile to get a reference to the tile being rendered.</description>
-      <codeSamples><![CDATA[
-      //Bind
-      $(document).delegate(".selector", "igtilemanagertilerendering", function (evt, ui) {
-          //reference to the widget
-          ui.owner;
-          //reference to the tile.
-          ui.tile;
-      });
-      
-      //Initialize
-      $(".selector").igTileManager({
-          tileRendering: function(evt, ui) {...}
-      });
+      <codeSamples>
+        <![CDATA[
+      Moved to GitHub
       ]]></codeSamples>
     </event>
   </events>
@@ -1047,26 +586,29 @@
     <method name="dataBind">
       <description>Performs databinding on the tile manager.</description>
       <codeSamples><![CDATA[
-      $(".selector").igTileManager("dataBind");
+      Move to GitHub
       ]]></codeSamples>
     </method>
     <method name="destroy">
-      <description>Destructor.</description>
-      <codeSamples><![CDATA[
-      $(".selector").igTileManager("destroy");
+      <description>Deletes the widget instance (client object). It is no longer accessible and all its event handlers stop working. Destroys all child widgets. Removes auto-generated HTML content, which is outside the widget, e.g. detached popups, dropdowns, etc.</description>
+      <codeSamples>
+        <![CDATA[
+      Move to GitHub
       ]]></codeSamples>
     </method>
     <method name="layoutManager">
-      <description>Returns the layout manager associated with this tile manager.</description>
-      <codeSamples><![CDATA[
-      $(".selector").igTileManager("layoutManager");
+      <description>Returns the <![CDATA[<a href="ui.iglayoutmanager" target="_blank">layout manager</a>]]> associated with current tile manager.</description>
+      <codeSamples>
+        <![CDATA[
+      Move to GitHub
       ]]></codeSamples>
       <returns returnType="object">Returns the layout manager associated with this tile manager.</returns>
     </method>
     <method name="maximize">
       <description>Maximizes a given tile.</description>
-      <codeSamples><![CDATA[
-      $(".selector").igTileManager("maximize", tileToMaximize, event);
+      <codeSamples>
+        <![CDATA[
+      Move to GitHub
       ]]></codeSamples>
       <param name="$tileToMaximize" type="object" optional="false">Specifies the jQuery object of the tile element to be maximized.</param>
       <param name="animDuration" type="number" optional="true">Specifies the animation duration for this maximizing.</param>
@@ -1074,28 +616,32 @@
     </method>
     <method name="maximizedTile">
       <description>Returns the maximized tile or null if such is not present.<![CDATA[<br/>]]>returnType="object|null" Returns the maximized tile or null if such is not present.</description>
-      <codeSamples><![CDATA[
-      $(".selector").igTileManager( "maximizedTile");
+      <codeSamples>
+        <![CDATA[
+      Move to GitHub
       ]]></codeSamples>
     </method>
     <method name="minimize">
       <description>Minimizes the maximized tile. Has no effect if no maximized tile is present.</description>
-      <codeSamples><![CDATA[
-      $(".selector").igTileManager( "minimize", event);
+      <codeSamples>
+        <![CDATA[
+      Move to GitHub
       ]]></codeSamples>
       <param name="animDuration" type="number" optional="true">Specifies the animation duration for this minimize.</param>
       <param name="event" type="object" optional="true">Indicates the browser even which triggered this action (not API).</param>
     </method>
     <method name="minimizedTiles">
       <description>Returns an array with the tiles in minimized state or null if such are not present.<![CDATA[<br/>]]>returnType="object|null" Returns an array with the tiles in minimized state or null if such are not present.</description>
-      <codeSamples><![CDATA[
-      $(".selector").igTileManager( "minimizedTiles");
+      <codeSamples>
+        <![CDATA[
+      Move to GitHub
       ]]></codeSamples>
     </method>
     <method name="reflow">
       <description>Reflow the tile manager. Rearranging the tiles to fit in the container.</description>
-      <codeSamples><![CDATA[
-      $('.selector').igTileManager( "reflow", forceReflow, event);
+      <codeSamples>
+        <![CDATA[
+      Move to GitHub
       ]]></codeSamples>
       <param name="forceReflow" type="object" optional="true">Indicates whether the reflow should be forced. Useful in cases where the items size and position was changed manually.</param>
       <param name="animationDuration" type="number" optional="true">The animation duration to be used for this reflow only.</param>
@@ -1103,14 +649,16 @@
     </method>
     <method name="splitter">
       <description>Returns the splitter associated with this tile manager or<![CDATA[<br/>]]>null if the tile manager was instantiated with maximizedTileIndex.<![CDATA[<br/>]]>returnType="object|null" Returns the splitter associated with this tile manager or<![CDATA[<br/>]]>null if the tile manager was instantiated with maximizedTileIndex.</description>
-      <codeSamples><![CDATA[
-      $('.selector').igTileManager( "splitter");
+      <codeSamples>
+        <![CDATA[
+      Move to GitHub
       ]]></codeSamples>
     </method>
     <method name="widget">
       <description>Returns the element that represents this widget.</description>
-      <codeSamples><![CDATA[
-       $('.selector').igTileManager("widget");
+      <codeSamples>
+        <![CDATA[
+       Move to GitHub
       ]]></codeSamples>
       <returns returnType="object">Returns the element that represents this widget.</returns>
     </method>
