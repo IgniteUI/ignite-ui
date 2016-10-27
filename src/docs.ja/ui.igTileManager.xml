@@ -122,7 +122,7 @@
   </dependencies>
   <options>
     <option name="animationDuration" type="number" defValue="500">
-      <description>タイル マネージャーのアニメーションの期間を取得または設定します。</description>
+      <description>Gets/Sets the duration of the animations in the tile manager.</description>
       <codeSamples><![CDATA[ 
       //Initialize 
       $(".selector").igTileManager({
@@ -138,15 +138,14 @@
     </option>
     <option name="cols" type="enumeration" defValue="null">
       <choices>
-        <type name="number">
-          <description>列数は数値として設定できます。</description>
+        <type name="number" type="number">
+          <description>The column count can be set as a number.</description>
         </type>
         <choice name="null" type="object">
-          <description>
-          </description>
+          <description>The column count will be automatically calculated.</description>
         </choice>
       </choices>
-      <description>コンテナーの列数を取得または設定します。</description>
+      <description>Gets/Sets the columns count in the container.</description>
       <codeSamples><![CDATA[ 
       //Initialize
       $('.selector').igTileManager({ 
@@ -162,18 +161,17 @@
     </option>
     <option name="columnHeight" type="enumeration" defValue="null">
       <choices>
-        <type name="string">
-          <description>列高さをピクセル (px) またはパーセンテージ (%) に設定できます。</description>
+        <type name="string" type="string">
+          <description>The column height can be set in pixels (px) or percentage (%).</description>
         </type>
-        <type name="number">
-          <description>列高さをピクセル単位を表す数字に設定できます。</description>
+        <type name="number" type="number">
+          <description>The column height can be set as a number representing value in pixels.</description>
         </type>
         <choice name="null" type="object">
-          <description>
-          </description>
+          <description>The column height will be calculated based on the container height and the other options.</description>
         </choice>
       </choices>
-      <description>コンテナーの各列の高さ。</description>
+      <description>Gets/Sets the height of each column in the container.</description>
       <codeSamples><![CDATA[
       //Initialize
       $('.selector').igTileManager({ 
@@ -189,18 +187,17 @@
     </option>
     <option name="columnWidth" type="enumeration" defValue="null">
       <choices>
-        <type name="string">
-          <description>列幅をピクセル (px) またはパーセンテージ (%) に設定できます。</description>
+        <type name="string" type="string">
+          <description>The column width can be set in pixels (px) or percentage (%).</description>
         </type>
-        <type name="number">
-          <description>列幅をピクセル単位を表す数字に設定できます。</description>
+        <type name="number" type="number">
+          <description>The column width can be set as a number representing value in pixels.</description>
         </type>
         <choice name="null" type="object">
-          <description>
-          </description>
+          <description>The column width will be calculated based on the container width and the other options.</description>
         </choice>
       </choices>
-      <description>コンテナーの各列の幅を取得または設定します。</description>
+      <description>Gets/Sets the width of each column in the container.</description>
       <codeSamples><![CDATA[
       //Initialize
       $('.selector').igTileManager({ 
@@ -215,7 +212,7 @@
       ]]></codeSamples>
     </option>
     <option name="dataSource" type="object" defValue="null">
-      <description>$.ig.DataSource が受け入れる有効なデータ ソース、または $.ig.DataSource 自体のインスタンスを指定します。</description>
+      <description>Specifies any valid data source accepted by <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]>, or an instance of an <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> itself.</description>
       <codeSamples><![CDATA[  
       //Initialize 
       $(".selector").igTileManager({     
@@ -231,7 +228,7 @@
       ]]></codeSamples>
     </option>
     <option name="dataSourceType" type="string" defValue="null">
-      <description>データ ソースのタイプ (&quot;json&quot; など) を明示的に設定します。$.ig.DataSource とそのタイプ プロパティのドキュメントを参照してください。</description>
+      <description>Explicitly set data source type (such as "json"). Please refer to the documentation of <![CDATA[<a href="ig.datasource#options:settings.type" target="_blank">$.ig.DataSource type</a>]]> and its type property.</description>
       <codeSamples><![CDATA[
       //Initialize 
       $(".selector").igTileManager({     
@@ -247,7 +244,7 @@
       ]]></codeSamples>
     </option>
     <option name="dataSourceUrl" type="string" defValue="null">
-      <description>$.ig.DataSource からデータを要求するには、$.ig.DataSource により承諾されたリモート URL を指定します。</description>
+      <description>Specifies a remote URL accepted by <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> in order to request data from it.</description>
       <codeSamples><![CDATA[
       //Initialize 
       $(".selector").igTileManager({     
@@ -264,18 +261,17 @@
     </option>
     <option name="height" type="enumeration" defValue="null">
       <choices>
-        <type name="string">
-          <description>高さと幅はピクセル (px) およびパーセント (%) で設定できます。</description>
+        <type name="string" type="string">
+          <description>The height width can be set in pixels (px) and percentage (%).</description>
         </type>
-        <type name="number">
-          <description>高さと幅は数値としてピクセルで設定できます。</description>
+        <type name="number" type="number">
+          <description>The height width can be set as a number in pixels.</description>
         </type>
         <choice name="null" type="object">
-          <description>
-          </description>
+          <description>The height width can be set as a number in pixels.</description>
         </choice>
       </choices>
-      <description>コンテナーの高さを取得または設定します。</description>
+      <description>Gets/Sets the height of the container.</description>
       <codeSamples><![CDATA[
       //Initialize 
       $(".selector").igTileManager({     
@@ -291,15 +287,14 @@
     </option>
     <option name="items" type="enumeration" defValue="null">
       <choices>
-        <type name="array">
-          <description>各タイルの colSpan、rowSpan、colIndex、rowIndex 構成を持つ配列。</description>
+        <type name="array" type="object">
+          <description>An array with colSpan, rowSpan, colIndex, rowIndex configurations for each tile.</description>
         </type>
         <choice name="null" type="object">
-          <description>
-          </description>
+          <description>Default tile configurations of rowSpan: 1 and colSpan: 1 will be used.</description>
         </choice>
       </choices>
-      <description>タイルの構成を取得または設定します。各のタイルは rowSpan、colSpan、rowIndex、および colIndex によって説明されます。array - 各タイルに colSpan、rowSpan、colIndex、rowIndex 構成を持つ配列。                null - rowSpan: 1 および colSpan: 1 のデフォルト タイル構成が使用されます。 </description>
+      <description>Gets/Sets the tiles configurations. Every tile is described by rowSpan, colSpan, rowIndex and colIndex.</description>
       <codeSamples><![CDATA[
       //Initialize
       $('.selector').igTileManager({
@@ -322,7 +317,12 @@
       ]]></codeSamples>
     </option>
     <option name="marginLeft" type="number" defValue="0">
-      <description>タイル間の水平スペースを取得または設定します。<![CDATA[<br/>]]>                number - タイル間の水平スペースを数値として設定できます。</description>
+      <choices>
+        <type name="number" type="number">
+          <description>The horizontal spacing between tiles can be set as a number.</description>
+        </type>
+      </choices>
+      <description>Gets/Sets the horizontal spacing between tiles.</description>
       <codeSamples><![CDATA[ 
       //Initialize 
       $(".selector").igTileManager({     
@@ -337,7 +337,12 @@
       ]]></codeSamples>
     </option>
     <option name="marginTop" type="number" defValue="0">
-      <description>タイル間の垂直スペースを取得または設定します。<![CDATA[<br/>]]>                number - タイル間の垂直スペースを数値として設定できます。</description>
+      <choices>
+        <type name="number" type="number">
+          <description>The vertical spacing between tiles can be set as a number.</description>
+        </type>
+      </choices>
+      <description>Gets/Sets the vertical spacing between tiles.</description>
       <codeSamples><![CDATA[ 
       //Initialize 
       $(".selector").igTileManager({     
@@ -353,15 +358,14 @@
     </option>
     <option name="maximizedState" type="enumeration" defValue="null">
       <choices>
-        <type name="string">
-          <description>HTML マークアップで初期化する場合、最大状態で表示するタイルの要素を指定する jQuery セレクターを提供する必要があります。データ ソースで初期化する場合、最大状態のために描画される igTemplate を提供する必要があります。</description>
+        <type name="string" type="string">
+          <description>When initializing on html markup provide jQuery selector specifying which elements of the tile to be shown in maximized state. When initializing on data source provide igTemplate that will be rendered for the maximized state.</description>
         </type>
         <choice name="null" type="object">
-          <description>
-          </description>
+          <description>The whole content of the tile will be visible in maximized state.</description>
         </choice>
       </choices>
-      <description>最大状態にタイルのコンテンツを取得または設定します。</description>
+      <description>Gets/Sets the content of the tiles in maximized state.</description>
       <codeSamples><![CDATA[
       //Initialize
       $('.selector').igTileManager({     
@@ -378,15 +382,14 @@
     </option>
     <option name="maximizedTileIndex" type="enumeration" defValue="null">
       <choices>
-        <type name="number">
-          <description>maximizedTileIndex を数字で設定できます。</description>
+        <type name="number" type="number">
+          <description>The maximizedTileindex can be set as a number.</description>
         </type>
         <choice name="null" type="object">
-          <description>
-          </description>
+          <description>Option is ignored.</description>
         </choice>
       </choices>
-      <description>最大タイルの配置とサイズ変更のために使用する項目構成のインデックスを取得または設定します。</description>
+      <description>Gets/Sets the index of which items configuration will be used for positioning and sizing of the maximized tile.</description>
       <codeSamples><![CDATA[
       //Initialize
       $('.selector').igTileManager({
@@ -407,15 +410,14 @@
     </option>
     <option name="minimizedState" type="enumeration" defValue="null">
       <choices>
-        <type name="string">
-          <description>HTML マークアップで初期化する場合、最小状態で表示するタイルのコンテンツを指定する jQuery セレクターを提供する必要があります。データ ソースで初期化する場合、最小状態のために描画される igTemplate を提供する必要があります。</description>
+        <type name="string" type="string">
+          <description>When initializing on html markup provide jQuery selector specifying which elements of the tile to be shown in maximized state. When initializing on data source provide igTemplate that will be rendered for the maximized state.</description>
         </type>
         <choice name="null" type="object">
-          <description>
-          </description>
+          <description>The whole content of the tile will be visible in minimized state.</description>
         </choice>
       </choices>
-      <description>最小状態にタイルのコンテンツを取得または設定します。</description>
+      <description>Gets/Sets the content of the tiles in maximized state.</description>
       <codeSamples><![CDATA[
       //Initialize
       $('.selector').igTileManager({     
@@ -431,7 +433,7 @@
       ]]></codeSamples>
     </option>
     <option name="preventMaximizingSelector" type="string" defValue="a, input">
-      <description>クリックしたときに最大化をトリガーしない要素を指定する jQuery セレクターを取得または設定します。</description>
+      <description>Gets/Sets JQuery selector that specifies which elements will not trigger maximizing when clicked on.</description>
       <codeSamples><![CDATA[ 
       //Initialize
       $('.selector').igTileManager({
@@ -447,7 +449,7 @@
       ]]></codeSamples>
     </option>
     <option name="rearrangeItems" type="bool" defValue="true">
-      <description>コンテナーがサイズ変更されたときに項目を再配置するかどうかを取得または設定します。</description>
+      <description>Gets/Sets whether the items will rearrange when the container is resized.</description>
       <codeSamples><![CDATA[
       //Initialize 
       $(".selector").igTileManager({     
@@ -463,7 +465,7 @@
       ]]></codeSamples>
     </option>
     <option name="requestType" type="string" defValue="GET">
-      <description>要求を送信する HTTP 動詞を指定します。</description>
+      <description>Specifies the HTTP request method.</description>
       <codeSamples><![CDATA[ 
       //Initialize 
       $(".selector").igTileManager({     
@@ -479,7 +481,7 @@
       ]]></codeSamples>
     </option>
     <option name="responseContentType" type="string" defValue="null">
-      <description>応答のコンテンツ タイプ。&lt;a href=&quot;http://api.jquery.com/jQuery.ajax/&quot; target=&quot;_blank&quot;&gt;http://api.jquery.com/jQuery.ajax/&lt;/a&gt; =&gt; contentType を参照してください。</description>
+      <description>Gets/Sets the HTTP content type for the response object. See <![CDATA[<a href="http://api.jquery.com/jQuery.ajax/" target="_blank">Perform an asynchronous HTTP (Ajax) request</a>]]>.</description>
       <codeSamples><![CDATA[
       //Initialize
       $(".selector").igTileManager({
@@ -496,15 +498,14 @@
     </option>
     <option name="responseDataKey" type="enumeration" defValue="null">
       <choices>
-        <type name="string">
-          <description>応答がラップされる場合に、データ レコードが保持されるプロパティの名前を指定します。</description>
+        <type name="string" type="string">
+          <description>Explicitly set data source type (such as "json"). Please refer to the documentation of $.ig.DataSource and its type property.</description>
         </type>
         <choice name="null" type="object">
-          <description>
-          </description>
+          <description>Option is ignored.</description>
         </choice>
       </choices>
-      <description>$.ig.DataSource を参照してください。</description>
+      <description>Property in the response which specifies where the data records array will be held (if the response is wrapped). See <![CDATA[<a href="ig.datasource#options:settings.responseDataKey" target="_blank">$.ig.DataSource responseDataKey</a>]]>.</description>
       <codeSamples><![CDATA[  
       //Initialize 
       $('.selector').igTileManager({     
@@ -517,10 +518,10 @@
       //Set
       var responseDataKey = "d.results";
       $('.selector').igTileManager("option", "responseDataKey", responseDataKey);
-]]></codeSamples>
+      ]]></codeSamples>
     </option>
     <option name="responseDataType" type="string" defValue="null">
-      <description>この文字列でデータ ソースのデータ型 (JSON など) を明示的に設定します。$.ig.DataSource とそのタイプ プロパティのドキュメントを参照してください。<![CDATA[<br/>]]>				null 値の Option は無視されます。</description>
+      <description>String Explicitly set data source type (such as "json"). Please refer to the documentation of <![CDATA[<a href="ig.datasource#options:settings.type" target="_blank">$.ig.DataSource type</a>]]> and its type property.</description>
       <codeSamples><![CDATA[ 
       //Initialize 
       $('.selector').igTileManager({     
@@ -537,15 +538,14 @@
     </option>
     <option name="rightPanelCols" type="enumeration" defValue="1">
       <choices>
-        <type name="number">
-          <description>右パネルの列数を数値として設定します。最小値は 1 です。</description>
+        <type name="number" type="number">
+          <description>Set the number of right panel columns as a number. The minimum value is 1.</description>
         </type>
         <choice name="null" type="object">
-          <description>
-          </description>
+          <description>Default of 1 column will be used.</description>
         </choice>
       </choices>
-      <description>タイルが最小化された場合、右パネルに表示される列の数を取得または設定します。</description>
+      <description>Gets/Sets how many columns to be displayed in the right panel when the tiles are minimized.</description>
       <codeSamples><![CDATA[ 
       //Initialize
       $('.selector').igTileManager({
@@ -562,15 +562,14 @@
     </option>
     <option name="rightPanelTilesHeight" type="enumeration" defValue="null">
       <choices>
-        <type name="number">
-          <description>最小化されたタイルの高さを数値として設定します。</description>
+        <type name="number" type="number">
+          <description>Set the height of the minimized tiles as a number.</description>
         </type>
         <choice name="null" type="object">
-          <description>
-          </description>
+          <description>Default value equal to the column height will be used.</description>
         </choice>
       </choices>
-      <description>右パネルの最小化されたタイルの高さを取得または設定します。</description>
+      <description>Gets/Sets the height of the minimized tiles in the right panel.</description>
       <codeSamples><![CDATA[
       //Initialize
       $('.selector').igTileManager({
@@ -587,15 +586,14 @@
     </option>
     <option name="rightPanelTilesWidth" type="enumeration" defValue="null">
       <choices>
-        <type name="number">
-          <description>最小化されたタイルの幅を数値として設定します。</description>
+        <type name="number" type="number">
+          <description>Set the height of the minimized tiles as a number.</description>
         </type>
         <choice name="null" type="object">
-          <description>
-          </description>
+          <description>Default value equal to the column height will be used.</description>
         </choice>
       </choices>
-      <description>右パネルの最小化されたタイルの幅を取得または設定します。</description>
+      <description>Gets/Sets the height of the minimized tiles in the right panel.</description>
       <codeSamples><![CDATA[
       //Initialize
       $('.selector').igTileManager({
@@ -612,15 +610,14 @@
     </option>
     <option name="rows" type="enumeration" defValue="null">
       <choices>
-        <type name="number">
-          <description>行数は数値として設定できます。</description>
+        <type name="number" type="number">
+          <description>The row count can be set as a number.</description>
         </type>
         <choice name="null" type="object">
-          <description>
-          </description>
+          <description>The row count will be automatically calculated.</description>
         </choice>
       </choices>
-      <description>コンテナーの行数を取得または設定します。</description>
+      <description>Gets/Sets the rows count in the container.</description>
       <codeSamples><![CDATA[
       //Initialize
       $('.selector').igTileManager({
@@ -636,7 +633,7 @@
       ]]></codeSamples>
     </option>
     <option name="showRightPanelScroll" type="bool" defValue="true">
-      <description>タイルがオーバーフローされる場合、右パネルにスクロールバーを表示するかどうかを取得または設定します。</description>
+      <description>Gets/Sets whether the right panel should show scrollbar when tiles are overflowing.</description>
       <codeSamples><![CDATA[
       //Initialize
       $('.selector').igTileManager({
@@ -652,7 +649,7 @@
        ]]></codeSamples>
     </option>
     <option name="splitterOptions" type="object" defValue="{}">
-      <description>スプリッター機能を定義する変数のコンテナーを取得または設定します。</description>
+      <description>Configure the container variable representation, which defines splitter functionality.</description>
       <codeSamples><![CDATA[
       //Initialize
       $('.selector').igTileManager({
@@ -673,7 +670,7 @@
       </codeSamples>
       <children>
         <option name="collapsed" type="bool" defValue="false">
-          <description>スプリッターが最初に縮小状態にあるかどうかを取得または設定します。</description>
+          <description>Gets whether the splitter can be collapsible.</description>
           <codeSamples><![CDATA[
           //Initialize
           $('.selector').igTileManager({
@@ -689,7 +686,7 @@
           </codeSamples>
         </option>
         <option name="collapsible" type="bool" defValue="false">
-          <description>スプリッターを縮小できるかどうかを取得または設定します。</description>
+          <description>Gets whether the splitter should be initially collapsed.</description>
           <codeSamples><![CDATA[
           //Initialize
           $('.selector').igTileManager({
@@ -705,7 +702,7 @@
           </codeSamples>
         </option>
         <option name="enabled" type="bool" defValue="true">
-          <description>スプリッターを有効にするかどうかを取得または設定します。</description>
+          <description>Gets/Sets whether the splitter should be enabled.</description>
           <codeSamples><![CDATA[
           //Initialize
           $('.selector').igTileManager({
@@ -725,7 +722,7 @@
           </codeSamples>
         </option>
         <option name="events" type="object" defValue="{}">
-          <description>スプリッター イベントを取得または設定します。</description>
+          <description>Gets/Sets splitter events.</description>
           <codeSamples><![CDATA[
           //Initialize
           $('.selector').igTileManager({
@@ -834,13 +831,17 @@
     </option>
     <option name="width" type="enumeration" defValue="null">
       <choices>
-        <type name="string">
-          <description>コンテナーの幅はピクセル (px) およびパーセント (%) で設定できます。</description>
+        <type name="string" type="string">
+          <description>The container width can be set in pixels (px) and percentage (%).</description>
         </type>
-        <type name="number">
-          <description>コンテナーの幅は数値としてピクセルで設定できます。</description>
+        <type name="number" type="number">
+          <description>The container width can be set as a number in pixels.</description>
+        </type>
+        <type name="null" type="object">
+          <description>The default container width will be used.</description>
         </type>
       </choices>
+      <description>Gets/Sets the width of the container.</description>
       <codeSamples><![CDATA[
       //Initialize
       $('.selector').igTileManager({
@@ -1051,7 +1052,7 @@
   </classes>
   <methods>
     <method name="dataBind">
-      <description>タイル マネージャーにデータ バインディングを実行します。</description>
+      <description>Causes the TileManager to data bind to the data source (local or remote) , and re-render all of the data as well.</description>
       <codeSamples><![CDATA[
       $(".selector").igTileManager("dataBind");
       ]]></codeSamples>
@@ -1083,6 +1084,7 @@
       <codeSamples><![CDATA[
       $(".selector").igTileManager( "maximizedTile");
       ]]></codeSamples>
+      <returns returnType="object|null">Returns the maximized tile or null if such is not present.</returns>
     </method>
     <method name="minimize">
       <description>最大化されたタイルを最小化します。最大化されたタイルがない場合、結果はありません。</description>
@@ -1097,6 +1099,7 @@
       <codeSamples><![CDATA[
       $(".selector").igTileManager( "minimizedTiles");
       ]]></codeSamples>
+      <returns returnType="object|null">Returns an array with the tiles in minimized state or null if such are not present.</returns>
     </method>
     <method name="reflow">
       <description>タイル マネージャーを再フローします。コンテナーに合わせてタイルを再配置します。</description>
@@ -1108,10 +1111,11 @@
       <param name="event" type="object" optional="true">このアクションを発生させたブラウザを示します (API 以外)。</param>
     </method>
     <method name="splitter">
-      <description>このタイル マネージャーに関連付けられたスプリッターを返します。<![CDATA[<br/>]]>タイル マネージャーが maximizedTileIndex とインスタンス化された場合は null。<![CDATA[<br/>]]>returnType=&quot;object|null&quot; このタイル マネージャーに関連付けられたスプリッターを返します。<![CDATA[<br/>]]>タイル マネージャーが maximizedTileIndex とインスタンス化された場合は null。</description>
+      <description>Returns the splitter associated with this tile manager or <![CDATA[<br/>]]>null if the tile manager was instantiated with maximizedTileIndex.</description>
       <codeSamples><![CDATA[
       $('.selector').igTileManager( "splitter");
       ]]></codeSamples>
+      <returns returnType="object|null">Returns the splitter associated with this tile manager or <![CDATA[<br/>]]>null if the tile manager was instantiated with maximizedTileIndex.</returns>
     </method>
     <method name="widget">
       <description>このウィジェットを表す要素を返します。</description>
