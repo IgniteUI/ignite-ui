@@ -266,7 +266,7 @@
             var value = $(".selector").igHtmlEditor("option", "value");
             
             //Set
-            $(".selector").igHtmlEditor("option", "value", "Hello World!1");
+            $(".selector").igHtmlEditor("option", "value", "Hello World!");
       ]]></codeSamples>
     </option>
     <option name="width" type="enumeration" defValue="725">
@@ -404,6 +404,12 @@
                     ui.owner
                 }
             });
+            
+            //Delegate
+            $(document).delegate(".selector", "ightmleditorrendered", function (evt, ui) {
+                //return reference to igHtmlEditor object
+                ui.owner
+            });
       ]]></codeSamples>
     </event>
     <event name="rendering" cancel="false">
@@ -415,6 +421,12 @@
                     //return reference to igHtmlEditor object
                     ui.owner
                 }
+            });
+            
+            //Delegate
+            $(document).delegate(".selector", "ightmleditorrendering", function (evt, ui) {
+                //return reference to igHtmlEditor object
+                ui.owner
             });
       ]]></codeSamples>
     </event>
