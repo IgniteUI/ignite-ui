@@ -2730,6 +2730,42 @@
 			}
 		});
 
+		//bug 227373 
+		test("Test if virtualization + groupBy when initialExpand:false rows can be expanded", function () {
+			cols = [
+				{ headerText: "ID", key: "ProductID", dataType: "number", hidden: true },
+				{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "string", width: "20%" },
+				{ headerText: "Product Description", key: "ProductDescription", dataType: "string", width: "30%" },
+				{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##", width: "20%" },
+				{ headerText: "Date Added", key: "DateAdded", dataType: "date", width: "30%" }
+			];
+			createGrid({
+				columns: cols,
+				virtualization: true,
+				virtualizationMode: "continuous",
+				features: [
+					{
+						name: 'GroupBy',
+						initialExpand: false
+					}
+				],
+				width: '100%',
+				height: '500px'
+			});
+
+			$("#grid").igGridGroupBy("groupByColumn", "UnitPrice");
+			$("#grid_scrollContainer").scrollTop(10000);
+			stop();
+			setTimeout(function () {
+				start();
+				var tr = $("#grid").find("tbody > tr:last");
+				var btn = tr.find("span.ui-iggrid-expandbutton");
+				btn.mousedown();
+				var groupedRow = tr.next("tr");
+				equal(groupedRow.length, 1, "There should be a single grouped row.");
+			}, 500);
+		});
+
 		function createGrid(opts) {
 			var gridId = 'grid', $grid, defOpts, namedData = [], i;
 			// generate DataSource
