@@ -1014,7 +1014,7 @@
 
 						editor = dialog.find("input[data-editor-for-name]");
 						ok(!(editor.attr("readonly") === "readonly"), "Editor should not have readOnly attribute");
-
+						grid.igGrid("destroy").remove();
 					}, 500);
 				}, 200);
 			});
@@ -1190,6 +1190,44 @@
 					emulateTab(false, false, editor.find("input"));
 					editor = grid.igGridUpdating("editorForCell", editor.closest("td").next());
 				}
+				grid.igGrid("destroy").remove();
+			});
+
+			//bug 225647
+			test("Test proper validation when starting edit mode", 1, function () {
+				var grid = $("<table></table>").attr("id", "rgrid").appendTo(document.body);
+				grid.igGrid({
+					autoGenerateColumns: false,
+					primaryKey: "EmployeeID",
+					defaultColumnWidth: "100px",
+					columns: [
+						{ headerText: "Employee ID", key: "EmployeeID", dataType: "number" },
+						{ headerText: "First Name", key: "FirstName", dataType: "string" },
+						{ headerText: "Last Name", key: "LastName", dataType: "string" },
+						{ headerText: "Title", key: "Title", dataType: "string" },
+						{ headerText: "Birth Date", key: "BirthDate", dataType: "date" },
+						{ headerText: "Postal Code", key: "PostalCode", dataType: "string" },
+						{ headerText: "Country", key: "Country", dataType: "string" }
+					],
+					dataSource: [
+						{ "EmployeeID": 1, "LastName": "Davolio", "FirstName": "Nancy", "Title": "Sales Representative", "TitleOfCourtesy": "Ms.", "BirthDate": "\/Date(-664761600000)\/", "PostalCode": "98122", "Country": "USA" }
+					],
+					features: [
+						{
+							name: "Updating",
+							columnSettings: [
+								{
+									columnKey: "BirthDate",
+									editorType: "datepicker",
+									validation: true,
+									required: true
+								}
+							]
+						}]
+				});
+				grid.igGridUpdating("startAddRowEdit");
+				ok($("#rgrid_updating_done").hasClass("ui-iggrid-buttondisabled"), "The button is correctly disabled");
+				grid.igGrid("destroy").remove();
 			});
 
 			function emulateTab(ctrl, shift, element) {
@@ -1221,4 +1259,3 @@
 	<table id="grid4"></table>
 </body>
 </html>
-

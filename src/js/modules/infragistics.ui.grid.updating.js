@@ -4998,7 +4998,7 @@
 				if (all.hasOwnProperty(key) && all[ key ]) {
 					provider = all[ key ].data("igEditorFilter").options.provider;
 					provider.refreshValue();
-					if (!all[ key ].data("igEditorFilter").options.provider.isValid()) {
+					if (!all[ key ].data("igEditorFilter").options.provider.validate()) {
 						return true;
 					}
 				}
