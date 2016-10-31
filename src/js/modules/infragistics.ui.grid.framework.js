@@ -10090,7 +10090,7 @@
 					"left": -6000,
 					"top": -6000
 				})
-				.appendTo($(document.body));
+				.appendTo(this.container());
 			$measureDiv[ 0 ].innerHTML = html;
 			$table = $measureDiv.find(">table");
 			/* if the grid is already initialized preset widths should be

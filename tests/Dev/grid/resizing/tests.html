@@ -959,6 +959,50 @@
 				}, 300);
 		});
 
+		//bug 227583
+
+		test("Test if auto-resizing works if the grid is wrapped in an element with different font.", function(){
+			var cols = [
+			{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "100px" },
+			{ headerText: "Product Name", key: "Name", dataType: "string", width: "150px" },
+			{ headerText: "Product Number", key: "ProductNumber", dataType: "string", width: "100px" },
+			{ headerText: "Make Flag", key: "MakeFlag", dataType: "bool", width: "100px" }
+			];
+			var data = [{
+				"ProductId": 1,
+				"Name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa[end]",
+				"MakeFlag": false,
+				"SellStartDate": "2016/01/10"
+			}];
+
+			stop();
+			$('<div style="font-size:35px;"><table id="autoResizeGrid1"></table></div>').appendTo(document.body);
+			$("#autoResizeGrid1").igGrid(
+				{
+					autoGenerateColumns: false,
+					width: "500px",
+					height: "500px",
+					primaryKey: "ProductID",
+					columns: cols,
+					dataSource: data,
+					features: [
+						{
+							name: "Resizing"
+						}
+					]
+				});
+
+			setTimeout(function () {
+				start();
+				var separtorName = $("#autoResizeGrid1_Name").find("span.ui-iggrid-resizing-handle-cursor");
+				separtorName.dblclick();
+
+				var col = $("#autoResizeGrid1_headers").find("colgroup > col:eq(1)");
+				var width = parseInt(col.css("width"));
+				ok(width > 5200 && width < 5400, "Check if width is correct. Width:" + width);
+			});
+		});
+
 		//	Increasing code coverage
 		module("multi-column headers integration; deferredResizing: true", {
 			setup: function () {
