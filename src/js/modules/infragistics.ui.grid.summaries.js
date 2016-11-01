@@ -1408,7 +1408,8 @@
 				csetting,
 				columnSettingsLength = cs.length,
 				gridColumnsLength = (this.grid.options.columns) ? this.grid.options.columns.length : 0;
-
+			/* M.H. 1 Nov 2016 Fix for bug 227681: When autoGenerateColumns is true and summaries are remote initially the summaries are not populated. */
+			this.grid.dataSource.settings.summaries.calculateAll = false;
 			this.newColumnSettings = [  ];
 			this._disallowedSummaries = [  ];
 			for (i = 0; i < gridColumnsLength; i++) {
@@ -1510,6 +1511,12 @@
 						columnKey: settings[ i ].columnKey,
 						summaryOperands: this._initAllowedSummaryMethods(settings[ i ])
 					});
+				}
+				/* M.H. 1 Nov 2016 Fix for bug 227681: When autoGenerateColumns is true and summaries are remote initially the summaries are not populated. */
+				if (!gridColumnsLength &&
+					this.grid.options.autoGenerateColumns &&
+					this.options.type === "remote") {
+					this.grid.dataSource.settings.summaries.calculateAll = true;
 				}
 			}
 			this.columnSettings = this.newColumnSettings;
