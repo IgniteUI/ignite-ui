@@ -5439,7 +5439,6 @@
 				}
 
 				div.igScroll("option", "scrollOnlyVBar", true);
-				div.igScroll("option", "scrollbarType", "none");
 				if (this.options.showHeader && this.headersTable().length) {
 					div.igScroll("option",	"syncedElemsH",	[ this.headersTable() ]);
 				}
@@ -5482,7 +5481,6 @@
 				div.igScroll("refresh");
 
 				div.igScroll("option", "scrollOnlyVBar", false);
-				div.igScroll("option", "scrollbarType", "none");
 				if (this.options.showHeader && this.options.fixedHeaders && this.headersTable().length) {
 					div.igScroll("option", "syncedElemsH", [ this.headersTable() ]);
 				}
@@ -5496,9 +5494,8 @@
 					div.igScroll("option", scrollSettings);
 				});
 
-				this.element.on("iggrid_heightchanged", function () {
-					self._enableTouchScrollbars();
-				});
+				this.element.on("iggrid_heightchanged", $.proxy(this._enableTouchScrollbars, this));
+				div.on("iggridrowsrendered", $.proxy(this._enableTouchScrollbars, this));
 			}
 
 			div.on("iggriddatarendered", function () {
@@ -5506,8 +5503,7 @@
 			});
 		},
 		_enableTouchScrollbars: function () {
-			var scrollableH,
-				div = this.scrollContainer(),
+			var div = this.scrollContainer(),
 				self = this,
 				groupbyAreaHeight = $(".ui-iggrid-groupbyarea", this.container()).outerHeight(),
 				pagingAreaHeight = $(".ui-iggrid-pagesizedropdowncontainerabove",
@@ -5526,7 +5522,7 @@
 
 				if (this.options.fixedHeaders) {
 					setTimeout(function () {
-					//Position the vertical scrollbar so it doesn't overlap with the fixed headers
+						//Position the vertical scrollbar so it doesn't overlap with the fixed headers
 						$(".igscroll-vcontainer", self.container())
 							.css("top", aboveAreaHeight + self.headersTable().height() + "px");
 					}, 0);
@@ -5534,7 +5530,8 @@
 					$(".igscroll-vcontainer", self.container()).css("top", aboveAreaHeight + "px");
 				}
 			}
-			if (this._hscrollbarcontent()[ 0 ]) {
+
+			if (this._hscrollbarcontent()[ 0 ] && !$.ig.util.isSafari) {
 				div.igScroll("option", "scrollbarH", this._hscrollbarcontent());
 			}
 			if ($.ig.util.isTouch && this._hscrollbar().attr("touch-bar") === "true" &&
@@ -5547,12 +5544,9 @@
 				}
 			}
 			/* Render custom scrollbar when on touch and we have overflow auto */
-			if ($.ig.util.isTouch && !$.ig.util.isSafari &&
-				$.ig.util.getScrollWidth() === 0) {
-				scrollableH = div.data("igScroll")._isScrollableH;
-				div.data("igScroll")._isScrollableH = false;
+			if ($.ig.util.isTouch && !$.ig.util.isSafari &&	$.ig.util.getScrollWidth() === 0) {
+				div.data("igScroll")._renderHorizontalScrollbar = this._hscrollbar().length ? false : true;
 				div.igScroll("option", "scrollbarType", "native");
-				div.data("igScroll")._isScrollableH = scrollableH;
 				if (div.data("igScroll")._vBarContainer && div.data("igScroll")._vBarContainer.length) {
 					div.data("igScroll")._vBarContainer
 						.insertAfter(div)
@@ -5562,8 +5556,18 @@
 						.css("z-index", 2)
 						.attr("touch-bar", "true");
 				}
-			} else if (div.css("overflow-y") === "auto" && !this._hscrollbar().length &&
-						$.ig.util.isTouch && $.ig.util.isSafari) {
+				if (!this._hscrollbar().length && div.data("igScroll")._hBarContainer &&
+						div.data("igScroll")._hBarContainer.length) {
+					aboveAreaHeight += this.headersTable().height();
+					div.data("igScroll")._hBarContainer
+						.insertAfter(div)
+						.css("position", "absolute")
+						.css("top", (aboveAreaHeight - div.data("igScroll")._hBarContainer.height()) + "px")
+						.css("width", div.width() + "px")
+						.css("z-index", 2)
+						.attr("touch-bar", "true");
+				}
+			} else if (!this._hscrollbar().length && $.ig.util.isTouch && $.ig.util.isSafari) {
 				div.igScroll("option", "scrollbarType", "custom");
 				if (div.data("igScroll")._vBarContainer && div.data("igScroll")._vBarContainer.length) {
 					div.data("igScroll")._vBarContainer
