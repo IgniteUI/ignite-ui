@@ -8,7 +8,8 @@
         <a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Ignite UI での JavaScript リソースの使用</a>および <a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Ignite UI のスタイルとテーマの設定</a>をお読みください。</p>
       ]]></description>
     <screenshot src="images/igMap.jpg" />
-    <codeSamples><![CDATA[
+    <codeSamples>
+              <![CDATA[
 <!doctype html>
 <html>
 <head>
@@ -46,13 +47,13 @@
         $.ig.loader({
             scriptPath: "http://localhost/ig_ui/js/",
             cssPath: "http://localhost/ig_ui/css/",
-            resources: "igMap"
+            resources: "igMap,igOverviewPlusDetailPane"
         });
 
-        $.ig.loader(function () {
+        $(function () {
             $("#map").igMap({
-                width: "100%",
                 overviewPlusDetailPaneVisibility: "visible",
+                overviewPlusDetailPaneBackgroundImageUri: "http://www.igniteui.com/images/samples/maps/world.png",
                 backgroundContent: { type: "openStreet" },
                 series: [{
                     type: "geographicSymbol",
@@ -110,10 +111,23 @@
     <dependency>jquery.ui.core.js</dependency>
     <dependency>jquery.ui.widget.js</dependency>
     <dependency>infragistics.util.js</dependency>
-    <dependency>infragistics.dv.core.js</dependency>
-    <dependency>infragistics.geographicmap_core.js</dependency>
     <dependency>infragistics.datasource.js</dependency>
+    <dependency>infragistics.templating.js</dependency>
+    <dependency>infragistics.ext_core.js</dependency>
+    <dependency>infragistics.ext_collections.js</dependency>
+    <dependency>infragistics.ext_ui.js</dependency>
+    <dependency>infragistics.dv_core.js</dependency>
+    <dependency>infragistics.dv_geometry.js</dependency>
+    <dependency>infragistics.datachart_core.js</dependency>
     <dependency>infragistics.dvcommonwidget.js</dependency>
+    <dependency>infragistics.datachart_scatter.js</dependency>
+    <dependency>infragistics.ext_text.js</dependency>
+    <dependency>infragistics.ext_io.js</dependency>
+    <dependency>infragistics.ext_threading.js</dependency>
+    <dependency>infragistics.ext_web.js</dependency>
+    <dependency>infragistics.dv_geo.js</dependency>
+    <dependency>infragistics.geographicmap_core.js</dependency>
+    <dependency>infragistics.ui.map.js</dependency>
   </dependencies>
   <options>
     <option name="autoMarginHeight" type="number" defValue="0">
@@ -3366,7 +3380,11 @@ $(".selector").igMap("addItem", {"Latitude": 42.2, "Longitude": 22.5 }, "series1
     </method>
     <method name="clearTileZoomCache">
       <description>新しいタイルが生成されるためにタイル ズームのタイル キャッシュをクリアします。ビューアーがタイル ズームを使用している場合のみ影響します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+$(".selector").igMap("clearTileZoomCache");
+ ]]>
+      </codeSamples>
     </method>
     <method name="destroy">
       <description>ウィジェットを破棄します。</description>
@@ -3376,7 +3394,11 @@ $(".selector").igMap("destroy");
     </method>
     <method name="endTiledZoomingIfRunning">
       <description>実行されている場合、タイル ズームを手動的に終了します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+$(".selector").igMap("endTiledZoomingIfRunning");
+ ]]>
+      </codeSamples>
     </method>
     <method name="exportImage">
       <description>マップを PNG 画像にエクスポートします。</description>
@@ -3516,7 +3538,11 @@ var response = $(".selector").igMap("notifySetItem", series1DataSource, 1,
     <method name="option">
       <description>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+$(".selector").igMap("option");
+ ]]>
+      </codeSamples>
     </method>
     <method name="print">
       <description>ページのすべての他の要素を非表示してマップの印刷プレビュー ページを作成します。</description>
@@ -3576,7 +3602,11 @@ $(".selector").igMap("setItem", 5, {"Latitude": 42.2, "Longitude": 22.5 }, "seri
     </method>
     <method name="startTiledZoomingIfNecessary">
       <description>実行されていない場合、タイル ズームを手動的に開始します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+$(".selector").igMap("startTiledZoomingIfNecessary");
+ ]]>
+      </codeSamples>
     </method>
     <method name="styleUpdated">
       <description>色の描画元になるスタイルが更新された可能性があることをマップに通知します。</description>
@@ -3596,7 +3626,16 @@ var unscaled = $(".selector").igMap("unscaleValue", "series1", 50);
     </method>
     <method name="zoomToGeographic">
       <description>指定した地理領域にズームインします。マップの初期化を完了するまでに待つ必要があります。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+$(".selector").igMap("zoomToGeographic", { 
+	left: 10,
+	top: 10,
+	width: 3,
+	height: 3
+});
+ ]]>
+      </codeSamples>
       <param name="rect" type="object" optional="false">				地理的領域の四角形。</param>
       <returns returnType="object">				この igMap への参照を返します。</returns>
     </method>

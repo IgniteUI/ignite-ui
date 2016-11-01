@@ -70,11 +70,21 @@
     </relatedTopics>
   </overview>
   <dependencies>
-    <dependency>jquery-1.9.1.js</dependency>
-    <dependency>jquery.ui.core.js</dependency>
-    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>jquery.js</dependency>
+    <dependency>jquery-ui.js</dependency>
     <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.datasource.js</dependency>
+    <dependency>infragistics.templating.js</dependency>
+    <dependency>infragistics.ext_core.js</dependency>
+    <dependency>infragistics.ext_collections.js</dependency>
+    <dependency>infragistics.ext_ui.js</dependency>
+    <dependency>infragistics.dv_core.js</dependency>
+    <dependency>infragistics.dv_geometry.js</dependency>
+    <dependency>infragistics.datachart_core.js</dependency>
+    <dependency>infragistics.dvcommonwidget.js</dependency>
+    <dependency>infragistics.funnelchart.js</dependency>
     <dependency>infragistics.ui.basechart.js</dependency>
+    <dependency>infragistics.ui.funnelchart.js</dependency>
   </dependencies>
   <options>
     <option name="allowSliceSelection" type="bool" defValue="false">
@@ -136,15 +146,60 @@ $(".selector").igFunnelChart("option", "brushes", ["#7DC3D9", "#3e5354", "#9EB5B
     </option>
     <option name="dataSource" type="object" defValue="null" inherited="true">
       <description>有効なデータ ソースを取得または設定します。<![CDATA[<br/>]]>				配列またはプリミティブのインスタンス、オブジェクトの配列、$.ig.DataSource のインスタンス、または $.ig.DataSource で有効なデータが可能です。<![CDATA[<br/>]]>				注: これが文字列に設定され、「dataSourceType」オプションが設定されていない場合、$.ig.JSONPDataSource が使用されます。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+// Given the following data...
+var data1 = [
+    { "ID": 1, "Cost": 12.5 },
+    { "ID": 2, "Cost": 18.56 },
+    { "ID": 3, "Cost": 22.18 }];
+     
+// Initialize
+$(".selector").igFunnelChart({
+    dataSource: data1
+});
+
+// Get
+var dataSource = $(".selector").igFunnelChart("option", "dataSource");
+
+// Set
+$(".selector").igFunnelChart("option", "dataSource", data1);
+	  ]]>
+      </codeSamples>
     </option>
     <option name="dataSourceType" type="string" defValue="null" inherited="true">
       <description>データ ソースのタイプ (「json」、「xml」など) を取得または設定します。$.ig.DataSource とそのタイプ プロパティのドキュメントを参照してください。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+// Initialize
+$(".selector").igFunnelChart({
+    dataSourceType: "array"
+});
+         
+// Get
+var dataSourceType = $(".selector").igFunnelChart("option", "dataSourceType");
+         
+// Set
+$(".selector").igFunnelChart("option", "dataSourceType", "array");
+	  ]]>
+      </codeSamples>
     </option>
     <option name="dataSourceUrl" type="string" defValue="null" inherited="true">
       <description>リモート データの要求で JSON を送信するために使用される URL を取得または設定します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+// Initialize
+$(".selector").igFunnelChart({
+    dataSourceUrl: "http://www.example.com"
+});
+         
+// Get
+var dataUrl = $(".selector").igFunnelChart("option", "dataSourceUrl");
+         
+// Set
+$(".selector").igFunnelChart("option", "dataSourceUrl", "http://www.example.com");
+	  ]]>
+      </codeSamples>
     </option>
     <option name="formatInnerLabel" type="object" defValue="null">
       <description>インナー ラベルのフォーマッタ関数を取得または設定します。関数は文字列を返す必要があるため、3 つのパラメーターを取ります。最初のパラメーターは書式設定する項目の値、2 番目のパラメーターはデータ内の項目のインデックス、3 番目のパラメーターは igFunnelChart への参照です。</description>
@@ -207,7 +262,20 @@ $(".selector").igFunnelChart("option", "funnelSliceDisplay", "uniform");
     </option>
     <option name="height" type="number" defValue="null" inherited="true">
       <description>チャートの高さ。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+// Initialize
+$(".selector").igFunnelChart({
+    height: 250
+});
+ 
+// Get
+var height = $(".selector").igFunnelChart("option", "height");
+  
+// Set
+$(".selector").igFunnelChart("option", "height", 250);
+	  ]]>
+      </codeSamples>
     </option>
     <option name="innerLabelMemberPath" type="string" defValue="null">
       <description>現在のシリーズ オブジェクトの InnerLabel マッピング プロパティを取得または設定します。</description>
@@ -276,7 +344,48 @@ $(".selector").igFunnelChart("option", "legend", "legendId");         ]]></codeS
     </option>
     <option name="legendItemBadgeTemplate" type="object" defValue="null">
       <description>凡例項目に使用する LegendItemBadgeTemplate を取得または設定します。<![CDATA[<br/>]]>	提供されるオブジェクトには、描画とオプションでメジャーと呼ばれるプロパティがあります。<![CDATA[<br/>]]>	これらはユーザー指定のカスタム描画を処理するために呼び出される関数です。<![CDATA[<br/>]]>measure は以下のようなオブジェクトを渡されます:<![CDATA[<br/>]]>	{<![CDATA[<br/>]]>	    context: [特定のテンプレートのシナリオに基づいて DOM 要素または CanvasContext2D のいずれか],<![CDATA[<br/>]]>	    width: [値が存在する場合、使用可能な幅を指定します。ユーザーはコンテンツのために希望の幅を設定できます],<![CDATA[<br/>]]>	    height: [値が存在する場合、使用可能な高さを指定します。ユーザーはコンテンツのために希望の高さを設定できます],<![CDATA[<br/>]]>	    isConstant: [希望の幅と高さが常にこのテンプレートに対して同じである場合には、ユーザーは True に設定する必要があります],<![CDATA[<br/>]]>	    data: [存在する場合、このテンプレートのコンテキストでを表します]<![CDATA[<br/>]]>	}<![CDATA[<br/>]]>	render は以下のようなオブジェクトを渡されます:<![CDATA[<br/>]]>	{<![CDATA[<br/>]]>	    context: [特定のテンプレートのシナリオに基づいて DOM 要素または CanvasContext2D のいずれか],<![CDATA[<br/>]]>	    xPosition: [存在する場合、コンテンツを描画する x 位置を指定します],<![CDATA[<br/>]]>	    yPosition: [存在する場合、コンテンツを描画する y 位置を指定します],<![CDATA[<br/>]]>	    availableWidth: [存在する場合、コンテンツを描画する使用可能な幅を指定します],<![CDATA[<br/>]]>	    availableHeight: [存在する場合、コンテンツを描画する使用可能な高さを指定します],<![CDATA[<br/>]]>	    data: [存在する場合、このコンテキストのためにコンテキストにあるデータを指定します],<![CDATA[<br/>]]>	    isHitTestRender: [true の場合、これがヒットテストのために特別な描画パスであることを指定します。この場合データからのブラシを使用する必要があります]<![CDATA[<br/>]]>	}。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+// Initialize
+$(".selector").igFunnelChart({
+	legendItemBadgeTemplate: {
+		measure: function(measureInfo) {
+			measureInfo.context;    // either a DOM element or a CanvasContext2D depending on the particular template scenario
+			measureInfo.width;      // if value is present, specifies the available width, user may set to desired width for content
+			measureInfo.height;     // if value is present, specifies the available height, user may set to desired height for content
+			measureInfo.isConstant; // user should set to true if desired with and height will always be the same for this template
+			measureInfo.data;       // if present, represents the contextual data for this template]
+		},
+		render: function (renderInfo) {
+			renderInfo.context;            //    either a DOM element or a CanvasContext2D depending on the particular template scenario
+			renderInfo.xPosition;          //    if present, specifies the x position at which to render the content
+			renderInfo.yPosition;          //    if present, specifies the y position at which to render the content
+			renderInfo.availableWidth;     //    if present, specifies the available width in which to render the content
+			renderInfo.availableHeight;    //    if present, specifies the available height in which to render the content
+			renderInfo.data;               //    if present, specifies the data that is in context for this content
+			renderInfo.isHitTestRender;    //    if true, indicates that this is a special render pass for hit testing, in which case the brushes from the data should be used
+		}
+	}
+});
+	  ]]>
+      </codeSamples>
+    </option>
+    <option name="maxRecCount" type="number" defValue="null" inherited="true">
+      <description>チャートに表示されるレコードの最大数を取得または設定します。</description>
+      <codeSamples>
+        <![CDATA[ 
+// Initialize
+$(".selector").igFunnelChart({
+    maxRecCount: 10
+});
+  
+// Get
+var maxRecCount = $(".selector").igFunnelChart("option", "maxRecCount");
+  
+// Set
+$(".selector").igFunnelChart("option", "maxRecCount", 10);
+	  ]]>
+      </codeSamples>
     </option>
     <option name="outerLabelAlignment" type="enumeration" defValue="null">
       <choices>
@@ -300,10 +409,6 @@ var alignment = $(".selector").igFunnelChart("option", "outerLabelAlignment");
 // Set
 $(".selector").igFunnelChart("option", "outerLabelAlignment", "left");         ]]></codeSamples>
     </option>
-    <option name="maxRecCount" type="number" defValue="null" inherited="true">
-      <description>チャートに表示されるレコードの最大数を取得または設定します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
-    </option>
     <option name="outerLabelMemberPath" type="string" defValue="null">
       <description>現在のシリーズ オブジェクトの OuterLabel マッピング プロパティを取得または設定します。</description>
       <codeSamples><![CDATA[ 
@@ -319,11 +424,37 @@ var path = $(".selector").igFunnelChart("option", "outerLabelMemberPath");
 $(".selector").igFunnelChart("option", "outerLabelMemberPath", "value");         ]]></codeSamples>
     </option>
     <option name="outerLabelTextColor" type="object" defValue="null">
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+// Initialize
+$(".selector").igFunnelChart({
+    outerLabelTextColor : "black"
+});
+ 
+// Get
+var textColor = $(".selector").igFunnelChart("option", "outerLabelTextColor");
+
+// Set
+$(".selector").igFunnelChart("option", "outerLabelTextColor", "black");
+	  ]]>
+      </codeSamples>
     </option>
     <option name="outerLabelTextStyle" type="string" defValue="null">
       <description>アウター ラベルのテキスト スタイルを取得または設定します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+// Initialize
+$(".selector").igFunnelChart({
+    outerLabelTextStyle : "16pt Verdona"
+});
+ 
+// Get
+var textStyle = $(".selector").igFunnelChart("option", "outerLabelTextStyle");
+
+// Set
+$(".selector").igFunnelChart("option", "outerLabelTextStyle", "16pt Verdona");
+	  ]]>
+      </codeSamples>
     </option>
     <option name="outerLabelVisibility" type="enumeration" defValue="null">
       <choices>
@@ -377,15 +508,54 @@ var thickness = $(".selector").igFunnelChart("option", "outlineThickness");
 $(".selector").igFunnelChart("option", "outlineThickness", 1);        ]]></codeSamples>
     </option>
     <option name="pixelScalingRatio" type="number" defValue="0">
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+// Initialize
+$(".selector").igFunnelChart({
+    pixelScalingRatio: 2
+});
+ 
+// Get
+var pixelScalingRatio = $(".selector").igFunnelChart("option", "pixelScalingRatio");
+
+// Set
+$(".selector").igFunnelChart("option", "pixelScalingRatio", 2);
+	  ]]>
+      </codeSamples>
     </option>
     <option name="responseDataKey" type="string" defValue="null" inherited="true">
       <description>$.ig.DataSource を参照してください。応答がラップされる場合、これは基本的にデータ レコードが保持される応答内のプロパティです。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+// Initialize
+$(".selector").igFunnelChart({
+    responseDataKey: "Records"
+});
+  
+// Get
+var responseDataKey = $(".selector").igFunnelChart("option", "responseDataKey");
+ 
+// Set
+$(".selector").igFunnelChart("option", "responseDataKey", "Records");
+	  ]]>
+      </codeSamples>
     </option>
     <option name="responseTotalRecCountKey" type="string" defValue="null" inherited="true">
       <description>$.ig.DataSource を参照してください。サーバー上のレコードの総数を指定する応答内のプロパティ。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+// Initialize
+$(".selector").igFunnelChart({
+    responseTotalRecCountKey: "RecordCount"
+});
+  
+// Get
+var responseTotalRecCountKey = $(".selector").igFunnelChart("option", "responseTotalRecCountKey");
+ 
+// Set
+$(".selector").igFunnelChart("option", "responseTotalRecCountKey", "RecordCount");
+	  ]]>
+      </codeSamples>
     </option>
     <option name="selectedSliceStyle" type="object" defValue="null">
       <description>選択されているスライスに使用するスタイルを設定または取得します。<![CDATA[<br/>]]>	ストローク (アウトラインの色)、塗りつぶし (背景色)、不透明度を設定するために使用できます。</description>
@@ -406,15 +576,69 @@ $(".selector").igFunnelChart("option", "selectedSliceStyle", { fill: "lightblue"
      ]]></codeSamples>
     </option>
     <option name="textColor" type="object" defValue="null">
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+// Initialize
+$(".selector").igFunnelChart({
+    textColor : "white"
+});
+ 
+// Get
+var textColor = $(".selector").igFunnelChart("option", "textColor");
+
+// Set
+$(".selector").igFunnelChart("option", "textColor", "white"); 
+	  ]]>
+      </codeSamples>
     </option>
     <option name="textStyle" type="string" defValue="null">
       <description>インナー ラベルのテキスト スタイルを取得または設定します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+// Initialize
+$(".selector").igFunnelChart({
+    textStyle : "white"
+});
+ 
+// Get
+var textStyle = $(".selector").igFunnelChart("option", "textStyle");
+
+// Set
+$(".selector").igFunnelChart("option", "textStyle", "white"); 
+	  ]]>
+      </codeSamples>
     </option>
     <option name="tooltipTemplate" type="string" defValue="null" inherited="true">
       <description>チャート項目に関連付けるツールチップのテンプレートを取得または設定します<![CDATA[<br/>]]>				例: "Value: $(ValueMemberPathInDataSource)"。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+// Given the following data...
+var data1 = [
+    { "ID": 1, "Cost": 12.5 },
+    { "ID": 2, "Cost": 18.56 },
+    { "ID": 3, "Cost": 22.18 }];
+ 
+// And the following template...
+<script id="chartTooltip" type="text/x-jquery-tmpl">
+    <div>
+        This is custom tooltip content.<br />
+        <span>${item.ID}</span><br />
+        <span>${item.Cost}</span><br />
+    </div>
+</script>
+     
+// Initialize
+$(".selector").igFunnelChart({
+    tooltipTemplate: chartTooltip
+});
+         
+// Get
+var template = $(".selector").igFunnelChart("option", "tooltipTemplate");
+         
+// Set
+$(".selector").igFunnelChart("option", "tooltipTemplate", chartTooltip);
+	  ]]>
+      </codeSamples>
     </option>
     <option name="transitionDuration" type="number" defValue="0">
       <description>アニメーションが実行される期間を取得または設定します。</description>
@@ -505,21 +729,97 @@ $(".selector").igFunnelChart("option", "valueMemberPath", "value");        ]]></
     </option>
     <option name="width" type="number" defValue="null" inherited="true">
       <description>チャートの幅。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+// Initialize
+$(".selector").igFunnelChart({
+    width: 250
+});
+         
+// Get
+var width = $(".selector").igFunnelChart("option", "width");
+         
+// Set
+$(".selector").igFunnelChart("option", "width", 250);
+	  ]]>
+      </codeSamples>
     </option>
   </options>
   <events>
     <event name="dataBinding" cancel="true" inherited="true">
       <description>データ バインド前に発生するイベント。<![CDATA[<br/>]]>				データ バインディングをキャンセルするには、false を返します。<![CDATA[<br/>]]>				関数は最初の引数に null を、2 番目の引数に ui を取ります。<![CDATA[<br/>]]>				チャート ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>				$.ig.DataSource のインスタンスへの参照を取得するために ui.dataSource を使用します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+// Delegate
+$(document).delegate(".selector", "igfunnelchartdatabinding", function (evt, ui) {
+      
+    // Get reference to chart widget.
+    ui.owner;
+      
+    // Get reference to instance of $.ig.DataSource.
+    ui.dataSource;
+});
+  
+// Initialize
+$(".selector").igFunnelChart({
+    dataBinding: function (evt, ui) {
+  
+    }
+});
+	  ]]>
+      </codeSamples>
     </event>
     <event name="dataBound" cancel="false" inherited="true">
       <description>データ バインド後に発生するイベント。<![CDATA[<br/>]]>				関数は最初の引数に null を、2 番目の引数に ui を取ります。<![CDATA[<br/>]]>				チャート ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>				チャートで表示される実際のデータの配列への参照を取得するために ui.data を使用します。<![CDATA[<br/>]]>				$.ig.DataSource のインスタンスへの参照を取得するために ui.dataSource を使用します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+// Delegate
+$(document).delegate(".selector", "igfunnelchartdatabound", function (evt, ui) {
+      
+    // Gets a reference to chart widget.
+    ui.owner;
+      
+    // Gets a reference to array actual data which is displayed by chart.
+    ui.data;
+     
+    // Gets a reference to instance of $.ig.DataSource.
+    ui.dataSource;
+});
+  
+// Initialize
+$(".selector").igFunnelChart({
+    dataBound: function (evt, ui) {
+  
+    }
+});
+	  ]]>
+      </codeSamples>
     </event>
     <event name="hideTooltip" cancel="true" inherited="true">
       <description>ツールチップが非表示になる前に発生されるイベント。<![CDATA[<br/>]]>				ツールチップの非表示をキャンセルして表示するために false を返します。<![CDATA[<br/>]]>				関数は最初の引数に null を、2 番目の引数に ui を取ります。<![CDATA[<br/>]]>				チャート ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>				項目への参照を取得するために ui.item を使用します。<![CDATA[<br/>]]>				前回の updateTooltip イベントの更新またはツールチップから ui.element 値を表す jquery オブジェクトへの参照を取得するために ui.element を使用します。カスタム要素で置き換えられるメンバーの値。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+// Delegate
+$(document).delegate(".selector", "igfunnelcharthidetooltip", function (evt, ui) {
+      
+    // Gets a reference to chart widget.
+    ui.owner;
+      
+    // Gets a reference to item.
+    ui.item;
+     
+    // Gets a reference to jquery object which represents tooltip or value of ui.element from last updateTooltip event.
+    ui.element;
+});
+  
+// Initialize
+$(".selector").igFunnelChart({
+    hideTooltip: function (evt, ui) {
+  
+    }
+});
+	  ]]>
+      </codeSamples>
     </event>
     <event name="sliceClicked" cancel="false">
       <description>スライスがクリックされたときに発生されるイベント。<![CDATA[<br/>]]>	関数は最初の引数に null を、2 番目の引数に ui を取ります。<![CDATA[<br/>]]>	ui.owner を使用して igFunnelChart へを取得します。<![CDATA[<br/>]]>	クリックされたスライスを取得するための ui.index を使用します。<![CDATA[<br/>]]>	クリックされたスライス項目への参照を取得するために ui.item を使用します。<![CDATA[<br/>]]>	スライスが選択されたかどうかをチェックするために ui.selected を使用します。</description>
@@ -546,7 +846,38 @@ $(".selector").igFunnelChart({
     </event>
     <event name="updateTooltip" cancel="true" inherited="true">
       <description>ツールチップが更新される前に発生されるイベント。<![CDATA[<br/>]]>				ツールチップの更新および非表示をキャンセルするために false を返します。<![CDATA[<br/>]]>				関数は最初の引数に null を、2 番目の引数に ui を取ります。<![CDATA[<br/>]]>				チャート ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>				ツールチップの html を取得するために ui.text を使用します。変更可能なメンバーの値。変更された値が null または空値の場合、現在のツールチップ コンテンツは古い値を保持します。<![CDATA[<br/>]]>				項目への参照を取得するために ui.item を使用します。変更可能またはカスタム項目で置き換えられるメンバーの値。<![CDATA[<br/>]]>				ウィジェットに関連するツールチップの左位置をピクセルで取得するために ui.x を使用します。変更可能なメンバーの値。<![CDATA[<br/>]]>				ウィジェットに関連するツールチップの上位置をピクセルで取得するために ui.y を使用します。変更可能なメンバーの値。<![CDATA[<br/>]]>				ツールチップを表す jquery オブジェクトへの参照を取得するための ui.element を使用します。カスタム要素で置き換えられるメンバーの値。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+// Delegate
+$(document).delegate(".selector", "igfunnelchartupdatetooltip", function (evt, ui) {
+      
+    // Gets a reference to chart widget.
+    ui.owner;
+     
+    // Gets a reference to html of the tooltip.
+    ui.text;
+     
+    // Gets a reference to the item.
+    ui.item;
+     
+    // Gets the left position of tooltip in pixels relative to widget.
+    ui.x;
+     
+    // Gets the top position of tooltip in pixels relative to widget.
+    ui.y;
+     
+    // Gets a reference to jquery object which represents tooltip.
+    ui.element
+});
+  
+// Initialize
+$(".selector").igFunnelChart({
+    updateTooltip: function (evt, ui) {
+  
+    }
+});
+	  ]]>
+      </codeSamples>
     </event>
   </events>
   <classes>
@@ -557,20 +888,30 @@ $(".selector").igFunnelChart({
   <methods>
     <method name="addItem" inherited="true">
       <description>新しい項目をデータ ソースに追加し、チャートに通知します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+var item1 = {"Item1": "Value1", "Item2": 1000, "Item3": 1019.75};
+$(".selector").igFunnelChart("addItem", item1); ]]>
+      </codeSamples>
       <param name="item" type="object" optional="false">				データ ソースに追加する必要がある項目。</param>
       <returns returnType="object">				このチャートへの参照を返します。</returns>
     </method>
     <method name="chart" inherited="true">
       <description>チャート オブジェクトへの参照を取得します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+var chart = $(".selector").igCategoryChart("chart"); ]]>
+      </codeSamples>
       <returns returnType="object">				チャートへの参照を返します。</returns>
     </method>
     <method name="dataBind" inherited="true">
       <description>
         データをチャートにバインドします。
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+$(".selector").igCategoryChart("dataBind"); ]]>
+      </codeSamples>
     </method>
     <method name="destroy">
       <description>ウィジェットを破棄します。</description>
@@ -580,28 +921,45 @@ $(".selector").igFunnelChart("destroy");      ]]></codeSamples>
     <method name="exportVisualData">
       <description>
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+var visualData = $(".selector").igCategoryChart("exportVisualData"); ]]>
+      </codeSamples>
     </method>
     <method name="findIndexOfItem" inherited="true">
       <description>チャートに使用される実際のデータ内の項目のインデックスを検索します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+var item1 = {"Item1": "Value1", "Item2": 1000, "Item3": 1019.75};
+var itemIndex = $(".selector").igCategoryChart("findIndexOfItem", item1); ]]>
+      </codeSamples>
       <param name="item" type="object" optional="false">				項目への参照。</param>
       <returns returnType="number">				-1 または項目のインデックスを返します。</returns>
     </method>
     <method name="getData" inherited="true">
       <description>チャートに使用される実際のデータへの参照を取得します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+var data = $(".selector").igCategoryChart("getData"); ]]>
+      </codeSamples>
       <returns returnType="array">				null またはデータへの参照を返します。</returns>
     </method>
     <method name="getDataItem" inherited="true">
       <description>チャートに使用される実際のデータの項目を取得します。this.getData()[ index ] に似ています。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+var item = $(".selector").igCategoryChart("getDataItem", 0); ]]>
+      </codeSamples>
       <param name="index" type="object" optional="false">				データ項目のインデックス。</param>
       <returns returnType="object">				null またはデータ項目への参照を返します。</returns>
     </method>
     <method name="insertItem" inherited="true">
       <description>新しい項目をデータ ソースに挿入し、チャートに通知します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+var item1 = {"Item1": "Value1", "Item2": 1000, "Item3": 1019.75};
+$(".selector").igCategoryChart("insertItem", item1, 2); ]]>
+      </codeSamples>
       <param name="item" type="object" optional="false">				データ ソースに挿入する必要がある新規項目。</param>
       <param name="index" type="number" optional="false">				新しい項目が挿入されるデータ ソースのインデックス。</param>
       <returns returnType="object">				このチャートへの参照を返します。</returns>
@@ -615,13 +973,20 @@ var isSelected = $(".selector").igFunnelChart("isSelected", 1);      ]]></codeSa
     </method>
     <method name="notifyClearItems" inherited="true">
       <description>項目が関連付けられたデータ ソースからクリアされたことをチャートに通知します。<![CDATA[<br/>]]>同じ項目のソースを共有しているかどうか、変更の複数のターゲットに通知する必要はありません。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+$(".selector").igCategoryChart("notifyClearItems", dataSource); ]]>
+      </codeSamples>
       <param name="dataSource" type="object" optional="false">				変更が発生したデータ ソース。</param>
       <returns returnType="object">				このチャートへの参照を返します。</returns>
     </method>
     <method name="notifyInsertItem" inherited="true">
       <description>項目がそのデータ ソースの指定されたインデックスに挿入されたことを対象の軸またはシリーズに通知します。<![CDATA[<br/>]]>同じ項目のソースを共有しているかどうか、変更の複数のターゲットに通知する必要はありません。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+var item1 = {"Item1": "Value1", "Item2": 1000, "Item3": 1019.75};
+$(".selector").igCategoryChart("notifyInsertItem", dataSource, 1, item1); ]]>
+      </codeSamples>
       <param name="dataSource" type="object" optional="false">				変更が発生したデータ ソース。</param>
       <param name="index" type="number" optional="false">				新しい項目が挿入された項目ソースのインデックス。</param>
       <param name="newItem" type="object" optional="false">				コレクションに設定された新しい項目。</param>
@@ -629,7 +994,11 @@ var isSelected = $(".selector").igFunnelChart("isSelected", 1);      ]]></codeSa
     </method>
     <method name="notifyRemoveItem" inherited="true">
       <description>項目がそのデータ ソースの指定されたインデックスから削除されたことを対象の軸またはシリーズに通知します。<![CDATA[<br/>]]>同じ項目のソースを共有しているかどうか、変更の複数のターゲットに通知する必要はありません。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+var item1 = {"Item1": "Value1", "Item2": 1000, "Item3": 1019.75};
+$(".selector").igCategoryChart("notifyRemoveItem", dataSource, 1, item1); ]]>
+      </codeSamples>
       <param name="dataSource" type="object" optional="false">				変更が発生したデータ ソース。</param>
       <param name="index" type="number" optional="false">				旧項目の削除元となった項目ソースのインデックス。</param>
       <param name="oldItem" type="object" optional="false">				コレクションから削除された旧項目。</param>
@@ -637,7 +1006,12 @@ var isSelected = $(".selector").igFunnelChart("isSelected", 1);      ]]></codeSa
     </method>
     <method name="notifySetItem" inherited="true">
       <description>項目が関連付けられたデータ ソースに設定されたことをチャートに通知します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+var item1 = {"Item1": "Value1", "Item2": 1000, "Item3": 1019.75};
+var item2 = {"Item1": "Value2", "Item2": 500, "Item3": 156.22};
+$(".selector").igCategoryChart("notifySetItem", dataSource, 1, item1, item2); ]]>
+      </codeSamples>
       <param name="dataSource" type="object" optional="false">				変更が発生したデータ ソース。</param>
       <param name="index" type="number" optional="false">				変更された項目ソースのインデックス。</param>
       <param name="newItem" type="object" optional="false">				コレクションに設定された新しい項目。</param>
@@ -646,7 +1020,10 @@ var isSelected = $(".selector").igFunnelChart("isSelected", 1);      ]]></codeSa
     </method>
     <method name="removeItem" inherited="true">
       <description>項目をデータ ソースから削除し、チャートに通知します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+$(".selector").igCategoryChart("removeItem", 1); ]]>
+      </codeSamples>
       <param name="index" type="number" optional="false">				項目が削除されるデータ ソースのインデックス。</param>
       <returns returnType="object">				このチャートへの参照を返します。</returns>
     </method>
@@ -673,7 +1050,11 @@ $(".selector").igFunnelChart("selectedSliceItems", [slice1, slice2, slice3]);   
     </method>
     <method name="setItem" inherited="true">
       <description>データ ソース内の項目を更新し、チャートに通知します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+var item1 = {"Item1": "Value1", "Item2": 1000, "Item3": 1019.75};
+$(".selector").igCategoryChart("removeItem", 1, item1); ]]>
+      </codeSamples>
       <param name="index" type="number" optional="false">				変更する必要があるデータ ソース内の項目のインデックス。</param>
       <param name="item" type="object" optional="false">				データ ソース内で設定する新規項目オブジェクト。</param>
       <returns returnType="object">				このチャートへの参照を返します。</returns>

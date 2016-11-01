@@ -2,13 +2,14 @@
 <widget name="ui.igPieChart" version="16.1.20161.156">
   <overview>
     <description><![CDATA[
-                <p>igPieChart コントロールは <a href="http://jp.infragistics.com/products/silverlight/pie-chart#Overview">Infragistics Silverlight xamPieChart™</a> コントロールに基づく HTML 5 jQuery チャートです。この API のクラス、オプション、イベント、メソッド、およびテーマの詳細は、上記の関連するタブの下に表示されます。</p>
+                <p>igPieChart コントロールは HTML 5 jQuery チャートです。この API のクラス、オプション、イベント、メソッド、およびテーマの詳細は、上記の関連するタブの下に表示されます。</p>
         <p>次のコード スニペットは igPieChart コントロールの初期化方法を示しています。</p>
         igPieChart コントロールに必要なスクリプトおよびテーマの参照方法についての詳細は、
         <a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Ignite UI での JavaScript リソースの使用</a>および <a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Ignite UI のスタイルとテーマの設定</a>をお読みください。<p></p>
       ]]></description>
     <screenshot src="images/igPieChart.png" />
-    <codeSamples><![CDATA[
+    <codeSamples>
+                  <![CDATA[
 <!doctype html>
 <html>
 <head>
@@ -39,8 +40,8 @@
                 dataSource: data,
                 width: "500px",
                 height: "500px",
-                valueMemberPath: "Budget",
-                labelMemberPath: "Label",
+                dataValue: "Budget",
+                dataLabel: "Label",
                 explodedSlices: "0 1",
                 radiusFactor: .8,
                 legend: {
@@ -72,12 +73,20 @@
     </relatedTopics>
   </overview>
   <dependencies>
-    <dependency>jquery-1.9.1.js</dependency>
-    <dependency>jquery.ui.core.js</dependency>
-    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>jquery.js</dependency>
+    <dependency>jquery-ui.js</dependency>
     <dependency>infragistics.util.js</dependency>
     <dependency>infragistics.datasource.js</dependency>
+    <dependency>infragistics.templating.js</dependency>
+    <dependency>infragistics.ext_core.js</dependency>
+    <dependency>infragistics.ext_collections.js</dependency>
+    <dependency>infragistics.ext_ui.js</dependency>
+    <dependency>infragistics.dv_core.js</dependency>
+    <dependency>infragistics.dv_geometry.js</dependency>
+    <dependency>infragistics.datachart_core.js</dependency>
     <dependency>infragistics.dvcommonwidget.js</dependency>
+    <dependency>infragistics.piechart.js</dependency>
+    <dependency>infragistics.ui.chart.js</dependency>
   </dependencies>
   <options>
     <option name="allowSliceExplosion" type="bool" defValue="true">
@@ -704,7 +713,7 @@ $(".selector").igPieChart({
 var selectedItems = $(".selector").igPieChart("option", "selectedItems");
 
 // Set
-$(".selector").igPieChart("option", "selectedItem", [dataItem1, dataItem2, dataItem3]);
+$(".selector").igPieChart("option", "selectedItems", [dataItem1, dataItem2, dataItem3]);
 	  ]]>
       </codeSamples>
     </option>
@@ -1183,7 +1192,11 @@ $(".selector").igPieChart({
     </method>
     <method name="exportVisualData">
       <description>ユニット テストで支援するために円チャートからビジュアル データをエクスポートします。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+var visualData = $(".selector").igPieChart("exportVisualData");
+ ]]>
+      </codeSamples>
     </method>
     <method name="id">
       <description>チャートを含む親要素の ID を返します。</description>

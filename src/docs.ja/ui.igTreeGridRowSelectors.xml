@@ -94,7 +94,7 @@
           </script>
       </head>
       <body>
-          <div id="treegrid"></div>
+          <table id="treegrid"></table>
       </body>
       </html>
       ]]></codeSamples>

@@ -12,7 +12,8 @@
       <a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources">「Ignite UI で JavaScript リソースを使用する」</a>および <a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming">Ignite UI のスタイル設定とテーマ</a>を参照してください。<p></p>
         ]]></description>
     <screenshot src="images/igGridColumnMoving.jpg" />
-    <codeSamples><![CDATA[ 
+    <codeSamples>
+  <![CDATA[ 
 <!doctype html>
 <html>
 <head>
@@ -58,7 +59,7 @@
     </script>
 </head>
 <body>
-    <div id="gridColumnMoving"></div>
+    <table id="gridColumnMoving"></table>
 </body>
 </html>
     ]]></codeSamples>

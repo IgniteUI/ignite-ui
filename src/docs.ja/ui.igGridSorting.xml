@@ -55,7 +55,7 @@
 	        </script>
         </head>
         <body>
-	        <div id="gridSorting"></div>
+	        <table id="gridSorting"></table>
         </body>
         </html>
     ]]></codeSamples>

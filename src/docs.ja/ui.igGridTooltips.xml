@@ -62,7 +62,7 @@
             </script>
         </head>
         <body>
-	        <div id="gridTooltips"></div>
+	        <table id="gridTooltips"></table>
         </body>
         </html>
     ]]></codeSamples>

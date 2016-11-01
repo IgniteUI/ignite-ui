@@ -88,11 +88,20 @@
     </relatedTopics>
   </overview>
   <dependencies>
-    <dependency>jquery-1.9.1.js</dependency>
-    <dependency>jquery.ui.core.js</dependency>
-    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>jquery.js</dependency>
+    <dependency>jquery-ui.js</dependency>
     <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.datasource.js</dependency>
+    <dependency>infragistics.templating.js</dependency>
+    <dependency>infragistics.ext_core.js</dependency>
+    <dependency>infragistics.ext_collections.js</dependency>
+    <dependency>infragistics.ext_ui.js</dependency>
+    <dependency>infragistics.dv_core.js</dependency>
+    <dependency>infragistics.dv_geometry.js</dependency>
+    <dependency>infragistics.dv.simple.core.js</dependency>
     <dependency>infragistics.ui.basechart.js</dependency>
+    <dependency>infragistics.chart_sparkline.js</dependency>
+    <dependency>infragistics.ui.sparkline.js</dependency>
   </dependencies>
   <options>
     <option name="brush" type="string" defValue="null">
@@ -111,15 +120,54 @@ $(".selector").igSparkline("option", "brush", "#00FF00");      ]]></codeSamples>
     </option>
     <option name="dataSource" type="object" defValue="null" inherited="true">
       <description>有効なデータ ソースを取得または設定します。<![CDATA[<br/>]]>				配列またはプリミティブのインスタンス、オブジェクトの配列、$.ig.DataSource のインスタンス、または $.ig.DataSource で有効なデータが可能です。<![CDATA[<br/>]]>				注: これが文字列に設定され、「dataSourceType」オプションが設定されていない場合、$.ig.JSONPDataSource が使用されます。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+//Initialize
+$(".selector").igSparkline({
+    dataSource : data
+});
+  
+//Get
+var data = $(".selector").igSparkline("option", "dataSource");
+ 
+//Set
+$(".selector").igSparkline("option", "dataSource", data);
+ ]]>
+      </codeSamples>
     </option>
     <option name="dataSourceType" type="string" defValue="null" inherited="true">
       <description>データ ソースのタイプ (「json」、「xml」など) を取得または設定します。$.ig.DataSource とそのタイプ プロパティのドキュメントを参照してください。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+//Initialize
+$(".selector").igSparkline({
+    dataSourceType : "json"
+});
+  
+//Get
+var type = $(".selector").igSparkline("option", "dataSourceType");
+ 
+//Set
+$(".selector").igSparkline("option", "dataSourceType", "json");
+ ]]>
+      </codeSamples>
     </option>
     <option name="dataSourceUrl" type="string" defValue="null" inherited="true">
       <description>リモート データの要求で JSON を送信するために使用される URL を取得または設定します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+//Initialize
+$(".selector").igSparkline({
+    dataSourceUrl : "http://myhost/data"
+});
+  
+//Get
+var url = $(".selector").igSparkline("option", "dataSourceUrl");
+ 
+//Set
+$(".selector").igSparkline("option", "http://myhost/data");
+ ]]>
+      </codeSamples>
     </option>
     <option name="displayNormalRangeInFront" type="bool" defValue="true">
       <description>スパークラインの標準範囲の位置を取得または設定します。</description>
@@ -544,7 +592,20 @@ $(".selector").igSparkline("option", "markerVisibility", "visible");        ]]><
     </option>
     <option name="maxRecCount" type="number" defValue="null" inherited="true">
       <description>チャートに表示されるレコードの最大数を取得または設定します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+//Initialize
+$(".selector").igSparkline({
+    maxRecCount : 100
+});
+  
+//Get
+var count = $(".selector").igSparkline("option", "maxRecCount");
+  
+//Set
+$(".selector").igSparkline("option", "maxRecCount", 100);
+ ]]>
+      </codeSamples>
     </option>
     <option name="negativeBrush" type="string" defValue="null">
       <description>スパークラインの負値のブラシを取得または設定します。</description>
@@ -677,19 +738,71 @@ var visibility = $(".selector").igSparkline("option", "normalRangeVisibility");
 $(".selector").igSparkline("option", "normalRangeVisibility", "visible");        ]]></codeSamples>
     </option>
     <option name="pixelScalingRatio" type="number" defValue="0">
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+// Initialize
+$(".selector").igSparkline({
+    pixelScalingRatio: 2
+});
+ 
+// Get
+var pixelScalingRatio = $(".selector").igSparkline("option", "pixelScalingRatio");
+
+// Set
+$(".selector").igSparkline("option", "pixelScalingRatio", 2);
+	  ]]>
+      </codeSamples>
     </option>
     <option name="responseDataKey" type="string" defValue="null" inherited="true">
       <description>$.ig.DataSource を参照してください。応答がラップされる場合、これは基本的にデータ レコードが保持される応答内のプロパティです。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+//Initialize
+$(".selector").igSparkline({
+    responseDataKey : "d.results"
+});
+  
+//Get
+var key = $(".selector").igSparkline("option", "responseDataKey");
+  
+//Set
+$(".selector").igSparkline("option", "responseDataKey", "d.results");
+ ]]>
+      </codeSamples>
     </option>
     <option name="responseTotalRecCountKey" type="string" defValue="null" inherited="true">
       <description>$.ig.DataSource を参照してください。サーバー上のレコードの総数を指定する応答内のプロパティ。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+//Initialize
+$(".selector").igSparkline({
+    responseTotalRecCountKey : "total"
+});
+  
+//Get
+var key = $(".selector").igSparkline("option", "responseTotalRecCountKey");
+  
+//Set
+$(".selector").igSparkline("option", "responseTotalRecCountKey", "total");
+ ]]>
+      </codeSamples>
     </option>
     <option name="tooltipTemplate" type="string" defValue="null" inherited="true">
       <description>チャート項目に関連付けるツールチップのテンプレートを取得または設定します<![CDATA[<br/>]]>				例: "Value: $(ValueMemberPathInDataSource)"。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+//Initialize
+$(".selector").igSparkline({
+    tooltipTemplate : "High: ${High}"
+});
+  
+//Get
+var template = $(".selector").igSparkline("option", "tooltipTemplate");
+  
+//Set
+$(".selector").igSparkline("option", "tooltipTemplate", "High: ${High}");
+ ]]>
+      </codeSamples>
     </option>
     <option name="trendLineBrush" type="string" defValue="null">
       <description>スパークラインのトレンドライン ブラシを取得または設定します。</description>
@@ -929,7 +1042,7 @@ $(".selector").igSparkline({
       <codeSamples><![CDATA[ 
 //Delegate
 $(document).delegate(".selector", "igsparklinedatabound", function (evt, ui) {
-    // Get reference to igBaseChart.
+    // Get reference to igSparkline.
     ui.owner;
     
     // Get reference to igSparkline's array data.
@@ -946,11 +1059,58 @@ $(".selector").igSparkline({
     </event>
     <event name="hideTooltip" cancel="true" inherited="true">
       <description>ツールチップが非表示になる前に発生されるイベント。<![CDATA[<br/>]]>				ツールチップの非表示をキャンセルして表示するために false を返します。<![CDATA[<br/>]]>				関数は最初の引数に null を、2 番目の引数に ui を取ります。<![CDATA[<br/>]]>				チャート ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>				項目への参照を取得するために ui.item を使用します。<![CDATA[<br/>]]>				前回の updateTooltip イベントの更新またはツールチップから ui.element 値を表す jquery オブジェクトへの参照を取得するために ui.element を使用します。カスタム要素で置き換えられるメンバーの値。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+//Delegate
+$(document).delegate(".selector", "igsparklinehidetooltip", function (evt, ui) {
+    // Get reference to igSparkline.
+    ui.owner;
+     
+    // Get reference to the data object.
+    ui.item;
+     
+    // Get or set the jQuery object representing the tooltip.
+    ui.element;
+});
+  
+//Initialize
+$(".selector").igSparkline({
+    hideTooltip: function(evt, ui) {...}
+});
+ ]]>
+      </codeSamples>
     </event>
     <event name="updateTooltip" cancel="true" inherited="true">
       <description>ツールチップが更新される前に発生されるイベント。<![CDATA[<br/>]]>				ツールチップの更新および非表示をキャンセルするために false を返します。<![CDATA[<br/>]]>				関数は最初の引数に null を、2 番目の引数に ui を取ります。<![CDATA[<br/>]]>				チャート ウィジェットへの参照を取得するために ui.owner を使用します。<![CDATA[<br/>]]>				ツールチップの html を取得するために ui.text を使用します。変更可能なメンバーの値。変更された値が null または空値の場合、現在のツールチップ コンテンツは古い値を保持します。<![CDATA[<br/>]]>				項目への参照を取得するために ui.item を使用します。変更可能またはカスタム項目で置き換えられるメンバーの値。<![CDATA[<br/>]]>				ウィジェットに関連するツールチップの左位置をピクセルで取得するために ui.x を使用します。変更可能なメンバーの値。<![CDATA[<br/>]]>				ウィジェットに関連するツールチップの上位置をピクセルで取得するために ui.y を使用します。変更可能なメンバーの値。<![CDATA[<br/>]]>				ツールチップを表す jquery オブジェクトへの参照を取得するための ui.element を使用します。カスタム要素で置き換えられるメンバーの値。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+//Delegate
+$(document).delegate(".selector", "igsparklineupdatetooltip", function (evt, ui) {
+    // Get reference to igSparkline.
+    ui.owner;
+     
+    // Get or set the tooltip HTML.
+    ui.text;
+     
+    // Get reference to the data object.
+    ui.item;
+     
+    // Get or set the tooltip's left position relative to the widget in pixels.
+    ui.x;
+     
+    // Get or set the tooltip's top position relative to the widget in pixels.
+    ui.y;
+     
+    // Get or set the jQuery object representing the tooltip.
+    ui.element;
+});
+  
+//Initialize
+$(".selector").igSparkline({
+    updateTooltip: function(evt, ui) {...}
+});
+ ]]>
+      </codeSamples>
     </event>
   </events>
   <classes>
@@ -961,20 +1121,25 @@ $(".selector").igSparkline({
   <methods>
     <method name="addItem" inherited="true">
       <description>新しい項目をデータ ソースに追加し、チャートに通知します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ $(".selector").igSparkline("addItem", dataItem); ]]></codeSamples>
       <param name="item" type="object" optional="false">				データ ソースに追加する必要がある項目。</param>
       <returns returnType="object">				このチャートへの参照を返します。</returns>
     </method>
     <method name="chart" inherited="true">
       <description>チャート オブジェクトへの参照を取得します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+// Not intended for use with derived widget       
+var chart = $(".selector").igSparkline("chart");
+ ]]>
+      </codeSamples>
       <returns returnType="object">				チャートへの参照を返します。</returns>
     </method>
     <method name="dataBind" inherited="true">
       <description>
         データをチャートにバインドします。
       </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ $(".selector").igSparkline("dataBind"); ]]></codeSamples>
     </method>
     <method name="destroy">
       <description>
@@ -984,37 +1149,37 @@ $(".selector").igSparkline("destroy");       ]]></codeSamples>
     </method>
     <method name="findIndexOfItem" inherited="true">
       <description>チャートに使用される実際のデータ内の項目のインデックスを検索します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ var index = $(".selector").igSparkline("findIndexOfItem", item); ]]></codeSamples>
       <param name="item" type="object" optional="false">				項目への参照。</param>
       <returns returnType="number">				-1 または項目のインデックスを返します。</returns>
     </method>
     <method name="getData" inherited="true">
       <description>チャートに使用される実際のデータへの参照を取得します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ var data = $(".selector").igSparkline("getData"); ]]></codeSamples>
       <returns returnType="array">				null またはデータへの参照を返します。</returns>
     </method>
     <method name="getDataItem" inherited="true">
       <description>チャートに使用される実際のデータの項目を取得します。this.getData()[ index ] に似ています。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ var item = $(".selector").igSparkline("getDataItem", 0); ]]></codeSamples>
       <param name="index" type="object" optional="false">				データ項目のインデックス。</param>
       <returns returnType="object">				null またはデータ項目への参照を返します。</returns>
     </method>
     <method name="insertItem" inherited="true">
       <description>新しい項目をデータ ソースに挿入し、チャートに通知します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ var chart = $(".selector").igSparkline("insertItem", item, 9); ]]></codeSamples>
       <param name="item" type="object" optional="false">				データ ソースに挿入する必要がある新規項目。</param>
       <param name="index" type="number" optional="false">				新しい項目が挿入されるデータ ソースのインデックス。</param>
       <returns returnType="object">				このチャートへの参照を返します。</returns>
     </method>
     <method name="notifyClearItems" inherited="true">
       <description>項目が関連付けられたデータ ソースからクリアされたことをチャートに通知します。<![CDATA[<br/>]]>同じ項目のソースを共有しているかどうか、変更の複数のターゲットに通知する必要はありません。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ var chart = $(".selector").igSparkline("notifyClearItems", dataSource); ]]></codeSamples>
       <param name="dataSource" type="object" optional="false">				変更が発生したデータ ソース。</param>
       <returns returnType="object">				このチャートへの参照を返します。</returns>
     </method>
     <method name="notifyInsertItem" inherited="true">
       <description>項目がそのデータ ソースの指定されたインデックスに挿入されたことを対象の軸またはシリーズに通知します。<![CDATA[<br/>]]>同じ項目のソースを共有しているかどうか、変更の複数のターゲットに通知する必要はありません。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ var chart = $(".selector").igSparkline("notifyInsertItem", dataSource, 9, newItem); ]]></codeSamples>
       <param name="dataSource" type="object" optional="false">				変更が発生したデータ ソース。</param>
       <param name="index" type="number" optional="false">				新しい項目が挿入された項目ソースのインデックス。</param>
       <param name="newItem" type="object" optional="false">				コレクションに設定された新しい項目。</param>
@@ -1022,7 +1187,7 @@ $(".selector").igSparkline("destroy");       ]]></codeSamples>
     </method>
     <method name="notifyRemoveItem" inherited="true">
       <description>項目がそのデータ ソースの指定されたインデックスから削除されたことを対象の軸またはシリーズに通知します。<![CDATA[<br/>]]>同じ項目のソースを共有しているかどうか、変更の複数のターゲットに通知する必要はありません。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ var chart = $(".selector").igSparkline("notifyRemoveItem", dataSource, 0, oldItem); ]]></codeSamples>
       <param name="dataSource" type="object" optional="false">				変更が発生したデータ ソース。</param>
       <param name="index" type="number" optional="false">				旧項目の削除元となった項目ソースのインデックス。</param>
       <param name="oldItem" type="object" optional="false">				コレクションから削除された旧項目。</param>
@@ -1030,7 +1195,7 @@ $(".selector").igSparkline("destroy");       ]]></codeSamples>
     </method>
     <method name="notifySetItem" inherited="true">
       <description>項目が関連付けられたデータ ソースに設定されたことをチャートに通知します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ var chart = $(".selector").igSparkline("notifySetItem", dataSource, 0, newItem, oldItem); ]]></codeSamples>
       <param name="dataSource" type="object" optional="false">				変更が発生したデータ ソース。</param>
       <param name="index" type="number" optional="false">				変更された項目ソースのインデックス。</param>
       <param name="newItem" type="object" optional="false">				コレクションに設定された新しい項目。</param>
@@ -1039,13 +1204,13 @@ $(".selector").igSparkline("destroy");       ]]></codeSamples>
     </method>
     <method name="removeItem" inherited="true">
       <description>項目をデータ ソースから削除し、チャートに通知します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ var chart = $(".selector").igSparkline("removeItem", 0); ]]></codeSamples>
       <param name="index" type="number" optional="false">				項目が削除されるデータ ソースのインデックス。</param>
       <returns returnType="object">				このチャートへの参照を返します。</returns>
     </method>
     <method name="setItem" inherited="true">
       <description>データ ソース内の項目を更新し、チャートに通知します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ var chart = $(".selector").igSparkline("setItem", 0, item); ]]></codeSamples>
       <param name="index" type="number" optional="false">				変更する必要があるデータ ソース内の項目のインデックス。</param>
       <param name="item" type="object" optional="false">				データ ソース内で設定する新規項目オブジェクト。</param>
       <returns returnType="object">				このチャートへの参照を返します。</returns>

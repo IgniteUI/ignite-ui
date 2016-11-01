@@ -309,7 +309,7 @@
     </method>
     <method name="widget">
       <description>
-          Returns the element that represents this widget
+          このウィジェットを表す要素を返します。
       </description>
       <codeSamples><![CDATA[
 			$(".selector").igSplitButton("widget");

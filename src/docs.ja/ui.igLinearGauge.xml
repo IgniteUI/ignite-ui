@@ -5,7 +5,8 @@
       igLinearGauge コントロールは、データをリニア ゲージ形式で視覚化する Ignite UI コントロールです。スケールおよび 1 つ以上の比較範囲と比較した主要な値をシンプルで簡潔に表示します。
        ]]></description>
     <screenshot src="images/igLinearGauge.png" />
-    <codeSamples><![CDATA[ 
+    <codeSamples>
+                  <![CDATA[ 
 <!DOCTYPE html>
 <html>
 <head>
@@ -35,10 +36,15 @@
         $(function () {
             $("#lineargauge").igLinearGauge({
                 height: "80px",
-                width: "100%",
-                value: 27,
-                maximumValue: 30,
-                ranges: [{startValue:0, endValue:22, name:"target"}]
+                width: "700px",
+                value: 45,
+                maximumValue: 60,
+                ranges: [
+                    {startValue:0, endValue:12, name:"target1"},
+                    {startValue:12, endValue:24, name:"target2"},
+                    {startValue:24, endValue:36, name:"target3"},
+                    {startValue:36, endValue:48, name:"target4"},
+                    {startValue:48, endValue:60, name:"target5"}]
             });
         });
     </script>
@@ -55,12 +61,16 @@
     </relatedTopics>
   </overview>
   <dependencies>
-    <dependency>jquery-1.8.3.js</dependency>
-    <dependency>jquery.ui.core.js</dependency>
-    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>jquery.js</dependency>
+    <dependency>jquery-ui.js</dependency>
     <dependency>infragistics.util.js</dependency>
-    <dependency>infragistics.dv.simple.core.js</dependency>
-    <dependency>infragistics.gauge_lineargauge.js</dependency>
+    <dependency>infragistics.ext_core.js</dependency>
+    <dependency>infragistics.ext_collections.js</dependency>
+    <dependency>infragistics.ext_ui.js</dependency>
+    <dependency>infragistics.dv_core.js</dependency>
+    <dependency>infragistics.dv_geometry.js</dependency>
+    <dependency>infragistics.lineargauge.js</dependency>
+    <dependency>infragistics.ui.lineargauge.js</dependency>
   </dependencies>
   <options>
     <option name="backingBrush" type="string" defValue="null">
@@ -679,7 +689,20 @@ $(".selector").igLinearGauge("option", "orientation", "vertical");
       ]]></codeSamples>
     </option>
     <option name="pixelScalingRatio" type="number" defValue="0">
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+// Initialize
+$(".selector").igLinearGauge({
+    pixelScalingRatio: 2
+});
+ 
+// Get
+var pixelScalingRatio = $(".selector").igLinearGauge("option", "pixelScalingRatio");
+
+// Set
+$(".selector").igLinearGauge("option", "pixelScalingRatio", 2);
+	  ]]>
+      </codeSamples>
     </option>
     <option name="rangeBrushes" type="object" defValue="null">
       <description>リニア ゲージ範囲のパレットとして使用されるブラシのコレクションを取得または設定します。<![CDATA[<br/>]]>	提供された値は、css 色文字列またはグラデーションを定義する JavaScript オブジェクトの配列である必要があります。最初の要素は、コレクションの補間モードを指定する RGB または HSV の文字列に設定するオプションがあります。</description>

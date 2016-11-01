@@ -2,13 +2,14 @@
 <widget name="ui.igDataChart" version="16.1.20161.156">
   <overview>
     <description><![CDATA[
-                <p>igDataChart コントロールは、<a href="http://jp.infragistics.com/dotnet/netadvantage/silverlight/data-chart.aspx">Infragistics Silverlight xamDataChart™</a> コントロールをベースとする HTML 5 jQuery チャートです。この API のクラス、オプション、イベント、メソッド、およびテーマの詳細は、上記の関連するタブの下に表示されます。</p>
+                <p>igDataChart コントロールは HTML 5 jQuery チャートです。この API のクラス、オプション、イベント、メソッド、およびテーマの詳細は、上記の関連するタブの下に表示されます。</p>
         <p>次のコード スニペットは igDataChart コントロールの初期化方法を示しています。</p>
         igDataChart コントロールに必要なスクリプトおよびテーマの参照方法についての詳細は、
         <a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Ignite UI での JavaScript リソースの使用</a>および <a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Ignite UI のスタイルとテーマの設定</a>をお読みください。<p></p>
       ]]></description>
-    <screenshot src="images/igDataChart.jpg" />
-    <codeSamples><![CDATA[
+    <screenshot src="images/igDataChart.png" />
+    <codeSamples>
+          <![CDATA[
 <!doctype html>
 <html>
 <head>
@@ -27,12 +28,12 @@
     <script type="text/javascript">
         $(function () {
             var data = [
-                  { "DateString": "1/1/2010", "Open": 1000, "High": 1019.75, "Low": 967.75, "Close": 995 },
-                  { "DateString": "1/2/2010", "Open": 995, "High": 1016.75, "Low": 975, "Close": 1004 },
-                  { "DateString": "1/3/2010", "Open": 925.5, "High": 1000.25, "Low": 912.75, "Close": 999.25 },
-                  { "DateString": "1/4/2010", "Open": 940.25, "High": 1040.25, "Low": 920.75, "Close": 975.25 },
-                  { "DateString": "1/5/2010", "Open": 1020.5, "High": 1060.25, "Low": 999.75, "Close": 1050.25 }
-              ];
+                 { "CountryName": "China", "Pop1995": 1216, "Pop2005": 1297, "Pop2015": 1361, "Pop2025": 1394 },
+                 { "CountryName": "India", "Pop1995": 920, "Pop2005": 1090, "Pop2015": 1251, "Pop2025": 1396 },
+                 { "CountryName": "United States", "Pop1995": 266, "Pop2005": 295, "Pop2015": 322, "Pop2025": 351 },
+                 { "CountryName": "Indonesia", "Pop1995": 197, "Pop2005": 229, "Pop2015": 256, "Pop2025": 277 },
+                 { "CountryName": "Brazil", "Pop1995": 161, "Pop2005": 186, "Pop2015": 204, "Pop2025": 218 }
+            ];
 
             $("#chart").igDataChart({
                 width: "700px",
@@ -41,26 +42,39 @@
                     name: "xAxis",
                     type: "categoryX",
                     dataSource: data,
-                    label: "Label",
-                    labelVisibility: "collapsed"
+                    label: "CountryName",
                 }, {
                     name: "yAxis",
                     type: "numericY",
-                    labelVisibility: "visible"
                 }],
                 series: [{
-                    name: "series",
+                    name: "pop1995",
                     dataSource: data,
-                    title: "Price Series",
-                    type: "financial",
+                    valueMemberPath: "Pop1995",
+                    type: "column",
+                    xAxis: "xAxis",
+                    yAxis: "yAxis"
+                }, {
+                    name: "pop2005",
+                    dataSource: data,
+                    valueMemberPath: "Pop2005",
+                    type: "column",
                     xAxis: "xAxis",
                     yAxis: "yAxis",
-                    openMemberPath: "Open",
-                    highMemberPath: "High",
-                    lowMemberPath: "Low",
-                    closeMemberPath: "Close",
-                    trendLineBrush: "rgba(68, 172, 214, .8)",
-                    trendLineType: "exponentialAverage"
+                }, {
+                    name: "pop2015",
+                    dataSource: data,
+                    valueMemberPath: "Pop2015",
+                    type: "column",
+                    xAxis: "xAxis",
+                    yAxis: "yAxis",
+                }, {
+                    name: "pop2025",
+                    dataSource: data,
+                    valueMemberPath: "Pop2025",
+                    type: "column",
+                    xAxis: "xAxis",
+                    yAxis: "yAxis",
                 }]
             });
         });
@@ -83,17 +97,48 @@
     </relatedTopics>
   </overview>
   <dependencies>
-    <dependency>jquery-1.9.1.js</dependency>
-    <dependency>jquery.ui.core.js</dependency>
-    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>jquery.js</dependency>
+    <dependency>jquery-ui.js</dependency>
     <dependency>infragistics.util.js</dependency>
     <dependency>infragistics.datasource.js</dependency>
+    <dependency>infragistics.templating.js</dependency>
+    <dependency>infragistics.ext_core.js</dependency>
+    <dependency>infragistics.ext_collections.js</dependency>
+    <dependency>infragistics.ext_ui.js</dependency>
+    <dependency>infragistics.dv_core.js</dependency>
+    <dependency>infragistics.dv_geometry.js</dependency>
+    <dependency>infragistics.datachart_core.js</dependency>
     <dependency>infragistics.dvcommonwidget.js</dependency>
+    <dependency>infragistics.datachart_categorycore.js</dependency>
+    <dependency>infragistics.datachart_category.js</dependency>
+    <dependency>infragistics.datachart_rangecategory.js</dependency>
+    <dependency>infragistics.datachart_verticalcategory.js</dependency>
+    <dependency>infragistics.datachart_financial.js</dependency>
+    <dependency>infragistics.datachart_extendedfinancial.js</dependency>
+    <dependency>infragistics.datachart_extendedaxes.js</dependency>
+    <dependency>infragistics.datachart_polar.js</dependency>
+    <dependency>infragistics.datachart_radial.js</dependency>
+    <dependency>infragistics.datachart_scatter.js</dependency>
+    <dependency>infragistics.datachart_stacked.js</dependency>
+    <dependency>infragistics.datachart_annotation.js</dependency>
+    <dependency>infragistics.ui.chart.js</dependency>
   </dependencies>
   <options>
     <option name="animateSeriesWhenAxisRangeChanges" type="bool" defValue="false">
       <description>True に設定すると、軸範囲が変更してもシリーズがアニメーションを再生しないデフォルト動作をオーバーライドできます。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[  
+        //Initialize
+        $(".selector").igDataChart({
+            animateSeriesWhenAxisRangeChanges: true
+        });
+        
+        //Get
+        var animate= $(".selector").igDataChart("option", "animateSeriesWhenAxisRangeChanges");
+        
+        //Set
+        $(".selector").igDataChart("option", "animateSeriesWhenAxisRangeChanges", true); ]]>
+      </codeSamples>
     </option>
     <option name="autoMarginHeight" type="number" defValue="0">
       <description>余白をチャートに自動的に追加するときに自動的に追加する高さを取得または設定します。</description>
@@ -381,11 +426,15 @@ $(".selector").igDataChart("option", "axes",
         </option>
         <option name="dateTimeMemberPath" type="string" defValue="null">
           <description>CategoryDateTimeXAxis の DateTime マッピング プロパティを取得または設定します。</description>
-          <codeSamples><![CDATA[
-var data = [{ "Label": "2009", "Item1": "Value1", "Item2": 1000, "Item3": 1019.75}, 
-			{ "Label": "2010", "Item1": "Value2", "Item2": 1500, "Item3": 1180.25}, 
-			{ "Label": "2011", "Item1": "Value3", "Item2": 1200, "Item3": 1205.55}, 
-			{ "Label": "2012", "Item1": "Value4", "Item2": 1450, "Item3": 1144.65}];
+          <codeSamples>
+            <![CDATA[
+var data = [
+      { "Date": new Date(2011, 1, 1), "Value": 1000 },
+      { "Date": new Date(2011, 1, 2), "Value": 995 },
+      { "Date": new Date(2011, 1, 3), "Value": 925.5 },
+      { "Date": new Date(2011, 1, 4), "Value": 940.25 },
+      { "Date": new Date(2011, 1, 5), "Value": 1020.5 }
+  ];
 //    Initialization
 $(".selector").igDataChart({
         axes: [{
@@ -1961,7 +2010,31 @@ $(".selector").igDataChart("option", "axes", blue
         </option>
         <option name="useClusteringMode" type="bool" defValue="false">
           <description>クラスタリング モードを使用する必要な系列がない場合、カテゴリ軸がクラスタリング モードを使用するかどうかを取得または設定します。</description>
-          <codeSamples><![CDATA[  ]]></codeSamples>
+          <codeSamples>
+            <![CDATA[
+//    Initialization
+$(".selector").igDataChart({
+    axes: [{
+        name: "xAxis",
+        type: "categoryX",
+        useClusteringMode: true
+    }]
+});
+
+//    Get
+var axes = $(".selector").igDataChart("option", "axes");
+axes[0].useClusteringMode;
+
+//    Set
+$(".selector").igDataChart("option", "axes", 
+    [{
+        name: "xAxis",
+        type: "categoryX",
+        useClusteringMode: true
+    }]
+);
+          ]]>
+          </codeSamples>
         </option>
         <option name="useEnhancedIntervalManagement" type="bool" defValue="false">
           <description>競合解決などの前に、初期状態で描画されるラベルの数を決定する際により詳細なヒューリスティックが使用されるかどうかを取得または設定します。</description>
@@ -2043,7 +2116,20 @@ $(".selector").igDataChart({
         </choice>
       </choices>
       <description>シリーズが使用するヒット テストのタイプを取得または設定します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[
+//	Initialization
+$(".selector").igDataChart({
+    contentHitTestMode: "auto"
+});
+		
+//	Get
+var mode= $(".selector").igDataChart("option", "contentHitTestMode");
+		
+//	Set
+$(".selector").igDataChart("option", "contentHitTestMode", "auto");
+	  ]]>
+      </codeSamples>
     </option>
     <option name="crosshairPoint" type="object" defValue="{}">
       <description>十字線の位置 (ワールド座標値) を取得または設定します<![CDATA[<br/>]]>			十字線の X または Y のいずれかまたは両方を double.NaN に設定することができます。<![CDATA[<br/>]]>			その場合、該当する十字線は非表示になります。</description>
@@ -2430,7 +2516,20 @@ $(".selector").igDataChart("option", "series",
     </option>
     <option name="isSurfaceInteractionDisabled" type="bool" defValue="false">
       <description>True に設定すると、プロット画面との操作を無効にします。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[
+//	Initialization
+$(".selector").igDataChart({
+    isSurfaceInteractionDisabled: true
+});
+		
+//	Get
+var opValue = $(".selector").igDataChart("option", "isSurfaceInteractionDisabled");
+		
+//	Set
+$(".selector").igDataChart("option", "isSurfaceInteractionDisabled", true);
+]]>
+      </codeSamples>
     </option>
     <option name="leftMargin" type="number" defValue="0">
       <description>キャンバスでチャート コンテンツの周囲で使用する左余白を取得または設定します。</description>
@@ -2747,7 +2846,20 @@ var plotAreaBackground = $(".selector").igDataChart("option", "plotAreaBackgroun
     </option>
     <option name="preferHigherResolutionTiles" type="bool" defValue="false">
       <description>タイル ズーム時にシリーズ ビューアーがより高い解像度のタイルに適しているかどうかを設定します。これを true に設定すると、パフォーマンスは低下しますが描画品質が高まります。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+//Initialize
+$(".selector").igDataChart({
+    preferHigherResolutionTiles: true
+});
+
+//Get
+var preferHigherRes= $(".selector").igDataChart("option", "preferHigherResolutionTiles");
+
+//Set
+$(".selector").igDataChart("option", "preferHigherResolutionTiles", true);
+      ]]>
+      </codeSamples>
     </option>
     <option name="previewRect" type="object" defValue="null">
       <description>プレビュー矩形を設定または取得します。<![CDATA[<br/>]]>			プレビュー矩形は Rect.Empty に設定することができます。その場合、表示されているプレビューの<![CDATA[<br/>]]>			strokePath は非表示になります。<![CDATA[<br/>]]>			提供されたオブジェクトは、left、top、width および height と呼ばれる数値プロパティを持っている必要があります。</description>
@@ -2997,7 +3109,48 @@ $(".selector").igDataChart("series",
         </option>
         <option name="bandHighlightWidth" type="number" defValue="10.0">
           <description>グリッド 系列(ライン、スプラインなど) の項目をバンド図形で強調表示する場合に、強調表示領域に使用する幅を取得または設定します。</description>
-          <codeSamples><![CDATA[  ]]></codeSamples>
+          <codeSamples>
+            <![CDATA[
+//Initialization
+$(".selector").igDataChart({
+        axes: [{
+            name: "xAxis",
+            type: "categoryX",
+            label: "Label"
+        },
+        {
+            name: "yAxis",
+            type: "numericY"
+        }],
+        series: [{
+            name: "series1",
+            title: "Sales",
+            type: "column",
+            xAxis: "xAxis",
+            yAxis: "yAxis",
+            valueMemberPath: "Value1",
+            bandHighlightWidth: 5.0
+        }]
+    });
+
+//Get
+var series = $(".selector").igDataChart("option", "series");
+series[0].bandHighlightWidth;
+
+//Set
+$(".selector").igDataChart("option", "series", 
+        [{
+            name: "series1",
+            title: "Sales",
+            type: "column",
+            xAxis: "xAxis",
+            yAxis: "yAxis",
+            valueMemberPath: "Value1",
+            bandHighlightWidth: 5.0
+        }]
+    );
+          ]]>
+          </codeSamples>
         </option>
         <option name="brush" type="string" defValue="null">
           <description>シリーズに使用するブラシを取得または設定します。</description>
@@ -3455,7 +3608,43 @@ $(".selector").igDataChart("option", "series",
         </option>
         <option name="expectFunctions" type="bool" defValue="false">
           <description>値を取得するために、シリーズのデータ ソース メンバーが関数として呼び出す必要があるかどうかを取得または設定します。</description>
-          <codeSamples><![CDATA[  ]]></codeSamples>
+          <codeSamples>
+            <![CDATA[
+// Initialization
+$(".selector").igDataChart({
+        axes: [{
+            name: "xAxis",
+            type: "categoryX",
+            label: "Label"
+        },
+        {
+            name: "yAxis",
+            type: "numericY"
+        }],
+        series: [{
+            name: "series1",
+            title: "Sales",
+            type: "area",
+            xAxis: "xAxis",
+            yAxis: "yAxis",
+            valueMemberPath: "Value1",
+            expectFunctions: false
+        }]
+    });
+
+// Get
+var series = $(".selector").igDataChart("option", "series");
+series[0].expectFunctions;
+
+// Set
+$(".selector").igDataChart("series", 
+        [{
+            name: "series1",
+            expectFunctions: false
+        }]
+    );
+          ]]>
+          </codeSamples>
         </option>
         <option name="fillMemberPath" type="string" defValue="null">
           <description>現在のシリーズ オブジェクトの塗りつぶしマッピング プロパティを取得または設定します。</description>
@@ -3819,7 +4008,43 @@ $(".selector").igDataChart("option", "series",
             </choice>
           </choices>
           <description>シリーズが使用するヒット テストのタイプを取得または設定します。</description>
-          <codeSamples><![CDATA[  ]]></codeSamples>
+          <codeSamples>
+            <![CDATA[
+// Initialization
+$(".selector").igDataChart({
+        axes: [{
+            name: "xAxis",
+            type: "categoryX",
+            label: "Label"
+        },
+        {
+            name: "yAxis",
+            type: "numericY"
+        }],
+        series: [{
+            name: "series1",
+            title: "Sales",
+            type: "area",
+            xAxis: "xAxis",
+            yAxis: "yAxis",
+            valueMemberPath: "Value1",
+            hitTestMode: auto
+        }]
+    });
+
+// Get
+var series = $(".selector").igDataChart("option", "series");
+series[0].hitTestMode;
+
+// Set
+$(".selector").igDataChart("series", 
+        [{
+            name: "series1",
+            hitTestMode: false
+        }]
+    );
+          ]]>
+          </codeSamples>
         </option>
         <option name="horizontalLineVisibility" type="bool" defValue="visible">
           <description>レイヤーの水平十字ポインター部分が表示されるかどうかを取得または設定します。</description>
@@ -5762,7 +5987,62 @@ $(".selector").igDataChart("option", "series",
         </option>
         <option name="series" type="array" defValue="null">
           <description>積層型チャートの系列を取得または設定します。系列オブジェクトの配列を含みます。配列の各項目はシリーズを表し、xAxis、yAxis、valueMemberPath などの最上位の系列オブジェクトによってサポートされるオプションがあります。</description>
-          <codeSamples><![CDATA[  ]]></codeSamples>
+          <codeSamples>
+            <![CDATA[ 
+// Initialization
+$(".selector").igDataChart({
+	axes: [{
+		name: "xAxis",
+		type: "categoryX",
+		label: "Label",
+	}, {
+		name: "yAxis",
+		type: "numericY",
+	}],
+	series: [{
+		name: "series1",
+		type: "stackedColumn",
+		xAxis: "xAxis",
+		yAxis: "yAxis",
+		series: [{
+			name: "China",
+			type: "stackedFragment",
+			valueMemberPath: "China"
+		}, {
+			name: "United States",
+			type: "stackedFragment",
+			valueMemberPath: "UnitedStates"
+		}, {
+			name: "Russia",
+			type: "stackedFragment",
+			valueMemberPath: "Russia"
+		}, {
+			name: "Saudi Arabia",
+			type: "stackedFragment",
+			valueMemberPath: "SaudiArabia"
+		}, {
+			name: "Canada",
+			type: "stackedFragment",
+			valueMemberPath: "Canada"
+		}]
+	}]
+});
+
+// Get
+var series = $(".selector").igDataChart("option", "series");
+series[0].series;
+
+// Set
+$(".selector").igDataChart("series", [{
+	name: "series1",
+	series: [{
+		name: "United States",
+		type: "stackedFragment",
+		valueMemberPath: "UnitedStates"
+	}]
+}]);
+]]>
+          </codeSamples>
         </option>
         <option name="shadowBlur" type="number" defValue="10">
           <description>影付きで使用するぼかし量を取得または設定します。</description>
@@ -6013,7 +6293,39 @@ $(".selector").igDataChart("option", "series",
         </option>
         <option name="skipUnknownValues" type="bool" defValue="false">
           <description>ホバー レイヤーが一番近い値を検索するときに不明な値をスキップするかどうかを取得または設定します。</description>
-          <codeSamples><![CDATA[  ]]></codeSamples>
+          <codeSamples>
+            <![CDATA[
+//Initialization
+$(".selector").igDataChart({
+        axes: [{
+            name: "xAxis",
+            type: "categoryX",
+            label: "Label"
+        }, {
+            name: "yAxis",
+            type: "numericY"
+        }],
+        series: [{
+            name: "toolTipLayer1",
+            type: "itemToolTipLayer",
+            skipUnknownValues: true
+        }]
+    });
+
+//Get
+var series = $(".selector").igDataChart("option", "series");
+series[0].skipUnknownValues;
+
+//Set
+$(".selector").igDataChart("option", "series", 
+        [{
+            name: "toolTipLayer1",
+            type: "itemToolTipLayer",
+            skipUnknownValues: true
+        }]
+    );
+          ]]>
+          </codeSamples>
         </option>
         <option name="splineType" type="enumeration" defValue="natural">
           <choices>
@@ -7246,7 +7558,46 @@ $(".selector").igDataChart("option", "series",
         </option>
         <option name="useHighMarkerFidelity" type="bool" defValue="false">
           <description>短い X 間隔で Y 変動を多く持つ extreme データ図形のマーカーの忠実度を増やすかどうかを取得または設定します。</description>
-          <codeSamples><![CDATA[  ]]></codeSamples>
+          <codeSamples>
+            <![CDATA[
+//Initialization
+$(".selector").igDataChart({
+        axes: [{
+            name: "xAxis",
+            type: "numericX"
+        }, {
+            name: "yAxis",
+            type: "numericY"
+        }],
+        series: [{
+            name: "series1",
+            type: "scatter",
+            xAxis: "xAxis",
+            yAxis: "yAxis",
+            xMemberPath: "Index",
+            yMemberPath: "Value1",
+            useHighMarkerFidelity: true
+        }]
+    });
+
+//Get
+var series = $(".selector").igDataChart("option", "series");
+series[0].useHighMarkerFidelity;
+
+//Set
+$(".selector").igDataChart("option", "series", 
+        [{
+            name: "series1",
+            type: "scatter",
+            xAxis: "xAxis",
+            yAxis: "yAxis",
+            xMemberPath: "Index",
+            yMemberPath: "Value1",
+            useHighMarkerFidelity: true
+        }]
+    );
+          ]]>
+          </codeSamples>
         </option>
         <option name="useIndex" type="bool" defValue="false">
           <description>自動的に色を決定するために、現在のレイヤーが系列コレクションのブラシ順序インデックスを使用するかどうかを設定します。</description>
@@ -8049,7 +8400,20 @@ var syncChannel = $(".selector").igDataChart("option", "syncChannel", "syncChart
     </option>
     <option name="syncrhonizeHorizontally" type="bool" defValue="false">
       <description>チャートが水平に同期されるかどうか。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[
+		//	Initialization
+		$(".selector").igDataChart({
+                synchronizeHorizontally: false
+            });
+		
+		//	Get
+		var opValue = $(".selector").igDataChart("option", "synchronizeHorizontally");
+		
+		//	Set
+		$(".selector").igDataChart("option", "synchronizeHorizontally", false);
+	  ]]>
+      </codeSamples>
     </option>
     <option name="tetragramMarkerTemplate" type="object" defValue="null">
       <description>チャート上のテトラグラム マーカーに使用するためのテンプレートを取得または設定します。<![CDATA[<br/>]]>			マーカー タイプが<![CDATA[<br/>]]>			tetragram のシリーズで使用されるマーカー テンプレートを定義します。<![CDATA[<br/>]]>			提供されるオブジェクトには、描画とオプションでメジャーと呼ばれるプロパティがあります。option: legendItemBadgeTemplate の定義を参照してください。</description>
@@ -8285,7 +8649,20 @@ $(".selector").igDataChart({
     </option>
     <option name="useTiledZooming" type="bool" defValue="false">
       <description>シリーズ ビューアーがデフォルト ライブ コンテンツではなくキャッシュ タイルを使用するどうかを設定します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[
+		//	Initialization
+		$(".selector").igDataChart({
+                useTiledZooming: true
+            });
+		
+		//	Get
+		var opValue = $(".selector").igDataChart("option", "useTiledZooming");
+		
+		//	Set
+		$(".selector").igDataChart("option", "useTiledZooming", true);
+	  ]]>
+      </codeSamples>
     </option>
     <option name="verticalZoomable" type="bool" defValue="false">
       <description>現在の Chart の垂直ズーム可否を取得または設定します。</description>
@@ -8446,7 +8823,20 @@ $(".selector").igDataChart("option", "windowRectMinWidth", 0.5);
     </option>
     <option name="zoomTileCacheSize" type="number" defValue="30">
       <description>シリーズ ビューアーがタイル ズーム モードでキャッシュするズーム タイルの最大数を設定します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[
+		//	Initialization
+		$(".selector").igDataChart({
+                zoomTileCacheSize: 30
+            });
+
+		//	Get
+		var opValue = $(".selector").igDataChart("option", "zoomTileCacheSize");
+
+		//	Set
+		$(".selector").igDataChart("option", "zoomTileCacheSize", 30);
+	  ]]>
+      </codeSamples>
     </option>
   </options>
   <events>
@@ -9128,7 +9518,11 @@ $(".selector").igDataChart({
     </method>
     <method name="clearTileZoomCache">
       <description>新しいタイルが生成されるためにタイル ズームのタイル キャッシュをクリアします。ビューアーがタイル ズームを使用している場合のみ影響します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[
+$(".selector").igDataChart("clearTileZoomCache");
+]]>
+      </codeSamples>
     </method>
     <method name="destroy">
       <description>ウィジェットを破棄します。</description>
@@ -9138,7 +9532,11 @@ $(".selector").igDataChart({
     </method>
     <method name="endTiledZoomingIfRunning">
       <description>実行されている場合、タイル ズームを手動的に終了します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[
+$(".selector").igDataChart("endTiledZoomingIfRunning");
+]]>
+      </codeSamples>
     </method>
     <method name="exportImage">
       <description>チャートを PNG 画像にエクスポートします。</description>
@@ -9195,7 +9593,11 @@ $(".selector").igDataChart({
     </method>
     <method name="getItemSpan">
       <description>カテゴリ プロット シリーズの場合、項目の現在の幅をカテゴリ内で使用します。項目に幅 (列、棒など) がある場合にのみ値を返します。そうでない場合は、0 を返します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+var span = $(".selector").igDataChart("getItemSpan", "series1");
+]]>
+      </codeSamples>
       <param name="targetName" type="string" optional="false">			対象するシリーズの名前。</param>
       <returns returnType="number">			シリーズ項目のカテゴリ内の幅。</returns>
     </method>
@@ -9294,28 +9696,44 @@ $(".selector").igDataChart({
     </method>
     <method name="getSeriesValueBoundingBox">
       <description>提供されたワールド座標と一致する最適な値を持つシリーズの利用可能な値の境界ボックスを返します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+var bbox = $(".selector").igDataChart("getSeriesValueBoundingBox", "series1", { x: 0.5, y: 0.5 });
+]]>
+      </codeSamples>
       <param name="targetName" type="string" optional="false">			対象にするシリーズの名前。</param>
       <param name="worldPoint" type="object" optional="false">			軸の間の位置を表すワールド位置 (書式: {x: [0 ～ 1 の数], y: [0 ～ 1 の数]} ) 。</param>
       <returns returnType="object">			境界ボックス。有効な位置がない場合は空です。top、left、width、および height プロパティを持つオブジェクト リテラルです。</returns>
     </method>
     <method name="getSeriesValueBoundingBoxFromSeriesPixel">
       <description>指定したシリーズ ピクセル座標と一致する最適な値を持つシリーズの利用可能な値の境界ボックスを返します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+var bbox = $(".selector").igDataChart("getSeriesValueBoundingBoxFromSeriesPixel", "series1", { x: 0.5, y: 0.5 });
+]]>
+      </codeSamples>
       <param name="targetName" type="string" optional="false">			対象にするシリーズの名前。</param>
       <param name="seriesPoint" type="object" optional="false">			シリーズのピクセル スペースの位置を表すシリーズ ピクセル位置 (書式: {x: [number], y: [number]} ) 。</param>
       <returns returnType="object">			境界ボックス。有効な位置がない場合は空です。top、left、width、および height プロパティを持つオブジェクト リテラルです。</returns>
     </method>
     <method name="getSeriesValueFineGrainedBoundingBoxes">
       <description>提供されたワールド座標と一致する最適な値を持つシリーズの利用可能な詳細に設定された最適な値の境界ボックスを返します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+var bbox = $(".selector").igDataChart("getSeriesValueFineGrainedBoundingBoxes", "series1", { x: 0.5, y: 0.5 });
+]]>
+      </codeSamples>
       <param name="targetName" type="string" optional="false">			対象にするシリーズの名前。</param>
       <param name="worldPoint" type="object" optional="false">			軸の間の位置を表すワールド位置 (書式: {x: [0 ～ 1 の数], y: [0 ～ 1 の数]} ) 。</param>
       <returns returnType="object">			詳細に設定された値の境界ボックス。有効な位置がない場合は空です。top、left、width、および height プロパティを持つオブジェクト リテラルです。</returns>
     </method>
     <method name="getSeriesValueFineGrainedBoundingBoxesFromSeriesPixel">
       <description>提供されたシリーズ ピクセル座標と一致する最適な値を持つシリーズの利用可能な詳細に設定された最適な値の境界ボックスを返します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+var bbox = $(".selector").igDataChart("getSeriesValueFineGrainedBoundingBoxesFromSeriesPixel", "series1", { x: 0.5, y: 0.5 });
+]]>
+      </codeSamples>
       <param name="targetName" type="string" optional="false">			対象にするシリーズの名前。</param>
       <param name="worldPoint" type="object" optional="false">			シリーズのピクセル スペースの位置を表すシリーズ ピクセル位置 (書式: {x: [number], y: [number]} ) 。</param>
       <returns returnType="object">			詳細に設定された値の境界ボックス。有効な位置がない場合は空です。top、left、width、および height プロパティを持つオブジェクト リテラルです。</returns>
@@ -9365,7 +9783,11 @@ $(".selector").igDataChart({
     </method>
     <method name="moveCursorPoint">
       <description>対象の注釈レイヤーのカーソル ポイントを指定したワールド座標に移動します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[
+$(".selector").igDataChart("moveCursorPoint", "series1", { x: 0, y: 0 });
+]]>
+      </codeSamples>
       <param name="targetName" type="string" optional="false">			対象する系列の名前。</param>
       <param name="worldPoint" type="object" optional="false">			カーソルへ移動するポイント。タイプ数を持つ x プロパティおよび y プロパティを持つ必要があります。</param>
       <returns returnType="object">			このチャートへの参照を返します。</returns>
@@ -9413,7 +9835,11 @@ $(".selector").igDataChart({
     </method>
     <method name="notifyVisualPropertiesChanged">
       <description>視覚プロパティに影響するものが変更して、視覚出力を再描画する必要があることをターゲット系列に通知します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[
+$(".selector").igDataChart("notifyVisualPropertyChanged", "series1");
+]]>
+      </codeSamples>
       <param name="targetName" type="string" optional="false">				通知する系列の名前。</param>
       <returns returnType="object">				このチャートへの参照を返します。</returns>
     </method>
@@ -9441,7 +9867,11 @@ $(".selector").igDataChart("renderSeries", "xAxis", true);
     </method>
     <method name="replayTransitionIn">
       <description>系列の入るトランジションのアニメーションを再度再生します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[
+$(".selector").igDataChart("replayTransitionIn", "series1");
+]]>
+      </codeSamples>
       <param name="targetName" type="string" optional="false">			対象する系列の名前。</param>
       <returns returnType="object">			このチャートへの参照を返します。</returns>
     </method>
@@ -9487,14 +9917,22 @@ $(".selector").igDataChart("renderSeries", "xAxis", true);
     </method>
     <method name="simulateHover">
       <description>系列のビューポートの特定のポイントの上にホバー操作をシミュレートします。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+$(".selector").igDataChart("simulateHover", "series1", { x: 100, y: 100 });
+]]>
+      </codeSamples>
       <param name="targetName" type="string" optional="false">			対象する系列の名前。</param>
       <param name="seriesPoint" type="object" optional="false">			ホバーするポイント。タイプ数を持つ x プロパティおよび y プロパティを持つ必要があります。</param>
       <returns returnType="object">			このチャートへの参照を返します。</returns>
     </method>
     <method name="startTiledZoomingIfNecessary">
       <description>実行されていない場合、タイル ズームを手動的に開始します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+$(".selector").igDataChart("startTiledZoomingIfNecessary");
+]]>
+      </codeSamples>
     </method>
     <method name="styleUpdated">
       <description>色の描画元になるスタイルが更新された可能性があることをチャートに通知します。</description>

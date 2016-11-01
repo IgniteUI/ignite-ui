@@ -179,7 +179,7 @@
   <events>
     <event name="click" cancel="false" inherited="true">
       <description>
-        Event is fired when button is clicked
+        ボタンがクリックしたときにイベントは発生されます。
       </description>
       <codeSamples>
         <![CDATA[ 
@@ -326,7 +326,7 @@
     </method>
     <method name="widget" inherited="true">
       <description>
-        Returns the element that represents this widget
+        このウィジェットを表す要素を返します。
       </description>
       <codeSamples><![CDATA[ 
       $(".selector").igColorPickerSplitButton("widget");

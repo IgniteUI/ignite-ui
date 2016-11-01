@@ -263,7 +263,36 @@
     </option>
     <option name="provider" type="object" defValue="">
       <description>ズームされているウィジェットと操作するプロバイダー クラスを指定します。<![CDATA[<br/>]]>				object 使用するプロバイダー クラス。プロバイダーが $.ig.ZoombarProviderDefault クラスのすべてのメソッドを実装し、そのクラスから拡張することが推薦されます。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+var customZoombarProvider = $.ig.ZoombarProviderDefault.extend({
+	// This function is called when the zoombar wants options from the target element.
+	getBaseOpts: function (options) {
+		return { width: 0, height: 0 }; // width and height are required
+	},
+	// This function is called when the zoombar wants to clone the target element.  This
+	// is where you will clone the target and append it to the container.  The zoombar
+	// renders this cloned element directly underneath the thumb.
+	createClone: function (container, options) {
+		return container;
+	},
+	// This function is called when the zoombar wants to resize the cloned container.
+	setSize: function (width, height) {
+
+	},
+	// This function is called when the zoombar thumb is updated.  'left' and 'right' are
+	// the left and right edges of the thumb as 0 - 1 values.
+	update: function (left, right) {
+
+	}
+});
+
+$(".selector").igZoombar({
+	target: ".selector",
+	provider: customZoombarProvider,
+});
+]]>
+      </codeSamples>
     </option>
     <option name="tabIndex" type="number" defValue="0">
       <description>Zoombar コンテナー要素の最初の tabIndex。</description>
@@ -389,7 +418,22 @@
   <events>
     <event name="providerCreated" cancel="false">
       <description>プロバイダーが options.provider 値に基づいて作成された後に発生するイベント。インスタンスがオプションの値として渡される場合、イベントは発生されません。<![CDATA[<br/>]]>			igZoombar が描画を初期化するときにプロバイダーの API が利用可能のために、ズームされたウィジェットのインスタンスなどのオプションを割り当てるためにカスタム プロバイダーを使用する場合、イベントを使用します。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			作成されたプロバイダーへの参照を取得するには ui.provider を使用します。<![CDATA[<br/>]]>			ui.owner を使用して、igZoombar への参照を取得します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+        //Bind after initialization
+        $(document).delegate(".selector", "igzoombarprovidercreated", function (evt, ui) {
+            //Get the created provider
+            ui.provider
+            //Get reference to igZoombar
+            ui.owner
+        });
+        
+        //Initialize
+        $(".selector").igZoombar({
+            providerCreated: function (evt, ui) { ... }
+        });
+            ]]>
+      </codeSamples>
     </event>
     <event name="windowDragEnded" cancel="false">
       <description>ユーザーがズーム ウィンドウのドラッグを中止するときに発生するイベント。<![CDATA[<br/>]]>			関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>			ui.zoomWindow.left を使用して、ターゲットの絶対幅の分数として現在のズーム ウィンドウの左位置を取得します。<![CDATA[<br/>]]>			ui.zoomWindow.width を使用して、ターゲットの絶対幅の分数として現在のズーム ウィンドウの幅を取得します。<![CDATA[<br/>]]>			ui.owner を使用して、igZoombar への参照を取得します。</description>

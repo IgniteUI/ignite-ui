@@ -74,7 +74,7 @@ RWD モードは、グリッドを異なる画面サイズに対応させる色�
     </script>
 </head>
 <body>
-    <div id="gridColumnMoving"></div>
+    <table id="gridColumnMoving"></table>
 </body>
 </html>
     ]]></codeSamples>
