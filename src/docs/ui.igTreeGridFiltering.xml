@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igTreeGridFiltering" version="16.2.20162.105">
+<widget name="ui.igTreeGridFiltering" version="16.2.20162.1035">
   <overview>
     <description><![CDATA[
         <p>The igTreeGrid features filtering that allows you to see the context of the matching rows. Filtering options include numeric, string and date filters and you can configure the display of results to show matches with or without child rows. Further information regarding the classes, options, events, methods and themes of this API are available under the associated tabs above.</p>

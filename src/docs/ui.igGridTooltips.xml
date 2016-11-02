@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igGridTooltips" version="16.2.20162.105">
+<widget name="ui.igGridTooltips" version="16.2.20162.1035">
   <overview>
     <description><![CDATA[
         <p>Both the igGrid and igHierarchicalGrid controls feature tooltips in the grid. Tooltips appear when the user hovers the mouse pointer over a grid cell and are configurable to adjust duration and visibility options. Further information regarding the classes, options, events, methods and themes of this API are available under the associated tabs above.</p>

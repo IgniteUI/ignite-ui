@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igGridGroupBy" version="16.2.20162.105">
+<widget name="ui.igGridGroupBy" version="16.2.20162.1035">
   <overview>
     <description><![CDATA[
                 <p>Both the igGrid and igHierarchicalGrid controls feature column grouping in the grid. The grouping feature allows users to group rows of data in the grid by common column values. Further information regarding the classes, options, events, methods and themes of this API are available under the associated tabs above.</p>
