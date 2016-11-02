@@ -7808,14 +7808,20 @@
 					}
 				}
 			} else {
-				// M.H. 5 Jul 2013 Fix for bug #145572: When Resizing with continuous rowVirtualization no horizontal scrollbar appears when needed
 				if (o.virtualizationMode === "continuous" &&
 						scrollerContainer.length === 0 &&
 						$hScrollCntnrInner.length) {
+					// M.H. 5 Jul 2013 Fix for bug #145572: When Resizing with continuous rowVirtualization no horizontal scrollbar appears when needed
 					this._vhorizontalcontainer().empty().attr("style", "");
 					shouldInitHeights = true;
 				}
-				scrollerContainer.css("display", "none");
+				if (!o.rowVirtualization && !o.virtualization &&
+						this._hasVerticalScrollbar &&
+						gridW - this._scrollbarWidth() < contW) {
+					scrollerContainer.css("display", "");
+				} else {
+					scrollerContainer.css("display", "none");
+				}
 			}
 			if (hasColVirt) {
 				scrollerContainer.css("display", "");

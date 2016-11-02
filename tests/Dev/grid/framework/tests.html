@@ -185,7 +185,7 @@
 				]
 			};
 			opts = opts || {};
-			opts = $.extend(true, {}, defOpts, opts);
+			opts = $.extend(defOpts, opts);
 			return $grid.igGrid(opts);
 		}
 		function testWidthOfGridContainers(gridId, width) {
@@ -203,7 +203,19 @@
 					//$("#grid").remove();
 				}
 			});
-
+			// test bug 220890: Header is not fully visible when fixedHeaders option is set to false
+			test("Horizontal scrollbar should be visible when width of the content is less than view port", function () {
+				createGrid({
+					fixedHeaders: false,
+					width: 450,
+					columns: [
+						{ headerText: "ProductID", key: "ProductID", width: "150px" },
+						{ headerText: "ProductDescription", key: "ProductDescription", width: "150px" },
+						{ headerText: "UnitPrice", key: "UnitPrice", width: "150px" }
+					]
+				});
+				ok($("#grid_hscroller").is(":visible") === true, "Horizontal scrollbar should be visible")
+			});
 			test("Width in pixels - enlarge/shrink grid width", function () {
 				var width = 1000;
 				createGrid();
