@@ -410,6 +410,12 @@ var dataSource = $(".selector").igTree("option", "dataSource");
     </option>
     <option name="dataSourceType" type="enumeration" defValue="null">
       <choices>
+        <choice name="string" type="string">
+          <description>Specifies the data source type implicitly.</description>
+        </choice>
+        <choice name="null" type="object">
+          <description>Type is inferred.</description>
+        </choice>
       </choices>
       <description>データ ソースのタイプを取得します。値を $.ig.DataSource.settings.type にデリゲートします。データ ソースのタイプ ("json" など) を明示的に設定します。$.ig.DataSource.settings.type のヘルプを参照してください。</description>
       <codeSamples><![CDATA[ 
@@ -423,6 +429,12 @@ var type = $(".selector").igTree("option", "dataSourceType");        ]]></codeSa
     </option>
     <option name="dataSourceUrl" type="enumeration" defValue="null">
       <choices>
+        <choice name="string" type="string">
+          <description>Specifies the remote url.</description>
+        </choice>
+        <choice name="null" type="object">
+          <description>Option is ignored.</description>
+        </choice>
       </choices>
       <description>$.ig.DataSource からデータを要求するには、$.ig.DataSource により承諾されたリモート URL を取得または設定します。</description>
       <codeSamples><![CDATA[ 
@@ -505,6 +517,9 @@ var url = $(".selector").igTree("option", "dataSourceUrl");       ]]></codeSampl
         </option>
         <option name="containment" type="enumeration" defValue="false">
           <choices>
+            <choice name="bool" type="bool">
+              <description>If set to false, then the draggable elements will be contained in their window.</description>
+            </choice>
             <choice name="selector" type="object">
               <description>
               </description>
@@ -513,12 +528,12 @@ var url = $(".selector").igTree("option", "dataSourceUrl");       ]]></codeSampl
               <description>
               </description>
             </choice>
-            <type name="string">
+            <choice name="string" type="string">
               <description>可能な値: "parent"、"document"、"window"。</description>
-            </type>
-            <type name="array">
+            </choice>
+            <choice name="array" type="array">
               <description>[ x1, y1, x2, y2 ] の形式で境界ボックスを定義する配列。</description>
-            </type>
+            </choice>
           </choices>
           <description>ドラッグ ヘルパーのコンテナーを取得します。ドラッグ操作でスクロール可能なヘルパーに含まれる領域。					selector ドラッグ可能な要素がセレクターによって検索された最初の要素の境界ボックスに含まれます。要素が見つからなかった場合、コンテナーが設定されません。					element ドラッグ可能な要素がこの要素の境界ボックスに含まれます。</description>
           <codeSamples><![CDATA[  
@@ -616,6 +631,12 @@ var url = $(".selector").igTree("option", "dataSourceUrl");       ]]></codeSampl
         </option>
         <option name="customDropValidation" type="enumeration" defValue="null">
           <choices>
+            <choice name="function" type="function">
+              <description>A function that will be used for validating drop points.</description>
+            </choice>
+            <choice name="null" type="object">
+              <description>Only built-in validation is applied.</description>
+            </choice>
           </choices>
           <description>カスタム ドロップ ポイント検証のメソッドを取得します。この関数から True を返すと、ドロップ ポイントを有効にします。False を返すと、無効にします。</description>
           <codeSamples><![CDATA[  
@@ -728,9 +749,9 @@ var url = $(".selector").igTree("option", "dataSourceUrl");       ]]></codeSampl
         </option>
         <option name="helper" type="enumeration" defValue="default">
           <choices>
-            <type name="function">
+            <choice name="function" type="function">
               <description>ドラッグで使用する DOMElement を返す関数。</description>
-            </type>
+            </choice>
             <choice name="default" type="string">
               <description>デフォルトの igTree ヘルパーを描画します。</description>
             </choice>
@@ -909,12 +930,12 @@ var url = $(".selector").igTree("option", "dataSourceUrl");       ]]></codeSampl
     </option>
     <option name="height" type="enumeration" defValue="null">
       <choices>
-        <type name="string">
+        <choice name="string" type="string">
           <description>ウィジェットの高さはピクセル (px) およびパーセント (%) で設定できます (%)。</description>
-        </type>
-        <type name="number">
+        </choice>
+        <choice name="number" type="number">
           <description>ウィジェットの高さをピクセル単位の数値で設定できます。</description>
-        </type>
+        </choice>
         <choice name="null" type="object">
           <description>コンテナーに高さが適用されていないし、ブラウザーの描画エンジンのデフォルトとして描画されます。</description>
         </choice>
@@ -960,11 +981,12 @@ var expandDepth = $(".selector").igTree("option", "initialExpandDepth");
     </option>
     <option name="leafNodeImageClass" type="enumeration" defValue="null">
       <choices>
-        <type name="string">
+        <choice name="string" type="string">
           <description>子を持たない各ノードに対して描画される CSS スプライトを持つ指定されたクラス (leafNodeImageUrl と leafNodeImageClass の両方を定義した場合、leafNodeImageUrl に優先があります)。</description>
-        </type>
+        </choice>
         <choice name="null" type="object">
           <description>
+            Option is ignored.
           </description>
         </choice>
       </choices>
@@ -985,11 +1007,12 @@ $(".selector").igTree("option", "leafNodeImageClass", "altleafnodeimage");]]></c
     </option>
     <option name="leafNodeImageTooltip" type="enumeration" defValue="null">
       <choices>
-        <type name="string">
+        <choice name="string" type="string">
           <description>子を持たない各ノードに対して描画されるツールチップを指定します。</description>
-        </type>
+        </choice>
         <choice name="null" type="object">
           <description>
+            Option is ignored.
           </description>
         </choice>
       </choices>
@@ -1010,11 +1033,12 @@ $(".selector").igTree("option", "leafNodeImageTooltip", "Magazine");]]></codeSam
     </option>
     <option name="leafNodeImageUrl" type="enumeration" defValue="null">
       <choices>
-        <type name="string">
+        <choice name="string" type="string">
           <description>指定された URL を持つ画像が子を持たない各ノードに対して描画されます (leafNodeImageUrl と leafNodeImageClass の両方を定義した場合、leafNodeImageUrl に優先があります)。</description>
-        </type>
+        </choice>
         <choice name="null" type="object">
           <description>
+            Option is ignored.
           </description>
         </choice>
       </choices>
@@ -1042,11 +1066,12 @@ var loadOnDemand = $(".selector").igTree("option", "loadOnDemand");
     </option>
     <option name="parentNodeImageClass" type="enumeration" defValue="null">
       <choices>
-        <type name="string">
+        <choice name="string" type="string">
           <description>子を持つ各ノードに対して描画される CSS スプライトを持つ指定されたクラス (parentNodeImageUrl と parentNodeImageClass の両方を定義した場合、parentNodeImageUrl に優先があります)。</description>
-        </type>
+        </choice>
         <choice name="null" type="object">
           <description>
+            Option is ignored.
           </description>
         </choice>
       </choices>
@@ -1067,11 +1092,12 @@ $(".selector").igTree("option", "parentNodeImageClass", "altfolderimage");]]></c
     </option>
     <option name="parentNodeImageTooltip" type="enumeration" defValue="null">
       <choices>
-        <type name="string">
+        <choice name="string" type="string">
           <description>子を持つ各ノードに対して描画されるツールチップを指定します。</description>
-        </type>
+        </choice>
         <choice name="null" type="object">
           <description>
+            Option is ignored.
           </description>
         </choice>
       </choices>
@@ -1092,9 +1118,9 @@ $(".selector").igTree("option", "leafNodeImageUrl", "images/magazine.png");]]></
     </option>
     <option name="parentNodeImageUrl" type="enumeration" defValue="null">
       <choices>
-        <type name="string">
+        <choice name="string" type="string">
           <description>指定された URL を持つ画像が子を持つ各ノードに対して描画されます (parentNodeImageUrl と parentNodeImageClass の両方を定義した場合、parentNodeImageUrl に優先があります)。</description>
-        </type>
+        </choice>
         <choice name="null" type="object">
           <description>
           </description>
@@ -1151,11 +1177,12 @@ var url = $(".selector").igTree("option", "responseContentType"); ]]></codeSampl
     </option>
     <option name="responseDataKey" type="enumeration" defValue="null">
       <choices>
-        <type name="string">
+        <choice name="string" type="string">
           <description>応答がラップされる場合に、データ レコードが保持されるプロパティの名前を指定します。</description>
-        </type>
+        </choice>
         <choice name="null" type="object">
           <description>
+            Option is ignored.
           </description>
         </choice>
       </choices>
@@ -1172,11 +1199,12 @@ var responseDataKey = $(".selector").igTree("option", "responseDataKey");
     </option>
     <option name="responseDataType" type="enumeration" defValue="null">
       <choices>
-        <type name="string">
+        <choice name="string" type="string">
           <description>URL がデータ ソースとして設定された場合の応答タイプ。  <![CDATA[<a href="http://api.jquery.com/jQuery.ajax/" target="_blank">http://api.jquery.com/jQuery.ajax/</a>]]> =&amp;gt; dataType を参照してください。</description>
-        </type>
+        </choice>
         <choice name="null" type="object">
           <description>
+            Type is inferred.
           </description>
         </choice>
       </choices>
@@ -1220,12 +1248,12 @@ $(".selector").igTree("option", "updateUrl", "http://example.com/update");]]></c
     </option>
     <option name="width" type="enumeration" defValue="null">
       <choices>
-        <type name="string">
+        <choice name="string" type="string">
           <description>ウィジェットの幅をピクセル (px) またはパーセンテージ (%) に設定できます。</description>
-        </type>
-        <type name="number">
+        </choice>
+        <choice name="number" type="number">
           <description>ウィジェットの幅は数値としてピクセルで設定できます。</description>
-        </type>
+        </choice>
         <choice name="null" type="object">
           <description>コンテナーに幅が適用されていないし、ブラウザーの描画エンジンにデフォルトで描画されます。</description>
         </choice>

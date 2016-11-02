@@ -1243,7 +1243,7 @@
     });
       ]]></codeSamples>
     </event>
-    <event name="filterMembersLoaded" cancel="false">
+    <event name="filterMembersLoaded" cancel="false" deprecated="true">
       <description>フィルター メンバーを読み込んだ後に発生します。<![CDATA[<br/>]]>            ui.parent を使用して、初期ロードで親ノードまたは igTree インスタンスを取得します。<![CDATA[<br/>]]>            ui.rootFilterMembers を使用して、ルート フィルター メンバーが含まれるコレクションを取得します (非推奨)。<![CDATA[<br/>]]>            ui.filterMembers を使用して、新しく読み込んだフィルター メンバーのコレクションを取得します。</description>
       <codeSamples><![CDATA[ 
     //Delegate

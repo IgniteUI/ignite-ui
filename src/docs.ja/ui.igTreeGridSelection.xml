@@ -703,7 +703,7 @@ $(".selector").igTreeGridSelection("option", "allowMultipleRangeSelection", valu
       <description>行 ID によって行を選択します。</description>
       <codeSamples>
         <![CDATA[  
-        $(".selector").igGridSelection("selectRow", "AG6756GT");
+        $(".selector").igTreeGridSelection("selectRow", "AG6756GT");
       ]]></codeSamples>
       <param name="id" type="object" optional="false">				行 ID。</param>
     </method>

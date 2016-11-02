@@ -545,7 +545,7 @@
       <codeSamples>
         <![CDATA[ 
 			// Initialize
-			$(".selector").igGrid({
+			$(".selector").igTreeGrid({
 			    features: [
 			        {
 			            name : "Filtering",
@@ -691,12 +691,12 @@
     </option>
     <option name="filterDialogAddButtonWidth" type="enumeration" defValue="100" inherited="true">
       <choices>
-        <type name="string">
+        <choice name="string" type="string">
           <description>ピクセルのダイアログ追加ボタン幅 (100px)</description>
-        </type>
-        <type name="number">
+        </choice>
+        <choice name="number" type="number">
           <description>数値のダイアログ追加ボタン幅 (100)</description>
-        </type>
+        </choice>
       </choices>
       <description>詳細フィルター ダイアログ内の [追加] ボタンの幅。</description>
       <codeSamples>
@@ -762,12 +762,12 @@
     </option>
     <option name="filterDialogColumnDropDownDefaultWidth" type="enumeration" defValue="null" inherited="true">
       <choices>
-        <type name="string">
+        <choice name="string" type="string">
           <description>ピクセルの列選択ドロップダウンの幅 (80px)。</description>
-        </type>
-        <type name="number">
+        </choice>
+        <choice name="number" type="number">
           <description>数値の列選択ドロップダウンの幅 (80)</description>
-        </type>
+        </choice>
       </choices>
       <description>詳細フィルター ダイアログ内の列選択ドロップダウンの幅。</description>
       <codeSamples>
@@ -808,12 +808,12 @@
     </option>
     <option name="filterDialogExprInputDefaultWidth" type="enumeration" defValue="130" inherited="true">
       <choices>
-        <type name="string">
+        <choice name="string" type="string">
           <description>ピクセルのフィルター式入力ボックスの幅 (80px)。</description>
-        </type>
-        <type name="number">
+        </choice>
+        <choice name="number" type="number">
           <description>数値のフィルター式入力ボックスの幅 (80)</description>
-        </type>
+        </choice>
       </choices>
       <description>詳細フィルター ダイアログ内のフィルタリングの式の入力ボックスの幅。</description>
       <codeSamples>
@@ -858,12 +858,12 @@
     </option>
     <option name="filterDialogFilterDropDownDefaultWidth" type="enumeration" defValue="80" inherited="true">
       <choices>
-        <type name="string">
+        <choice name="string" type="string">
           <description>ピクセルのフィルター条件ドロップダウンの幅 (80px)。</description>
-        </type>
-        <type name="number">
+        </choice>
+        <choice name="number" type="number">
           <description>数値のフィルター条件ドロップダウンの幅 (80)</description>
-        </type>
+        </choice>
       </choices>
       <description>詳細フィルター ダイアログ内のフィルタリング条件ドロップダウンの幅。</description>
       <codeSamples>
@@ -908,12 +908,12 @@
     </option>
     <option name="filterDialogHeight" type="enumeration" defValue="" inherited="true">
       <choices>
-        <type name="string">
+        <choice name="string" type="string">
           <description>ピクセルでのダイアログ ウィンドウの高さ (350px)。</description>
-        </type>
-        <type name="number">
+        </choice>
+        <choice name="number" type="number">
           <description>数値のダイアログ ウィンドウの高さ (350)。</description>
-        </type>
+        </choice>
       </choices>
       <description>デフォルト フィルター ダイアログの高さ (詳細フィルターで使用)。</description>
       <codeSamples>
@@ -958,12 +958,12 @@
     </option>
     <option name="filterDialogOkCancelButtonWidth" type="enumeration" defValue="120" inherited="true">
       <choices>
-        <type name="string">
+        <choice name="string" type="string">
           <description>ピクセルの詳細フィルターダイアログ OK およびキャンセル ボタンの幅 (120 px)。</description>
-        </type>
-        <type name="number">
+        </choice>
+        <choice name="number" type="number">
           <description>数値の詳細フィルターダイアログ OK およびキャンセル ボタンの幅 (120)。</description>
-        </type>
+        </choice>
       </choices>
       <description>詳細フィルタリング ダイアログ内の [OK] および [キャンセル] ボタンの幅。</description>
       <codeSamples>
@@ -987,12 +987,12 @@
     </option>
     <option name="filterDialogWidth" type="enumeration" defValue="430" inherited="true">
       <choices>
-        <type name="string">
+        <choice name="string" type="string">
           <description>ピクセルでのダイアログ ウィンドウ幅 (370 px)。</description>
-        </type>
-        <type name="number">
+        </choice>
+        <choice name="number" type="number">
           <description>数値のダイアログ ウィンドウの幅 (370)。</description>
-        </type>
+        </choice>
       </choices>
       <description>デフォルト フィルター ダイアログの幅 (詳細フィルターで使用)。</description>
       <codeSamples>
@@ -1122,12 +1122,12 @@
     </option>
     <option name="filterDropDownWidth" type="enumeration" defValue="0" inherited="true">
       <choices>
-        <type name="string">
+        <choice name="string" type="string">
           <description>ピクセルの幅 (0 px)</description>
-        </type>
-        <type name="number">
+        </choice>
+        <choice name="number" type="number">
           <description>数値の幅 (0)。</description>
-        </type>
+        </choice>
       </choices>
       <description>列フィルター ドロップダウンの幅。</description>
       <codeSamples>

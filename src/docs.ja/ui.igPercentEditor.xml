@@ -81,18 +81,20 @@
         </choice>
       </choices>
       <description>スピン、クリア、およびドロップダウン ボタンの表示状態を取得します。このオプションは、初期化時にのみ設定できます。「dropdown,spin」または「spin,clear」などの組み合わせもサポートされています。</description>
-      <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igPercentEditor({
-            buttonType : "dropdown"
-        });
-
-        //Get
-        var button = $(".selector").igPercentEditor("option", "buttonType");
-
-        //Set
-        $(".selector").igPercentEditor("option", "buttonType", "spin");
-        ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+					//Initialize
+					$(".selector").igPercentEditor({
+						buttonType : "dropdown"
+					});
+					//Get
+					var button = $(".selector").igPercentEditor("option", "buttonType");
+					//Initialize multiple buttons
+					$(".selector").igPercentEditor({
+						buttonType : "dropdown,clear"
+					});
+				 ]]>
+      </codeSamples>
     </option>
     <option name="dataMode" type="enumeration" defValue="float">
       <choices>
@@ -233,6 +235,15 @@
     </option>
     <option name="dropDownOrientation" type="enumeration" defValue="auto" inherited="true">
       <choices>
+        <choice name="auto" type="string">
+          <description>If the option is set to auto the editor has priority to open the drop-down list bottom. If the space is not enough it tries to open the list top. If the space is not enough in both directions then the list gets opened at the bottom of the editor.</description>
+        </choice>
+        <choice name="bottom" type="string">
+          <description>The drop-down list is opened at the bottom of the editor.</description>
+        </choice>
+        <choice name="top" type="string">
+          <description>The drop-down list is opened at the top of the editor.</description>
+        </choice>
       </choices>
       <description>リストが開いたときにドロップダウン リストの開く方法を取得または設定します。オプションが auto に設定される場合、エディターがドロップダウン リストをエディターの下に開きます。スペースがない場合、リストをエディターの上に開きます。両方の方向でスペースがない場合、リストはエディターの下に開かれます。自動オプションを設定した場合、コンポーネントは下に十分なスペースがあるか計算します。もしない場合、コンポーネントの上のスペースを確認し、上下とも十分なスペースがない場合、ドロップダウンを開きます。</description>
       <codeSamples><![CDATA[ 
@@ -630,7 +641,10 @@
           <description>科学的表記法は有効で、文字「e」を使用します。"e+" は、編集モードで正の値に使用します。</description>
         </choice>
       </choices>
-      <description>				編集モードでの E のべき乗形式のサポートを取得または設定します。</description>
+      <description>
+        編集モードでの E のべき乗形式のサポートを取得または設定します。If that option is set, then numeric value appears as a string with possible E-power flag. In edit mode the "E" or "e" character can be entered as well.
+        Notes: The "+" character is not supported in edit mode.
+      </description>
       <codeSamples><![CDATA[ 
         //Initialize
         $(".selector").igPercentEditor({
@@ -737,14 +751,17 @@
       <choices>
         <choice name="left" type="string">
           <description>
+            The text into the input gets aligned to the left.
           </description>
         </choice>
         <choice name="right" type="string">
           <description>
+            The text into the input gets aligned to the right.
           </description>
         </choice>
         <choice name="center" type="string">
           <description>
+            The text into the input gets aligned to the center.
           </description>
         </choice>
       </choices>

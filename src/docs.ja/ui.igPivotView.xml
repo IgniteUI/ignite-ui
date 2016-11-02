@@ -232,12 +232,12 @@
         </option>
         <option name="size" type="enumeration" defValue="250">
           <choices>
-            <type name="string">
+            <choice name="string" type="string">
               <description>パネル サイズはピクセル (px) で設定できます。</description>
-            </type>
-            <type name="number">
+            </choice>
+            <choice name="number" type="number">
               <description>サイズは数値として設定できます。</description>
-            </type>
+            </choice>
             <choice name="null" type="object">
               <description>パネルを自動的にサイズを設定します。</description>
             </choice>
@@ -560,12 +560,12 @@
     </option>
     <option name="height" type="enumeration" defValue="null">
       <choices>
-        <type name="string">
+        <choice name="string" type="string">
           <description>ウィジェットの高さはピクセル (px) およびパーセント (%) で設定できます (%)。</description>
-        </type>
-        <type name="number">
+        </choice>
+        <choice name="number" type="string">
           <description>幅の高さは数値 (25) として設定できます。</description>
-        </type>
+        </choice>
         <choice name="null" type="object">
           <description>他の高さが定義されない場合、親に合わせるために拡大します。</description>
         </choice>
@@ -750,12 +750,12 @@
             </option>
             <option name="defaultColumnWidth" type="enumeration" defValue="null">
               <choices>
-                <type name="string">
+                <choice name="string" type="string">
                   <description>デフォルトの列幅はピクセル (px) で設定できます。</description>
-                </type>
-                <type name="number">
+                </choice>
+                <choice name="number" type="number">
                   <description>デフォルトの列幅は数字で設定できます。</description>
-                </type>
+                </choice>
               </choices>
               <description>すべての列で設定されるデフォルトの列幅。</description>
               <codeSamples><![CDATA[  ]]></codeSamples>
@@ -860,12 +860,12 @@
         </option>
         <option name="size" type="enumeration" defValue="null">
           <choices>
-            <type name="string">
+            <choice name="string" type="string">
               <description>パネル サイズはピクセル (px) で設定できます。</description>
-            </type>
-            <type name="number">
+            </choice>
+            <choice name="number" type="string">
               <description>サイズは数値として設定できます。</description>
-            </type>
+            </choice>
             <choice name="null" type="object">
               <description>パネルを自動的にサイズを設定します。</description>
             </choice>
@@ -877,12 +877,12 @@
     </option>
     <option name="width" type="enumeration" defValue="null">
       <choices>
-        <type name="string">
+        <choice name="string" type="string">
           <description>ウィジェットの幅はピクセル (px) およびパーセント (%) で設定できます (%)。</description>
-        </type>
-        <type name="number">
+        </choice>
+        <choice name="number" type="number">
           <description>ウィジェット幅は数値として設定できます。</description>
-        </type>
+        </choice>
         <choice name="null" type="object">
           <description>他の幅が定義されていない場合、親に合わせて引き伸ばされます。</description>
         </choice>

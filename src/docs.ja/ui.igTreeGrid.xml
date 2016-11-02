@@ -251,12 +251,12 @@
     </option>
     <option name="avgColumnWidth" type="enumeration" defValue="null" inherited="true">
       <choices>
-        <type name="string">
+        <choice name="string" type="string">
           <description>平均列幅はピクセル (25px) で設定できます。</description>
-        </type>
-        <type name="number">
+        </choice>
+        <choice name="number" type="number">
           <description>平均列幅は数値 (25) として設定できます。</description>
-        </type>
+        </choice>
       </choices>
       <description>仮想化に使用します。これは列幅の平均値 (ピクセル単位) です。</description>
       <codeSamples>
@@ -273,12 +273,12 @@
     </option>
     <option name="avgRowHeight" type="enumeration" defValue="25" inherited="true">
       <choices>
-        <type name="string">
+        <choice name="string" type="string">
           <description>平均行幅はピクセル (25px) で設定できます。</description>
-        </type>
-        <type name="number">
+        </choice>
+        <choice name="number" type="number">
           <description>平均行幅は数値 (25) として設定できます。</description>
-        </type>
+        </choice>
       </choices>
       <description>これは列幅の平均値 (デフォルトでピクセル単位) であり、行数を計算し、エンドユーザーがスクロールするときにどれを描画するかを求めるために使用します。また、すべての行の高さは自動的にこの値に等しくなります。</description>
       <codeSamples>
@@ -574,15 +574,140 @@
         </option>
         <option name="groupOptions" type="object" defValue="{}">
           <description>縮小可能な列 <![CDATA[<a href="ui.iggrid#options:columns.group" target="_blank">group</a>]]> を構成するオプション。 </description>
-          <codeSamples><![CDATA[  ]]></codeSamples>
+          <codeSamples>
+            <![CDATA[ 
+                        //Initialize
+                        $(".selector").igTreeGrid({
+                            columns: [
+                                {
+                                    headerText: "Company Information",
+                                    group: [
+                                        {
+                                            headerText: "Company Name", key: "CompanyName", dataType: "string", width: "150px",
+                                            groupOptions: {
+                                                hidden: "parentcollapsed"
+                                            }
+                                        },
+                                        {
+                                            headerText: "Contact Name", key: "ContactName", dataType: "string", width: "150px",
+                                            groupOptions: {
+                                                hidden: "parentcollapsed"
+                                            }
+                                        },
+                                        { headerText: "Contact Title", key: "ContactTitle", dataType: "string", width: "150px" }
+                                    ],
+                                    groupOptions: {
+                                        expanded: false,
+                                        allowGroupCollapsing: true
+                                    },
+                                    key: "companyInfo"
+                                }
+                            ],
+                            features: [
+                                {
+                                    name: "MultiColumnHeaders"
+                                }
+                            ],
+                            width: "500px"
+                        });
+
+                        //Get
+                        var columns = $(".selector").igTreeGridMultiColumnHeaders("getMultiColumnHeaders");
+                        var groupOptions = columns[0].groupOptions;
+                     ]]>
+          </codeSamples>
           <children>
             <option name="allowGroupCollapsing" type="bool" defValue="false">
               <description>列ヘッダーに展開インジケーターを表示するかどうかを設定します。</description>
-              <codeSamples><![CDATA[  ]]></codeSamples>
+              <codeSamples>
+                <![CDATA[ 
+                            //Initialize
+                            $(".selector").igTreeGrid({
+                                columns: [
+                                    {
+                                        headerText: "Company Information",
+                                        group: [
+                                            {
+                                                headerText: "Company Name", key: "CompanyName", dataType: "string", width: "150px",
+                                                groupOptions: {
+                                                    hidden: "parentcollapsed"
+                                                }
+                                            },
+                                            {
+                                                headerText: "Contact Name", key: "ContactName", dataType: "string", width: "150px",
+                                                groupOptions: {
+                                                    hidden: "parentcollapsed"
+                                                }
+                                            },
+                                            { headerText: "Contact Title", key: "ContactTitle", dataType: "string", width: "150px" }
+                                        ],
+                                        groupOptions: {
+                                            expanded: false,
+                                            allowGroupCollapsing: true
+                                        },
+                                        key: "companyInfo"
+                                    }
+                                ],
+                                features: [
+                                    {
+                                        name: "MultiColumnHeaders"
+                                    }
+                                ],
+                                width: "500px"
+                            });
+
+                            //Get
+                            var columns = $(".selector").igTreeGridMultiColumnHeaders("getMultiColumnHeaders");
+                            var groupOptions = columns[0].groupOptions;
+                            var allowGroupCollapsing = groupOptions.allowGroupCollapsing;
+                         ]]>
+              </codeSamples>
             </option>
             <option name="expanded" type="bool" defValue="true">
               <description>グループが展開または縮小されるかどうかを設定します。allowGroupCollapsing が true に設定された場合のみ適用します。</description>
-              <codeSamples><![CDATA[  ]]></codeSamples>
+              <codeSamples>
+                <![CDATA[ 
+                            //Initialize
+                            $(".selector").igTreeGrid({
+                                columns: [
+                                    {
+                                        headerText: "Company Information",
+                                        group: [
+                                            {
+                                                headerText: "Company Name", key: "CompanyName", dataType: "string", width: "150px",
+                                                groupOptions: {
+                                                    hidden: "parentcollapsed"
+                                                }
+                                            },
+                                            {
+                                                headerText: "Contact Name", key: "ContactName", dataType: "string", width: "150px",
+                                                groupOptions: {
+                                                    hidden: "parentcollapsed"
+                                                }
+                                            },
+                                            { headerText: "Contact Title", key: "ContactTitle", dataType: "string", width: "150px" }
+                                        ],
+                                        groupOptions: {
+                                            expanded: false,
+                                            allowGroupCollapsing: true
+                                        },
+                                        key: "companyInfo"
+                                    }
+                                ],
+                                features: [
+                                    {
+                                        name: "MultiColumnHeaders"
+                                    }
+                                ],
+                                width: "500px"
+                            });
+
+                            //Get
+                            var columns = $(".selector").igTreeGridMultiColumnHeaders("getMultiColumnHeaders");
+                            var groupOptions = columns[0].groupOptions;
+                            var expanded = groupOptions.expanded;
+                         ]]>
+              </codeSamples>
             </option>
             <option name="hidden" type="enumeration" defValue="never">
               <choices>
@@ -600,7 +725,48 @@
                 </choice>
               </choices>
               <description>グループが非表示にされる条件を設定します。allowGroupCollapsing が true に設定された場合のみ適用します。</description>
-              <codeSamples><![CDATA[  ]]></codeSamples>
+              <codeSamples>
+                <![CDATA[ 
+                            //Initialize
+                            $(".selector").igTreeGrid({
+                                columns: [
+                                    {
+                                        headerText: "Company Information",
+                                        group: [
+                                            {
+                                                headerText: "Company Name", key: "CompanyName", dataType: "string", width: "150px",
+                                                groupOptions: {
+                                                    hidden: "parentcollapsed"
+                                                }
+                                            },
+                                            {
+                                                headerText: "Contact Name", key: "ContactName", dataType: "string", width: "150px",
+                                                groupOptions: {
+                                                    hidden: "parentcollapsed"
+                                                }
+                                            },
+                                            { headerText: "Contact Title", key: "ContactTitle", dataType: "string", width: "150px" }
+                                        ],
+                                        groupOptions: {
+                                            expanded: false,
+                                            allowGroupCollapsing: true
+                                        },
+                                        key: "companyInfo"
+                                    }
+                                ],
+                                features: [
+                                    {
+                                        name: "MultiColumnHeaders"
+                                    }
+                                ],
+                                width: "500px"
+                            });
+                            //Get
+                            var columns = $(".selector").igTreeGridMultiColumnHeaders("getMultiColumnHeaders");
+                            var groupOptions = columns[0].group[0].groupOptions;
+                            var hidden = groupOptions.hidden;
+                         ]]>
+              </codeSamples>
             </option>
           </children>
         </option>
@@ -722,7 +888,7 @@
           <codeSamples>
             <![CDATA[ 
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").igTreeGrid({
 						autoGenerateColumns: false,
 						columns: [
 							{ headerText: "Product ID", key: "ProductID", dataType: "number", rowIndex: 0, columnIndex: 0 },
@@ -733,7 +899,7 @@
 						]
 					});
 					//Get
-					var colIndex = $(".selector").igGrid("option", "columns")[1].navigationIndex;
+					var colIndex = $(".selector").igTreeGrid("option", "columns")[1].navigationIndex;
 					 ]]>
           </codeSamples>
         </option>
@@ -756,8 +922,8 @@
         var rowIndex = $(".selector").igTreeGrid("option", "columns")[0].rowIndex;
           ]]></codeSamples>
         </option>
-        <option name="rowspan" type="number" defValue="0">
-          <description>*** 重要な注意: オプションは非推奨です***<![CDATA[<br/>]]>					このオプションは 2016 年 6 月のサービス リリースより非推奨となります。<![CDATA[<br/>]]>					複数列ヘッダー セルのスパンを変更します。代わりに rowSpan オプションを使用します。</description>
+        <option name="rowspan" type="number" defValue="0" deprecated="true">
+          <description>このオプションは 2016 年 6 月のサービス リリースより非推奨となります。<![CDATA[<br/>]]>					複数列ヘッダー セルのスパンを変更します。代わりに rowSpan オプションを使用します。</description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
         <option name="rowSpan" type="number" defValue="1">
@@ -831,12 +997,12 @@
         </option>
         <option name="width" type="enumeration" defValue="null">
           <choices>
-            <type name="string">
+            <choice name="string" type="string">
               <description>列幅は、セルおよびヘッダー コンテンツに基づいて自動調整するために pixels (px)、percentage (%)、または '*' で設定できます。 </description>
-            </type>
-            <type name="number">
+            </choice>
+            <choice name="number" type="number">
               <description>列幅は数値として設定できます。</description>
-            </type>
+            </choice>
           </choices>
           <description>列幅 (ピクセルまたはパーセント)。最後の 'px' はオプションです。列セルのコンテンツ (ヘッダー テキストを含む) に基づいた幅自動調整の場合、'*' として設定もできます。幅が定義されずに defaultColumnWidth が設定される場合、すべての列に適用されます。</description>
           <codeSamples>
@@ -958,12 +1124,12 @@
     </option>
     <option name="defaultColumnWidth" type="enumeration" defValue="null" inherited="true">
       <choices>
-        <type name="string">
+        <choice name="string" type="string">
           <description>デフォルトの列幅はピクセル (px) で設定できます。</description>
-        </type>
-        <type name="number">
+        </choice>
+        <choice name="number" type="number">
           <description>デフォルトの列幅は数字で設定できます。</description>
-        </type>
+        </choice>
       </choices>
       <description>すべての列で設定されるデフォルトの列幅。</description>
       <codeSamples>
@@ -1155,12 +1321,12 @@
     </option>
     <option name="height" type="enumeration" defValue="null" inherited="true">
       <choices>
-        <type name="string">
+        <choice name="string" type="string">
           <description>ウィジェットの高さはピクセル (px) およびパーセント (%) で設定できます (%)。</description>
-        </type>
-        <type name="number">
+        </choice>
+        <choice name="number" type="number">
           <description>幅の高さは数値 (25) として設定できます。</description>
-        </type>
+        </choice>
         <choice name="null" type="object">
           <description>他の高さが定義されない場合、データに合わせるために拡大します。</description>
         </choice>
@@ -1722,7 +1888,7 @@
       <codeSamples>
         <![CDATA[ 
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").igTreeGrid({
 					scrollSettings: {
 						scrollTop: 100,
 						smoothing: true,
@@ -1731,7 +1897,7 @@
 				});
 
 				//Get
-				var scrollSettings = $(".selector").igGrid("option", "scrollSettings");
+				var scrollSettings = $(".selector").igTreeGrid("option", "scrollSettings");
 
 				//Set
 				var newSettings = {
@@ -1739,7 +1905,7 @@
 					smoothing: true,
 					smoothingStep: 2.5
 				}
-				$(".selector").igGrid("option", "scrollSettings", newSettings);
+				$(".selector").igTreeGrid("option", "scrollSettings", newSettings);
 			 ]]>
       </codeSamples>
       <children>
@@ -1748,17 +1914,17 @@
           <codeSamples>
             <![CDATA[ 
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").igTreeGrid({
 						scrollSettings: {
 							inertiaDuration: 0.75
 						}
 					});
 
 					//Get
-					var value = $(".selector").igGrid("option", "scrollSettings").inertiaDuration;
+					var value = $(".selector").igTreeGrid("option", "scrollSettings").inertiaDuration;
 
 					//Set
-					$(".selector").igGrid("option", "scrollSettings", { inertiaDuration: 0.75 });
+					$(".selector").igTreeGrid("option", "scrollSettings", { inertiaDuration: 0.75 });
 				 ]]>
           </codeSamples>
         </option>
@@ -1767,17 +1933,17 @@
           <codeSamples>
             <![CDATA[ 
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").igTreeGrid({
 						scrollSettings: {
 							inertiaStep: 2
 						}
 					});
 
 					//Get
-					var value = $(".selector").igGrid("option", "scrollSettings").inertiaStep;
+					var value = $(".selector").igTreeGrid("option", "scrollSettings").inertiaStep;
 
 					//Set
-					$(".selector").igGrid("option", "scrollSettings", { inertiaStep: 2 });
+					$(".selector").igTreeGrid("option", "scrollSettings", { inertiaStep: 2 });
 				 ]]>
           </codeSamples>
         </option>
@@ -1786,17 +1952,17 @@
           <codeSamples>
             <![CDATA[ 
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").igTreeGrid({
 						scrollSettings: {
 							scrollLeft: 200
 						}
 					});
 
 					//Get
-					var value = $(".selector").igGrid("option", "scrollSettings").scrollLeft;
+					var value = $(".selector").igTreeGrid("option", "scrollSettings").scrollLeft;
 
 					//Set
-					$(".selector").igGrid("option", "scrollSettings", { scrollLeft: 300 });
+					$(".selector").igTreeGrid("option", "scrollSettings", { scrollLeft: 300 });
 				 ]]>
           </codeSamples>
         </option>
@@ -1805,17 +1971,17 @@
           <codeSamples>
             <![CDATA[ 
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").igTreeGrid({
 						scrollSettings: {
 							scrollTop: 500
 						}
 					});
 
 					//Get
-					var value = $(".selector").igGrid("option", "scrollSettings").scrollTop;
+					var value = $(".selector").igTreeGrid("option", "scrollSettings").scrollTop;
 
 					//Set
-					$(".selector").igGrid("option", "scrollSettings", { scrollTop: 600 });
+					$(".selector").igTreeGrid("option", "scrollSettings", { scrollTop: 600 });
 				 ]]>
           </codeSamples>
         </option>
@@ -1824,17 +1990,17 @@
           <codeSamples>
             <![CDATA[ 
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").igTreeGrid({
 						scrollSettings: {
 							smoothing: true
 						}
 					});
 
 					//Get
-					var value = $(".selector").igGrid("option", "scrollSettings").smoothing;
+					var value = $(".selector").igTreeGrid("option", "scrollSettings").smoothing;
 
 					//Set
-					$(".selector").igGrid("option", "scrollSettings", { smoothing: true });
+					$(".selector").igTreeGrid("option", "scrollSettings", { smoothing: true });
 				 ]]>
           </codeSamples>
         </option>
@@ -1843,17 +2009,17 @@
           <codeSamples>
             <![CDATA[ 
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").igTreeGrid({
 						scrollSettings: {
 							smoothingDuration: 1.25
 						}
 					});
 
 					//Get
-					var value = $(".selector").igGrid("option", "scrollSettings").smoothingDuration;
+					var value = $(".selector").igTreeGrid("option", "scrollSettings").smoothingDuration;
 
 					//Set
-					$(".selector").igGrid("option", "scrollSettings", { smoothingDuration: 1.25 });
+					$(".selector").igTreeGrid("option", "scrollSettings", { smoothingDuration: 1.25 });
 				 ]]>
           </codeSamples>
         </option>
@@ -1862,17 +2028,17 @@
           <codeSamples>
             <![CDATA[ 
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").igTreeGrid({
 						scrollSettings: {
 							smoothingStep: 2.5
 						}
 					});
 
 					//Get
-					var value = $(".selector").igGrid("option", "scrollSettings").smoothingStep;
+					var value = $(".selector").igTreeGrid("option", "scrollSettings").smoothingStep;
 
 					//Set
-					$(".selector").igGrid("option", "scrollSettings", { smoothingStep: 2.5 });
+					$(".selector").igTreeGrid("option", "scrollSettings", { smoothingStep: 2.5 });
 				 ]]>
           </codeSamples>
         </option>
@@ -1881,17 +2047,17 @@
           <codeSamples>
             <![CDATA[ 
 					//Initialize
-					$(".selector").igGrid({
+					$(".selector").igTreeGrid({
 						scrollSettings: {
 							wheelStep: 100
 						}
 					});
 
 					//Get
-					var value = $(".selector").igGrid("option", "scrollSettings").wheelStep;
+					var value = $(".selector").igTreeGrid("option", "scrollSettings").wheelStep;
 
 					//Set
-					$(".selector").igGrid("option", "scrollSettings", { wheelStep: 50 });
+					$(".selector").igTreeGrid("option", "scrollSettings", { wheelStep: 50 });
 				 ]]>
           </codeSamples>
         </option>
@@ -2056,16 +2222,17 @@
     </option>
     <option name="width" type="enumeration" defValue="null" inherited="true">
       <choices>
-        <type name="string">
+        <choice name="string" type="string">
           <description>ウィジェットの幅をピクセル (px) またはパーセンテージ (%) に設定できます。</description>
-        </type>
-        <type name="number">
+        </choice>
+        <choice name="number" type="number">
           <description>ウィジェット幅は数値として設定できます。</description>
-        </type>
+        </choice>
         <choice name="null" type="object">
           <description>他の幅が定義されていない場合、データがフィットするよう伸縮します。</description>
         </choice>
       </choices>
+      <description>Defines the grid width in pixels or percents. <![CDATA[<a href="http://www.igniteui.com/help/iggrid-columns-and-layout#width-height" target="_blank">Here you can find more info about setting igGrid width</a>]]>.</description>
       <codeSamples>
         <![CDATA[ 
        //Initialize
@@ -2780,10 +2947,11 @@
       <returns returnType="object">				固定テーブルの jQuery 要素。</returns>
     </method>
     <method name="fixingDirection" inherited="true">
-      <description>現在の固定方向を返します。注: ColumnFixing 機能が有効な場合にも使用してください。<![CDATA[<br/>]]>returnType="left|right|null".</description>
+      <description>現在の固定方向を返します。注: ColumnFixing 機能が有効な場合にも使用してください。</description>
       <codeSamples><![CDATA[  
       var fixingDirection = $('.selector').igTreeGrid("fixingDirection");
       ]]></codeSamples>
+      <returns returnType="enumeration">'left|right' を返します。</returns>
     </method>
     <method name="footersTable" inherited="true">
       <description>フッター セルを含むテーブルを返します。</description>
@@ -3147,7 +3315,7 @@
         <![CDATA[  
       //IsPromotion is the key of an unbound column and 2 is the id of the row being affected based on the primaryКey column. The new value for the cell would be true and notToRender - false will re-render the row 
       
-      $(".selector").igGrid("setUnboundValueByPK", "IsPromotion", 2, true, false);
+      $(".selector").igTreeGrid("setUnboundValueByPK", "IsPromotion", 2, true, false);
       ]]>
       </codeSamples>
       <param name="col" type="string" optional="false">				非バインド列のキー。</param>

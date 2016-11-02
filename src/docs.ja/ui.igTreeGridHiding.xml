@@ -414,7 +414,7 @@
 				//create dialog widget that inherits from $.ui.igGridModalDialog
 				$.widget("ui.CustomDialog", $.ui.igGridModalDialog, {});
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").igTreeGrid({
 					features : [
 						{
 							name : "Hiding",
@@ -424,7 +424,7 @@
 				});
 
 					//Get
-				var dialogWidget = $(".selector").igGridHiding("option", "dialogWidget");
+				var dialogWidget = $(".selector").igTreeGridHiding("option", "dialogWidget");
 			 ]]>
       </codeSamples>
     </option>
@@ -499,7 +499,7 @@
 				});
 
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").igTreeGrid({
 					features : [
 						{
 							name : "Hiding",

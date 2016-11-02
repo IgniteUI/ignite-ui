@@ -579,12 +579,12 @@
     </option>
     <option name="height" type="enumeration" defValue="null">
       <choices>
-        <type name="string">
+        <choice name="string" type="string">
           <description>ウィジェットの高さはピクセル (px) およびパーセント (%) で設定できます (%)。</description>
-        </type>
-        <type name="number">
+        </choice>
+        <choice name="number" type="number">
           <description>幅の高さは数値 (25) として設定できます。</description>
-        </type>
+        </choice>
         <choice name="null" type="object">
           <description>他の高さが定義されない場合、データに合わせるために拡大します。</description>
         </choice>
@@ -605,12 +605,12 @@
     </option>
     <option name="width" type="enumeration" defValue="250">
       <choices>
-        <type name="string">
+        <choice name="string" type="string">
           <description>ウィジェットの幅はピクセル (px) およびパーセント (%) で設定できます (%)。推薦される幅は 250px です。</description>
-        </type>
-        <type name="number">
+        </choice>
+        <choice name="number" type="number">
           <description>ウィジェット幅は数値として設定できます。</description>
-        </type>
+        </choice>
         <choice name="null" type="object">
           <description>他の幅が定義されていない場合、データがフィットするよう伸縮します。</description>
         </choice>
@@ -852,7 +852,7 @@
     });
       ]]></codeSamples>
     </event>
-    <event name="filterMembersLoaded" cancel="false">
+    <event name="filterMembersLoaded" cancel="false" deprecated="true">
       <description>フィルター メンバーを読み込んだ後に発生します。<![CDATA[<br/>]]>                ui.parent を使用して、初期ロードで親ノードまたは igTree インスタンスを取得します。<![CDATA[<br/>]]>                ui.rootFilterMembers を使用して、ルート フィルター メンバーが含まれるコレクションを取得します (非推奨)。<![CDATA[<br/>]]>                ui.filterMembers を使用して、新しく読み込んだフィルター メンバーのコレクションを取得します。</description>
       <codeSamples><![CDATA[ 
     //Delegate

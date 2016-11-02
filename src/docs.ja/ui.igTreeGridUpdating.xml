@@ -987,14 +987,15 @@ $("#grid").igTreeGridUpdating("option", "rowEditDialogOptions").dialogTemplateSe
         </option>
         <option name="editorsColumnWidth" type="enumeration" defValue="null">
           <choices>
-            <type name="string">
+            <choice name="string" type="string">
               <description>ピクセル単位 (100px) またはパーセンテージ (20%) の列の幅。</description>
-            </type>
-            <type name="number">
+            </choice>
+            <choice name="number" type="number">
               <description>数値 (100) としてのピクセル単位の列の幅。</description>
-            </type>
+            </choice>
             <choice name="null" type="object">
               <description>
+                The width of the column will be left empty for the browser to size automatically.
               </description>
             </choice>
           </choices>
@@ -1067,12 +1068,12 @@ $("#grid").igTreeGridUpdating("option", "rowEditDialogOptions").editorsTemplateS
         </option>
         <option name="height" type="enumeration" defValue="350px">
           <choices>
-            <type name="string">
+            <choice name="string" type="string">
               <description>ピクセルでのダイアログ ウィンドウの高さ (350px)。</description>
-            </type>
-            <type name="number">
+            </choice>
+            <choice name="number" type="number">
               <description>数値のダイアログ ウィンドウの高さ (350)。</description>
-            </type>
+            </choice>
           </choices>
           <description>デフォルトの行編集ダイアログの高さを制御します。</description>
           <codeSamples><![CDATA[ 
@@ -1098,14 +1099,15 @@ $("#grid").igTreeGridUpdating("option", "rowEditDialogOptions").height = "350px"
         </option>
         <option name="namesColumnWidth" type="enumeration" defValue="150px">
           <choices>
-            <type name="string">
+            <choice name="string" type="string">
               <description>ピクセル単位 (100px) またはパーセンテージ (20%) の列の幅。</description>
-            </type>
-            <type name="number">
+            </choice>
+            <choice name="number" type="number">
               <description>数値 (100) としてのピクセル単位の列の幅。</description>
-            </type>
+            </choice>
             <choice name="null" type="object">
               <description>
+                The width of the column will be left empty for the browser to size automatically.
               </description>
             </choice>
           </choices>
@@ -1205,12 +1207,12 @@ $("#grid").igTreeGridUpdating("option", "rowEditDialogOptions").showReadonlyEdit
         </option>
         <option name="width" type="enumeration" defValue="400px">
           <choices>
-            <type name="string">
+            <choice name="string" type="string">
               <description>ピクセルでのダイアログ ウィンドウ幅 (400 px)。</description>
-            </type>
-            <type name="number">
+            </choice>
+            <choice name="number" type="number">
               <description>数値のダイアログ ウィンドウの幅 (400)。</description>
-            </type>
+            </choice>
           </choices>
           <description>デフォルトの行編集ダイアログ幅を制御します。</description>
           <codeSamples><![CDATA[ 
@@ -2021,7 +2023,6 @@ $("#grid").igGridUpdating("option", "wrapAround", false);      ]]>
     <class name="rowEditDialog" value="ui-dialog ui-draggable ui-resizable ui-iggrid-dialog ui-widget ui-widget-content ui-corner-all">行編集ダイアログ要素に適用するクラス。</class>
     <class name="rowEditDialogButtonsContainer" value="ui-dialog-buttonpane ui-widget-content ui-helper-clearfix">行編集ダイアログ OK およびキャンセル ボタンに適用するクラス。</class>
     <class name="rowEditDialogCloseButton" value="ui-icon ui-icon-close">行編集ダイアログの [閉じる] ボタンに適用されるクラス。</class>
-    <class name="rowEditDialogHeaderCaption" value="ui-dialog-titlebar ui-iggrid-filterdialogcaption ui-widget-header ui-corner-all ui-helper-reset ui-helper-clearfix">エディターに適用されるクラス。</class>
     <class name="rowEditDialogHeaderCaptionTitle" value="ui-dialog-title">エディターに適用されるクラス。</class>
     <class name="rowEditDialogTable" value="ui-iggrid-filtertable ui-helper-reset">デフォルトの行編集ダイアログ テーブルに適用するクラス。</class>
   </classes>

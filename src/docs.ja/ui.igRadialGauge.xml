@@ -329,12 +329,12 @@
     </option>
     <option name="height" type="enumeration" defValue="null">
       <choices>
-        <type name="string">
+        <choice name="string" type="string">
           <description>ウィジェットの高さはピクセル (px) およびパーセント (%) で設定できます (%)。</description>
-        </type>
-        <type name="number">
+        </choice>
+        <choice name="number" type="number">
           <description>ウィジェットの高さは数値として設定できます。</description>
-        </type>
+        </choice>
       </choices>
       <description>ゲージの高さ。ピクセル、文字列 (px)、またはパーセンテージ (%) で数字として設定できます。</description>
       <codeSamples>
@@ -1263,12 +1263,12 @@ $(".selector").igRadialGauge("option", "pixelScalingRatio", 2);
     </option>
     <option name="width" type="enumeration" defValue="null">
       <choices>
-        <type name="string">
+        <choice name="string" type="string">
           <description>ウィジェットの幅をピクセル (px) またはパーセンテージ (%) に設定できます。</description>
-        </type>
-        <type name="number">
+        </choice>
+        <choice name="number" type="number">
           <description>ウィジェット幅は数値として設定できます。</description>
-        </type>
+        </choice>
       </choices>
       <description>ゲージの幅。ピクセル、文字列 (px)、またはパーセンテージ (%) で数字として設定できます。</description>
       <codeSamples>

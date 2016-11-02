@@ -289,7 +289,7 @@
             // the width of the column after resizing is done
             ui.newWidth;
             
-            // reference to the igGridResizing widget
+            // reference to the igTreeGridResizing widget
             ui.owner;
         
         });
@@ -322,7 +322,7 @@
             // the current column width, during resizing
             ui.desiredWidth;
             
-            // reference to the igGridResizing widget
+            // reference to the igTreeGridResizing widget
             ui.owner;
         
         });
@@ -355,10 +355,10 @@
             // get the desired width(before min/max coercion) for the resized column
             ui.desiredWidth;
 
-            // reference to the igGridResizing widget
+            // reference to the igTreeGridResizing widget
             ui.owner;
 
-            // get the reference to the igGrid widget
+            // get the reference to the igTreeGrid widget
             ui.owner.grid
         });
 

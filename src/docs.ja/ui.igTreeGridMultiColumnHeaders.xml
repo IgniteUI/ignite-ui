@@ -129,11 +129,11 @@
       <codeSamples>
         <![CDATA[ 
 				//Bind after initialization
-				$(document).delegate(".selector", "iggridmulticolumnheadersgroupcollapsed", function (evt, ui) {
+				$(document).delegate(".selector", "igtreegridmulticolumnheadersgroupcollapsed", function (evt, ui) {
 					// return the triggered event
 					evt;
 
-					// a reference to the igGridMultiColumnHeaders widget
+					// a reference to the igtreegridmultiColumnHeaders widget
 					ui.owner;
 
 					// the column object for the current group that is collapsed
@@ -144,7 +144,7 @@
 				});
 
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").igTreeGrid({
 					features : [
 						{
 							name : "MultiColumnHeaders",
@@ -175,7 +175,7 @@
 				});
 
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").igTreeGrid({
 					features : [
 						{
 							name : "MultiColumnHeaders",
@@ -206,7 +206,7 @@
 				});
 
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").igTreeGrid({
 					features : [
 						{
 							name : "MultiColumnHeaders",
@@ -237,7 +237,7 @@
 				});
 
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").igTreeGrid({
 					features : [
 						{
 							name : "MultiColumnHeaders",

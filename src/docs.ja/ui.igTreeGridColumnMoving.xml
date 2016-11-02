@@ -242,7 +242,7 @@
 				//create dialog widget that inherits from $.ui.igGridModalDialog
 				$.widget("ui.CustomDialog", $.ui.igGridModalDialog, {});
 				//Initialize
-				$(".selector").igGrid({
+				$(".selector").igTreeGrid({
 					features : [
 						{
 							name : "ColumnMoving",

@@ -76,7 +76,24 @@
         </choice>
       </choices>
       <description>クレジット カード番号検証ルールのオプションを取得または設定します。注: このルールは、カード型に関係なく Luhn アルゴリズムを使用して番号のチェックサムを検証します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+			//Initialize
+			 $('.selector').igValidator({
+				creditCard: true
+			});
+			//OR
+			$('.selector').igValidator({
+				creditCard: {
+					errorMessage : "Enter a valid card number"
+				}
+			});
+			//Get
+			var creditCard = $('.selector').igValidator("option", "creditCard");
+			//Set
+			$('.selector').igValidator("option", 'creditCard', true);
+			 ]]>
+      </codeSamples>
     </option>
     <option name="custom" type="enumeration" defValue="null">
       <choices>

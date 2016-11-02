@@ -294,12 +294,12 @@
     </option>
     <option name="rowSelectorColumnWidth" type="enumeration" defValue="null" inherited="true">
       <choices>
-        <type name="string">
+        <choice name="string" type="string">
           <description>行セレクターの列幅はピクセル (px) およびパーセント (%) で設定できます。</description>
-        </type>
-        <type name="number">
+        </choice>
+        <choice name="number" type="number">
           <description>行セレクターの幅は数値として設定できます。</description>
-        </type>
+        </choice>
         <choice name="null" type="object">
           <description>機能が、有効なコンテンツに応じて最適な幅を決定します。</description>
         </choice>

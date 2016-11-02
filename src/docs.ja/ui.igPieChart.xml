@@ -136,7 +136,27 @@ $(".selector").igPieChart("option", "brushes", [ "#ff0000", "#ffff00", "#00ffff"
     </option>
     <option name="dataLabel" type="string" defValue="null">
       <description>ラベルを含むプロパティ名を取得または設定します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+// Given this data...
+var data1 = [
+  { "Department": "Accounting", "Cost": 12.5 }, 
+  { "Department": "Marketing", "Cost": 18.56 }, 
+  { "Department": "R&D", "Cost": 22.18 }
+];
+
+// Initialize
+$(".selector").igPieChart({
+  dataLabel: "Department"
+});
+
+// Get
+var dataLabel = $(".selector").igPieChart("option", "dataLabel");
+
+// Set
+$(".selector").igPieChart("option", "dataLabel", "Department");
+	  ]]>
+      </codeSamples>
     </option>
     <option name="dataSource" type="object" defValue="null">
       <description>$.ig.DataSource が受け入れる有効なデータ ソースまたは $.ig.DataSource 自体のインスタンスが可能です。</description>
@@ -195,7 +215,27 @@ $(".selector").igPieChart("option", "dataSourceUrl", "http://www.example.com");
     </option>
     <option name="dataValue" type="string" defValue="null">
       <description>値を含むプロパティ名を取得または設定します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+// Given this data...
+var data1 = [
+  { "Department": "Accounting", "Cost": 12.5 }, 
+  { "Department": "Marketing", "Cost": 18.56 }, 
+  { "Department": "R&D", "Cost": 22.18 }
+];
+
+// Initialize
+$(".selector").igPieChart({
+  dataValue: "Cost"
+});
+
+// Get
+var dataValue = $(".selector").igPieChart("option", "dataValue");
+
+// Set
+$(".selector").igPieChart("option", "dataValue", "Cost");
+	  ]]>
+      </codeSamples>
     </option>
     <option name="explodedRadius" type="number" defValue="0.2">
       <description>展開されたスライスが中央からオフセットされる量を決定します。0 と 1 の間の値。</description>
