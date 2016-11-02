@@ -89,759 +89,773 @@
   </dependencies>
   <options>
     <option name="addRowLabel" type="string" defValue="null">
-      <description>Sets gets text for add-new-row button. If that is not set, then $.ig.GridUpdating.locale.addRowLabel is used.</description>
+      <description>Specifies the label for the button starting edit mode for row adding. If not set, $.ig.GridUpdating.locale.addRowLabel is used.</description>
       <codeSamples><![CDATA[ 
-//Initialize
-$("#grid").igGrid({
-	features: [
-        {
-		    name: "Updating",
-		    addRowLabel: "Add a row here"
-    	}
-    ]
-});
-            
-//Get
-var label = $("#grid").igGridUpdating("option", "addRowLabel");
-            
-//Set
-$("#grid").igGridUpdating("option", "addRowLabel", "Add a row here");
-            ]]></codeSamples>
+				//Initialize
+				$("#grid").igGrid({
+					features: [
+						{
+							name: "Updating",
+							addRowLabel: "Add a row here"
+						}
+					]
+				});
+
+				//Get
+				var label = $("#grid").igGridUpdating("option", "addRowLabel");
+
+				//Set
+				$("#grid").igGridUpdating("option", "addRowLabel", "Add a row here");
+			 ]]></codeSamples>
     </option>
     <option name="addRowTooltip" type="string" defValue="null">
-      <description>Sets gets text for title of add-new-row button. If that is not set, then $.ig.GridUpdating.locale.addRowTooltip is used.</description>
+      <description>Specifies the title for the button starting edit mode for row adding. If not set, $.ig.GridUpdating.locale.addRowTooltip is used.</description>
       <codeSamples><![CDATA[ 
-//Initialize
-$("#grid").igGrid({
-	features: [
-        {
-		    name: "Updating",
-		    addRowTooltip: "Add a row here"
-    	}
-    ]
-});
-            
-//Get
-var label = $("#grid").igGridUpdating("option", "addRowTooltip");
-            
-//Set
-$("#grid").igGridUpdating("option", "addRowTooltip", "Add a row here");]]></codeSamples>
+				//Initialize
+				$("#grid").igGrid({
+					features: [
+						{
+							name: "Updating",
+							addRowTooltip: "Add a row here"
+						}
+					]
+				});
+
+				//Get
+				var label = $("#grid").igGridUpdating("option", "addRowTooltip");
+
+				//Set
+				$("#grid").igGridUpdating("option", "addRowTooltip", "Add a row here");
+			 ]]></codeSamples>
     </option>
     <option name="cancelLabel" type="string" defValue="null">
-      <description>Sets gets text for Cancel editing button. If that is not set, then $.ig.GridUpdating.locale.cancelLabel is used.</description>
+      <description>Specifies the label for the Cancel editing button (only applicable when the <![CDATA[<a href="ui.iggridupdating#options:showDoneCancelButtons" target="_blank">showDoneCancelButtons</a>]]> option is enabled). If not set, $.ig.GridUpdating.locale.cancelLabel is used.</description>
       <codeSamples><![CDATA[ 
-//Initialize
-$("#grid").igGrid({
-	features: [
-        {
-		    name: "Updating",
-		    cancelLabel: "Click to cancel"
-    	}
-    ]
-});
-            
-//Get
-var label = $("#grid").igGridUpdating("option", "cancelLabel");
-            
-//Set
-$("#grid").igGridUpdating("option", "cancelLabel", "Click to cancel");	  ]]></codeSamples>
+				//Initialize
+				$("#grid").igGrid({
+					features: [
+						{
+							name: "Updating",
+							cancelLabel: "Click to cancel"
+						}
+					]
+				});
+
+				//Get
+				var label = $("#grid").igGridUpdating("option", "cancelLabel");
+
+				//Set
+				$("#grid").igGridUpdating("option", "cancelLabel", "Click to cancel");
+			 ]]></codeSamples>
     </option>
     <option name="cancelTooltip" type="string" defValue="null">
-      <description>Sets gets text for title of Cancel editing button. If that is not set, then $.ig.GridUpdating.locale.cancelTooltip is used.</description>
+      <description>Specifies the title for the Cancel editing button (only applicable when the <![CDATA[<a href="ui.iggridupdating#options:showDoneCancelButtons" target="_blank">showDoneCancelButtons</a>]]> option is enabled). If not set, $.ig.GridUpdating.locale.cancelTooltip is used.</description>
       <codeSamples><![CDATA[ 
-//Initialize
-$("#grid").igGrid({
-	features: [
-        {
-		    name: "Updating",
-		    cancelTooltip: "Click to cancel"
-    	}
-    ]
-});
-            
-//Get
-var label = $("#grid").igGridUpdating("option", "cancelTooltip");
-            
-//Set
-$("#grid").igGridUpdating("option", "cancelTooltip", "Click to cancel");	   ]]></codeSamples>
+				//Initialize
+				$("#grid").igGrid({
+					features: [
+						{
+							name: "Updating",
+							cancelTooltip: "Click to cancel"
+						}
+					]
+				});
+
+				//Get
+				var label = $("#grid").igGridUpdating("option", "cancelTooltip");
+
+				//Set
+				$("#grid").igGridUpdating("option", "cancelTooltip", "Click to cancel");
+			 ]]></codeSamples>
     </option>
     <option name="columnSettings" type="array" elementType="object" defValue="[]">
-      <description>Sets gets array of settings for each column.</description>
+      <description>A list of custom column options that specify editing and validation settings for a specific column.</description>
       <codeSamples><![CDATA[ 
-//Initialize
-$("#grid").igGrid({
-	features: [
-        {
-		    name: "Updating",
-		    columnSettings: [
-                {
-                    columnKey : "Name",
-                    defaultValue: "Infragistics",
-                    editorType: "text",
-                    editorOptions: {
-                        buttonType: "dropdown",
-                        listItems: names,
-                        readOnly: true
-                    },
-                    required: true,
-                    validation: true
-                }
-            ]
-    	}
-    ]
-});
-            
-//Get
-var columnSettings = $("#grid").igGridUpdating("option", "columnSettings");
+				//Initialize
+				$("#grid").igGrid({
+					features: [
+						{
+							name: "Updating",
+							columnSettings: [
+								{
+									columnKey : "Name",
+									defaultValue: "Infragistics",
+									editorType: "text",
+									editorOptions: {
+										buttonType: "dropdown",
+										listItems: names,
+										readOnly: true
+									},
+									required: true,
+									validation: true
+								}
+							]
+						}
+					]
+				});
 
-      ]]></codeSamples>
+				//Get
+				var columnSettings = $("#grid").igGridUpdating("option", "columnSettings");
+			 ]]></codeSamples>
       <children>
         <option name="columnKey" type="string" defValue="null">
-          <description>Sets gets identifier for column. That value should correspond to the "key" of a column in the "columns" of igGrid.</description>
+          <description>Identifies the grid column by key.</description>
           <codeSamples><![CDATA[ 
-//Initialize
-$("#grid").igGrid({
-	features: [
-        {
-		    name: "Updating",
-		    columnSettings: [
-                {
-                    columnKey : "Name",
-                    defaultValue: "Infragistics"
-                }
-            ]
-    	}
-    ]
-});
-            
-//Get
-var columnSettings = $("#grid").igGridUpdating("option", "columnSettings")[0].columnKey;
-            
-//Set
-$("#grid").igGridUpdating("option", "columnSettings", columnSettings);  ]]></codeSamples>
+					//Initialize
+					$("#grid").igGrid({
+						features: [
+							{
+								name: "Updating",
+								columnSettings: [
+									{
+										columnKey : "Name",
+										defaultValue: "Infragistics"
+									}
+								]
+							}
+						]
+					});
+
+					//Get
+					var columnSettings = $("#grid").igGridUpdating("option", "columnSettings")[0].columnKey;
+
+					//Set
+					$("#grid").igGridUpdating("option", "columnSettings", columnSettings);
+				 ]]></codeSamples>
         </option>
         <option name="defaultValue" type="object" defValue="null">
-          <description>Sets gets default value in cell for add-new-row. That can be string, number, Date or boolean.</description>
+          <description>Specifies the default value for the column when adding new rows. When in edit mode for adding a row the value will be pre-filled in the column's editor (if the column is not read-only). The value should be of the type specified for the column in the grid's <![CDATA[<a href="ui.iggrid#options:columns" target="_blank">columns</a>]]> collection.</description>
           <codeSamples><![CDATA[ 
-//Initialize
-$("#grid").igGrid({
-	features: [
-        {
-		    name: "Updating",
-		    columnSettings: [
-                {
-                    columnKey : "Name",
-                    defaultValue: "Infragistics"
-                }
-            ]
-    	}
-    ]
-});
-            
-//Get
-var columnSettings = $("#grid").igGridUpdating("option", "columnSettings")[0].defaultValue;
-            
-//Set
-$("#grid").igGridUpdating("option", "columnSettings", columnSettings); ]]></codeSamples>
+					//Initialize
+					$("#grid").igGrid({
+						features: [
+							{
+								name: "Updating",
+								columnSettings: [
+									{
+										columnKey : "Name",
+										defaultValue: "Infragistics"
+									}
+								]
+							}
+						]
+					});
+
+					//Get
+					var columnSettings = $("#grid").igGridUpdating("option", "columnSettings")[0].defaultValue;
+
+					//Set
+					$("#grid").igGridUpdating("option", "columnSettings", columnSettings);
+				 ]]></codeSamples>
         </option>
         <option name="editorOptions" type="object" defValue="null">
-          <description>Sets gets options supported by corresponding editor such as igEditor, igCombo, or custom editor defined by editorProvider option.<![CDATA[<br/>]]>					In addition to specific editor options, it may contain the member "id", which will be set to the element of editor.<![CDATA[<br/>]]>					That "id" can be usefull to link cascading igCombo editors.</description>
+          <description>Specifies options to initialize the corresponding editor with.</description>
           <codeSamples><![CDATA[ 
-//Initialize
-$("#grid").igGrid({
-	features: [
-        {
-		    name: "Updating",
-		    columnSettings: [
-                {
-                    columnKey : "Name",
-                    editorType: "text",
-                    editorOptions: {
-                      buttonType: "dropdown",
-                      listItems: names,
-                      readOnly: true
-                    }
-                }
-            ]
-    	}
-    ]
-});
-            
-//Get
-var columnSettings = $("#grid").igGridUpdating("option", "columnSettings")[0].editorOptions;
-            
-//Set
-$("#grid").igGridUpdating("option", "columnSettings", columnSettings);  
-]]></codeSamples>
+					//Initialize
+					$("#grid").igGrid({
+						features: [
+							{
+								name: "Updating",
+								columnSettings: [
+									{
+										columnKey : "Name",
+										editorType: "text",
+										editorOptions: {
+										buttonType: "dropdown",
+										listItems: names,
+										readOnly: true
+										}
+									}
+								]
+							}
+						]
+					});
+
+					//Get
+					var columnSettings = $("#grid").igGridUpdating("option", "columnSettings")[0].editorOptions;
+
+					//Set
+					$("#grid").igGridUpdating("option", "columnSettings", columnSettings);
+				 ]]></codeSamples>
         </option>
         <option name="editorProvider" type="object" defValue="null">
-          <description>Sets gets custom editor provider instance (it"s an entry point for implementing your custom editors).<![CDATA[<br/>]]>					It should extend $.ig.EditorProviderDefault or it should have definitions of all its methods:<![CDATA[<br/>]]>					$.ig.EditorProviderDefault = $.ig.EditorProviderDefault || $.ig.EditorProvider.extend({<![CDATA[<br/>]]>						createEditor: function (updating, key, columnSetting, tabIndex, format, dataType, cellValue, element) {},<![CDATA[<br/>]]>						getValue: function () {},<![CDATA[<br/>]]>						setValue: function (val) {},<![CDATA[<br/>]]>						setSize: function (width, height) {},<![CDATA[<br/>]]>						setFocus: function () {},<![CDATA[<br/>]]>						removeFromParent: function () {},<![CDATA[<br/>]]>						destroy: function () {},<![CDATA[<br/>]]>						validator: function () {},<![CDATA[<br/>]]>						validate: function (noLabel) {},<![CDATA[<br/>]]>						isValid: function () {}<![CDATA[<br/>]]>					});.</description>
-		  <codeSamples>
-  <![CDATA[
-// This editor provider demonstrates how to wrap HTML 5 number INPUT into editor provider for the igGridUpdating
-$.ig.EditorProviderNumber = $.ig.EditorProviderNumber || $.ig.EditorProvider.extend({
-	// initialize the editor
-				createEditor: function (callbacks, key, editorOptions, tabIndex, format, element) {
-				element = element || $('<input type="number" />');
-				/* call parent createEditor */
-				this._super(callbacks, key, editorOptions, tabIndex, format, element);
+          <description>Specifies а custom editor provider instance. More information about editor providers can be found <![CDATA[<a href="http://www.igniteui.com/help/implementing-custom-editor-provider" target="_blank">here</a>]]> and <![CDATA[<a href="http://www.igniteui.com/help/working-with-combo-editor-provider" target="_blank">here</a>]]>.<![CDATA[<br/>]]>					It should either extend $.ig.EditorProvider or have definitions for the following methods:<![CDATA[<br/>]]>					$.ig.EditorProvider = $.ig.EditorProvider|| $.ig.EditorProvider.extend({<![CDATA[<br/>]]>						createEditor: function (callbacks, key, editorOptions, tabIndex, format, element) {},<![CDATA[<br/>]]>						attachErrorEvents: function (errorShowing, errorShown, errorHidden) {},<![CDATA[<br/>]]>						getEditor: function () {},<![CDATA[<br/>]]>						refreshValue: function () {},<![CDATA[<br/>]]>						getValue: function () {},<![CDATA[<br/>]]>						setValue: function (val) {},<![CDATA[<br/>]]>						setSize: function (width, height) {},<![CDATA[<br/>]]>						setFocus: function () {},<![CDATA[<br/>]]>						removeFromParent: function () {},<![CDATA[<br/>]]>						destroy: function () {},<![CDATA[<br/>]]>						validator: function () {},<![CDATA[<br/>]]>						validate: function (noLabel) {},<![CDATA[<br/>]]>						isValid: function () {}<![CDATA[<br/>]]>					});.</description>
+          <codeSamples><![CDATA[ 
+						// This editor provider demonstrates how to wrap HTML 5 number INPUT into editor provider for the igGridUpdating
+						$.ig.EditorProviderNumber = $.ig.EditorProviderNumber || $.ig.EditorProvider.extend({
+							// initialize the editor
+							createEditor: function (callbacks, key, editorOptions, tabIndex, format, element) {
+								element = element || $('<input  />');
+								// call parent createEditor
+								this._super(callbacks, key, editorOptions, tabIndex, format, element);
 
-				element.on("keydown", $.proxy(this.keyDown, this));
-				element.on("change", $.proxy(this.change, this));
-		
-				this.editor = {};
-				this.editor.element = element;
-		return element;
-	},
-	keyDown: function(evt) {
-				var ui = {};
-				ui.owner = this.editor.element;
-				ui.owner.element = this.editor.element;
-				this.callbacks.keyDown(evt, ui, this.columnKey);
-				// enable "Done" button only for numeric character
-				if ((evt.keyCode >= 48 && evt.keyCode <= 57) || (evt.keyCode >= 96 && evt.keyCode <= 105)) {
-					this.callbacks.textChanged(evt, ui, this.columnKey);
-				}
-			},
-			change: function (evt) {
-				var ui = {};
-				ui.owner = this.editor.element;
-				ui.owner.element = this.editor.element;
-				this.callbacks.textChanged(evt, ui, this.columnKey);
-			},
-	// get editor value
-	getValue: function () {
-				return parseFloat(this.editor.element.val());
-	},
-	// set editor value
-	setValue: function (val) {
-				return this.editor.element.val(val || 0);
-	},
-	// size the editor into the TD cell
-	setSize: function (width, height) {
-			  this.editor.element.css({
-			width: width - 2,
-			height: height - 2,
-			borderWidth: "1px",
-			backgroundPositionY: "9px"
-	  });
-	},
-	// focus the editor
-	setFocus: function () {
-				this.editor.element.select();
-	},
-	// validate the editor
-	validator: function () {
-		// no validator
-		return null;
-	},
-	// destroy the editor
-	destroy: function () {
-		this.editor.remove();
-	}
-});
+								element.on("keydown", $.proxy(this.keyDown, this));
+								element.on("change", $.proxy(this.change, this));
 
-//Initialize
-$("#grid").igGrid({
-	features: [
-        {
-		    name: "Updating",
-		    columnSettings: [
-                {
-                    columnKey : "SafetyStockLevel",
-                    editorProvider: new $.ig.EditorProviderNumber()
-                }
-            ]
-    	}
-    ]
-});
-            
-//Get
-var columnSettings = $("#grid").igGridUpdating("option", "columnSettings")[0].editorProvider;
-]]></codeSamples>
+								this.editor = {};
+								this.editor.element = element;
+									return element;
+							},
+							keyDown: function(evt) {
+								var ui = {};
+								ui.owner = this.editor.element;
+								ui.owner.element = this.editor.element;
+								this.callbacks.keyDown(evt, ui, this.columnKey);
+								// enable "Done" button only for numeric character
+								if ((evt.keyCode >= 48 && evt.keyCode <= 57) || (evt.keyCode >= 96 && evt.keyCode <= 105)) {
+									this.callbacks.textChanged(evt, ui, this.columnKey);
+								}
+							},
+							change: function (evt) {
+								var ui = {};
+								ui.owner = this.editor.element;
+								ui.owner.element = this.editor.element;
+								this.callbacks.textChanged(evt, ui, this.columnKey);
+							},
+							// get editor value
+							getValue: function () {
+								return parseFloat(this.editor.element.val());
+							},
+							// set editor value
+							setValue: function (val) {
+								return this.editor.element.val(val || 0);
+							},
+							// size the editor into the TD cell
+							setSize: function (width, height) {
+								this.editor.element.css({
+								width: width - 2,
+								height: height - 2,
+								borderWidth: "1px",
+								backgroundPositionY: "9px"
+							});
+							},
+							// focus the editor
+							setFocus: function () {
+								this.editor.element.select();
+							},
+							// validate the editor
+							validator: function () {
+								// no validator
+								return null;
+							},
+							// destroy the editor
+							destroy: function () {
+								this.editor.remove();
+							}
+						});
+
+						//Initialize
+						$("#grid").igGrid({
+							features: [
+								{
+									name: "Updating",
+									columnSettings: [
+										{
+											columnKey : "SafetyStockLevel",
+											editorProvider: new $.ig.EditorProviderNumber()
+										}
+									]
+								}
+							]
+						});
+
+						//Get
+						var columnSettings = $("#grid").igGridUpdating("option", "columnSettings")[0].editorProvider;
+					 ]]></codeSamples>
         </option>
         <option name="editorType" type="enumeration" defValue="null">
           <choices>
             <choice name="text" type="string">
-              <description>an igTextEditor will be created.</description>
+              <description>An igTextEditor will be created.</description>
             </choice>
             <choice name="mask" type="string">
-              <description>an igMaskEditor will be created.</description>
+              <description>An igMaskEditor will be created.</description>
             </choice>
             <choice name="date" type="string">
-              <description>an igDateEditor will be created.</description>
+              <description>An igDateEditor will be created.</description>
             </choice>
             <choice name="datepicker" type="string">
-              <description>an igDatePicker will be created.</description>
+              <description>An igDatePicker will be created.</description>
             </choice>
             <choice name="numeric" type="string">
-              <description>an igNumericEditor will be created.</description>
+              <description>An igNumericEditor will be created.</description>
             </choice>
             <choice name="checkbox" type="string">
-              <description>an igCheckboxEditor will be created.</description>
+              <description>An igCheckboxEditor will be created.</description>
             </choice>
             <choice name="currency" type="string">
-              <description>an igCurrencyEditor will be created.</description>
+              <description>An igCurrencyEditor will be created.</description>
             </choice>
             <choice name="percent" type="string">
-              <description>an igPercentEditor will be created.</description>
+              <description>An igPercentEditor will be created.</description>
             </choice>
             <choice name="combo" type="string">
-              <description>the igCombo editor is created. Note: the css and js files used by ui.igCombo should be available.</description>
+              <description>An igCombo editor is created. Both the JS and CSS files used by ui.igCombo should be available.</description>
             </choice>
             <choice name="rating" type="string">
-              <description>the igRating editor is created. Note: the css and js files used by ui.igRating should be available.</description>
+              <description>An igRating editor is created. Both the JS and CSS files used by ui.igRating should be available.</description>
             </choice>
           </choices>
-          <description>Sets type of editor.</description>
-          <codeSamples><![CDATA[ //Initialize
-$("#grid").igGrid({
-	features: [
-        {
-		    name: "Updating",
-		    columnSettings: [
-                {
-                    columnKey : "BirthDate",
-                    editorType: "datepicker"
-                }
-            ]
-    	}
-    ]
-});
-            
-//Get
-var columnSettings = $("#grid").igGridUpdating("option", "columnSettings")[0].editorType;
-            
-//Set
-$("#grid").igGridUpdating("option", "columnSettings", columnSettings); ]]></codeSamples>
+          <description>Specifies the type of editor to use for the column.</description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$("#grid").igGrid({
+						features: [
+							{
+								name: "Updating",
+								columnSettings: [
+									{
+										columnKey : "BirthDate",
+										editorType: "datepicker"
+									}
+								]
+							}
+						]
+					});
+					//Get
+					var columnSettings = $("#grid").igGridUpdating("option", "columnSettings")[0].editorType;
+					//Set
+					$("#grid").igGridUpdating("option", "columnSettings", columnSettings);
+				 ]]></codeSamples>
         </option>
         <option name="readOnly" type="bool" defValue="null">
-          <description>Sets gets read only. If option is enabled, then editor is not used and cells in column are excluded from editing.</description>
-          <codeSamples><![CDATA[ //Initialize
-$("#grid").igGrid({
-	features: [
-        {
-		    name: "Updating",
-		    columnSettings: [
-                {
-                    columnKey : "Name",
-                    readOnly: true
-                }
-            ]
-    	}
-    ]
-});
-            
-//Get
-var columnSettings = $("#grid").igGridUpdating("option", "columnSettings")[0].readOnly;
-            
-//Set
-$("#grid").igGridUpdating("option", "columnSettings", columnSettings); ]]></codeSamples>
+          <description>Specifies if the column is read-only. In 'cell' and 'row' <![CDATA[<a href="ui.iggridupdating#options:editMode" target="_blank">editMode</a>]]> no editor will be created for read-only columns. In 'dialog' mode enabling <![CDATA[<a href="ui.iggridupdating#options:rowEditDialogOptions.showReadonlyEditors" target="_blank">showReadonlyEditors</a>]]> will display disabled editors for such columns.</description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$("#grid").igGrid({
+						features: [
+							{
+								name: "Updating",
+								columnSettings: [
+									{
+										columnKey : "Name",
+										readOnly: true
+									}
+								]
+							}
+						]
+					});
+
+					//Get
+					var columnSettings = $("#grid").igGridUpdating("option", "columnSettings")[0].readOnly;
+
+					//Set
+					$("#grid").igGridUpdating("option", "columnSettings", columnSettings);
+				 ]]></codeSamples>
         </option>
         <option name="required" type="bool" defValue="null">
-          <description>Sets gets validation for required entry.</description>
+          <description>Specifies if the end-user will be allowed to leave the editor's value empty during edit mode or not.</description>
           <codeSamples><![CDATA[ 
-//Initialize
-$("#grid").igGrid({
-	features: [
-        {
-		    name: "Updating",
-		    columnSettings: [
-                {
-                    columnKey : "Name",
-                    required: true
-                }
-            ]
-    	}
-    ]
-});
-            
-//Get
-var columnSettings = $("#grid").igGridUpdating("option", "columnSettings")[0].required;
-            
-//Set
-$("#grid").igGridUpdating("option", "columnSettings", columnSettings); ]]></codeSamples>
+					//Initialize
+					$("#grid").igGrid({
+						features: [
+							{
+								name: "Updating",
+								columnSettings: [
+									{
+										columnKey : "Name",
+										required: true
+									}
+								]
+							}
+						]
+					});
+
+					//Get
+					var columnSettings = $("#grid").igGridUpdating("option", "columnSettings")[0].required;
+
+					//Set
+					$("#grid").igGridUpdating("option", "columnSettings", columnSettings);
+				 ]]></codeSamples>
         </option>
         <option name="validation" type="bool" defValue="null">
-          <description>Enables disables validation of editor value.<![CDATA[<br/>]]>				Value true: enable validation according to rules of igEditor.<![CDATA[<br/>]]>				In case of numeric editors, the validation occurs for min/maxValue including range of values for dataMode, illegal number like "." or "-".<![CDATA[<br/>]]>				In case of date editors, the validation occurs for min/maxValue and missing fields in "dateInputFormat".<![CDATA[<br/>]]>				In case of mask editors, the validation occurs for not filled required positions in inputMask.<![CDATA[<br/>]]>				If "editorOptions" enables "required", then validation for all types of editor has effect.<![CDATA[<br/>]]>				Value false: do not enable validation.</description>
+          <description>Specifies if the column's value should be validated or not. The validation is done based on the rules of the corresponding editor.</description>
           <codeSamples><![CDATA[ 
-//Initialize
-$("#grid").igGrid({
-	features: [
-        {
-		    name: "Updating",
-		    columnSettings: [
-                {
-                    columnKey : "Name",
-                    validation: true
-                }
-            ]
-    	}
-    ]
-});
-            
-//Get
-var columnSettings = $("#grid").igGridUpdating("option", "columnSettings")[0].validation;
-            
-//Set
-$("#grid").igGridUpdating("option", "columnSettings", columnSettings); ]]></codeSamples>
+					//Initialize
+					$("#grid").igGrid({
+						features: [
+							{
+								name: "Updating",
+								columnSettings: [
+									{
+										columnKey : "Name",
+										validation: true
+									}
+								]
+							}
+						]
+					});
+
+					//Get
+					var columnSettings = $("#grid").igGridUpdating("option", "columnSettings")[0].validation;
+
+					//Set
+					$("#grid").igGridUpdating("option", "columnSettings", columnSettings);
+				 ]]></codeSamples>
         </option>
       </children>
     </option>
     <option name="deleteRowLabel" type="string" defValue="null">
-      <description>Sets gets text for Delete row button. If that is not set, then $.ig.GridUpdating.locale.deleteRowLabel is used.</description>
+      <description>Specifies the label for the delete button. If not set, $.ig.GridUpdating.locale.deleteRowLabel is used.</description>
       <codeSamples><![CDATA[ 
-//Initialize
-$("#grid").igGrid({
-	features: [
-        {
-		    name: "Updating",
-		    deleteRowLabel: "Delete this row"
-    	}
-    ]
-});
-            
-//Get
-var label = $("#grid").igGridUpdating("option", "deleteRowLabel");
-            
-//Set
-$("#grid").igGridUpdating("option", "deleteRowLabel", "Delete this row");		  ]]></codeSamples>
+				//Initialize
+				$("#grid").igGrid({
+					features: [
+						{
+							name: "Updating",
+							deleteRowLabel: "Delete this row"
+						}
+					]
+				});
+
+				//Get
+				var label = $("#grid").igGridUpdating("option", "deleteRowLabel");
+
+				//Set
+				$("#grid").igGridUpdating("option", "deleteRowLabel", "Delete this row");
+			 ]]></codeSamples>
     </option>
     <option name="deleteRowTooltip" type="string" defValue="null">
-      <description>Sets gets text for title of Delete row button. If that is not set, then $.ig.GridUpdating.locale.deleteRowTooltip is used.</description>
+      <description>Specifies the title for the delete button. If not set, $.ig.GridUpdating.locale.deleteRowTooltip is used.</description>
       <codeSamples><![CDATA[ 
-//Initialize
-$("#grid").igGrid({
-	features: [
-        {
-		    name: "Updating",
-		    deleteRowTooltip: "Delete this row"
-    	}
-    ]
-});
-            
-//Get
-var label = $("#grid").igGridUpdating("option", "deleteRowTooltip");
-            
-//Set
-$("#grid").igGridUpdating("option", "deleteRowTooltip", "Delete this row");		  ]]></codeSamples>
+				//Initialize
+				$("#grid").igGrid({
+					features: [
+						{
+							name: "Updating",
+							deleteRowTooltip: "Delete this row"
+						}
+					]
+				});
+
+				//Get
+				var label = $("#grid").igGridUpdating("option", "deleteRowTooltip");
+
+				//Set
+				$("#grid").igGridUpdating("option", "deleteRowTooltip", "Delete this row");
+			 ]]></codeSamples>
     </option>
-    <option name="dialogWidget" defValue="igGridModalDialog" type="string">
-      <description>Name of the dialog widget to be used. It should inherit from $.ui.igGridModalDialog.</description>
-      <codeSamples>
-        <![CDATA[ 
-        //create dialog widget that inherits from $.ui.igGridModalDialog
-          $.widget("ui.CustomDialog", $.ui.igGridModalDialog, {});
-           //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Updating",
-                   dialogWidget: "CustomDialog"
-                }
-            ]
-        });
-        
-		    //Get
-        var dialogWidget = $(".selector").igGridUpdating("option", "dialogWidget");
-          ]]>
-      </codeSamples>
+    <option name="dialogWidget" type="string" defValue="igGridModalDialog">
+      <description>Name of the dialog widget to be used. It should inherit from $.ui.igGridModalDialog. For more information on how to utilize this property, please refer to the <![CDATA[<a href="http://www.igniteui.com/help/extending-iggrid-modal-dialog" target="_blank">Extending igGrid Modal Dialog</a>]]> topic.</description>
+      <codeSamples><![CDATA[ 
+				//create dialog widget that inherits from $.ui.igGridModalDialog
+				$.widget("ui.CustomDialog", $.ui.igGridModalDialog, {});
+
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Updating",
+							dialogWidget: "CustomDialog"
+						}
+					]
+				});
+
+				//Get
+				var dialogWidget = $(".selector").igGridUpdating("option", "dialogWidget");
+			 ]]></codeSamples>
     </option>
     <option name="doneLabel" type="string" defValue="null">
-      <description>Sets gets text for Done editing button. If that is not set, then $.ig.GridUpdating.locale.doneLabel is used.</description>
+      <description>Specifies the label for the Done editing button (only applicable when the <![CDATA[<a href="ui.iggridupdating#options:showDoneCancelButtons" target="_blank">showDoneCancelButtons</a>]]> option is enabled). If not set, $.ig.GridUpdating.locale.doneLabel is used.</description>
       <codeSamples><![CDATA[ 
-//Initialize
-$("#grid").igGrid({
-	features: [
-        {
-		    name: "Updating",
-		    doneLabel: "Fine"
-    	}
-    ]
-});
-            
-//Get
-var label = $("#grid").igGridUpdating("option", "doneLabel");
-            
-//Set
-$("#grid").igGridUpdating("option", "doneLabel", "Fine");			]]></codeSamples>
+				//Initialize
+				$("#grid").igGrid({
+					features: [
+						{
+							name: "Updating",
+							doneLabel: "Fine"
+						}
+					]
+				});
+
+				//Get
+				var label = $("#grid").igGridUpdating("option", "doneLabel");
+
+				//Set
+				$("#grid").igGridUpdating("option", "doneLabel", "Fine");
+			 ]]></codeSamples>
     </option>
     <option name="doneTooltip" type="string" defValue="null">
-      <description>Sets gets text for title of Done editing button. If that is not set, then $.ig.GridUpdating.locale.doneTooltip is used.</description>
+      <description>Specifies the title for the Done editing button (only applicable when the <![CDATA[<a href="ui.iggridupdating#options:showDoneCancelButtons" target="_blank">showDoneCancelButtons</a>]]> option is enabled). If not set, $.ig.GridUpdating.locale.doneTooltip is used.</description>
       <codeSamples><![CDATA[ 
-//Initialize
-$("#grid").igGrid({
-	features: [
-        {
-		    name: "Updating",
-		    doneTooltip: "Fine"
-    	}
-    ]
-});
-            
-//Get
-var label = $("#grid").igGridUpdating("option", "doneTooltip");
-            
-//Set
-$("#grid").igGridUpdating("option", "doneTooltip", "Fine");		 ]]></codeSamples>
+				//Initialize
+				$("#grid").igGrid({
+					features: [
+						{
+							name: "Updating",
+							doneTooltip: "Fine"
+						}
+					]
+				});
+
+				//Get
+				var label = $("#grid").igGridUpdating("option", "doneTooltip");
+
+				//Set
+				$("#grid").igGridUpdating("option", "doneTooltip", "Fine");
+			 ]]></codeSamples>
     </option>
     <option name="editMode" type="enumeration" defValue="row">
       <choices>
         <choice name="row" type="string">
-          <description>editors for all cells in a row are displayed. The editor of the clicked cell receives focus. Optionally Done and Cancel buttons are displayed.</description>
+          <description>Editors are shown for all columns that are not read-only. The editor of the clicked cell receives initial focus. Done and Cancel buttons may be displayed based on the <![CDATA[<a href="ui.iggridupdating#options:showDoneCancelButtons" target="_blank">showDoneCancelButtons</a>]]> property.</description>
         </choice>
         <choice name="cell" type="string">
-          <description>an editor is displayed only for the clicked cell. The Done and Cancel buttons are not supported for this mode.</description>
+          <description>An editor is shown for the cell entering edit mode. The Done and Cancel buttons are not supported for this mode.</description>
         </choice>
         <choice name="dialog" type="string">
-          <description>editors for all cells will be rendered as a popup dialog.</description>
+          <description>A popup dialog is used with seperate settings available through the <![CDATA[<a href="ui.iggridupdating#options:rowEditDialogOptions" target="_blank">rowEditDialogOptions</a>]]> property.</description>
         </choice>
         <choice name="none" type="string">
-          <description>editing of grid-cells is disabled.</description>
+          <description>Editing through the UI is disabled.</description>
         </choice>
       </choices>
-      <description>Sets the edit mode.</description>
+      <description>Specifies the edit mode.</description>
       <codeSamples><![CDATA[ 
-//Initialize
-$("#grid").igGrid({
-	features: [
-        {
-		    name: "Updating",
-		    editMode: "dialog"
-    	}
-    ]
-});
-            
-//Get
-var mode = $("#grid").igGridUpdating("option", "editMode");
-            
-//Set
-$("#grid").igGridUpdating("option", "editMode", "dialog");		 ]]></codeSamples>
+				//Initialize
+				$("#grid").igGrid({
+					features: [
+						{
+							name: "Updating",
+							editMode: "dialog"
+						}
+					]
+				});
+				//Get
+				var mode = $("#grid").igGridUpdating("option", "editMode");
+				//Set
+				$("#grid").igGridUpdating("option", "editMode", "dialog");
+			 ]]></codeSamples>
     </option>
     <option name="enableAddRow" type="bool" defValue="true">
-      <description>Sets gets add-new-row functionality.<![CDATA[<br/>]]>			Notes: If igGrid has primaryKey, then application should process generatePrimaryKeyValue event and provide value for a cell.<![CDATA[<br/>]]>			It is also recommended to set readOnly:true for the column (within columnSettings) with the primaryKey or to use editorOptions:{readOnly:true}.<![CDATA[<br/>]]>			By default the value of a cell with primary key is generated automatically and its value is equal to number of rows in grid plus 1.<![CDATA[<br/>]]>			Value true: the "Add Row" button is displayed on header, click on that button shows editors in all columns and new row inserted at the end of editing.<![CDATA[<br/>]]>			Value false: add-row functionality is disabled.</description>
+      <description>Specifies if adding rows through the UI is enabled. When enabled an additional row is rendered at the bottom of the grid's header that works as a button. When the end-user clicks on it edit mode is initiated either through a dialog (when <![CDATA[<a href="ui.iggridupdating#options:editMode" target="_blank">editMode</a>]]> is 'dialog') or mimicking the look and feel of 'row' <![CDATA[<a href="ui.iggridupdating#options:editMode" target="_blank">editMode</a>]]> (when <![CDATA[<a href="ui.iggridupdating#options:editMode" target="_blank">editMode</a>]]> is 'row' or 'cell').</description>
       <codeSamples><![CDATA[ 
-//Initialize
-$("#grid").igGrid({
-	features: [
-        {
-		    name: "Updating",
-		    enableAddRow: false
-    	}
-    ]
-});
-            
-//Get
-var addEnabled = $("#grid").igGridUpdating("option", "enableAddRow");
-            
-//Set
-$("#grid").igGridUpdating("option", "enableAddRow", false);		]]></codeSamples>
+				//Initialize
+				$("#grid").igGrid({
+					features: [
+						{
+							name: "Updating",
+							enableAddRow: false
+						}
+					]
+				});
+
+				//Get
+				var addEnabled = $("#grid").igGridUpdating("option", "enableAddRow");
+
+				//Set
+				$("#grid").igGridUpdating("option", "enableAddRow", false);
+			 ]]></codeSamples>
     </option>
     <option name="enableDataDirtyException" type="bool" defValue="true">
-      <description>Sets gets ability to enable or disable exception, which is raised when grid has pending transaction and may fail to render data correctly.</description>
+      <description>Specifies if an exception should be thrown when the grid's data view changes while there are pending transactions in the data source. The data view changes when the data source performs a sorting, filtering, groupby or paging operation and the exception thrown will prevent the operation from succeeding. All pending transactions must be committed before a data view operation is able to complete. Committing transactions can be done manually through the grid's <![CDATA[<a href="ui.iggrid#methods:commit" target="_blank">commit</a>]]> function or automatically by setting <![CDATA[<a href="ui.iggrid#options:autoCommit" target="_blank">autoCommit</a>]]> to 'true'.</description>
       <codeSamples><![CDATA[ 
-//Initialize
-$("#grid").igGrid({
-	features: [
-        {
-		    name: "Updating",
-		    enableDataDirtyException: false
-    	}
-    ]
-});
-            
-//Get
-var isEnabled = $("#grid").igGridUpdating("option", "enableDataDirtyException");
-            
-//Set
-$("#grid").igGridUpdating("option", "enableDataDirtyException", false);		 ]]></codeSamples>
+				//Initialize
+				$("#grid").igGrid({
+					features: [
+						{
+							name: "Updating",
+							enableDataDirtyException: false
+						}
+					]
+				});
+
+				//Get
+				var isEnabled = $("#grid").igGridUpdating("option", "enableDataDirtyException");
+
+				//Set
+				$("#grid").igGridUpdating("option", "enableDataDirtyException", false);
+			 ]]></codeSamples>
     </option>
     <option name="enableDeleteRow" type="bool" defValue="true">
-      <description>Sets gets delete-row functionality.<![CDATA[<br/>]]>			Value true: the "Delete" button is displayed on mouse-over a row and all selected rows are deleted by Delete-key.<![CDATA[<br/>]]>			Value false: delete-row is disabled.</description>
+      <description>Specifies if deleting rows through the UI is enabled.</description>
       <codeSamples><![CDATA[ 
-//Initialize
-$("#grid").igGrid({
-	features: [
-        {
-		    name: "Updating",
-		    enableDeleteRow: false
-    	}
-    ]
-});
-            
-//Get
-var isEnabled = $("#grid").igGridUpdating("option", "enableDeleteRow");
-            
-//Set
-$("#grid").igGridUpdating("option", "enableDeleteRow", false);		]]></codeSamples>
+				//Initialize
+				$("#grid").igGrid({
+					features: [
+						{
+							name: "Updating",
+							enableDeleteRow: false
+						}
+					]
+				});
+
+				//Get
+				var isEnabled = $("#grid").igGridUpdating("option", "enableDeleteRow");
+
+				//Set
+				$("#grid").igGridUpdating("option", "enableDeleteRow", false);
+			 ]]></codeSamples>
     </option>
     <option name="excelNavigationMode" type="bool" defValue="false">
-      <description>Enables excel navigating style while editing a cell<![CDATA[<br/>]]>			Value true: Arrows will not navigate inside the edited cell, but will exit the edit mode<![CDATA[<br/>]]>			and move the focus to the nearest cell.<![CDATA[<br/>]]>			Value false: Arrows will navigate the cursor inside the edited cell.</description>
+      <description>Enables excel navigation style. When turned on, the arrow keys can be used for changing the currently edited cell similar to how Tab and Enter behave. When disabled, the arrow keys control the cursor inside editors.</description>
       <codeSamples><![CDATA[ 
-      //Initialize
-$("#grid").igGrid({
-	features: [
-        {
-		    name: "Updating",
-		    excelNavigationMode: true
-    	}
-    ]
-});
-            
-//Get
-var isExcelNavMode = $("#grid").igGridUpdating("option", "excelNavigationMode");
-            
-//Set
-$("#grid").igGridUpdating("option", "excelNavigationMode", true);   
-]]></codeSamples>
+				//Initialize
+				$("#grid").igGrid({
+					features: [
+						{
+							name: "Updating",
+							excelNavigationMode: true
+						}
+					]
+				});
+
+				//Get
+				var isExcelNavMode = $("#grid").igGridUpdating("option", "excelNavigationMode");
+
+				//Set
+				$("#grid").igGridUpdating("option", "excelNavigationMode", true);
+			 ]]></codeSamples>
     </option>
     <option name="horizontalMoveOnEnter" type="bool" defValue="false">
-      <description>Enables horizontal move to the right on Enter while editing a cell.<![CDATA[<br/>]]>			Value true: Pressing Enter will move the focus to the next edited cell on the right<![CDATA[<br/>]]>			Value false: Pressing Enter will move the focus to the next edited cell on the row below.</description>
+      <description>Determines if pressing Enter to navigate away from the currently edited cell should move the focus horizontally or vertically (default).</description>
       <codeSamples><![CDATA[ 
-       //Initialize
-      $("#grid").igGrid({
-	features: [
-        {
-		    name: "Updating",
-		    horizontalMoveOnEnter: true
-    	}
-    ]
-});
-            
-//Get
-var moveOnEnter = $("#grid").igGridUpdating("option", "horizontalMoveOnEnter");
-            
-//Set
-$("#grid").igGridUpdating("option", "horizontalMoveOnEnter", true);   
-      ]]></codeSamples>
+				//Initialize
+				$("#grid").igGrid({
+					features: [
+						{
+							name: "Updating",
+							horizontalMoveOnEnter: true
+						}
+					]
+				});
+
+				//Get
+				var moveOnEnter = $("#grid").igGridUpdating("option", "horizontalMoveOnEnter");
+
+				//Set
+				$("#grid").igGridUpdating("option", "horizontalMoveOnEnter", true);
+			 ]]></codeSamples>
     </option>
     <option name="inherit" type="bool" defValue="false">
-      <description>Enables/disables feature inheritance for the child layouts. NOTE: It only applies for igHierarchicalGrid.</description>
+      <description>Enables/disables feature inheritance for the child layouts in igHierarchicalGrid.</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="rowEditDialogOptions" type="object" defValue="{}">
-      <description>A list of options controlling the rendering behavior of the row edit dialog. If the edit mode is not 'dialog' these have no effect.</description>
+      <description>A list of options controlling the rendering behavior of the row edit dialog. If <![CDATA[<a href="ui.iggridupdating#options:editMode" target="_blank">editMode</a>]]> is not 'dialog' these have no effect.</description>
       <codeSamples><![CDATA[ 
-     <script id="dialogTemplate" type="text/html">
-        <table>
-          <colgroup>
-          <col></col>
-          <col></col>
-        </colgroup>
-        <tbody data-render-tmpl>
-        </tbody>
-       </table>
-     </script>
-       <script id="editorsTemplate" type="text/html">
-       <tr>
-       <td><strong>${headerText}</strong></td>
-       <td><input data-editor-for-${key}="true"/></td>
-       </tr>
-       </script>
-       <script>
-      //Initialize
-      $("#grid").igGrid({
-        features: [
-         {
-            name: "Updating",
-            rowEditDialogOptions: {
-                    width: "530px",
-                    height: "350px",
-                    dialogTemplateSelector: "#dialogTemplate",
-                    editorsTemplateSelector: "#editorsTemplate",
-                    showReadonlyEditors: false,
-            }
-         }
-        ]
-       });
-     </script>        
-//Get
-var roweditDialogOptions = $("#grid").igGridUpdating("option", "rowEditDialogOptions");
-            
-//Set
-$("#grid").igGridUpdating("option", "rowEditDialogOptions", rowEditorDialogOptions);   
-      
-      ]]></codeSamples>
+				<script id="dialogTemplate" type="text/html">
+					<table>
+						<colgroup>
+						<col></col>
+						<col></col>
+						</colgroup>
+						<tbody data-render-tmpl>
+						</tbody>
+					</table>
+				</script>
+				<script id="editorsTemplate" type="text/html">
+					<tr>
+						<td><strong>${headerText}</strong></td>
+						<td><input data-editor-for-${key}="true"/></td>
+					</tr>
+				</script>
+				<script>
+
+					//Initialize
+					$("#grid").igGrid({
+						features: [
+							{
+								name: "Updating",
+								rowEditDialogOptions: {
+									width: "530px",
+									height: "350px",
+									dialogTemplateSelector: "#dialogTemplate",
+									editorsTemplateSelector: "#editorsTemplate",
+									showReadonlyEditors: false,
+								}
+							}
+						]
+					});
+				</script>
+				//Get
+				var roweditDialogOptions = $("#grid").igGridUpdating("option", "rowEditDialogOptions");
+
+				//Set
+				$("#grid").igGridUpdating("option", "rowEditDialogOptions", rowEditorDialogOptions);
+			 ]]></codeSamples>
       <children>
         <option name="animationDuration" type="number" defValue="200">
           <description>Specifies the animation duration for the opening and closing operations.</description>
           <codeSamples><![CDATA[ 
-           <script id="dialogTemplate" type="text/html">
-        <table>
-          <colgroup>
-          <col></col>
-          <col></col>
-        </colgroup>
-        <tbody data-render-tmpl>
-        </tbody>
-       </table>
-     </script>
-       <script id="editorsTemplate" type="text/html">
-       <tr>
-       <td><strong>${headerText}</strong></td>
-       <td><input data-editor-for-${key}="true"/></td>
-       </tr>
-       </script>
-      //Initialize
-      $("#grid").igGrid({
-        features: [
-          {
-            name: "Updating",
-            rowEditDialogOptions: {
-                    animationDuration: 400,
-                    dialogTemplateSelector: "#dialogTemplate",
-                    editorsTemplateSelector: "#editorsTemplate"
-        }
-        }
-    ]
-});
-            
-//Get
-var animationDuration = $("#grid").igGridUpdating("option", "rowEditDialogOptions").animationDuration;
-            
-//Set
-$("#grid").igGridUpdating("option", "rowEditDialogOptions").animationDuration = 400;
-        ]]></codeSamples>
+					<script id="dialogTemplate" type="text/html">
+						<table>
+							<colgroup>
+								<col></col>
+								<col></col>
+							</colgroup>
+							<tbody data-render-tmpl>
+							</tbody>
+						</table>
+					</script>
+					<script id="editorsTemplate" type="text/html">
+						<tr>
+							<td><strong>${headerText}</strong></td>
+							<td><input data-editor-for-${key}="true"/></td>
+						</tr>
+					</script>
+
+					//Initialize
+					$("#grid").igGrid({
+						features: [
+							{
+								name: "Updating",
+								rowEditDialogOptions: {
+										animationDuration: 400,
+										dialogTemplateSelector: "#dialogTemplate",
+										editorsTemplateSelector: "#editorsTemplate"
+								}
+							}
+						]
+					});
+
+					//Get
+					var animationDuration = $("#grid").igGridUpdating("option", "rowEditDialogOptions").animationDuration;
+
+					//Set
+					$("#grid").igGridUpdating("option", "rowEditDialogOptions").animationDuration = 400;
+				 ]]></codeSamples>
         </option>
         <option name="captionLabel" type="string" defValue="null">
-          <description>Specifies the caption of the dialog. If not set $.ig.GridUpdating.locale.rowEditDialogCaptionLabel is used.</description>
+          <description>Specifies the caption of the dialog. If not set, $.ig.GridUpdating.locale.rowEditDialogCaptionLabel is used.</description>
           <codeSamples><![CDATA[ 
-     <script id="dialogTemplate" type="text/html">
-       <table>
-          <colgroup>
-            <col></col>
-            <col></col>
-          </colgroup>
-        <tbody data-render-tmpl>
-        </tbody>
-       </table>
-     </script>
-     <script id="editorsTemplate" type="text/html">
-       <tr>
-       <td><strong>${headerText}</strong></td>
-       <td><input data-editor-for-${key}="true"/></td>
-       </tr>
-     </script>
-      //Initialize
-      $("#grid").igGrid({
-        features: [
-          {
-            name: "Updating",
-            rowEditDialogOptions: {
-                    captionLabel: "CaptionLabel",
-                    dialogTemplateSelector: "#dialogTemplate",
-                    editorsTemplateSelector: "#editorsTemplate"
-        }
-        }
-    ]
-});
-            
-//Get
-var captionLabel = $("#grid").igGridUpdating("option", "rowEditDialogOptions").captionLabel;
-            
-//Set
-$("#grid").igGridUpdating("option", "rowEditDialogOptions").captionLabel = "New Caption Label";
-          ]]></codeSamples>
+					<script id="dialogTemplate" type="text/html">
+						<table>
+							<colgroup>
+								<col></col>
+								<col></col>
+							</colgroup>
+							<tbody data-render-tmpl>
+							</tbody>
+						</table>
+					</script>
+					<script id="editorsTemplate" type="text/html">
+						<tr>
+							<td><strong>${headerText}</strong></td>
+							<td><input data-editor-for-${key}="true"/></td>
+						</tr>
+					</script>
+					//Initialize
+
+					$("#grid").igGrid({
+						features: [
+							{
+								name: "Updating",
+								rowEditDialogOptions: {
+										captionLabel: "CaptionLabel",
+										dialogTemplateSelector: "#dialogTemplate",
+										editorsTemplateSelector: "#editorsTemplate"
+								}
+							}
+						]
+					});
+
+					//Get
+					var captionLabel = $("#grid").igGridUpdating("option", "rowEditDialogOptions").captionLabel;
+
+					//Set
+					$("#grid").igGridUpdating("option", "rowEditDialogOptions").captionLabel = "New Caption Label";
+				 ]]></codeSamples>
         </option>
         <option name="containment" type="enumeration" defValue="owner">
           <choices>
@@ -854,1345 +868,1348 @@ $("#grid").igGridUpdating("option", "rowEditDialogOptions").captionLabel = "New 
           </choices>
           <description>Controls the containment of the dialog's drag operation.</description>
           <codeSamples><![CDATA[ 
-      <script id="dialogTemplate" type="text/html">
-       <table>
-          <colgroup>
-            <col></col>
-            <col></col>
-          </colgroup>
-        <tbody data-render-tmpl>
-        </tbody>
-       </table>
-     </script>
-     <script id="editorsTemplate" type="text/html">
-       <tr>
-       <td><strong>${headerText}</strong></td>
-       <td><input data-editor-for-${key}="true"/></td>
-       </tr>
-     </script>
-//Initialize
-$("#grid").igGrid({
-    features: [
-          {
-            name: "Updating",
-            rowEditDialogOptions: {
-                    containment: "window",
-                    dialogTemplateSelector: "#dialogTemplate",
-                    editorsTemplateSelector: "#editorsTemplate"
-        }
-        }
-    ]
-});
-            
-//Get
-var captionLabel = $("#grid").igGridUpdating("option", "rowEditDialogOptions").containment;
-            
-//Set
-$("#grid").igGridUpdating("option", "rowEditDialogOptions").containment = "window";
-          ]]></codeSamples>
+					<script id="dialogTemplate" type="text/html">
+						<table>
+							<colgroup>
+								<col></col>
+								<col></col>
+							</colgroup>
+							<tbody data-render-tmpl>
+							</tbody>
+						</table>
+					</script>
+					<script id="editorsTemplate" type="text/html">
+						<tr>
+							<td><strong>${headerText}</strong></td>
+							<td><input data-editor-for-${key}="true"/></td>
+						</tr>
+					</script>
+					//Initialize
+					$("#grid").igGrid({
+						features: [
+							{
+								name: "Updating",
+								rowEditDialogOptions: {
+									containment: "window",
+									dialogTemplateSelector: "#dialogTemplate",
+									editorsTemplateSelector: "#editorsTemplate"
+								}
+							}
+						]
+					});
+					//Get
+					var captionLabel = $("#grid").igGridUpdating("option", "rowEditDialogOptions").containment;
+					//Set
+					$("#grid").igGridUpdating("option", "rowEditDialogOptions").containment = "window";
+				 ]]></codeSamples>
         </option>
         <option name="dialogTemplate" type="enumeration" defValue="null">
           <choices>
           </choices>
-          <description>Specifies a template to be rendered against the currently edited record (or up-to-date key-value pairs in the case of not yet					created records). It may contain an element decorated with the 'data-render-tmpl' attribute to specify where the control should render the					editors template specified in the editorsTemplate option. For custom dialogs, the elements can be decorated with 'data-editor-for-&amp;lt;columnKey&amp;gt;'					attributes where columnKey is the key of the column that editor or input will be used to edit.					If both dialogTemplate and dialogTemplateSelector are specified, dialogTemplateSelector will be used.					The default template is '&amp;lt;table&amp;gt;&amp;lt;colgroup&amp;gt;&amp;lt;col&amp;gt;&amp;lt;/col&amp;gt;&amp;lt;col&amp;gt;&amp;lt;/col&amp;gt;&amp;lt;/colgroup&amp;gt;&amp;lt;tbody data-render-tmpl&amp;gt;&amp;lt;/tbody&amp;gt;&amp;lt;/table&amp;gt;'.</description>
+          <description>Specifies a template to be rendered against the currently edited record (or up-to-date key-value pairs in the case of not yet created records). It may contain an element decorated with the 'data-render-tmpl' attribute to specify where the control should render the editors template specified in the <![CDATA[<a href="ui.iggridupdating#options:rowEditDialogOptions.editorsTemplate" target="_blank">editorsTemplate</a>]]> option. For custom dialogs, the elements can be decorated with 'data-editor-for-&amp;lt;columnKey&amp;gt;' attributes where columnKey is the key of the column that editor or input will be used to edit. If both dialogTemplate and <![CDATA[<a href="ui.iggridupdating#options:rowEditDialogOptions.dialogTemplateSelector" target="_blank">dialogTemplateSelector</a>]]> are specified, dialogTemplateSelector will be used.				The default template is '&amp;lt;table&amp;gt;&amp;lt;colgroup&amp;gt;&amp;lt;col&amp;gt;&amp;lt;/col&amp;gt;&amp;lt;col&amp;gt;&amp;lt;/col&amp;gt;&amp;lt;/colgroup&amp;gt;&amp;lt;tbody data-render-tmpl&amp;gt;&amp;lt;/tbody&amp;gt;&amp;lt;/table&amp;gt;'.</description>
           <codeSamples><![CDATA[ 
-     <script id="editorsTemplate" type="text/html">
-       <tr>
-       <td><strong>${headerText}</strong></td>
-       <td><input data-editor-for-${key}="true"/></td>
-       </tr>
-     </script>
-      //Initialize
-      $("#grid").igGrid({
-        features: [
-          {
-            name: "Updating",
-            rowEditDialogOptions: {
-                    editorsColumnWidth: 100,
-                    dialogTemplate: "<table><colgroup><col></col><col></col></colgroup><tbody data-render-tmpl></tbody></table>" ,
-                    editorsTemplateSelector: "#editorsTemplate"
-        }
-        }
-    ]
-});
-//Get
-var dialogTemplate = $("#grid").igGridUpdating("option", "rowEditDialogOptions").dialogTemplate;
-            
-//Set
-$("#grid").igGridUpdating("option", "rowEditDialogOptions").dialogTemplate = "<table><colgroup><col></col><col></col></colgroup><tbody data-render-tmpl></tbody></table>";
-          ]]></codeSamples>
+					<script id="editorsTemplate" type="text/html">
+						<tr>
+							<td><strong>${headerText}</strong></td>
+							<td><input data-editor-for-${key}="true"/></td>
+						</tr>
+					</script>
+					//Initialize
+					$("#grid").igGrid({
+						features: [
+							{
+								name: "Updating",
+								rowEditDialogOptions: {
+										editorsColumnWidth: 100,
+										dialogTemplate: "<table><colgroup><col></col><col></col></colgroup><tbody data-render-tmpl></tbody></table>" ,
+										editorsTemplateSelector: "#editorsTemplate"
+								}
+							}
+						]
+					});
+					//Get
+					var dialogTemplate = $("#grid").igGridUpdating("option", "rowEditDialogOptions").dialogTemplate;
+					//Set
+					$("#grid").igGridUpdating("option", "rowEditDialogOptions").dialogTemplate = "<table><colgroup><col></col><col></col></colgroup><tbody data-render-tmpl></tbody></table>";
+				 ]]></codeSamples>
         </option>
         <option name="dialogTemplateSelector" type="enumeration" defValue="null">
           <choices>
           </choices>
-          <description>Specifies a selector to a template rendered against the currently edited record (or up-to-date key-value pairs in the case of not yet					created records). It may contain an element decorated with the 'data-render-tmpl' attribute to specify where the control should render the					editors template specified in the editorsTemplate option. For custom dialogs, the elements can be decorated with 'data-editor-for-&amp;lt;columnKey&amp;gt;'					attributes where columnKey is the key of the column that editor or input will be used to edit.					If both editorsTemplate and editorsTemplateSelector are specified, editorsTemplateSelector will be used.					The default template is '&amp;lt;table&amp;gt;&amp;lt;colgroup&amp;gt;&amp;lt;col&amp;gt;&amp;lt;/col&amp;gt;&amp;lt;col&amp;gt;&amp;lt;/col&amp;gt;&amp;lt;/colgroup&amp;gt;&amp;lt;tbody data-render-tmpl&amp;gt;&amp;lt;/tbody&amp;gt;&amp;lt;/table&amp;gt;'.</description>
+          <description>Specifies a selector to a template rendered against the currently edited record (or up-to-date key-value pairs in the case of not yet created records). It may contain an element decorated with the 'data-render-tmpl' attribute to specify where the control should render the editors template specified in the <![CDATA[<a href="ui.iggridupdating#options:rowEditDialogOptions.editorsTemplate" target="_blank">editorsTemplate</a>]]> option. For custom dialogs, the elements can be decorated with 'data-editor-for-&amp;lt;columnKey&amp;gt;' attributes where columnKey is the key of the column that editor or input will be used to edit. If both <![CDATA[<a href="ui.iggridupdating#options:rowEditDialogOptions.dialogTemplate" target="_blank">dialogTemplate</a>]]> and dialogTemplateSelector are specified, dialogTemplateSelector will be used.				The default template is '&amp;lt;table&amp;gt;&amp;lt;colgroup&amp;gt;&amp;lt;col&amp;gt;&amp;lt;/col&amp;gt;&amp;lt;col&amp;gt;&amp;lt;/col&amp;gt;&amp;lt;/colgroup&amp;gt;&amp;lt;tbody data-render-tmpl&amp;gt;&amp;lt;/tbody&amp;gt;&amp;lt;/table&amp;gt;'.</description>
           <codeSamples><![CDATA[ 
-     <script id="dialogTemplate" type="text/html">
-       <table>
-          <colgroup>
-            <col></col>
-            <col></col>
-          </colgroup>
-        <tbody data-render-tmpl>
-        </tbody>
-       </table>
-     </script>
-     <script id="editorsTemplate" type="text/html">
-       <tr>
-       <td><strong>${headerText}</strong></td>
-       <td><input data-editor-for-${key}="true"/></td>
-       </tr>
-     </script>
-      //Initialize
-      $("#grid").igGrid({
-        features: [
-          {
-            name: "Updating",
-            rowEditDialogOptions: {
-                    dialogTemplateSelector: "#dialogTemplate",
-                    editorsTemplateSelector: "#editorsTemplate"
-        }
-        }
-    ]
-});
-//Get
-var dialogTemplateSelector = $("#grid").igGridUpdating("option", "rowEditDialogOptions").dialogTemplateSelector;
-            
-//Set
-$("#grid").igGridUpdating("option", "rowEditDialogOptions").dialogTemplateSelector = "#yourSelector";
-          ]]></codeSamples>
+						<script id="dialogTemplate" type="text/html">
+							<table>
+								<colgroup>
+									<col></col>
+									<col></col>
+								</colgroup>
+								<tbody data-render-tmpl>
+								</tbody>
+							</table>
+						</script>
+						<script id="editorsTemplate" type="text/html">
+							<tr>
+								<td><strong>${headerText}</strong></td>
+								<td><input data-editor-for-${key}="true"/></td>
+							</tr>
+						</script>
+						//Initialize
+						$("#grid").igGrid({
+							features: [
+								{
+									name: "Updating",
+									rowEditDialogOptions: {
+											dialogTemplateSelector: "#dialogTemplate",
+											editorsTemplateSelector: "#editorsTemplate"
+									}
+								}
+							]
+						});
+						//Get
+						var dialogTemplateSelector = $("#grid").igGridUpdating("option", "rowEditDialogOptions").dialogTemplateSelector;
+						//Set
+						$("#grid").igGridUpdating("option", "rowEditDialogOptions").dialogTemplateSelector = "#yourSelector";
+					 ]]></codeSamples>
         </option>
         <option name="editorsColumnWidth" type="enumeration" defValue="null">
           <choices>
-            <type name="string">
+            <choice name="string" type="string">
               <description>The width of the column in pixels (100px) or percents (20%).</description>
-            </type>
-            <type name="number">
+            </choice>
+            <choice name="number" type="number">
               <description>The width of the column as a number (100) in pixels.</description>
-            </type>
+            </choice>
             <choice name="null" type="object">
-              <description>
-              </description>
+              <description>The width of the column will be left empty for the browser to size automatically.</description>
             </choice>
           </choices>
           <description>Controls the width of the column containing the editors in the default row edit dialog.</description>
           <codeSamples><![CDATA[ 
-     <script id="dialogTemplate" type="text/html">
-       <table>
-          <colgroup>
-            <col></col>
-            <col></col>
-          </colgroup>
-        <tbody data-render-tmpl>
-        </tbody>
-       </table>
-     </script>
-     <script id="editorsTemplate" type="text/html">
-       <tr>
-       <td><strong>${headerText}</strong></td>
-       <td><input data-editor-for-${key}="true"/></td>
-       </tr>
-     </script>
-      //Initialize
-      $("#grid").igGrid({
-        features: [
-          {
-            name: "Updating",
-            rowEditDialogOptions: {
-                    editorsColumnWidth: 100,
-                    dialogTemplateSelector: "#dialogTemplate",
-                    editorsTemplateSelector: "#editorsTemplate",
-        }
-        }
-    ]
-});
-//Get
-var dialogTemplateSelector = $("#grid").igGridUpdating("option", "rowEditDialogOptions").editorsColumnWidth;
-            
-//Set
-$("#grid").igGridUpdating("option", "rowEditDialogOptions").editorsColumnWidth = 100;
-          ]]></codeSamples>
+					<script id="dialogTemplate" type="text/html">
+						<table>
+							<colgroup>
+								<col></col>
+								<col></col>
+							</colgroup>
+							<tbody data-render-tmpl>
+							</tbody>
+						</table>
+					</script>
+					<script id="editorsTemplate" type="text/html">
+						<tr>
+							<td><strong>${headerText}</strong></td>
+							<td><input data-editor-for-${key}="true"/></td>
+						</tr>
+					</script>
+					//Initialize
+					$("#grid").igGrid({
+						features: [
+							{
+								name: "Updating",
+								rowEditDialogOptions: {
+										editorsColumnWidth: 100,
+										dialogTemplateSelector: "#dialogTemplate",
+										editorsTemplateSelector: "#editorsTemplate",
+								}
+							}
+						]
+					});
+					//Get
+					var dialogTemplateSelector = $("#grid").igGridUpdating("option", "rowEditDialogOptions").editorsColumnWidth;
+					//Set
+					$("#grid").igGridUpdating("option", "rowEditDialogOptions").editorsColumnWidth = 100;
+				 ]]></codeSamples>
         </option>
         <option name="editorsTemplate" type="string" defValue="null">
-          <description>Specifies a template to be executed for each column in the grid's column collection (or just the read-write columns if<![CDATA[<br/>]]>					showReadonlyEditors is false). Decorate the element to be used as an editor with 'data-editor-for-${key}'. The ${key} template tag should<![CDATA[<br/>]]>					be replaced with the chosen templating engine's syntax for rendering values. If any editors for columns are specified in the dialog markup<![CDATA[<br/>]]>					they will be exluded from the data the template will be rendered for.<![CDATA[<br/>]]>					This property is ignored if the dialog template does not include an element with the 'data-render-tmpl' attribute.<![CDATA[<br/>]]>					If both editorsTemplate and editorsTemplateSelector are specified, editorsTemplateSelector will be used.<![CDATA[<br/>]]>					The default template is "&amp;lt;tr&amp;gt;&amp;lt;td&amp;gt;${headerText}&amp;lt;/td&amp;gt;&amp;lt;td&amp;gt;&amp;lt;input data-editor-for-${key} /&amp;gt;&amp;lt;/td&amp;gt;&amp;lt;/tr&amp;gt;".</description>
+          <description>Specifies a template to be executed for each column in the grid's column collection (or just the read-write columns if <![CDATA[<a href="ui.iggridupdating#options:rowEditDialogOptions.showReadonlyEditors" target="_blank">showReadonlyEditors</a>]]> is false). Decorate the element to be used as an editor with 'data-editor-for-${key}'. The ${key} template tag should be replaced with the chosen templating engine's syntax for rendering values. If any editors for columns are specified in the dialog markup they will be exluded from the data the template will be rendered for. This property is ignored if <![CDATA[<a href="ui.iggridupdating#options:rowEditDialogOptions.dialogTemplate" target="_blank">dialogTemplate</a>]]> does not include an element with the 'data-render-tmpl' attribute. If both editorsTemplate and <![CDATA[<a href="ui.iggridupdating#options:rowEditDialogOptions.editorsTemplateSelector" target="_blank">editorsTemplateSelector</a>]]> are specified, editorsTemplateSelector will be used.<![CDATA[<br/>]]>				The default template is '&amp;lt;tr&amp;gt;&amp;lt;td&amp;gt;${headerText}&amp;lt;/td&amp;gt;&amp;lt;td&amp;gt;&amp;lt;input data-editor-for-${key} /&amp;gt;&amp;lt;/td&amp;gt;&amp;lt;/tr&amp;gt;'.</description>
           <codeSamples><![CDATA[ 
-     <script id="dialogTemplate" type="text/html">
-       <table>
-          <colgroup>
-            <col></col>
-            <col></col>
-          </colgroup>
-        <tbody data-render-tmpl>
-        </tbody>
-       </table>
-     </script>
-       //Initialize
-      $("#grid").igGrid({
-        features: [
-          {
-            name: "Updating",
-            rowEditDialogOptions: {
-                    editorsColumnWidth: 100,
-                    dialogTemplateSelector: "#dialogTemplate",
-                    editorsTemplate: "<tr><td>${headerText}</td><td><input data-editor /></td></tr>"
-        }
-        }
-    ]
-});
-//Get
-var editorsTemplate = $("#grid").igGridUpdating("option", "rowEditDialogOptions").editorsTemplate;
-            
-//Set
-$("#grid").igGridUpdating("option", "rowEditDialogOptions").editorsTemplate = "<tr><td>${headerText}</td><td><input data-editor /></td></tr>";
-          ]]></codeSamples>
+					<script id="dialogTemplate" type="text/html">
+						<table>
+							<colgroup>
+								<col></col>
+								<col></col>
+							</colgroup>
+							<tbody data-render-tmpl>
+							</tbody>
+						</table>
+					</script>
+
+					//Initialize
+					$("#grid").igGrid({
+						features: [
+							{
+								name: "Updating",
+								rowEditDialogOptions: {
+										editorsColumnWidth: 100,
+										dialogTemplateSelector: "#dialogTemplate",
+										editorsTemplate: "<tr><td>${headerText}</td><td><input data-editor /></td></tr>"
+								}
+							}
+						]
+					});
+
+					//Get
+					var editorsTemplate = $("#grid").igGridUpdating("option", "rowEditDialogOptions").editorsTemplate;
+
+					//Set
+					$("#grid").igGridUpdating("option", "rowEditDialogOptions").editorsTemplate = "<tr><td>${headerText}</td><td><input data-editor /></td></tr>";
+				 ]]></codeSamples>
         </option>
         <option name="editorsTemplateSelector" type="string" defValue="null">
-          <description>Specifies a selector to a template to be executed for each column in the grid's column collection.<![CDATA[<br/>]]>					Decorate the element to be used as an editor with 'data-editor-for-${key}'.<![CDATA[<br/>]]>					The ${key} template tag should be replaced with the chosen templating engine's syntax for rendering values. If any editors for columns are<![CDATA[<br/>]]>					specified in the dialog markup they will be exluded from the data the template will be rendered for.<![CDATA[<br/>]]>					This property is ignored if the dialog markup does not include an element with the 'data-render-tmpl' attribute.<![CDATA[<br/>]]>					If both editorsTemplate and editorsTemplateSelector are specified, editorsTemplateSelector will be used.<![CDATA[<br/>]]>					The default template is "&amp;lt;tr&amp;gt;&amp;lt;td&amp;gt;${headerText}&amp;lt;/td&amp;gt;&amp;lt;td&amp;gt;&amp;lt;input data-editor-for-${key} /&amp;gt;&amp;lt;/td&amp;gt;&amp;lt;/tr&amp;gt;".</description>
+          <description>Specifies a selector to a template to be executed for each column in the grid's column collection (or just the read-write columns if <![CDATA[<a href="ui.iggridupdating#options:rowEditDialogOptions.showReadonlyEditors" target="_blank">showReadonlyEditors</a>]]> is false). Decorate the element to be used as an editor with 'data-editor-for-${key}'. The ${key} template tag should be replaced with the chosen templating engine's syntax for rendering values. If any editors for columns are specified in the dialog markup they will be exluded from the data the template will be rendered for. This property is ignored if <![CDATA[<a href="ui.iggridupdating#options:rowEditDialogOptions.dialogTemplate" target="_blank">dialogTemplate</a>]]> does not include an element with the 'data-render-tmpl' attribute. If both <![CDATA[<a href="ui.iggridupdating#options:rowEditDialogOptions.editorsTemplate" target="_blank">editorsTemplate</a>]]> and editorsTemplateSelector are specified, editorsTemplateSelector will be used.<![CDATA[<br/>]]>				The default template is '&amp;lt;tr&amp;gt;&amp;lt;td&amp;gt;${headerText}&amp;lt;/td&amp;gt;&amp;lt;td&amp;gt;&amp;lt;input data-editor-for-${key} /&amp;gt;&amp;lt;/td&amp;gt;&amp;lt;/tr&amp;gt;'.</description>
           <codeSamples><![CDATA[ 
-     <script id="dialogTemplate" type="text/html">
-       <table>
-          <colgroup>
-            <col></col>
-            <col></col>
-          </colgroup>
-        <tbody data-render-tmpl>
-        </tbody>
-       </table>
-     </script>
-     <script id="editorsTemplate" type="text/html">
-       <tr>
-       <td><strong>${headerText}</strong></td>
-       <td><input data-editor-for-${key}="true"/></td>
-       </tr>
-     </script>
-      //Initialize
-      $("#grid").igGrid({
-        features: [
-          {
-            name: "Updating",
-            rowEditDialogOptions: {
-                    dialogTemplateSelector: "#dialogTemplate",
-                    editorsTemplateSelector: "#editorsTemplate"
-        }
-        }
-    ]
-});
-//Get
-var editorsTemplateSelector = $("#grid").igGridUpdating("option", "rowEditDialogOptions").editorsTemplateSelector;
-            
-//Set
-$("#grid").igGridUpdating("option", "rowEditDialogOptions").editorsTemplateSelector = "#yourSelector";
-          ]]></codeSamples>
+					<script id="dialogTemplate" type="text/html">
+						<table>
+							<colgroup>
+								<col></col>
+								<col></col>
+							</colgroup>
+							<tbody data-render-tmpl>
+							</tbody>
+						</table>
+					</script>
+					<script id="editorsTemplate" type="text/html">
+						<tr>
+							<td><strong>${headerText}</strong></td>
+							<td><input data-editor-for-${key}="true"/></td>
+						</tr>
+					</script>
+
+					//Initialize
+					$("#grid").igGrid({
+						features: [
+							{
+								name: "Updating",
+								rowEditDialogOptions: {
+										dialogTemplateSelector: "#dialogTemplate",
+										editorsTemplateSelector: "#editorsTemplate"
+								}
+							}
+						]
+					});
+
+					//Get
+					var editorsTemplateSelector = $("#grid").igGridUpdating("option", "rowEditDialogOptions").editorsTemplateSelector;
+
+					//Set
+					$("#grid").igGridUpdating("option", "rowEditDialogOptions").editorsTemplateSelector = "#yourSelector";
+				 ]]></codeSamples>
         </option>
         <option name="height" type="enumeration" defValue="350px">
           <choices>
-            <type name="string">
+            <choice name="string" type="string">
               <description>The dialog window height in pixels (350px).</description>
-            </type>
-            <type name="number">
+            </choice>
+            <choice name="number" type="number">
               <description>The dialog window height as a number (350).</description>
-            </type>
+            </choice>
           </choices>
           <description>Controls the default row edit dialog height.</description>
           <codeSamples><![CDATA[ 
-     <script id="dialogTemplate" type="text/html">
-       <table>
-          <colgroup>
-            <col></col>
-            <col></col>
-          </colgroup>
-        <tbody data-render-tmpl>
-        </tbody>
-       </table>
-     </script>
-     <script id="editorsTemplate" type="text/html">
-       <tr>
-       <td><strong>${headerText}</strong></td>
-       <td><input data-editor-for-${key}="true"/></td>
-       </tr>
-     </script>
-      //Initialize
-      $("#grid").igGrid({
-        features: [
-          {
-            name: "Updating",
-            rowEditDialogOptions: {
-                    height: "350px",
-                    dialogTemplateSelector: "#dialogTemplate",
-                    editorsTemplateSelector: "#editorsTemplate"
-        }
-        }
-    ]
-});
-//Get
-var height = $("#grid").igGridUpdating("option", "rowEditDialogOptions").height;
-            
-//Set
-$("#grid").igGridUpdating("option", "rowEditDialogOptions").height = "350px";
-          ]]></codeSamples>
+					<script id="dialogTemplate" type="text/html">
+						<table>
+							<colgroup>
+								<col></col>
+								<col></col>
+							</colgroup>
+							<tbody data-render-tmpl>
+							</tbody>
+						</table>
+					</script>
+					<script id="editorsTemplate" type="text/html">
+						<tr>
+							<td><strong>${headerText}</strong></td>
+							<td><input data-editor-for-${key}="true"/></td>
+						</tr>
+					</script>
+					//Initialize
+					$("#grid").igGrid({
+						features: [
+							{
+								name: "Updating",
+								rowEditDialogOptions: {
+									height: "350px",
+									dialogTemplateSelector: "#dialogTemplate",
+									editorsTemplateSelector: "#editorsTemplate"
+								}
+							}
+						]
+					});
+					//Get
+					var height = $("#grid").igGridUpdating("option", "rowEditDialogOptions").height;
+					//Set
+					$("#grid").igGridUpdating("option", "rowEditDialogOptions").height = "350px";
+				 ]]></codeSamples>
         </option>
         <option name="namesColumnWidth" type="enumeration" defValue="150px">
           <choices>
-            <type name="string">
+            <choice name="string" type="string">
               <description>The width of the column in pixels (100px) or percents (20%).</description>
-            </type>
-            <type name="number">
+            </choice>
+            <choice name="number" type="number">
               <description>The width of the column as a number (100) in pixels.</description>
-            </type>
+            </choice>
             <choice name="null" type="object">
-              <description>
-              </description>
+              <description>The width of the column will be left empty for the browser to size automatically.</description>
             </choice>
           </choices>
           <description>Controls the width of the column containing the column names in the default row edit dialog.</description>
           <codeSamples><![CDATA[ 
-     <script id="dialogTemplate" type="text/html">
-       <table>
-          <colgroup>
-            <col></col>
-            <col></col>
-          </colgroup>
-        <tbody data-render-tmpl>
-        </tbody>
-       </table>
-     </script>
-     <script id="editorsTemplate" type="text/html">
-       <tr>
-       <td><strong>${headerText}</strong></td>
-       <td><input data-editor-for-${key}="true"/></td>
-       </tr>
-     </script>
-      //Initialize
-      $("#grid").igGrid({
-        features: [
-          {
-            name: "Updating",
-            rowEditDialogOptions: {
-                    namesColumnWidth: "100px",
-                    dialogTemplateSelector: "#dialogTemplate",
-                    editorsTemplateSelector: "#editorsTemplate"
-        }
-        }
-    ]
-});
-//Get
-var namesColumnWidth = $("#grid").igGridUpdating("option", "rowEditDialogOptions").namesColumnWidth;
-            
-//Set
-$("#grid").igGridUpdating("option", "rowEditDialogOptions").namesColumnWidth = "100px";
-          ]]></codeSamples>
+					<script id="dialogTemplate" type="text/html">
+						<table>
+							<colgroup>
+								<col></col>
+								<col></col>
+							</colgroup>
+							<tbody data-render-tmpl>
+							</tbody>
+						</table>
+					</script>
+					<script id="editorsTemplate" type="text/html">
+						<tr>
+							<td><strong>${headerText}</strong></td>
+							<td><input data-editor-for-${key}="true"/></td>
+						</tr>
+					</script>
+					//Initialize
+					$("#grid").igGrid({
+						features: [
+							{
+								name: "Updating",
+								rowEditDialogOptions: {
+									namesColumnWidth: "100px",
+									dialogTemplateSelector: "#dialogTemplate",
+									editorsTemplateSelector: "#editorsTemplate"
+								}
+							}
+						]
+					});
+					//Get
+					var namesColumnWidth = $("#grid").igGridUpdating("option", "rowEditDialogOptions").namesColumnWidth;
+					//Set
+					$("#grid").igGridUpdating("option", "rowEditDialogOptions").namesColumnWidth = "100px";
+				 ]]></codeSamples>
         </option>
         <option name="showDoneCancelButtons" type="bool" defValue="true">
-          <description>Controls the visibility of the done and cancel buttons for the dialog.<![CDATA[<br/>]]>					If disabled the end-user will be able to stop editing only with the ENTER and ESC keys.</description>
+          <description>Controls the visibility of the done and cancel buttons for the dialog.<![CDATA[<br/>]]>					If disabled the end-user will be able to stop editing only with the Enter and Esc keys.</description>
           <codeSamples><![CDATA[ 
-     <script id="dialogTemplate" type="text/html">
-       <table>
-          <colgroup>
-            <col></col>
-            <col></col>
-          </colgroup>
-        <tbody data-render-tmpl>
-        </tbody>
-       </table>
-     </script>
-     <script id="editorsTemplate" type="text/html">
-       <tr>
-       <td><strong>${headerText}</strong></td>
-       <td><input data-editor-for-${key}="true"/></td>
-       </tr>
-     </script>
-      //Initialize
-      $("#grid").igGrid({
-        features: [
-          {
-            name: "Updating",
-            rowEditDialogOptions: {
-                    showDoneCancelButtons: false,
-                    dialogTemplateSelector: "#dialogTemplate",
-                    editorsTemplateSelector: "#editorsTemplate"
-        }
-        }
-    ]
-});
-            
-//Get
-var showDoneCancelButtons = $("#grid").igGridUpdating("option", "rowEditDialogOptions").showDoneCancelButtons;
-            
-//Set
-$("#grid").igGridUpdating("option", "rowEditDialogOptions").showDoneCancelButtons = false;   
-          ]]></codeSamples>
+					<script id="dialogTemplate" type="text/html">
+						<table>
+							<colgroup>
+								<col></col>
+								<col></col>
+							</colgroup>
+							<tbody data-render-tmpl>
+							</tbody>
+						</table>
+					</script>
+					<script id="editorsTemplate" type="text/html">
+						<tr>
+							<td><strong>${headerText}</strong></td>
+							<td><input data-editor-for-${key}="true"/></td>
+						</tr>
+					</script>
+
+					//Initialize
+					$("#grid").igGrid({
+						features: [
+							{
+								name: "Updating",
+								rowEditDialogOptions: {
+									showDoneCancelButtons: false,
+									dialogTemplateSelector: "#dialogTemplate",
+									editorsTemplateSelector: "#editorsTemplate"
+								}
+							}
+						]
+					});
+
+					//Get
+					var showDoneCancelButtons = $("#grid").igGridUpdating("option", "rowEditDialogOptions").showDoneCancelButtons;
+
+					//Set
+					$("#grid").igGridUpdating("option", "rowEditDialogOptions").showDoneCancelButtons = false;
+				 ]]></codeSamples>
         </option>
         <option name="showEditorsForHiddenColumns" type="bool" defValue="false">
           <description>Controls if editors should be rendered for hidden columns.</description>
-          <codeSamples><![CDATA[
-     <script id="dialogTemplate" type="text/html">
-       <table>
-          <colgroup>
-            <col></col>
-            <col></col>
-          </colgroup>
-        <tbody data-render-tmpl>
-        </tbody>
-       </table>
-     </script>
-     <script id="editorsTemplate" type="text/html">
-       <tr>
-       <td><strong>${headerText}</strong></td>
-       <td><input data-editor-for-${key}="true"/></td>
-       </tr>
-     </script>
-      //Initialize
-      $("#grid").igGrid({
-        features: [
-          {
-            name: "Updating",
-            rowEditDialogOptions: {
-                    dialogTemplateSelector: "#dialogTemplate",
-                    editorsTemplateSelector: "#editorsTemplate",
-                    showEditorsForHiddenColumns: false
-        }
-        }
-    ]
-});
-            
-//Get
-var showEditorsForHiddenColumns = $("#grid").igGridUpdating("option", "rowEditDialogOptions").showEditorsForHiddenColumns;
-            
-//Set
-$("#grid").igGridUpdating("option", "rowEditDialogOptions").showEditorsForHiddenColumns = true;   
-]]></codeSamples>
+          <codeSamples><![CDATA[ 
+					<script id="dialogTemplate" type="text/html">
+						<table>
+							<colgroup>
+								<col></col>
+								<col></col>
+							</colgroup>
+							<tbody data-render-tmpl>
+							</tbody>
+						</table>
+					</script>
+					<script id="editorsTemplate" type="text/html">
+						<tr>
+							<td><strong>${headerText}</strong></td>
+							<td><input data-editor-for-${key}="true"/></td>
+						</tr>
+					</script>
+
+					//Initialize
+					$("#grid").igGrid({
+						features: [
+							{
+								name: "Updating",
+								rowEditDialogOptions: {
+									dialogTemplateSelector: "#dialogTemplate",
+									editorsTemplateSelector: "#editorsTemplate",
+									showEditorsForHiddenColumns: false
+								}
+							}
+						]
+					});
+
+					//Get
+					var showEditorsForHiddenColumns = $("#grid").igGridUpdating("option", "rowEditDialogOptions").showEditorsForHiddenColumns;
+
+					//Set
+					$("#grid").igGridUpdating("option", "rowEditDialogOptions").showEditorsForHiddenColumns = true;
+				 ]]></codeSamples>
         </option>
         <option name="showReadonlyEditors" type="bool" defValue="true">
           <description>Controls if editors should be rendered for read-only columns. If rendered, these editors will be disabled.</description>
           <codeSamples><![CDATA[ 
-     <script id="dialogTemplate" type="text/html">
-       <table>
-          <colgroup>
-            <col></col>
-            <col></col>
-          </colgroup>
-        <tbody data-render-tmpl>
-        </tbody>
-       </table>
-     </script>
-     <script id="editorsTemplate" type="text/html">
-       <tr>
-       <td><strong>${headerText}</strong></td>
-       <td><input data-editor-for-${key}="true"/></td>
-       </tr>
-     </script>
-      //Initialize
-      $("#grid").igGrid({
-        features: [
-          {
-            name: "Updating",
-            rowEditDialogOptions: {
-                    dialogTemplateSelector: "#dialogTemplate",
-                    editorsTemplateSelector: "#editorsTemplate",
-                    showReadonlyEditors: false
-        }
-        }
-    ]
-});
-            
-//Get
-var showReadonlyEditors = $("#grid").igGridUpdating("option", "rowEditDialogOptions").showReadonlyEditors;
-            
-//Set
-$("#grid").igGridUpdating("option", "rowEditDialogOptions").showReadonlyEditors = false;   
-          ]]></codeSamples>
+					<script id="dialogTemplate" type="text/html">
+						<table>
+							<colgroup>
+								<col></col>
+								<col></col>
+							</colgroup>
+							<tbody data-render-tmpl>
+							</tbody>
+						</table>
+					</script>
+					<script id="editorsTemplate" type="text/html">
+						<tr>
+							<td><strong>${headerText}</strong></td>
+							<td><input data-editor-for-${key}="true"/></td>
+						</tr>
+					</script>
+
+					//Initialize
+					$("#grid").igGrid({
+						features: [
+							{
+								name: "Updating",
+								rowEditDialogOptions: {
+										dialogTemplateSelector: "#dialogTemplate",
+										editorsTemplateSelector: "#editorsTemplate",
+										showReadonlyEditors: false
+								}
+							}
+						]
+					});
+
+					//Get
+					var showReadonlyEditors = $("#grid").igGridUpdating("option", "rowEditDialogOptions").showReadonlyEditors;
+
+					//Set
+					$("#grid").igGridUpdating("option", "rowEditDialogOptions").showReadonlyEditors = false;
+				 ]]></codeSamples>
         </option>
-        <option name="width" type="enumeration" defValue="370px">
+        <option name="width" type="enumeration" defValue="400px">
           <choices>
-            <type name="string">
-              <description>The dialog window width in pixels (370px).</description>
-            </type>
-            <type name="number">
-              <description>The dialog window width as a number (370).</description>
-            </type>
+            <choice name="string" type="string">
+              <description>The dialog window width in pixels (400px).</description>
+            </choice>
+            <choice name="number" type="number">
+              <description>The dialog window width as a number (400).</description>
+            </choice>
           </choices>
           <description>Controls the default row edit dialog width.</description>
           <codeSamples><![CDATA[ 
-     <script id="dialogTemplate" type="text/html">
-       <table>
-          <colgroup>
-            <col></col>
-            <col></col>
-          </colgroup>
-        <tbody data-render-tmpl>
-        </tbody>
-       </table>
-     </script>
-     <script id="editorsTemplate" type="text/html">
-       <tr>
-       <td><strong>${headerText}</strong></td>
-       <td><input data-editor-for-${key}="true"/></td>
-       </tr>
-     </script>
-      //Initialize
-      $("#grid").igGrid({
-        features: [
-          {
-            name: "Updating",
-            rowEditDialogOptions: {
-                    width: 400,
-                    dialogTemplateSelector: "#dialogTemplate",
-                    editorsTemplateSelector: "#editorsTemplate"
-        }
-        }
-    ]
-});
-            
-//Get
-var width = $("#grid").igGridUpdating("option", "rowEditDialogOptions").width;
-            
-//Set
-$("#grid").igGridUpdating("option", "rowEditDialogOptions").width = 500;  
-          ]]></codeSamples>
+					<script id="dialogTemplate" type="text/html">
+						<table>
+							<colgroup>
+								<col></col>
+								<col></col>
+							</colgroup>
+							<tbody data-render-tmpl>
+							</tbody>
+						</table>
+					</script>
+					<script id="editorsTemplate" type="text/html">
+						<tr>
+							<td><strong>${headerText}</strong></td>
+							<td><input data-editor-for-${key}="true"/></td>
+						</tr>
+					</script>
+					//Initialize
+					$("#grid").igGrid({
+						features: [
+							{
+								name: "Updating",
+								rowEditDialogOptions: {
+									width: 400,
+									dialogTemplateSelector: "#dialogTemplate",
+									editorsTemplateSelector: "#editorsTemplate"
+								}
+							}
+						]
+					});
+					//Get
+					var width = $("#grid").igGridUpdating("option", "rowEditDialogOptions").width;
+					//Set
+					$("#grid").igGridUpdating("option", "rowEditDialogOptions").width = 500;
+				 ]]></codeSamples>
         </option>
       </children>
     </option>
     <option name="saveChangesErrorHandler" type="enumeration" defValue="null">
       <choices>
       </choices>
-      <description>Specifies a custom function to be called when AJAX request to the updateUrl option fails. Receives three arguments - the jqXHR, string describing the type of error and an optional exception object.</description>
+      <description>Sets a custom function to be called when the AJAX request to the URL specified by the <![CDATA[<a href="ui.iggrid#options:updateUrl" target="_blank">updateUrl</a>]]> property fails. The function will be called with arguments representing the data returned by the server.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $("#grid").igGrid({
-            features: [
-                {
-                    name: "Updating",
-                    saveChangesErrorHandler : function (jqXHR, textStatus, errorThrown) {
-                        $("#message").text("An error occurred while saving the changes. Error details: " + textStatus).fadeIn(3000).fadeOut(5000);
-                    }
-                }
-            ]
-        });
-
-        //Get
-        var errorHandler = $("#grid").igGridUpdating("option", "saveChangesErrorHandler");
-
-        //Set
-        $("#grid").igGridUpdating("option", "saveChangesErrorHandler", function(jqXHR, textStatus, errorThrown) {
-            $("#message").text("An error occurred while saving the changes. Error details: " + textStatus).fadeIn(3000).fadeOut(5000);
-        });
-        ]]></codeSamples>
+				//Initialize
+				$("#grid").igGrid({
+					features: [
+						{
+							name: "Updating",
+							saveChangesErrorHandler : function (jqXHR, textStatus, errorThrown) {
+								$("#message").text("An error occurred while saving the changes. Error details: " + textStatus).fadeIn(3000).fadeOut(5000);
+							}
+						}
+					]
+				});
+				//Get
+				var errorHandler = $("#grid").igGridUpdating("option", "saveChangesErrorHandler");
+				//Set
+				$("#grid").igGridUpdating("option", "saveChangesErrorHandler", function(jqXHR, textStatus, errorThrown) {
+					$("#message").text("An error occurred while saving the changes. Error details: " + textStatus).fadeIn(3000).fadeOut(5000);
+				});
+			 ]]></codeSamples>
     </option>
     <option name="saveChangesSuccessHandler" type="enumeration" defValue="null">
       <choices>
       </choices>
-      <description>Specifies a custom function to be called when AJAX request to the updateUrl option succeeds. Receives as argument the data returned by the server.</description>
+      <description>Sets a custom function to be called when the AJAX request to the URL specified by the <![CDATA[<a href="ui.iggrid#options:updateUrl" target="_blank">updateUrl</a>]]> property succeeds. The function will be called with arguments representing the data returned by the server.</description>
       <codeSamples><![CDATA[ 
-      //Initialize
-      $("#grid").igGrid({
-          features: [
-              {
-                  name: "Updating",
-                  saveChangesSuccessHandler : function (data) {
-                      $("#message").text("Changes were saved successfully").fadeIn(3000).fadeOut(5000);
-                  }
-              }
-          ]
-      });
-
-      //Get
-      var successHandler = $("#grid").igGridUpdating("option", "saveChangesSuccessHandler");
-
-      //Set
-      $("#grid").igGridUpdating("option", "saveChangesSuccessHandler", function(data) {
-          $("#message").text("Changes were saved successfully").fadeIn(3000).fadeOut(5000);
-      });
-        ]]></codeSamples>
+				//Initialize
+				$("#grid").igGrid({
+					features: [
+						{
+							name: "Updating",
+							saveChangesSuccessHandler : function (data) {
+								$("#message").text("Changes were saved successfully").fadeIn(3000).fadeOut(5000);
+							}
+						}
+					]
+				});
+				//Get
+				var successHandler = $("#grid").igGridUpdating("option", "saveChangesSuccessHandler");
+				//Set
+				$("#grid").igGridUpdating("option", "saveChangesSuccessHandler", function(data) {
+					$("#message").text("Changes were saved successfully").fadeIn(3000).fadeOut(5000);
+				});
+			 ]]></codeSamples>
     </option>
     <option name="showDoneCancelButtons" type="bool" defValue="true">
-      <description>Sets gets visibility of the end-edit pop-up dialog with Done/Cancel buttons.</description>
+      <description>Determines if the Done and Cancel buttons will be available as means to end edit mode for <![CDATA[<a href="ui.iggridupdating#options:editMode" target="_blank">editMode</a>]]> 'row' and when adding a new row.</description>
       <codeSamples><![CDATA[ 
-//Initialize
-$("#grid").igGrid({
-	features: [
-        {
-		    name: "Updating",
-		    showDoneCancelButtons: false
-    	}
-    ]
-});
-            
-//Get
-var showButton = $("#grid").igGridUpdating("option", "showDoneCancelButtons");
-            
-//Set
-$("#grid").igGridUpdating("option", "showDoneCancelButtons", false);   ]]></codeSamples>
+				//Initialize
+				$("#grid").igGrid({
+					features: [
+						{
+							name: "Updating",
+							showDoneCancelButtons: false
+						}
+					]
+				});
+
+				//Get
+				var showButton = $("#grid").igGridUpdating("option", "showDoneCancelButtons");
+
+				//Set
+				$("#grid").igGridUpdating("option", "showDoneCancelButtons", false);
+			 ]]></codeSamples>
     </option>
-    <option name="startEditTriggers" type="string" defValue="click,F2,enter">
-      <description>Sets gets triggers for start edit mode.<![CDATA[<br/>]]>			Possible values: "click", "dblclick", "F2", "enter" and their combinations separated by coma.<![CDATA[<br/>]]>			Notes:<![CDATA[<br/>]]>				The array of strings similar to ["dblclick", "f2"] is also supported.<![CDATA[<br/>]]>			The keyboard triggers have effect only when "Selection" feature of grid is enabled.<![CDATA[<br/>]]>				If the "dblclick" is included, then "click" has no effect.</description>
+    <option name="startEditTriggers" type="enumeration" defValue="click,F2,enter">
+      <choices>
+      </choices>
+      <description>Specifies how end-users are able to start edit mode. Possible values: "click", "dblclick", "F2", "enter" and their combinations separated by coma or in array. The keyboard triggers have effect only if the grid cells can receive focus (the grid's <![CDATA[<a href="ui.iggrid#options:tabIndex" target="_blank">tabIndex</a>]]> property should not have a negative value) or Selection is enabled. If "dblclick" is included, then "click" has no effect.</description>
       <codeSamples><![CDATA[ 
-//Initialize
-$("#grid").igGrid({
-	features: [
-        {
-		    name: "Updating",
-		    startEditTriggers: "dblclick,F2"
-    	}
-    ]
-});
-            
-//Get
-var triggers = $("#grid").igGridUpdating("option", "startEditTriggers");
-            
-//Set
-$("#grid").igGridUpdating("option", "startEditTriggers", "dblclick,F2");	   ]]></codeSamples>
+				//Initialize
+				$("#grid").igGrid({
+					features: [
+						{
+							name: "Updating",
+							startEditTriggers: "dblclick,F2"
+						}
+					]
+				});
+				//Get
+				var triggers = $("#grid").igGridUpdating("option", "startEditTriggers");
+				//Set
+				$("#grid").igGridUpdating("option", "startEditTriggers", "dblclick,F2");
+			 ]]></codeSamples>
     </option>
     <option name="swipeDistance" type="enumeration" defValue="100px">
       <choices>
       </choices>
-      <description>The swipe distance when on touch to trigger row delete button to appear.</description>
+      <description>On touch-enabled devices specifies the swipe distance for the delete button to appear.</description>
       <codeSamples><![CDATA[ 
-//Initialize
-$("#grid").igGrid({
-    features: [
-        {
-            name: "Updating",
-            swipeDistance: "200px"
-        }
-    ]
-});
-            
-//Get
-var triggers = $("#grid").igGridUpdating("option", "swipeDistance");
-            
-//Set
-$("#grid").igGridUpdating("option", "swipeDistance", "200px");	   ]]></codeSamples>
+				//Initialize
+				$("#grid").igGrid({
+					features: [
+						{
+							name: "Updating",
+							swipeDistance: "200px"
+						}
+					]
+				});
+				//Get
+				var triggers = $("#grid").igGridUpdating("option", "swipeDistance");
+				//Set
+				$("#grid").igGridUpdating("option", "swipeDistance", "200px");
+			 ]]></codeSamples>
     </option>
     <option name="validation" type="bool" defValue="false">
-      <description>Sets gets option to enable validation for all columns.</description>
+      <description>Specifies if the value of each editable column in the grid should be validated. The validation is done based on the rules of their corresponding editors.</description>
       <codeSamples><![CDATA[ 
-//Initialize
-$("#grid").igGrid({
-	features: [
-        {
-		    name: "Updating",
-		    validation: true
-    	}
-    ]
-});
-            
-//Get
-var isValidating = $("#grid").igGridUpdating("option", "validation");
-            
-//Set
-$("#grid").igGridUpdating("option", "validation", true);	  ]]></codeSamples>
+				//Initialize
+				$("#grid").igGrid({
+					features: [
+						{
+							name: "Updating",
+							validation: true
+						}
+					]
+				});
+
+				//Get
+				var isValidating = $("#grid").igGridUpdating("option", "validation");
+
+				//Set
+				$("#grid").igGridUpdating("option", "validation", true);
+			 ]]></codeSamples>
     </option>
     <option name="wrapAround" type="bool" defValue="true">
-      <description>Controls whether the widget will wrap around the grid when editing reaches a cell in one of the edges of the data view.</description>
+      <description>Controls if navigation will wrap around the grid. The feature will never wrap around virtual grids.</description>
       <codeSamples><![CDATA[ 
-//Initialize
-$("#grid").igGrid({
-	features: [
-        {
-		    name: "Updating",
-		    wrapAround: false
-    	}
-    ]
-});
-            
-//Get
-var wrapAround = $("#grid").igGridUpdating("option", "wrapAround");
-            
-//Set
-$("#grid").igGridUpdating("option", "wrapAround", false);	  ]]></codeSamples>
+				//Initialize
+				$("#grid").igGrid({
+					features: [
+						{
+							name: "Updating",
+							wrapAround: false
+						}
+					]
+				});
+
+				//Get
+				var wrapAround = $("#grid").igGridUpdating("option", "wrapAround");
+
+				//Set
+				$("#grid").igGridUpdating("option", "wrapAround", false);
+			 ]]></codeSamples>
     </option>
   </options>
   <events>
     <event name="dataDirty" cancel="true">
-      <description>Event which is raised when autoCommit of grid is not enabled and grid has pending transaction which may fail to be correctly rendered.<![CDATA[<br/>]]>			Application should process that event and it may trigger commit of grid.<![CDATA[<br/>]]>			Return false in order to prevent exception.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridUpdating.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.</description>
+      <description>Event fired before the dataDirtyException is thrown. This can be controlled by the <![CDATA[<a href="ui.iggridupdating#options:enableDataDirtyException" target="_blank">enableDataDirtyException</a>]]> property. Any pending changes may be committed in the handler of this event in order to prevent dataDirtyException from being thrown.<![CDATA[<br/>]]>			Return false in order to prevent the exception.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get a reference to GridUpdating.<![CDATA[<br/>]]>			Use ui.owner.grid to get a reference to the grid.</description>
       <codeSamples><![CDATA[ 
-      	//Bind after initialization		
-		$(document).delegate(".selector", "iggridupdatingdatadirty", function (evt, ui) { 
-            //return the triggered event
-            evt;
-            
-            // get reference to igGridUpdating widget
-            ui.owner;
-        
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Updating",
-					dataDirty: function(evt, ui){ ... }
-                }
-            ]
-        });
-      ]]></codeSamples>
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridupdatingdatadirty", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// get reference to igGridUpdating widget
+					ui.owner;
+
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Updating",
+							dataDirty: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="editCellEnded" cancel="false">
-      <description>Event which is raised after end cell editing.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridUpdating.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.rowID to get key or index of row.<![CDATA[<br/>]]>			Use ui.columnIndex to get index of column.<![CDATA[<br/>]]>			Use ui.columnKey to get key of column.<![CDATA[<br/>]]>			Use ui.editor to get reference to igEditor.<![CDATA[<br/>]]>			Use ui.value to get value of cell.<![CDATA[<br/>]]>			Use ui.oldValue to get old value.<![CDATA[<br/>]]>			Use ui.update to check if cell was modified and data source will be updated.<![CDATA[<br/>]]>			Use ui.rowAdding to check if that event is raised while new-row-adding.</description>
-      <codeSamples><![CDATA[       	
-        //Bind after initialization		
-		$(document).delegate(".selector", "iggridupdatingeditcellended", function (evt, ui) { 
-            //return the triggered event
-            evt;
-            
-            // get reference to igGridUpdating widget
-            ui.owner;
-            
-            // to get key or index of row
-            ui.rowID;
-            
-            // get index of column
-            ui.columnIndex;
-            
-            // get key of column
-            ui.columnKey;
-            
-            // get reference to igEditor
-            ui.editor;
-            
-            // get value of cell
-            ui.value;
-            
-            // get old value of cell
-            ui.oldValue;
-            
-            // check if cell was modified and data source will be updated
-            ui.update;
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Updating",
-					editCellEnded: function(evt, ui){ ... }
-                }
-            ]
-        }); ]]></codeSamples>
+      <description>Event fired after cell editing ends (including when row editing closes editing for a cell).<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get a reference to GridUpdating.<![CDATA[<br/>]]>			Use ui.owner.grid to get a reference to the grid.<![CDATA[<br/>]]>			Use ui.rowID to get the row's PK value.<![CDATA[<br/>]]>			Use ui.columnIndex to get the index of the column.<![CDATA[<br/>]]>			Use ui.columnKey to get the key of the column.<![CDATA[<br/>]]>			Use ui.editor to get a reference to the editor used for editing the column.<![CDATA[<br/>]]>			Use ui.value to get the new value.<![CDATA[<br/>]]>			Use ui.oldValue to get the old value.<![CDATA[<br/>]]>			Use ui.update to check if the value is changed which will cause update in the data source.<![CDATA[<br/>]]>			Use ui.rowAdding to check if the edit mode is for adding a new row.</description>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridupdatingeditcellended", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// get reference to igGridUpdating widget
+					ui.owner;
+
+					// to get key or index of row
+					ui.rowID;
+
+					// get index of column
+					ui.columnIndex;
+
+					// get key of column
+					ui.columnKey;
+
+					// get reference to igEditor
+					ui.editor;
+
+					// get value of cell
+					ui.value;
+
+					// get old value of cell
+					ui.oldValue;
+
+					// check if cell was modified and data source will be updated
+					ui.update;
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Updating",
+							editCellEnded: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="editCellEnding" cancel="true">
-      <description>Event which is raised before ending cell editing.<![CDATA[<br/>]]>			Return false in order to prevent the ending of the edit mode.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridUpdating.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.rowID to get key or index of row.<![CDATA[<br/>]]>			Use ui.columnIndex to get index of column.<![CDATA[<br/>]]>			Use ui.columnKey to get key of column.<![CDATA[<br/>]]>			Use ui.editor to get reference to igEditor.<![CDATA[<br/>]]>			Use ui.value to get value of cell/editor. That value can be modified and it will be used to update data source.<![CDATA[<br/>]]>			Use ui.oldValue to get old value.<![CDATA[<br/>]]>			Use ui.update to check if value was modified and data source will be updated. Can be set to false in order to prevent the update of the data source.<![CDATA[<br/>]]>			Use ui.rowAdding to check if that event is raised while new-row-adding.</description>
+      <description>Event fired before cell editing ends (including when row editing closes editing for a cell).<![CDATA[<br/>]]>			Return false in order to prevent the grid from exiting edit mode (only functions if <![CDATA[<a href="ui.iggridupdating#options:editMode" target="_blank">editMode</a>]]> is 'cell').<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get a reference to GridUpdating.<![CDATA[<br/>]]>			Use ui.owner.grid to get a reference to the grid.<![CDATA[<br/>]]>			Use ui.rowID to get the row's PK value.<![CDATA[<br/>]]>			Use ui.columnIndex to get the index of the column.<![CDATA[<br/>]]>			Use ui.columnKey to get the key of the column.<![CDATA[<br/>]]>			Use ui.editor to get a reference to the editor used for editing the column.<![CDATA[<br/>]]>			Use ui.value to get or set the value to be used when updating the data source.<![CDATA[<br/>]]>			Use ui.oldValue to get the old value.<![CDATA[<br/>]]>			Use ui.update to check if the value is changed which will cause update in the data source. Can be manually set to false to prevent this update.<![CDATA[<br/>]]>			Use ui.rowAdding to check if the edit mode is for adding a new row.</description>
       <codeSamples><![CDATA[ 
-              //Bind after initialization		
-		$(document).delegate(".selector", "iggridupdatingeditcellending", function (evt, ui) { 
-            //return the triggered event
-            evt;
-            
-            // get reference to igGridUpdating widget
-            ui.owner;
-            
-            // to get key or index of row
-            ui.rowID;
-            
-            // get index of column
-            ui.columnIndex;
-            
-            // get key of column
-            ui.columnKey;
-            
-            // get reference to igEditor
-            ui.editor;
-            
-            // get value of cell
-            ui.value;
-            
-            // get old value of cell
-            ui.oldValue;
-            
-            // check if cell was modified and data source will be updated
-            ui.update;
-            
-            // check if that event is raised while new-row-adding
-            ui.rowAdding;
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Updating",
-					editCellEnding: function(evt, ui){ ... }
-                }
-            ]
-        });
-      ]]></codeSamples>
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridupdatingeditcellending", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// get reference to igGridUpdating widget
+					ui.owner;
+
+					// to get key or index of row
+					ui.rowID;
+
+					// get index of column
+					ui.columnIndex;
+
+					// get key of column
+					ui.columnKey;
+
+					// get reference to igEditor
+					ui.editor;
+
+					// get value of cell
+					ui.value;
+
+					// get old value of cell
+					ui.oldValue;
+
+					// check if cell was modified and data source will be updated
+					ui.update;
+
+					// check if that event is raised while new-row-adding
+					ui.rowAdding;
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Updating",
+							editCellEnding: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="editCellStarted" cancel="false">
-      <description>Event which is raised after start cell editing.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridUpdating.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.rowID to get key or index of row.<![CDATA[<br/>]]>			Use ui.columnIndex to get index of column.<![CDATA[<br/>]]>			Use ui.columnKey to get key of column.<![CDATA[<br/>]]>			Use ui.editor to get reference to igEditor.<![CDATA[<br/>]]>			Use ui.value to get value of editor.<![CDATA[<br/>]]>			Use ui.rowAdding to check if that event is raised while new-row-adding.</description>
-	  <codeSamples><![CDATA[		 //Bind after initialization		
-		$(document).delegate(".selector", "iggridupdatingeditcellstarted", function (evt, ui) { 
-            //return the triggered event
-            evt;
-            
-            // get reference to igGridUpdating widget
-            ui.owner;
-            
-            // to get key or index of row
-            ui.rowID;
-            
-            // get index of column
-            ui.columnIndex;
-            
-            // get key of column
-            ui.columnKey;
-            
-            // get reference to igEditor
-            ui.editor;
-            
-            // get value of cell
-            ui.value;
-            
-            // check if that event is raised while new-row-adding
-            ui.rowAdding;
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Updating",
-					editCellStarted: function(evt, ui){ ... }
-                }
-            ]
-        }); ]]></codeSamples>
+      <description>Event fired after cell editing begins (including when row editing opens editing for a cell).<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get a reference to GridUpdating.<![CDATA[<br/>]]>			Use ui.owner.grid to get a reference to the grid.<![CDATA[<br/>]]>			Use ui.rowID to get the row's PK value.<![CDATA[<br/>]]>			Use ui.columnIndex to get the index of the column.<![CDATA[<br/>]]>			Use ui.columnKey to get the key of the column.<![CDATA[<br/>]]>			Use ui.editor to get a reference to the editor used for editing the column.<![CDATA[<br/>]]>			Use ui.value to get the value of the editor.<![CDATA[<br/>]]>			Use ui.rowAdding to check if the edit mode is for adding a new row.</description>
+      <codeSamples><![CDATA[ 
+				$(document).delegate(".selector", "iggridupdatingeditcellstarted", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// get reference to igGridUpdating widget
+					ui.owner;
+
+					// to get key or index of row
+					ui.rowID;
+
+					// get index of column
+					ui.columnIndex;
+
+					// get key of column
+					ui.columnKey;
+
+					// get reference to igEditor
+					ui.editor;
+
+					// get value of cell
+					ui.value;
+
+					// check if that event is raised while new-row-adding
+					ui.rowAdding;
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Updating",
+							editCellStarted: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="editCellStarting" cancel="true">
-      <description>Event which is raised before start cell editing.<![CDATA[<br/>]]>			Return false in order to cancel start editing and do not show editors.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridUpdating.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.rowID to get key or index of row.<![CDATA[<br/>]]>			Use ui.columnIndex to get index of column.<![CDATA[<br/>]]>			Use ui.columnKey to get key of column.<![CDATA[<br/>]]>			Use ui.editor to get reference to igEditor.<![CDATA[<br/>]]>			Use ui.value to get or set value of editor.<![CDATA[<br/>]]>			Use ui.rowAdding to check if that event is raised while new-row-adding.</description>
+      <description>Event fired before cell editing begins (including when row editing opens editing for a cell).<![CDATA[<br/>]]>			Return false in order to cancel editing.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get a reference to GridUpdating.<![CDATA[<br/>]]>			Use ui.owner.grid to get a reference to the grid.<![CDATA[<br/>]]>			Use ui.rowID to get the row's PK value.<![CDATA[<br/>]]>			Use ui.columnIndex to get the index of the column.<![CDATA[<br/>]]>			Use ui.columnKey to get the key of the column.<![CDATA[<br/>]]>			Use ui.editor to get a reference to the editor used for editing the column.<![CDATA[<br/>]]>			Use ui.value to get or set the value of the editor.<![CDATA[<br/>]]>			Use ui.rowAdding to check if the edit mode is for adding a new row.</description>
       <codeSamples><![CDATA[ 
-        //Bind after initialization		
-		$(document).delegate(".selector", "iggridupdatingeditcellstarting", function (evt, ui) { 
-            //return the triggered event
-            evt;
-            
-            // get reference to igGridUpdating widget
-            ui.owner;
-            
-            // to get key or index of row
-            ui.rowID;
-            
-            // get index of column
-            ui.columnIndex;
-            
-            // get key of column
-            ui.columnKey;
-            
-            // get reference to igEditor
-            ui.editor;
-            
-            // get value of cell
-            ui.value;
-                      
-            // check if that event is raised while new-row-adding
-            ui.rowAdding;
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Updating",
-					editCellStarting: function(evt, ui){ ... }
-                }
-            ]
-        });
-      ]]></codeSamples>
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridupdatingeditcellstarting", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// get reference to igGridUpdating widget
+					ui.owner;
+
+					// to get key or index of row
+					ui.rowID;
+
+					// get index of column
+					ui.columnIndex;
+
+					// get key of column
+					ui.columnKey;
+
+					// get reference to igEditor
+					ui.editor;
+
+					// get value of cell
+					ui.value;
+
+					// check if that event is raised while new-row-adding
+					ui.rowAdding;
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Updating",
+							editCellStarting: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="editRowEnded" cancel="false">
-      <description>Event which is raised after end row editing.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridUpdating.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.rowID to get key or index of row.<![CDATA[<br/>]]>			Use ui.update to check if value of any cell was modified and data source will be updated.<![CDATA[<br/>]]>			Use ui.rowAdding to check if that event is raised while new-row-adding.<![CDATA[<br/>]]>			Use ui.values[key] to get value of cell in column with the key. That is available only when ui.update is true.<![CDATA[<br/>]]>			Use ui.oldValues[key] to get old value of cell in column with the key. That is available only when ui.update is true.</description>
-      <codeSamples><![CDATA[         
-          
-        //Bind after initialization		
-		$(document).delegate(".selector", "iggridupdatingeditrowended", function (evt, ui) { 
-            //return the triggered event
-            evt;
-            
-            // get reference to igGridUpdating widget
-            ui.owner;
-            
-            // to get key or index of row
-            ui.rowID;
-            
-            // check if cell was modified and data source will be updated
-            ui.update;
-            
-            // get value of cell in column with the key
-            ui.values[key];
-            
-            // to get old value of cell in column with the key
-            ui.oldValues[key];
-                      
-            // check if that event is raised while new-row-adding
-            ui.rowAdding;
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Updating",
-					editRowEnded: function(evt, ui){ ... }
-                }
-            ]
-        }); ]]></codeSamples>
+      <description>Event fired after row editing ends.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get a reference to GridUpdating.<![CDATA[<br/>]]>			Use ui.owner.grid to get a reference to the grid.<![CDATA[<br/>]]>			Use ui.rowID to get the row's PK value.<![CDATA[<br/>]]>			Use ui.update to check if any of the values is changed which will cause update in the data source.<![CDATA[<br/>]]>			Use ui.rowAdding to check if the edit mode is for adding a new row.<![CDATA[<br/>]]>			Use ui.values[key] to get the new value for the column with the specified key.<![CDATA[<br/>]]>			Use ui.oldValues[key] to get the old value for the column with the specified key.</description>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridupdatingeditrowended", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// get reference to igGridUpdating widget
+					ui.owner;
+
+					// to get key or index of row
+					ui.rowID;
+
+					// check if cell was modified and data source will be updated
+					ui.update;
+
+					// get value of cell in column with the key
+					ui.values[key];
+
+					// to get old value of cell in column with the key
+					ui.oldValues[key];
+
+					// check if that event is raised while new-row-adding
+					ui.rowAdding;
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Updating",
+							editRowEnded: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="editRowEnding" cancel="true">
-      <description>Event which is raised before ending row editing.<![CDATA[<br/>]]>			Return false in order to prevent the ending of the edit mode.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridUpdating.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.rowID to get key or index of row.<![CDATA[<br/>]]>			Use ui.update to check if value of any cell was modified and the data source will be updated. Can be set to false in order to prevent the update of the data source.<![CDATA[<br/>]]>			Use ui.rowAdding to check if that event is raised while new-row-adding.<![CDATA[<br/>]]>			Use ui.values[key] to get value of cell in column with the key. That is available only when ui.update is true.<![CDATA[<br/>]]>			Use ui.oldValues[key] to get old value of cell in column with the key. That is available only when ui.update is true.</description>
+      <description>Event fired before row editing ends.<![CDATA[<br/>]]>			Return false in order to prevent the grid from exiting edit mode.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get a reference to GridUpdating.<![CDATA[<br/>]]>			Use ui.owner.grid to get a reference to the grid.<![CDATA[<br/>]]>			Use ui.rowID to get the row's PK value.<![CDATA[<br/>]]>			Use ui.update to check if any of the values is changed which will cause update in the data source. Can be manually set to false to prevent this update.<![CDATA[<br/>]]>			Use ui.rowAdding to check if the edit mode is for adding a new row.<![CDATA[<br/>]]>			Use ui.values[key] to get or set the new value for the column with the specified key.<![CDATA[<br/>]]>			Use ui.oldValues[key] to get the old value for the column with the specified key.</description>
       <codeSamples><![CDATA[ 
-        //Bind after initialization		
-		$(document).delegate(".selector", "iggridupdatingeditrowending", function (evt, ui) { 
-            //return the triggered event
-            evt;
-            
-            // get reference to igGridUpdating widget
-            ui.owner;
-            
-            // to get key or index of row
-            ui.rowID;
-            
-            // check if cell was modified and data source will be updated
-            ui.update;
-            
-            // get value of cell in column with the key
-            ui.values[key];
-            
-            // to get old value of cell in column with the key
-            ui.oldValues[key];
-                      
-            // check if that event is raised while new-row-adding
-            ui.rowAdding;
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Updating",
-					editRowEnding: function(evt, ui){ ... }
-                }
-            ]
-        });
-      ]]></codeSamples>
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridupdatingeditrowending", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// get reference to igGridUpdating widget
+					ui.owner;
+
+					// to get key or index of row
+					ui.rowID;
+
+					// check if cell was modified and data source will be updated
+					ui.update;
+
+					// get value of cell in column with the key
+					ui.values[key];
+
+					// to get old value of cell in column with the key
+					ui.oldValues[key];
+
+					// check if that event is raised while new-row-adding
+					ui.rowAdding;
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Updating",
+							editRowEnding: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="editRowStarted" cancel="false">
-      <description>Event which is raised after start row editing.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridUpdating.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.rowID to get key or index of row.<![CDATA[<br/>]]>			Use ui.rowAdding to check if that event is raised while new-row-adding.</description>
+      <description>Event fired after row editing begins.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get a reference to GridUpdating.<![CDATA[<br/>]]>			Use ui.owner.grid to get a reference to the grid.<![CDATA[<br/>]]>			Use ui.rowID to get the row's PK value.<![CDATA[<br/>]]>			Use ui.rowAdding to check if the edit mode is for adding a new row.</description>
       <codeSamples><![CDATA[ 
-      //Bind after initialization		
-		$(document).delegate(".selector", "iggridupdatingeditrowstarted", function (evt, ui) { 
-            //return the triggered event
-            evt;
-            
-            // get reference to igGridUpdating widget
-            ui.owner;
-            
-            // to get key or index of row
-            ui.rowID;
-                      
-            // check if that event is raised while new-row-adding
-            ui.rowAdding;
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Updating",
-					editRowStarted: function(evt, ui){ ... }
-                }
-            ]
-        });
-      ]]></codeSamples>
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridupdatingeditrowstarted", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// get reference to igGridUpdating widget
+					ui.owner;
+
+					// to get key or index of row
+					ui.rowID;
+
+					// check if that event is raised while new-row-adding
+					ui.rowAdding;
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Updating",
+							editRowStarted: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="editRowStarting" cancel="true">
-      <description>Event which is raised before start row editing.<![CDATA[<br/>]]>			Return false in order to cancel editing and do not show editors in row.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridUpdating.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.rowID to get key or index of row.<![CDATA[<br/>]]>			Use ui.rowAdding to check if that event is raised while new-row-adding.</description>
+      <description>Event fired before row editing begins.<![CDATA[<br/>]]>			Return false in order to cancel editing.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get a reference to GridUpdating.<![CDATA[<br/>]]>			Use ui.owner.grid to get a reference to the grid.<![CDATA[<br/>]]>			Use ui.rowID to get the row's PK value.<![CDATA[<br/>]]>			Use ui.rowAdding to check if the edit mode is for adding a new row.</description>
       <codeSamples><![CDATA[ 
-        //Bind after initialization		
-		$(document).delegate(".selector", "iggridupdatingeditrowstarting", function (evt, ui) { 
-            //return the triggered event
-            evt;
-            
-            // get reference to igGridUpdating widget
-            ui.owner;
-            
-            // to get key or index of row
-            ui.rowID;
-                      
-            // check if that event is raised while new-row-adding
-            ui.rowAdding;
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Updating",
-					editRowStarting: function(evt, ui){ ... }
-                }
-            ]
-        });
-      ]]></codeSamples>
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridupdatingeditrowstarting", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// get reference to igGridUpdating widget
+					ui.owner;
+
+					// to get key or index of row
+					ui.rowID;
+
+					// check if that event is raised while new-row-adding
+					ui.rowAdding;
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Updating",
+							editRowStarting: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="generatePrimaryKeyValue" cancel="false">
-      <description>Event which is raised before adding new row to get value of cell for primaryKey column.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridUpdating.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.value to set unique record-key-identifier for new row. It is prefilled with suggested value (defaultValue of column or number of rows in data source).</description>
+      <description>Event fired before editing starts for adding a new row, when Updating generates an automatic primary key for it.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get a reference to GridUpdating.<![CDATA[<br/>]]>			Use ui.owner.grid to get a reference to the grid.<![CDATA[<br/>]]>			Use ui.value to get the auto-generated primary key (the number of records in the data source + 1) or set a custom unique primary key for the new row.</description>
       <codeSamples><![CDATA[ 
-        //Bind after initialization		
-		$(document).delegate(".selector", "iggridupdatinggenerateprimarykeyvalue", function (evt, ui) { 
-            //return the triggered event
-            evt;
-            
-            // get reference to igGridUpdating widget
-            ui.owner;
-            
-            // set unique record-key-identifier for new row
-            ui.value;
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Updating",
-					generatePrimaryKeyValue: function(evt, ui){ ... }
-                }
-            ]
-        });
-      
-      ]]></codeSamples>
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridupdatinggenerateprimarykeyvalue", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// get reference to igGridUpdating widget
+					ui.owner;
+
+					// set unique record-key-identifier for new row
+					ui.value;
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Updating",
+							generatePrimaryKeyValue: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="rowAdded" cancel="false">
-      <description>Event which is raised after adding new row.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridUpdating.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.values[key] to get new value of cell in column with the key.<![CDATA[<br/>]]>			Use ui.oldValues[key] to get default value (before editing) of cell in column with the key.</description>
-      <codeSamples><![CDATA[
-        //Bind after initialization		
-		$(document).delegate(".selector", "iggridupdatingrowadded", function (evt, ui) { 
-            //return the triggered event
-            evt;
-            
-            // get reference to igGridUpdating widget
-            ui.owner;
-            
-            // get new value of cell in column with the key
-            ui.values[key];
-            
-            // get default value (before editing) of cell in column with the key
-            ui.oldValues[key];                     
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Updating",
-					rowAdded: function(evt, ui){ ... }
-                }
-            ]
-        }); 
-     ]]></codeSamples>
+      <description>Event fired after adding a new row.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get a reference to GridUpdating.<![CDATA[<br/>]]>			Use ui.owner.grid to get a reference to the grid.<![CDATA[<br/>]]>			Use ui.values[key] to get the value for the column with the specified key.<![CDATA[<br/>]]>			Use ui.oldValues[key] to get the default value (before editing) for the column with the specified key.</description>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridupdatingrowadded", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// get reference to igGridUpdating widget
+					ui.owner;
+
+					// get new value of cell in column with the key
+					ui.values[key];
+
+					// get default value (before editing) of cell in column with the key
+					ui.oldValues[key];
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Updating",
+							rowAdded: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="rowAdding" cancel="true">
-      <description>Event which is raised before adding new row.<![CDATA[<br/>]]>			Return false in order to cancel adding new row to data source.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridUpdating.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.values[key] to get new value of cell in column with the key.<![CDATA[<br/>]]>			Use ui.oldValues[key] to get default value (before editing) of cell in column with the key.</description>
+      <description>Event fired before adding a new row.<![CDATA[<br/>]]>			Return false in order to cancel the adding of the new row to the data source.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get a reference to GridUpdating.<![CDATA[<br/>]]>			Use ui.owner.grid to get a reference to the grid.<![CDATA[<br/>]]>			Use ui.values[key] to get the value for the column with the specified key.<![CDATA[<br/>]]>			Use ui.oldValues[key] to get the default value (before editing) for the column with the specified key.</description>
       <codeSamples><![CDATA[ 
-        //Bind after initialization		
-		$(document).delegate(".selector", "iggridupdatingrowadding", function (evt, ui) { 
-            //return the triggered event
-            evt;
-            
-            // get reference to igGridUpdating widget
-            ui.owner;
-            
-            // get new value of cell in column with the key
-            ui.values[key];
-            
-            // get default value (before editing) of cell in column with the key
-            ui.oldValues[key];                     
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Updating",
-					rowAdding: function(evt, ui){ ... }
-                }
-            ]
-        });
-      
-      ]]></codeSamples>
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridupdatingrowadding", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// get reference to igGridUpdating widget
+					ui.owner;
+
+					// get new value of cell in column with the key
+					ui.values[key];
+
+					// get default value (before editing) of cell in column with the key
+					ui.oldValues[key];
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Updating",
+							rowAdding: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="rowDeleted" cancel="false">
-      <description>Event which is raised after row deleting.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridUpdating.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.element to get reference to jquery object which represents TR of row to delete.<![CDATA[<br/>]]>			Use ui.rowID to get key or index of row to delete.</description>
+      <description>Event fired after a row is deleted.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get a reference to GridUpdating.<![CDATA[<br/>]]>			Use ui.owner.grid to get a reference to the grid.<![CDATA[<br/>]]>			Use ui.element to get a jQuery object containing the TR element of the deleted row.<![CDATA[<br/>]]>			Use ui.rowID to get the row's PK value.</description>
       <codeSamples><![CDATA[ 
-        //Bind after initialization		
-		$(document).delegate(".selector", "iggridupdatingrowdeleted", function (evt, ui) { 
-            //return the triggered event
-            evt;
-            
-            // get reference to igGridUpdating widget
-            ui.owner;
-            
-            // get reference to jquery object which represents TR of row to delete
-            ui.element;
-            
-            // get key or index of row to delete
-            ui.rowID;                     
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Updating",
-					rowDeleted: function(evt, ui){ ... }
-                }
-            ]
-        });
-      ]]></codeSamples>
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridupdatingrowdeleted", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// get reference to igGridUpdating widget
+					ui.owner;
+
+					// get reference to jquery object which represents TR of row to delete
+					ui.element;
+
+					// get key or index of row to delete
+					ui.rowID;
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Updating",
+							rowDeleted: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="rowDeleting" cancel="true">
-      <description>Event which is raised before row deleting.<![CDATA[<br/>]]>			Return false in order to cancel.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridUpdating.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.element to get reference to jquery object which represents TR of row to delete.<![CDATA[<br/>]]>			Use ui.rowID to get key or index of row to delete.</description>
-      <codeSamples><![CDATA[         
-        //Bind after initialization		
-		$(document).delegate(".selector", "iggridupdatingrowdeleting", function (evt, ui) { 
-            //return the triggered event
-            evt;
-            
-            // get reference to igGridUpdating widget
-            ui.owner;
-            
-            // get reference to jquery object which represents TR of row to delete
-            ui.element;
-            
-            // get key or index of row to delete
-            ui.rowID;                     
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Updating",
-					rowDeleting: function(evt, ui){ ... }
-                }
-            ]
-        }); ]]></codeSamples>
+      <description>Event fired before deleting a row.<![CDATA[<br/>]]>			Return false in order to cancel the row's deletion.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get a reference to GridUpdating.<![CDATA[<br/>]]>			Use ui.owner.grid to get a reference to the grid.<![CDATA[<br/>]]>			Use ui.element to get a jQuery object containing the TR element of the row to delete.<![CDATA[<br/>]]>			Use ui.rowID to get the row's PK value.</description>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridupdatingrowdeleting", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// get reference to igGridUpdating widget
+					ui.owner;
+
+					// get reference to jquery object which represents TR of row to delete
+					ui.element;
+
+					// get key or index of row to delete
+					ui.rowID;
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Updating",
+							rowDeleting: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="rowEditDialogAfterClose" cancel="false">
-      <description>Event fired after the row edit dialog is closed.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridUpdating.<![CDATA[<br/>]]>			Use ui.dialogElement to get reference to row edit dialog DOM element.</description>
+      <description>Event fired after the row edit dialog is closed.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get a reference to GridUpdating.<![CDATA[<br/>]]>			Use ui.owner.grid to get a reference to the grid.<![CDATA[<br/>]]>			Use ui.dialogElement to get reference to row edit dialog DOM element.</description>
       <codeSamples><![CDATA[ 
-      //Bind after initialization      
-      $(document).delegate(".selector", "iggridupdatingroweditdialogafterclose", function (evt, ui) { 
-      // get reference to igGridUpdating widget
-      ui.owner;
-      
-      // get reference to the row edit dialog DOM element
-      ui.dialogElement;                   
-      });
-  
-      //Initialize
-      $(".selector").igGrid({
-      features : [
-         {
-             name : "Updating",
-             editMode : "dialog",
-             rowEditDialogAfterClose: function(evt, ui){ ... }
-         }
-     ]
-      });
-      ]]></codeSamples>
+				//Bind after initialization
+					$(document).delegate(".selector", "iggridupdatingroweditdialogafterclose", function (evt, ui) {
+					// get reference to igGridUpdating widget
+					ui.owner;
+
+					// get reference to the row edit dialog DOM element
+					ui.dialogElement;
+					});
+
+					//Initialize
+					$(".selector").igGrid({
+						features : [
+							{
+								name : "Updating",
+								editMode : "dialog",
+								rowEditDialogAfterClose: function(evt, ui){ ... }
+							}
+						]
+					});
+			 ]]></codeSamples>
     </event>
     <event name="rowEditDialogAfterOpen" cancel="false">
-      <description>Event fired after the row edit dialog is opened.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridUpdating.<![CDATA[<br/>]]>			Use ui.dialogElement to get reference to row edit dialog DOM element.</description>
+      <description>Event fired after the row edit dialog is opened.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get a reference to GridUpdating.<![CDATA[<br/>]]>			Use ui.owner.grid to get a reference to the grid.<![CDATA[<br/>]]>			Use ui.dialogElement to get reference to row edit dialog DOM element.</description>
       <codeSamples><![CDATA[ 
-      //Bind after initialization      
-      $(document).delegate(".selector", "iggridupdatingroweditdialogafteropen", function (evt, ui) { 
-      // get reference to igGridUpdating widget
-      ui.owner;
-      
-      // get reference to the row edit dialog DOM element
-      ui.dialogElement;                   
-      });
-  
-      //Initialize
-      $(".selector").igGrid({
-      features : [
-         {
-             name : "Updating",
-             editMode : "dialog",
-             rowEditDialogAfterOpen: function(evt, ui){ ... }
-         }
-     ]
-      });
-      ]]></codeSamples>
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridupdatingroweditdialogafteropen", function (evt, ui) {
+					// get reference to igGridUpdating widget
+					ui.owner;
+
+					// get reference to the row edit dialog DOM element
+					ui.dialogElement;
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Updating",
+							editMode : "dialog",
+							rowEditDialogAfterOpen: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="rowEditDialogBeforeClose" cancel="false">
-      <description>Event fired before the row edit dialog is closed.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridUpdating.<![CDATA[<br/>]]>			Use ui.dialogElement to get reference to row edit dialog DOM element.</description>
+      <description>Event fired before the row edit dialog is closed.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get a reference to GridUpdating.<![CDATA[<br/>]]>			Use ui.owner.grid to get a reference to the grid.<![CDATA[<br/>]]>			Use ui.dialogElement to get reference to row edit dialog DOM element.</description>
       <codeSamples><![CDATA[ 
-      //Bind after initialization      
-      $(document).delegate(".selector", "iggridupdatingroweditdialogbeforeclose", function (evt, ui) { 
-      // get reference to igGridUpdating widget
-      ui.owner;
-      
-      // get reference to the row edit dialog DOM element
-      ui.dialogElement;                   
-      });
-  
-      //Initialize
-      $(".selector").igGrid({
-      features : [
-         {
-             name : "Updating",
-             editMode : "dialog",
-             rowEditDialogBeforeClose: function(evt, ui){ ... }
-         }
-     ]
-      });
-      ]]></codeSamples>
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridupdatingroweditdialogbeforeclose", function (evt, ui) {
+					// get reference to igGridUpdating widget
+					ui.owner;
+
+					// get reference to the row edit dialog DOM element
+					ui.dialogElement;
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Updating",
+							editMode : "dialog",
+							rowEditDialogBeforeClose: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="rowEditDialogBeforeOpen" cancel="false">
-      <description>Event fired before the row edit dialog is opened.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridUpdating.<![CDATA[<br/>]]>			Use ui.dialogElement to get reference to row edit dialog DOM element.</description>
+      <description>Event fired before the row edit dialog is opened.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get a reference to GridUpdating.<![CDATA[<br/>]]>			Use ui.owner.grid to get a reference to the grid.<![CDATA[<br/>]]>			Use ui.dialogElement to get reference to row edit dialog DOM element.</description>
       <codeSamples><![CDATA[ 
-      //Bind after initialization      
-      $(document).delegate(".selector", "iggridupdatingroweditdialogbeforeopen", function (evt, ui) { 
-      // get reference to igGridUpdating widget
-      ui.owner;
-      
-      // get reference to the row edit dialog DOM element
-      ui.dialogElement;                   
-      });
-  
-      //Initialize
-      $(".selector").igGrid({
-      features : [
-         {
-             name : "Updating",
-             editMode : "dialog",
-             rowEditDialogBeforeOpen: function(evt, ui){ ... }
-         }
-     ]
-      ]]></codeSamples>
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridupdatingroweditdialogbeforeopen", function (evt, ui) {
+					// get reference to igGridUpdating widget
+					ui.owner;
+
+					// get reference to the row edit dialog DOM element
+					ui.dialogElement;
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Updating",
+							editMode : "dialog",
+							rowEditDialogBeforeOpen: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="rowEditDialogContentsRendered" cancel="false">
-      <description>Event fired after the row edit dialog is rendered.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridUpdating.<![CDATA[<br/>]]>			Use ui.dialogElement to get reference to row edit dialog DOM element.</description>
+      <description>Event fired after the row edit dialog is rendered.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get a reference to GridUpdating.<![CDATA[<br/>]]>			Use ui.owner.grid to get a reference to the grid.<![CDATA[<br/>]]>			Use ui.dialogElement to get reference to row edit dialog DOM element.</description>
       <codeSamples><![CDATA[ 
-             //Bind after initialization		
-		$(document).delegate(".selector", "iggridupdatingroweditdialogcontentsrendered", function (evt, ui) { 
-            //return the triggered event
-            evt;
-            
-            // get reference to igGridUpdating widget
-            ui.owner;
-            
-            // get reference to the row edit dialog DOM element
-            ui.dialogElement;
-            
-            // get reference to the current data row 
-            ui.dialogElement.data('tr');                     
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Updating",
-                    editMode : "rowedittemplate",
-					rowEditDialogContentsRendered: function(evt, ui){ ... }
-                }
-            ]
-        });
-      ]]></codeSamples>
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridupdatingroweditdialogcontentsrendered", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// get reference to igGridUpdating widget
+					ui.owner;
+
+					// get reference to the row edit dialog DOM element
+					ui.dialogElement;
+
+					// get reference to the current data row
+					ui.dialogElement.data('tr');
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Updating",
+							editMode : "rowedittemplate",
+							rowEditDialogContentsRendered: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
   </events>
   <classes>
-    <class name="addRow" value="ui-iggrid-addrow ui-widget-header">Classes applied to the add-new-row button. Default value is "ui-iggrid-addrow ui-widget-header".</class>
-    <class name="addRowActive" value="ui-iggrid-addrowactive ui-state-active">Classes applied to the add-new-row button in active/focus state. Default value is "ui-iggrid-addrowactive ui-state-active".</class>
-    <class name="addRowHover" value="ui-iggrid-addrowhover ui-state-hover">Classes applied to the add-new-row button in mouse-over state. Default value is "ui-iggrid-addrowhover ui-state-hover".</class>
-    <class name="addRowIcon" value="ui-iggrid-addrowicon ui-icon ui-icon-circle-plus">Classes applied to the icon on add-new-row button. Default value is "ui-iggrid-addrowicon ui-icon ui-icon-circle-plus".</class>
-    <class name="blockArea" value="ui-widget-overlay ui-iggrid-blockarea">Classes applied to the filtering block area, when the advanced row edit dialog is opened and the area behind it is grayed out (that"s the block area).</class>
-    <class name="button" value="ui-iggrid-button ui-state-default ui-corner-all">Classes applied to the buttons. Default value is "ui-iggrid-button ui-state-default".</class>
-    <class name="buttonActive" value="ui-iggrid-buttonactive ui-state-active">Classes applied to buttons in active/focus state. Default value is "ui-iggrid-buttonactive ui-state-active".</class>
-    <class name="buttonContainer" value="ui-iggrid-buttoncontainer ui-widget-content ui-corner-all">Classes applied to the container of Done and Cancel editing buttons. Default value is "ui-iggrid-buttoncontainer ui-widget-content".</class>
-    <class name="buttonDisabled" value="ui-iggrid-buttondisabled ui-state-disabled">Classes applied to buttons in disabled state. Default value is "ui-iggrid-buttondisabled ui-state-disabled".</class>
-    <class name="buttonHover" value="ui-iggrid-buttonhover ui-state-hover">Classes applied to buttons in mouse-over state. Default value is "ui-iggrid-buttonhover ui-state-hover".</class>
-    <class name="buttonIconOnly" value="ui-iggrid-button-icon-only">Class applied to Done and Cangel buttons when they have no text. Default value is "ui-iggrid-button-icon-only".</class>
-    <class name="cancelButton" value="ui-iggrid-cancelbutton ui-corner-all">Class applied to the Cancel button. Default value is "ui-iggrid-cancelbutton".</class>
-    <class name="cancelIcon" value="ui-iggrid-cancelicon ui-icon ui-icon-cancel">Classes applied to the icon on Done button. Default value is "ui-iggrid-cancelicon ui-icon ui-icon-cancel".</class>
-    <class name="deleteButton" value="ui-iggrid-deletebutton ui-state-default ui-corner-all">Classes applied to the Delete button. Default value is "ui-iggrid-deletebutton ui-state-default".</class>
-    <class name="deleteIcon" value="ui-iggrid-deleteicon ui-icon ui-icon-circle-close">Classes applied to the icon on Delete button. Default value is "ui-iggrid-deleteicon ui-icon ui-icon-circle-close".</class>
-    <class name="doneButton" value="ui-iggrid-donebutton ui-priority-primary ui-corner-all">Classes applied to the Done button. Default value is "ui-iggrid-donebutton ui-priority-primary".</class>
-    <class name="doneIcon" value="ui-iggrid-doneicon ui-icon ui-icon-check">Classes applied to the icon on Done button. Default value is "ui-iggrid-doneicon ui-icon ui-icon-check".</class>
-    <class name="editingCell" value="ui-iggrid-editingcell">Classes applied to the editing cells. Default value is "ui-iggrid-editingcell".</class>
-    <class name="editor" value="ui-iggrid-editor">Class applied to editors. Default value is "ui-iggrid-editor".</class>
-    <class name="rowEditDialog" value="ui-dialog ui-draggable ui-resizable ui-iggrid-dialog ui-widget ui-widget-content ui-corner-all">Classes applied to the row edit dialog element.</class>
-    <class name="rowEditDialogButtonsContainer" value="ui-dialog-buttonpane ui-widget-content ui-helper-clearfix">Classes applied to the row edit dialog OK and Cancel buttons.</class>
-    <class name="rowEditDialogCloseButton" value="ui-icon ui-icon-close">Classes applied to the close button of the row edit dialog.</class>
-    <class name="rowEditDialogHeaderCaption" value="ui-dialog-titlebar ui-iggrid-filterdialogcaption ui-widget-header ui-corner-all ui-helper-reset ui-helper-clearfix">Class applied to editors.</class>
-    <class name="rowEditDialogHeaderCaptionTitle" value="ui-dialog-title">Class applied to editors.</class>
-    <class name="rowEditDialogTable" value="ui-iggrid-filtertable ui-helper-reset">Classes applied to the default row edit dialog table.</class>
+    <class name="addRow" value="ui-iggrid-addrow ui-widget-header">Classes applied to the button that starts edit mode for adding a new row.</class>
+    <class name="addRowActive" value="ui-iggrid-addrowactive ui-state-active">Classes applied to the button that starts edit mode for adding a new row in active/focus state.</class>
+    <class name="addRowHover" value="ui-iggrid-addrowhover ui-state-hover">Classes applied to the button that starts edit mode for adding a new row in mouse-over state.</class>
+    <class name="addRowIcon" value="ui-iggrid-addrowicon ui-icon ui-icon-circle-plus">Classes applied to the icon of the button that starts edit mode for adding a new row.</class>
+    <class name="blockArea" value="ui-widget-overlay ui-iggrid-blockarea">Classes applied to the grid's overlay when the Row Edit Dialog is opened.</class>
+    <class name="button" value="ui-iggrid-button ui-state-default ui-corner-all">Classes applied to the Done, Cancel and Delete buttons.</class>
+    <class name="buttonActive" value="ui-iggrid-buttonactive ui-state-active">Classes applied to the Done, Cancel and Delete buttons in active/focus state.</class>
+    <class name="buttonContainer" value="ui-iggrid-buttoncontainer ui-widget-content ui-corner-all">Classes applied to the container of the Done and Cancel buttons.</class>
+    <class name="buttonDisabled" value="ui-iggrid-buttondisabled ui-state-disabled">Classes applied to the Done, Cancel and Delete buttons in disabled state.</class>
+    <class name="buttonHover" value="ui-iggrid-buttonhover ui-state-hover">Classes applied to the Done, Cancel and Delete buttons in mouse-over state.</class>
+    <class name="buttonIconOnly" value="ui-iggrid-button-icon-only">Class applied to the Done and Cancel buttons when they have no text.</class>
+    <class name="cancelButton" value="ui-iggrid-cancelbutton ui-corner-all">Class applied to the Cancel button.</class>
+    <class name="cancelIcon" value="ui-iggrid-cancelicon ui-icon ui-icon-cancel">Classes applied to the icon on the Cancel button.</class>
+    <class name="deleteButton" value="ui-iggrid-deletebutton ui-state-default ui-corner-all">Classes applied to the Delete button.</class>
+    <class name="deleteIcon" value="ui-iggrid-deleteicon ui-icon ui-icon-circle-close">Classes applied to the icon of the Delete button.</class>
+    <class name="doneButton" value="ui-iggrid-donebutton ui-priority-primary ui-corner-all">Classes applied to the Done button.</class>
+    <class name="doneIcon" value="ui-iggrid-doneicon ui-icon ui-icon-check">Classes applied to the icon of the Done button.</class>
+    <class name="editingCell" value="ui-iggrid-editingcell">Classes applied to cells in edit mode.</class>
+    <class name="editor" value="ui-iggrid-editor">Class applied to the editors.</class>
+    <class name="rowEditDialog" value="ui-dialog ui-draggable ui-resizable ui-iggrid-dialog ui-widget ui-widget-content ui-corner-all">Classes applied to the Row Edit Dialog element.</class>
+    <class name="rowEditDialogButtonsContainer" value="ui-dialog-buttonpane ui-widget-content ui-helper-clearfix">Classes applied to the Row Edit Dialog's Done and Cancel buttons.</class>
+    <class name="rowEditDialogCloseButton" value="ui-icon ui-icon-close">Classes applied to the close button of the Row Edit Dialog.</class>
+    <class name="rowEditDialogHeaderCaptionTitle" value="ui-dialog-title">Class applied to the Row Edit Dialog title.</class>
+    <class name="rowEditDialogTable" value="ui-iggrid-filtertable ui-helper-reset">Classes applied to the default Row Edit Dialog table.</class>
   </classes>
   <methods>
     <method name="addRow">
       <description>Adds a new row to the grid. It also creates a transaction and updates the UI.</description>
       <codeSamples><![CDATA[ 
-$("#grid").igGridUpdating("addRow", {ID: 1, Name: "John"}); 
-]]></codeSamples>
+				$("#grid").igGridUpdating("addRow", {ID: 1, Name: "John"});
+			 ]]></codeSamples>
       <param name="values" type="object" optional="false">			Pairs of values in the format { column1Key: value1, column2Key: value2, ... } .</param>
     </method>
     <method name="deleteRow">
       <description>Deletes a row from the grid. It also creates a transaction and updates the UI.</description>
       <codeSamples><![CDATA[ 
-$("#grid").igGridUpdating("deleteRow", 5); 
-      ]]></codeSamples>
+				$("#grid").igGridUpdating("deleteRow", 5);
+			 ]]></codeSamples>
       <param name="rowId" type="object" optional="false">			The primary key of the row to delete.</param>
     </method>
     <method name="destroy">
       <description>Destroys igGridUpdating.</description>
-      <codeSamples><![CDATA[  
-$("#grid").igGridUpdating("destroy");	   ]]></codeSamples>
-      <returns returnType="object">			Returns reference to this igGridUpdating.</returns>
+      <codeSamples><![CDATA[ 
+				$("#grid").igGridUpdating("destroy");
+			 ]]></codeSamples>
+      <returns returnType="object">			Returns reference to the GridUpdating instance.</returns>
     </method>
     <method name="editorForCell">
       <description>Gets the editor for a column by the cell it resides in. If allowed the function can create the editor if it has not been created yet.</description>
       <codeSamples><![CDATA[ 
-var editor = $("#grid").igGridUpdating("editorForCell", $(gridTDCell) ); ]]></codeSamples>
+				var editor = $("#grid").igGridUpdating("editorForCell", $(gridTDCell) );
+			 ]]></codeSamples>
       <param name="cell" type="jquery" optional="false">			Reference to the jQuery-wrapped TD object of the grid that the editor belongs to.</param>
       <param name="create" type="bool" optional="true">			Requests to create the editor if it has not been created yet.</param>
       <returns returnType="object">			Returns a reference to the element the editor is initialized on or null.</returns>
     </method>
     <method name="editorForKey">
-      <description>Gets the editor for a column by the column key. That method can be used only after editor was already created.</description>
+      <description>Gets the editor for a column by the column key. That method can be used only after the editor has been created.</description>
       <codeSamples><![CDATA[ 
-var editor = $("#grid").igGridUpdating("editorForKey", "ProductName");		   ]]></codeSamples>
+				var editor = $("#grid").igGridUpdating("editorForKey", "ProductName");
+			 ]]></codeSamples>
       <param name="key" type="string" optional="false">			The key of the column.</param>
       <returns returnType="object">			Returns a reference to the element the editor is initialized on or null.</returns>
     </method>
     <method name="endEdit">
       <description>Ends the currently active edit mode.</description>
       <codeSamples><![CDATA[ 
-$("#grid").igGridUpdating("endEdit");			]]></codeSamples>
+				$("#grid").igGridUpdating("endEdit");
+			 ]]></codeSamples>
       <param name="update" type="bool" optional="true">			Specifies if the edit process should accept the current changes. Default is 'false'.</param>
       <param name="raiseEvents" type="bool" optional="true">			Specifies whether or not updating events should be raised for this operation.</param>
       <returns returnType="bool">			Returns false if the request fails and editing resumes.</returns>
     </method>
     <method name="findInvalid">
-      <description>Find column-key which editor has invalid value.</description>
+      <description>Finds and returns the key of the first column the editor for which has invalid value.</description>
       <codeSamples><![CDATA[ 
-var colKey = $("#grid").igGridUpdating("findInvalid");		]]></codeSamples>
-      <returns returnType="string">			Return null or key of column which editor has invalid value and validation of column is enabled.</returns>
+				var colKey = $("#grid").igGridUpdating("findInvalid");
+			 ]]></codeSamples>
+      <returns returnType="string">			Returns the key of the first column the editor for which has invalid value when validation for the column is enabled. Returns null if the editors for all columns are valid or validation is disabled.</returns>
     </method>
     <method name="hideDeleteButton">
       <description>Hides the delete button.</description>
       <codeSamples><![CDATA[ 
-$("#grid").igGridUpdating( "hideDeleteButton" )
-      ]]></codeSamples>
+				$("#grid").igGridUpdating("hideDeleteButton");
+			 ]]></codeSamples>
     </method>
     <method name="isEditing">
       <description>Checks if the grid is in edit mode.</description>
       <codeSamples><![CDATA[ 
-var isEditing = $("#grid").igGridUpdating("isEditing");		  ]]></codeSamples>
+				var isEditing = $("#grid").igGridUpdating("isEditing");
+			 ]]></codeSamples>
       <returns returnType="bool">			Returns true if the grid is in edit mode and false otherwise.</returns>
     </method>
     <method name="setCellValue">
-      <description>Sets a cell value for the specified cell. It also creates a transaction and updates the UI.<![CDATA[<br/>]]>If the specified cell is currently in edit mode, the function will set the desired value in the cell's editor instead.</description>
+      <description>Sets a cell value for the specified cell. It also creates a transaction and updates the UI.<![CDATA[<br/>]]>			If the specified cell is currently in edit mode, the function will set the desired value in the cell's editor instead.</description>
       <codeSamples><![CDATA[ 
-$("#grid").igGridUpdating("setCellValue", 5, "ProductName", "bologna");		  ]]></codeSamples>
+				$("#grid").igGridUpdating("setCellValue", 5, "ProductName", "bologna");
+			 ]]></codeSamples>
       <param name="rowId" type="object" optional="false">			The primary key of the row the cell is a child of.</param>
       <param name="colKey" type="string" optional="false">			The column key of the cell.</param>
       <param name="value" type="object" optional="false">			The new value for the cell.</param>
@@ -2200,32 +2217,34 @@ $("#grid").igGridUpdating("setCellValue", 5, "ProductName", "bologna");		  ]]></
     <method name="showDeleteButtonFor">
       <description>Shows the delete button for specific row.</description>
       <codeSamples><![CDATA[ 
-var rowObj = $(".selector").igGrid("rowById", 0);
-$(".selector").igGridUpdating("showDeleteButtonFor", rowObj) 
-
-      ]]></codeSamples>
+				var rowObj = $(".selector").igGrid("rowById", 0);
+				$(".selector").igGridUpdating("showDeleteButtonFor", rowObj)
+			 ]]></codeSamples>
       <param name="row" type="object" optional="false">			A jQuery object of the targeted row.</param>
     </method>
     <method name="startAddRowEdit">
-      <description>Start for adding a new row.</description>
+      <description>Starts editing for adding a new row.</description>
       <codeSamples><![CDATA[ 
-$("#grid").igGridUpdating("startAddRowEdit");   ]]></codeSamples>
+				$("#grid").igGridUpdating("startAddRowEdit");
+			 ]]></codeSamples>
       <param name="raiseEvents" type="bool" optional="true">			Specifies whether or not updating events should be raised for this operation.</param>
       <returns returnType="bool">			Returns true if the operation succeeds.</returns>
     </method>
     <method name="startEdit">
-      <description>Starts editing for the row or cell specified.</description>
+      <description>Starts editing for the row or cell specified (depending on the <![CDATA[<a href="ui.iggridupdating#options:editMode" target="_blank">editMode</a>]]>).</description>
       <codeSamples><![CDATA[ 
-$("#grid").igGridUpdating("startEdit", 5, 5);		]]></codeSamples>
+				$("#grid").igGridUpdating("startEdit", 5, 5);
+			 ]]></codeSamples>
       <param name="rowId" type="object" optional="false">			The row id.</param>
       <param name="column" type="object" optional="false">			The column key or index.</param>
       <param name="raiseEvents" type="bool" optional="true">			Specifies whether or not updating events should be raised for this operation.</param>
       <returns returnType="bool">			Returns true if the operation succeeds.</returns>
     </method>
     <method name="updateRow">
-      <description>Sets values for specified cells in a row. It also creates a transaction and updates the UI.<![CDATA[<br/>]]>If the specified row is currently in edit mode, the function will set the desired values in the row's editors instead.</description>
+      <description>Sets values for specified cells in a row. It also creates a transaction and updates the UI.<![CDATA[<br/>]]>			If the specified row is currently in edit mode, the function will set the desired values in the row's editors instead.</description>
       <codeSamples><![CDATA[ 
-$("#grid").igGridUpdating("updateRow", 5, {ProductName: "tuna"});   ]]></codeSamples>
+				$("#grid").igGridUpdating("updateRow", 5, {ProductName: "tuna"});
+			 ]]></codeSamples>
       <param name="rowId" type="object" optional="false">			The primary key of the row to update.</param>
       <param name="values" type="object" optional="false">			Pairs of values in the format { column1Key: value1, column2Key: value2, ... } .</param>
     </method>

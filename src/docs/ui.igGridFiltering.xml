@@ -77,9 +77,6 @@
     <dependency>jquery-1.9.1.js</dependency>
     <dependency>jquery.ui.core.js</dependency>
     <dependency>jquery.ui.widget.js</dependency>
-    <dependency>jquery.ui.mouse.js</dependency>
-    <dependency>jquery.ui.draggable.js</dependency>
-    <dependency>jquery.ui.resizable.js</dependency>
     <dependency>infragistics.ui.grid.framework.js</dependency>
     <dependency>infragistics.ui.grid.shared.js</dependency>
     <dependency>infragistics.ui.grid.featurechooser.js</dependency>
@@ -91,24 +88,24 @@
   </dependencies>
   <options>
     <option name="advancedModeEditorsVisible" type="bool" defValue="false">
-      <description>Defines whether to show/hide editors in advanced mode. If false, no editors will be rendered in the advanced mode.</description>
+      <description>Defines whether to render editors in advanced <![CDATA[<a href="ui.iggridfiltering#options:mode" target="_blank">mode</a>]]>. If false, no editors will be rendered in the advanced <![CDATA[<a href="ui.iggridfiltering#options:mode" target="_blank">mode</a>]]>.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    advancedModeEditorsVisible : true
-                }
-            ]
-        });
+			// Initialize
+			$(".selector").igGrid({
+				features: [
+					{
+						name : "Filtering",
+						advancedModeEditorsVisible : true
+					}
+				]
+			});
 
-        //Get
-        var editorsVisible = $(".selector").igGridFiltering("option", "advancedModeEditorsVisible");
+			// Get
+			var editorsVisible = $(".selector").igGridFiltering("option", "advancedModeEditorsVisible");
 
-        //Set
-        $(".selector").igGridFiltering("option", "advancedModeEditorsVisible", true);
-        ]]></codeSamples>
+			// Set
+			$(".selector").igGridFiltering("option", "advancedModeEditorsVisible", true);
+			 ]]></codeSamples>
     </option>
     <option name="advancedModeHeaderButtonLocation" type="enumeration" defValue="left">
       <choices>
@@ -121,132 +118,143 @@
           </description>
         </choice>
       </choices>
-      <description>location of the advanced filtering button when advancedModeEditorsVisible is false (i.e. when the button is rendered in the header).</description>
+      <description>Location of the advanced filtering button when <![CDATA[<a href="ui.iggridfiltering#options:advancedModeEditorsVisible" target="_blank">advancedModeEditorsVisible</a>]]> is false (i.e. when the button is rendered in the header).</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    advancedModeHeaderButtonLocation : "right"
-                }
-            ]
-        });
-
-        //Get
-        var location = $(".selector").igGridFiltering("option", "advancedModeHeaderButtonLocation");
-
-        //Set
-        $(".selector").igGridFiltering("option", "advancedModeHeaderButtonLocation", "right");
-        ]]></codeSamples>
+				// Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name : "Filtering",
+							advancedModeHeaderButtonLocation : "right"
+						}
+					]
+				});
+				// Get
+				var location = $(".selector").igGridFiltering("option", "advancedModeHeaderButtonLocation");
+				// Set
+				$(".selector").igGridFiltering("option", "advancedModeHeaderButtonLocation", "right");
+				 ]]></codeSamples>
     </option>
     <option name="caseSensitive" type="bool" defValue="false">
-      <description>Enables or disables the filtering case sensitivity. Works only for local filtering.If true, it enables filtering case sensitivity. If false, it disables filtering case sensitivity.</description>
+      <description>Enables or disables the filtering case sensitivity. Works only for local filtering. If true, it case sensitive filtering is performed. If false, filtering is case insensitive.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    caseSensitive : true
-                }
-            ]
-        });
-        
-        //Get
-        var caseSensitive = $(".selector").igGridFiltering("option", "caseSensitive");
+			// Initialize
+			$(".selector").igGrid({
+				features: [
+					{
+						name : "Filtering",
+						caseSensitive : true
+					}
+				]
+			});
 
-        //Set
-        $(".selector").igGridFiltering("option", "caseSensitive", true);
-      ]]></codeSamples>
+			// Get
+			var caseSensitive = $(".selector").igGridFiltering("option", "caseSensitive");
+
+			// Set
+			$(".selector").igGridFiltering("option", "caseSensitive", true);
+			 ]]></codeSamples>
     </option>
     <option name="columnSettings" type="array" elementType="object" defValue="[]">
       <description>A list of column settings that specifies custom filtering options on a per column basis.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    columnSettings : [
-                        {
-                            columnKey: "ProductDescription", 
-                            condition: "endsWith" 
-                        }
-                    ]
-                }
-            ]
-        });
+			// Initialize
+			$(".selector").igGrid({
+				features: [
+					{
+						name : "Filtering",
+						columnSettings : [
+							{
+								columnKey: "ProductDescription", 
+								condition: "endsWith"
+							}
+						]
+					}
+				]
+			});
 
-        //Get
-        var colSettings = $(".selector").igGridFiltering("option", "columnSettings");
-        ]]></codeSamples>
+			// Get
+			var colSettings = $(".selector").igGridFiltering("option", "columnSettings");
+
+			// Set
+			$(".selector").igGridFiltering("option", "columnSettings", 
+				[{columnKey: "ProductDescription", 
+					condition: "endsWith"
+				}]
+			);
+			 ]]></codeSamples>
       <children>
         <option name="allowFiltering" type="bool" defValue="true">
           <description>Enables/disables filtering for the column.</description>
-          <codeSamples><![CDATA[  
-            //Initialize
-            $(".selector").igGrid({
-                features: [
-                    {
-                        name : "Filtering",
-                        columnSettings : [
-                            {
-                                columnKey: "ProductDescription", 
-                                allowFiltering: false
-                            }
-                        ]
-                    }
-                ]
-            });
- 
-            //Get
-            var colSettings = $(".selector").igGridFiltering("option", "columnSettings");
-          ]]></codeSamples>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igGrid({
+						features: [
+							{
+								name : "Filtering",
+								columnSettings : [
+									{
+										columnKey: "ProductDescription", 
+										allowFiltering: false
+									}
+								]
+							}
+						]
+					});
+
+					//Get
+					var colSettings = $(".selector").igGridFiltering("option", "columnSettings");
+					var filterAllowed = colSettings[0].allowFiltering;
+
+					// Set
+					$(".selector").igGridFiltering("option", "columnSettings", colSettings);
+					 ]]></codeSamples>
         </option>
         <option name="columnIndex" type="number" defValue="null">
-          <description>Specifies column index. Either key or index must be set in every column setting.</description>
-          <codeSamples><![CDATA[  
-            //Initialize
-            $(".selector").igGrid({
-                features: [
-                    {
-                        name : "Filtering",
-                        columnSettings : [
-                            {
-                                columnIndex: 0, 
-                                allowFiltering: false
-                            }
-                        ]
-                    }
-                ]
-            });
- 
-            //Get
-            var colSettings = $(".selector").igGridFiltering("option", "columnSettings");
-          ]]></codeSamples>
+          <description>Identifies the grid column by index. Either key or index must be set in every column setting.</description>
+          <codeSamples><![CDATA[ 
+					// Initialize
+					$(".selector").igGrid({
+						features: [
+							{
+								name : "Filtering",
+								columnSettings : [
+									{
+										columnIndex: 0, 
+										allowFiltering: false
+									}
+								]
+							}
+						]
+					});
+
+					// Get
+					var colSettings = $(".selector").igGridFiltering("option", "columnSettings");
+					var colIndex = colSettings[0].columnIndex;
+					 ]]></codeSamples>
         </option>
         <option name="columnKey" type="string" defValue="null">
-          <description>Specifies column key. Either key or index must be set in every column setting.</description>
-          <codeSamples><![CDATA[  
-            //Initialize
-            $(".selector").igGrid({
-                features: [
-                    {
-                        name : "Filtering",
-                        columnSettings : [
-                            {
-                                columnKey: "ProductDescription", 
-                                allowFiltering: false
-                            }
-                        ]
-                    }
-                ]
-            });
- 
-            //Get
-            var colSettings = $(".selector").igGridFiltering("option", "columnSettings"); 
-          ]]></codeSamples>
+          <description>Identifies the grid column by key. Either key or index must be set in every column setting.</description>
+          <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igGrid({
+						features: [
+							{
+								name : "Filtering",
+								columnSettings : [
+									{
+										columnKey: "ProductDescription", 
+										allowFiltering: false
+									}
+								]
+							}
+						]
+					});
+
+					//Get
+					var colSettings = $(".selector").igGridFiltering("option", "columnSettings");
+					var colKey = colSettings[0].columnKey;
+					 ]]></codeSamples>
         </option>
         <option name="condition" type="enumeration" defValue="null">
           <choices>
@@ -363,773 +371,763 @@
               </description>
             </choice>
           </choices>
-          <description>default filtering condition for the column.</description>
-          <codeSamples><![CDATA[  
-            //Initialize
-            $(".selector").igGrid({
-                features: [
-                    {
-                        name : "Filtering",
-                        columnSettings : [
-                            {
-                                columnKey: "ProductDescription", 
-                                condition: "startsWith"
-                            }
-                        ]
-                    }
-                ]
-            });
- 
-            //Get
-            var colSettings = $(".selector").igGridFiltering("option", "columnSettings");
-          ]]></codeSamples>
+          <description>Initial filtering condition for the column.</description>
+          <codeSamples><![CDATA[ 
+					// Initialize
+					$(".selector").igGrid({
+						features: [
+							{
+								name : "Filtering",
+								columnSettings : [
+									{
+										columnKey: "ProductDescription", 
+										condition: "startsWith"
+									}
+								]
+							}
+						]
+					});
+					// Get
+					var colSettings = $(".selector").igGridFiltering("option", "columnSettings");
+					var condition = colSettings[0].condition;
+					// Set
+					$(".selector").igGridFiltering("option", "columnSettings", colSettings);
+					 ]]></codeSamples>
         </option>
         <option name="conditionList" type="array" elementType="object" defValue="[]">
-          <description>An array of strings that determine which conditions to display for this column.</description>
+          <description>An array of strings that determine which <![CDATA[<a href="ui.iggridfiltering#options:columnSettings.condition" target="_blank">conditions</a>]]> to display for this column.</description>
           <codeSamples><![CDATA[ 
-          //Initialize
-            $(".selector").igGrid({
-                features: [
-                    {
-                        name : "Filtering",
-                        columnSettings : [{
-                          columnKey: "ProductNumber",
-                          conditionList: ["startsWith", "contains"]
-                        }]
-                    }
-                ]
-            });
-            
-            //Get
-            var conditionList = $(".selector").igGridFiltering("option", "columnSettings")[2].conditionList;
-          ]]></codeSamples>
+					//Initialize
+					$(".selector").igGrid({
+						features: [
+							{
+								name : "Filtering",
+								columnSettings : [{
+									columnKey: "ProductNumber",
+									conditionList: ["startsWith", "contains"]
+								}]
+							}
+						]
+					});
+
+					//Get
+					var conditionList = $(".selector").igGridFiltering("option", "columnSettings")[2].conditionList;
+					 ]]></codeSamples>
         </option>
         <option name="customConditions" type="object" defValue="null">
-          <description>An object used to specify custom filtering conditions as objects for this column<![CDATA[<br/>]]>					labelText  The label as it will appear in the column's condition dropdown<![CDATA[<br/>]]>					expressionText  The text to display in the editor when requireExpr is false<![CDATA[<br/>]]>					requireExpr  If this condition requires the user to input a filtering expression<![CDATA[<br/>]]>					filterImgIcon  Class applied to the dropdown item when in simple mode<![CDATA[<br/>]]>					filterFunc  The custom comparing filter function. Signature: function (value, expression, dataType, ignoreCase, preciseDateFormat).</description>
+          <description>An object used to specify custom filtering conditions as objects for this column.<![CDATA[<br/>]]><![CDATA[<br/>]]>					labelText  The label as it will appear in the column's condition dropdown.<![CDATA[<br/>]]>					expressionText  The text to display in the editor when requireExpr is false.<![CDATA[<br/>]]>					requireExpr  If this condition requires the user to input a filtering expression.<![CDATA[<br/>]]>					filterImgIcon  Class applied to the dropdown item when in simple mode.<![CDATA[<br/>]]>					filterFunc  The custom comparing filter function. Signature: function (value, expression, dataType, ignoreCase, preciseDateFormat).</description>
           <codeSamples><![CDATA[ 
-          //Initialize
-            $(".selector").igGrid({
-                features: [
-                    {
-                        name : "Filtering",
-                        columnSettings : [{
-                          columnKey: "ProductNumber",
-                          customConditions: [
-                                BE:{
-                                    labelText: "BE",
-                                    expressionText: "BE-####",
-                                    requireExpr: false,
-                                    filterFunc: filterProductNumber
-                                },
-                                CA:{
-                                    labelText: "CA",
-                                    expressionText: "CA-####",
-                                    requireExpr: false,
-                                    filterFunc: filterProductNumber1
-                                }
-                            ]
-                         }]
-                    }
-                ]
-            });
-            
-            function filterProductNumber(value, expression, dataType, ignoreCase, preciseDateFormat) {
-            return value.startsWith("BE");
-            }
-        
-                function filterProductNumber1(value, expression, dataType, ignoreCase, preciseDateFormat) {
-                return value.startsWith("CA");
-            }
-            //Get
-            var customConditions = $(".selector").igGridFiltering("option", "columnSettings")[2].customConditions;
-            
-          ]]></codeSamples>
+					// Initialize
+					$(".selector").igGrid({
+						features: [
+							{
+								name : "Filtering",
+								columnSettings : [{
+									columnKey: "ProductNumber",
+									customConditions: [
+										BE: {
+											labelText: "BE",
+											expressionText: "BE-####",
+											requireExpr: false,
+											filterFunc: filterProductNumber
+										},
+										CA: {
+											labelText: "CA",
+											expressionText: "CA-####",
+											requireExpr: false,
+											filterFunc: filterProductNumber1
+										}
+									]
+								}]
+							}
+						]
+					});
+
+					function filterProductNumber(value, expression, dataType, ignoreCase, preciseDateFormat) {
+						return value.startsWith("BE");
+					}
+
+					function filterProductNumber1(value, expression, dataType, ignoreCase, preciseDateFormat) {
+						return value.startsWith("CA");
+					}
+					// Get
+					var customConditions = $(".selector").igGridFiltering("option", "columnSettings")[2].customConditions;
+					 ]]></codeSamples>
         </option>
         <option name="defaultExpressions" type="object" elementType="object" defValue="[]">
-          <description>Initial filtering expressions - if set they will be applied on initialization.</description>
+          <description>Initial filtering expressions - if set they will be applied on initialization together with the preset <![CDATA[<a href="ui.iggridfiltering#options:columnSettings.condition" target="_blank">condition</a>]]>.</description>
           <codeSamples><![CDATA[ 
-            //Initialize
-            $(".selector").igGrid({
-                features: [
-                    {
-                        name : "Filtering",
-                        columnSettings : [
-                            {
-                                columnKey: "Name", 
-                                defaultExpressions: [
-                                    { expr: "B", cond: "startsWith" }
-                                ]
-                            }
-                        ]
-                    }
-                ]
-            });
- 
-            //Get
-            var defaultExpressions = $(".selector").igGridFiltering("option", "columnSettings")[0].defaultExpressions;
-                    ]]></codeSamples>
+					// Initialize
+					$(".selector").igGrid({
+						features: [
+							{
+								name : "Filtering",
+								columnSettings : [
+									{
+										columnKey: "Name", 
+										defaultExpressions: [
+											{ expr: "B", cond: "startsWith" }
+										]
+									}
+								]
+							}
+						]
+					});
+
+					// Get
+					var defaultExpressions = $(".selector").igGridFiltering("option", "columnSettings")[0].defaultExpressions;
+					 ]]></codeSamples>
         </option>
       </children>
     </option>
-    <option name="dialogWidget" defValue="igGridModalDialog" type="string">
+    <option name="dialogWidget" type="string" defValue="igGridModalDialog">
       <description>Name of the dialog widget to be used. It should inherit from $.ui.igGridModalDialog.</description>
-      <codeSamples>
-        <![CDATA[ 
-        //create dialog widget that inherits from $.ui.igGridModalDialog
-          $.widget("ui.CustomDialog", $.ui.igGridModalDialog, {});
-           //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Filtering",
-                    dialogWidget: "CustomDialog"
-                }
-            ]
-        });
-        
-		    //Get
-        var dialogWidget = $(".selector").igGridFiltering("option", "dialogWidget");
-          ]]>
-      </codeSamples>
+      <codeSamples><![CDATA[ 
+			// Initialize
+			$(".selector").igGrid({
+				features: [
+					{
+						name : "Filtering",
+						dialogWidget: "advancedModalDialog"
+					}
+				]
+			});
+
+			// Get
+			var widgetName = $(".selector").igGridFiltering("option", "dialogWidget");
+			 ]]></codeSamples>
     </option>
     <option name="featureChooserText" type="string" defValue="">
-      <description>Feature chooser text when filter is shown and filter mode is simple.</description>
-      <codeSamples><![CDATA[         
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    featureChooserText : "Hide Filter"
-                }
-            ]
-        });
+      <description>Feature chooser text when filter is shown and filter <![CDATA[<a href="ui.iggridfiltering#options:mode" target="_blank">mode</a>]]> is simple.</description>
+      <codeSamples><![CDATA[ 
+			// Initialize
+			$(".selector").igGrid({
+				features: [
+					{
+						name : "Filtering",
+						featureChooserText : "Hide Filter"
+					}
+				]
+			});
 
-        //Get
-        var text = $(".selector").igGridFiltering("option", "featureChooserText");
+			// Get
+			var text = $(".selector").igGridFiltering("option", "featureChooserText");
 
-        //Set
-        $(".selector").igGridFiltering("option", "featureChooserText", "Hide Filter"); 
-    ]]></codeSamples>
+			// Set
+			$(".selector").igGridFiltering("option", "featureChooserText", "Hide Filter");
+			 ]]></codeSamples>
     </option>
     <option name="featureChooserTextAdvancedFilter" type="string" defValue="">
-      <description>Feature chooser text when filter mode is advanced.</description>
+      <description>Feature chooser text when filter <![CDATA[<a href="ui.iggridfiltering#options:mode" target="_blank">mode</a>]]> is advanced.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    featureChooserTextAdvancedFilter : "Advanced Filter"
-                }
-            ]
-        });
+			// Initialize
+			$(".selector").igGrid({
+				features: [
+					{
+						name : "Filtering",
+						featureChooserTextAdvancedFilter : "Advanced Filter"
+					}
+				]
+			});
 
-        //Get
-        var text = $(".selector").igGridFiltering("option", "featureChooserTextAdvancedFilter");
+			// Get
+			var text = $(".selector").igGridFiltering("option", "featureChooserTextAdvancedFilter");
 
-        //Set
-        $(".selector").igGridFiltering("option", "featureChooserTextAdvancedFilter", "Advanced Filter");
-        ]]></codeSamples>
+			// Set
+			$(".selector").igGridFiltering("option", "featureChooserTextAdvancedFilter", "Advanced Filter");
+			 ]]></codeSamples>
     </option>
     <option name="featureChooserTextHide" type="string" defValue="">
-      <description>Feature chooser text when filter is hidden and filter mode is simple.</description>
+      <description>Feature chooser text when filter is hidden and filter <![CDATA[<a href="ui.iggridfiltering#options:mode" target="_blank">mode</a>]]> is simple.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    featureChooserTextHide : "Show Filter"
-                }
-            ]
-        });
+			// Initialize
+			$(".selector").igGrid({
+				features: [
+					{
+						name : "Filtering",
+						featureChooserTextHide : "Show Filter"
+					}
+				]
+			});
 
-        //Get
-        var text = $(".selector").igGridFiltering("option", "featureChooserTextHide");
+			// Get
+			var text = $(".selector").igGridFiltering("option", "featureChooserTextHide");
 
-        //Set
-        $(".selector").igGridFiltering("option", "featureChooserTextHide", "Show Filter");
-      ]]></codeSamples>
+			// Set
+			$(".selector").igGridFiltering("option", "featureChooserTextHide", "Show Filter");
+			 ]]></codeSamples>
     </option>
     <option name="filterButtonLocation" type="enumeration" defValue="left">
       <choices>
         <choice name="left" type="string">
-          <description>
-          </description>
+          <description>The button is rendered on the left.</description>
         </choice>
         <choice name="right" type="string">
-          <description>
-          </description>
+          <description>The button is rendered on the right.</description>
         </choice>
       </choices>
-      <description>the filtering button for filter dropdowns can be rendered either on the left of the filter editor or on the right.</description>
+      <description>The filtering button for filter dropdowns can be rendered either on the left of the filter editor, or on the right.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    filterButtonLocation : "right"
-                }
-            ]
-        });
-
-        //Get
-        var location = $(".selector").igGridFiltering("option", "filterButtonLocation");
-
-        //Set
-        $(".selector").igGridFiltering("option", "filterButtonLocation", "right");
-        ]]></codeSamples>
+				// Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name : "Filtering",
+							filterButtonLocation : "right"
+						}
+					]
+				});
+				// Get
+				var location = $(".selector").igGridFiltering("option", "filterButtonLocation");
+				// Set
+				$(".selector").igGridFiltering("option", "filterButtonLocation", "right");
+				 ]]></codeSamples>
     </option>
     <option name="filterDelay" type="number" defValue="500">
-      <description>Time in milliseconds for which widget will wait for keystrokes before sending filtering request.</description>
+      <description>Time in milliseconds for which widget will wait between keystrokes before sending filtering requests.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    filterDelay : 1000
-                }
-            ]
-        });
+			// Initialize
+			$(".selector").igGrid({
+				features: [
+					{
+						name : "Filtering",
+						filterDelay : 1000
+					}
+				]
+			});
 
-        //Get
-        var delay = $(".selector").igGridFiltering("option", "filterDelay");
+			// Get
+			var delay = $(".selector").igGridFiltering("option", "filterDelay");
 
-        //Set
-        $(".selector").igGridFiltering("option", "filterDelay", 1000);
-        ]]></codeSamples>
+			// Set
+			$(".selector").igGridFiltering("option", "filterDelay", 1000);
+			 ]]></codeSamples>
     </option>
     <option name="filterDialogAddButtonWidth" type="enumeration" defValue="100">
       <choices>
-        <type name="string">
+        <choice name="string" type="string">
           <description>The dialog Add button width in pixels (100px).</description>
-        </type>
-        <type name="number">
-          <description>The dialog Add button width as a number (100).</description>
-        </type>
+        </choice>
+        <choice name="number" type="number">
+          <description>The dialog Add button width in pixels as a number (100).</description>
+        </choice>
       </choices>
-      <description>add button width - in the advanced filter dialog.</description>
+      <description>Add button width - in the advanced filter dialog.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    filterDialogAddButtonWidth : 75
-                }
-            ]
-        });
-
-        //Get
-        var width = $(".selector").igGridFiltering("option", "filterDialogAddButtonWidth");
-
-        //Set
-        $(".selector").igGridFiltering("option", "filterDialogAddButtonWidth", 75);
-        ]]></codeSamples>
+				// Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name : "Filtering",
+							filterDialogAddButtonWidth : 75
+						}
+					]
+				});
+				// Get
+				var width = $(".selector").igGridFiltering("option", "filterDialogAddButtonWidth");
+				// Set
+				$(".selector").igGridFiltering("option", "filterDialogAddButtonWidth", 75);
+				 ]]></codeSamples>
     </option>
     <option name="filterDialogAddConditionDropDownTemplate" type="string" defValue="null">
-      <description>Custom template for options in dropdown in add condition area in the filter dialog.<![CDATA[<br/>]]>				The default template is "&amp;lt;option value='${value}'&amp;gt;${text}&amp;lt;/option&amp;gt;".</description>
-      <codeSamples><![CDATA[  
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    filterDialogAddConditionDropDownTemplate: "<option value='${text}'>${text}</option>"
-                }
-            ]
-        });
- 
-        //Get
-        var dropDownTemplate = $(".selector").igGridFiltering("option", "filterDialogAddConditionDropDownTemplate");
- 
-        //Set
-        $(".selector").igGridFiltering("option", "filterDialogAddConditionDropDownTemplate", "<option value='${text}'>${text}</option>");
-      ]]></codeSamples>
+      <description>Custom template for options in dropdown in add condition area in the filter dialog. The default template is "&amp;lt;option value='${value}'&amp;gt;${text}&amp;lt;/option&amp;gt;".</description>
+      <codeSamples><![CDATA[ 
+			// Initialize
+			$(".selector").igGrid({
+				features: [
+					{
+						name : "Filtering",
+						filterDialogAddConditionDropDownTemplate: "<option value='${text}'>${text}</option>"
+					}
+				]
+			});
+
+			// Get
+			var dropDownTemplate = $(".selector").igGridFiltering("option", "filterDialogAddConditionDropDownTemplate");
+
+			// Set
+			$(".selector").igGridFiltering("option",
+										   "filterDialogAddConditionDropDownTemplate",
+										   "<option value='${text}'>${text}</option>");
+			 ]]></codeSamples>
     </option>
     <option name="filterDialogAddConditionTemplate" type="string" defValue="null">
-      <description>Custom template for add condition area in the filter dialog.<![CDATA[<br/>]]>				The default template is "&amp;lt;div&amp;gt;&amp;lt;span&amp;gt;${label1}&amp;lt;/span&amp;gt;&amp;lt;div&amp;gt;&amp;lt;select&amp;gt;&amp;lt;/select&amp;gt;&amp;lt;/div&amp;gt;&amp;lt;span&amp;gt;${label2}&amp;lt;/span&amp;gt;&amp;lt;/div&amp;gt;".</description>
-      <codeSamples><![CDATA[  
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    filterDialogAddConditionTemplate: "<div><div><select></select></div><span>${label1}</span><span>${label2}</span></div>"
-                }
-            ]
-        });
- 
-        //Get
-        var addConditionTemplate = $(".selector").igGridFiltering("option", "filterDialogAddConditionTemplate");
- 
-        //Set
-        $(".selector").igGridFiltering("option", "filterDialogAddConditionTemplate", "<div><div><select></select></div><span>${label1}</span><span>${label2}</span></div>");
-      ]]></codeSamples>
+      <description>Custom template for add condition area in the filter dialog. The default template is "&amp;lt;div&amp;gt;&amp;lt;span&amp;gt;${label1}&amp;lt;/span&amp;gt;&amp;lt;div&amp;gt;&amp;lt;select&amp;gt;&amp;lt;/select&amp;gt;&amp;lt;/div&amp;gt;&amp;lt;span&amp;gt;${label2}&amp;lt;/span&amp;gt;&amp;lt;/div&amp;gt;".</description>
+      <codeSamples><![CDATA[ 
+			// Initialize
+			$(".selector").igGrid({
+				features: [
+					{
+						name : "Filtering",
+						filterDialogAddConditionTemplate: "<div><div><select></select></div><span>${label1}</span><span>${label2}</span></div>"
+					}
+				]
+			});
+
+			// Get
+			var addConditionTemplate = $(".selector").igGridFiltering("option", "filterDialogAddConditionTemplate");
+
+			// Set
+			$(".selector").igGridFiltering("option",
+										   "filterDialogAddConditionTemplate",
+										   "<div><div><select></select></div><span>${label1}</span><span>${label2}</span></div>");
+			 ]]></codeSamples>
     </option>
     <option name="filterDialogColumnDropDownDefaultWidth" type="enumeration" defValue="null">
       <choices>
-        <type name="string">
+        <choice name="string" type="string">
           <description>The column chooser dropdowns width in pixels (80px).</description>
-        </type>
-        <type name="number">
-          <description>The column chooser dropdowns width as a number (80).</description>
-        </type>
+        </choice>
+        <choice name="number" type="number">
+          <description>The column chooser dropdowns width in pixels  as a number (80).</description>
+        </choice>
       </choices>
       <description>Width of the column chooser dropdowns in the advanced filter dialog.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    filterDialogColumnDropDownDefaultWidth : 100
-              }
-            ]
-        });
-
-        //Get
-        var width = $(".selector").igGridFiltering("option", "filterDialogColumnDropDownDefaultWidth");
-
-        //Set
-        $(".selector").igGridFiltering("option", "filterDialogColumnDropDownDefaultWidth", 100);
-        ]]></codeSamples>
+				// Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name : "Filtering",
+							filterDialogColumnDropDownDefaultWidth : 100
+					    }
+					]
+				});
+				// Get
+				var width = $(".selector").igGridFiltering("option", "filterDialogColumnDropDownDefaultWidth");
+				// Set
+				$(".selector").igGridFiltering("option", "filterDialogColumnDropDownDefaultWidth", 100);
+				 ]]></codeSamples>
     </option>
     <option name="filterDialogContainment" type="string" defValue="owner">
-      <description>Controls containment behavior.<![CDATA[<br/>]]>				owner  The filter dialog will be draggable only in the grid area<![CDATA[<br/>]]>				window  The filter dialog will be draggable in the whole window area.</description>
+      <description>Controls containment behavior.<![CDATA[<br/>]]><![CDATA[<br/>]]>				owner  The filter dialog will be draggable only within the grid area.<![CDATA[<br/>]]>				window  The filter dialog will be draggable within the whole window area.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    filterDialogContainment : "window"
-              }
-            ]
-        });
+				// Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name : "Filtering",
+							filterDialogContainment : "window"
+					    }
+					]
+				});
 
-        //Get
-        var filterDialogContainment = $(".selector").igGridFiltering("option", "filterDialogContainment");
-            ]]></codeSamples>
+				// Get
+				var filterDialogContainment = $(".selector").igGridFiltering("option", "filterDialogContainment");
+				 ]]></codeSamples>
     </option>
     <option name="filterDialogExprInputDefaultWidth" type="enumeration" defValue="130">
       <choices>
-        <type name="string">
+        <choice name="string" type="string">
           <description>The filtering expression input boxes width in pixels (80px).</description>
-        </type>
-        <type name="number">
-          <description>The filtering expression input boxes width as a number (80).</description>
-        </type>
+        </choice>
+        <choice name="number" type="number">
+          <description>The filtering expression input boxes width in pixels as a number (80).</description>
+        </choice>
       </choices>
-      <description>width of the filtering expression input boxes in the advanced filter dialog.</description>
+      <description>Width of the filtering expression input boxes in the advanced filter dialog.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    filterDialogExprInputDefaultWidth : 100
-              }
-            ]
-        });
-
-        //Get
-        var width = $(".selector").igGridFiltering("option", "filterDialogExprInputDefaultWidth");
-
-        //Set
-        $(".selector").igGridFiltering("option", "filterDialogExprInputDefaultWidth", 100);
-        ]]></codeSamples>
+				// Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name : "Filtering",
+							filterDialogExprInputDefaultWidth : 100
+					    }
+					]
+				});
+				// Get
+				var width = $(".selector").igGridFiltering("option", "filterDialogExprInputDefaultWidth");
+				// Set
+				$(".selector").igGridFiltering("option", "filterDialogExprInputDefaultWidth", 100);
+				 ]]></codeSamples>
     </option>
     <option name="filterDialogFilterConditionTemplate" type="string" defValue="null">
-      <description>Custom template for options in condition list in filter dialog<![CDATA[<br/>]]>				The default template is "&amp;lt;option value='${condition}'&amp;gt;${text}&amp;lt;/option&amp;gt;".</description>
-      <codeSamples><![CDATA[  
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    filterDialogFilterConditionTemplate: "<option value='${conditionName}'>${conditionLabel}</option>"
-                }
-            ]
-        });
- 
-        //Get
-        var filterConditionTemplate = $(".selector").igGridFiltering("option", "filterDialogFilterConditionTemplate");
- 
-        //Set
-        $(".selector").igGridFiltering("option", "filterDialogFilterConditionTemplate", "<option value='${conditionName}'>${conditionLabel}</option>");
-      ]]></codeSamples>
+      <description>Custom template for options in condition list in filter dialog. The default template is "&amp;lt;option value='${condition}'&amp;gt;${text}&amp;lt;/option&amp;gt;".</description>
+      <codeSamples><![CDATA[ 
+			// Initialize
+			$(".selector").igGrid({
+				features: [
+					{
+						name : "Filtering",
+						filterDialogFilterConditionTemplate: "<option value='${conditionName}'>${conditionLabel}</option>"
+					}
+				]
+			});
+
+			// Get
+			var filterConditionTemplate = $(".selector").igGridFiltering("option", "filterDialogFilterConditionTemplate");
+
+			// Set
+			$(".selector").igGridFiltering("option",
+										   "filterDialogFilterConditionTemplate",
+										   "<option value='${conditionName}'>${conditionLabel}</option>");
+			 ]]></codeSamples>
     </option>
     <option name="filterDialogFilterDropDownDefaultWidth" type="enumeration" defValue="80">
       <choices>
-        <type name="string">
+        <choice name="string" type="string">
           <description>The filtering condition dropdowns width in pixels (80px).</description>
-        </type>
-        <type name="number">
-          <description>The filtering condition dropdowns width as a number (80).</description>
-        </type>
+        </choice>
+        <choice name="number" type="number">
+          <description>The filtering condition dropdowns width in pixels as a number (80).</description>
+        </choice>
       </choices>
       <description>Width of the filtering condition dropdowns in the advanced filter dialog.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    filterDialogFilterDropDownDefaultWidth : 100
-                }
-            ]
-        });
-
-        //Get
-        var width = $(".selector").igGridFiltering("option", "filterDialogFilterDropDownDefaultWidth");
-
-        //Set
-        $(".selector").igGridFiltering("option", "filterDialogFilterDropDownDefaultWidth", 100);
-        ]]></codeSamples>
+				// Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name : "Filtering",
+							filterDialogFilterDropDownDefaultWidth : 100
+						}
+					]
+				});
+				// Get
+				var width = $(".selector").igGridFiltering("option", "filterDialogFilterDropDownDefaultWidth");
+				// Set
+				$(".selector").igGridFiltering("option", "filterDialogFilterDropDownDefaultWidth", 100);
+				 ]]></codeSamples>
     </option>
     <option name="filterDialogFilterTemplate" type="string" defValue="null">
       <description>Custom template for filter dialog.<![CDATA[<br/>]]>				Each DOM element which is used for selecting filter conditions/columns/filter expressions has "data-*" attribute.<![CDATA[<br/>]]>				E.g.: DOM element used for selecting column has attribute "data-af-col", for selecting filter condition - "data-af-cond", for filter expression- "data-af-expr".<![CDATA[<br/>]]>				NOTE: The template is supported only with &amp;lt;tr /&amp;gt;.<![CDATA[<br/>]]>				The default template is "&amp;lt;tr data-af-row&amp;gt;&amp;lt;td&amp;gt;&amp;lt;input data-af-col/&amp;gt;&amp;lt;/td&amp;gt;&amp;lt;td&amp;gt;&amp;lt;select data-af-cond&amp;gt;&amp;lt;/select&amp;gt;&amp;lt;/td&amp;gt;&amp;lt;td&amp;gt;&amp;lt;input data-af-expr /&amp;gt; &amp;lt;/td&amp;gt;&amp;lt;td&amp;gt;&amp;lt;span data-af-rmv&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;/td&amp;gt;&amp;lt;/tr&amp;gt;".</description>
-      <codeSamples><![CDATA[  
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    filterDialogFilterTemplate: "<tr><td>Choose column<input/></td><td>Condition<select></select></td><td>Search value<input /> </td><td><span></span></td></tr>"
-                }
-            ]
-        });
- 
-        //Get
-        var dialogFilterTemplate = $(".selector").igGridFiltering("option", "filterDialogFilterTemplate");
- 
-        //Set
-        $(".selector").igGridFiltering("option", "filterDialogFilterTemplate", "<tr><td>Choose column<input/></td><td>Condition<select></select></td><td>Search value<input /> </td><td><span></span></td></tr>");
-      ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name : "Filtering",
+							filterDialogFilterTemplate: "<tr><td>Choose column<input/></td><td>Condition<select></select></td><td>Search value<input /> </td><td><span></span></td></tr>"
+						}
+					]
+				});
+
+				// Get
+				var dialogFilterTemplate = $(".selector").igGridFiltering("option", "filterDialogFilterTemplate");
+
+				// Set
+				$(".selector").igGridFiltering("option",
+											   "filterDialogFilterTemplate",
+											   "<tr><td>Choose column<input/></td><td>Condition<select></select></td><td>Search value<input /> </td><td><span></span></td></tr>");
+				 ]]></codeSamples>
     </option>
     <option name="filterDialogHeight" type="enumeration" defValue="">
       <choices>
-        <type name="string">
+        <choice name="string" type="string">
           <description>The dialog window height in pixels (350px).</description>
-        </type>
-        <type name="number">
-          <description>The dialog window height as a number (350).</description>
-        </type>
+        </choice>
+        <choice name="number" type="number">
+          <description>The dialog window height in pixels as a number (350).</description>
+        </choice>
       </choices>
-      <description>default filter dialog height (used for Advanced filtering).</description>
+      <description>default filter dialog height (used for Advanced filtering <![CDATA[<a href="ui.iggridfiltering#options:mode" target="_blank">mode</a>]]>).</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    filterDialogHeight : 30
-                }
-            ]
-        });
-
-        //Get
-        var height = $(".selector").igGridFiltering("option", "filterDialogHeight");
-
-        //Set
-        $(".selector").igGridFiltering("option", "filterDialogHeight", 30);
-        ]]></codeSamples>
+				// Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name : "Filtering",
+							filterDialogHeight : 30
+						}
+					]
+				});
+				// Get
+				var height = $(".selector").igGridFiltering("option", "filterDialogHeight");
+				// Set
+				$(".selector").igGridFiltering("option", "filterDialogHeight", 30);
+				 ]]></codeSamples>
     </option>
     <option name="filterDialogMaxFilterCount" type="number" defValue="5">
-      <description>Maximum number of filter rows in the advanced filtering dialog. if this number is exceeded, an error message will be rendered.</description>
+      <description>Maximum number of filter rows in the advanced filtering dialog. If this number is exceeded, an error message will be rendered.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    filterDialogMaxFilterCount : 3
-                }
-            ]
-        });
+			// Initialize
+			$(".selector").igGrid({
+				features: [
+					{
+						name : "Filtering",
+						filterDialogMaxFilterCount : 3
+					}
+				]
+			});
 
-        //Get
-        var count = $(".selector").igGridFiltering("option", "filterDialogMaxFilterCount");
+			// Get
+			var count = $(".selector").igGridFiltering("option", "filterDialogMaxFilterCount");
 
-        //Set
-        $(".selector").igGridFiltering("option", "filterDialogMaxFilterCount", 3);
-        ]]></codeSamples>
+			// Set
+			$(".selector").igGridFiltering("option", "filterDialogMaxFilterCount", 3);
+			 ]]></codeSamples>
     </option>
     <option name="filterDialogOkCancelButtonWidth" type="enumeration" defValue="120">
       <choices>
-        <type name="string">
+        <choice name="string" type="string">
           <description>The advanced filter dialog Ok and Cancel buttons width in pixels (120px).</description>
-        </type>
-        <type name="number">
-          <description>The advanced filter dialog Ok and Cancel buttons width as a number (120).</description>
-        </type>
+        </choice>
+        <choice name="number" type="number">
+          <description>The advanced filter dialog Ok and Cancel buttons width in pixels as a number (120).</description>
+        </choice>
       </choices>
       <description>Width of the Ok and Cancel buttons in the advanced filtering dialogs.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    filterDialogOkCancelButtonWidth : 120
-                }
-            ]
-        });
-
-        //Get
-        var width = $(".selector").igGridFiltering("option", "filterDialogOkCancelButtonWidth");
-
-        //Set
-        $(".selector").igGridFiltering("option", "filterDialogOkCancelButtonWidth", 120);
-        ]]></codeSamples>
+				// Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name : "Filtering",
+							filterDialogOkCancelButtonWidth : 120
+						}
+					]
+				});
+				// Get
+				var width = $(".selector").igGridFiltering("option", "filterDialogOkCancelButtonWidth");
+				// Set
+				$(".selector").igGridFiltering("option", "filterDialogOkCancelButtonWidth", 120);
+				 ]]></codeSamples>
     </option>
     <option name="filterDialogWidth" type="enumeration" defValue="430">
       <choices>
-        <type name="string">
+        <choice name="string" type="string">
           <description>The dialog window width in pixels (370px).</description>
-        </type>
-        <type name="number">
-          <description>The dialog window width as a number (370).</description>
-        </type>
+        </choice>
+        <choice name="number" type="number">
+          <description>The dialog window width in pixels as a number (370).</description>
+        </choice>
       </choices>
-      <description>default filter dialog width (used for Advanced filtering).</description>
+      <description>Default filter dialog width (used for Advanced filtering <![CDATA[<a href="ui.iggridfiltering#options:mode" target="_blank">mode</a>]]>).</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    filterDialogWidth : 500
-                }
-            ]
-        });
-
-        //Get
-        var width = $(".selector").igGridFiltering("option", "filterDialogWidth");
-
-        //Set
-        $(".selector").igGridFiltering("option", "filterDialogWidth", 500);
-        ]]></codeSamples>
+				// Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name : "Filtering",
+							filterDialogWidth : 500
+						}
+					]
+				});
+				// Get
+				var width = $(".selector").igGridFiltering("option", "filterDialogWidth");
+				// Set
+				$(".selector").igGridFiltering("option", "filterDialogWidth", 500);
+				 ]]></codeSamples>
     </option>
     <option name="filterDropDownAnimationDuration" type="number" defValue="500">
-      <description>Animation duration in milliseconds for the filter dropdown animations.</description>
+      <description>Animation duration in milliseconds for the <![CDATA[<a href="ui.iggridfiltering#options:filterDropDownAnimations" target="_blank">filterDropDownAnimations</a>]]>.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    filterDropDownAnimationDuration : 300
-                }
-            ]
-        });
+			// Initialize
+			$(".selector").igGrid({
+				features: [
+					{
+						name : "Filtering",
+						filterDropDownAnimationDuration : 300
+					}
+				]
+			});
 
-        //Get
-        var duration = $(".selector").igGridFiltering("option", "filterDropDownAnimationDuration");
+			// Get
+			var duration = $(".selector").igGridFiltering("option", "filterDropDownAnimationDuration");
 
-        //Set
-        $(".selector").igGridFiltering("option", "filterDropDownAnimationDuration", 300);      
-        ]]></codeSamples>
+			// Set
+			$(".selector").igGridFiltering("option", "filterDropDownAnimationDuration", 300);
+			 ]]></codeSamples>
     </option>
     <option name="filterDropDownAnimations" type="enumeration" defValue="linear">
       <choices>
         <choice name="linear" type="string">
-          <description>
-          </description>
+          <description>The column filtering drop downs are shown with a linear animation.</description>
         </choice>
         <choice name="none" type="string">
-          <description>
-          </description>
+          <description>No animation is used when showing the filtering drop downs.</description>
         </choice>
       </choices>
-      <description>type of animations for the column filter dropdowns.</description>
+      <description>Type of animations for the column filter dropdowns.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    filterDropDownAnimations : "none"
-                }
-            ]
-        });
-
-        //Get
-        var animation = $(".selector").igGridFiltering("option", "filterDropDownAnimations");
-
-        //Set
-        $(".selector").igGridFiltering("option", "filterDropDownAnimations", "none");
-        ]]></codeSamples>
+			// Initialize
+			$(".selector").igGrid({
+				features: [
+					{
+						name : "Filtering",
+						filterDropDownAnimations : "none"
+					}
+				]
+			});
+			// Get
+			var animation = $(".selector").igGridFiltering("option", "filterDropDownAnimations");
+			// Set
+			$(".selector").igGridFiltering("option", "filterDropDownAnimations", "none");
+			 ]]></codeSamples>
     </option>
     <option name="filterDropDownHeight" type="object" defValue="0">
-      <description>Height of the column filter dropdowns<![CDATA[<br/>]]>				string The height of the column filter dropdowns in pixels (0px).<![CDATA[<br/>]]>				number The height of the column filter dropdowns as a number (0).</description>
+      <description>Height of the column filter dropdowns.<![CDATA[<br/>]]><![CDATA[<br/>]]>				string  The height of the column filter dropdowns in pixels (0px).<![CDATA[<br/>]]>				number  The height of the column filter dropdowns in pixels as a number (0).</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    filterDropDownHeight : 30
-                }
-            ]
-        });
+				// Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name : "Filtering",
+							filterDropDownHeight : 30
+						}
+					]
+				});
 
-        //Get
-        var height = $(".selector").igGridFiltering("option", "filterDropDownHeight");
+				// Get
+				var height = $(".selector").igGridFiltering("option", "filterDropDownHeight");
 
-        //Set
-        $(".selector").igGridFiltering("option", "filterDropDownHeight", 30);
-        ]]></codeSamples>
+				// Set
+				$(".selector").igGridFiltering("option", "filterDropDownHeight", 30);
+				 ]]></codeSamples>
     </option>
     <option name="filterDropDownItemIcons" type="enumeration" defValue="true">
       <choices>
         <choice name="true" type="bool">
-          <description>all predefined filters in the filter dropdowns will have icons rendered in front of the text.</description>
+          <description>All predefined filters in the filter dropdowns will have icons rendered in front of the text.</description>
         </choice>
         <choice name="false" type="bool">
-          <description>
-          </description>
+          <description>No icons will be rendered.</description>
         </choice>
       </choices>
       <description>Enable/disable filter icons visibility.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    filterDropDownItemIcons : false
-                }
-            ]
-        });
-        
-        //Get
-        var showIcons = $(".selector").igGridFiltering("option", "filterDropDownItemIcons");
-
-        //Set
-        $(".selector").igGridFiltering("option", "filterDropDownItemIcons", false);
-        ]]></codeSamples>
+				// Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name : "Filtering",
+							filterDropDownItemIcons : false
+						}
+					]
+				});
+				// Get
+				var showIcons = $(".selector").igGridFiltering("option", "filterDropDownItemIcons");
+				// Set
+				$(".selector").igGridFiltering("option", "filterDropDownItemIcons", false);
+				 ]]></codeSamples>
     </option>
     <option name="filterDropDownWidth" type="enumeration" defValue="0">
       <choices>
-        <type name="string">
+        <choice name="string" type="string">
           <description>The width in pixels (0px).</description>
-        </type>
-        <type name="number">
-          <description>The width as a number (0).</description>
-        </type>
+        </choice>
+        <choice name="number" type="number">
+          <description>The width in pixels as a number (0).</description>
+        </choice>
       </choices>
-      <description>width of the column filter dropdowns.</description>
+      <description>Width of the column filter dropdowns.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    filterDropDownWidth : 100
-                }
-            ]
-        });
-
-        //Get
-        var width = $(".selector").igGridFiltering("option", "filterDropDownWidth");
-
-        //Set
-        $(".selector").igGridFiltering("option", "filterDropDownWidth", 100);
-        ]]></codeSamples>
+				// Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name : "Filtering",
+							filterDropDownWidth : 100
+						}
+					]
+				});
+				// Get
+				var width = $(".selector").igGridFiltering("option", "filterDropDownWidth");
+				// Set
+				$(".selector").igGridFiltering("option", "filterDropDownWidth", 100);
+				 ]]></codeSamples>
     </option>
     <option name="filterExprUrlKey" type="string" defValue="null">
       <description>URL key name that specifies how the filtering expressions will be encoded for remote requests, e.g. &amp;filter('col') = startsWith. Default is OData.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    filterExprUrlKey : "filter"
-                }
-            ]
-        });
+			// Initialize
+			$(".selector").igGrid({
+				features: [
+					{
+						name : "Filtering",
+						filterExprUrlKey : "filter"
+					}
+				]
+			});
 
-        //Get
-        var key = $(".selector").igGridFiltering("option", "filterExprUrlKey");
+			// Get
+			var key = $(".selector").igGridFiltering("option", "filterExprUrlKey");
 
-        //Set
-        $(".selector").igGridFiltering("option", "filterExprUrlKey", "filter");
-        ]]></codeSamples>
+			// Set
+			$(".selector").igGridFiltering("option", "filterExprUrlKey", "filter");
+			 ]]></codeSamples>
     </option>
     <option name="filterSummaryAlwaysVisible" type="bool" defValue="true">
-      <description>Enable/disable footer visibility with summary info about the filter.<![CDATA[<br/>]]>			When false, the filter summary row (in the footer) will only be visible when paging is enabled (or some other feature that renders a footer).<![CDATA[<br/>]]>			When true, the filter summary row will only be visible when a filter is applied i.e. it's not visible by default.</description>
+      <description>Enable/disable footer visibility with summary info about the filter.<![CDATA[<br/>]]>				When false, the filter summary row (in the footer) will only be visible when paging is enabled (or some other feature that renders a footer).<![CDATA[<br/>]]>				When true, the filter summary row will only be visible when a filter is applied i.e. it's not visible by default.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    filterSummaryAlwaysVisible : false
-                }
-            ]
-        });
-        
-        //Get
-        var showSummary = $(".selector").igGridFiltering("option", "filterSummaryAlwaysVisible");
+			// Initialize
+			$(".selector").igGrid({
+				features: [
+					{
+						name : "Filtering",
+						filterSummaryAlwaysVisible : false
+					}
+				]
+			});
 
-        //Set
-        $(".selector").igGridFiltering("option", "filterSummaryAlwaysVisible", false);
-        ]]></codeSamples>
+			// Get
+			var showSummary = $(".selector").igGridFiltering("option", "filterSummaryAlwaysVisible");
+
+			// Set
+			$(".selector").igGridFiltering("option", "filterSummaryAlwaysVisible", false);
+			 ]]></codeSamples>
     </option>
     <option name="filterSummaryTemplate" type="string" defValue="">
       <description>Summary template that will appear in the bottom left corner of the footer. Has the format '${matches} matching records'.</description>
-      <codeSamples><![CDATA[  
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    filterSummaryTemplate: "${matches} products found"
-                }
-            ]
-        });
- 
-        //Get
-        var summaryTemplate = $(".selector").igGridFiltering("option", "filterSummaryTemplate");
- 
-        //Set
-        $(".selector").igGridFiltering("option", "filterSummaryTemplate", "${matches} products found");
-      ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+			// Initialize
+			$(".selector").igGrid({
+				features: [
+					{
+						name : "Filtering",
+						filterSummaryTemplate: "${matches} products found"
+					}
+				]
+			});
+
+			// Get
+			var summaryTemplate = $(".selector").igGridFiltering("option", "filterSummaryTemplate");
+
+			// Set
+			$(".selector").igGridFiltering("option", "filterSummaryTemplate", "${matches} products");
+			 ]]></codeSamples>
     </option>
     <option name="inherit" type="bool" defValue="false">
-      <description>Enables/disables feature inheritance for the child layouts. NOTE: It only applies for igHierarchicalGrid.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <description>Enables/disables feature inheritance for the child <![CDATA[<a href="ui.ighierarchicalgrid#options:columnLayouts" target="_blank">layouts</a>]]>. NOTE: It only applies for <![CDATA[<a href="ui.ighierarchicalgrid" target="_blank">igHierarchicalGrid</a>]]>.</description>
+      <codeSamples><![CDATA[ 
+			// Initialize
+			$(".selector").igHierarchicalGrid({
+				features: [
+					{
+						name: "Filtering",
+						inherit: true
+					}
+				]
+			});
+
+			// Get
+			var inherit = $(".selector").igGridFiltering("option", "inherit");
+			 ]]></codeSamples>
     </option>
     <option name="labels" type="object" defValue="{}">
       <description>A list of configurable and localized labels that are used for the predefined filtering conditions in the filter dropdowns.</description>
-      <codeSamples><![CDATA[  
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    labels: {
-                        advancedButtonLabel: "Advanced",
-                        after: "After",
-                        before: "Before",
-                        clear: "Clear Filter",
-                        contains: "Contains"
-                        //...
-                    }
-                }
-            ]
-        });
- 
-        //Get
-        var filteringLabels = $(".selector").igGridFiltering("option", "labels");
- 
-      ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+			// Initialize
+			$(".selector").igGrid({
+				features: [
+					{
+						name : "Filtering",
+						labels: {
+							advancedButtonLabel: "Advanced",
+							after: "After",
+							before: "Before",
+							clear: "Clear Filter",
+							contains: "Contains"
+							//...
+						}
+					}
+				]
+			});
+
+			// Get
+			var filteringLabels = $(".selector").igGridFiltering("option", "labels");
+			 ]]></codeSamples>
       <children>
         <option name="advancedButtonLabel" type="string" defValue="">
           <codeSamples><![CDATA[ 
@@ -1752,64 +1750,62 @@
     <option name="mode" type="enumeration" defValue="null">
       <choices>
         <choice name="simple" type="string">
-          <description>renders just a filter row.</description>
+          <description>Renders just a filter row.</description>
         </choice>
         <choice name="advanced" type="string">
-          <description>allows to configure multiple filters from a dialog - Excel style.</description>
+          <description>Allows to configure multiple filters from a dialog - Excel style.</description>
         </choice>
       </choices>
-      <description>Default is 'simple' for non-virtualized grids, and 'advanced' when virtualization is enabled.</description>
+      <description>Default is 'simple' for non-virtualized grids, and 'advanced' when <![CDATA[<a href="ui.iggrid#options:virtualization" target="_blank">virtualization</a>]]> is enabled.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    mode : "advanced"
-                }
-            ]
-        });
-        
-        //Get
-        var filterMode = $(".selector").igGridFiltering("option", "mode");
-
-        //Set
-        $(".selector").igGridFiltering("option", "mode", "advanced");
-        ]]></codeSamples>
+			// Initialize
+			$(".selector").igGrid({
+				features: [
+					{
+						name : "Filtering",
+						mode : "advanced"
+					}
+				]
+			});
+			// Get
+			var filterMode = $(".selector").igGridFiltering("option", "mode");
+			// Set
+			$(".selector").igGridFiltering("option", "mode", "advanced");
+			 ]]></codeSamples>
     </option>
     <option name="nullTexts" type="object" defValue="{}">
       <description>List of configurable and localized null texts that will be used for the filter editors.</description>
-      <codeSamples><![CDATA[  
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    nullTexts: {
-                        contains: "Contains...",
-                        doesNotContain: "Does not contain...",
-                        doesNotEqual: "Does not equal...",
-                        empty: "Empty",
-                        endsWith: "Ends with..."
-                        //...
-                    }
-                }
-            ]
-        });
- 
-        //Get
-        var filteringNullTexts = $(".selector").igGridFiltering("option", "nullTexts");
- 
-        //Set
-        $(".selector").igGridFiltering("option", "nullTexts", {
-                        contains: "Contains...",
-                        doesNotContain: "Does not contain...",
-                        doesNotEqual: "Does not equal...",
-                        empty: "Empty",
-                        endsWith: "Ends with..."
-                        //...
-                    });
-      ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+			// Initialize
+			$(".selector").igGrid({
+				features: [
+					{
+						name : "Filtering",
+						nullTexts: {
+							contains: "Contains...",
+							doesNotContain: "Does not contain...",
+							doesNotEqual: "Does not equal...",
+							empty: "Empty",
+							endsWith: "Ends with..."
+							//...
+						}
+					}
+				]
+			});
+
+			// Get
+			var filteringNullTexts = $(".selector").igGridFiltering("option", "nullTexts");
+
+			// Set
+			$(".selector").igGridFiltering("option", "nullTexts", {
+				contains: "Contains...",
+				doesNotContain: "Does not contain...",
+				doesNotEqual: "Does not equal...",
+				empty: "Empty",
+				endsWith: "Ends with..."
+				//...
+			});
+			 ]]></codeSamples>
       <children>
         <option name="after" type="string" defValue="">
           <codeSamples><![CDATA[  ]]></codeSamples>
@@ -1886,541 +1882,538 @@
       </children>
     </option>
     <option name="persist" type="bool" defValue="true">
-      <description>Enables / disables filtering persistence between states.</description>
-      <codeSamples><![CDATA[
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Filtering",
-                    persist : false
-                }
-            ]
-        });
+      <description>Enables/disables filtering persistence between states.</description>
+      <codeSamples><![CDATA[ 
+			// Initialize
+			$(".selector").igGrid({
+				features : [
+					{
+						name: "Filtering",
+						persist: false
+					}
+				]
+			});
 
-        //Get
-        var persist = $(".selector").igGridFiltering("option", "persist");
+			// Get
+			var persist = $(".selector").igGridFiltering("option", "persist");
 
-        //Set
-        $(".selector").igGridFiltering("option", "persist", false);
-      ]]></codeSamples>
+			// Set
+			$(".selector").igGridFiltering("option", "persist", false);
+			 ]]></codeSamples>
     </option>
     <option name="renderFC" type="bool" defValue="true">
-      <description>Render in feature chooser. Feature chooser is dialog which lists all the enabled features (like Sorting, Filtering, Hiding etc.) of igGrid.</description>
-      <codeSamples><![CDATA[  
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    renderFC: false
-                }
-            ]
-        });
- 
-        //Get
-        var filteringRenderFC = $(".selector").igGridFiltering("option", "renderFC");
- 
-        //Set
-        $(".selector").igGridFiltering("option", "renderFC", false);
-      ]]></codeSamples>
+      <description>Render in <![CDATA[<a href="http://www.igniteui.com/help/iggrid-feature-chooser" target="_blank">Feature Chooser</a>]]>.</description>
+      <codeSamples><![CDATA[ 
+			// Initialize
+			$(".selector").igGrid({
+				features: [
+					{
+						name : "Filtering",
+						renderFC: false
+					}
+				]
+			});
+
+			// Get
+			var filteringRenderFC = $(".selector").igGridFiltering("option", "renderFC");
+
+			// Set
+			$(".selector").igGridFiltering("option", "renderFC", false);
+			 ]]></codeSamples>
     </option>
     <option name="renderFilterButton" type="bool" defValue="true">
-      <description>Enable/disable filter button visibility. If false,no filter dropdown buttons will be rendered and predefined list of filters will not be rendered for the columns.</description>
+      <description>Enable/disable filter button visibility. If false, no filter dropdown buttons will be rendered and a predefined list of filters will not be rendered for the columns.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    renderFilterButton : false
-                }
-            ]
-        });
-        
-        //Get
-        var showButton = $(".selector").igGridFiltering("option", "renderFilterButton");
+			// Initialize
+			$(".selector").igGrid({
+				features: [
+					{
+						name : "Filtering",
+						renderFilterButton : false
+					}
+				]
+			});
 
-        //Set
-        $(".selector").igGridFiltering("option", "renderFilterButton", false);
-      ]]></codeSamples>
+			// Get
+			var showButton = $(".selector").igGridFiltering("option", "renderFilterButton");
+
+			// Set
+			$(".selector").igGridFiltering("option", "renderFilterButton", false);
+			 ]]></codeSamples>
     </option>
     <option name="showEmptyConditions" type="bool" defValue="false">
       <description>Enable/disable empty condition visibility in the filter. If true, shows empty and not empty filtering conditions in the dropdowns.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    showEmptyConditions : true
-                }
-            ]
-        });
-        
-        //Get
-        var showConditions = $(".selector").igGridFiltering("option", "showEmptyConditions");
+			// Initialize
+			$(".selector").igGrid({
+				features: [
+					{
+						name : "Filtering",
+						showEmptyConditions : true
+					}
+				]
+			});
 
-        //Set
-        $(".selector").igGridFiltering("option", "showEmptyConditions", true);
-        ]]></codeSamples>
+			// Get
+			var showConditions = $(".selector").igGridFiltering("option", "showEmptyConditions");
+
+			// Set
+			$(".selector").igGridFiltering("option", "showEmptyConditions", true);
+			 ]]></codeSamples>
     </option>
     <option name="showNullConditions" type="bool" defValue="false">
       <description>Enable/disable visibility of null and not null filtering conditions in the dropdowns. If true, shows null and not null filtering conditions in the dropdowns.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    showNullConditions : true
-                }
-            ]
-        });
-        
-        //Get
-        var showConditions = $(".selector").igGridFiltering("option", "showNullConditions");
+			// Initialize
+			$(".selector").igGrid({
+				features: [
+					{
+						name : "Filtering",
+						showNullConditions : true
+					}
+				]
+			});
 
-        //Set
-        $(".selector").igGridFiltering("option", "showNullConditions", true);
-        ]]></codeSamples>
+			// Get
+			var showConditions = $(".selector").igGridFiltering("option", "showNullConditions");
+
+			// Set
+			$(".selector").igGridFiltering("option", "showNullConditions", true);
+			 ]]></codeSamples>
     </option>
     <option name="tooltipTemplate" type="string" defValue="">
       <description>Custom tooltip template for the filter button, when a filter is applied.</description>
-      <codeSamples><![CDATA[  
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    tooltipTemplate: "${condition} filter applied"
-                }
-            ]
-        });
- 
-        //Get
-        var template = $(".selector").igGridFiltering("option", "tooltipTemplate");
- 
-        //Set
-        $(".selector").igGridFiltering("option", "tooltipTemplate", "${condition} filter applied");
-      ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+			// Initialize
+			$(".selector").igGrid({
+				features: [
+					{
+						name : "Filtering",
+						tooltipTemplate: "${condition} filter applied"
+					}
+				]
+			});
+
+			// Get
+			var template = $(".selector").igGridFiltering("option", "tooltipTemplate");
+
+			// Set
+			$(".selector").igGridFiltering("option", "tooltipTemplate", "${condition} filter applied");
+			 ]]></codeSamples>
     </option>
     <option name="type" type="enumeration" defValue="null">
       <choices>
         <choice name="remote" type="string">
-          <description>
-          </description>
+          <description>Filtering is performed by a remote end-point.</description>
         </choice>
         <choice name="local" type="string">
-          <description>
-          </description>
+          <description>Filtering is performed locally by the <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]>.</description>
         </choice>
       </choices>
-      <description>Type of filtering. Delegates all filtering functionality to the $.ig.DataSource.</description>
+      <description>Type of filtering. Delegates all filtering functionality to the <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]>.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    type : "local"
-                }
-            ]
-        });
-        
-        //Get
-        var filterType = $(".selector").igGridFiltering("option", "type");
-        ]]></codeSamples>
+			// Initialize
+			$(".selector").igGrid({
+				features: [
+					{
+						name : "Filtering",
+						type : "local"
+					}
+				]
+			});
+			// Get
+			var filterType = $(".selector").igGridFiltering("option", "type");
+			 ]]></codeSamples>
     </option>
   </options>
   <events>
     <event name="dataFiltered" cancel="false">
-      <description>Event fired after the filtering has been executed and results are rendered.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.columnIndex to get column index. Applicable only when filtering mode is "simple".<![CDATA[<br/>]]>			Use ui.columnKey to get column key.Applicable only when filtering mode is "simple".<![CDATA[<br/>]]>			Use ui.expressions to get filtered expressions.</description>
-      <codeSamples><![CDATA[  
-        //Delegate
-        $(document).delegate(".selector", "iggridfilteringdatafiltered", function (evt, ui) {
-            //return column key
-            ui.columnKey;
-            //return column index
-            ui.columnIndex;
-            //return reference to igGridFiltering
-            ui.owner;
-            //return reference to igGrid
-            ui.owner.grid;
-            //return filtering expressions from the data source
-            ui.expressions;
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    dataFiltered: function (evt, ui) {...}
-                }
-            ]
-        });
-      ]]></codeSamples>
+      <description>Event fired after the filtering has been executed and results are rendered.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.columnIndex to get column index. Applicable only when filtering mode is "simple".<![CDATA[<br/>]]>			Use ui.columnKey to get column key.Applicable only when filtering mode is "simple".<![CDATA[<br/>]]>			Use ui.expressions to get filtered expressions.</description>
+      <codeSamples><![CDATA[ 
+                //Delegate
+                 $(document).delegate(".selector", "iggridfilteringdatafiltered", function (evt, ui) {
+                     //return column key
+                     ui.columnKey;
+                     //return column index
+                     ui.columnIndex;
+                     //return reference to igGridFiltering
+                     ui.owner;
+                     //return reference to igGrid
+                     ui.owner.grid;
+                     //return filtering expressions from the data source
+                     ui.expressions;
+                 });
+                 
+                 //Initialize
+                 $(".selector").igGrid({
+                     features: [
+                         {
+                             name : "Filtering",
+                             dataFiltered: function (evt, ui) {...}
+                         }
+                     ]
+                 });
+             ]]></codeSamples>
     </event>
     <event name="dataFiltering" cancel="true">
-      <description>Event fired before a filtering operation is executed (remote request or local).<![CDATA[<br/>]]>			Return false in order to cancel filtering operation.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.columnIndex to get column index. Applicable only when filtering mode is "simple".<![CDATA[<br/>]]>			Use ui.columnKey to get column key. Applicable only when filtering mode is "simple".<![CDATA[<br/>]]>			Use ui.newExpressions to get filtering expressions. Filtering expressions could be changed in this event handler and after that data binding is applied. In this way the user could control filtering more easily before applying data-binding.</description>
-      <codeSamples><![CDATA[  
-        //Delegate
-        $(document).delegate(".selector", "iggridfilteringdatafiltering", function (evt, ui) {
-            //return column key
-            ui.columnKey;
-            //return column index
-            ui.columnIndex;
-            //return reference to igGridFiltering
-            ui.owner;
-            //return reference to igGrid
-            ui.owner.grid;
-            //return the new filtering expressions that are going to be applied to the data source
-            ui.newExpressions;
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    dataFiltering: function (evt, ui) {...}
-                }
-            ]
-        });
-      ]]></codeSamples>
+      <description>Event fired before a filtering operation is executed (remote request or local).<![CDATA[<br/>]]>			Return false in order to cancel filtering operation.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.columnIndex to get column index. Applicable only when filtering mode is "simple".<![CDATA[<br/>]]>			Use ui.columnKey to get column key. Applicable only when filtering mode is "simple".<![CDATA[<br/>]]>			Use ui.newExpressions to get filtering expressions. Filtering expressions could be changed in this event handler and after that data binding is applied. In this way the user could control filtering more easily before applying data-binding.</description>
+      <codeSamples><![CDATA[ 
+                //Delegate
+                $(document).delegate(".selector", "iggridfilteringdatafiltering", function (evt, ui) {
+                    //return column key
+                    ui.columnKey;
+                    //return column index
+                    ui.columnIndex;
+                    //return reference to igGridFiltering
+                    ui.owner;
+                    //return reference to igGrid
+                    ui.owner.grid;
+                    //return the new filtering expressions that are going to be applied to the data source
+                    ui.newExpressions;
+                });
+                
+                //Initialize
+                $(".selector").igGrid({
+                    features: [
+                        {
+                            name : "Filtering",
+                            dataFiltering: function (evt, ui) {...}
+                        }
+                    ]
+                });
+             ]]></codeSamples>
     </event>
     <event name="dropDownClosed" cancel="false">
-      <description>Event fired after a filter column dropdown is completely closed.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.dropDown to get reference to dropdown DOM element.</description>
-      <codeSamples><![CDATA[  
-        //Delegate
-        $(document).delegate(".selector", "iggridfilteringdropdownclosed", function (evt, ui) {
-            //return reference to igGridFiltering
-            ui.owner;
-            //return reference to igGrid
-            ui.owner.grid;
-            //return dropdown html element in the DOM
-            ui.dropDown;
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    dropDownClosed: function (evt, ui) {...}
-                }
-            ]
-        });
-      ]]></codeSamples>
+      <description>Event fired after a filter column dropdown is completely closed.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.dropDown to get reference to dropdown DOM element.</description>
+      <codeSamples><![CDATA[ 
+                //Delegate
+                $(document).delegate(".selector", "iggridfilteringdropdownclosed", function (evt, ui) {
+                    //return reference to igGridFiltering
+                    ui.owner;
+                    //return reference to igGrid
+                    ui.owner.grid;
+                    //return dropdown html element in the DOM
+                    ui.dropDown;
+                });
+                
+                //Initialize
+                $(".selector").igGrid({
+                    features: [
+                        {
+                            name : "Filtering",
+                            dropDownClosed: function (evt, ui) {...}
+                        }
+                    ]
+                });
+             ]]></codeSamples>
     </event>
     <event name="dropDownClosing" cancel="true">
-      <description>Event fired before the filter dropdown starts closing.<![CDATA[<br/>]]>			Return false in order to cancel dropdown closing.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.dropDown to get reference to dropdown DOM element.</description>
-      <codeSamples><![CDATA[  
-        //Delegate
-        $(document).delegate(".selector", "iggridfilteringdropdownclosing", function (evt, ui) {
-            //return reference to igGridFiltering
-            ui.owner;
-            //return reference to igGrid
-            ui.owner.grid;
-            //return dropdown html element in the DOM
-            ui.dropDown;
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    dropDownClosing: function (evt, ui) {...}
-                }
-            ]
-        });
-      ]]></codeSamples>
+      <description>Event fired before the filter dropdown starts closing.<![CDATA[<br/>]]>			Return false in order to cancel dropdown closing.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.dropDown to get reference to dropdown DOM element.</description>
+      <codeSamples><![CDATA[ 
+                //Delegate
+                $(document).delegate(".selector", "iggridfilteringdropdownclosing", function (evt, ui) {
+                    //return reference to igGridFiltering
+                    ui.owner;
+                    //return reference to igGrid
+                    ui.owner.grid;
+                    //return dropdown html element in the DOM
+                    ui.dropDown;
+                });
+                
+                //Initialize
+                $(".selector").igGrid({
+                    features: [
+                        {
+                            name : "Filtering",
+                            dropDownClosing: function (evt, ui) {...}
+                        }
+                    ]
+                });
+             ]]></codeSamples>
     </event>
     <event name="dropDownOpened" cancel="false">
-      <description>Event fired after the filter dropdown is opened for a specific column.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.dropDown to get reference to dropdown DOM element.</description>
-      <codeSamples><![CDATA[  
-        //Delegate
-        $(document).delegate(".selector", "iggridfilteringdropdownopened", function (evt, ui) {
-            //return reference to igGridFiltering
-            ui.owner;
-            //return reference to igGrid
-            ui.owner.grid;
-            //return dropdown html element in the DOM
-            ui.dropDown;
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    dropDownOpened: function (evt, ui) {...}
-                }
-            ]
-        });
-      ]]></codeSamples>
+      <description>Event fired after the filter dropdown is opened for a specific column.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.dropDown to get reference to dropdown DOM element.</description>
+      <codeSamples><![CDATA[ 
+                //Delegate
+                $(document).delegate(".selector", "iggridfilteringdropdownopened", function (evt, ui) {
+                    //return reference to igGridFiltering
+                    ui.owner;
+                    //return reference to igGrid
+                    ui.owner.grid;
+                    //return dropdown html element in the DOM
+                    ui.dropDown;
+                });
+                
+                //Initialize
+                $(".selector").igGrid({
+                    features: [
+                        {
+                            name : "Filtering",
+                            dropDownOpened: function (evt, ui) {...}
+                        }
+                    ]
+                });
+             ]]></codeSamples>
     </event>
     <event name="dropDownOpening" cancel="true">
-      <description>Event fired before the filter dropdown is opened for a specific column.<![CDATA[<br/>]]>			Return false in order to cancel dropdown opening.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.dropDown to get reference to dropdown DOM element.</description>
-      <codeSamples><![CDATA[  
-        //Delegate
-        $(document).delegate(".selector", "iggridfilteringdropdownopening", function (evt, ui) {
-            //return reference to igGridFiltering
-            ui.owner;
-            //return reference to igGrid
-            ui.owner.grid;
-            //return dropdown html element in the DOM
-            ui.dropDown;
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    dropDownOpening: function (evt, ui) {...}
-                }
-            ]
-        });
-      ]]></codeSamples>
+      <description>Event fired before the filter dropdown is opened for a specific column.<![CDATA[<br/>]]>			Return false in order to cancel dropdown opening.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.dropDown to get reference to dropdown DOM element.</description>
+      <codeSamples><![CDATA[ 
+                //Delegate
+                $(document).delegate(".selector", "iggridfilteringdropdownopening", function (evt, ui) {
+                    //return reference to igGridFiltering
+                    ui.owner;
+                    //return reference to igGrid
+                    ui.owner.grid;
+                    //return dropdown html element in the DOM
+                    ui.dropDown;
+                });
+                
+                //Initialize
+                $(".selector").igGrid({
+                    features: [
+                        {
+                            name : "Filtering",
+                            dropDownOpening: function (evt, ui) {...}
+                        }
+                    ]
+                });
+             ]]></codeSamples>
     </event>
     <event name="filterDialogClosed" cancel="false">
-      <description>Event fired after the advanced filter dialog has been closed.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.</description>
-      <codeSamples><![CDATA[  
-        //Delegate
-        $(document).delegate(".selector", "iggridfilteringfilterdialogclosed", function (evt, ui) {
-            //return reference to igGridFiltering
-            ui.owner;
-            //return reference to igGrid
-            ui.owner.grid;
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    filterDialogClosed: function (evt, ui) {...}
-                }
-            ]
-        });
-      ]]></codeSamples>
+      <description>Event fired after the advanced filter dialog has been closed.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.</description>
+      <codeSamples><![CDATA[ 
+                //Delegate
+                $(document).delegate(".selector", "iggridfilteringfilterdialogclosed", function (evt, ui) {
+                    //return reference to igGridFiltering
+                    ui.owner;
+                    //return reference to igGrid
+                    ui.owner.grid;
+                });
+                
+                //Initialize
+                $(".selector").igGrid({
+                    features: [
+                        {
+                            name : "Filtering",
+                            filterDialogClosed: function (evt, ui) {...}
+                        }
+                    ]
+                });
+             ]]></codeSamples>
     </event>
     <event name="filterDialogClosing" cancel="true">
-      <description>Event fired before the advanced filter dialog is closed.<![CDATA[<br/>]]>			Return false in order to cancel filtering dialog closing.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.</description>
-      <codeSamples><![CDATA[  
-        //Delegate
-        $(document).delegate(".selector", "iggridfilteringfilterdialogclosing", function (evt, ui) {
-            //return reference to igGridFiltering
-            ui.owner;
-            //return reference to igGrid
-            ui.owner.grid;
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    filterDialogClosing: function (evt, ui) {...}
-                }
-            ]
-        });
-      ]]></codeSamples>
+      <description>Event fired before the advanced filter dialog is closed.<![CDATA[<br/>]]>			Return false in order to cancel filtering dialog closing.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.</description>
+      <codeSamples><![CDATA[ 
+                //Delegate
+                $(document).delegate(".selector", "iggridfilteringfilterdialogclosing", function (evt, ui) {
+                    //return reference to igGridFiltering
+                    ui.owner;
+                    //return reference to igGrid
+                    ui.owner.grid;
+                });
+                
+                //Initialize
+                $(".selector").igGrid({
+                    features: [
+                        {
+                            name : "Filtering",
+                            filterDialogClosing: function (evt, ui) {...}
+                        }
+                    ]
+                });
+             ]]></codeSamples>
     </event>
     <event name="filterDialogContentsRendered" cancel="false">
-      <description>Event fired after the contents of the advanced filter dialog are rendered.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.dialogElement to get reference to filtering dialog DOM element.</description>
-      <codeSamples><![CDATA[  
-        //Delegate
-        $(document).delegate(".selector", "iggridfilteringfilterdialogcontentsrendered", function (evt, ui) {
-            //return reference to igGridFiltering
-            ui.owner;
-            //return reference to igGrid
-            ui.owner.grid;
-            //return dialog html element in the DOM
-            ui.dialogElement;
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    filterDialogContentsRendered: function (evt, ui) {...}
-                }
-            ]
-        });
-      ]]></codeSamples>
+      <description>Event fired after the contents of the advanced filter dialog are rendered.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.dialogElement to get reference to filtering dialog DOM element.</description>
+      <codeSamples><![CDATA[ 
+                //Delegate
+                $(document).delegate(".selector", "iggridfilteringfilterdialogcontentsrendered", function (evt, ui) {
+                    //return reference to igGridFiltering
+                    ui.owner;
+                    //return reference to igGrid
+                    ui.owner.grid;
+                    //return dialog html element in the DOM
+                    ui.dialogElement;
+                });
+                
+                //Initialize
+                $(".selector").igGrid({
+                    features: [
+                        {
+                            name : "Filtering",
+                            filterDialogContentsRendered: function (evt, ui) {...}
+                        }
+                    ]
+                });
+             ]]></codeSamples>
     </event>
     <event name="filterDialogContentsRendering" cancel="true">
-      <description>Event fired before the contents of the advanced filter dialog are rendered.<![CDATA[<br/>]]>			Return false in order to cancel filtering dialog rendering.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.dialogElement to get reference to filtering dialog DOM element.</description>
-      <codeSamples><![CDATA[  
-        //Delegate
-        $(document).delegate(".selector", "iggridfilteringfilterdialogcontentsrendering", function (evt, ui) {
-            //return reference to igGridFiltering
-            ui.owner;
-            //return reference to igGrid
-            ui.owner.grid;
-            //return dialog html element in the DOM
-            ui.dialogElement;
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    filterDialogContentsRendering: function (evt, ui) {...}
-                }
-            ]
-        });
-      ]]></codeSamples>
+      <description>Event fired before the contents of the advanced filter dialog are rendered.<![CDATA[<br/>]]>			Return false in order to cancel filtering dialog rendering.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.dialogElement to get reference to filtering dialog DOM element.</description>
+      <codeSamples><![CDATA[ 
+                //Delegate
+                $(document).delegate(".selector", "iggridfilteringfilterdialogcontentsrendering", function (evt, ui) {
+                    //return reference to igGridFiltering
+                    ui.owner;
+                    //return reference to igGrid
+                    ui.owner.grid;
+                    //return dialog html element in the DOM
+                    ui.dialogElement;
+                });
+                
+                //Initialize
+                $(".selector").igGrid({
+                    features: [
+                        {
+                            name : "Filtering",
+                            filterDialogContentsRendering: function (evt, ui) {...}
+                        }
+                    ]
+                });
+             ]]></codeSamples>
     </event>
     <event name="filterDialogFilterAdded" cancel="false">
-      <description>Event fired after a filter row is added to the advanced filter dialog.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.filter to get reference to filters table row DOM element.</description>
-      <codeSamples><![CDATA[  
-        //Delegate
-        $(document).delegate(".selector", "iggridfilteringfilterdialogfilteradded", function (evt, ui) {
-            //return reference to igGridFiltering
-            ui.owner;
-            //return reference to igGrid
-            ui.owner.grid;
-            //return filters table row element in the DOM
-            ui.filter;
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    filterDialogFilterAdded: function (evt, ui) {...}
-                }
-            ]
-        });
-      ]]></codeSamples>
+      <description>Event fired after a filter row is added to the advanced filter dialog.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.filter to get reference to filters table row DOM element.</description>
+      <codeSamples><![CDATA[ 
+                //Delegate
+                $(document).delegate(".selector", "iggridfilteringfilterdialogfilteradded", function (evt, ui) {
+                    //return reference to igGridFiltering
+                    ui.owner;
+                    //return reference to igGrid
+                    ui.owner.grid;
+                    //return filters table row element in the DOM
+                    ui.filter;
+                });
+                
+                //Initialize
+                $(".selector").igGrid({
+                    features: [
+                        {
+                            name : "Filtering",
+                            filterDialogFilterAdded: function (evt, ui) {...}
+                        }
+                    ]
+                });
+             ]]></codeSamples>
     </event>
     <event name="filterDialogFilterAdding" cancel="true">
-      <description>Event fired before a filter row is added to the advanced filter dialog.<![CDATA[<br/>]]>			Return false in order to cancel filter adding to the advanced filtering dialog.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.filtersTableBody to get reference to filters table body DOM element.</description>
-      <codeSamples><![CDATA[  
-        //Delegate
-        $(document).delegate(".selector", "iggridfilteringfilterdialogfilteradding", function (evt, ui) {
-            //return reference to igGridFiltering
-            ui.owner;
-            //return reference to igGrid
-            ui.owner.grid;
-            //return filters table body element in the DOM
-            ui.filtersTableBody;
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    filterDialogFilterAdding: function (evt, ui) {...}
-                }
-            ]
-        });
-      ]]></codeSamples>
+      <description>Event fired before a filter row is added to the advanced filter dialog.<![CDATA[<br/>]]>			Return false in order to cancel filter adding to the advanced filtering dialog.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.filtersTableBody to get reference to filters table body DOM element.</description>
+      <codeSamples><![CDATA[ 
+                //Delegate
+                $(document).delegate(".selector", "iggridfilteringfilterdialogfilteradding", function (evt, ui) {
+                    //return reference to igGridFiltering
+                    ui.owner;
+                    //return reference to igGrid
+                    ui.owner.grid;
+                    //return filters table body element in the DOM
+                    ui.filtersTableBody;
+                });
+                
+                //Initialize
+                $(".selector").igGrid({
+                    features: [
+                        {
+                            name : "Filtering",
+                            filterDialogFilterAdding: function (evt, ui) {...}
+                        }
+                    ]
+                });
+             ]]></codeSamples>
     </event>
     <event name="filterDialogFiltering" cancel="true">
-      <description>Event fired when the OK button in the advanced filter dialog is pressed.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.dialog to get reference to filtering dialog DOM element.</description>
-      <codeSamples><![CDATA[  
-        //Delegate
-        $(document).delegate(".selector", "iggridfilteringfilterdialogfiltering", function (evt, ui) {
-            //return reference to igGridFiltering
-            ui.owner;
-            //return reference to igGrid
-            ui.owner.grid;
-            //return dialog html element in the DOM
-            ui.dialog;
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    filterDialogFiltering: function (evt, ui) {...}
-                }
-            ]
-        });
-      ]]></codeSamples>
+      <description>Event fired when the OK button in the advanced filter dialog is pressed.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.dialog to get reference to filtering dialog DOM element.</description>
+      <codeSamples><![CDATA[ 
+                //Delegate
+                $(document).delegate(".selector", "iggridfilteringfilterdialogfiltering", function (evt, ui) {
+                    //return reference to igGridFiltering
+                    ui.owner;
+                    //return reference to igGrid
+                    ui.owner.grid;
+                    //return dialog html element in the DOM
+                    ui.dialog;
+                });
+                
+                //Initialize
+                $(".selector").igGrid({
+                    features: [
+                        {
+                            name : "Filtering",
+                            filterDialogFiltering: function (evt, ui) {...}
+                        }
+                    ]
+                });
+             ]]></codeSamples>
     </event>
     <event name="filterDialogMoving" cancel="true">
-      <description>Event fired every time the advanced filter dialog changes its position.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.dialog to get reference to filtering dialog DOM element.<![CDATA[<br/>]]>			Use ui.originalPosition to get the original position of the groupby dialog div as { top, left } object, relative to the page.<![CDATA[<br/>]]>			Use ui.position to get the current position of the groupby dialog div as { top, left } object, relative to the page.</description>
-      <codeSamples><![CDATA[  
-        //Delegate
-        $(document).delegate(".selector", "iggridfilteringfilterdialogmoving", function (evt, ui) {
-            //return reference to igGridFiltering
-            ui.owner;
-            //return reference to igGrid
-            ui.owner.grid;
-            //return dialog html element in the DOM
-            ui.dialog;
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    filterDialogMoving: function (evt, ui) {...}
-                }
-            ]
-        });
-      ]]></codeSamples>
+      <description>Event fired every time the advanced filter dialog changes its position.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.dialog to get reference to filtering dialog DOM element.<![CDATA[<br/>]]>			Use ui.originalPosition to get the original position of the groupby dialog div as { top, left } object, relative to the page.<![CDATA[<br/>]]>			Use ui.position to get the current position of the groupby dialog div as { top, left } object, relative to the page.</description>
+      <codeSamples><![CDATA[ 
+                //Delegate
+                $(document).delegate(".selector", "iggridfilteringfilterdialogmoving", function (evt, ui) {
+                    //return reference to igGridFiltering
+                    ui.owner;
+                    //return reference to igGrid
+                    ui.owner.grid;
+                    //return dialog html element in the DOM
+                    ui.dialog;
+                });
+                
+                //Initialize
+                $(".selector").igGrid({
+                    features: [
+                        {
+                            name : "Filtering",
+                            filterDialogMoving: function (evt, ui) {...}
+                        }
+                    ]
+                });
+             ]]></codeSamples>
     </event>
     <event name="filterDialogOpened" cancel="false">
-      <description>Event fired after the advanced filter dialog is already opened.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.dialog to get reference to filtering dialog DOM element.</description>
-      <codeSamples><![CDATA[  
-        //Delegate
-        $(document).delegate(".selector", "iggridfilteringfilterdialogopened", function (evt, ui) {
-            //return reference to igGridFiltering
-            ui.owner;
-            //return reference to igGrid
-            ui.owner.grid;
-            //return dialog html element in the DOM
-            ui.dialog;
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    filterDialogOpened: function (evt, ui) {...}
-                }
-            ]
-        });
-      ]]></codeSamples>
+      <description>Event fired after the advanced filter dialog is already opened.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.dialog to get reference to filtering dialog DOM element.</description>
+      <codeSamples><![CDATA[ 
+                //Delegate
+                $(document).delegate(".selector", "iggridfilteringfilterdialogopened", function (evt, ui) {
+                    //return reference to igGridFiltering
+                    ui.owner;
+                    //return reference to igGrid
+                    ui.owner.grid;
+                    //return dialog html element in the DOM
+                    ui.dialog;
+                });
+                
+                //Initialize
+                $(".selector").igGrid({
+                    features: [
+                        {
+                            name : "Filtering",
+                            filterDialogOpened: function (evt, ui) {...}
+                        }
+                    ]
+                });
+             ]]></codeSamples>
     </event>
     <event name="filterDialogOpening" cancel="true">
-      <description>Event fired before the advanced filtering dialog is opened.<![CDATA[<br/>]]>			Return false in order to cancel filter dialog opening.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.dialog to get reference to filtering dialog DOM element.</description>
+      <description>Event fired before the advanced filtering dialog is opened.<![CDATA[<br/>]]>			Return false in order to cancel filter dialog opening.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.dialog to get reference to filtering dialog DOM element.</description>
       <codeSamples><![CDATA[ 
-        //Delegate
-        $(document).delegate(".selector", "iggridfilteringfilterdialogopening", function (evt, ui) {
-            //return reference to igGridFiltering
-            ui.owner;
-            //return reference to igGrid
-            ui.owner.grid;
-            //return dialog html element in the DOM
-            ui.dialog;
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "Filtering",
-                    filterDialogOpening: function (evt, ui) {...}
-                }
-            ]
-        });
-      ]]></codeSamples>
+                //Delegate
+                $(document).delegate(".selector", "iggridfilteringfilterdialogopening", function (evt, ui) {
+                    //return reference to igGridFiltering
+                    ui.owner;
+                    //return reference to igGrid
+                    ui.owner.grid;
+                    //return dialog html element in the DOM
+                    ui.dialog;
+                });
+                
+                //Initialize
+                $(".selector").igGrid({
+                    features: [
+                        {
+                            name : "Filtering",
+                            filterDialogOpening: function (evt, ui) {...}
+                        }
+                    ]
+                });
+             ]]></codeSamples>
     </event>
   </events>
   <classes>
@@ -2503,8 +2496,8 @@
     <method name="destroy">
       <description>Destroys the filtering widget - remove fitler row, unbinds events, returns the grid to its previous state.</description>
       <codeSamples><![CDATA[ 
-        $(".selector").igGridFiltering("destroy");
-      ]]></codeSamples>
+				$(".selector").igGridFiltering("destroy");
+			 ]]></codeSamples>
     </method>
     <method name="filter">
       <description>Applies filtering programmatically and updates the UI by default.</description>
@@ -2586,9 +2579,9 @@
     <method name="getFilteringMatchesCount">
       <description>Returns the count of data records that match filtering conditions.</description>
       <codeSamples><![CDATA[ 
-        $(".selector").igGridFiltering("getFilteringMatchesCount");
-      ]]></codeSamples>
-      <returns returnType="number">			count of filtered records.</returns>
+				var matchesCount = $(".selector").igGridFiltering("getFilteringMatchesCount");
+				 ]]></codeSamples>
+      <returns returnType="number">				Count of filtered records.</returns>
     </method>
     <method name="requiresFilteringExpression">
       <description>Check whether filterCondition requires or not filtering expression - e.g. if filterCondition is "lastMonth", "thisMonth", "null", "notNull", "true", "false", etc. then filtering expression is NOT required.</description>
@@ -2599,13 +2592,15 @@
       <returns returnType="bool">			if false then filterCondition does not require filtering expression.</returns>
     </method>
     <method name="toggleFilterRowByFeatureChooser">
-      <description>Toggle filter row when mode is simple or advancedModeEditorsVisible is TRUE. Otherwise show/hide advanced dialog.</description>
-      <codeSamples><![CDATA[  
-        $(".buttonSelector").igButton({ labelText: $(".buttonSelector").val(), click: function (event) {
-                $(".gridSelector").igGridFiltering("toggleFilterRowByFeatureChooser", event);
-            } 
-        });
-      ]]></codeSamples>
+      <description>Toggle filter row when mode is simple or <![CDATA[<a href="ui.iggridfiltering#options:advancedModeEditorsVisible" target="_blank">advancedModeEditorsVisible</a>]]> is true. Otherwise show/hide advanced dialog.</description>
+      <codeSamples><![CDATA[ 
+				$(".buttonSelector").igButton({
+					labelText: $(".buttonSelector").val(),
+					click: function (event) {
+						$(".gridSelector").igGridFiltering("toggleFilterRowByFeatureChooser", event);
+					}
+				});
+				 ]]></codeSamples>
       <param name="event" type="string" optional="false">				Column key.</param>
     </method>
   </methods>

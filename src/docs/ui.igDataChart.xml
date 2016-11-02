@@ -109,6 +109,7 @@
     <dependency>infragistics.dv_core.js</dependency>
     <dependency>infragistics.dv_geometry.js</dependency>
     <dependency>infragistics.datachart_core.js</dependency>
+    <dependency>infragistics.piechart.js</dependency>
     <dependency>infragistics.dvcommonwidget.js</dependency>
     <dependency>infragistics.datachart_categorycore.js</dependency>
     <dependency>infragistics.datachart_category.js</dependency>
@@ -122,7 +123,6 @@
     <dependency>infragistics.datachart_scatter.js</dependency>
     <dependency>infragistics.datachart_stacked.js</dependency>
     <dependency>infragistics.datachart_annotation.js</dependency>
-    <dependency>infragistics.ui.chart.js</dependency>
   </dependencies>
   <options>
     <option name="animateSeriesWhenAxisRangeChanges" type="bool" defValue="false">
@@ -495,6 +495,10 @@ $(".selector").igDataChart("option", "axes",
     );
           ]]></codeSamples>
         </option>
+        <option name="enhancedIntervalMinimumCharacters" type="number" defValue="5">
+          <description>Gets or sets the mininum desired characters to be displayed for horizontal axes when using advanced label heuristics. -1 will attempt to adjust the interval to precisely fit the horizontal labels.</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
         <option name="formatLabel" type="object" defValue="null">
           <description>Sets or gets a function which takes an object that produces a formatted label for displaying in the chart.</description>
           <codeSamples><![CDATA[
@@ -603,6 +607,10 @@ $(".selector").igDataChart("option", "axes",
         }]
     );
           ]]></codeSamples>
+        </option>
+        <option name="isDataPreSorted" type="bool" defValue="false">
+          <description>Gets or sets whether the data assigned to the date time axis should be considered pre-sorted by date/time.</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
         <option name="isInverted" type="bool" defValue="false">
           <description>Gets or sets the IsInverted property.</description>
@@ -1153,8 +1161,16 @@ $(".selector").igDataChart("option", "axes", blue
     );
           ]]></codeSamples>
         </option>
-        <option name="maximumValue" type="number" defValue="0">
-          <description>Gets or sets the axis MaximumValue.</description>
+        <option name="maximumValue" type="enumeration" defValue="0">
+          <choices>
+            <choice name="number" type="number">
+              <description>The maximum value can be set to be a number when the axis is of numeric type.</description>
+            </choice>
+            <choice name="date" type="date">
+              <description>The maximum value can be set to be a date object when <![CDATA[<a href="ui.igDataChart#options:axes.type" target="_blank">type</a>]]> option is set to "categoryDateTimeX".</description>
+            </choice>
+          </choices>
+          <description>				Gets or sets the axis MaximumValue.</description>
           <codeSamples><![CDATA[
 //    Initialization
 $(".selector").igDataChart({
@@ -1179,8 +1195,16 @@ $(".selector").igDataChart("option", "axes", blue
     );
           ]]></codeSamples>
         </option>
-        <option name="minimumValue" type="number" defValue="0">
-          <description>Gets or sets the axis MinimumValue.</description>
+        <option name="minimumValue" type="enumeration" defValue="0">
+          <choices>
+            <choice name="number" type="number">
+              <description>The minimum value can be set to be a number when the axis is of numeric type.</description>
+            </choice>
+            <choice name="date" type="date">
+              <description>The minimum value can be set to be a date object when <![CDATA[<a href="ui.igDataChart#options:axes.type" target="_blank">type</a>]]> option is set to "categoryDateTimeX".</description>
+            </choice>
+          </choices>
+          <description>				Gets or sets the axis MinimumValue.</description>
           <codeSamples><![CDATA[
 //    Initialization
 $(".selector").igDataChart({
@@ -2025,6 +2049,10 @@ $(".selector").igDataChart("option", "axes",
 );
           ]]></codeSamples>
         </option>
+        <option name="useEnhancedIntervalManagement" type="bool" defValue="false">
+          <description>Gets or sets the whether to use more advanced heuristics when determining the initial number of labels to render, before resolving collisions, etc.</description>
+          <codeSamples><![CDATA[  ]]></codeSamples>
+        </option>
       </children>
     </option>
     <option name="bottomMargin" type="number" defValue="0">
@@ -2576,7 +2604,7 @@ legend.element;
               </description>
             </choice>
           </choices>
-          <description>The height of the legend.</description>
+          <description>The height of the legend.					null will stretch vertically to fit data, no other height are defined.</description>
           <codeSamples><![CDATA[  
 // Initialize
 $(".selector").igDataChart({
@@ -4560,7 +4588,7 @@ $(".selector").igDataChart("option", "series",
                   </description>
                 </choice>
               </choices>
-              <description>The height of the legend.</description>
+              <description>The height of the legend.						null will stretch vertically to fit data, no other height are defined.</description>
               <codeSamples><![CDATA[
 //Initialization
 $(".selector").igDataChart({
@@ -6009,8 +6037,7 @@ $(".selector").igDataChart("series", [{
 		valueMemberPath: "UnitedStates"
 	}]
 }]);
-]]>
-</codeSamples>
+]]></codeSamples>
         </option>
         <option name="shadowBlur" type="number" defValue="10">
           <description>Gets or sets the blur amount to use for the drop shadow.</description>
@@ -9714,7 +9741,7 @@ var bbox = $(".selector").igDataChart("getSeriesValueFineGrainedBoundingBoxesFro
       <codeSamples><![CDATA[
 		var dataContainerElement = $(".selector").igDataChart("id");
 	  ]]></codeSamples>
-      <returns returnType="string">				.</returns>
+      <returns returnType="string">.</returns>
     </method>
     <method name="insertItem">
       <description>Inserts a new item to the data source and notifies the chart.</description>
@@ -9735,7 +9762,7 @@ $(".selector").igDataChart("moveCursorPoint", "series1", { x: 0, y: 0 });
       <returns returnType="object">			Returns a reference to this chart.</returns>
     </method>
     <method name="notifyClearItems">
-      <description>Notifies the chart that the items have been cleared from an associated data source.<![CDATA[<br/>]]>It's not necessary to notify more than one target of a change if they share the same items source.</description>
+      <description>Notifies the chart that the items have been cleared from an associated data source.<![CDATA[<br/>]]>				It's not necessary to notify more than one target of a change if they share the same items source.</description>
       <codeSamples><![CDATA[
 		var response = $(".selector").igDataChart("notifyClearItems", series1DataSource);
 	  ]]></codeSamples>
@@ -9743,7 +9770,7 @@ $(".selector").igDataChart("moveCursorPoint", "series1", { x: 0, y: 0 });
       <returns returnType="object">				Returns a reference to this chart.</returns>
     </method>
     <method name="notifyInsertItem">
-      <description>Notifies the target axis or series that an item has been inserted at the specified index in its data source.<![CDATA[<br/>]]>It's not necessary to notify more than one target of a change if they share the same items source.</description>
+      <description>Notifies the target axis or series that an item has been inserted at the specified index in its data source.<![CDATA[<br/>]]>				It's not necessary to notify more than one target of a change if they share the same items source.</description>
       <codeSamples><![CDATA[
 		var response = $(".selector").igDataChart("notifyInsertItem", series1DataSource, 1,  {"Item1": "Value1", "Item2": 1000, "Item3": 1019.75});
 	  ]]></codeSamples>
@@ -9753,7 +9780,7 @@ $(".selector").igDataChart("moveCursorPoint", "series1", { x: 0, y: 0 });
       <returns returnType="object">				Returns a reference to this chart.</returns>
     </method>
     <method name="notifyRemoveItem">
-      <description>Notifies the target axis or series that an item has been removed from the specified index in its data source.<![CDATA[<br/>]]>It's not necessary to notify more than one target of a change if they share the same items source.</description>
+      <description>Notifies the target axis or series that an item has been removed from the specified index in its data source.<![CDATA[<br/>]]>				It's not necessary to notify more than one target of a change if they share the same items source.</description>
       <codeSamples><![CDATA[
 		var response = $(".selector").igDataChart("notifyRemoveItem", series1DataSource, 1,  {"Item1": "Value1", "Item2": 1000, "Item3": 1019.75});
 	  ]]></codeSamples>
@@ -9786,9 +9813,7 @@ $(".selector").igDataChart("notifyVisualPropertyChanged", "series1");
     <method name="option">
       <description>
       </description>
-      <codeSamples><![CDATA[
-$(".selector").igDataChart("option");
-]]></codeSamples>
+      <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
     <method name="print">
       <description>Creates a print preview page with the chart, hiding all other elements on the page.</description>
@@ -9820,6 +9845,12 @@ $(".selector").igDataChart("replayTransitionIn", "series1");
       <param name="targetName" type="string" optional="false">			The name of the series to target.</param>
       <returns returnType="object">			Returns a reference to this chart.</returns>
     </method>
+    <method name="resetCachedEnhancedInterval">
+      <description>For the target axis, if using enhanced interval management and precise interval fitting, this will reset the cached maximum label width, and recalculate using the current labels.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+      <param name="targetName" type="string" optional="false">				The name of the axis to notify.</param>
+      <returns returnType="object">				Returns a reference to this chart.</returns>
+    </method>
     <method name="resetZoom">
       <description>Resets the zoom level of the chart to default.</description>
       <codeSamples><![CDATA[
@@ -9828,7 +9859,7 @@ $(".selector").igDataChart("replayTransitionIn", "series1");
       <returns returnType="object">				Returns a reference to this igChart.</returns>
     </method>
     <method name="scaleValue">
-      <description>Notifies the target axis that it should scale the requested value into chart space from axis space.<![CDATA[<br/>]]>For example you can use this method if you want to find where value 50 of the x axis stands scaled to chart's width.</description>
+      <description>Notifies the target axis that it should scale the requested value into chart space from axis space.<![CDATA[<br/>]]>				For example you can use this method if you want to find where value 50 of the x axis stands scaled to chart's width.</description>
       <codeSamples><![CDATA[
 		var scaled = $(".selector").igDataChart("scaleValue", "axis1", 250);
 	  ]]></codeSamples>
@@ -9877,7 +9908,7 @@ $(".selector").igDataChart("startTiledZoomingIfNecessary");
       <returns returnType="object">				Returns a reference to this igChart.</returns>
     </method>
     <method name="unscaleValue">
-      <description>Notifies the target axis that it should unscale the requested value into axis space from chart space.<![CDATA[<br/>]]>For example you can use this method if you want to find what is the value of x axis unscaled from 0 width of the chart.</description>
+      <description>Notifies the target axis that it should unscale the requested value into axis space from chart space.<![CDATA[<br/>]]>				For example you can use this method if you want to find what is the value of x axis unscaled from 0 width of the chart.</description>
       <codeSamples><![CDATA[
 		var unscaled = $(".selector").igDataChart("unscaleValue", "axis1", 50);
 	  ]]></codeSamples>

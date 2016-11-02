@@ -103,7 +103,7 @@
     </relatedTopics>
   </overview>
   <dependencies>
-    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>jquery-1.9.1.js</dependency>
     <dependency>jquery.ui.core.js</dependency>
     <dependency>jquery.ui.widget.js</dependency>
     <dependency>jquery.ui.mouse.js</dependency>
@@ -234,12 +234,12 @@
         </option>
         <option name="size" type="enumeration" defValue="250">
           <choices>
-            <type name="string">
+            <choice name="string" type="string">
               <description>The panel size can be set in pixels (px).</description>
-            </type>
-            <type name="number">
+            </choice>
+            <choice name="number" type="number">
               <description>The size can be set as a number.</description>
-            </type>
+            </choice>
             <choice name="null" type="object">
               <description>will automatically size the panel.</description>
             </choice>
@@ -463,11 +463,11 @@
               </children>
             </option>
             <option name="responseDataKey" type="string" defValue="null">
-              <description>See $.ig.DataSource. <![CDATA[<br/>]]>						string Specifies the name of the property in which data records are held if the response is wrapped. <![CDATA[<br/>]]>						null Option is ignored.</description>
+              <description>See $.ig.DataSource. <![CDATA[<br/>]]>						string  Specifies the name of the property in which data records are held if the response is wrapped. <![CDATA[<br/>]]>						null  Option is ignored.</description>
               <codeSamples><![CDATA[  ]]></codeSamples>
             </option>
             <option name="responseDataType" type="string" defValue="null">
-              <description>String Explicitly set data source type (such as "json"). Please refer to the documentation of $.ig.DataSource and its type property.<![CDATA[<br/>]]>						null Option is ignored.</description>
+              <description>String  Explicitly set data source type (such as "json"). Please refer to the documentation of $.ig.DataSource and its type property.<![CDATA[<br/>]]>						null  Option is ignored.</description>
               <codeSamples><![CDATA[  ]]></codeSamples>
             </option>
           </children>
@@ -562,12 +562,12 @@
     </option>
     <option name="height" type="enumeration" defValue="null">
       <choices>
-        <type name="string">
+        <choice name="string" type="string">
           <description>The widget height can be set in pixels (px) and percentage (%).</description>
-        </type>
-        <type name="number">
+        </choice>
+        <choice name="number" type="number">
           <description>The widget height can be set as a number.</description>
-        </type>
+        </choice>
         <choice name="null" type="object">
           <description>will stretch vertically to fit the parent, if no other heights are defined.</description>
         </choice>
@@ -752,12 +752,12 @@
             </option>
             <option name="defaultColumnWidth" type="enumeration" defValue="null">
               <choices>
-                <type name="string">
+                <choice name="string" type="string">
                   <description>The default column width can be set in pixels (px).</description>
-                </type>
-                <type name="number">
+                </choice>
+                <choice name="number" type="number">
                   <description>The default column width can be set as a number.</description>
-                </type>
+                </choice>
               </choices>
               <description>Default column width that will be set for all columns.</description>
               <codeSamples><![CDATA[  ]]></codeSamples>
@@ -862,12 +862,12 @@
         </option>
         <option name="size" type="enumeration" defValue="null">
           <choices>
-            <type name="string">
+            <choice name="string" type="string">
               <description>The panel size can be set in pixels (px).</description>
-            </type>
-            <type name="number">
+            </choice>
+            <choice name="number" type="number">
               <description>The size can be set as a number.</description>
-            </type>
+            </choice>
             <choice name="null" type="object">
               <description>will automatically size the panel.</description>
             </choice>
@@ -879,12 +879,12 @@
     </option>
     <option name="width" type="enumeration" defValue="null">
       <choices>
-        <type name="string">
+        <choice name="string" type="string">
           <description>The widget width can be set in pixels (px) and percentage (%).</description>
-        </type>
-        <type name="number">
+        </choice>
+        <choice name="number" type="number">
           <description>The widget width can be set as a number.</description>
-        </type>
+        </choice>
         <choice name="null" type="object">
           <description>will stretch to fit the parent, if no other widths are defined.</description>
         </choice>
@@ -909,10 +909,10 @@
       <codeSamples><![CDATA[ 
       var dataSelector = $(".selector").igPivotView("dataSelector");
       ]]></codeSamples>
-      <returns returnType="object">				.</returns>
+      <returns returnType="object">.</returns>
     </method>
     <method name="destroy">
-      <description>Destroy is part of the jQuery UI widget API and does the following:<![CDATA[<br/>]]>1. Remove custom CSS classes that were added.<![CDATA[<br/>]]>2. Unwrap any wrapping elements such as scrolling divs and other containers.<![CDATA[<br/>]]>3. Unbind all events that were bound.</description>
+      <description>Destroy is part of the jQuery UI widget API and does the following:<![CDATA[<br/>]]>				1. Remove custom CSS classes that were added.<![CDATA[<br/>]]>				2. Unwrap any wrapping elements such as scrolling divs and other containers.<![CDATA[<br/>]]>				3. Unbind all events that were bound.</description>
       <codeSamples><![CDATA[ 
       $(".selector").igPivotView("destroy");
       ]]></codeSamples>
@@ -922,14 +922,14 @@
       <codeSamples><![CDATA[ 
       var pivotGrid = $(".selector").igPivotView("pivotGrid");
       ]]></codeSamples>
-      <returns returnType="object">				.</returns>
+      <returns returnType="object">.</returns>
     </method>
     <method name="splitter">
       <description>Returns the igSplitter instance used to separate the pivot grid and the data selector.</description>
       <codeSamples><![CDATA[ 
       var splitter = $(".selector").igPivotView("splitter");
       ]]></codeSamples>
-      <returns returnType="object">				.</returns>
+      <returns returnType="object">.</returns>
     </method>
   </methods>
 </widget>

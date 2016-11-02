@@ -122,7 +122,7 @@
     </relatedTopics>
   </overview>
   <dependencies>
-    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>jquery-1.9.1.js</dependency>
     <dependency>jquery.ui.core.js</dependency>
     <dependency>jquery.ui.widget.js</dependency>
     <dependency>infragistics.datasource.js</dependency>
@@ -684,17 +684,17 @@
       <codeSamples><![CDATA[ 
         var hierarchicalGridChildren = $(".selector").igHierarchicalGrid("allChildren");
       ]]></codeSamples>
-      <returns returnType="object">				.</returns>
+      <returns returnType="object">.</returns>
     </method>
     <method name="allChildrenWidgets">
       <description>Returns a flat list of all child grid widgets (not elements) - recursive.</description>
       <codeSamples><![CDATA[ 
         var hierarchicalGridWidgets = $(".selector").igHierarchicalGrid("allChildrenWidgets"); 
       ]]></codeSamples>
-      <returns returnType="object">				.</returns>
+      <returns returnType="object">.</returns>
     </method>
     <method name="collapse">
-      <description>Collapses a parent row<![CDATA[<br/>]]>Note: This method is asynchronous which means that it returns immediately and any subsequent code will execute in parallel. This may lead to runtime errors. To avoid them put the subsequent code in the callback parameter provided by the method.</description>
+      <description>Collapses a parent row<![CDATA[<br/>]]>				Note: This method is asynchronous which means that it returns immediately and any subsequent code will execute in parallel. This may lead to runtime errors. To avoid them put the subsequent code in the callback parameter provided by the method.</description>
       <codeSamples><![CDATA[ 
         var parentGrid = $("#idGrid").igHierarchicalGrid("rootWidget"),
             rowDomElement = parentGrid.rowAt(0);
@@ -733,7 +733,7 @@
       ]]></codeSamples>
     </method>
     <method name="expand">
-      <description>Expands (toggles) a parent row<![CDATA[<br/>]]>Note: This method is asynchronous which means that it returns immediately and any subsequent code will execute in parallel. This may lead to runtime errors. To avoid them put the subsequent code in the callback parameter provided by the method.</description>
+      <description>Expands (toggles) a parent row<![CDATA[<br/>]]>				Note: This method is asynchronous which means that it returns immediately and any subsequent code will execute in parallel. This may lead to runtime errors. To avoid them put the subsequent code in the callback parameter provided by the method.</description>
       <codeSamples><![CDATA[
         var parentGrid = $("#idGrid").igHierarchicalGrid("rootWidget"),
             rowDomElement = parentGrid.rowAt(0);
@@ -803,7 +803,7 @@
       <param name="error" type="function" optional="false">			Specifies a custom function to be called when AJAX request to the updateUrl option fails(optional).</param>
     </method>
     <method name="toggle">
-      <description>Expands or collapses (toggles) a parent row<![CDATA[<br/>]]>Note: This method is asynchronous which means that it returns immediately and any subsequent code will execute in parallel. This may lead to runtime errors. To avoid them put the subsequent code in the callback parameter provided by the method.</description>
+      <description>Expands or collapses (toggles) a parent row<![CDATA[<br/>]]>				Note: This method is asynchronous which means that it returns immediately and any subsequent code will execute in parallel. This may lead to runtime errors. To avoid them put the subsequent code in the callback parameter provided by the method.</description>
       <codeSamples><![CDATA[ 
         var parentGrid = $("#idGrid").igHierarchicalGrid("rootWidget"),
             rowDomElement = parentGrid.rowAt(0);

@@ -13,7 +13,7 @@
     </relatedTopics>
   </overview>
   <dependencies>
-    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>jquery-1.9.1.js</dependency>
     <dependency>infragistics.util.js</dependency>
   </dependencies>
   <methods>

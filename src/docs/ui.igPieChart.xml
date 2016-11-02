@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igPieChart" version="16.2.20162.204">
+<widget name="ui.igPieChart" version="16.2.20162.1035">
   <overview>
     <description><![CDATA[
                 <p>The igPieChart control is a HTML 5 jQuery Chart. Further information regarding the classes, options, events, methods and themes of this API are available under the associated tabs above.</p>
@@ -84,9 +84,20 @@
     <dependency>infragistics.dv_core.js</dependency>
     <dependency>infragistics.dv_geometry.js</dependency>
     <dependency>infragistics.datachart_core.js</dependency>
-    <dependency>infragistics.dvcommonwidget.js</dependency>
     <dependency>infragistics.piechart.js</dependency>
-    <dependency>infragistics.ui.chart.js</dependency>
+    <dependency>infragistics.dvcommonwidget.js</dependency>
+    <dependency>infragistics.datachart_categorycore.js</dependency>
+    <dependency>infragistics.datachart_category.js</dependency>
+    <dependency>infragistics.datachart_rangecategory.js</dependency>
+    <dependency>infragistics.datachart_verticalcategory.js</dependency>
+    <dependency>infragistics.datachart_financial.js</dependency>
+    <dependency>infragistics.datachart_extendedfinancial.js</dependency>
+    <dependency>infragistics.datachart_extendedaxes.js</dependency>
+    <dependency>infragistics.datachart_polar.js</dependency>
+    <dependency>infragistics.datachart_radial.js</dependency>
+    <dependency>infragistics.datachart_scatter.js</dependency>
+    <dependency>infragistics.datachart_stacked.js</dependency>
+    <dependency>infragistics.datachart_annotation.js</dependency>
   </dependencies>
   <options>
     <option name="allowSliceExplosion" type="bool" defValue="true">
@@ -281,7 +292,7 @@ $(".selector").igPieChart({
           <description>The widget height can be set as a number.</description>
         </type>
       </choices>
-      <description>The height of the chart. It can be set as a number in pixels, string (px) or percentage (%).				string The widget height can be set in pixels (px) and percentage (%).				number The widget height can be set as a number.</description>
+      <description>The height of the chart. It can be set as a number in pixels, string (px) or percentage (%).</description>
       <codeSamples><![CDATA[
 //  Initialize
 $(".selector").igPieChart({
@@ -311,7 +322,7 @@ $(".selector").igPieChart("option", "labelExtent", 15);
 	    ]]></codeSamples>
     </option>
     <option name="labelInnerColor" type="string" defValue="null">
-      <description>Gets or sets the color for labels rendered outside of the pie chart.  If no color is provided then<![CDATA[<br/>]]>            the chart will attempt to find the colors in CSS.  If that is not available it will use a default color.</description>
+      <description>Gets or sets the color for labels rendered inside of the pie chart.  If no color is provided then<![CDATA[<br/>]]>            the chart will attempt to find the colors in CSS.  If that is not available it will use a default color.</description>
       <codeSamples><![CDATA[ 
 // Initialize
 $(".selector").igPieChart({
@@ -347,7 +358,7 @@ $(".selector").igPieChart("option", "labelMemberPath", "Department");
 	    ]]></codeSamples>
     </option>
     <option name="labelOuterColor" type="string" defValue="null">
-      <description>Gets or sets the color for labels rendered inside of the pie chart.  If no color is provided then<![CDATA[<br/>]]>            the chart will attempt to find the colors in CSS.  If that is not available it will use a default color.</description>
+      <description>Gets or sets the color for labels rendered outside of the pie chart.  If no color is provided then<![CDATA[<br/>]]>            the chart will attempt to find the colors in CSS.  If that is not available it will use a default color.</description>
       <codeSamples><![CDATA[ 
 // Initialize
 $(".selector").igPieChart({
@@ -411,16 +422,19 @@ $(".selector").igPieChart("option", "leaderLineMargin", 3);
     <option name="leaderLineType" type="enumeration" defValue="straight">
       <choices>
         <choice name="straight" type="string">
-          <description>A straight line is drawn between the slice and its label.</description>
+          <description>
+          </description>
         </choice>
         <choice name="arc" type="string">
-          <description>A curved line is drawn between the slice and its label. The line makes a natural turn from the slice to the label.</description>
+          <description>
+          </description>
         </choice>
         <choice name="spline" type="string">
-          <description>A curved line is drawn between the slice and its label. The line starts radially from the slice and then turns to the label.</description>
+          <description>
+          </description>
         </choice>
       </choices>
-      <description>Gets or sets what type of leader lines will be used for the outside end labels.</description>
+      <description>			Gets or sets what type of leader lines will be used for the outside end labels.</description>
       <codeSamples><![CDATA[ 
 //Initialize
 $(".selector").igPieChart({
@@ -775,7 +789,7 @@ var selectedStyle = $(".selector").igPieChart("option", "selectedStyle");
 $(".selector").igPieChart("option", "selectedStyle", style);
       ]]></codeSamples>
     </option>
-    <option name="selectionMode" type="string" defValue="single">
+    <option name="selectionMode" type="enumeration" defValue="single">
       <choices>
         <choice name="single" type="string">
           <description>A single slice is allowed to be selected.</description>
@@ -932,7 +946,7 @@ $(".selector").igPieChart("option", "valueMemberPath", "Cost");
           <description>The widget width can be set as a number.</description>
         </type>
       </choices>
-      <description>The width of the chart. It can be set as a number in pixels, string (px) or percentage (%).				string The widget width can be set in pixels (px) and percentage (%).				number The widget width can be set as a number.</description>
+      <description>The width of the chart. It can be set as a number in pixels, string (px) or percentage (%).</description>
       <codeSamples><![CDATA[
 //Initialize
 $(".selector").igPieChart({
@@ -996,7 +1010,7 @@ $(".selector").igPieChart({
 	  ]]></codeSamples>
     </event>
     <event name="selectedItemChanging" cancel="true">
-      <description>Event fired when the selectedItem option is about to change.<![CDATA[<br/>]]>            Function takes arguments evt and ui.<![CDATA[<br/>]]>            Use ui.oldItem to get a reference to the current selected data item.<![CDATA[<br/>]]>            Use ui.newItem to get a reference to the newly selected data item.</description>
+      <description>Event fired when the selectedItem option is about to change.<![CDATA[<br/>]]>            Function takes arguments evt and ui.<![CDATA[<br/>]]>            Use ui.oldItem to get a reference to the current selected data item.<![CDATA[<br/>]]>            Use ui.newItem to get a reference to the newly selected data item.<![CDATA[<br/>]]>            Use ui.cancel to stop the selected item from changing.</description>
       <codeSamples><![CDATA[ 
 // Bind
 $(document).delegate(".selector", "igpiechartselecteditemchanging", function (evt, ui) {      
@@ -1035,7 +1049,7 @@ $(".selector").igPieChart({
 	  ]]></codeSamples>
     </event>
     <event name="selectedItemsChanging" cancel="true">
-      <description>Event fired when the selectedItems array is about to change.<![CDATA[<br/>]]>            Function takes arguments evt and ui.<![CDATA[<br/>]]>            Use ui.oldItems to get a reference to the current selected data items.<![CDATA[<br/>]]>            Use ui.newItems to get a reference to the newly selected data items.</description>
+      <description>Event fired when the selectedItems array is about to change.<![CDATA[<br/>]]>            Function takes arguments evt and ui.<![CDATA[<br/>]]>            Use ui.oldItems to get a reference to the current selected data items.<![CDATA[<br/>]]>            Use ui.newItems to get a reference to the newly selected data items.<![CDATA[<br/>]]>            Use ui.cancel to stop the selected items from changing.</description>
       <codeSamples><![CDATA[ 
 // Bind
 $(document).delegate(".selector", "igpiechartselecteditemschanging", function (evt, ui) {      
@@ -1219,9 +1233,7 @@ var visualData = $(".selector").igPieChart("exportVisualData");
     <method name="option">
       <description>
       </description>
-      <codeSamples><![CDATA[ 
-$(".selector").igPieChart("option");
- ]]></codeSamples>
+      <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
     <method name="print">
       <description>Creates a print preview page with the chart, hiding all other elements on the page.</description>

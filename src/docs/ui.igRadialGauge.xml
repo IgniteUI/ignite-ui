@@ -129,7 +129,6 @@
     <dependency>infragistics.dv_core.js</dependency>
     <dependency>infragistics.dv_geometry.js</dependency>
     <dependency>infragistics.radialgauge.js</dependency>
-    <dependency>infragistics.ui.radialgauge.js</dependency>
   </dependencies>
   <options>
     <option name="backingBrush" type="string" defValue="null">
@@ -1421,7 +1420,7 @@ var point = $(".selector").igRadialGauge("getPointForValue", 20, 0);
     <method name="getRangeNames">
       <description>Returns a string containing the names of all the ranges delimited with a \n symbol.</description>
       <codeSamples><![CDATA[ $(".selector").igRadialGauge("getRangeNames" ); ]]></codeSamples>
-      <returns returnType="string">					.</returns>
+      <returns returnType="string">.</returns>
     </method>
     <method name="getValueForPoint">
       <description>Gets the value for the main scale of the gauge for a given point within the bounds of the gauge.</description>

@@ -83,870 +83,878 @@
   </dependencies>
   <options>
     <option name="currentPageDropDownLeadingLabel" type="string" defValue="">
-      <description>Leading label for the dropdown from where the page index can be switched.</description>
+      <description>Leading label text for the drop down from where the page index can be switched.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Paging",
-                    currentPageDropDownLeadingLabel : "Current Page"
-                }
-            ]
-        });
-        
-        //Get
-        var label = $(".selector").igGridPaging("option", "currentPageDropDownLeadingLabel");
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Paging",
+							currentPageDropDownLeadingLabel : "Current Page"
+						}
+					]
+				});
 
-        //Set
-        $(".selector").igGridPaging("option", "currentPageDropDownLeadingLabel", "Current Page");
-        ]]></codeSamples>
+				//Get
+				var label = $(".selector").igGridPaging("option", "currentPageDropDownLeadingLabel");
+
+				//Set
+				$(".selector").igGridPaging("option", "currentPageDropDownLeadingLabel", "Current Page");
+			 ]]></codeSamples>
     </option>
     <option name="currentPageDropDownTooltip" type="string" defValue="">
-      <description>Custom localized tooltip for the page index dropdown.</description>
+      <description>Tooltip text for the page index drop down.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Paging",
-                    currentPageDropDownTooltip : "Choose Page"
-                }
-            ]
-        });
-        
-        //Get
-        var tooltip = $(".selector").igGridPaging("option", "currentPageDropDownTooltip");
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Paging",
+							currentPageDropDownTooltip : "Choose Page"
+						}
+					]
+				});
 
-        //Set
-        $(".selector").igGridPaging("option", "currentPageDropDownTooltip", "Choose Page");
-      ]]></codeSamples>
+				//Get
+				var tooltip = $(".selector").igGridPaging("option", "currentPageDropDownTooltip");
+
+				//Set
+				$(".selector").igGridPaging("option", "currentPageDropDownTooltip", "Choose Page");
+			 ]]></codeSamples>
     </option>
     <option name="currentPageDropDownTrailingLabel" type="string" defValue="">
-      <description>Localized trailing label for the dropdown from where the page index can be switched.</description>
+      <description>Trailing label text for the drop down from where the page index can be switched.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Paging",
-                    currentPageDropDownTrailingLabel : "Pages"
-                }
-            ]
-        });
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Paging",
+							currentPageDropDownTrailingLabel : "Pages"
+						}
+					]
+				});
 
-        //Get
-        var label = $(".selector").igGridPaging("option", "currentPageDropDownTrailingLabel");
+				//Get
+				var label = $(".selector").igGridPaging("option", "currentPageDropDownTrailingLabel");
 
-        //Set
-        $(".selector").igGridPaging("option", "currentPageDropDownTrailingLabel", "Pages");
-      ]]></codeSamples>
+				//Set
+				$(".selector").igGridPaging("option", "currentPageDropDownTrailingLabel", "Pages");
+			 ]]></codeSamples>
     </option>
     <option name="currentPageIndex" type="number" defValue="0">
-      <description>Current page index that's bound and rendered in the UI.</description>
+      <description>Current page index that's bound in the data source and rendered in the UI.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Paging",
-                    currentPageIndex : 5
-                 }
-            ]
-        });
+				// Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "Paging",
+							currentPageIndex: 5
+						}
+					]
+				});
 
-        //Get
-        var page = $(".selector").igGridPaging("option", "currentPageIndex");
+				//Get
+				var page = $(".selector").igGridPaging("option", "currentPageIndex");
 
-        //Set
-        $(".selector").igGridPaging("option", "currentPageIndex", 5);
-      ]]></codeSamples>
+				//Set
+				$(".selector").igGridPaging("option", "currentPageIndex", 5);
+			 ]]></codeSamples>
     </option>
     <option name="defaultDropDownWidth" type="number" defValue="70">
-      <description>Dropdown width for page size and page index dropdowns.</description>
+      <description>Drop down width for the page size and page index drop downs.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Paging",
-                    defaultDropDownWidth : 100
-                 }
-            ]
-        });
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Paging",
+							defaultDropDownWidth : 100
+						}
+					]
+				});
 
-        //Get
-        var width = $(".selector").igGridPaging("option", "defaultDropDownWidth");
+				//Get
+				var width = $(".selector").igGridPaging("option", "defaultDropDownWidth");
 
-        //Set
-        $(".selector").igGridPaging("option", "defaultDropDownWidth", 100);      
-      ]]></codeSamples>
+				//Set
+				$(".selector").igGridPaging("option", "defaultDropDownWidth", 100);
+			 ]]></codeSamples>
     </option>
     <option name="delayOnPageChanged" type="number" defValue="350">
-      <description>Time in milliseconds for which page dropdown will wait for keystrokes before changing the page.</description>
+      <description>Time in milliseconds for which page drop down will wait for keystrokes before changing the page.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Paging",
-                    delayOnPageChanged : 500
-                 }
-            ]
-        });
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Paging",
+							delayOnPageChanged : 500
+						}
+					]
+				});
 
-        //Get
-        var delayOnPageChanged = $(".selector").igGridPaging("option", "delayOnPageChanged");
-            ]]></codeSamples>
+				//Get
+				var delayOnPageChanged = $(".selector").igGridPaging("option", "delayOnPageChanged");
+			 ]]></codeSamples>
     </option>
     <option name="firstPageLabelText" type="string" defValue="">
-      <description>Localized text for the first page label.</description>
+      <description>Text for the first page label.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Paging",
-                    firstPageLabelText : "First"
-                 }
-            ]
-        });
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Paging",
+							firstPageLabelText : "First"
+						}
+					]
+				});
 
-        //Get
-        var label = $(".selector").igGridPaging("option", "firstPageLabelText");
+				//Get
+				var label = $(".selector").igGridPaging("option", "firstPageLabelText");
 
-        //Set
-        $(".selector").igGridPaging("option", "firstPageLabelText", "First");
-        ]]></codeSamples>
+				//Set
+				$(".selector").igGridPaging("option", "firstPageLabelText", "First");
+			 ]]></codeSamples>
     </option>
     <option name="firstPageTooltip" type="string" defValue="">
-      <description>Custom localized tooltip for the first. page button.</description>
+      <description>Tooltip text for the first page button.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Paging",
-                    firstPageTooltip : "Go to first page"
-                 }
-            ]
-        });
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Paging",
+							firstPageTooltip : "Go to first page"
+						}
+					]
+				});
 
-        //Get
-        var tooltip = $(".selector").igGridPaging("option", "firstPageTooltip");
+				//Get
+				var tooltip = $(".selector").igGridPaging("option", "firstPageTooltip");
 
-        //Set
-        $(".selector").igGridPaging("option", "firstPageTooltip", "Go to first page");
-        ]]></codeSamples>
+				//Set
+				$(".selector").igGridPaging("option", "firstPageTooltip", "Go to first page");
+			 ]]></codeSamples>
     </option>
     <option name="inherit" type="bool" defValue="false">
       <description>Enables/disables feature inheritance for the child layouts. NOTE: It only applies for igHierarchicalGrid.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igHierarchicalGrid({
+					features: [
+						{
+							name: "Paging",
+							inherit: true
+						}
+					]
+				});
+
+				// Get
+				var inherit = $(".selector").igGridPaging("option", "inherit");
+			 ]]></codeSamples>
     </option>
     <option name="lastPageLabelText" type="string" defValue="">
-      <description>Localized text for the last page label.</description>
+      <description>Text for the last page label.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Paging",
-                    lastPageLabelText : "Last"
-                 }
-            ]
-        });
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Paging",
+							lastPageLabelText : "Last"
+						}
+					]
+				});
 
-        //Get
-        var label = $(".selector").igGridPaging("option", "lastPageLabelText");
+				//Get
+				var label = $(".selector").igGridPaging("option", "lastPageLabelText");
 
-        //Set
-        $(".selector").igGridPaging("option", "lastPageLabelText", "Last");
-      ]]></codeSamples>
+				//Set
+				$(".selector").igGridPaging("option", "lastPageLabelText", "Last");
+			 ]]></codeSamples>
     </option>
     <option name="lastPageTooltip" type="string" defValue="">
-      <description>Custom localized tooltip for the last. page button.</description>
+      <description>Tooltip text for the last page button.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Paging",
-                    lastPageTooltip : "Go to last page"
-                 }
-            ]
-        });
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Paging",
+							lastPageTooltip : "Go to last page"
+						}
+					]
+				});
 
-        //Get
-        var tooltip = $(".selector").igGridPaging("option", "lastPageTooltip");
+				//Get
+				var tooltip = $(".selector").igGridPaging("option", "lastPageTooltip");
 
-        //Set
-        $(".selector").igGridPaging("option", "lastPageTooltip", "Go to last page");
-        ]]></codeSamples>
+				//Set
+				$(".selector").igGridPaging("option", "lastPageTooltip", "Go to last page");
+			 ]]></codeSamples>
     </option>
     <option name="nextPageLabelText" type="string" defValue="">
-      <description>Localized text for the next page label.</description>
+      <description>Text for the next page label.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Paging",
-                    nextPageLabelText : "Next"
-                 }
-            ]
-        });
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Paging",
+							nextPageLabelText : "Next"
+						}
+					]
+				});
 
-        //Get
-        var label = $(".selector").igGridPaging("option", "nextPageLabelText");
+				//Get
+				var label = $(".selector").igGridPaging("option", "nextPageLabelText");
 
-        //Set
-        $(".selector").igGridPaging("option", "nextPageLabelText", "Next");
-        ]]></codeSamples>
+				//Set
+				$(".selector").igGridPaging("option", "nextPageLabelText", "Next");
+			 ]]></codeSamples>
     </option>
     <option name="nextPageTooltip" type="string" defValue="">
-      <description>Custom localized tooltip for the next. page button.</description>
+      <description>Tooltip text for the next page button.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Paging",
-                    nextPageTooltip : "Go to next page"
-                 }
-            ]
-        });
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Paging",
+							nextPageTooltip : "Go to next page"
+						}
+					]
+				});
 
-        //Get
-        var tooltip = $(".selector").igGridPaging("option", "nextPageTooltip");
+				//Get
+				var tooltip = $(".selector").igGridPaging("option", "nextPageTooltip");
 
-        //Set
-        $(".selector").igGridPaging("option", "nextPageTooltip", "Go to next page");
-        ]]></codeSamples>
+				//Set
+				$(".selector").igGridPaging("option", "nextPageTooltip", "Go to next page");
+			 ]]></codeSamples>
     </option>
     <option name="pageCountLimit" type="number" defValue="10">
-      <description>Sets gets the number of pages which if exceeded a drop down list of page indices is displayed. If the number of pages is less than or equal to this option then page buttons are displayed.</description>
+      <description>Sets/Gets the number of pages which if exceeded a drop down list of page indices is displayed. If the number of pages is less than or equal to this option then buttons for each page are displayed.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Paging",
-                    pageCountLimit : 5
-                 }
-            ]
-        });
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Paging",
+							pageCountLimit : 5
+						}
+					]
+				});
 
-        //Get
-        var count = $(".selector").igGridPaging("option", "pageCountLimit");
+				//Get
+				var count = $(".selector").igGridPaging("option", "pageCountLimit");
 
-        //Set
-        $(".selector").igGridPaging("option", "pageCountLimit", 5);
-        ]]></codeSamples>
+				//Set
+				$(".selector").igGridPaging("option", "pageCountLimit", 5);
+			 ]]></codeSamples>
     </option>
     <option name="pageIndexUrlKey" type="string" defValue="null">
       <description>Denotes the name of the encoded URL parameter that will state what is the currently requested page index.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Paging",
-                    pageIndexUrlKey : "page"
-                 }
-            ]
-        });
+				// Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "Paging",
+							pageIndexUrlKey: "page"
+						}
+					]
+				});
 
-        //Get
-        var key = $(".selector").igGridPaging("option", "pageIndexUrlKey");
+				//Get
+				var key = $(".selector").igGridPaging("option", "pageIndexUrlKey");
 
-        //Set
-        $(".selector").igGridPaging("option", "pageIndexUrlKey", "page");
-	    ]]></codeSamples>
+				//Set
+				$(".selector").igGridPaging("option", "pageIndexUrlKey", "page");
+			 ]]></codeSamples>
     </option>
     <option name="pagerRecordsLabelTemplate" type="string" defValue="">
-      <description>Custom pager records label template - in jQuery templating style and syntax.</description>
-      <codeSamples><![CDATA[
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Paging",
-                    pagerRecordsLabelTemplate : "From ${startRecord} to ${endRecord} of ${recordCount}"
-                }
-            ]
-        });
+      <description>Custom pager records label template - in <![CDATA[<a href="http://www.igniteui.com/help/igtemplating-overview" target="_blank">igTemplating</a>]]> style and syntax.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Paging",
+							pagerRecordsLabelTemplate : "From ${startRecord} to ${endRecord} of ${recordCount}"
+						}
+					]
+				});
 
-        //Get
-        var labelTemplate = $(".selector").igGridPaging("option", "pagerRecordsLabelTemplate");
+				//Get
+				var labelTemplate = $(".selector").igGridPaging("option", "pagerRecordsLabelTemplate");
 
-        //Set
-        $(".selector").igGridPaging("option", "pagerRecordsLabelTemplate", "From ${startRecord} to ${endRecord} of ${recordCount}");
-	  ]]></codeSamples>
+				//Set
+				$(".selector").igGridPaging("option", "pagerRecordsLabelTemplate", "From ${startRecord} to ${endRecord} of ${recordCount}");
+			 ]]></codeSamples>
     </option>
     <option name="pagerRecordsLabelTooltip" type="string" defValue="">
-      <description>Custom localized tooltip for the pager records label.</description>
-      <codeSamples><![CDATA[
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Paging",
-                    pagerRecordsLabelTooltip : "Current records"
-                }
-            ]
-        });
+      <description>Tooltip text for the pager records label.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Paging",
+							pagerRecordsLabelTooltip : "Current records"
+						}
+					]
+				});
 
-        //Get
-        var labelTemplate = $(".selector").igGridPaging("option", "pagerRecordsLabelTooltip");
+				//Get
+				var labelTemplate = $(".selector").igGridPaging("option", "pagerRecordsLabelTooltip");
 
-        //Set
-        $(".selector").igGridPaging("option", "pagerRecordsLabelTooltip", "Current records");
-	    ]]></codeSamples>
+				//Set
+				$(".selector").igGridPaging("option", "pagerRecordsLabelTooltip", "Current records");
+			 ]]></codeSamples>
     </option>
     <option name="pageSize" type="number" defValue="25">
-      <description>Default number of records per page.</description>
+      <description>Number of records loaded and displayed per page.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Paging",
-                    pageSize : 10
-                }
-            ]
-        });
-        
-        //Get
-        var pageSize = $(".selector").igGridPaging("option", "pageSize");
-        
-        //Set
-        $(".selector").igGridPaging("option", "pageSize", 10);
-      ]]></codeSamples>
+				// Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "Paging",
+							pageSize: 10
+						}
+					]
+				});
+
+				//Get
+				var pageSize = $(".selector").igGridPaging("option", "pageSize");
+
+				//Set
+				$(".selector").igGridPaging("option", "pageSize", 10);
+			 ]]></codeSamples>
     </option>
     <option name="pageSizeDropDownLabel" type="string" defValue="">
-      <description>Label rendered in front of the page size dropdown.</description>
+      <description>Text rendered in front of the page size dropdown, when <![CDATA[<a href="ui.iggridpaging#options:showPageSizeDropDown" target="_blank">showPageSizeDropDown</a>]]> is set to true.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Paging",
-                    pageSizeDropDownLabel : "Rows"
-                }
-            ]
-        });
+				// Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "Paging",
+							pageSizeDropDownLabel: "Rows"
+						}
+					]
+				});
 
-        //Get
-        var label = $(".selector").igGridPaging("option", "pageSizeDropDownLabel");
+				//Get
+				var label = $(".selector").igGridPaging("option", "pageSizeDropDownLabel");
 
-        //Set
-        $(".selector").igGridPaging("option", "pageSizeDropDownLabel", "Rows");
-        ]]></codeSamples>
+				//Set
+				$(".selector").igGridPaging("option", "pageSizeDropDownLabel", "Rows");
+			 ]]></codeSamples>
     </option>
     <option name="pageSizeDropDownLocation" type="enumeration" defValue="above">
       <choices>
         <choice name="above" type="string">
-          <description>it will be rendered above the grid header.</description>
+          <description>The page size drop down will be rendered above the grid header.</description>
         </choice>
         <choice name="inpager" type="string">
-          <description>it will be rendered next to page links.</description>
+          <description>The page size drop down will be rendered next to page links.</description>
         </choice>
       </choices>
-      <description>Page size dropdown location. Can be rendered above the grid header or inside the pager, next to the page links.</description>
+      <description>Page size dropdown location, when <![CDATA[<a href="ui.iggridpaging#options:showPageSizeDropDown" target="_blank">showPageSizeDropDown</a>]]> is set to true. Can be rendered above the grid header or inside the pager, next to the page links.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Paging",
-                    pageSizeDropDownLocation : "inpager"
-                }
-            ]
-        });
-
-        //Get
-        var location = $(".selector").igGridPaging("option", "pageSizeDropDownLocation");
-
-        //Set
-        $(".selector").igGridPaging("option", "pageSizeDropDownLocation", "inpager");
-      ]]></codeSamples>
+				// Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "Paging",
+							pageSizeDropDownLocation: "inpager"
+						}
+					]
+				});
+				//Get
+				var location = $(".selector").igGridPaging("option", "pageSizeDropDownLocation");
+				//Set
+				$(".selector").igGridPaging("option", "pageSizeDropDownLocation", "inpager");
+			 ]]></codeSamples>
     </option>
     <option name="pageSizeDropDownTooltip" type="string" defValue="">
-      <description>Custom localized tooltip for the page size dropdown.</description>
+      <description>Tooltip text for the page size drop down.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Paging",
-                    pageSizeDropDownTooltip : "Choose page size"
-                }
-            ]
-        });
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Paging",
+							pageSizeDropDownTooltip : "Choose page size"
+						}
+					]
+				});
 
-        //Get
-        var tooltip = $(".selector").igGridPaging("option", "pageSizeDropDownTooltip");
+				//Get
+				var tooltip = $(".selector").igGridPaging("option", "pageSizeDropDownTooltip");
 
-        //Set
-        $(".selector").igGridPaging("option", "pageSizeDropDownTooltip", "Choose page size");
-      ]]></codeSamples>
+				//Set
+				$(".selector").igGridPaging("option", "pageSizeDropDownTooltip", "Choose page size");
+			 ]]></codeSamples>
     </option>
     <option name="pageSizeDropDownTrailingLabel" type="string" defValue="">
-      <description>Trailing label for the page size dropdown.</description>
+      <description>Trailing text for the page size dropdown, when <![CDATA[<a href="ui.iggridpaging#options:showPageSizeDropDown" target="_blank">showPageSizeDropDown</a>]]> is set to true.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Paging",
-                    pageSizeDropDownTrailingLabel : "Rows"
-                }
-            ]
-        });
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Paging",
+							pageSizeDropDownTrailingLabel : "Rows"
+						}
+					]
+				});
 
-        //Get
-        var label = $(".selector").igGridPaging("option", "pageSizeDropDownTrailingLabel");
+				//Get
+				var label = $(".selector").igGridPaging("option", "pageSizeDropDownTrailingLabel");
 
-        //Set
-        $(".selector").igGridPaging("option", "pageSizeDropDownTrailingLabel", "Rows");
-        ]]></codeSamples>
+				//Set
+				$(".selector").igGridPaging("option", "pageSizeDropDownTrailingLabel", "Rows");
+			 ]]></codeSamples>
     </option>
-    <option name="pageSizeList" type="array" elementType="object" defValue="[]">
-      <description>Default: [5, 10, 20, 25, 50, 75, 100]. contents of the page size dropdown indicating what preconfigured page sizes are available to the end user.</description>
+    <option name="pageSizeList" type="enumeration" elementType="number" defValue="[]">
+      <description>Predefined page sizes that are available to the end user to switch their grid paging to, through a drop down in the grid header.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Paging",
-                    pageSizeList : [10, 20, 30]
-                }
-            ]
-        });
-
-        //Get
-        var pagesList = $(".selector").igGridPaging("option", "pageSizeList");
-
-        //Set
-        $(".selector").igGridPaging("option", "pageSizeList", [10, 20, 30]);
-        ]]></codeSamples>
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Paging",
+							pageSizeList : [10, 20, 30]
+						}
+					]
+				});
+				//Get
+				var pagesList = $(".selector").igGridPaging("option", "pageSizeList");
+				//Set
+				$(".selector").igGridPaging("option", "pageSizeList", "10,20,30,40");
+			 ]]></codeSamples>
     </option>
     <option name="pageSizeUrlKey" type="string" defValue="null">
       <description>Denotes the name of the encoded URL parameter that will state what is the currently requested page size.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Paging",
-                    pageSizeUrlKey : "psize"
-                }
-            ]
-        });
+				// Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "Paging",
+							pageSizeUrlKey: "psize"
+						}
+					]
+				});
 
-        //Get
-        var key = $(".selector").igGridPaging("option", "pageSizeUrlKey");
+				//Get
+				var key = $(".selector").igGridPaging("option", "pageSizeUrlKey");
 
-        //Set
-        $(".selector").igGridPaging("option", "pageSizeUrlKey", "psize");
-        ]]></codeSamples>
+				//Set
+				$(".selector").igGridPaging("option", "pageSizeUrlKey", "psize");
+			 ]]></codeSamples>
     </option>
     <option name="pageTooltipFormat" type="string" defValue="">
-      <description>Custom localized format string for tooltips of buttons that directly jump to a particular page. The format string follows the jQuery templating style and syntax. See also the pageCountLimit option.</description>
-      <codeSamples><![CDATA[
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Paging",
-                    pageTooltipFormat : "Open page"
-                }
-            ]
-        });
+      <description>Tooltip text templates of buttons that navigate to a particular page. The format string follows the <![CDATA[<a href="http://www.igniteui.com/help/igtemplating-overview" target="_blank">igTemplating</a>]]> style and syntax. See also the <![CDATA[<a href="ui.iggridpaging#options:pageCountLimit" target="_blank">pageCountLimit</a>]]> option.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Paging",
+							pageTooltipFormat : "Open page"
+						}
+					]
+				});
 
-        //Get
-        var key = $(".selector").igGridPaging("option", "pageTooltipFormat");
+				//Get
+				var key = $(".selector").igGridPaging("option", "pageTooltipFormat");
 
-        //Set
-        $(".selector").igGridPaging("option", "pageTooltipFormat", "Open page");
-	    ]]></codeSamples>
+				//Set
+				$(".selector").igGridPaging("option", "pageTooltipFormat", "Open page");
+			 ]]></codeSamples>
     </option>
     <option name="persist" type="bool" defValue="true">
-      <description>Enables / disables paging persistence between states.</description>
+      <description>Enables/disables paging persistence between states.</description>
       <codeSamples><![CDATA[ 
-      //Initialize
-      $(".selector").igGrid({
-      features : [
-        {
-            name : "Paging",
-            persist : false
-        }
-       ]
-    });
- 
-    //Get
-    var persist = $(".selector").igGridPaging("option", "persist");
- 
-    //Set
-    $(".selector").igGridPaging("option", "persist", true);
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igGrid({
+				features : [
+					{
+						name : "Paging",
+						persist : false
+					}
+				]
+				});
+
+				//Get
+				var persist = $(".selector").igGridPaging("option", "persist");
+
+				//Set
+				$(".selector").igGridPaging("option", "persist", true);
+			 ]]></codeSamples>
     </option>
     <option name="prevPageLabelText" type="string" defValue="">
-      <description>Localized text for the prev page label.</description>
+      <description>Text for the previous page label.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Paging",
-                    prevPageLabelText : "Previous"           
-                }
-            ]
-        });
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Paging",
+							prevPageLabelText : "Previous"
+						}
+					]
+				});
 
-        //Get
-        var label = $(".selector").igGridPaging("option", "prevPageLabelText");
+				//Get
+				var label = $(".selector").igGridPaging("option", "prevPageLabelText");
 
-        //Set
-        $(".selector").igGridPaging("option", "prevPageLabelText", "Previous");
-      ]]></codeSamples>
+				//Set
+				$(".selector").igGridPaging("option", "prevPageLabelText", "Previous");
+			 ]]></codeSamples>
     </option>
     <option name="prevPageTooltip" type="string" defValue="">
-      <description>Custom localized tooltip for the prev. page button.</description>
+      <description>Tooltip text for the previous page button.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Paging",
-                    prevPageTooltip : "Go to previous page"
-                }
-            ]
-        });
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Paging",
+							prevPageTooltip : "Go to previous page"
+						}
+					]
+				});
 
-        //Get
-        var tooltip = $(".selector").igGridPaging("option", "prevPageTooltip");
+				//Get
+				var tooltip = $(".selector").igGridPaging("option", "prevPageTooltip");
 
-        //Set
-        $(".selector").igGridPaging("option", "prevPageTooltip", "Go to previous page");
-      ]]></codeSamples>
+				//Set
+				$(".selector").igGridPaging("option", "prevPageTooltip", "Go to previous page");
+			 ]]></codeSamples>
     </option>
     <option name="recordCountKey" type="string" defValue="null">
-      <description>The property in the response that will hold the total number of records in the data source.</description>
+      <description>The property in the response data, when using remote data source, that will hold the total number of records in the data source.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Paging",
-                    recordCountKey : "totalCount"
-                }
-            ]
-        });
+				// Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "Paging",
+							recordCountKey: "totalCount"
+						}
+					]
+				});
 
-        //Get
-        var totalCount = $(".selector").igGridPaging("option", "recordCountKey");
+				//Get
+				var totalCount = $(".selector").igGridPaging("option", "recordCountKey");
 
-        //Set
-        $(".selector").igGridPaging("option", "recordCountKey", "totalCount");
-      ]]></codeSamples>
+				//Set
+				$(".selector").igGridPaging("option", "recordCountKey", "totalCount");
+			 ]]></codeSamples>
     </option>
     <option name="showFirstLastPages" type="bool" defValue="true">
-      <description>Option specifying whether to render the first and last page buttons.</description>
+      <description>Option specifying whether to render the first and last page navigation buttons.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Paging",
-                    showFirstLastPages : false
-                }
-            ]
-        });
-        
-        //Get
-        var showFirstLast = $(".selector").igGridPaging("option", "showFirstLastPages");
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Paging",
+							showFirstLastPages : false
+						}
+					]
+				});
 
-        //Set
-        $(".selector").igGridPaging("option", "showFirstLastPages", false);
-        ]]></codeSamples>
+				//Get
+				var showFirstLast = $(".selector").igGridPaging("option", "showFirstLastPages");
+
+				//Set
+				$(".selector").igGridPaging("option", "showFirstLastPages", false);
+			 ]]></codeSamples>
     </option>
     <option name="showPagerRecordsLabel" type="bool" defValue="true">
       <description>Option specifying whether to show summary label for the currently rendered records or not.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Paging",
-                    showPagerRecordsLabel : false
-                }
-            ]
-        });
-        
-        //Get
-        var showRecordsLabel = $(".selector").igGridPaging("option", "showPagerRecordsLabel");
+				// Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "Paging",
+							showPagerRecordsLabel: false
+						}
+					]
+				});
 
-        //Set
-        $(".selector").igGridPaging("option", "showPagerRecordsLabel", false);
-        ]]></codeSamples>
+				//Get
+				var showRecordsLabel = $(".selector").igGridPaging("option", "showPagerRecordsLabel");
+
+				//Set
+				$(".selector").igGridPaging("option", "showPagerRecordsLabel", false);
+			 ]]></codeSamples>
     </option>
     <option name="showPageSizeDropDown" type="bool" defValue="true">
       <description>If false, a dropdown allowing to change the page size will not be rendered in the UI.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Paging",
-                    showPageSizeDropDown : false
-                }
-            ]
-        });
+				// Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "Paging",
+							showPageSizeDropDown: false
+						}
+					]
+				});
 
-        //Get
-        var showDropDown = $(".selector").igGridPaging("option", "showPageSizeDropDown");
+				//Get
+				var showDropDown = $(".selector").igGridPaging("option", "showPageSizeDropDown");
 
-        //Set
-        $(".selector").igGridPaging("option", "showPageSizeDropDown", false);
-      ]]></codeSamples>
+				//Set
+				$(".selector").igGridPaging("option", "showPageSizeDropDown", false);
+			 ]]></codeSamples>
     </option>
     <option name="showPrevNextPages" type="bool" defValue="true">
-      <description>Option specifying whether to render the previous and next page buttons.</description>
-      <codeSamples><![CDATA[
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Paging",
-                    showPrevNextPages : false
-                }
-            ]
-        });
+      <description>Option specifying whether to render the previous and next page navigation buttons.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Paging",
+							showPrevNextPages : false
+						}
+					]
+				});
 
-        //Get
-        var showPages = $(".selector").igGridPaging("option", "showPrevNextPages");
+				//Get
+				var showPages = $(".selector").igGridPaging("option", "showPrevNextPages");
 
-        //Set
-        $(".selector").igGridPaging("option", "showPrevNextPages", false);
-      ]]></codeSamples>
+				//Set
+				$(".selector").igGridPaging("option", "showPrevNextPages", false);
+			 ]]></codeSamples>
     </option>
     <option name="type" type="enumeration" defValue="null">
       <choices>
         <choice name="remote" type="string">
-          <description>request.</description>
+          <description>Paging is performed by a remote end-point.</description>
         </choice>
         <choice name="local" type="string">
-          <description>paging on the client-side.</description>
+          <description>Paging is performed locally by the <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]>.</description>
         </choice>
       </choices>
+      <description>Type of paging. Delegates all paging functionality to the <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]>.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Paging",
-                    type : "local"
-                }
-            ]
-        });
-
-        //Get
-        var type = $(".selector").igGridPaging("option", "type");
-
-        //Set
-        $(".selector").igGridPaging("option", "type", "local");      
-        ]]></codeSamples>
+				// Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "Paging",
+							type: "local"
+						}
+					]
+				});
+				//Get
+				var type = $(".selector").igGridPaging("option", "type");
+				//Set
+				$(".selector").igGridPaging("option", "type", "local");
+			 ]]></codeSamples>
     </option>
     <option name="visiblePageCount" type="number" defValue="5">
-      <description>Number of pages that are constantly visible. For the invisible pages, prev and next buttons are used.</description>
+      <description>Number of page buttons, adjacent to and including the <![CDATA[<a href="ui.iggridpaging#options:currentPageIndex" target="_blank">active page</a>]]>, that are constantly visible. For the invisible pages, previous and next buttons are used.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Paging",
-                    visiblePageCount : 10
-                }
-            ]
-        });
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Paging",
+							visiblePageCount : 10
+						}
+					]
+				});
 
-        //Get
-        var visCount = $(".selector").igGridPaging("option", "visiblePageCount");
+				//Get
+				var visCount = $(".selector").igGridPaging("option", "visiblePageCount");
 
-        //Set
-        $(".selector").igGridPaging("option", "visiblePageCount", 10);
-        ]]></codeSamples>
+				//Set
+				$(".selector").igGridPaging("option", "visiblePageCount", 10);
+			 ]]></codeSamples>
     </option>
   </options>
   <events>
     <event name="pageIndexChanged" cancel="false">
-      <description>Event fired after the page index is changed , but before grid data rebinds<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridPaging.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.pageIndex to get current page index.</description>
-      <codeSamples><![CDATA[
-        //Bind after initialization
-        $(document).delegate(".selector", "iggridpagingpageindexchanged", function (evt, ui) {
-            //return browser event
-            evt.originalEvent;
+      <description>Event fired after the page index is changed , but before grid data rebinds<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridPaging.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.pageIndex to get current page index.</description>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridpagingpageindexchanged", function (evt, ui) {
+					//return browser event
+					evt.originalEvent;
 
-            //	Get a reference to the igGridPaging widget that fired the event
-            ui.owner;
+					//	Get a reference to the igGridPaging widget that fired the event
+					ui.owner;
 
-            //	Get a reference to the igGrid widget to which the idGridPaging is bound
-            ui.owner.grid;
+					//	Get a reference to the igGrid widget to which the igGridPaging is bound
+					ui.owner.grid;
 
-            //	Get the current page index
-            ui.pageIndex;
-        });
+					//	Get the current page index
+					ui.pageIndex;
+				});
 
-        //Initialize
-        $(".selector").igGrid({
-            features: [{
-                name: "Paging",
-                pageIndexChanged: function (evt, ui) { ... }
-            }]
-        });
-	    ]]></codeSamples>
+				//Initialize
+				$(".selector").igGrid({
+					features: [{
+						name: "Paging",
+						pageIndexChanged: function (evt, ui) { ... }
+					}]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="pageIndexChanging" cancel="true">
-      <description>Event fired before the page index is changed.<![CDATA[<br/>]]>			Return false in order to cancel page index changing.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridPaging.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.currentPageIndex to get current page index.<![CDATA[<br/>]]>			Use ui.newPageIndex to get new page index.</description>
-      <codeSamples><![CDATA[
-        //Bind after initialization
-        $(document).delegate(".selector", "iggridpagingpageindexchanging", function (evt, ui) {
-            //return browser event
-            evt.originalEvent;
+      <description>Event fired before the page index is changed.<![CDATA[<br/>]]>			Return false in order to cancel page index changing.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridPaging.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.currentPageIndex to get current page index.<![CDATA[<br/>]]>			Use ui.newPageIndex to get new page index.</description>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridpagingpageindexchanging", function (evt, ui) {
+					//return browser event
+					evt.originalEvent;
 
-            //	Get a reference to the igGridPaging widget that fired the event
-            ui.owner;
+					//	Get a reference to the igGridPaging widget that fired the event
+					ui.owner;
 
-            //	Get a reference to the igGrid widget to which the idGridPaging is bound
-            ui.owner.grid;
+					//	Get a reference to the igGrid widget to which the igGridPaging is bound
+					ui.owner.grid;
 
-            //	Get the current page index
-            ui.currentPageIndex;
+					//	Get the current page index
+					ui.currentPageIndex;
 
-            //	Get the index of the page that is about to be opened
-            ui.newPageIndex;
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features: [{
-                name: "Paging",
-                pageIndexChanging: function (evt, ui) { ... }
-            }]
-        });
-      ]]></codeSamples>
+					//	Get the index of the page that is about to be opened
+					ui.newPageIndex;
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features: [{
+						name: "Paging",
+						pageIndexChanging: function (evt, ui) { ... }
+					}]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="pagerRendered" cancel="false">
-      <description>Event fired after the pager footer is rendered<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridPaging.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.dataSource to get reference to grid's data source.</description>
-      <codeSamples><![CDATA[
-        //Bind after initialization
-        $(document).delegate(".selector", "iggridpagingpagerrendered", function (evt, ui) {
-            //return browser event
-            evt.originalEvent;
+      <description>Event fired after the pager footer is rendered<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridPaging.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.dataSource to get reference to grid's data source.</description>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridpagingpagerrendered", function (evt, ui) {
+					//return browser event
+					evt.originalEvent;
 
-            //	Get a reference to the igGridPaging widget that fired the event
-            ui.owner;
+					//	Get a reference to the igGridPaging widget that fired the event
+					ui.owner;
 
-            //	Get a reference to the igGrid widget to which the idGridPaging is bound
-            ui.owner.grid;
+					//	Get a reference to the igGrid widget to which the igGridPaging is bound
+					ui.owner.grid;
 
-            //	Get the data source of the grid
-            ui.dataSource;
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features: [{
-                name: "Paging",
-                pagerRendered: function (evt, ui) { ... }
-            }]
-        });
-      ]]></codeSamples>
+					//	Get the data source of the grid
+					ui.dataSource;
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features: [{
+						name: "Paging",
+						pagerRendered: function (evt, ui) { ... }
+					}]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="pagerRendering" cancel="true">
-      <description>Event fired before the pager footer is rendered (the whole area below the grid records).<![CDATA[<br/>]]>			Return false in order to cancel pager footer rendering.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridPaging.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.dataSource to get reference to grid's data source.</description>
-      <codeSamples><![CDATA[
-        //Bind after initialization
-        $(document).delegate(".selector", "iggridpagingpagerrendering", function (evt, ui) {
-            //return browser event
-            evt.originalEvent;
+      <description>Event fired before the pager footer is rendered (the whole area below the grid records).<![CDATA[<br/>]]>			Return false in order to cancel pager footer rendering.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridPaging.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.dataSource to get reference to grid's data source.</description>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridpagingpagerrendering", function (evt, ui) {
+					//return browser event
+					evt.originalEvent;
 
-            //	Get a reference to the igGridPaging widget that fired the event
-            ui.owner;
+					//	Get a reference to the igGridPaging widget that fired the event
+					ui.owner;
 
-            //	Get a reference to the igGrid widget to which the idGridPaging is bound
-            ui.owner.grid;
+					//	Get a reference to the igGrid widget to which the igGridPaging is bound
+					ui.owner.grid;
 
-            //	Get the data source of the grid
-            ui.dataSource;
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features: [{
-                name: "Paging",
-                pagerRendering: function (evt, ui) { ... }
-            }]
-        });
-      ]]></codeSamples>
+					//	Get the data source of the grid
+					ui.dataSource;
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features: [{
+						name: "Paging",
+						pagerRendering: function (evt, ui) { ... }
+					}]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="pageSizeChanged" cancel="false">
-      <description>Event fired after the page size is changed from the page size dropdown.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridPaging.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.pageSize to get current page size.</description>
-      <codeSamples><![CDATA[
-        //Bind after initialization
-        $(document).delegate(".selector", "iggridpagingpagesizechanged", function (evt, ui) {
-            //return browser event
-            evt.originalEvent;
+      <description>Event fired after the page size is changed from the page size dropdown.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridPaging.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.pageSize to get current page size.</description>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridpagingpagesizechanged", function (evt, ui) {
+					//return browser event
+					evt.originalEvent;
 
-            //	Get a reference to the igGridPaging widget that fired the event
-            ui.owner;
+					//	Get a reference to the igGridPaging widget that fired the event
+					ui.owner;
 
-            //	Get a reference to the igGrid widget to which the idGridPaging is bound
-            ui.owner.grid;
+					//	Get a reference to the igGrid widget to which the igGridPaging is bound
+					ui.owner.grid;
 
-            //	Get the current page size in the grid
-            ui.pageSize;
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features: [{
-                name: "Paging",
-                pageSizeChanged: function (evt, ui) { ... }
-            }]
-        });
-      ]]></codeSamples>
+					//	Get the current page size in the grid
+					ui.pageSize;
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features: [{
+						name: "Paging",
+						pageSizeChanged: function (evt, ui) { ... }
+					}]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="pageSizeChanging" cancel="true">
-      <description>Event fired when the page size is about to be changed from the page size dropdown.<![CDATA[<br/>]]>			Return false in order to cancel page size changing.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridPaging.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.currentPageSize to get current page size.<![CDATA[<br/>]]>			Use ui.newPageSize to get new page size.</description>
-      <codeSamples><![CDATA[
-        //Bind after initialization
-        $(document).delegate(".selector", "iggridpagingpagesizechanging", function (evt, ui) {
-            //return browser event
-            evt.originalEvent;
+      <description>Event fired when the page size is about to be changed from the page size dropdown.<![CDATA[<br/>]]>			Return false in order to cancel page size changing.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridPaging.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.currentPageSize to get current page size.<![CDATA[<br/>]]>			Use ui.newPageSize to get new page size.</description>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridpagingpagesizechanging", function (evt, ui) {
+					//return browser event
+					evt.originalEvent;
 
-            //	Get a reference to the igGridPaging widget that fired the event
-            ui.owner;
+					//	Get a reference to the igGridPaging widget that fired the event
+					ui.owner;
 
-            //	Get a reference to the igGrid widget to which the idGridPaging is bound
-            ui.owner.grid;
+					//	Get a reference to the igGrid widget to which the igGridPaging is bound
+					ui.owner.grid;
 
-            //	Get the current page size in the grid
-            ui.currentPageSize;
+					//	Get the current page size in the grid
+					ui.currentPageSize;
 
-            //	Get the new page size in the grid that is about to be set
-            ui.newPageSize;
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features: [{
-                name: "Paging",
-                pageSizeChanging: function (evt, ui) { ... }
-            }]
-        });
-	    ]]></codeSamples>
+					//	Get the new page size in the grid that is about to be set
+					ui.newPageSize;
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features: [{
+						name: "Paging",
+						pageSizeChanging: function (evt, ui) { ... }
+					}]
+				});
+			 ]]></codeSamples>
     </event>
   </events>
   <classes>
@@ -993,32 +1001,32 @@
     <method name="destroy">
       <description>Destroys the igGridPaging feature by removing all elements in the pager area, unbinding events, and resetting data to discard data filtering on paging.</description>
       <codeSamples><![CDATA[ 
-        $(".selector").igGridPaging("destroy");
-      ]]></codeSamples>
+				$(".selector").igGridPaging("destroy");
+			 ]]></codeSamples>
     </method>
     <method name="pageIndex">
-      <description>Gets /sets the current page index, delegates data binding and paging to $.ig.DataSource.</description>
+      <description>Gets/Sets the current page index, delegates data binding and paging to <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]>.</description>
       <codeSamples><![CDATA[ 
-        //Get
-        var index = $(".selector").igGridPaging("pageIndex");
-        
-        //Set
-        $(".selector").igGridPaging("pageIndex", 4);
-      ]]></codeSamples>
-      <param name="index" type="number" optional="true">				the page index to go to.</param>
-      <returns returnType="number">				if no param is specified, returns the current page index.</returns>
+				//Get
+				var index = $(".selector").igGridPaging("pageIndex");
+
+				//Set
+				$(".selector").igGridPaging("pageIndex", 4);
+			 ]]></codeSamples>
+      <param name="index" type="number" optional="true">				The page index to go to.</param>
+      <returns returnType="number">				If no param is specified, returns the current page index.</returns>
     </method>
     <method name="pageSize">
-      <description>Gets / sets the page Size. if no parameter is specified, just returns the current page size.</description>
+      <description>Gets/Sets the page size. If no parameter is specified, just returns the current page size.</description>
       <codeSamples><![CDATA[ 
-        //Get
-        var size = $(".selector").igGridPaging("pageSize");
+				//Get
+				var size = $(".selector").igGridPaging("pageSize");
 
-        //Set
-        $(".selector").igGridPaging("pageSize", 16);
-      ]]></codeSamples>
-      <param name="size" type="number" optional="true">				the page size.</param>
-      <returns returnType="number">				if no param is specified, returns the current page size.</returns>
+				//Set
+				$(".selector").igGridPaging("pageSize", 16);
+			 ]]></codeSamples>
+      <param name="size" type="number" optional="true">				The new page size.</param>
+      <returns returnType="number">				If no param is specified, returns the current page size.</returns>
     </method>
   </methods>
 </widget>

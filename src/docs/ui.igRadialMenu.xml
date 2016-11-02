@@ -87,9 +87,8 @@
     </relatedTopics>
   </overview>
   <dependencies>
-    <dependency>jquery-1.8.3.js</dependency>
-    <dependency>jquery.ui.core.js</dependency>
-    <dependency>jquery.ui.widget.js</dependency>
+    <dependency>jquery.js</dependency>
+    <dependency>jquery-ui.js</dependency>
     <dependency>infragistics.util.js</dependency>
     <dependency>infragistics.dv.simple.core.js</dependency>
     <dependency>infragistics.radialmenu_core.js</dependency>
@@ -1424,6 +1423,9 @@ var thickness = $(".selector").igRadialMenu("option", "outerRingThickness");
 //Set 
 $(".selector").igRadialMenu("option", "outerRingThickness", 35);  
       ]]></codeSamples>
+    </option>
+    <option name="pixelScalingRatio" type="number" defValue="0">
+      <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="rotationAsPercentageOfWedge" type="number" defValue="-0.5">
       <description>Returns or sets the starting angle of the items expressed as the percentage of the width of a single wedge/slice.</description>

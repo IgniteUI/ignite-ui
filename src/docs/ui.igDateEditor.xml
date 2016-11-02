@@ -56,37 +56,58 @@
     <dependency>jquery-1.9.1.js</dependency>
     <dependency>jquery.ui-1.9.0.js</dependency>
     <dependency>infragistics.util.js</dependency>
-    <dependency>infragistics.ui.popover.js</dependency>
-    <dependency>infragistics.ui.notifier.js</dependency>
+    <dependency>infragistics.ui.scroll.js</dependency>
+    <dependency>infragistics.ui.validator.js</dependency>
   </dependencies>
   <options>
     <option name="allowNullValue" type="bool" defValue="false" inherited="true">
-      <description>Gets/Sets ability to prevent null value.<![CDATA[<br/>]]>				If that option is false, and editor has no value, then value is set to an empty string.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-      ]]></codeSamples>
+      <description>Gets/Sets whether the editor value can become null.<![CDATA[<br/>]]>				If that option is false, and editor has no value, then value is set to an empty string.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDateEditor({
+					allowNullValue : false
+				});
+
+				//Get
+				var allowNullValue = $(".selector").igDateEditor("option", "allowNullValue");
+
+				//Set
+				$(".selector").igDateEditor("option", "allowNullValue", false);
+				 ]]></codeSamples>
     </option>
     <option name="buttonType" type="enumeration" defValue="none">
       <choices>
         <choice name="clear" type="string">
-          <description>button to clear value is located on the right side of input-field (or left side if base html element has direction:rtl);.</description>
+          <description>A button to clear the value is located on the right side of the editor.</description>
         </choice>
         <choice name="spin" type="string">
-          <description>spin buttons are located on the right side of input-field (or left side if base html element has direction:rtl).</description>
+          <description>Spin buttons are located on the right side of the editor.</description>
         </choice>
       </choices>
-      <description>Gets visibility of spin and clear buttons. That option can be set only on initialization. Combinations like 'spin,clear' are supported too.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-      ]]></codeSamples>
+      <description>Gets visibility of the spin and clear buttons. That option can be set only on initialization. Combinations like 'spin,clear' are supported too.</description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igDateEditor({
+						buttonType : "clear"
+					});
+					//Get
+					var buttonType = $(".selector").igDateEditor("option", "buttonType");
+				 ]]></codeSamples>
     </option>
     <option name="centuryThreshold" type="number" defValue="29">
       <description>Gets/Sets year for auto detection of 20th and 21st centuries.<![CDATA[<br/>]]>				That option is used to automatically fill century when the user entered only 1 or 2 digits into the year field or when the date pattern contains only 1 or 2 year positions, e.g. "yy" or "y".<![CDATA[<br/>]]>				If user entered value larger than value of this option, then 20th century is used, otherwise the 21st.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+					//Initialize
+					$(".selector").igDateEditor({
+						centuryThreshold: 35
+					});
+
+					//Get
+					var centuryThreshold = $(".selector").igDateEditor("option", "centuryThreshold");
+
+					//Set
+					$(".selector").igDateEditor("option", "centuryThreshold", 35);
+				 ]]></codeSamples>
     </option>
     <option name="dataMode" type="enumeration" defValue="date">
       <choices>
@@ -100,42 +121,87 @@
           <description>The String object is used and the "text" in edit mode (focus) format (pattern).</description>
         </choice>
       </choices>
-      <description>Gets type of value returned by the get of value() method. That also affects functionality of the set value(val) method and the copy/paste operations of browser.</description>
+      <description>Gets/Sets the value type returned by the get of value() method. That also affects functionality of the set value(val) method and the copy/paste operations of browser.
+				Note: That is used as default.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igDateEditor({
+					dataMode: "editModeText"
+				});
+				//Get
+				var dataMode = $(".selector").igDateEditor("option", "dataMode");
+				//Set
+				$(".selector").igDateEditor("option", "dataMode", "displayModeText");
+			 ]]></codeSamples>
     </option>
     <option name="dateDisplayFormat" type="string" defValue="null">
       <description>Gets/Sets format of date while editor has no focus.<![CDATA[<br/>]]>				Value of that option can be set to a specific date pattern or to a flag defined by regional settings.<![CDATA[<br/>]]>				If value is not set, then the dateInputFormat is used automatically.<![CDATA[<br/>]]>				If value is set to explicit date pattern and pattern besides date-flags has explicit characters which match with date-flags or mask-flags, then the "escape" character should be used in front of them.<![CDATA[<br/>]]>				List of predefined regional flags:<![CDATA[<br/>]]>				"date": the datePattern member of regional option is used<![CDATA[<br/>]]>				"dateLong": the dateLongPattern member of regional option is used<![CDATA[<br/>]]>				"time": the timePattern member of regional option is used<![CDATA[<br/>]]>				"timeLong": the timeLongPattern member of regional option is used<![CDATA[<br/>]]>				"dateTime": the dateTimePattern member of regional option is used<![CDATA[<br/>]]>				List of explicit characters, which should have escape \\ character in front of them:<![CDATA[<br/>]]>					C, &amp;, a, A, ?, L, 9, 0, #, &amp;gt;, &amp;lt;, y, M, d, h, H, m, s, t, f.<![CDATA[<br/>]]>				List of date-flags when explicit date pattern is used:<![CDATA[<br/>]]>				"y": year field without century and without leading zero<![CDATA[<br/>]]>				"yy": year field without century and with leading zero<![CDATA[<br/>]]>				"yyyy": year field with leading zeros<![CDATA[<br/>]]>				"M": month field as digit without leading zero<![CDATA[<br/>]]>				"MM": month field as digit with leading zero<![CDATA[<br/>]]>				"MMM": month field as short month name<![CDATA[<br/>]]>				"MMMM": month field as long month name<![CDATA[<br/>]]>				"d": day of month field without leading zero<![CDATA[<br/>]]>				"dd": day of month field with leading zero<![CDATA[<br/>]]>				"ddd": day of the week as short name<![CDATA[<br/>]]>				"dddd": day of the week as long name<![CDATA[<br/>]]>				"t": first character of string which represents AM/PM field<![CDATA[<br/>]]>				"tt": 2 characters of string which represents AM/PM field<![CDATA[<br/>]]>				"h": hours field in 12-hours format without leading zero<![CDATA[<br/>]]>				"hh": hours field in 12-hours format with leading zero<![CDATA[<br/>]]>				"H": hours field in 24-hours format without leading zero<![CDATA[<br/>]]>				"HH": hours field in 24-hours format with leading zero<![CDATA[<br/>]]>				"m": minutes field without leading zero<![CDATA[<br/>]]>				"mm": minutes field with leading zero<![CDATA[<br/>]]>				"s": seconds field without leading zero<![CDATA[<br/>]]>				"ss": seconds field with leading zero<![CDATA[<br/>]]>				"f": milliseconds field in hundreds<![CDATA[<br/>]]>				"ff": milliseconds field in tenths<![CDATA[<br/>]]>				"fff": milliseconds field.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+					//Initialize
+					$(".selector").igDateEditor({
+						dateDisplayFormat: "dateLong"
+					});
+
+					//Get
+					var dateDisplayFormat = $(".selector").igDateEditor("option", "dateDisplayFormat");
+
+					//Set
+					$(".selector").igDateEditor("option", "dateDisplayFormat", "dateLong");
+				 ]]></codeSamples>
     </option>
     <option name="dateInputFormat" type="string" defValue="null">
       <description>Gets format of date while editor has focus.<![CDATA[<br/>]]>				Value of that option can be set to explicit date pattern or to a flag defined by regional settings.<![CDATA[<br/>]]>				If value is set to explicit date pattern and pattern besides date-flags has explicit characters which match with date-flags or mask-flags, then the "escape" character should be used in front of them.<![CDATA[<br/>]]>				If option is not set, then the "date" is used automatically.<![CDATA[<br/>]]>				List of predefined regional flags:<![CDATA[<br/>]]>				"date": the datePattern member of regional option is used<![CDATA[<br/>]]>				"dateLong": the dateLongPattern member of regional option is used<![CDATA[<br/>]]>				"time": the timePattern member of regional option is used<![CDATA[<br/>]]>				"timeLong": the timeLongPattern member of regional option is used<![CDATA[<br/>]]>				"dateTime": the dateTimePattern member of regional option is used<![CDATA[<br/>]]>				List of explicit characters, which should have escape \\ character in front of them: C, &amp;, a, A, ?, L, 9, 0, #, &amp;gt;, &amp;lt;, y, M, d, h, H, m, s, t, f.<![CDATA[<br/>]]>				List of date-flags when explicit date pattern is used:<![CDATA[<br/>]]>				"y": year field without century and without leading zero<![CDATA[<br/>]]>				"yy": year field without century and with leading zero<![CDATA[<br/>]]>				"yyyy": year field with leading zeros<![CDATA[<br/>]]>				"M": month field as digit without leading zero<![CDATA[<br/>]]>				"MM": month field as digit with leading zero<![CDATA[<br/>]]>				"MMM": month field as short month name. Note: in focused state the MM is used.<![CDATA[<br/>]]>				"MMMM": month field as long month name. Note: in focused state the MM is used.<![CDATA[<br/>]]>				"d": day of month field without leading zero<![CDATA[<br/>]]>				"dd": day of month field with leading zero<![CDATA[<br/>]]>				"ddd": day of the week as short name. Note: in focused state that field is skipped.<![CDATA[<br/>]]>				"dddd": day of the week as long name. Note: in focused state that field is skipped.<![CDATA[<br/>]]>				"t": first character of string which represents AM/PM field<![CDATA[<br/>]]>				"tt": 2 characters of string which represents AM/PM field<![CDATA[<br/>]]>				"h": hours field in 12-hours format without leading zero<![CDATA[<br/>]]>				"hh": hours field in 12-hours format with leading zero<![CDATA[<br/>]]>				"H": hours field in 24-hours format without leading zero<![CDATA[<br/>]]>				"HH": hours field in 24-hours format with leading zero<![CDATA[<br/>]]>				"m": minutes field without leading zero<![CDATA[<br/>]]>				"mm": minutes field with leading zero<![CDATA[<br/>]]>				"s": seconds field without leading zero<![CDATA[<br/>]]>				"ss": seconds field with leading zero<![CDATA[<br/>]]>				"f": milliseconds field in hundreds<![CDATA[<br/>]]>				"ff": milliseconds field in tenths<![CDATA[<br/>]]>				"fff": milliseconds field<![CDATA[<br/>]]>				Note! This option can not be set runtime.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+					//Initialize
+					$(".selector").igDateEditor({
+						dateInputFormat : "dateLong"
+					});
+
+					//Get
+					var dateInputFormat = $(".selector").igDateEditor("option", "dateInputFormat");
+				 ]]></codeSamples>
     </option>
     <option name="disabled" type="bool" defValue="false" inherited="true">
-      <description>Gets/Sets the disabled attribute.Does not allow editing. Disables all the buttons and iteracitons applied. On submit the current value is not sent into the request.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-      ]]></codeSamples>
+      <description>Gets/Sets the disabled attribute for the input. If set to true the input is disabled, and all buttons and interactions are disabled. On submitting the form the editor belongs to, the value is not submitted.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDateEditor({
+					disabled : false
+				});
+
+				//Get
+				var disabled = $(".selector").igDateEditor("option", "disabled");
+
+				//Set
+				$(".selector").igDateEditor("option", "disabled", true);
+			 ]]></codeSamples>
     </option>
     <option name="enableUTCDates" type="bool" defValue="false">
       <description>Gets/Sets formatting of the dates as UTC.<![CDATA[<br/>]]>				That option is supported only when dataMode option is 'date' and Date objects are used to get/set value of editor.<![CDATA[<br/>]]>				Notes:<![CDATA[<br/>]]>				That option affects only functionality of get/set value method and the Date-value, which was set on initialization.<![CDATA[<br/>]]>				When application uses the set-value, then internal Date-value and displayed-text is incremented by TimezoneOffset.<![CDATA[<br/>]]>				When application uses the get-value, then editor returns internal Date-value decremented by TimezoneOffset.<![CDATA[<br/>]]>				When that option is modified after initialization, then displayed text and internal Date-value are not affected.<![CDATA[<br/>]]>				It is not recommended to change that option without resetting Date-value.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+					//Initialize
+					$(".selector").igDateEditor({
+						enableUTCDates : true
+					});
+
+					//Get
+					var enableUTCDates = $(".selector").igDateEditor("option", "enableUTCDates");
+
+					//Set
+					$(".selector").igDateEditor("option", "enableUTCDates", true);
+				 ]]></codeSamples>
     </option>
     <option name="excludeKeys" type="string" defValue="null" inherited="true">
       <description>Gets ability to prevent entering specific characters from keyboard or on paste.<![CDATA[<br/>]]>				Notes:<![CDATA[<br/>]]>				If a character is specified in "includeKeys" option also, then "excludeKeys" has priority.<![CDATA[<br/>]]>				Note! This option can not be se runtime.</description>
-      <codeSamples>
-				<![CDATA[ 
-        //Moved to Github
-      ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDateEditor({
+					excludeKeys: "ABC"
+				});
+
+				//Get
+				var excludedKeys= $(".selector").igDateEditor("option", "excludeKeys");
+				 ]]></codeSamples>
     </option>
     <option name="height" type="enumeration" defValue="null" inherited="true">
       <choices>
@@ -149,103 +215,187 @@
           <description>will fit the editor inside its parent container, if no other heights are defined.</description>
         </choice>
       </choices>
-      <description>Gets/Sets how the height of the control can be set.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-      ]]></codeSamples>
+      <description>Gets/Sets the height of the control.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDateEditor({
+					height : 25
+				});
+				//Get
+				var height = $(".selector").igDateEditor("option", "height");
+				//Set
+				$(".selector").igDateEditor("option", "height", 25);
+				 ]]></codeSamples>
     </option>
     <option name="includeKeys" type="string" defValue="null" inherited="true">
       <description>Gets ability to enter only specific characters in input-field from keyboard and on paste.<![CDATA[<br/>]]>				Notes:<![CDATA[<br/>]]>				If "excludeKeys" option contains same characters as this option, then "excludeKeys" has priority.<![CDATA[<br/>]]>				Note! This option can not be se runtime.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-      ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDateEditor({
+					includeKeys: "ABC"
+				});
+
+				//Get
+				var includedKeys= $(".selector").igDateEditor("option", "includeKeys");
+				 ]]></codeSamples>
     </option>
     <option name="inputName" type="string" defValue="null" inherited="true">
-      <description>Sets the name attribute of the value input. This input is used to sent the value to the server. In case the target element is input and it has name attribute, but the developer has set the inputName option, so this option overwrites the value input and removes the attribute from the element.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-      ]]></codeSamples>
+      <description>Gets/Sets the name attribute of the value input. This input is used to sent the value to the server. In case the target element is input and it has name attribute, but the developer has set the inputName option, so this option overwrites the value input and removes the attribute from the element.</description>
+      <codeSamples><![CDATA[ 
+			//Initialize
+				$(".selector").igDateEditor({
+				  inputName : "textField"
+				});
+
+				//Get
+				var inputName = $(".selector").igDateEditor("option", "inputName");
+
+			//Set
+			$(".selector").igDateEditor("option", "inputName", "textField");
+			 ]]></codeSamples>
     </option>
     <option name="limitSpinToCurrentField" type="bool" defValue="false">
       <description>Gets/Sets ability to modify only 1 date field on spin events.<![CDATA[<br/>]]>				Value false enables changes of other date fields when incremented or decremented date-field reaches its limits.<![CDATA[<br/>]]>				Value true modifies only value of one field.</description>
       <codeSamples><![CDATA[ 
-        Moved To GitHub
-      ]]></codeSamples>
+					//Initialize
+					$(".selector").igDateEditor({
+						limitSpinToCurrentField : true
+					});
+
+					//Get
+					var limitSpinToCurrentField = $(".selector").igDateEditor("option", "limitSpinToCurrentField");
+
+					//Set
+					$(".selector").igDateEditor("option", "limitSpinToCurrentField", true);
+				 ]]></codeSamples>
     </option>
     <option name="locale" type="object" defValue="null" inherited="true">
-      <description>Gets/Sets strings used for title of buttons. Value of object should contain pairs or key:value members. Note: any sub-option of locale can appear within the main option of igEditor. In this case those values within main options will have highest priority and override corresponding value in locale.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-      ]]></codeSamples>
+      <description>Gets/Sets the strings used for the localization of the component. This includes button titles, error messages etc. Value of the object should contain pairs or key:value members. Note: any sub-option of locale can appear within the main option of igEditor. In this case those values within main options will have highest priority and override corresponding value in locale.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDateEditor({
+					locale: {
+							spinUpperTitle: 'SpinUp'
+					}
+				});
+
+				//Get
+				var locale = $(".selector").igDateEditor("option", "locale");
+
+				//Set
+				$(".selector").igDateEditor("option", "locale", {spinUpperTitle: 'SpinUp'});
+			 ]]></codeSamples>
     </option>
     <option name="maxValue" type="date" defValue="null">
-      <description>Gets the maximum value which can be entered in editor by user. Date object can be set as value. String value can be passed and the editor will use the javascript Date object constructor to create date object and will use it for the comparison. MVC date format can be used too. For example Date(/"thicks"/).<![CDATA[<br/>]]>				Note! This option doesn't use the displayInputFormat to extract the date.<![CDATA[<br/>]]>				Note! This option can not be set runtime.</description>
+      <description>Gets the maximum value which can be entered in editor by user. Date object can be set as value. String value can be passed and the editor will use the javascript Date object constructor to create date object and will use it for the comparison. MVC date format can be used too.<![CDATA[<br/>]]>				Note! This option doesn't use the displayInputFormat to extract the date.<![CDATA[<br/>]]>				Note! This option can not be set runtime.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+					//Initialize
+					$(".selector").igDateEditor({
+						maxValue: new Date(2020, 11, 21)
+					});
+
+					//Get
+					var maxValue = $(".selector").igDateEditor("option", "maxValue");
+				 ]]></codeSamples>
     </option>
     <option name="minValue" type="date" defValue="null">
-      <description>Gets the minimum value which can be entered in editor by user. Date object can be set as value. String value can be passed and the editor will use the javascript Date object constructor to create date object and will use it for the comparison. MVC date format can be used too. For example Date(/"thicks"/).<![CDATA[<br/>]]>				Note! This option doesn't use the displayInputFormat to extract the date.<![CDATA[<br/>]]>				Note! This option can not be set runtime.</description>
+      <description>Gets the minimum value which can be entered in editor by user. Date object can be set as value. String value can be passed and the editor will use the javascript Date object constructor to create date object and will use it for the comparison. MVC date format can be used too.<![CDATA[<br/>]]>				Note! This option doesn't use the displayInputFormat to extract the date.<![CDATA[<br/>]]>				Note! This option can not be set runtime.</description>
       <codeSamples><![CDATA[ 
-         Moved to GitHub
-      ]]></codeSamples>
+					//Initialize
+					$(".selector").igDateEditor({
+						minValue: new Date(1980, 6, 1)
+					});
+
+					//Get
+					var minValue = $(".selector").igDateEditor("option", "minValue");
+				 ]]></codeSamples>
     </option>
-    <option name="nullValue" type="enumeration" defValue="null" inherited="true">
+    <option name="nullValue" type="enumeration" defValue="null">
       <choices>
       </choices>
       <description>Gets/Sets the representation of null value. In case of default the value for the input is set to null, which makes the input to hold an empty string.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-
-      ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDateEditor({
+					nullValue : new Date(2015, 09, 08)
+				});
+				//Get
+				var nullText = $(".selector").igDateEditor("option", "nullValue");
+				//Set
+				$(".selector").igDateEditor("option", "nullValue", new Date(2015, 09, 08));
+				 ]]></codeSamples>
     </option>
     <option name="placeHolder" type="string" defValue="null" inherited="true">
-      <description>Gets/Sets text which appears in editor when editor has no focus and "value" in editor is null or empty string.</description>
-      <codeSamples>
-				<![CDATA[ 
-			//Moved to GitHub 
-      ]]></codeSamples>
+      <description>Gets/Sets the text which appears in the editor when it has no focus and the "value" is null or empty string.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDateEditor({
+					placeHolder : "Enter Value"
+				});
+
+				//Get
+				var placeHolder = $(".selector").igDateEditor("option", "placeHolder");
+
+				//Set
+				$(".selector").igDateEditor("option", "placeHolder", "Enter Value");
+			 ]]></codeSamples>
     </option>
     <option name="preventSubmitOnEnter" type="bool" defValue="false" inherited="true">
-      <description>Sets the ability of the editor to prevent form submition on enter key pressed.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github 
-    ]]></codeSamples>
+      <description>Gets/Sets if the editor should prevent form submition when enter key is pressed.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDateEditor({
+						preventSubmitOnEnter: true
+				});
+
+				//Get
+				var preventSubmitOnEnter = $(".selector").igDateEditor("option", "preventSubmitOnEnter");
+
+				//Set
+				$(".selector").igDateEditor("option", "preventSubmitOnEnter", true);
+			 ]]></codeSamples>
     </option>
     <option name="readOnly" type="bool" defValue="false" inherited="true">
-      <description>Gets/Sets the readonly attribute. Does not allow editing. Disables all the buttons and iteracitons applied. On submit the current value is sent into the request.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github 
-      ]]></codeSamples>
+      <description>Gets/Sets the readonly attribute for the input. If set to true the input is readonly, and all buttons and interactions are disabled. On submitting the form the editor belongs to, the value is submitted.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDateEditor({
+					readOnly : true
+				});
+
+				//Get
+				var readOnly = $(".selector").igDateEditor("option", "readOnly");
+
+				//Set
+				$(".selector").igDateEditor("option", "readOnly", true);
+			 ]]></codeSamples>
     </option>
     <option name="regional" type="object" defValue="null" inherited="true">
-      <description>Sets gets custom regional settings for editor. If it is string, then $.ig.regional[stringValue] is assumed.</description>
+      <description>Gets custom regional settings for editor. If it is string, then $.ig.regional[stringValue] is assumed.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igDateEditor({
-            regional: "en-US"
-        });
- 
-        //Get
-        var regional = $(".selector").igDateEditor("option", "regional");
- 
-        //Set
-        $(".selector").igDateEditor("option", "regional", "en-US");
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igDateEditor({
+					regional: "en-US"
+				});
+
+				//Get
+				var region = $(".selector").igDateEditor("option", "regional");
+				 ]]></codeSamples>
     </option>
     <option name="revertIfNotValid" type="bool" defValue="true" inherited="true">
-      <description>Sets the editor to revert value to previous value in case of not valid value on blur, or enter key. If set to false clear is called.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github 
-      ]]></codeSamples>
+      <description>Gets/Sets if the editor should revert it's value to the previously valid value in case the value on blur, or enter key is not valid. If the opiton is set to false, editor calls clear functionality.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDateEditor({
+					preventSubmitOnEnter : false
+				});
+
+				//Get
+				var preventSubmitOnEnter = $(".selector").igDateEditor("option", "preventSubmitOnEnter");
+
+				//Set
+				$(".selector").igDateEditor("option", "preventSubmitOnEnter", false);
+			 ]]></codeSamples>
     </option>
     <option name="selectionOnFocus" type="enumeration" defValue="selectAll" inherited="true">
       <choices>
@@ -259,91 +409,124 @@
           <description>Setting this option will move the cursor at the end the text into the editor when the edit mode gets enetered.</description>
         </choice>
         <choice name="browserDefault" type="string">
-          <description>Setting this option won't do any extra logic, but proceed with browser default behavior.</description>
+          <description>Setting this option won't do any extra logic, but proceed with the browser default behavior.</description>
         </choice>
       </choices>
-      <description>Set the action when the editor gets focused. The default value is selectAll.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-      ]]></codeSamples>
+      <description>Gets/Sets the action when the editor gets focused. The default value is selectAll.</description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igDateEditor({
+						selectionOnFocus: "atStart"
+					});
+					//Get
+					var selectionOnFocus= $(".selector").igDateEditor("option", "selectionOnFocus");
+					//Set
+					$(".selector").igDateEditor("option", "selectionOnFocus", "selectAll");
+					 ]]></codeSamples>
     </option>
     <option name="spinDelta" type="number" defValue="1">
       <description>Gets/Sets delta-value which is used to increment or decrement value in editor on spin events. If value is set to negative value an exception is thrown. Non integer value is supported only for dataMode double and float.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
-    </option>
-    <option name="spinWrapAround" type="bool" defValue="false" inherited="true">
-      <description>Gets/Sets ability to automatically change the hoverd item into the opened dropdown list to its oposide side. When last item is reached and the spin down is clicked the first item gets hovered and vice versa.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igDateEditor({
+					spinDelta: 10
+				});
+
+				//Get
+				var spinDelta= $(".selector").igDateEditor("option", "spinDelta");
+
+				//Set
+				$(".selector").igDateEditor("option", "spinDelta", 10);
+			 ]]></codeSamples>
     </option>
     <option name="suppressNotifications" type="bool" defValue="false" inherited="true">
-      <description>Disables default notifications for basic validation scenarios built in the editors such as required list selection, value wrapping around or spin limits.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-      ]]></codeSamples>
+      <description>Disables/Enables default notifications for basic validation scenarios built in the editors such as required list selection, value wrapping around or spin limits.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDateEditor({
+					suppressNotifications : true
+				});
+
+				//Get
+				var suppressNotifications = $(".selector").igDateEditor("option", "suppressNotifications");
+
+				//Set
+				$(".selector").igDateEditor("option", "suppressNotifications", true);
+			 ]]></codeSamples>
     </option>
     <option name="tabIndex" type="number" defValue="null" inherited="true">
-      <description>Gets/Sets value in tabIndex for editor.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-      ]]></codeSamples>
+      <description>Gets/Sets tabIndex attribute for the editor input.</description>
+      <codeSamples><![CDATA[ 
+			  //Initialize
+			  $('.selector').igDateEditor({
+				  tabIndex: 1
+			  });
+
+			  //Get
+			  var tabIndex = $(".selector").igDateEditor("option", "tabIndex");
+
+			  //Set
+			  $(".selector").igDateEditor("option", "tabIndex", 1);
+			   ]]></codeSamples>
     </option>
     <option name="textAlign" type="enumeration" defValue="left" inherited="true">
       <choices>
         <choice name="left" type="string">
-          <description>
-          </description>
+          <description>The text into the input gets aligned to the left.</description>
         </choice>
         <choice name="right" type="string">
-          <description>
-          </description>
+          <description>The text into the input gets aligned to the right.</description>
         </choice>
         <choice name="center" type="string">
-          <description>
-          </description>
+          <description>The text into the input gets aligned to the center.</description>
         </choice>
       </choices>
-      <description>Gets/Sets horizontal alignment of text in editor. If that option is not set, then 'right' is used for 'numeric', 'currency' and 'percent' editors and the 'left' is used for all other types of editor.</description>
-      <codeSamples>
-				<![CDATA[ 
-			//Moved to GitHub 
-       ]]></codeSamples>
-    </option>
-    <option name="textMode" type="enumeration" defValue="text" inherited="true">
-      <choices>
-        <choice name="text" type="string">
-          <description>Single line text editor based on INPUT element is created.</description>
-        </choice>
-        <choice name="password" type="string">
-          <description>Editor based on INPUT element with type password is created.</description>
-        </choice>
-        <choice name="multiline" type="string">
-          <description>multiline editor based on TEXTAREA element is created.</description>
-        </choice>
-      </choices>
-      <description>Sets gets text mode of editor such as: single-line text editor, password editor or multiline editor. That option has effect only on initialization. If based element (selector) is TEXTAREA, then it is used as input-field.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <description>Gets/Sets the horizontal alignment of the text in the editor.</description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igDateEditor({
+						textAlign : "center"
+					});
+					//Get
+					var align = $(".selector").igDateEditor("option", "textAlign");
+					//Set
+					$(".selector").igDateEditor("option", "textAlign", "center");
+					 ]]></codeSamples>
     </option>
     <option name="validatorOptions" type="object" defValue="null" inherited="true">
-      <description>Gets/Sets options supported by the igValidator widget.<![CDATA[<br/>]]>				Note: Validation rules of igValidator, such as min and max value/length are applied separately triggering errors,<![CDATA[<br/>]]>				while similar options of the editor work to prevent wrong values from being entered.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github 
-      ]]></codeSamples>
+      <description>Gets/Sets options supported by the <![CDATA[<a href="ui.igvalidator#options" target="_blank">igValidator</a>]]> widget.<![CDATA[<br/>]]>				Note: Validation rules of <![CDATA[<a href="ui.igvalidator#options" target="_blank">igValidator</a>]]>, such as min and max value/length are applied separately triggering errors,<![CDATA[<br/>]]>				while the corresponding options of the editor prevent values violating the defined rules from being entered.</description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igDateEditor({
+						validatorOptions : {
+						   successMessage: "Success",
+									 required: true,
+									 onchange: true,
+						   notificationOptions: { mode: "popover" }
+						}
+					});
+
+					//Get
+					var validateOptions = $(".selector").igDateEditor("option", "validatorOptions");
+
+					//Set
+					$(".selector").igDateEditor("option", "validatorOptions", {onblur: true, onchange: true});
+				 ]]></codeSamples>
     </option>
     <option name="value" type="date" defValue="null">
-      <description>Gets/Sets value in editor. Date object can be set as value. String value can be passed and the editor will use the javascript Date object constructor to create date object and will use it as value. MVC date format can be used too. For example Date(/"thicks"/).<![CDATA[<br/>]]>				Note! This option doesn't use the displayInputFormat to extract the date.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to GitHub
-      ]]></codeSamples>
+      <description>Gets/Sets the value of the editor. Date object can be set as value. String can be set and the editor will pass it to the Date object constructor and use the corresponding Date object as the value. MVC date format can be used too.<![CDATA[<br/>]]>				Note! This option doesn't use the displayInputFormat to extract the date.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDateEditor({
+					value : new Date (2015, 11, 11)
+				});
+
+				//Get
+				var value = $(".selector").igDateEditor("option", "value");
+
+				//Set
+				$(".selector").igDateEditor("option", "value", new Date (2015, 11, 11));
+				 ]]></codeSamples>
     </option>
     <option name="width" type="enumeration" defValue="null" inherited="true">
       <choices>
@@ -357,300 +540,259 @@
           <description>will stretch to fit data, if no other widths are defined.</description>
         </choice>
       </choices>
-      <description>Gets/Sets how the width of the control can be set.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-      ]]></codeSamples>
+      <description>Gets/Sets the width of the control.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDateEditor({
+					width : 200
+				});
+				//Get
+				var width = $(".selector").igDateEditor("option", "width");
+				//Set
+				$(".selector").igDateEditor("option", "width", 200);
+				 ]]></codeSamples>
     </option>
     <option name="yearShift" type="number" defValue="0">
-      <description>Gets/Sets difference between year in Gregorian calendar and displayed year.</description>
+      <description>Gets/Set value used to increase/decrease year part of the date, in order to set difference between year in Gregorian calendar and displayed year.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igDateEditor({
+					yearShift : 4500
+				});
+
+				//Get
+				var yearShift = $(".selector").igDateEditor("option", "yearShift");
+
+				//Set
+				$(".selector").igDateEditor("option", "yearShift", 4500);
+			 ]]></codeSamples>
     </option>
   </options>
   <events>
     <event name="blur" cancel="false" inherited="true">
-      <description>Event which is raised when input field of editor loses focus.<![CDATA[<br/>]]>				Function takes argument evt.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.</description>
+      <description>Event which is raised when input field of editor loses focus.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</description>
       <codeSamples><![CDATA[ 
-        //  Bind
-        $(document).delegate(".selector", "igdateeditorblur", function (evt) {
-            //return browser event
-            evt.originalEvent;
-        });
- 
-        //Initialize
-        $(".selector").igDateEditor({
-            blur: function (evt) { ... }
-        });
-      ]]></codeSamples>
+				$(".selector").on("igdateeditorblur", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igDateEditor({
+					blur: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="focus" cancel="false" inherited="true">
-      <description>Event which is raised when input field of editor gets focus.<![CDATA[<br/>]]>				Function takes argument evt.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.</description>
+      <description>Event which is raised when input field of editor gets focus.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</description>
       <codeSamples><![CDATA[ 
-        //  Bind
-        $(document).delegate(".selector", "igdateeditorfocus", function (evt) {
-            //return browser event
-            evt.originalEvent;
-        });
-   
-        //Initialize
-        $(".selector").igDateEditor({
-            focus: function (evt) { ... }
-        });
-      ]]></codeSamples>
+				$(".selector").on("igdateeditorfocus", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igDateEditor({
+					focus: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="keydown" cancel="true" inherited="true">
       <description>Event which is raised on keydown event.<![CDATA[<br/>]]>				Return false in order to cancel key action.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.key to obtain value of keyCode.</description>
       <codeSamples><![CDATA[ 
-        //  Bind
-        $(document).delegate(".selector", "igdateeditorkeydown", function (evt, ui) {
-            //return browser event
-            evt.originalEvent;
-            //use to obtain value of keyCode
-            ui.key;
-        });
- 
-        //Initialize
-        $(".selector").igDateEditor({
-            keydown: function (evt, ui) { ... }
-        });
-      ]]></codeSamples>
+				$(".selector").on("igdateeditorkeydown", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igDateEditor({
+					keydown: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="keypress" cancel="true" inherited="true">
-      <description>Event which is raised on keypress event.<![CDATA[<br/>]]>				Return false in order to cancel key action.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.key to obtain value of keyCode.<![CDATA[<br/>]]>				Set ui.key to another character which will replace original entry.</description>
+      <description>Event which is raised on keypress event.<![CDATA[<br/>]]>				Return false in order to cancel key action.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.key to obtain value of keyCode.</description>
       <codeSamples><![CDATA[ 
-        //  Bind
-        $(document).delegate(".selector", "igdateeditorkeypress", function (evt, ui) {
-            //return browser event
-            evt.originalEvent;              
-            //use to obtain value of keyCode
-            ui.key;
-            //set the ui.key to "1" -a cahracter which will replace the original entry
-            ui.key = 49
-        });
- 
-        //Initialize
-        $(".selector").igDateEditor({
-            keypress: function (evt, ui) { ... }
-        });
-      ]]></codeSamples>
+				$(".selector").on("igdateeditorkeypress", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igDateEditor({
+					keypress: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="keyup" cancel="false" inherited="true">
       <description>Event which is raised on keyup event.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.key to obtain value of keyCode.</description>
       <codeSamples><![CDATA[ 
-        //  Bind
-        $(document).delegate(".selector", "igdateeditorkeyup", function (evt, ui) {
-            //return browser event
-            evt.originalEvent;
-            //use to obtain value of keyCode
-            ui.key;
- 
-        });
- 
-        //Initialize
-        $(".selector").igDateEditor({
-            keyup: function (evt, ui) { ... }
-        });
-      ]]></codeSamples>
+				$(".selector").on("igdateeditorkeyup", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igDateEditor({
+					keyup: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="mousedown" cancel="false" inherited="true">
-      <description>Event which is raised on mousedown at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.elementType to obtain type of html element under mouse, such as field, button, spinUpper, spinLower or item#.<![CDATA[<br/>]]>				Use ui.id and ui.elementType to obtain flag which represents html element under mouse.</description>
+      <description>Event which is raised on mousedown event.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</description>
       <codeSamples><![CDATA[ 
-        //  Bind
-        $(document).delegate(".selector", "igdateeditormousedown", function (evt, ui) {
-            //return browser event
-            evt.originalEvent;              
-            //obtains type of html element under mouse, such as field, button, spinUpper, spinLower or item#.
-            ui.elementType;
- 
-            //obtains id of html element under mouse, such as field, button, spinUpper, spinLower or item#.
-            ui.id;
-        });
- 
-        //Initialize
-        $(".selector").igDateEditor({
-            mousedown: function (evt, ui) { ... }
-        });
-      ]]></codeSamples>
+				$(".selector").on("igdateeditormousedown", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igDateEditor({
+					mousedown: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="mousemove" cancel="false" inherited="true">
-      <description>Event which is raised on mousemove at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.elementType to obtain type of html element under mouse, such as field, button, spinUpper, spinLower or item#.<![CDATA[<br/>]]>				Use ui.id and ui.elementType to obtain flag which represents html element under mouse.</description>
+      <description>Event which is raised on mousemove at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</description>
       <codeSamples><![CDATA[ 
-        //  Bind
-        $(document).delegate(".selector", "igdateeditormousemove", function (evt, ui) {
-            //return browser event
-            evt.originalEvent;              
-            //obtains type of html element under mouse, such as field, button, spinUpper, spinLower or item#.
-            ui.elementType;
- 
-            //obtains id of html element under mouse, such as field, button, spinUpper, spinLower or item#.
-            ui.id;
-        });
- 
-        //Initialize
-        $(".selector").igDateEditor({
-            mousemove: function (evt, ui) { ... }
-        });
-      ]]></codeSamples>
+				$(".selector").on("igdateeditormousemove", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igDateEditor({
+					mousemove: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="mouseout" cancel="false" inherited="true">
-      <description>Event which is raised on mouseleave at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.elementType to obtain type of html element under mouse, such as field, button, spinUpper, spinLower or item#.<![CDATA[<br/>]]>				Use ui.id and ui.elementType to obtain flag which represents html element under mouse.</description>
+      <description>Event which is raised on mouseleave at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</description>
       <codeSamples><![CDATA[ 
-        //  Bind
-        $(document).delegate(".selector", "igdateeditormouseout", function (evt, ui) {
-            //return browser event
-            evt.originalEvent;              
-            //obtains type of html element under mouse, such as field, button, spinUpper, spinLower or item#.
-            ui.elementType;
- 
-            //obtains id of html element under mouse, such as field, button, spinUpper, spinLower or item#.
-            ui.id;
-        });
- 
-        //Initialize
-        $(".selector").igDateEditor({
-            mouseout: function (evt, ui) { ... }
-        });
-      ]]></codeSamples>
+				$(".selector").on("igdateeditormouseout", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igDateEditor({
+					mouseout: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="mouseover" cancel="false" inherited="true">
-      <description>Event which is raised on mouseover at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.elementType to obtain type of html element under mouse, such as field, button, spinUpper, spinLower or item#.<![CDATA[<br/>]]>				Use ui.id and ui.elementType to obtain flag which represents html element under mouse.</description>
+      <description>Event which is raised on mouseover at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</description>
       <codeSamples><![CDATA[ 
-        //  Bind
-        $(document).delegate(".selector", "igdateeditormouseover", function (evt, ui) {
-          //return browser event
-          evt.originalEvent;              
-          //obtains type of html element under mouse, such as field, button, spinUpper, spinLower or item#.
-          ui.elementType;
- 
-          //obtains id of html element under mouse, such as field, button, spinUpper, spinLower or item#.
-          ui.id;
-      });
- 
-      //Initialize
-      $(".selector").igDateEditor({
-          mouseover: function (evt, ui) { ... }
-      });
-      ]]></codeSamples>
+				$(".selector").on("igdateeditormouseover", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igDateEditor({
+					mouseover: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="mouseup" cancel="false" inherited="true">
-      <description>Event which is raised on mouseup at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.elementType to obtain type of html element under mouse, such as field, button, spinUpper, spinLower or item#.<![CDATA[<br/>]]>				Use ui.id and ui.elementType to obtain flag which represents html element under mouse.</description>
+      <description>Event which is raised on mouseup event.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</description>
       <codeSamples><![CDATA[ 
-        //  Bind
-        $(document).delegate(".selector", "igdateeditormouseup", function (evt, ui) {
-            //return browser event
-            evt.originalEvent;              
-            //obtains type of html element under mouse, such as field, button, spinUpper, spinLower or item#.
-            ui.elementType;
- 
-            //obtains id of html element under mouse, such as field, button, spinUpper, spinLower or item#.
-            ui.id;
-        });
- 
-        //Initialize
-        $(".selector").igDateEditor({
-            mouseup: function (evt, ui) { ... }
-        });
-      ]]></codeSamples>
+				$(".selector").on("igdateeditormouseup", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igDateEditor({
+					mouseup: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="rendered" cancel="false" inherited="true">
       <description>Event which is raised after rendering of the editor completes.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the editor performing rendering.<![CDATA[<br/>]]>				Use ui.element to get a reference to the editor element.</description>
       <codeSamples><![CDATA[ 
-        $(document).delegate(".selector", "igdateeditorrendered", function (evt, ui) {
-          
-        });
+				$(".selector").on("igdateeditorrendered", function (evt, ui) {
+					...
+				});
 
-        //Initialize
-        $(".selector").igDateEditor({
-            rendered: function () {
-            ...
-            }
-          })
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igDateEditor({
+					rendered: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="rendering" cancel="false" inherited="true">
       <description>Event which is raised before rendering of the editor completes.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the editor performing rendering.<![CDATA[<br/>]]>				Use ui.element to get a reference to the editor element.</description>
       <codeSamples><![CDATA[ 
-         $(document).delegate(".selector", "igdateeditorrendering", function (evt, ui) {
-          
-        });
+				$(".selector").on("igdateeditorrendering", function (evt, ui) {
+					...
+				});
 
-        //Initialize
-        $(".selector").igDateEditor({
-            rendering: function () {
-            ...
-            }
-          })
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igDateEditor({
+					rendering: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="textChanged" cancel="false" inherited="true">
-      <description>Event which is raised after text in editor was changed. It can be raised when keyUp event occurs,<![CDATA[<br/>]]>				or when the clear button is clicked or when an item from a list is selected.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.text to obtain new text<![CDATA[<br/>]]>				Use ui.oldText to obtain the old text.</description>
+      <description>Event which is raised after text in the editor was changed. It can be raised when keyUp event occurs,<![CDATA[<br/>]]>				when the clear button is clicked or when an item from a list is selected.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.text to obtain new text<![CDATA[<br/>]]>				Use ui.oldText to obtain the old text.</description>
       <codeSamples><![CDATA[ 
-        //  Bind
-        $(document).delegate(".selector", "igdateeditortextchanged", function (evt, ui) {
-            
-            //Use to obtain reference to igEditor
-            ui.owner;
-            //gets the new text
-            ui.text;
-            //gets the old text
-            ui.oldText;;
-     
-        });
- 
-        //Initialize
-        $(".selector").igDateEditor({
-            textChanged: function (evt, ui) { ... }
-        });
-      ]]></codeSamples>
+				$(".selector").on("igdateeditortextchanged", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igDateEditor({
+					textChanged: function (evt, ui) {
+					...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="valueChanged" cancel="false" inherited="true">
-      <description>Event which is raised after value in editor was changed. It can be raised on lost focus or on spin events.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.newValue to obtain the new value.<![CDATA[<br/>]]>				Use ui.originalValue to obtain the original value.<![CDATA[<br/>]]>				Use ui.editorInput to obtain reference to the editor input.</description>
+      <description>Event which is raised after the editor value is changed. It can be raised after loosing focus or on spin events.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.newValue to obtain the new value.<![CDATA[<br/>]]>				Use ui.originalValue to obtain the original value.<![CDATA[<br/>]]>				Use ui.editorInput to obtain reference to the editor input.</description>
       <codeSamples><![CDATA[ 
-        $(document).delegate(".selector", "igdateeditorvaluechanged", function (evt, ui) {
+				$(".selector").on("igdateeditorvaluechanged", function (evt, ui) {
+					...
+				});
 
-						//Use to obtain reference to igEditor
-						ui.owner;
-						//Use to obtain new value
-						ui.newValue;
-						//Use to obtain the value coming from the native event arguments
-						ui.originalValue;
-						//Use to obtain reference to editor input
-						ui.editorInput
-        });
-
-        //Initialize
-        $(".selector").igDateEditor({
-            valueChanged: function (evt, ui) {
-            ...
-            }
-        });
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igDateEditor({
+					valueChanged: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="valueChanging" cancel="true" inherited="true">
-      <description>Event which is raised before value in editor was changed.<![CDATA[<br/>]]>				Return false in order to cancel change.<![CDATA[<br/>]]>				It can be raised on lost focus or on spin events.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.newValue to obtain the new value.<![CDATA[<br/>]]>				Use ui.oldValue to obtain the old value.<![CDATA[<br/>]]>				Use ui.editorInput to obtain reference to the editor input.</description>
+      <description>Event which is raised before the editor value is changed.<![CDATA[<br/>]]>				Return false in order to cancel change.<![CDATA[<br/>]]>				It can be raised after loosing focus or on spin events.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.newValue to obtain the new value.<![CDATA[<br/>]]>				Use ui.oldValue to obtain the old value.<![CDATA[<br/>]]>				Use ui.editorInput to obtain reference to the editor input.</description>
       <codeSamples><![CDATA[ 
-        $(document).delegate(".selector", "igdateeditorvaluechanging", function (evt, ui) {
+				$(".selector").on("igdateeditorvaluechanging", function (evt, ui) {
+					...
+				});
 
-						//Use to obtain reference to igEditor
-						ui.owner;
-						//Use to obtain new value
-						ui.newValue;
-						//Use to obtain old value
-						ui.oldValue;
-						//Use to obtain reference to editor input
-						ui.editorInput
-        });
-
-        //Initialize
-        $(".selector").igDateEditor({
-            valueChanging: function (evt, ui) {
-            ...
-            }
-        });
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igDateEditor({
+					valueChanging: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
     </event>
   </events>
   <classes>
@@ -680,188 +822,181 @@
   </classes>
   <methods>
     <method name="clearButton" inherited="true">
-      <description>Returns a reference to the clear button UI element of the editor.<![CDATA[<br/>]]>returnType="$" Returns reference to jquery object.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-      ]]></codeSamples>
+      <description>Returns a reference to the clear button UI element of the editor.</description>
+      <codeSamples><![CDATA[ 
+			var button =  $(".selector").igDateEditor("clearButton");
+			 ]]></codeSamples>
+      <returns returnType="jquery">				Returns a reference to the jquery object.</returns>
     </method>
     <method name="destroy" inherited="true">
-      <description>Destructor of the widget.</description>
-      <codeSamples>
-				<![CDATA[ 
-        						//Moved to Github  
-      ]]></codeSamples>
+      <description>Destroys the widget.</description>
+      <codeSamples><![CDATA[ 
+					$(".selector").igDateEditor("destroy");
+				 ]]></codeSamples>
     </method>
     <method name="displayValue" inherited="true">
-      <description>Gets visible text in the editor.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-      ]]></codeSamples>
+      <description>Gets the visible text in the editor.</description>
+      <codeSamples><![CDATA[  $(".selector").igDateEditor("displayValue");  ]]></codeSamples>
       <returns returnType="string">				Visible text of the editor.</returns>
     </method>
     <method name="editorContainer" inherited="true">
-      <description>Gets reference to jquery object which is used as top/outer element of igEditor.<![CDATA[<br/>]]>returnType="$" The container editor element.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-      ]]></codeSamples>
+      <description>Gets a reference to the jQuery element that wraps the editor.</description>
+      <codeSamples><![CDATA[ 
+			$(".selector").igDateEditor("editorContainer");
+			 ]]></codeSamples>
+      <returns returnType="jquery">			The container editor element.</returns>
     </method>
     <method name="field" inherited="true">
-      <description>Gets the visual editor element.<![CDATA[<br/>]]>returnType="$" The visual editor element.</description>
-      <codeSamples>
-				<![CDATA[ 
-        						//Moved to Github  
-      ]]></codeSamples>
+      <description>Gets the input element of the editor.</description>
+      <codeSamples><![CDATA[ 
+			$(".selector").igDateEditor("field");
+			 ]]></codeSamples>
+      <returns returnType="jquery">			The visual editor element.</returns>
     </method>
     <method name="getSelectedDate">
       <description>Gets selected date.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
-      <returns returnType="date">				.</returns>
+			$(".selector").igDateEditor("getSelectedDate");
+			 ]]></codeSamples>
+      <returns returnType="date">.</returns>
     </method>
     <method name="getSelectedText" inherited="true">
-      <description>Gets selected text in editor.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-      ]]></codeSamples>
+      <description>Gets the selected text in the editor.</description>
+      <codeSamples><![CDATA[ 
+			var text =  (".selector").igDateEditor("getSelectedText");
+			 ]]></codeSamples>
       <returns returnType="string">				Selected text in editor.</returns>
     </method>
     <method name="getSelectionEnd" inherited="true">
-      <description>Gets end index of the selected text in editor.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github
-      ]]></codeSamples>
-      <returns returnType="number">				End index of the selected text in editor.</returns>
+      <description>Gets the end index of the selected text in the editor.</description>
+      <codeSamples><![CDATA[ 
+			var intex = $(".selector").igDateEditor("getSelectionEnd");
+			 ]]></codeSamples>
+      <returns returnType="number">				End index of the selected text in the editor.</returns>
     </method>
     <method name="getSelectionStart" inherited="true">
-      <description>Gets start index of the selected text in editor.</description>
+      <description>Gets the start index of the selected text in the editor.</description>
       <codeSamples><![CDATA[ 
-        $(".selector").igDateEditor("getSelectionStart");
-      ]]></codeSamples>
-      <returns returnType="number">				Start index of the selected text in editor.</returns>
+			var intex = $(".selector").igDateEditor("getSelectionStart");
+			 ]]></codeSamples>
+      <returns returnType="number">				Start index of the selected text in the editor.</returns>
     </method>
     <method name="hasFocus" inherited="true">
-      <description>Checks if editor has focus.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-      ]]></codeSamples>
+      <description>Gets whether the editor has focus.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igDateEditor("hasFocus");
+			 ]]></codeSamples>
       <returns returnType="bool">				Returns if the editor is focused or not.</returns>
     </method>
     <method name="hide" inherited="true">
-      <description>Hides editor.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github
-      ]]></codeSamples>
+      <description>Hides the editor.</description>
+      <codeSamples><![CDATA[ 
+			$(".selector").igDateEditor("hide");
+			 ]]></codeSamples>
     </method>
     <method name="inputName" inherited="true">
       <description>Gets/Sets name attribute applied to the editor element.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-      ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				$(".selector").igDateEditor("inputName", "checkbox");
+				 ]]></codeSamples>
       <param name="newValue" type="string" optional="true">				The new input name.</param>
       <returns returnType="string">				Current input name.</returns>
     </method>
     <method name="insert" inherited="true">
-      <description>Paste text at location of caret. Note: method raises the "valueChanged" event.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github
-      ]]></codeSamples>
+      <description>Inserts the text at the location of the caret or over the current selection. If the editor is focused the method will insert the text over the current selection. If the editor is not focused the method will set the text as value of the editor.<![CDATA[<br/>]]>				Note: The method raises <![CDATA[<a href="ui.igtexteditor#events:textChanged" target="_blank">textChanged</a>]]> event.</description>
+      <codeSamples><![CDATA[ 
+				$('.selector').igDateEditor({
+					blur: function (evt, ui) {
+						// insert 0 as the user leaves the field
+						ui.owner.insert("0");
+					}
+				});
+				$(".selector").igDateEditor("insert", "20");
+				 ]]></codeSamples>
       <param name="string" type="string" optional="false">				The string to be inserted.</param>
     </method>
     <method name="isValid">
-      <description>Checks if value in editor is valid. Note: This function will not trigger automatic notifications.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github
-      ]]></codeSamples>
+      <description>Checks if the value in the editor is valid. Note: This function will not trigger automatic notifications.</description>
+      <codeSamples><![CDATA[ 
+				var isValid = $(".selector").igDateEditor("isValid");
+			 ]]></codeSamples>
       <returns returnType="bool">				Whether editor value is valid or not.</returns>
     </method>
     <method name="select" inherited="true">
-      <description>Selects text in editor. If parameters are equal, then than method sets location of caret. That method has effect only when editor has focus.</description>
+      <description>Selects the text between start and end indices in the editor. If the parameters are equal, then the method sets location of caret. The method has effect only when the editor has focus.</description>
       <codeSamples><![CDATA[ 
-        $(".selector").igDateEditor("select", 2, 4);
-      ]]></codeSamples>
+				$(".selector").igDateEditor("select", 2, 4);
+			 ]]></codeSamples>
       <param name="start" type="number" optional="false">				Start of the selection.</param>
       <param name="end" type="number" optional="false">				End of the selection.</param>
     </method>
     <method name="selectDate">
       <description>Sets selected date.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
-      <param name="date" type="date" optional="false">				.</param>
+				$(".selector").igDateEditor("selectDate", new Date (2016, 2, 3));
+			 ]]></codeSamples>
+      <param name="date" type="date" optional="false">.</param>
     </method>
     <method name="setFocus" inherited="true">
-      <description>Set focus to editor with delay.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-      ]]></codeSamples>
+      <description>Sets focus to the editor after the specified delay.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igDateEditor("setFocus", 200);
+				 ]]></codeSamples>
       <param name="delay" type="number" optional="true">				The delay before focusing the editor.</param>
     </method>
     <method name="show" inherited="true">
-      <description>Shows editor.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-      ]]></codeSamples>
+      <description>Shows the editor.</description>
+      <codeSamples><![CDATA[ 
+			$(".selector").igDateEditor(("show");
+			 ]]></codeSamples>
     </method>
     <method name="spinDown">
-      <description>Decrease date-time period, depending on the cursor position.</description>
+      <description>Decreases the date or time period, depending on the current cursor position.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+				$(".selector").igDateEditor("spinDown", 3);
+			 ]]></codeSamples>
       <param name="delta" type="number" optional="true">				The decrease delta.</param>
     </method>
     <method name="spinDownButton">
-      <description>Returns a reference to the spin down UI element of the editor.<![CDATA[<br/>]]>returnType="$" The jQuery object representing the spin down UI element of the editor.</description>
+      <description>Returns a reference to the spin down UI element of the editor.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+				$(".selector").igDateEditor("spinDownButton");
+			 ]]></codeSamples>
+      <returns returnType="jquery">				The jQuery object representing the spin down UI element of the editor.</returns>
     </method>
     <method name="spinUp">
-      <description>Increase date-time period, depending on the cursor position.</description>
+      <description>Increases the date or time period, depending on the current cursor position.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+				$(".selector").igDateEditor("spinUp", 2);
+			 ]]></codeSamples>
       <param name="delta" type="number" optional="true">				The increase delta.</param>
     </method>
     <method name="spinUpButton">
-      <description>Returns a reference to the spin up UI element of the editor.<![CDATA[<br/>]]>returnType="$" The jQuery object representing the spin up UI element of the editor.</description>
+      <description>Returns a reference to the spin up UI element of the editor.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+			$(".selector").igDateEditor("spinUpButton");
+			 ]]></codeSamples>
+      <returns returnType="jquery">				The jQuery object representing the spin up UI element of the editor.</returns>
     </method>
     <method name="validate" inherited="true">
-      <description>Triggers validation of editor and show potential warning message. If validatorOptions are set will also call validate on the igValidator.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github
-      ]]></codeSamples>
+      <description>Triggers validation for the editor. If validatorOptions are set will also call validate on the <![CDATA[<a href="ui.igvalidator" target="_blank">igValidator</a>]]>.</description>
+      <codeSamples><![CDATA[ 
+				var valid = $(".selector").igDateEditor("validate");
+				 ]]></codeSamples>
       <returns returnType="bool">				Whether editor value is valid or not.</returns>
     </method>
     <method name="validator" inherited="true">
-      <description>Gets reference to igValidator used by the editor.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github
-      ]]></codeSamples>
-      <returns returnType="object">				Returns reference to igValidator or null.</returns>
+      <description>Gets a reference to <![CDATA[<a href="ui.igvalidator" target="_blank">igValidator</a>]]> used by the editor.</description>
+      <codeSamples><![CDATA[ 
+					var validator = $(".selector").igDateEditor("validator");
+				 ]]></codeSamples>
+      <returns returnType="object">				Returns reference to <![CDATA[<a href="ui.igvalidator" target="_blank">igValidator</a>]]> or null.</returns>
     </method>
     <method name="value">
-      <description>Gets/Sets editor value.<![CDATA[<br/>]]>Note! This option doesn't use the displayInputFormat to extract the date.</description>
+      <description>Gets/Sets editor value.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Note! This option doesn't use the displayInputFormat to extract the date.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+				$(".selector").igDateEditor("value", new Date (2016, 2, 3);
+			 ]]></codeSamples>
       <param name="newValue" type="date" optional="true">				New editor value. Date object can be set as value. String value can be passed and the editor will use the javascript Date object constructor to create date object and will use it for the comparison. MVC date format can be used too. For example Date(/"thicks"/).</param>
       <returns returnType="date">				Current editor value.</returns>
     </method>

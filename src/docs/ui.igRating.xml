@@ -54,25 +54,56 @@
     </relatedTopics>
   </overview>
   <dependencies>
-    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>jquery-1.9.1.js</dependency>
     <dependency>jquery.ui.core.js</dependency>
     <dependency>jquery.ui.widget.js</dependency>
     <dependency>infragistics.ui.rating-en.js</dependency>
   </dependencies>
   <options>
     <option name="cssVotes" type="object" defValue="null">
-      <description>Gets or sets custom css votes.<![CDATA[<br/>]]>				That object should be 2-dimentional array or object with indexes, where every item of first level represents settings for a vote at that index.<![CDATA[<br/>]]>				Second level of an item is settings for a vote and it should contain classes for a specific state of vote.<![CDATA[<br/>]]>				Item at index [0] on second level is used for css class of vote in normal state.<![CDATA[<br/>]]>				Item at index [1] on second level is used for css class of vote in selected state.<![CDATA[<br/>]]>				Item at index [2] on second level is used for css class of vote in hover state.<![CDATA[<br/>]]>				Examples:<![CDATA[<br/>]]>				{ 1: { 0: "normalCss", 1: "selectedCss", 2: "hoverCss"} }<![CDATA[<br/>]]>				will customize only second vote with normalCss for normal state, hoverCss for hover state and selectedCss for selected state.<![CDATA[<br/>]]>				[[null, 's1', 'h1'], [null, 's2', 'h2'], [null, 's3', 'h3']]<![CDATA[<br/>]]>				will customize selected and hover states for first 3 votes with classes h# and s#.</description>
-      <codeSamples>
-				<![CDATA[ 
-        //Moved to GitHub.  
-        ]]></codeSamples>
+      <description>Gets/Sets custom css votes.<![CDATA[<br/>]]>				That object should be 2-dimentional array or object with indexes, where every item of first level represents settings for a vote at that index.<![CDATA[<br/>]]>				Second level of an item is settings for a vote and it should contain classes for a specific state of vote.<![CDATA[<br/>]]>				Item at index [0] on second level is used for css class of vote in normal state.<![CDATA[<br/>]]>				Item at index [1] on second level is used for css class of vote in selected state.<![CDATA[<br/>]]>				Item at index [2] on second level is used for css class of vote in hover state.<![CDATA[<br/>]]>				Examples:<![CDATA[<br/>]]>				{ 1: { 0: "normalCss", 1: "selectedCss", 2: "hoverCss"} }<![CDATA[<br/>]]>				will customize only second vote with <![CDATA[<a href="ui.igrating#theming:ui-igrating ui-state-default ui-widget-content" target="_blank">normalCss</a>]]> for normal state, <![CDATA[<a href="ui.igrating#theming:ui-igrating-hover ui-state-hover" target="_blank">hoverCss</a>]]> for hover state and <![CDATA[<a href="ui.igrating#theming:ui-igrating-voteselected" target="_blank">selectedCss</a>]]> for selected state.<![CDATA[<br/>]]>				[[null, 's1', 'h1'], [null, 's2', 'h2'], [null, 's3', 'h3']]<![CDATA[<br/>]]>				will customize selected and hover states for first 3 votes with classes h# and s#.</description>
+      <codeSamples><![CDATA[ 
+				 //Initialize
+				$(".selector").igRating({
+					cssVotes : customCss
+				});
+
+				//Get
+				var css = $(".selector").igRating("option", "cssVotes");
+
+				//Set
+				$(".selector").igRating("option", "cssVotes", customCss);
+
+				customCss = [
+					["selected0", "selected1", "selected2"],
+					["normal0", "normal1", "normal2"],
+					["hovered0", "hovered1", "hovered2"]
+				];
+
+				<style type="text/css">
+				.normal0 { ... }
+				.normal1 { ... }
+				.normal2 { ... }
+				.selected0 { ... }
+				.selected1 { ... }
+				.selected2 { ... }
+				.hovered0 { ... }
+				.hovered1 { ... }
+				.hovered2 { ... }
+				</style>
+				 ]]></codeSamples>
     </option>
     <option name="focusable" type="bool" defValue="true">
-      <description>Gets sets ability to get focus. Change of that option is not supported after igRating was created.<![CDATA[<br/>]]>				Value true: can get focus and process key events.<![CDATA[<br/>]]>				Value false: cannot get focus.</description>
-      <codeSamples>
-				<![CDATA[ 
-        //Moved to GitHub.
-      ]]></codeSamples>
+      <description>Gets if igRating can have focus. Change of that option is not supported after igRating was created.<![CDATA[<br/>]]>				Value true: can get focus and process key events.<![CDATA[<br/>]]>				Value false: cannot get focus.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igRating({
+					focusable : false
+				});
+
+				//Get
+				var focusable = $(".selector").igRating("option", "focusable");
+				 ]]></codeSamples>
     </option>
     <option name="precision" type="enumeration" defValue="whole">
       <choices>
@@ -86,109 +117,245 @@
           <description>Value is rounded to the number of votes.</description>
         </choice>
       </choices>
-      <description>Gets or sets precision. Precision of value and valueHover.</description>
-      <codeSamples>
-				<![CDATA[ 
-        //Moved to GitHub.
-        ]]></codeSamples>
+      <description>Gets/Sets precision. Precision of value and valueHover.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igRating({
+					precision : "half"
+				});
+				//Get
+				var precision = $(".selector").igRating("option", "precision");
+				//Set
+				$(".selector").igRating("option", "precision", "half");
+				 ]]></codeSamples>
     </option>
     <option name="precisionZeroVote" type="number" defValue="0.25">
-      <description>Gets or sets part of vote-size, which is considered as zero value.<![CDATA[<br/>]]>				It has effect only when precision is set to "half" or "whole".<![CDATA[<br/>]]>				If user clicks between edge of the first vote and (sizeOfVote * precisionZeroVote), then value is set to 0.<![CDATA[<br/>]]>				Same is applied for mouseover as well.</description>
-      <codeSamples>
-				<![CDATA[ 
-        //Moved to GitHub.
-        ]]></codeSamples>
+      <description>Gets/Sets part of vote-size, which is considered as zero value.<![CDATA[<br/>]]>				It has effect only when precision is set to "half" or "whole".<![CDATA[<br/>]]>				If user clicks between edge of the first vote and (sizeOfVote * precisionZeroVote), then value is set to 0.<![CDATA[<br/>]]>				Same is applied for mouseover as well.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igRating({
+					precisionZeroVote : 0.5
+				});
+
+				//Get
+				var precisionZero = $(".selector").igRating("option", "precisionZeroVote");
+
+				//Set
+				$(".selector").igRating("option", "precisionZeroVote", 0.5);
+				 ]]></codeSamples>
     </option>
     <option name="roundedDecimalPlaces" type="number" defValue="3">
-      <description>Gets or sets number of decimal places used to round value and value-hover.<![CDATA[<br/>]]>				Negative value will disable that option and value will not be rounded.<![CDATA[<br/>]]>				Notes:<![CDATA[<br/>]]>				If precision is "whole" or "half" and roundedDecimalPlaces is set in range of 0..2, then 3 is used.<![CDATA[<br/>]]>				If valueAsPercent is enabled and roundedDecimalPlaces is set to 0, then 1 is used.<![CDATA[<br/>]]>				If it is larger than 15, then 15 is used.</description>
+      <description>Gets/Sets number of decimal places used to round value and value-hover.<![CDATA[<br/>]]>				Negative value will disable that option and value will not be rounded.<![CDATA[<br/>]]>				Notes:<![CDATA[<br/>]]>				If precision is "whole" or "half" and roundedDecimalPlaces is set in range of 0..2, then 3 is used.<![CDATA[<br/>]]>				If valueAsPercent is enabled and roundedDecimalPlaces is set to 0, then 1 is used.<![CDATA[<br/>]]>				If it is larger than 15, then 15 is used.</description>
       <codeSamples><![CDATA[ 
-        //Moved to GitHub.]]></codeSamples>
+				//Initialize
+				$(".selector").igRating({
+					roundedDecimalPlaces : 2
+				});
+
+				//Get
+				var decimalPlaces = $(".selector").igRating("option", "roundedDecimalPlaces");
+
+				//Set
+				$(".selector").igRating("option", "roundedDecimalPlaces", 2);
+				 ]]></codeSamples>
     </option>
     <option name="swapDirection" type="bool" defValue="false">
-      <description>Gets or sets direction of selected and hovered votes. Change of that option is not supported after igRating was created.<![CDATA[<br/>]]>				Value true: from left to right or from top to bottom.<![CDATA[<br/>]]>				Value false: from right to left or from bottom to left.</description>
-      <codeSamples>
-				<![CDATA[ 
-        //Moved to GitHub.
-        ]]></codeSamples>
+      <description>Gets the direction of selected and hovered votes. Change of that option is not supported after igRating was created.<![CDATA[<br/>]]>				Value true: from left to right or from top to bottom.<![CDATA[<br/>]]>				Value false: from right to left or from bottom to left.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igRating({
+					swapDirection : true
+				});
+
+				//Get
+				var swap = $(".selector").igRating("option", "swapDirection");
+				 ]]></codeSamples>
     </option>
     <option name="theme" type="string" defValue="null">
-      <description>Gets or sets selector for css classes.<![CDATA[<br/>]]>				That option allows replacing all default css styles by custom values.<![CDATA[<br/>]]>				Application should provide css classes for all members defined in the css options with "theme" selector.</description>
-      <codeSamples>
-				<![CDATA[      
-        //Moved to GitHub.
-        ]]></codeSamples>
+      <description>Gets/Sets selector for css classes.<![CDATA[<br/>]]>				That option allows replacing all default css styles by custom values.<![CDATA[<br/>]]>				Application should provide css classes for all members defined in the css options with "theme" selector.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igRating({
+					theme : "redmond"
+				});
+
+				//Get
+				var theme = $(".selector").igRating("option", "theme");
+
+				//Set
+				$(".selector").igRating("option", "theme", "redmond");
+
+				//CSS theme definition
+				.redmond .ui-igrating { ... }
+				.redmond .ui-igrating-active { ... }
+				.redmond .ui-igrating-hover { ... }
+				.redmond .ui-igrating-vote { ... }
+				.redmond .ui-igrating-voteselected { ... }
+				.redmond .ui-igrating-votehover { ... }
+				.redmond .ui-igrating-votedisabled { ... }
+				.redmond .ui-igrating-votedisabledselected { ... }
+				 ]]></codeSamples>
     </option>
     <option name="validatorOptions" type="object" defValue="null">
-      <description>Gets or sets object which contains options supported by igValidator.<![CDATA[<br/>]]>				Note that for onblur validation depends on the "focusable" option.<![CDATA[<br/>]]>				Example:<![CDATA[<br/>]]>				$('#rating1').igRating({ validatorOptions: { required: true, minValue: 0.2 } });.</description>
-      <codeSamples>
-				<![CDATA[ 
-        //Moved to GitHub.
-        ]]></codeSamples>
+      <description>Gets/Sets object which contains options supported by igValidator.<![CDATA[<br/>]]>				Note that for onblur validation depends on the <![CDATA[<a href="ui.igrating#options:focusable" target="_blank">focusable</a>]]> option.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igRating({
+					validatorOptions : {
+						onblur: true
+					}
+				});
+
+				//Get
+				var validatorOptions = $(".selector").igRating("option", "validatorOptions");
+
+				//Set
+				$(".selector").igRating("option", "validatorOptions", {onblur: true});
+				 ]]></codeSamples>
     </option>
-    <option name="value" type="number" defValue="null">
-      <description>Gets or sets value (selected votes or percent).</description>
-      <codeSamples>
-				<![CDATA[ 
-        //Moved to GitHub.
-        ]]></codeSamples>
+    <option name="value" type="enumeration" defValue="null">
+      <choices>
+      </choices>
+      <description>Gets/Sets value (selected votes or percent). If the value is of type string, it should be suitable for parsing to number. According to <![CDATA[<a href="ui.igrating#options:valueAsPercent" target="_blank">valueAsPercent</a>]]> options the value is used as number of selected votes or as a percent of the votes.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igRating({
+					value : 3
+				});
+				//Get
+				var value = $(".selector").igRating("option", "value");
+				//Set
+				$(".selector").igRating("option", "value", 3);
+				 ]]></codeSamples>
     </option>
     <option name="valueAsPercent" type="bool" defValue="true">
-      <description>Gets or sets percent or vote number to measure value and value-hover.<![CDATA[<br/>]]>				Value true: value is measured as percent (from 0 to 1).<![CDATA[<br/>]]>				Value false: value is measured in number of voted (from 0 to voteCount).</description>
-      <codeSamples>
-				<![CDATA[ 
-        //Moved to GitHub.
-        ]]></codeSamples>
+      <description>Gets/Sets percent or vote number to measure value and value-hover.<![CDATA[<br/>]]>				Value true: value is measured as percent (from 0 to 1).<![CDATA[<br/>]]>				Value false: value is measured in number of voted (from 0 to voteCount).</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igRating({
+					valueAsPercent : false
+				});
+
+				//Get
+				var isPercent = $(".selector").igRating("option", "valueAsPercent");
+
+				//Set
+				$(".selector").igRating("option", "valueAsPercent", false);
+				 ]]></codeSamples>
     </option>
-    <option name="valueHover" type="number" defValue="null">
-      <description>Gets or sets value-hover (hovered votes or percent of hovered votes). Default is same as value.</description>
-      <codeSamples>
-				<![CDATA[ 
-        //Moved to GitHub.
-        ]]></codeSamples>
+    <option name="valueHover" type="enumeration" defValue="null">
+      <choices>
+      </choices>
+      <description>Gets/Sets value-hover (hovered votes or percent of hovered votes). The default is same as value. If the value is of type string, it should be suitable for parsing to number. According to <![CDATA[<a href="ui.igrating#options:valueAsPercent" target="_blank">valueAsPercent</a>]]> options the valueHover is used as number of hovered votes or as a percent of the hovered votes.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igRating({
+					valueHover : 2
+				});
+				//Get
+				var hoverVal = $(".selector").igRating("option", "valueHover");
+				//Set
+				$(".selector").igRating("option", "valueHover", 2);
+				 ]]></codeSamples>
     </option>
     <option name="vertical" type="bool" defValue="false">
-      <description>Gets or sets vertical or horizontal orientation of votes.<![CDATA[<br/>]]>				Change of that option is not supported after igRating was created.</description>
-      <codeSamples>
-				<![CDATA[ 
-        //Moved to GitHub.
-        ]]></codeSamples>
+      <description>Gets a vertical or horizontal orientation for the votes.<![CDATA[<br/>]]>				Change of that option is not supported after igRating was created.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igRating({
+					vertical : true
+				});
+
+				//Get
+				var isVertical = $(".selector").igRating("option", "vertical");
+				 ]]></codeSamples>
     </option>
     <option name="voteCount" type="number" defValue="5">
-      <description>Gets or sets number of votes.</description>
-      <codeSamples>
-				<![CDATA[ 
-        //Moved to GitHub.
-        ]]></codeSamples>
+      <description>Gets/Sets number of votes.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igRating({
+					voteCount : 3
+				});
+
+				//Get
+				var count = $(".selector").igRating("option", "voteCount");
+
+				//Set
+				$(".selector").igRating("option", "voteCount", 3);
+				 ]]></codeSamples>
     </option>
     <option name="voteHeight" type="number" defValue="0">
-      <description>Gets or sets custom height of a vote in pixels. In case of 0 the run time style value is used.</description>
-      <codeSamples>
-				<![CDATA[ 
-        //Moved to GitHub.
-        ]]></codeSamples>
+      <description>Gets/Sets custom height of a vote in pixels. In case of 0 the run time style value is used.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igRating({
+					voteHeight : 38
+				});
+
+				//Get
+				var height = $(".selector").igRating("option", "voteHeight");
+
+				//Set
+				$(".selector").igRating("option", "voteHeight", 38);
+				 ]]></codeSamples>
     </option>
     <option name="voteWidth" type="number" defValue="0">
-      <description>Gets or sets custom width of a vote in pixels. In case of 0 the run time style value is used.</description>
-      <codeSamples>
-				<![CDATA[ 
-        //Moved to GitHub.
-        ]]></codeSamples>
+      <description>Gets/Sets custom width of a vote in pixels. In case of 0 the run time style value is used.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igRating({
+					voteWidth : 64
+				});
+
+				//Get
+				var width = $(".selector").igRating("option", "voteWidth");
+
+				//Set
+				$(".selector").igRating("option", "voteWidth", 64);
+				 ]]></codeSamples>
     </option>
   </options>
   <events>
     <event name="hoverChange" cancel="true">
-      <description>Event which is raised before hover value is changed.<![CDATA[<br/>]]>				If application returns false, then action is canceled and hover value stays unchanged.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.value to get new value.<![CDATA[<br/>]]>				Use ui.oldValue to get old value.</description>
-      <codeSamples>
-				<![CDATA[ 
-        //Moved to GitHub.
-      ]]></codeSamples>
+      <description>Event which is raised before hover value is changed.<![CDATA[<br/>]]>				If application returns false, then action is canceled and hover value stays unchanged.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.value to get new value.<![CDATA[<br/>]]>				Use ui.oldValue to get old value.</description>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "igratinghoverchange", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					//the value before the igRating was hovered
+					ui.oldValue;
+					//the current hover value
+					ui.value;
+				});
+
+				//Initialize
+				$(".selector").igRating({
+					hoverChange : function(evt, ui) {...}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="valueChange" cancel="true">
-      <description>Event which is raised before (selected) value is changed.<![CDATA[<br/>]]>				If application returns false, then action is canceled and value stays unchanged.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.value to get new value.<![CDATA[<br/>]]>				Use ui.oldValue to get old value.</description>
-      <codeSamples>
-				<![CDATA[ 
-        //Moved to GitHub.
-      ]]></codeSamples>
+      <description>Event which is raised before (selected) value is changed.<![CDATA[<br/>]]>				If application returns false, then action is canceled and value stays unchanged.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.value to get new value.<![CDATA[<br/>]]>				Use ui.oldValue to get old value.</description>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "igratingvaluechange", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					//gets old value of the igRating widget
+					ui.oldValue;
+					//gets the current selected value of the igRating widget
+					ui.value;
+				});
+
+				//Initialize
+				$(".selector").igRating({
+					valueChange : function(evt, ui) {...}
+				});
+
+				 ]]></codeSamples>
     </event>
   </events>
   <classes>
@@ -204,60 +371,68 @@
   </classes>
   <methods>
     <method name="destroy">
-      <description>Destroys igRating.</description>
-      <codeSamples>
-				<![CDATA[ 
-      //Moved to GitHub.
-      ]]></codeSamples>
+      <description>Destroys igRating widget.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igRating("destroy");
+				 ]]></codeSamples>
       <returns returnType="object">				Returns reference to this igRating.</returns>
     </method>
     <method name="focus">
       <description>Sets focus to igRating. That has effect only when options.focusable is enabled.</description>
-      <codeSamples>
-				<![CDATA[
-      //Moved to GitHub.
-      ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				$(".selector").igRating("focus");
+				 ]]></codeSamples>
       <returns returnType="object">				Returns reference to this igRating.</returns>
     </method>
     <method name="hasFocus">
       <description>Checks if igRating has focus.</description>
-      <codeSamples>
-				<![CDATA[ 
-      //Moved to GitHub.
-      ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				var focused = $(".selector").igRating("hasFocus");
+				 ]]></codeSamples>
       <returns returnType="bool">				Returns true if igRating has focus.</returns>
     </method>
     <method name="validate">
-      <description>Trigger validation.</description>
+      <description>Triggers validation.</description>
       <codeSamples><![CDATA[ 
-        //Moved to GitHub.
-      ]]></codeSamples>
+				$(".selector").igRating("validate");
+				 ]]></codeSamples>
       <returns returnType="bool">True if all checks have passed. Can be null in case validation is not enabled.</returns>
     </method>
     <method name="validator">
-      <description>Gets reference to igValidator used by igRating.</description>
-      <codeSamples>
-				<![CDATA[ 
-        //Moved to GitHub.
-      ]]></codeSamples>
+      <description>Gets reference to <![CDATA[<a href="ui.igvalidator" target="_blank">igValidator</a>]]> used by igRating.</description>
+      <codeSamples><![CDATA[ 
+				//get igValidator widget that is used by the igRating
+				var validator = $(".selector").igRating("validator");
+
+				//destroy the igValidator widget that is used by the igRating
+				$(".selector").igRating("validator", "destroy");
+				 ]]></codeSamples>
       <param name="destroy" type="bool" optional="true">				Request to destroy validator.</param>
       <returns returnType="object">				Returns reference to igValidator or null.</returns>
     </method>
     <method name="value">
-      <description>Gets sets (selected) value.<![CDATA[<br/>]]>returnType="number|object" If parameter is not 'number', then exact value rendered with selected css is returned. Otherwise, reference to igRating is returned.</description>
-      <codeSamples>
-				<![CDATA[ 
-        //Moved to GitHub.
-        ]]></codeSamples>
+      <description>Gets/Sets (selected) value.</description>
+      <codeSamples><![CDATA[ 
+				//Get
+				var value = $(".selector").igRating("value");
+
+				//Set
+				$(".selector").igRating("value", 4);
+				 ]]></codeSamples>
       <param name="val" type="number" optional="false">				New value which is rendered with selected css.</param>
+      <returns returnType="enumeration">Can return 'number|object'. 				If parameter is not 'number', then exact value rendered with selected css is returned. Otherwise, reference to igRating is returned.</returns>
     </method>
     <method name="valueHover">
-      <description>Gets sets hover value.<![CDATA[<br/>]]>returnType="number|object" If parameter is not "number", then last value which was rendered with hover css is returned. Otherwise, reference to igRating is returned.</description>
-      <codeSamples>
-				<![CDATA[ 
-        //Moved to GitHub.
-        ]]></codeSamples>
+      <description>Gets/Sets hover value.</description>
+      <codeSamples><![CDATA[ 
+				//Get
+				var value = $(".selector").igRating("valueHover");
+
+				//Set
+				$(".selector").igRating("valueHover", 5);
+				 ]]></codeSamples>
       <param name="val" type="number" optional="true">				New value which will be rendered with hover css when rating gets mouse.</param>
+      <returns returnType="enumeration">Can return 'number|object'. 				If parameter is not "number", then last value which was rendered with hover css is returned. Otherwise, reference to igRating is returned.</returns>
     </method>
   </methods>
 </widget>

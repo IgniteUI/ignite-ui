@@ -82,7 +82,7 @@
     </relatedTopics>
   </overview>
   <dependencies>
-    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>jquery-1.9.1.js</dependency>
     <dependency>infragistics.util.js</dependency>
   </dependencies>
   <options>
@@ -99,18 +99,18 @@
           <description>If set to true, the following behavior will take place:<![CDATA[<br/>]]>			if a new row is added, and then deleted, there will be no transaction added to the log<![CDATA[<br/>]]>			if an edit is made to a row or cell, then the value is brought back to its original value, the transaction should be removed<![CDATA[<br/>]]>			Note: This option takes effect only when autoCommit is set to false.</description>
           <codeSamples><![CDATA[ 
 				var ds = new $.ig.TreeHierarchicalDataSource({
-	              aggregateTransactions: true,
-                  dataSource: arrayOfObjects
-                });
-          ]]></codeSamples>
+					aggregateTransactions: true,
+					dataSource: arrayOfObjects
+				});
+			 ]]></codeSamples>
         </option>
         <option name="autoCommit" type="bool" defValue="false" inherited="true">
           <description>If auto commit is true, data will be automatically commited to the data source, once a value or a batch of values are updated via saveChanges().</description>
           <codeSamples><![CDATA[ 
-                var ds = new $.ig.TreeHierarchicalDataSource({
-	                autoCommit: true
-                });
-          ]]></codeSamples>
+				var ds = new $.ig.TreeHierarchicalDataSource({
+					autoCommit: true
+				});
+			 ]]></codeSamples>
         </option>
         <option name="callback" type="function" defValue="null" inherited="true">
           <description>Callback function to call when data binding is complete.</description>
@@ -122,213 +122,213 @@
 						alert(error);
 					}
 				}
-		
-				$(window).load(function () {			
-					var url = "http://odata.netflix.com/Catalog/Titles?$format=json&$callback=?"; 
+
+				$(window).load(function () {
+					var url = "http://odata.netflix.com/Catalog/Titles?$format=json&$callback=?";
 					ds = new $.ig.TreeHierarchicalDataSource({
-						type: "remoteUrl", 
-						callback: render, 
-						dataSource: url, 
-						schema: oDataSchema, 
-						responseDataKey : "d.results", 
-						responseDataType: "jsonp", 
+						type: "remoteUrl",
+						callback: render,
+						dataSource: url,
+						schema: oDataSchema,
+						responseDataKey : "d.results",
+						responseDataType: "jsonp",
 					});
-					ds.dataBind();			
+					ds.dataBind();
 				});
-          ]]></codeSamples>
+			 ]]></codeSamples>
         </option>
         <option name="callee" type="object" defValue="null" inherited="true">
           <description>Object on which to invoke the callback function.</description>
           <codeSamples><![CDATA[ 
-                var Bob = {
-	                name: "Bob",
-	                greet: function () {
-		                alert("Hi, I'm " + this.name);
-	                }
-                };
+				var Bob = {
+					name: "Bob",
+					greet: function () {
+						alert("Hi, I'm " + this.name);
+					}
+				};
 
-                var products = [];
-                products[0] = {
-	                "ProductID": 1,
-	                "Name": "Adjustable Race",
-	                "ProductNumber": "AR-5381"
-                };
-                products[1] = {
-	                "ProductID": 2,
-	                "Name": "Bearing Ball",
-	                "ProductNumber": "BA-8327"
-                };
+				var products = [];
+				products[0] = {
+					"ProductID": 1,
+					"Name": "Adjustable Race",
+					"ProductNumber": "AR-5381"
+				};
+				products[1] = {
+					"ProductID": 2,
+					"Name": "Bearing Ball",
+					"ProductNumber": "BA-8327"
+				};
 
-                var ds;
+				var ds;
 
-                $(document).ready(function () {
-	                ds = new $.ig.TreeHierarchicalDataSource({
-		                dataSource: products,
-		                callee: Bob,
-		                callback: Bob.greet
-	                });
+				$(document).ready(function () {
+					ds = new $.ig.TreeHierarchicalDataSource({
+						dataSource: products,
+						callee: Bob,
+						callback: Bob.greet
+					});
 
-	                ds.dataBind();
-                });
-          ]]></codeSamples>
+					ds.dataBind();
+				});
+			 ]]></codeSamples>
         </option>
         <option name="data" type="array" elementType="object" defValue="[]" inherited="true">
           <description>This is the normalized (transformed) resulting data, after it's fetched from the data source.</description>
           <codeSamples><![CDATA[ 
-                        var ds = new $.ig.TreeHierarchicalDataSource({
-		                    data: normalizedArrayOfObjects
-                        });
-          ]]></codeSamples>
+				var ds = new $.ig.TreeHierarchicalDataSource({
+					data: normalizedArrayOfObjects
+				});
+			 ]]></codeSamples>
         </option>
         <option name="dataBinding" type="object" defValue="null" inherited="true">
           <description>Client-side dataBinding event. Can be a string pointing to a function name, or an object pointing to a function.</description>
           <codeSamples><![CDATA[ 
-                var myDataBinding = function () {
-		                alert("myDataBinding");
-	                }
+				var myDataBinding = function () {
+					alert("myDataBinding");
+				}
 
-                var products = [];
-                products[0] = {
-	                "ProductID": 1,
-	                "Name": "Adjustable Race",
-	                "ProductNumber": "AR-5381"
-                };
-                products[1] = {
-	                "ProductID": 2,
-	                "Name": "Bearing Ball",
-	                "ProductNumber": "BA-8327"
-                };
+				var products = [];
+				products[0] = {
+					"ProductID": 1,
+					"Name": "Adjustable Race",
+					"ProductNumber": "AR-5381"
+				};
+				products[1] = {
+					"ProductID": 2,
+					"Name": "Bearing Ball",
+					"ProductNumber": "BA-8327"
+				};
 
-                var ds;
+				var ds;
 
-                $(window).ready(function () {
-	                ds = new $.ig.TreeHierarchicalDataSource({
-		                dataBinding: myDataBinding,
-		                dataSource: products
-	                });
-                });    
-          ]]></codeSamples>
+				$(window).ready(function () {
+					ds = new $.ig.TreeHierarchicalDataSource({
+						dataBinding: myDataBinding,
+						dataSource: products
+					});
+				});
+			 ]]></codeSamples>
         </option>
         <option name="dataBound" type="object" defValue="null" inherited="true">
           <description>Client-side dataBound event. Can be a string pointing to a function name, or an object pointing to a function.</description>
           <codeSamples><![CDATA[ 
-                var myDataBound = function () {
-		                alert("myDataBound");
-	                }
+				var myDataBound = function () {
+					alert("myDataBound");
+				}
 
-                var products = [];
-                products[0] = {
-	                "ProductID": 1,
-	                "Name": "Adjustable Race",
-	                "ProductNumber": "AR-5381"
-                };
-                products[1] = {
-	                "ProductID": 2,
-	                "Name": "Bearing Ball",
-	                "ProductNumber": "BA-8327"
-                };
+				var products = [];
+				products[0] = {
+					"ProductID": 1,
+					"Name": "Adjustable Race",
+					"ProductNumber": "AR-5381"
+				};
+				products[1] = {
+					"ProductID": 2,
+					"Name": "Bearing Ball",
+					"ProductNumber": "BA-8327"
+				};
 
-                var ds;
+				var ds;
 
-                $(window).ready(function () {
-	                ds = new $.ig.TreeHierarchicalDataSource({
-		                dataBound: myDataBound
-	                });
+				$(window).ready(function () {
+					ds = new $.ig.TreeHierarchicalDataSource({
+						dataBound: myDataBound
+					});
 
-	                ds.dataBind();
+					ds.dataBind();
 
-                });
-          ]]></codeSamples>
+				});
+			 ]]></codeSamples>
         </option>
         <option name="dataSource" type="object" defValue="null" inherited="true">
           <description>This is the source of data - non normalized. Can be an array, can be reference to some JSON object, can be a DOM element for a HTML TABLE, or a function.</description>
           <codeSamples><![CDATA[ 
-				var jsonSchema = new $.ig.DataSchema("json", {fields:[ 
-				{name: "ProductID", type: "number"},
-				{name: "Name", type: "string"},
-				{name: "ProductNumber", type: "string"},
-				{name: "Color", type: "string"}, 
-				{name: "StandardCost", type: "string"}],  
-				searchField:"Records" });
-			
+				var jsonSchema = new $.ig.DataSchema("json", {fields:[
+					{name: "ProductID", type: "number"},
+					{name: "Name", type: "string"},
+					{name: "ProductNumber", type: "string"},
+					{name: "Color", type: "string"},
+					{name: "StandardCost", type: "string"}],
+					searchField:"Records" });
+
 				ds = new $.ig.TreeHierarchicalDataSource({type: "json", dataSource: jsonData, schema: jsonSchema});
-				ds.dataBind();	
-          ]]></codeSamples>
+				ds.dataBind();
+			 ]]></codeSamples>
         </option>
         <option name="fields" type="array" elementType="object" defValue="[]" inherited="true">
           <description>*** IMPORTANT DEPRECATED ***<![CDATA[<br/>]]>			A list of field definitions specifying the schema of the data source.<![CDATA[<br/>]]>			Field objects description: {name, [type], [xpath]}.</description>
           <codeSamples><![CDATA[ 
-                var products = [];
-                products[0] = {
-	                "ProductID": 1,
-	                "Name": "Adjustable Race",
-	                "ProductNumber": "AR-5381"
-                };
-                products[1] = {
-	                "ProductID": 2,
-	                "Name": "Bearing Ball",
-	                "ProductNumber": "BA-8327"
-                };
+				var products = [];
+				products[0] = {
+					"ProductID": 1,
+					"Name": "Adjustable Race",
+					"ProductNumber": "AR-5381"
+				};
+				products[1] = {
+					"ProductID": 2,
+					"Name": "Bearing Ball",
+					"ProductNumber": "BA-8327"
+				};
 
-                var ds;
-                $(window).ready(function () {
+				var ds;
+				$(window).ready(function () {
 
-	                ds = new $.ig.TreeHierarchicalDataSource({
-		                dataSource: products,
-		                fields: [{
-			                name: "ProductID",
-			                type: "number"
-		                }, {
-			                name: "Name",
-			                type: "string"
-		                }, {
-			                name: "ProductNumber",
-			                type: "string"
-		                }]
-	                });
+					ds = new $.ig.TreeHierarchicalDataSource({
+						dataSource: products,
+						fields: [{
+							name: "ProductID",
+							type: "number"
+						}, {
+							name: "Name",
+							type: "string"
+						}, {
+							name: "ProductNumber",
+							type: "string"
+						}]
+					});
 
-	                ds.dataBind();
-                });
-          ]]></codeSamples>
+					ds.dataBind();
+				});
+			 ]]></codeSamples>
         </option>
         <option name="filtering" type="object" defValue="{}" inherited="true">
           <description>Settings related to built-in filtering functionality.</description>
           <codeSamples><![CDATA[ 
-			jsonDs = new $.ig.TreeHierarchicalDataSource( {
-                filtering: { 
-                    type: "local",
-                    caseSensitive: true,
-                    applyToAllData: true
-                }, 
-                dataSource: jsonData				
-			}).dataBind();
-          ]]></codeSamples>
+				jsonDs = new $.ig.TreeHierarchicalDataSource( {
+					filtering: {
+						type: "local",
+						caseSensitive: true,
+						applyToAllData: true
+					},
+					dataSource: jsonData
+				}).dataBind();
+			 ]]></codeSamples>
           <children>
             <option name="applyToAllData" type="bool" defValue="true">
               <description>If the type of paging/sorting/filtering is local and applyToAllData is true, filtering will be performed on the whole data source that's present locally, otherwise only on the current dataView. if type is remote, this setting doesn't have any effect.</description>
               <codeSamples><![CDATA[ 
-			jsonDs = new $.ig.TreeHierarchicalDataSource( {
-                filtering: { 
-                    type: "local",
-                    caseSensitive: true,
-                    applyToAllData: true
-                }, 
-                dataSource: jsonData				
-			}).dataBind(); 
-              ]]></codeSamples>
+					jsonDs = new $.ig.TreeHierarchicalDataSource( {
+						filtering: {
+							type: "local",
+							caseSensitive: true,
+							applyToAllData: true
+						},
+						dataSource: jsonData
+					}).dataBind();
+				 ]]></codeSamples>
             </option>
             <option name="caseSensitive" type="bool" defValue="false">
               <description>Enables or disables case sensitive filtering on the data. Works only for local filtering.</description>
               <codeSamples><![CDATA[ 
-            jsonDs = new $.ig.TreeHierarchicalDataSource( {
-                filtering: { 
-                    type: "local",
-                    caseSensitive: true,
-                    applyToAllData: true
-                }, 
-                dataSource: jsonData				
-			}).dataBind();
-              ]]></codeSamples>
+					jsonDs = new $.ig.TreeHierarchicalDataSource( {
+						filtering: {
+							type: "local",
+							caseSensitive: true,
+							applyToAllData: true
+						},
+						dataSource: jsonData
+					}).dataBind();
+				 ]]></codeSamples>
             </option>
             <option name="customConditions" type="object" defValue="null">
               <description>An object containing custom defined filtering conditions as objects.</description>
@@ -337,260 +337,258 @@
             <option name="customFunc" type="object" defValue="null">
               <description>Can point to either a string or a function object. The parameters that are passed are 1) the data array to be filtered, 2) the filtering expression definitions. Should return an array of the filtered data.</description>
               <codeSamples><![CDATA[ 
-                    var ds;
+					var ds;
 
-                    var render = function (success, error) {
-		                    if (success) {
-			                    var expr = "Cr";
-			                    cond = "startsWith";
+					var render = function (success, error) {
+						if (success) {
+							var expr = "Cr";
+							cond = "startsWith";
 
-			                    ds.filter([{
-				                    fieldName: "Name",
-				                    expr: expr,
-				                    cond: cond
-			                    }], true);
+							ds.filter([{
+								fieldName: "Name",
+								expr: expr,
+								cond: cond
+							}], true);
 
-                          var template = "<tr><td>${Name}</td><td>${Price}</td><td>${Rating}</td></tr>",
-                          resultHtml = $.ig.tmpl(template, ds.dataView());
-                          $("#table").html(resultHtml);
-		                    } else {
-			                    alert(error);
-		                    }
-	                    }
+							var template = "<tr><td>${Name}</td><td>${Price}</td><td>${Rating}</td></tr>",
+							resultHtml = $.ig.tmpl(template, ds.dataView());
+							$("#table").html(resultHtml);
+						} else {
+							alert(error);
+						}
+					}
 
 
-                    var myCustomFunc = function (fieldExpression, data) {
-		                    var result = [];
-		                    result[0] = data[0];
-		                    return result;
-	                    }
+					var myCustomFunc = function (fieldExpression, data) {
+						var result = [];
+						result[0] = data[0];
+						return result;
+					}
 
-                    $(window).load(function () {
-	                    var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-	                    ds = new $.ig.TreeHierarchicalDataSource({
-		                    callback: render,
-		                    dataSource: url,
-		                    schema: {
-			                    fields: [{
-				                    name: "Name"
-			                    }, {
-				                    name: "Price"
-			                    }, {
-				                    name: "Rating"
-			                    }],
-			                    searchField: "d"
-		                    },
-		                    responseDataKey: "d",
-		                    responseDataType: "jsonp",
-		                    filtering: {
-			                    type: "remote",
-			                    customFunc: myCustomFunc
-		                    }
-	                    });
-	                    ds.dataBind();
+					$(window).load(function () {
+						var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+						ds = new $.ig.TreeHierarchicalDataSource({
+							callback: render,
+							dataSource: url,
+							schema: {
+								fields: [{
+									name: "Name"
+								}, {
+									name: "Price"
+								}, {
+									name: "Rating"
+								}],
+								searchField: "d"
+							},
+							responseDataKey: "d",
+							responseDataType: "jsonp",
+							filtering: {
+								type: "remote",
+								customFunc: myCustomFunc
+							}
+						});
+						ds.dataBind();
 
-                    });
-              ]]></codeSamples>
+					});
+				 ]]></codeSamples>
             </option>
             <option name="defaultFields" type="array" elementType="object" defValue="[]">
               <description>Data will be initially filtered accordingly, directly after dataBind().</description>
               <codeSamples><![CDATA[ 
-                    $(window).load(function () {
-	                    var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-	                    ds = new $.ig.TreeHierarchicalDataSource({
-		                    callback: render,
-		                    dataSource: url,
-		                    schema: {
-			                    fields: [{
-				                    name: "Name"
-			                    }, {
-				                    name: "Price"
-			                    }, {
-				                    name: "Rating"
-			                    }],
-			                    searchField: "d"
-		                    },
-		                    responseDataKey: "d",
-		                    responseDataType: "jsonp",
-		                    filtering: {
-			                    type: "remote",
-			                    defaultFields: [
-									{
-										fieldName: "Price", 
-										cond:"GreaterThan", 
-										expr: 20
-									}
-								]
-		                    }
-	                    });
-	                    ds.dataBind();
-                    });
-              ]]></codeSamples>
+					$(window).load(function () {
+						var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+						ds = new $.ig.TreeHierarchicalDataSource({
+							callback: render,
+							dataSource: url,
+							schema: {
+								fields: [{
+									name: "Name"
+								}, {
+									name: "Price"
+								}, {
+									name: "Rating"
+								}],
+								searchField: "d"
+							},
+							responseDataKey: "d",
+							responseDataType: "jsonp",
+							filtering: {
+								type: "remote",
+								defaultFields: [{
+									fieldName: "Price",
+									cond:"GreaterThan",
+									expr: 20
+								}]
+							}
+						});
+						ds.dataBind();
+					});
+				 ]]></codeSamples>
             </option>
             <option name="expressions" type="array" elementType="object" defValue="[]">
               <description>A list of expression objects, containing the following key-value pairs: fieldName, expression (search string), condition , and logic (AND/OR).</description>
               <codeSamples><![CDATA[ 
-            var url = "/demos/server/proxy.php?url=http://services.odata.org/OData/OData.svc/Products?$format=json";
-			ds = new $.ig.TreeHierarchicalDataSource({
-                callback:render, 
-                dataSource: url, 
-			    localSchemaTransform: false, 
-                responseDataKey: "d",
-			    filtering: {
-                    expressions:[
-                        {
-                            fieldName: "Price", 
-                            cond:"GreaterThan", 
-                            expr: 20
-                        }
-                    ]
-                },
-			    schema: {
-                    fields: [
-                        {name : "Price"}, 
-                        {name : "Name"}, 
-                        {name: "Rating"}
-                    ], 
-                    searchField: "d"
-                }
-			});
-			
-			ds.dataBind(); 
-              ]]></codeSamples>
+					var url = "/demos/server/proxy.php?url=http://services.odata.org/OData/OData.svc/Products?$format=json";
+					ds = new $.ig.TreeHierarchicalDataSource({
+						callback:render,
+						dataSource: url,
+						localSchemaTransform: false,
+						responseDataKey: "d",
+						filtering: {
+							expressions:[
+								{
+									fieldName: "Price",
+									cond:"GreaterThan",
+									expr: 20
+								}
+							]
+						},
+						schema: {
+							fields: [
+								{name : "Price"},
+								{name : "Name"},
+								{name: "Rating"}
+							],
+							searchField: "d"
+						}
+					});
+
+					ds.dataBind();
+				 ]]></codeSamples>
             </option>
             <option name="exprString" type="string" defValue="">
               <description>An "SQL-like' encoded expressions string. Takes precedence over "expressions". Example: col2 &amp;gt; 100; col2 LIKE %test%.</description>
               <codeSamples><![CDATA[ 
-                    var render = function (success, error) {
-		                    if (success) {
-                          var template = "<tr><td>${Name}</td><td>${Price}</td><td>${Rating}</td></tr>",
-                          resultHtml = $.ig.tmpl(template, ds.dataView());
-                          $("#table").html(resultHtml);
-		                    } else {
-			                    alert(error);
-		                    }
-	                    }
+					var render = function (success, error) {
+						if (success) {
+							var template = "<tr><td>${Name}</td><td>${Price}</td><td>${Rating}</td></tr>",
+							resultHtml = $.ig.tmpl(template, ds.dataView());
+							$("#table").html(resultHtml);
+						} else {
+							alert(error);
+						}
+					}
 
-                    var ds;
+					var ds;
 
-                    $(window).load(function () {
-	                    var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-	                    ds = new $.ig.TreeHierarchicalDataSource({
-		                    callback: render,
-		                    dataSource: url,
-		                    schema: {
-			                    fields: [{
-				                    name: "Name"
-			                    }, {
-				                    name: "Price"
-			                    }, {
-				                    name: "Rating"
-			                    }],
-			                    searchField: "d"
-		                    },
-		                    responseDataKey: "d",
-		                    responseDataType: "jsonp",
-		                    filtering: {
-			                    type: "remote",
-			                    exprString: "Name LIKE Cr%"
-		                    }
-	                    });
-	                    ds.dataBind();
-                    });
-              ]]></codeSamples>
+					$(window).load(function () {
+						var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+						ds = new $.ig.TreeHierarchicalDataSource({
+							callback: render,
+							dataSource: url,
+							schema: {
+								fields: [{
+									name: "Name"
+								}, {
+									name: "Price"
+								}, {
+									name: "Rating"
+								}],
+								searchField: "d"
+							},
+							responseDataKey: "d",
+							responseDataType: "jsonp",
+							filtering: {
+								type: "remote",
+								exprString: "Name LIKE Cr%"
+							}
+						});
+						ds.dataBind();
+					});
+				 ]]></codeSamples>
             </option>
             <option name="filterExprUrlKey" type="string" defValue="null">
               <description>Url key that will be encoded in the request if remote filtering is performed. Default value of null implies OData-style URL encoding. Please see <![CDATA[<a href="http://www.odata.org/developers/protocols/uri-conventions" target="_blank">http://www.odata.org/developers/protocols/uri-conventions</a>]]> for details.</description>
               <codeSamples><![CDATA[ 
-                    var render = function (success, error) {
-		                    if (success) {
-                          var template = "<tr><td>${Name}</td><td>${Price}</td><td>${Rating}</td></tr>",
-                          resultHtml = $.ig.tmpl(template, ds.dataView());
-                          $("#table").html(resultHtml);
-		                    } else {
-			                    alert(error);
-		                    }
-	                    }
+					var render = function (success, error) {
+						if (success) {
+							var template = "<tr><td>${Name}</td><td>${Price}</td><td>${Rating}</td></tr>",
+							resultHtml = $.ig.tmpl(template, ds.dataView());
+							$("#table").html(resultHtml);
+						} else {
+							alert(error);
+						}
+					}
 
-                    var ds;
+					var ds;
 
-                    $(window).load(function () {
-	                    var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-	                    ds = new $.ig.TreeHierarchicalDataSource({
-		                    callback: render,
-		                    dataSource: url,
-		                    schema: {
-			                    fields: [{
-				                    name: "Name"
-			                    }, {
-				                    name: "Price"
-			                    }, {
-				                    name: "Rating"
-			                    }],
-			                    searchField: "d"
-		                    },
-		                    responseDataKey: "d",
-		                    responseDataType: "jsonp",
-		                    filtering: {
-			                    type: "remote",
-			                    filterExprUrlKey: "filter",
-			                    expressions: [{
-				                    fieldName: "Name",
-				                    cond: "Contains",
-				                    expr: "Cr"
-			                    }]
-		                    }
-	                    });
-	                    ds.dataBind();
-                    });
-              ]]></codeSamples>
+					$(window).load(function () {
+						var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+						ds = new $.ig.TreeHierarchicalDataSource({
+							callback: render,
+							dataSource: url,
+							schema: {
+								fields: [{
+									name: "Name"
+								}, {
+									name: "Price"
+								}, {
+									name: "Rating"
+								}],
+								searchField: "d"
+							},
+							responseDataKey: "d",
+							responseDataType: "jsonp",
+							filtering: {
+								type: "remote",
+								filterExprUrlKey: "filter",
+								expressions: [{
+									fieldName: "Name",
+									cond: "Contains",
+									expr: "Cr"
+								}]
+							}
+						});
+						ds.dataBind();
+					});
+				 ]]></codeSamples>
             </option>
             <option name="filterLogicUrlKey" type="string" defValue="filterLogic">
               <description>Url key that will be encoded in the request, specifying if the filtering logic will be AND or OR.</description>
               <codeSamples><![CDATA[ 
-                    var render = function (success, error) {
-		                    if (success) {
-                          var template = "<tr><td>${Name}</td><td>${Price}</td><td>${Rating}</td></tr>",
-                          resultHtml = $.ig.tmpl(template, ds.dataView());
-                          $("#table").html(resultHtml);
-		                    } else {
-			                    alert(error);
-		                    }
-	                    }
+					var render = function (success, error) {
+						if (success) {
+							var template = "<tr><td>${Name}</td><td>${Price}</td><td>${Rating}</td></tr>",
+							resultHtml = $.ig.tmpl(template, ds.dataView());
+							$("#table").html(resultHtml);
+						} else {
+							alert(error);
+						}
+					}
 
-                    var ds;
+					var ds;
 
-                    $(window).load(function () {
-	                    var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-	                    ds = new $.ig.TreeHierarchicalDataSource({
-		                    callback: render,
-		                    dataSource: url,
-		                    schema: {
-			                    fields: [{
-				                    name: "Name"
-			                    }, {
-				                    name: "Price"
-			                    }, {
-				                    name: "Rating"
-			                    }],
-			                    searchField: "d"
-		                    },
-		                    responseDataKey: "d",
-		                    responseDataType: "jsonp",
-		                    filtering: {
-			                    type: "remote",
-			                    filterLogicUrlKey: "testFilterLogicUrlKey",
-			                    expressions: [{
-				                    fieldName: "Name",
-				                    cond: "Contains",
-				                    expr: "Cr",
-				                    logic: "OR"
-			                    }]
-		                    }
-	                    });
-	                    ds.dataBind();
-                    });
-              ]]></codeSamples>
+					$(window).load(function () {
+						var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+						ds = new $.ig.TreeHierarchicalDataSource({
+							callback: render,
+							dataSource: url,
+							schema: {
+								fields: [{
+									name: "Name"
+								}, {
+									name: "Price"
+								}, {
+									name: "Rating"
+								}],
+								searchField: "d"
+							},
+							responseDataKey: "d",
+							responseDataType: "jsonp",
+							filtering: {
+								type: "remote",
+								filterLogicUrlKey: "testFilterLogicUrlKey",
+								expressions: [{
+									fieldName: "Name",
+									cond: "Contains",
+									expr: "Cr",
+									logic: "OR"
+								}]
+							}
+						});
+						ds.dataBind();
+					});
+				 ]]></codeSamples>
             </option>
             <option name="type" type="enumeration" defValue="remote">
               <choices>
@@ -616,190 +614,206 @@
           </children>
         </option>
         <option name="groupby" type="object" defValue="{}" inherited="true">
-          <description>
-          </description>
-          <codeSamples><![CDATA[  ]]></codeSamples>
+          <description>Settings related to built-in group by functionality.</description>
+          <codeSamples><![CDATA[ 
+				ds = new $.ig.TreeHierarchicalDataSource({
+					dataSource: products,
+					groupby: {
+						defaultCollapseState: true
+					}
+				});
+
+				ds.dataBind();
+			 ]]></codeSamples>
           <children>
             <option name="defaultCollapseState" type="bool" defValue="false">
               <description>Default collapse state.</description>
-              <codeSamples><![CDATA[  ]]></codeSamples>
+              <codeSamples><![CDATA[ 
+					ds = new $.ig.TreeHierarchicalDataSource({
+						dataSource: products,
+						groupby: {
+							defaultCollapseState: true
+						}
+					});
+				 ]]></codeSamples>
             </option>
           </children>
         </option>
         <option name="id" type="string" defValue="ds" inherited="true">
           <description>Setting this is only necessary when the data source is set to a table in string format. we need to create an invisible dummy data container in the body and append the table data to it.</description>
           <codeSamples><![CDATA[ 
-                var ds = $.ig.TreeHierarchicalDataSource({
-	                id: "myId"
-                });
-          ]]></codeSamples>
+				var ds = $.ig.DataSource({
+					id: "myId"
+				});
+			 ]]></codeSamples>
         </option>
         <option name="localSchemaTransform" type="bool" defValue="true" inherited="true">
           <description>If set to false will disable transformations on schema, even if it is defined locally in the javascript code.</description>
           <codeSamples><![CDATA[ 
-            var url = "/demos/server/proxy.php?url=http://services.odata.org/OData/OData.svc/Products?$format=json";
-			ds = new $.ig.TreeHierarchicalDataSource({
-                callback:render, 
-                dataSource: url, 
-			    localSchemaTransform: false, 
-                responseDataKey: "d",
-			    schema: {fields: [
-                    {name : "Price"}, 
-                    {name : "Name"}, 
-                    {name: "Rating"}
-                ]}
-            });
-			
-			ds.dataBind();
-          ]]></codeSamples>
+				var url = "/demos/server/proxy.php?url=http://services.odata.org/OData/OData.svc/Products?$format=json";
+				ds = new $.ig.TreeHierarchicalDataSource({
+					callback:render,
+					dataSource: url,
+					localSchemaTransform: false,
+					responseDataKey: "d",
+					schema: {fields: [
+						{name : "Price"},
+						{name : "Name"},
+						{name: "Rating"}
+					]}
+				});
+
+				ds.dataBind();
+			 ]]></codeSamples>
         </option>
         <option name="outputResultsName" type="string" defValue="null" inherited="true">
           <description>This is the property in the dataView where actual resulting records will be put. (So the dataView will not be array but an object if this is defined), after the potential data source transformation.</description>
           <codeSamples><![CDATA[ 
-                var render = function (success, error) {
-		                if (success) {
-                      var template = "<tr><td>${Name}</td><td>${Price}</td><td>${Rating}</td></tr>",
-                      resultHtml = $.ig.tmpl(template, ds.dataView());
-                      $("#table").html(resultHtml);
-		                } else {
-			                alert(error);
-		                }
-	                }
-                var ds;
-                $(window).load(function () {
-	                var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-	                ds = new $.ig.TreeHierarchicalDataSource({
-		                callback: render,
-		                dataSource: url,
-		                schema: {
-			                fields: [{
-				                name: "Name"
-			                }, {
-				                name: "Price"
-			                }, {
-				                name: "Rating"
-			                }],
-			                searchField: "d"
-		                },
-		                responseDataKey: "d",
-		                responseDataType: "jsonp",
-		                outputResultsName: "myOutputResultsName"
-	                });
-	                ds.dataBind();
-                });
-          ]]></codeSamples>
+				var render = function (success, error) {
+					if (success) {
+						var template = "<tr><td>${Name}</td><td>${Price}</td><td>${Rating}</td></tr>",
+						resultHtml = $.ig.tmpl(template, ds.dataView());
+						$("#table").html(resultHtml);
+					} else {
+						alert(error);
+					}
+				}
+				var ds;
+				$(window).load(function () {
+					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+					ds = new $.ig.TreeHierarchicalDataSource({
+						callback: render,
+						dataSource: url,
+						schema: {
+							fields: [{
+								name: "Name"
+							}, {
+								name: "Price"
+							}, {
+								name: "Rating"
+							}],
+							searchField: "d"
+						},
+						responseDataKey: "d",
+						responseDataType: "jsonp",
+						outputResultsName: "myOutputResultsName"
+					});
+					ds.dataBind();
+				});
+			 ]]></codeSamples>
         </option>
         <option name="paging" type="object" defValue="{}" inherited="true">
           <description>Settings related to built-in paging functionality.</description>
           <codeSamples><![CDATA[ 
 				$(window).load(function () {
 					ds = new $.ig.TreeHierarchicalDataSource({
-						type: "json", 
-						dataSource: adventureWorks, 
-						responseDataKey: "Records", 
+						type: "json",
+						dataSource: adventureWorks,
+						responseDataKey: "Records",
 						paging: {
-							enabled : true, 
-							pageSize:10, 
-							type: "local" 
+							enabled : true,
+							pageSize:10,
+							type: "local"
 						}
 					});
-					
-					ds.dataBind();			
-				});		
-          ]]></codeSamples>
+
+					ds.dataBind();
+				});
+			 ]]></codeSamples>
           <children>
             <option name="appendPage" type="bool" defValue="false">
               <description>Whether when a new page of data is requested we should append the new data to the existing data.</description>
               <codeSamples><![CDATA[ 
 					var ds = new $.ig.TreeHierarchicalDataSource({
-					dataSource: products,  
-					paging: {
-						enabled: true,
-						appendPage : true
-					}
-              ]]></codeSamples>
+						dataSource: products,
+						paging: {
+							enabled: true,
+							appendPage : true
+						}
+					});
+				 ]]></codeSamples>
             </option>
             <option name="enabled" type="bool" defValue="false">
               <description>Paging is not enabled by default.</description>
               <codeSamples><![CDATA[ 
 					ds = new $.ig.TreeHierarchicalDataSource({
-						type: "json", 
-						dataSource: adventureWorks, 
-						responseDataKey: "Records", 
+						type: "json",
+						dataSource: adventureWorks,
+						responseDataKey: "Records",
 						paging: {
-							enabled : true, 
-							pageSize:10, 
-							type: "local" 
+							enabled : true,
+							pageSize:10,
+							type: "local"
 						}
 					});
-              ]]></codeSamples>
+				 ]]></codeSamples>
             </option>
             <option name="pageIndex" type="number" defValue="0">
               <description>Current page index.</description>
               <codeSamples><![CDATA[ 
-              	ds = new $.ig.TreeHierarchicalDataSource({
-					type: "json", 
-					dataSource: adventureWorks, 
-					responseDataKey: "Records",
-					schema: jsonSchema, 
-					paging: 
-                    {
-                        enabled : true, 
-                        pageSize:10, 
-                        type: "local",
-                        pageIndex: 2
-                    }
-                });
-				ds.dataBind();	
-              ]]></codeSamples>
+					ds = new $.ig.TreeHierarchicalDataSource({
+						type: "json",
+						dataSource: adventureWorks,
+						responseDataKey: "Records",
+						schema: jsonSchema,
+						paging:
+						{
+							enabled : true,
+							pageSize:10,
+							type: "local",
+							pageIndex: 2
+						}
+					});
+					ds.dataBind();
+				 ]]></codeSamples>
             </option>
             <option name="pageIndexUrlKey" type="string" defValue="null">
               <description>Denotes the name of the encoded URL parameter that will state what is the currently requested page index.</description>
               <codeSamples><![CDATA[ 
-                    var ds = new $.ig.TreeHierarchicalDataSource({
-	                    type: "json",
-	                    dataSource: adventureWorks,
-	                    responseDataKey: "Records",
-	                    paging: {
-		                    enabled: true,
-		                    pageSize: 10,
-		                    pageIndex: 2,
-		                    pageIndexUrlKey: "myPageIndexUrlKey",
-		                    type: "local"
-	                    }
-                    });
-              ]]></codeSamples>
+					var ds = new $.ig.TreeHierarchicalDataSource({
+						type: "json",
+						dataSource: adventureWorks,
+						responseDataKey: "Records",
+						paging: {
+							enabled: true,
+							pageSize: 10,
+							pageIndex: 2,
+							pageIndexUrlKey: "myPageIndexUrlKey",
+							type: "local"
+						}
+					});
+				 ]]></codeSamples>
             </option>
             <option name="pageSize" type="number" defValue="5">
               <description>Number of records on each page.</description>
               <codeSamples><![CDATA[ 
-            		ds = new $.ig.TreeHierarchicalDataSource({
-						type: "json", 
-						dataSource: adventureWorks, 
-						responseDataKey: "Records", 
+					ds = new $.ig.TreeHierarchicalDataSource({
+						type: "json",
+						dataSource: adventureWorks,
+						responseDataKey: "Records",
 						paging: {
-							enabled : true, 
-							pageSize:10, 
-							type: "local" 
+							enabled : true,
+							pageSize:10,
+							type: "local"
 						}
 					});
-              ]]></codeSamples>
+				 ]]></codeSamples>
             </option>
             <option name="pageSizeUrlKey" type="string" defValue="null">
               <description>Denotes the name of the encoded URL parameter that will state what is the currently requested page size.</description>
               <codeSamples><![CDATA[ 
-                     var ds = new $.ig.TreeHierarchicalDataSource({
- 	                    type: "json",
- 	                    dataSource: adventureWorks,
- 	                    responseDataKey: "Records",
- 	                    paging: {
- 		                    enabled: true,
- 		                    pageSize: 10,
- 		                    pageSizeUrlKey: "myPageSizeUrlKey",
- 		                    type: "local"
- 	                    }
-                     });
-              ]]></codeSamples>
+					var ds = new $.ig.TreeHierarchicalDataSource({
+						type: "json",
+						dataSource: adventureWorks,
+						responseDataKey: "Records",
+						paging: {
+							enabled: true,
+							pageSize: 10,
+							pageSizeUrlKey: "myPageSizeUrlKey",
+							type: "local"
+						}
+					});
+				 ]]></codeSamples>
             </option>
             <option name="type" type="enumeration" defValue="remote">
               <choices>
@@ -812,67 +826,69 @@
               </choices>
               <description>Type for the paging operation.</description>
               <codeSamples><![CDATA[ 
-              		ds = new $.ig.TreeHierarchicalDataSource({
-						type: "json", 
-						dataSource: adventureWorks, 
-						responseDataKey: "Records", 
-						paging: {
-							enabled : true, 
-							pageSize:10, 
-							type: "local" 
-						}
-					});
-              ]]></codeSamples>
+					jsonDs = new $.ig.TreeHierarchicalDataSource( {
+						filtering: {
+							type: "local",
+							caseSensitive: true,
+							applyToAllData: true
+						},
+						dataSource: jsonData
+					}).dataBind();
+				 ]]></codeSamples>
             </option>
           </children>
         </option>
         <option name="primaryKey" type="string" defValue="null" inherited="true">
           <description>The unique field identifier.</description>
           <codeSamples><![CDATA[ 
-              $(window).load(function () {
+				$(window).load(function () {
 					ds = new $.ig.TreeHierarchicalDataSource({
-                        primaryKey: "CustomerID",
-						type: "json", 
-						dataSource: adventureWorks, 
-						responseDataKey: "Records", 
+						primaryKey: "CustomerID",
+						type: "json",
+						dataSource: adventureWorks,
+						responseDataKey: "Records",
 					});
-					
-					ds.dataBind();			
-			    });
-          ]]></codeSamples>
+
+					ds.dataBind();
+				});
+			 ]]></codeSamples>
         </option>
         <option name="requestType" type="string" defValue="GET" inherited="true">
           <description>Specifies the HTTP verb to be used to issue the request.</description>
           <codeSamples><![CDATA[ 
-              $(window).load(function () {
+				$(window).load(function () {
 					ds = new $.ig.TreeHierarchicalDataSource({
-                        primaryKey: "CustomerID",
-						requestType: "get", 
-						dataSource: "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?", 
-						responseDataKey: "Records", 
+						primaryKey: "CustomerID",
+						requestType: "get",
+						dataSource: "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?",
+						responseDataKey: "Records",
 					});
-					
+
 					ds.dataBind();
-			    });
-          ]]></codeSamples>
+				});
+			 ]]></codeSamples>
         </option>
         <option name="responseContentType" type="string" defValue="null" inherited="true">
           <description>Content type of the response. See <![CDATA[<a href="http://api.jquery.com/jQuery.ajax/" target="_blank">http://api.jquery.com/jQuery.ajax/</a>]]> =&amp;gt; contentType.</description>
           <codeSamples><![CDATA[ 
-                 var ds = new $.ig.TreeHierarchicalDataSource({
- 	                type: "json",
- 	                dataSource: adventureWorks,
- 	                responseDataKey: "Records",
- 	                responseContentType: "application/x-www-form-urlencoded; charset=UTF8;"
-                 });
-          ]]></codeSamples>
+				var ds = new $.ig.TreeHierarchicalDataSource({
+					type: "json",
+					dataSource: adventureWorks,
+					responseDataKey: "Records",
+					responseContentType: "application/x-www-form-urlencoded; charset=UTF8;"
+				});
+			 ]]></codeSamples>
         </option>
         <option name="responseDataKey" type="string" defValue="null" inherited="true">
           <description>Property in the response which specifies where the data records array will be held (if the response is wrapped).</description>
           <codeSamples><![CDATA[ 
-          		var url = "http://odata.netflix.com/Catalog/Titles?$format=json&$callback=?";
-		        var jsonp = new $.ig.TreeHierarchicalDataSource({type: "json", dataSource: url, responseDataKey: "d.results"});
-          ]]></codeSamples>
+				var url = "http://odata.netflix.com/Catalog/Titles?$format=json&$callback=?";
+				var jsonp = new $.ig.TreeHierarchicalDataSource({
+					type: "json",
+					dataSource: url,
+					responseDataKey: "d.results"
+				});
+			 ]]></codeSamples>
         </option>
         <option name="responseDataType" type="enumeration" defValue="null" inherited="true">
           <choices>
@@ -910,310 +926,313 @@
 						alert(error);
 					}
 				}
-		
-				$(window).load(function () {			
-					var url = "http://odata.netflix.com/Catalog/Titles?$format=json&$callback=?"; 
+				$(window).load(function () {
+					var url = "http://odata.netflix.com/Catalog/Titles?$format=json&$callback=?";
 					ds = new $.ig.TreeHierarchicalDataSource({
-						type: "remoteUrl", 
-						callback: render, 
-						dataSource: url, 
-						schema: oDataSchema, 
-						responseDataKey : "d.results", 
-						responseDataType: "jsonp", 
+						type: "remoteUrl",
+						callback: render,
+						dataSource: url,
+						schema: oDataSchema,
+						responseDataKey: "d.results",
+						responseDataType: "jsonp",
 					});
-					ds.dataBind();			
+					ds.dataBind();
 				});
-          ]]></codeSamples>
+			 ]]></codeSamples>
         </option>
         <option name="responseTotalRecCountKey" type="string" defValue="null" inherited="true">
           <description>Property in the response which specifies the total number of records in the backend (this is needed for paging).</description>
           <codeSamples><![CDATA[ 
-                 var ds = new $.ig.TreeHierarchicalDataSource({
- 	                type: "json",
- 	                dataSource: adventureWorks,
- 	                responseDataKey: "Records",
- 	                responseTotalRecCountKey: "1024"
-                 });
-          ]]></codeSamples>
+				var ds = new $.ig.TreeHierarchicalDataSource({
+					type: "json",
+					dataSource: adventureWorks,
+					responseDataKey: "Records",
+					responseTotalRecCountKey: "1024"
+				});
+			 ]]></codeSamples>
         </option>
         <option name="rowAdded" type="function" defValue="null" inherited="true">
           <description>A function to call when row is added.<![CDATA[<br/>]]>			Function takes first argument item and second argument dataSource.<![CDATA[<br/>]]>			Use item.row to obtain reference to the added row.<![CDATA[<br/>]]>			Use item.rowId to get the row ID.<![CDATA[<br/>]]>			Use dataSource to obtain reference to $.ig.DataSource.</description>
           <codeSamples><![CDATA[ 
-                $.ig.TreeHierarchicalDataSource({
-                        rowAdded: function (item, dataSource) {…}    
-                     });
-          ]]></codeSamples>
+				$.ig.DataSource({
+					rowAdded: function (item, dataSource) {…}
+				});
+			 ]]></codeSamples>
         </option>
         <option name="rowDeleted" type="function" defValue="null" inherited="true">
           <description>A function to call when row is deleted.<![CDATA[<br/>]]>			Use item.row to obtain reference to the deleted row.<![CDATA[<br/>]]>			Use item.rowId to get the row ID.<![CDATA[<br/>]]>			Use item.rowIndex to get the row index.<![CDATA[<br/>]]>			Use dataSource to obtain reference to $.ig.DataSource.</description>
           <codeSamples><![CDATA[ 
-                $.ig.TreeHierarchicalDataSource({
-                        rowDeleted: function (item, dataSource) {…}    
-                     });
-          ]]></codeSamples>
+				$.ig.DataSource({
+					rowDeleted: function (item, dataSource) {…}
+				});
+			 ]]></codeSamples>
         </option>
         <option name="rowInserted" type="function" defValue="null" inherited="true">
           <description>A function to call when row is inserted.<![CDATA[<br/>]]>			Function takes first argument item and second argument dataSource.<![CDATA[<br/>]]>			Use item.row to obtain reference to the inserted row.<![CDATA[<br/>]]>			Use item.rowId to get the row ID.<![CDATA[<br/>]]>			Use item.rowIndex to get the row index.<![CDATA[<br/>]]>			Use dataSource to obtain reference to $.ig.DataSource.</description>
           <codeSamples><![CDATA[ 
-                $.ig.TreeHierarchicalDataSource({
-                        rowInserted: function (item, dataSource) {…}    
-                     });
-        ]]></codeSamples>
+				$.ig.DataSource({
+					rowInserted: function (item, dataSource) {…}
+				});
+			 ]]></codeSamples>
         </option>
         <option name="rowUpdated" type="function" defValue="null" inherited="true">
           <description>A function to call when row is updated (edited).<![CDATA[<br/>]]>			Function takes first argument item and second argument dataSource.<![CDATA[<br/>]]>			Use item.rowIndex to get the row index.<![CDATA[<br/>]]>			Use item.newRow to obtain reference to the updated row.<![CDATA[<br/>]]>			Use item.oldRow to obtain reference to the row that was updated.<![CDATA[<br/>]]>			Use dataSource to obtain reference to $.ig.DataSource.</description>
           <codeSamples><![CDATA[ 
-                $.ig.TreeHierarchicalDataSource({
-                        rowUpdated: function (item, dataSource) {…}    
-                     });
-          ]]></codeSamples>
+				$.ig.DataSource({
+					rowUpdated: function (item, dataSource) {…}
+				});
+			 ]]></codeSamples>
         </option>
         <option name="schema" type="object" defValue="null" inherited="true">
           <description>A schema object that defines which fields from the data to bind to.</description>
           <codeSamples><![CDATA[ 
-				var jsonSchema = new $.ig.DataSchema("json", {fields:[ 
-				{name: "ProductID", type: "number"},
-				{name: "Name", type: "string"},
-				{name: "ProductNumber", type: "string"},
-				{name: "Color", type: "string"}, 
-				{name: "StandardCost", type: "string"}],  
-				searchField:"Records" });
-			
-				ds = new $.ig.TreeHierarchicalDataSource({type: "json", dataSource: jsonData, schema: jsonSchema});
-				ds.dataBind();	
-          ]]></codeSamples>
+				var jsonSchema = new $.ig.DataSchema("json", {fields:[
+					{name: "ProductID", type: "number"},
+					{name: "Name", type: "string"},
+					{name: "ProductNumber", type: "string"},
+					{name: "Color", type: "string"},
+					{name: "StandardCost", type: "string"}],
+					searchField:"Records" });
+
+				ds = new $.ig.TreeHierarchicalDataSource({
+					type: "json",
+					dataSource: jsonData,
+					schema: jsonSchema
+				});
+				ds.dataBind();
+			 ]]></codeSamples>
         </option>
         <option name="serializeTransactionLog" type="bool" defValue="true" inherited="true">
           <description>If true, will serialize the transaction log of updated values - if any - whenever commit is performed via a remote request.</description>
           <codeSamples><![CDATA[ 
-                $.ig.TreeHierarchicalDataSource({
-                        serializeTransactionLog: false
-                     });
-          ]]></codeSamples>
+				$.ig.DataSource({
+					serializeTransactionLog: false
+				});
+			 ]]></codeSamples>
         </option>
         <option name="sorting" type="object" defValue="{}" inherited="true">
           <description>Settings related to built-in sorting functionality.</description>
           <codeSamples><![CDATA[ 
-          		$(window).load(function () {
+				$(window).load(function () {
 					ds = new $.ig.TreeHierarchicalDataSource({
-						type: "json", 
-						dataSource: adventureWorks, 
-                        sorting: {
-                            type: "local",
-                            caseSensitive: true
-                        }   
+						type: "json",
+						dataSource: adventureWorks,
+						sorting: {
+							type: "local",
+							caseSensitive: true
+						}
 					});
-					
-					ds.dataBind();			
-				});	
-          ]]></codeSamples>
+
+					ds.dataBind();
+				});
+			 ]]></codeSamples>
           <children>
             <option name="applyToAllData" type="bool" defValue="true">
               <description>If the sorting type is local and applyToAllData is true, sorting will be performed on the whole data source that's present locally, otherwise only on the current dataView. If sorting type is remote, this setting doesn't have any effect.</description>
               <codeSamples><![CDATA[ 
-                jsonDs = new $.ig.TreeHierarchicalDataSource({
-                sorting: { 
-                    type: "local", 
-                    applyToAllData: true
-                }, 
-                dataSource: jsonData 
-            }).dataBind();
-              ]]></codeSamples>
+					jsonDs = new $.ig.TreeHierarchicalDataSource({
+						sorting: {
+							type: "local",
+							applyToAllData: true
+						},
+						dataSource: jsonData
+					}).dataBind();
+				 ]]></codeSamples>
             </option>
             <option name="caseSensitive" type="bool" defValue="false">
               <description>Specifies if sorting will be case sensitive or not. Works only for local sorting.</description>
               <codeSamples><![CDATA[ 
-                        $(window).load(function () {
-					        ds = new $.ig.TreeHierarchicalDataSource({
-						        type: "json", 
-						        dataSource: adventureWorks, 
-                                sorting: {
-                                    type: "local",
-                                    caseSensitive: true
-                                }   
-					        });
-					
-					        ds.dataBind();			
-				        });              
-              ]]></codeSamples>
+					$(window).load(function () {
+						ds = new $.ig.TreeHierarchicalDataSource({
+							type: "json",
+							dataSource: adventureWorks,
+							sorting: {
+								type: "local",
+								caseSensitive: true
+							}
+						});
+
+						ds.dataBind();
+					});
+				 ]]></codeSamples>
             </option>
             <option name="compareFunc" type="object" defValue="null">
               <description>Custom comparison sorting function. Accepts the following arguments: fields, schema, booleand value whether sorting is ascending , convert function(please check option for customConvertFunc) and returns a value 0 indicating that values are equal, 1 indicating that val1 &amp;gt; val2 and -1 indicating that val1 &amp;lt; val2.</description>
               <codeSamples><![CDATA[ 
-                                  var render = function (success, error) {
-		                    if (success) {
-                          var template = "<tr><td>${Name}</td><td>${Price}</td><td>${Rating}</td></tr>",
-                          resultHtml = $.ig.tmpl(template, ds.dataView());
-                          $("#table").html(resultHtml);
-		                    } else {
-			                    alert(error);
-		                    }
-	                    }
+					var render = function (success, error) {
+						if (success) {
+							var template = "<tr><td>${Name}</td><td>${Price}</td><td>${Rating}</td></tr>",
+							resultHtml = $.ig.tmpl(template, ds.dataView());
+							$("#table").html(resultHtml);
+						} else {
+							alert(error);
+						}
+					}
 
-                    var myCompareFunc = function (fields, schema, reverse, convertf) {
-		                    return function (val1, val2) {
-			                    if (val1.Price > val2.Price) {
-				                    return 1;
-			                    }
+					var myCompareFunc = function (fields, schema, reverse, convertf) {
+						return function (val1, val2) {
+							if (val1.Price > val2.Price) {
+								return 1;
+							}
 
-			                    if (val1.Price < val2.Price) {
-				                    return -1;
-			                    }
+							if (val1.Price < val2.Price) {
+								return -1;
+							}
 
-			                    return 0;
-		                    }
-	                    }
+							return 0;
+						}
+					}
 
-                    var ds;
-                    $(window).load(function () {
-	                    var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-	                    ds = new $.ig.TreeHierarchicalDataSource({
-		                    callback: render,
-		                    dataSource: url,
-		                    schema: {
-			                    fields: [{
-				                    name: "Name"
-			                    }, {
-				                    name: "Price"
-			                    }, {
-				                    name: "Rating"
-			                    }],
-			                    searchField: "d"
-		                    },
-		                    responseDataKey: "d",
-		                    responseDataType: "jsonp",
-		                    sorting: {
-			                    type: "local",
-			                    compareFunc: myCompareFunc,
-			                    defaultFields: [{
-				                    fieldName: "Price"
-			                    }]
-		                    }
-	                    });
-	                    ds.dataBind();
-                    });
-              ]]></codeSamples>
+					var ds;
+					$(window).load(function () {
+						var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+						ds = new $.ig.TreeHierarchicalDataSource({
+							callback: render,
+							dataSource: url,
+							schema: {
+								fields: [{
+									name: "Name"
+								}, {
+									name: "Price"
+								}, {
+									name: "Rating"
+								}],
+								searchField: "d"
+							},
+							responseDataKey: "d",
+							responseDataType: "jsonp",
+							sorting: {
+								type: "local",
+								compareFunc: myCompareFunc,
+								defaultFields: [{
+									fieldName: "Price"
+								}]
+							}
+						});
+						ds.dataBind();
+					});
+				 ]]></codeSamples>
             </option>
             <option name="customConvertFunc" type="object" defValue="null">
               <description>Custom data value conversion function(called from sorting function). Accepts a value of the data cell and column key and should return the converted value.</description>
               <codeSamples><![CDATA[ 
-                    var render = function (success, error) {
-		                    if (success) {
-                          var template = "<tr><td>${Name}</td><td>${Price}</td><td>${Rating}</td></tr>",
-                          resultHtml = $.ig.tmpl(template, ds.dataView());
-                          $("#table").html(resultHtml);
-		                    } else {
-			                    alert(error);
-		                    }
-	                    }
+					var render = function (success, error) {
+						if (success) {
+							var template = "<tr><td>${Name}</td><td>${Price}</td><td>${Rating}</td></tr>",
+							resultHtml = $.ig.tmpl(template, ds.dataView());
+							$("#table").html(resultHtml);
+						} else {
+							alert(error);
+						}
+					}
 
-                    var myCompareFunc = function (fields, schema, reverse, convertf) {
-		                    return function (obj1, obj2) {
-			                    a = convertf(obj1);
-			                    b = convertf(obj2);
+					var myCompareFunc = function (fields, schema, reverse, convertf) {
+						return function (obj1, obj2) {
+							a = convertf(obj1);
+							b = convertf(obj2);
 
-			                    if (a > b) {
-				                    return 1;
-			                    }
+							if (a > b) {
+								return 1;
+							}
 
-			                    if (a < b) {
-				                    return -1;
-			                    }
+							if (a < b) {
+								return -1;
+							}
 
-			                    return 0;
-		                    }
-	                    }
+							return 0;
+						}
+					}
 
-                    var myCustomConvertFunc = function (obj) {
-		                    return obj.Price;
-	                    }
+				var myCustomConvertFunc = function (obj) {
+						return obj.Price;
+					}
 
-                    var ds;
-                    $(window).load(function () {
-	                    var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-	                    ds = new $.ig.TreeHierarchicalDataSource({
-		                    callback: render,
-		                    dataSource: url,
-		                    schema: {
-			                    fields: [{
-				                    name: "Name"
-			                    }, {
-				                    name: "Price"
-			                    }, {
-				                    name: "Rating"
-			                    }],
-			                    searchField: "d"
-		                    },
-		                    responseDataKey: "d",
-		                    responseDataType: "jsonp",
-		                    sorting: {
-			                    type: "local",
-			                    compareFunc: myCompareFunc,
-			                    customConvertFunc: myCustomConvertFunc,
-			                    defaultFields: [{
-				                    fieldName: "Price"
-			                    }]
-		                    }
-	                    });
-	                    ds.dataBind();
-                    });
-              ]]></codeSamples>
+					var ds;
+					$(window).load(function () {
+						var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+						ds = new $.ig.TreeHierarchicalDataSource({
+							callback: render,
+							dataSource: url,
+							schema: {
+								fields: [{
+									name: "Name"
+								}, {
+									name: "Price"
+								}, {
+									name: "Rating"
+								}],
+								searchField: "d"
+							},
+							responseDataKey: "d",
+							responseDataType: "jsonp",
+							sorting: {
+								type: "local",
+								compareFunc: myCompareFunc,
+								customConvertFunc: myCustomConvertFunc,
+								defaultFields: [{
+									fieldName: "Price"
+								}]
+							}
+						});
+						ds.dataBind();
+					});
+				 ]]></codeSamples>
             </option>
             <option name="customFunc" type="object" defValue="null">
               <description>Custom sorting function that can point to either a string or a function object. When the function is called, the following arguments are passed: data array, fields (array of field definitions) , direction ("asc" or "desc"). The function should return a sorted data array.</description>
               <codeSamples><![CDATA[ 
-                    var render = function (success, error) {
-		                    if (success) {
-                          var template = "<tr><td>${Name}</td><td>${Price}</td><td>${Rating}</td></tr>",
-                          resultHtml = $.ig.tmpl(template, ds.dataView());
-                          $("#table").html(resultHtml);
-		                    } else {
-			                    alert(error);
-		                    }
-	                    }
+					var render = function (success, error) {
+						if (success) {
+							var template = "<tr><td>${Name}</td><td>${Price}</td><td>${Rating}</td></tr>",
+							resultHtml = $.ig.tmpl(template, ds.dataView());
+							$("#table").html(resultHtml);
+						} else {
+							alert(error);
+						}
+					}
 
-                    var myCustomFunc = function (data, fields, direction) {
-		                    function myCompareFunc(obj1, obj2) {
-			                    if (direction == "desc") {
-				                    return obj2[fields[0].fieldName] - obj1[fields[0].fieldName];
-			                    }
+					var myCustomFunc = function (data, fields, direction) {
+						function myCompareFunc(obj1, obj2) {
+							if (direction == "desc") {
+								return obj2[fields[0].fieldName] - obj1[fields[0].fieldName];
+							}
 
-			                    return obj1[fields[0].fieldName] - obj2[fields[0].fieldName];
-		                    }
-		                    var result = data.sort(myCompareFunc);
-		                    return result;
-	                    }
+							return obj1[fields[0].fieldName] - obj2[fields[0].fieldName];
+						}
+						var result = data.sort(myCompareFunc);
+						return result;
+					}
 
-                    var ds;
-                    $(window).load(function () {
-	                    var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-	                    ds = new $.ig.TreeHierarchicalDataSource({
-		                    callback: render,
-		                    dataSource: url,
-		                    schema: {
-			                    fields: [{
-				                    name: "Name"
-			                    }, {
-				                    name: "Price"
-			                    }, {
-				                    name: "Rating"
-			                    }],
-			                    searchField: "d"
-		                    },
-		                    responseDataKey: "d",
-		                    responseDataType: "jsonp",
-		                    sorting: {
-			                    type: "local",
-			                    customFunc: myCustomFunc,
-			                    defaultFields: [{
-				                    fieldName: "Price"
-			                    }],
-			                    defaultDirection: "desc"
-		                    }
-	                    });
-	                    ds.dataBind();
-                    });
-              ]]></codeSamples>
+					var ds;
+					$(window).load(function () {
+						var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+						ds = new $.ig.TreeHierarchicalDataSource({
+							callback: render,
+							dataSource: url,
+							schema: {
+								fields: [{
+									name: "Name"
+								}, {
+									name: "Price"
+								}, {
+									name: "Rating"
+								}],
+								searchField: "d"
+							},
+							responseDataKey: "d",
+							responseDataType: "jsonp",
+							sorting: {
+								type: "local",
+								customFunc: myCustomFunc,
+								defaultFields: [{
+									fieldName: "Price"
+								}],
+								defaultDirection: "desc"
+							}
+						});
+						ds.dataBind();
+					});
+				 ]]></codeSamples>
             </option>
             <option name="defaultDirection" type="enumeration" defValue="none">
               <choices>
@@ -1232,150 +1251,150 @@
               </choices>
               <description>Sorting direction.</description>
               <codeSamples><![CDATA[ 
-            jsonDs = new $.ig.TreeHierarchicalDataSource({
-                sorting: { 
-                    type: "local", 
-                    defaultDirection: "asc" 
-                }, 
-                dataSource: jsonData 
-            }).dataBind();
-              ]]></codeSamples>
+					jsonDs = new $.ig.TreeHierarchicalDataSource({
+						sorting: {
+							type: "local",
+							defaultDirection: "asc"
+						},
+						dataSource: jsonData
+					}).dataBind();
+				 ]]></codeSamples>
             </option>
             <option name="defaultFields" type="array" elementType="object" defValue="[]">
               <description>When defaultDirection is different than "none", and defaultFields is specified, data will be initially sorted accordingly, directly after dataBind().</description>
               <codeSamples><![CDATA[ 
-	                var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-	                var ds = new $.ig.TreeHierarchicalDataSource({
-		                callback: render,
-		                dataSource: url,
-		                schema: {
-			                fields: [{
-				                name: "Name"
-			                }, {
-				                name: "Price"
-			                }, {
-				                name: "Rating"
-			                }],
-			                searchField: "d"
-		                },
-		                responseDataKey: "d",
-		                responseDataType: "jsonp",
-		                sorting: {
-			                type: "local",
-			                defaultFields: [{
-				                fieldName: "Price"
-			                }]
-		                }
-	                });
-              ]]></codeSamples>
+					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+					var ds = new $.ig.TreeHierarchicalDataSource({
+						callback: render,
+						dataSource: url,
+						schema: {
+							fields: [{
+								name: "Name"
+							}, {
+								name: "Price"
+							}, {
+								name: "Rating"
+							}],
+							searchField: "d"
+						},
+						responseDataKey: "d",
+						responseDataType: "jsonp",
+						sorting: {
+							type: "local",
+							defaultFields: [{
+							fieldName: "Price"
+							}]
+						}
+					});
+				 ]]></codeSamples>
             </option>
             <option name="expressions" type="array" elementType="object" defValue="[]">
               <description>A list of sorting expressions , consisting of the following keys (and their respective values): fieldName, direction and compareFunc (optional).</description>
               <codeSamples><![CDATA[ 
-			ds = new $.ig.TreeHierarchicalDataSource({
-                callback: render, 
-                dataSource: url, 
-			    localSchemaTransform: false, 
-                responseDataKey: "d",			
-			    sorting: {
-                    expressions:[
-                        {
-                            fieldName:"Rating", 
-                            dir:"asc"}, 
-                        {
-                            fieldName:"Price", dir:"asc"
-                        }
-                    ]},
-			});
-			
-			ds.dataBind();
-              ]]></codeSamples>
+					ds = new $.ig.TreeHierarchicalDataSource({
+						callback: render,
+						dataSource: url,
+						localSchemaTransform: false,
+						responseDataKey: "d",
+						sorting: {
+							expressions:[
+								{
+									fieldName:"Rating",
+									dir:"asc"
+								},
+								{
+									fieldName:"Price", dir:"asc"
+								}
+							]
+						}
+					});
+				 ]]></codeSamples>
             </option>
             <option name="exprString" type="string" defValue="">
               <description>Takes precedence over experssions, an "SQL-like" encoded expressions string  : see sort(). Example col2 &amp;gt; 100 ORDER BY asc.</description>
               <codeSamples><![CDATA[ 
-            function sortRemote() {			
-			    ds.settings.sorting.type = "remote";
-			
-			    // remote sort
-			    ds.settings.sorting.exprString = "GNP " + dir;
-			    ds.dataBind();			
-		    }
-              ]]></codeSamples>
+					function sortRemote() {
+						ds.settings.sorting.type = "remote";
+
+						// remote sort
+						ds.settings.sorting.exprString = "GNP " + dir;
+						ds.dataBind();
+					}
+				 ]]></codeSamples>
             </option>
             <option name="sortUrlAscValueKey" type="string" defValue="null">
               <description>URL param value for ascending type of sorting. Default is null and uses OData conventions.</description>
               <codeSamples><![CDATA[ 
-	                var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-	                var ds = new $.ig.TreeHierarchicalDataSource({
-		                callback: render,
-		                dataSource: url,
-		                schema: {
-			                fields: [{
-				                name: "Name"
-			                }, {
-				                name: "Price"
-			                }, {
-				                name: "Rating"
-			                }],
-			                searchField: "d"
-		                },
-		                responseDataKey: "d",
-		                responseDataType: "jsonp",
-		                sorting: {
-			                type: "local",
-			                sortUrlAscValueKey: "mySortUrlAscValueKey"
-		                }
-	                });
-              ]]></codeSamples>
+					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+					var ds = new $.ig.TreeHierarchicalDataSource({
+						callback: render,
+						dataSource: url,
+						schema: {
+							fields: [{
+								name: "Name"
+							}, {
+								name: "Price"
+							}, {
+								name: "Rating"
+							}],
+							searchField: "d"
+						},
+						responseDataKey: "d",
+						responseDataType: "jsonp",
+						sorting: {
+							type: "local",
+							sortUrlAscValueKey: "mySortUrlAscValueKey"
+						}
+					});
+				 ]]></codeSamples>
             </option>
             <option name="sortUrlDescValueKey" type="string" defValue="null">
               <description>URL param value for descending type of sorting. Default is null and uses OData conventions.</description>
               <codeSamples><![CDATA[ 
-	                var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-	                var ds = new $.ig.TreeHierarchicalDataSource({
-		                callback: render, 
-		                dataSource: url,
-		                schema: {
-			                fields: [
-				                {name: "Name"}, 
-				                {name: "Price"}, 
-				                {name: "Rating"}
-			                ], 
-			                searchField: "d"
-		                },
-		                responseDataKey: "d", 
-		                responseDataType: "jsonp",
-		                sorting: {
-			                type: "local",
-			                sortUrlDescValueKey: "mySortUrlDescValueKey"
-		                }  
-	                });
-              ]]></codeSamples>
+					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+					var ds = new $.ig.TreeHierarchicalDataSource({
+						callback: render,
+						dataSource: url,
+						schema: {
+							fields: [
+								{name: "Name"},
+								{name: "Price"},
+								{name: "Rating"}
+							],
+							searchField: "d"
+						},
+						responseDataKey: "d",
+						responseDataType: "jsonp",
+						sorting: {
+							type: "local",
+							sortUrlDescValueKey: "mySortUrlDescValueKey"
+						}
+					});
+				 ]]></codeSamples>
             </option>
             <option name="sortUrlKey" type="string" defValue="null">
               <description>URL param name which specifies how sorting expressions will be encoded in the URL. Default is null and uses OData conventions.</description>
               <codeSamples><![CDATA[ 
-	                var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-	                var ds = new $.ig.TreeHierarchicalDataSource({
-		                callback: render, 
-		                dataSource: url,
-		                schema: {
-			                fields: [
-				                {name: "Name"}, 
-				                {name: "Price"}, 
-				                {name: "Rating"}
-			                ], 
-			                searchField: "d"
-		                },
-		                responseDataKey: "d", 
-		                responseDataType: "jsonp",
-		                sorting: {
-			                type: "local",
-			                sortUrlKey: "mySortUrlKey"
-		                }  
-	                });
-              ]]></codeSamples>
+					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+					var ds = new $.ig.TreeHierarchicalDataSource({
+						callback: render,
+						dataSource: url,
+						schema: {
+							fields: [
+								{name: "Name"},
+								{name: "Price"},
+								{name: "Rating"}
+							],
+							searchField: "d"
+						},
+						responseDataKey: "d",
+						responseDataType: "jsonp",
+						sorting: {
+							type: "local",
+							sortUrlKey: "mySortUrlKey"
+						}
+					});
+				 ]]></codeSamples>
             </option>
             <option name="type" type="enumeration" defValue="remote">
               <choices>
@@ -1390,116 +1409,114 @@
               </choices>
               <description>Specifies whether sorting will be applied locally or remotely (via a remote request).</description>
               <codeSamples><![CDATA[ 
-                        $(window).load(function () {
-					        ds = new $.ig.TreeHierarchicalDataSource({
-						        type: "json", 
-						        dataSource: adventureWorks, 
-                                sorting: {
-                                    type: "local",
-                                    caseSensitive: true
-                                }   
-					        });
-					
-					        ds.dataBind();			
-				        });	
-              ]]></codeSamples>
+					$(window).load(function () {
+						ds = new $.ig.TreeHierarchicalDataSource({
+							type: "json",
+							dataSource: adventureWorks,
+							sorting: {
+								type: "local",
+								caseSensitive: true
+							}
+						});
+						ds.dataBind();
+					});
+				 ]]></codeSamples>
             </option>
           </children>
         </option>
         <option name="summaries" type="object" defValue="{}" inherited="true">
           <description>Settings related to built-in summaries functionality.</description>
           <codeSamples><![CDATA[ 
-                var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-	            var ds = new $.ig.TreeHierarchicalDataSource({
-		            callback: render,
-		            dataSource: url,
-		            schema: {
-			            fields: [{
-				            name: "Name"
-			            }, {
-				            name: "Price"
-			            }, {
-				            name: "Rating"
-			            }],
-			            searchField: "d"
-		            },
-		            responseDataKey: "d",
-		            responseDataType: "jsonp",
-		            summaries: {
-			            type: "remote",
-			            columnSettings: [{
-				            columnKey: "Price",
-				            allowSummaries: false,
-				            summaryOperands: [{
-					            type: "count",
-					            active: true,
-					            order: 0
-				            }]
-			            }],
-			            summariesResponseKey: "d"
-		            }
-	            });
-          ]]></codeSamples>
+				var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+				var ds = new $.ig.TreeHierarchicalDataSource({
+					callback: render,
+					dataSource: url,
+					schema: {
+						fields: [{
+							name: "Name"
+						}, {
+							name: "Price"
+						}, {
+							name: "Rating"
+						}],
+						searchField: "d"
+					},
+					responseDataKey: "d",
+					responseDataType: "jsonp",
+					summaries: {
+						type: "remote",
+						columnSettings: [{
+							columnKey: "Price",
+							allowSummaries: false,
+							summaryOperands: [{
+								type: "count",
+								active: true,
+								order: 0
+							}]
+						}],
+						summariesResponseKey: "d"
+					}
+				});
+			 ]]></codeSamples>
           <children>
             <option name="columnSettings" type="array" elementType="object" defValue="[]">
               <description>A list of column settings that specifies custom summaries options per column basis.</description>
               <codeSamples><![CDATA[ 
-                    var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-                    var ds = new $.ig.TreeHierarchicalDataSource({
-	                    callback: render,
-	                    dataSource: url,
-	                    schema: {
-		                    fields: [{
-			                    name: "Name"
-		                    }, {
-			                    name: "Price"
-		                    }, {
-			                    name: "Rating"
-		                    }],
-		                    searchField: "d"
-	                    },
-	                    responseDataKey: "d",
-	                    responseDataType: "jsonp",
-	                    summaries: {
-		                    columnSettings: [{
-			                    columnKey: "Price",
-			                    allowSummaries: false,
-			                    summaryOperands: [{
-				                    type: "count",
-				                    active: true,
-				                    order: 0
-			                    }]
-		                    }]
-	                    }
+					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+					var ds = new $.ig.TreeHierarchicalDataSource({
+						callback: render,
+						dataSource: url,
+						schema: {
+							fields: [{
+								name: "Name"
+							}, {
+								name: "Price"
+							}, {
+								name: "Rating"
+							}],
+							searchField: "d"
+						},
+						responseDataKey: "d",
+						responseDataType: "jsonp",
+						summaries: {
+							columnSettings: [{
+								columnKey: "Price",
+								allowSummaries: false,
+								summaryOperands: [{
+									type: "count",
+									active: true,
+									order: 0
+								}]
+							}]
+						}
 
-                    });
-              ]]></codeSamples>
+					});
+				 ]]></codeSamples>
             </option>
             <option name="summariesResponseKey" type="string" defValue="summaries">
               <description>Key for retrieving data from the summaries response - used only when summaries are remote.</description>
               <codeSamples><![CDATA[ 
-                    var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-                    var ds = new $.ig.TreeHierarchicalDataSource({
-	                    callback: render,
-	                    dataSource: url,
-	                    schema: {
-		                    fields: [{
-			                    name: "Name"
-		                    }, {
-			                    name: "Price"
-		                    }, {
-			                    name: "Rating"
-		                    }],
-		                    searchField: "d"
-	                    },
-	                    responseDataKey: "d",
-	                    responseDataType: "jsonp",
-	                    summaries: {
-		                    summariesResponseKey: "d"
-	                    }
-
-                    });
-              ]]></codeSamples>
+					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+					var ds = new $.ig.TreeHierarchicalDataSource({
+						callback: render,
+						dataSource: url,
+						schema: {
+							fields: [{
+								name: "Name"
+							}, {
+								name: "Price"
+							}, {
+								name: "Rating"
+							}],
+							searchField: "d"
+						},
+						responseDataKey: "d",
+						responseDataType: "jsonp",
+						summaries: {
+							summariesResponseKey: "d"
+						}
+					});
+				 ]]></codeSamples>
             </option>
             <option name="summaryExecution" type="enumeration" defValue="afterfilteringandpaging">
               <choices>
@@ -1518,53 +1535,52 @@
               </choices>
               <description>Determines when the summary values are calculated.</description>
               <codeSamples><![CDATA[ 
-                    var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-                    var ds = new $.ig.TreeHierarchicalDataSource({
-	                    callback: render,
-	                    dataSource: url,
-	                    schema: {
-		                    fields: [{
-			                    name: "Name"
-		                    }, {
-			                    name: "Price"
-		                    }, {
-			                    name: "Rating"
-		                    }],
-		                    searchField: "d"
-	                    },
-	                    responseDataKey: "d",
-	                    responseDataType: "jsonp",
-	                    summaries: {
-		                    summaryExecution: "priortofilteringandpaging"
-	                    }
-
-                    });
-              ]]></codeSamples>
+					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+					var ds = new $.ig.TreeHierarchicalDataSource({
+						callback: render,
+						dataSource: url,
+						schema: {
+							fields: [{
+								name: "Name"
+							}, {
+								name: "Price"
+							}, {
+								name: "Rating"
+							}],
+							searchField: "d"
+						},
+						responseDataKey: "d",
+						responseDataType: "jsonp",
+						summaries: {
+							summaryExecution: "priortofilteringandpaging"
+						}
+					});
+				 ]]></codeSamples>
             </option>
             <option name="summaryExprUrlKey" type="string" defValue="summaries">
               <description>Url key for retrieving data from response - used only when summaries are remote.</description>
               <codeSamples><![CDATA[ 
-                    var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-                    var ds = new $.ig.TreeHierarchicalDataSource({
-	                    callback: render,
-	                    dataSource: url,
-	                    schema: {
-		                    fields: [{
-			                    name: "Name"
-		                    }, {
-			                    name: "Price"
-		                    }, {
-			                    name: "Rating"
-		                    }],
-		                    searchField: "d"
-	                    },
-	                    responseDataKey: "d",
-	                    responseDataType: "jsonp",
-	                    summaries: {
-		                    summaryExprUrlKey: "mySummaries"
-	                    }
-                    });
-              ]]></codeSamples>
+					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+					var ds = new $.ig.TreeHierarchicalDataSource({
+						callback: render,
+						dataSource: url,
+						schema: {
+							fields: [{
+								name: "Name"
+							}, {
+								name: "Price"
+							}, {
+								name: "Rating"
+							}],
+							searchField: "d"
+						},
+						responseDataKey: "d",
+						responseDataType: "jsonp",
+						summaries: {
+							summaryExprUrlKey: "mySummaries"
+						}
+					});
+				 ]]></codeSamples>
             </option>
             <option name="type" type="enumeration" defValue="remote">
               <choices>
@@ -1577,27 +1593,27 @@
               </choices>
               <description>Specifies whether summaries will be applied locally or remotely (via a remote request).</description>
               <codeSamples><![CDATA[ 
-              	    var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-	                var ds = new $.ig.TreeHierarchicalDataSource({
-		                callback: render,
-		                dataSource: url,
-		                schema: {
-			                fields: [{
-				                name: "Name"
-			                }, {
-				                name: "Price"
-			                }, {
-				                name: "Rating"
-			                }],
-			                searchField: "d"
-		                },
-		                responseDataKey: "d",
-		                responseDataType: "jsonp",
-		                summaries: {
-			                type: "remote"
-		                }
-	                });
-              ]]></codeSamples>
+					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+					var ds = new $.ig.TreeHierarchicalDataSource({
+						callback: render,
+						dataSource: url,
+						schema: {
+							fields: [{
+								name: "Name"
+							}, {
+								name: "Price"
+							}, {
+								name: "Rating"
+							}],
+							searchField: "d"
+						},
+						responseDataKey: "d",
+						responseDataType: "jsonp",
+						summaries: {
+							type: "remote"
+						}
+					});
+				 ]]></codeSamples>
             </option>
           </children>
         </option>
@@ -1763,7 +1779,14 @@
             </option>
             <option name="initialFlatDataView" type="bool" defValue="false">
               <description>If set to TRUE it is expected that the source of data is normalized and transformed(has set dataLevel and expansion state). The source of data is used as flatDataView. Usually used when the paging is remote and paging mode is allLevels, or features are remote(and the processing of the returned result should be made on the server).</description>
-              <codeSamples><![CDATA[  ]]></codeSamples>
+              <codeSamples><![CDATA[ 
+				var ds = new $.ig.TreeHierarchicalDataSource({
+								dataSource: products,
+								treeDS: {
+									initialFlatDataView: true
+								}
+							});
+				 ]]></codeSamples>
             </option>
             <option name="paging" type="object" defValue="{}">
               <description>Configure datasource paging settings.</description>
@@ -1796,7 +1819,22 @@
                     </choice>
                   </choices>
                   <description>When data flows to the next page there are a couple of different modes that can help communicate the context of a leaf level row. When mode option is 'rootLevelOnly' then the context row always shows the value of the contextRowRootText option.</description>
-                  <codeSamples><![CDATA[  ]]></codeSamples>
+                  <codeSamples><![CDATA[ 
+					var ds = new $.ig.TreeHierarchicalDataSource({
+								dataSource: products,
+								paging: {
+									enabled : true,
+									pageSize:10,
+									type: "local",
+									contextRowMode: "breadcrumb"
+								},
+								treeDS: {
+									paging: {
+									  mode: "allLevels"
+									}
+								}
+							});
+					 ]]></codeSamples>
                 </option>
                 <option name="mode" type="enumeration" defValue="rootLevelOnly">
                   <choices>
@@ -1825,7 +1863,14 @@
             </option>
             <option name="persistExpansionStates" type="bool" defValue="false">
               <description>If true save expansion states in internal list and send it to the server. Applying to one of the main constraint of the REST architecture  Stateless Interactions - client specific data(like expansion states) should NOT be stored on the server.</description>
-              <codeSamples><![CDATA[  ]]></codeSamples>
+              <codeSamples><![CDATA[ 
+				var ds = new $.ig.TreeHierarchicalDataSource({
+								dataSource: products,
+								treeDS: {
+									persistExpansionStates: true
+								}
+							});
+				 ]]></codeSamples>
             </option>
             <option name="propertyDataLevel" type="string" defValue="__ig_options.dataLevel">
               <description>The name of the property that keeps track of the level in the hierarchy.Defaults to __ig_options.dataLevel.</description>
@@ -1979,125 +2024,125 @@
           </choices>
           <description>Type of the data source.</description>
           <codeSamples><![CDATA[ 
-				$(window).load(function () {			
-					var url = "http://odata.netflix.com/Catalog/Titles?$format=json&$callback=?"; 
+				$(window).load(function () {
+					var url = "http://odata.netflix.com/Catalog/Titles?$format=json&$callback=?";
 					ds = new $.ig.TreeHierarchicalDataSource({
-						type: "remoteUrl", 
-						callback: render, 
-						dataSource: url, 
-						schema: oDataSchema, 
-						responseDataKey : "d.results", 
-						responseDataType: "jsonp", 
+						type: "remoteUrl",
+						callback: render,
+						dataSource: url,
+						schema: oDataSchema,
+						responseDataKey : "d.results",
+						responseDataType: "jsonp",
 					});
-					ds.dataBind();			
+					ds.dataBind();
 				});
-          ]]></codeSamples>
+			 ]]></codeSamples>
         </option>
         <option name="updateUrl" type="string" defValue="null" inherited="true">
           <description>Specifies an update remote URL, to which an AJAX request will be made as soon as saveChages() is called.</description>
           <codeSamples><![CDATA[ 
-	            var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-	            var ds = new $.ig.TreeHierarchicalDataSource({
-		            callback: render,
-		            dataSource: url,
-		            schema: {
-			            fields: [{
-				            name: "Name"
-			            }, {
-				            name: "Price"
-			            }, {
-				            name: "Rating"
-			            }],
-			            searchField: "d"
-		            },
-		            responseDataKey: "d",
-		            responseDataType: "jsonp",
-		            updateUrl: "http://example.com/myUpdateUrl/"
+				var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+				var ds = new $.ig.TreeHierarchicalDataSource({
+					callback: render,
+					dataSource: url,
+					schema: {
+						fields: [{
+							name: "Name"
+						}, {
+							name: "Price"
+						}, {
+							name: "Rating"
+						}],
+						searchField: "d"
+					},
+					responseDataKey: "d",
+					responseDataType: "jsonp",
+					updateUrl: "http://example.com/myUpdateUrl/"
 
-	            });
-          ]]></codeSamples>
+				});
+			 ]]></codeSamples>
         </option>
         <option name="urlParamsEncoded" type="object" defValue="null" inherited="true">
           <description>Event that is fired after URL parameters are encoded (When a remote request is done). Can point to a function name or the function object itself.</description>
           <codeSamples><![CDATA[ 
-                var render = function (success, error) {
-		                if (success) {
-                      var template = "<tr><td>${Name}</td><td>${Price}</td><td>${Rating}</td></tr>",
-                      resultHtml = $.ig.tmpl(template, ds.dataView());
-                      $("#table").html(resultHtml);
-		                } else {
-			                alert(error);
-		                }
-	                }
+				var render = function (success, error) {
+					if (success) {
+						var template = "<tr><td>${Name}</td><td>${Price}</td><td>${Rating}</td></tr>",
+						resultHtml = $.ig.tmpl(template, ds.dataView());
+						$("#table").html(resultHtml);
+					} else {
+						alert(error);
+					}
+				}
 
-                var myUrlParamsEncoded = function (item, params) {
-		                alert("myUrlParamsEncoded");
-	                }
+				var myUrlParamsEncoded = function (item, params) {
+					alert("myUrlParamsEncoded");
+				}
 
-                var ds;
-                $(window).load(function () {
-	                var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-	                ds = new $.ig.TreeHierarchicalDataSource({
-		                callback: render,
-		                dataSource: url,
-		                schema: {
-			                fields: [{
-				                name: "Name"
-			                }, {
-				                name: "Price"
-			                }, {
-				                name: "Rating"
-			                }],
-			                searchField: "d"
-		                },
-		                responseDataKey: "d",
-		                responseDataType: "jsonp",
-		                urlParamsEncoded: myUrlParamsEncoded
-	                });
-	                ds.dataBind();
-                });
-          ]]></codeSamples>
+				var ds;
+				$(window).load(function () {
+					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+					ds = new $.ig.TreeHierarchicalDataSource({
+						callback: render,
+						dataSource: url,
+						schema: {
+							fields: [{
+								name: "Name"
+							}, {
+								name: "Price"
+							}, {
+								name: "Rating"
+							}],
+							searchField: "d"
+						},
+						responseDataKey: "d",
+						responseDataType: "jsonp",
+						urlParamsEncoded: myUrlParamsEncoded
+					});
+					ds.dataBind();
+				});
+			 ]]></codeSamples>
         </option>
         <option name="urlParamsEncoding" type="object" defValue="null" inherited="true">
           <description>Event that is fired before URL parameters are encoded. Can point to a function name or the function object itself.</description>
           <codeSamples><![CDATA[ 
-                var render = function (success, error) {
-		                if (success) {
-                      var template = "<tr><td>${Name}</td><td>${Price}</td><td>${Rating}</td></tr>",
-                      resultHtml = $.ig.tmpl(template, ds.dataView());
-                      $("#table").html(resultHtml);
-		                } else {
-			                alert(error);
-		                }
-	                }
+				var render = function (success, error) {
+					if (success) {
+						var template = "<tr><td>${Name}</td><td>${Price}</td><td>${Rating}</td></tr>",
+						resultHtml = $.ig.tmpl(template, ds.dataView());
+						$("#table").html(resultHtml);
+					} else {
+						alert(error);
+					}
+				}
 
-                var myUrlParamsEncoding = function (item, params) {
-		                alert("myUrlParamsEncoding");
-	                }
+				var myUrlParamsEncoding = function (item, params) {
+					alert("myUrlParamsEncoding");
+				}
 
-                var ds;
-                $(window).load(function () {
-	                var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-	                ds = new $.ig.TreeHierarchicalDataSource({
-		                callback: render,
-		                dataSource: url,
-		                schema: {
-			                fields: [{
-				                name: "Name"
-			                }, {
-				                name: "Price"
-			                }, {
-				                name: "Rating"
-			                }],
-			                searchField: "d"
-		                },
-		                responseDataKey: "d",
-		                responseDataType: "jsonp",
-		                urlParamsEncoding: myUrlParamsEncoding
-	                });
-	                ds.dataBind();
-                });
-          ]]></codeSamples>
+				var ds;
+				$(window).load(function () {
+					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+					ds = new $.ig.TreeHierarchicalDataSource({
+						callback: render,
+						dataSource: url,
+						schema: {
+							fields: [{
+								name: "Name"
+							}, {
+								name: "Price"
+							}, {
+								name: "Rating"
+							}],
+							searchField: "d"
+						},
+						responseDataKey: "d",
+						responseDataType: "jsonp",
+						urlParamsEncoding: myUrlParamsEncoding
+					});
+					ds.dataBind();
+				});
+			 ]]></codeSamples>
         </option>
       </children>
     </option>
@@ -2129,19 +2174,39 @@
     <method name="addRow" inherited="true">
       <description>Adds a new row to the data source. Creates a transaction that can be committed / rolled back.</description>
       <codeSamples><![CDATA[ 
-        var ds = new $.ig.TreeHierarchicalDataSource({
-            dataSource: products,
-            primaryKey: "ID",
-            treeDS: {
-                childDataKey: "Products"
-            }
-        });
-        ds.addRow(123, {
-            ID: 123,
-            Name: "CD Player",
-            Price: "40"
-        }, true);
-      ]]></codeSamples>
+				var ds;
+
+				var render = function (success, error) {
+					if (success) {
+					ds.addRow(123, {Name : "CD Player", Price : "40", Rating : "4"}, true);
+						var template = "<tr><td>${Name}</td><td>${Price}</td><td>${Rating}</td></tr>",
+						resultHtml = $.ig.tmpl(template, ds.dataView());
+						$("#table").html(resultHtml);
+					} else {
+						alert(error);
+					}
+				}
+
+				$(window).load(function () {
+					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+					ds = new $.ig.TreeHierarchicalDataSource({
+						callback: render,
+						dataSource: url,
+						schema: {
+							fields: [
+								{name: "Name"},
+								{name: "Price"},
+								{name: "Rating"}
+							],
+							searchField: "d"
+						},
+						responseDataKey: "d",
+						responseDataType: "jsonp"
+					});
+					ds.dataBind();
+
+				});
+			 ]]></codeSamples>
       <param name="rowId" type="object" optional="false">			the record key - primaryKey (string) or index (number).</param>
       <param name="rowObject" type="object" optional="false">			the new record data.</param>
       <param name="autoCommit" type="bool" optional="false">			if autoCommit is true, the datasource will be updated automatically and the transaction is still stored in the accumulated transaction log.</param>
@@ -2150,30 +2215,86 @@
     <method name="allTransactions" inherited="true">
       <description>Returns a list of all transaction objects that are either pending, or have been committed in the data source.</description>
       <codeSamples><![CDATA[ 
-        var ds = new $.ig.TreeHierarchicalDataSource({
-            dataSource: products,
-            treeDS: {
-                childDataKey: "Products"
-            }
-        });
-        ds.dataBind();
-        ds.allTransactions();
-      ]]></codeSamples>
-      <returns returnType="array">			.</returns>
+				var ds;
+
+				var render = function (success, error) {
+					if (success) {
+						ds.addRow(123, {
+							Name: "CD Player",
+							Price: "40",
+							Rating: "4"
+						}, true);
+						var template = "<tr><td>${Name}</td><td>${Price}</td><td>${Rating}</td></tr>",
+						resultHtml = $.ig.tmpl(template, ds.dataView());
+						console.log(ds.allTransactions());
+						$("#table").html(resultHtml);
+					} else {
+						alert(error);
+					}
+				}
+
+				$(window).load(function () {
+					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+					ds = new $.ig.TreeHierarchicalDataSource({
+						callback: render,
+						dataSource: url,
+						schema: {
+							fields: [{
+								name: "Name"
+							}, {
+								name: "Price"
+							}, {
+								name: "Rating"
+							}],
+							searchField: "d"
+						},
+						responseDataKey: "d",
+						responseDataType: "jsonp"
+					});
+					ds.dataBind();
+
+				});
+			 ]]></codeSamples>
+      <returns returnType="array">.</returns>
     </method>
     <method name="analyzeDataSource" inherited="true">
       <description>Analyzes the dataSource setting to automatically determine the type of the data source. Returns the data source type. See settings.type.</description>
       <codeSamples><![CDATA[ 
-        var ds = new $.ig.TreeHierarchicalDataSource({
-            dataSource: products,
-            treeDS: {
-                childDataKey: "Products"
-            }
-        });
+				var ds;
 
-        ds.analyzeDataSource();
-      ]]></codeSamples>
-      <returns returnType="string">			.</returns>
+				var render = function (success, error) {
+					if (success) {
+					console.log(ds.analyzeDataSource());
+						var template = "<tr><td>${Name}</td><td>${Price}</td><td>${Rating}</td></tr>",
+						resultHtml = $.ig.tmpl(template, ds.dataView());
+						$("#table").html(resultHtml);
+					} else {
+						alert(error);
+					}
+				}
+
+				$(window).load(function () {
+				var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+				ds = new $.ig.TreeHierarchicalDataSource({
+					callback: render,
+					dataSource: url,
+					schema: {
+						fields: [{
+							name: "Name"
+						}, {
+							name: "Price"
+						}, {
+							name: "Rating"
+						}],
+						searchField: "d"
+					},
+					responseDataKey: "d",
+					responseDataType: "jsonp"
+					});
+					ds.dataBind();
+				});
+			 ]]></codeSamples>
+      <returns returnType="string">.</returns>
     </method>
     <method name="clearLocalFilter">
       <description>This clears local filtering applied to the data view by resetting it to the original data and applying any paging.</description>
@@ -2195,15 +2316,8 @@
     <method name="clearLocalSorting" inherited="true">
       <description>This clears local sorting applied to the data view by resetting it to the original data and applying any paging.</description>
       <codeSamples><![CDATA[ 
-        var ds = new $.ig.TreeHierarchicalDataSource({
-            dataSource: products,
-            treeDS: {
-                childDataKey: "Products"
-            }
-        });
-
-        ds.clearLocalSorting();
-      ]]></codeSamples>
+				ds.clearLocalSorting();
+			 ]]></codeSamples>
     </method>
     <method name="clearMatchFiltering">
       <description>Clears __matchFiltering property from the data record objects in the filtered data source. The __matchFiltering property determines whether a record matches the specified filtering condition.</description>
@@ -2226,33 +2340,78 @@
     <method name="commit" inherited="true">
       <description>Update the data source with every transaction from the log.</description>
       <codeSamples><![CDATA[ 
-        var ds = new $.ig.TreeHierarchicalDataSource({
-            dataSource: products,
-            treeDS: {
-                childDataKey: "Products"
-            }
-        });
+				var ds;
 
-        ds.commit();
-      ]]></codeSamples>
+				var render = function (success, error) {
+					if (success) {
+						ds.addRow(123, {
+							Name: "CD Player",
+							Price: "40",
+							Rating: "4"
+						});
+						ds.commit();
+
+							var template = "<tr><td>${Name}</td><td>${Price}</td><td>${Rating}</td></tr>",
+							resultHtml = $.ig.tmpl(template, ds.dataView());
+							$("#table").html(resultHtml);
+
+					} else {
+						alert(error);
+					}
+				}
+
+				$(window).load(function () {
+					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+					ds = new $.ig.TreeHierarchicalDataSource({
+						callback: render,
+						dataSource: url,
+						schema: {
+							fields: [{
+								name: "Name"
+							}, {
+								name: "Price"
+							}, {
+								name: "Rating"
+							}],
+							searchField: "d"
+						},
+						responseDataKey: "d",
+						responseDataType: "jsonp"
+					});
+
+					ds.dataBind();
+				});
+			 ]]></codeSamples>
       <param name="id" type="number" optional="true">			Id of the transaction to commit. If no id is specified, will commit all transactions to the data source.</param>
     </method>
     <method name="data" inherited="true">
       <description>Returns all of the bound data, without taking into account local paging, sorting, filtering, etc.</description>
       <codeSamples><![CDATA[ 
-        var ds = new $.ig.TreeHierarchicalDataSource({
-            dataSource: products,
-            treeDS: {
-                childDataKey: "Products"
-            }
-        });
-            ds.dataBind();
-    var data = ds.data();
-      ]]></codeSamples>
-      <returns returnType="object">			.</returns>
+				var ds;
+				var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+				ds = new $.ig.TreeHierarchicalDataSource({
+					callback: render,
+					dataSource: url,
+					schema: {
+						fields: [{
+							name: "Name"
+						}, {
+							name: "Price"
+						}, {
+							name: "Rating"
+						}],
+						searchField: "d"
+					},
+					responseDataKey: "d",
+					responseDataType: "jsonp"
+				});
+
+				var data = ds.data();
+			 ]]></codeSamples>
+      <returns returnType="object">.</returns>
     </method>
     <method name="dataBind">
-      <description>Data binds to the current data source  data source<![CDATA[<br/>]]>databinding works using the following workflow:<![CDATA[<br/>]]>1. fire the databinding event<![CDATA[<br/>]]>2. based on the data source type (see analyzeDataSource()), do the following:<![CDATA[<br/>]]>3. if type is HtmlTable, parse the table and set the data and dataView respectively.<![CDATA[<br/>]]>if the type is Function, call it, apply Paging/Filtering/Sorting, and set this._dataView . If the developer wants to do his own paging, filtering or sorting<![CDATA[<br/>]]>in that case, then he should handle the PageIndexChanging and/or DataFiltering, and/or ColumnSorting client-side events, and cancel them.<![CDATA[<br/>]]>if no paging/sorting/filtering are enabled, use just this._data to save space<![CDATA[<br/>]]>if the data source is of type RemoteUrl, use jQuery's $.ajax API to trigger a remote request to the service. Use the param() API to encode the URL<![CDATA[<br/>]]>if the data source is invalid, throw an exception<![CDATA[<br/>]]>if the analyzed runtime data source type , that is, the result of analyzeDataSource(), is Unknown, check if<![CDATA[<br/>]]>the value of settings.type is set to XML or JSON. If string, eval for JSON, and parse for the XML to build the object ree<![CDATA[<br/>]]>4. now normalize/transform the data, if a schema is supplied. This inplies any additional data type  conversion<![CDATA[<br/>]]>5. next, if OpType is Local, apply paging, sorting, and/or filtering to the data, and store the result in this._dataView<![CDATA[<br/>]]>6. fire the databound event<![CDATA[<br/>]]>.</description>
+      <description>Data binds to the current data source<![CDATA[<br/>]]>			databinding works using the following workflow:<![CDATA[<br/>]]>			1. fire the databinding event<![CDATA[<br/>]]>			2. based on the data source type (see analyzeDataSource()), do the following:<![CDATA[<br/>]]>			3. if type is HtmlTable, parse the table and set the data and dataView respectively.<![CDATA[<br/>]]>			if the type is Function, call it, apply Paging/Filtering/Sorting, and set this._dataView . If the developer wants to do his own paging, filtering or sorting<![CDATA[<br/>]]>			in that case, then he should handle the PageIndexChanging and/or DataFiltering, and/or ColumnSorting client-side events, and cancel them.<![CDATA[<br/>]]>			if no paging/sorting/filtering are enabled, use just this._data to save space<![CDATA[<br/>]]>			if the data source is of type RemoteUrl, use jQuery's $.ajax API to trigger a remote request to the service. Use the param() API to encode the URL<![CDATA[<br/>]]>			if the data source is invalid, throw an exception<![CDATA[<br/>]]>			if the analyzed runtime data source type , that is, the result of analyzeDataSource(), is Unknown, check if<![CDATA[<br/>]]>			the value of settings.type is set to XML or JSON. If string, eval for JSON, and parse for the XML to build the object ree<![CDATA[<br/>]]>			4. now normalize/transform the data, if a schema is supplied. This inplies any additional data type  conversion<![CDATA[<br/>]]>			5. next, if OpType is Local, apply paging, sorting, and/or filtering to the data, and store the result in this._dataView<![CDATA[<br/>]]>			6. fire the databound event.</description>
       <codeSamples><![CDATA[ 
         var ds = new $.ig.TreeHierarchicalDataSource({
             dataSource: products,
@@ -2268,42 +2427,66 @@
     <method name="dataSource" inherited="true">
       <description>Gets/sets the dataSource setting. If no parameter is specified, returns settings.dataSource.</description>
       <codeSamples><![CDATA[ 
-        var ds = new $.ig.TreeHierarchicalDataSource({
-            dataSource: products,
-            treeDS: {
-                childDataKey: "Products"
-            }
-        });
-        var dataSource = ds.dataSource();
-      ]]></codeSamples>
-      <param name="ds" type="object" optional="true">			.</param>
-      <returns returnType="object">			.</returns>
+				var ds;
+				var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+				ds = new $.ig.TreeHierarchicalDataSource({
+					callback: render,
+					schema: {
+						fields: [{
+							name: "Name"
+						}, {
+							name: "Price"
+						}, {
+							name: "Rating"
+						}],
+						searchField: "d"
+					},
+					responseDataKey: "d",
+					responseDataType: "jsonp"
+				});
+
+				// Set
+				ds.dataSource(url);
+
+				// Get
+				var dataSource = ds.dataSource();
+			 ]]></codeSamples>
+      <param name="ds" type="object" optional="true">.</param>
+      <returns returnType="object">.</returns>
     </method>
     <method name="dataSummaries" inherited="true">
       <description>Returns summaries data.</description>
       <codeSamples><![CDATA[ 
-        var ds = new $.ig.TreeHierarchicalDataSource({
-            dataSource: products,
-            treeDS: {
-                childDataKey: "Products"
-            }
-        });
-        var summaries = ds.dataSummaries();
-      ]]></codeSamples>
+				var ds;
+				var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+				ds = new $.ig.TreeHierarchicalDataSource({
+					callback: render,
+					dataSource: url,
+					schema: {
+						fields: [{
+							name: "Name"
+						}, {
+							name: "Price"
+						}, {
+							name: "Rating"
+						}],
+						searchField: "d"
+					},
+					responseDataKey: "d",
+					responseDataType: "jsonp"
+				});
+
+				var dataSummaries = ds.dataSummaries();
+			 ]]></codeSamples>
       <returns returnType="object">			 *.</returns>
     </method>
     <method name="dataView" inherited="true">
       <description>Returns the current normalized/transformed and paged/filtered/sorted data, i.e. the dataView.</description>
       <codeSamples><![CDATA[ 
-        var ds = new $.ig.TreeHierarchicalDataSource({
-            dataSource: products,
-            treeDS: {
-                childDataKey: "Products"
-            }
-        });
-        ds.dataBind();
-        var view = ds.dataView();
-      ]]></codeSamples>
+				function numberOfRows () {
+					return $("#grid1").data("igGrid").dataSource.dataView().length;
+				}
+			 ]]></codeSamples>
       <returns returnType="array">			array of data records.</returns>
     </method>
     <method name="deleteRow">
@@ -2325,20 +2508,55 @@
     <method name="fields" inherited="true">
       <description>Sets a list of fields to the data source. If no parameter is specified, just returns the already existing list of fields.</description>
       <codeSamples><![CDATA[ 
-        var ds = new $.ig.TreeHierarchicalDataSource({
-            dataSource: products,
-            treeDS: {
-                childDataKey: "Products"
-            }
-        });
-        ds.dataBind();
-        var fields = ds.fields();
-      ]]></codeSamples>
+				var ds;
+
+				var render = function (success, error) {
+					if (success) {
+						var template = "<tr><td>${Name}</td><td>${Price}</td><td>${Rating}</td></tr>",
+						resultHtml = $.ig.tmpl(template, ds.dataView());
+						$("#table").html(resultHtml);
+					} else {
+						alert(error);
+					}
+				}
+
+				$(window).load(function () {
+					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+					ds = new $.ig.TreeHierarchicalDataSource({
+						callback: render,
+						dataSource: url,
+						schema: {
+							fields: [{
+								name: "Name"
+							}, {
+								name: "Price"
+							}, {
+								name: "Rating"
+							}],
+							searchField: "d"
+						},
+						responseDataKey: "d",
+						responseDataType: "jsonp",
+						fields: [{
+							key: "Name",
+							dataType: "string"
+						}, {
+							key: "Price",
+							dataType: "number"
+						}, {
+							key: "Rating",
+							dataType: "number"
+						}]
+					});
+					ds.dataBind();
+					var fields = ds.fields();
+				});
+			 ]]></codeSamples>
       <param name="fields" type="object" optional="true">			a field has the following format: {key: 'fieldKey', dataType: 'string/number/date' }.</param>
       <returns returnType="object">			if no parameters are specified, returns the existing list of fields.</returns>
     </method>
     <method name="filter">
-      <description>Filters the data source locally. Remote filtering can be performed by just calling dataBind() and setting the settings.filtering.expressions. The result (filtered data) can be obtained by calling dataView()<![CDATA[<br/>]]>example: [{fieldName : "firstName", expr: "abc", cond: "StartsWith"}, {fieldName : "lastName"}]<![CDATA[<br/>]]>example 2: [{fieldIndex : 1} , {fieldIndex : 2, expr: "a", cond : "contains"}]<![CDATA[<br/>]]>expr is the filter expression text , such as "abc", or a regular expression such as *test*<![CDATA[<br/>]]>cond is the filtering condition such as startsWith, endsWith, contains, equals, doesNotEqual, doesNotContain<![CDATA[<br/>]]>if expr is detected to be a regular expression, the "cond" part is skipped<![CDATA[<br/>]]>.</description>
+      <description>Filters the data source locally. Remote filtering can be performed by just calling dataBind() and setting the settings.filtering.expressions. The result (filtered data) can be obtained by calling dataView()<![CDATA[<br/>]]>			example: [{fieldName : "firstName", expr: "abc", cond: "StartsWith"}, {fieldName : "lastName"}]<![CDATA[<br/>]]>			example 2: [{fieldIndex : 1} , {fieldIndex : 2, expr: "a", cond : "contains"}]<![CDATA[<br/>]]>			expr is the filter expression text , such as "abc", or a regular expression such as *test*<![CDATA[<br/>]]>			cond is the filtering condition such as startsWith, endsWith, contains, equals, doesNotEqual, doesNotContain<![CDATA[<br/>]]>			if expr is detected to be a regular expression, the "cond" part is skipped.</description>
       <codeSamples><![CDATA[ 
         var ds = new $.ig.TreeHierarchicalDataSource({
             filtering: {
@@ -2361,25 +2579,60 @@
     </method>
     <method name="filteredData" inherited="true">
       <description>Returns filtered data if local filtering is applied. If filtering is not applied OR type of filtering is remote returns undefined.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				ds = new $.ig.TreeHierarchicalDataSource({
+					dataSource: products,
+					primaryKey: "ProductID",
+					filtering: {
+						type: "local",
+						caseSensitive: true,
+						applyToAllData: true
+					}
+				});
+
+				ds.dataBind();
+				//Get
+				var filteredData = ds.filteredData();
+			 ]]></codeSamples>
       <returns returnType="array">			array of (filtered)data records.</returns>
     </method>
     <method name="filterSettings" inherited="true">
       <description>Gets/sets a list of filtering settings.</description>
       <codeSamples><![CDATA[ 
-        var ds = new $.ig.TreeHierarchicalDataSource({
-            dataSource: products,
-            filtering: {
-              enabled: true,
-              type: "local"
-            },
-            treeDS: {
-                childDataKey: "Products"
-            }
-        });
+				var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+				var ds = new $.ig.TreeHierarchicalDataSource({
+					callback: render,
+					dataSource: url,
+					schema: {
+						fields: [
+							{name : "Name"},
+							{name : "Price"},
+							{name: "Rating"}
+						],
+						searchField: "d"
+					},
+					responseDataKey: "d",
+					responseDataType: "jsonp"
+				});
 
-        ds.filterSettings();
-      ]]></codeSamples>
+				var myFilterSettings = {
+					type: "remote",
+					expressions: [
+					{
+						fieldName: "Name",
+						cond:"Contains",
+						expr: "Cr",
+						logic: "OR"
+					}
+				]
+				};
+
+				// Set
+				ds.filterSettings(myFilterSettings);
+
+				// Get
+				var filterSettings= ds.filterSettings();
+			 ]]></codeSamples>
       <param name="f" type="object" optional="true">			object holding all filtering settings. See settings.filtering.</param>
     </method>
     <method name="findRecordByKey">
@@ -2418,7 +2671,7 @@
       <returns returnType="object">			the current flat data view.</returns>
     </method>
     <method name="generateFlatData">
-      <description>Generates flat data.<![CDATA[<br/>]]>Returns an object that contains the generated flat data, the flat visible data, records count and visible records count.</description>
+      <description>Generates flat data.<![CDATA[<br/>]]>			Returns an object that contains the generated flat data, the flat visible data, records count and visible records count.</description>
       <codeSamples><![CDATA[ 
         var ds = new $.ig.TreeHierarchicalDataSource({
             dataSource: products,
@@ -2452,7 +2705,16 @@
     </method>
     <method name="getCellValue" inherited="true">
       <description>Gets a cell value from the record by the specified fieldName. If there's a mapper defined for the field, the resolved by the mapper value will be returned.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				ds = new $.ig.TreeHierarchicalDataSource({
+					dataSource: products,
+					primaryKey: "ProductID"
+				});
+
+				ds.dataBind();
+				//Get
+				var value = ds.getCellValue("Name", {ProductID: 1, Name: "Adjustable Race", ProductNumber: "AR-5381"});
+			 ]]></codeSamples>
       <param name="fieldName" type="string" optional="false">			the fieldName - name of the field.</param>
       <param name="record" type="object" optional="false">			the record from which to get it.</param>
       <returns returnType="object">			. The cell's value.</returns>
@@ -2493,19 +2755,29 @@
     <method name="getDetachedRecord" inherited="true">
       <description>Returns a standalone object (copy) that represents the commited transactions, but detached from the data source.</description>
       <codeSamples><![CDATA[ 
-        var ds = new $.ig.TreeHierarchicalDataSource({
-            dataSource: products,
-            primaryKey: "ID",
-            treeDS: {
-                childDataKey: "Products"
-            }
-        });
-        var transactionObject = ds.addRow(123, {
-            Name: "CD Player",
-            Price: "40"
-        }, true);
-        var detachedObject = ds.getDetachedRecord(transactionObject);
-      ]]></codeSamples>
+				var ds;
+
+				$(window).load(function () {
+					ds = new $.ig.TreeHierarchicalDataSource({
+						schema: {
+						fields: [{
+							name: "Name"
+						}, {
+							name: "Price"
+						}, {
+							name: "Rating"
+						}],
+						}
+					});
+
+					var transactionObject = ds.addRow(123, {
+						Name: "CD Player",
+						Price: "40",
+						Rating: "4"
+					}, true);
+					var detachedObject = ds.getDetachedRecord(transactionObject);
+					});
+			 ]]></codeSamples>
       <param name="t" type="object" optional="false">			a transaction object.</param>
       <returns returnType="object">			a copy of a record from the data source.</returns>
     </method>
@@ -2545,22 +2817,65 @@
     </method>
     <method name="getFilteredRecordsCountFromDataView">
       <description>Gets the count of the filtered records in the dataView.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+					var ds = new $.ig.TreeHierarchicalDataSource({
+						dataSource: products,
+						primaryKey: "ID",
+						treeDS: {
+							childDataKey: "Products"
+						}
+					});
+					ds.dataBind();
+					ds.filter([{fieldName : "Name", expr: "M", cond: "startsWith"}], "AND", true);
+					var filteredRecordsCount = ds.getFilteredRecordsCountFromDataView();
+			 ]]></codeSamples>
       <returns returnType="number">			count of filtered records in the dataview.</returns>
     </method>
     <method name="getFilteringMatchRecordsCount">
-      <description>Returns the total number of match filtering records in the data source.<![CDATA[<br/>]]>When the dataSource is remote and filtering is applied then it is taken value<![CDATA[<br/>]]>of property "filtering.countRecords" in metatadata - if set. If it is not set returns totalRecordsCount.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <description>Returns the total number of match filtering records in the data source.<![CDATA[<br/>]]>			When the dataSource is remote and filtering is applied then it is taken value<![CDATA[<br/>]]>			of property "filtering.countRecords" in metatadata - if set. If it is not set returns totalRecordsCount.</description>
+      <codeSamples><![CDATA[ 
+					var ds = new $.ig.TreeHierarchicalDataSource({
+						dataSource: products,
+						primaryKey: "ID",
+						treeDS: {
+							childDataKey: "Products"
+						}
+					});
+					ds.dataBind();
+					ds.filter([{fieldName : "Name", expr: "M", cond: "startsWith"}], "AND", true);
+					var matchRecordsCount = ds.getFilteringMatchRecordsCount();
+			 ]]></codeSamples>
       <returns returnType="number">			the number of match filtering records(if filtering is not applied returns totalRecordsCount).</returns>
     </method>
     <method name="getFlatData">
       <description>Returns flat data(without taking into account visible/expansion state).</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+					var ds = new $.ig.TreeHierarchicalDataSource({
+						dataSource: products,
+						primaryKey: "ID",
+						treeDS: {
+							childDataKey: "Products"
+						}
+						});
+
+					ds.dataBind();
+					var flatData = ds.getFlatData();
+			 ]]></codeSamples>
       <returns returnType="object">			the current flat data.</returns>
     </method>
     <method name="getFlatDataCount">
       <description>Returns total records count(without taking into account visible/expansion state).</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+					var ds = new $.ig.TreeHierarchicalDataSource({
+						dataSource: products,
+						primaryKey: "ID",
+						treeDS: {
+							childDataKey: "Products"
+						}
+					});
+					ds.dataBind();
+					var flatDataCount = ds.getFlatDataCount();
+			 ]]></codeSamples>
       <returns returnType="number">			count of all data records(in flat representation).</returns>
     </method>
     <method name="getFlatDataForRecord">
@@ -2619,49 +2934,122 @@
     </method>
     <method name="getVisibleFlatData">
       <description>Returns flat visible data.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+					var ds = new $.ig.TreeHierarchicalDataSource({
+						dataSource: products,
+						primaryKey: "ID",
+						treeDS: {
+							childDataKey: "Products"
+						}
+					});
+
+					ds.dataBind();
+					var visibleFlatData = ds.getVisibleFlatData();
+			 ]]></codeSamples>
       <returns returnType="object">			the current visible flat data.</returns>
     </method>
     <method name="groupByData" inherited="true">
       <description>Returns collection of data and non-data(grouped) records. Flat representation of hierarchical data.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				ds = new $.ig.TreeHierarchicalDataSource({
+					dataSource: products,
+					primaryKey: "ProductID",
+					groupby: {
+						defaultCollapseState: true
+					}
+				});
+
+				ds.dataBind();
+
+				var groupedData = ds.groupByData();
+			 ]]></codeSamples>
       <returns returnType="array">			array of records.</returns>
     </method>
     <method name="groupByDataView" inherited="true">
       <description>Returns the current normalized/transformed and paged/filtered/sorted group-by data.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				ds = new $.ig.TreeHierarchicalDataSource({
+					dataSource: products,
+					primaryKey: "ProductID",
+					groupby: {
+						defaultCollapseState: true
+					}
+				});
+
+				ds.dataBind();
+
+				var groupByDataView = ds.groupByDataView();
+			 ]]></codeSamples>
       <returns returnType="array">			array of data and non-data(grouped) records.</returns>
     </method>
     <method name="hasTotalRecordsCount" inherited="true">
       <description>Gets / sets if the response from the server contains a property which specifies the total number of records in the server-side backend.</description>
       <codeSamples><![CDATA[ 
-        var ds = new $.ig.TreeHierarchicalDataSource({
-            dataSource: products,
-            primaryKey: "ID",
-            treeDS: {
-                childDataKey: "Products"
-            }
-        });
+				var ds;
+				$(window).load(function () {
+					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+					ds = new $.ig.TreeHierarchicalDataSource({
+						callback: render,
+						dataSource: url,
+						schema: {
+							fields: [{
+								name: "Name"
+							}, {
+								name: "Price"
+							}, {
+								name: "Rating"
+							}],
+							searchField: "d"
+						},
+						responseDataKey: "d",
+						responseDataType: "jsonp",
+						primaryKey: "Name"
+					});
+					ds.dataBind();
+					// Get
+					var hasTotalRecords = ds.hasTotalRecordsCount();
 
-        ds.dataBind();
-        var hasTotalRecordsCount = ds.hasTotalRecordsCount();
-      ]]></codeSamples>
+					// Set
+					ds.hasTotalRecordsCount(true);
+				});
+			 ]]></codeSamples>
       <param name="hasCount" type="bool" optional="false">			specifies if the data source contains a property that denotes the total number of records in the server-side backend.</param>
     </method>
     <method name="insertRow">
       <description>Adds a new row to the data source. Creates a transaction that can be committed / rolled back.</description>
       <codeSamples><![CDATA[ 
-        var ds = new $.ig.TreeHierarchicalDataSource({
-            dataSource: products,
-            primaryKey: "ID",
-            treeDS: {
-                childDataKey: "Products"
-            }
-        });
+				var ds;
 
-        ds.dataBind();
-        ds.insertRow(22,{Name: "CD Player", Price: "40"}, 2, true, 1);
-      ]]></codeSamples>
+				var render = function (success, error) {
+					if (success) {
+						ds.insertRow(123, {
+							Name: "CD Player",
+							Price: "40",
+							Rating: "4"
+						}, 1, true);
+						var template = "<tr><td><span data-level='${dataLevel}'>${ID}</span></td><td>${Name}</td><td>${Price}</td><td>${Rating}</td></tr>",
+						resultHtml = $.ig.tmpl(template, ds.flatDataView());
+						$("#table").html(resultHtml);
+
+					} else {
+						alert(error);
+					}
+				}
+
+				$(window).load(function () {
+					ds = new $.ig.TreeHierarchicalDataSource({
+						callback: render,
+						dataSource: products,
+						treeDS: {
+							childDataKey: "Products",
+							initialExpandDepth: 10,
+							propertyDataLevel: "dataLevel"
+						}
+					});
+					ds.dataBind();
+
+				});
+			 ]]></codeSamples>
       <param name="rowId" type="object" optional="false">			the record key - primaryKey (string) or index (number).</param>
       <param name="rowObject" type="object" optional="false">			the new record data.</param>
       <param name="rowIndex" type="number" optional="false">			row index at which to be insert the new row.</param>
@@ -2671,13 +3059,45 @@
     </method>
     <method name="isGroupByApplied" inherited="true">
       <description>Check whether grouping is applied for the specified sorting expressions.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				ds = new $.ig.TreeHierarchicalDataSource({
+					dataSource: products,
+					primaryKey: "ProductID",
+					groupby: {
+						defaultCollapseState: true
+					},
+					sorting: {
+						expressions:[
+							{
+								fieldName: "Name",
+								dir: "desc"
+							}
+					]}
+				});
+
+				ds.dataBind();
+
+				var sortingExprArray = ds.settings.sorting.expressions;
+				var isApplied = ds.isGroupByApplied(sortingExprArray);
+			 ]]></codeSamples>
       <param name="exprs" type="array" optional="true">			array of sorting expressions. If not set check expressions defined in sorting settings.</param>
       <returns returnType="bool">			Returns true if grouping is applied.</returns>
     </method>
     <method name="isGroupByRecordCollapsed" inherited="true">
       <description>Check whether the specified gorupby record is collapsed.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				ds = new $.ig.TreeHierarchicalDataSource({
+					dataSource: products,
+					primaryKey: "ProductID",
+					groupby: {
+						defaultCollapseState: true
+					}
+				});
+
+				ds.dataBind();
+
+				var isCollapsed = ds.isGroupByRecordCollapsed({id:"ProductID:49"});
+			 ]]></codeSamples>
       <param name="gbRec" type="object" optional="false">			id of the grouped record OR grouped record.</param>
       <returns returnType="bool">			if true the grouped record is collapsed.</returns>
     </method>
@@ -2700,160 +3120,193 @@
     <method name="metadata" inherited="true">
       <description>Returns metadata object for the specified key.</description>
       <codeSamples><![CDATA[ 
-        var ds = new $.ig.TreeHierarchicalDataSource({
-            dataSource: products,
-            primaryKey: "ID",
-            treeDS: {
-                childDataKey: "Products"
-            }
-        });
+				var ds;
 
-        ds.dataBind();
-        var metadata = ds.metadata();
-      ]]></codeSamples>
+				var render = function (success, error) {
+					if (success) {
+						var template = "<tr><td>${Name}</td><td>${Price}</td><td>${Rating}</td></tr>",
+						resultHtml = $.ig.tmpl(template, ds.dataView());
+						$("#table").html(resultHtml);
+					} else {
+						alert(error);
+					}
+				}
+
+				$(window).load(function () {
+					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+					ds = new $.ig.TreeHierarchicalDataSource({
+						callback: render,
+						dataSource: url,
+						schema: {
+							fields: [{
+								name: "Name"
+							}, {
+								name: "Price"
+							}, {
+								name: "Rating"
+							}],
+							searchField: "d"
+						},
+						responseDataKey: "d",
+						responseDataType: "jsonp",
+						primaryKey: "Name"
+					});
+					ds.dataBind();
+
+					var metadata = ds.metadata();
+
+				});
+			 ]]></codeSamples>
       <param name="key" type="string" optional="false">			Primary key of the record.</param>
       <returns returnType="object">			metadata object.</returns>
     </method>
     <method name="nextPage" inherited="true">
       <description>Sets the page index to be equal to the next page index and rebinds the data source.</description>
       <codeSamples><![CDATA[ 
-        var ds = new $.ig.TreeHierarchicalDataSource({
-            dataSource: products,
-            primaryKey: "ID",
-            treeDS: {
-              childDataKey: "Products"
-            }
-        });
+				ds = new $.ig.TreeHierarchicalDataSource({
+					type: "json",
+					dataSource: adventureWorks,
+					paging: {
+						enabled : true,
+						pageSize:10,
+						type: "local"
+					}
+				});
 
-        ds.dataBind();
-        ds.nextPage();
-      ]]></codeSamples>
+				ds.nextPage();
+			 ]]></codeSamples>
     </method>
     <method name="pageCount" inherited="true">
       <description>Returns the total number of pages.</description>
       <codeSamples><![CDATA[ 
-                var ds = new $.ig.TreeHierarchicalDataSource({
-                    dataSource: products,
-                    paging: {
-                        enabled : true, 
-                        pageSize:10, 
-                        type: "local" 
-                    },
-                    treeDS: {
-                      childDataKey: "Products",
-                      paging: {
-                       mode: "allLevels"
-                    }
-                });
-                
-                var count = ds.pageCount();     ]]></codeSamples>
+				ds = new $.ig.TreeHierarchicalDataSource({
+					type: "json",
+					dataSource: adventureWorks,
+					paging: {
+						enabled : true,
+						pageSize:10,
+						type: "local"
+					}
+				});
+
+				var count = ds.pageCount();
+			 ]]></codeSamples>
       <returns returnType="number">			total number fo pages.</returns>
     </method>
     <method name="pageIndex" inherited="true">
       <description>Gets /sets the current page index. If an index is passed as a parameter, the data source is re-bound.</description>
-      <codeSamples><![CDATA[              
-                var ds = new $.ig.TreeHierarchicalDataSource({
-                    dataSource: products,
-                    paging: {
-                        enabled : true, 
-                        pageSize:10, 
-                        type: "local" 
-                    },
-                    treeDS: {
-                      childDataKey: "Products",
-                      paging: {
-                        mode: "allLevels"
-                      }
-                    }
-                });
-                
-                //Get
-                var currentIndex = ds.pageIndex();
-                
-                //Set
-                ds.pageIndex(5); ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				ds = new $.ig.TreeHierarchicalDataSource({
+					type: "json",
+					dataSource: adventureWorks,
+					paging: {
+						enabled : true,
+						pageSize:10,
+						type: "local"
+					}
+				});
+
+				//Get
+				var currentIndex = ds.pageIndex();
+
+				//Set
+				ds.pageIndex(5);
+			 ]]></codeSamples>
       <param name="index" type="number" optional="true">			the page index. If none is specified, returns the current page index.</param>
       <returns returnType="number">			the current page index.</returns>
     </method>
     <method name="pageSize" inherited="true">
       <description>Gets /sets the page size and rebinds the data source if a parameter is specified. If no parameter is passed, returns the current page size.</description>
       <codeSamples><![CDATA[ 
-                var ds = new $.ig.TreeHierarchicalDataSource({
-                    dataSource: products,
-                    paging: {
-                        enabled : true, 
-                        pageSize:10, 
-                        type: "local" 
-                    },
-                    treeDS: {
-                    childDataKey: "Products",
-                      paging: {
-                        mode: "allLevels"
-                      }
-                    }
-                });
-                
-                //Get
-                var size = ds.pageSize();
-                
-                //Set
-                ds.pageSize(25);  ]]></codeSamples>
+				ds = new $.ig.TreeHierarchicalDataSource({
+					type: "json",
+					dataSource: adventureWorks,
+					paging: {
+						enabled : true,
+						pageSize:10,
+						type: "local"
+					}
+				});
+
+				//Get
+				var size = ds.pageSize();
+
+				//Set
+				ds.pageSize(25);
+			 ]]></codeSamples>
       <param name="s" type="number" optional="true">			the page size.</param>
     </method>
     <method name="pageSizeDirty" inherited="true">
       <description>For internal use.</description>
       <codeSamples><![CDATA[ 
-                  N/A
-       ]]></codeSamples>
+				var ds = new $.ig.TreeHierarchicalDataSource({
+					type: "json",
+					dataSource: adventureWorks,
+					paging: {
+						enabled: true,
+						pageSize: 10,
+						type: "local"
+					}
+				});
+
+				ds.pageSizeDirty();
+			 ]]></codeSamples>
     </method>
     <method name="pagingSettings" inherited="true">
       <description>Gets/sets a list of paging settings.</description>
       <codeSamples><![CDATA[ 
-            var ds = new $.ig.TreeHierarchicalDataSource({
-                dataSource: products,
-              paging: {
-                  enabled : true, 
-                  pageSize:10, 
-                  type: "local" 
-              },
-              treeDS: {
-                childDataKey: "Products",
-                  paging: {
-                  mode: "allLevels"
-                  }
-              }
-            });
+				var ds = new $.ig.TreeHierarchicalDataSource({
+					type: "json",
+					dataSource: adventureWorks,
+					paging: {
+						enabled: true,
+						pageSize: 10,
+						type: "local"
+					}
+				});
 
-            var myPagingSettings = {
-                enabled: true,
-                pageSize: 10,
-                pageIndex: 2,
-                type: "local"
-            };
+				var myPagingSettings = {
+					enabled: true,
+					pageSize: 10,
+					pageIndex: 2,
+					pageIndexUrlKey: "myPageIndexUrlKey",
+					type: "local"
+				};
 
-            // Set
-            ds.pagingSettings(myPagingSettings);
+				// Set
+				ds.pagingSettings(myPagingSettings);
 
-            // Get
-            var pagingSettings = ds.pagingSettings();   ]]></codeSamples>
+				// Get
+				var pagingSettings = ds.pagingSettings();
+			 ]]></codeSamples>
       <param name="p" type="object" optional="true">			object holding all paging settings. See settings.paging.</param>
     </method>
     <method name="pendingTransactions" inherited="true">
       <description>Returns a list of all transaction objects that are pending to be committed or rolled back to the data source.</description>
       <codeSamples><![CDATA[ 
-            var ds = new $.ig.TreeHierarchicalDataSource({
-                dataSource: products,
-              treeDS: {
-                childDataKey: "Products"
-              }
-            });
-            ds.addRow(123, {
-                Name: "CD Player",
-                Price: "40"
-            }, true);
-            var pendingTransactions = ds.pendingTransactions());
-      ]]></codeSamples>
-      <returns returnType="array">			.</returns>
+				var ds = new $.ig.TreeHierarchicalDataSource({
+					schema: {
+					fields: [{
+							name: "Name"
+						}, {
+							name: "Price"
+						}, {
+							name: "Rating"
+						}],
+						searchField: "d"
+					},
+					responseDataKey: "d",
+					responseDataType: "jsonp"
+					});
+
+					ds.addRow(123, {
+						Name: "CD Player",
+						Price: "40",
+						Rating: "4"
+				});
+				var pendingTransactions = ds.pendingTransactions());
+			 ]]></codeSamples>
+      <returns returnType="array">.</returns>
     </method>
     <method name="persistedPageIndex" inherited="true">
       <description>Gets /sets the page index that should be persisted. For now ONLY when filtering is applied and call explicitly DataBind.</description>
@@ -2865,29 +3318,33 @@
     </method>
     <method name="prevPage" inherited="true">
       <description>Sets the page index to be equal to the previous page index and rebinds the data source.</description>
-      <codeSamples><![CDATA[
-                var ds = new $.ig.TreeHierarchicalDataSource({
-                    dataSource: products,
-                    paging: {
-                        enabled : true, 
-                        pageSize:10, 
-                        type: "local" 
-                    },
-                    treeDS: {
-                    childDataKey: "Products",
-                      paging: {
-                        mode: "allLevels"
-                      }
-                    }
-                });
+      <codeSamples><![CDATA[ 
+				ds = new $.ig.TreeHierarchicalDataSource({
+					type: "json",
+					dataSource: adventureWorks,
+					paging: {
+						enabled : true,
+						pageSize:10,
+						type: "local"
+					}
+				});
 
-                ds.prevPage(); ]]></codeSamples>
+				ds.prevPage();
+			 ]]></codeSamples>
     </method>
     <method name="processDataPerLevel">
       <description>This processes the passed data for the specified level and applies the schema transformation to it.</description>
       <codeSamples><![CDATA[ 
-      
-      ]]></codeSamples>
+					var ds = new $.ig.TreeHierarchicalDataSource({
+						dataSource: products,
+						primaryKey: "ID",
+						treeDS: {
+							childDataKey: "Products"
+						}
+					});
+					ds.dataBind();
+					ds.processDataPerLevel(ds.getFlatData()[1], 1, false);
+			 ]]></codeSamples>
       <param name="data" type="object" optional="false">			The data to be processed and transformed.</param>
       <param name="level" type="number" optional="true">			The level to which the data belongs to. If this is not set it defaults to 0.</param>
       <param name="suppressTransformation" type="bool" optional="true">			Determines whether the data should go through schema transformation. If true schema transofrmatin will not be applied.</param>
@@ -2896,22 +3353,18 @@
     <method name="recordsForPage" inherited="true">
       <description>Returns a list of records for the specified page. Implies that paging is enabled.</description>
       <codeSamples><![CDATA[ 
-            var ds = new $.ig.TreeHierarchicalDataSource({
-                dataSource: products,
-              paging: {
-                  enabled : true, 
-                  pageSize:10, 
-                  type: "local" 
-              },
-              treeDS: {
-                childDataKey: "Products",
-                  paging: {
-                  mode: "allLevels"
-                  }
-              }
-            });
+				var ds = new $.ig.TreeHierarchicalDataSource({
+					type: "json",
+					dataSource: adventureWorks,
+					paging: {
+						enabled: true,
+						pageSize: 10,
+						type: "local"
+					}
+				});
 
-            var recordsForPage = ds.recordsForPage(2);  ]]></codeSamples>
+				var recordsForPage = ds.recordsForPage(2);
+			 ]]></codeSamples>
       <param name="p" type="number" optional="false">			the page index for which records will be returned.</param>
     </method>
     <method name="removeNode" inherited="true">
@@ -2922,14 +3375,38 @@
     <method name="removeRecordByIndex" inherited="true">
       <description>Removes a record from the data source at specific index.</description>
       <codeSamples><![CDATA[ 
-            var ds = new $.ig.TreeHierarchicalDataSource({
-              dataSource: products,
-              treeDS: {
-                childDataKey: "Products"
-              }
-            });
-            ds.dataBind();
-            ds.removeRecordByIndex(0); ]]></codeSamples>
+				var ds = new $.ig.TreeHierarchicalDataSource({
+					schema: {
+						fields: [{
+							name: "Name"
+						}, {
+							name: "Price"
+						}, {
+							name: "Rating"
+						}],
+						searchField: "d"
+					},
+					responseDataKey: "d",
+					responseDataType: "jsonp"
+				});
+				ds.addRow(0, {
+					Name: "CD Player",
+					Price: "40",
+					Rating: "4"
+				}, true);
+				ds.addRow(1, {
+					Name: "CD Player1",
+					Price: "40",
+					Rating: "4"
+				}, true);
+				ds.addRow(2, {
+					Name: "CD Player2",
+					Price: "40",
+					Rating: "4"
+				}, true);
+
+				ds.removeRecordByIndex(0);
+			 ]]></codeSamples>
       <param name="index" type="number" optional="false">			index of record.</param>
       <param name="origDs" type="object" optional="false">
       </param>
@@ -2953,102 +3430,156 @@
     <method name="rollback" inherited="true">
       <description>Clears the transaction log without updating anything in the data source.</description>
       <codeSamples><![CDATA[ 
-        var ds = new $.ig.TreeHierarchicalDataSource({
-            dataSource: products,
-            primaryKey: "ID",
-            treeDS: {
-                childDataKey: "Products"
-            }
-        });
-        ds.dataBind();
-        ds.addRow(123, {
-            ID: 123,
-            Name: "CD Player",
-            Price: "40"
-        }, true);
-        ds.rollback(); ]]></codeSamples>
+				var ds = new $.ig.TreeHierarchicalDataSource({
+					schema: {
+						fields: [{
+							name: "Name"
+						}, {
+							name: "Price"
+						}, {
+							name: "Rating"
+						}],
+						searchField: "d"
+					},
+					responseDataKey: "d",
+					responseDataType: "jsonp",
+					primaryKey: "Name"
+				});
+
+				ds.addRow(0, {
+					Name: "CD Player",
+					Price: "40",
+					Rating: "4"
+				});
+				ds.addRow(1, {
+					Name: "CD Player1",
+					Price: "40",
+					Rating: "4"
+				});
+				ds.addRow(2, {
+					Name: "CD Player2",
+					Price: "40",
+					Rating: "4"
+				});
+
+				ds.rollback();
+			 ]]></codeSamples>
       <param name="id" type="object" optional="true">			Record Id to find transactions for. If no id is specified, will rollback all transactions to the data source.</param>
     </method>
     <method name="saveChanges" inherited="true">
       <description>Posts to the settings.updateUrl using $.ajax, by serializing the changes as url params.</description>
       <codeSamples><![CDATA[ 
-            var ds = new $.ig.TreeHierarchicalDataSource({
-              dataSource: products,
-              primaryKey: "ID",
-              treeDS: {
-                  childDataKey: "Products"
-              },
-                updateUrl: "/api/products"
-            });
-            ds.dataBind();
-            ds.addRow(0, {
-              ID: 0,
-                Name: "CD Player",
-                Price: "40"
-            }, true);
-            ds.addRow(1, {
-              ID: 1,
-                Name: "CD Player1",
-                Price: "40"
-            }, true);
-            ds.addRow(2, {
-              ID: 2,
-                Name: "CD Player2",
-                Price: "40"
-            }, true);
+				var ds = new $.ig.TreeHierarchicalDataSource({
+					schema: {
+						fields: [{
+							name: "Name"
+						}, {
+							name: "Price"
+						}, {
+							name: "Rating"
+						}]
+					},
+					updateUrl: "http://example.com/myUpdateUrl/"
+				});
 
-            // Option 1: Save changes without callbacks
-            ds.saveChanges();
+				ds.addRow(0, {
+					Name: "CD Player",
+					Price: "40",
+					Rating: "4"
+				}, true);
+				ds.addRow(1, {
+					Name: "CD Player1",
+					Price: "40",
+					Rating: "4"
+				}, true);
+				ds.addRow(2, {
+					Name: "CD Player2",
+					Price: "40",
+					Rating: "4"
+				}, true);
 
-            // Option 2: Save changes with success and error callbacks
-            ds.saveChanges(function (data) {
-                $("#message").text("Changes were saved successfully").fadeIn(3000).fadeOut(5000);
-            },
-            function(jqXHR, textStatus, errorThrown) {
-                $("#message").text("An error occurred while saving the changes. Error details: " + textStatus).fadeIn(3000).fadeOut(5000);
-            });
-      ]]></codeSamples>
+				// Option 1: Save changes without callbacks
+				ds.saveChanges();
+
+				// Option 2: Save changes with success and error callbacks
+				ds.saveChanges(function (data) {
+					$("#message").text("Changes were saved successfully").fadeIn(3000).fadeOut(5000);
+				},
+				function(jqXHR, textStatus, errorThrown) {
+					$("#message").text("An error occurred while saving the changes. Error details: " + textStatus).fadeIn(3000).fadeOut(5000);
+				});
+			 ]]></codeSamples>
       <param name="success" type="function" optional="false">			Specifies a custom function to be called when AJAX request to the updateUrl option succeeds(optional).</param>
       <param name="error" type="function" optional="false">			Specifies a custom function to be called when AJAX request to the updateUrl option fails(optional).</param>
     </method>
     <method name="schema" inherited="true">
       <description>Gets/sets the schema definition.</description>
       <codeSamples><![CDATA[ 
-      var jsonSchema = new $.ig.DataSchema("json", {
-                fields: [{
-                    name: "ID",
-                    type: "number"
-                }, {
-                    name: "Name",
-                    type: "string"
-                }, {
-                    name: "Price",
-                    type: "number"
-                }]
-            });
+				var jsonSchema = new $.ig.DataSchema("json", {
+					fields: [{
+						name: "ProductID",
+						type: "number"
+					}, {
+						name: "Name",
+						type: "string"
+					}, {
+						name: "ProductNumber",
+						type: "string"
+					}, {
+						name: "Color",
+						type: "string"
+					}, {
+						name: "StandardCost",
+						type: "string"
+					}],
+					searchField: "Records"
+				});
 
-            ds = new $.ig.TreeHierarchicalDataSource();
+				ds = new $.ig.TreeHierarchicalDataSource();
 
-            // Set
-            ds.schema(jsonSchema);
+				// Set
+				ds.schema(jsonSchema);
 
-            // Get
-            var myJsonSchema = ds.schema(); ]]></codeSamples>
+				// Get
+				var myJsonSchema = ds.schema();
+			 ]]></codeSamples>
       <param name="s" type="object" optional="true">			a schema object.</param>
       <param name="t" type="string" optional="true">			type of the data source. See settings.type.</param>
     </method>
     <method name="setCellValue" inherited="true">
       <description>Sets a cell value for the cell denoted by rowId and colId. Creates a transaction for the update operation and returns it.</description>
       <codeSamples><![CDATA[ 
-        var ds = new $.ig.TreeHierarchicalDataSource({
-            dataSource: products,
-            primaryKey: "ID",
-            treeDS: {
-                childDataKey: "Products"
-            }
-        });
-        ds.dataBind();
-        ds.setCellValue(123, "Name", "DVD Player", true);]]></codeSamples>
+				var ds = new $.ig.TreeHierarchicalDataSource({
+					schema: {
+						fields: [{
+							name: "Name"
+						}, {
+							name: "Price"
+						}, {
+							name: "Rating"
+						}]
+					},
+					updateUrl: "http://example.com/myUpdateUrl/"
+				});
+
+				ds.addRow(0, {
+					Name: "CD Player",
+					Price: "40",
+					Rating: "4"
+				}, true);
+				ds.addRow(1, {
+					Name: "CD Player1",
+					Price: "40",
+					Rating: "4"
+				}, true);
+				ds.addRow(2, {
+					Name: "CD Player2",
+					Price: "40",
+					Rating: "4"
+				}, true);
+
+				ds.setCellValue(1, "Name", "DVD Player", true);
+			 ]]></codeSamples>
       <param name="rowId" type="object" optional="false">			the rowId - row key (string) or index (number).</param>
       <param name="colId" type="object" optional="false">			the column id - column key (string) or index (number).</param>
       <param name="val" type="object" optional="false">			The new value.</param>
@@ -3093,7 +3624,7 @@
       <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
     <method name="sort">
-      <description>Sorts the data source locally. The result (sorted data) can be obtained by calling dataView().<![CDATA[<br/>]]>Remote filtering can be performed by just calling dataBind() and setting the settings.sorting.expressions<![CDATA[<br/>]]>multi-column sorting can be enabled by setting keepSortState to true.<![CDATA[<br/>]]>fields =&amp;gt; an array of fields object definitions:<![CDATA[<br/>]]>example: [{fieldName : "firstName"}, {fieldName : "lastName"}]<![CDATA[<br/>]]>example 2: [{fieldIndex : 1} , {fieldIndex : 2}]<![CDATA[<br/>]]>.</description>
+      <description>Sorts the data source locally. The result (sorted data) can be obtained by calling dataView().<![CDATA[<br/>]]>			Remote filtering can be performed by just calling dataBind() and setting the settings.sorting.expressions<![CDATA[<br/>]]>			multi-column sorting can be enabled by setting keepSortState to true.<![CDATA[<br/>]]>			fields =&amp;gt; an array of fields object definitions:<![CDATA[<br/>]]>			example: [{fieldName : "firstName"}, {fieldName : "lastName"}]<![CDATA[<br/>]]>			example 2: [{fieldIndex : 1} , {fieldIndex : 2}].</description>
       <codeSamples><![CDATA[ 
         var ds = new $.ig.TreeHierarchicalDataSource({
             dataSource: products,
@@ -3112,7 +3643,7 @@
       <param name="direction" type="string" optional="false">			asc / desc direction.</param>
     </method>
     <method name="sortData">
-      <description>Sorts the passed data and returns the sorted result.<![CDATA[<br/>]]>.</description>
+      <description>Sorts the passed data and returns the sorted result.</description>
       <codeSamples><![CDATA[ 
         var ds = new $.ig.TreeHierarchicalDataSource({
             dataSource: products,
@@ -3128,12 +3659,12 @@
         ds.dataBind();
         var result = ds.sortData(products, [{fieldName : "Name"}], "asc");
       ]]></codeSamples>
-      <param name="data" type="object" optional="false">			the data to be sorted<![CDATA[<br/>]]><![CDATA[<br/>]]>			fields =&amp;gt; an array of fields object definitions:<![CDATA[<br/>]]>			example: [{fieldName : "firstName"}, {fieldName : "lastName"}]<![CDATA[<br/>]]>			example 2: [{fieldIndex : 1} , {fieldIndex : 2}]<![CDATA[<br/>]]>.</param>
+      <param name="data" type="object" optional="false">			the data to be sorted<![CDATA[<br/>]]><![CDATA[<br/>]]>			fields =&amp;gt; an array of fields object definitions:<![CDATA[<br/>]]>			example: [{fieldName : "firstName"}, {fieldName : "lastName"}]<![CDATA[<br/>]]>			example 2: [{fieldIndex : 1} , {fieldIndex : 2}].</param>
       <param name="fields" type="object" optional="false">			an array of fields object definitions.</param>
       <param name="direction" type="string" optional="false">			asc / desc direction.</param>
     </method>
     <method name="sortDataRecursive">
-      <description>Sorts the given data recursively<![CDATA[<br/>]]>fields =&amp;gt; an array of fields object definitions:<![CDATA[<br/>]]>example: [{fieldName : "firstName"}, {fieldName : "lastName"}]<![CDATA[<br/>]]>example 2: [{fieldIndex : 1} , {fieldIndex : 2}]<![CDATA[<br/>]]>.</description>
+      <description>Sorts the given data recursively<![CDATA[<br/>]]>			fields =&amp;gt; an array of fields object definitions:<![CDATA[<br/>]]>			example: [{fieldName : "firstName"}, {fieldName : "lastName"}]<![CDATA[<br/>]]>			example 2: [{fieldIndex : 1} , {fieldIndex : 2}].</description>
       <codeSamples><![CDATA[ 
         var ds = new $.ig.TreeHierarchicalDataSource({
             dataSource: products,
@@ -3157,52 +3688,90 @@
     <method name="sortSettings" inherited="true">
       <description>Gets/sets a list of paging settings.</description>
       <codeSamples><![CDATA[ 
-            var ds = new $.ig.TreeHierarchicalDataSource({
-                dataSource: products,
-                sorting: {
-                    enabled: true,
-                    type: "local"
-                },
-                primaryKey: "ID",
-                treeDS: {
-                    childDataKey: "Products"
-                }
-            });
+				var ds = new $.ig.TreeHierarchicalDataSource({
+					schema: {
+						fields: [{
+							name: "col1"
+						}, {
+							name: "col2",
+							type: "number"
+						}]
+					}
+				}).dataBind();
 
-            var sortSettings = {
-                type: "local",
-                defaultFields: [{
-                    fieldName: "col2"
-                }],
-                defaultDirection: "desc"
-            };
+				var sortSettings = {
+					type: "local",
+					defaultFields: [{
+						fieldName: "col2"
+					}],
+					defaultDirection: "desc"
+				};
 
-            // Set
-            ds.sortSettings(sortSettings);
+				// Set
+				ds.sortSettings(sortSettings);
 
-            // Get
-            var mySortSettings = ds.sortSettings(); ]]></codeSamples>
+				// Get
+				var mySortSettings = ds.sortSettings();
+			 ]]></codeSamples>
       <param name="s" type="object" optional="true">			object holding all sorting settings. See settings.sorting.</param>
     </method>
     <method name="stringToJSONObject" inherited="true">
       <description>Parses the string and returns an evaluated JSON object.</description>
       <codeSamples><![CDATA[ 
-      var ds = new $.ig.TreeHierarchicalDataSource();
-      var jsonObj = ds.stringToJSONObject('[{"Name":"CD Player","Price":10.90}]');    ]]></codeSamples>
+				ds = new $.ig.TreeHierarchicalDataSource();
+				var jsonObj = ds.stringToJSONObject('[{"Name":"CD Player","Price":10.90,"Rating":3}]');
+			 ]]></codeSamples>
       <param name="s" type="string" optional="false">			the JSON as string.</param>
     </method>
     <method name="stringToXmlObject" inherited="true">
       <description>Parses a string and returns a XML Document.</description>
       <codeSamples><![CDATA[ 
-      var ds = new $.ig.TreeHierarchicalDataSource();
-      var xmlObj = ds.stringToXmlObject("<Element><Name>CD Player</Name><Price>10.90</Price></Element>");  ]]></codeSamples>
+				ds = new $.ig.TreeHierarchicalDataSource();
+				var xmlObj = ds.stringToXmlObject("<Element><Name>CD Player</Name><Price>10.90</Price><Rating>3</Rating></Element>");
+			 ]]></codeSamples>
       <param name="s" type="string" optional="false">			the XML represented as a string.</param>
     </method>
     <method name="summariesResponse" inherited="true">
-      <description>Applicable only when the data source is bound to remote data.<![CDATA[<br/>]]>Gets or sets summaries data.<![CDATA[<br/>]]>If key or dsObj are not set then returns summaries data.<![CDATA[<br/>]]>Takes summary data from passed argument dsObj(using argument key).</description>
+      <description>Applicable only when the data source is bound to remote data.<![CDATA[<br/>]]>			Gets or sets summaries data.<![CDATA[<br/>]]>			If key or dsObj are not set then returns summaries data.<![CDATA[<br/>]]>			Takes summary data from passed argument dsObj(using argument key).</description>
       <codeSamples><![CDATA[ 
-          N/A
-      ]]></codeSamples>
+				var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+				var ds = new $.ig.TreeHierarchicalDataSource({
+					callback: render,
+					dataSource: url,
+					schema: {
+						fields: [{
+							name: "Name"
+						}, {
+							name: "Price"
+						}, {
+							name: "Rating"
+						}],
+						searchField: "d"
+					},
+					responseDataKey: "d",
+					responseDataType: "jsonp"
+				});
+
+				var mySummariesSettings = {
+					type: "remote",
+					columnSettings: [{
+						columnKey: "Price",
+						allowSummaries: false,
+						summaryOperands: [{
+							type: "count",
+							active: true,
+							order: 0
+						}]
+					}],
+					summariesResponseKey: "d"
+				};
+
+				// Set
+				ds.summariesSettings(mySummariesSettings);
+
+				// Get
+				var summariesSettings = ds.summariesSettings();
+			 ]]></codeSamples>
       <param name="key" type="string" optional="true">			response key to take summary data(for example "Metadata.Summaries").</param>
       <param name="dsObj" type="object" optional="true">			data source object - usually contains information about data records and metadata(holds info about summaries).</param>
       <returns returnType="object">			object of data summaries - e.g.: if datasource has 2 columns - ID and Name then expected format for data summaries is {ID : {max: 1, min: 0, count: 2}, Name: {count: 1}}.</returns>
@@ -3217,16 +3786,28 @@
     <method name="tableToObject" inherited="true">
       <description>Converts a HTML TABLE dom element to a JavaScript array of objects that contain the records data.</description>
       <codeSamples><![CDATA[ 
-      var ds = new $.ig.TreeHierarchicalDataSource();
-      var tableObj = ds.tableToObject("<table><tr><td>CD Player</td><td>10.90</td></tr><tr><td>CD Player 1</td><td>10.90</td></tr><tr><td>CD Player 2</td><td>10.90</td></tr></table>"); 
-       ]]></codeSamples>
+				ds = new $.ig.TreeHierarchicalDataSource();
+				var tableObj = ds.tableToObject("<table><tr><td>CD Player</td><td>10.90</td><td>3</td></tr><tr><td>CD Player 1</td><td>10.90</td><td>3</td></tr><tr><td>CD Player 2</td><td>10.90</td><td>3</td></tr></table>");
+			 ]]></codeSamples>
       <param name="tableDOM" type="domelement" optional="false">			TABLE dom element to transform.</param>
-      <returns returnType="object">			.</returns>
+      <returns returnType="object">.</returns>
     </method>
     <method name="toggleGroupByRecord" inherited="true">
       <description>Toggle grouped record with the specified id and updates collections visible groupby data and data view.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
-      <param name="id" type="string" optional="false">			id of the grouped record.</param>
+      <codeSamples><![CDATA[ 
+				ds = new $.ig.TreeHierarchicalDataSource({
+					dataSource: products,
+					primaryKey: "ProductID",
+					groupby: {
+						defaultCollapseState: true
+					}
+				});
+
+				ds.dataBind();
+				//Set
+				ds.toggleGroupByRecord("ProductID:49", true);
+			 ]]></codeSamples>
+      <param name="id" type="string" optional="false">			data-id attribute of the respective group row in the DOM.</param>
       <param name="collapsed" type="bool" optional="false">			if true the record should be collapsed, otherwise expanded.</param>
     </method>
     <method name="toggleRow">
@@ -3261,59 +3842,77 @@
       <returns returnType="number">			the number of records that are bound / exist locally.</returns>
     </method>
     <method name="totalRecordsCount" inherited="true">
-      <description>Applicable only when the data source is bound to remote data.<![CDATA[<br/>]]>Gets / sets the total number of records in the data source.<![CDATA[<br/>]]>If data binding is remote, and there's paging or filtering enabled,<![CDATA[<br/>]]>the actual total number of records may not<![CDATA[<br/>]]>match the number of records that exists on the client.</description>
+      <description>Applicable only when the data source is bound to remote data.<![CDATA[<br/>]]>			Gets / sets the total number of records in the data source.<![CDATA[<br/>]]>			If data binding is remote, and there's paging or filtering enabled,<![CDATA[<br/>]]>			the actual total number of records may not<![CDATA[<br/>]]>			match the number of records that exists on the client.</description>
       <codeSamples><![CDATA[ 
-            var ds = new $.ig.TreeHierarchicalDataSource({
-                dataSource: products,
-                primaryKey: "ID",
-                treeDS: {
-                    childDataKey: "Products"
-                }
-            });
-            ds.dataBind();
+				ds = new $.ig.TreeHierarchicalDataSource({
+					callback:render,
+					dataSource: "/demos/server/server.php",
+					responseDataKey: "records",
+				}).dataBind();
 
-            //Get
-            var count = ds.totalRecordsCount();
-      ]]></codeSamples>
+				//Get
+				var count = ds.totalRecordsCount();
+
+				//Set
+				ds.totalRecordsCount(42);
+			 ]]></codeSamples>
       <param name="count" type="number" optional="true">			the total number of records.</param>
       <param name="key" type="string" optional="true">			the name of the property which hold the total records count value.</param>
-      <param name="dsObj" type="object" optional="true">			.</param>
-      <param name="context" type="object" optional="true">			.</param>
+      <param name="dsObj" type="object" optional="true">.</param>
+      <param name="context" type="object" optional="true">.</param>
     </method>
     <method name="transactionsAsString" inherited="true">
       <description>Returns the accumulated transaction log as a string. The purpose of this is to be passed to URLs or used conveniently.</description>
       <codeSamples><![CDATA[ 
-        var ds = new $.ig.TreeHierarchicalDataSource({
-            dataSource: products,
-            primaryKey: "ID",
-            treeDS: {
-                childDataKey: "Products"
-            }
-        });
-        ds.addRow(123, {
-            ID: 123,
-            Name: "CD Player",
-            Price: "40"
-        }, true);
-
-        var transactionsAsString = ds.transactionsAsString();   ]]></codeSamples>
-      <returns returnType="string">			.</returns>
+			var ds = new $.ig.TreeHierarchicalDataSource({
+				schema: {
+					fields: [{
+						name: "Name"
+					}, {
+						name: "Price"
+					}, {
+						name: "Rating"
+					}],
+					searchField: "d"
+				},
+				responseDataKey: "d",
+				responseDataType: "jsonp"
+			});
+			ds.addRow(123, {
+			Name: "CD Player",
+			Price: "40",
+			Rating: "4"
+			});
+			var transactionsAsString = ds.transactionsAsString();
+			 ]]></codeSamples>
+      <returns returnType="string">.</returns>
     </method>
     <method name="transformedData" inherited="true">
-      <description>Returns transformed data according to transformed execution:<![CDATA[<br/>]]>1. Before paging and filtering<![CDATA[<br/>]]>2. After filtering before paging<![CDATA[<br/>]]>3. After filtering and paging<![CDATA[<br/>]]>.</description>
+      <description>Returns transformed data according to transformed execution:<![CDATA[<br/>]]>			1. Before paging and filtering<![CDATA[<br/>]]>			2. After filtering before paging<![CDATA[<br/>]]>			3. After filtering and paging.</description>
       <codeSamples><![CDATA[ 
-        var ds = new $.ig.TreeHierarchicalDataSource({
-            dataSource: products,
-            primaryKey: "ID",
-            treeDS: {
-                childDataKey: "Products"
-            }
-        });
+				var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+				var ds = new $.ig.TreeHierarchicalDataSource({
+					callback: render,
+					dataSource: url,
+					schema: {
+						fields: [{
+							name: "Name"
+						}, {
+							name: "Price"
+						}, {
+							name: "Rating"
+						}],
+						searchField: "d"
+					},
+					responseDataKey: "d",
+					responseDataType: "jsonp"
+				});
 
-        ds.transformedData("priortofilteringandpaging");     ]]></codeSamples>
+				ds.transformedData("priortofilteringandpaging");
+			 ]]></codeSamples>
       <param name="transformedExecution" type="object" optional="false">
       </param>
-      <returns returnType="object">			.</returns>
+      <returns returnType="object">.</returns>
     </method>
     <method name="transformToHierarchicalData">
       <description>Transforms flat data to hierararchical data and returns the result.</description>
@@ -3331,43 +3930,59 @@
       <returns returnType="object">			the transformed data source.</returns>
     </method>
     <method name="type" inherited="true">
-      <description>Gets/sets the type of the dataSource. If no parameter is specified, returns settings.type<![CDATA[<br/>]]>returnType="json|xml|unknown|array|function|htmlTableString|htmlTableId|htmlTableDom|invalid|remoteUrl|empty".</description>
+      <description>Gets/sets the type of the dataSource. If no parameter is specified, returns settings.type.</description>
       <codeSamples><![CDATA[ 
-        var ds = new $.ig.TreeHierarchicalDataSource({
-            dataSource: products,
-            primaryKey: "ID",
-            treeDS: {
-                childDataKey: "Products"
-            }
-        });
+				ds = new $.ig.TreeHierarchicalDataSource();
 
-        // Set
-        ds.type("json");
+				// Set
+				ds.type("json");
 
-        // Get
-        var myType = ds.type();       ]]></codeSamples>
-      <param name="t" type="object" optional="true">			.</param>
+				// Get
+				var myType = ds.type();
+			 ]]></codeSamples>
+      <param name="t" type="object" optional="true">.</param>
+      <returns returnType="enumeration">Can return 'json|xml|unknown|array|function|htmlTableString|htmlTableId|htmlTableDom|invalid|remoteUrl|empty'.</returns>
     </method>
     <method name="updateRow" inherited="true">
       <description>Updates a record in the datasource. Creates a transaction that can be committed / rolled back.</description>
-      <codeSamples><![CDATA[    
-        var ds = new $.ig.TreeHierarchicalDataSource({
-            dataSource: products,
-            primaryKey: "ID",
-            treeDS: {
-                childDataKey: "Products"
-            }
-        });
-        ds.addRow(123, {
-            ID: 123,
-            Name: "CD Player",
-            Price: "40"
-        }, true);
+      <codeSamples><![CDATA[ 
+				var ds = new $.ig.TreeHierarchicalDataSource({
+					schema: {
+						fields: [{
+							name: "Name"
+						}, {
+							name: "Price"
+						}, {
+							name: "Rating"
+						}],
+						searchField: "d"
+					},
+					responseDataKey: "d",
+					responseDataType: "jsonp"
+				});
+				ds.addRow(0, {
+					Name: "CD Player",
+					Price: "40",
+					Rating: "4"
+				}, true);
+				ds.addRow(1, {
+					Name: "CD Player1",
+					Price: "40",
+					Rating: "4"
+				}, true);
+				ds.addRow(2, {
+					Name: "CD Player2",
+					Price: "40",
+					Rating: "4"
+				}, true);
 
-        ds.updateRow(123, {
-          Name: "DVD Player1",
-          Price: "10"
-        }, true);     ]]></codeSamples>
+
+				ds.updateRow(1, {
+					Name: "DVD Player1",
+					Price: "10",
+					Rating: "5"
+				}, true);
+			 ]]></codeSamples>
       <param name="rowId" type="object" optional="false">			the record key - primaryKey (string) or index (number).</param>
       <param name="rowObject" type="object" optional="false">			the record object containing the key/value pairs we want to update. It doesn't have to include key/value pairs for all fields defined in the schema or in the data source (if no schema is defined).</param>
       <param name="autoCommit" type="bool" optional="false">			if autoCommit is true, the datasource will be updated automatically and the transaction is still stored in the accumulated transaction log.</param>
@@ -3375,7 +3990,19 @@
     </method>
     <method name="visibleGroupByData" inherited="true">
       <description>Returns collection of data and non-data(grouped) records. Returns only visible records(children of collapsed grouped records are not included in the collection).</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				ds = new $.ig.TreeHierarchicalDataSource({
+					dataSource: products,
+					callback: render,
+					groupby: {
+						defaultCollapseState: true
+					}
+				});
+
+				ds.dataBind();
+				//Get
+				var visibleGroupByData = ds.visibleGroupByData();
+			 ]]></codeSamples>
       <returns returnType="array">			array of records.</returns>
     </method>
   </methods>

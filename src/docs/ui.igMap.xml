@@ -106,8 +106,8 @@
     </relatedTopics>
   </overview>
   <dependencies>
-    <dependency>jquery-1.4.4.js</dependency>
-    <dependency>jquery.ui.core.js</dependency>
+    <dependency>jquery.js</dependency>
+    <dependency>jquery-ui.js</dependency>
     <dependency>jquery.ui.widget.js</dependency>
     <dependency>infragistics.util.js</dependency>
     <dependency>infragistics.datasource.js</dependency>
@@ -126,7 +126,6 @@
     <dependency>infragistics.ext_web.js</dependency>
     <dependency>infragistics.dv_geo.js</dependency>
     <dependency>infragistics.geographicmap_core.js</dependency>
-    <dependency>infragistics.ui.map.js</dependency>
   </dependencies>
   <options>
     <option name="autoMarginHeight" type="number" defValue="0">
@@ -3473,7 +3472,7 @@ var zoom = $(".selector").igMap("getZoomFromGeographic", {
       <codeSamples><![CDATA[
 var dataContainerElement = $(".selector").igMap("id");
       ]]></codeSamples>
-      <returns returnType="string">				.</returns>
+      <returns returnType="string">.</returns>
     </method>
     <method name="insertItem">
       <description>Inserts a new item to the data source and notifies the map.</description>
@@ -3485,7 +3484,7 @@ $(".selector").igMap("insertItem", {"Latitude": 42.2, "Longitude": 22.5 }, 1, "s
       <param name="targetName" type="string" optional="false">				The name of the series bound to the data source.</param>
     </method>
     <method name="notifyClearItems">
-      <description>Notifies the the map that the items have been cleared from an associated data source.<![CDATA[<br/>]]>It's not necessary to notify more than one target of a change if they share the same items source.</description>
+      <description>Notifies the the map that the items have been cleared from an associated data source.<![CDATA[<br/>]]>                It's not necessary to notify more than one target of a change if they share the same items source.</description>
       <codeSamples><![CDATA[
 var response = $(".selector").igMap("notifyClearItems", series1DataSource);
       ]]></codeSamples>
@@ -3499,7 +3498,7 @@ $(".selector").igMap("notifyContainerResized");
       ]]></codeSamples>
     </method>
     <method name="notifyInsertItem">
-      <description>Notifies the the target series that an item has been inserted at the specified index in its data source.<![CDATA[<br/>]]>It's not necessary to notify more than one target of a change if they share the same items source.</description>
+      <description>Notifies the the target series that an item has been inserted at the specified index in its data source.<![CDATA[<br/>]]>                It's not necessary to notify more than one target of a change if they share the same items source.</description>
       <codeSamples><![CDATA[
 var response = $(".selector").igMap("notifyInsertItem", series1DataSource, 1,  
     {"Latitude": 42.2, "Longitude": 22.5 });
@@ -3510,7 +3509,7 @@ var response = $(".selector").igMap("notifyInsertItem", series1DataSource, 1,
       <returns returnType="object">Returns a reference to this igMap.</returns>
     </method>
     <method name="notifyRemoveItem">
-      <description>Notifies the the target series that an item has been removed from the specified index in its data source.<![CDATA[<br/>]]>It's not necessary to notify more than one target of a change if they share the same items source.</description>
+      <description>Notifies the the target series that an item has been removed from the specified index in its data source.<![CDATA[<br/>]]>                It's not necessary to notify more than one target of a change if they share the same items source.</description>
       <codeSamples><![CDATA[
 var response = $(".selector").igMap("notifyRemoveItem", series1DataSource, 1, 
     {"Latitude": 42.2, "Longitude": 22.5 });
@@ -3569,7 +3568,7 @@ var response = $(".selector").igMap("resetZoom");
       <returns returnType="object">Returns a reference to this igMap.</returns>
     </method>
     <method name="scaleValue">
-      <description>Either xAxis or yAxis (longitude or latitude) that it should scale the requested value into map space from axis space.<![CDATA[<br/>]]>For example you can use this method if you want to find where longitude 50 stands scaled to map's width.</description>
+      <description>Either xAxis or yAxis (longitude or latitude) that it should scale the requested value into map space from axis space.<![CDATA[<br/>]]>				For example you can use this method if you want to find where longitude 50 stands scaled to map's width.</description>
       <codeSamples><![CDATA[
 var scaled = $(".selector").igMap("scaleValue", "series1", 250);
       ]]></codeSamples>
@@ -3609,7 +3608,7 @@ var response = $(".selector").igMap("styleUpdated");
       <returns returnType="object">Returns a reference to this igMap.</returns>
     </method>
     <method name="unscaleValue">
-      <description>Either xAxis or yAxis (longitude or latitude) that it should unscale the requested value into axis space from map space.<![CDATA[<br/>]]>For example you can use this method if you want to find what is the longitude unscaled from 0 width of the map.</description>
+      <description>Either xAxis or yAxis (longitude or latitude) that it should unscale the requested value into axis space from map space.<![CDATA[<br/>]]>				For example you can use this method if you want to find what is the longitude unscaled from 0 width of the map.</description>
       <codeSamples><![CDATA[
 var unscaled = $(".selector").igMap("unscaleValue", "series1", 50);
       ]]></codeSamples>

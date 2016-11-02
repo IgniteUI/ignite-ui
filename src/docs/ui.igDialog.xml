@@ -60,7 +60,7 @@
     </relatedTopics>
   </overview>
   <dependencies>
-    <dependency>jquery-1.6.1.js</dependency>
+    <dependency>jquery-1.9.1.js</dependency>
     <dependency>jqueryui/1.8.11/jquery-ui.js</dependency>
     <dependency>jquery.ui.core.js</dependency>
     <dependency>jquery.ui.widget.js</dependency>
@@ -70,293 +70,739 @@
   </dependencies>
   <options>
     <option name="closeAnimation" type="object" defValue="null">
-      <description>Sets gets animation applied to dialog when it is closed. That can be any object supported by jquery hide(param) method.</description>
+      <description>Gets/Sets the animation applied to the dialog when it is closed. That can be any object supported by the jquery hide(param) method.</description>
       <codeSamples><![CDATA[ 
-				<-- Moved to GitHub. -->  
-				]]></codeSamples>
+				//Initialize
+				$(".selector").igDialog({
+					closeAnimation : "slide"
+				});
+
+				//Get
+				var animation = $(".selector").igDialog("option", "closeAnimation");
+
+				//Set
+				$(".selector").igDialog("option", "closeAnimation", "slide");
+				 ]]></codeSamples>
     </option>
     <option name="closeButtonTitle" type="string" defValue="null">
-      <description>Sets gets title/tooltip for close button in dialog. That is override for $.ig.Dialog.locale.closeButtonTitle.</description>
+      <description>Gets/Sets the title/tooltip for the close button in the dialog. That is an override for $.ig.Dialog.locale.closeButtonTitle.</description>
       <codeSamples><![CDATA[ 
-				<-- Moved to GitHub. -->  
-			]]></codeSamples>
+				//Initialize
+				$(".selector").igDialog({
+					closeButtonTitle : "X"
+				});
+
+				//Get
+				var title = $(".selector").igDialog("option", "closeButtonTitle");
+
+				//Set
+				$(".selector").igDialog("option", "closeButtonTitle", "X");
+				 ]]></codeSamples>
     </option>
     <option name="closeOnEscape" type="bool" defValue="true">
-      <description>Sets gets ability to close dialog on Esc key.</description>
+      <description>Gets/Sets whether the dialog should close when Esc key is pressed.</description>
       <codeSamples><![CDATA[ 
-				<-- Moved to GitHub. --> 
-			]]></codeSamples>
+				//Initialize
+				$(".selector").igDialog({
+					closeOnEscape : false
+				});
+
+				//Get
+				var closeDialogOnEscape = $(".selector").igDialog("option", "closeOnEscape");
+
+				//Set
+				$(".selector").igDialog("option", "closeOnEscape", false);
+				 ]]></codeSamples>
     </option>
     <option name="container" type="object" defValue="null">
-      <description>Sets gets container html element for dialog.<![CDATA[<br/>]]>				That can be reference to html element, jquery selector or jquery object.<![CDATA[<br/>]]>				By default the parent form of original target element is used. If form is not found, then body is used.<![CDATA[<br/>]]>				Note: If the "position" of container is not set or it is "static", then position is set to "relative".</description>
+      <description>Gets/Sets the container html element for the dialog.<![CDATA[<br/>]]>				That can be reference to html element, jquery selector or jquery object.<![CDATA[<br/>]]>				By default the parent form of the original target element is used. If a form is not found, then the body is used.<![CDATA[<br/>]]>				Note: If the "position" of the container is not set or it is "static", then the position is set to "relative".</description>
       <codeSamples><![CDATA[ 
-				<-- Moved to GitHub. -->
-			]]></codeSamples>
+				//Initialize
+				$(".selector").igDialog({
+					container : objContainer
+				});
+
+				//Get
+				var objContainer = $(".selector").igDialog("option", "container");
+				 ]]></codeSamples>
     </option>
     <option name="dialogClass" type="string" defValue="null">
-      <description>Sets gets name of css class which is applied to the main DIV element of dialog.</description>
+      <description>Gets the name of the css class which is applied to the main DIV element of the dialog.</description>
       <codeSamples><![CDATA[ 
-			  <-- Moved to GitHub. -->
-			]]></codeSamples>
+				//Initialize
+				$(".selector").igDialog({
+					dialogClass : "myClass"
+				});
+
+				//Get
+				var myClass = $(".selector").igDialog("option", "dialogClass");
+				 ]]></codeSamples>
     </option>
     <option name="draggable" type="bool" defValue="true">
-      <description>Sets gets ability to drag dialog by end user.</description>
+      <description>Gets/Sets whether the dialog can be dragged by the user.</description>
       <codeSamples><![CDATA[ 
-				<-- Moved to GitHub. -->
-			]]></codeSamples>
+				//Initialize
+				$(".selector").igDialog({
+					draggable : false
+				});
+
+				//Get
+				var isDraggable = $(".selector").igDialog("option", "draggable");
+
+				//Set
+				$(".selector").igDialog("option", "draggable", false);
+				 ]]></codeSamples>
     </option>
     <option name="enableDblclick" type="enumeration" defValue="auto">
       <choices>
       </choices>
-      <description>Sets gets processing dblclick on dialog-header.				If option is not false and dialog was minimized, then its state will be set to normal.				If option is set to "auto" and showMaximizeButton is enabled or if option is set to true, then dialog will be maximized when it was in normal state,				and dialog-state will be set to normal if it was maximized.</description>
+      <description>Gets/Sets the processing of the double-click on the dialog-header.				If this option is not false and dialog was minimized, then its state will be set to normal.
+				If this option is set to "auto" and showMaximizeButton is enabled or if this option is set to true, then the dialog will be maximized when it was in normal state,
+				and dialog-state will be set to normal if it was maximized.</description>
       <codeSamples><![CDATA[ 
-			<-- Moved to GitHub. --> 
-			]]></codeSamples>
+				//Initialize
+				$(".selector").igDialog({
+					enableDblclick : false
+				});
+				//Get
+				var doubleClick = $(".selector").igDialog("option", "enableDblclick");
+				//Set
+				$(".selector").igDialog("option", "enableDblclick", false);
+				 ]]></codeSamples>
     </option>
     <option name="enableHeaderFocus" type="bool" defValue="true">
-      <description>Sets gets ability to adjust state of header depending on focused and not-focused states. Note: the "trackFocus" option should be enabled.</description>
+      <description>Gets/Sets the ability to adjust the state of the header depending on focused and not-focused states. Note: the "trackFocus" option should be enabled.</description>
       <codeSamples><![CDATA[ 
-				<-- Moved to GitHub. --> 
-			]]></codeSamples>
+				//Initialize
+				$(".selector").igDialog({
+					enableHeaderFocus : false
+				});
+
+				//Get
+				var hasHeaderFocus = $(".selector").igDialog("option", "enableHeaderFocus");
+
+				//Set
+				$(".selector").igDialog("option", "enableHeaderFocus", false);
+				 ]]></codeSamples>
     </option>
     <option name="footerText" type="string" defValue="null">
-      <description>Sets gets text which appears in footer of dialog.</description>
+      <description>Gets/Sets the text which appears in the footer of the dialog.</description>
       <codeSamples><![CDATA[ 
-				<-- Moved to GitHub. -->
-			]]></codeSamples>
+				//Initialize
+				$(".selector").igDialog({
+					footerText : "FOOTER"
+				});
+
+				//Get
+				var text = $(".selector").igDialog("option", "footerText");
+
+				//Set
+				$(".selector").igDialog("option", "footerText", "FOOTER");
+				 ]]></codeSamples>
     </option>
     <option name="headerText" type="string" defValue="null">
-      <description>Sets gets text which appears in header of dialog.</description>
+      <description>Gets/Sets the text which appears in the header of the dialog.</description>
       <codeSamples><![CDATA[ 
-				<-- Moved to GitHub. -->
-			]]></codeSamples>
+				//Initialize
+				$(".selector").igDialog({
+					headerText : "HEADER"
+				});
+
+				//Get
+				var text = $(".selector").igDialog("option", "headerText");
+
+				//Set
+				$(".selector").igDialog("option", "headerText", "HEADER");
+				 ]]></codeSamples>
     </option>
-    <option name="height" type="number" defValue="null">
-      <description>Sets gets initial height of dialog in pixels for normal state.<![CDATA[<br/>]]>				Besides numeric values, following units are supported: "px", "em" and "%".<![CDATA[<br/>]]>				In case of "%", the size of browser window is used and it has effect only on open action.</description>
+    <option name="height" type="enumeration" defValue="null">
+      <choices>
+      </choices>
+      <description>Gets/Sets the initial height of the dialog in pixels for normal state.				Besides numeric values, following units are supported: "px", "em" and "%".
+				In case of "%", the size of browser window is used and it has effect only on open action.</description>
       <codeSamples><![CDATA[ 
-				<-- Moved to GitHub. -->
-			]]></codeSamples>
+				//Initialize
+				$(".selector").igDialog({
+					height : 500
+				});
+				//Get
+				var height = $(".selector").igDialog("option", "height");
+				//Set
+				$(".selector").igDialog("option", "height", 500);
+				 ]]></codeSamples>
     </option>
     <option name="imageClass" type="string" defValue="null">
-      <description>Sets gets name of css class which is applied to the SPAN element located on the left side of header.</description>
+      <description>Gets the name of the css class which is applied to the SPAN element located on the left side of the header.</description>
       <codeSamples><![CDATA[ 
-				<-- Moved to GitHub. -->
-			]]></codeSamples>
+				//Initialize
+				$(".selector").igDialog({
+					imageClass : "dialog-header-image"
+				});
+
+				//Get
+				var class = $(".selector").igDialog("option", "imageClass");
+				 ]]></codeSamples>
     </option>
     <option name="mainElement" type="domelement" defValue="null">
-      <description>Sets gets jquery DIV object which is used as main container for dialog.<![CDATA[<br/>]]>				Notes:<![CDATA[<br/>]]>				1. That object is optional and it should not contain any children.<![CDATA[<br/>]]>				2. It should not have parent.<![CDATA[<br/>]]>				3. It should not contain attributes which might destroy laout or appearance of dialog.<![CDATA[<br/>]]>				4. Change of that option is not supported.</description>
-      <codeSamples><![CDATA[
-        <-- Moved to Github -->
-				]]></codeSamples>
+      <description>Gets the jquery DIV object which is used as the main container for the dialog.<![CDATA[<br/>]]>				Notes:<![CDATA[<br/>]]>				1. That object is optional and it should not contain any children.<![CDATA[<br/>]]>				2. It should not have parent.<![CDATA[<br/>]]>				3. It should not contain attributes which might destroy layout or appearance of the dialog.<![CDATA[<br/>]]>				4. Change of that option is not supported.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDialog({
+					mainElement : objContainer
+				});
+
+				//Get
+				var objContainer = $(".selector").igDialog("option", "mainElement");
+				 ]]></codeSamples>
     </option>
     <option name="maxHeight" type="number" defValue="null">
-      <description>Sets gets maximal height of dialog in normal state. Note: that option has effect only while resizing dialog by end user.</description>
+      <description>Gets/Sets the maximal height of the dialog in normal state. Note: that option has effect only while resizing the dialog by the end user.</description>
       <codeSamples><![CDATA[ 
-				<-- Moved to GitHub. -->
-			]]></codeSamples>
+				//Initialize
+				$(".selector").igDialog({
+					maxHeight : 1000
+				});
+
+				//Get
+				var maxHeight = $(".selector").igDialog("option", "maxHeight");
+
+				//Set
+				$(".selector").igDialog("option", "maxHeight", 1000);
+				 ]]></codeSamples>
     </option>
     <option name="maximizeButtonTitle" type="string" defValue="null">
-      <description>Sets gets title/tooltip for maximize button in dialog. That is override for $.ig.Dialog.locale.maximizeButtonTitle.</description>
+      <description>Gets/Sets the title/tooltip for the maximize button in the dialog. That is an override for $.ig.Dialog.locale.maximizeButtonTitle.</description>
       <codeSamples><![CDATA[ 
-				<-- Moved to GitHub. -->
-			]]></codeSamples>
+				//Initialize
+				$(".selector").igDialog({
+					maximizeButtonTitle : "MAX"
+				});
+
+				//Get
+				var title = $(".selector").igDialog("option", "maximizeButtonTitle");
+
+				//Set
+				$(".selector").igDialog("option", "maximizeButtonTitle", "MAX");
+				 ]]></codeSamples>
     </option>
     <option name="maxWidth" type="number" defValue="null">
-      <description>Sets gets maximal width of dialog in normal state. Note: that option has effect only while resizing dialog by end user.</description>
+      <description>Gets/Sets the maximal width of the dialog in normal state. Note: that option has effect only while resizing the dialog by the end user.</description>
       <codeSamples><![CDATA[ 
-				<-- Moved to GitHub. -->
-			]]></codeSamples>
+				//Initialize
+				$(".selector").igDialog({
+					maxWidth : 1000
+				});
+
+				//Get
+				var maxWidth = $(".selector").igDialog("option", "maxWidth");
+
+				//Set
+				$(".selector").igDialog("option", "maxWidth", 1000);
+				 ]]></codeSamples>
     </option>
     <option name="minHeight" type="number" defValue="100">
-      <description>Sets gets minimal height of dialog in normal state.</description>
+      <description>Gets/Sets the minimal height of the dialog in normal state.</description>
       <codeSamples><![CDATA[ 
-				<-- Moved to GitHub. -->
-			]]></codeSamples>
+				//Initialize
+				$(".selector").igDialog({
+					minHeight : 100
+				});
+
+				//Get
+				var minHeight = $(".selector").igDialog("option", "minHeight");
+
+				//Set
+				$(".selector").igDialog("option", "minHeight", 100);
+				 ]]></codeSamples>
     </option>
     <option name="minimizeButtonTitle" type="string" defValue="null">
-      <description>Sets gets title/tooltip for minimize button in dialog. That is override for $.ig.Dialog.locale.minimizeButtonTitle.</description>
+      <description>Gets/Sets the title/tooltip for the minimize button in the dialog. That is an override for $.ig.Dialog.locale.minimizeButtonTitle.</description>
       <codeSamples><![CDATA[ 
-				<-- Moved to GitHub. -->
-			]]></codeSamples>
+				//Initialize
+				$(".selector").igDialog({
+					minimizeButtonTitle : "MIN"
+				});
+
+				//Get
+				var title = $(".selector").igDialog("option", "minimizeButtonTitle");
+
+				//Set
+				$(".selector").igDialog("option", "minimizeButtonTitle", "MIN");
+				 ]]></codeSamples>
     </option>
     <option name="minWidth" type="number" defValue="150">
-      <description>Sets gets minimal width of dialog in normal state.</description>
+      <description>Gets/Sets the minimal width of the dialog in normal state.</description>
       <codeSamples><![CDATA[ 
-				<-- Moved to GitHub. -->
-			]]></codeSamples>
+				//Initialize
+				$(".selector").igDialog({
+					minWidth : 100
+				});
+
+				//Get
+				var minWidth = $(".selector").igDialog("option", "minWidth");
+
+				//Set
+				$(".selector").igDialog("option", "minWidth", 100);
+				 ]]></codeSamples>
     </option>
     <option name="modal" type="bool" defValue="false">
-      <description>Sets gets modal state of dialog.<![CDATA[<br/>]]>				If there are more than 1 modal igDialog, then last opened dialog wins and becomes on the top.<![CDATA[<br/>]]>				Note: modal functionality is not supported when dialog is minimized or pinned, because that will trigger misbehavior.</description>
+      <description>Gets/Sets the modal state of the dialog.<![CDATA[<br/>]]>				If there are more than 1 modal igDialog, then the last opened dialog wins and becomes on the top.<![CDATA[<br/>]]>				Note: the modal functionality is not supported when the dialog is minimized or pinned, because that will trigger misbehavior.</description>
       <codeSamples><![CDATA[ 
-				<-- Moved to GitHub. -->
-			]]></codeSamples>
+				//Initialize
+				$(".selector").igDialog({
+					modal : true
+				});
+
+				//Get
+				var isModal = $(".selector").igDialog("option", "modal");
+
+				//Set
+				$(".selector").igDialog("option", "modal", true);
+				 ]]></codeSamples>
     </option>
     <option name="openAnimation" type="object" defValue="null">
-      <description>Sets gets animation applied to dialog when it is opened. That can be any object supported by jquery show(param) method.</description>
+      <description>Gets/Sets the animation applied to the dialog when it is opened. That can be any object supported by the jquery show(param) method.</description>
       <codeSamples><![CDATA[ 
-				<-- Moved to GitHub. -->  
-			]]></codeSamples>
+				//Initialize
+				$(".selector").igDialog({
+					openAnimation : "explode"
+				});
+
+				//Get
+				var animation = $(".selector").igDialog("option", "openAnimation");
+
+				//Set
+				$(".selector").igDialog("option", "openAnimation", "explode");
+				 ]]></codeSamples>
     </option>
     <option name="pinButtonTitle" type="string" defValue="null">
-      <description>Sets gets title/tooltip for pin button in dialog. That is override for $.ig.Dialog.locale.pinButtonTitle.</description>
+      <description>Gets/Sets the title/tooltip for the pin button in the dialog. That is an override for $.ig.Dialog.locale.pinButtonTitle.</description>
       <codeSamples><![CDATA[ 
-				<-- Moved to GitHub. -->
-			]]></codeSamples>
+				//Initialize
+				$(".selector").igDialog({
+					pinButtonTitle : "PIN"
+				});
+
+				//Get
+				var tilte = $(".selector").igDialog("option", "pinButtonTitle");
+
+				//Set
+				$(".selector").igDialog("option", "pinButtonTitle", "PIN");
+				 ]]></codeSamples>
     </option>
     <option name="pinned" type="bool" defValue="false">
-      <description>Sets gets pinned state of dialog.<![CDATA[<br/>]]>				When dialog is pinned, then the html element of dialog is moved to the original container where target element was located and position:absolute is removed.<![CDATA[<br/>]]>				Pinned dialog does not support modal state, maximized state and it can not be moved.<![CDATA[<br/>]]>				Notes:<![CDATA[<br/>]]>				1. If parent element of original target-element is invisible, then pinned dialog becomes invisible as well.<![CDATA[<br/>]]>				2. Pinned state is not supported for modal dialog.</description>
+      <description>Gets/Sets whether the dialog is pinned.<![CDATA[<br/>]]>				When the dialog is pinned, then the html element of the dialog is moved to the original container where the target element was located and position:absolute is removed.<![CDATA[<br/>]]>				The pinned dialog does not support modal state, maximized state and it can not be moved.<![CDATA[<br/>]]>				Notes:<![CDATA[<br/>]]>				1. If the parent element of the original target-element is invisible, then the pinned dialog becomes invisible as well.<![CDATA[<br/>]]>				2. Pinned state is not supported for modal dialog.</description>
       <codeSamples><![CDATA[ 
-				<-- Moved to GitHub. -->
-			]]></codeSamples>
+				//Initialize
+				$(".selector").igDialog({
+					pinned : true
+				});
+
+				//Get
+				var isPinned = $(".selector").igDialog("option", "pinned");
+
+				//Set
+				$(".selector").igDialog("option", "pinned", true);
+				 ]]></codeSamples>
     </option>
     <option name="pinOnMinimized" type="bool" defValue="false">
-      <description>Sets gets ability to automatically pin dialog when dialog was minimized.</description>
-      <codeSamples><![CDATA[         
-				<-- Moved to GitHub. -->
-				]]></codeSamples>
+      <description>Gets/Sets whether the dialog will be pinned on minimize.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDialog({
+					pinOnMinimized : true
+				});
+
+				//Get
+				var pinDialogOnMinimized = $(".selector").igDialog("option", "pinOnMinimized");
+
+				//Set
+				$(".selector").igDialog("option", "pinOnMinimized", true);
+				 ]]></codeSamples>
     </option>
     <option name="position" type="object" defValue="null">
-      <description>Sets gets initial position of dialog. That should be object, which contains "top" and "left" members or object<![CDATA[<br/>]]>				supported by jquery.position(param) method. Examples: { left: 100, top: 200 }, { my: "left top", at: "left top", offset: "100 200" }.</description>
+      <description>Gets/Sets the initial position of the dialog. That should be an object, which contains "top" and "left" members or an object<![CDATA[<br/>]]>				supported by jquery.position(param) method. Examples: { left: 100, top: 200 }, { my: "left top", at: "left top", offset: "100 200" }.</description>
       <codeSamples><![CDATA[ 
-				<-- Moved to GitHub. -->
-			]]></codeSamples>
+				//Initialize
+				$(".selector").igDialog({
+					position : { left: 100, top: 200 }
+				});
+
+				//Get
+				var position = $(".selector").igDialog("option", "position");
+
+				//Set
+				$(".selector").igDialog("option", "position", { left: 100, top: 200 });
+				 ]]></codeSamples>
     </option>
     <option name="resizable" type="bool" defValue="true">
-      <description>Sets gets ability to resize dialog by end user.</description>
+      <description>Gets/Sets whether the dialog can be resized by the user.</description>
       <codeSamples><![CDATA[ 
-				<-- Moved to GitHub. -->
-			]]></codeSamples>
+				//Initialize
+				$(".selector").igDialog({
+					resizable : false
+				});
+
+				//Get
+				var isResizable = $(".selector").igDialog("option", "resizable");
+
+				//Set
+				$(".selector").igDialog("option", "resizable", false);
+				 ]]></codeSamples>
     </option>
     <option name="restoreButtonTitle" type="string" defValue="null">
-      <description>Sets gets title/tooltip for restore button in dialog. That is override for $.ig.Dialog.locale.restoreButtonTitle.</description>
+      <description>Gets/Sets the title/tooltip for the restore button in the dialog. That is an override for $.ig.Dialog.locale.restoreButtonTitle.</description>
       <codeSamples><![CDATA[ 
-				<-- Moved to GitHub. -->
-			]]></codeSamples>
+				//Initialize
+				$(".selector").igDialog({
+					restoreButtonTitle : "RESTORE"
+				});
+
+				//Get
+				var title = $(".selector").igDialog("option", "restoreButtonTitle");
+
+				//Set
+				$(".selector").igDialog("option", "restoreButtonTitle", "RESTORE");
+				 ]]></codeSamples>
     </option>
     <option name="showCloseButton" type="bool" defValue="true">
-      <description>Sets gets visibility of close button in header.</description>
+      <description>Gets/Sets whether the close button in the dialog header should be visible.</description>
       <codeSamples><![CDATA[ 
-				<-- Moved to GitHub. -->
-			]]></codeSamples>
+				//Initialize
+				$(".selector").igDialog({
+					showCloseButton : false
+				});
+
+				//Get
+				var showDialogCloseButton = $(".selector").igDialog("option", "showCloseButton");
+
+				//Set
+				$(".selector").igDialog("option", "showCloseButton", false);
+				 ]]></codeSamples>
     </option>
     <option name="showFooter" type="bool" defValue="false">
-      <description>Sets gets visibility of footer.</description>
+      <description>Gets/Sets whether the dialog footer should be visible.</description>
       <codeSamples><![CDATA[ 
-				<-- Moved to GitHub. -->
-			]]></codeSamples>
+				//Initialize
+				$(".selector").igDialog({
+					showFooter : true
+				});
+
+				//Get
+				var showDialogFooter = $(".selector").igDialog("option", "showFooter");
+
+				//Set
+				$(".selector").igDialog("option", "showFooter", true);
+				 ]]></codeSamples>
     </option>
     <option name="showHeader" type="bool" defValue="true">
-      <description>Sets gets visibility of header.</description>
+      <description>Gets/Sets whether the dialog header should be visible.</description>
       <codeSamples><![CDATA[ 
-				<-- Moved to GitHub. -->
-			]]></codeSamples>
+				//Initialize
+				$(".selector").igDialog({
+					showHeader : false
+				});
+
+				//Get
+				var showDialogHeader = $(".selector").igDialog("option", "showHeader");
+
+				//Set
+				$(".selector").igDialog("option", "showHeader", false);
+				 ]]></codeSamples>
     </option>
     <option name="showMaximizeButton" type="bool" defValue="false">
-      <description>Sets gets visibility of maximize button in header.</description>
+      <description>Gets/Sets whether the maximize button in the dialog header should be visible.</description>
       <codeSamples><![CDATA[ 
-				<-- Moved to GitHub. -->
-			]]></codeSamples>
+				//Initialize
+				$(".selector").igDialog({
+					showMaximizeButton : true
+				});
+
+				//Get
+				var showDialogMaximizeButton = $(".selector").igDialog("option", "showMaximizeButton");
+
+				//Set
+				$(".selector").igDialog("option", "showMaximizeButton", true);
+				 ]]></codeSamples>
     </option>
     <option name="showMinimizeButton" type="bool" defValue="false">
-      <description>Sets gets visibility of minimize button in header.</description>
+      <description>Gets/Sets whether the minimize button in the dialog header should be visible.</description>
       <codeSamples><![CDATA[ 
-				<-- Moved to GitHub. -->
-			]]></codeSamples>
+				//Initialize
+				$(".selector").igDialog({
+					showMinimizeButton : true
+				});
+
+				//Get
+				var showDialogMinimizeButton = $(".selector").igDialog("option", "showMinimizeButton");
+
+				//Set
+				$(".selector").igDialog("option", "showMinimizeButton", true);
+				 ]]></codeSamples>
     </option>
     <option name="showPinButton" type="bool" defValue="false">
-      <description>Sets gets visibility of pin button in header.</description>
+      <description>Gets/Sets whether the pin button in the dialog header should be visible.</description>
       <codeSamples><![CDATA[ 
-				<-- Moved to GitHub. -->
-			]]></codeSamples>
+				//Initialize
+				$(".selector").igDialog({
+					showPinButton : true
+				});
+
+				//Get
+				var showDialogPinButton = $(".selector").igDialog("option", "showPinButton");
+
+				//Set
+				$(".selector").igDialog("option", "showPinButton", true);
+				 ]]></codeSamples>
     </option>
     <option name="state" type="enumeration" defValue="opened">
       <choices>
         <choice name="opened" type="string">
-          <description>Dialog is opened.</description>
+          <description>The dialog is opened.</description>
         </choice>
         <choice name="minimized" type="string">
-          <description>Dialog is minimized.</description>
+          <description>The dialog is minimized.</description>
         </choice>
         <choice name="maximized" type="string">
-          <description>Dialog is maximized.</description>
+          <description>The dialog is maximized.</description>
         </choice>
         <choice name="closed" type="string">
-          <description>Dialog is closed.</description>
+          <description>The dialog is closed.</description>
         </choice>
       </choices>
-      <description>Sets gets state of dialog.				Note: when dialog is modal, then pinned and minimized states are not supported, because that will trigger misbehavior.</description>
-      <codeSamples>
-        <![CDATA[ 
-			  <-- Moved to Github. -->	
-			]]></codeSamples>
+      <description>Gets/Sets the state of the dialog.				Note: when the dialog is modal, then pinned and minimized states are not supported, because that will trigger misbehavior.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDialog({
+					state : "maximized"
+				});
+				//Get
+				var state = $(".selector").igDialog("option", "state");
+				//Set
+				$(".selector").igDialog("option", "state", "maximized");
+				 ]]></codeSamples>
     </option>
     <option name="tabIndex" type="number" defValue="0">
-      <description>Sets gets value for tabIndex attribute applied to main html element of dialog.</description>
+      <description>Gets/Sets the value for the tabIndex attribute applied to the main html element of the dialog.</description>
       <codeSamples><![CDATA[ 
-				<-- Moved to GitHub. -->
-			]]></codeSamples>
+				//Initialize
+				$(".selector").igDialog({
+					tabIndex : 1
+				});
+
+				//Get
+				var state = $(".selector").igDialog("option", "tabIndex");
+
+				//Set
+				$(".selector").igDialog("option", "tabIndex", 1);
+				 ]]></codeSamples>
     </option>
     <option name="temporaryUrl" type="string" defValue="null">
-      <description>Sets gets temporary value for src, which is used while changing parent of base element if it is instance of IFRAME. That is allows to get around possible javascript exceptions under IE.</description>
-      <codeSamples><![CDATA[         
-				<-- Moved to GitHub. -->
-				]]></codeSamples>
+      <description>Gets/Sets the temporary value for src, which is used while changing the parent of the base element if it is an instance of IFRAME. That allows getting around possible JavaScript exceptions under IE.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igDialog({
+					temporaryUrl : "http://infragistics.com"
+				});
+
+				//Get
+				var url = $(".selector").igDialog("option", "http://infragistics.com");
+				 ]]></codeSamples>
     </option>
     <option name="trackFocus" type="bool" defValue="true">
-      <description>Sets gets ability to process focus and blur events of child elements located in dialog in order to maintain focused state.<![CDATA[<br/>]]>				Notes:<![CDATA[<br/>]]>				If that option is enabled, then focus and blur event handlers are added to all child elements of dialog.<![CDATA[<br/>]]>				If dialog is modal or it can be maximized, then it is not recommended to disable that option.<![CDATA[<br/>]]>				If that option is modified after igDialog was already created, then depending on current state of dialog, it will be temporary closed-opened or opened-closed.</description>
+      <description>Gets/Sets the ability to process focus and blur events of the child elements located in the dialog in order to maintain the focused state.<![CDATA[<br/>]]>				Notes:<![CDATA[<br/>]]>				If that option is enabled, then focus and blur event handlers are added to all the child elements of the dialog.<![CDATA[<br/>]]>				If the dialog is modal or it can be maximized, then it is not recommended to disable that option.<![CDATA[<br/>]]>				If that option is modified after the igDialog was already created, then depending on current state of the dialog, it will be temporary closed-opened or opened-closed.</description>
       <codeSamples><![CDATA[ 
-				<-- Moved to GitHub. -->
-			]]></codeSamples>
+				//Initialize
+				$(".selector").igDialog({
+					trackFocus : false
+				});
+
+				//Get
+				var trackDialogFocus = $(".selector").igDialog("option", "trackFocus");
+
+				//Set
+				$(".selector").igDialog("option", "trackFocus", false);
+				 ]]></codeSamples>
     </option>
     <option name="unpinButtonTitle" type="string" defValue="null">
-      <description>Sets gets title/tooltip for unpin button in dialog. That is override for $.ig.Dialog.locale.unpinButtonTitle.</description>
+      <description>Gets/Sets the title/tooltip for the unpin button in the dialog. That is an override for $.ig.Dialog.locale.unpinButtonTitle.</description>
       <codeSamples><![CDATA[ 
-				<-- Moved to GitHub. -->
-			]]></codeSamples>
+				//Initialize
+				$(".selector").igDialog({
+					unpinButtonTitle : "UNPIN"
+				});
+
+				//Get
+				var title = $(".selector").igDialog("option", "unpinButtonTitle");
+
+				//Set
+				$(".selector").igDialog("option", "unpinButtonTitle", "UNPIN");
+				 ]]></codeSamples>
     </option>
-    <option name="width" type="number" defValue="300">
-      <description>Sets gets initial width of dialog in pixels for normal state.<![CDATA[<br/>]]>				Besides numeric values, following units are supported: "px", "em" and "%".<![CDATA[<br/>]]>				In case of "%", the size of browser window is used and it has effect only on open action.</description>
+    <option name="width" type="enumeration" defValue="300">
+      <choices>
+      </choices>
+      <description>Gets/Sets the initial width of the dialog in pixels for normal state.				Besides numeric values, following units are supported: "px", "em" and "%".
+				In case of "%", the size of browser window is used and it has effect only on open action.</description>
       <codeSamples><![CDATA[ 
-				<-- Moved to GitHub. -->
-			]]></codeSamples>
+				//Initialize
+				$(".selector").igDialog({
+					width : 500
+				});
+				//Get
+				var width = $(".selector").igDialog("option", "width");
+				//Set
+				$(".selector").igDialog("option", "width", 500);
+				 ]]></codeSamples>
     </option>
     <option name="zIndex" type="number" defValue="null">
-      <description>Sets gets value of zIndex applied to the main html element of dialog. If value is not set, then 1000 is used.</description>
+      <description>Gets/Sets the value of zIndex applied to the main html element of the dialog. If value is not set, then 1000 is used.</description>
       <codeSamples><![CDATA[ 
-				<-- Moved to GitHub. -->
-			]]></codeSamples>
+				//Initialize
+				$(".selector").igDialog({
+					zIndex : 1001
+				});
+
+				//Get
+				var zIndex = $(".selector").igDialog("option", "zIndex");
+
+				//Set
+				$(".selector").igDialog("option", "zIndex", 1001);
+				 ]]></codeSamples>
     </option>
   </options>
   <events>
     <event name="animationEnded" cancel="false">
-      <description>Event which is raised after end animation when dialod was closed or opened.<![CDATA[<br/>]]>				Function takes arguments "evt" and "ui".<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igDialog.<![CDATA[<br/>]]>				Use ui.action to obtain name of action, which triggered animation.<![CDATA[<br/>]]>				"open" - dialog was opened<![CDATA[<br/>]]>				"close" - dialog was closed.</description>
+      <description>Event which is raised after the end of the animation when the dialod was closed or opened.<![CDATA[<br/>]]><![CDATA[<br/>]]>				The function takes arguments "evt" and "ui".<![CDATA[<br/>]]>				Use ui.owner to obtain a reference to the igDialog.<![CDATA[<br/>]]>				Use ui.action to obtain the name of the action, which triggered the animation.<![CDATA[<br/>]]>				"open" - the dialog was opened<![CDATA[<br/>]]>				"close" - the dialog was closed.</description>
       <codeSamples><![CDATA[ 
-				<-- Moved to GitHub. --> 
-			]]></codeSamples>
+				//Bind after initialization
+				$(document).delegate(".selector", "igdialoganimationended", function (evt, ui) {
+					//return the triggered browser event
+					evt;
+
+					// Reference to the igDialog widget.
+					ui.owner
+
+					// Obtain one of the following dialog actions:
+					//  - "open"
+					//  - "close"
+					ui.action
+				});
+
+				//Initialize
+				$(".selector").igDialog({
+					animationEnded : function(evt, ui) {...}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="blur" cancel="false">
-      <description>Event which is raised when dialog or its content loses focus.<![CDATA[<br/>]]>				Function takes arguments "evt" and "ui".<![CDATA[<br/>]]>				Use evt to obtain browser event.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igDialog.</description>
+      <description>Event which is raised when the dialog or its content loses focus.<![CDATA[<br/>]]><![CDATA[<br/>]]>				The function takes arguments "evt" and "ui".<![CDATA[<br/>]]>				Use evt to obtain the browser event.<![CDATA[<br/>]]>				Use ui.owner to obtain a reference to the igDialog.</description>
       <codeSamples><![CDATA[ 
-				<-- Moved to GitHub. --> 
-			]]></codeSamples>
+				//Bind after initialization
+				$(document).delegate(".selector", "igdialogblur", function (evt, ui) {
+					//return the triggered browser event
+					evt;
+
+					// Reference to the igDialog widget.
+					ui.owner
+				});
+
+				//Initialize
+				$(".selector").igDialog({
+					blur : function(evt, ui) {...}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="focus" cancel="false">
-      <description>Event which is raised when dialog or its content gets focus.<![CDATA[<br/>]]>				Function takes arguments "evt" and "ui".<![CDATA[<br/>]]>				Use evt to obtain browser event.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igDialog.</description>
+      <description>Event which is raised when the dialog or its content gets focus.<![CDATA[<br/>]]><![CDATA[<br/>]]>				The function takes arguments "evt" and "ui".<![CDATA[<br/>]]>				Use evt to obtain the browser event.<![CDATA[<br/>]]>				Use ui.owner to obtain a reference to the igDialog.</description>
       <codeSamples><![CDATA[ 
-				<-- Moved to GitHub. -->
-			]]></codeSamples>
+				//Bind after initialization
+				$(document).delegate(".selector", "igdialogfocus", function (evt, ui) {
+					//return the triggered browser event
+					evt;
+
+					// Reference to the igDialog widget.
+					ui.owner
+				});
+
+				//Initialize
+				$(".selector").igDialog({
+					focus : function(evt, ui) {...}
+				 ]]></codeSamples>
     </event>
     <event name="stateChanged" cancel="false">
-      <description>Event which is raised after state of dialog was changed.<![CDATA[<br/>]]>				Function takes arguments "evt" and "ui".<![CDATA[<br/>]]>				Use evt to obtain browser event. That parameter can be null if state was modified from codes.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igDialog.<![CDATA[<br/>]]>				Use ui.button to obtain name of button, which triggered event. Note: if state was modified from codes, then "button" is undefined.<![CDATA[<br/>]]>				Use ui.oldState to obtain old state of dialog, which can be one of following: "opened", "minimized", "maximized", "closed".<![CDATA[<br/>]]>				Use ui.oldPinned to obtain boolean value of old pin state of dialog.<![CDATA[<br/>]]>				Use ui.action to obtain name of action. That can be one of the following:<![CDATA[<br/>]]>				"open" - dialog was opened. Note: event is raised before possible "openAnimation" started.<![CDATA[<br/>]]>				"close" - dialog was closed. Note: event is raised before possible "closeAnimation" started.<![CDATA[<br/>]]>				"minimize" - dialog was minimized<![CDATA[<br/>]]>				"maximize" - dialog was maximized<![CDATA[<br/>]]>				"restore" - dialog was restored from minimized or maximized state<![CDATA[<br/>]]>				"pin" - dialog was pinned<![CDATA[<br/>]]>				"unpin" - dialog was unpinned.</description>
+      <description>Event which is raised after the state of the dialog was changed.<![CDATA[<br/>]]><![CDATA[<br/>]]>				The function takes arguments "evt" and "ui".<![CDATA[<br/>]]>				Use evt to obtain the browser event. That parameter can be null if the state was modified from the code.<![CDATA[<br/>]]>				Use ui.owner to obtain a reference to the igDialog.<![CDATA[<br/>]]>				Use ui.button to obtain the name of the button, which triggered the event. Note: if the state was modified from the code, then "button" is undefined.<![CDATA[<br/>]]>				Use ui.oldState to obtain the old state of the dialog, which can be one of the following: "opened", "minimized", "maximized", "closed".<![CDATA[<br/>]]>				Use ui.oldPinned to obtain the boolean value of the old pin state of the dialog.<![CDATA[<br/>]]>				Use ui.action to obtain the name of the action. That can be one of the following:<![CDATA[<br/>]]>				"open" - the dialog was opened. Note: the event is raised before a possible "openAnimation" started.<![CDATA[<br/>]]>				"close" - the dialog was closed. Note: the event is raised before a possible "closeAnimation" started.<![CDATA[<br/>]]>				"minimize" - the dialog was minimized<![CDATA[<br/>]]>				"maximize" - the dialog was maximized<![CDATA[<br/>]]>				"restore" - the dialog was restored from minimized or maximized state<![CDATA[<br/>]]>				"pin" - the dialog was pinned<![CDATA[<br/>]]>				"unpin" - the dialog was unpinned.</description>
       <codeSamples><![CDATA[ 
-				<-- Moved to GitHub. --> 
-			]]></codeSamples>
+				//Bind after initialization
+				$(document).delegate(".selector", "igdialogstatechanged", function (evt, ui) {
+					//return the triggered browser event
+					evt;
+
+					// Reference to the igDialog widget.
+					ui.owner
+
+					// Obtain the name of the button, which triggers the event. If the igDialog state was modified from the code, using the control API, then the "button" property is undefined.
+					ui.button
+
+					// Obtain the old state of the igDialog. The possible values are: "opened", "minimized", "maximized", "closed".
+					ui.oldState
+
+					// Obtain if the old state of the igDialog was pinned.
+					ui.oldPinned
+
+					// Obtain one of the following dialog actions:
+					//  - "open"
+					//  - "close"
+					//  - "minimize"
+					//  - "maximize"
+					//  - "restpore"
+					//  - "pin"
+					//  - "unpin"
+					ui.action
+				});
+
+				//Initialize
+				$(".selector").igDialog({
+					stateChanged : function(evt, ui) {...}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="stateChanging" cancel="true">
-      <description>Event which is raised before state of dialog was changed.<![CDATA[<br/>]]>				Return false in order to cancel action.<![CDATA[<br/>]]>				Function takes arguments "evt" and "ui".<![CDATA[<br/>]]>				Use evt to obtain browser event. That parameter can be null if state was modified from codes.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igDialog.<![CDATA[<br/>]]>				Use ui.button to obtain name of button, which triggered event. Note: if state was modified from codes, then "button" is undefined.<![CDATA[<br/>]]>				Use ui.oldState to obtain old state of dialog, which can be one of following: "opened", "minimized", "maximized", "closed".<![CDATA[<br/>]]>				Use ui.oldPinned to obtain boolean value of old pin state of dialog.<![CDATA[<br/>]]>				Use ui.action to obtain name of action. That can be one of the following:<![CDATA[<br/>]]>				"open" - request to open dialog<![CDATA[<br/>]]>				"close" - request to close dialog<![CDATA[<br/>]]>				"minimize" - request to minimize dialog<![CDATA[<br/>]]>				"maximize" - request to maximize dialog<![CDATA[<br/>]]>				"restore" - request to restore dialog from minimized or maximized state<![CDATA[<br/>]]>				"pin" - request to pin dialog<![CDATA[<br/>]]>				"unpin" - request to unpin dialog.</description>
-      <codeSamples><![CDATA[        
-				<-- Moved to GitHub. -->  
-				]]></codeSamples>
+      <description>Event which is raised before the state of dialog was changed.<![CDATA[<br/>]]>				Return false in order to cancel action.<![CDATA[<br/>]]><![CDATA[<br/>]]>				The function takes arguments "evt" and "ui".<![CDATA[<br/>]]>				Use evt to obtain the browser event. That parameter can be null if the state was modified from the code.<![CDATA[<br/>]]>				Use ui.owner to obtain a reference to the igDialog.<![CDATA[<br/>]]>				Use ui.button to obtain the name of the button, which triggered the event. Note: if the state was modified from the code, then "button" is undefined.<![CDATA[<br/>]]>				Use ui.oldState to obtain the old state of the dialog, which can be one of the following: "opened", "minimized", "maximized", "closed".<![CDATA[<br/>]]>				Use ui.oldPinned to obtain the boolean value of the old pin state of the dialog.<![CDATA[<br/>]]>				Use ui.action to obtain the name of the action. That can be one of the following:<![CDATA[<br/>]]>				"open" - request to open the dialog<![CDATA[<br/>]]>				"close" - request to close the dialog<![CDATA[<br/>]]>				"minimize" - request to minimize the dialog<![CDATA[<br/>]]>				"maximize" - request to maximize the dialog<![CDATA[<br/>]]>				"restore" - request to restore the dialog from minimized or maximized state<![CDATA[<br/>]]>				"pin" - request to pin the dialog<![CDATA[<br/>]]>				"unpin" - request to unpin the dialog.</description>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "igdialogstatechanging", function (evt, ui) {
+					//return the triggered browser event
+					evt;
+
+					// Reference to the igDialog widget.
+					ui.owner
+
+					// Obtain the name of button, which triggers the event. If the igDialog state was modified from the code, using control API, then the "button" property is undefined.
+					ui.button
+
+					// Obtain the old state of the igDialog. The possible values are: "opened", "minimized", "maximized", "closed".
+					ui.oldState
+
+					// Obtain if the old state of the igDialog was pinned.
+					ui.oldPinned
+
+					// Obtain one of the following dialog actions:
+					//  - "open"
+					//  - "close"
+					//  - "minimize"
+					//  - "maximize"
+					//  - "restpore"
+					//  - "pin"
+					//  - "unpin"
+					ui.action
+				});
+
+				//Initialize
+				$(".selector").igDialog({
+					stateChanging : function(evt, ui) {...}
+				});
+				 ]]></codeSamples>
     </event>
   </events>
   <classes>
@@ -383,88 +829,120 @@
     <class name="pin" value="ui-igdialog-buttonpin">Classes applied to the pin button located in header.</class>
     <class name="pinIcon" value="ui-igdialog-pin-icon ui-icon ui-icon-pin-s">Classes applied to the icon of pin button.</class>
     <class name="resizing" value="ui-igdialog-resizing">Classes applied to dialog while resizing.</class>
-    <class name="restoreIcon" value="ui-igdialog-restore-icon ui-icon ui-icon-copy">Classes applied to the icon of restore button.</class>
+    <class name="restoreIcon" value="ui-igdialog-restore-icon ui-icon ui-icon-newwin">Classes applied to the icon of restore button.</class>
     <class name="unmovable" value="ui-igdialog-unmovable">Classes applied to header when dialog is in unmovable state such as maximized of pinned.</class>
     <class name="unpinIcon" value="ui-igdialog-unpin-icon ui-icon ui-icon-pin-w">Classes applied to the icon of unpin button.</class>
   </classes>
   <methods>
     <method name="close">
-      <description>Closes dialog if it is opened.<![CDATA[<br/>]]>Notes:<![CDATA[<br/>]]>1. If state of dialog changes, then stateChanging and stateChanged events are raised.<![CDATA[<br/>]]>2. That method does not change minimized or maximized state of dialog.<![CDATA[<br/>]]>It means that method "open" will open dialog and keep previous minimized or maximized state.</description>
-      <codeSamples><![CDATA[ <-- Moved to GitHub. --> ]]></codeSamples>
+      <description>Closes the dialog if it is opened.<![CDATA[<br/>]]>				Notes:<![CDATA[<br/>]]>				1. If the state of the dialog changes, then stateChanging and stateChanged events are raised.<![CDATA[<br/>]]>				2. That method does not change minimized or maximized state of the dialog.<![CDATA[<br/>]]>				It means that method "open" will open the dialog and keep previous minimized or maximized state.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igDialog("close", e);
+				 ]]></codeSamples>
       <param name="e" type="object" optional="true">				Browser event: internal use only.</param>
       <returns returnType="object">				Returns reference to this igDialog.</returns>
     </method>
     <method name="content">
       <description>Retrieves the igDialog content container or sets its content to be the new content provided.</description>
       <codeSamples><![CDATA[ 
-					<-- Moved to GitHub. -->
-			]]></codeSamples>
+				//Get
+				$(".selector").igDialog("content");
+
+				//Set
+				$(".selector").igDialog("content", "<div>New content</div>");
+				` ]]></codeSamples>
       <param name="newContent" type="string" optional="true">				The new html content provided as a string. If the parameter is provided then the method acts as a setter.</param>
       <returns returnType="object">				If no parameter is provided then the method returns the container carrying the igDialog content. This is the inner container of the dialog window excluding headers, resizing handlers, etc.</returns>
     </method>
     <method name="destroy">
-      <description>Destroys igDialog and moves target element to its original parent.</description>
-      <codeSamples><![CDATA[ <-- Moved to GitHub. --> ]]></codeSamples>
-      <returns returnType="object">				Returns reference to this igDialog.</returns>
+      <description>Destroys the igDialog and moves the target element to its original parent.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igDialog("destroy");
+				 ]]></codeSamples>
+      <returns returnType="object">				Returns a reference to this igDialog.</returns>
     </method>
     <method name="getTopModal">
-      <description>Gets reference to the top modal dialog.</description>
-      <codeSamples><![CDATA[ <-- Moved to GitHub. --> ]]></codeSamples>
+      <description>Gets a reference to the top modal dialog.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igDialog("getTopModal");
+				 ]]></codeSamples>
       <returns returnType="object">				reference to igDialog or null.</returns>
     </method>
     <method name="isTopModal">
-      <description>Checks if dialog is modal and it is currently active.</description>
-      <codeSamples><![CDATA[ <-- Moved to GitHub. --> ]]></codeSamples>
-      <returns returnType="bool">				true: dialog is on top.</returns>
+      <description>Checks if the dialog is modal and if it is currently active.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igDialog("isTopModal");
+				 ]]></codeSamples>
+      <returns returnType="bool">				true: the dialog is on top.</returns>
     </method>
     <method name="mainElement">
-      <description>Gets reference to dynamically created DIV element which represents dialog.</description>
-      <codeSamples><![CDATA[ <-- Moved to GitHub. --> ]]></codeSamples>
-      <returns returnType="domelement">				Returns reference jQuery object.</returns>
+      <description>Gets reference to the dynamically created DIV element which represents the dialog.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igDialog("mainElement");
+				 ]]></codeSamples>
+      <returns returnType="domelement">				Returns a reference to the jQuery object.</returns>
     </method>
     <method name="maximize">
-      <description>Maximizes dialog if it is not maximized.<![CDATA[<br/>]]>Note: If state of dialog changes, then stateChanging and stateChanged events are raised.</description>
-      <codeSamples><![CDATA[ <-- Moved to GitHub. --> ]]></codeSamples>
-      <returns returnType="object">				Returns reference to this igDialog.</returns>
+      <description>Maximizes the dialog if it is not maximized.<![CDATA[<br/>]]>				Note: If the state of the dialog changes, then stateChanging and stateChanged events are raised.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igDialog("maximize");
+				 ]]></codeSamples>
+      <returns returnType="object">				Returns a reference to this igDialog.</returns>
     </method>
     <method name="minimize">
-      <description>Minimizes dialog if it is not minimized.<![CDATA[<br/>]]>Note: If state of dialog changes, then stateChanging and stateChanged events are raised.</description>
-      <codeSamples><![CDATA[ <-- Moved to GitHub. --> ]]></codeSamples>
-      <returns returnType="object">				Returns reference to this igDialog.</returns>
+      <description>Minimizes the dialog if it is not minimized.<![CDATA[<br/>]]>				Note: If the state of the dialog changes, then stateChanging and stateChanged events are raised.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igDialog("minimize");
+				 ]]></codeSamples>
+      <returns returnType="object">				Returns a reference to this igDialog.</returns>
     </method>
     <method name="moveToTop">
-      <description>Moves not modal dialog to the top.</description>
-      <codeSamples><![CDATA[ <-- Moved to GitHub. --> ]]></codeSamples>
+      <description>Moves a not modal dialog to the top.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igDialog("moveToTop", e);
+				 ]]></codeSamples>
       <param name="e" type="object" optional="true">				Original event of browser.</param>
-      <returns returnType="object">				Returns reference to this igDialog.</returns>
+      <returns returnType="object">				Returns a reference to this igDialog.</returns>
     </method>
     <method name="open">
-      <description>Opens dialog if it is closed. Notes:<![CDATA[<br/>]]>1. If state of dialog changes, then stateChanging and stateChanged events are raised.<![CDATA[<br/>]]>2. That method does not change minimized or maximized state of dialog. It means that if dialog was closed by "close" method, then dialog and keep previous minimized or maximized state.</description>
-      <codeSamples><![CDATA[ <-- Moved to GitHub. --> ]]></codeSamples>
-      <returns returnType="object">				Returns reference to this igDialog.</returns>
+      <description>Opens the dialog if it is closed. Notes:<![CDATA[<br/>]]>				1. If the state of the dialog changes, then stateChanging and stateChanged events are raised.<![CDATA[<br/>]]>				2. That method does not change minimized or maximized state of the dialog. It means that if the dialog was in minimized or maximized stated when closed by "close" method, then the dialog will open in minimized or maximized state respectively.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igDialog("open");
+				 ]]></codeSamples>
+      <returns returnType="object">				Returns а reference to this igDialog.</returns>
     </method>
     <method name="pin">
-      <description>Pins dialog if it is not pinned.<![CDATA[<br/>]]>When dialog is pinned, then the html element of dialog is moved to the original container where target element was located and position:absolute is removed.<![CDATA[<br/>]]>Pinned dialog does not support modal state, maximized state and it can not be moved.<![CDATA[<br/>]]>Notes:<![CDATA[<br/>]]>1. If parent element of original target-element is invisible, then pinned dialog becomes invisible as well.<![CDATA[<br/>]]>2. If state of dialog changes, then stateChanging and stateChanged events are raised.</description>
-      <codeSamples><![CDATA[ <-- Moved to GitHub. --> ]]></codeSamples>
-      <returns returnType="object">				Returns reference to this igDialog.</returns>
+      <description>Pins the dialog if it is not pinned.<![CDATA[<br/>]]>				When the dialog is pinned, then the html element of the dialog is moved to the original container where the target element was located and position:absolute is removed.<![CDATA[<br/>]]>				The pinned dialog does not support modal state, maximized state and it can not be moved.<![CDATA[<br/>]]>				Notes:<![CDATA[<br/>]]>				1. If the parent element of the original target-element is invisible, then the pinned dialog becomes invisible as well.<![CDATA[<br/>]]>				2. If the state of the dialog changes, then stateChanging and stateChanged events are raised.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igDialog("pin");
+				 ]]></codeSamples>
+      <returns returnType="object">				Returns a reference to this igDialog.</returns>
     </method>
     <method name="restore">
-      <description>Sets normal state for dialog which was maximized or minimized.<![CDATA[<br/>]]>Note: If state of dialog changes, then stateChanging and stateChanged events are raised.</description>
-      <codeSamples><![CDATA[ <-- Moved to GitHub. --> ]]></codeSamples>
-      <returns returnType="object">				Returns reference to this igDialog.</returns>
+      <description>Sets the normal state for the dialog if it was maximized or minimized.<![CDATA[<br/>]]>				Note: If the state of the dialog changes, then stateChanging and stateChanged events are raised.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igDialog("restore");
+				 ]]></codeSamples>
+      <returns returnType="object">				Returns a reference to this igDialog.</returns>
     </method>
     <method name="state">
-      <description>Gets sets state of editor.<![CDATA[<br/>]]>Note: If state of dialog changes, then stateChanging and stateChanged events are raised.</description>
+      <description>Gets/Sets the state of the editor.<![CDATA[<br/>]]>				Note: If the state of the dialog changes, then stateChanging and stateChanged events are raised.</description>
       <codeSamples><![CDATA[ 
-			<-- Moved to GitHub. -->
-			]]></codeSamples>
+				// Get
+				$(".selector").igDialog("state");
+
+				// Set
+				$(".selector").igDialog("state", "minimized");
+				 ]]></codeSamples>
       <param name="state" type="string" optional="true">				New state.</param>
-      <returns returnType="string">				Returns state.</returns>
+      <returns returnType="string">				Returns the state.</returns>
     </method>
     <method name="unpin">
-      <description>Unpins dialog if it is pinned.<![CDATA[<br/>]]>Note: If state of dialog changes, then stateChanging and stateChanged events are raised.</description>
-      <codeSamples><![CDATA[ <-- Moved to GitHub. --> ]]></codeSamples>
-      <returns returnType="object">				Returns reference to this igDialog.</returns>
+      <description>Unpins the dialog if it is pinned.<![CDATA[<br/>]]>				Note: If the state of the dialog changes, then stateChanging and stateChanged events are raised.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igDialog("unpin");
+				 ]]></codeSamples>
+      <returns returnType="object">				Returns a reference to this igDialog.</returns>
     </method>
   </methods>
 </widget>

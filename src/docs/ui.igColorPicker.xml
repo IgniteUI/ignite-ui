@@ -131,8 +131,9 @@
       <param name="color" type="string" optional="false">				The #RGB value of the color to be selected.</param>
     </method>
     <method name="selectedColor">
-      <description>Returns the currently selected color in the color picker. Returns null if no color is selected.<![CDATA[<br/>]]>paramType="string" optional="false" The #RGB value of the color to be selected.<![CDATA[<br/>]]>returnType="string|null" Returns the selected color if available. Null if no color is selected.</description>
+      <description>Returns the currently selected color in the color picker. Returns null if no color is selected.<![CDATA[<br/>]]>                paramType="string" optional="false" The #RGB value of the color to be selected.</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="enumeration">Can return 'string|null'. Returns the selected color if available. Null if no color is selected.</returns>
     </method>
     <method name="standardColorsTable">
       <description>Gets the div element with the standard color table.</description>

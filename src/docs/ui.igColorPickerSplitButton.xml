@@ -91,8 +91,7 @@
     </option>
     <option name="defaultItemName" type="string" defValue="button1" inherited="true">
       <description>Default button item.</description>
-      <codeSamples>
-        <![CDATA[ 
+      <codeSamples><![CDATA[ 
         //Initialize
         $(".selector").igColorPickerSplitButton({
             defaultItemName: "SplitButton"
@@ -107,8 +106,7 @@
     </option>
     <option name="hasDefaultIcon" type="bool" defValue="true">
       <description>With or withour icon.</description>
-      <codeSamples>
-        <![CDATA[ 
+      <codeSamples><![CDATA[ 
        //Initialize
         $(".selector").igColorPickerSplitButton({
             hasDefaultIcon: false
@@ -148,8 +146,7 @@
       <children>
         <option name="iconClass" type="string" defValue="ui-icon-gear" inherited="true">
           <description>Css class to represent the iconClass of the item.</description>
-          <codeSamples>
-            <![CDATA[ ]]></codeSamples>
+          <codeSamples><![CDATA[ ]]></codeSamples>
         </option>
         <option name="label" type="string" defValue="Button 1" inherited="true">
           <description>Item display label.</description>
@@ -180,10 +177,8 @@
   <events>
     <event name="click" cancel="false" inherited="true">
       <description>
-        Event is fired when button is clicked
       </description>
-      <codeSamples>
-          <![CDATA[ 
+      <codeSamples><![CDATA[ 
         //Initialize
         $(".selector").igColorPickerSplitButton({
             click: function (evt, ui) {...}
@@ -327,7 +322,6 @@
     </method>
     <method name="widget" inherited="true">
       <description>
-        Returns the element that represents this widget
       </description>
       <codeSamples><![CDATA[ 
       $(".selector").igColorPickerSplitButton("widget");

@@ -75,7 +75,7 @@
     </relatedTopics>
   </overview>
   <dependencies>
-    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>jquery-1.9.1.js</dependency>
     <dependency>jquery.ui.core.js</dependency>
     <dependency>jquery.ui.widget.js</dependency>
     <dependency>infragistics.ui.grid.framework.js</dependency>
@@ -91,124 +91,120 @@
   </options>
   <events>
     <event name="groupCollapsed" cancel="false">
-      <description>Event fired after the group collapsing has been executed and results are rendered.<![CDATA[<br/>]]>            The handler function takes arguments evt and ui.<![CDATA[<br/>]]>            Use ui.owner to get the reference to the igGridMultiColumnHeaders widget.<![CDATA[<br/>]]>            Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>            Use ui.column to get the column object for the current group that is collapsed.<![CDATA[<br/>]]>            Use ui.element to get a reference to the jQuery object for the column being collapsed (th).</description>
-      <codeSamples>
-        <![CDATA[
-        //Bind after initialization
-        $(document).delegate(".selector", "iggridmulticolumnheadersgroupcollapsed", function (evt, ui) {
-            // return the triggered event
-            evt;
+      <description>Event fired after the group collapsing has been executed and results are rendered.<![CDATA[<br/>]]>            The handler function takes arguments evt and ui.<![CDATA[<br/>]]>            Use ui.owner to get the reference to the GridMultiColumnHeaders widget.<![CDATA[<br/>]]>            Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>            Use ui.column to get the column object for the current group that is collapsed.<![CDATA[<br/>]]>            Use ui.element to get a reference to the jQuery object for the column being collapsed (th).</description>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridmulticolumnheadersgroupcollapsed", function (evt, ui) {
+					// return the triggered event
+					evt;
 
-            // a reference to the igGridMultiColumnHeaders widget
-            ui.owner;
+					// a reference to the igGridMultiColumnHeaders widget
+					ui.owner;
 
-            // the column object for the current group that is collapsed
-            ui.column;
+					// the column object for the current group that is collapsed
+					ui.column;
 
-            // a reference to the jQuery object for the column being collapsed (th)
-            ui.element
-        });
+					// a reference to the jQuery object for the column being collapsed (th)
+					ui.element
+				});
 
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "MultiColumnHeaders",
-                    groupCollapsed: function (evt, ui) { ... }
-                }
-            ]
-        });  
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "MultiColumnHeaders",
+							groupCollapsed: function (evt, ui) { ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="groupCollapsing" cancel="true">
-      <description>Event fired before a group collapsing operation is executed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridMultiColumnHeaders widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>            Use ui.column to get the column object for the current group that is collapsing.<![CDATA[<br/>]]>            Use ui.element to get a reference to the jQuery object for the column being collapsing (th).</description>
-      <codeSamples>
-        <![CDATA[
-        //Bind after initialization
-        $(document).delegate(".selector", "iggridmulticolumnheadersgroupcollapsing", function (evt, ui) {
-            // return the triggered event
-            evt;
+      <description>Event fired before a group collapsing operation is executed.<![CDATA[<br/>]]>            The handler function takes arguments evt and ui.<![CDATA[<br/>]]>            Use ui.owner to get the reference to the GridMultiColumnHeaders widget.<![CDATA[<br/>]]>            Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>            Use ui.column to get the column object for the current group that is collapsing.<![CDATA[<br/>]]>            Use ui.element to get a reference to the jQuery object for the column being collapsing (th).</description>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridmulticolumnheadersgroupcollapsing", function (evt, ui) {
+					// return the triggered event
+					evt;
 
-            // a reference to the igGridMultiColumnHeaders widget
-            ui.owner;
+					// a reference to the igGridMultiColumnHeaders widget
+					ui.owner;
 
-            // the column object for the current group that is collapsing
-            ui.column;
+					// the column object for the current group that is collapsing
+					ui.column;
 
-            // a reference to the jQuery object for the column being collapsing (th)
-            ui.element
-        });
+					// a reference to the jQuery object for the column being collapsing (th)
+					ui.element
+				});
 
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "MultiColumnHeaders",
-                    groupCollapsing: function (evt, ui) { ... }
-                }
-            ]
-        });
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "MultiColumnHeaders",
+							groupCollapsing: function (evt, ui) { ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="groupExpanded" cancel="false">
-      <description>Event fired after the group expanding has been executed and results are rendered.<![CDATA[<br/>]]>            The handler function takes arguments evt and ui.<![CDATA[<br/>]]>            Use ui.owner to get the reference to the igGridMultiColumnHeaders widget.<![CDATA[<br/>]]>            Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>            Use ui.column to get the column object for the current group that is expanded.<![CDATA[<br/>]]>            Use ui.element to get a reference to the jQuery object for the column being expanded (th).</description>
-      <codeSamples>
-        <![CDATA[
-        //Bind after initialization
-        $(document).delegate(".selector", "iggridmulticolumnheadersgroupexpanded", function (evt, ui) {
-            // return the triggered event
-            evt;
+      <description>Event fired after the group expanding has been executed and results are rendered.<![CDATA[<br/>]]>            The handler function takes arguments evt and ui.<![CDATA[<br/>]]>            Use ui.owner to get the reference to the GridMultiColumnHeaders widget.<![CDATA[<br/>]]>            Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>            Use ui.column to get the column object for the current group that is expanded.<![CDATA[<br/>]]>            Use ui.element to get a reference to the jQuery object for the column being expanded (th).</description>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridmulticolumnheadersgroupexpanded", function (evt, ui) {
+					// return the triggered event
+					evt;
 
-            // a reference to the igGridMultiColumnHeaders widget
-            ui.owner;
+					// a reference to the igGridMultiColumnHeaders widget
+					ui.owner;
 
-            // the column object for the current group that is expanded
-            ui.column;
+					// the column object for the current group that is expanded
+					ui.column;
 
-            // a reference to the jQuery object for the column being expanded (th)
-            ui.element
-        });
+					// a reference to the jQuery object for the column being expanded (th)
+					ui.element
+				});
 
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "MultiColumnHeaders",
-                    groupExpanded: function (evt, ui) { ... }
-                }
-            ]
-        });
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "MultiColumnHeaders",
+							groupExpanded: function (evt, ui) { ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="groupExpanding" cancel="true">
-      <description>Event fired before a group expanding operation is executed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridMultiColumnHeaders widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>            Use ui.column to get the column object for the current group that is expanding.<![CDATA[<br/>]]>            Use ui.element to get a reference to the jQuery object for the column being expanded (th).</description>
-      <codeSamples>
-        <![CDATA[
-        //Bind after initialization
-        $(document).delegate(".selector", "iggridmulticolumnheadersgroupexpanded", function (evt, ui) {
-            // return the triggered event
-            evt;
+      <description>Event fired before a group expanding operation is executed.<![CDATA[<br/>]]>            The handler function takes arguments evt and ui.<![CDATA[<br/>]]>            Use ui.owner to get the reference to the GridMultiColumnHeaders widget.<![CDATA[<br/>]]>            Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>            Use ui.column to get the column object for the current group that is expanding.<![CDATA[<br/>]]>            Use ui.element to get a reference to the jQuery object for the column being expanded (th).</description>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridmulticolumnheadersgroupexpanded", function (evt, ui) {
+					// return the triggered event
+					evt;
 
-            // a reference to the igGridMultiColumnHeaders widget
-            ui.owner;
+					// a reference to the igGridMultiColumnHeaders widget
+					ui.owner;
 
-            // the column object for the current group that is expanding
-            ui.column;
+					// the column object for the current group that is expanding
+					ui.column;
 
-            // a reference to the jQuery object for the column being expanded (th)
-            ui.element
-        });
+					// a reference to the jQuery object for the column being expanded (th)
+					ui.element
+				});
 
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "MultiColumnHeaders",
-                    groupExpanded: function (evt, ui) { ... }
-                }
-            ]
-        });
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "MultiColumnHeaders",
+							groupExpanded: function (evt, ui) { ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
   </events>
   <classes>
@@ -220,42 +216,38 @@
   <methods>
     <method name="collapseGroup">
       <description>Collapses an expanded group. If the group is collapsed, the method does nothing.<![CDATA[<br/>]]>            Note: This method is asynchronous which means that it returns immediately and any subsequent code will execute in parallel. This may lead to runtime errors. To avoid them put the subsequent code in the callback parameter provided by the method.</description>
-      <codeSamples>
-        <![CDATA[
-        $(".selector").igGridMultiColumnHeaders("collapseGroup", "groupKey");
-      ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				$(".selector").igGridMultiColumnHeaders("collapseGroup", "groupKey");
+			 ]]></codeSamples>
       <param name="groupKey" type="string" optional="false">Group key.</param>
       <param name="callback" type="function" optional="true">Specifies a custom function to be called when the group is collapsed.</param>
     </method>
     <method name="destroy">
       <description>Destroys the multicolumn widget.</description>
-      <codeSamples><![CDATA[
-          $(".selector").igGridMultiColumnHeaders("destroy");
-          ]]>
-      </codeSamples>
+      <codeSamples><![CDATA[ 
+				$(".selector").igGridMultiColumnHeaders("destroy");
+			 ]]></codeSamples>
     </method>
     <method name="expandGroup">
-      <description>Expands a collapsed group. If the group is expanded, the method does nothing.<![CDATA[<br/>]]>			Note: This method is asynchronous which means that it returns immediately and any subsequent code will execute in parallel. This may lead to runtime errors. To avoid them put the subsequent code in the callback parameter provided by the method.</description>
-      <codeSamples>
-        <![CDATA[
-        $(".selector").igGridMultiColumnHeaders("expandGroup", "groupKey");
-      ]]></codeSamples>
+      <description>Expands a collapsed group. If the group is expanded, the method does nothing.<![CDATA[<br/>]]>            Note: This method is asynchronous which means that it returns immediately and any subsequent code will execute in parallel. This may lead to runtime errors. To avoid them put the subsequent code in the callback parameter provided by the method.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igGridMultiColumnHeaders("expandGroup", "groupKey");
+			 ]]></codeSamples>
       <param name="groupKey" type="string" optional="false">			Group key.</param>
       <param name="callback" type="function" optional="true">Specifies a custom function to be called when the group is expanded.</param>
     </method>
     <method name="getMultiColumnHeaders">
       <description>Returns multicolumn headers array. if there aren"t multicolumn headers returns undefined.</description>
       <codeSamples><![CDATA[ 
-      var columns = $(".selector").igGridMultiColumnHeaders("getMultiColumnHeaders");
-      ]]></codeSamples>
+				var columns = $(".selector").igGridMultiColumnHeaders("getMultiColumnHeaders");
+			 ]]></codeSamples>
       <returns returnType="array">				array of columns.</returns>
     </method>
     <method name="toggleGroup">
       <description>Toggles a collapsible group.<![CDATA[<br/>]]>            Note: This method is asynchronous which means that it returns immediately and any subsequent code will execute in parallel. This may lead to runtime errors. To avoid them put the subsequent code in the callback parameter provided by the method.</description>
-      <codeSamples>
-        <![CDATA[
-        $(".selector").igGridMultiColumnHeaders("toggleGroup", "groupKey");
-      ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				$(".selector").igGridMultiColumnHeaders("toggleGroup", "groupKey");
+			 ]]></codeSamples>
       <param name="groupKey" type="string" optional="false">Group key.</param>
       <param name="callback" type="function" optional="true">Specifies a custom function to be called when the group is toggled.</param>
     </method>

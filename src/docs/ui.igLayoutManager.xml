@@ -148,7 +148,7 @@
     </relatedTopics>
   </overview>
   <dependencies>
-    <dependency>jquery-1.7.0.js</dependency>
+    <dependency>jquery-1.9.1.js</dependency>
     <dependency>jquery.ui.core.js</dependency>
     <dependency>jquery.ui.widget.js</dependency>
     <dependency>infragistics.util.js</dependency>
@@ -716,7 +716,11 @@
           </description>
         </choice>
       </choices>
-      <description>defines the layout type				grid				border				flow				column				vertical.</description>
+      <description>defines the layout type				grid
+				border
+				flow
+				column
+				vertical.</description>
       <codeSamples><![CDATA[
       //Initialize
       $('.selector').igLayoutManager({
@@ -873,13 +877,13 @@
   </classes>
   <methods>
     <method name="destroy">
-      <description>Destroy is part of the jQuery UI widget API and does the following:<![CDATA[<br/>]]>1. Remove custom CSS classes that were added.<![CDATA[<br/>]]>2. Remove any elements that were added at widget's initialization and after that, which didn't below to the original markup<![CDATA[<br/>]]>3. Unbind all events that were bound.</description>
+      <description>Destroy is part of the jQuery UI widget API and does the following:<![CDATA[<br/>]]>				1. Remove custom CSS classes that were added.<![CDATA[<br/>]]>				2. Remove any elements that were added at widget's initialization and after that, which didn't below to the original markup<![CDATA[<br/>]]>				3. Unbind all events that were bound.</description>
       <codeSamples><![CDATA[  
       $(".selector").igLayoutManager("destroy");
       ]]></codeSamples>
     </method>
     <method name="reflow">
-      <description>Triggers recalculation of the layout dimensions. Layouts may not need to be reflowed manually, if their sizes are in percentages (i.e. they are responsive by default)<![CDATA[<br/>]]>this can be particularly useful with a grid layout, when the container has percentage sizes, but items are calculated in pixels and positioned absolutely in the container.</description>
+      <description>Triggers recalculation of the layout dimensions. Layouts may not need to be reflowed manually, if their sizes are in percentages (i.e. they are responsive by default)<![CDATA[<br/>]]>			   this can be particularly useful with a grid layout, when the container has percentage sizes, but items are calculated in pixels and positioned absolutely in the container.</description>
       <codeSamples><![CDATA[
       $(".selector").igLayoutManager("reflow", forceReflow, event);
       ]]></codeSamples>

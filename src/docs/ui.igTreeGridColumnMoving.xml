@@ -107,7 +107,7 @@
     </relatedTopics>
   </overview>
   <dependencies>
-    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>jquery-1.9.1.js</dependency>
     <dependency>jquery.ui.core.js</dependency>
     <dependency>jquery.ui.widget.js</dependency>
     <dependency>infragistics.datasource.js</dependency>
@@ -121,223 +121,255 @@
     <option name="addMovingDropdown" type="bool" defValue="true" inherited="true">
       <description>Specifies if header cells should include an additional button that opens a moving helper dropdown.</description>
       <codeSamples><![CDATA[ 
-      //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "ColumnMoving",
-                    addMovingDropdown: false
-                }
-            ]
-        });
-        
-        //Get
-        var addMovingDropdown = $(".selector").igTreeGridColumnMoving("option", "addMovingDropdown");  ]]></codeSamples>
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "ColumnMoving",
+							addMovingDropdown: false
+						}
+					]
+				});
+
+				//Get
+				var addMovingDropdown = $(".selector").igTreeGridColumnMoving("option", "addMovingDropdown");
+			 ]]></codeSamples>
     </option>
     <option name="columnMovingDialogContainment" type="string" defValue="owner" inherited="true">
-      <description>Controls containment behavior of column moving dialog.<![CDATA[<br/>]]>                owner  The dialog will be draggable only in the grid area<![CDATA[<br/>]]>                window  The dialog will be draggable in the whole window area.</description>
+      <description>Controls containment behavior of column moving dialog.<![CDATA[<br/>]]><![CDATA[<br/>]]>				owner  The dialog will be draggable only in the grid area<![CDATA[<br/>]]>				window  The dialog will be draggable in the whole window area.</description>
       <codeSamples><![CDATA[ 
-      //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "ColumnMoving",
-                    columnMovingDialogContainment: "window"
-                }
-            ]
-        });
-        
-        //Get
-        var columnMovingDialogContainment = $(".selector").igTreeGridColumnMoving("option", "columnMovingDialogContainment");]]></codeSamples>
+				//Initialize
+				$(".selector").igTreeGrid({
+					features: [
+						{
+							name : "ColumnMoving",
+							columnMovingDialogContainment : "window"
+						}
+					]
+				});
+
+				//Get
+				var columnMovingDialogContainment = $(".selector").igTreeGridColumnMoving("option", "columnMovingDialogContainment");
+			 ]]></codeSamples>
     </option>
     <option name="columnSettings" type="array" elementType="object" defValue="[]" inherited="true">
       <description>A list of column settings that specifies moving options on a per column basis.</description>
       <codeSamples><![CDATA[ 
-      //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "ColumnMoving",
-                    columnSettings: [
-                        { columnKey: "employeeId", allowMoving: false }
-                    ]
-                }
-            ]
-        });
-        
-        //Get
-        var columnSettings = $(".selector").igTreeGridColumnMoving("option", "columnSettings");]]></codeSamples>
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "ColumnMoving",
+							columnSettings: [
+								{ columnKey: "ProductID", allowMoving: true }
+							]
+						}
+					]
+				});
+
+				//Get
+				var columnSettings = $(".selector").igTreeGridColumnMoving("option", "columnSettings");
+			 ]]></codeSamples>
       <children>
         <option name="allowMoving" type="bool" defValue="true">
           <description>Allows the column to be moved.</description>
-          <codeSamples><![CDATA[
-          //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "ColumnMoving",
-                    columnSettings: [
-                        { columnIndex: 0, allowMoving: true }
-                    ]
-                }
-            ]
-        });
-        
-        //Get
-        var columnSettings = $(".selector").igTreeGridColumnMoving("option", "columnSettings");
-        var allowMoving = columnSettings[0].allowMoving;]]></codeSamples>
+          <codeSamples><![CDATA[ 
+						//Initialize
+						$(".selector").igTreeGrid({
+							features : [
+								{
+									name : "ColumnMoving",
+									columnSettings: [
+										{ columnIndex: 0, allowMoving: true }
+									]
+								}
+							]
+						});
+
+						//Get
+						var columnSettings = $(".selector").igTreeGridColumnMoving("option", "columnSettings");
+						var allowMoving = columnSettings[0].allowMoving;
+					 ]]></codeSamples>
         </option>
         <option name="columnIndex" type="number" defValue="null">
           <description>Column index. Can be used in place of column key. The preferred way of populating a column setting is to always use the column keys as identifiers.</description>
           <codeSamples><![CDATA[ 
-          //Initialize
-          $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "ColumnMoving",
-                    columnSettings: [
-                        { columnIndex: 0, allowMoving: true }
-                    ]
-                }
-            ]
-        });
-        
-        //Get
-        var columnSettings = $(".selector").igTreeGridColumnMoving("option", "columnSettings");
-        var columnIndex = columnSettings[0].columnIndex;]]></codeSamples>
+						//Initialize
+						$(".selector").igTreeGrid({
+							features : [
+								{
+									name : "ColumnMoving",
+									columnSettings: [
+										{ columnIndex: 0, allowMoving: true }
+									]
+								}
+							]
+						});
+
+						//Get
+						var columnSettings = $(".selector").igTreeGridColumnMoving("option", "columnSettings");
+						var columnIndex = columnSettings[0].columnIndex;
+					 ]]></codeSamples>
         </option>
         <option name="columnKey" type="string" defValue="null">
-          <description>Column key. this is a required property in every column setting if columnIndex is not set.</description>
+          <description>Column key. This is a required property in every column setting if columnIndex is not set.</description>
           <codeSamples><![CDATA[ 
-          //Initialize
-          $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "ColumnMoving",
-                    columnSettings: [
-                         { columnKey: "employeeId", allowMoving: true }
-                    ]
-                }
-            ]
-        });
-        
-        //Get
-        var columnSettings = $(".selector").igTreeGridColumnMoving("option", "columnSettings");
-        var columnKey = columnSettings[0].columnKey;]]></codeSamples>
+						//Initialize
+						$(".selector").igTreeGrid({
+							features : [
+								{
+									name : "ColumnMoving",
+									columnSettings: [
+										{ columnKey: "ProductID", allowMoving: true }
+									]
+								}
+							]
+						});
+
+						//Get
+						var columnSettings = $(".selector").igTreeGridColumnMoving("option", "columnSettings");
+						var columnKey = columnSettings[0].columnKey;
+					 ]]></codeSamples>
         </option>
       </children>
+    </option>
+    <option name="dialogWidget" type="string" defValue="igGridModalDialog" inherited="true">
+      <description>Name of the dialog widget to be used. It should inherit from $.ui.igGridModalDialog.</description>
+      <codeSamples><![CDATA[ 
+				//create dialog widget that inherits from $.ui.igGridModalDialog
+				$.widget("ui.CustomDialog", $.ui.igGridModalDialog, {});
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "ColumnMoving",
+						dialogWidget: "CustomDialog"
+						}
+					]
+				});
+
+				//Get
+				var dialogWidget = $(".selector").igTreeGridColumnMoving("option", "dialogWidget");
+			 ]]></codeSamples>
     </option>
     <option name="dragHelperOpacity" type="number" defValue="1.0" inherited="true">
       <description>Specifies the opacity of the drag markup, while a column header is being dragged.<![CDATA[<br/>]]>			The value must be between 0 and 1. When GroupBy is enabled, the corresponding option in the GroupBy configuration<![CDATA[<br/>]]>			will be used with priority over this one.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "ColumnMoving",
-                    dragHelperOpacity: 0.5
-                }
-            ]
-        });
-        
-        //Get
-        var dragHelperOpacity = $(".selector").igTreeGridColumnMoving("option", "dragHelperOpacity"); ]]></codeSamples>
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "ColumnMoving",
+							dragHelperOpacity: 0.5
+						}
+					]
+				});
+
+				//Get
+				var dragHelperOpacity = $(".selector").igTreeGridColumnMoving("option", "dragHelperOpacity");
+			 ]]></codeSamples>
     </option>
     <option name="dropDownMoveFirstText" type="string" defValue="" inherited="true">
       <description>Specifies caption for the move first dropdown button.</description>
       <codeSamples><![CDATA[ 
-      //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "ColumnMoving",
-                    dropDownMoveFirstText: "New Move First"
-                }
-            ]
-        });
-        
-        //Get
-        var dropDownMoveFirstText = $(".selector").igTreeGridColumnMoving("option", "dropDownMoveFirstText");]]></codeSamples>
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "ColumnMoving",
+							dropDownMoveFirstText: "New Move First"
+						}
+					]
+				});
+
+				//Get
+				var dropDownMoveFirstText = $(".selector").igTreeGridColumnMoving("option", "dropDownMoveFirstText");
+			 ]]></codeSamples>
     </option>
     <option name="dropDownMoveLastText" type="string" defValue="" inherited="true">
       <description>Specifies caption for the move last dropdown button.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "ColumnMoving",
-                    dropDownMoveLastText: "New Move Last"
-                }
-            ]
-        });
-        
-        //Get
-        var dropDownMoveLastText = $(".selector").igTreeGridColumnMoving("option", "dropDownMoveLastText");  ]]></codeSamples>
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "ColumnMoving",
+							dropDownMoveLastText: "New Move Last"
+						}
+					]
+				});
+
+				//Get
+				var dropDownMoveLastText = $(".selector").igTreeGridColumnMoving("option", "dropDownMoveLastText");
+			 ]]></codeSamples>
     </option>
     <option name="dropDownMoveLeftText" type="string" defValue="" inherited="true">
       <description>Specifies caption for the move left dropdown button.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "ColumnMoving",
-                    dropDownMoveLeftText: "New Move Left"
-                }
-            ]
-        });
-        
-        //Get
-        var dropDownMoveLeftText = $(".selector").igTreeGridColumnMoving("option", "dropDownMoveLeftText");  ]]></codeSamples>
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "ColumnMoving",
+							dropDownMoveLeftText: "New Move Left"
+						}
+					]
+				});
+
+				//Get
+				var dropDownMoveLeftText = $(".selector").igTreeGridColumnMoving("option", "dropDownMoveLeftText");
+			 ]]></codeSamples>
     </option>
     <option name="dropDownMoveRightText" type="string" defValue="" inherited="true">
       <description>Specifies caption for the move right dropdown button.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "ColumnMoving",
-                    dropDownMoveRightText: "New Move Right"
-                }
-            ]
-        });
-        
-        //Get
-        var dropDownMoveRightText = $(".selector").igTreeGridColumnMoving("option", "dropDownMoveRightText");]]></codeSamples>
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "ColumnMoving",
+							dropDownMoveRightText: "New Move Right"
+						}
+					]
+				});
+
+				//Get
+				var dropDownMoveRightText = $(".selector").igTreeGridColumnMoving("option", "dropDownMoveRightText");
+			 ]]></codeSamples>
     </option>
     <option name="featureChooserSubmenuText" type="string" defValue="" inherited="true">
       <description>Specifies caption text for the feature chooser submenu button.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "ColumnMoving",
-                    featureChooserSubmenuText: "Move to"
-                }
-            ]
-        });
-        
-        //Get
-        var featureChooserSubmenuText = $(".selector").igTreeGridColumnMoving("option", "featureChooserSubmenuText");]]></codeSamples>
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "ColumnMoving",
+							featureChooserSubmenuText: "Move to"
+						}
+					]
+				});
+
+					//Get
+				var featureChooserSubmenuText = $(".selector").igTreeGridColumnMoving("option", "featureChooserSubmenuText");
+			 ]]></codeSamples>
     </option>
     <option name="hideHeaderContentsDuringDrag" type="bool" defValue="true" inherited="true">
       <description>Specifies whether the contents of the column being dragged will get hidden. The option is only<![CDATA[<br/>]]>			relevant in immediate moving mode.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "ColumnMoving",
-                    hideHeaderContentsDuringDrag: false
-                }
-            ]
-        });
-        
-        //Get
-        var hideHeaderContentsDuringDrag = $(".selector").igTreeGridColumnMoving("option", "hideHeaderContentsDuringDrag");]]></codeSamples>
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "ColumnMoving",
+							hideHeaderContentsDuringDrag: false
+						}
+					]
+				});
+
+					//Get
+				var hideHeaderContentsDuringDrag = $(".selector").igTreeGridColumnMoving("option", "hideHeaderContentsDuringDrag");
+			 ]]></codeSamples>
     </option>
     <option name="inherit" type="bool" defValue="false" inherited="true">
       <description>Enables/disables feature inheritance for the child layouts. NOTE: It only applies for igHierarchicalGrid.</description>
@@ -354,18 +386,18 @@
       </choices>
       <description>Specify the drag-and-drop mode for the feature.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "ColumnMoving",
-                    mode: "deferred"
-                }
-            ]
-        });
-        
-        //Get
-        var mode = $(".selector").igTreeGridColumnMoving("option", "mode"); ]]></codeSamples>
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "ColumnMoving",
+							mode: "deferred"
+						}
+					]
+				});
+				//Get
+				var mode = $(".selector").igTreeGridColumnMoving("option", "mode");
+			 ]]></codeSamples>
     </option>
     <option name="moveType" type="enumeration" defValue="dom" inherited="true">
       <choices>
@@ -378,778 +410,805 @@
       </choices>
       <description>Specify the way columns will be rearranged.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "ColumnMoving",
-                    moveType: "render"
-                }
-            ]
-        });
-        
-        //Get
-        var moveType = $(".selector").igTreeGridColumnMoving("option", "moveType");
-        
-        //Set        
-        $(".selector").igTreeGridColumnMoving("option", "moveType", "render");]]></codeSamples>
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "ColumnMoving",
+							moveType: "render"
+						}
+					]
+				});
+				//Get
+				var moveType = $(".selector").igTreeGridColumnMoving("option", "moveType");
+				//Set
+				$(".selector").igTreeGridColumnMoving("option", "moveType", "render");
+			 ]]></codeSamples>
     </option>
     <option name="movingAcceptanceTolerance" type="number" defValue="20" inherited="true">
       <description>Specifies the length (in pixels) between the dragged column and the column edges below which the move operation is accepted.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "ColumnMoving",
-                    movingAcceptanceTolerance: 10
-                }
-            ]
-        });
-        
-        //Get
-        var movingAcceptanceTolerance = $(".selector").igTreeGridColumnMoving("option", "movingAcceptanceTolerance");]]></codeSamples>
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "ColumnMoving",
+							movingAcceptanceTolerance: 10
+						}
+					]
+				});
+
+				//Get
+				var movingAcceptanceTolerance = $(".selector").igTreeGridColumnMoving("option", "movingAcceptanceTolerance");
+			 ]]></codeSamples>
     </option>
     <option name="movingDialogAnimationDuration" type="number" defValue="200" inherited="true">
       <description>Specifies time in milliseconds for animation duration to show/hide modal dialog.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "ColumnMoving",
-                    movingDialogAnimationDuration: 100
-                }
-            ]
-        });
-        
-        //Get
-        var movingDialogAnimationDuration = $(".selector").igTreeGridColumnMoving("option", "movingDialogAnimationDuration");]]></codeSamples>
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "ColumnMoving",
+							movingDialogAnimationDuration: 100
+						}
+					]
+				});
+
+				//Get
+				var movingDialogAnimationDuration = $(".selector").igTreeGridColumnMoving("option", "movingDialogAnimationDuration");
+			 ]]></codeSamples>
     </option>
     <option name="movingDialogCaptionButtonAsc" type="string" defValue="" inherited="true">
       <description>Specifies caption for each move up button in the column moving dialog.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "ColumnMoving",
-                    movingDialogCaptionButtonAsc: "Ascending"
-                }
-            ]
-        });
-        
-        //Get
-        var movingDialogCaptionButtonAsc = $(".selector").igTreeGridColumnMoving("option", "movingDialogCaptionButtonAsc"); ]]></codeSamples>
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "ColumnMoving",
+							movingDialogCaptionButtonAsc: "Ascending"
+						}
+					]
+				});
+
+				//Get
+				var movingDialogCaptionButtonAsc = $(".selector").igTreeGridColumnMoving("option", "movingDialogCaptionButtonAsc");
+			 ]]></codeSamples>
     </option>
     <option name="movingDialogCaptionButtonDesc" type="string" defValue="" inherited="true">
       <description>Specifies caption for each move down button in the column moving dialog.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "ColumnMoving",
-                    movingDialogCaptionButtonDesc: "Descending"
-                }
-            ]
-        });
-        
-        //Get
-        var movingDialogCaptionButtonDesc = $(".selector").igTreeGridColumnMoving("option", "movingDialogCaptionButtonDesc");]]></codeSamples>
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "ColumnMoving",
+							movingDialogCaptionButtonDesc: "Descending"
+						}
+					]
+				});
+
+				//Get
+				var movingDialogCaptionButtonDesc = $(".selector").igTreeGridColumnMoving("option", "movingDialogCaptionButtonDesc");
+			 ]]></codeSamples>
     </option>
     <option name="movingDialogCaptionText" type="string" defValue="" inherited="true">
       <description>Specifies caption text for the column moving dialog.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "ColumnMoving",
-                    movingDialogCaptionText: "My Moving Dialog"
-                }
-            ]
-        });
-        
-        //Get
-        var movingDialogCaptionText = $(".selector").igTreeGridColumnMoving("option", "movingDialogCaptionText"); ]]></codeSamples>
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "ColumnMoving",
+							movingDialogCaptionText: "My Moving Dialog"
+						}
+					]
+				});
+
+				//Get
+				var movingDialogCaptionText = $(".selector").igTreeGridColumnMoving("option", "movingDialogCaptionText");
+			 ]]></codeSamples>
     </option>
     <option name="movingDialogDisplayText" type="string" defValue="" inherited="true">
       <description>Specifies caption text for the feature chooser entry.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "ColumnMoving",
-                    movingDialogDisplayText: "My Dialog"
-                }
-            ]
-        });
-        
-        //Get
-        var movingDialogDisplayText = $(".selector").igTreeGridColumnMoving("option", "movingDialogDisplayText");]]></codeSamples>
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "ColumnMoving",
+							movingDialogDisplayText: "My Dialog"
+						}
+					]
+				});
+
+				//Get
+				var movingDialogDisplayText = $(".selector").igTreeGridColumnMoving("option", "movingDialogDisplayText");
+			 ]]></codeSamples>
     </option>
     <option name="movingDialogDropTooltipMarkup" type="string" defValue="&lt;div&gt;&lt;p&gt;&lt;span&gt;&lt;/span&gt;&lt;strong&gt;{text}&lt;/strong&gt;&lt;/p&gt;&lt;/div&gt;" inherited="true">
       <description>Specifies markup for drop tooltip in column moving dialog.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "ColumnMoving",
-                    movingDialogDropTooltipMarkup: "<div><p><span></span><strong>{text}</strong></p></div>"
-                }
-            ]
-        });
-        
-        //Get
-        var movingDialogDropTooltipMarkup = $(".selector").igTreeGridColumnMoving("option", "movingDialogDropTooltipMarkup");
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "ColumnMoving",
+							movingDialogDropTooltipMarkup: "<div style='color:red'><p><span></span><strong>{text}</strong></p></div>"
+						}
+					]
+				});
+
+				//Get
+				var movingDialogDropTooltipMarkup = $(".selector").igTreeGridColumnMoving("option", "movingDialogDropTooltipMarkup");
+			 ]]></codeSamples>
     </option>
     <option name="movingDialogDropTooltipText" type="string" defValue="" inherited="true">
       <description>Specifies text for drop tooltip in column moving dialog.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "ColumnMoving",
-                    movingDialogDropTooltipText: "Move column"
-                }
-            ]
-        });
-        
-        //Get
-        var movingDialogDropTooltipText = $(".selector").igTreeGridColumnMoving("option", "movingDialogDropTooltipText");
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "ColumnMoving",
+							movingDialogDropTooltipText: "Set your tooltip text"
+						}
+					]
+				});
+
+				//Get
+				var movingDialogDropTooltipText = $(".selector").igTreeGridColumnMoving("option", "movingDialogDropTooltipText");
+			 ]]></codeSamples>
     </option>
     <option name="movingDialogHeight" type="number" defValue="" inherited="true">
       <description>Specifies height of column moving dialog.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "ColumnMoving",
-                    movingDialogHeight: "400px"
-                }
-            ]
-        });
-        
-        //Get
-        var movingDialogHeight = $(".selector").igTreeGridColumnMoving("option", "movingDialogHeight");]]></codeSamples>
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "ColumnMoving",
+							movingDialogHeight: "400px"
+						}
+					]
+				});
+
+				//Get
+				var movingDialogHeight = $(".selector").igTreeGridColumnMoving("option", "movingDialogHeight");
+			 ]]></codeSamples>
     </option>
     <option name="movingDialogWidth" type="number" defValue="400" inherited="true">
       <description>Specifies width of column moving dialog.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "ColumnMoving",
-                    movingDialogWidth: "300px"
-                }
-            ]
-        });
-        
-        //Get
-        var movingDialogWidth = $(".selector").igTreeGridColumnMoving("option", "movingDialogWidth");]]></codeSamples>
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "ColumnMoving",
+							movingDialogWidth: "300px"
+						}
+					]
+				});
+
+				//Get
+				var movingDialogWidth = $(".selector").igTreeGridColumnMoving("option", "movingDialogWidth");
+			 ]]></codeSamples>
     </option>
     <option name="movingScrollTolerance" type="number" defValue="20" inherited="true">
       <description>Specifies the length (in pixels) between the dragged column and the grid edges below which horizontal scrolling occurs.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "ColumnMoving",
-                    movingScrollTolerance: 10
-                }
-            ]
-        });
-        
-        //Get
-        var movingScrollTolerance = $(".selector").igTreeGridColumnMoving("option", "movingScrollTolerance");]]></codeSamples>
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "ColumnMoving",
+							movingScrollTolerance: 10
+						}
+					]
+				});
+
+				//Get
+				var movingScrollTolerance = $(".selector").igTreeGridColumnMoving("option", "movingScrollTolerance");
+			 ]]></codeSamples>
     </option>
     <option name="movingToolTipMove" type="string" defValue="" inherited="true">
       <description>Specifies tooltip text for the move indicator.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "ColumnMoving",
-                    movingToolTipMove: "My tooltip"
-                }
-            ]
-        });
-        
-        //Get
-        var movingToolTipMove = $(".selector").igTreeGridColumnMoving("option", "movingToolTipMove"); ]]></codeSamples>
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "ColumnMoving",
+							movingToolTipMove: "My tooltip"
+						}
+					]
+				});
+
+				//Get
+				var movingToolTipMove = $(".selector").igTreeGridColumnMoving("option", "movingToolTipMove");
+			 ]]></codeSamples>
     </option>
     <option name="scrollDelta" type="number" defValue="2" inherited="true">
       <description>Specifies the length (in pixels) of each individual scroll operation.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "ColumnMoving",
-                    scrollDelta: 4
-                }
-            ]
-        });
-        
-        //Get
-        var scrollDelta = $(".selector").igTreeGridColumnMoving("option", "scrollDelta");]]></codeSamples>
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "ColumnMoving",
+							scrollDelta: 4
+						}
+					]
+				});
+
+				//Get
+				var scrollDelta = $(".selector").igTreeGridColumnMoving("option", "scrollDelta");
+			 ]]></codeSamples>
     </option>
     <option name="scrollSpeedMultiplier" type="number" defValue="2.0" inherited="true">
       <description>Specifies a multiplier for the delay between subsequent scroll operations. The larger this number is, the slower scrolling will appear to be.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "ColumnMoving",
-                    scrollSpeedMultiplier: 4.0
-                }
-            ]
-        });
-        
-        //Get
-        var scrollSpeedMultiplier = $(".selector").igTreeGridColumnMoving("option", "scrollSpeedMultiplier");]]></codeSamples>
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "ColumnMoving",
+							scrollSpeedMultiplier: 4.0
+						}
+					]
+				});
+
+				//Get
+				var scrollSpeedMultiplier = $(".selector").igTreeGridColumnMoving("option", "scrollSpeedMultiplier");
+			 ]]></codeSamples>
     </option>
   </options>
   <events>
     <event name="columnDragCanceled" cancel="false" inherited="true">
       <description>Event which is fired when a drag operation is canceled<![CDATA[<br/>]]>			use args.columnKey to get the column key of the column that was being dragged<![CDATA[<br/>]]>			use args.columnIndex to get the column index of the column that was being dragged<![CDATA[<br/>]]>			use args.owner to get a reference to the widget<![CDATA[<br/>]]>			use args.header to get a reference to the orginal th that was being dragged<![CDATA[<br/>]]>			use args.helper to get a reference to cloned DOM element that was actually being dragged.</description>
       <codeSamples><![CDATA[ 
-          //Bind after initialization    
-          $(document).delegate(".selector", "igtreegridcolumnmovingcolumndragcanceled", function (evt, args) {
-             //return the triggered event
-              evt;
-     
-              // reference to the igTreeGridColumnMoving widget.
-              args.owner;
-     
-              // reference to the treegrid widget.
-              args.owner.grid;
-     
-              // the key of the column, which was being dragged
-              args.columnKey; 
-     
-              // the index of the column, which was being dragged
-              args.columnIndex;
-              
-              // the orginal th that was being dragged
-              args.header;
-              
-              // the cloned DOM element that was actually being dragged
-              args.helper;
-          });
- 
-          //Initialize
-          $(".selector").igTreeGrid({
-              features : [
-                  {
-                      name : "ColumnMoving",
-                      columnDragCanceled: function(evt, args){ ... }
-                  }
-              ]
-          });]]></codeSamples>
+				//Bind after initialization
+				$(document).delegate(".selector", "igtreegridcolumnmovingcolumndragcanceled", function (evt, args) {
+					//return the triggered event
+					evt;
+
+					// reference to the igTreeGridColumnMoving widget.
+					args.owner;
+
+					// reference to the grid widget.
+					args.owner.grid;
+
+					// the key of the column, which was being dragged
+					args.columnKey;
+
+					// the index of the column, which was being dragged
+					args.columnIndex;
+
+					// the orginal th that was being dragged
+					args.header;
+
+					// the cloned DOM element that was actually being dragged
+					args.helper;
+				});
+
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "ColumnMoving",
+							columnDragCanceled: function(evt, args){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="columnDragEnd" cancel="false" inherited="true">
       <description>Event which is fired when a drag operation ends on a column header<![CDATA[<br/>]]>			use args.columnKey to get the column key of the column that was being dragged<![CDATA[<br/>]]>			use args.columnIndex to get the column index of the column that was being dragged<![CDATA[<br/>]]>			use args.owner to get a reference to the widget<![CDATA[<br/>]]>			use args.header to get a reference to the orginal th that was being dragged<![CDATA[<br/>]]>			use args.helper to get a reference to cloned DOM element that was actually being dragged.</description>
       <codeSamples><![CDATA[ 
-          //Bind after initialization    
-          $(document).delegate(".selector", "igtreegridcolumnmovingcolumndragend", function (evt, args) {
-              //return the triggered event
-              evt;
-     
-              // reference to the igTreeGridColumnMoving widget.
-              args.owner;
-     
-              // reference to the treegrid widget.
-              args.owner.grid;
-     
-              // the key of the column, which was being dragged
-              args.columnKey; 
-     
-              // the index of the column, which was being dragged
-              args.columnIndex;
-              
-              // the orginal th that was being dragged
-              args.header;
-              
-              // the cloned DOM element that was actually being dragged
-              args.helper;
-          });
- 
-          //Initialize
-          $(".selector").igTreeGrid({
-              features : [
-                  {
-                      name : "ColumnMoving",
-                      columnDragEnd: function(evt, args){ ... }
-                  }
-              ]
-          });]]></codeSamples>
+				//Bind after initialization
+				$(document).delegate(".selector", "igtreegridcolumnmovingcolumndragend", function (evt, args) {
+					//return the triggered event
+					evt;
+
+					// reference to the igTreeGridColumnMoving widget.
+					args.owner;
+
+					// reference to the grid widget.
+					args.owner.grid;
+
+					// the key of the column, which was being dragged
+					args.columnKey;
+
+					// the index of the column, which was being dragged
+					args.columnIndex;
+
+					// the orginal th that was being dragged
+					args.header;
+
+					// the cloned DOM element that was actually being dragged
+					args.helper;
+				});
+
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "ColumnMoving",
+							columnDragEnd: function(evt, args){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="columnDragStart" cancel="true" inherited="true">
       <description>Event which is fired when a drag operation begins on a column header<![CDATA[<br/>]]>			use args.columnKey to get the column key of the column being dragged<![CDATA[<br/>]]>			use args.columnIndex to get the column index of the column being dragged<![CDATA[<br/>]]>			use args.owner to get a reference to the widget<![CDATA[<br/>]]>			use args.header to get a reference to the orginal th being dragged<![CDATA[<br/>]]>			use args.helper to get a reference to cloned DOM element that's actually being dragged.</description>
       <codeSamples><![CDATA[ 
-          //Bind after initialization    
-          $(document).delegate(".selector", "igtreegridcolumnmovingcolumndragstart", function (evt, args) {
-              //return the triggered event
-              evt;
-     
-              // reference to the igTreeGridColumnMoving widget.
-              args.owner;
-     
-              // reference to the treegrid widget.
-              args.owner.grid;
-     
-              // the key of the column, which was being dragged
-              args.columnKey; 
-     
-              // the index of the column, which was being dragged
-              args.columnIndex;
-              
-              // the orginal th that was being dragged
-              args.header;
-              
-              // the cloned DOM element that was actually being dragged
-              args.helper;
-          });
- 
-          //Initialize
-          $(".selector").igTreeGrid({
-              features : [
-                  {
-                      name : "ColumnMoving",
-                      columnDragStart: function(evt, args){ ... }
-                  }
-              ]
-          });]]></codeSamples>
+				//Bind after initialization
+				$(document).delegate(".selector", "igtreegridcolumnmovingcolumndragstart", function (evt, args) {
+					//return the triggered event
+					evt;
+
+					// reference to the igTreeGridColumnMoving widget.
+					args.owner;
+
+					// reference to the grid widget.
+					args.owner.grid;
+
+					// the key of the column, which was being dragged
+					args.columnKey;
+
+					// the index of the column, which was being dragged
+					args.columnIndex;
+
+					// the orginal th that was being dragged
+					args.header;
+
+					// the cloned DOM element that was actually being dragged
+					args.helper;
+				});
+
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "ColumnMoving",
+							columnDragStart: function(evt, args){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="columnMoved" cancel="false" inherited="true">
       <description>Event which is fired when a column moving operation completes<![CDATA[<br/>]]>			use args.columnKey to get the column key of the column that was moved<![CDATA[<br/>]]>			use args.oldIndex to get the previous column index of the column that was moved<![CDATA[<br/>]]>			use args.newIndex to get the new column index of the column that was being moved<![CDATA[<br/>]]>			use args.owner to get a reference to the widget.</description>
       <codeSamples><![CDATA[ 
-          //Bind after initialization    
-          $(document).delegate(".selector", "igtreegridcolumnmovingcolumnmoved", function (evt, args) {
-              //return the triggered event
-              evt;
-     
-              // reference to the igTreeGridColumnMoving widget.
-              args.owner;
-     
-              // reference to the treegrid widget.
-              args.owner.grid;
-     
-              // the key of the column, which was being moved
-              args.columnKey; 
-     
-              // the previous index of the column, which was being moved
-              args.oldIndex;
-              
-              // the new index of the column, which was being moved
-              args.newIndex;
-          });
- 
-          //Initialize
-          $(".selector").igTreeGrid({
-              features : [
-                  {
-                      name : "ColumnMoving",
-                      columnMoved: function(evt, args){ ... }
-                  }
-              ]
-          });]]></codeSamples>
+				//Bind after initialization
+				$(document).delegate(".selector", "igtreegridcolumnmovingcolumnmoved", function (evt, args) {
+					//return the triggered event
+					evt;
+
+					// reference to the igTreeGridColumnMoving widget.
+					args.owner;
+
+					// reference to the grid widget.
+					args.owner.grid;
+
+					// the key of the column, which was being moved
+					args.columnKey;
+
+					// the previous index of the column, which was being moved
+					args.oldIndex;
+
+					// the new index of the column, which was being moved
+					args.newIndex;
+				});
+
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "ColumnMoving",
+							columnMoved: function(evt, args){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="columnMoving" cancel="true" inherited="true">
       <description>Event which is fired when a column moving operation is initiated<![CDATA[<br/>]]>			use args.columnKey to get the column key of the column that was being moved<![CDATA[<br/>]]>			use args.columnIndex to get the column index of the column that was being moved<![CDATA[<br/>]]>			use args.targetIndex to get the new column index of the column that was being moved<![CDATA[<br/>]]>			use args.owner to get a reference to the widget.</description>
       <codeSamples><![CDATA[ 
-          //Bind after initialization    
-          $(document).delegate(".selector", "igtreegridcolumnmovingcolumnmoving", function (evt, args) {
-              //return the triggered event
-              evt;
-     
-              // reference to the igTreeGridColumnMoving widget.
-              args.owner;
-     
-              // reference to the treegrid widget.
-              args.owner.grid;
-     
-              // the key of the column, which was being moved
-              args.columnKey; 
-     
-              // the index of the column, which was being moved
-              args.columnIndex;
-              
-              // the new column index of the column that was being moved
-              args.targetIndex;
-          });
- 
-          //Initialize
-          $(".selector").igTreeGrid({
-              features : [
-                  {
-                      name : "ColumnMoving",
-                      columnMoving: function(evt, args){ ... }
-                  }
-              ]
-          });]]></codeSamples>
+				//Bind after initialization
+				$(document).delegate(".selector", "igtreegridcolumnmovingcolumnmoving", function (evt, args) {
+					//return the triggered event
+					evt;
+
+					// reference to the igTreeGridColumnMoving widget.
+					args.owner;
+
+					// reference to the grid widget.
+					args.owner.grid;
+
+					// the key of the column, which was being moved
+					args.columnKey;
+
+					// the index of the column, which was being moved
+					args.columnIndex;
+
+					// the new column index of the column that was being moved
+					args.targetIndex;
+				});
+
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "ColumnMoving",
+							columnMoving: function(evt, args){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="movingDialogClosed" cancel="false" inherited="true">
-      <description>Event fired after the moving dialog has been closed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridColumnMoving widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.movingDialogElement to get a reference to the moving dialog element. This is a jQuery object.</description>
+      <description>Event fired after the moving dialog has been closed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the ColumnMoving widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.movingDialogElement to get a reference to the moving dialog element. This is a jQuery object.</description>
       <codeSamples><![CDATA[ 
-          //Bind after initialization    
-          $(document).delegate(".selector", "igtreegridcolumnmovingmovingdialogclosed", function (evt, ui) {
-              //return the triggered event
-              evt;
-     
-              // reference to the igTreeGridColumnMoving widget.
-              ui.owner;
-     
-              // reference to the treegrid widget.
-              ui.owner.grid;
-     
-              // reference to the moving dialog element. This is a jQuery object.
-              ui.movingDialogElement;
-          });
- 
-          //Initialize
-          $(".selector").igTreeGrid({
-              features : [
-                  {
-                      name : "ColumnMoving",
-                      movingDialogClosed: function(evt, ui){ ... }
-                  }
-              ]
-          });]]></codeSamples>
+				//Bind after initialization
+				$(document).delegate(".selector", "igtreegridcolumnmovingmovingdialogclosed", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// reference to the igTreeGridColumnMoving widget.
+					ui.owner;
+
+					// reference to the grid widget.
+					ui.owner.grid;
+
+					// he moving dialog element. This is a jQuery object.
+					ui.movingDialogElement;
+				});
+
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "ColumnMoving",
+							movingDialogClosed: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="movingDialogClosing" cancel="true" inherited="true">
-      <description>Event fired before the moving dialog is closed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridColumnMoving widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.movingDialogElement to get a reference to the moving dialog element. This is a jQuery object.</description>
+      <description>Event fired before the moving dialog is closed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the ColumnMoving widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.movingDialogElement to get a reference to the moving dialog element. This is a jQuery object.</description>
       <codeSamples><![CDATA[ 
-          //Bind after initialization    
-          $(document).delegate(".selector", "igtreegridcolumnmovingmovingdialogclosed", function (evt, ui) {
-              //return the triggered event
-              evt;
-     
-              // reference to the igTreeGridColumnMoving widget.
-              ui.owner;
-     
-              // reference to the treegrid widget.
-              ui.owner.grid;
-     
-              // the moving dialog element. This is a jQuery object.
-              ui.movingDialogElement;
-          });
- 
-          //Initialize
-          $(".selector").igTreeGrid({
-              features : [
-                  {
-                      name : "ColumnMoving",
-                      movingDialogClosed: function(evt, ui){ ... }
-                  }
-              ]
-          });]]></codeSamples>
+				//Bind after initialization
+				$(document).delegate(".selector", "igtreegridcolumnmovingmovingdialogclosed", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// reference to the igTreeGridColumnMoving widget.
+					ui.owner;
+
+					// reference to the grid widget.
+					ui.owner.grid;
+
+					// the moving dialog element. This is a jQuery object.
+					ui.movingDialogElement;
+				});
+
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "ColumnMoving",
+							movingDialogClosed: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="movingDialogContentsRendered" cancel="false" inherited="true">
-      <description>Event fired after the contents of the model dialog are rendered.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridColumnMoving widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.movingDialog to get a reference to the Moving Dialog element. This is a jQuery object.</description>
+      <description>Event fired after the contents of the model dialog are rendered.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the ColumnMoving widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.movingDialog to get a reference to the Moving Dialog element. This is a jQuery object.</description>
       <codeSamples><![CDATA[ 
-          //Bind after initialization    
-          $(document).delegate(".selector", "igtreegridcolumnmovingmovingdialogcontentsrendered", function (evt, ui) {
-              //return the triggered event
-              evt;
-     
-              // reference to the igTreeGridColumnMoving widget.
-              ui.owner;
-     
-              // reference to the treegrid widget.
-              ui.owner.grid;
-     
-              // the moving dialog element. This is a jQuery object.
-              ui.movingDialog;
-          });
- 
-          //Initialize
-          $(".selector").igTreeGrid({
-              features : [
-                  {
-                      name : "ColumnMoving",
-                      movingDialogContentsRendered: function(evt, ui){ ... }
-                  }
-              ]
-          });]]></codeSamples>
+				//Bind after initialization
+				$(document).delegate(".selector", "igtreegridcolumnmovingmovingdialogcontentsrendered", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// reference to the igTreeGridColumnMoving widget.
+					ui.owner;
+
+					// reference to the grid widget.
+					ui.owner.grid;
+
+					// the moving dialog element. This is a jQuery object.
+					ui.movingDialog;
+				});
+
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "ColumnMoving",
+							movingDialogContentsRendered: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="movingDialogContentsRendering" cancel="true" inherited="true">
-      <description>Event fired before the contents of the model dialog are rendered.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridColumnMoving widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.movingDialog to get a reference to the Moving Dialog element. This is a jQuery object.</description>
+      <description>Event fired before the contents of the model dialog are rendered.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the ColumnMoving widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.movingDialog to get a reference to the Moving Dialog element. This is a jQuery object.</description>
       <codeSamples><![CDATA[ 
-          //Bind after initialization    
-          $(document).delegate(".selector", "igtreegridcolumnmovingmovingdialogcontentsrendering", function (evt, ui) {
-              //return the triggered event
-              evt;
-     
-              // reference to the igTreeGridColumnMoving widget.
-              ui.owner;
-     
-              // reference to the treegrid widget.
-              ui.owner.grid;
-     
-              // the moving dialog element. This is a jQuery object.
-              ui.movingDialog;
-          });
- 
-          //Initialize
-          $(".selector").igTreeGrid({
-              features : [
-                  {
-                      name : "ColumnMoving",
-                      movingDialogContentsRendering: function(evt, ui){ ... }
-                  }
-              ]
-          });]]></codeSamples>
+				//Bind after initialization
+				$(document).delegate(".selector", "igtreegridcolumnmovingmovingdialogcontentsrendering", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// reference to the igTreeGridColumnMoving widget.
+					ui.owner;
+
+					// reference to the grid widget.
+					ui.owner.grid;
+
+					// the moving dialog element. This is a jQuery object.
+					ui.movingDialog;
+				});
+
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "ColumnMoving",
+							movingDialogContentsRendering: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="movingDialogDragColumnMoved" cancel="false" inherited="true">
-      <description>Event fired when column moving is completed through dragging it in the moving dialog<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridColumnMoving widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.movingDialog to get a reference to the Moving Dialog element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.columnKey to get the column key of the column that was being moved<![CDATA[<br/>]]>			Use ui.columnIndex to get the column index of the column that was being moved<![CDATA[<br/>]]>			Use ui.targetIndex to get the new column index of the column that was being moved.</description>
+      <description>Event fired when column moving is completed through dragging it in the moving dialog<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the ColumnMoving widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.movingDialog to get a reference to the Moving Dialog element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.columnKey to get the column key of the column that was being moved<![CDATA[<br/>]]>			Use ui.columnIndex to get the column index of the column that was being moved<![CDATA[<br/>]]>			Use ui.targetIndex to get the new column index of the column that was being moved.</description>
       <codeSamples><![CDATA[ 
-          //Bind after initialization    
-          $(document).delegate(".selector", "igtreegridcolumnmovingmovingdialogdragcolumnmoved", function (evt, ui) {
-              //return the triggered event
-              evt;
-     
-              // reference to the igTreeGridColumnMoving widget.
-              ui.owner;
-     
-              // reference to the treegrid widget.
-              ui.owner.grid;
-     
-              // the moving dialog element. This is a jQuery object.
-              ui.movingDialog;
-              
-              // the key of the column, which was being moved
-              ui.columnKey; 
-     
-              // the index of the column, which was being moved
-              ui.columnIndex;
-              
-              // the new column index of the column that was being moved
-              ui.targetIndex;
-          });
- 
-          //Initialize
-          $(".selector").igTreeGrid({
-              features : [
-                  {
-                      name : "ColumnMoving",
-                      movingDialogDragColumnMoved: function(evt, ui){ ... }
-                  }
-              ]
-          });]]></codeSamples>
+				//Bind after initialization
+				$(document).delegate(".selector", "igtreegridcolumnmovingmovingdialogdragcolumnmoved", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// reference to the igTreeGridColumnMoving widget.
+					ui.owner;
+
+					// reference to the grid widget.
+					ui.owner.grid;
+
+					// the moving dialog element. This is a jQuery object.
+					ui.movingDialog;
+
+					// the key of the column, which was being moved
+					ui.columnKey;
+
+					// the index of the column, which was being moved
+					ui.columnIndex;
+
+					// the new column index of the column that was being moved
+					ui.targetIndex;
+				});
+
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "ColumnMoving",
+							movingDialogDragColumnMoved: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="movingDialogDragColumnMoving" cancel="true" inherited="true">
-      <description>Event fired when column moving is initiated through dragging it in the moving dialog<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridColumnMoving widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.movingDialog to get a reference to the Moving Dialog element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.columnKey to get the column key of the column that was being moved<![CDATA[<br/>]]>			Use ui.columnIndex to get the column index of the column that was being moved<![CDATA[<br/>]]>			Use ui.targetIndex to get the new column index of the column that was being moved.</description>
+      <description>Event fired when column moving is initiated through dragging it in the moving dialog<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the ColumnMoving widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.movingDialog to get a reference to the Moving Dialog element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.columnKey to get the column key of the column that was being moved<![CDATA[<br/>]]>			Use ui.columnIndex to get the column index of the column that was being moved<![CDATA[<br/>]]>			Use ui.targetIndex to get the new column index of the column that was being moved.</description>
       <codeSamples><![CDATA[ 
-          //Bind after initialization    
-          $(document).delegate(".selector", "igtreegridcolumnmovingmovingdialogdragcolumnmoving", function (evt, ui) {
-              //return the triggered event
-              evt;
-     
-              // reference to the igTreeGridColumnMoving widget.
-              ui.owner;
-     
-              // reference to the treegrid widget.
-              ui.owner.grid;
-     
-              // the moving dialog element. This is a jQuery object.
-              ui.movingDialog;
-              
-              // the key of the column, which was being moved
-              ui.columnKey; 
-     
-              // the index of the column, which was being moved
-              ui.columnIndex;
-              
-              // the new column index of the column that was being moved
-              ui.targetIndex;
-          });
- 
-          //Initialize
-          $(".selector").igTreeGrid({
-              features : [
-                  {
-                      name : "ColumnMoving",
-                      movingDialogDragColumnMoving: function(evt, ui){ ... }
-                  }
-              ]
-          });]]></codeSamples>
+				//Bind after initialization
+				$(document).delegate(".selector", "igtreegridcolumnmovingmovingdialogdragcolumnmoving", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// reference to the igTreeGridColumnMoving widget.
+					ui.owner;
+
+					// reference to the grid widget.
+					ui.owner.grid;
+
+					// the moving dialog element. This is a jQuery object.
+					ui.movingDialog;
+
+					// the key of the column, which was being moved
+					ui.columnKey;
+
+					// the index of the column, which was being moved
+					ui.columnIndex;
+
+					// the new column index of the column that was being moved
+					ui.targetIndex;
+				});
+
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "ColumnMoving",
+							movingDialogDragColumnMoving: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="movingDialogDragged" cancel="false" inherited="true">
-      <description>Event fired every time the moving dialog changes its position.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridMoving widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.movingDialogElement to get a reference to the moving dialog element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.originalPosition to get the original position of the moving dialog div as { top, left } object, relative to the page.<![CDATA[<br/>]]>			Use ui.position to get the current position of the moving dialog div as { top, left } object, relative to the page.</description>
+      <description>Event fired every time the moving dialog changes its position.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the ColumnMoving widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.movingDialogElement to get a reference to the moving dialog element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.originalPosition to get the original position of the moving dialog div as { top, left } object, relative to the page.<![CDATA[<br/>]]>			Use ui.position to get the current position of the moving dialog div as { top, left } object, relative to the page.</description>
       <codeSamples><![CDATA[ 
-          //Bind after initialization    
-          $(document).delegate(".selector", "igtreegridcolumnmovingmovingmovingdialogdragged", function (evt, ui) {
-              //return the triggered event
-              evt;
-     
-              // reference to the igTreeGridColumnMoving widget.
-              ui.owner;
-     
-              // reference to the treegrid widget.
-              ui.owner.grid;
-     
-              // the moving dialog element. This is a jQuery object.
-              ui.movingDialogElement;
-              
-              // the original position of the moving dialog div as { top, left } object, relative to the page
-              ui.originalPosition; 
-     
-              // the current position of the moving dialog div as { top, left } object, relative to the page
-              ui.position;
-          });
- 
-          //Initialize
-          $(".selector").igTreeGrid({
-              features : [
-                  {
-                      name : "ColumnMoving",
-                      movingDialogDragged: function(evt, ui){ ... }
-                  }
-              ]
-          });]]></codeSamples>
+				//Bind after initialization
+				$(document).delegate(".selector", "igtreegridcolumnmovingmovingmovingdialogdragged", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// reference to the igTreeGridColumnMoving widget.
+					ui.owner;
+
+					// reference to the grid widget.
+					ui.owner.grid;
+
+					// the moving dialog element. This is a jQuery object.
+					ui.movingDialogElement;
+
+					// the original position of the moving dialog div as { top, left } object, relative to the page
+					ui.originalPosition;
+
+					// the current position of the moving dialog div as { top, left } object, relative to the page
+					ui.position;
+				});
+
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "ColumnMoving",
+							movingDialogDragged: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="movingDialogMoveDownButtonPressed" cancel="false" inherited="true">
-      <description>Event fired when move down button is pressed in the moving dialog<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridColumnMoving widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.movingDialog to get a reference to the Moving Dialog element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.columnKey to get the column key of the column that was being moved<![CDATA[<br/>]]>			Use ui.columnIndex to get the column index of the column that was being moved<![CDATA[<br/>]]>			Use ui.targetIndex to get the new column index of the column that was being moved.</description>
+      <description>Event fired when move down button is pressed in the moving dialog<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the ColumnMoving widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.movingDialog to get a reference to the Moving Dialog element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.columnKey to get the column key of the column that was being moved<![CDATA[<br/>]]>			Use ui.columnIndex to get the column index of the column that was being moved<![CDATA[<br/>]]>			Use ui.targetIndex to get the new column index of the column that was being moved.</description>
       <codeSamples><![CDATA[ 
-          //Bind after initialization    
-          $(document).delegate(".selector", "igtreegridcolumnmovingmovingdialogmovedownbuttonpressed", function (evt, ui) {
-              //return the triggered event
-              evt;
-     
-              // reference to the igTreeGridColumnMoving widget.
-              ui.owner;
-     
-              // reference to the treegrid widget.
-              ui.owner.grid;
-     
-              // the moving dialog element. This is a jQuery object.
-              ui.movingDialog;
-              
-              // the key of the column, which was being moved
-              ui.columnKey; 
-     
-              // the index of the column, which was being moved
-              ui.columnIndex;
-              
-              // the new column index of the column that was being moved
-              ui.targetIndex;
-          });
- 
-          //Initialize
-          $(".selector").igTreeGrid({
-              features : [
-                  {
-                      name : "ColumnMoving",
-                      movingDialogMoveDownButtonPressed: function(evt, ui){ ... }
-                  }
-              ]
-          });]]></codeSamples>
+				//Bind after initialization
+				$(document).delegate(".selector", "igtreegridcolumnmovingmovingdialogmovedownbuttonpressed", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// reference to the igTreeGridColumnMoving widget.
+					ui.owner;
+
+					// reference to the grid widget.
+					ui.owner.grid;
+
+					// the moving dialog element. This is a jQuery object.
+					ui.movingDialog;
+
+					// the key of the column, which was being moved
+					ui.columnKey;
+
+					// the index of the column, which was being moved
+					ui.columnIndex;
+
+					// the new column index of the column that was being moved
+					ui.targetIndex;
+				});
+
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "ColumnMoving",
+							movingDialogMoveDownButtonPressed: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="movingDialogMoveUpButtonPressed" cancel="false" inherited="true">
-      <description>Event fired when move up button is pressed in the moving dialog<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridColumnMoving widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.movingDialog to get a reference to the Moving Dialog element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.columnKey to get the column key of the column that was being moved<![CDATA[<br/>]]>			Use ui.columnIndex to get the column index of the column that was being moved<![CDATA[<br/>]]>			Use ui.targetIndex to get the new column index of the column that was being moved.</description>
+      <description>Event fired when move up button is pressed in the moving dialog<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the ColumnMoving widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.movingDialog to get a reference to the Moving Dialog element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.columnKey to get the column key of the column that was being moved<![CDATA[<br/>]]>			Use ui.columnIndex to get the column index of the column that was being moved<![CDATA[<br/>]]>			Use ui.targetIndex to get the new column index of the column that was being moved.</description>
       <codeSamples><![CDATA[ 
-          //Bind after initialization    
-          $(document).delegate(".selector", "igtreegridcolumnmovingmovingdialogmoveupbuttonpressed", function (evt, ui) {
-              //return the triggered event
-              evt;
-     
-              // reference to the igTreeGridColumnMoving widget.
-              ui.owner;
-     
-              // reference to the treegrid widget.
-              ui.owner.grid;
-     
-              // the moving dialog element. This is a jQuery object.
-              ui.movingDialog;
-              
-              // the key of the column, which was being moved
-              ui.columnKey; 
-     
-              // the index of the column, which was being moved
-              ui.columnIndex;
-              
-              // the new column index of the column that was being moved
-              ui.targetIndex;
-          });
- 
-          //Initialize
-          $(".selector").igTreeGrid({
-              features : [
-                  {
-                      name : "ColumnMoving",
-                      movingDialogMoveUpButtonPressed: function(evt, ui){ ... }
-                  }
-              ]
-          });]]></codeSamples>
+				//Bind after initialization
+				$(document).delegate(".selector", "igtreegridcolumnmovingmovingdialogmoveupbuttonpressed", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// reference to the igTreeGridColumnMoving widget.
+					ui.owner;
+
+					// reference to the grid widget.
+					ui.owner.grid;
+
+					// the moving dialog element. This is a jQuery object.
+					ui.movingDialog;
+
+					// the key of the column, which was being moved
+					ui.columnKey;
+
+					// the index of the column, which was being moved
+					ui.columnIndex;
+
+					// the new column index of the column that was being moved
+					ui.targetIndex;
+				});
+
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "ColumnMoving",
+							movingDialogMoveUpButtonPressed: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="movingDialogOpened" cancel="false" inherited="true">
-      <description>Event fired after the column chooser is already opened.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridColumnMoving widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.movingDialogElement to get a reference to the moving dialog element. This is a jQuery object.</description>
+      <description>Event fired after the column chooser is already opened.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the ColumnMoving widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.movingDialogElement to get a reference to the moving dialog element. This is a jQuery object.</description>
       <codeSamples><![CDATA[ 
-            //Bind after initialization    
-              $(document).delegate(".selector", "igtreegridcolumnmovingmovingdialogopened", function (evt, ui) {
-              //return the triggered event
-              evt;
-     
-              // reference to the igTreeGridColumnMoving widget.
-              ui.owner;
-     
-              // reference to the treegrid widget.
-              ui.owner.grid;
-     
-              // the moving dialog element. This is a jQuery object.
-              ui.movingDialogElement;
-          });
- 
-          //Initialize
-          $(".selector").igTreeGrid({
-              features : [
-                  {
-                      name : "ColumnMoving",
-                      movingDialogOpened: function(evt, ui){ ... }
-                  }
-              ]
-          });]]></codeSamples>
+				//Bind after initialization
+				$(document).delegate(".selector", "igtreegridcolumnmovingmovingdialogopened", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// reference to the igTreeGridColumnMoving widget.
+					ui.owner;
+
+					// reference to the grid widget.
+					ui.owner.grid;
+
+					// the moving dialog element. This is a jQuery object.
+					ui.movingDialogElement;
+				});
+
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "ColumnMoving",
+							movingDialogOpened: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="movingDialogOpening" cancel="true" inherited="true">
-      <description>Event fired before the moving dialog is opened.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridColumnMoving widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.movingDialogElement to get a reference to the moving dialog element. This is a jQuery object.</description>
+      <description>Event fired before the moving dialog is opened.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.movingDialogElement to get a reference to the moving dialog element. This is a jQuery object.</description>
       <codeSamples><![CDATA[ 
-        //Bind after initialization    
-              $(document).delegate(".selector", "igtreegridcolumnmovingmovingdialogopening", function (evt, ui) {
-              //return the triggered event
-              evt;
-     
-              // reference to the igTreeGridColumnMoving widget.
-              ui.owner;
-     
-              // reference to the treegrid widget.
-              ui.owner.grid;
-     
-              // the moving dialog element. This is a jQuery object.
-              ui.movingDialogElement;
-          });
- 
-          //Initialize
-          $(".selector").igTreeGrid({
-              features : [
-                  {
-                      name : "ColumnMoving",
-                      movingDialogOpening: function(evt, ui){ ... }
-                  }
-              ]
-          });]]></codeSamples>
+				//Bind after initialization
+				$(document).delegate(".selector", "igtreegridcolumnmovingmovingdialogopening", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// reference to the igTreeGridColumnMoving widget.
+					ui.owner;
+
+					// reference to the grid widget.
+					ui.owner.grid;
+
+					// the moving dialog element. This is a jQuery object.
+					ui.movingDialogElement;
+				});
+
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "ColumnMoving",
+							movingDialogOpening: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
   </events>
   <classes>
@@ -1187,21 +1246,24 @@
     <method name="destroy">
       <description>
       </description>
-      <codeSamples><![CDATA[ $(".selector").igTreeGridColumnMoving("destroy"); ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+			$(".selector").igTreeGridColumnMoving("destroy");
+		 ]]></codeSamples>
     </method>
     <method name="moveColumn" inherited="true">
-      <description>Moves a visible column at a specified place, in front or behind a target column or at a target index<![CDATA[<br/>]]>Note: This method is asynchronous which means that it returns immediately and any subsequent code will execute in parallel. This may lead to runtime errors. To avoid them put the subsequent code in the callback parameter provided by the method.</description>
+      <description>Moves a visible column at a specified place, in front or behind a target column or at a target index<![CDATA[<br/>]]>			Note: This method is asynchronous which means that it returns immediately and any subsequent code will execute in parallel. This may lead to runtime errors. To avoid them put the subsequent code in the callback parameter provided by the method.</description>
       <codeSamples><![CDATA[ 
-      // calling method with column indexes
-      $(".selector").igTreeGridColumnMoving("moveColumn", 0, 1, true, false);
-      
-        // calling method with column keys
-      $(".selector").igTreeGridColumnMoving("moveColumn", "ProductId", "ProductName", true, true);
-      
-        // calling method with column keys and function callback
-      $(".selector").igTreeGridColumnMoving("moveColumn", "ProductId", "ProductName", true, true, function () {
-        // Custom code executed after the move operation finishes
-      });]]></codeSamples>
+				// calling method with column indexes
+				$(".selector").igTreeGridColumnMoving("moveColumn", 0, 1, true, false);
+
+				// calling method with column keys
+				$(".selector").igTreeGridColumnMoving("moveColumn", "ProductId", "ProductName", true, true);
+
+				// calling method with column keys and function callback
+				$(".selector").igTreeGridColumnMoving("moveColumn", "ProductId", "ProductName", true, true, function () {
+					// Custom code executed after the move operation finishes
+				});
+			 ]]></codeSamples>
       <param name="column" type="object" optional="false">			An identifier of the column to be moved. It can be a key, a Multi-Column Header identificator, or an index in a number format. The latter is not supported when the grid contains multi-column headers.</param>
       <param name="target" type="object" optional="false">			An identifier of a column where the moved column should move to or an index at which the moved column should be moved to. In the case of a column identifier the column will be moved after it by default.</param>
       <param name="after" type="bool" optional="true">			Specifies whether the column moved should be moved after or before the target column.</param>

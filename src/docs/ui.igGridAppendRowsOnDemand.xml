@@ -69,7 +69,7 @@
     </relatedTopics>
   </overview>
   <dependencies>
-    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>jquery-1.9.1.js</dependency>
     <dependency>jquery.ui.core.js</dependency>
     <dependency>jquery.ui.widget.js</dependency>
     <dependency>infragistics.ui.grid.framework.js</dependency>
@@ -80,94 +80,94 @@
     <option name="chunkIndexUrlKey" type="string" defValue="null">
       <description>Denotes the name of the encoded URL parameter that will state what is the currently requested chunk index.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "AppendRowsOnDemand",
-                    chunkIndexUrlKey: "chunk"
-                }
-            ]
-        });
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name : "AppendRowsOnDemand",
+							chunkIndexUrlKey: "chunk"
+						}
+					]
+				});
 
-        //Get
-        var chunkIndexUrlKey = $(".selector").igGridAppendRowsOnDemand("option", "chunkIndexUrlKey");
-      ]]></codeSamples>
+				//Get
+				var chunkIndexUrlKey = $(".selector").igGridAppendRowsOnDemand("option", "chunkIndexUrlKey");
+			 ]]></codeSamples>
     </option>
     <option name="chunkSize" type="number" defValue="25">
       <description>Default number of records per chunk.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "AppendRowsOnDemand",
-                    chunkSize: 25
-                }
-            ]
-        });
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name : "AppendRowsOnDemand",
+							chunkSize: 25
+						}
+					]
+				});
 
-        //Get
-        var chunkSize = $(".selector").igGridAppendRowsOnDemand("option", "chunkSize");
-      ]]></codeSamples>
+				//Get
+				var chunkSize = $(".selector").igGridAppendRowsOnDemand("option", "chunkSize");
+			 ]]></codeSamples>
     </option>
     <option name="chunkSizeUrlKey" type="string" defValue="null">
       <description>Denotes the name of the encoded URL parameter that will state what is the currently requested chunk size.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "AppendRowsOnDemand",
-                    chunkSizeUrlKey: "chunkSize"
-                }
-            ]
-        });
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name : "AppendRowsOnDemand",
+							chunkSizeUrlKey: "chunkSize"
+						}
+					]
+				});
 
-        //Get
-        var chunkSizeUrlKey = $(".selector").igGridAppendRowsOnDemand("option", "chunkSizeUrlKey");
-      ]]></codeSamples>
+				//Get
+				var chunkSizeUrlKey = $(".selector").igGridAppendRowsOnDemand("option", "chunkSizeUrlKey");
+			 ]]></codeSamples>
     </option>
     <option name="currentChunkIndex" type="number" defValue="0">
       <description>Current chunk index position.</description>
       <codeSamples><![CDATA[ 
-        //Get
-        var currentChunkIndex = $(".selector").igGridAppendRowsOnDemand("option", "currentChunkIndex");
-      ]]></codeSamples>
+				//Get
+				var currentChunkIndex = $(".selector").igGridAppendRowsOnDemand("option", "currentChunkIndex");
+			 ]]></codeSamples>
     </option>
     <option name="defaultChunkIndex" type="number" defValue="0">
       <description>Initial chunk index position.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "AppendRowsOnDemand",
-                    defaultChunkIndex: 2
-                }
-            ]
-        });
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name : "AppendRowsOnDemand",
+							defaultChunkIndex: 2
+						}
+					]
+				});
 
-        //Get
-        var defaultChunkIndex = $(".selector").igGridAppendRowsOnDemand("option", "defaultChunkIndex");
-      ]]></codeSamples>
+				//Get
+				var defaultChunkIndex = $(".selector").igGridAppendRowsOnDemand("option", "defaultChunkIndex");
+			 ]]></codeSamples>
     </option>
     <option name="loadMoreDataButtonText" type="string" defValue="">
       <description>Specifies caption text for the "load more data" button.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "AppendRowsOnDemand",
-                    loadMoreDataButtonText: "Load next chunk"
-                }
-            ]
-        });
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name : "AppendRowsOnDemand",
+							loadMoreDataButtonText: "Load next chunk"
+						}
+					]
+				});
 
-        //Get
-        var loadMoreDataButtonText = $(".selector").igGridAppendRowsOnDemand("option", "loadMoreDataButtonText");
-      ]]></codeSamples>
+				//Get
+				var loadMoreDataButtonText = $(".selector").igGridAppendRowsOnDemand("option", "loadMoreDataButtonText");
+			 ]]></codeSamples>
     </option>
     <option name="loadTrigger" type="enumeration" defValue="auto">
       <choices>
@@ -180,36 +180,35 @@
       </choices>
       <description>denotes the append rows on demand request method.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "AppendRowsOnDemand",
-                    loadTrigger: "button"
-                }
-            ]
-        });
-
-        //Get
-        var loadTrigger = $(".selector").igGridAppendRowsOnDemand("option", "loadTrigger");
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name : "AppendRowsOnDemand",
+							loadTrigger: "button"
+						}
+					]
+				});
+				//Get
+				var loadTrigger = $(".selector").igGridAppendRowsOnDemand("option", "loadTrigger");
+			 ]]></codeSamples>
     </option>
     <option name="recordCountKey" type="string" defValue="null">
       <description>The property in the response that will hold the total number of records in the data source.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "AppendRowsOnDemand",
-                    recordCountKey: "totalRecords"
-                }
-            ]
-        });
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name : "AppendRowsOnDemand",
+							recordCountKey: "totalRecords"
+						}
+					]
+				});
 
-        //Get
-        var recordCountKey = $(".selector").igGridAppendRowsOnDemand("option", "recordCountKey");
-      ]]></codeSamples>
+				//Get
+				var recordCountKey = $(".selector").igGridAppendRowsOnDemand("option", "recordCountKey");
+			 ]]></codeSamples>
     </option>
     <option name="type" type="enumeration" defValue="null">
       <choices>
@@ -220,99 +219,99 @@
           <description>loading data on the client-side.</description>
         </choice>
       </choices>
+      <description>.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name : "AppendRowsOnDemand",
-                    type: "remote"
-                }
-            ]
-        });
-
-        //Get
-        var type = $(".selector").igGridAppendRowsOnDemand("option", "type");
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name : "AppendRowsOnDemand",
+							type: "remote"
+						}
+					]
+				});
+				//Get
+				var type = $(".selector").igGridAppendRowsOnDemand("option", "type");
+			 ]]></codeSamples>
     </option>
   </options>
   <events>
     <event name="rowsRequested" cancel="false">
       <description>Event fired after the requested rows are returned from the remote endpoint, but before grid data rebinds<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridAppendRowsOnDemand.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.chunkIndex to get current chunk index.<![CDATA[<br/>]]>			Use ui.chunkSize to get chunk size.<![CDATA[<br/>]]>			Use ui.rows to get requested rows.</description>
       <codeSamples><![CDATA[ 
-        //Bind after initialization
-        $(document).delegate(".selector", "iggridappendrowsondemandrowsrequested", function (evt, ui) {
-            //return browser event
-            evt.originalEvent;
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridappendrowsondemandrowsrequested", function (evt, ui) {
+					//return browser event
+					evt.originalEvent;
 
-            //	Get a reference to the igGridAppendRowsOnDemand widget that fired the event
-            ui.owner;
+					//	Get a reference to the igGridAppendRowsOnDemand widget that fired the event
+					ui.owner;
 
-            //	Get a reference to the igGrid widget to which the idGridAppendRowsOnDemand is bound
-            ui.owner.grid;
+					//	Get a reference to the igGrid widget to which the idGridAppendRowsOnDemand is bound
+					ui.owner.grid;
 
-            //	Get the current chunk index
-            ui.chunkIndex;
+					//	Get the current chunk index
+					ui.chunkIndex;
 
-            //	Get the chunk size
-            ui.chunkSize;
-            
-            //	Get the requested rows
-            ui.rows;
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features: [{
-                name: "AppendRowsOnDemand",
-                rowsRequested: function (evt, ui) { ... }
-            }]
-        });
-      ]]></codeSamples>
+					//	Get the chunk size
+					ui.chunkSize;
+
+					//	Get the requested rows
+					ui.rows;
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features: [{
+						name: "AppendRowsOnDemand",
+						rowsRequested: function (evt, ui) { ... }
+					}]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="rowsRequesting" cancel="true">
       <description>Event fired before the rows are requested from the remote endpoint.<![CDATA[<br/>]]>			Return false in order to cancel requesting of rows.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridAppendRowsOnDemand.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.chunkIndex to get next chunk index.<![CDATA[<br/>]]>			Use ui.chunkSize to get chunk size.</description>
       <codeSamples><![CDATA[ 
-        //Bind after initialization
-        $(document).delegate(".selector", "iggridappendrowsondemandrowsrequesting", function (evt, ui) {
-            //return browser event
-            evt.originalEvent;
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridappendrowsondemandrowsrequesting", function (evt, ui) {
+					//return browser event
+					evt.originalEvent;
 
-            //	Get a reference to the igGridAppendRowsOnDemand widget that fired the event
-            ui.owner;
+					//	Get a reference to the igGridAppendRowsOnDemand widget that fired the event
+					ui.owner;
 
-            //	Get a reference to the igGrid widget to which the idGridAppendRowsOnDemand is bound
-            ui.owner.grid;
+					//	Get a reference to the igGrid widget to which the idGridAppendRowsOnDemand is bound
+					ui.owner.grid;
 
-            //	Get the next chunk index
-            ui.chunkIndex;
+					//	Get the next chunk index
+					ui.chunkIndex;
 
-            //	Get the next chunk size
-            ui.chunkSize;
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features: [{
-                name: "AppendRowsOnDemand",
-                rowsRequesting: function (evt, ui) { ... }
-            }]
-        });
-      ]]></codeSamples>
+					//	Get the next chunk size
+					ui.chunkSize;
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features: [{
+						name: "AppendRowsOnDemand",
+						rowsRequesting: function (evt, ui) { ... }
+					}]
+				});
+			 ]]></codeSamples>
     </event>
   </events>
   <methods>
     <method name="destroy">
       <description>Destroys the append rows on demand widget.</description>
       <codeSamples><![CDATA[ 
-      $(".selector").igGridAppendRowsOnDemand("destroy");
-      ]]></codeSamples>
+				$(".selector").igGridAppendRowsOnDemand("destroy");
+			 ]]></codeSamples>
     </method>
     <method name="nextChunk">
       <description>Loads the next chunk of data.</description>
       <codeSamples><![CDATA[ 
-      $(".selector").igGridAppendRowsOnDemand("nextChunk");
-      ]]></codeSamples>
+				$(".selector").igGridAppendRowsOnDemand("nextChunk");
+			 ]]></codeSamples>
     </method>
   </methods>
 </widget>

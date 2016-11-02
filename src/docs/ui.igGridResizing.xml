@@ -77,7 +77,7 @@
     </relatedTopics>
   </overview>
   <dependencies>
-    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>jquery-1.9.1.js</dependency>
     <dependency>jquery.ui.core.js</dependency>
     <dependency>jquery.ui.widget.js</dependency>
     <dependency>infragistics.ui.grid.framework.js</dependency>
@@ -91,146 +91,146 @@
     <option name="allowDoubleClickToResize" type="bool" defValue="true">
       <description>Resize the column to the size of the longest currently visible cell value.</description>
       <codeSamples><![CDATA[ 
-		//Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Resizing",
-                    allowDoubleClickToResize: true
-                }
-            ]
-        });
-	  ]]></codeSamples>
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Resizing",
+							allowDoubleClickToResize: true
+						}
+					]
+				});
+			 ]]></codeSamples>
     </option>
     <option name="columnSettings" type="array" elementType="object" defValue="[]">
       <description>A list of column settings that specifies resizing options on a per column basis.</description>
-      <codeSamples><![CDATA[
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name: "Resizing",
-                    columnSettings: [
-                        { columnKey: "ProductID", allowResizing: true },
-                    ]
-                }
-            ]
-        });
-	  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "Resizing",
+							columnSettings: [
+								{ columnKey: "ProductID", allowResizing: true },
+							]
+						}
+					]
+				});
+			 ]]></codeSamples>
       <children>
         <option name="allowResizing" type="bool" defValue="true">
           <description>Enables disables resizing for the column.</description>
           <codeSamples><![CDATA[ 
-			//Initialize
-			$(".selector").igGrid({
-				features: [
-					{
-						name: "Resizing",
-						columnSettings: [
-							{ columnIndex: 0, allowResizing: true },
-						]
-					}
-				]
-			});
-		  ]]></codeSamples>
+						//Initialize
+						$(".selector").igGrid({
+							features: [
+								{
+									name: "Resizing",
+									columnSettings: [
+										{ columnIndex: 0, allowResizing: true },
+									]
+								}
+							]
+						});
+					 ]]></codeSamples>
         </option>
         <option name="columnIndex" type="number" defValue="null">
           <description>Column index. Can be used in place of column key. the preferred way of populating a column setting is to always use the column keys as identifiers.</description>
-          <codeSamples><![CDATA[
-		   //Initialize
-			$(".selector").igGrid({
-				features: [
-					{
-						name: "Resizing",
-						columnSettings: [
-							{ columnIndex: 0, allowResizing: true },
-						]
-					}
-				]
-			});	
-		]]></codeSamples>
+          <codeSamples><![CDATA[ 
+						//Initialize
+						$(".selector").igGrid({
+							features: [
+								{
+									name: "Resizing",
+									columnSettings: [
+										{ columnIndex: 0, allowResizing: true },
+									]
+								}
+							]
+						});
+					 ]]></codeSamples>
         </option>
         <option name="columnKey" type="string" defValue="null">
           <description>Column key. this is a required property in every column setting if columnIndex is not set.</description>
           <codeSamples><![CDATA[ 
-		   //Initialize
-			$(".selector").igGrid({
-				features: [
-					{
-						name: "Resizing",
-						columnSettings: [
-							{ columnKey: "ProductID", allowResizing: true },
-						]
-					}
-				]
-			});	
-		  ]]></codeSamples>
+						//Initialize
+						$(".selector").igGrid({
+							features: [
+								{
+									name: "Resizing",
+									columnSettings: [
+										{ columnKey: "ProductID", allowResizing: true },
+									]
+								}
+							]
+						});
+					 ]]></codeSamples>
         </option>
         <option name="maximumWidth" type="enumeration" defValue="null">
           <choices>
           </choices>
           <description>Maximum column width in pixels or percents.</description>
-          <codeSamples><![CDATA[
-		   //Initialize
-			$(".selector").igGrid({
-				features: [
-					{
-						name: "Resizing",
-						columnSettings: [
-							{ columnIndex: 0, maximumWidth: 100 },
-						]
-					}
-				]
-			});
-		  ]]></codeSamples>
+          <codeSamples><![CDATA[ 
+						//Initialize
+						$(".selector").igGrid({
+							features: [
+								{
+									name: "Resizing",
+									columnSettings: [
+										{ columnIndex: 0, maximumWidth: 100 },
+									]
+								}
+							]
+						});
+					 ]]></codeSamples>
         </option>
         <option name="minimumWidth" type="enumeration" defValue="20">
           <choices>
           </choices>
           <description>Minimum column width in pixels or percents.</description>
-          <codeSamples><![CDATA[
-		   //Initialize
-			$(".selector").igGrid({
-				features: [
-					{
-						name: "Resizing",
-						columnSettings: [
-							{ columnIndex: 0, minimumWidth: 30 },
-						]
-					}
-				]
-			});
-		  ]]></codeSamples>
+          <codeSamples><![CDATA[ 
+						//Initialize
+						$(".selector").igGrid({
+							features: [
+								{
+									name: "Resizing",
+									columnSettings: [
+										{ columnIndex: 0, minimumWidth: 30 },
+									]
+								}
+							]
+						});
+					 ]]></codeSamples>
         </option>
       </children>
     </option>
     <option name="deferredResizing" type="bool" defValue="false">
       <description>Specifies whether the resizing should be deferred until the user finishes resizing or applied immediately.</description>
-      <codeSamples><![CDATA[
-		//Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Resizing",
-                    deferredResizing: true
-                }
-            ]
-        });
-	  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Resizing",
+							deferredResizing: true
+						}
+					]
+				});
+			 ]]></codeSamples>
     </option>
     <option name="handleThreshold" type="number" defValue="5">
       <description>The width in pixels of the resizing handle which is position at the right side of each resizeable column header.</description>
-      <codeSamples><![CDATA[
-		//Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Resizing",
-                    handleThreshold: 10
-                }
-            ]
-        });
-	  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Resizing",
+							handleThreshold: 10
+						}
+					]
+				});
+			 ]]></codeSamples>
     </option>
     <option name="inherit" type="bool" defValue="false">
       <description>Enables/disables feature inheritance for the child layouts. NOTE: It only applies for igHierarchicalGrid.</description>
@@ -239,108 +239,108 @@
   </options>
   <events>
     <event name="columnResized" cancel="false">
-      <description>Event fired after the resizing has been executed and results are rendered<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridResizing widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.columnIndex to get the resized column index.<![CDATA[<br/>]]>			Use ui.columnKey to get the resized column key.<![CDATA[<br/>]]>			Use ui.originalWidth to get the original column width.<![CDATA[<br/>]]>			Use ui.newWidth to get the final column width after resizing.</description>
-      <codeSamples><![CDATA[     
-        //Bind after initialization		
-		$(document).delegate(".selector", "iggridresizingcolumnresized", function (evt, ui) { 
-            //return the triggered event
-            evt;
-            
-            // the index of the column that is resized
-            ui.columnIndex;
-            
-            // the key of the column that is resized
-            ui.columnKey;
-            
-            // the width of the column before resizing is done
-            ui.originalWidth;
-            
-            // the width of the column after resizing is done
-            ui.newWidth;
-            
-            // reference to the igGridResizing widget
-            ui.owner;
-        
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Resizing",
-					columnResized: function(evt, ui){ ... }
-                }
-            ]
-        });
-	  ]]></codeSamples>
+      <description>Event fired after the resizing has been executed and results are rendered<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridResizing widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnIndex to get the resized column index.<![CDATA[<br/>]]>			Use ui.columnKey to get the resized column key.<![CDATA[<br/>]]>			Use ui.originalWidth to get the original column width.<![CDATA[<br/>]]>			Use ui.newWidth to get the final column width after resizing.</description>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridresizingcolumnresized", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// the index of the column that is resized
+					ui.columnIndex;
+
+					// the key of the column that is resized
+					ui.columnKey;
+
+					// the width of the column before resizing is done
+					ui.originalWidth;
+
+					// the width of the column after resizing is done
+					ui.newWidth;
+
+					// reference to the igGridResizing widget
+					ui.owner;
+
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Resizing",
+							columnResized: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="columnResizing" cancel="true">
-      <description>Event fired before a resizing operation is executed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridResizing widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.columnIndex to get the resized column index.<![CDATA[<br/>]]>			Use ui.columnKey to get the resized column key.<![CDATA[<br/>]]>			Use ui.desiredWidth to get the desired width(before min/max coercion) for the resized column.</description>
-      <codeSamples><![CDATA[
-        //Bind after initialization		
-		$(document).delegate(".selector", "iggridresizingcolumnresizing", function (evt, ui) { 
-            //return the triggered event
-            evt;
-            
-            // the index of the column that is resized
-            ui.columnIndex;
-            
-            // the key of the column that is resized
-            ui.columnKey;
-            
-            // the current column width, during resizing
-            ui.desiredWidth;
-            
-            // reference to the igGridResizing widget
-            ui.owner;
-        
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Resizing",
-					columnResizing: function(evt, ui){ ... }
-                }
-            ]
-        });
-	  ]]></codeSamples>
+      <description>Event fired before a resizing operation is executed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridResizing widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnIndex to get the resized column index.<![CDATA[<br/>]]>			Use ui.columnKey to get the resized column key.<![CDATA[<br/>]]>			Use ui.desiredWidth to get the desired width(before min/max coercion) for the resized column.</description>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridresizingcolumnresizing", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// the index of the column that is resized
+					ui.columnIndex;
+
+					// the key of the column that is resized
+					ui.columnKey;
+
+					// the current column width, during resizing
+					ui.desiredWidth;
+
+					// reference to the igGridResizing widget
+					ui.owner;
+
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Resizing",
+							columnResizing: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="columnResizingRefused" cancel="false">
-      <description>Event fired(only when columnFixing is enabled) when trying to resize column in fixed area so total width of unfixed area to be less than minimalVisibleAreaWidth(option defined in columnFixing)<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridResizing widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.columnIndex to get the resized column index.<![CDATA[<br/>]]>			Use ui.columnKey to get the resized column key.<![CDATA[<br/>]]>			Use ui.desiredWidth to get the desired width(before min/max coercion) for the resized column.</description>
+      <description>Event fired(only when columnFixing is enabled) when trying to resize column in fixed area so total width of unfixed area to be less than minimalVisibleAreaWidth(option defined in columnFixing)<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridResizing widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnIndex to get the resized column index.<![CDATA[<br/>]]>			Use ui.columnKey to get the resized column key.<![CDATA[<br/>]]>			Use ui.desiredWidth to get the desired width(before min/max coercion) for the resized column.</description>
       <codeSamples><![CDATA[ 
-        //Bind after initialization
-        $(document).delegate(".selector", "iggridresizingcolumnresizingrefused", function (evt, ui) {
-            //return the triggered event
-            evt;
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridresizingcolumnresizingrefused", function (evt, ui) {
+					//return the triggered event
+					evt;
 
-            // the index of the column that is resized
-            ui.columnIndex;
+					// the index of the column that is resized
+					ui.columnIndex;
 
-            // the key of the column that is resized
-            ui.columnKey;
+					// the key of the column that is resized
+					ui.columnKey;
 
-            // get the desired width(before min/max coercion) for the resized column
-            ui.desiredWidth;
+					// get the desired width(before min/max coercion) for the resized column
+					ui.desiredWidth;
 
-            // reference to the igGridResizing widget
-            ui.owner;
+					// reference to the igGridResizing widget
+					ui.owner;
 
-            // get the reference to the igGrid widget
-            ui.owner.grid
-        });
+					// get the reference to the igGrid widget
+					ui.owner.grid
+				});
 
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Resizing",
-                    columnResizingRefused: function(evt, ui){ ... }
-                }
-            ]
-        });
-            ]]></codeSamples>
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Resizing",
+							columnResizingRefused: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
   </events>
   <classes>
@@ -351,17 +351,17 @@
   <methods>
     <method name="destroy">
       <description>Destroys the resizing widget.</description>
-      <codeSamples><![CDATA[
-		$("#grid1").igGridResizing("destroy");
-	  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				$("#grid1").igGridResizing("destroy");
+			 ]]></codeSamples>
     </method>
     <method name="resize">
       <description>Resizes a column to a specified width in pixels, percents or auto if no width is specified.</description>
-      <codeSamples><![CDATA[
-		$(".selector").igGridResizing("resize", 0, 50);
-	  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				$(".selector").igGridResizing("resize", 0, 50);
+			 ]]></codeSamples>
       <param name="column" type="object" optional="false">			An identifier for the column. If a number is provided it will be used as a columnIndex else if a strings is provided it will be used as a columnKey.</param>
-      <param name="width" type="object" optional="true">			Width of the column in pixels or percents. If no width is specified the column will be autofitted to the width of the data in it.</param>
+      <param name="width" type="object" optional="true">			Width of the column in pixels or percents. If no width or "*" is specified the column will be auto-sized to the width of the data in it (including header and footer cells).</param>
     </method>
   </methods>
 </widget>

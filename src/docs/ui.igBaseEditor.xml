@@ -16,17 +16,39 @@
     <dependency>jquery-1.9.1.js</dependency>
     <dependency>jquery.ui-1.9.0.js</dependency>
     <dependency>infragistics.util.js</dependency>
-    <dependency>infragistics.ui.popover.js</dependency>
-    <dependency>infragistics.ui.notifier.js</dependency>
+    <dependency>infragistics.ui.scroll.js</dependency>
+    <dependency>infragistics.ui.validator.js</dependency>
   </dependencies>
   <options>
     <option name="allowNullValue" type="bool" defValue="false">
-      <description>Gets/Sets ability to prevent null value.<![CDATA[<br/>]]>				If that option is false, and editor has no value, then value is set to an empty string.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <description>Gets/Sets whether the editor value can become null.<![CDATA[<br/>]]>				If that option is false, and editor has no value, then value is set to an empty string.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igBaseEditor({
+					allowNullValue : false
+				});
+
+				//Get
+				var allowNullValue = $(".selector").igBaseEditor("option", "allowNullValue");
+
+				//Set
+				$(".selector").igBaseEditor("option", "allowNullValue", false);
+				 ]]></codeSamples>
     </option>
     <option name="disabled" type="bool" defValue="false">
-      <description>Gets/Sets the disabled attribute.Does not allow editing. Disables all the buttons and iteracitons applied. On submit the current value is not sent into the request.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <description>Gets/Sets the disabled attribute for the input. If set to true the input is disabled, and all buttons and interactions are disabled. On submitting the form the editor belongs to, the value is not submitted.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igBaseEditor({
+					disabled : false
+				});
+
+				//Get
+				var disabled = $(".selector").igBaseEditor("option", "disabled");
+
+				//Set
+				$(".selector").igBaseEditor("option", "disabled", true);
+			 ]]></codeSamples>
     </option>
     <option name="height" type="enumeration" defValue="null">
       <choices>
@@ -40,34 +62,113 @@
           <description>will fit the editor inside its parent container, if no other heights are defined.</description>
         </choice>
       </choices>
-      <description>Gets/Sets how the height of the control can be set.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <description>Gets/Sets the height of the control.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igBaseEditor({
+					height : 25
+				});
+				//Get
+				var height = $(".selector").igBaseEditor("option", "height");
+				//Set
+				$(".selector").igBaseEditor("option", "height", 25);
+				 ]]></codeSamples>
     </option>
     <option name="inputName" type="string" defValue="null">
-      <description>Sets the name attribute of the value input. This input is used to sent the value to the server. In case the target element is input and it has name attribute, but the developer has set the inputName option, so this option overwrites the value input and removes the attribute from the element.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <description>Gets/Sets the name attribute of the value input. This input is used to sent the value to the server. In case the target element is input and it has name attribute, but the developer has set the inputName option, so this option overwrites the value input and removes the attribute from the element.</description>
+      <codeSamples><![CDATA[ 
+			//Initialize
+				$(".selector").igBaseEditor({
+				  inputName : "textField"
+				});
+
+				//Get
+				var inputName = $(".selector").igBaseEditor("option", "inputName");
+
+			//Set
+			$(".selector").igBaseEditor("option", "inputName", "textField");
+			 ]]></codeSamples>
     </option>
     <option name="nullValue" type="enumeration" defValue="null">
       <choices>
       </choices>
       <description>Gets/Sets the representation of null value. In case of default the value for the input is set to null, which makes the input to hold an empty string.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igBaseEditor({
+					nullValue : null
+				});
+				//Get
+				var nullValue = $(".selector").igBaseEditor("option", "nullValue");
+				//Set
+				$(".selector").igBaseEditor("option", "nullValue", null);
+				 ]]></codeSamples>
     </option>
     <option name="readOnly" type="bool" defValue="false">
-      <description>Gets/Sets the readonly attribute. Does not allow editing. Disables all the buttons and iteracitons applied. On submit the current value is sent into the request.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <description>Gets/Sets the readonly attribute for the input. If set to true the input is readonly, and all buttons and interactions are disabled. On submitting the form the editor belongs to, the value is submitted.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igBaseEditor({
+					readOnly : true
+				});
+
+				//Get
+				var readOnly = $(".selector").igBaseEditor("option", "readOnly");
+
+				//Set
+				$(".selector").igBaseEditor("option", "readOnly", true);
+			 ]]></codeSamples>
     </option>
     <option name="tabIndex" type="number" defValue="null">
-      <description>Gets/Sets value in tabIndex for editor.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <description>Gets/Sets tabIndex attribute for the editor input.</description>
+      <codeSamples><![CDATA[ 
+			  //Initialize
+			  $('.selector').igBaseEditor({
+				  tabIndex: 1
+			  });
+
+			  //Get
+			  var tabIndex = $(".selector").igBaseEditor("option", "tabIndex");
+
+			  //Set
+			  $(".selector").igBaseEditor("option", "tabIndex", 1);
+			   ]]></codeSamples>
     </option>
     <option name="validatorOptions" type="object" defValue="null">
-      <description>Gets/Sets options supported by the igValidator widget.<![CDATA[<br/>]]>				Note: Validation rules of igValidator, such as min and max value/length are applied separately triggering errors,<![CDATA[<br/>]]>				while similar options of the editor work to prevent wrong values from being entered.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <description>Gets/Sets options supported by the <![CDATA[<a href="ui.igvalidator#options" target="_blank">igValidator</a>]]> widget.<![CDATA[<br/>]]>				Note: Validation rules of <![CDATA[<a href="ui.igvalidator#options" target="_blank">igValidator</a>]]>, such as min and max value/length are applied separately triggering errors,<![CDATA[<br/>]]>				while the corresponding options of the editor prevent values violating the defined rules from being entered.</description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igBaseEditor({
+						validatorOptions : {
+						   successMessage: "Success",
+									 required: true,
+									 onchange: true,
+						   notificationOptions: { mode: "popover" }
+						}
+					});
+
+					//Get
+					var validateOptions = $(".selector").igBaseEditor("option", "validatorOptions");
+
+					//Set
+					$(".selector").igBaseEditor("option", "validatorOptions", {onblur: true, onchange: true});
+				 ]]></codeSamples>
     </option>
     <option name="value" type="object" defValue="null">
       <description>Gets/Sets value in editor. The effect of setting/getting that option depends on type of editor and on dataMode options for every type of editor.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+			//Initialize
+			$(".selector").igBaseEditor({
+				value : "Some text"
+			});
+
+			//Get
+			var value = $(".selector").igBaseEditor("option", "value");
+
+			//Set
+			$(".selector").igBaseEditor("option", "value", "Some text");
+
+			 ]]></codeSamples>
     </option>
     <option name="width" type="enumeration" defValue="null">
       <choices>
@@ -81,54 +182,229 @@
           <description>will stretch to fit data, if no other widths are defined.</description>
         </choice>
       </choices>
-      <description>Gets/Sets how the width of the control can be set.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <description>Gets/Sets the width of the control.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igBaseEditor({
+					width : 200
+				});
+				//Get
+				var width = $(".selector").igBaseEditor("option", "width");
+				//Set
+				$(".selector").igBaseEditor("option", "width", 200);
+				 ]]></codeSamples>
     </option>
   </options>
   <events>
     <event name="blur" cancel="false">
-      <description>Event which is raised when input field of editor loses focus.<![CDATA[<br/>]]>				Function takes argument evt.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <description>Event which is raised when input field of editor loses focus.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igbaseeditorblur", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igBaseEditor({
+					blur: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="focus" cancel="false">
-      <description>Event which is raised when input field of editor gets focus.<![CDATA[<br/>]]>				Function takes argument evt.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <description>Event which is raised when input field of editor gets focus.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igbaseeditorfocus", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igBaseEditor({
+					focus: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
+    </event>
+    <event name="keydown" cancel="true">
+      <description>Event which is raised on keydown event.<![CDATA[<br/>]]>				Return false in order to cancel key action.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.key to obtain value of keyCode.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igbaseeditorkeydown", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igBaseEditor({
+					keydown: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
+    </event>
+    <event name="keypress" cancel="true">
+      <description>Event which is raised on keypress event.<![CDATA[<br/>]]>				Return false in order to cancel key action.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.key to obtain value of keyCode.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igbaseeditorkeypress", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igBaseEditor({
+					keypress: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
+    </event>
+    <event name="keyup" cancel="false">
+      <description>Event which is raised on keyup event.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.key to obtain value of keyCode.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igbaseeditorkeyup", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igBaseEditor({
+					keyup: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="mousedown" cancel="false">
-      <description>Event which is raised on mousedown at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.elementType to obtain type of html element under mouse, such as field, button, spinUpper, spinLower or item#.<![CDATA[<br/>]]>				Use ui.id and ui.elementType to obtain flag which represents html element under mouse.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <description>Event which is raised on mousedown event.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igbaseeditormousedown", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igBaseEditor({
+					mousedown: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="mousemove" cancel="false">
-      <description>Event which is raised on mousemove at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.elementType to obtain type of html element under mouse, such as field, button, spinUpper, spinLower or item#.<![CDATA[<br/>]]>				Use ui.id and ui.elementType to obtain flag which represents html element under mouse.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <description>Event which is raised on mousemove at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igbaseeditormousemove", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igBaseEditor({
+					mousemove: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="mouseout" cancel="false">
-      <description>Event which is raised on mouseleave at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.elementType to obtain type of html element under mouse, such as field, button, spinUpper, spinLower or item#.<![CDATA[<br/>]]>				Use ui.id and ui.elementType to obtain flag which represents html element under mouse.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <description>Event which is raised on mouseleave at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igbaseeditormouseout", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igBaseEditor({
+					mouseout: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="mouseover" cancel="false">
-      <description>Event which is raised on mouseover at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.elementType to obtain type of html element under mouse, such as field, button, spinUpper, spinLower or item#.<![CDATA[<br/>]]>				Use ui.id and ui.elementType to obtain flag which represents html element under mouse.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <description>Event which is raised on mouseover at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igbaseeditormouseover", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igBaseEditor({
+					mouseover: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="mouseup" cancel="false">
-      <description>Event which is raised on mouseup at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.elementType to obtain type of html element under mouse, such as field, button, spinUpper, spinLower or item#.<![CDATA[<br/>]]>				Use ui.id and ui.elementType to obtain flag which represents html element under mouse.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <description>Event which is raised on mouseup event.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igbaseeditormouseup", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igBaseEditor({
+					mouseup: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="rendered" cancel="false">
       <description>Event which is raised after rendering of the editor completes.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the editor performing rendering.<![CDATA[<br/>]]>				Use ui.element to get a reference to the editor element.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igbaseeditorrendered", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igBaseEditor({
+					rendered: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="rendering" cancel="false">
       <description>Event which is raised before rendering of the editor completes.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the editor performing rendering.<![CDATA[<br/>]]>				Use ui.element to get a reference to the editor element.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igbaseeditorrendering", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igBaseEditor({
+					rendering: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="valueChanged" cancel="false">
-      <description>Event which is raised after value in editor was changed. It can be raised on lost focus or on spin events.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.newValue to obtain the new value.<![CDATA[<br/>]]>				Use ui.originalValue to obtain the original value.<![CDATA[<br/>]]>				Use ui.editorInput to obtain reference to the editor input.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <description>Event which is raised after the editor value is changed. It can be raised after loosing focus or on spin events.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.newValue to obtain the new value.<![CDATA[<br/>]]>				Use ui.originalValue to obtain the original value.<![CDATA[<br/>]]>				Use ui.editorInput to obtain reference to the editor input.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igbaseeditorvaluechanged", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igBaseEditor({
+					valueChanged: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="valueChanging" cancel="true">
-      <description>Event which is raised before value in editor was changed.<![CDATA[<br/>]]>				Return false in order to cancel change.<![CDATA[<br/>]]>				It can be raised on lost focus or on spin events.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.newValue to obtain the new value.<![CDATA[<br/>]]>				Use ui.oldValue to obtain the old value.<![CDATA[<br/>]]>				Use ui.editorInput to obtain reference to the editor input.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <description>Event which is raised before the editor value is changed.<![CDATA[<br/>]]>				Return false in order to cancel change.<![CDATA[<br/>]]>				It can be raised after loosing focus or on spin events.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.newValue to obtain the new value.<![CDATA[<br/>]]>				Use ui.oldValue to obtain the old value.<![CDATA[<br/>]]>				Use ui.editorInput to obtain reference to the editor input.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igbaseeditorvaluechanging", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igBaseEditor({
+					valueChanging: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
     </event>
   </events>
   <classes>
@@ -141,55 +417,79 @@
   </classes>
   <methods>
     <method name="destroy">
-      <description>Destructor of the widget.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <description>Destroys the widget.</description>
+      <codeSamples><![CDATA[ 
+					$(".selector").igBaseEditor("destroy");
+				 ]]></codeSamples>
     </method>
     <method name="editorContainer">
-      <description>Gets reference to jquery object which is used as top/outer element of igEditor.<![CDATA[<br/>]]>returnType="$" The container editor element.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <description>Gets a reference to the jQuery element that wraps the editor.</description>
+      <codeSamples><![CDATA[ 
+			$(".selector").igBaseEditor("editorContainer");
+			 ]]></codeSamples>
+      <returns returnType="jquery">			The container editor element.</returns>
     </method>
     <method name="field">
-      <description>Gets the visual editor element.<![CDATA[<br/>]]>returnType="$" The visual editor element.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <description>Gets the input element of the editor.</description>
+      <codeSamples><![CDATA[ 
+			$(".selector").igBaseEditor("field");
+			 ]]></codeSamples>
+      <returns returnType="jquery">			The visual editor element.</returns>
     </method>
     <method name="hasFocus">
-      <description>Checks if editor has focus.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <description>Gets whether the editor has focus.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igBaseEditor("hasFocus");
+			 ]]></codeSamples>
       <returns returnType="bool">				Returns if the editor is focused or not.</returns>
     </method>
     <method name="hide">
-      <description>Hides editor.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <description>Hides the editor.</description>
+      <codeSamples><![CDATA[ 
+			$(".selector").igBaseEditor("hide");
+			 ]]></codeSamples>
     </method>
     <method name="inputName">
       <description>Gets/Sets name attribute applied to the editor element.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				$(".selector").igBaseEditor("inputName", "checkbox");
+				 ]]></codeSamples>
       <param name="newValue" type="string" optional="true">				The new input name.</param>
       <returns returnType="string">				Current input name.</returns>
     </method>
     <method name="isValid">
-      <description>Checks if value in editor is valid. Note: This function will not trigger automatic notifications.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <description>Checks if the value in the editor is valid. Note: This function will not trigger automatic notifications.</description>
+      <codeSamples><![CDATA[ 
+				var isValid = $(".selector").igBaseEditor("isValid");
+				 ]]></codeSamples>
       <returns returnType="bool">				Whether editor value is valid or not.</returns>
     </method>
     <method name="setFocus">
-      <description>Set focus to editor with delay.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <description>Sets focus to the editor after the specified delay.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igBaseEditor("setFocus", 200);
+				 ]]></codeSamples>
       <param name="delay" type="number" optional="true">				The delay before focusing the editor.</param>
     </method>
     <method name="show">
-      <description>Shows editor.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <description>Shows the editor.</description>
+      <codeSamples><![CDATA[ 
+			$(".selector").igBaseEditor(("show");
+			 ]]></codeSamples>
     </method>
     <method name="validate">
-      <description>Triggers validation of editor and show potential warning message. If validatorOptions are set will also call validate on the igValidator.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <description>Triggers validation for the editor. If validatorOptions are set will also call validate on the <![CDATA[<a href="ui.igvalidator" target="_blank">igValidator</a>]]>.</description>
+      <codeSamples><![CDATA[ 
+				var valid = $(".selector").igBaseEditor("validate");
+				 ]]></codeSamples>
       <returns returnType="bool">				Whether editor value is valid or not.</returns>
     </method>
     <method name="validator">
-      <description>Gets reference to igValidator used by the editor.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
-      <returns returnType="object">				Returns reference to igValidator or null.</returns>
+      <description>Gets a reference to <![CDATA[<a href="ui.igvalidator" target="_blank">igValidator</a>]]> used by the editor.</description>
+      <codeSamples><![CDATA[ 
+					var validator = $(".selector").igBaseEditor("validator");
+				 ]]></codeSamples>
+      <returns returnType="object">				Returns reference to <![CDATA[<a href="ui.igvalidator" target="_blank">igValidator</a>]]> or null.</returns>
     </method>
     <method name="value">
       <description>

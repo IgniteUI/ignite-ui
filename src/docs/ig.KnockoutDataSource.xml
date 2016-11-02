@@ -71,7 +71,7 @@
     </relatedTopics>
   </overview>
   <dependencies>
-    <dependency>jquery-1.7.1.js</dependency>
+    <dependency>jquery-1.9.1.js</dependency>
     <dependency>ig.util.js</dependency>
     <dependency>ig.datasource.js</dependency>
   </dependencies>

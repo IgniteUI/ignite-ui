@@ -69,7 +69,6 @@
     <dependency>infragistics.dv_core.js</dependency>
     <dependency>infragistics.dv_geometry.js</dependency>
     <dependency>infragistics.lineargauge.js</dependency>
-    <dependency>infragistics.ui.lineargauge.js</dependency>
   </dependencies>
   <options>
     <option name="backingBrush" type="string" defValue="null">
@@ -622,6 +621,7 @@ $(".selector").igLinearGauge("option", "needleShape", "trapezoid");
       ]]></codeSamples>
     </option>
     <option name="needleStrokeThickness" type="number" defValue="1">
+      <description>Gets or sets the stroke thickness to use when rendering single actual value element.</description>
       <codeSamples><![CDATA[ 
 // Initialize
 $(".selector").igLinearGauge({
@@ -962,6 +962,7 @@ $(".selector").igLinearGauge("option", "ranges", [{name: "range1", startValue: 2
           ]]></codeSamples>
         </option>
         <option name="strokeThickness" type="number" defValue="1">
+          <description>Gets or sets the stroke thickness to use when rendering this range's outline.</description>
           <codeSamples><![CDATA[ 
 //Initialize
 $(".selector").igLinearGauge({

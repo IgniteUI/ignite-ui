@@ -103,7 +103,7 @@
     </relatedTopics>
   </overview>
   <dependencies>
-    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>jquery-1.9.1.js</dependency>
     <dependency>jquery.ui.core.js</dependency>
     <dependency>jquery.ui.widget.js</dependency>
     <dependency>jquery.ui.mouse.js</dependency>
@@ -1021,7 +1021,9 @@
           </description>
         </choice>
       </choices>
-      <description>A value indicating whether the layout that row headers should be arranged.            standard Each hierarchy in the rows is displayed in a separate column. The child members of a member in the rows are displayed on its right.            superCompact Each hierarchy in the rows is displayed in a separate column. The child members of a member in the rows are displayed on above or below it (Depending on the isParentInFrontForRows setting).            tree All hierarchies in the rows are displayed in a tree-like structure in a single column (The column's width is dependent on the defaultRowHEaderWidth, which can be set to "null" to enable the built-in auto-sizing functionality).</description>
+      <description>A value indicating whether the layout that row headers should be arranged.            standard Each hierarchy in the rows is displayed in a separate column. The child members of a member in the rows are displayed on its right.
+            superCompact Each hierarchy in the rows is displayed in a separate column. The child members of a member in the rows are displayed on above or below it (Depending on the isParentInFrontForRows setting).
+            tree All hierarchies in the rows are displayed in a tree-like structure in a single column (The column's width is dependent on the defaultRowHEaderWidth, which can be set to "null" to enable the built-in auto-sizing functionality).</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="treeRowHeaderIndentation" type="number" defValue="10">
@@ -1245,8 +1247,8 @@
     });
       ]]></codeSamples>
     </event>
-    <event name="filterMembersLoaded" cancel="false">
-      <description>Fired after the filter members are loaded.<![CDATA[<br/>]]>            Use ui.parent to get the parent node or the igTree instance in the initial load.<![CDATA[<br/>]]>            Use ui.rootFilterMembers for a collection with the root filter members (deprecated).<![CDATA[<br/>]]>            Use ui.filterMembers for a collection with the newly loaded filter members.</description>
+    <event name="filterMembersLoaded" cancel="false" deprecated="true">
+      <description>Fired after the filter members are loaded.<![CDATA[<br/>]]>            Use ui.parent to get the parent node or the igTree instance in the initial load.<![CDATA[<br/>]]>            Use ui.rootFilterMembers for a collection with the root filter members .<![CDATA[<br/>]]>            Use ui.filterMembers for a collection with the newly loaded filter members.</description>
       <codeSamples><![CDATA[ 
     //Delegate
     $(document).delegate(".selector", "igpivotgridfiltermembersloaded", function (evt, ui) {
@@ -1577,7 +1579,7 @@
   </classes>
   <methods>
     <method name="appliedColumnSortDirections">
-      <description>Returns an array with the applied sort directions on the igPivotGrid's columns. The returned array contains objects with the following properties:<![CDATA[<br/>]]>memberNames: The names of the members in the tuple.<![CDATA[<br/>]]>tupleIndex: The index of the tuple on the column axis in the original unsorted result.<![CDATA[<br/>]]>sortDirection: The direction of the sort - ascending or descending.</description>
+      <description>Returns an array with the applied sort directions on the igPivotGrid's columns. The returned array contains objects with the following properties:<![CDATA[<br/>]]>            memberNames: The names of the members in the tuple.<![CDATA[<br/>]]>            tupleIndex: The index of the tuple on the column axis in the original unsorted result.<![CDATA[<br/>]]>            sortDirection: The direction of the sort - ascending or descending.</description>
       <codeSamples><![CDATA[ 
       $(".selector").igPivotGrid("appliedColumnSortDirections");
       ]]></codeSamples>
@@ -1585,7 +1587,7 @@
       </returns>
     </method>
     <method name="appliedLevelSortDirections">
-      <description>Returns an array with the applied level sort direction items, which were used for the sorting of the header cells. The returned array contains objects with the following properties:<![CDATA[<br/>]]>levelUniqueName: Specifies the unique name of the level, which was sorted.<![CDATA[<br/>]]>sortDirection: The direction of the header sort - ascending or descending.</description>
+      <description>Returns an array with the applied level sort direction items, which were used for the sorting of the header cells. The returned array contains objects with the following properties:<![CDATA[<br/>]]>            levelUniqueName: Specifies the unique name of the level, which was sorted.<![CDATA[<br/>]]>            sortDirection: The direction of the header sort - ascending or descending.</description>
       <codeSamples><![CDATA[ 
       $(".selector").igPivotGrid("appliedLevelSortDirections");
       ]]></codeSamples>
@@ -1605,7 +1607,7 @@
       </returns>
     </method>
     <method name="destroy">
-      <description>Destroy is part of the jQuery UI widget API and does the following:<![CDATA[<br/>]]>1. Remove custom CSS classes that were added.<![CDATA[<br/>]]>2. Unwrap any wrapping elements such as scrolling divs and other containers.<![CDATA[<br/>]]>3. Unbind all events that were bound.</description>
+      <description>Destroy is part of the jQuery UI widget API and does the following:<![CDATA[<br/>]]>            1. Remove custom CSS classes that were added.<![CDATA[<br/>]]>            2. Unwrap any wrapping elements such as scrolling divs and other containers.<![CDATA[<br/>]]>            3. Unbind all events that were bound.</description>
       <codeSamples><![CDATA[ 
       $(".selector").igPivotGrid("destroy");
       ]]></codeSamples>

@@ -55,7 +55,7 @@
     </relatedTopics>
   </overview>
   <dependencies>
-    <dependency>jquery-1.4.2.js</dependency>
+    <dependency>jquery-1.9.1.js</dependency>
     <dependency>jquery.ui.core.js</dependency>
     <dependency>jquery.ui.widget.js</dependency>
     <dependency>infragistics.util.js</dependency>
@@ -518,9 +518,9 @@
     <method name="container">
       <description>Returns the container for the popover contents.</description>
       <codeSamples><![CDATA[ 
-      var container = $( "#imgPopover" ).igPopover( "container" );
-	  ]]></codeSamples>
-      <returns returnType="object">				.</returns>
+				$( ".selector" ).igPopover( "destroy" );
+				 ]]></codeSamples>
+      <returns returnType="object">.</returns>
     </method>
     <method name="destroy">
       <description>Destroys the popover widget.</description>
@@ -553,7 +553,7 @@
       <codeSamples><![CDATA[ 
 		 var popoverID = $( "#imgPopover" ).igPopover( "id" );
 	  ]]></codeSamples>
-      <returns returnType="string">				.</returns>
+      <returns returnType="string">.</returns>
     </method>
     <method name="setContent">
       <description>Sets the content for the popover container.</description>
@@ -563,7 +563,7 @@
       <param name="newCnt" type="string" optional="false">				The popover content to set.</param>
     </method>
     <method name="setCoordinates">
-      <description>Set the currently coordinates of the popover.</description>
+      <description>Sets the popover to specific coordinates.</description>
       <codeSamples><![CDATA[ 
       var position = {top: 300, left: 450};
       $( "#imgPopover" ).igPopover( "setCoordinates" , position);

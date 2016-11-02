@@ -9,8 +9,7 @@
       </p>
     ]]></description>
     <screenshot src="images/igTreeGridPaging.png" />
-    <codeSamples>
-        <![CDATA[ 
+    <codeSamples><![CDATA[ 
       <!DOCTYPE html>
       <html>
       <head>
@@ -123,62 +122,65 @@
     <option name="breadcrumbDelimiter" type="string" defValue=" &amp;gt; ">
       <description>Sets/gets (it is set via  $.html()) delimiter between ancestors in the breadcrumb trail. It is used only when contextRowMode is breadcrumb.</description>
       <codeSamples><![CDATA[ 
-      //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Paging",
-                    contextRowMode: "breadcrumb",
-                    breadcrumbDelimiter:">>" 
-                }
-            ]
-        });
-        
-        //Get
-        var delimiter = $(".selector").igTreeGridPaging("option", "breadcrumbDelimiter");
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Paging",
+							contextRowMode: "breadcrumb",
+							breadcrumbDelimiter:">>"
+						}
+					]
+				});
 
-        //Set
-        $(".selector").igTreeGridPaging("option", "breadcrumbDelimiter", ">>");]]></codeSamples>
+				//Get
+				var delimiter = $(".selector").igTreeGridPaging("option", "breadcrumbDelimiter");
+
+				//Set
+				$(".selector").igTreeGridPaging("option", "breadcrumbDelimiter", ">>");
+			 ]]></codeSamples>
     </option>
     <option name="breadcrumbKey" type="string" defValue="null">
       <description>Sets/gets the column key of ancestor to be shown in the breadcrumb trail. It is used only when contextRowMode is breadcrumb.</description>
-      <codeSamples><![CDATA[
-      //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Paging",
-                    contextRowMode: "breadcrumb",
-                    breadcrumbKey:"firstName" 
-                }
-            ]
-        });
-        
-        //Get
-        var breadcrumbKey = $(".selector").igTreeGridPaging("option", "breadcrumbKey");
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Paging",
+							contextRowMode: "breadcrumb",
+							breadcrumbKey:"firstName"
+						}
+					]
+				});
 
-        //Set
-        $(".selector").igTreeGridPaging("option", "breadcrumbKey", "firstName");]]></codeSamples>
+				//Get
+				var breadcrumbKey = $(".selector").igTreeGridPaging("option", "breadcrumbKey");
+
+				//Set
+				$(".selector").igTreeGridPaging("option", "breadcrumbKey", "firstName");
+			 ]]></codeSamples>
     </option>
     <option name="contextRowLoadingText" type="string" defValue="">
       <description>Sets/gets the text message shown while loading content of the context row(while processing breadcrumb/immediate parent row). It is set via $.html(). If set to null loading message is not shown.</description>
-      <codeSamples><![CDATA[
-      //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Paging",
-                    contextRowMode: "breadcrumb",
-                    contextRowLoadingText:"Loading context row" 
-                }
-            ]
-        });
-        
-        //Get
-        var loadingText = $(".selector").igTreeGridPaging("option", "contextRowLoadingText");
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Paging",
+							contextRowMode: "breadcrumb",
+							contextRowLoadingText:"Loading context row"
+						}
+					]
+				});
 
-        //Set
-        $(".selector").igTreeGridPaging("option", "contextRowLoadingText", "Loading context row");]]></codeSamples>
+				//Get
+				var loadingText = $(".selector").igTreeGridPaging("option", "contextRowLoadingText");
+
+				//Set
+				$(".selector").igTreeGridPaging("option", "contextRowLoadingText", "Loading context row");
+			 ]]></codeSamples>
     </option>
     <option name="contextRowMode" type="enumeration" defValue="none">
       <choices>
@@ -193,243 +195,256 @@
         </choice>
       </choices>
       <description>When data flows to the next page there are a couple of different modes that can help communicate the context of a leaf level row. When mode option is "rootLevelOnly" then the context row always shows the value of the contextRowRootText option.</description>
-      <codeSamples><![CDATA[
-      //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Paging",
-                    contextRowMode: 'breadcrumb'
-                }
-            ]
-        });
-        
-        //Get
-        var mode = $(".selector").igTreeGridPaging("option", "contextRowMode");
-
-        //Set
-        $(".selector").igTreeGridPaging("option", "contextRowMode", "parent");]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Paging",
+							contextRowMode: 'breadcrumb'
+						}
+					]
+				});
+				//Get
+				var mode = $(".selector").igTreeGridPaging("option", "contextRowMode");
+				//Set
+				$(".selector").igTreeGridPaging("option", "contextRowMode", "parent");
+			 ]]></codeSamples>
     </option>
     <option name="contextRowRootText" type="string" defValue="">
       <description>Sets/gets the content of the context row when the first record in the page is root(hasn't ancestors) record. It is set via $.html().</description>
-      <codeSamples><![CDATA[
-      //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Paging",
-                    contextRowMode: 'breadcrumb',
-                    contextRowRootText: "First page"
-                }
-            ]
-        });
-        
-        //Get
-        var rootText = $(".selector").igTreeGridPaging("option", "contextRowRootText");
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Paging",
+							contextRowMode: 'breadcrumb',
+							contextRowRootText: "First page"
+						}
+					]
+				});
 
-        //Set
-        $(".selector").igTreeGridPaging("option", "contextRowRootText", "First page");]]></codeSamples>
+				//Get
+				var rootText = $(".selector").igTreeGridPaging("option", "contextRowRootText");
+
+				//Set
+				$(".selector").igTreeGridPaging("option", "contextRowRootText", "First page");
+			 ]]></codeSamples>
     </option>
     <option name="currentPageDropDownLeadingLabel" type="string" defValue="" inherited="true">
-      <description>Leading label for the dropdown from where the page index can be switched.</description>
+      <description>Leading label text for the drop down from where the page index can be switched.</description>
       <codeSamples><![CDATA[ 
-       //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Paging",
-                    currentPageDropDownLeadingLabel : "Current Page"
-                }
-            ]
-        });
-        
-        //Get
-        var label = $(".selector").igTreeGridPaging("option", "currentPageDropDownLeadingLabel");
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Paging",
+							currentPageDropDownLeadingLabel : "Current Page"
+						}
+					]
+				});
 
-        //Set
-        $(".selector").igTreeGridPaging("option", "currentPageDropDownLeadingLabel", "Current Page");
-      ]]></codeSamples>
+				//Get
+				var label = $(".selector").igTreeGridPaging("option", "currentPageDropDownLeadingLabel");
+
+				//Set
+				$(".selector").igTreeGridPaging("option", "currentPageDropDownLeadingLabel", "Current Page");
+			 ]]></codeSamples>
     </option>
     <option name="currentPageDropDownTooltip" type="string" defValue="" inherited="true">
-      <description>Custom localized tooltip for the page index dropdown.</description>
-      <codeSamples><![CDATA[
-      //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Paging",
-                    currentPageDropDownTooltip : "Choose Page"
-                }
-            ]
-        });
-        
-        //Get
-        var tooltip = $(".selector").igTreeGridPaging("option", "currentPageDropDownTooltip");
+      <description>Tooltip text for the page index drop down.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Paging",
+							currentPageDropDownTooltip : "Choose Page"
+						}
+					]
+				});
 
-        //Set
-        $(".selector").igTreeGridPaging("option", "currentPageDropDownTooltip", "Choose Page");
-      ]]></codeSamples>
+				//Get
+				var tooltip = $(".selector").igTreeGridPaging("option", "currentPageDropDownTooltip");
+
+				//Set
+				$(".selector").igTreeGridPaging("option", "currentPageDropDownTooltip", "Choose Page");
+			 ]]></codeSamples>
     </option>
     <option name="currentPageDropDownTrailingLabel" type="string" defValue="" inherited="true">
-      <description>Localized trailing label for the dropdown from where the page index can be switched.</description>
+      <description>Trailing label text for the drop down from where the page index can be switched.</description>
       <codeSamples><![CDATA[ 
-      //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Paging",
-                    currentPageDropDownTrailingLabel : "Pages"
-                }
-            ]
-        });
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Paging",
+							currentPageDropDownTrailingLabel : "Pages"
+						}
+					]
+				});
 
-        //Get
-        var label = $(".selector").igTreeGridPaging("option", "currentPageDropDownTrailingLabel");
+				//Get
+				var label = $(".selector").igTreeGridPaging("option", "currentPageDropDownTrailingLabel");
 
-        //Set
-        $(".selector").igTreeGridPaging("option", "currentPageDropDownTrailingLabel", "Pages");
-      ]]></codeSamples>
+				//Set
+				$(".selector").igTreeGridPaging("option", "currentPageDropDownTrailingLabel", "Pages");
+			 ]]></codeSamples>
     </option>
     <option name="currentPageIndex" type="number" defValue="0" inherited="true">
-      <description>Current page index that's bound and rendered in the UI.</description>
+      <description>Current page index that's bound in the data source and rendered in the UI.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Paging",
-                    currentPageIndex : 5
-                 }
-            ]
-        });
+				// Initialize
+				$(".selector").igTreeGrid({
+					features: [
+						{
+							name: "Paging",
+							currentPageIndex: 5
+						}
+					]
+				});
 
-        //Get
-        var page = $(".selector").igTreeGridPaging("option", "currentPageIndex");
+				//Get
+				var page = $(".selector").igTreeGridPaging("option", "currentPageIndex");
 
-        //Set
-        $(".selector").igTreeGridPaging("option", "currentPageIndex", 5);
-      ]]></codeSamples>
+				//Set
+				$(".selector").igTreeGridPaging("option", "currentPageIndex", 5);
+			 ]]></codeSamples>
     </option>
     <option name="defaultDropDownWidth" type="number" defValue="70" inherited="true">
-      <description>Dropdown width for page size and page index dropdowns.</description>
+      <description>Drop down width for the page size and page index drop downs.</description>
       <codeSamples><![CDATA[ 
-       //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Paging",
-                    defaultDropDownWidth : 100
-                 }
-            ]
-        });
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Paging",
+							defaultDropDownWidth : 100
+						}
+					]
+				});
 
-        //Get
-        var width = $(".selector").igTreeGridPaging("option", "defaultDropDownWidth");
+				//Get
+				var width = $(".selector").igTreeGridPaging("option", "defaultDropDownWidth");
 
-        //Set
-        $(".selector").igTreeGridPaging("option", "defaultDropDownWidth", 100); 
-      ]]></codeSamples>
+				//Set
+				$(".selector").igTreeGridPaging("option", "defaultDropDownWidth", 100);
+			 ]]></codeSamples>
     </option>
     <option name="delayOnPageChanged" type="number" defValue="350" inherited="true">
-      <description>Time in milliseconds for which page dropdown will wait for keystrokes before changing the page.</description>
+      <description>Time in milliseconds for which page drop down will wait for keystrokes before changing the page.</description>
       <codeSamples><![CDATA[ 
-       //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Paging",
-                    delayOnPageChanged : 500
-                 }
-            ]
-        });
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Paging",
+							delayOnPageChanged : 500
+						}
+					]
+				});
 
-        //Get
-        var delayOnPageChanged = $(".selector").igTreeGridPaging("option", "delayOnPageChanged");
-      ]]></codeSamples>
+				//Get
+				var delayOnPageChanged = $(".selector").igTreeGridPaging("option", "delayOnPageChanged");
+			 ]]></codeSamples>
     </option>
     <option name="firstPageLabelText" type="string" defValue="" inherited="true">
-      <description>Localized text for the first page label.</description>
+      <description>Text for the first page label.</description>
       <codeSamples><![CDATA[ 
-       //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Paging",
-                    firstPageLabelText : "First"
-                 }
-            ]
-        });
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Paging",
+							firstPageLabelText : "First"
+						}
+					]
+				});
 
-        //Get
-        var label = $(".selector").igTreeGridPaging("option", "firstPageLabelText");
+				//Get
+				var label = $(".selector").igTreeGridPaging("option", "firstPageLabelText");
 
-        //Set
-        $(".selector").igTreeGridPaging("option", "firstPageLabelText", "First");
-      ]]></codeSamples>
+				//Set
+				$(".selector").igTreeGridPaging("option", "firstPageLabelText", "First");
+			 ]]></codeSamples>
     </option>
     <option name="firstPageTooltip" type="string" defValue="" inherited="true">
-      <description>Custom localized tooltip for the first. page button.</description>
+      <description>Tooltip text for the first page button.</description>
       <codeSamples><![CDATA[ 
-       //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Paging",
-                    firstPageTooltip : "Go to first page"
-                 }
-            ]
-        });
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Paging",
+							firstPageTooltip : "Go to first page"
+						}
+					]
+				});
 
-        //Get
-        var tooltip = $(".selector").igTreeGridPaging("option", "firstPageTooltip");
+				//Get
+				var tooltip = $(".selector").igTreeGridPaging("option", "firstPageTooltip");
 
-        //Set
-        $(".selector").igTreeGridPaging("option", "firstPageTooltip", "Go to first page");
-      ]]></codeSamples>
+				//Set
+				$(".selector").igTreeGridPaging("option", "firstPageTooltip", "Go to first page");
+			 ]]></codeSamples>
     </option>
     <option name="inherit" type="bool" defValue="false" inherited="true">
       <description>Enables/disables feature inheritance for the child layouts. NOTE: It only applies for igHierarchicalGrid.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igHierarchicalGrid({
+					features: [
+						{
+							name: "Paging",
+							inherit: true
+						}
+					]
+				});
+
+				// Get
+				var inherit = $(".selector").igTreeGridPaging("option", "inherit");
+			 ]]></codeSamples>
     </option>
     <option name="lastPageLabelText" type="string" defValue="" inherited="true">
-      <description>Localized text for the last page label.</description>
+      <description>Text for the last page label.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Paging",
-                    lastPageLabelText : "Last"
-                 }
-            ]
-        });
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Paging",
+							lastPageLabelText : "Last"
+						}
+					]
+				});
 
-        //Get
-        var label = $(".selector").igTreeGridPaging("option", "lastPageLabelText");
+				//Get
+				var label = $(".selector").igTreeGridPaging("option", "lastPageLabelText");
 
-        //Set
-        $(".selector").igTreeGridPaging("option", "lastPageLabelText", "Last");
-      ]]></codeSamples>
+				//Set
+				$(".selector").igTreeGridPaging("option", "lastPageLabelText", "Last");
+			 ]]></codeSamples>
     </option>
     <option name="lastPageTooltip" type="string" defValue="" inherited="true">
-      <description>Custom localized tooltip for the last. page button.</description>
+      <description>Tooltip text for the last page button.</description>
       <codeSamples><![CDATA[ 
-       //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Paging",
-                    lastPageTooltip : "Go to last page"
-                 }
-            ]
-        });
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Paging",
+							lastPageTooltip : "Go to last page"
+						}
+					]
+				});
 
-        //Get
-        var tooltip = $(".selector").igTreeGridPaging("option", "lastPageTooltip");
+				//Get
+				var tooltip = $(".selector").igTreeGridPaging("option", "lastPageTooltip");
 
-        //Set
-        $(".selector").igTreeGridPaging("option", "lastPageTooltip", "Go to last page");
-      ]]></codeSamples>
+				//Set
+				$(".selector").igTreeGridPaging("option", "lastPageTooltip", "Go to last page");
+			 ]]></codeSamples>
     </option>
     <option name="mode" type="enumeration" defValue="rootLevelOnly">
       <choices>
@@ -441,779 +456,774 @@
         </choice>
       </choices>
       <description>Sets gets paging mode.</description>
-      <codeSamples><![CDATA[
-       //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Paging",
-                    mode : "allLevels"
-                 }
-            ]
-        });
-
-        //Get
-        var mode = $(".selector").igTreeGridPaging("option", "mode");
-      ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Paging",
+							mode : "allLevels"
+						}
+					]
+				});
+				//Get
+				var mode = $(".selector").igTreeGridPaging("option", "mode");
+			 ]]></codeSamples>
     </option>
     <option name="nextPageLabelText" type="string" defValue="" inherited="true">
-      <description>Localized text for the next page label.</description>
-      <codeSamples><![CDATA[
-       //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Paging",
-                    nextPageLabelText : "Next"
-                 }
-            ]
-        });
+      <description>Text for the next page label.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Paging",
+							nextPageLabelText : "Next"
+						}
+					]
+				});
 
-        //Get
-        var label = $(".selector").igTreeGridPaging("option", "nextPageLabelText");
+				//Get
+				var label = $(".selector").igTreeGridPaging("option", "nextPageLabelText");
 
-        //Set
-        $(".selector").igTreeGridPaging("option", "nextPageLabelText", "Next");
-      ]]></codeSamples>
+				//Set
+				$(".selector").igTreeGridPaging("option", "nextPageLabelText", "Next");
+			 ]]></codeSamples>
     </option>
     <option name="nextPageTooltip" type="string" defValue="" inherited="true">
-      <description>Custom localized tooltip for the next. page button.</description>
+      <description>Tooltip text for the next page button.</description>
       <codeSamples><![CDATA[ 
-       //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Paging",
-                    nextPageTooltip : "Go to next page"
-                 }
-            ]
-        });
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Paging",
+							nextPageTooltip : "Go to next page"
+						}
+					]
+				});
 
-        //Get
-        var tooltip = $(".selector").igTreeGridPaging("option", "nextPageTooltip");
+				//Get
+				var tooltip = $(".selector").igTreeGridPaging("option", "nextPageTooltip");
 
-        //Set
-        $(".selector").igTreeGridPaging("option", "nextPageTooltip", "Go to next page");
-      ]]></codeSamples>
+				//Set
+				$(".selector").igTreeGridPaging("option", "nextPageTooltip", "Go to next page");
+			 ]]></codeSamples>
     </option>
     <option name="pageCountLimit" type="number" defValue="10" inherited="true">
-      <description>Sets gets the number of pages which if exceeded a drop down list of page indices is displayed. If the number of pages is less than or equal to this option then page buttons are displayed.</description>
-      <codeSamples><![CDATA[  
-       //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Paging",
-                    pageCountLimit : 5
-                 }
-            ]
-        });
+      <description>Sets/Gets the number of pages which if exceeded a drop down list of page indices is displayed. If the number of pages is less than or equal to this option then buttons for each page are displayed.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Paging",
+							pageCountLimit : 5
+						}
+					]
+				});
 
-        //Get
-        var count = $(".selector").igTreeGridPaging("option", "pageCountLimit");
+				//Get
+				var count = $(".selector").igTreeGridPaging("option", "pageCountLimit");
 
-        //Set
-        $(".selector").igTreeGridPaging("option", "pageCountLimit", 5);
-      ]]></codeSamples>
+				//Set
+				$(".selector").igTreeGridPaging("option", "pageCountLimit", 5);
+			 ]]></codeSamples>
     </option>
     <option name="pageIndexUrlKey" type="string" defValue="null" inherited="true">
       <description>Denotes the name of the encoded URL parameter that will state what is the currently requested page index.</description>
       <codeSamples><![CDATA[ 
-      //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Paging",
-                    pageIndexUrlKey : "page"
-                 }
-            ]
-        });
+				// Initialize
+				$(".selector").igTreeGrid({
+					features: [
+						{
+							name: "Paging",
+							pageIndexUrlKey: "page"
+						}
+					]
+				});
 
-        //Get
-        var key = $(".selector").igTreeGridPaging("option", "pageIndexUrlKey");
+				//Get
+				var key = $(".selector").igTreeGridPaging("option", "pageIndexUrlKey");
 
-        //Set
-        $(".selector").igTreeGridPaging("option", "pageIndexUrlKey", "page");
-      ]]></codeSamples>
+				//Set
+				$(".selector").igTreeGridPaging("option", "pageIndexUrlKey", "page");
+			 ]]></codeSamples>
     </option>
     <option name="pagerRecordsLabelTemplate" type="string" defValue="" inherited="true">
-      <description>Custom pager records label template - in jQuery templating style and syntax.</description>
-      <codeSamples><![CDATA[  
-      //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Paging",
-                    pagerRecordsLabelTemplate : "From ${startRecord} to ${endRecord} of ${recordCount}"
-                }
-            ]
-        });
+      <description>Custom pager records label template - in <![CDATA[<a href="http://www.igniteui.com/help/igtemplating-overview" target="_blank">igTemplating</a>]]> style and syntax.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Paging",
+							pagerRecordsLabelTemplate : "From ${startRecord} to ${endRecord} of ${recordCount}"
+						}
+					]
+				});
 
-        //Get
-        var labelTemplate = $(".selector").igTreeGridPaging("option", "pagerRecordsLabelTemplate");
+				//Get
+				var labelTemplate = $(".selector").igTreeGridPaging("option", "pagerRecordsLabelTemplate");
 
-        //Set
-        $(".selector").igTreeGridPaging("option", "pagerRecordsLabelTemplate", "From ${startRecord} to ${endRecord} of ${recordCount}");
-      ]]></codeSamples>
+				//Set
+				$(".selector").igTreeGridPaging("option", "pagerRecordsLabelTemplate", "From ${startRecord} to ${endRecord} of ${recordCount}");
+			 ]]></codeSamples>
     </option>
     <option name="pagerRecordsLabelTooltip" type="string" defValue="" inherited="true">
-      <description>Custom localized tooltip for the pager records label.</description>
+      <description>Tooltip text for the pager records label.</description>
       <codeSamples><![CDATA[ 
-       //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Paging",
-                    pagerRecordsLabelTooltip : "Current records"
-                }
-            ]
-        });
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Paging",
+							pagerRecordsLabelTooltip : "Current records"
+						}
+					]
+				});
 
-        //Get
-        var labelTemplate = $(".selector").igTreeGridPaging("option", "pagerRecordsLabelTooltip");
+				//Get
+				var labelTemplate = $(".selector").igTreeGridPaging("option", "pagerRecordsLabelTooltip");
 
-        //Set
-        $(".selector").igTreeGridPaging("option", "pagerRecordsLabelTooltip", "Current records");
-      ]]></codeSamples>
+				//Set
+				$(".selector").igTreeGridPaging("option", "pagerRecordsLabelTooltip", "Current records");
+			 ]]></codeSamples>
     </option>
     <option name="pageSize" type="number" defValue="25" inherited="true">
-      <description>Default number of records per page.</description>
-      <codeSamples><![CDATA[
-      //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Paging",
-                    pageSize : 10
-                }
-            ]
-        });
-        
-        //Get
-        var pageSize = $(".selector").igTreeGridPaging("option", "pageSize");
-        
-        //Set
-        $(".selector").igTreeGridPaging("option", "pageSize", 10);
-      ]]></codeSamples>
+      <description>Number of records loaded and displayed per page.</description>
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igTreeGrid({
+					features: [
+						{
+							name: "Paging",
+							pageSize: 10
+						}
+					]
+				});
+
+				//Get
+				var pageSize = $(".selector").igTreeGridPaging("option", "pageSize");
+
+				//Set
+				$(".selector").igTreeGridPaging("option", "pageSize", 10);
+			 ]]></codeSamples>
     </option>
     <option name="pageSizeDropDownLabel" type="string" defValue="" inherited="true">
-      <description>Label rendered in front of the page size dropdown.</description>
+      <description>Text rendered in front of the page size dropdown, when <![CDATA[<a href="ui.iggridpaging#options:showPageSizeDropDown" target="_blank">showPageSizeDropDown</a>]]> is set to true.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Paging",
-                    pageSizeDropDownLabel : "Rows"
-                }
-            ]
-        });
+				// Initialize
+				$(".selector").igTreeGrid({
+					features: [
+						{
+							name: "Paging",
+							pageSizeDropDownLabel: "Rows"
+						}
+					]
+				});
 
-        //Get
-        var label = $(".selector").igTreeGridPaging("option", "pageSizeDropDownLabel");
+				//Get
+				var label = $(".selector").igTreeGridPaging("option", "pageSizeDropDownLabel");
 
-        //Set
-        $(".selector").igTreeGridPaging("option", "pageSizeDropDownLabel", "Rows");
-      ]]></codeSamples>
+				//Set
+				$(".selector").igTreeGridPaging("option", "pageSizeDropDownLabel", "Rows");
+			 ]]></codeSamples>
     </option>
     <option name="pageSizeDropDownLocation" type="enumeration" defValue="above" inherited="true">
       <choices>
         <choice name="above" type="string">
-          <description>it will be rendered above the grid header.</description>
+          <description>The page size drop down will be rendered above the grid header.</description>
         </choice>
         <choice name="inpager" type="string">
-          <description>it will be rendered next to page links.</description>
+          <description>The page size drop down will be rendered next to page links.</description>
         </choice>
       </choices>
-      <description>Page size dropdown location. Can be rendered above the grid header or inside the pager, next to the page links.</description>
+      <description>Page size dropdown location, when <![CDATA[<a href="ui.iggridpaging#options:showPageSizeDropDown" target="_blank">showPageSizeDropDown</a>]]> is set to true. Can be rendered above the grid header or inside the pager, next to the page links.</description>
       <codeSamples><![CDATA[ 
-      //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Paging",
-                    pageSizeDropDownLocation : "inpager"
-                }
-            ]
-        });
-
-        //Get
-        var location = $(".selector").igTreeGridPaging("option", "pageSizeDropDownLocation");
-
-        //Set
-        $(".selector").igTreeGridPaging("option", "pageSizeDropDownLocation", "inpager");
-      ]]></codeSamples>
+				// Initialize
+				$(".selector").igTreeGrid({
+					features: [
+						{
+							name: "Paging",
+							pageSizeDropDownLocation: "inpager"
+						}
+					]
+				});
+				//Get
+				var location = $(".selector").igTreeGridPaging("option", "pageSizeDropDownLocation");
+				//Set
+				$(".selector").igTreeGridPaging("option", "pageSizeDropDownLocation", "inpager");
+			 ]]></codeSamples>
     </option>
     <option name="pageSizeDropDownTooltip" type="string" defValue="" inherited="true">
-      <description>Custom localized tooltip for the page size dropdown.</description>
+      <description>Tooltip text for the page size drop down.</description>
       <codeSamples><![CDATA[ 
-      //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Paging",
-                    pageSizeDropDownTooltip : "Choose page size"
-                }
-            ]
-        });
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Paging",
+							pageSizeDropDownTooltip : "Choose page size"
+						}
+					]
+				});
 
-        //Get
-        var tooltip = $(".selector").igTreeGridPaging("option", "pageSizeDropDownTooltip");
+				//Get
+				var tooltip = $(".selector").igTreeGridPaging("option", "pageSizeDropDownTooltip");
 
-        //Set
-        $(".selector").igTreeGridPaging("option", "pageSizeDropDownTooltip", "Choose page size");
-      ]]></codeSamples>
+				//Set
+				$(".selector").igTreeGridPaging("option", "pageSizeDropDownTooltip", "Choose page size");
+			 ]]></codeSamples>
     </option>
     <option name="pageSizeDropDownTrailingLabel" type="string" defValue="" inherited="true">
-      <description>Trailing label for the page size dropdown.</description>
+      <description>Trailing text for the page size dropdown, when <![CDATA[<a href="ui.iggridpaging#options:showPageSizeDropDown" target="_blank">showPageSizeDropDown</a>]]> is set to true.</description>
       <codeSamples><![CDATA[ 
-       //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Paging",
-                    pageSizeDropDownTrailingLabel : "Rows"
-                }
-            ]
-        });
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Paging",
+							pageSizeDropDownTrailingLabel : "Rows"
+						}
+					]
+				});
 
-        //Get
-        var label = $(".selector").igTreeGridPaging("option", "pageSizeDropDownTrailingLabel");
+				//Get
+				var label = $(".selector").igTreeGridPaging("option", "pageSizeDropDownTrailingLabel");
 
-        //Set
-        $(".selector").igTreeGridPaging("option", "pageSizeDropDownTrailingLabel", "Rows");
-      ]]></codeSamples>
+				//Set
+				$(".selector").igTreeGridPaging("option", "pageSizeDropDownTrailingLabel", "Rows");
+			 ]]></codeSamples>
     </option>
-    <option name="pageSizeList" type="array" elementType="object" defValue="[]" inherited="true">
-      <description>Default: [5, 10, 20, 25, 50, 75, 100]. contents of the page size dropdown indicating what preconfigured page sizes are available to the end user.</description>
+    <option name="pageSizeList" type="enumeration" elementType="number" defValue="[]" inherited="true">
+      <description>Predefined page sizes that are available to the end user to switch their grid paging to, through a drop down in the grid header.</description>
       <codeSamples><![CDATA[ 
-       //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Paging",
-                    pageSizeList : [10, 20, 30]
-                }
-            ]
-        });
-
-        //Get
-        var pagesList = $(".selector").igTreeGridPaging("option", "pageSizeList");
-
-        //Set
-        $(".selector").igTreeGridPaging("option", "pageSizeList", [10, 20, 30]);
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Paging",
+							pageSizeList : [10, 20, 30]
+						}
+					]
+				});
+				//Get
+				var pagesList = $(".selector").igTreeGridPaging("option", "pageSizeList");
+				//Set
+				$(".selector").igTreeGridPaging("option", "pageSizeList", "10,20,30,40");
+			 ]]></codeSamples>
     </option>
     <option name="pageSizeUrlKey" type="string" defValue="null" inherited="true">
       <description>Denotes the name of the encoded URL parameter that will state what is the currently requested page size.</description>
-      <codeSamples><![CDATA[
-       //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Paging",
-                    pageSizeUrlKey : "psize"
-                }
-            ]
-        });
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igTreeGrid({
+					features: [
+						{
+							name: "Paging",
+							pageSizeUrlKey: "psize"
+						}
+					]
+				});
 
-        //Get
-        var key = $(".selector").igTreeGridPaging("option", "pageSizeUrlKey");
+				//Get
+				var key = $(".selector").igTreeGridPaging("option", "pageSizeUrlKey");
 
-        //Set
-        $(".selector").igTreeGridPaging("option", "pageSizeUrlKey", "psize");
-      ]]></codeSamples>
+				//Set
+				$(".selector").igTreeGridPaging("option", "pageSizeUrlKey", "psize");
+			 ]]></codeSamples>
     </option>
     <option name="pageTooltipFormat" type="string" defValue="" inherited="true">
-      <description>Custom localized format string for tooltips of buttons that directly jump to a particular page. The format string follows the jQuery templating style and syntax. See also the pageCountLimit option.</description>
+      <description>Tooltip text templates of buttons that navigate to a particular page. The format string follows the <![CDATA[<a href="http://www.igniteui.com/help/igtemplating-overview" target="_blank">igTemplating</a>]]> style and syntax. See also the <![CDATA[<a href="ui.iggridpaging#options:pageCountLimit" target="_blank">pageCountLimit</a>]]> option.</description>
       <codeSamples><![CDATA[ 
-       //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Paging",
-                    pageTooltipFormat : "Open page"
-                }
-            ]
-        });
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Paging",
+							pageTooltipFormat : "Open page"
+						}
+					]
+				});
 
-        //Get
-        var key = $(".selector").igTreeGridPaging("option", "pageTooltipFormat");
+				//Get
+				var key = $(".selector").igTreeGridPaging("option", "pageTooltipFormat");
 
-        //Set
-        $(".selector").igTreeGridPaging("option", "pageTooltipFormat", "Open page");
-      ]]></codeSamples>
+				//Set
+				$(".selector").igTreeGridPaging("option", "pageTooltipFormat", "Open page");
+			 ]]></codeSamples>
     </option>
     <option name="persist" type="bool" defValue="true" inherited="true">
-      <description>Enables / disables paging persistence between states.</description>
+      <description>Enables/disables paging persistence between states.</description>
       <codeSamples><![CDATA[ 
-      //Initialize
-      $(".selector").igTreeGrid({
-      features : [
-        {
-            name : "Paging",
-            persist : false
-        }
-       ]
-    });
- 
-    //Get
-    var persist = $(".selector").igTreeGridPaging("option", "persist");
- 
-    //Set
-    $(".selector").igTreeGridPaging("option", "persist", true);
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igTreeGrid({
+				features : [
+					{
+						name : "Paging",
+						persist : false
+					}
+				]
+				});
+
+				//Get
+				var persist = $(".selector").igTreeGridPaging("option", "persist");
+
+				//Set
+				$(".selector").igTreeGridPaging("option", "persist", true);
+			 ]]></codeSamples>
     </option>
     <option name="prevPageLabelText" type="string" defValue="" inherited="true">
-      <description>Localized text for the prev page label.</description>
+      <description>Text for the previous page label.</description>
       <codeSamples><![CDATA[ 
-      //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Paging",
-                    prevPageLabelText : "Previous"           
-                }
-            ]
-        });
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Paging",
+							prevPageLabelText : "Previous"
+						}
+					]
+				});
 
-        //Get
-        var label = $(".selector").igTreeGridPaging("option", "prevPageLabelText");
+				//Get
+				var label = $(".selector").igTreeGridPaging("option", "prevPageLabelText");
 
-        //Set
-        $(".selector").igTreeGridPaging("option", "prevPageLabelText", "Previous");
-      ]]></codeSamples>
+				//Set
+				$(".selector").igTreeGridPaging("option", "prevPageLabelText", "Previous");
+			 ]]></codeSamples>
     </option>
     <option name="prevPageTooltip" type="string" defValue="" inherited="true">
-      <description>Custom localized tooltip for the prev. page button.</description>
+      <description>Tooltip text for the previous page button.</description>
       <codeSamples><![CDATA[ 
-       //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Paging",
-                    prevPageTooltip : "Go to previous page"
-                }
-            ]
-        });
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Paging",
+							prevPageTooltip : "Go to previous page"
+						}
+					]
+				});
 
-        //Get
-        var tooltip = $(".selector").igTreeGridPaging("option", "prevPageTooltip");
+				//Get
+				var tooltip = $(".selector").igTreeGridPaging("option", "prevPageTooltip");
 
-        //Set
-        $(".selector").igTreeGridPaging("option", "prevPageTooltip", "Go to previous page");
-      ]]></codeSamples>
+				//Set
+				$(".selector").igTreeGridPaging("option", "prevPageTooltip", "Go to previous page");
+			 ]]></codeSamples>
     </option>
     <option name="recordCountKey" type="string" defValue="null" inherited="true">
-      <description>The property in the response that will hold the total number of records in the data source.</description>
+      <description>The property in the response data, when using remote data source, that will hold the total number of records in the data source.</description>
       <codeSamples><![CDATA[ 
-       //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Paging",
-                    recordCountKey : "totalCount"
-                }
-            ]
-        });
+				// Initialize
+				$(".selector").igTreeGrid({
+					features: [
+						{
+							name: "Paging",
+							recordCountKey: "totalCount"
+						}
+					]
+				});
 
-        //Get
-        var totalCount = $(".selector").igTreeGridPaging("option", "recordCountKey");
+				//Get
+				var totalCount = $(".selector").igTreeGridPaging("option", "recordCountKey");
 
-        //Set
-        $(".selector").igTreeGridPaging("option", "recordCountKey", "totalCount");
-      ]]></codeSamples>
+				//Set
+				$(".selector").igTreeGridPaging("option", "recordCountKey", "totalCount");
+			 ]]></codeSamples>
     </option>
     <option name="renderContextRowFunc" type="enumeration" defValue="null">
       <choices>
       </choices>
       <description>Reference to the (or name of )function, called before rendering context row content(rendering loading message/bread crumb/parent row). The function takes 4 arguments- dataRow, $textArea- jQuery representation of the text area of the context row(when mode is loading/breadcrumb then it is &amp;lt;span /&amp;gt; otherwise &amp;lt;tr /&amp;gt;), array of parent rows and context mode - "loading"|"breadcrumb"|"parent". When the function returns string it is used as html set in $textArea. If the function does not return result or returns false/empty string then rendering of the content of the context row should be handled by the developer(similar to canceling rendering of context row content).</description>
       <codeSamples><![CDATA[ 
-         var contextRowFunc = function(dataRow, $textArea, parents, mode) {
-            var contextRowText = "<div>";
-            $(parents).each(function(index) {
-                contextRowText += "<div> Parent " + index + " :" + this.row["firstName"] + " " + this.row["lastName"] + "</div>";
-            });
-            contextRowText += "</div>";
-            return contextRowText;
-         } 
-      //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Paging",
-                    contextRowMode: 'breadcrumb',
-                    renderContextRowFunc: contextRowFunc
-                }
-            ]
-        });
-        
-        //Get
-        var contextRowFunc = $(".selector").igTreeGridPaging("option", "renderContextRowFunc");
-
-        //Set
-        $(".selector").igTreeGridPaging("option", "renderContextRowFunc", contextRowFunc);]]></codeSamples>
+				var contextRowFunc = function(dataRow, $textArea, parents, mode) {
+					var contextRowText = "<div>";
+					$(parents).each(function(index) {
+						contextRowText += "<div> Parent " + index + " :" + this.row["firstName"] + " " + this.row["lastName"] + "</div>";
+					});
+					contextRowText += "</div>";
+					return contextRowText;
+				}
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Paging",
+							contextRowMode: 'breadcrumb',
+							renderContextRowFunc: contextRowFunc
+						}
+					]
+				});
+				//Get
+				var contextRowFunc = $(".selector").igTreeGridPaging("option", "renderContextRowFunc");
+				//Set
+				$(".selector").igTreeGridPaging("option", "renderContextRowFunc", contextRowFunc);
+			 ]]></codeSamples>
     </option>
     <option name="showFirstLastPages" type="bool" defValue="true" inherited="true">
-      <description>Option specifying whether to render the first and last page buttons.</description>
+      <description>Option specifying whether to render the first and last page navigation buttons.</description>
       <codeSamples><![CDATA[ 
-       //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Paging",
-                    showFirstLastPages : false
-                }
-            ]
-        });
-        
-        //Get
-        var showFirstLast = $(".selector").igTreeGridPaging("option", "showFirstLastPages");
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Paging",
+							showFirstLastPages : false
+						}
+					]
+				});
 
-        //Set
-        $(".selector").igTreeGridPaging("option", "showFirstLastPages", false);
-      ]]></codeSamples>
+				//Get
+				var showFirstLast = $(".selector").igTreeGridPaging("option", "showFirstLastPages");
+
+				//Set
+				$(".selector").igTreeGridPaging("option", "showFirstLastPages", false);
+			 ]]></codeSamples>
     </option>
     <option name="showPagerRecordsLabel" type="bool" defValue="true" inherited="true">
       <description>Option specifying whether to show summary label for the currently rendered records or not.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Paging",
-                    showPagerRecordsLabel : false
-                }
-            ]
-        });
-        
-        //Get
-        var showRecordsLabel = $(".selector").igTreeGridPaging("option", "showPagerRecordsLabel");
+				// Initialize
+				$(".selector").igTreeGrid({
+					features: [
+						{
+							name: "Paging",
+							showPagerRecordsLabel: false
+						}
+					]
+				});
 
-        //Set
-        $(".selector").igTreeGridPaging("option", "showPagerRecordsLabel", false);
-      ]]></codeSamples>
+				//Get
+				var showRecordsLabel = $(".selector").igTreeGridPaging("option", "showPagerRecordsLabel");
+
+				//Set
+				$(".selector").igTreeGridPaging("option", "showPagerRecordsLabel", false);
+			 ]]></codeSamples>
     </option>
     <option name="showPageSizeDropDown" type="bool" defValue="true" inherited="true">
       <description>If false, a dropdown allowing to change the page size will not be rendered in the UI.</description>
-      <codeSamples><![CDATA[  
-       //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Paging",
-                    showPageSizeDropDown : false
-                }
-            ]
-        });
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igTreeGrid({
+					features: [
+						{
+							name: "Paging",
+							showPageSizeDropDown: false
+						}
+					]
+				});
 
-        //Get
-        var showDropDown = $(".selector").igTreeGridPaging("option", "showPageSizeDropDown");
+				//Get
+				var showDropDown = $(".selector").igTreeGridPaging("option", "showPageSizeDropDown");
 
-        //Set
-        $(".selector").igTreeGridPaging("option", "showPageSizeDropDown", false);
-      ]]></codeSamples>
+				//Set
+				$(".selector").igTreeGridPaging("option", "showPageSizeDropDown", false);
+			 ]]></codeSamples>
     </option>
     <option name="showPrevNextPages" type="bool" defValue="true" inherited="true">
-      <description>Option specifying whether to render the previous and next page buttons.</description>
+      <description>Option specifying whether to render the previous and next page navigation buttons.</description>
       <codeSamples><![CDATA[ 
-       //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Paging",
-                    showPrevNextPages : false
-                }
-            ]
-        });
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Paging",
+							showPrevNextPages : false
+						}
+					]
+				});
 
-        //Get
-        var showPages = $(".selector").igTreeGridPaging("option", "showPrevNextPages");
+				//Get
+				var showPages = $(".selector").igTreeGridPaging("option", "showPrevNextPages");
 
-        //Set
-        $(".selector").igTreeGridPaging("option", "showPrevNextPages", false);
-      ]]></codeSamples>
+				//Set
+				$(".selector").igTreeGridPaging("option", "showPrevNextPages", false);
+			 ]]></codeSamples>
     </option>
     <option name="type" type="enumeration" defValue="null" inherited="true">
       <choices>
         <choice name="remote" type="string">
-          <description>request.</description>
+          <description>Paging is performed by a remote end-point.</description>
         </choice>
         <choice name="local" type="string">
-          <description>paging on the client-side.</description>
+          <description>Paging is performed locally by the <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]>.</description>
         </choice>
       </choices>
+      <description>Type of paging. Delegates all paging functionality to the <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]>.</description>
       <codeSamples><![CDATA[ 
-      //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Paging",
-                    type : "local"
-                }
-            ]
-        });
-
-        //Get
-        var type = $(".selector").igTreeGridPaging("option", "type");
-
-        //Set
-        $(".selector").igTreeGridPaging("option", "type", "local"); 
-      ]]></codeSamples>
+				// Initialize
+				$(".selector").igTreeGrid({
+					features: [
+						{
+							name: "Paging",
+							type: "local"
+						}
+					]
+				});
+				//Get
+				var type = $(".selector").igTreeGridPaging("option", "type");
+				//Set
+				$(".selector").igTreeGridPaging("option", "type", "local");
+			 ]]></codeSamples>
     </option>
     <option name="visiblePageCount" type="number" defValue="5" inherited="true">
-      <description>Number of pages that are constantly visible. For the invisible pages, prev and next buttons are used.</description>
-      <codeSamples><![CDATA[  
-       //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Paging",
-                    visiblePageCount : 10
-                }
-            ]
-        });
+      <description>Number of page buttons, adjacent to and including the <![CDATA[<a href="ui.iggridpaging#options:currentPageIndex" target="_blank">active page</a>]]>, that are constantly visible. For the invisible pages, previous and next buttons are used.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Paging",
+							visiblePageCount : 10
+						}
+					]
+				});
 
-        //Get
-        var visCount = $(".selector").igTreeGridPaging("option", "visiblePageCount");
+				//Get
+				var visCount = $(".selector").igTreeGridPaging("option", "visiblePageCount");
 
-        //Set
-        $(".selector").igTreeGridPaging("option", "visiblePageCount", 10);
-      ]]></codeSamples>
+				//Set
+				$(".selector").igTreeGridPaging("option", "visiblePageCount", 10);
+			 ]]></codeSamples>
     </option>
   </options>
   <events>
     <event name="contextRowRendered" cancel="false">
       <description>Event fired context row content is rendered.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igTreeGridPaging.<![CDATA[<br/>]]>			Use ui.dataRow to get reference to the first data row. Null if there are no records.<![CDATA[<br/>]]>			Use ui.currentPageIndex to get current page index.<![CDATA[<br/>]]>			Use ui.parentRows to get array of the parent rows(of the ui.dataRow). If the dataRow is null(for instance filter is applied and no records are shown) then it is empty array. Otherwise it contains all ancestors ordered by level(including the current dataRow) - the first item is root level, the last array item is the current ui.dataRow<![CDATA[<br/>]]>			Use ui.contextRowMode to get the current context row mode.</description>
-      <codeSamples><![CDATA[  
-        //Bind after initialization
-        $(document).delegate(".selector", "igtreegridpagingcontextrowrendered", function (evt, ui) {
-           //return the triggered event
-            evt;
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "igtreegridpagingcontextrowrendered", function (evt, ui) {
+				//return the triggered event
+					evt;
 
-            //	Get a reference to the igTreeGridPaging widget that fired the event
-            ui.owner;
+					//	Get a reference to the igTreeGridPaging widget that fired the event
+					ui.owner;
 
-            //	Get a reference to the first data row
-            ui.dataRow;
-            
-             //	Get array of the parent rows(of the ui.dataRow)
-            ui.parentRows;
-            
-            
-            //	Get current page index
-            ui.currentPageIndex;
+					//	Get a reference to the first data row
+					ui.dataRow;
 
-            //	Get the current context row mode.
-            ui.owner.contextRowMode;
+					//	Get array of the parent rows(of the ui.dataRow)
+					ui.parentRows;
 
-        });
 
-        //Initialize
-        $(".selector").igTreeGrid({
-            features: [{
-                name: "Paging",
-                contextRowRendered: function (evt, ui) { ... }
-            }]
-        });  ]]></codeSamples>
+					//	Get current page index
+					ui.currentPageIndex;
+
+					//	Get the current context row mode.
+					ui.owner.contextRowMode;
+
+				});
+
+				//Initialize
+				$(".selector").igTreeGrid({
+					features: [{
+						name: "Paging",
+						contextRowRendered: function (evt, ui) { ... }
+					}]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="contextRowRendering" cancel="true">
       <description>Event fired before rendering context row content.<![CDATA[<br/>]]>			Return false in order to cancel this event.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igTreeGridPaging.<![CDATA[<br/>]]>			Use ui.dataRow to get reference to the first data row. Null if there are no records.<![CDATA[<br/>]]>			Use ui.currentPageIndex to get current page index.<![CDATA[<br/>]]>			Use ui.contextRowMode to get the current context row mode.</description>
-      <codeSamples><![CDATA[
-        //Bind after initialization
-        $(document).delegate(".selector", "igtreegridpagingcontextrowrendering", function (evt, ui) {
-           //return the triggered event
-            evt;
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "igtreegridpagingcontextrowrendering", function (evt, ui) {
+				//return the triggered event
+					evt;
 
-            //	Get a reference to the igTreeGridPaging widget that fired the event
-            ui.owner;
+					//	Get a reference to the igTreeGridPaging widget that fired the event
+					ui.owner;
 
-            //	Get a reference to the first data row
-            ui.dataRow;
-            
-            //	Get current page index
-            ui.currentPageIndex;
+					//	Get a reference to the first data row
+					ui.dataRow;
 
-            //	Get the current context row mode.
-            ui.owner.contextRowMode;
+					//	Get current page index
+					ui.currentPageIndex;
 
-        });
+					//	Get the current context row mode.
+					ui.owner.contextRowMode;
 
-        //Initialize
-        $(".selector").igTreeGrid({
-            features: [{
-                name: "Paging",
-                contextRowRendering: function (evt, ui) { ... }
-            }]
-        });]]></codeSamples>
+				});
+
+				//Initialize
+				$(".selector").igTreeGrid({
+					features: [{
+						name: "Paging",
+						contextRowRendering: function (evt, ui) { ... }
+					}]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="pageIndexChanged" cancel="false" inherited="true">
-      <description>Event fired after the page index is changed , but before grid data rebinds<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridPaging.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.pageIndex to get current page index.</description>
+      <description>Event fired after the page index is changed , but before grid data rebinds<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridPaging.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.pageIndex to get current page index.</description>
       <codeSamples><![CDATA[ 
-       //Bind after initialization
-        $(document).delegate(".selector", "igtreegridpagingpageindexchanged", function (evt, ui) {
-            //return browser event
-            evt.originalEvent;
+				//Bind after initialization
+				$(document).delegate(".selector", "igtreegridpagingpageindexchanged", function (evt, ui) {
+					//return browser event
+					evt.originalEvent;
 
-            //	Get a reference to the igTreeGridPaging widget that fired the event
-            ui.owner;
+					//	Get a reference to the igTreeGridPaging widget that fired the event
+					ui.owner;
 
-            //	Get a reference to the igTreeGrid widget to which the idTreeGridPaging is bound
-            ui.owner.grid;
+					//	Get a reference to the igTreeGrid widget to which the igTreeGridPaging is bound
+					ui.owner.grid;
 
-            //	Get the current page index
-            ui.pageIndex;
-        });
+					//	Get the current page index
+					ui.pageIndex;
+				});
 
-        //Initialize
-        $(".selector").igTreeGrid({
-            features: [{
-                name: "Paging",
-                pageIndexChanged: function (evt, ui) { ... }
-            }]
-        });
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igTreeGrid({
+					features: [{
+						name: "Paging",
+						pageIndexChanged: function (evt, ui) { ... }
+					}]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="pageIndexChanging" cancel="true" inherited="true">
-      <description>Event fired before the page index is changed.<![CDATA[<br/>]]>			Return false in order to cancel page index changing.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridPaging.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.currentPageIndex to get current page index.<![CDATA[<br/>]]>			Use ui.newPageIndex to get new page index.</description>
+      <description>Event fired before the page index is changed.<![CDATA[<br/>]]>			Return false in order to cancel page index changing.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridPaging.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.currentPageIndex to get current page index.<![CDATA[<br/>]]>			Use ui.newPageIndex to get new page index.</description>
       <codeSamples><![CDATA[ 
-        //Bind after initialization
-        $(document).delegate(".selector", "igtreegridpagingpageindexchanging", function (evt, ui) {
-            //return browser event
-            evt.originalEvent;
+				//Bind after initialization
+				$(document).delegate(".selector", "igtreegridpagingpageindexchanging", function (evt, ui) {
+					//return browser event
+					evt.originalEvent;
 
-            //	Get a reference to the igTreeGridPaging widget that fired the event
-            ui.owner;
+					//	Get a reference to the igTreeGridPaging widget that fired the event
+					ui.owner;
 
-            //	Get a reference to the igTreeGrid widget to which the idTreeGridPaging is bound
-            ui.owner.grid;
+					//	Get a reference to the igTreeGrid widget to which the igTreeGridPaging is bound
+					ui.owner.grid;
 
-            //	Get the current page index
-            ui.currentPageIndex;
+					//	Get the current page index
+					ui.currentPageIndex;
 
-            //	Get the index of the page that is about to be opened
-            ui.newPageIndex;
-        });
-        
-        //Initialize
-        $(".selector").igTreeGrid({
-            features: [{
-                name: "Paging",
-                pageIndexChanging: function (evt, ui) { ... }
-            }]
-        });
-      ]]></codeSamples>
+					//	Get the index of the page that is about to be opened
+					ui.newPageIndex;
+				});
+
+				//Initialize
+				$(".selector").igTreeGrid({
+					features: [{
+						name: "Paging",
+						pageIndexChanging: function (evt, ui) { ... }
+					}]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="pagerRendered" cancel="false" inherited="true">
-      <description>Event fired after the pager footer is rendered<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridPaging.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.dataSource to get reference to grid's data source.</description>
+      <description>Event fired after the pager footer is rendered<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridPaging.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.dataSource to get reference to grid's data source.</description>
       <codeSamples><![CDATA[ 
-        //Bind after initialization
-        $(document).delegate(".selector", "igtreegridpagingpagerrendered", function (evt, ui) {
-            //return browser event
-            evt.originalEvent;
+				//Bind after initialization
+				$(document).delegate(".selector", "igtreegridpagingpagerrendered", function (evt, ui) {
+					//return browser event
+					evt.originalEvent;
 
-            //	Get a reference to the igTreeGridPaging widget that fired the event
-            ui.owner;
+					//	Get a reference to the igTreeGridPaging widget that fired the event
+					ui.owner;
 
-            //	Get a reference to the igTreeGrid widget to which the idTreeGridPaging is bound
-            ui.owner.grid;
+					//	Get a reference to the igTreeGrid widget to which the igTreeGridPaging is bound
+					ui.owner.grid;
 
-            //	Get the data source of the grid
-            ui.dataSource;
-        });
-        
-        //Initialize
-        $(".selector").igTreeGrid({
-            features: [{
-                name: "Paging",
-                pagerRendered: function (evt, ui) { ... }
-            }]
-        });
-      ]]></codeSamples>
+					//	Get the data source of the grid
+					ui.dataSource;
+				});
+
+				//Initialize
+				$(".selector").igTreeGrid({
+					features: [{
+						name: "Paging",
+						pagerRendered: function (evt, ui) { ... }
+					}]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="pagerRendering" cancel="true" inherited="true">
-      <description>Event fired before the pager footer is rendered (the whole area below the grid records).<![CDATA[<br/>]]>			Return false in order to cancel pager footer rendering.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridPaging.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.dataSource to get reference to grid's data source.</description>
+      <description>Event fired before the pager footer is rendered (the whole area below the grid records).<![CDATA[<br/>]]>			Return false in order to cancel pager footer rendering.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridPaging.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.dataSource to get reference to grid's data source.</description>
       <codeSamples><![CDATA[ 
-        //Bind after initialization
-        $(document).delegate(".selector", "igtreegridpagingpagerrendering", function (evt, ui) {
-            //return browser event
-            evt.originalEvent;
+				//Bind after initialization
+				$(document).delegate(".selector", "igtreegridpagingpagerrendering", function (evt, ui) {
+					//return browser event
+					evt.originalEvent;
 
-            //	Get a reference to the igTreeGridPaging widget that fired the event
-            ui.owner;
+					//	Get a reference to the igTreeGridPaging widget that fired the event
+					ui.owner;
 
-            //	Get a reference to the igTreeGrid widget to which the idTreeGridPaging is bound
-            ui.owner.grid;
+					//	Get a reference to the igTreeGrid widget to which the igTreeGridPaging is bound
+					ui.owner.grid;
 
-            //	Get the data source of the grid
-            ui.dataSource;
-        });
-        
-        //Initialize
-        $(".selector").igTreeGrid({
-            features: [{
-                name: "Paging",
-                pagerRendering: function (evt, ui) { ... }
-            }]
-        });
-      ]]></codeSamples>
+					//	Get the data source of the grid
+					ui.dataSource;
+				});
+
+				//Initialize
+				$(".selector").igTreeGrid({
+					features: [{
+						name: "Paging",
+						pagerRendering: function (evt, ui) { ... }
+					}]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="pageSizeChanged" cancel="false" inherited="true">
-      <description>Event fired after the page size is changed from the page size dropdown.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridPaging.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.pageSize to get current page size.</description>
+      <description>Event fired after the page size is changed from the page size dropdown.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridPaging.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.pageSize to get current page size.</description>
       <codeSamples><![CDATA[ 
-       //Bind after initialization
-        $(document).delegate(".selector", "igtreegridpagingpagesizechanged", function (evt, ui) {
-            //return browser event
-            evt.originalEvent;
+				//Bind after initialization
+				$(document).delegate(".selector", "igtreegridpagingpagesizechanged", function (evt, ui) {
+					//return browser event
+					evt.originalEvent;
 
-            //	Get a reference to the igTreeGridPaging widget that fired the event
-            ui.owner;
+					//	Get a reference to the igTreeGridPaging widget that fired the event
+					ui.owner;
 
-            //	Get a reference to the igTreeGrid widget to which the idTreeGridPaging is bound
-            ui.owner.grid;
+					//	Get a reference to the igTreeGrid widget to which the igTreeGridPaging is bound
+					ui.owner.grid;
 
-            //	Get the current page size in the grid
-            ui.pageSize;
-        });
-        
-        //Initialize
-        $(".selector").igTreeGrid({
-            features: [{
-                name: "Paging",
-                pageSizeChanged: function (evt, ui) { ... }
-            }]
-        });
-      ]]></codeSamples>
+					//	Get the current page size in the grid
+					ui.pageSize;
+				});
+
+				//Initialize
+				$(".selector").igTreeGrid({
+					features: [{
+						name: "Paging",
+						pageSizeChanged: function (evt, ui) { ... }
+					}]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="pageSizeChanging" cancel="true" inherited="true">
-      <description>Event fired when the page size is about to be changed from the page size dropdown.<![CDATA[<br/>]]>			Return false in order to cancel page size changing.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridPaging.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.currentPageSize to get current page size.<![CDATA[<br/>]]>			Use ui.newPageSize to get new page size.</description>
+      <description>Event fired when the page size is about to be changed from the page size dropdown.<![CDATA[<br/>]]>			Return false in order to cancel page size changing.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridPaging.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.currentPageSize to get current page size.<![CDATA[<br/>]]>			Use ui.newPageSize to get new page size.</description>
       <codeSamples><![CDATA[ 
-      //Bind after initialization
-        $(document).delegate(".selector", "igtreegridpagingpagesizechanging", function (evt, ui) {
-            //return browser event
-            evt.originalEvent;
+				//Bind after initialization
+				$(document).delegate(".selector", "igtreegridpagingpagesizechanging", function (evt, ui) {
+					//return browser event
+					evt.originalEvent;
 
-            //	Get a reference to the igTreeGridPaging widget that fired the event
-            ui.owner;
+					//	Get a reference to the igTreeGridPaging widget that fired the event
+					ui.owner;
 
-            //	Get a reference to the igTreeGrid widget to which the idTreeGridPaging is bound
-            ui.owner.grid;
+					//	Get a reference to the igTreeGrid widget to which the igTreeGridPaging is bound
+					ui.owner.grid;
 
-            //	Get the current page size in the grid
-            ui.currentPageSize;
+					//	Get the current page size in the grid
+					ui.currentPageSize;
 
-            //	Get the new page size in the grid that is about to be set
-            ui.newPageSize;
-        });
-        
-        //Initialize
-        $(".selector").igTreeGrid({
-            features: [{
-                name: "Paging",
-                pageSizeChanging: function (evt, ui) { ... }
-            }]
-        });
-      ]]></codeSamples>
+					//	Get the new page size in the grid that is about to be set
+					ui.newPageSize;
+				});
+
+				//Initialize
+				$(".selector").igTreeGrid({
+					features: [{
+						name: "Paging",
+						pageSizeChanging: function (evt, ui) { ... }
+					}]
+				});
+			 ]]></codeSamples>
     </event>
   </events>
   <classes>
@@ -1264,46 +1274,46 @@
     <method name="destroy">
       <description>Destroys the igTreeGridPaging feature by removing all elements in the pager area, unbinding events, and resetting data to discard data filtering on paging.</description>
       <codeSamples><![CDATA[ 
-       $(".selector").igTreeGridPaging("destroy");
-      ]]></codeSamples>
+				$(".selector").igTreeGridPaging("destroy");
+			 ]]></codeSamples>
     </method>
     <method name="getContextRow">
       <description>Get jQuery representation of of the context row. It is rendered in the header. If there isn't such element - creates it.</description>
       <codeSamples><![CDATA[ 
-       $(".selector").igTreeGridPaging("getContextRow");
-      ]]></codeSamples>
+				$(".selector").igTreeGridPaging("getContextRow");
+			 ]]></codeSamples>
       <returns returnType="object">			jQuery representation of the context row.</returns>
     </method>
     <method name="getContextRowTextArea">
       <description>Get jQuery representation of element that holds text area of the context row. If there isn't such element - creates it.</description>
       <codeSamples><![CDATA[ 
-       $(".selector").igTreeGridPaging("getContextRowTextArea");
-      ]]></codeSamples>
+				$(".selector").igTreeGridPaging("getContextRowTextArea");
+			 ]]></codeSamples>
       <returns returnType="object">			jQuery representation of the context row text area.</returns>
     </method>
     <method name="pageIndex" inherited="true">
-      <description>Gets /sets the current page index, delegates data binding and paging to $.ig.DataSource.</description>
+      <description>Gets/Sets the current page index, delegates data binding and paging to <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]>.</description>
       <codeSamples><![CDATA[ 
-       //Get
-        var index = $(".selector").igTreeGridPaging("pageIndex");
-        
-        //Set
-        $(".selector").igTreeGridPaging("pageIndex", 4);
-      ]]></codeSamples>
-      <param name="index" type="number" optional="true">				the page index to go to.</param>
-      <returns returnType="number">				if no param is specified, returns the current page index.</returns>
+				//Get
+				var index = $(".selector").igTreeGridPaging("pageIndex");
+
+				//Set
+				$(".selector").igTreeGridPaging("pageIndex", 4);
+			 ]]></codeSamples>
+      <param name="index" type="number" optional="true">				The page index to go to.</param>
+      <returns returnType="number">				If no param is specified, returns the current page index.</returns>
     </method>
     <method name="pageSize" inherited="true">
-      <description>Gets / sets the page Size. if no parameter is specified, just returns the current page size.</description>
-      <codeSamples><![CDATA[
-      //Get
-        var size = $(".selector").igTreeGridPaging("pageSize");
+      <description>Gets/Sets the page size. If no parameter is specified, just returns the current page size.</description>
+      <codeSamples><![CDATA[ 
+				//Get
+				var size = $(".selector").igTreeGridPaging("pageSize");
 
-        //Set
-        $(".selector").igTreeGridPaging("pageSize", 16);
-      ]]></codeSamples>
-      <param name="size" type="number" optional="true">				the page size.</param>
-      <returns returnType="number">				if no param is specified, returns the current page size.</returns>
+				//Set
+				$(".selector").igTreeGridPaging("pageSize", 16);
+			 ]]></codeSamples>
+      <param name="size" type="number" optional="true">				The new page size.</param>
+      <returns returnType="number">				If no param is specified, returns the current page size.</returns>
     </method>
   </methods>
 </widget>

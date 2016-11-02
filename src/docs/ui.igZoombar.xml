@@ -118,7 +118,7 @@
     </relatedTopics>
   </overview>
   <dependencies>
-    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>jquery-1.9.1.js</dependency>
     <dependency>jquery.ui.core.js</dependency>
     <dependency>jquery.ui.widget.js</dependency>
     <dependency>infragistics.util.js</dependency>
@@ -137,91 +137,91 @@
           <description>A valid set of properties to initialize the clone with.</description>
         </type>
       </choices>
-      <description>Specifies how the target widget's clone is rendered inside the Zoombar.</description>
+      <description>Specifies how the target widget's clone is rendered inside the Zoombar.
+				object A valid set of properties to initialize the clone with.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igZoombar({
-            target: "#chart",
-            clone: {
-                axes: [{
-                    name: "xAxis",
-                    type: "categoryX",
-                    dataSource: data
-                }, {
-                    name: "yAxis",
-                    type: "numericY"
-                }],
-                series: [{
-                    name: "series",
-                    dataSource: data,
-                    type: "financial",
-                    isTransitionInEnabled: true,
-                    displayType: "ohlc",
-                    xAxis: "xAxis",
-                    yAxis: "yAxis",
-                    openMemberPath: "Open",
-                    highMemberPath: "High",
-                    lowMemberPath: "Low",
-                    closeMemberPath: "Close",
-                    thickness: 1,
-                    negativeBrush: "rgba(198, 45, 54, .8)"
-                }],
-                windowResponse: "immediate",
-                gridMode: "none"
-            }
-        });
-
-        //Get
-        var clone = $(".selector").igZoombar("option", "clone");
-            ]]></codeSamples>
+				//Initialize
+				$(".selector").igZoombar({
+					target: "#chart",
+					clone: {
+						axes: [{
+							name: "xAxis",
+							type: "categoryX",
+							dataSource: data
+						}, {
+							name: "yAxis",
+							type: "numericY"
+						}],
+						series: [{
+							name: "series",
+							dataSource: data,
+							type: "financial",
+							isTransitionInEnabled: true,
+							displayType: "ohlc",
+							xAxis: "xAxis",
+							yAxis: "yAxis",
+							openMemberPath: "Open",
+							highMemberPath: "High",
+							lowMemberPath: "Low",
+							closeMemberPath: "Close",
+							thickness: 1,
+							negativeBrush: "rgba(198, 45, 54, .8)"
+						}],
+						windowResponse: "immediate",
+						gridMode: "none"
+					}
+					});
+				//Get
+				var clone = $(".selector").igZoombar("option", "clone");
+			 ]]></codeSamples>
     </option>
     <option name="defaultZoomWindow" type="object" defValue="{}">
       <description>Specifies the default zoom in percentages.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igZoombar({
-            target: "#chart",
-            defaultZoomWindow: {
-                left: 50,
-                width: 50
-            }
-        });
+				//Initialize
+				$(".selector").igZoombar({
+					target: "#chart",
+					defaultZoomWindow: {
+						left: 50,
+						width: 50
+					}
+				});
 
-        //Get
-        var defaultZoomWindow = $(".selector").igZoombar("option", "defaultZoomWindow");
-            ]]></codeSamples>
+				//Get
+				var defaultZoomWindow = $(".selector").igZoombar("option", "defaultZoomWindow");
+			 ]]></codeSamples>
       <children>
         <option name="left" type="number" defValue="35">
           <description>The left component of the zoom window in percentages.</description>
           <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igZoombar({
-            target: "#chart",
-            defaultZoomWindow: {
-                left: 50,
-                width: 50
-            }
-        });
+					//Initialize
+					$(".selector").igZoombar({
+						target: "#chart",
+						defaultZoomWindow: {
+							left: 50,
+							width: 50
+						}
+					});
 
-        //Get
-        var defaultZoomWindow = $(".selector").igZoombar("option", "defaultZoomWindow");
-                    ]]></codeSamples>
+					//Get
+					var defaultZoomWindow = $(".selector").igZoombar("option", "defaultZoomWindow");
+				 ]]></codeSamples>
         </option>
         <option name="width" type="string" defValue="30">
           <description>The width of the zoom window in percentages.</description>
           <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igZoombar({
-            target: "#chart",
-            defaultZoomWindow: {
-                left: 50,
-                width: 50
-            }
-        });
+					//Initialize
+					$(".selector").igZoombar({
+						target: "#chart",
+						defaultZoomWindow: {
+							left: 50,
+							width: 50
+						}
+					});
 
-        //Get
-        var defaultZoomWindow = $(".selector").igZoombar("option", "defaultZoomWindow");
-                    ]]></codeSamples>
+					//Get
+					var defaultZoomWindow = $(".selector").igZoombar("option", "defaultZoomWindow");
+				 ]]></codeSamples>
         </option>
       </children>
     </option>
@@ -239,28 +239,27 @@
       </choices>
       <description>Specifies the height of the Zoombar.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igZoombar({
-            target: "#chart",
-            height: "100px"
-        });
-
-        //Get
-        var height = $(".selector").igZoombar("option", "height");
-            ]]></codeSamples>
+				//Initialize
+				$(".selector").igZoombar({
+					target: "#chart",
+					height: "100px"
+				});
+				//Get
+				var height = $(".selector").igZoombar("option", "height");
+			 ]]></codeSamples>
     </option>
     <option name="hoverStyleAnimationDuration" type="number" defValue="500">
       <description>Specifies the animation duration (in milliseconds) when hover style is applied or removed from elements.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igZoombar({
-            target: "#chart",
-            hoverStyleAnimationDuration: 1000
-        });
+				//Initialize
+				$(".selector").igZoombar({
+					target: "#chart",
+					hoverStyleAnimationDuration: 1000
+				});
 
-        //Get
-        var hoverStyleAnimationDuration = $(".selector").igZoombar("option", "hoverStyleAnimationDuration");
-            ]]></codeSamples>
+				//Get
+				var hoverStyleAnimationDuration = $(".selector").igZoombar("option", "hoverStyleAnimationDuration");
+			 ]]></codeSamples>
     </option>
     <option name="provider" type="object" defValue="">
       <description>Specifies a provider class which interfaces the widget that is being zoomed.<![CDATA[<br/>]]>				object Provider class to use. The provider should implement all methods in the $.ig.ZoombarProviderDefault class and is suggested to be extended from it.</description>
@@ -296,15 +295,15 @@ $(".selector").igZoombar({
     <option name="tabIndex" type="number" defValue="0">
       <description>Initial tabIndex for the Zoombar container elements.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igZoombar({
-            target: "#chart",
-            tabIndex: 5
-        });
+				//Initialize
+				$(".selector").igZoombar({
+					target: "#chart",
+					tabIndex: 5
+				});
 
-        //Get
-        var tabIndex = $(".selector").igZoombar("option", "tabIndex");
-            ]]></codeSamples>
+				//Get
+				var tabIndex = $(".selector").igZoombar("option", "tabIndex");
+			 ]]></codeSamples>
     </option>
     <option name="target" type="enumeration" defValue="null">
       <choices>
@@ -315,16 +314,16 @@ $(".selector").igZoombar({
           <description>A valid jQuery object, the first element of which is that element.</description>
         </type>
       </choices>
-      <description>Specifies the element on which the widget the Zoombar is attached to is initialized.</description>
+      <description>Specifies the element on which the widget the Zoombar is attached to is initialized.
+				object A valid jQuery object, the first element of which is that element.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igZoombar({
-            target: "#chart"
-        });
-
-        //Get
-        var target = $(".selector").igZoombar("option", "target");
-            ]]></codeSamples>
+				//Initialize
+					$(".selector").igZoombar({
+					target: "#chart"
+				});
+				//Get
+				var target = $(".selector").igZoombar("option", "target");
+			 ]]></codeSamples>
     </option>
     <option name="width" type="enumeration" defValue="auto">
       <choices>
@@ -343,28 +342,27 @@ $(".selector").igZoombar({
       </choices>
       <description>Specifies the width of the Zoombar.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igZoombar({
-            target: "#chart",
-            width: "500px"
-        });
-
-        //Get
-        var width = $(".selector").igZoombar("option", "width");
-            ]]></codeSamples>
+				//Initialize
+				$(".selector").igZoombar({
+					target: "#chart",
+					width: "500px"
+				});
+				//Get
+				var width = $(".selector").igZoombar("option", "width");
+			 ]]></codeSamples>
     </option>
     <option name="windowPanDuration" type="number" defValue="500">
       <description>Specifies the pan duration (in milliseconds) when the window changes position. Set to 0 for snap.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igZoombar({
-            target: "#chart",
-            windowPanDuration: 1000
-        });
+				//Initialize
+				$(".selector").igZoombar({
+					target: "#chart",
+					windowPanDuration: 1000
+				});
 
-        //Get
-        var windowPanDuration = $(".selector").igZoombar("option", "windowPanDuration");
-            ]]></codeSamples>
+				//Get
+				var windowPanDuration = $(".selector").igZoombar("option", "windowPanDuration");
+			 ]]></codeSamples>
     </option>
     <option name="zoomAction" type="enumeration" defValue="immediate">
       <choices>
@@ -377,41 +375,40 @@ $(".selector").igZoombar({
       </choices>
       <description>Specifies when the zoom effect is applied.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igZoombar({
-            target: "#chart",
-            zoomAction: "deferred"
-        });
-
-        //Get
-        var zoomAction = $(".selector").igZoombar("option", "zoomAction");
-            ]]></codeSamples>
+				//Initialize
+				$(".selector").igZoombar({
+					target: "#chart",
+					zoomAction: "deferred"
+				});
+				//Get
+				var zoomAction = $(".selector").igZoombar("option", "zoomAction");
+			 ]]></codeSamples>
     </option>
     <option name="zoomWindowMinWidth" type="number" defValue="5">
       <description>The minimal width the zoom window can have in percentages.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igZoombar({
-            target: "#chart",
-            zoomWindowMinWidth: 10
-        });
+				//Initialize
+				$(".selector").igZoombar({
+					target: "#chart",
+					zoomWindowMinWidth: 10
+				});
 
-        //Get
-        var zoomWindowMinWidth = $(".selector").igZoombar("option", "zoomWindowMinWidth");
-            ]]></codeSamples>
+				//Get
+				var zoomWindowMinWidth = $(".selector").igZoombar("option", "zoomWindowMinWidth");
+			 ]]></codeSamples>
     </option>
     <option name="zoomWindowMoveDistance" type="number" defValue="10">
       <description>Specifies the distance (in percents) the zoom window moves when the left or right scroll bar buttons are clicked.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igZoombar({
-            target: "#chart",
-            zoomWindowMoveDistance: 20
-        });
+				//Initialize
+				$(".selector").igZoombar({
+					target: "#chart",
+					zoomWindowMoveDistance: 20
+				});
 
-        //Get
-        var zoomWindowMoveDistance = $(".selector").igZoombar("option", "zoomWindowMoveDistance");
-            ]]></codeSamples>
+				//Get
+				var zoomWindowMoveDistance = $(".selector").igZoombar("option", "zoomWindowMoveDistance");
+			 ]]></codeSamples>
     </option>
   </options>
   <events>
@@ -435,181 +432,181 @@ $(".selector").igZoombar({
     <event name="windowDragEnded" cancel="false">
       <description>Event fired when the user stops dragging the zoom window.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.zoomWindow.left to get the current zoom window left position as a fraction of the absolute width of the target<![CDATA[<br/>]]>			Use ui.zoomWindow.width to get the current zoom window width as a fraction of the absolute width of the target<![CDATA[<br/>]]>			Use ui.owner to get reference to igZoombar.</description>
       <codeSamples><![CDATA[ 
-        //Bind after initialization
-        $(document).delegate(".selector", "igzoombarwindowdragended", function (evt, ui) {
-            //Get the current zoom window left position as a fraction of the absolute width of the target
-            ui.zoomWindow.left
-            //Get the current zoom window width as a fraction of the absolute width of the target
-            ui.zoomWindow.width
-            //Get reference to igZoombar
-            ui.owner
-        });
-        
-        //Initialize
-        $(".selector").igZoombar({
-            windowDragEnded: function (evt, ui) { ... }
-        });
-            ]]></codeSamples>
+				//Bind after initialization
+				$(document).delegate(".selector", "igzoombarwindowdragended", function (evt, ui) {
+					//Get the current zoom window left position as a fraction of the absolute width of the target
+					ui.zoomWindow.left
+					//Get the current zoom window width as a fraction of the absolute width of the target
+					ui.zoomWindow.width
+					//Get reference to igZoombar
+					ui.owner
+				});
+
+				//Initialize
+				$(".selector").igZoombar({
+					windowDragEnded: function (evt, ui) { ... }
+				});
+			 ]]></codeSamples>
     </event>
     <event name="windowDragEnding" cancel="true">
       <description>Event fired when the user attemtps to stop dragging the zoom window.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.zoomWindow.left to get the current zoom window left position as a fraction of the absolute width of the target<![CDATA[<br/>]]>			Use ui.zoomWindow.width to get the current zoom window width as a fraction of the absolute width of the target<![CDATA[<br/>]]>			Use ui.owner to get reference to igZoombar.</description>
       <codeSamples><![CDATA[ 
-        //Bind after initialization
-        $(document).delegate(".selector", "igzoombarwindowdragending", function (evt, ui) {
-            //Get the current zoom window left position as a fraction of the absolute width of the target
-            ui.zoomWindow.left
-            //Get the current zoom window width as a fraction of the absolute width of the target
-            ui.zoomWindow.width
-            //Get reference to igZoombar
-            ui.owner
-        });
-        
-        //Initialize
-        $(".selector").igZoombar({
-            windowDragEnding: function (evt, ui) { ... }
-        });
-            ]]></codeSamples>
+				//Bind after initialization
+				$(document).delegate(".selector", "igzoombarwindowdragending", function (evt, ui) {
+					//Get the current zoom window left position as a fraction of the absolute width of the target
+					ui.zoomWindow.left
+					//Get the current zoom window width as a fraction of the absolute width of the target
+					ui.zoomWindow.width
+					//Get reference to igZoombar
+					ui.owner
+				});
+
+				//Initialize
+				$(".selector").igZoombar({
+					windowDragEnding: function (evt, ui) { ... }
+				});
+			 ]]></codeSamples>
     </event>
     <event name="windowDragging" cancel="true">
       <description>Event fired when the user drags the zoom window.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.zoomWindow.left to get the current zoom window left position as a fraction of the absolute width of the target<![CDATA[<br/>]]>			Use ui.zoomWindow.width to get the current zoom window width as a fraction of the absolute width of the target<![CDATA[<br/>]]>			Use ui.owner to get reference to igZoombar.</description>
       <codeSamples><![CDATA[ 
-        //Bind after initialization
-        $(document).delegate(".selector", "igzoombarwindowdragging", function (evt, ui) {
-            //Get the current zoom window left position as a fraction of the absolute width of the target
-            ui.zoomWindow.left
-            //Get the current zoom window width as a fraction of the absolute width of the target
-            ui.zoomWindow.width
-            //Get reference to igZoombar
-            ui.owner
-        });
-        
-        //Initialize
-        $(".selector").igZoombar({
-            windowDragging: function (evt, ui) { ... }
-        });
-            ]]></codeSamples>
+				//Bind after initialization
+				$(document).delegate(".selector", "igzoombarwindowdragging", function (evt, ui) {
+					//Get the current zoom window left position as a fraction of the absolute width of the target
+					ui.zoomWindow.left
+					//Get the current zoom window width as a fraction of the absolute width of the target
+					ui.zoomWindow.width
+					//Get reference to igZoombar
+					ui.owner
+				});
+
+				//Initialize
+				$(".selector").igZoombar({
+					windowDragging: function (evt, ui) { ... }
+				});
+			 ]]></codeSamples>
     </event>
     <event name="windowDragStarted" cancel="false">
       <description>Event fired when the user starts dragging the zoom window.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.zoomWindow.left to get the current zoom window left position as a fraction of the absolute width of the target<![CDATA[<br/>]]>			Use ui.zoomWindow.width to get the current zoom window width as a fraction of the absolute width of the target<![CDATA[<br/>]]>			Use ui.owner to get reference to igZoombar.</description>
       <codeSamples><![CDATA[ 
-        //Bind after initialization
-        $(document).delegate(".selector", "igzoombarwindowdragstarted", function (evt, ui) {
-            //Get the current zoom window left position as a fraction of the absolute width of the target
-            ui.zoomWindow.left
-            //Get the current zoom window width as a fraction of the absolute width of the target
-            ui.zoomWindow.width
-            //Get reference to igZoombar
-            ui.owner
-        });
-        
-        //Initialize
-        $(".selector").igZoombar({
-            windowDragStarted: function (evt, ui) { ... }
-        });
-            ]]></codeSamples>
+				//Bind after initialization
+				$(document).delegate(".selector", "igzoombarwindowdragstarted", function (evt, ui) {
+					//Get the current zoom window left position as a fraction of the absolute width of the target
+					ui.zoomWindow.left
+					//Get the current zoom window width as a fraction of the absolute width of the target
+					ui.zoomWindow.width
+					//Get reference to igZoombar
+					ui.owner
+				});
+
+				//Initialize
+				$(".selector").igZoombar({
+					windowDragStarted: function (evt, ui) { ... }
+				});
+			 ]]></codeSamples>
     </event>
     <event name="windowDragStarting" cancel="true">
       <description>Event fired when the user attempts to drag the zoom window.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.zoomWindow.left to get the current zoom window left position as a fraction of the absolute width of the target<![CDATA[<br/>]]>			Use ui.zoomWindow.width to get the current zoom window width as a fraction of the absolute width of the target<![CDATA[<br/>]]>			Use ui.owner to get reference to igZoombar.</description>
       <codeSamples><![CDATA[ 
-        //Bind after initialization
-        $(document).delegate(".selector", "igzoombarwindowdragstarting", function (evt, ui) {
-            //Get the current zoom window left position as a fraction of the absolute width of the target
-            ui.zoomWindow.left
-            //Get the current zoom window width as a fraction of the absolute width of the target
-            ui.zoomWindow.width
-            //Get reference to igZoombar
-            ui.owner
-        });
-        
-        //Initialize
-        $(".selector").igZoombar({
-            windowDragStarting: function (evt, ui) { ... }
-        });
-            ]]></codeSamples>
+				//Bind after initialization
+				$(document).delegate(".selector", "igzoombarwindowdragstarting", function (evt, ui) {
+					//Get the current zoom window left position as a fraction of the absolute width of the target
+					ui.zoomWindow.left
+					//Get the current zoom window width as a fraction of the absolute width of the target
+					ui.zoomWindow.width
+					//Get reference to igZoombar
+					ui.owner
+				});
+
+				//Initialize
+				$(".selector").igZoombar({
+					windowDragStarting: function (evt, ui) { ... }
+				});
+			 ]]></codeSamples>
     </event>
     <event name="windowResized" cancel="false">
       <description>Event fired after the user resizes the zoom window with the window"s handles.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.zoomWindow.left to get the current zoom window left position as a fraction of the absolute width of the target<![CDATA[<br/>]]>			Use ui.zoomWindow.width to get the current zoom window width as a fraction of the absolute width of the target<![CDATA[<br/>]]>			Use ui.owner to get reference to igZoombar.</description>
       <codeSamples><![CDATA[ 
-        //Bind after initialization
-        $(document).delegate(".selector", "igzoombarwindowresized", function (evt, ui) {
-            //Get the current zoom window left position as a fraction of the absolute width of the target
-            ui.zoomWindow.left
-            //Get the current zoom window width as a fraction of the absolute width of the target
-            ui.zoomWindow.width
-            //Get reference to igZoombar
-            ui.owner
-        });
-        
-        //Initialize
-        $(".selector").igZoombar({
-            windowResized: function (evt, ui) { ... }
-        });
-            ]]></codeSamples>
+				//Bind after initialization
+				$(document).delegate(".selector", "igzoombarwindowresized", function (evt, ui) {
+					//Get the current zoom window left position as a fraction of the absolute width of the target
+					ui.zoomWindow.left
+					//Get the current zoom window width as a fraction of the absolute width of the target
+					ui.zoomWindow.width
+					//Get reference to igZoombar
+					ui.owner
+				});
+
+				//Initialize
+				$(".selector").igZoombar({
+					windowResized: function (evt, ui) { ... }
+				});
+			 ]]></codeSamples>
     </event>
     <event name="windowResizing" cancel="true">
       <description>Event fired when the user resizes the zoom window with the window"s handles.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.zoomWindow.left to get the current zoom window left position as a fraction of the absolute width of the target<![CDATA[<br/>]]>			Use ui.zoomWindow.width to get the current zoom window width as a fraction of the absolute width of the target<![CDATA[<br/>]]>			Use ui.owner to get reference to igZoombar.</description>
       <codeSamples><![CDATA[ 
-        //Bind after initialization
-        $(document).delegate(".selector", "igzoombarwindowresizing", function (evt, ui) {
-            //Get the current zoom window left position as a fraction of the absolute width of the target
-            ui.zoomWindow.left
-            //Get the current zoom window width as a fraction of the absolute width of the target
-            ui.zoomWindow.width
-            //Get reference to igZoombar
-            ui.owner
-        });
-        
-        //Initialize
-        $(".selector").igZoombar({
-            windowResizing: function (evt, ui) { ... }
-        });
-            ]]></codeSamples>
+				//Bind after initialization
+				$(document).delegate(".selector", "igzoombarwindowresizing", function (evt, ui) {
+					//Get the current zoom window left position as a fraction of the absolute width of the target
+					ui.zoomWindow.left
+					//Get the current zoom window width as a fraction of the absolute width of the target
+					ui.zoomWindow.width
+					//Get reference to igZoombar
+					ui.owner
+				});
+
+				//Initialize
+				$(".selector").igZoombar({
+					windowResizing: function (evt, ui) { ... }
+				});
+			 ]]></codeSamples>
     </event>
     <event name="zoomChanged" cancel="false">
       <description>Event fired after a zoom action is applied.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.previousZoom.left to get the previous zoom window left position as a fraction of the absolute width of the target<![CDATA[<br/>]]>			Use ui.previousZoom.width to get the previous zoom window width as a fraction of the absolute width of the target<![CDATA[<br/>]]>			Use ui.newZoom.left to get the new zoom window left position as a fraction of the absolute width of the target<![CDATA[<br/>]]>			Use ui.newZoom.width to get the new zoom window width as a fraction of the absolute width of the target<![CDATA[<br/>]]>			Use ui.owner to get reference to igZoombar.</description>
       <codeSamples><![CDATA[ 
-        //Bind after initialization
-        $(document).delegate(".selector", "igzoombarzoomchanged", function (evt, ui) {
-            //Get the previous zoom window left position as a fraction of the absolute width of the target
-            ui.previousZoom.left
-            //Get the previous zoom window width as a fraction of the absolute width of the target
-            ui.previousZoom.width
-            //Get the new zoom window left position as a fraction of the absolute width of the target
-            ui.newZoom.left
-            //Get the new zoom window width as a fraction of the absolute width of the target
-            ui.newZoom.width
-            //Get reference to igZoombar
-            ui.owner
-        });
-        
-        //Initialize
-        $(".selector").igZoombar({
-            zoomChanged: function (evt, ui) { ... }
-        });
-            ]]></codeSamples>
+				//Bind after initialization
+				$(document).delegate(".selector", "igzoombarzoomchanged", function (evt, ui) {
+					//Get the previous zoom window left position as a fraction of the absolute width of the target
+					ui.previousZoom.left
+					//Get the previous zoom window width as a fraction of the absolute width of the target
+					ui.previousZoom.width
+					//Get the new zoom window left position as a fraction of the absolute width of the target
+					ui.newZoom.left
+					//Get the new zoom window width as a fraction of the absolute width of the target
+					ui.newZoom.width
+					//Get reference to igZoombar
+					ui.owner
+				});
+
+				//Initialize
+				$(".selector").igZoombar({
+					zoomChanged: function (evt, ui) { ... }
+				});
+			 ]]></codeSamples>
     </event>
     <event name="zoomChanging" cancel="true">
       <description>Event fired before a zoom action is applied<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.previousZoom.left to get the previous zoom window left position as a fraction of the absolute width of the target<![CDATA[<br/>]]>			Use ui.previousZoom.width to get the previous zoom window width as a fraction of the absolute width of the target<![CDATA[<br/>]]>			Use ui.newZoom.left to get the new zoom window left position as a fraction of the absolute width of the target<![CDATA[<br/>]]>			Use ui.newZoom.width to get the new zoom window width as a fraction of the absolute width of the target<![CDATA[<br/>]]>			Use ui.owner to get reference to igZoombar.</description>
       <codeSamples><![CDATA[ 
-        //Bind after initialization
-        $(document).delegate(".selector", "igzoombarzoomchanging", function (evt, ui) {
-            //Get the previous zoom window left position as a fraction of the absolute width of the target
-            ui.previousZoom.left
-            //Get the previous zoom window width as a fraction of the absolute width of the target
-            ui.previousZoom.width
-            //Get the new zoom window left position as a fraction of the absolute width of the target
-            ui.newZoom.left
-            //Get the new zoom window width as a fraction of the absolute width of the target
-            ui.newZoom.width
-            //Get reference to igZoombar
-            ui.owner
-        });
-        
-        //Initialize
-        $(".selector").igZoombar({
-            zoomChanging: function (evt, ui) { ... }
-        });
-            ]]></codeSamples>
+				//Bind after initialization
+				$(document).delegate(".selector", "igzoombarzoomchanging", function (evt, ui) {
+					//Get the previous zoom window left position as a fraction of the absolute width of the target
+					ui.previousZoom.left
+					//Get the previous zoom window width as a fraction of the absolute width of the target
+					ui.previousZoom.width
+					//Get the new zoom window left position as a fraction of the absolute width of the target
+					ui.newZoom.left
+					//Get the new zoom window width as a fraction of the absolute width of the target
+					ui.newZoom.width
+					//Get reference to igZoombar
+					ui.owner
+				});
+
+				//Initialize
+				$(".selector").igZoombar({
+					zoomChanging: function (evt, ui) { ... }
+				});
+			 ]]></codeSamples>
     </event>
   </events>
   <classes>
@@ -633,44 +630,44 @@ $(".selector").igZoombar({
     <method name="clone">
       <description>Returns the element the clone widget is initialized on.</description>
       <codeSamples><![CDATA[ 
-            var clone = $(".selector").igZoombar("clone");
-            ]]></codeSamples>
-      <returns returnType="domelement">				.</returns>
+				var clone = $(".selector").igZoombar("clone");
+			 ]]></codeSamples>
+      <returns returnType="domelement">.</returns>
     </method>
     <method name="container">
       <description>Returns the DIV that is the topmost container of the zoombar widget.</description>
       <codeSamples><![CDATA[ 
-            var container = $(".selector").igZoombar("container");
-            ]]></codeSamples>
-      <returns returnType="domelement">				.</returns>
+				var container = $(".selector").igZoombar("container");
+			 ]]></codeSamples>
+      <returns returnType="domelement">.</returns>
     </method>
     <method name="destroy">
       <description>Destroys the Zoombar widget.</description>
       <codeSamples><![CDATA[ 
-            $(".selector").igZoombar("destroy");
-            ]]></codeSamples>
+				$(".selector").igZoombar("destroy");
+			 ]]></codeSamples>
     </method>
     <method name="id">
       <description>Returns the ID of the element the zoombar is initialized on.</description>
       <codeSamples><![CDATA[ 
-            var id = $(".selector").igZoombar("id");
-            ]]></codeSamples>
-      <returns returnType="string">				.</returns>
+				var id = $(".selector").igZoombar("id");
+			 ]]></codeSamples>
+      <returns returnType="string">.</returns>
     </method>
     <method name="widget">
       <description>Returns the main zoombar element.</description>
       <codeSamples><![CDATA[ 
-            var widget = $(".selector").igZoombar("widget");
-            ]]></codeSamples>
+				var widget = $(".selector").igZoombar("widget");
+			 ]]></codeSamples>
     </method>
     <method name="zoom">
       <description>Gets or sets the current zoom window.</description>
       <codeSamples><![CDATA[ 
-            $("#zoombar").igZoombar("zoom", 0, 10);
-            ]]></codeSamples>
+				$("#zoombar").igZoombar("zoom", 0, 10);
+			 ]]></codeSamples>
       <param name="left" type="number" optional="true">				The left parameter of the new zoom window in percentages.</param>
       <param name="width" type="number" optional="true">				The width parameter of the new zoom window in percentages.</param>
-      <returns returnType="object">				.</returns>
+      <returns returnType="object">.</returns>
     </method>
   </methods>
 </widget>

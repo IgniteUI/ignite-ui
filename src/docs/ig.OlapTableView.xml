@@ -66,7 +66,7 @@
     </relatedTopics>
   </overview>
   <dependencies>
-    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>jquery-1.9.1.js</dependency>
     <dependency>infragistics.util.js</dependency>
   </dependencies>
   <options>
@@ -124,7 +124,7 @@
       <returns returnType="array">An array of level sort direction items, which are applied to the sorted $.ig.OlapTableView result.</returns>
     </method>
     <method name="appliedSortDirectionsMap">
-      <description>Returns a javascript object, which maps the applied level sort directions to the axis name, hierarchy index in the axis and the level depth.<![CDATA[<br/>]]>It is used internally to determine, which $.ig.OlapTableViewHeaderCell needs to display a sorting indicator in the user interface.</description>
+      <description>Returns a javascript object, which maps the applied level sort directions to the axis name, hierarchy index in the axis and the level depth. <![CDATA[<br/>]]>            It is used internally to determine, which $.ig.OlapTableViewHeaderCell needs to display a sorting indicator in the user interface.</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <returns returnType="object">An object, which maps the applied sort.</returns>
     </method>
@@ -134,17 +134,17 @@
       <returns returnType="array">An array of objects of type $.ig.OlapTableViewHeaderCell.</returns>
     </method>
     <method name="columnSortDirections">
-      <description>Gets or sets the column sort direction items, which will be applied when the $.ig.OlapTableView is initialized.<![CDATA[<br/>]]>- tupleIndex (number): specifies the index of the tuple, which corresponds to a column in the column axis.<![CDATA[<br/>]]>- sortDirection (string: ascending|descending): indicates the sort direction for the column. The allowed values are 'ascending' (default) and 'descending'.<![CDATA[<br/>]]>- comparer (function): an optional function, which will be used to compare the cells from the column. The function should return a number:<![CDATA[<br/>]]>1. If Cell1 &amp;lt;  Cell2, return a value lower than 0.<![CDATA[<br/>]]>2. If Cell1 == Cell2, return 0.<![CDATA[<br/>]]>3. If Cell1 &amp;gt; Cell2, return a value greater than 0.<![CDATA[<br/>]]>.</description>
+      <description>Gets or sets the column sort direction items, which will be applied when the $.ig.OlapTableView is initialized.<![CDATA[<br/>]]>            - tupleIndex (number): specifies the index of the tuple, which corresponds to a column in the column axis.<![CDATA[<br/>]]>            - sortDirection (string: ascending|descending): indicates the sort direction for the column. The allowed values are 'ascending' (default) and 'descending'.<![CDATA[<br/>]]>            - comparer (function): an optional function, which will be used to compare the cells from the column. The function should return a number:<![CDATA[<br/>]]>            1. If Cell1 &amp;lt;  Cell2, return a value lower than 0.<![CDATA[<br/>]]>            2. If Cell1 == Cell2, return 0.<![CDATA[<br/>]]>            3. If Cell1 &amp;gt; Cell2, return a value greater than 0.</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <param name="columnSortDirections" type="array" optional="true">An array of objects, which have the following properties:.</param>
       <returns returnType="array">An array of objects, which hold information for the column sort directions that will be applied when the $.ig.OlapTableView is initialized.</returns>
     </method>
     <method name="initialize">
-      <description>Initializes the table view object as its rowHeaders, columnHeaders and resultCells are created for the result object the table view is related to.<![CDATA[<br/>]]>Applies the items from the columnSortDirections and levelDortDirections to produce the sorted result.</description>
+      <description>Initializes the table view object as its rowHeaders, columnHeaders and resultCells are created for the result object the table view is related to. <![CDATA[<br/>]]>            Applies the items from the columnSortDirections and levelDortDirections to produce the sorted result.</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
     <method name="levelSortDirections">
-      <description>Gets or sets the level sort direction items, which will be applied when the $.ig.OlapTableView is<![CDATA[<br/>]]>- levelUniqueName (string): the name of the level to be sorted.<![CDATA[<br/>]]>- sortDirection (string: ascending|descending): indicates the sort direction for the level. The allowed values are 'ascending' (default) and 'descending'.<![CDATA[<br/>]]>- sortBehavior (string:alphabetical|system): indicates the type of sorting to be applied. The allowed values are 'alphabetical' (default) and 'system'.</description>
+      <description>Gets or sets the level sort direction items, which will be applied when the $.ig.OlapTableView is <![CDATA[<br/>]]>            - levelUniqueName (string): the name of the level to be sorted.<![CDATA[<br/>]]>            - sortDirection (string: ascending|descending): indicates the sort direction for the level. The allowed values are 'ascending' (default) and 'descending'.<![CDATA[<br/>]]>            - sortBehavior (string:alphabetical|system): indicates the type of sorting to be applied. The allowed values are 'alphabetical' (default) and 'system'.</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <param name="levelSortDirections" type="array" optional="true">An array of objects, which have the following properties:.</param>
       <returns returnType="array">An array of objects, which hold information for the level sort directions that will be applied when the $.ig.OlapTableView is initialized.</returns>

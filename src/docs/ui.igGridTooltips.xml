@@ -82,7 +82,7 @@
     </relatedTopics>
   </overview>
   <dependencies>
-    <dependency>jquery-1.4.3.js</dependency>
+    <dependency>jquery-1.9.1.js</dependency>
     <dependency>jquery.ui.core.js</dependency>
     <dependency>jquery.ui.widget.js</dependency>
     <dependency>infragistics.ui.popover.js</dependency>
@@ -92,179 +92,179 @@
     <option name="columnSettings" type="object" elementType="object" defValue="[]">
       <description>A list of custom column settings that specify custom tooltip settings for a specific column (whether tooltips are enabled / disabled).</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name: "Tooltips",
-                    columnSettings: [
-                        { columnKey: "Name", allowTooltips: true },
-						{ columnKey: "BoxArt", allowTooltips: false }
-                    ]
-                }
-            ]
-        });
-        
-        //Get
-        var arrayOfColumnSettings = $(".selector").igGridTooltips("option", "columnSettings");
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "Tooltips",
+							columnSettings: [
+								{ columnKey: "Name", allowTooltips: true },
+									{ columnKey: "BoxArt", allowTooltips: false }
+							]
+						}
+					]
+				});
+
+				//Get
+				var arrayOfColumnSettings = $(".selector").igGridTooltips("option", "columnSettings");
+			 ]]></codeSamples>
       <children>
         <option name="allowTooltips" type="bool" defValue="true">
           <description>Enables / disables tooltips on the specified column. By default tooltips are displayed for each column. Note: This option is mandatory.</description>
           <codeSamples><![CDATA[ 
-          	//Initialize
-			$(".selector").igGrid({
-				features: [
-					{
-						name: "Tooltips",
-						columnSettings: [
-							{ columnKey: "Name", allowTooltips: true },
-						]
-					}
-				]
-			});	
-			//Get
-				var tooltipsSettings = $(".selector").igGridTooltips("option", "columnSettings");
-				var allowTooltipFirstColumn = tooltipsSettings[0].allowResizing;
-				
-			//Set
-				//get the array of column settings
-				var tooltipsSettings = $(".selector").igGridTooltips("option", "columnSettings");	
-				//set new value for the first column
-				tooltipsSettings[0].allowTooltips = false;
-				$(".selector").igGridTooltips("option", "columnSettings", tooltipsSettings);
-          
-          ]]></codeSamples>
+						//Initialize
+						$(".selector").igGrid({
+							features: [
+								{
+									name: "Tooltips",
+									columnSettings: [
+										{ columnKey: "Name", allowTooltips: true },
+									]
+								}
+							]
+						});
+
+						//Get
+						var tooltipsSettings = $(".selector").igGridTooltips("option", "columnSettings");
+						var allowTooltipFirstColumn = tooltipsSettings[0].allowResizing;
+
+						//Set
+						//get the array of column settings
+						var tooltipsSettings = $(".selector").igGridTooltips("option", "columnSettings");
+						//set new value for the first column
+						tooltipsSettings[0].allowTooltips = false;
+						$(".selector").igGridTooltips("option", "columnSettings", tooltipsSettings);
+					 ]]></codeSamples>
         </option>
         <option name="columnIndex" type="number" defValue="-1">
           <description>Either key or index must be set in every column setting.</description>
           <codeSamples><![CDATA[ 
-            //Initialize
-			$(".selector").igGrid({
-				features: [
-					{
-						name: "Tooltips",
-						columnSettings: [
-							{ columnIndex: 0, allowTooltips: true },
-						]
-					}
-				]
-			});	 
-          ]]></codeSamples>
+						//Initialize
+						$(".selector").igGrid({
+							features: [
+								{
+									name: "Tooltips",
+									columnSettings: [
+										{ columnIndex: 0, allowTooltips: true },
+									]
+								}
+							]
+						});
+					 ]]></codeSamples>
         </option>
         <option name="columnKey" type="string" defValue="null">
           <description>Either key or index must be set in every column setting.</description>
-          <codeSamples><![CDATA[             
-            //Initialize
-			$(".selector").igGrid({
-				features: [
-					{
-						name: "Tooltips",
-						columnSettings: [
-							{ columnKey: "Name", allowTooltips: true },
-						]
-					}
-				]
-			});	  
-           ]]></codeSamples>
+          <codeSamples><![CDATA[ 
+						//Initialize
+						$(".selector").igGrid({
+							features: [
+								{
+									name: "Tooltips",
+									columnSettings: [
+										{ columnKey: "Name", allowTooltips: true },
+									]
+								}
+							]
+						});
+					 ]]></codeSamples>
         </option>
         <option name="maxWidth" type="number" defValue="null">
           <description>Specifies the maximum width (in pixels) of the tooltip when shown for the specified column. If unset the width of the column will be used instead.</description>
           <codeSamples><![CDATA[ 
-            //Initialize
-			      $(".selector").igGrid({
-				      features: [
-					      {
-						      name: "Tooltips",
-						      columnSettings: [
-							      { columnKey: "Name", maxWidth: 200 }
-						      ]
-					      }
-				      ]
-			      });
-          ]]></codeSamples>
+						//Initialize
+						$(".selector").igGrid({
+							features: [
+								{
+									name: "Tooltips",
+									columnSettings: [
+										{ columnKey: "Name", maxWidth: 200 }
+									]
+								}
+							]
+						});
+					 ]]></codeSamples>
         </option>
       </children>
     </option>
     <option name="cursorLeftOffset" type="number" defValue="10">
       <description>Sets the left position of the tooltip relative to the mouse cursor.</description>
       <codeSamples><![CDATA[ 
-            //Initialize
-            $(".selector").igGrid({
-                features: [
-                    {
-                        name: "Tooltips",
-                        cursorLeftOffset: 30
-                    }
-                ]
-            });
-        
-            //Get
-            var accessibility = $(".selector").igGridTooltips("option", "cursorLeftOffset");
-        
-            //Set
-            $(".selector").igGridTooltips("option", "cursorLeftOffset", 30);
-          ]]></codeSamples>
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "Tooltips",
+							cursorLeftOffset: 30
+						}
+					]
+				});
+
+				//Get
+				var accessibility = $(".selector").igGridTooltips("option", "cursorLeftOffset");
+
+				//Set
+				$(".selector").igGridTooltips("option", "cursorLeftOffset", 30);
+			 ]]></codeSamples>
     </option>
     <option name="cursorTopOffset" type="number" defValue="15">
       <description>Sets the top position of the tooltip relative to the mouse cursor.</description>
       <codeSamples><![CDATA[ 
-            //Initialize
-            $(".selector").igGrid({
-                features: [
-                    {
-                        name: "Tooltips",
-                        cursorTopOffset: 50
-                    }
-                ]
-            });
-        
-            //Get
-            var accessibility = $(".selector").igGridTooltips("option", "cursorTopOffset");
-        
-            //Set
-            $(".selector").igGridTooltips("option", "cursorTopOffset", 50);
-          ]]></codeSamples>
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "Tooltips",
+							cursorTopOffset: 50
+						}
+					]
+				});
+
+				//Get
+				var accessibility = $(".selector").igGridTooltips("option", "cursorTopOffset");
+
+				//Set
+				$(".selector").igGridTooltips("option", "cursorTopOffset", 50);
+			 ]]></codeSamples>
     </option>
     <option name="fadeTimespan" type="number" defValue="150">
       <description>Sets the time tooltip fades in and out when showing/hiding.</description>
       <codeSamples><![CDATA[ 
-            //Initialize
-            $(".selector").igGrid({
-                features: [
-                    {
-                        name: "Tooltips",
-                        fadeTimespan: 300
-                    }
-                ]
-            });
-        
-            //Get
-            var accessibility = $(".selector").igGridTooltips("option", "fadeTimespan");
-        
-            //Set
-            $(".selector").igGridTooltips("option", "fadeTimespan", 300);
-          ]]></codeSamples>
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "Tooltips",
+							fadeTimespan: 300
+						}
+					]
+				});
+
+				//Get
+				var accessibility = $(".selector").igGridTooltips("option", "fadeTimespan");
+
+				//Set
+				$(".selector").igGridTooltips("option", "fadeTimespan", 300);
+			 ]]></codeSamples>
     </option>
     <option name="hideDelay" type="number" defValue="300">
       <description>Type="integer" The time in milliseconds after which tooltip hides when mouse<![CDATA[<br/>]]>			cursor gets outside of the cell.</description>
       <codeSamples><![CDATA[ 
-            //Initialize
-            $(".selector").igGrid({
-                features: [
-                    {
-                        name: "Tooltips",
-                        hideDelay: 1000
-                    }
-                ]
-            });
-        
-            //Get
-            var accessibility = $(".selector").igGridTooltips("option", "hideDelay");
-        
-            //Set
-            $(".selector").igGridTooltips("option", "hideDelay", 1000);
-          ]]></codeSamples>
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "Tooltips",
+							hideDelay: 1000
+						}
+					]
+				});
+
+				//Get
+				var accessibility = $(".selector").igGridTooltips("option", "hideDelay");
+
+				//Set
+				$(".selector").igGridTooltips("option", "hideDelay", 1000);
+			 ]]></codeSamples>
     </option>
     <option name="inherit" type="bool" defValue="false">
       <description>Enables/disables feature inheritance for the child layouts. NOTE: It only applies for igHierarchicalGrid.</description>
@@ -273,22 +273,22 @@
     <option name="showDelay" type="number" defValue="500">
       <description>The time in milliseconds after which tooltip will show when<![CDATA[<br/>]]>			mouse cursor is hovered over a cell.</description>
       <codeSamples><![CDATA[ 
-            //Initialize
-            $(".selector").igGrid({
-                features: [
-                    {
-                        name: "Tooltips",
-                        showDelay: 2000
-                    }
-                ]
-            });
-        
-            //Get
-            var accessibility = $(".selector").igGridTooltips("option", "showDelay");
-        
-            //Set
-            $(".selector").igGridTooltips("option", "showDelay", 2000);
-          ]]></codeSamples>
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "Tooltips",
+							showDelay: 2000
+						}
+					]
+				});
+
+				//Get
+				var accessibility = $(".selector").igGridTooltips("option", "showDelay");
+
+				//Set
+				$(".selector").igGridTooltips("option", "showDelay", 2000);
+			 ]]></codeSamples>
     </option>
     <option name="style" type="enumeration" defValue="tooltip">
       <choices>
@@ -300,23 +300,21 @@
         </choice>
       </choices>
       <description>controls the tooltip's style.</description>
-      <codeSamples><![CDATA[             
-            //Initialize
-            $(".selector").igGrid({
-                features: [
-                    {
-                        name: "Tooltips",
-                        style: "popover"
-                    }
-                ]
-            });
-        
-            //Get
-            var style = $(".selector").igGridTooltips("option", "style");
-        
-            //Set
-            $(".selector").igGridTooltips("option", "style", "popover"); 
-            ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "Tooltips",
+							style: "popover"
+						}
+					]
+				});
+				//Get
+				var style = $(".selector").igGridTooltips("option", "style");
+				//Set
+				$(".selector").igGridTooltips("option", "style", "popover");
+			 ]]></codeSamples>
     </option>
     <option name="visibility" type="enumeration" defValue="overflow">
       <choices>
@@ -332,188 +330,186 @@
       </choices>
       <description>determines the tooltip visibility option.</description>
       <codeSamples><![CDATA[ 
-            //Initialize
-            $(".selector").igGrid({
-                features: [
-                    {
-                        name: "Tooltips",
-                        visibility: "always"
-                    }
-                ]
-            });
-        
-            //Get
-            var accessibility = $(".selector").igGridTooltips("option", "visibility");
-        
-            //Set
-            $(".selector").igGridTooltips("option", "visibility", "always");
-          ]]></codeSamples>
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "Tooltips",
+							visibility: "always"
+						}
+					]
+				});
+				//Get
+				var accessibility = $(".selector").igGridTooltips("option", "visibility");
+				//Set
+				$(".selector").igGridTooltips("option", "visibility", "always");
+			 ]]></codeSamples>
     </option>
   </options>
   <events>
     <event name="tooltipHidden" cancel="false">
       <description>Event fired after a tooltip is hidden<![CDATA[<br/>]]>			use args.owner to get a reference to the widget<![CDATA[<br/>]]>			use args.tooltip to get the string displayed in the tooltip<![CDATA[<br/>]]>			use args.value to get the value of the cell the tooltip was displayed for<![CDATA[<br/>]]>			use args.element to get a reference to the cell the tooltip was displayed for<![CDATA[<br/>]]>			use args.index to get the row index of the cell the tooltip was displayed for<![CDATA[<br/>]]>			use args.columnKey to get the column key of the cell the tooltip was displayed for<![CDATA[<br/>]]>			use args.columnIndex to get the column index of the cell the tooltip was displayed for.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name: "Tooltips",
-                    tooltipHidden : function(evt, args) {...}
-                }
-            ]
-		});
-        
-        //Bind after initialization
-		 $(document).delegate(".selector", "iggridtooltipstooltiphidden", function (evt, args) {
-			//return the triggered event
-            evt;
-            
-            // get a reference to the widget			
-            args.owner;
-                     
-            // get the string displayed in the tooltip
-            args.tooltip;
-			
-			// get the value of the cell the tooltip was displayed for
-			args.value; 
-			
-			// get a reference to the cell the tooltip was displayed for
-			args.element; 
-			
-			// get the row index of the cell the tooltip was displayed for
-			args.index; 
- 
-			// get the column key of the cell the tooltip was displayed for
-			args.columnKey;
- 
-			// get the column index of the cell the tooltip was displayed for
-			args.columnIndex;		 
-		 } );
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name: "Tooltips",
+							tooltipHidden : function(evt, args) {...}
+						}
+					]
+				});
+
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridtooltipstooltiphidden", function (evt, args) {
+					//return the triggered event
+					evt;
+
+					// get a reference to the widget
+					args.owner;
+
+					// get the string displayed in the tooltip
+					args.tooltip;
+
+					// get the value of the cell the tooltip was displayed for
+					args.value;
+
+					// get a reference to the cell the tooltip was displayed for
+					args.element;
+
+					// get the row index of the cell the tooltip was displayed for
+					args.index;
+
+					// get the column key of the cell the tooltip was displayed for
+					args.columnKey;
+
+					// get the column index of the cell the tooltip was displayed for
+					args.columnIndex;
+				} );
+			 ]]></codeSamples>
     </event>
     <event name="tooltipHiding" cancel="true">
       <description>Event fired when the mouse has left an element and the tooltip is about to hide<![CDATA[<br/>]]>			use args.owner to get a reference to the widget<![CDATA[<br/>]]>			use args.tooltip to get the string displayed in the tooltip<![CDATA[<br/>]]>			use args.value to get the value of the cell the tooltip is displayed for<![CDATA[<br/>]]>			use args.element to get a reference to the cell the tooltip is displayed for<![CDATA[<br/>]]>			use args.index to get the row index of the cell the tooltip is displayed for<![CDATA[<br/>]]>			use args.columnKey to get the column key of the cell the tooltip is displayed for<![CDATA[<br/>]]>			use args.columnIndex to get the column index of the cell the tooltip is displayed for.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name: "Tooltips",
-                    tooltipHiding : function(evt, args) {...}
-                }
-            ]
-		});
-        
-       //Bind after initialization
-		 $(document).delegate(".selector", "iggridtooltipstooltiphidding", function (evt, args) {
-			//return the triggered event
-            evt;
-            
-            // get a reference to the widget			
-            args.owner;
-            
-            // get the string displayed in the tooltip
-            args.tooltip;
-			
-			// get the value of the cell the tooltip was displayed for
-			args.value; 
-			
-			// get a reference to the cell the tooltip was displayed for
-			args.element; 
-			
-			// get the row index of the cell the tooltip was displayed for
-			args.index; 
- 
-			// get the column key of the cell the tooltip was displayed for
-			args.columnKey;
- 
-			// get the column index of the cell the tooltip was displayed for
-			args.columnIndex;
-		 } );
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name: "Tooltips",
+							tooltipHiding : function(evt, args) {...}
+						}
+					]
+				});
+
+       /		/Bind after initialization
+				$(document).delegate(".selector", "iggridtooltipstooltiphidding", function (evt, args) {
+					//return the triggered event
+					evt;
+
+					// get a reference to the widget
+					args.owner;
+
+					// get the string displayed in the tooltip
+					args.tooltip;
+
+					// get the value of the cell the tooltip was displayed for
+					args.value;
+
+					// get a reference to the cell the tooltip was displayed for
+					args.element;
+
+					// get the row index of the cell the tooltip was displayed for
+					args.index;
+
+					// get the column key of the cell the tooltip was displayed for
+					args.columnKey;
+
+					// get the column index of the cell the tooltip was displayed for
+					args.columnIndex;
+				} );
+			 ]]></codeSamples>
     </event>
     <event name="tooltipShowing" cancel="true">
       <description>Event fired when the mouse has hovered on an element long enough to display a tooltip<![CDATA[<br/>]]>			use args.owner to get a reference to the widget<![CDATA[<br/>]]>			use args.tooltip to get or set the string to be displayed<![CDATA[<br/>]]>			use args.value to get the value of the cell the tooltip is displayed for<![CDATA[<br/>]]>			use args.element to get a reference to the cell the tooltip is displayed for<![CDATA[<br/>]]>			use args.index to get the row index of the cell the tooltip is displayed for<![CDATA[<br/>]]>			use args.columnKey to get the column key of the cell the tooltip is displayed for<![CDATA[<br/>]]>			use args.columnIndex to get the column index of the cell the tooltip is displayed for.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name: "Tooltips",
-                    tooltipShowing : function(evt, args) {...}
-                }
-            ]
-		});
-        
-       //Bind after initialization
-		 $(document).delegate(".selector", "iggridtooltipstooltipshowing", function (evt, args) {
-		 	//return the triggered event
-            evt;
-            
-            // get a reference to the widget			
-            args.owner;
-            
-            // get the string displayed in the tooltip
-            args.tooltip;
-			
-			// get the value of the cell the tooltip was displayed for
-			args.value; 
-			
-			// get a reference to the cell the tooltip was displayed for
-			args.element; 
-			
-			// get the row index of the cell the tooltip was displayed for
-			args.index; 
- 
-			// get the column key of the cell the tooltip was displayed for
-			args.columnKey;
- 
-			// get the column index of the cell the tooltip was displayed for
-			args.columnIndex;
-		 } ); 
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name: "Tooltips",
+							tooltipShowing : function(evt, args) {...}
+						}
+					]
+				});
+
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridtooltipstooltipshowing", function (evt, args) {
+					//return the triggered event
+					evt;
+
+					// get a reference to the widget
+					args.owner;
+
+					// get the string displayed in the tooltip
+					args.tooltip;
+
+					// get the value of the cell the tooltip was displayed for
+					args.value;
+
+					// get a reference to the cell the tooltip was displayed for
+					args.element;
+
+					// get the row index of the cell the tooltip was displayed for
+					args.index;
+
+					// get the column key of the cell the tooltip was displayed for
+					args.columnKey;
+
+					// get the column index of the cell the tooltip was displayed for
+					args.columnIndex;
+				} );
+			 ]]></codeSamples>
     </event>
     <event name="tooltipShown" cancel="false">
       <description>Event fired after a tooltip is shown<![CDATA[<br/>]]>			use args.owner to get a reference to the widget<![CDATA[<br/>]]>			use args.tooltip to get the string displayed in the tooltip<![CDATA[<br/>]]>			use args.value to get the value of the cell the tooltip is displayed for<![CDATA[<br/>]]>			use args.element to get a reference to the cell the tooltip is displayed for<![CDATA[<br/>]]>			use args.index to get the row index of the cell the tooltip is displayed for<![CDATA[<br/>]]>			use args.columnKey to get the column key of the cell the tooltip is displayed for<![CDATA[<br/>]]>			use args.columnIndex to get the column index of the cell the tooltip is displayed for.</description>
-      <codeSamples><![CDATA[
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name: "Tooltips",
-                    tooltipShown : function(evt, args) {...}
-                }
-            ]
-		});
-        
-        //Bind after initialization
-		 $(document).delegate(".selector", "iggridtooltipstooltipshown", function (evt, args) {
-		 	//return the triggered event
-            evt;
-            
-            // get a reference to the widget			
-            args.owner;
-            
-            // get the string displayed in the tooltip
-            args.tooltip;
-			
-			// get the value of the cell the tooltip was displayed for
-			args.value; 
-			
-			// get a reference to the cell the tooltip was displayed for
-			args.element; 
-			
-			// get the row index of the cell the tooltip was displayed for
-			args.index; 
- 
-			// get the column key of the cell the tooltip was displayed for
-			args.columnKey;
- 
-			// get the column index of the cell the tooltip was displayed for
-			args.columnIndex;
-		 } ); 
-      ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name: "Tooltips",
+							tooltipShown : function(evt, args) {...}
+						}
+					]
+				});
+
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridtooltipstooltipshown", function (evt, args) {
+					//return the triggered event
+					evt;
+
+					// get a reference to the widget
+					args.owner;
+
+					// get the string displayed in the tooltip
+					args.tooltip;
+
+					// get the value of the cell the tooltip was displayed for
+					args.value;
+
+					// get a reference to the cell the tooltip was displayed for
+					args.element;
+
+					// get the row index of the cell the tooltip was displayed for
+					args.index;
+
+					// get the column key of the cell the tooltip was displayed for
+					args.columnKey;
+
+					// get the column index of the cell the tooltip was displayed for
+					args.columnIndex;
+				} );
+			 ]]></codeSamples>
     </event>
   </events>
   <classes>
@@ -524,15 +520,15 @@
     <method name="destroy">
       <description>Destroys the tooltip widget.</description>
       <codeSamples><![CDATA[ 
-      $(".selector").igGridTooltips("destroy"); 
-      ]]></codeSamples>
+					$(".selector").igGridTooltips("destroy");
+				 ]]></codeSamples>
     </method>
     <method name="id">
       <description>Returns the ID of the parent div element bounding the ruler and the tooltip container.</description>
       <codeSamples><![CDATA[ 
-      $(".selector").igGridTooltips("id"); 
-      ]]></codeSamples>
-      <returns returnType="string">				.</returns>
+				$(".selector").igGridTooltips("id");
+			 ]]></codeSamples>
+      <returns returnType="string">.</returns>
     </method>
   </methods>
 </widget>

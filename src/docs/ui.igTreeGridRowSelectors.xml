@@ -10,8 +10,7 @@
       </p>
     </description>
     <screenshot src="images/igTreeGridRowSelectorsSelection.png" />
-    <codeSamples>
-        <![CDATA[ 
+    <codeSamples><![CDATA[ 
           <!DOCTYPE html>
       <html>
       <head>
@@ -113,7 +112,7 @@
     </relatedTopics>
   </overview>
   <dependencies>
-    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>jquery-1.9.1.js</dependency>
     <dependency>jquery.ui.core.js</dependency>
     <dependency>jquery.ui.widget.js</dependency>
     <dependency>infragistics.ui.grid.framework.js</dependency>
@@ -135,119 +134,118 @@
         </choice>
       </choices>
       <description>Gets the type of checkboxes rendered in the row selector. Can be set only at initialization.</description>
-      <codeSamples><![CDATA[
-        //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "RowSelectors",
-                    enableCheckBoxes: true,
-                    checkBoxMode: "triState"
-                },
-                {
-                    name: "Selection"
-                }
-            ]
-        });
-        //Get
-        var checkBoxMode = $(".selector").igTreeGridRowSelectors("option", "checkBoxMode");
-      ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "RowSelectors",
+							enableCheckBoxes: true,
+							checkBoxMode: "triState"
+						},
+						{
+							name: "Selection"
+						}
+					]
+				});
+				//Get
+				var checkBoxMode = $(".selector").igTreeGridRowSelectors("option", "checkBoxMode");
+			 ]]></codeSamples>
     </option>
     <option name="deselectAllForPagingTemplate" type="string" defValue="null" inherited="true">
       <description>Custom template for "deselect all" overlay with paging<![CDATA[<br/>]]>				Element with attribute data-rs-deselect-all is used for sellecting all the records<![CDATA[<br/>]]>				Element with attribute data-rs-close-all is used for closing the overlay<![CDATA[<br/>]]>				The default template is "&amp;lt;div class='ui-widget-header ui-priority-secondary' tabindex='0'&amp;gt;&amp;lt;div&amp;gt;You have deselected ${unchecked} records. &amp;lt;a href='#' tabindex='0' data-rs-deselect-all&amp;gt;Deselect all ${totalRecordsCount} records&amp;lt;/a&amp;gt;&amp;lt;div style='float:right;'&amp;gt;&amp;lt;span data-rs-close-all class='ui-icon-close ui-icon ui-button' tabindex='0'&amp;gt;&amp;lt;/div&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;/div&amp;gt;&amp;lt;/div&amp;gt;"<![CDATA[<br/>]]>				There is also ${allCheckedRecords} parameter which is not used in the default template, but it represents the checked records from all pages.</description>
-      <codeSamples><![CDATA[
-        //Initialize
-        $(".selector").igTreeeGrid({
-            features : [
-                {
-                    name : "RowSelectors",
-                    rowSelectorNumberingMode: "sequential",
-                    enableCheckBoxes: true,
-                    checkBoxMode: "biState",
-                    enableSelectAllForPaging: true,
-                    deselectAllForPagingTemplate: "<div class='ui-widget-header ui-priority-secondary' tabindex='0'><div><a href='#' tabindex='0' data-rs-deselect-all>Deselect all ${totalRecordsCount} records</a><div style='float:right;'><span data-rs-close-all class='ui-icon-close ui-icon ui-button' tabindex='0'></div></span></div></div>"
-                },
-                {
-                    name: "Selection",
-                    multipleSelection: true
-                },
-                {
-                    name: 'Paging',
-                    type: "local",
-                    pageSize: 10
-                }
-            ]
-        });
-        //Get
-        var template = $(".selector").igTreeGridRowSelectors("option", "deselectAllForPagingTemplate");
-      ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "RowSelectors",
+							enableCheckBoxes: true,
+							enableSelectAllForPaging: true,
+							deselectAllForPagingTemplate: "<div class='ui-widget-header ui-priority-secondary' tabindex='0'><div><a href='#' tabindex='0' data-rs-deselect-all>Deselect all ${totalRecordsCount} records</a><div style='float:right;'><span data-rs-close-all class='ui-icon-close ui-icon ui-button' tabindex='0'></div></span></div></div>"
+						},
+						{
+							name: "Selection",
+							multipleSelection: true
+						},
+						{
+							name: 'Paging',
+							type: "local",
+							pageSize: 10
+						}
+					]
+				});
+
+				//Get
+				var template = $(".selector").igTreeGridRowSelectors("option", "deselectAllForPagingTemplate");
+			 ]]></codeSamples>
     </option>
     <option name="enableCheckBoxes" type="bool" defValue="false" inherited="true">
       <description>Determines whether the row selectors column should contain checkboxes.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "RowSelectors",
-                    enableCheckBoxes: true
-                },
-                {
-                    name: "Selection"
-                }
-            ]
-        });
-        //Get
-        var checkboxes = $(".selector").igTreeGridRowSelectors("option", "enableCheckBoxes");
-        
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "RowSelectors",
+							enableCheckBoxes: true
+						},
+						{
+							name: "Selection"
+						}
+					]
+				});
+
+				//Get
+				var checkboxes = $(".selector").igTreeGridRowSelectors("option", "enableCheckBoxes");
+			 ]]></codeSamples>
     </option>
     <option name="enableRowNumbering" type="bool" defValue="true" inherited="true">
       <description>Determines whether the row selectors column should contain row numbering.</description>
       <codeSamples><![CDATA[ 
-      //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "RowSelectors",
-                    enableRowNumbering: true
-                },
-                {
-                    name: "Selection"
-                }
-            ]
-        });
-        //Get
-        var rowNumbering = $(".selector").igTreeGridRowSelectors("option", "enableRowNumbering");
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "RowSelectors",
+							enableRowNumbering: true
+						},
+						{
+							name: "Selection"
+						}
+					]
+				});
+
+				//Get
+				var rowNumbering = $(".selector").igTreeGridRowSelectors("option", "enableRowNumbering");
+			 ]]></codeSamples>
     </option>
     <option name="enableSelectAllForPaging" type="bool" defValue="true" inherited="true">
       <description>Enables/disables showing an overlay after clicking on the header checkbox, which allows selecting all records from all pages.</description>
       <codeSamples><![CDATA[ 
-      //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "RowSelectors",
-                    rowSelectorNumberingMode: "sequential",
-                    enableCheckBoxes: true,
-                    checkBoxMode: "biState",
-                    enableSelectAllForPaging: true
-                },
-                {
-                    name: "Selection",
-                    multipleSelection: true
-                },
-                {
-                    name: 'Paging',
-                    type: "local",
-                    pageSize: 10
-                }
-            ]
-        });
-        //Get
-        var enableSelectAll = $(".selector").igTreeGridRowSelectors("option", "enableSelectAllForPaging");
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "RowSelectors",
+							enableCheckBoxes: true,
+							enableSelectAllForPaging: true
+						},
+						{
+							name: "Selection",
+							multipleSelection: true
+						},
+						{
+							name: 'Paging',
+							type: "local",
+							pageSize: 10
+						}
+					]
+				});
+
+				//Get
+				var enableSelectAll = $(".selector").igTreeGridRowSelectors("option", "enableSelectAllForPaging");
+			 ]]></codeSamples>
     </option>
     <option name="inherit" type="bool" defValue="false" inherited="true">
       <description>Enables/disables feature inheritance for the child layouts. NOTE: It only applies for igHierarchicalGrid.</description>
@@ -256,69 +254,72 @@
     <option name="requireSelection" type="bool" defValue="true" inherited="true">
       <description>Determines whether the selection feature is required for the row selectors. If set to "false"<![CDATA[<br/>]]>			the widget will not check for Selection availability. If set to "true" an exception will be thrown if Selection is<![CDATA[<br/>]]>			not available.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "RowSelectors",
-                    requireSelection: true
-                },
-                {
-                    name: "Selection"
-                }
-            ]
-        });
-        //Get
-        var requireSelection = $(".selector").igTreeGridRowSelectors("option", "requireSelection");
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "RowSelectors",
+							requireSelection: true
+						},
+						{
+							name: "Selection"
+						}
+					]
+				});
+
+				//Get
+				var requireSelection = $(".selector").igTreeGridRowSelectors("option", "requireSelection");
+			 ]]></codeSamples>
     </option>
     <option name="rowNumberingSeed" type="number" defValue="0" inherited="true">
       <description>The seed to be added to the default numbering.</description>
       <codeSamples><![CDATA[ 
-      //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "RowSelectors",
-                    rowNumberingSeed: 5
-                },
-                {
-                    name: "Selection"
-                }
-            ]
-        });
-        //Get
-        var rowNumberingSeed = $(".selector").igTreeGridRowSelectors("option", "rowNumberingSeed");
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "RowSelectors",
+							rowNumberingSeed: 5
+						},
+						{
+							name: "Selection"
+						}
+					]
+				});
+
+				//Get
+				var rowNumberingSeed = $(".selector").igTreeGridRowSelectors("option", "rowNumberingSeed");
+			 ]]></codeSamples>
     </option>
     <option name="rowSelectorColumnWidth" type="enumeration" defValue="null" inherited="true">
       <choices>
-        <type name="string">
+        <choice name="string" type="string">
           <description>The row selector column width can be set in pixels (px) and percentage (%).</description>
-        </type>
-        <type name="number">
+        </choice>
+        <choice name="number" type="number">
           <description>The row selector width can be set as a number.</description>
-        </type>
+        </choice>
         <choice name="null" type="object">
           <description>will let the feature decide the best width depending on enabled contents.</description>
         </choice>
       </choices>
+      <description>.</description>
       <codeSamples><![CDATA[ 
-      //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "RowSelectors",
-                    rowSelectorColumnWidth: 40
-                },
-                {
-                    name: "Selection"
-                }
-            ]
-        });
-        //Get
-        var width = $(".selector").igTreeGridRowSelectors("option", "rowSelectorColumnWidth");
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "RowSelectors",
+							rowSelectorColumnWidth: 40
+						},
+						{
+							name: "Selection"
+						}
+					]
+				});
+				//Get
+				var width = $(".selector").igTreeGridRowSelectors("option", "rowSelectorColumnWidth");
+			 ]]></codeSamples>
     </option>
     <option name="rowSelectorNumberingMode" type="enumeration" defValue="sequential">
       <choices>
@@ -329,199 +330,199 @@
           <description>Defines numbering format to be concatenation of the parent and children indexes.</description>
         </choice>
       </choices>
-      <description>determines row numbering format.</description>
-      <codeSamples><![CDATA[
-      //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "RowSelectors",
-                    rowSelectorNumberingMode: "hierarchical"
-                },
-                {
-                    name: "Selection"
-                }
-            ]
-        });
-        //Get
-        var rowSelectorNumberingMode = $(".selector").igTreeGridRowSelectors("option", "requireSelection");
-      ]]></codeSamples>
+      <description>Determines row numbering format.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "RowSelectors",
+							rowSelectorNumberingMode: "hierarchical"
+						},
+						{
+							name: "Selection"
+						}
+					]
+				});
+				//Get
+				var rowSelectorNumberingMode = $(".selector").igTreeGridRowSelectors("option", "requireSelection");
+			 ]]></codeSamples>
     </option>
     <option name="selectAllForPagingTemplate" type="string" defValue="null" inherited="true">
       <description>Custom template for "select all" overlay with paging<![CDATA[<br/>]]>				Element with attribute data-rs-select-all is used for sellecting all the records<![CDATA[<br/>]]>				Element with attribute data-rs-close-all is used for closing the overlay<![CDATA[<br/>]]>				The default template is "&amp;lt;div class='ui-widget-header ui-priority-secondary' tabindex='0'&amp;gt;&amp;lt;div&amp;gt;You have selected ${checked} records. &amp;lt;a href='#' tabindex='0' data-rs-select-all&amp;gt;Select all ${totalRecordsCount} records&amp;lt;/a&amp;gt;&amp;lt;div style='float:right;'&amp;gt;&amp;lt;span data-rs-close-all class='ui-icon-close ui-icon ui-button' tabindex='0'&amp;gt;&amp;lt;/div&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;/div&amp;gt;&amp;lt;/div&amp;gt;"<![CDATA[<br/>]]>				There is also ${allCheckedRecords} parameter which is not used in the default template, but it represents the checked records from all pages.</description>
       <codeSamples><![CDATA[ 
-      //Initialize
-        $(".selector").igTreeeGrid({
-            features : [
-                {
-                    name : "RowSelectors",
-                    rowSelectorNumberingMode: "sequential",
-                    enableCheckBoxes: true,
-                    checkBoxMode: "biState",
-                    enableSelectAllForPaging: true,
-                    selectAllForPagingTemplate: "<a data-rs-select-all>Click here if you want to select all ${totalRecordsCount} records</a><span data-rs-close-all></span>"
-                },
-                {
-                    name: "Selection",
-                    multipleSelection: true
-                },
-                {
-                    name: 'Paging',
-                    type: "local",
-                    pageSize: 10
-                }
-            ]
-        });
-        //Get
-        var template = $(".selector").igTreeGridRowSelectors("option", "selectAllForPagingTemplate");
-        //Set
-        var templateStr = "<a data-rs-select-all>Click here if you want to select all ${totalRecordsCount} records</a><span data-rs-close-all></span>";
-        $(".selector").igTreeGridRowSelectors("option", "selectAllForPagingTemplate", templateStr);
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "RowSelectors",
+							enableCheckBoxes: true,
+							enableSelectAllForPaging: true,
+							selectAllForPagingTemplate: "<a data-rs-select-all>Click here if you want to select all ${totalRecordsCount} records</a><span data-rs-close-all></span>"
+						},
+						{
+							name: "Selection",
+							multipleSelection: true
+						},
+						{
+							name: 'Paging',
+							type: "local",
+							pageSize: 10
+						}
+					]
+				});
+
+				//Get
+				var template = $(".selector").igTreeGridRowSelectors("option", "selectAllForPagingTemplate");
+
+				//Set
+				var templateStr = "<a data-rs-select-all>Click here if you want to select all ${totalRecordsCount} records</a><span data-rs-close-all></span>";
+				$(".selector").igTreeGridRowSelectors("option", "selectAllForPagingTemplate", templateStr);
+			 ]]></codeSamples>
     </option>
     <option name="showCheckBoxesOnFocus" type="bool" defValue="false" inherited="true">
       <description>Determines whether checkboxes will be shown only if row selectors are on focus/selected.</description>
       <codeSamples><![CDATA[ 
-      //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "RowSelectors",
-                    showCheckBoxesOnFocus: true
-                },
-                {
-                    name: "Selection"
-                }
-            ]
-        });
-        
-        //Get
-        var showCheckboxes = $(".selector").igTreeGridRowSelectors("option", "showCheckBoxesOnFocus");
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "RowSelectors",
+							showCheckBoxesOnFocus: true
+						},
+						{
+							name: "Selection"
+						}
+					]
+				});
+
+				//Get
+				var showCheckboxes = $(".selector").igTreeGridRowSelectors("option", "showCheckBoxesOnFocus");
+			 ]]></codeSamples>
     </option>
   </options>
   <events>
     <event name="checkBoxStateChanged" cancel="false" inherited="true">
-      <description>Event fired after a row selector checkbox had changed state.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.row to get reference to the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.rowIndex to get the index of the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.rowKey to get the key of the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.rowSelector to get reference to the row selector cell.<![CDATA[<br/>]]>			Use ui.owner to get reference to igRowSelectors.<![CDATA[<br/>]]>			Use ui.grid to get reference to the igGrid the igRowSelectors are initialized for.<![CDATA[<br/>]]>			Use ui.state to get the state of the checkbox ("on","off").<![CDATA[<br/>]]>			Use ui.isHeader to check if the header check box is the one being clicked. In this case no row related args are passed.</description>
+      <description>Event fired after a row selector checkbox had changed state.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.row to get reference to the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.rowIndex to get the index of the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.rowKey to get the key of the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.rowSelector to get reference to the row selector cell.<![CDATA[<br/>]]>			Use ui.owner to get reference to igRowSelectors.<![CDATA[<br/>]]>			Use ui.grid to get reference to the grid the RowSelectors are initialized for.<![CDATA[<br/>]]>			Use ui.state to get the state of the checkbox ("on","off").<![CDATA[<br/>]]>			Use ui.isHeader to check if the header check box is the one being clicked. In this case no row related args are passed.</description>
       <codeSamples><![CDATA[ 
-      //Bind after initialization        
-        $(document).delegate(".selector", "igtreegridrowselectorscheckboxstatechanged", function (evt, ui) { 
-            //return the triggered event
-            evt;
-            
-            // reference to the row the clicked row selector resides in
-            ui.row;
-            
-            // get the index of the row the clicked row selector resides in
-            ui.rowIndex;
-            
-            // get the key of the row the clicked row selector resides in
-            ui.rowKey;
-            
-            // get reference to the row selector cell
-            ui.rowSelector;
-            
-            // get reference to the igTreeGrid the igRowSelectors are initialized for
-            ui.grid;
-            
-            // get the state of the checkbox ("on","off")
-            ui.state;
-            
-            // check if the header row checkbox is clicked
-            ui.isHeader;
+				//Bind after initialization
+				$(document).delegate(".selector", "igtreegridrowselectorscheckboxstatechanged", function (evt, ui) {
+					//return the triggered event
+					evt;
 
-        });
-        
-        //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "RowSelectors",
-                    checkBoxStateChanged: function(evt, ui){ ... }
-                }
-            ]
-        }); 
-      ]]></codeSamples>
+					// reference to the row the clicked row selector resides in
+					ui.row;
+
+					// get the index of the row the clicked row selector resides in
+					ui.rowIndex;
+
+					// get the key of the row the clicked row selector resides in
+					ui.rowKey;
+
+					// get reference to the row selector cell
+					ui.rowSelector;
+
+					// get reference to the grid the RowSelectors are initialized for
+					ui.grid;
+
+					// get the state of the checkbox ("on","off")
+					ui.state;
+
+					// check if the header row checkbox is clicked
+					ui.isHeader;
+
+				});
+
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "RowSelectors",
+							checkBoxStateChanged: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="checkBoxStateChanging" cancel="true" inherited="true">
-      <description>Event fired when a row selector checkbox is changing.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.row to get reference to the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.rowIndex to get the index of the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.rowKey to get the key of the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.rowSelector to get reference to the row selector cell.<![CDATA[<br/>]]>			Use ui.owner to get reference to igRowSelectors.<![CDATA[<br/>]]>			Use ui.grid to get reference to the igGrid the igRowSelectors are initialized for.<![CDATA[<br/>]]>			Use ui.currentState to get the current state of the checkbox ("on","off").<![CDATA[<br/>]]>			Use ui.newState to get the new state of the checkbox ("on","off").<![CDATA[<br/>]]>			Use ui.isHeader to check if the header check box is the one being clicked. In this case no row related args are passed.</description>
+      <description>Event fired when a row selector checkbox is changing.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.row to get reference to the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.rowIndex to get the index of the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.rowKey to get the key of the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.rowSelector to get reference to the row selector cell.<![CDATA[<br/>]]>			Use ui.owner to get reference to igRowSelectors.<![CDATA[<br/>]]>			Use ui.grid to get reference to the grid the RowSelectors are initialized for.<![CDATA[<br/>]]>			Use ui.currentState to get the current state of the checkbox ("on","off").<![CDATA[<br/>]]>			Use ui.newState to get the new state of the checkbox ("on","off").<![CDATA[<br/>]]>			Use ui.isHeader to check if the header check box is the one being clicked. In this case no row related args are passed.</description>
       <codeSamples><![CDATA[ 
-      //Bind after initialization        
-        $(document).delegate(".selector", "igtreegridrowselectorscheckboxstatechanging", function (evt, ui) { 
-            //return the triggered event
-            evt;
-            
-            // reference to the row the clicked row selector resides in
-            ui.row;
-            
-            // get the index of the row the clicked row selector resides in
-            ui.rowIndex;
-            
-            // get the key of the row the clicked row selector resides in
-            ui.rowKey;
-            
-            // get reference to the row selector cell
-            ui.rowSelector;
-            
-            // get reference to the igTreeGrid the igRowSelectors are initialized for
-            ui.grid;
-            
-            // get the current state of the checkbox ("on","off")
-            ui.currentState;
-            
-            // get the new state of the checkbox ("on","off")
-            ui.newState;
-            
-            // check if the header row checkbox is clicked
-            ui.isHeader;
+				//Bind after initialization
+				$(document).delegate(".selector", "igtreegridrowselectorscheckboxstatechanging", function (evt, ui) {
+					//return the triggered event
+					evt;
 
-        });
-        
-        //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "RowSelectors",
-                    checkBoxStateChanging: function(evt, ui){ ... }
-                }
-            ]
-        }); 
-      ]]></codeSamples>
+					// reference to the row the clicked row selector resides in
+					ui.row;
+
+					// get the index of the row the clicked row selector resides in
+					ui.rowIndex;
+
+					// get the key of the row the clicked row selector resides in
+					ui.rowKey;
+
+					// get reference to the row selector cell
+					ui.rowSelector;
+
+					// get reference to the grid the RowSelectors are initialized for
+					ui.grid;
+
+					// get the current state of the checkbox ("on","off")
+					ui.currentState;
+
+					// get the new state of the checkbox ("on","off")
+					ui.newState;
+
+					// check if the header row checkbox is clicked
+					ui.isHeader;
+
+				});
+
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "RowSelectors",
+							checkBoxStateChanging: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="rowSelectorClicked" cancel="false" inherited="true">
-      <description>Event fired after a row selector is clicked.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.row to get reference to the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.fixedRow to get reference to the fixed row the clicked row selector resides in(if there are fixed columns).<![CDATA[<br/>]]>			Use ui.rowIndex to get the index of the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.rowKey to get the key of the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.rowSelector to get reference to the row selector cell.<![CDATA[<br/>]]>			Use ui.owner to get reference to igRowSelectors.<![CDATA[<br/>]]>			Use ui.grid to get reference to the igGrid the igRowSelectors are initialized for.</description>
+      <description>Event fired after a row selector is clicked.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.row to get reference to the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.fixedRow to get reference to the fixed row the clicked row selector resides in(if there are fixed columns).<![CDATA[<br/>]]>			Use ui.rowIndex to get the index of the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.rowKey to get the key of the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.rowSelector to get reference to the row selector cell.<![CDATA[<br/>]]>			Use ui.owner to get reference to RowSelectors.<![CDATA[<br/>]]>			Use ui.grid to get reference to the grid the RowSelectors are initialized for.</description>
       <codeSamples><![CDATA[ 
-      //Bind after initialization        
-        $(document).delegate(".selector", "igtreegridrowselectorsrowselectorclicked", function (evt, ui) { 
-            //return the triggered event
-            evt;
-            
-            // reference to the row the clicked row selector resides in
-            ui.row;
-            
-            // get the index of the row the clicked row selector resides in
-            ui.rowIndex;
-            
-            // get the key of the row the clicked row selector resides in
-            ui.rowKey;
-            
-            // get reference to the row selector cell
-            ui.rowSelector;
-            
-            // get reference to the igTreeGrid the igRowSelectors are initialized for
-            ui.grid;
-        });
-        
-        //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "RowSelectors",
-                    rowSelectorClicked: function(evt, ui){ ... }
-                }
-            ]
-        });         
-      ]]></codeSamples>
+				//Bind after initialization
+				$(document).delegate(".selector", "igtreegridrowselectorsrowselectorclicked", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// reference to the row the clicked row selector resides in
+					ui.row;
+
+					// get the index of the row the clicked row selector resides in
+					ui.rowIndex;
+
+					// get the key of the row the clicked row selector resides in
+					ui.rowKey;
+
+					// get reference to the row selector cell
+					ui.rowSelector;
+
+					// get reference to the grid the RowSelectors are initialized for
+					ui.grid;
+				});
+
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "RowSelectors",
+							rowSelectorClicked: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
   </events>
   <classes>
@@ -541,52 +542,70 @@
   <methods>
     <method name="changeCheckState">
       <description>Changes the check state of a row by index to specified value.</description>
-      <codeSamples><![CDATA[ $(".selector").igTreeGridRowSelectors("changeCheckState", 2, true ) ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTreeGridRowSelectors("changeCheckState", 2, true );
+			 ]]></codeSamples>
       <param name="index" type="number" optional="false">				Row index.</param>
       <param name="toCheck" type="bool" optional="false">				The new check state of the checkbox - true for checked or false for unchecked.</param>
     </method>
     <method name="changeCheckStateById">
       <description>Change the check state of a row by row id.</description>
-      <codeSamples><![CDATA[ $(".selector").igTreeGridRowSelectors("changeCheckStateById", 1, true ) ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTreeGridRowSelectors("changeCheckStateById", 1, true );
+			 ]]></codeSamples>
       <param name="rowId" type="object" optional="false">				Row Id.</param>
       <param name="toCheck" type="bool" optional="false">				The new check state of the checkbox - true for checked or false for unchecked.</param>
     </method>
     <method name="checkedRows">
       <description>Gets an array of all the checked rows. Every object from the array has the following format { element: , id: , index: }.</description>
-      <codeSamples><![CDATA[ var chechkedRows = $(".selector").igTreeGridRowSelectors("checkedRows"); ]]></codeSamples>
-      <returns returnType="array">				.</returns>
+      <codeSamples><![CDATA[ 
+				var chechkedRows = $(".selector").igTreeGridRowSelectors("checkedRows");
+			 ]]></codeSamples>
+      <returns returnType="array">.</returns>
     </method>
     <method name="checkStateById">
       <description>Returns the check state of the row by id.</description>
-      <codeSamples><![CDATA[ $(".selector").igTreeGridRowSelectors("checkStateById", 1) ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTreeGridRowSelectors("checkStateById", 1);
+			 ]]></codeSamples>
       <param name="rowId" type="object" optional="false">
       </param>
-      <returns returnType="string">				.</returns>
+      <returns returnType="string">.</returns>
     </method>
     <method name="destroy">
       <description>
       </description>
-      <codeSamples><![CDATA[$(".selector").igTreeGridRowSelectors("destroy");]]></codeSamples>
+      <codeSamples><![CDATA[ 
+			$(".selector").igTreeGridResizing("destroy");
+		 ]]></codeSamples>
     </method>
     <method name="partiallyCheckedRows">
       <description>Gets an array of all the partially checked rows. Every object from the array has the following format { element: , id: , index: }.</description>
-      <codeSamples><![CDATA[ var partiallyCheckedRows = $(".selector").igTreeGridRowSelectors("partiallyCheckedRows"); ]]></codeSamples>
-      <returns returnType="array">				.</returns>
+      <codeSamples><![CDATA[ 
+				var partiallyCheckedRows = $(".selector").igTreeGridRowSelectors("partiallyCheckedRows");
+			 ]]></codeSamples>
+      <returns returnType="array">.</returns>
     </method>
     <method name="toggleCheckState">
       <description>Toggles the check state of a row by index.</description>
-      <codeSamples><![CDATA[ $(".selector").igTreeGridRowSelectors("toggleCheckState", 2); ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTreeGridRowSelectors("toggleCheckState", 2);
+			 ]]></codeSamples>
       <param name="index" type="number" optional="false">				Row index.</param>
     </method>
     <method name="toggleCheckStateById">
       <description>Toggles the check state of a row by row id.</description>
-      <codeSamples><![CDATA[ $(".selector").igTreeGridRowSelectors("toggleCheckStateById",1); ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTreeGridRowSelectors("toggleCheckStateById",1);
+			 ]]></codeSamples>
       <param name="rowId" type="object" optional="false">				Row Id.</param>
     </method>
     <method name="uncheckedRows">
       <description>Gets an array of all the unchecked rows. Every object from the array has the following format { element: , id: , index: }.</description>
-      <codeSamples><![CDATA[ var uncheckedRows = $(".selector").igTreeGridRowSelectors("uncheckedRows"); ]]></codeSamples>
-      <returns returnType="array">				.</returns>
+      <codeSamples><![CDATA[ 
+				var uncheckedRows = $(".selector").igTreeGridRowSelectors("uncheckedRows");
+			 ]]></codeSamples>
+      <returns returnType="array">.</returns>
     </method>
   </methods>
 </widget>

@@ -72,7 +72,7 @@
     </relatedTopics>
   </overview>
   <dependencies>
-    <dependency>jquery-1.8.3.js</dependency>
+    <dependency>jquery-1.9.1.js</dependency>
     <dependency>jquery.ui.core.js</dependency>
     <dependency>jquery.ui.widget.js</dependency>
     <dependency>infragistics.templating.js</dependency>
@@ -238,7 +238,8 @@
           <description>filtering is disabled.</description>
         </choice>
       </choices>
-      <description>Gets sets type of filtering.				Note:				If this option is set to "remote", then the "css.waitFiltering" is applied to combo and its drop-down list.</description>
+      <description>Gets sets type of filtering.				Note:
+				If this option is set to "remote", then the "css.waitFiltering" is applied to combo and its drop-down list.</description>
       <codeSamples><![CDATA[ 
         Moved to GitHub
       ]]></codeSamples>
@@ -527,6 +528,10 @@ var template = $(".selector").igCombo("option", "format");
         $(".selector").igCombo("option", "suppressKeyboard", true);]]>
       </codeSamples>
     </option>
+    <option name="suppressKeyboard" type="bool" defValue="false">
+      <description>Gets sets whether the onscreen keyboard should be shown when the dropdown button is clicked (touch devices only)<![CDATA[<br/>]]>                Note: The keyboard will still show when the combo input is focused in editable mode.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
+    </option>
     <option name="tabIndex" type="number" defValue="null">
       <description>Gets sets tabIndex for field of combo.</description>
       <codeSamples><![CDATA[ 
@@ -713,11 +718,14 @@ var template = $(".selector").igCombo("option", "format");
   </classes>
   <methods>
     <method name="activeIndex">
-      <description>Gets sets index of active item in list.<![CDATA[<br/>]]>returnType="number|object" Returns index of active item in list or -1, if parameter is undefined. Otherwise, it returns reference to this igCombo.</description>
-      <codeSamples><![CDATA[
-        Moved to GitHub
-      ]]></codeSamples>
+      <description>Gets sets index of active item in list.</description>
+      <codeSamples><![CDATA[ 
+//Return index of active item
+var index = $(".selector").igCombo("activeIndex");  
+
+$(".selector").igCombo("activeIndex", 5);        ]]></codeSamples>
       <param name="index" type="number" optional="true">New active index for list. In order to clear active item, use -1.</param>
+      <returns returnType="enumeration">Can return 'number|object'. Returns index of active item in list or -1, if parameter is undefined. Otherwise, it returns reference to this igCombo.</returns>
     </method>
     <method name="clearFiltering">
       <description>Clear filtering.</description>
@@ -934,11 +942,12 @@ var template = $(".selector").igCombo("option", "format");
       <returns returnType="object">Returns reference to jQuery objects representing all rendered list items in the combo drop down list.</returns>
     </method>
     <method name="listScrollTop">
-      <description>Gets sets scrollTop attribute of html element, which scrolls drop-down list of items.<![CDATA[<br/>]]>returnType="number|object" If parameter is undefined, then scrollTop is returned. Otherwise, it returns reference to this igCombo.</description>
+      <description>Gets sets scrollTop attribute of html element, which scrolls drop-down list of items.</description>
       <codeSamples><![CDATA[
         Moved to GitHub
       ]]></codeSamples>
       <param name="value" type="number" optional="true">New value for scroll top in list. Note: if list is closed and new value is provided, then openDropDown() is called automatically.</param>
+      <returns returnType="enumeration">Can return 'number|object'. If parameter is undefined, then scrollTop is returned. Otherwise, it returns reference to this igCombo.</returns>
     </method>
     <method name="openDropDown">
       <description>Opens the drop down.</description>
@@ -958,10 +967,8 @@ var template = $(".selector").igCombo("option", "format");
       <returns returnType="object">Returns reference to this combo.</returns>
     </method>
     <method name="refreshValue">
-      <description>Forces an update of the igCombo value according to the current text in the igCombo input.<![CDATA[<br/>]]>The refresh is primarily intended to be used with allowCustomValue=true.<![CDATA[<br/>]]>The refresh will take the current text and, if no selection is applied, will set it as igCombo value provided that allowCustomValue=true.</description>
-      <codeSamples><![CDATA[
-        Moved to GitHub
-      ]]></codeSamples>
+      <description>Forces an update of the igCombo value according to the current text in the igCombo input.<![CDATA[<br/>]]>				The refresh is primarily intended to be used with allowCustomValue=true.<![CDATA[<br/>]]>				The refresh will take the current text and, if no selection is applied, will set it as igCombo value provided that allowCustomValue=true.</description>
+      <codeSamples><![CDATA[  ]]></codeSamples>
       <returns returnType="object">Returns reference to this combo.</returns>
     </method>
     <method name="select">
@@ -991,11 +998,13 @@ var template = $(".selector").igCombo("option", "format");
       <returns returnType="array">The null or array with objects containing following members: data - the associated data, element - the jquery element of the li.</returns>
     </method>
     <method name="text">
-      <description>Gets sets text in text input field.<![CDATA[<br/>]]>returnType="string|object" If parameter is undefined, then current text in field is returned. Otherwise, it returns reference to this igCombo.</description>
-      <codeSamples><![CDATA[
-        Moved to GitHub
-      ]]></codeSamples>
+      <description>Gets sets text in text input field.</description>
+      <codeSamples><![CDATA[ 
+var text = $(".selector").igCombo("text");  
+
+$(".selector").igCombo("text", "Orange");      ]]></codeSamples>
       <param name="text" type="string" optional="true">New text value for combo's input field.</param>
+      <returns returnType="enumeration">Can return 'string|object'. If parameter is undefined, then current text in field is returned. Otherwise, it returns reference to this igCombo.</returns>
     </method>
     <method name="textInput">
       <description>Gets jQuery object of the text input associated with this combo widget.</description>

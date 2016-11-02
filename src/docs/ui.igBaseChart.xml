@@ -78,7 +78,7 @@ var height = $(".selector").igBaseChart("option", "height");
 //Set
 $(".selector").igBaseChart("option", "height", 500);       ]]></codeSamples>
     </option>
-    <option name="maxRecCount" type="number" defValue="null">
+    <option name="maxRecCount" type="number" defValue="0">
       <description>Gets sets maximum number of displayed records in chart.</description>
       <codeSamples><![CDATA[ 
 //Initialize
@@ -299,14 +299,14 @@ var chart = $(".selector").igBaseChart("insertItem", item, 9);
       <returns returnType="object">				Returns a reference to this chart.</returns>
     </method>
     <method name="notifyClearItems">
-      <description>Notifies the chart that the items have been cleared from an associated data source.<![CDATA[<br/>]]>It's not necessary to notify more than one target of a change if they share the same items source.</description>
+      <description>Notifies the chart that the items have been cleared from an associated data source.<![CDATA[<br/>]]>				It's not necessary to notify more than one target of a change if they share the same items source.</description>
       <codeSamples><![CDATA[ 
 var chart = $(".selector").igBaseChart("notifyClearItems", dataSource);        ]]></codeSamples>
       <param name="dataSource" type="object" optional="false">				The data source in which the change happened.</param>
       <returns returnType="object">				Returns a reference to this chart.</returns>
     </method>
     <method name="notifyInsertItem">
-      <description>Notifies the target axis or series that an item has been inserted at the specified index in its data source.<![CDATA[<br/>]]>It's not necessary to notify more than one target of a change if they share the same items source.</description>
+      <description>Notifies the target axis or series that an item has been inserted at the specified index in its data source.<![CDATA[<br/>]]>				It's not necessary to notify more than one target of a change if they share the same items source.</description>
       <codeSamples><![CDATA[ 
 var chart = $(".selector").igBaseChart("notifyInsertItem", dataSource, 9, newItem);         ]]></codeSamples>
       <param name="dataSource" type="object" optional="false">				The data source in which the change happened.</param>
@@ -315,7 +315,7 @@ var chart = $(".selector").igBaseChart("notifyInsertItem", dataSource, 9, newIte
       <returns returnType="object">				Returns a reference to this chart.</returns>
     </method>
     <method name="notifyRemoveItem">
-      <description>Notifies the target axis or series that an item has been removed from the specified index in its data source.<![CDATA[<br/>]]>It's not necessary to notify more than one target of a change if they share the same items source.</description>
+      <description>Notifies the target axis or series that an item has been removed from the specified index in its data source.<![CDATA[<br/>]]>				It's not necessary to notify more than one target of a change if they share the same items source.</description>
       <codeSamples><![CDATA[ 
 var chart = $(".selector").igBaseChart("notifyRemoveItem", dataSource, 0, oldItem);        ]]></codeSamples>
       <param name="dataSource" type="object" optional="false">				The data source in which the change happened.</param>

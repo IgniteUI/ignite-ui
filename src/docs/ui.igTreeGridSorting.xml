@@ -9,8 +9,7 @@
       </p>
     ]]></description>
     <screenshot src="images/igTreeGridSorting.png" />
-    <codeSamples>
-        <![CDATA[ 
+    <codeSamples><![CDATA[ 
       <!DOCTYPE html>
       <html>
       <head>
@@ -106,7 +105,7 @@
     </relatedTopics>
   </overview>
   <dependencies>
-    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>jquery-1.9.1.js</dependency>
     <dependency>jquery.ui.core.js</dependency>
     <dependency>jquery.ui.widget.js</dependency>
     <dependency>infragistics.datasource.js</dependency>
@@ -119,622 +118,710 @@
   <options>
     <option name="applySortedColumnCss" type="bool" defValue="true" inherited="true">
       <description>Enables/disables special styling for sorted columns. If false, sorted column cells will not have any special sort-related styling.</description>
-      <codeSamples><![CDATA[ //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Sorting",
-                    applySortedColumnCss : false
-                }
-            ]
-        });
-            
-        //Get
-        var sortCss = $(".selector").igTreeGridSorting("option", "applySortedColumnCss");
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Sorting",
+							applySortedColumnCss : false
+						}
+					]
+				});
 
-        //Set
-        $(".selector").igTreeGridSorting("option", "applySortedColumnCss", false);   ]]></codeSamples>
+				// Get
+				var sortCss = $(".selector").igTreeGridSorting("option", "applySortedColumnCss");
+
+				// Set
+				$(".selector").igTreeGridSorting("option", "applySortedColumnCss", false);
+			 ]]></codeSamples>
     </option>
     <option name="caseSensitive" type="bool" defValue="false" inherited="true">
-      <description>Enables or disables the case sensitivity of the sorting. Works only for local sorting.</description>
-      <codeSamples><![CDATA[ //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Sorting",
-                    caseSensitive : true
-                }
-            ]
-        });
-            
-        //Get
-        var caseSensitive = $(".selector").igTreeGridSorting("option", "caseSensitive");
+      <description>Enables or disables the case sensitivity of the sorting. Works only for <![CDATA[<a href="ui.iggridsorting#options:type" target="_blank">local</a>]]> sorting.</description>
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Sorting",
+							caseSensitive : true
+						}
+					]
+				});
 
-        //Set
-        $(".selector").igTreeGridSorting("option", "caseSensitive", true); ]]></codeSamples>
+				// Get
+				var caseSensitive = $(".selector").igTreeGridSorting("option", "caseSensitive");
+
+				// Set
+				$(".selector").igTreeGridSorting("option", "caseSensitive", true);
+			 ]]></codeSamples>
     </option>
     <option name="columnSettings" type="array" elementType="object" defValue="[]" inherited="true">
       <description>A list of custom column settings that specify custom sorting settings for a specific column (whether sorting is enabled / disabled, default sort direction, first sort direction, etc.).</description>
-      <codeSamples><![CDATA[ //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Sorting",
-                    columnSettings : [
-				        {
-                            columnIndex: 0, 
-                            allowSorting: true, 
-                            firstSortDirection: "ascending", 
-                            currentSortDirection: "descending"
-                        }
-			        ]
-                }
-            ]
-        });
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Sorting",
+							columnSettings : [
+								{
+									columnIndex: 0,
+									allowSorting: true,
+									firstSortDirection: "ascending",
+									currentSortDirection: "descending"
+								}
+							]
+						}
+					]
+				});
 
-        //Get
-        var colSettings = $(".selector").igTreeGridSorting("option", "columnSettings");
-
-        //Set
-        var colSettings = [
-				{
-                    columnKey: "firstName", 
-                    allowSorting: true, 
-                    firstSortDirection: "ascending", 
-                    currentSortDirection: "descending"
-                }
-			];
-            
-        $(".selector").igTreeGridSorting("option", "columnSettings", colSettings); ]]></codeSamples>
+				// Get
+				var colSettings = $(".selector").igTreeGridSorting("option", "columnSettings");
+			 ]]></codeSamples>
       <children>
         <option name="allowSorting" type="bool" defValue="true">
-          <description>Enables / disables sorting on the specified column. By default all columns are sortable.</description>
-          <codeSamples><![CDATA[ //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Sorting",
-                    columnSettings : [
-                        {
-                            columnIndex: 0, 
-                            allowSorting: true, 
-                            firstSortDirection: "ascending", 
-                            currentSortDirection: "descending"
-                        }
-                    ]
-                }
-            ]
-        }); ]]></codeSamples>
+          <description>Enables/disables sorting on the specified column. By default all columns are sortable.</description>
+          <codeSamples><![CDATA[ 
+						// Initialize
+						$(".selector").igTreeGrid({
+							features : [
+								{
+									name : "Sorting",
+									columnSettings : [
+										{
+											columnIndex: 0,
+											allowSorting: true,
+											firstSortDirection: "ascending",
+											currentSortDirection: "descending"
+										}
+									]
+								}
+							]
+						});
+					 ]]></codeSamples>
         </option>
         <option name="columnIndex" type="number" defValue="null">
-          <description>Column index. Either key or index must be set in every column setting.</description>
-          <codeSamples><![CDATA[ //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Sorting",
-                    columnSettings : [
-                        {
-                            columnIndex: 0, 
-                            allowSorting: true, 
-                            firstSortDirection: "ascending", 
-                            currentSortDirection: "descending"
-                        }
-                    ]
-                }
-            ]
-        }); ]]></codeSamples>
+          <description>Identifies the grid column by index. Either key or index must be set in every column setting.</description>
+          <codeSamples><![CDATA[ 
+						// Initialize
+						$(".selector").igTreeGrid({
+							features : [
+								{
+									name : "Sorting",
+									columnSettings : [
+										{
+											columnIndex: 0,
+											allowSorting: true,
+											firstSortDirection: "ascending",
+											currentSortDirection: "descending"
+										}
+									]
+								}
+							]
+						});
+
+						// Get
+						var colSettings = $(".selector").igTreeGridSorting("option", "columnSettings");
+						var colIndex = colSettings[0].columnIndex;
+					 ]]></codeSamples>
         </option>
         <option name="columnKey" type="string" defValue="null">
-          <description>Column key. Either key or index must be set in every column setting.</description>
-          <codeSamples><![CDATA[ //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Sorting",
-                    columnSettings : [
-                        {
-                            columnKey: "employeeId",
-                            allowSorting: true, 
-                            firstSortDirection: "ascending", 
-                            currentSortDirection: "descending"
-                        }
-                    ]
-                }
-            ]
-        }); ]]></codeSamples>
+          <description>Identifies the grid column by key. Either key or index must be set in every column setting.</description>
+          <codeSamples><![CDATA[ 
+						// Initialize
+						$(".selector").igTreeGrid({
+							features : [
+								{
+									name : "Sorting",
+									columnSettings : [
+										{
+											columnKey: "ProductID",
+											allowSorting: true,
+											firstSortDirection: "ascending",
+											currentSortDirection: "descending"
+										}
+									]
+								}
+							]
+						});
+
+						//Get
+						var colSettings = $(".selector").igTreeGridSorting("option", "columnSettings");
+						var colKey = colSettings[0].columnKey;
+					 ]]></codeSamples>
         </option>
         <option name="compareFunc" type="enumeration" defValue="null">
           <choices>
             <choice name="string" type="string">
-              <description>the name of the function as a string located in the global window object.</description>
+              <description>The name of the function as a string located in the global window object.</description>
             </choice>
             <choice name="function" type="function">
-              <description>function which will be used for custom comparison.</description>
+              <description>Function which will be used for custom comparison.</description>
             </choice>
           </choices>
-          <description>Reference to a function (string or function) used for custom comparison.</description>
+          <description>Reference to a function (string or function) used for custom comparison.\
+					The function accepts the following arguments:
+					val1 - the first value to compare
+					val2 - the second value to compare
+					recordsData (optional) - an object having three properties: fieldName - the name of the sorted field; record1 - first record to compare; record2 - second record to compare
+					The function returns the following numeric value:
+					0 - indicating that values are equal
+					1 - indicating that val1 &amp;gt; val2
+					-1 - indicating that val1 &amp;lt; val2.</description>
           <codeSamples><![CDATA[ 
-          function myCompareFunc(a, b, recordsData) { 
-           var countryX = recordsData.recordX["Country"];
-           var countryY = recordsData.recordY["Country"];
-           return countryX > countryY ? 1 : countryX < countryY ? -1 : 0;
-          }
-          
-        //Initialize
-           $(".selector").igTreeGrid({
-               features : [
-                   {
-                       name : "Sorting",
-                       columnSettings : [
-                           {
-                               columnIndex: 0, 
-                               allowSorting: true, 
-                               firstSortDirection: "ascending", 
-                               compareFunc: "myCompareFunc"
-                           }
-                       ]
-                   }
-               ]
-           });
-          ]]></codeSamples>
+						var myCompareFunc = function (fields, schema, reverse, convertf) {
+							return function (val1, val2) {
+								if (val1.Price > val2.Price) {
+									return 1;
+								}
+								if (val1.Price < val2.Price) {
+									return -1;
+								}
+								return 0;
+							}
+						}
+						// Initialize
+						$(".selector").igTreeGrid({
+							features : [
+								{
+									name : "Sorting",
+									columnSettings: [
+										{
+											columnIndex: 0,
+											allowSorting: true,
+											firstSortDirection: "ascending",
+											compareFunc: "myCompareFunc"
+										}
+									]
+								}
+							]
+						});
+					 ]]></codeSamples>
         </option>
         <option name="currentSortDirection" type="enumeration" defValue="null">
           <choices>
             <choice name="asc" type="string">
-              <description>
-              </description>
+              <description>The initial sort of the column data will be in ascending order.</description>
             </choice>
             <choice name="desc" type="string">
-              <description>
-              </description>
+              <description>The initial sort of the column data will be in descending order.</description>
             </choice>
           </choices>
           <description>The current (or default) sort direction. If this setting is specified, the column will be rendered sorted according to this option.</description>
-          <codeSamples><![CDATA[ //Initialize
-            $(".selector").igTreeGrid({
-                features : [
-                    {
-                        name : "Sorting",
-                        columnSettings : [
-                            {
-                                columnIndex: 0, 
-                                allowSorting: true, 
-                                firstSortDirection: "ascending", 
-                                currentSortDirection: "descending"
-                            }
-                        ]
-                    }
-                ]
-            }); ]]></codeSamples>
+          <codeSamples><![CDATA[ 
+						// Initialize
+						$(".selector").igTreeGrid({
+							features : [
+								{
+									name : "Sorting",
+									columnSettings : [
+										{
+											columnIndex: 0,
+											allowSorting: true,
+											firstSortDirection: "ascending",
+											currentSortDirection: "descending"
+										}
+									]
+								}
+							]
+						});
+					 ]]></codeSamples>
         </option>
         <option name="firstSortDirection" type="enumeration" defValue="null">
           <choices>
             <choice name="asc" type="string">
-              <description>
-              </description>
+              <description>The first sort of the column data will be in ascending order.</description>
             </choice>
             <choice name="desc" type="string">
-              <description>
-              </description>
+              <description>The first sort of the column data will be in descending order.</description>
             </choice>
           </choices>
           <description>This will be the first sort direction when the column hasn't been sorted before.</description>
-          <codeSamples><![CDATA[ //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Sorting",
-                    columnSettings : [
-                        {
-                            columnIndex: 0, 
-                            allowSorting: true, 
-                            firstSortDirection: "ascending", 
-                            currentSortDirection: "descending"
-                        }
-                    ]
-                }
-            ]
-        }); ]]></codeSamples>
+          <codeSamples><![CDATA[ 
+					// Initialize
+						$(".selector").igTreeGrid({
+							features : [
+								{
+									name : "Sorting",
+									columnSettings : [
+										{
+											columnIndex: 0,
+											allowSorting: true,
+											firstSortDirection: "ascending",
+											currentSortDirection: "descending"
+										}
+									]
+								}
+							]
+						});
+					 ]]></codeSamples>
         </option>
       </children>
     </option>
     <option name="customSortFunction" type="function" defValue="null" inherited="true">
       <description>Custom sort function(or name of the function as a string) accepting three parameters - the data to be sorted, an array of data source field definitions, and the direction to sort with (optional). The function should return the sorted data array.</description>
-      <codeSamples><![CDATA[ var myCustomFunc = function(data, fields, direction) {
-	    function myCompareFunc(obj1, obj2) {
-		    if (direction == "descending")
-		    {
-			    return obj2[fields[0].fieldName] - obj1[fields[0].fieldName];
-		    }
-		    return obj1[fields[0].fieldName] - obj2[fields[0].fieldName];
-	    }
-	    var result = data.sort(myCompareFunc);
-	    return result;
-    }
+      <codeSamples><![CDATA[ 
+				var myCustomFunc = function(data, fields, direction) {
+					function myCompareFunc(obj1, obj2) {
+						if (direction == "descending")
+						{
+							return obj2[fields[0].fieldName] - obj1[fields[0].fieldName];
+						}
+						return obj1[fields[0].fieldName] - obj2[fields[0].fieldName];
+					}
+					var result = data.sort(myCompareFunc);
+					return result;
+				}
 
-    //Initialize
-    $(".selector").igTreeGrid({
-        features : [
-            {
-                name : "Sorting",
-                customSortFunction : myCustomFunc
-            }
-        ]
-    });
-    
-    //Get
-    var sortFunc = $(".selector").igTreeGridSorting("option", "customSortFunction");
- 
-    //Set
-    $(".selector").igTreeGridSorting("option", "customSortFunction", myCustomFunc); ]]></codeSamples>
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Sorting",
+							customSortFunction : myCustomFunc
+						}
+					]
+				});
+
+				//Get
+				var sortFunc = $(".selector").igTreeGridSorting("option", "customSortFunction");
+
+				//Set
+				$(".selector").igTreeGridSorting("option", "customSortFunction", myCustomFunc);
+			 ]]></codeSamples>
+    </option>
+    <option name="dialogWidget" type="string" defValue="igGridModalDialog" inherited="true">
+      <description>Name of the dialog widget to be used. It should inherit from $.ui.igGridModalDialog.</description>
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igTreeGrid({
+					features: [
+						{
+							name : "Sorting",
+							dialogWidget: "advancedModalDialog"
+						}
+					]
+				});
+
+				// Get
+				var widgetName = $(".selector").igTreeGridSorting("option", "dialogWidget");
+			 ]]></codeSamples>
     </option>
     <option name="featureChooserSortAsc" type="string" defValue="" inherited="true">
       <description>Specifies the text shown in the feature chooser item for sorting in ascending order (displayed only on touch environment).</description>
-      <codeSamples><![CDATA[ //Initialize
-    $(".selector").igTreeGrid({
-        features : [
-            {
-                name : "Sorting",
-                featureChooserSortAsc : "Sort A to Z"
-            }
-        ]
-    });
-    
-    //Get
-    var featureChooserSortAsc = $(".selector").igTreeGridSorting("option", "featureChooserSortAsc"); ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Sorting",
+							featureChooserSortAsc : "Sort A to Z"
+						}
+					]
+				});
+
+				// Get
+				var featureChooserSortAsc = $(".selector").igTreeGridSorting("option", "featureChooserSortAsc");
+			 ]]></codeSamples>
     </option>
     <option name="featureChooserSortDesc" type="string" defValue="" inherited="true">
       <description>Specifies the text shown in the feature chooser item for sorting in descending order (displayed only on touch environment).</description>
-      <codeSamples><![CDATA[ //Initialize
-    $(".selector").igTreeGrid({
-        features : [
-            {
-                name : "Sorting",
-                featureChooserSortDesc : "Sort Z to A"
-            }
-        ]
-    });
-    
-    //Get
-    var featureChooserSortDesc = $(".selector").igTreeGridSorting("option", "featureChooserSortDesc"); ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Sorting",
+							featureChooserSortDesc : "Sort Z to A"
+						}
+					]
+				});
+
+				// Get
+				var featureChooserSortDesc = $(".selector").igTreeGridSorting("option", "featureChooserSortDesc");
+			 ]]></codeSamples>
     </option>
     <option name="featureChooserText" type="string" defValue="" inherited="true">
-      <description>Specifies text in feature chooser.</description>
-      <codeSamples><![CDATA[ //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Sorting",
-                    featureChooserText : "Sorting"
-                }
-            ]
-        });
-    
-        //Get
-        var text = $(".selector").igTreeGridSorting("option", "featureChooserText");
- 
-        //Set
-        $(".selector").igTreeGridSorting("option", "featureChooserText", "Sorting");  ]]></codeSamples>
+      <description>Specifies the text of the feature chooser sorting button.</description>
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Sorting",
+							featureChooserText : "Sorting"
+						}
+					]
+				});
+
+				// Get
+				var text = $(".selector").igTreeGridSorting("option", "featureChooserText");
+
+				// Set
+				$(".selector").igTreeGridSorting("option", "featureChooserText", "Sorting");
+			 ]]></codeSamples>
     </option>
     <option name="firstSortDirection" type="enumeration" defValue="ascending" inherited="true">
       <choices>
         <choice name="ascending" type="string">
-          <description>
-          </description>
+          <description>The first sort of the column data will be in ascending order.</description>
         </choice>
         <choice name="descending" type="string">
-          <description>
-          </description>
+          <description>The first sort of the column data will be in descending order.</description>
         </choice>
       </choices>
-      <description>Specifies which direction to use on the first click / keydown, if the column hasn't been sorted before.</description>
-      <codeSamples><![CDATA[ //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Sorting",
-                    firstSortDirection : "descending"
-                }
-            ]
-        });
-
-        //Get
-        var direction = $(".selector").igTreeGridSorting("option", "firstSortDirection");
-
-        //Set
-        $(".selector").igTreeGridSorting("option", "firstSortDirection", "descending");       ]]></codeSamples>
+      <description>Specifies which direction to use on the first click / keydown, if the column is sorted for the first time.</description>
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Sorting",
+							firstSortDirection : "descending"
+						}
+					]
+				});
+				// Get
+				var direction = $(".selector").igTreeGridSorting("option", "firstSortDirection");
+				// Set
+				$(".selector").igTreeGridSorting("option", "firstSortDirection", "descending");
+			 ]]></codeSamples>
     </option>
     <option name="fromLevel" type="number" defValue="0">
       <description>Specifies from which data bound level to be applied sorting - 0 is the first level.</description>
-      <codeSamples><![CDATA[ //Initialize
-    $(".selector").igTreeGrid({
-        features : [
-            {
-                name : "Sorting",
-                fromLevel: 1
-            }
-        ]
-    });
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Sorting",
+							fromLevel: 1
+						}
+					]
+				});
 
-    //Get
-    var fromLevel = $(".selector").igTreeGridSorting("option", "fromLevel"); ]]></codeSamples>
+				//Get
+				var fromLevel = $(".selector").igTreeGridSorting("option", "fromLevel");
+			 ]]></codeSamples>
     </option>
     <option name="inherit" type="bool" defValue="false" inherited="true">
       <description>Enables/disables feature inheritance for the child layouts. NOTE: It only applies for igHierarchicalGrid.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igHierarchicalGrid({
+					features: [
+						{
+							name: "Sorting",
+							inherit: true
+						}
+					]
+				});
+
+				// Get
+				var inherit = $(".selector").igTreeGridSorting("option", "inherit");
+			 ]]></codeSamples>
     </option>
     <option name="modalDialogAnimationDuration" type="number" defValue="200" inherited="true">
       <description>Specifies time of milliseconds for animation duration to show/hide modal dialog.</description>
-      <codeSamples><![CDATA[ //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Sorting",
-                    modalDialogAnimationDuration : 300
-                }
-            ]
-        });
-    
-        //Get
-        var duration = $(".selector").igTreeGridSorting("option", "modalDialogAnimationDuration");
- 
-        //Set
-        $(".selector").igTreeGridSorting("option", "modalDialogAnimationDuration", 300);  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Sorting",
+							modalDialogAnimationDuration : 300
+						}
+					]
+				});
+
+				// Get
+				var duration = $(".selector").igTreeGridSorting("option", "modalDialogAnimationDuration");
+
+				// Set
+				$(".selector").igTreeGridSorting("option", "modalDialogAnimationDuration", 300);
+			 ]]></codeSamples>
     </option>
     <option name="modalDialogButtonApplyText" type="string" defValue="" inherited="true">
       <description>Specifies text of button which apply changes in modal dialog.</description>
-      <codeSamples><![CDATA[ //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Sorting",
-                    modalDialogButtonApplyText : "Apply"
-                }
-            ]
-        });
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Sorting",
+							modalDialogButtonApplyText : "Apply"
+						}
+					]
+				});
 
-        //Get
-        var text = $(".selector").igTreeGridSorting("option", "modalDialogButtonApplyText");
+				// Get
+				var text = $(".selector").igTreeGridSorting("option", "modalDialogButtonApplyText");
 
-        //Set
-        $(".selector").igTreeGridSorting("option", "modalDialogButtonApplyText", "Apply");    ]]></codeSamples>
+				// Set
+				$(".selector").igTreeGridSorting("option", "modalDialogButtonApplyText", "Apply");
+			 ]]></codeSamples>
     </option>
     <option name="modalDialogButtonCancelText" type="string" defValue="" inherited="true">
-      <description>Specifies text of button which cancel changes in modal dialog.</description>
-      <codeSamples><![CDATA[ //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Sorting",
-                    modalDialogButtonCancelText : "Cancel"
-                }
-            ]
-        });
+      <description>Specifies text of button which cancels the changes in the advanced sorting modal dialog.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Sorting",
+							modalDialogButtonCancelText : "Cancel"
+						}
+					]
+				});
 
-        //Get
-        var text = $(".selector").igTreeGridSorting("option", "modalDialogButtonCancelText");
+				//Get
+				var text = $(".selector").igTreeGridSorting("option", "modalDialogButtonCancelText");
 
-        //Set
-        $(".selector").igTreeGridSorting("option", "modalDialogButtonCancelText", "Cancel");  ]]></codeSamples>
+				//Set
+				$(".selector").igTreeGridSorting("option", "modalDialogButtonCancelText", "Cancel");
+			 ]]></codeSamples>
     </option>
     <option name="modalDialogCaptionButtonAsc" type="string" defValue="" inherited="true">
       <description>Specifies caption for each ascending sorted column in multiple sorting dialog.</description>
-      <codeSamples><![CDATA[  //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Sorting",
-                    modalDialogCaptionButtonAsc : "Ascending"
-                }
-            ]
-        });
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Sorting",
+							modalDialogCaptionButtonAsc : "Ascending"
+						}
+					]
+				});
 
-        //Get
-        var caption = $(".selector").igTreeGridSorting("option", "modalDialogCaptionButtonAsc");
+				// Get
+				var caption = $(".selector").igTreeGridSorting("option", "modalDialogCaptionButtonAsc");
 
-        //Set
-        $(".selector").igTreeGridSorting("option", "modalDialogCaptionButtonAsc", "Ascending"); ]]></codeSamples>
+				// Set
+				$(".selector").igTreeGridSorting("option", "modalDialogCaptionButtonAsc", "Ascending");
+			 ]]></codeSamples>
     </option>
     <option name="modalDialogCaptionButtonDesc" type="string" defValue="" inherited="true">
       <description>Specifies caption for each descending sorted column in multiple sorting dialog.</description>
-      <codeSamples><![CDATA[  //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Sorting",
-                    modalDialogCaptionButtonDesc : "Descending"
-                }
-            ]
-        });
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Sorting",
+							modalDialogCaptionButtonDesc : "Descending"
+						}
+					]
+				});
 
-        //Get
-        var caption = $(".selector").igTreeGridSorting("option", "modalDialogCaptionButtonDesc");
+				// Get
+				var caption = $(".selector").igTreeGridSorting("option", "modalDialogCaptionButtonDesc");
 
-        //Set
-        $(".selector").igTreeGridSorting("option", "modalDialogCaptionButtonDesc", "Descending"); ]]></codeSamples>
+				// Set
+				$(".selector").igTreeGridSorting("option", "modalDialogCaptionButtonDesc", "Descending");
+			 ]]></codeSamples>
     </option>
     <option name="modalDialogCaptionButtonUnsort" type="string" defValue="" inherited="true">
       <description>Specifies caption for unsort button in multiple sorting dialog.</description>
-      <codeSamples><![CDATA[ //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Sorting",
-                    modalDialogCaptionButtonUnsort : "Unsort"
-                }
-            ]
-        });
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Sorting",
+							modalDialogCaptionButtonUnsort : "Unsort"
+						}
+					]
+				});
 
-        //Get
-        var caption = $(".selector").igTreeGridSorting("option", "modalDialogCaptionButtonUnsort");
+				// Get
+				var caption = $(".selector").igTreeGridSorting("option", "modalDialogCaptionButtonUnsort");
 
-        //Set
-        $(".selector").igTreeGridSorting("option", "modalDialogCaptionButtonUnsort", "Unsort"); ]]></codeSamples>
+				// Set
+				$(".selector").igTreeGridSorting("option", "modalDialogCaptionButtonUnsort", "Unsort");
+			 ]]></codeSamples>
     </option>
     <option name="modalDialogCaptionText" type="string" defValue="" inherited="true">
       <description>Specifies caption text for multiple sorting dialog.</description>
-      <codeSamples><![CDATA[ //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Sorting",
-                    modalDialogCaptionText : "Multiple Sorting"
-                }
-            ]
-        });
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Sorting",
+							modalDialogCaptionText : "Multiple Sorting"
+						}
+					]
+				});
 
-        //Get
-        var caption = $(".selector").igTreeGridSorting("option", "modalDialogCaptionText");
+				// Get
+				var caption = $(".selector").igTreeGridSorting("option", "modalDialogCaptionText");
 
-        //Set
-        $(".selector").igTreeGridSorting("option", "modalDialogCaptionText", "Multiple Sorting"); ]]></codeSamples>
+				// Set
+				$(".selector").igTreeGridSorting("option", "modalDialogCaptionText", "Multiple Sorting");
+			 ]]></codeSamples>
     </option>
     <option name="modalDialogHeight" type="enumeration" defValue="" inherited="true">
       <choices>
-        <type name="string">
+        <choice name="string" type="string">
           <description>The widget height can be set in pixels (px) and percentage (%).</description>
-        </type>
-        <type name="number">
-          <description>The widget height can be set as a number.</description>
-        </type>
+        </choice>
+        <choice name="number" type="number">
+          <description>The widget height can be set in pixels as a number.</description>
+        </choice>
       </choices>
       <description>Specifies height of multiple sorting dialog.</description>
-      <codeSamples><![CDATA[ //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Sorting",
-                    modalDialogHeight : 300
-                }
-            ]
-        });
-
-        //Get
-        var height = $(".selector").igTreeGridSorting("option", "modalDialogHeight");
-
-        //Set
-        $(".selector").igTreeGridSorting("option", "modalDialogHeight", 300); ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Sorting",
+							modalDialogHeight : 300
+						}
+					]
+				});
+				// Get
+				var height = $(".selector").igTreeGridSorting("option", "modalDialogHeight");
+				// Set
+				$(".selector").igTreeGridSorting("option", "modalDialogHeight", 300);
+			 ]]></codeSamples>
     </option>
     <option name="modalDialogResetButtonLabel" type="string" defValue="" inherited="true">
       <description>Specifies sortby button label for each unsorted column in multiple sorting dialog.</description>
-      <codeSamples><![CDATA[ //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Sorting",
-                    modalDialogResetButtonLabel : "Reset"
-                }
-            ]
-        });
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Sorting",
+							modalDialogResetButtonLabel : "Reset"
+						}
+					]
+				});
 
-        //Get
-        var label = $(".selector").igTreeGridSorting("option", "modalDialogResetButtonLabel");
+				// Get
+				var label = $(".selector").igTreeGridSorting("option", "modalDialogResetButtonLabel");
 
-        //Set
-        $(".selector").igTreeGridSorting("option", "modalDialogResetButtonLabel", "Reset"); ]]></codeSamples>
+				// Set
+				$(".selector").igTreeGridSorting("option", "modalDialogResetButtonLabel", "Reset");
+			 ]]></codeSamples>
     </option>
     <option name="modalDialogSortByButtonText" type="string" defValue="" inherited="true">
       <description>Specifies sortby button text for each unsorted column in multiple sorting dialog.</description>
-      <codeSamples><![CDATA[ //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Sorting",
-                    modalDialogSortByButtonText : "Sort By"
-                }
-            ]
-        });
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Sorting",
+							modalDialogSortByButtonText : "Sort By"
+						}
+					]
+				});
 
-        //Get
-        var text = $(".selector").igTreeGridSorting("option", "modalDialogSortByButtonText");
+				// Get
+				var text = $(".selector").igTreeGridSorting("option", "modalDialogSortByButtonText");
 
-        //Set
-        $(".selector").igTreeGridSorting("option", "modalDialogSortByButtonText", "Sort By"); ]]></codeSamples>
+				// Set
+				$(".selector").igTreeGridSorting("option", "modalDialogSortByButtonText", "Sort By");
+			 ]]></codeSamples>
     </option>
     <option name="modalDialogSortOnClick" type="bool" defValue="false" inherited="true">
-      <description>Specifies whether sorting to be applied immediately when click sort/unsort columns in multiple sorting dialog. When it is false Apply button shows and sorting is applied when the button is clicked.</description>
-      <codeSamples><![CDATA[ //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Sorting",
-                    modalDialogSortOnClick : true
-                }
-            ]
-        });
+      <description>Specifies whether sorting to be applied immediately when click sort/unsort columns when using the multiple sorting dialog. When it is false Apply button shows and sorting is applied when the button is clicked.</description>
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Sorting",
+							modalDialogSortOnClick : true
+						}
+					]
+				});
 
-        //Get
-        var text = $(".selector").igTreeGridSorting("option", "modalDialogSortOnClick");
+				// Get
+				var text = $(".selector").igTreeGridSorting("option", "modalDialogSortOnClick");
 
-        //Set
-        $(".selector").igTreeGridSorting("option", "modalDialogSortOnClick", true); ]]></codeSamples>
+				// Set
+				$(".selector").igTreeGridSorting("option", "modalDialogSortOnClick", true);
+			 ]]></codeSamples>
     </option>
-    <option name="modalDialogWidth" type="number" defValue="350" inherited="true">
+    <option name="modalDialogWidth" type="enumeration" defValue="350" inherited="true">
+      <choices>
+        <choice name="string" type="string">
+          <description>Specifies the width in pixels as a string ("300px").</description>
+        </choice>
+        <choice name="number" type="number">
+          <description>Specifies the width in pixels as a number (300).</description>
+        </choice>
+      </choices>
       <description>Specifies width of multiple sorting dialog.</description>
-      <codeSamples><![CDATA[ //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Sorting",
-                    modalDialogWidth : true
-                }
-            ]
-        });
-
-        //Get
-        var width = $(".selector").igTreeGridSorting("option", "modalDialogWidth");
-
-        //Set
-        $(".selector").igTreeGridSorting("option", "modalDialogWidth", 300); ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Sorting",
+							modalDialogWidth : true
+						}
+					]
+				});
+				// Get
+				var width = $(".selector").igTreeGridSorting("option", "modalDialogWidth");
+				// Set
+				$(".selector").igTreeGridSorting("option", "modalDialogWidth", 300);
+			 ]]></codeSamples>
     </option>
     <option name="mode" type="enumeration" defValue="single" inherited="true">
       <choices>
         <choice name="single" type="string">
-          <description>
-          </description>
+          <description>Only a single column can be sorted. Previously sorted columns will not preserve their sorting upon sorting a new column.</description>
         </choice>
         <choice name="multi" type="string">
-          <description>if enabled, previous sorted state for columns won't be cleared.</description>
+          <description>If enabled, previous sorted state for columns won't be cleared.</description>
         </choice>
       </choices>
       <description>Defines single column sorting or multiple column sorting.</description>
-      <codeSamples><![CDATA[ //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Sorting",
-                    mode : "multi" 
-                }
-            ]
-        });
-
-        //Get
-        var mode = $(".selector").igTreeGridSorting("option", "mode");
-
-        //Set
-        $(".selector").igTreeGridSorting("option", "mode", "multi"); ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Sorting",
+							mode : "multi"
+						}
+					]
+				});
+				// Get
+				var mode = $(".selector").igTreeGridSorting("option", "mode");
+				// Set
+				$(".selector").igTreeGridSorting("option", "mode", "multi");
+			 ]]></codeSamples>
     </option>
     <option name="persist" type="bool" defValue="true" inherited="true">
-      <description>Enables / disables sorting persistence between states.</description>
-      <codeSamples><![CDATA[ //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Sorting",
-                    persist : false 
-                }
-            ]
-        });
+      <description>Enables/disables sorting persistence when the grid is rebound.</description>
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Sorting",
+							persist : false
+						}
+					]
+				});
 
-        //Get
-        var persist = $(".selector").igTreeGridSorting("option", "persist");
+				// Get
+				var persist = $(".selector").igTreeGridSorting("option", "persist");
 
-        //Set
-        $(".selector").igTreeGridSorting("option", "persist", true); ]]></codeSamples>
+				// Set
+				$(".selector").igTreeGridSorting("option", "persist", true);
+			 ]]></codeSamples>
     </option>
     <option name="sortedColumnTooltip" type="string" defValue="" inherited="true">
-      <description>Custom sorted column tooltip in jQuery templating format.</description>
+      <description>Custom sorted column tooltip in <![CDATA[<a href="http://www.igniteui.com/help/igtemplating-overview" target="_blank">igTemplating</a>]]> format.</description>
       <codeSamples><![CDATA[ //Initialize
         $(".selector").igTreeGrid({
             features : [
@@ -752,497 +839,537 @@
         $(".selector").igTreeGridSorting("option", "sortedColumnTooltip", "Sorted"); ]]></codeSamples>
     </option>
     <option name="sortingDialogContainment" type="string" defValue="owner" inherited="true">
-      <description>Controls containment behavior of multiple sorting dialog.<![CDATA[<br/>]]>				owner  The multi sorting dialog will be draggable only in the grid area<![CDATA[<br/>]]>				window  The multi sorting dialog will be draggable in the whole window area.</description>
-      <codeSamples><![CDATA[ //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Sorting",
-                    sortingDialogContainment : "window"
-                }
-            ]
-        });
+      <description>Controls containment behavior of multiple sorting dialog.<![CDATA[<br/>]]><![CDATA[<br/>]]>				owner  The multi sorting dialog will be draggable only in the grid area<![CDATA[<br/>]]>				window  The multi sorting dialog will be draggable in the whole window area.</description>
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Sorting",
+							sortingDialogContainment : "window"
+						}
+					]
+				});
 
-        //Get
-        var sortingDialogContainment = $(".selector").igTreeGridSorting("option", "sortingDialogContainment");
-
-        ]]></codeSamples>
+				// Get
+				var sortingDialogContainment = $(".selector").igTreeGridSorting("option", "sortingDialogContainment");
+			 ]]></codeSamples>
     </option>
     <option name="sortUrlKey" type="string" defValue="null" inherited="true">
       <description>URL param name which specifies how sorting expressions will be encoded in the URL. Uses OData conventions. ex: ?sort(col1)=asc.</description>
-      <codeSamples><![CDATA[ //Initialize
-    $(".selector").igTreeGrid({
-        features : [
-            {
-                name : "Sorting",
-                sortUrlKey: "myCustomSort"
-            }
-        ]
-    });
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Sorting",
+							sortUrlKey: "myCustomSort"
+						}
+					]
+				});
 
-    //Get
-    var sortKey = $(".selector").igTreeGridSorting("option", "sortUrlKey");
- 
-    //Set
-    $(".selector").igTreeGridSorting("option", "sortUrlKey", "myCustomSort"); ]]></codeSamples>
+				// Get
+				var sortKey = $(".selector").igTreeGridSorting("option", "sortUrlKey");
+
+				// Set
+				// Results in the following URL "?myCustomSort(col1)=asc"
+				$(".selector").igTreeGridSorting("option", "sortUrlKey", "myCustomSort");
+			 ]]></codeSamples>
     </option>
     <option name="sortUrlKeyAscValue" type="string" defValue="null" inherited="true">
       <description>URL param value for ascending type of sorting. Uses OData conventions. Example: ?sort(col1)=asc.</description>
-      <codeSamples><![CDATA[ //Initialize
-    $(".selector").igTreeGrid({
-        features : [
-            {
-                name : "Sorting",
-                sortUrlKey: "myCustomSort",
-			    sortUrlKeyAscValue: "myAsc"
-            }
-        ]
-    });
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Sorting",
+							sortUrlKey: "myCustomSort",
+							sortUrlKeyAscValue: "myAsc"
+						}
+					]
+				});
 
-    //Get
-    var sortKeyAsc = $(".selector").igTreeGridSorting("option", "sortUrlKeyAscValue");
- 
-    //Set
-    $(".selector").igTreeGridSorting("option", "sortUrlKeyAscValue", "myAsc"); ]]></codeSamples>
+				// Get
+				var sortKeyAsc = $(".selector").igTreeGridSorting("option", "sortUrlKeyAscValue");
+
+				// Set
+				// Results in the following URL "?sort(col1)=myAsc"
+				$(".selector").igTreeGridSorting("option", "sortUrlKeyAscValue", "myAsc");
+			 ]]></codeSamples>
     </option>
     <option name="sortUrlKeyDescValue" type="string" defValue="null" inherited="true">
-      <description>URL param value for descending type of sorting. Uses OData conventions.</description>
-      <codeSamples><![CDATA[ //Initialize
-    $(".selector").igTreeGrid({
-        features : [
-            {
-                name : "Sorting",
-                sortUrlKey: "myCustomSort",
-			    sortUrlKeyDescValue: "myDesc"
-            }
-        ]
-    });
+      <description>URL param value for descending type of sorting. Uses OData conventions. Example: ?sort(col1)=desc.</description>
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Sorting",
+							sortUrlKey: "myCustomSort",
+							sortUrlKeyDescValue: "myDesc"
+						}
+					]
+				});
 
-    //Get
-    var sortKeyDesc = $(".selector").igTreeGridSorting("option", "sortUrlKeyDescValue");
- 
-    //Set
-    $(".selector").igTreeGridSorting("option", "sortUrlKeyDescValue", "myDesc"); ]]></codeSamples>
+				// Get
+				var sortKeyDesc = $(".selector").igTreeGridSorting("option", "sortUrlKeyDescValue");
+
+				// Set
+				// Results in the following URL "?sort(col1)=myDesc"
+				$(".selector").igTreeGridSorting("option", "sortUrlKeyDescValue", "myDesc");
+			 ]]></codeSamples>
     </option>
     <option name="toLevel" type="number" defValue="-1">
       <description>Specifies to which data bound level to be applied sorting - if -1 sorting should be applied to the last data bound level.</description>
-      <codeSamples><![CDATA[ //Initialize
-    $(".selector").igTreeGrid({
-        features : [
-            {
-                name : "Sorting",
-                toLevel: -1
-            }
-        ]
-    });
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Sorting",
+							toLevel: -1
+						}
+					]
+				});
 
-    //Get
-    var toLevel = $(".selector").igTreeGridSorting("option", "toLevel");
- 
-    ]]></codeSamples>
+				//Get
+				var toLevel = $(".selector").igTreeGridSorting("option", "toLevel");
+			 ]]></codeSamples>
     </option>
     <option name="type" type="enumeration" defValue="null" inherited="true">
       <choices>
         <choice name="remote" type="string">
-          <description>
-          </description>
+          <description>Sorting is performed remotely as a server-side operation.</description>
         </choice>
         <choice name="local" type="string">
-          <description>
-          </description>
+          <description>Sorting is performed locally by the <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> component.</description>
         </choice>
       </choices>
-      <description>Defines local or remote sorting.</description>
-      <codeSamples><![CDATA[ //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Sorting",
-                    type : "remote"
-                }
-            ]
-        });
-
-        //Get
-        var sortType = $(".selector").igTreeGridSorting("option", "type");
-
-        //Set
-        $(".selector").igTreeGridSorting("option", "type", "remote"); ]]></codeSamples>
+      <description>Defines local or remote sorting operations.</description>
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Sorting",
+							type : "remote"
+						}
+					]
+				});
+				// Get
+				var sortType = $(".selector").igTreeGridSorting("option", "type");
+				// Set
+				$(".selector").igTreeGridSorting("option", "type", "remote");
+			 ]]></codeSamples>
     </option>
     <option name="unsortedColumnTooltip" type="string" defValue="" inherited="true">
-      <description>Custom unsorted column tooltip in jQuery templating format.</description>
-      <codeSamples><![CDATA[ //Initialize
-        $(".selector").igTreeGrid({
-            features : [
-                {
-                    name : "Sorting",
-                    unsortedColumnTooltip : "Unsorted"
-                }
-            ]
-        });
-        
-        //Get
-        var tooltip = $(".selector").igTreeGridSorting("option", "unsortedColumnTooltip");
-        
-        //Set
-        $(".selector").igTreeGridSorting("option", "unsortedColumnTooltip", "Unsorted"); ]]></codeSamples>
+      <description>Custom unsorted column tooltip in <![CDATA[<a href="http://www.igniteui.com/help/igtemplating-overview" target="_blank">igTemplating</a>]]> format.</description>
+      <codeSamples><![CDATA[ 
+				// Initialize
+				$(".selector").igTreeGrid({
+					features : [
+						{
+							name : "Sorting",
+							unsortedColumnTooltip : "Unsorted"
+						}
+					]
+				});
+
+				// Get
+				var tooltip = $(".selector").igTreeGridSorting("option", "unsortedColumnTooltip");
+
+				// Set
+				$(".selector").igTreeGridSorting("option", "unsortedColumnTooltip", "Unsorted");
+			 ]]></codeSamples>
     </option>
   </options>
   <events>
     <event name="columnSorted" cancel="false" inherited="true">
-      <description>Event fired after the column has already been sorted and data - re-rendered.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridSorting.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.columnKey to get column key.<![CDATA[<br/>]]>			Use ui.direction to get sorting direction.<![CDATA[<br/>]]>			Use ui.expressions to get sorted expressions.</description>
-      <codeSamples><![CDATA[ //Delegate
-			$(document).delegate(".selector", "igtreegridsortingcolumnsorted", function (evt, ui) {
-				//return reference to igTreeGridSorting object
-				ui.owner;
-				//return reference igTreeGrid object
-				ui.owner.grid;
-				//return column key
-				ui.columnKey;
-				//return sort direction
-				ui.direction;
-			});
+      <description>Event fired after the column has already been sorted and data - re-rendered.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridSorting.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to grid.<![CDATA[<br/>]]>			Use ui.columnKey to get column key.<![CDATA[<br/>]]>			Use ui.direction to get sorting direction.<![CDATA[<br/>]]>			Use ui.expressions to get sorted expressions.</description>
+      <codeSamples><![CDATA[ 
+				//Delegate
+				$(document).delegate(".selector", "igtreegridsortingcolumnsorted", function (evt, ui) {
+					//return reference to igTreeGridSorting object
+					ui.owner;
+					//return reference to igTreeGrid object
+					ui.owner.grid;
+					//return column key
+					ui.columnKey;
+					//return sort direction
+					ui.direction;
+					//return sorting expressions from the datasource
+					ui.expressions;
+				});
 
-			//Initialize
-            $(".selector").igTreeGrid({
-				features: [{
-					name: "Sorting",
-					type: "local",
-					columnSorted: function (evt, ui) {...}
-				}]
-			}); ]]></codeSamples>
+				//Initialize
+				$(".selector").igTreeGrid({
+					features: [{
+						name: "Sorting",
+						type: "local",
+						columnSorted: function (evt, ui) {...}
+					}]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="columnSorting" cancel="true" inherited="true">
-      <description>Event fired before sorting is invoked for a certain column.<![CDATA[<br/>]]>			Return false in order to cancel column sorting.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridSorting.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.columnKey to get column key.<![CDATA[<br/>]]>			Use ui.direction to get sorting direction.<![CDATA[<br/>]]>			Use ui.newExpressions to get sorting expressions.</description>
-      <codeSamples><![CDATA[ //Delegate
-			$(document).delegate(".selector", "igtreegridsortingcolumnsorting", function (evt, ui) {
-				//return reference to igTreeGridSorting object
-				ui.owner;
-				//return reference igTreeGrid object
-				ui.owner.grid;
-				//return column key
-				ui.columnKey;
-				//return sort direction
-				ui.direction;
-			});
+      <description>Event fired before sorting is invoked for a certain column.<![CDATA[<br/>]]>			Return false in order to cancel column sorting.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridSorting.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to grid.<![CDATA[<br/>]]>			Use ui.columnKey to get column key.<![CDATA[<br/>]]>			Use ui.direction to get sorting direction.<![CDATA[<br/>]]>			Use ui.newExpressions to get sorting expressions.</description>
+      <codeSamples><![CDATA[ 
+				//Delegate
+				$(document).delegate(".selector", "igtreegridsortingcolumnsorting", function (evt, ui) {
+					//return reference to igTreeGridSorting object
+					ui.owner;
+					//return reference to igTreeGrid object
+					ui.owner.grid;
+					//return column key
+					ui.columnKey;
+					//return sort direction
+					ui.direction;
+					//return sorting expressions from the datasource
+					ui.newExpressions;
+				});
 
-			//Initialize
-            $(".selector").igTreeGrid({
-				features: [{
-					name: "Sorting",
-					type: "local",
-					columnSorting: function (evt, ui) {...}
-				}]
-			}); ]]></codeSamples>
+				//Initialize
+				$(".selector").igTreeGrid({
+					features: [{
+						name: "Sorting",
+						type: "local",
+						columnSorting: function (evt, ui) {...}
+					}]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="modalDialogButtonApplyClick" cancel="true" inherited="true">
-      <description>Event fired when button Apply in modal dialog is clicked<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.columnsToSort to get array of columns which should be sorted - array of objects of sort order - Asc/Desc and columnIdentifier.</description>
-      <codeSamples><![CDATA[ //Delegate
-			$(document).delegate(".selector", "igtreegridsortingmodaldialogbuttonapplyclick", function (evt, ui) {
-				
-                // Get reference to igTreeGridSorting object
-				ui.owner;
-                
-				// Get the reference to the igTreeGrid widget.
-				ui.owner.grid;
-                
-				// Get a reference to the modal dialog element. This is a jQuery object.
-				ui.modalDialogElement;
-                
-				// Get array of columns which should be sorted - array of objects of sort order - Asc/Desc and columnIdentifier
-				ui.columnsToSort;
-			});
+      <description>Event fired when button Apply in modal dialog is clicked<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.columnsToSort to get array of columns which should be sorted - array of objects of sort order - Asc/Desc and columnIdentifier.</description>
+      <codeSamples><![CDATA[ 
+				//Delegate
+				$(document).delegate(".selector", "igtreegridsortingmodaldialogbuttonapplyclick", function (evt, ui) {
 
-			//Initialize
-            $(".selector").igTreeGrid({
-				features: [{
-					name: "Sorting",
-					modalDialogButtonApplyClick: function (evt, ui) {...}
-				}]
-			}); ]]></codeSamples>
+					// Get reference to igTreeGridSorting object
+					ui.owner;
+
+					// Get the reference to the igTreeGrid widget.
+					ui.owner.grid;
+
+					// Get a reference to the modal dialog element. This is a jQuery object.
+					ui.modalDialogElement;
+
+					// Get array of columns which should be sorted - array of objects of sort order - Asc/Desc and columnIdentifier
+					ui.columnsToSort;
+				});
+
+				//Initialize
+				$(".selector").igTreeGrid({
+					features: [{
+						name: "Sorting",
+						modalDialogButtonApplyClick: function (evt, ui) {...}
+					}]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="modalDialogButtonResetClick" cancel="true" inherited="true">
-      <description>Event fired when the button to reset sorting is clicked.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.</description>
-      <codeSamples><![CDATA[ //Delegate
-			$(document).delegate(".selector", "igtreegridsortingmodaldialogbuttonresetclick", function (evt, ui) {
-				
-                // Get reference to igTreeGridSorting object
-				ui.owner;
-                
-				// Get the reference to the igTreeGrid widget.
-				ui.owner.grid;
-                
-				// Get a reference to the modal dialog element. This is a jQuery object.
-				ui.modalDialogElement;
-			});
+      <description>Event fired when the button to reset sorting is clicked.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.</description>
+      <codeSamples><![CDATA[ 
+				//Delegate
+				$(document).delegate(".selector", "igtreegridsortingmodaldialogbuttonresetclick", function (evt, ui) {
 
-			//Initialize
-            $(".selector").igTreeGrid({
-				features: 
-                [{
-					name: "Sorting",
-					modalDialogButtonResetClick: function (evt, ui) {...}
-				}]
-			}); ]]></codeSamples>
+					// Get reference to igTreeGridSorting object
+					ui.owner;
+
+					// Get the reference to the igTreeGrid widget.
+					ui.owner.grid;
+
+					// Get a reference to the modal dialog element. This is a jQuery object.
+					ui.modalDialogElement;
+				});
+
+				//Initialize
+				$(".selector").igTreeGrid({
+					features:
+					[{
+						name: "Sorting",
+						modalDialogButtonResetClick: function (evt, ui) {...}
+					}]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="modalDialogButtonUnsortClick" cancel="true" inherited="true">
-      <description>Event fired when button to unsort column is clicked in modal dialog<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.columnKey to get the column key.</description>
-      <codeSamples><![CDATA[ //Delegate
-			$(document).delegate(".selector", "igtreegridsortingmodaldialogbuttonunsortclick", function (evt, ui) {
-				
-                // Get reference to igTreeGridSorting object
-				ui.owner;
-                
-				// Get the reference to the igTreeGrid widget.
-				ui.owner.grid;
-                
-				// Get a reference to the modal dialog element. This is a jQuery object.
-				ui.modalDialogElement;
-                
-                // Get column key.
-                ui.columnKey;
-			});
+      <description>Event fired when button to unsort column is clicked in modal dialog<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.columnKey to get the column key.</description>
+      <codeSamples><![CDATA[ 
+				//Delegate
+				$(document).delegate(".selector", "igtreegridsortingmodaldialogbuttonunsortclick", function (evt, ui) {
 
-			//Initialize
-            $(".selector").igTreeGrid({
-				features: 
-                [{
-					name: "Sorting",
-					modalDialogButtonUnsortClick: function (evt, ui) {...}
-				}]
-			}); ]]></codeSamples>
+					// Get reference to igTreeGridSorting object
+					ui.owner;
+
+					// Get the reference to the igTreeGrid widget.
+					ui.owner.grid;
+
+					// Get a reference to the modal dialog element. This is a jQuery object.
+					ui.modalDialogElement;
+
+					// Get column key.
+					ui.columnKey;
+				});
+
+				//Initialize
+				$(".selector").igTreeGrid({
+					features:
+					[{
+						name: "Sorting",
+						modalDialogButtonUnsortClick: function (evt, ui) {...}
+					}]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="modalDialogClosed" cancel="false" inherited="true">
-      <description>Event fired after the modal dialog has been closed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.</description>
-      <codeSamples><![CDATA[ // Delegate
-			$(document).delegate(".selector", "igtreegridsortingmodaldialogclosed", function (evt, ui) {
-				
-                // Get reference to igTreeGridSorting object
-				ui.owner;
-                
-				// Get the reference to the igTreeGrid widget.
-				ui.owner.grid;
-                
-				// Get a reference to the modal dialog element. This is a jQuery object.
-				ui.modalDialogElement;
-			});
+      <description>Event fired after the modal dialog has been closed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.</description>
+      <codeSamples><![CDATA[ 
+				// Delegate
+				$(document).delegate(".selector", "igtreegridsortingmodaldialogclosed", function (evt, ui) {
 
-			// Initialize
-            $(".selector").igTreeGrid({
-				features: 
-                [{
-					name: "Sorting",
-					modalDialogClosed: function (evt, ui) {...}
-				}]
-			}); ]]></codeSamples>
+					// Get reference to igTreeGridSorting object
+					ui.owner;
+
+					// Get the reference to the igTreeGrid widget.
+					ui.owner.grid;
+
+					// Get a reference to the modal dialog element. This is a jQuery object.
+					ui.modalDialogElement;
+				});
+
+				// Initialize
+				$(".selector").igTreeGrid({
+					features:
+					[{
+						name: "Sorting",
+						modalDialogClosed: function (evt, ui) {...}
+					}]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="modalDialogClosing" cancel="true" inherited="true">
-      <description>Event fired before the modal dialog is closed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.</description>
-      <codeSamples><![CDATA[  // Delegate
-			$(document).delegate(".selector", "igtreegridsortingmodaldialogclosing", function (evt, ui) {
-				
-                // Get reference to igTreeGridSorting object
-				ui.owner;
-                
-				// Get the reference to the igTreeGrid widget.
-				ui.owner.grid;
-                
-				// Get a reference to the modal dialog element. This is a jQuery object.
-				ui.modalDialogElement;
-			});
+      <description>Event fired before the modal dialog is closed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.</description>
+      <codeSamples><![CDATA[ 
+				// Delegate
+				$(document).delegate(".selector", "igtreegridsortingmodaldialogclosing", function (evt, ui) {
 
-			// Initialize
-            $(".selector").igTreeGrid({
-				features: 
-                [{
-					name: "Sorting",
-					modalDialogClosing: function (evt, ui) {...}
-				}]
-			}); ]]></codeSamples>
+					// Get reference to igTreeGridSorting object
+					ui.owner;
+
+					// Get the reference to the igTreeGrid widget.
+					ui.owner.grid;
+
+					// Get a reference to the modal dialog element. This is a jQuery object.
+					ui.modalDialogElement;
+				});
+
+				// Initialize
+				$(".selector").igTreeGrid({
+					features:
+					[{
+						name: "Sorting",
+						modalDialogClosing: function (evt, ui) {...}
+					}]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="modalDialogContentsRendered" cancel="false" inherited="true">
-      <description>Event fired after the contents of the modal dialog are rendered.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.</description>
-      <codeSamples><![CDATA[ // Delegate
-	    // Delegate
-			$(document).delegate(".selector", "igtreegridsortingmodaldialogcontentsrendered", function (evt, ui) {
-				
-                // Get reference to igTreeGridSorting object
-				ui.owner;
-                
-				// Get the reference to the igTreeGrid widget.
-				ui.owner.grid;
-                
-				// Get a reference to the modal dialog element. This is a jQuery object.
-				ui.modalDialogElement;
-			});
+      <description>Event fired after the contents of the modal dialog are rendered.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.</description>
+      <codeSamples><![CDATA[ 
+				// Delegate
+				$(document).delegate(".selector", "igtreegridsortingmodaldialogcontentsrendered", function (evt, ui) {
 
-			// Initialize
-            $(".selector").igTreeGrid({
-				features: 
-                [{
-					name: "Sorting",
-					modalDialogContentsRendered: function (evt, ui) {...}
-				}]
-			});
-   ]]></codeSamples>
+					// Get reference to igTreeGridSorting object
+					ui.owner;
+
+					// Get the reference to the igTreeGrid widget.
+					ui.owner.grid;
+
+					// Get a reference to the modal dialog element. This is a jQuery object.
+					ui.modalDialogElement;
+				});
+
+				// Initialize
+				$(".selector").igTreeGrid({
+					features:
+					[{
+						name: "Sorting",
+						modalDialogContentsRendered: function (evt, ui) {...}
+					}]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="modalDialogContentsRendering" cancel="true" inherited="true">
-      <description>Event fired before the contents of the modal dialog are rendered.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.</description>
-      <codeSamples><![CDATA[ 		$(document).delegate(".selector", "igtreegridsortingmodaldialogcontentsrendering", function (evt, ui) {
-				
-                // Get reference to igTreeGridSorting object
-				ui.owner;
-                
-				// Get the reference to the igTreeGrid widget.
-				ui.owner.grid;
-                
-				// Get a reference to the modal dialog element. This is a jQuery object.
-				ui.modalDialogElement;
-			});
+      <description>Event fired before the contents of the modal dialog are rendered.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.</description>
+      <codeSamples><![CDATA[ 
+				// Delegate
+				$(document).delegate(".selector", "igtreegridsortingmodaldialogcontentsrendering", function (evt, ui) {
 
-			// Initialize
-            $(".selector").igTreeGrid({
-				features: 
-                [{
-					name: "Sorting",
-					modalDialogContentsRendering: function (evt, ui) {...}
-				}]
-			}); ]]></codeSamples>
+					// Get reference to igTreeGridSorting object
+					ui.owner;
+
+					// Get the reference to the igTreeGrid widget.
+					ui.owner.grid;
+
+					// Get a reference to the modal dialog element. This is a jQuery object.
+					ui.modalDialogElement;
+				});
+
+				// Initialize
+				$(".selector").igTreeGrid({
+					features:
+					[{
+						name: "Sorting",
+						modalDialogContentsRendering: function (evt, ui) {...}
+					}]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="modalDialogMoving" cancel="true" inherited="true">
-      <description>Event fired every time the modal dialog changes its position.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.originalPosition to get the original position of the modal dialog div as { top, left } object, relative to the page.<![CDATA[<br/>]]>			Use ui.position to get the current position of the modal dialog div as { top, left } object, relative to the page.</description>
-      <codeSamples><![CDATA[  // Delegate
-			$(document).delegate(".selector", "igtreegridsortingmodaldialogmoving", function (evt, ui) {
-				
-                // Get reference to igTreeGridSorting object
-				ui.owner;
-                
-				// Get the reference to the igTreeGrid widget.
-				ui.owner.grid;
-                
-				// Get a reference to the modal dialog element. This is a jQuery object.
-				ui.modalDialogElement;
-                
-                // Get the original position of the modal dialog div as { top, left } object, relative to the page.
-                ui.originalPosition;
-                
-                // Get the current position of the modal dialog div as { top, left } object, relative to the page.
-                ui.position;
-			});
+      <description>Event fired every time the modal dialog changes its position.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.originalPosition to get the original position of the modal dialog div as { top, left } object, relative to the page.<![CDATA[<br/>]]>			Use ui.position to get the current position of the modal dialog div as { top, left } object, relative to the page.</description>
+      <codeSamples><![CDATA[ 
+				// Delegate
+				$(document).delegate(".selector", "igtreegridsortingmodaldialogmoving", function (evt, ui) {
 
-			// Initialize
-            $(".selector").igTreeGrid({
-				features: 
-                [{
-					name: "Sorting",
-					modalDialogMoving: function (evt, ui) {...}
-				}]
-			}); ]]></codeSamples>
+					// Get reference to igTreeGridSorting object
+					ui.owner;
+
+					// Get the reference to the igTreeGrid widget.
+					ui.owner.grid;
+
+					// Get a reference to the modal dialog element. This is a jQuery object.
+					ui.modalDialogElement;
+
+					// Get the original position of the modal dialog div as { top, left } object, relative to the page.
+					ui.originalPosition;
+
+					// Get the current position of the modal dialog div as { top, left } object, relative to the page.
+					ui.position;
+				});
+
+				// Initialize
+				$(".selector").igTreeGrid({
+					features:
+					[{
+						name: "Sorting",
+						modalDialogMoving: function (evt, ui) {...}
+					}]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="modalDialogOpened" cancel="false" inherited="true">
-      <description>Event fired after the modal dialog is already opened.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.</description>
-      <codeSamples><![CDATA[ // Delegate
-			$(document).delegate(".selector", "igtreegridsortingmodaldialogopened", function (evt, ui) {
-				
-                // Get reference to igTreeGridSorting object
-				ui.owner;
-                
-				// Get the reference to the igTreeGrid widget.
-				ui.owner.grid;
-                
-				// Get a reference to the modal dialog element. This is a jQuery object.
-				ui.modalDialogElement;
-			});
+      <description>Event fired after the modal dialog is already opened.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.</description>
+      <codeSamples><![CDATA[ 
+				// Delegate
+				$(document).delegate(".selector", "igtreegridsortingmodaldialogopened", function (evt, ui) {
 
-			// Initialize
-            $(".selector").igTreeGrid({
-				features: 
-                [{
-					name: "Sorting",
-					modalDialogOpened: function (evt, ui) {...}
-				}]
-			}); ]]></codeSamples>
+					// Get reference to igTreeGridSorting object
+					ui.owner;
+
+					// Get the reference to the igTreeGrid widget.
+					ui.owner.grid;
+
+					// Get a reference to the modal dialog element. This is a jQuery object.
+					ui.modalDialogElement;
+				});
+
+				// Initialize
+				$(".selector").igTreeGrid({
+					features:
+					[{
+						name: "Sorting",
+						modalDialogOpened: function (evt, ui) {...}
+					}]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="modalDialogOpening" cancel="true" inherited="true">
-      <description>Event fired before the modal dialog is opened.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.columnChooserElement to get a reference to the modal dialog element. This is a jQuery object.</description>
-      <codeSamples><![CDATA[ // Delegate
-			$(document).delegate(".selector", "igtreegridsortingmodaldialogopening", function (evt, ui) {
-				
-                // Get reference to igTreeGridSorting object
-				ui.owner;
-                
-				// Get the reference to the igTreeGrid widget.
-				ui.owner.grid;
-                
-				// Get a reference to the modal dialog element. This is a jQuery object.
-				ui.modalDialogElement;
-			});
+      <description>Event fired before the modal dialog is opened.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnChooserElement to get a reference to the modal dialog element. This is a jQuery object.</description>
+      <codeSamples><![CDATA[ 
+				// Delegate
+				$(document).delegate(".selector", "igtreegridsortingmodaldialogopening", function (evt, ui) {
 
-			// Initialize
-            $(".selector").igTreeGrid({
-				features: 
-                [{
-					name: "Sorting",
-					modalDialogOpening: function (evt, ui) {...}
-				}]
-			}); ]]></codeSamples>
+					// Get reference to igTreeGridSorting object
+					ui.owner;
+
+					// Get the reference to the igTreeGrid widget.
+					ui.owner.grid;
+
+					// Get a reference to the modal dialog element. This is a jQuery object.
+					ui.modalDialogElement;
+				});
+
+				// Initialize
+				$(".selector").igTreeGrid({
+					features:
+					[{
+						name: "Sorting",
+						modalDialogOpening: function (evt, ui) {...}
+					}]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="modalDialogSortClick" cancel="true" inherited="true">
-      <description>Event fired when column(which is not sorted) is clicked to be sorted in modal dialog<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.columnKey to get the column key.</description>
-      <codeSamples><![CDATA[ // Delegate
-			$(document).delegate(".selector", "igtreegridsortingmodaldialogsortclick", function (evt, ui) {
-				
-                // Get reference to igTreeGridSorting object
-				ui.owner;
-                
-				// Get the reference to the igTreeGrid widget.
-				ui.owner.grid;
-                
-				// Get a reference to the modal dialog element. This is a jQuery object.
-				ui.modalDialogElement;
-                
-                // Get the column key.
-                ui.columnKey;
-			});
+      <description>Event fired when column(which is not sorted) is clicked to be sorted in modal dialog<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.columnKey to get the column key.</description>
+      <codeSamples><![CDATA[ 
+				// Delegate
+				$(document).delegate(".selector", "igtreegridsortingmodaldialogsortclick", function (evt, ui) {
 
-			// Initialize
-            $(".selector").igTreeGrid({
-				features: 
-                [{
-					name: "Sorting",
-					modalDialogSortClick: function (evt, ui) {...}
-				}]
-			}); ]]></codeSamples>
+					// Get reference to igTreeGridSorting object
+					ui.owner;
+
+					// Get the reference to the igTreeGrid widget.
+					ui.owner.grid;
+
+					// Get a reference to the modal dialog element. This is a jQuery object.
+					ui.modalDialogElement;
+
+					// Get the column key.
+					ui.columnKey;
+				});
+
+				// Initialize
+				$(".selector").igTreeGrid({
+					features:
+					[{
+						name: "Sorting",
+						modalDialogSortClick: function (evt, ui) {...}
+					}]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="modalDialogSortingChanged" cancel="true" inherited="true">
-      <description>Event fired when sorting of column is changed in modal dialog. Column should be sorted<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the igGridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the igGrid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.columnKey to get the column key<![CDATA[<br/>]]>			Use ui.isAsc to get whether column should be ascending or not. If true it should be ascending.</description>
-      <codeSamples><![CDATA[ // Delegate
-			$(document).delegate(".selector", "igtreegridsortingmodaldialogsortingchanged", function (evt, ui) {
-                
-                // Get reference to igTreeGridSorting object
-				ui.owner;
-                
-				// Get the reference to the igTreeGrid widget.
-				ui.owner.grid;
-                
-				// Get a reference to the modal dialog element. This is a jQuery object.
-				ui.modalDialogElement;
-                
-                // Get the column key.
-                ui.columnKey;
-                
-                // Get whether column should be ascending or not. If true it should be ascending
-                ui.isAsc;
-			});
+      <description>Event fired when sorting of column is changed in modal dialog. Column should be sorted<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.columnKey to get the column key<![CDATA[<br/>]]>			Use ui.isAsc to get whether column should be ascending or not. If true it should be ascending.</description>
+      <codeSamples><![CDATA[ 
+				// Delegate
+				$(document).delegate(".selector", "igtreegridsortingmodaldialogsortingchanged", function (evt, ui) {
 
-			// Initialize
-            $(".selector").igTreeGrid({
-				features: 
-                [{
-					name: "Sorting",
-					modalDialogSortingChanged: function (evt, ui) {...}
-				}]
-			}); ]]></codeSamples>
+					// Get reference to igTreeGridSorting object
+					ui.owner;
+
+					// Get the reference to the igTreeGrid widget.
+					ui.owner.grid;
+
+					// Get a reference to the modal dialog element. This is a jQuery object.
+					ui.modalDialogElement;
+
+					// Get the column key.
+					ui.columnKey;
+
+					// Get whether column should be ascending or not. If true it should be ascending
+					ui.isAsc;
+				});
+
+				// Initialize
+				$(".selector").igTreeGrid({
+					features:
+					[{
+						name: "Sorting",
+						modalDialogSortingChanged: function (evt, ui) {...}
+					}]
+				});
+			 ]]></codeSamples>
     </event>
   </events>
   <classes>
@@ -1279,53 +1406,71 @@
   </classes>
   <methods>
     <method name="clearSorting" inherited="true">
-      <description>Remove current sorting(for all sorted columns) and updates the UI.</description>
-      <codeSamples><![CDATA[ $(".selector").igTreeGridSorting("clearSorting"); ]]></codeSamples>
+      <description>Removes current sorting(for all sorted columns) and updates the UI.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTreeGridSorting("clearSorting");
+			 ]]></codeSamples>
     </method>
     <method name="closeMultipleSortingDialog" inherited="true">
-      <description>Close multiple sorting dialog.</description>
-      <codeSamples><![CDATA[ $(".selector").igTreeGridSorting("closeMultipleSortingDialog"); ]]></codeSamples>
+      <description>Closes the multiple sorting dialog.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTreeGridSorting("closeMultipleSortingDialog");
+			 ]]></codeSamples>
     </method>
     <method name="destroy">
       <description>
       </description>
-      <codeSamples><![CDATA[ $(".selector").igTreeGridSorting("destroy"); ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+			$(".selector").igTreeGridSorting("destroy");
+		 ]]></codeSamples>
     </method>
     <method name="isColumnSorted">
       <description>Returns whether a column with the specified columnKey is sorted(taken from the data source sorting expressions).</description>
       <codeSamples><![CDATA[ 
-      $(".selector").igTreeGridSorting("isColumnSorted", "employeeId");
-      ]]></codeSamples>
+				$(".selector").igTreeGridSorting("isColumnSorted", "employeeId");
+			 ]]></codeSamples>
       <param name="columnKey" type="string" optional="false">				Column key (string).</param>
-      <returns returnType="bool">				.</returns>
+      <returns returnType="bool">.</returns>
     </method>
     <method name="openMultipleSortingDialog" inherited="true">
-      <description>Open multiple sorting dialog.</description>
-      <codeSamples><![CDATA[ $(".selector").igTreeGridSorting("openMultipleSortingDialog"); ]]></codeSamples>
+      <description>Opens the multiple sorting dialog.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTreeGridSorting("openMultipleSortingDialog");
+			 ]]></codeSamples>
     </method>
     <method name="removeDialogClearButton" inherited="true">
       <description>Remove clear button for multiple sorting dialog.</description>
-      <codeSamples><![CDATA[ $(".selector").igTreeGridSorting("removeDialogClearButton"); ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTreeGridSorting("removeDialogClearButton");
+			 ]]></codeSamples>
     </method>
     <method name="renderMultipleSortingDialogContent" inherited="true">
       <description>Renders content of multiple sorting dialog - sorted and unsorted columns.</description>
-      <codeSamples><![CDATA[ $(".selector").igTreeGridSorting("renderMultipleSortingDialogContent", true); ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTreeGridSorting("renderMultipleSortingDialogContent", true);
+			 ]]></codeSamples>
       <param name="isToCallEvents" type="object" optional="false">
       </param>
     </method>
     <method name="sortColumn" inherited="true">
-      <description>Sorts a grid column and updates the UI.</description>
-      <codeSamples><![CDATA[ $(".selector").igTreeGridSorting("sortColumn", 1, "descending"); ]]></codeSamples>
+      <description>Sorts the data in a grid column  and updates the UI.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTreeGridSorting("sortColumn", 1, "descending");
+			 ]]></codeSamples>
       <param name="index" type="object" optional="false">				Column key (string) or index (number) - for multi-row grid only column key can be used. Specifies the column which we want to sort. If the mode is multiple, previous sorting states are not cleared.</param>
       <param name="direction" type="object" optional="false">				Specifies sorting direction (ascending or descending).</param>
     </method>
     <method name="sortMultiple" inherited="true">
-      <description>Sorts grid columns and updates the UI.</description>
-      <codeSamples><![CDATA[ $(".selector").igTreeGridSorting("sortMultiple"); ]]></codeSamples>
+      <description>Sorts the data in grid columns and updates the UI.\.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTreeGridSorting("sortMultiple");
+			 ]]></codeSamples>
     </method>
     <method name="unsortColumn" inherited="true">
-      <description>Remove sorting for the grid column with the specified columnKey/columnIndex and updates the UI.</description>
-      <codeSamples><![CDATA[ $(".selector").igTreeGridSorting("unsortColumn"); ]]></codeSamples>
+      <description>Removes sorting for the grid column with the specified columnKey/columnIndex and updates the UI.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTreeGridSorting("unsortColumn", "ProductName");
+			 ]]></codeSamples>
       <param name="index" type="object" optional="false">				Column key (string) or index (number) - for multi-row grid only column key can be used. Specifies the column for which we want to remove sorting. If the mode is multiple, previous sorting states are not cleared.</param>
     </method>
   </methods>

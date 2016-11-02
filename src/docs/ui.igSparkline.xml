@@ -102,7 +102,6 @@
     <dependency>infragistics.dv.simple.core.js</dependency>
     <dependency>infragistics.ui.basechart.js</dependency>
     <dependency>infragistics.chart_sparkline.js</dependency>
-    <dependency>infragistics.ui.sparkline.js</dependency>
   </dependencies>
   <options>
     <option name="brush" type="string" defValue="null">
@@ -583,7 +582,7 @@ var visibility = $(".selector").igSparkline("option", "markerVisibility");
 // Set
 $(".selector").igSparkline("option", "markerVisibility", "visible");        ]]></codeSamples>
     </option>
-    <option name="maxRecCount" type="number" defValue="null" inherited="true">
+    <option name="maxRecCount" type="number" defValue="0" inherited="true">
       <description>Gets sets maximum number of displayed records in chart.</description>
       <codeSamples><![CDATA[ 
 //Initialize
@@ -1145,13 +1144,13 @@ $(".selector").igSparkline("destroy");       ]]></codeSamples>
       <returns returnType="object">				Returns a reference to this chart.</returns>
     </method>
     <method name="notifyClearItems" inherited="true">
-      <description>Notifies the chart that the items have been cleared from an associated data source.<![CDATA[<br/>]]>It's not necessary to notify more than one target of a change if they share the same items source.</description>
+      <description>Notifies the chart that the items have been cleared from an associated data source.<![CDATA[<br/>]]>				It's not necessary to notify more than one target of a change if they share the same items source.</description>
       <codeSamples><![CDATA[ var chart = $(".selector").igSparkline("notifyClearItems", dataSource); ]]></codeSamples>
       <param name="dataSource" type="object" optional="false">				The data source in which the change happened.</param>
       <returns returnType="object">				Returns a reference to this chart.</returns>
     </method>
     <method name="notifyInsertItem" inherited="true">
-      <description>Notifies the target axis or series that an item has been inserted at the specified index in its data source.<![CDATA[<br/>]]>It's not necessary to notify more than one target of a change if they share the same items source.</description>
+      <description>Notifies the target axis or series that an item has been inserted at the specified index in its data source.<![CDATA[<br/>]]>				It's not necessary to notify more than one target of a change if they share the same items source.</description>
       <codeSamples><![CDATA[ var chart = $(".selector").igSparkline("notifyInsertItem", dataSource, 9, newItem); ]]></codeSamples>
       <param name="dataSource" type="object" optional="false">				The data source in which the change happened.</param>
       <param name="index" type="number" optional="false">				The index in the items source where the new item has been inserted.</param>
@@ -1159,7 +1158,7 @@ $(".selector").igSparkline("destroy");       ]]></codeSamples>
       <returns returnType="object">				Returns a reference to this chart.</returns>
     </method>
     <method name="notifyRemoveItem" inherited="true">
-      <description>Notifies the target axis or series that an item has been removed from the specified index in its data source.<![CDATA[<br/>]]>It's not necessary to notify more than one target of a change if they share the same items source.</description>
+      <description>Notifies the target axis or series that an item has been removed from the specified index in its data source.<![CDATA[<br/>]]>				It's not necessary to notify more than one target of a change if they share the same items source.</description>
       <codeSamples><![CDATA[ var chart = $(".selector").igSparkline("notifyRemoveItem", dataSource, 0, oldItem); ]]></codeSamples>
       <param name="dataSource" type="object" optional="false">				The data source in which the change happened.</param>
       <param name="index" type="number" optional="false">				The index in the items source from where the old item has been removed.</param>

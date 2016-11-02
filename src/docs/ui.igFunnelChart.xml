@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igFunnelChart" version="16.2.20162.1000">
+<widget name="ui.igFunnelChart" version="16.2.20162.1035">
   <overview>
     <description><![CDATA[
       <p>
@@ -89,7 +89,6 @@
     <dependency>infragistics.dvcommonwidget.js</dependency>
     <dependency>infragistics.funnelchart.js</dependency>
     <dependency>infragistics.ui.basechart.js</dependency>
-    <dependency>infragistics.ui.funnelchart.js</dependency>
   </dependencies>
   <options>
     <option name="allowSliceSelection" type="bool" defValue="false">
@@ -365,7 +364,7 @@ $(".selector").igFunnelChart({
 });
 	  ]]></codeSamples>
     </option>
-    <option name="maxRecCount" type="number" defValue="null" inherited="true">
+    <option name="maxRecCount" type="number" defValue="0" inherited="true">
       <description>Gets sets maximum number of displayed records in chart.</description>
       <codeSamples><![CDATA[ 
 // Initialize
@@ -967,7 +966,7 @@ $(".selector").igCategoryChart("removeItem", 1); ]]></codeSamples>
       <returns returnType="object">				Returns a reference to this chart.</returns>
     </method>
     <method name="selectedSliceIndexes">
-      <description>Gets sets array of indexes of selected slices.<![CDATA[<br/>]]>				returnType="array|object" If parameter is undefined, then array of selected indexes is returned. Otherwise, it returns reference to igFunnelChart.</description>
+      <description>Gets sets array of indexes of selected slices.</description>
       <codeSamples><![CDATA[ 
 // Get
 var selected = $(".selector").igFunnelChart("selectedSliceIndexes"); 
@@ -976,9 +975,10 @@ var selected = $(".selector").igFunnelChart("selectedSliceIndexes");
 $(".selector").igFunnelChart("selectedSliceIndexes", [0, 1, 4]); 
 ]]></codeSamples>
       <param name="selection" type="array" optional="true">				Array or selected slice indexes.</param>
+      <returns returnType="enumeration">Can return 'array|object'. 				If parameter is undefined, then array of selected indexes is returned. Otherwise, it returns reference to igFunnelChart.</returns>
     </method>
     <method name="selectedSliceItems">
-      <description>Gets array of selected slice items.<![CDATA[<br/>]]>				returnType="array|object" If parameter is undefined, then array of selected items is returned. Otherwise, it returns reference to igFunnelChart.</description>
+      <description>Gets array of selected slice items.</description>
       <codeSamples><![CDATA[ 
 // Get
 var selected = $(".selector").igFunnelChart("selectedSliceItems"); 
@@ -986,6 +986,7 @@ var selected = $(".selector").igFunnelChart("selectedSliceItems");
 // Set
 $(".selector").igFunnelChart("selectedSliceItems", [slice1, slice2, slice3]);      ]]></codeSamples>
       <param name="selection" type="array" optional="true">				Array or selected slice items.</param>
+      <returns returnType="enumeration">Can return 'array|object'. 				If parameter is undefined, then array of selected items is returned. Otherwise, it returns reference to igFunnelChart.</returns>
     </method>
     <method name="setItem" inherited="true">
       <description>Updates an item in the data source and notifies the chart.</description>

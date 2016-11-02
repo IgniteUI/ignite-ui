@@ -54,83 +54,141 @@
     <dependency>jquery-1.9.1.js</dependency>
     <dependency>jquery.ui-1.9.0.js</dependency>
     <dependency>infragistics.util.js</dependency>
-    <dependency>infragistics.ui.popover.js</dependency>
-    <dependency>infragistics.ui.notifier.js</dependency>
+    <dependency>infragistics.ui.scroll.js</dependency>
+    <dependency>infragistics.ui.validator.js</dependency>
   </dependencies>
   <options>
     <option name="allowNullValue" type="bool" defValue="false" inherited="true">
-      <description>Gets/Sets ability to prevent null value.<![CDATA[<br/>]]>				If that option is false, and editor has no value, then value is set to an empty string.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-        ]]></codeSamples>
+      <description>Gets/Sets whether the editor value can become null.<![CDATA[<br/>]]>				If that option is false, and editor has no value, then value is set to an empty string.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTextEditor({
+					allowNullValue : false
+				});
+
+				//Get
+				var allowNullValue = $(".selector").igTextEditor("option", "allowNullValue");
+
+				//Set
+				$(".selector").igTextEditor("option", "allowNullValue", false);
+				 ]]></codeSamples>
     </option>
     <option name="buttonType" type="enumeration" defValue="none">
       <choices>
         <choice name="dropdown" type="string">
-          <description>button to open list is located on the right side of input-field (or left side if base html element has direction:rtl);.</description>
+          <description>A button to open/close the list is located on the right side of the editor.</description>
         </choice>
         <choice name="clear" type="string">
-          <description>button to clear value is located on the right side of input-field (or left side if base html element has direction:rtl);.</description>
+          <description>A button to clear the value is located on the right side of the editor.</description>
         </choice>
         <choice name="spin" type="string">
-          <description>spin buttons are located on the right side of input-field (or left side if base html element has direction:rtl).</description>
+          <description>Spin buttons are located on the right side of the editor.</description>
         </choice>
       </choices>
-      <description>Gets visibility of spin and drop-down button. That option can be set only on initialization. Combinations like 'dropdown,spin' or 'spinclear' are supported too.</description>
+      <description>Gets visibility of the spin, clear and drop-down button. That option can be set only on initialization. Combinations like 'dropdown,spin' or 'spin,clear' are supported too.				Note! This option can not be set runtime.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igTextEditor({
-            buttonType : "dropdown"
-        });
-
-        //Get
-        var button = $(".selector").igTextEditor("option", "buttonType");
-        ]]></codeSamples>
+					//Initialize
+					$(".selector").igTextEditor({
+						buttonType : "dropdown"
+					});
+					//Get
+					var button = $(".selector").igTextEditor("option", "buttonType");
+					//Initialize multiple buttons
+					$(".selector").igTextEditor({
+						buttonType : "dropdown,clear"
+					});
+				 ]]></codeSamples>
     </option>
     <option name="disabled" type="bool" defValue="false" inherited="true">
-      <description>Gets/Sets the disabled attribute.Does not allow editing. Disables all the buttons and iteracitons applied. On submit the current value is not sent into the request.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-        ]]></codeSamples>
+      <description>Gets/Sets the disabled attribute for the input. If set to true the input is disabled, and all buttons and interactions are disabled. On submitting the form the editor belongs to, the value is not submitted.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTextEditor({
+					disabled : false
+				});
+
+				//Get
+				var disabled = $(".selector").igTextEditor("option", "disabled");
+
+				//Set
+				$(".selector").igTextEditor("option", "disabled", true);
+			 ]]></codeSamples>
     </option>
     <option name="dropDownAnimationDuration" type="number" defValue="300">
       <description>Gets/Sets show/hide drop-down list animation duration in milliseconds.</description>
-      <codeSamples>
-				<![CDATA[
-    						//Moved to Github  
-        ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTextEditor({
+				  dropDownAnimationDuration: 500
+				});
+				//Get
+				var animationShowDuration= $(".selector").igTextEditor("option", "dropDownAnimationDuration");
+				//Set
+				$(".selector").igTextEditor("option", "dropDownAnimationDuration", 500);
+			 ]]></codeSamples>
     </option>
     <option name="dropDownAttachedToBody" type="bool" defValue="false">
-      <description>Gets location of drop-down list.<![CDATA[<br/>]]>				Value false will create html element for list as a child of main html element.<![CDATA[<br/>]]>				Value true creates list as a child of body.<![CDATA[<br/>]]>				Note! This option can not be set runtime.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github    
-        ]]></codeSamples>
+      <description>Gets wheather the drop-down list element is attached to the body of the document, or to the editor container element.<![CDATA[<br/>]]>				If the option is set to false the editor will attach the drop-down list element to the editor container<![CDATA[<br/>]]>				If the option is set to true the editor will attach its drop-down list to as a child of the body.<![CDATA[<br/>]]>				Note! This option can not be set runtime.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTextEditor({
+					dropDownAttachedToBody : true
+				});
+
+				//Get
+				var attachedToBody = $(".selector").igTextEditor("option", "dropDownAttachedToBody");
+				 ]]></codeSamples>
     </option>
     <option name="dropDownOnReadOnly" type="bool" defValue="false">
-      <description>Gets ability to limit editor to be used only from the dropdown list. When set to true the editor input is not editable.<![CDATA[<br/>]]>				Note! In case there are no list items - the editor will reamin readonly<![CDATA[<br/>]]>				Note! This option can not be set runtime.</description>
-      <codeSamples>
-				<![CDATA[ 
-        //Moved to Github
-      ]]></codeSamples>
+      <description>Gets the ability to limit the editor to be used only as a dropdown list. When set to true the editor input is not editable.<![CDATA[<br/>]]>				Note! In case there are no list items - the editor will reamin readonly<![CDATA[<br/>]]>				Note! This option can not be set runtime.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTextEditor({
+					dropDownOnReadOnly : true
+				});
+
+				//Get
+				var readOnly = $(".selector").igTextEditor("option", "dropDownOnReadOnly");
+				 ]]></codeSamples>
     </option>
     <option name="dropDownOrientation" type="enumeration" defValue="auto">
       <choices>
+        <choice name="auto" type="string">
+          <description>If the option is set to auto the editor has priority to open the drop-down list bottom. If the space is not enough it tries to open the list top. If the space is not enough in both directions then the list gets opened at the bottom of the editor.</description>
+        </choice>
+        <choice name="bottom" type="string">
+          <description>The drop-down list is opened at the bottom of the editor.</description>
+        </choice>
+        <choice name="top" type="string">
+          <description>The drop-down list is opened at the top of the editor.</description>
+        </choice>
       </choices>
-      <description>Gets/Sets drop down opening orientation for the dorp down list when open button is clicked. If auto option is set the component calculates if there is enough space at the bottom, if not checks the space above the component and if in both directions there is not enough space it openes the dropdown down way.</description>
-      <codeSamples>
-				<![CDATA[ 
-        //Moved to Github     
-        ]]></codeSamples>
+      <description>Gets/Sets the drop-down list opening orientation when the list gets open. If the option is set to auto the editor has priority to open the drop-down list bottom. If the space is not enough it tries to open the list top. If the space is not enough in both directions then the list gets opened at the bottom of the editor.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTextEditor({
+					dropDownOrientation : "top"
+				});
+				//Get
+				var orientation = $(".selector").igTextEditor("option", "dropDownOrientation");
+				//Set
+				$(".selector").igTextEditor("option", "dropDownOrientation", "bottom");
+				 ]]></codeSamples>
     </option>
     <option name="excludeKeys" type="string" defValue="null">
-      <description>Gets/Sets ability to prevent entering specific characters from keyboard or on paste.<![CDATA[<br/>]]>				Notes:<![CDATA[<br/>]]>				If both "excludeKeys" and "includeKeys" options are used, then "excludeKeys" has priority and includeKeys options is not respected.<![CDATA[<br/>]]>				The option is case sensitive!.</description>
-      <codeSamples>
-				<![CDATA[
-        //Moved to Github
-        ]]></codeSamples>
+      <description>Gets/Sets the ability of the editor to prevent entering specific characters from the keyboard or on paste.<![CDATA[<br/>]]>				Notes:<![CDATA[<br/>]]>				If both "excludeKeys" and "includeKeys" options are used, then "excludeKeys" has priority and includeKeys options is not respected.<![CDATA[<br/>]]>				The option is case sensitive! If the option is set runtime it's not applied on the current value.</description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTextEditor({
+						   excludeKeys: "AaBC"
+					});
+
+					//Get
+					var excludedKeys= $(".selector").igTextEditor("option", "excludeKeys");
+
+					//Set
+					$(".selector").igTextEditor("option", "excludeKeys", "ABC");
+					 ]]></codeSamples>
     </option>
     <option name="height" type="enumeration" defValue="null" inherited="true">
       <choices>
@@ -144,103 +202,219 @@
           <description>will fit the editor inside its parent container, if no other heights are defined.</description>
         </choice>
       </choices>
-      <description>Gets/Sets how the height of the control can be set.</description>
+      <description>Gets/Sets the height of the control.</description>
       <codeSamples><![CDATA[ 
-        //Moved to Github
-        ]]></codeSamples>
+				//Initialize
+				$(".selector").igTextEditor({
+					height : 25
+				});
+				//Get
+				var height = $(".selector").igTextEditor("option", "height");
+				//Set
+				$(".selector").igTextEditor("option", "height", 25);
+				 ]]></codeSamples>
     </option>
     <option name="includeKeys" type="string" defValue="null">
-      <description>Gets/Sets ability to enter only specific characters in input-field from keyboard and on paste.<![CDATA[<br/>]]>				Notes:<![CDATA[<br/>]]>				If both "excludeKeys" and "includeKeys" options are used, then "excludeKeys" has priority and includeKeys options is not respected.<![CDATA[<br/>]]>				The option is case sensitive!.</description>
-      <codeSamples>
-				<![CDATA[
-						//Moved to Github  
-       ]]></codeSamples>
+      <description>Gets/Sets the ability of the editor to allow entering only specific characters in the input-field from the keyboard and on paste.<![CDATA[<br/>]]>				Notes:<![CDATA[<br/>]]>				If both "excludeKeys" and "includeKeys" options are used, then "excludeKeys" has priority and includeKeys options is not respected.<![CDATA[<br/>]]>				The option is case sensitive! If the option is set runtime it's not applied on the current value.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTextEditor({
+					 includeKeys: "AaBC"
+				});
+
+				//Get
+				var includedKeys= $(".selector").igTextEditor("option", "includeKeys");
+
+				//Set
+				$(".selector").igTextEditor("option", "includeKeys", "ABC");
+				 ]]></codeSamples>
     </option>
     <option name="inputName" type="string" defValue="null" inherited="true">
-      <description>Sets the name attribute of the value input. This input is used to sent the value to the server. In case the target element is input and it has name attribute, but the developer has set the inputName option, so this option overwrites the value input and removes the attribute from the element.</description>
-      <codeSamples>
-				<![CDATA[
-						//Moved to Github  
-      ]]></codeSamples>
+      <description>Gets/Sets the name attribute of the value input. This input is used to sent the value to the server. In case the target element is input and it has name attribute, but the developer has set the inputName option, so this option overwrites the value input and removes the attribute from the element.</description>
+      <codeSamples><![CDATA[ 
+			//Initialize
+				$(".selector").igTextEditor({
+				  inputName : "textField"
+				});
+
+				//Get
+				var inputName = $(".selector").igTextEditor("option", "inputName");
+
+			//Set
+			$(".selector").igTextEditor("option", "inputName", "textField");
+			 ]]></codeSamples>
     </option>
     <option name="isLimitedToListValues" type="bool" defValue="false">
-      <description>Sets the ability to allow values only set into the list items. This validation is done only when the editor is blured, or enter key is pressed.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github   
-      ]]></codeSamples>
+      <description>Gets/Sets if the editor should only allow values set into the list of items. This validation is done only when the editor is blured, or enter key is pressed.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTextEditor({
+					isLimitedToListValues : true
+				});
+
+				//Get
+				var limited = $(".selector").igTextEditor("option", "isLimitedToListValues");
+
+				//Set
+				$(".selector").igTextEditor("option", "isLimitedToListValues", false);
+			 ]]></codeSamples>
     </option>
     <option name="listItemHoverDuration" type="number" defValue="0">
-      <description>Sets the hover/unhover animation duration.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-      ]]></codeSamples>
+      <description>Gets/Sets the hover/unhover animation duration of a drop-down list item.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTextEditor({
+					listItemHoverDuration : 100
+				});
+
+				//Get
+				var hoverDuration = $(".selector").igTextEditor("option", "listItemHoverDuration");
+
+				//Set
+				$(".selector").igTextEditor("option", "listItemHoverDuration", 100);
+			 ]]></codeSamples>
     </option>
     <option name="listItems" type="array" defValue="null">
-      <description>Gets/Sets list of items which are used for drop-down list.<![CDATA[<br/>]]>				Items in list can be strings, numbers or objects. The items are directly rendered without casting, or manipulating them.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-        ]]></codeSamples>
+      <description>Gets/Sets list of items which are used as a source for the drop-down list.<![CDATA[<br/>]]>				Items in the list can be of type string, number or object. The items are directly rendered without any casting, or manipulation.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTextEditor({
+					listItems : [
+						"item 1",
+						"item 2",
+						"item 3"
+					]
+				});
+
+				//Get
+				var items = $(".selector").igTextEditor("option", "listItems");
+
+				//Set
+				$(".selector").igTextEditor("option", "listItems", ["item 1", "item 2", "item 3"]);
+				 ]]></codeSamples>
     </option>
     <option name="listWidth" type="number" defValue="0">
-      <description>Gets/Sets custom width of drop-down list in pixels. If value is equal to 0 or negative, then the width of editor is used.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-        ]]></codeSamples>
+      <description>Gets/Sets custom width of the drop-down list in pixels. If the value is equal to 0 or negative, then the width of editor is set as a drop-down width.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTextEditor({
+					listWidth : 200
+				});
+
+				//Get
+				var width = $(".selector").igTextEditor("option", "listWidth");
+
+				//Set
+				$(".selector").igTextEditor("option", "listWidth", 200);
+			 ]]></codeSamples>
     </option>
     <option name="locale" type="object" defValue="null">
-      <description>Gets/Sets strings used for title of buttons. Value of object should contain pairs or key:value members. Note: any sub-option of locale can appear within the main option of igEditor. In this case those values within main options will have highest priority and override corresponding value in locale.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-        ]]></codeSamples>
+      <description>Gets/Sets the strings used for the localization of the component. This includes button titles, error messages etc. Value of the object should contain pairs or key:value members. Note: any sub-option of locale can appear within the main option of igEditor. In this case those values within main options will have highest priority and override corresponding value in locale.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTextEditor({
+					locale: {
+							spinUpperTitle: 'SpinUp'
+					}
+				});
+
+				//Get
+				var locale = $(".selector").igTextEditor("option", "locale");
+
+				//Set
+				$(".selector").igTextEditor("option", "locale", {spinUpperTitle: 'SpinUp'});
+			 ]]></codeSamples>
     </option>
     <option name="maxLength" type="number" defValue="null">
-      <description>Gets/Sets maximum length of text which can be entered by user.<![CDATA[<br/>]]>				Negative values or 0 disables that behavior.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-        ]]></codeSamples>
+      <description>Gets/Sets the maximum length of a text which can be entered by the user.<![CDATA[<br/>]]>				Negative values or 0 disables that behavior. If set at runtime the editor doesn't apply the option to the cuurent value.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTextEditor({
+					maxLength : 25
+				});
+
+				//Get
+				var textLength = $(".selector").igTextEditor("option", "maxLength");
+
+				//Set
+				$(".selector").igTextEditor("option", "maxLength", 25);
+
+				 ]]></codeSamples>
     </option>
     <option name="nullValue" type="enumeration" defValue="null" inherited="true">
       <choices>
       </choices>
       <description>Gets/Sets the representation of null value. In case of default the value for the input is set to null, which makes the input to hold an empty string.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-        ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTextEditor({
+					nullValue : null
+				});
+				//Get
+				var nullValue = $(".selector").igTextEditor("option", "nullValue");
+				//Set
+				$(".selector").igTextEditor("option", "nullValue", null);
+				 ]]></codeSamples>
     </option>
     <option name="placeHolder" type="string" defValue="null">
-      <description>Gets/Sets text which appears in editor when editor has no focus and "value" in editor is null or empty string.</description>
-      <codeSamples>
-				<![CDATA[ 
-			//Moved to GitHub 
-        ]]></codeSamples>
+      <description>Gets/Sets the text which appears in the editor when it has no focus and the "value" is null or empty string.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTextEditor({
+					placeHolder : "Enter Value"
+				});
+
+				//Get
+				var placeHolder = $(".selector").igTextEditor("option", "placeHolder");
+
+				//Set
+				$(".selector").igTextEditor("option", "placeHolder", "Enter Value");
+			 ]]></codeSamples>
     </option>
     <option name="preventSubmitOnEnter" type="bool" defValue="false">
-      <description>Sets the ability of the editor to prevent form submition on enter key pressed.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github
-        ]]></codeSamples>
+      <description>Gets/Sets if the editor should prevent form submition when enter key is pressed.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTextEditor({
+						preventSubmitOnEnter: true
+				});
+
+				//Get
+				var preventSubmitOnEnter = $(".selector").igTextEditor("option", "preventSubmitOnEnter");
+
+				//Set
+				$(".selector").igTextEditor("option", "preventSubmitOnEnter", true);
+			 ]]></codeSamples>
     </option>
     <option name="readOnly" type="bool" defValue="false" inherited="true">
-      <description>Gets/Sets the readonly attribute. Does not allow editing. Disables all the buttons and iteracitons applied. On submit the current value is sent into the request.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github 
-        ]]></codeSamples>
+      <description>Gets/Sets the readonly attribute for the input. If set to true the input is readonly, and all buttons and interactions are disabled. On submitting the form the editor belongs to, the value is submitted.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTextEditor({
+					readOnly : true
+				});
+
+				//Get
+				var readOnly = $(".selector").igTextEditor("option", "readOnly");
+
+				//Set
+				$(".selector").igTextEditor("option", "readOnly", true);
+			 ]]></codeSamples>
     </option>
     <option name="revertIfNotValid" type="bool" defValue="true">
-      <description>Sets the editor to revert value to previous value in case of not valid value on blur, or enter key. If set to false clear is called.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github 
-        ]]></codeSamples>
+      <description>Gets/Sets if the editor should revert it's value to the previously valid value in case the value on blur, or enter key is not valid. If the opiton is set to false, editor calls clear functionality.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTextEditor({
+					preventSubmitOnEnter : false
+				});
+
+				//Get
+				var preventSubmitOnEnter = $(".selector").igTextEditor("option", "preventSubmitOnEnter");
+
+				//Set
+				$(".selector").igTextEditor("option", "preventSubmitOnEnter", false);
+			 ]]></codeSamples>
     </option>
     <option name="selectionOnFocus" type="enumeration" defValue="selectAll">
       <choices>
@@ -254,56 +428,89 @@
           <description>Setting this option will move the cursor at the end the text into the editor when the edit mode gets enetered.</description>
         </choice>
         <choice name="browserDefault" type="string">
-          <description>Setting this option won't do any extra logic, but proceed with browser default behavior.</description>
+          <description>Setting this option won't do any extra logic, but proceed with the browser default behavior.</description>
         </choice>
       </choices>
-      <description>Set the action when the editor gets focused. The default value is selectAll.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-      ]]></codeSamples>
+      <description>Gets/Sets the action when the editor gets focused. The default value is selectAll.</description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTextEditor({
+						selectionOnFocus: "atStart"
+					});
+					//Get
+					var selectionOnFocus= $(".selector").igTextEditor("option", "selectionOnFocus");
+					//Set
+					$(".selector").igTextEditor("option", "selectionOnFocus", "selectAll");
+					 ]]></codeSamples>
     </option>
     <option name="spinWrapAround" type="bool" defValue="false">
-      <description>Gets/Sets ability to automatically change the hoverd item into the opened dropdown list to its oposide side. When last item is reached and the spin down is clicked the first item gets hovered and vice versa.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-        ]]></codeSamples>
+      <description>Gets/Sets the ability of the editor to automatically change the hoverd item into the opened dropdown list to its oposide side. When the last item is reached and the spin down is clicked, the first item gets hovered and vice versa. This option has no effect there is no drop-down list.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTextEditor({
+					spinWrapAround : true
+				});
+
+				//Get
+				var spinAround = $(".selector").igTextEditor("option", "spinWrapAround");
+
+				//Set
+				$(".selector").igTextEditor("option", "spinWrapAround", true);
+			 ]]></codeSamples>
     </option>
     <option name="suppressNotifications" type="bool" defValue="false">
-      <description>Disables default notifications for basic validation scenarios built in the editors such as required list selection, value wrapping around or spin limits.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-        ]]></codeSamples>
+      <description>Disables/Enables default notifications for basic validation scenarios built in the editors such as required list selection, value wrapping around or spin limits.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTextEditor({
+					suppressNotifications : true
+				});
+
+				//Get
+				var suppressNotifications = $(".selector").igTextEditor("option", "suppressNotifications");
+
+				//Set
+				$(".selector").igTextEditor("option", "suppressNotifications", true);
+			 ]]></codeSamples>
     </option>
     <option name="tabIndex" type="number" defValue="null" inherited="true">
-      <description>Gets/Sets value in tabIndex for editor.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-        ]]></codeSamples>
+      <description>Gets/Sets tabIndex attribute for the editor input.</description>
+      <codeSamples><![CDATA[ 
+			  //Initialize
+			  $('.selector').igTextEditor({
+				  tabIndex: 1
+			  });
+
+			  //Get
+			  var tabIndex = $(".selector").igTextEditor("option", "tabIndex");
+
+			  //Set
+			  $(".selector").igTextEditor("option", "tabIndex", 1);
+			   ]]></codeSamples>
     </option>
     <option name="textAlign" type="enumeration" defValue="left">
       <choices>
         <choice name="left" type="string">
-          <description>
-          </description>
+          <description>The text into the input gets aligned to the left.</description>
         </choice>
         <choice name="right" type="string">
-          <description>
-          </description>
+          <description>The text into the input gets aligned to the right.</description>
         </choice>
         <choice name="center" type="string">
-          <description>
-          </description>
+          <description>The text into the input gets aligned to the center.</description>
         </choice>
       </choices>
-      <description>Gets/Sets horizontal alignment of text in editor. If that option is not set, then 'right' is used for 'numeric', 'currency' and 'percent' editors and the 'left' is used for all other types of editor.</description>
-      <codeSamples>
-				<![CDATA[ 
-			//Moved to GitHub 
-        ]]></codeSamples>
+      <description>Gets/Sets the horizontal alignment of the text in the editor.</description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTextEditor({
+						textAlign : "center"
+					});
+					//Get
+					var align = $(".selector").igTextEditor("option", "textAlign");
+					//Set
+					$(".selector").igTextEditor("option", "textAlign", "center");
+					 ]]></codeSamples>
     </option>
     <option name="textMode" type="enumeration" defValue="text">
       <choices>
@@ -314,48 +521,96 @@
           <description>Editor based on INPUT element with type password is created.</description>
         </choice>
         <choice name="multiline" type="string">
-          <description>multiline editor based on TEXTAREA element is created.</description>
+          <description>Multiline editor based on TEXTAREA element is created.</description>
         </choice>
       </choices>
-      <description>Gets text mode of editor such as: single-line text editor, password editor or multiline editor. That option has effect only on initialization. If based element (selector) is TEXTAREA, then it is used as input-field.</description>
-      <codeSamples>
-				<![CDATA[ 
-			//Moved to GitHub 
-        ]]></codeSamples>
+      <description>Gets the text mode of the editor such as: single-line text editor, password editor or multiline editor. That option has effect only on initialization. If based element (selector) is TEXTAREA, then it is used as input-field.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTextEditor({
+					textMode : "password"
+				});
+				//Get
+				var mode = $(".selector").igTextEditor("option", "textMode");
+				 ]]></codeSamples>
     </option>
     <option name="toLower" type="bool" defValue="false">
-      <description>Gets/Sets ability to convert input characters to lower case (true) or keeps characters as they are (false). That option has effect only while keyboard entries and paste.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github 
-        ]]></codeSamples>
+      <description>Gets/Sets the ability to convert the input characters to lower case (true) or keeps the characters as they are (false). The option has effect only while keyboard entries and paste.<![CDATA[<br/>]]>				Note! When the option is set at runtime the editor is not changing the current value.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTextEditor({
+					toLower : true
+				});
+
+				//Get
+				var toLower = $(".selector").igTextEditor("option", "toLower");
+
+				//Set
+				$(".selector").igTextEditor("option", "toLower", true);
+				 ]]></codeSamples>
     </option>
     <option name="toUpper" type="bool" defValue="false">
-      <description>Gets/Sets ability to convert input characters to upper case (true) or keeps characters as they are (false). That option has effect only while keyboard entries and paste.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github 
-        ]]></codeSamples>
+      <description>Gets/Sets the ability to convert the input characters to upper case (true) or keeps the characters as they are (false). The option has effect only while keyboard entries and paste.<![CDATA[<br/>]]>				Note! When the option is set at runtime the editor is not changing the current value.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTextEditor({
+					toUpper : true
+				});
+
+				//Get
+				var toUpper = $(".selector").igTextEditor("option", "toUpper");
+
+				//Set
+				$(".selector").igTextEditor("option", "toUpper", true);
+				 ]]></codeSamples>
     </option>
     <option name="validatorOptions" type="object" defValue="null" inherited="true">
-      <description>Gets/Sets options supported by the igValidator widget.<![CDATA[<br/>]]>				Note: Validation rules of igValidator, such as min and max value/length are applied separately triggering errors,<![CDATA[<br/>]]>				while similar options of the editor work to prevent wrong values from being entered.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github 
-        ]]></codeSamples>
+      <description>Gets/Sets options supported by the <![CDATA[<a href="ui.igvalidator#options" target="_blank">igValidator</a>]]> widget.<![CDATA[<br/>]]>				Note: Validation rules of <![CDATA[<a href="ui.igvalidator#options" target="_blank">igValidator</a>]]>, such as min and max value/length are applied separately triggering errors,<![CDATA[<br/>]]>				while the corresponding options of the editor prevent values violating the defined rules from being entered.</description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igTextEditor({
+						validatorOptions : {
+						   successMessage: "Success",
+									 required: true,
+									 onchange: true,
+						   notificationOptions: { mode: "popover" }
+						}
+					});
+
+					//Get
+					var validateOptions = $(".selector").igTextEditor("option", "validatorOptions");
+
+					//Set
+					$(".selector").igTextEditor("option", "validatorOptions", {onblur: true, onchange: true});
+				 ]]></codeSamples>
     </option>
     <option name="value" type="object" defValue="null" inherited="true">
       <description>Gets/Sets value in editor. The effect of setting/getting that option depends on type of editor and on dataMode options for every type of editor.</description>
       <codeSamples><![CDATA[ 
-			//Moved to GitHub
-        ]]></codeSamples>
+			//Initialize
+			$(".selector").igTextEditor({
+				value : "Some text"
+			});
+
+			//Get
+			var value = $(".selector").igTextEditor("option", "value");
+
+			//Set
+			$(".selector").igTextEditor("option", "value", "Some text");
+
+			 ]]></codeSamples>
     </option>
     <option name="visibleItemsCount" type="number" defValue="5">
-      <description>Gets how many items should be shown at once.<![CDATA[<br/>]]>				Notes:<![CDATA[<br/>]]>				That option is overwritten if the number of list items is less than the value. In that case the height of the dropdown is adjusted to the number of items.<![CDATA[<br/>]]>				Note! This option can not be set runtime.</description>
-      <codeSamples>
-				<![CDATA[ 
-			//Moved to GitHub 
-        ]]></codeSamples>
+      <description>Gets the number of the items to be shown at once when the drop-down list get opened.<![CDATA[<br/>]]>				Notes:<![CDATA[<br/>]]>				This option is overwritten if the number of list items is less than the set value. In that case the drop-down list displays all the items.<![CDATA[<br/>]]>				This option can not be set runtime.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igTextEditor({
+					visibleItemsCount : 5
+				});
+
+				//Get
+				var visibleItemsCount = $(".selector").igTextEditor("option", "visibleItemsCount");
+				 ]]></codeSamples>
     </option>
     <option name="width" type="enumeration" defValue="null" inherited="true">
       <choices>
@@ -369,477 +624,334 @@
           <description>will stretch to fit data, if no other widths are defined.</description>
         </choice>
       </choices>
-      <description>Gets/Sets how the width of the control can be set.</description>
+      <description>Gets/Sets the width of the control.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igTextEditor({
-            width : 200
-        });
-
-        //Get
-        var width = $(".selector").igTextEditor("option", "width");
-
-        //Set
-        $(".selector").igTextEditor("option", "width", 200);
-        ]]></codeSamples>
+				//Initialize
+				$(".selector").igTextEditor({
+					width : 200
+				});
+				//Get
+				var width = $(".selector").igTextEditor("option", "width");
+				//Set
+				$(".selector").igTextEditor("option", "width", 200);
+				 ]]></codeSamples>
     </option>
   </options>
   <events>
     <event name="blur" cancel="false" inherited="true">
-      <description>Event which is raised when input field of editor loses focus.<![CDATA[<br/>]]>				Function takes argument evt.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.</description>
-      <codeSamples><![CDATA[
-          $(document).delegate(".selector", "igtexteditorblur", function (evt) {
+      <description>Event which is raised when input field of editor loses focus.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igtexteditorblur", function (evt, ui) {
+					...
+				});
 
-              //return browser event
-              evt.originalEvent;
-          });
-
-          //Initialize
-          $(".selector").igTextEditor({
-              blur: function (evt) {
-              ...
-              }
-          });
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igTextEditor({
+					blur: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
     </event>
-    <event name="dropDownItemSelected" cancel="true">
-      <description>Event which is raised when the drop down list item is selected.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.editorInput to obtain reference to the editable input<![CDATA[<br/>]]>				Use ui.list to obtain reference to the list contaier.<![CDATA[<br/>]]>				Use ui.item to obtain reference to the list item which is selected.</description>
-      <codeSamples><![CDATA[//Moved to GitHub
-          $(document).delegate(".selector", "igtexteditordropDownItemSelected", function (evt, ui) {
+    <event name="dropDownItemSelected" cancel="false">
+      <description>Event which is raised after an item in the drop down list is selected.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.editorInput to obtain reference to the editable input<![CDATA[<br/>]]>				Use ui.list to obtain reference to the list contaier.<![CDATA[<br/>]]>				Use ui.item to obtain reference to the list item which is selected.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igtexteditordropdownitemselected", function (evt, ui) {
+					...
+				});
 
-              //return browser event
-              evt.originalEvent;
-              
-              //use to obtain reference to igEditor
-              ui.owner;
-				      //use to obtain reference to the editable input
-              ui.editorInput;
-				      //use to obtain reference to the list contaier 
-              ui.list;
-				      //use to obtain reference to the list item which is selected
-              ui.item;
-          });
-
-          //Initialize
-          $(".selector").igTextEditor({
-              dropDownItemSelected: function (evt, ui) {
-              ...
-              }
-          });
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igTextEditor({
+					dropDownItemSelected: function (evt, ui) {
+					...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="dropDownItemSelecting" cancel="true">
-      <description>Event which is raised when the drop down list item is selecting.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.editorInput to obtain reference to the editable input<![CDATA[<br/>]]>				Use ui.list to obtain reference to the list contaier.<![CDATA[<br/>]]>				Use ui.item to obtain reference to the list item which is about to be selected.</description>
-      <codeSamples><![CDATA[//Moved to GitHub
-          $(document).delegate(".selector", "igtexteditordropDownItemSelecting", function (evt, ui) {
+      <description>Event which is raised when an item in the drop down list is being selected.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.editorInput to obtain reference to the editable input<![CDATA[<br/>]]>				Use ui.list to obtain reference to the list contaier.<![CDATA[<br/>]]>				Use ui.item to obtain reference to the list item which is about to be selected.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igtexteditordropdownitemselecting", function (evt, ui) {
+					...
+				});
 
-              //return browser event
-              evt.originalEvent;
-              //use to obtain reference to igEditor
-              ui.owner;
-				      //use to obtain reference to the editable input
-              ui.editorInput;
-				      //use to obtain reference to the list contaier 
-              ui.list;
-				      //use to obtain reference to the list item which is selected
-              ui.item;
-          });
-
-          //Initialize
-          $(".selector").igTextEditor({
-              dropDownItemSelecting: function (evt, ui) {
-              ...
-              }
-          });
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igTextEditor({
+					dropDownItemSelecting: function (evt, ui) {
+					...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="dropDownListClosed" cancel="false">
-      <description>Event which is raised when the drop down is already closed.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.editorInput to obtain reference to the editable input<![CDATA[<br/>]]>				Use ui.list to obtain reference to the list contaier.</description>
-      <codeSamples><![CDATA[//Moved to GitHub
-             $(document).delegate(".selector", "igtexteditordropDownListClosed", function (evt, ui) {                  
-             
-             //return browser event
-              evt.originalEvent;
-              
-              //use to obtain reference to igEditor
-              ui.owner;
-				      //use to obtain reference to the editable input
-              ui.editorInput;
-				      //use to obtain reference to the list contaier 
-              ui.list;
-            });
-            
-            //Initialize
-            $(".selector").igTextEditor({
-                dropDownListClosed: function (evt, ui) {
-                ...
-                }
-            });
-          ]]></codeSamples>
+      <description>Event which is raised after the drop down is closed.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.editorInput to obtain reference to the editable input<![CDATA[<br/>]]>				Use ui.list to obtain reference to the list contaier.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igtexteditordropdownlistclosed", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igTextEditor({
+					dropDownListClosed: function (evt, ui) {
+					...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="dropDownListClosing" cancel="true">
       <description>Event which is raised when the drop down is closing.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.editorInput to obtain reference to the editable input<![CDATA[<br/>]]>				Use ui.list to obtain reference to the list contaier.</description>
-      <codeSamples><![CDATA[//Moved to GitHub
-             $(document).delegate(".selector", "igtexteditordropDownListClosing", function (evt, ui) {                  
-              
-              //return browser event
-              evt.originalEvent;
-              
-              //use to obtain reference to igEditor
-              ui.owner;
-				      //use to obtain reference to the editable input
-              ui.editorInput;
-				      //use to obtain reference to the list contaier 
-              ui.list;
-            });
-            
-            //Initialize
-            $(".selector").igTextEditor({
-                dropDownListClosing: function (evt, ui) {
-                ...
-                }
-            });
-          ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igtexteditordropdownlistclosing", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igTextEditor({
+					dropDownListClosing: function (evt, ui) {
+					...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="dropDownListOpened" cancel="false">
-      <description>Event which is raised when the drop down is already opened.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.editorInput to obtain reference to the editable input<![CDATA[<br/>]]>				Use ui.list to obtain reference to the list contaier.</description>
-      <codeSamples><![CDATA[//Moved to GitHub
-             $(document).delegate(".selector", "igtexteditordropDownListOpened", function (evt, ui) {                  
-                
-              //return browser event
-              evt.originalEvent;
-              
-              //use to obtain reference to igEditor
-              ui.owner;
-				      //use to obtain reference to the editable input
-              ui.editorInput;
-				      //use to obtain reference to the list contaier 
-              ui.list;
-            });
-            
-            //Initialize
-            $(".selector").igTextEditor({
-                dropDownListOpened: function (evt, ui) {
-                ...
-                }
-            });
-          ]]></codeSamples>
+      <description>Event which is raised after the drop down is opened.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.editorInput to obtain reference to the editable input<![CDATA[<br/>]]>				Use ui.list to obtain reference to the list contaier.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igtexteditordropdownlistopened", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igTextEditor({
+					dropDownListOpened: function (evt, ui) {
+					...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="dropDownListOpening" cancel="true">
       <description>Event which is raised when the drop down is opening.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.editorInput to obtain reference to the editable input<![CDATA[<br/>]]>				Use ui.list to obtain reference to the list contaier.</description>
-      <codeSamples><![CDATA[ //Moved to GitHub
-             $(document).delegate(".selector", "igtexteditordropDownListOpening", function (evt, ui) {                  
-                
-              //return browser event
-              evt.originalEvent;
-              
-              //use to obtain reference to igEditor
-              ui.owner;
-				      //use to obtain reference to the editable input
-              ui.editorInput;
-				      //use to obtain reference to the list contaier 
-              ui.list;
-            });
-            
-            //Initialize
-            $(".selector").igTextEditor({
-                dropDownListOpening: function (evt, ui) {
-                ...
-                }
-            });
-          ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igtexteditordropdownlistopening", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igTextEditor({
+					dropDownListOpening: function (evt, ui) {
+					...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="focus" cancel="false" inherited="true">
-      <description>Event which is raised when input field of editor gets focus.<![CDATA[<br/>]]>				Function takes argument evt.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.</description>
-      <codeSamples><![CDATA[
-             $(document).delegate(".selector", "igtexteditorfocus", function (evt) {
-                  
-                //return browser event
-                evt.originalEvent;
-            });
-            
-            //Initialize
-            $(".selector").igTextEditor({
-                focus: function (evt) {
-                ...
-                }
-            });
-          ]]></codeSamples>
+      <description>Event which is raised when input field of editor gets focus.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igtexteditorfocus", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igTextEditor({
+					focus: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
     </event>
-    <event name="keydown" cancel="true">
+    <event name="keydown" cancel="true" inherited="true">
       <description>Event which is raised on keydown event.<![CDATA[<br/>]]>				Return false in order to cancel key action.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.key to obtain value of keyCode.</description>
-      <codeSamples><![CDATA[
-      $(document).delegate(".selector", "igtexteditorkeydown", function (evt, ui) {
-          //return browser event
-          evt.originalEvent;
-          //use to obtain reference to igEditor 
-          ui.owner; 
-          //use to obtain value of keyCode
-          ui.key;
-      });
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igtexteditorkeydown", function (evt, ui) {
+					...
+				});
 
-      //Initialize
-      $(".selector").igTextEditor({
-          keydown: function (evt, ui) {
-          ...
-          }
-      });
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igTextEditor({
+					keydown: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
     </event>
-    <event name="keypress" cancel="true">
-      <description>Event which is raised on keypress event.<![CDATA[<br/>]]>				Return false in order to cancel key action.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.key to obtain value of keyCode.<![CDATA[<br/>]]>				Set ui.key to another character which will replace original entry.</description>
-      <codeSamples><![CDATA[
-        $(document).delegate(".selector", "igtexteditorkeypress", function (evt, ui) {
-            //return browser event
-            evt.originalEvent;
-            //use to obtain reference to igEditor 
-            ui.owner;
-            //use to obtain value of keyCode
-            ui.key;
-            //set the ui.key to "A" -a cahracter which will replace the original entry
-            ui.key = 65;
-        });
+    <event name="keypress" cancel="true" inherited="true">
+      <description>Event which is raised on keypress event.<![CDATA[<br/>]]>				Return false in order to cancel key action.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.key to obtain value of keyCode.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igtexteditorkeypress", function (evt, ui) {
+					...
+				});
 
-        //Initialize
-        $(".selector").igTextEditor({
-            keypress: function (evt, ui) {
-            ...
-            }
-        });       
-        ]]></codeSamples>
+				//Initialize
+				$(".selector").igTextEditor({
+					keypress: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
     </event>
-    <event name="keyup" cancel="false">
+    <event name="keyup" cancel="false" inherited="true">
       <description>Event which is raised on keyup event.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.key to obtain value of keyCode.</description>
-      <codeSamples><![CDATA[
-        $(document).delegate(".selector", "igtexteditorkeyup", function (evt, ui) {
-            //return browser event
-            evt.originalEvent;
-            
-            //use to obtain reference to igEditor 
-            ui.owner;
-            //use to obtain value of keyCode
-            ui.key;
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igtexteditorkeyup", function (evt, ui) {
+					...
+				});
 
-        });
-
-        //Initialize
-        $(".selector").igTextEditor({
-            keyup: function (evt, ui) {
-            ...
-            }
-        });
-        ]]></codeSamples>
+				//Initialize
+				$(".selector").igTextEditor({
+					keyup: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="mousedown" cancel="false" inherited="true">
-      <description>Event which is raised on mousedown at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.elementType to obtain type of html element under mouse, such as field, button, spinUpper, spinLower or item#.<![CDATA[<br/>]]>				Use ui.id and ui.elementType to obtain flag which represents html element under mouse.</description>
-      <codeSamples><![CDATA[
-        $(document).delegate(".selector", "igtexteditormousedown", function (evt, ui) {
-            //return browser event
-            evt.originalEvent;
+      <description>Event which is raised on mousedown event.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igtexteditormousedown", function (evt, ui) {
+					...
+				});
 
-            //obtains type of html element under mouse, such as field, button, spinUpper, spinLower or item#.
-            ui.elementType;
-
-            //obtains id of html element under mouse, such as field, button, spinUpper, spinLower or item#.
-            ui.id;
-
-        });
-
-        //Initialize
-        $(".selector").igTextEditor({
-            mousedown: function (evt, ui) {
-            ...
-            }
-        });
-        ]]></codeSamples>
+				//Initialize
+				$(".selector").igTextEditor({
+					mousedown: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="mousemove" cancel="false" inherited="true">
-      <description>Event which is raised on mousemove at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.elementType to obtain type of html element under mouse, such as field, button, spinUpper, spinLower or item#.<![CDATA[<br/>]]>				Use ui.id and ui.elementType to obtain flag which represents html element under mouse.</description>
-      <codeSamples><![CDATA[
-        $(document).delegate(".selector", "igtexteditormousemove", function (evt, ui) {
-            //return browser event
-            evt.originalEvent;
+      <description>Event which is raised on mousemove at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igtexteditormousemove", function (evt, ui) {
+					...
+				});
 
-            //obtains type of html element under mouse, such as field, button, spinUpper, spinLower or item#.
-            ui.elementType;
-
-            //obtains id of html element under mouse, such as field, button, spinUpper, spinLower or item#.
-            ui.id;
-
-        });
-
-        //Initialize
-        $(".selector").igTextEditor({
-            mousemove: function (evt, ui) {
-            ...
-            }
-        });
-        ]]></codeSamples>
+				//Initialize
+				$(".selector").igTextEditor({
+					mousemove: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="mouseout" cancel="false" inherited="true">
-      <description>Event which is raised on mouseleave at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.elementType to obtain type of html element under mouse, such as field, button, spinUpper, spinLower or item#.<![CDATA[<br/>]]>				Use ui.id and ui.elementType to obtain flag which represents html element under mouse.</description>
-      <codeSamples><![CDATA[
-        $(document).delegate(".selector", "igtexteditormouseout", function (evt, ui) {
-            //return browser event
-            evt.originalEvent;
+      <description>Event which is raised on mouseleave at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igtexteditormouseout", function (evt, ui) {
+					...
+				});
 
-            //obtains type of html element under mouse, such as field, button, spinUpper, spinLower or item#.
-            ui.elementType;
-
-            //obtains id of html element under mouse, such as field, button, spinUpper, spinLower or item#.
-            ui.id;
-        });
-
-        //Initialize
-        $(".selector").igTextEditor({
-            mouseout: function (evt, ui) {
-            ...
-            }
-        });
-        ]]></codeSamples>
+				//Initialize
+				$(".selector").igTextEditor({
+					mouseout: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="mouseover" cancel="false" inherited="true">
-      <description>Event which is raised on mouseover at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.elementType to obtain type of html element under mouse, such as field, button, spinUpper, spinLower or item#.<![CDATA[<br/>]]>				Use ui.id and ui.elementType to obtain flag which represents html element under mouse.</description>
-      <codeSamples><![CDATA[
-      $(document).delegate(".selector", "igtexteditormouseover", function (evt, ui) {
-          //return browser event
-          evt.originalEvent;
-          
-          //obtains type of html element under mouse, such as field, button, spinUpper, spinLower or item#.
-          ui.elementType;
+      <description>Event which is raised on mouseover at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igtexteditormouseover", function (evt, ui) {
+					...
+				});
 
-          //obtains id of html element under mouse, such as field, button, spinUpper, spinLower or item#.
-          ui.id;
-      });
-
-      //Initialize
-      $(".selector").igTextEditor({
-          mouseover: function (evt, ui) {
-          ...
-          }
-      });
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igTextEditor({
+					mouseover: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="mouseup" cancel="false" inherited="true">
-      <description>Event which is raised on mouseup at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.elementType to obtain type of html element under mouse, such as field, button, spinUpper, spinLower or item#.<![CDATA[<br/>]]>				Use ui.id and ui.elementType to obtain flag which represents html element under mouse.</description>
-      <codeSamples><![CDATA[
-      $(document).delegate(".selector", "igtexteditormouseup", function (evt, ui) {
-          //return browser event
-          evt.originalEvent;
+      <description>Event which is raised on mouseup event.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igtexteditormouseup", function (evt, ui) {
+					...
+				});
 
-
-          //obtains type of html element under mouse, such as field, button, spinUpper, spinLower or item#.
-          ui.elementType;
-
-          //obtains id of html element under mouse, such as field, button, spinUpper, spinLower or item#.
-          ui.id;
-
-      });
-
-      //Initialize
-      $(".selector").igTextEditor({
-          mouseup: function (evt, ui) {
-          ...
-          }
-      });
-        ]]></codeSamples>
+				//Initialize
+				$(".selector").igTextEditor({
+					mouseup: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="rendered" cancel="false" inherited="true">
       <description>Event which is raised after rendering of the editor completes.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the editor performing rendering.<![CDATA[<br/>]]>				Use ui.element to get a reference to the editor element.</description>
-      <codeSamples><![CDATA[
-        $(document).delegate(".selector", "igtexteditorrendered", function (evt, ui) {
-          
-        });
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igtexteditorrendered", function (evt, ui) {
+					...
+				});
 
-        //Initialize
-        $(".selector").igTextEditor({
-            rendered: function () {
-            ...
-            }
-        });
-        ]]></codeSamples>
+				//Initialize
+				$(".selector").igTextEditor({
+					rendered: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="rendering" cancel="false" inherited="true">
       <description>Event which is raised before rendering of the editor completes.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the editor performing rendering.<![CDATA[<br/>]]>				Use ui.element to get a reference to the editor element.</description>
-      <codeSamples><![CDATA[
-        $(document).delegate(".selector", "igtexteditorrendering", function (evt, ui) {
-          
-        });
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igtexteditorrendering", function (evt, ui) {
+					...
+				});
 
-        //Initialize
-        $(".selector").igTextEditor({
-            rendering: function () {
-            ...
-            }
-        });
-        ]]></codeSamples>
+				//Initialize
+				$(".selector").igTextEditor({
+					rendering: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="textChanged" cancel="false">
-      <description>Event which is raised after text in editor was changed. It can be raised when keyUp event occurs,<![CDATA[<br/>]]>				or when the clear button is clicked or when an item from a list is selected.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.text to obtain new text<![CDATA[<br/>]]>				Use ui.oldText to obtain the old text.</description>
-      <codeSamples><![CDATA[ // Moved to GitHub
-        $(document).delegate(".selector", "igtexteditortextChanged", function (evt, ui) {
-          
-          //Use to obtain reference to igEditor
-          ui.owner;
-				  //Use to obtain new text
-          ui.text;
-				  //Use to obtain the old text
-          ui.oldText;
-        });
+      <description>Event which is raised after text in the editor was changed. It can be raised when keyUp event occurs,<![CDATA[<br/>]]>				when the clear button is clicked or when an item from a list is selected.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.text to obtain new text<![CDATA[<br/>]]>				Use ui.oldText to obtain the old text.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igtexteditortextchanged", function (evt, ui) {
+					...
+				});
 
-        //Initialize
-        $(".selector").igTextEditor({
-            textChanged: function (evt, ui) {
-            ...
-            }
-        });
-        ]]></codeSamples>
+				//Initialize
+				$(".selector").igTextEditor({
+					textChanged: function (evt, ui) {
+					...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="valueChanged" cancel="false" inherited="true">
-      <description>Event which is raised after value in editor was changed. It can be raised on lost focus or on spin events.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.newValue to obtain the new value.<![CDATA[<br/>]]>				Use ui.originalValue to obtain the original value.<![CDATA[<br/>]]>				Use ui.editorInput to obtain reference to the editor input.</description>
-      <codeSamples><![CDATA[
-        $(document).delegate(".selector", "igtexteditorvaluechanged", function (evt, ui) {
+      <description>Event which is raised after the editor value is changed. It can be raised after loosing focus or on spin events.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.newValue to obtain the new value.<![CDATA[<br/>]]>				Use ui.originalValue to obtain the original value.<![CDATA[<br/>]]>				Use ui.editorInput to obtain reference to the editor input.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igtexteditorvaluechanged", function (evt, ui) {
+					...
+				});
 
-						//Use to obtain reference to igEditor
-						ui.owner;
-						//Use to obtain new value
-						ui.newValue;
-						//Use to obtain the value coming from the native event arguments
-						ui.originalValue;
-						//Use to obtain reference to editor input
-						ui.editorInput
-        });
-
-        //Initialize
-        $(".selector").igTextEditor({
-            valueChanged: function (evt, ui) {
-            ...
-            }
-        });
-        ]]></codeSamples>
+				//Initialize
+				$(".selector").igTextEditor({
+					valueChanged: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="valueChanging" cancel="true" inherited="true">
-      <description>Event which is raised before value in editor was changed.<![CDATA[<br/>]]>				Return false in order to cancel change.<![CDATA[<br/>]]>				It can be raised on lost focus or on spin events.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.newValue to obtain the new value.<![CDATA[<br/>]]>				Use ui.oldValue to obtain the old value.<![CDATA[<br/>]]>				Use ui.editorInput to obtain reference to the editor input.</description>
-      <codeSamples><![CDATA[
-        $(document).delegate(".selector", "igtexteditorvaluechanging", function (evt, ui) {
+      <description>Event which is raised before the editor value is changed.<![CDATA[<br/>]]>				Return false in order to cancel change.<![CDATA[<br/>]]>				It can be raised after loosing focus or on spin events.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.newValue to obtain the new value.<![CDATA[<br/>]]>				Use ui.oldValue to obtain the old value.<![CDATA[<br/>]]>				Use ui.editorInput to obtain reference to the editor input.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igtexteditorvaluechanging", function (evt, ui) {
+					...
+				});
 
-						//Use to obtain reference to igEditor
-						ui.owner;
-						//Use to obtain new value
-						ui.newValue;
-						//Use to obtain old value
-						ui.oldValue;
-						//Use to obtain reference to editor input
-						ui.editorInput
-        });
-
-        //Initialize
-        $(".selector").igTextEditor({
-            valueChanging: function (evt, ui) {
-            ...
-            }
-        });
-        ]]></codeSamples>
+				//Initialize
+				$(".selector").igTextEditor({
+					valueChanging: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
     </event>
   </events>
   <classes>
@@ -869,230 +981,218 @@
   </classes>
   <methods>
     <method name="clearButton">
-      <description>Returns a reference to the clear button UI element of the editor.<![CDATA[<br/>]]>returnType="$" Returns reference to jquery object.</description>
+      <description>Returns a reference to the clear button UI element of the editor.</description>
       <codeSamples><![CDATA[ 
-      $(".selector").igTextEditor("clearButton");
-      ]]></codeSamples>
+			var button =  $(".selector").igTextEditor("clearButton");
+			 ]]></codeSamples>
+      <returns returnType="jquery">				Returns a reference to the jquery object.</returns>
     </method>
     <method name="destroy" inherited="true">
-      <description>Destructor of the widget.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-      ]]></codeSamples>
+      <description>Destroys the widget.</description>
+      <codeSamples><![CDATA[ 
+					$(".selector").igTextEditor("destroy");
+				 ]]></codeSamples>
     </method>
     <method name="displayValue">
-      <description>Gets visible text in the editor.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-      ]]></codeSamples>
+      <description>Gets the visible text in the editor.</description>
+      <codeSamples><![CDATA[  $(".selector").igTextEditor("displayValue");  ]]></codeSamples>
       <returns returnType="string">				Visible text of the editor.</returns>
     </method>
     <method name="dropDownButton">
-      <description>Returns a reference to the clear button UI element of the editor.<![CDATA[<br/>]]>returnType="$" Returns reference to jquery object.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github 
-      ]]></codeSamples>
+      <description>Returns a reference to the drop-down button UI element of the editor.</description>
+      <codeSamples><![CDATA[ 
+			var button = $(".selector").igTextEditor("dropDownButton");
+			 ]]></codeSamples>
+      <returns returnType="jquery">				Returns reference to jquery object.</returns>
     </method>
     <method name="dropDownContainer">
-      <description>Gets reference to jquery object which is used as container of drop-down.<![CDATA[<br/>]]>returnType="$" Returns reference to jquery object.</description>
+      <description>Gets reference to jquery object which is used as container of drop-down list.</description>
       <codeSamples><![CDATA[ 
-						//Moved to Github  
-      ]]></codeSamples>
+				 $(".selector").igTextEditor("dropDownContainer");
+			 ]]></codeSamples>
+      <returns returnType="jquery">				Returns reference to jquery object.</returns>
     </method>
     <method name="dropDownVisible">
-      <description>Returns the visibility state of the drop down listing the items.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github
-      ]]></codeSamples>
+      <description>Returns if the drop-down list is visible.</description>
+      <codeSamples><![CDATA[ 
+			var visible =  $(".selector").igTextEditor("dropDownVisible");
+			 ]]></codeSamples>
       <returns returnType="bool">				The visibility state of the drop down.</returns>
     </method>
     <method name="editorContainer" inherited="true">
-      <description>Gets reference to jquery object which is used as top/outer element of igEditor.<![CDATA[<br/>]]>returnType="$" The container editor element.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-      ]]></codeSamples>
+      <description>Gets a reference to the jQuery element that wraps the editor.</description>
+      <codeSamples><![CDATA[ 
+			$(".selector").igTextEditor("editorContainer");
+			 ]]></codeSamples>
+      <returns returnType="jquery">			The container editor element.</returns>
     </method>
     <method name="field" inherited="true">
-      <description>Gets the visual editor element.<![CDATA[<br/>]]>returnType="$" The visual editor element.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-      ]]></codeSamples>
+      <description>Gets the input element of the editor.</description>
+      <codeSamples><![CDATA[ 
+			$(".selector").igTextEditor("field");
+			 ]]></codeSamples>
+      <returns returnType="jquery">			The visual editor element.</returns>
     </method>
     <method name="findListItemIndex">
       <description>Finds index of list item by text that matches with the search parameters.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-      ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				var item =  $(".selector").igTextEditor("findListItemIndex");
+
+			 ]]></codeSamples>
       <param name="text" type="string" optional="false">				The text to search for in the drop down list.</param>
       <param name="matchType" type="object" optional="true">				The rule that is applied for searching the text.</param>
       <returns returnType="number">				Returns index of the found item.</returns>
     </method>
     <method name="getSelectedListItem">
-      <description>Gets selected list item.<![CDATA[<br/>]]>returnType="$" Selected list item.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github 
-      ]]></codeSamples>
+      <description>Gets the selected list item.</description>
+      <codeSamples><![CDATA[ 
+			var selectedItem =  $(".selector").igTextEditor("getSelectedListItem");
+			 ]]></codeSamples>
+      <returns returnType="jquery">				Selected list item.</returns>
     </method>
     <method name="getSelectedText">
-      <description>Gets selected text in editor.</description>
+      <description>Gets the selected text in the editor.</description>
       <codeSamples><![CDATA[ 
-        $(".selector").igTextEditor("getSelectedText");
-      ]]></codeSamples>
+			var text =  (".selector").igTextEditor("getSelectedText");
+			 ]]></codeSamples>
       <returns returnType="string">				Selected text in editor.</returns>
     </method>
     <method name="getSelectionEnd">
-      <description>Gets end index of the selected text in editor.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github
-      ]]></codeSamples>
-      <returns returnType="number">				End index of the selected text in editor.</returns>
+      <description>Gets the end index of the selected text in the editor.</description>
+      <codeSamples><![CDATA[ 
+			var intex = $(".selector").igTextEditor("getSelectionEnd");
+			 ]]></codeSamples>
+      <returns returnType="number">				End index of the selected text in the editor.</returns>
     </method>
     <method name="getSelectionStart">
-      <description>Gets start index of the selected text in editor.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-      ]]></codeSamples>
-      <returns returnType="number">				Start index of the selected text in editor.</returns>
+      <description>Gets the start index of the selected text in the editor.</description>
+      <codeSamples><![CDATA[ 
+			var intex = $(".selector").igTextEditor("getSelectionStart");
+			 ]]></codeSamples>
+      <returns returnType="number">				Start index of the selected text in the editor.</returns>
     </method>
     <method name="hasFocus" inherited="true">
-      <description>Checks if editor has focus.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-      ]]></codeSamples>
+      <description>Gets whether the editor has focus.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTextEditor("hasFocus");
+			 ]]></codeSamples>
       <returns returnType="bool">				Returns if the editor is focused or not.</returns>
     </method>
     <method name="hide" inherited="true">
-      <description>Hides editor.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github
-      ]]></codeSamples>
+      <description>Hides the editor.</description>
+      <codeSamples><![CDATA[ 
+			$(".selector").igTextEditor("hide");
+			 ]]></codeSamples>
     </method>
     <method name="hideDropDown">
       <description>Hides the drop down list.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-      ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+			$(".selector").igTextEditor("hideDropDown");
+			 ]]></codeSamples>
     </method>
     <method name="inputName" inherited="true">
       <description>Gets/Sets name attribute applied to the editor element.</description>
-      <codeSamples>
-				<![CDATA[ 
-        						//Moved to Github  
-      ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTextEditor("inputName", "checkbox");
+				 ]]></codeSamples>
       <param name="newValue" type="string" optional="true">				The new input name.</param>
       <returns returnType="string">				Current input name.</returns>
     </method>
     <method name="insert">
-      <description>Paste text at location of caret. Note: method raises the "valueChanged" event.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github
-      ]]></codeSamples>
+      <description>Inserts the text at the location of the caret or over the current selection. If the editor is focused the method will insert the text over the current selection. If the editor is not focused the method will set the text as value of the editor.<![CDATA[<br/>]]>				Note: The method raises <![CDATA[<a href="ui.igtexteditor#events:textChanged" target="_blank">textChanged</a>]]> event.</description>
+      <codeSamples><![CDATA[ 
+				$('.selector').igTextEditor({
+					blur: function (evt, ui) {
+						// insert 0 as the user leaves the field
+						ui.owner.insert("0");
+					}
+				});
+				$(".selector").igTextEditor("insert", "20");
+				 ]]></codeSamples>
       <param name="string" type="string" optional="false">				The string to be inserted.</param>
     </method>
     <method name="isValid" inherited="true">
-      <description>Checks if value in editor is valid. Note: This function will not trigger automatic notifications.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github
-      ]]></codeSamples>
+      <description>Checks if the value in the editor is valid. Note: This function will not trigger automatic notifications.</description>
+      <codeSamples><![CDATA[ 
+				var isValid = $(".selector").igTextEditor("isValid");
+				 ]]></codeSamples>
       <returns returnType="bool">				Whether editor value is valid or not.</returns>
     </method>
     <method name="select">
-      <description>Selects text in editor. If parameters are equal, then than method sets location of caret. That method has effect only when editor has focus.</description>
+      <description>Selects the text between start and end indices in the editor. If the parameters are equal, then the method sets location of caret. The method has effect only when the editor has focus.</description>
       <codeSamples><![CDATA[ 
-        $(".selector").igTextEditor("select", 2, 4);
-      ]]></codeSamples>
+				$(".selector").igTextEditor("select", 2, 4);
+			 ]]></codeSamples>
       <param name="start" type="number" optional="false">				Start of the selection.</param>
       <param name="end" type="number" optional="false">				End of the selection.</param>
     </method>
     <method name="selectedListIndex">
-      <description>Gets/Sets selected list item index.</description>
-      <codeSamples>
-				<![CDATA[ 
-        						//Moved to Github 
-      ]]></codeSamples>
+      <description>Gets the index of the selected list item. Sets selected item by index.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTextEditor("selectedListIndex", 1);
+				var selectedIndex = $(".selector").igTextEditor("selectedListIndex");
+			 ]]></codeSamples>
       <param name="index" type="number" optional="true">				The index of the item that needs to be selected.</param>
       <returns returnType="number">				Returns the selected index.</returns>
     </method>
     <method name="setFocus" inherited="true">
-      <description>Set focus to editor with delay.</description>
-      <codeSamples>
-				<![CDATA[ 
-        						//Moved to Github  
-      ]]></codeSamples>
+      <description>Sets focus to the editor after the specified delay.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTextEditor("setFocus", 200);
+				 ]]></codeSamples>
       <param name="delay" type="number" optional="true">				The delay before focusing the editor.</param>
     </method>
     <method name="show" inherited="true">
-      <description>Shows editor.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-      ]]></codeSamples>
+      <description>Shows the editor.</description>
+      <codeSamples><![CDATA[ 
+			$(".selector").igTextEditor(("show");
+			 ]]></codeSamples>
     </method>
     <method name="showDropDown">
       <description>Shows the drop down list.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-      ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+			$(".selector").igTextEditor("showDropDown");
+			 ]]></codeSamples>
     </method>
     <method name="spinDown">
-      <description>Decrements hovered index in the list.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github
-      ]]></codeSamples>
+      <description>Hovers the next item in the drop-down list if the list is opened.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igTextEditor("spinDown");
+			 ]]></codeSamples>
     </method>
     <method name="spinDownButton">
-      <description>Returns a reference to the spin down UI element of the editor.<![CDATA[<br/>]]>returnType="$" The jQuery object representing the spin down UI element of the editor.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github
-      ]]></codeSamples>
+      <description>Returns a reference to the spin down UI element of the editor.</description>
+      <codeSamples><![CDATA[ 
+				var button = $(".selector").igTextEditor("spinDownButton");
+			 ]]></codeSamples>
+      <returns returnType="jquery">				The jQuery object representing the spin down UI element of the editor.</returns>
     </method>
     <method name="spinUp">
-      <description>Increments hovered index in the list.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github
-      ]]></codeSamples>
+      <description>Hovers the previous item in the drop-down list if the list is opened.</description>
+      <codeSamples><![CDATA[ 
+			 $(".selector").igTextEditor("spinUp");
+			 ]]></codeSamples>
     </method>
     <method name="spinUpButton">
-      <description>Returns a reference to the spin up UI element of the editor.<![CDATA[<br/>]]>returnType="$" The jQuery object representing the spin up UI element of the editor.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github
-      ]]></codeSamples>
+      <description>Returns a reference to the spin up UI element of the editor.</description>
+      <codeSamples><![CDATA[ 
+				var button = $(".selector").igTextEditor("spinUpButton");
+			 ]]></codeSamples>
+      <returns returnType="jquery">				The jQuery object representing the spin up UI element of the editor.</returns>
     </method>
     <method name="validate" inherited="true">
-      <description>Triggers validation of editor and show potential warning message. If validatorOptions are set will also call validate on the igValidator.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github
-      ]]></codeSamples>
+      <description>Triggers validation for the editor. If validatorOptions are set will also call validate on the <![CDATA[<a href="ui.igvalidator" target="_blank">igValidator</a>]]>.</description>
+      <codeSamples><![CDATA[ 
+				var valid = $(".selector").igTextEditor("validate");
+				 ]]></codeSamples>
       <returns returnType="bool">				Whether editor value is valid or not.</returns>
     </method>
     <method name="validator" inherited="true">
-      <description>Gets reference to igValidator used by the editor.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github
-      ]]></codeSamples>
-      <returns returnType="object">				Returns reference to igValidator or null.</returns>
+      <description>Gets a reference to <![CDATA[<a href="ui.igvalidator" target="_blank">igValidator</a>]]> used by the editor.</description>
+      <codeSamples><![CDATA[ 
+					var validator = $(".selector").igTextEditor("validator");
+				 ]]></codeSamples>
+      <returns returnType="object">				Returns reference to <![CDATA[<a href="ui.igvalidator" target="_blank">igValidator</a>]]> or null.</returns>
     </method>
     <method name="value" inherited="true">
       <description>

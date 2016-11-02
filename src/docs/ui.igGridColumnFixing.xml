@@ -79,269 +79,267 @@
     </relatedTopics>
   </overview>
   <dependencies>
-    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>jquery-1.9.1.js</dependency>
     <dependency>jquery.ui.core.js</dependency>
     <dependency>jquery.ui.widget.js</dependency>
+    <dependency>infragistics.util.js</dependency>
+    <dependency>infragistics.datasource.js</dependency>
     <dependency>infragistics.ui.grid.framework.js</dependency>
     <dependency>infragistics.ui.shared.js</dependency>
-    <dependency>infragistics.datasource.js</dependency>
-    <dependency>infragistics.util.js</dependency>
   </dependencies>
   <options>
     <option name="columnSettings" type="array" elementType="object" defValue="[]">
-      <description>A list of column settings that specifies custom column fixing options on a per column basis.</description>
+      <description>List of column settings that specifies custom column fixing options on a per column basis.</description>
       <codeSamples><![CDATA[ 
-       //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "ColumnFixing",
-                    columnSettings: [
-                        {
-                            columnKey: "Name",
-                            allowFixing: false,
-                            isFixed: true
-                        }
-                    ]
-                }
-            ]
-        });
-        
-        //Get
-        var columnSettings = $(".selector").igGridColumnFixing("option", "columnSettings");
-            ]]></codeSamples>
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "ColumnFixing",
+			columnSettings: [
+				{
+									columnKey: "Name",
+									allowFixing: false,
+									isFixed: true
+								}
+							]
+						}
+					]
+				});
+
+				//Get
+				var columnSettings = $(".selector").igGridColumnFixing("option", "columnSettings");
+			 ]]></codeSamples>
       <children>
         <option name="allowFixing" type="bool" defValue="true">
-          <description>Specifies whether the column allows to be fixed or not.</description>
+          <description>Specifies whether the column can be fixed or not. If allow fixing is false, then the fixing pin will not be rendered for the column.</description>
           <codeSamples><![CDATA[ 
-       //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "ColumnFixing",
-                    columnSettings: [
-                        {
-                            columnKey: "Name",
-                            allowFixing: false,
-                            isFixed: true
-                        }
-                    ]
-                }
-            ]
-        });
-        
-        //Get
-        var columnSettings = $(".selector").igGridColumnFixing("option", "columnSettings");
-                    ]]></codeSamples>
+						//Initialize
+						$(".selector").igGrid({
+							features : [
+								{
+									name : "ColumnFixing",
+									columnSettings: [
+										{
+											columnKey: "Name",
+											allowFixing: false,
+											isFixed: true
+										}
+									]
+								}
+							]
+						});
+
+						//Get
+						var columnSettings = $(".selector").igGridColumnFixing("option", "columnSettings");
+					 ]]></codeSamples>
         </option>
         <option name="columnIndex" type="number" defValue="null">
-          <description>Specifies column index. Either key or index must be set in every column setting.</description>
+          <description>Identifies the grid column by index. Either key or index must be set in every column setting.</description>
           <codeSamples><![CDATA[ 
-       //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "ColumnFixing",
-                    columnSettings: [
-                        {
-                            columnIndex: 2,
-                            allowFixing: false,
-                            isFixed: true
-                        }
-                    ]
-                }
-            ]
-        });
-        
-        //Get
-        var columnSettings = $(".selector").igGridColumnFixing("option", "columnSettings");
-                    ]]></codeSamples>
+						//Initialize
+						$(".selector").igGrid({
+							features : [
+								{
+									name : "ColumnFixing",
+									columnSettings: [
+										{
+											columnIndex: 2,
+											allowFixing: false,
+											isFixed: true
+										}
+									]
+								}
+							]
+						});
+
+						//Get
+						var columnSettings = $(".selector").igGridColumnFixing("option", "columnSettings");
+					 ]]></codeSamples>
         </option>
         <option name="columnKey" type="string" defValue="null">
-          <description>Specifies column key. Either key or index must be set in every column setting.</description>
+          <description>Identifies the grid column by key. Either key or index must be set in every column setting.</description>
           <codeSamples><![CDATA[ 
-       //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "ColumnFixing",
-                    columnSettings: [
-                        {
-                            columnKey: "Name",
-                            allowFixing: false,
-                            isFixed: true
-                        }
-                    ]
-                }
-            ]
-        });
-        
-        //Get
-        var columnSettings = $(".selector").igGridColumnFixing("option", "columnSettings");
-                    ]]></codeSamples>
+						//Initialize
+						$(".selector").igGrid({
+							features : [
+								{
+									name : "ColumnFixing",
+									columnSettings: [
+										{
+											columnKey: "Name",
+											allowFixing: false,
+											isFixed: true
+										}
+									]
+								}
+							]
+						});
+
+						//Get
+						var columnSettings = $(".selector").igGridColumnFixing("option", "columnSettings");
+					 ]]></codeSamples>
         </option>
         <option name="isFixed" type="bool" defValue="false">
-          <description>Specifies whether the column to be fixed or not.</description>
+          <description>Specifies whether the column is initially fixed or not. Check <![CDATA[<a href="http://www.igniteui.com/help/iggrid-columnfixing-configuring#initial-state" target="_blank">this topic</a>]]> out for more information.</description>
           <codeSamples><![CDATA[ 
-       //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "ColumnFixing",
-                    columnSettings: [
-                        {
-                            columnKey: "Name",
-                            allowFixing: false,
-                            isFixed: true
-                        }
-                    ]
-                }
-            ]
-        });
-        
-        //Get
-        var columnSettings = $(".selector").igGridColumnFixing("option", "columnSettings");
-                    ]]></codeSamples>
+						//Initialize
+						$(".selector").igGrid({
+							features : [
+								{
+									name : "ColumnFixing",
+									columnSettings: [
+										{
+											columnKey: "Name",
+											allowFixing: false,
+											isFixed: true
+										}
+									]
+								}
+							]
+						});
+
+						//Get
+						var columnSettings = $(".selector").igGridColumnFixing("option", "columnSettings");
+					 ]]></codeSamples>
         </option>
       </children>
     </option>
     <option name="featureChooserTextFixedColumn" type="string" defValue="">
-      <description>Feature chooser text of the fixed column.</description>
+      <description>Text of the feature chooser button for fixing a currently unfixed column.</description>
       <codeSamples><![CDATA[ 
-       //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "ColumnFixing",
-                    featureChooserTextFixedColumn: "Fix column"
-                }
-            ]
-        });
-        
-        //Get
-        var featureChooserTextFixedColumn = $(".selector").igGridColumnFixing("option", "featureChooserTextFixedColumn");
-            ]]></codeSamples>
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "ColumnFixing",
+							featureChooserTextFixedColumn: "Fix column"
+						}
+					]
+				});
+
+				//Get
+				var featureChooserTextFixedColumn = $(".selector").igGridColumnFixing("option", "featureChooserTextFixedColumn");
+			 ]]></codeSamples>
     </option>
     <option name="featureChooserTextUnfixedColumn" type="string" defValue="">
-      <description>Feature chooser text of the unfixed column.</description>
+      <description>Text of the feature chooser button for unfixing a currently fixed column.</description>
       <codeSamples><![CDATA[ 
-       //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "ColumnFixing",
-                    featureChooserTextUnfixedColumn: "Unfix column"
-                }
-            ]
-        });
-        
-        //Get
-        var featureChooserTextUnfixedColumn = $(".selector").igGridColumnFixing("option", "featureChooserTextUnfixedColumn");
-            ]]></codeSamples>
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "ColumnFixing",
+							featureChooserTextUnfixedColumn: "Unfix column"
+						}
+					]
+				});
+
+				//Get
+				var featureChooserTextUnfixedColumn = $(".selector").igGridColumnFixing("option", "featureChooserTextUnfixedColumn");
+			 ]]></codeSamples>
     </option>
     <option name="fixingDirection" type="enumeration" defValue="left">
       <choices>
         <choice name="left" type="string">
-          <description>fixed column are rendered on the left side of the main grid.</description>
+          <description>Fixed columns are rendered on the left side of the main grid.</description>
         </choice>
         <choice name="right" type="string">
-          <description>fixed column are rendered on the right side of the main grid.</description>
+          <description>Fixed columns are rendered on the right side of the main grid.</description>
         </choice>
       </choices>
-      <description>configure on which side to render fixed area.</description>
+      <description>Configures which side the fixed columns of the grid will be rendered on. Check <![CDATA[<a href="http://www.igniteui.com/help/iggrid-columnfixing-configuring#direction" target="_blank">this topic</a>]]> out of more information.</description>
       <codeSamples><![CDATA[ 
-       //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "ColumnFixing",
-                    fixingDirection: "right"
-                }
-            ]
-        });
-        
-        //Get
-        var fixingDirection = $(".selector").igGridColumnFixing("option", "fixingDirection");
-            ]]></codeSamples>
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "ColumnFixing",
+							fixingDirection: "right"
+						}
+					]
+				});
+				//Get
+				var fixingDirection = $(".selector").igGridColumnFixing("option", "fixingDirection");
+			 ]]></codeSamples>
     </option>
     <option name="fixNondataColumns" type="bool" defValue="true">
-      <description>Specify initial fixing of non data columns(like specific rowSelectors columns on the left side of the grid) when fixingDirection is left.</description>
+      <description>Specify initial fixing of all non data columns. Non-data columns are columns in the grid rendered for specific features, like the row selectors feature. The column containing the row numbering is such a column. This option is applicable when <![CDATA[<a href="ui.iggridcolumnfixing#options:fixingDirection" target="_blank">fixingDirection</a>]]> is set to left. For a full column fixing configuration summary please refer to <![CDATA[<a href="http://www.igniteui.com/help/iggrid-columnfixing-configuring#configuration-summary" target="_blank">this topic</a>]]>.</description>
       <codeSamples><![CDATA[ 
-       //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "ColumnFixing",
-                    fixNondataColumns: true
-                }
-            ]
-        });
-        
-        //Get
-        var fixNondataColumns = $(".selector").igGridColumnFixing("option", "fixNondataColumns");
-            ]]></codeSamples>
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "ColumnFixing",
+							fixNondataColumns: true
+						}
+					]
+				});
+
+				//Get
+				var fixNondataColumns = $(".selector").igGridColumnFixing("option", "fixNondataColumns");
+			 ]]></codeSamples>
     </option>
     <option name="headerFixButtonText" type="string" defValue="">
-      <description>Specifies altering text on column fixing header icon when column is not fixed.</description>
+      <description>Specifies the tooltip text on the column fixing header icon when column is not fixed.</description>
       <codeSamples><![CDATA[ 
-       //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "ColumnFixing",
-                    headerFixButtonText: "Click to fix this column"
-                }
-            ]
-        });
-        
-        //Get
-        var headerFixButtonText = $(".selector").igGridColumnFixing("option", "headerFixButtonText");
-            ]]></codeSamples>
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "ColumnFixing",
+							headerFixButtonText: "Click to fix this column"
+						}
+					]
+				});
+
+				//Get
+				var headerFixButtonText = $(".selector").igGridColumnFixing("option", "headerFixButtonText");
+			 ]]></codeSamples>
     </option>
     <option name="headerUnfixButtonText" type="string" defValue="">
-      <description>Specifies altering text on column fixing header icon when column is fixed.</description>
+      <description>Specifies the tooltip text on the column fixing header icon when column is fixed.</description>
       <codeSamples><![CDATA[ 
-       //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "ColumnFixing",
-                    headerUnfixButtonText: "Click to unfix this column"
-                }
-            ]
-        });
-        
-        //Get
-        var headerUnfixButtonText = $(".selector").igGridColumnFixing("option", "headerUnfixButtonText");
-            ]]></codeSamples>
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "ColumnFixing",
+							headerUnfixButtonText: "Click to unfix this column"
+						}
+					]
+				});
+
+				//Get
+				var headerUnfixButtonText = $(".selector").igGridColumnFixing("option", "headerUnfixButtonText");
+			 ]]></codeSamples>
     </option>
     <option name="minimalVisibleAreaWidth" type="enumeration" defValue="30">
       <choices>
-        <type name="string">
+        <choice name="string" type="string">
           <description>The width can be set in pixels (px) and percentage (%).</description>
-        </type>
-        <type name="number">
-          <description>The width can be set as a number.</description>
-        </type>
+        </choice>
+        <choice name="number" type="number">
+          <description>The width can be set in pixels as a number.</description>
+        </choice>
       </choices>
-      <description>minimal visible area for unfixed columns. For instance if you fix a column(or columns) and the width of the fixed columns is such that the width of visible are of unfixed columns is less than this option then fixing will be canceled.</description>
+      <description>Minimal visible area in pixels for the unfixed columns. If the end user tries to fix a column(or columns), which causes the width of the fixed columns to grow such that the width of visible area of unfixed columns is less than this option then fixing will be canceled. Check <![CDATA[<a href="http://www.igniteui.com/help/iggrid-columnfixing-configuring#non-fixable-min-width" target="_blank">this topic</a>]]> out for more information.</description>
       <codeSamples><![CDATA[ 
-       //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "ColumnFixing",
-                    minimalVisibleAreaWidth: 100
-                }
-            ]
-        });
-        
-        //Get
-        var minimalVisibleAreaWidth = $(".selector").igGridColumnFixing("option", "minimalVisibleAreaWidth");
-            ]]></codeSamples>
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "ColumnFixing",
+							minimalVisibleAreaWidth: 100
+						}
+					]
+				});
+				//Get
+				var minimalVisibleAreaWidth = $(".selector").igGridColumnFixing("option", "minimalVisibleAreaWidth");
+			 ]]></codeSamples>
     </option>
-    <option name="populateDataRowsAttributes" type="bool" defValue="true">
-      <description>If true then on column fixing when creating table rows all row attributes for the unfixed rows will be set in fixed rows too. Because of performance issue you can set this option to false.</description>
+    <option name="populateDataRowsAttributes" type="bool" defValue="true" deprecated="true">
+      <description>When true all the TR DOM attributes of the unfixed row will be copied to the fixed row. Note that when enabled this option negatively affects performance when fixing a column.</description>
       <codeSamples><![CDATA[ 
       //Initialize
         $(".selector").igGrid({
@@ -358,205 +356,205 @@
       ]]></codeSamples>
     </option>
     <option name="scrollDelta" type="number" defValue="40">
-      <description>Option to configure scroll delta when scrolling with mouse wheel or keyboard in fixed columns area.</description>
+      <description>Scroll delta in pixels when scrolling with the mouse wheel or the keyboard in the fixed columns area of the grid.</description>
       <codeSamples><![CDATA[ 
-       //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "ColumnFixing",
-                    scrollDelta: 100
-                }
-            ]
-        });
-        
-        //Get
-        var scrollDelta = $(".selector").igGridColumnFixing("option", "scrollDelta");
-            ]]></codeSamples>
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "ColumnFixing",
+							scrollDelta: 100
+						}
+					]
+				});
+
+				//Get
+				var scrollDelta = $(".selector").igGridColumnFixing("option", "scrollDelta");
+			 ]]></codeSamples>
     </option>
     <option name="showFixButtons" type="bool" defValue="true">
-      <description>Option to show column fixing buttons in header cells/feature chooser.</description>
+      <description>Specifies whether to show the column fixing buttons in header cells/feature chooser.</description>
       <codeSamples><![CDATA[ 
-       //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "ColumnFixing",
-                    showFixButtons: false
-                }
-            ]
-        });
-        
-        //Get
-        var showFixButtons = $(".selector").igGridColumnFixing("option", "showFixButtons");
-            ]]></codeSamples>
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "ColumnFixing",
+							showFixButtons: false
+						}
+					]
+				});
+
+				//Get
+				var showFixButtons = $(".selector").igGridColumnFixing("option", "showFixButtons");
+			 ]]></codeSamples>
     </option>
     <option name="syncRowHeights" type="bool" defValue="true">
-      <description>Option enable syncing heights of rows between fixed/unfixed rows.</description>
+      <description>Enable row height sync for the fixed and unfixed portion of the grid. If you're observing row misalignment, please refer to <![CDATA[<a href="http://www.igniteui.com/help/iggrid-known-issues#misalignment-ie9" target="_blank">this article</a>]]>.</description>
       <codeSamples><![CDATA[ 
-       //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "ColumnFixing",
-                    syncRowHeights: true
-                }
-            ]
-        });
-        
-        //Get
-        var syncRowHeights = $(".selector").igGridColumnFixing("option", "syncRowHeights");
-            ]]></codeSamples>
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "ColumnFixing",
+							syncRowHeights: true
+						}
+					]
+				});
+
+				//Get
+				var syncRowHeights = $(".selector").igGridColumnFixing("option", "syncRowHeights");
+			 ]]></codeSamples>
     </option>
   </options>
   <events>
     <event name="columnFixed" cancel="false">
       <description>Event which is fired when column fixing operation is finished<![CDATA[<br/>]]>			Function takes arguments evt and args.<![CDATA[<br/>]]>			use args.columnIdentifier to get columnKey or columnIndex<![CDATA[<br/>]]>			use args.isGroupHeader to get whether header cell has children(use this argument ONLY when multi-column-headers are enabled)<![CDATA[<br/>]]>			use args.owner to get a reference to the widget.</description>
       <codeSamples><![CDATA[ 
-        //Bind after initialization
-        $(document).delegate(".selector", "iggridcolumnfixingcolumnfixed", function (evt, args) {
-            //Get the column key of the fixed column
-            args.columnKey
-            //Get the column index of the fixed column
-            args.columnIndex
-            //Get a reference to the widget
-            args.owner
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name: "ColumnFixing",
-                    columnFixed: function (evt, args) { ... }
-                }
-            ]
-        });
-            ]]></codeSamples>
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridcolumnfixingcolumnfixed", function (evt, args) {
+					//Get the column key of the fixed column
+					args.columnKey
+					//Get the column index of the fixed column
+					args.columnIndex
+					//Get a reference to the widget
+					args.owner
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "ColumnFixing",
+							columnFixed: function (evt, args) { ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="columnFixing" cancel="true">
       <description>Event which is fired when column fixing operation is initiated<![CDATA[<br/>]]>			Function takes arguments evt and args.<![CDATA[<br/>]]>			use args.columnIdentifier to get columnKey or columnIndex<![CDATA[<br/>]]>			use args.isGroupHeader to get whether header cell has children(use this argument ONLY when multi-column-headers are enabled)<![CDATA[<br/>]]>			use args.owner to get a reference to the widget.</description>
       <codeSamples><![CDATA[ 
-        //Bind after initialization
-        $(document).delegate(".selector", "iggridcolumnfixingcolumnfixing", function (evt, args) {
-            //Get the column key of the fixed column
-            args.columnKey
-            //Get the column index of the fixed column
-            args.columnIndex
-            //Get a reference to the widget
-            args.owner
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name: "ColumnFixing",
-                    columnFixing: function (evt, args) { ... }
-                }
-            ]
-        });
-            ]]></codeSamples>
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridcolumnfixingcolumnfixing", function (evt, args) {
+					//Get the column key of the fixed column
+					args.columnKey
+					//Get the column index of the fixed column
+					args.columnIndex
+					//Get a reference to the widget
+					args.owner
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "ColumnFixing",
+							columnFixing: function (evt, args) { ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="columnFixingRefused" cancel="false">
       <description>Event which is fired when column fixing operation has failed - e.g. sum of the width of the fixed columns container and width of the column to be fixed exceeds the grid width<![CDATA[<br/>]]>			Function takes arguments evt and args.<![CDATA[<br/>]]>			use args.columnIdentifier to get columnKey or columnIndex<![CDATA[<br/>]]>			use args.isGroupHeader to get whether header cell has children(use this argument ONLY when multi-column-headers are enabled)<![CDATA[<br/>]]>			use args.errorMessage to get error message describing the reason fixing has failed<![CDATA[<br/>]]>			use args.owner to get a reference to the grid widget.</description>
       <codeSamples><![CDATA[ 
-        //Bind after initialization
-        $(document).delegate(".selector", "iggridcolumnfixingcolumnfixingrefused", function (evt, args) {
-            //Get the column key of the column to be fixed
-            args.columnKey
-            //Get whether header cell is of type multi-column (when multi-column headers are defined)
-            args.isGroupHeader
-            //Get error message describing the reason fixing has failed
-            args.errorMessage
-            //Get a reference to the widget
-            args.owner
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name: "ColumnFixing",
-                    columnFixingRefused: function (evt, args) { ... }
-                }
-            ]
-        });
-            ]]></codeSamples>
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridcolumnfixingcolumnfixingrefused", function (evt, args) {
+					//Get the column key of the column to be fixed
+					args.columnKey
+					//Get whether header cell is of type multi-column (when multi-column headers are defined)
+					args.isGroupHeader
+					//Get error message describing the reason fixing has failed
+					args.errorMessage
+					//Get a reference to the widget
+					args.owner
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "ColumnFixing",
+							columnFixingRefused: function (evt, args) { ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="columnUnfixed" cancel="false">
       <description>Event which is fired when column unfixing operation is done<![CDATA[<br/>]]>			Function takes arguments evt and args.<![CDATA[<br/>]]>			use args.columnIdentifier to get columnKey or columnIndex<![CDATA[<br/>]]>			use args.isGroupHeader to get whether header cell has children(use this argument ONLY when multi-column-headers are enabled)<![CDATA[<br/>]]>			use args.owner to get a reference to the widget.</description>
       <codeSamples><![CDATA[ 
-        //Bind after initialization
-        $(document).delegate(".selector", "iggridcolumnfixingcolumnunfixed", function (evt, args) {
-            //Get the column key of the column to be fixed
-            args.columnKey
-            //Get the column index of the unfixed column
-            args.columnIndex
-            //Get a reference to the widget
-            args.owner
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name: "ColumnFixing",
-                    columnUnfixed: function (evt, args) { ... }
-                }
-            ]
-        });
-            ]]></codeSamples>
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridcolumnfixingcolumnunfixed", function (evt, args) {
+					//Get the column key of the column to be fixed
+					args.columnKey
+					//Get the column index of the unfixed column
+					args.columnIndex
+					//Get a reference to the widget
+					args.owner
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "ColumnFixing",
+							columnUnfixed: function (evt, args) { ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="columnUnfixing" cancel="true">
       <description>Event which is fired when column unfixing operation is initiated<![CDATA[<br/>]]>			Function takes arguments evt and args.<![CDATA[<br/>]]>			use args.columnIdentifier to get columnKey or columnIndex<![CDATA[<br/>]]>			use args.isGroupHeader to get whether header cell has children(use this argument ONLY when multi-column-headers are enabled)<![CDATA[<br/>]]>			use args.owner to get a reference to the widget.</description>
       <codeSamples><![CDATA[ 
-        //Bind after initialization
-        $(document).delegate(".selector", "iggridcolumnfixingcolumnunfixing", function (evt, args) {
-            //Get the column key of the column to be fixed
-            args.columnKey
-            //Get the column index of the unfixed column
-            args.columnIndex
-            //Get a reference to the widget
-            args.owner
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name: "ColumnFixing",
-                    columnUnfixing: function (evt, args) { ... }
-                }
-            ]
-        });
-            ]]></codeSamples>
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridcolumnfixingcolumnunfixing", function (evt, args) {
+					//Get the column key of the column to be fixed
+					args.columnKey
+					//Get the column index of the unfixed column
+					args.columnIndex
+					//Get a reference to the widget
+					args.owner
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "ColumnFixing",
+							columnUnfixing: function (evt, args) { ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="columnUnfixingRefused" cancel="false">
       <description>Event which is fired when column unfixing operation has failed - e.g.: there is only one fixed visible column(and tries to unfix it) and at least one fixed hidden column<![CDATA[<br/>]]>			Function takes arguments evt and args.<![CDATA[<br/>]]>			use args.columnIdentifier to get columnKey or columnIndex<![CDATA[<br/>]]>			use args.isGroupHeader to get whether header cell has children(use this argument ONLY when multi-column-headers are enabled)<![CDATA[<br/>]]>			use args.errorMessage to get error message describing the reason unfixing has failed<![CDATA[<br/>]]>			use args.owner to get a reference to the grid widget.</description>
       <codeSamples><![CDATA[ 
-      //Bind after initialization
-        $(document).delegate(".selector", "iggridcolumnfixingcolumnunfixingrefused", function (evt, args) {
-            //Get a reference to the grid widget
-            args.owner
-            //Get the columnKey or columnIndex
-            args.columnIdentifier
-            //Get whether header cell has children
-            args.isGroupHeader
-            //Get error message describing the reason unfixing has failed
-            args.errorMessage
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name: "ColumnFixing",
-                    columnUnfixingRefused: function (evt, args) { ... }
-                }
-            ]
-        });
-      ]]></codeSamples>
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridcolumnfixingcolumnunfixingrefused", function (evt, args) {
+					//Get a reference to the grid widget
+					args.owner
+					//Get the columnKey or columnIndex
+					args.columnIdentifier
+					//Get whether header cell has children
+					args.isGroupHeader
+					//Get error message describing the reason unfixing has failed
+					args.errorMessage
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "ColumnFixing",
+							columnUnfixingRefused: function (evt, args) { ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
   </events>
   <classes>
@@ -574,107 +572,114 @@
   </classes>
   <methods>
     <method name="checkAndSyncHeights">
-      <description>Check whether heights of fixed and unfixed tables are equal - if not sync them. Similar check is made for heights of table rows.</description>
+      <description>Checks whether the heights of fixed and unfixed tables are equal - if not sync them. Similar check is made for heights of table rows.</description>
       <codeSamples><![CDATA[ 
-      $(".selector").igGridColumnFixing("checkAndSyncHeights");
-      ]]></codeSamples>
+				$(".selector").igGridColumnFixing("checkAndSyncHeights");
+			 ]]></codeSamples>
     </method>
     <method name="checkFixingAllowed">
-      <description>Check whether fixing is allowed for the passed argument - columns. It should not be allowed if there is only one visible column in unfixed area and there are hidden unfixed columns.</description>
+      <description>Checks whether column fixing is allowed for the specified columns. It should not be allowed if there is only one visible column in the unfixed area.</description>
       <codeSamples><![CDATA[ 
-                $(".selector").igGridColumnFixing("checkFixingAllowed", [0]);
-                ]]></codeSamples>
-      <param name="columns" type="array" optional="false">			array of columns - could be column indexes, column keys, column object or mixed.</param>
-      <returns returnType="bool">			returns whether it is allowed fixing for the specified columns.</returns>
+				$(".selector").igGridColumnFixing("checkFixingAllowed", columns[0]);
+			 ]]></codeSamples>
+      <param name="columns" type="array" optional="false">			Array of columns and/or column identifiers - could be column indexes, column keys, column object or mixed.</param>
+      <returns returnType="bool">			Returns whether column fixing can be performed for the specified columns.</returns>
     </method>
     <method name="checkUnfixingAllowed">
-      <description>Check whether unfixing is allowed for the passed argument - columns. It should not be allowed if there is only one visible column in fixed area and there are hidden fixed columns.</description>
+      <description>Checks whether unfixing is allowed for the specified columns. It should not be allowed if there is only one visible column in the fixed area.</description>
       <codeSamples><![CDATA[ 
-                $(".selector").igGridColumnFixing("checkUnfixingAllowed", [0]);
-                ]]></codeSamples>
-      <param name="columns" type="array" optional="false">			array of columns - could be column indexes, column keys, column object or mixed.</param>
-      <returns returnType="bool">			returns whether it is allowed unfixing for the specified columns.</returns>
+				$(".selector").igGridColumnFixing("checkUnfixingAllowed", columns[0]);
+			 ]]></codeSamples>
+      <param name="columns" type="array" optional="false">			Array of columns and/or column identifiers - could be column indexes, column keys, column object or mixed.</param>
+      <returns returnType="bool">			Returns whether column unfixing can be performed for the specified columns.</returns>
     </method>
     <method name="destroy">
-      <description>Destroys the columnfixing widget.</description>
+      <description>Destroys the column fixing widget.</description>
       <codeSamples><![CDATA[ 
-            $(".selector").igGridColumnFixing("destroy");
-            ]]></codeSamples>
+				$(".selector").igGridColumnFixing("destroy");
+			 ]]></codeSamples>
     </method>
     <method name="fixColumn">
-      <description>Fix column by specified column identifier - column index or column key.</description>
+      <description>Fixes a column by specified column identifier - column index or column key.</description>
       <codeSamples><![CDATA[ 
-            $(".selector").igGridColumnFixing("fixColumn", "Name", false);
-            ]]></codeSamples>
+				$(".selector").igGridColumnFixing("fixColumn", "Name", false);
+			 ]]></codeSamples>
       <param name="colIdentifier" type="object" optional="false">			An identifier of the column to be fixed - column index or column key.</param>
       <param name="target" type="string" optional="true">			Key of the column where the fixed column should move to.</param>
       <param name="after" type="bool" optional="true">			Specifies where the fixed column should be moved after or before the target column. This parameter is disregarded if there is no target column specified.</param>
       <returns returnType="object">			Object description: { result: indicates whether fixing is successful, error: error message describing the reason fixing has failed, col: reference to the column object(if column identifier is not valid - then its value is null) }.</returns>
     </method>
-    <method name="fixDataSkippedColumns">
-      <description>*** IMPORTANT DEPRECATED ***<![CDATA[<br/>]]>This function is deprecated - use function fixNonDataColumns.</description>
+    <method name="fixDataSkippedColumns" deprecated="true">
+      <description>This function is deprecated - use function fixNonDataColumns.</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
     <method name="fixNonDataColumns">
-      <description>Fix non-data columns(like column of row selectors) if any - when fixing direction is left. If already fixed nothing is done.</description>
+      <description>Fixes non-data columns (such as the row numbering column of row selectors) if any and if <![CDATA[<a href="ui.iggridcolumnfixing#options:fixingDirection" target="_blank">fixingDirection</a>]]> is left. Does nothing if the non-data columns are already fixed.</description>
       <codeSamples><![CDATA[ 
-            $(".selector").igGridColumnFixing("fixNonDataColumns");
-      ]]></codeSamples>
+				$(".selector").igGridColumnFixing("fixNonDataColumns");
+			 ]]></codeSamples>
     </method>
     <method name="getWidthOfFixedColumns">
-      <description>Calculates width of the fixed columns.</description>
+      <description>Calculates widths of the fixed columns.</description>
       <codeSamples><![CDATA[ 
-       $(".selector").igGridColumnFixing("getWidthOfFixedColumns", [$(".selector").igGrid("option", "columns")[1]], true, false);
-      ]]></codeSamples>
-      <param name="fCols" type="array" optional="true">			Array of grid columns. If not set then it is taken fixed columns of the grid.</param>
-      <param name="excludeNonDataColumns" type="bool" optional="true">			If set to true do not calculate the width of non-data fixed columns(like row-selectors).</param>
-      <param name="includeHidden" type="bool" optional="true">			If set to true calculates width of the hidden fixed columns(as getting their initial width).</param>
-      <returns returnType="number">			Returns total width of the fixed columns.</returns>
+				$(".selector").igGridColumnFixing("getWidthOfFixedColumns", [$(".selector").igGrid("option", "columns")[1]], true, false);
+			 ]]></codeSamples>
+      <param name="fCols" type="array" optional="true">			Array of grid columns. If not set then the total width of the fixed columns are returned.</param>
+      <param name="excludeNonDataColumns" type="bool" optional="true">			If set to true do not calculate the width of non-data fixed columns (like the row selector row numbering column).</param>
+      <param name="includeHidden" type="bool" optional="true">			If set to true calculates width of the hidden fixed columns (their initial width before hiding).</param>
+      <returns returnType="number">			Returns the total width of the columns.</returns>
     </method>
     <method name="isGroupHeader">
-      <description>
-      </description>
+      <description>Returns whether the column with the specified key is a column group header, when the <![CDATA[<a href="http://www.igniteui.com/help/iggrid-multicolumnheaders-landingpage" target="_blank">multi-column headers</a>]]> feature is used.</description>
       <codeSamples><![CDATA[ 
-      $(".selector").igGridColumnFixing("isGroupHeader", "Name");
-      ]]></codeSamples>
-      <param name="colKey" type="object" optional="false">
-      </param>
+				$(".selector").igGridColumnFixing("isGroupHeader", "Name");
+			 ]]></codeSamples>
+      <param name="colKey" type="string" optional="false">			The key of the column to perform the check for.</param>
+      <returns returnType="bool">			Returns whether the column is a group header.</returns>
+    </method>
+    <method name="syncHeights">
+      <description>If the 'check' argument is set to true, checks whether the heights of fixed and unfixed tables are equal, if not sync them. Similar check is made for heights of table rows. If the clearRowsHeights argument is set to true, clears rows heights before syncing them.</description>
+      <codeSamples><![CDATA[ 
+                $(".selector").igGridColumnFixing("syncHeights", true, true);
+             ]]></codeSamples>
+      <param name="check" type="bool" optional="true">			If set to true, checks whether the heights of fixed and unfixed tables are equal, if not sync them. If this argument is set to false sync is performed regardless of the current heights.</param>
+      <param name="clearRowsHeights" type="bool" optional="true">			Clears row heigths for all visible rows.</param>
     </method>
     <method name="syncRowsHeights">
-      <description>Syncs rows heights between $rows and $anotherRows.</description>
-      <codeSamples><![CDATA[        
-        var $fixedRows = $(".selector").igGrid("fixedRows");
-        var $unfixedRows = $(".selector").igGrid("rows");
-        $(".selector").igGridColumnFixing("syncRowsHeights", $fixedRows, $unfixedRows);
- ]]></codeSamples>
-      <param name="$trs" type="array" optional="false">			An array of rows object of the first(fixed/unfixed) container.</param>
-      <param name="$anotherRows" type="array" optional="false">			An array of rows of the first(fixed/unfixed) container.</param>
+      <description>Syncs rows heights between two collections of rows.</description>
+      <codeSamples><![CDATA[ 
+				var $fixedRows = $(".selector").igGrid("fixedRows");
+				var $unfixedRows = $(".selector").igGrid("rows");
+				$(".selector").igGridColumnFixing("syncRowsHeights", $fixedRows, $unfixedRows);
+			 ]]></codeSamples>
+      <param name="$trs" type="array" optional="false">			An array of rows of the first(fixed/unfixed) container.</param>
+      <param name="$anotherRows" type="array" optional="false">			An array of rows of the second(fixed/unfixed) container.</param>
     </method>
     <method name="unfixAllColumns">
-      <description>Unfix all columns (if any).</description>
+      <description>Unfixes all fixed columns.</description>
       <codeSamples><![CDATA[ 
-            $(".selector").igGridColumnFixing("unfixAllColumns");
-            ]]></codeSamples>
+				$(".selector").igGridColumnFixing("unfixAllColumns");
+			 ]]></codeSamples>
     </method>
     <method name="unfixColumn">
-      <description>Unfix column by specified column identifier - column key or column index.</description>
+      <description>Unfixes a column by specified column identifier - column key or column index.</description>
       <codeSamples><![CDATA[ 
-            $(".selector").igGridColumnFixing("unfixColumn", "Name", false);
-            ]]></codeSamples>
+				$(".selector").igGridColumnFixing("unfixColumn", "Name", false);
+			 ]]></codeSamples>
       <param name="colIdentifier" type="object" optional="false">			An identifier of the column to be unfixed - column index or column key.</param>
       <param name="target" type="string" optional="true">			Key of the column where the unfixed column should move to.</param>
-      <param name="after" type="bool" optional="true">			Specifies where the unfixed column should be moved after or before the target column. This parameter is disregarded if there is no target column specified.</param>
+      <param name="after" type="bool" optional="true">			Specifies where the unfixed column should be rendered after or before the target column. This parameter is disregarded if there is no target column specified.</param>
       <returns returnType="object">			Object description: { result: indicates whether unfixing is successful, error: error message describing the reason unfixing has failed, col: reference to the column object(if column identifier is not valid - then its value is null) }.</returns>
     </method>
-    <method name="unfixDataSkippedColumns">
-      <description>*** IMPORTANT DEPRECATED ***<![CDATA[<br/>]]>This function is deprecated - use function unfixNonDataColumns.</description>
+    <method name="unfixDataSkippedColumns" deprecated="true">
+      <description>This function is deprecated - use function unfixNonDataColumns.</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
     <method name="unfixNonDataColumns">
-      <description>Unfix data skipped columns(like non-data columns in row-selectors feature) if any - when fixingDirection is left.</description>
+      <description>Unfixes non-data columns (such as the row numbering column of row selectors) if any and if <![CDATA[<a href="ui.iggridcolumnfixing#options:fixingDirection" target="_blank">fixingDirection</a>]]> is left. Does nothing if the non-data columns are already fixed.</description>
       <codeSamples><![CDATA[ 
-            $(".selector").igGridColumnFixing("unfixNonDataColumns");
-      ]]></codeSamples>
+				$(".selector").igGridColumnFixing("unfixNonDataColumns");
+			 ]]></codeSamples>
     </method>
   </methods>
 </widget>

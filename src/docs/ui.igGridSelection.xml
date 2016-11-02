@@ -72,7 +72,7 @@
     </relatedTopics>
   </overview>
   <dependencies>
-    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>jquery-1.9.1.js</dependency>
     <dependency>jquery.ui.core.js</dependency>
     <dependency>jquery.ui.widget.js</dependency>
     <dependency>infragistics.ui.grid.framework.js</dependency>
@@ -84,42 +84,42 @@
     <option name="activation" type="bool" defValue="true">
       <description>Enables / disables activation of rows and cells. Activation implies ability to perform navigating through cells and rows via the keyboard, and selecting rows and cells using CTRL / SHIFT - in the way cells/rows are selected in Ms Excel.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Selection",
-                    activation : false
-                }
-            ]
-        });
-        
-        //Get
-        var activation = $(".selector").igGridSelection("option", "activation");
-        
-        //Set
-        $(".selector").igGridSelection("option", "activation", true);
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Selection",
+							activation : false
+						}
+					]
+				});
+
+				//Get
+				var activation = $(".selector").igGridSelection("option", "activation");
+
+				//Set
+				$(".selector").igGridSelection("option", "activation", true);
+			 ]]></codeSamples>
     </option>
     <option name="allowMultipleRangeSelection" type="bool" defValue="true">
       <description>Enables / disables the ability to ctrl drag multiple selection windows when selection mode is 'cell'.</description>
       <codeSamples><![CDATA[ 
-      //Initialize
-$(".selector").igGrid({
-    features : [
-        {
-            name : "Selection",
-            allowMultipleRangeSelection : value
-        }
-    ]
-});
- 
-//Get
-var allowMultipleRangeSelection = $(".selector").igGridSelection("option", "multipleSelection");
- 
-//Set
-$(".selector").igGridSelection("option", "allowMultipleRangeSelection", value);
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Selection",
+							allowMultipleRangeSelection : value
+						}
+					]
+				});
+
+				//Get
+				var allowMultipleRangeSelection = $(".selector").igGridSelection("option", "multipleSelection");
+
+				//Set
+				$(".selector").igGridSelection("option", "allowMultipleRangeSelection", value);
+			 ]]></codeSamples>
     </option>
     <option name="mode" type="enumeration" defValue="row">
       <choices>
@@ -132,369 +132,367 @@ $(".selector").igGridSelection("option", "allowMultipleRangeSelection", value);
       </choices>
       <description>Defines type of the selection.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Selection",
-                    mode : "cell"
-                }
-            ]
-        });
-
-        //Get
-        var selectionMode = $(".selector").igGridSelection("option", "mode");
-
-        //Set
-        $(".selector").igGridSelection("option", "mode", "cell");
-        ]]></codeSamples>
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Selection",
+							mode : "cell"
+						}
+					]
+				});
+				//Get
+				var selectionMode = $(".selector").igGridSelection("option", "mode");
+				//Set
+				$(".selector").igGridSelection("option", "mode", "cell");
+			 ]]></codeSamples>
     </option>
     <option name="mouseDragSelect" type="bool" defValue="true">
       <description>Enables / disables selection via dragging with the mouse - only applicable for cell selection.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Selection",
-                    mouseDragSelect : false
-                }
-            ]
-        });
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Selection",
+							mouseDragSelect : false
+						}
+					]
+				});
 
-        //Get
-        var dragSelect = $(".selector").igGridSelection("option", "mouseDragSelect");
+				//Get
+				var dragSelect = $(".selector").igGridSelection("option", "mouseDragSelect");
 
-        //Set
-        $(".selector").igGridSelection("option", "mouseDragSelect", false);
-        ]]></codeSamples>
+				//Set
+				$(".selector").igGridSelection("option", "mouseDragSelect", false);
+			 ]]></codeSamples>
     </option>
     <option name="multipleCellSelectOnClick" type="bool" defValue="false">
       <description>If true multiple selection of cells is done as if CTRL is being held. the option is disregarded if mode is set to row. this option is useful for enabling multiple discountinued selection on touch environments.</description>
-      <codeSamples><![CDATA[         
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Selection",
-                    multipleCellSelectOnClick : true
-                }
-            ]
-        });
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Selection",
+							multipleCellSelectOnClick : true
+						}
+					]
+				});
 
-        //Get
-        var dragSelect = $(".selector").igGridSelection("option", "multipleCellSelectOnClick");
+				//Get
+				var dragSelect = $(".selector").igGridSelection("option", "multipleCellSelectOnClick");
 
-        //Set
-        $(".selector").igGridSelection("option", "multipleCellSelectOnClick", true);
-        ]]></codeSamples>
+				//Set
+				$(".selector").igGridSelection("option", "multipleCellSelectOnClick", true);
+			 ]]></codeSamples>
     </option>
     <option name="multipleSelection" type="bool" defValue="false">
       <description>Enables / Disables multiple selection of cells and rows - depending on the mode.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Selection",
-                    multipleSelection : value
-                }
-            ]
-        });
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Selection",
+							multipleSelection : value
+						}
+					]
+				});
 
-        //Get
-        var multiSelect = $(".selector").igGridSelection("option", "multipleSelection");
+				//Get
+				var multiSelect = $(".selector").igGridSelection("option", "multipleSelection");
 
-        //Set
-        $(".selector").igGridSelection("option", "multipleSelection", value);
-        ]]></codeSamples>
+				//Set
+				$(".selector").igGridSelection("option", "multipleSelection", value);
+			 ]]></codeSamples>
     </option>
     <option name="persist" type="bool" defValue="true">
       <description>Enables / disables selection persistance between states.</description>
-      <codeSamples><![CDATA[
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Selection",
-                    persist : false
-                }
-            ]
-        });
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Selection",
+							persist : false
+						}
+					]
+				});
 
-        //Get
-        var persist = $(".selector").igGridSelection("option", "persist");
+				//Get
+				var persist = $(".selector").igGridSelection("option", "persist");
 
-        //Set
-        $(".selector").igGridSelection("option", "persist", false);
-      ]]></codeSamples>
+				//Set
+				$(".selector").igGridSelection("option", "persist", false);
+			 ]]></codeSamples>
     </option>
     <option name="skipChildren" type="bool" defValue="true">
       <description>If true will basically skip going into child grids with down / up / right / left arrow keys, when in the context of hierarchical grid.</description>
-      <codeSamples><![CDATA[  
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Selection",
-                    skipChildren : false
-                }
-            ]
-        });
- 
-        //Get
-        var skipChildren = $(".selector").igGridSelection("option", "skipChildren");
- 
-        //Set
-        $(".selector").igGridSelection("option", "skipChildren", false);
-      ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Selection",
+							skipChildren : false
+						}
+					]
+				});
+
+				//Get
+				var skipChildren = $(".selector").igGridSelection("option", "skipChildren");
+
+				//Set
+				$(".selector").igGridSelection("option", "skipChildren", false);
+			 ]]></codeSamples>
     </option>
     <option name="touchDragSelect" type="bool" defValue="true">
       <description>Enables / disables selection via continuous touch event - only applicable for cell selection and touch-supported environments.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Selection",
-                    touchDragSelect : false
-                }
-            ]
-        });
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Selection",
+							touchDragSelect : false
+						}
+					]
+				});
 
-        //Get
-        var dragSelect = $(".selector").igGridSelection("option", "touchDragSelect");
+				//Get
+				var dragSelect = $(".selector").igGridSelection("option", "touchDragSelect");
 
-        //Set
-        $(".selector").igGridSelection("option", "touchDragSelect", false);
-      ]]></codeSamples>
+				//Set
+				$(".selector").igGridSelection("option", "touchDragSelect", false);
+			 ]]></codeSamples>
     </option>
     <option name="wrapAround" type="bool" defValue="true">
       <description>If wrapAround is enabled and selection is on the first or last row or cell, then when the end user tries to go beyond that, the first/last row or cell will be selected.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Selection",
-                    wrapAround : false
-                }
-            ]
-        });
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Selection",
+							wrapAround : false
+						}
+					]
+				});
 
 
-        //Get
-        var wrap = $(".selector").igGridSelection("option", "wrapAround");
+				//Get
+				var wrap = $(".selector").igGridSelection("option", "wrapAround");
 
-        //Set
-        $(".selector").igGridSelection("option", "wrapAround", false);
-      ]]></codeSamples>
+				//Set
+				$(".selector").igGridSelection("option", "wrapAround", false);
+			 ]]></codeSamples>
     </option>
   </options>
   <events>
     <event name="activeCellChanged" cancel="false">
-      <description>Event fired after a cell becomes active (focus style applied).<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridSelection.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.cell to get reference to cell object.<![CDATA[<br/>]]>			Use ui.cell.element to get reference to cell DOM element.<![CDATA[<br/>]]>			Use ui.cell.columnKey to get column key.<![CDATA[<br/>]]>			Use ui.cell.rowId to get the row id if primary key is defined or persistence is enabled.<![CDATA[<br/>]]>			Use ui.cell.index to get column index.<![CDATA[<br/>]]>			Use ui.cell.row to get reference to row DOM element.<![CDATA[<br/>]]>			Use ui.cell.rowIndex to get row index.</description>
-      <codeSamples><![CDATA[  
-            //Delegate
-            $(document).delegate(".selector", "iggridselectionactivecellchanged", function (evt, ui) {
-                //return reference to igGridSelection object
-                ui.owner;
-                //return reference to cell object
-                ui.cell;
-            });
+      <description>Event fired after a cell becomes active (focus style applied).<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridSelection.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.cell to get reference to cell object.<![CDATA[<br/>]]>			Use ui.cell.element to get reference to cell DOM element.<![CDATA[<br/>]]>			Use ui.cell.columnKey to get column key.<![CDATA[<br/>]]>			Use ui.cell.rowId to get the row id if primary key is defined or persistence is enabled.<![CDATA[<br/>]]>			Use ui.cell.index to get column index.<![CDATA[<br/>]]>			Use ui.cell.row to get reference to row DOM element.<![CDATA[<br/>]]>			Use ui.cell.rowIndex to get row index.</description>
+      <codeSamples><![CDATA[ 
+				//Delegate
+				$(document).delegate(".selector", "iggridselectionactivecellchanged", function (evt, ui) {
+					//return reference to igGridSelection object
+					ui.owner;
+					//return reference to cell object
+					ui.cell;
+				});
 
-            //Initialize
-            $(".selector").igGrid({
-                features: [
-                    {
-                        name: "Selection",
-                        mode: "cell",
-                        activeCellChanged: function (evt, ui) {...}
-                    }
-                ]
-            });
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "Selection",
+							mode: "cell",
+							activeCellChanged: function (evt, ui) {...}
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="activeCellChanging" cancel="true">
-      <description>Event fired before a cell becomes active (focus style applied) (cancellable).<![CDATA[<br/>]]>			Return false in order to cancel active cell changing.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridSelection.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.cell to get reference to cell object.<![CDATA[<br/>]]>			Use ui.cell.element to get reference to cell DOM element.<![CDATA[<br/>]]>			Use ui.cell.columnKey to get column key.<![CDATA[<br/>]]>			Use ui.cell.rowId to get the row id if primary key is defined or persistence is enabled.<![CDATA[<br/>]]>			Use ui.cell.index to get column index.<![CDATA[<br/>]]>			Use ui.cell.row to get reference to row DOM element.<![CDATA[<br/>]]>			Use ui.cell.rowIndex to get row index.</description>
-      <codeSamples><![CDATA[  
-            //Delegate
-            $(document).delegate(".selector", "iggridselectionactivecellchanging", function (evt, ui) {
-                //return reference to igGridSelection object
-                ui.owner;
-                //return reference to cell object
-                ui.cell;
-            });
+      <description>Event fired before a cell becomes active (focus style applied) (cancellable).<![CDATA[<br/>]]>			Return false in order to cancel active cell changing.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridSelection.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.cell to get reference to cell object.<![CDATA[<br/>]]>			Use ui.cell.element to get reference to cell DOM element.<![CDATA[<br/>]]>			Use ui.cell.columnKey to get column key.<![CDATA[<br/>]]>			Use ui.cell.rowId to get the row id if primary key is defined or persistence is enabled.<![CDATA[<br/>]]>			Use ui.cell.index to get column index.<![CDATA[<br/>]]>			Use ui.cell.row to get reference to row DOM element.<![CDATA[<br/>]]>			Use ui.cell.rowIndex to get row index.</description>
+      <codeSamples><![CDATA[ 
+				//Delegate
+				$(document).delegate(".selector", "iggridselectionactivecellchanging", function (evt, ui) {
+					//return reference to igGridSelection object
+					ui.owner;
+					//return reference to cell object
+					ui.cell;
+				});
 
-            //Initialize
-            $(".selector").igGrid({
-                features: [
-                    {
-                        name: "Selection",
-                        mode: "cell",
-                        activeCellChanging: function (evt, ui) {...}
-                    }
-                ]
-            });
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "Selection",
+							mode: "cell",
+							activeCellChanging: function (evt, ui) {...}
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="activeRowChanged" cancel="false">
-      <description>Event fired after a row becomes active (focus style applied).<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridSelection.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.row to get reference to row object.<![CDATA[<br/>]]>			Use ui.row.element to get reference to active row DOM element.<![CDATA[<br/>]]>			Use ui.row.index to get active row index.<![CDATA[<br/>]]>			Use ui.row.id to get the active row id if primary key is defined or persistence is enabled.</description>
-      <codeSamples><![CDATA[  
-            //Delegate
-            $(document).delegate(".selector", "iggridselectionactiverowchanged", function (evt, ui) {
-                //return reference to igGridSelection object
-                ui.owner;
-                //return reference to row object
-                ui.row;
-            });
+      <description>Event fired after a row becomes active (focus style applied).<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridSelection.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.row to get reference to row object.<![CDATA[<br/>]]>			Use ui.row.element to get reference to active row DOM element.<![CDATA[<br/>]]>			Use ui.row.index to get active row index.<![CDATA[<br/>]]>			Use ui.row.id to get the active row id if primary key is defined or persistence is enabled.</description>
+      <codeSamples><![CDATA[ 
+				//Delegate
+				$(document).delegate(".selector", "iggridselectionactiverowchanged", function (evt, ui) {
+					//return reference to igGridSelection object
+					ui.owner;
+					//return reference to row object
+					ui.row;
+				});
 
-            //Initialize
-            $(".selector").igGrid({
-                features: [
-                    {
-                        name: "Selection",
-                        mode: "row",
-                        activeRowChanged: function (evt, ui) {...}
-                    }
-                ]
-            });
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "Selection",
+							mode: "row",
+							activeRowChanged: function (evt, ui) {...}
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="activeRowChanging" cancel="true">
-      <description>Event fired before a row becomes active (focus style applied) (cancellable).<![CDATA[<br/>]]>			Return false in order to cancel active row changing.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridSelection.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.row to get reference to row object.<![CDATA[<br/>]]>			Use ui.row.element to get reference to active row DOM element.<![CDATA[<br/>]]>			Use ui.row.index to get active row index.<![CDATA[<br/>]]>			Use ui.row.id to get the active row id if primary key is defined or persistence is enabled.</description>
-      <codeSamples><![CDATA[  
-            //Delegate
-            $(document).delegate(".selector", "iggridselectionactiverowchanging", function (evt, ui) {
-                //return reference to igGridSelection object
-                ui.owner;
-                //return reference to row object
-                ui.row;
-            });
+      <description>Event fired before a row becomes active (focus style applied) (cancellable).<![CDATA[<br/>]]>			Return false in order to cancel active row changing.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridSelection.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.row to get reference to row object.<![CDATA[<br/>]]>			Use ui.row.element to get reference to active row DOM element.<![CDATA[<br/>]]>			Use ui.row.index to get active row index.<![CDATA[<br/>]]>			Use ui.row.id to get the active row id if primary key is defined or persistence is enabled.</description>
+      <codeSamples><![CDATA[ 
+				//Delegate
+				$(document).delegate(".selector", "iggridselectionactiverowchanging", function (evt, ui) {
+					//return reference to igGridSelection object
+					ui.owner;
+					//return reference to row object
+					ui.row;
+				});
 
-            //Initialize
-            $(".selector").igGrid({
-                features: [
-                    {
-                        name: "Selection",
-                        mode: "row",
-                        activeRowChanging: function (evt, ui) {...}
-                    }
-                ]
-            });
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "Selection",
+							mode: "row",
+							activeRowChanging: function (evt, ui) {...}
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="cellSelectionChanged" cancel="true">
-      <description>Event fired after cell(s) are selected.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridSelection.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.cell to get reference to cell object.<![CDATA[<br/>]]>			Use ui.cell.element to get reference to cell DOM element.<![CDATA[<br/>]]>			Use ui.cell.columnKey to get reference to column key.<![CDATA[<br/>]]>			Use ui.cell.rowId to get the row id if primary key is defined or persistence is enabled.<![CDATA[<br/>]]>			Use ui.cell.index to get column index.<![CDATA[<br/>]]>			Use ui.cell.row to get reference to row DOM element.<![CDATA[<br/>]]>			Use ui.cell.rowIndex to get row index.<![CDATA[<br/>]]>			Use ui.selectedCells to get reference to selected cells object array.</description>
-      <codeSamples><![CDATA[  
-            //Delegate
-            $(document).delegate(".selector", "iggridselectioncellselectionchanged", function (evt, ui) {
-                //return reference to igGridSelection object
-                ui.owner;
-                //return reference to cell object
-                ui.cell;
-                //return reference to selected cells object array
-                ui.selectedCells;
-            });
+      <description>Event fired after cell(s) are selected.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridSelection.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.cell to get reference to cell object.<![CDATA[<br/>]]>			Use ui.cell.element to get reference to cell DOM element.<![CDATA[<br/>]]>			Use ui.cell.columnKey to get reference to column key.<![CDATA[<br/>]]>			Use ui.cell.rowId to get the row id if primary key is defined or persistence is enabled.<![CDATA[<br/>]]>			Use ui.cell.index to get column index.<![CDATA[<br/>]]>			Use ui.cell.row to get reference to row DOM element.<![CDATA[<br/>]]>			Use ui.cell.rowIndex to get row index.<![CDATA[<br/>]]>			Use ui.selectedCells to get reference to selected cells object array.</description>
+      <codeSamples><![CDATA[ 
+				//Delegate
+				$(document).delegate(".selector", "iggridselectioncellselectionchanged", function (evt, ui) {
+					//return reference to igGridSelection object
+					ui.owner;
+					//return reference to cell object
+					ui.cell;
+					//return reference to selected cells object array
+					ui.selectedCells;
+				});
 
-            //Initialize
-            $(".selector").igGrid({
-                features: [
-                    {
-                        name: "Selection",
-                        mode: "cell",
-                        cellSelectionChanged: function (evt, ui) {...}
-                    }
-                ]
-            });
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "Selection",
+							mode: "cell",
+							cellSelectionChanged: function (evt, ui) {...}
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="cellSelectionChanging" cancel="true">
-      <description>Event fired before cell(s) are about to be selected (cancellable).<![CDATA[<br/>]]>			Return false in order to cancel cell selection changing.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridSelection.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.cell to get reference to cell object.<![CDATA[<br/>]]>			Use ui.cell.element to get reference to cell DOM element.<![CDATA[<br/>]]>			Use ui.cell.columnKey to get reference to column key.<![CDATA[<br/>]]>			Use ui.cell.rowId to get the row id if primary key is defined or persistence is enabled.<![CDATA[<br/>]]>			Use ui.cell.index to get column index.<![CDATA[<br/>]]>			Use ui.cell.row to get reference to row DOM element.<![CDATA[<br/>]]>			Use ui.cell.rowIndex to get row index.<![CDATA[<br/>]]>			Use ui.selectedCells to get reference to selected cells object array.<![CDATA[<br/>]]>			Use ui.firstColumnIndex to get the column index for the first cell in a range selection.<![CDATA[<br/>]]>			Use ui.firstRowIndex to get the row index for the first cell in a range selection.<![CDATA[<br/>]]>			Use ui.lastColumnIndex to get the column index for the last cell in a range selection.<![CDATA[<br/>]]>			Use ui.lastRowIndex to get the row index for the last cell in a range selection.</description>
-      <codeSamples><![CDATA[  
-            //Delegate
-            $(document).delegate(".selector", "iggridselectioncellselectionchanging", function (evt, ui) {
-                //return reference to igGridSelection object
-                ui.owner;
-                //return reference to cell object
-                ui.cell;
-                //return reference to selected cells object array
-                ui.selectedCells;
-            });
+      <description>Event fired before cell(s) are about to be selected (cancellable).<![CDATA[<br/>]]>			Return false in order to cancel cell selection changing.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridSelection.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.cell to get reference to cell object.<![CDATA[<br/>]]>			Use ui.cell.element to get reference to cell DOM element.<![CDATA[<br/>]]>			Use ui.cell.columnKey to get reference to column key.<![CDATA[<br/>]]>			Use ui.cell.rowId to get the row id if primary key is defined or persistence is enabled.<![CDATA[<br/>]]>			Use ui.cell.index to get column index.<![CDATA[<br/>]]>			Use ui.cell.row to get reference to row DOM element.<![CDATA[<br/>]]>			Use ui.cell.rowIndex to get row index.<![CDATA[<br/>]]>			Use ui.selectedCells to get reference to selected cells object array.<![CDATA[<br/>]]>			Use ui.firstColumnIndex to get the column index for the first cell in a range selection.<![CDATA[<br/>]]>			Use ui.firstRowIndex to get the row index for the first cell in a range selection.<![CDATA[<br/>]]>			Use ui.lastColumnIndex to get the column index for the last cell in a range selection.<![CDATA[<br/>]]>			Use ui.lastRowIndex to get the row index for the last cell in a range selection.</description>
+      <codeSamples><![CDATA[ 
+				//Delegate
+				$(document).delegate(".selector", "iggridselectioncellselectionchanging", function (evt, ui) {
+					//return reference to igGridSelection object
+					ui.owner;
+					//return reference to cell object
+					ui.cell;
+					//return reference to selected cells object array
+					ui.selectedCells;
+				});
 
-            //Initialize
-            $(".selector").igGrid({
-                features: [
-                    {
-                        name: "Selection",
-                        mode: "cell",
-                        cellSelectionChanging: function (evt, ui) {...}
-                    }
-                ]
-            });
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "Selection",
+							mode: "cell",
+							cellSelectionChanging: function (evt, ui) {...}
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="rowSelectionChanged" cancel="false">
-      <description>Event fired after row(s) are selected.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridSelection.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.row to get reference to row object.<![CDATA[<br/>]]>			Use ui.row.element to get reference to row DOM element.<![CDATA[<br/>]]>			Use ui.row.index to get row index.<![CDATA[<br/>]]>			Use ui.row.id to get the row id if primary key is defined or persistence is enabled.<![CDATA[<br/>]]>			Use ui.selectedRows to get reference to rows object array.</description>
-      <codeSamples><![CDATA[  
-            //Delegate
-            $(document).delegate(".selector", "iggridselectionrowselectionchanged", function (evt, ui) {
-                 //return reference to igGridSelection object
-                ui.owner;
-                //return reference to igGrid object
-                ui.owner.grid
-                //return reference to row object in format {index, element}
-                ui.row;
-                //return row index
-                ui.row.index
-                //return reference to row DOM element
-                ui.row.element
-                //return reference to selected cells object array
-                ui.selectedRows;
-            });
+      <description>Event fired after row(s) are selected.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridSelection.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.row to get reference to row object.<![CDATA[<br/>]]>			Use ui.row.element to get reference to row DOM element.<![CDATA[<br/>]]>			Use ui.row.index to get row index.<![CDATA[<br/>]]>			Use ui.row.id to get the row id if primary key is defined or persistence is enabled.<![CDATA[<br/>]]>			Use ui.selectedRows to get reference to rows object array.</description>
+      <codeSamples><![CDATA[ 
+				//Delegate
+				$(document).delegate(".selector", "iggridselectionrowselectionchanged", function (evt, ui) {
+					//return reference to igGridSelection object
+					ui.owner;
+					//return reference to igGrid object
+					ui.owner.grid
+					//return reference to row object in format {index, element}
+					ui.row;
+					//return row index
+					ui.row.index
+					//return reference to row DOM element
+					ui.row.element
+					//return reference to selected cells object array
+					ui.selectedRows;
+				});
 
-            //Initialize
-            $(".selector").igGrid({
-                features: [
-                    {
-                        name: "Selection",
-                        mode: "row",
-                        rowSelectionChanged: function (evt, ui) {...}
-                    }
-                ]
-            });
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "Selection",
+							mode: "row",
+							rowSelectionChanged: function (evt, ui) {...}
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="rowSelectionChanging" cancel="true">
-      <description>Event fired before row(s) are about to be selected (cancellable).<![CDATA[<br/>]]>			Return false in order to cancel selection changing.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridSelection.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.row to get reference to row object.<![CDATA[<br/>]]>			Use ui.row.element to get reference to row DOM element.<![CDATA[<br/>]]>			Use ui.row.index to get row index.<![CDATA[<br/>]]>			Use ui.row.id to get the row id if primary key is defined or persistence is enabled.<![CDATA[<br/>]]>			Use ui.selectedRows to get reference to rows object array.<![CDATA[<br/>]]>			Use ui.startIndex to get the start index for a range row selection.<![CDATA[<br/>]]>			Use ui.endIndex to get the end index for a range row selection.</description>
+      <description>Event fired before row(s) are about to be selected (cancellable).<![CDATA[<br/>]]>			Return false in order to cancel selection changing.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridSelection.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.row to get reference to row object.<![CDATA[<br/>]]>			Use ui.row.element to get reference to row DOM element.<![CDATA[<br/>]]>			Use ui.row.index to get row index.<![CDATA[<br/>]]>			Use ui.row.id to get the row id if primary key is defined or persistence is enabled.<![CDATA[<br/>]]>			Use ui.selectedRows to get reference to rows object array.<![CDATA[<br/>]]>			Use ui.startIndex to get the start index for a range row selection.<![CDATA[<br/>]]>			Use ui.endIndex to get the end index for a range row selection.</description>
       <codeSamples><![CDATA[ 
-            //Delegate
-            $(document).delegate(".selector", "iggridselectionrowselectionchanging", function (evt, ui) {
-                 //return reference to igGridSelection object
-                ui.owner;
-                //return reference to igGrid object
-                ui.owner.grid
-                //return reference to row object in format {index, element}
-                ui.row;
-                //return row index
-                ui.row.index
-                //return reference to row DOM element
-                ui.row.element
-                //return reference to selected cells object array
-                ui.selectedRows;
-            });
+				//Delegate
+				$(document).delegate(".selector", "iggridselectionrowselectionchanging", function (evt, ui) {
+					//return reference to igGridSelection object
+					ui.owner;
+					//return reference to igGrid object
+					ui.owner.grid
+					//return reference to row object in format {index, element}
+					ui.row;
+					//return row index
+					ui.row.index
+					//return reference to row DOM element
+					ui.row.element
+					//return reference to selected cells object array
+					ui.selectedRows;
+				});
 
-            //Initialize
-            $(".selector").igGrid({
-                features: [
-                    {
-                        name: "Selection",
-                        mode: "row",
-                        rowSelectionChanging: function (evt, ui) {...}
-                    }
-                ]
-            });
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "Selection",
+							mode: "row",
+							rowSelectionChanging: function (evt, ui) {...}
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
   </events>
   <classes>
@@ -507,28 +505,28 @@ $(".selector").igGridSelection("option", "allowMultipleRangeSelection", value);
     <method name="activeCell">
       <description>Returns the currently active (focused) cell that has the format { element: , row: , index: , rowIndex: , columnKey: }, if any.</description>
       <codeSamples><![CDATA[ 
-            var cell = $(".selector").igGridSelection("activeCell");      
-            ]]></codeSamples>
-      <returns returnType="object">				.</returns>
+				var cell = $(".selector").igGridSelection("activeCell");
+			 ]]></codeSamples>
+      <returns returnType="object">.</returns>
     </method>
     <method name="activeRow">
       <description>Returns the currently active (focused) row that has the format { element: , index: }, if any.</description>
       <codeSamples><![CDATA[ 
-      var row = $(".selector").igGridSelection("activeRow");
-      ]]></codeSamples>
-      <returns returnType="object">				.</returns>
+				var row = $(".selector").igGridSelection("activeRow");
+			 ]]></codeSamples>
+      <returns returnType="object">.</returns>
     </method>
     <method name="clearSelection">
       <description>Clears all selected cells, selected rows, active cell and active row. Also updates the UI accordingly.</description>
       <codeSamples><![CDATA[ 
-      $(".selector").igGridSelection("clearSelection");
-      ]]></codeSamples>
+				$(".selector").igGridSelection("clearSelection");
+			 ]]></codeSamples>
     </method>
     <method name="deselectCell">
       <description>Deselects a cell by row/col.</description>
       <codeSamples><![CDATA[ 
-      $(".selector").igGridSelection("deselectCell", 1, 2);
-      ]]></codeSamples>
+				$(".selector").igGridSelection("deselectCell", 1, 2);
+			 ]]></codeSamples>
       <param name="row" type="number" optional="false">				Row index.</param>
       <param name="col" type="number" optional="false">				Column index.</param>
       <param name="isFixed" type="bool" optional="true">				If the cell is part of the fixed or unfixed area of the grid.</param>
@@ -536,37 +534,36 @@ $(".selector").igGridSelection("option", "allowMultipleRangeSelection", value);
     <method name="deselectCellById">
       <description>Deselects a cell by row id/column key.</description>
       <codeSamples><![CDATA[ 
-      $(".selector").igGridSelection("deselectCell", 1, "Name");
-      ]]></codeSamples>
+				$(".selector").igGridSelection("deselectCell", 1, "Name");
+			 ]]></codeSamples>
       <param name="id" type="object" optional="false">				Row Id.</param>
       <param name="colKey" type="string" optional="false">				Column key.</param>
     </method>
     <method name="deselectRow">
       <description>Deselects a row by index.</description>
       <codeSamples><![CDATA[ 
-      $(".selector").igGridSelection("deselectRow", 5);
-      ]]></codeSamples>
+				 $(".selector").igGridSelection("deselectRow", 5);
+			 ]]></codeSamples>
       <param name="index" type="number" optional="false">				Row index.</param>
     </method>
     <method name="deselectRowById">
       <description>Deselects a row by row id.</description>
       <codeSamples><![CDATA[ 
-       $(".selector").igGridSelection("deselectRowById", 0);
-      ]]></codeSamples>
+				$(".selector").igGridSelection("deselectRowById", 0);
+			 ]]></codeSamples>
       <param name="id" type="object" optional="false">				Row Id.</param>
     </method>
     <method name="destroy">
-      <description>
-      </description>
+      <description>Destroys the selection widget.</description>
       <codeSamples><![CDATA[ 
-      $(".selector").igGridSelection("destroy");
-      ]]></codeSamples>
+				$(".selector").igGridSelection("destroy");
+			 ]]></codeSamples>
     </method>
     <method name="selectCell">
       <description>Selects a cell by row/col.</description>
       <codeSamples><![CDATA[ 
-      $(".selector").igGridSelection("selectCell", 1, 5);
-      ]]></codeSamples>
+				$(".selector").igGridSelection("selectCell", 1, 5);
+			 ]]></codeSamples>
       <param name="row" type="number" optional="false">				Row index.</param>
       <param name="col" type="number" optional="false">				Column index.</param>
       <param name="isFixed" type="bool" optional="true">				If the cell is part of the fixed or unfixed area of the grid.</param>
@@ -574,51 +571,51 @@ $(".selector").igGridSelection("option", "allowMultipleRangeSelection", value);
     <method name="selectCellById">
       <description>Selects a cell by row id/column key.</description>
       <codeSamples><![CDATA[ 
-        $(".selector").igGridSelection("selectCell", "DF-5678-FG", "ProductNumber");
-      ]]></codeSamples>
+				$(".selector").igGridSelection("selectCell", "DF-5678-FG", "ProductNumber");
+			 ]]></codeSamples>
       <param name="id" type="object" optional="false">				Row Id.</param>
       <param name="colKey" type="string" optional="false">				Column key.</param>
     </method>
     <method name="selectedCell">
-      <description>Returns the currently selected cell that has the format { element: , row: , index: , rowIndex: , columnKey: }, if any.<![CDATA[<br/>]]>If multiple selection is enabled the function will return null.</description>
+      <description>Returns the currently selected cell that has the format { element: , row: , index: , rowIndex: , columnKey: }, if any.<![CDATA[<br/>]]><![CDATA[<br/>]]>				If multiple selection is enabled the function will return null.</description>
       <codeSamples><![CDATA[ 
-      var cell = $(".selector").igGridSelection("selectedCell");
-      ]]></codeSamples>
-      <returns returnType="object">				.</returns>
+				var cells = $(".selector").igGridSelection("selectedCell");
+			 ]]></codeSamples>
+      <returns returnType="object">.</returns>
     </method>
     <method name="selectedCells">
-      <description>Returns an array of selected cells in arbitrary order where every objects has the format { element: , row: , index: , rowIndex: , columnKey: } .<![CDATA[<br/>]]>If multiple selection is disabled the function will return null.</description>
+      <description>Returns an array of selected cells in arbitrary order where every objects has the format { element: , row: , index: , rowIndex: , columnKey: } .<![CDATA[<br/>]]><![CDATA[<br/>]]>				If multiple selection is disabled the function will return null.</description>
       <codeSamples><![CDATA[ 
-      var cells = $(".selector").igGridSelection("selectedCells");
-      ]]></codeSamples>
-      <returns returnType="array">				.</returns>
+				var cell = $(".selector").igGridSelection("selectedCells");
+			 ]]></codeSamples>
+      <returns returnType="array">.</returns>
     </method>
     <method name="selectedRow">
-      <description>Returns the currently selected row that has the format { element: , index: }, if any.<![CDATA[<br/>]]>If multiple selection is enabled the function will return null.</description>
+      <description>Returns the currently selected row that has the format { element: , index: }, if any.<![CDATA[<br/>]]><![CDATA[<br/>]]>				If multiple selection is enabled the function will return null.</description>
       <codeSamples><![CDATA[ 
-                var row = $(".selector").igGridSelection("selectedRow");
-      ]]></codeSamples>
-      <returns returnType="object">				.</returns>
+				var row = $(".selector").igGridSelection("selectedRow");
+			 ]]></codeSamples>
+      <returns returnType="object">.</returns>
     </method>
     <method name="selectedRows">
-      <description>Returns an array of selected rows in arbitrary order where every object has the format { element: , index: } .<![CDATA[<br/>]]>If multiple selection is disabled the function will return null.</description>
+      <description>Returns an array of selected rows in arbitrary order where every object has the format { element: , index: } .<![CDATA[<br/>]]><![CDATA[<br/>]]>				If multiple selection is disabled the function will return null.</description>
       <codeSamples><![CDATA[ 
-      var variable = $(".selector").igGridSelection("selectedRows");
-      ]]></codeSamples>
-      <returns returnType="array">				.</returns>
+				var row = $(".selector").igGridSelection("selectedRows");
+			 ]]></codeSamples>
+      <returns returnType="array">.</returns>
     </method>
     <method name="selectRow">
       <description>Selects a row by index.</description>
       <codeSamples><![CDATA[ 
-        $(".selector").igGridSelection("selectRow", 10);
-      ]]></codeSamples>
+				$(".selector").igGridSelection("selectRow", 10);
+			 ]]></codeSamples>
       <param name="index" type="number" optional="false">				Row index.</param>
     </method>
     <method name="selectRowById">
       <description>Selects a row by row id.</description>
       <codeSamples><![CDATA[ 
-       $(".selector").igGridSelection("selectRowById", 1);
-      ]]></codeSamples>
+				$(".selector").igGridSelection("selectRowById", 1);
+			 ]]></codeSamples>
       <param name="id" type="object" optional="false">				Row Id.</param>
     </method>
   </methods>

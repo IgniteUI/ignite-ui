@@ -58,7 +58,7 @@
     </relatedTopics>
   </overview>
   <dependencies>
-    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>jquery-1.9.1.js</dependency>
     <dependency>jquery.ui.core.js</dependency>
     <dependency>jquery.ui.widget.js</dependency>
     <dependency>infragistics.util.js</dependency>
@@ -68,15 +68,30 @@
   <options>
     <option name="creditCard" type="enumeration" defValue="false">
       <choices>
-        <choice name="bool" type="bool">
-          <description>A boolean value indicating if the field should be an Credit Card number.</description>
+        <choice name="boolean" type="bool">
+          <description>A boolean value indicating if the field should be a valid Credit Card number.</description>
         </choice>
         <choice name="object" type="object">
           <description>A configuration object with optional error message (e.g. creditCard: { errorMessage: "Enter a valid card number"} ).</description>
         </choice>
       </choices>
-      <description>Gets or sets option to validate if value is a Credit Card number.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <description>Gets/Sets Credit Card number validation rule options.			Note: This rule will only validate the checksum of the number using Luhn algorithm irregardless of card type.</description>
+      <codeSamples><![CDATA[ 
+			//Initialize
+			 $('.selector').igValidator({
+				creditCard: true
+			});
+			//OR
+			$('.selector').igValidator({
+				creditCard: {
+					errorMessage : "Enter a valid card number"
+				}
+			});
+			//Get
+			var creditCard = $('.selector').igValidator("option", "creditCard");
+			//Set
+			$('.selector').igValidator("option", 'creditCard', true);
+			 ]]></codeSamples>
     </option>
     <option name="custom" type="enumeration" defValue="null">
       <choices>
@@ -90,38 +105,88 @@
           <description>A configuration object with method property being the function and optional error message.</description>
         </choice>
       </choices>
-      <description>Gets or sets a custom function to perform validation. Use 'this' to reference the calling validator and the value and optional field settings argument to determine and return the state of the field.</description>
-      <codeSamples><![CDATA[
-            Move to GitHub
-      ]]></codeSamples>
+      <description>Gets/Sets a custom function to perform validation. Use 'this' to reference the calling validator and the value and optional field settings arguments to determine and return the state of the field.</description>
+      <codeSamples><![CDATA[ 
+			//Initialize
+			$('.selector').igValidator({
+				custom: function(value, fieldOptions){
+						return false;
+					}
+				});
+			//OR
+			$('.selector').igValidator({
+				custom: {
+					method: function(value, fieldOptions){
+						return false;
+					},
+					errorMessage : "Value did not match"
+				}
+			});
+			//Get
+			var custom = $(".selector").igValidator("option", "custom");
+			//Set
+			var custom = {
+				method: function (value, fieldOptions) {
+					return false;
+				},
+				errorMessage: "This field is required."
+			};
+			$(".selector").igValidator("option", "custom", custom);
+		 ]]></codeSamples>
     </option>
     <option name="date" type="enumeration" defValue="false">
       <choices>
-        <choice name="bool" type="bool">
+        <choice name="boolean" type="bool">
           <description>A boolean value indicating if the field should be a valid JavaScript Date or can be parsed as one.</description>
         </choice>
         <choice name="object" type="object">
           <description>A configuration object with optional error message (e.g. date: { errorMessage: "Enter a valid number"} ).</description>
         </choice>
       </choices>
-      <description>Gets or sets option to validate if value is a date. This can help guide the valueRange validation.			Note: Dependat on JavaScript Date parsing which will accept a wide range of values.</description>
+      <description>Gets/Sets date validation rule options. This can additionally help guide the <![CDATA[<a href="ui.igvalidator#options:valueRange" target="_blank">valueRange</a>]]> validation.			Note: Dependat on JavaScript Date parsing which will accept a wide range of values.</description>
       <codeSamples><![CDATA[ 
-            Move to GitHub
-      ]]></codeSamples>
+				//Initialize
+				$('.selector').igValidator({
+					date: true
+				});
+				//OR
+				$('.selector').igValidator({
+					date: {
+						errorMessage: "Not a valid date"
+					}
+				});
+				//Get
+				var date = $(".selector").igValidator("option", "date");
+				//Set
+				$(".selector").igValidator("option", "date", true);
+			 ]]></codeSamples>
     </option>
     <option name="email" type="enumeration" defValue="false">
       <choices>
-        <choice name="bool" type="bool">
+        <choice name="boolean" type="bool">
           <description>A boolean value indicating if the field should be an email.</description>
         </choice>
         <choice name="object" type="object">
           <description>A configuration object with optional error message (e.g. email: { errorMessage: "Enter a valid email"} ).</description>
         </choice>
       </choices>
-      <description>Gets or sets option to validate if value is an email.</description>
+      <description>Gets/Sets email validation rule options. Uses a RegExp defined in the "$.ui.igValidator.defaults" object.</description>
       <codeSamples><![CDATA[ 
-            Move to GitHub
-      ]]></codeSamples>
+			//Initialize
+			$('.selector').igValidator({
+				email: true
+			}
+			//OR
+			$('.selector').igValidator({
+				email: {
+					errorMessage : "Enter a valid email"
+				}
+			});
+			//Get
+			var email = $(".selector").igValidator("option", "email");
+			//Set
+			$(".selector").igValidator("option", "email", true);
+		 ]]></codeSamples>
     </option>
     <option name="equalTo" type="enumeration" defValue="null">
       <choices>
@@ -132,22 +197,64 @@
           <description>A reference to the jQuery object for the target or an object with selector property and custom errorMessage.</description>
         </choice>
       </choices>
-      <description>Requires the value in this field to be the same as another input element or editor control.</description>
+      <description>Gets/Sets a requirement for the value in this field to be the same as another input element or editor control.</description>
       <codeSamples><![CDATA[ 
-            Move to GitHub
-      ]]></codeSamples>
+			//Initialize
+			$('.selector').igValidator({
+				equalTo: "#field1"
+			});
+			//OR
+			$('.selector').igValidator({
+				equalTo: {
+					selector: "#myEditor"
+					errorMessage: "Value did not match."
+				}
+			});
+			//Get
+			var equalTo = $(".selector").igValidator("option", "equalTo");
+			//Set
+			$(".selector").igValidator("option", "equalTo", "#field1");
+		 ]]></codeSamples>
     </option>
     <option name="errorMessage" type="string" defValue="null">
-      <description>Gets or sets text for error-message to be used if none is set for the particular rule. Overrides default rule-specific error messages.</description>
+      <description>Gets/Sets text for an error message to be used if none is set for the particular rule. Overrides default rule-specific error messages.</description>
       <codeSamples><![CDATA[ 
-      Move to GitHub
-      ]]></codeSamples>
+			//Initialize
+			$('.selector').igValidator({
+				errorMessage: 'This field is required!'
+			});
+
+			//Get
+			var errorMessage = $(".selector").igValidator("option", "errorMessage");
+
+			//Set
+			$(".selector").igValidator("option", "errorMessage", 'This field is required!');
+		 ]]></codeSamples>
     </option>
     <option name="fields" type="array" elementType="object" defValue="[]">
-      <description>List of field items describing each field with validation options and a required selector. Fields can contain any of the validation rules and triggers but not other fields or event handlers.<![CDATA[<br/>]]>			Accepted options are also inherited from the global control configuration if not set.</description>
+      <description>Gets a list of target field items describing each with validation options and a required selector. Fields can contain any of the validation rules and triggers but not other fields or event handlers.<![CDATA[<br/>]]>			Applicable options are also inherited from the global control configuration if not set.</description>
       <codeSamples><![CDATA[ 
-      Move to GitHub
-      ]]></codeSamples>
+				//Initialize
+				$('.selector').igValidator({
+					fields: [{
+						selector: "#input1",
+						required: true,
+						number: true,
+						onblur: false
+					},
+					{
+						selector: "#input2",
+						lengthRange: {
+							min: 2,
+							max: 10
+						},
+						onchange: true
+					}]
+				});
+
+				//Get
+				var fields = $(".selector").igValidator("option", "fields");
+			 ]]></codeSamples>
       <children>
         <option name="selector" type="enumeration" defValue="null">
           <choices>
@@ -158,10 +265,18 @@
               <description>A reference to a jQuery object.</description>
             </choice>
           </choices>
-          <description>The DOM element (input or control target) to be validated. This field setting is required.</description>
+          <description>Gets the target element (input or control target) to be validated. This field setting is required.</description>
           <codeSamples><![CDATA[ 
-                Move to GitHub
-          ]]></codeSamples>
+			//Initialize
+			$('.selector').igValidator({
+				fields: [{
+					selector: "#input1"
+				},
+				{
+					selector: "#input2"
+				}]
+			});
+			 ]]></codeSamples>
         </option>
       </children>
     </option>
@@ -174,60 +289,159 @@
           <description>A configuration object with optional error message. Message strings can contain format items for min and max respecitively (e.g. lengthRange: { min: 6, max: 20, errorMessage: "Password must be at least {0} long and no more than {1}." } ).</description>
         </choice>
       </choices>
-      <description>Gets or sets minimum and maximum length of text or number of selected items. Null or 0 values are ignored.</description>
+      <description>Gets/Sets a minimum and/or maximum length of text or number of selected items. Null or 0 values are ignored.</description>
       <codeSamples><![CDATA[ 
-        Move to GitHub
-      ]]></codeSamples>
+			//Initialize
+			$('.selector').igValidator({
+				lengthRange: [2, 6]
+			});
+			//OR
+			$('.selector').igValidator({
+			lengthRange: {
+				min: 2,
+				max: 6,
+				errorMessage: "Must be at least {0} long and no more than {1}."
+			}
+			});
+			//Get
+			var lengthRange = $(".selector").igValidator("option", "lengthRange");
+			//Set
+			$(".selector").igValidator("option", "lengthRange", [2, 6]);
+		 ]]></codeSamples>
     </option>
     <option name="messageTarget" type="domelement" defValue="null">
-      <description>Gets or sets custom jQuery element, which innerHTML will be used to show validation messages. That can be SPAN, LABEL or DIV.</description>
+      <description>Gets/Sets a custom jQuery element to be used for validation messages. That inner HTML of the target is modified, can be a SPAN, LABEL or DIV.</description>
       <codeSamples><![CDATA[ 
-       Move to GitHub
-      ]]></codeSamples>
+			//Initialize
+			$('.selector').igValidator({
+				messageTarget: "#field1"
+			});
+
+			//Get
+			var messageTarget = $(".selector").igValidator("option", "messageTarget");
+
+			//Set
+			$(".selector").igValidator("option", "messageTarget", "#field1");
+		 ]]></codeSamples>
     </option>
     <option name="notificationOptions" type="object" defValue="null">
-      <description>Options for the igNotifier used to show error messages.</description>
+      <description>Gets/Sets the options for the <![CDATA[<a href="ui.ignotifier#options" target="_blank">igNotifier</a>]]> used to show error messages.</description>
       <codeSamples><![CDATA[ 
-        Move to GitHub
-      ]]></codeSamples>
+			//Initialize
+				$('.selector').igValidator({
+				notificationOptions: {
+					direction: "right",
+					showIcon: "true",
+					mode:"popover",
+					messages: {
+						error: "This field is required!"
+					}
+				}
+				});
+
+				//Get
+				var notificationOptions = $(".selector").igValidator("option", "notificationOptions");
+
+				//Set
+				var notificationOptions = {
+					direction: "right",
+					showIcon: "true",
+					mode:"popover",
+					messages: {
+						error: "This field is required!"
+					};
+
+				$(".selector").igValidator("option", "notificationOptions", notificationOptions);
+		 ]]></codeSamples>
     </option>
     <option name="number" type="enumeration" defValue="false">
       <choices>
-        <choice name="bool" type="bool">
-          <description>A boolean value indicating if the field should be a number.</description>
+        <choice name="boolean" type="bool">
+          <description>A boolean value indicating if the field should be a number. Default separators are used.</description>
         </choice>
         <choice name="object" type="object">
           <description>A configuration object with errorMessage, decimalSeparator and thousandsSeparator. Those properties are all optional.</description>
         </choice>
       </choices>
-      <description>Gets or sets option to validate if value is a number. Default separators for decimals and thousands are '.' and ',' respectively.</description>
+      <description>Gets/Sets number validation rule options.			Default separators for decimals and thousands are '.' and ',' respectively and are defined in the "$.ui.igValidator.defaults" object.</description>
       <codeSamples><![CDATA[ 
-            Move to GitHub
-      ]]></codeSamples>
+			//Initialize
+			$('.selector').igValidator({
+				number: true
+			});
+			//OR
+			$('.selector').igValidator({
+				number: {
+					errorMessage : "Not a valid number",
+					decimalSeparator: ".",
+					thousandsSeparator: " "
+				}
+			});
+			//Get
+			var number = $(".selector").igValidator("option", "number");
+			//Set
+			$(".selector").igValidator("option", "number", true);
+		 ]]></codeSamples>
     </option>
     <option name="onblur" type="bool" defValue="true">
-      <description>Gets or sets triggering validation when editor lost focus.</description>
+      <description>Gets/Sets whether validation is triggered when the editor loses focus.</description>
       <codeSamples><![CDATA[ 
-       Move to GitHub
-      ]]></codeSamples>
+		//Initialize
+		$('.selector').igValidator({
+			onblur: true
+		});
+
+		//Get
+		var onblur = $(".selector").igValidator("option", "onblur");
+
+		//Set
+		$(".selector").igValidator("option", "onblur", true);
+		 ]]></codeSamples>
     </option>
     <option name="onchange" type="bool" defValue="false">
-      <description>Gets or sets triggering validation when value in editor was changed.</description>
+      <description>Gets/Sets whether validation is triggered when the text in editor changes.<![CDATA[<br/>]]>			Note that this is more appropriate for selection controls such as checkbox, combo or rating.<![CDATA[<br/>]]>			As it can cause excessive messages with text-based fields, the initail validation can be delayed via the <![CDATA[<a href="ui.igvalidator#options:threshold" target="_blank">threshold</a>]]> option.</description>
       <codeSamples><![CDATA[ 
-       Move to GitHub
-      ]]></codeSamples>
+			//Initialize
+			$('.selector').igValidator({
+				onchange: true
+			});
+
+			//Get
+			var onchange = $(".selector").igValidator("option", "onchange");
+
+			//Set
+			$(".selector").igValidator("option", "onchange", true);
+		 ]]></codeSamples>
     </option>
     <option name="onsubmit" type="bool" defValue="true">
-      <description>Gets or sets triggering validation when form gets onsubmit event.</description>
+      <description>Gets/Sets whether validation is triggered when a form containing validation targets is submitting. If any of the validations fail, the submit action will be prevented.<![CDATA[<br/>]]>			Note that this doesn't apply to the native JavaScript submit function, but will handle the jQuery equivalent and the browser default action.</description>
       <codeSamples><![CDATA[ 
-       Move to GitHub
-      ]]></codeSamples>
+			//Initialize
+			$('.selector').igValidator({
+				onsubmit: true
+			});
+
+			//Get
+			var onsubmit = $(".selector").igValidator("option", "onsubmit");
+
+			//Set
+			$(".selector").igValidator("option", "onsubmit", true);
+		 ]]></codeSamples>
     </option>
     <option name="optionalIndication" type="bool" defValue="false">
-      <description>Option to show a label indication next to optional fields.<![CDATA[<br/>]]>			Note: Indicators are not supported on grouped controls such as checkbox or radio button sets and the igRating control.</description>
+      <description>Gets/Sets the option to show a label indication next to optional fields.<![CDATA[<br/>]]>			Note: Indicators are not supported on grouped controls such as checkbox or radio button sets and the igRating control.</description>
       <codeSamples><![CDATA[ 
-      Move to GitHub
-      ]]></codeSamples>
+				//Initialize
+				$('.selector').igValidator({
+					optionalIndication: true
+				});
+
+				//Get
+				var optionalIndication = $(".selector").igValidator("option", "optionalIndication");
+
+				//Set
+				$(".selector").igValidator("option", "optionalIndication", true);
+			 ]]></codeSamples>
     </option>
     <option name="pattern" type="enumeration" defValue="null">
       <choices>
@@ -238,42 +452,96 @@
           <description>A RegExp object or an object with expression and errorMessage properties.</description>
         </choice>
       </choices>
-      <description>Gets or sets regular expression which is used to validate value in text editor.</description>
+      <description>Gets/Sets regular expression validation rule options.</description>
       <codeSamples><![CDATA[ 
-      Move to GitHub
-      ]]></codeSamples>
+			//Initialize
+			$(".selector").igValidator({
+				pattern: "^\\d*\\.{0,1}\\d+$"
+			});
+			//OR
+			$('.selector').igValidator({
+				pattern: {
+					expression: /^[a-z]+$/,
+					errorMessage : "Value did not match"
+				}
+			});
+			//Get
+			var pattern = $(".selector").igValidator("option", "pattern");
+			//Set
+			$(".selector").igValidator("option", "pattern", "^\\d*\\.{0,1}\\d+$");
+		 ]]></codeSamples>
     </option>
     <option name="required" type="enumeration" defValue="false">
       <choices>
-        <choice name="bool" type="bool">
+        <choice name="boolean" type="bool">
           <description>A boolean value indicating if the field is required.</description>
         </choice>
         <choice name="object" type="object">
           <description>A configuration object with optional error message (e.g. required: { errorMessage: "Error!"} ).</description>
         </choice>
       </choices>
-      <description>Gets or sets option to validate if value was entered (not empty text, selected item, etc.).</description>
+      <description>Gets/Sets option to validate if a value was entered (not empty text, selected item, etc.).</description>
       <codeSamples><![CDATA[ 
-       
-      ]]></codeSamples>
+			//Initialize
+			$('.selector').igValidator({
+				required: true
+			});
+			//OR
+			$('.selector').igValidator({
+				required: {
+					errorMessage: "This field is required."
+				}
+			});
+			//Get
+			var required = $(".selector").igValidator("option", "required");
+			//Set
+			$(".selector").igValidator("option", "required", true);
+		 ]]></codeSamples>
     </option>
     <option name="requiredIndication" type="bool" defValue="false">
-      <description>Option to show an asterisks indication next to required fields.<![CDATA[<br/>]]>			Note: Indicators are not supported on grouped controls such as checkbox or radio button sets and the igRating control.</description>
+      <description>Gets/Sets the option to show an asterisks indication next to required fields.<![CDATA[<br/>]]>			Note: Indicators are not supported on grouped controls such as checkbox or radio button sets and the igRating control.</description>
       <codeSamples><![CDATA[ 
-      Move to GitHub
-      ]]></codeSamples>
+				//Initialize
+				$('.selector').igValidator({
+					requiredIndication: true
+				});
+
+				//Get
+				var requiredIndication = $(".selector").igValidator("option", "requiredIndication");
+
+				//Set
+				$(".selector").igValidator("option", "requiredIndication", true);
+			 ]]></codeSamples>
     </option>
     <option name="successMessage" type="string" defValue="null">
-      <description>Gets or sets text for success message. Note there is no default, so setting this message will enable showing success indications.</description>
+      <description>Gets/Sets text for a success message. Note that since there is no default, setting this message will enable showing success indication.</description>
       <codeSamples><![CDATA[ 
-      Move to GitHub
-      ]]></codeSamples>
+			//Initialize
+			$('.selector').igValidator({
+				successMessage: "Well done!"
+			});
+
+			//Get
+			var successMessage = $(".selector").igValidator("option", "successMessage");
+
+			//Set
+			$(".selector").igValidator("option", "successMessage", "Well done!");
+		 ]]></codeSamples>
     </option>
     <option name="threshold" type="number" defValue="-1">
-      <description>Gets or sets validation minimum input length. Validation won't be triggered for input before that value is reached on change and blur.<![CDATA[<br/>]]>			Note: This will have no effect on required fields on form submit.</description>
+      <description>Gets/Sets validation minimum input length. Validation won't be triggered for input before that value is reached on change and focus loss.<![CDATA[<br/>]]>			Note: This will not affect required fields on form submit.</description>
       <codeSamples><![CDATA[ 
-       Move to GitHub
-      ]]></codeSamples>
+			//Initialize
+			$('.selector').igValidator({
+				threshold: 1
+			});
+
+			//Get
+			var threshold = $(".selector").igValidator("option", "threshold");
+
+			//Set
+			$(".selector").igValidator("option", "threshold", 1);
+		 ]]></codeSamples>
     </option>
     <option name="valueRange" type="enumeration" defValue="null">
       <choices>
@@ -284,108 +552,372 @@
           <description>A configuration object with optional error message. Message strings can contain format items for min and max respecitively (e.g. lengthRange: { min: 6, max: 20, errorMessage: "Value must be between {0} and {1}." } ).</description>
         </choice>
       </choices>
-      <description>Gets or sets minimum and maximum values. Null values are ignored.</description>
+      <description>Gets/Sets a minimum and/or maximum value. Null values are ignored.</description>
       <codeSamples><![CDATA[ 
-             Move to GitHub
-      ]]></codeSamples>
+			//Initialize
+				$('.selector').igValidator({
+					valueRange: [2, 6]
+			//OR
+			$('.selector').igValidator({
+				valueRange: {
+					min: 2,
+					max: 6,
+					errorMessage: "Value must be between {0} and {1}."
+				}
+			});
+			//Get
+			var valueRange = $(".selector").igValidator("option", "valueRange");
+			//Set
+			var range = [2, 6];
+			$(".selector").igValidator("option", "valueRange", range);
+		 ]]></codeSamples>
     </option>
   </options>
   <events>
     <event name="error" cancel="false">
-      <description>Event raised for invalid field after value was validated but before any action takes effect.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.value to get current value in target.<![CDATA[<br/>]]>			Use ui.valid to determine the outcome of the validation.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			ui.rule is populated with the name of the rule that failed validation, if any.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
+      <description>Event raised for invalid field after value was validated but before any action takes effect.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.value to get current value in target.<![CDATA[<br/>]]>			Use ui.valid to determine the outcome of the validation.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			ui.rule is populated with the name of the rule that failed validation.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
       <codeSamples><![CDATA[ 
-            Move to GitHub
-      ]]></codeSamples>
+				$(document).delegate(".selector", "igvalidatorerror", function (evt, ui) {
+					//get reference to the igValidator widget
+					ui.owner;
+					//get current value in target
+					ui.value;
+					//determine the outcome of the validation
+					ui.valid;
+					//get name of the rule that failed validation
+					ui.rule;
+					//gets text of message
+					ui.message;
+					//get the options of the specific field in the collection
+					ui.fieldOptions;
+					});
+
+				//Initialize
+				$(".selector").igValidator({
+					error: function (evt, ui) {
+					...
+					}
+				});
+			 ]]></codeSamples>
     </event>
     <event name="errorHidden" cancel="false">
-      <description>Event which is raised after error message was hidden.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			Use ui.target to get reference to the target of the message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
-      <codeSamples><![CDATA[
-      Move to GitHub
-      ]]></codeSamples>
+      <description>Event which is raised after error message was hidden.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			Use ui.target to get reference to the target of the message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
+      <codeSamples><![CDATA[ 
+			$(document).delegate(".selector", "igvalidatorerrorhidden", function (evt, ui) {
+				//get reference to the igValidator widget
+				ui.owner;
+				//gets text of message
+				ui.message;
+				//get reference to the target of the message
+				ui.target;
+				//get the options of the specific field in the collection
+				ui.fieldOptions;
+		});
+
+		//Initialize
+		$(".selector").igValidator({
+			errorHidden: function (evt, ui) {
+			...
+			}
+		});
+		 ]]></codeSamples>
     </event>
     <event name="errorHiding" cancel="true">
-      <description>Event which is raised before error message is hidden.<![CDATA[<br/>]]>			Return false in order to keep error message displayed.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			Use ui.target to get reference to the target of the message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
+      <description>Event which is raised before error message is hidden.<![CDATA[<br/>]]>			Return false in order to keep the error message displayed.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			Use ui.target to get reference to the target of the message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
       <codeSamples><![CDATA[ 
-      Move to GitHub
-      ]]></codeSamples>
+				$(document).delegate(".selector", "igvalidatorerrorhiding", function (evt, ui) {
+					//get reference to the igValidator widget
+					ui.owner;
+					//gets text of message
+					ui.message;
+					//get reference to the target of the message
+					ui.target;
+					//get the options of the specific field in the collection
+					ui.fieldOptions;
+
+				});
+
+				//Initialize
+				$(".selector").igValidator({
+					errorHiding: function (evt, ui) {.
+					...
+					}
+				});
+			 ]]></codeSamples>
     </event>
     <event name="errorShowing" cancel="true">
-      <description>Event which is raised before error message is displayed.<![CDATA[<br/>]]>			Return false in order to prevent error message display.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			Use ui.target to get reference to the target of the message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
+      <description>Event which is raised before error message is displayed.<![CDATA[<br/>]]>			Return false in order to prevent error message display.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			Use ui.target to get reference to the target of the message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
       <codeSamples><![CDATA[ 
-      Move to GitHub
-      ]]></codeSamples>
+				$(document).delegate(".selector", "igvalidatorerrorshowing", function (evt, ui) {
+					//get reference to the igValidator widget
+					ui.owner;
+					//gets text of message
+					ui.message;
+					//get reference to the target of the message
+					ui.target;
+					//get the options of the specific field in the collection
+					ui.fieldOptions;
+				});
+
+				//Initialize
+				$(".selector").igValidator({
+					errorShowing: function (evt, ui) {
+						...
+					}
+				});
+			 ]]></codeSamples>
     </event>
     <event name="errorShown" cancel="false">
-      <description>Event which is raised after error message was displayed.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			Use ui.target to get reference to the target of the message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
+      <description>Event which is raised after error message was displayed.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			Use ui.target to get reference to the target of the message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
       <codeSamples><![CDATA[ 
-      Move to GitHub
-      ]]></codeSamples>
+			$(document).delegate(".selector", "igvalidatorerrorshown", function (evt, ui) {
+				//get reference to the igValidator widget
+				ui.owner;
+				//gets text of message
+				ui.message;
+				//get reference to the target of the message
+				ui.target;
+				//get the options of the specific field in the collection
+				ui.fieldOptions;
+		});
+
+			//Initialize
+			$(".selector").igValidator({
+				errorShown: function (evt, ui) {
+				...
+				}
+			});
+		 ]]></codeSamples>
     </event>
     <event name="formError" cancel="false">
-      <description>Event triggered on Validator instance level after failed validation on form submit event<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.target to get reference of the event target form.</description>
+      <description>Event triggered on Validator instance level after failed validation on form submit event.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.target to get reference of the event target form.</description>
       <codeSamples><![CDATA[ 
-            Move to GitHub
-      ]]></codeSamples>
+			$(document).delegate(".selector", "igvalidatorformerror", function (evt, ui) {
+					//get reference to the igValidator widget
+					ui.owner;
+					//get reference of the event target form
+					ui.target
+				});
+
+			//Initialize
+			$(".selector").igValidator({
+				formError: function (evt, ui) {
+				...
+				}
+			});
+		 ]]></codeSamples>
     </event>
     <event name="formSuccess" cancel="false">
-      <description>Event triggered on Validator instance level after successful validation on form submit event<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.target to get reference of the event target form.</description>
+      <description>Event triggered on Validator instance level after successful validation on form submit event.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.target to get reference of the event target form.</description>
       <codeSamples><![CDATA[ 
-            Move to GitHub
-      ]]></codeSamples>
+			$(document).delegate(".selector", "igvalidatorformsuccess", function (evt, ui) {
+					//get reference to the igValidator widget
+					ui.owner;
+					//get reference of the event target form
+					ui.target;
+				});
+
+				//Initialize
+				$(".selector").igValidator({
+					formSuccess: function (evt, ui) {
+					...
+					}
+				});
+		 ]]></codeSamples>
     </event>
     <event name="formValidated" cancel="false">
-      <description>Event triggered on Validator instance level after validation on form submit event<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.target to get reference of the event target form.<![CDATA[<br/>]]>			Use ui.valid to determine the outcome of the validation.</description>
+      <description>Event triggered on Validator instance level after validation on form submit event..<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.target to get reference of the event target form.<![CDATA[<br/>]]>			Use ui.valid to determine the outcome of the validation.</description>
       <codeSamples><![CDATA[ 
-            Move to GitHub
-      ]]></codeSamples>
+			$(document).delegate(".selector", "igvalidatorformvalidated", function (evt, ui) {
+					//get reference to the igValidator widget
+					ui.owner;
+					//get reference of the event target form
+					ui.target;
+					//determine the outcome of the validation
+					ui.valid;
+				});
+
+			//Initialize
+			$(".selector").igValidator({
+			formValidated: function (evt, ui) {
+				...
+				}
+			});
+		 ]]></codeSamples>
     </event>
     <event name="formValidating" cancel="true">
-      <description>Event triggered on Validator instance level before handling a form submit event.<![CDATA[<br/>]]>			Return false to cancel to skip validating and potentially allow the submit if no other other validators return erros.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.target to get reference of the event target form.</description>
+      <description>Event triggered on Validator instance level before handling a form submit event.<![CDATA[<br/>]]>			Return false to cancel to skip validating and potentially allow the submit if no other other validators return erros.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.target to get reference of the event target form.</description>
       <codeSamples><![CDATA[ 
-            Move to GitHub
-      ]]></codeSamples>
+				$(document).delegate(".selector", "igvalidatorformvalidating", function (evt, ui) {
+					//get reference to the igValidator widget
+					ui.owner;
+					//get reference of the event target form
+					ui.target;
+				});
+
+				//Initialize
+				$(".selector").igValidator({
+					formValidating: function (evt, ui) {
+					...
+					}
+				});
+			 ]]></codeSamples>
     </event>
     <event name="success" cancel="false">
-      <description>Event raised for valid field  after value was validated but before any action takes effect.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.value to get current value in target.<![CDATA[<br/>]]>			Use ui.valid to determine the outcome of the validation.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
-      <codeSamples><![CDATA[
-            Move to GitHub
-      ]]></codeSamples>
+      <description>Event raised for valid field after value was validated but before any action takes effect.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.value to get current value in target.<![CDATA[<br/>]]>			Use ui.valid to determine the outcome of the validation.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
+      <codeSamples><![CDATA[ 
+				$(document).delegate(".selector", "igvalidatorsuccess", function (evt, ui) {
+					//get reference to the igValidator widget
+					ui.owner;
+					//get current value in target
+					ui.value;
+					//gets text of message, if any
+					ui.message;
+					//get the options of the specific field in the collection
+					ui.fieldOptions;
+				});
+
+				//Initialize
+				$(".selector").igValidator({
+					success: function (evt, ui) {
+					...
+					}
+				});
+			 ]]></codeSamples>
     </event>
     <event name="successHidden" cancel="false">
-      <description>Event which is raised after success message was hidden.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			Use ui.target to get reference to the target of the message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
+      <description>Event which is raised after success message was hidden.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			Use ui.target to get reference to the target of the message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
       <codeSamples><![CDATA[ 
-            Move to GitHub
-      ]]></codeSamples>
+			$(document).delegate(".selector", "igvalidatorsuccesshidden", function (evt, ui) {
+				//get reference to the igValidator widget
+				ui.owner;
+				//gets text of message
+				ui.message;
+				//get reference to the target of the message
+				ui.target;
+				//get the options of the specific field in the collection
+				ui.fieldOptions;
+				});
+
+				//Initialize
+				$(".selector").igValidator({
+					successHidden: function (evt, ui) {
+					...
+					}
+				});
+		 ]]></codeSamples>
     </event>
     <event name="successHiding" cancel="true">
-      <description>Event which is raised before success message is hidden.<![CDATA[<br/>]]>			Return false in order to keep success message displayed.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			Use ui.target to get reference to the target of the message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
+      <description>Event which is raised before success message is hidden.<![CDATA[<br/>]]>			Return false in order to keep success message displayed.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			Use ui.target to get reference to the target of the message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
       <codeSamples><![CDATA[ 
-            Move to GitHub
-      ]]></codeSamples>
+			$(document).delegate(".selector", "igvalidatorsuccesshiding", function (evt, ui) {
+				//get reference to the igValidator widget
+				ui.owner;
+				//gets text of message
+				ui.message;
+				//get reference to the target of the message
+				ui.target;
+				//get the options of the specific field in the collection
+				ui.fieldOptions;
+				});
+
+				//Initialize
+				$(".selector").igValidator({
+					successHiding: function (evt, ui) {
+					...
+					}
+				});
+			 ]]></codeSamples>
     </event>
     <event name="successShowing" cancel="true">
-      <description>Event which is raised before success message is displayed.<![CDATA[<br/>]]>			Return false in order to prevent success message display.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			Use ui.target to get reference to the target of the message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
+      <description>Event which is raised before success message is displayed.<![CDATA[<br/>]]>			Return false in order to prevent success message display.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			Use ui.target to get reference to the target of the message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
       <codeSamples><![CDATA[ 
-            Move to GitHub
-      ]]></codeSamples>
+				$(document).delegate(".selector", "igvalidatorsuccessshowing", function (evt, ui) {
+					//get reference to the igValidator widget
+					ui.owner;
+					//gets text of message
+					ui.message;
+					//get reference to the target of the message
+					ui.target;
+					//get the options of the specific field in the collection
+					ui.fieldOptions;
+				});
+
+				//Initialize
+				$(".selector").igValidator({
+					successShowing: function (evt, ui) {
+					...
+					}
+				});
+			 ]]></codeSamples>
     </event>
     <event name="successShown" cancel="false">
-      <description>Event which is raised after success message was displayed.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			Use ui.target to get reference to the target of the message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
+      <description>Event which is raised after success message was displayed.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			Use ui.target to get reference to the target of the message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
       <codeSamples><![CDATA[ 
-           Move to GitHub
-      ]]></codeSamples>
+				$(document).delegate(".selector", "igvalidatorsuccessshown", function (evt, ui) {
+						//get reference to the igValidator widget
+						ui.owner;
+						//gets text of message
+						ui.message;
+						//get reference to the target of the message
+						ui.target;
+						//get the options of the specific field in the collection
+						ui.fieldOptions;
+					});
+
+					//Initialize
+					$(".selector").igValidator({
+						successShown: function (evt, ui) {
+						...
+						}
+					});
+			 ]]></codeSamples>
     </event>
     <event name="validated" cancel="false">
-      <description>Event which is raised after value was validated but before any action takes effect.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.value to get current value in target.<![CDATA[<br/>]]>			Use ui.valid to determine the outcome of the validation.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			ui.rule is populated with the name of the rule that failed validation, if any.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
+      <description>Event which is raised after value was validated but before any action takes effect.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.value to get current value in target.<![CDATA[<br/>]]>			Use ui.valid to determine the outcome of the validation.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			ui.rule is populated with the name of the rule that failed validation, if any.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
       <codeSamples><![CDATA[ 
-            Move to GitHub
-      ]]></codeSamples>
+			$(document).delegate(".selector", "igvalidatorvalidated", function (evt, ui) {
+				//get reference to the igValidator widget
+				ui.owner;
+				//get current value in target
+				ui.value;
+				//determine the outcome of the validation
+				ui.valid;
+				//gets text of message if available
+				ui.message;
+				//get name of the rule that failed validation, if any.
+				ui.rule;
+				//get the options of the specific field in the collection
+				ui.fieldOptions;
+			});
+
+			//Initialize
+			$(".selector").igValidator({
+				validated: function (evt, ui) {
+				...
+				}
+			});
+		 ]]></codeSamples>
     </event>
     <event name="validating" cancel="true">
-      <description>Event which is raised on validation before default validation logic is applied.<![CDATA[<br/>]]>			Return false in order to cancel the event and consider the field valid.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.value to get current value in target.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
+      <description>Event which is raised on validation before default validation logic is applied.<![CDATA[<br/>]]>			Return false in order to cancel the event and consider the field valid.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.value to get current value in target.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
       <codeSamples><![CDATA[ 
-            Move to GitHub
-      ]]></codeSamples>
+				$(document).delegate(".selector", "igvalidatorvalidating", function (evt, ui) {
+					//get reference to the igValidator widget
+					ui.owner;
+					//get current value in target
+					ui.value ;
+					//get the options of the specific field in the collection
+					ui.fieldOptions;
+				});
+
+				//Initialize
+				$(".selector").igValidator({
+					validating: function (evt, ui) {
+					...
+					}
+				});
+			 ]]></codeSamples>
     </event>
   </events>
   <classes>
@@ -396,62 +928,89 @@
   <methods>
     <method name="addField">
       <description>Adds an new input to the fields collection and initializes it with the validator. Note: Additional fields are only accepted if the validator has been created with the collection.</description>
-      <codeSamples>
-        <![CDATA[ 
-          Move to GitHub
-      ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+			var field = {
+				selector: "#input1",
+				required: true,
+				number: true,
+				onblur: false
+			};
+			$(".selector").igValidator("addField",field);
+		 ]]></codeSamples>
       <param name="field" type="object" optional="false">			An object with the field selector and options.</param>
     </method>
     <method name="destroy">
       <description>Destroys the validator widget.</description>
-      <codeSamples><![CDATA[Move to GitHub ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+			$(".selector").igValidator("destroy");
+		 ]]></codeSamples>
     </method>
     <method name="getErrorMessages">
-      <description>Gets all current error messages for invalid field(s). Note that this method does not valdiate and states and messages are only updated on validation, so<![CDATA[<br/>]]>this can be used on formValidated event or after validate/isValid method calls.</description>
-      <codeSamples><![CDATA[ Move to GitHub ]]></codeSamples>
-      <param name="field" type="object" optional="true">			Selector or zero-based index for a single field to get error message for.</param>
+      <description>Gets all current error messages for invalid field(s). Note that this method does not valdiate and states and messages are only updated on validation, so<![CDATA[<br/>]]>			this can be used on formValidated event or after validate/isValid method calls.</description>
+      <codeSamples><![CDATA[ 
+				var getErrorMessages = $(".selector").igValidator("getErrorMessages","#field1");
+			 ]]></codeSamples>
+      <param name="field" type="object" optional="true">			Optional field object, selector or zero-based index for a single field to get error message for.</param>
       <returns returnType="array">			An array of all current error messages.</returns>
     </method>
     <method name="hide">
-      <description>Hide any possible message (either messageTarget or igNotifier).<![CDATA[<br/>]]>Note: When the validator has a fields colleciton, not passing a field will hide messages on all fields.</description>
-      <codeSamples><![CDATA[ Move to GitHub ]]></codeSamples>
-      <param name="field" type="object" optional="true">			Optional field to hide message for.</param>
+      <description>Hide any possible message(s) (either messageTarget or igNotifier).<![CDATA[<br/>]]>			Note: When the validator has a fields colleciton, not passing a field will hide messages on all fields.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igValidator("hide");
+			 ]]></codeSamples>
+      <param name="field" type="object" optional="true">			Optional field object, its selector or zero-based index to hide message for.</param>
     </method>
     <method name="isMessageDisplayed">
-      <description>Check for currently displayed message(s). Takes an optional field.<![CDATA[<br/>]]>Note: When the validator has a fields colleciton, not passing a field will return a cumulative true even if just one field has visible message.</description>
-      <codeSamples><![CDATA[ Move to GitHub ]]></codeSamples>
-      <param name="field" type="object" optional="true">			Selector or zero-based index for a single field to get error message for.</param>
+      <description>Check for currently displayed message(s). Takes an optional field.<![CDATA[<br/>]]>			Note: When the validator has a fields colleciton, not passing a field will return a cumulative true even if just one field has a visible message.</description>
+      <codeSamples><![CDATA[ 
+				var isMessageDisplayed = $(".selector").igValidator("isMessageDisplayed","#field1");
+			 ]]></codeSamples>
+      <param name="field" type="object" optional="true">			Optional field object, selector or zero-based index for a single field to get error message for.</param>
       <returns returnType="bool">			True if there is a currently visible message.</returns>
     </method>
     <method name="isValid">
       <description>Trigger validation but do not display error messages.</description>
-      <codeSamples><![CDATA[ Move to GitHub ]]></codeSamples>
-      <param name="field" type="object" optional="true">			Optional field object to check (skips other fields, only works with fields collection).</param>
+      <codeSamples><![CDATA[ 
+			var isValid = $(".selector").igValidator("isValid");
+		 ]]></codeSamples>
+      <param name="field" type="object" optional="true">			Optional field object, its selector or zero-based index to check. Only has effect with fields collection and skips other fields.</param>
       <returns returnType="bool">			True if the field(s) passed all checks.</returns>
     </method>
     <method name="notifier">
       <description>Gets the notifier for the igValidator or for a single filed.</description>
-      <codeSamples><![CDATA[ Move to GitHub ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+			var notifier = $(".selector").igValidator("notifier");
+		 ]]></codeSamples>
       <param name="field" type="object" optional="true">			Optional field object, its selector or zero-based index to get notifier for.</param>
       <returns returnType="object">			Reference to igNotifier or null on incorect field.</returns>
     </method>
     <method name="removeField">
       <description>Removes an input from the fields collection.</description>
-      <codeSamples><![CDATA[ Move to GitHub ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+			$(".selector").igValidator("removeField","#input1");
+		 ]]></codeSamples>
       <param name="field" type="object" optional="false">			The field object to remove, its zero-based index or selector.</param>
     </method>
     <method name="updateField">
       <description>Updates a field in the validator collection. Used to reinitialize field in case a control has been created after the validator or to pass in new options.</description>
       <codeSamples><![CDATA[ 
-          Move to GitHub
-      ]]></codeSamples>
+			var newOptions = {
+				required: true,
+				number: true,
+				onblur: false
+			};
+
+			$(".selector").igValidator("updateField","#input1", newOptions);
+		 ]]></codeSamples>
       <param name="field" type="object" optional="false">			The field object to update, its zero-based index or selector.</param>
-      <param name="fieldOptions" type="object" optional="true">			New options to apply to the fields.</param>
+      <param name="fieldOptions" type="object" optional="true">			New options to apply to the field.</param>
     </method>
     <method name="validate">
       <description>Trigger validation and show errors for invalid fields.</description>
-      <codeSamples><![CDATA[ Move to GitHub ]]></codeSamples>
-      <param name="field" type="object" optional="true">			Optional field object to check. Only has effect with fields collection and skips other fields.</param>
+      <codeSamples><![CDATA[ 
+			var validate = $(".selector").igValidator("validate");
+		 ]]></codeSamples>
+      <param name="field" type="object" optional="true">			Optional field object, its selector or zero-based index to check. Only has effect with fields collection and skips other fields.</param>
       <returns returnType="bool">			True if the field(s) passed all checks.</returns>
     </method>
   </methods>

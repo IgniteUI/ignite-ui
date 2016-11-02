@@ -80,7 +80,7 @@
     </relatedTopics>
   </overview>
   <dependencies>
-    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>jquery-1.9.1.js</dependency>
     <dependency>jquery.ui.core.js</dependency>
     <dependency>jquery.ui.widget.js</dependency>
     <dependency>infragistics.ui.grid.framework.js</dependency>
@@ -101,345 +101,359 @@
         </choice>
       </choices>
       <description>Specifies when calculations are made.</description>
-      <codeSamples><![CDATA[
-		//Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Summaries",
-                    calculateRenderMode: "onselect"
-                }
-            ]
-        });
-        //Get
-        var calculateRenderMode = $(".selector").igGridSummaries("option", "calculateRenderMode");
-		//Set
-		$(".selector").igGridSummaries("option", "calculateRenderMode", "onselect");
-		]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Summaries",
+							calculateRenderMode: "onselect"
+						}
+					]
+				});
+				//Get
+				var calculateRenderMode = $(".selector").igGridSummaries("option", "calculateRenderMode");
+				//Set
+				$(".selector").igGridSummaries("option", "calculateRenderMode", "onselect");
+			 ]]></codeSamples>
     </option>
     <option name="callee" type="function" defValue="null">
       <description>Function reference - it is called when data is retrieved from the data source.</description>
-      <codeSamples><![CDATA[
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Summaries",
-                    callee: function() {...}
-                }
-            ]
-        });
-	  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Summaries",
+							callee: function() {...}
+						}
+					]
+				});
+			 ]]></codeSamples>
     </option>
     <option name="columnSettings" type="array" elementType="object" defValue="[]">
       <description>A list of column settings that specifies custom summaries options per column basis.</description>
-      <codeSamples><![CDATA[
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name: "Summaries",
-                    columnSettings: [
-                        { columnKey: "ProductID", allowSummaries: true  },
-                    ]
-                }
-            ]
-        });
-        
-        //Get
-        var accessibility = $(".selector").igGridSummaries("option", "columnSettings");
-	  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "Summaries",
+							columnSettings: [
+								{ columnKey: "ProductID", allowSummaries: true  },
+							]
+						}
+					]
+				});
+
+				//Get
+				var accessibility = $(".selector").igGridSummaries("option", "columnSettings");
+			 ]]></codeSamples>
       <children>
         <option name="allowSummaries" type="bool" defValue="true">
           <description>Enables disables summaries for the column.</description>
-          <codeSamples><![CDATA[
-		   //Initialize
-			$(".selector").igGrid({
-				features: [
-					{
-						name: "Summaries",
-						columnSettings: [
-							{ columnIndex: 0, allowSummaries: false },
-						]
-					}
-				]
-			});	
-			//Get
-				var accessibility = $(".selector").igGridSummaries("option", "columnSettings");
-				var allowSummaries = accessibility[0].allowSummaries;
-				
-			//Set
-				//get the array of column settings
-				var arrayOfColumnSettings = $(".selector").igGridSummaries("option", "columnSettings");	
-				//set new value to the column with index 0
-				arrayOfColumnSettings[0].allowSummaries = false;
-				$(".selector").igGridSummaries("option", "columnSettings", arrayOfColumnSettings);
-		  ]]></codeSamples>
+          <codeSamples><![CDATA[ 
+						//Initialize
+						$(".selector").igGrid({
+							features: [
+								{
+									name: "Summaries",
+									columnSettings: [
+										{ columnIndex: 0, allowSummaries: false },
+									]
+								}
+							]
+						});
+
+						//Get
+						var accessibility = $(".selector").igGridSummaries("option", "columnSettings");
+						var allowSummaries = accessibility[0].allowSummaries;
+
+						//Set
+						//get the array of column settings
+						var arrayOfColumnSettings = $(".selector").igGridSummaries("option", "columnSettings");
+						//set new value to the column with index 0
+						arrayOfColumnSettings[0].allowSummaries = false;
+						$(".selector").igGridSummaries("option", "columnSettings", arrayOfColumnSettings);
+					 ]]></codeSamples>
         </option>
         <option name="columnIndex" type="number" defValue="-1">
           <description>Column index. Can be used in place of column key. The preferred way of populating a column setting is to always use the column keys as identifiers.</description>
-          <codeSamples><![CDATA[
-		   //Initialize
-			$(".selector").igGrid({
-				features: [
-					{
-						name: "Summaries",
-						columnSettings: [
-							{ columnIndex: 0, allowSummaries: false },
-						]
-					}
-				]
-			});	
-		  ]]></codeSamples>
+          <codeSamples><![CDATA[ 
+						//Initialize
+						$(".selector").igGrid({
+							features: [
+								{
+									name: "Summaries",
+									columnSettings: [
+										{ columnIndex: 0, allowSummaries: false },
+									]
+								}
+							]
+						});
+					 ]]></codeSamples>
         </option>
         <option name="columnKey" type="string" defValue="null">
           <description>Column key. This is a required property in every column setting if columnIndex is not set.</description>
-          <codeSamples><![CDATA[
-		   //Initialize
-			$(".selector").igGrid({
-				features: [
-					{
-						name: "Summaries",
-						columnSettings: [
-							{ columnKey: "ProductID", allowSummaries: false },
-						]
-					}
-				]
-			});	
-		  ]]></codeSamples>
+          <codeSamples><![CDATA[ 
+						//Initialize
+						$(".selector").igGrid({
+							features: [
+								{
+									name: "Summaries",
+									columnSettings: [
+										{ columnKey: "ProductID", allowSummaries: false },
+									]
+								}
+							]
+						});
+					 ]]></codeSamples>
         </option>
         <option name="summaryOperands" type="array" elementType="object" defValue="[]">
           <description>Check defaultSummaryOperands.</description>
-          <codeSamples><![CDATA[
-		   //Initialize
-			$(".selector").igGrid({
-				features: [
-					{
-						name: "Summaries",
-						columnSettings: [
-							{ columnKey: "ProductID", allowSummaries: false, summaryOperands:
-								[{ "rowDisplayLabel": "Count", "type": "count", "active": count, "order": 0, decimalDisplay: 3 }]
+          <codeSamples><![CDATA[ 
+						//Initialize
+						$(".selector").igGrid({
+							features: [
+								{
+									name: "Summaries",
+									columnSettings: [
+										{ columnKey: "ProductID", allowSummaries: false, summaryOperands:
+											[{ "rowDisplayLabel": "Count", "type": "count", "active": count, "order": 0, decimalDisplay: 3 }]
+											}
+									]
 								}
-						]
-					}
-				]
-			});
-			//Get
-				var arrayOfColumnSettings = $(".selector").igGridSummaries("option", "columnSettings");
-				var firstColumn = arrayOfColumnSettings[0].summaryOperands;
-			//Set
-				$(".selector").igGridSummaries("option", "columnSettings", [{ columnKey: "ReorderPoint", allowSummaries: true, summaryOperands:
-				[{ "rowDisplayLabel": "Count", "type": "count", "active": count, "order": 0, decimalDisplay: 3 }]
-				}]);
-		  ]]></codeSamples>
+							]
+						});
+
+						//Get
+						var arrayOfColumnSettings = $(".selector").igGridSummaries("option", "columnSettings");
+						var firstColumn = arrayOfColumnSettings[0].summaryOperands;
+
+						//Set
+						$(".selector").igGridSummaries("option", "columnSettings", [{ columnKey: "ReorderPoint", allowSummaries: true, summaryOperands:
+						[{ "rowDisplayLabel": "Count", "type": "count", "active": count, "order": 0, decimalDisplay: 3 }]
+						}]);
+					 ]]></codeSamples>
           <children>
             <option name="active" type="bool" defValue="true">
               <description>If it is false the summary operand will be shown in dropdown but it will not be made calculation.</description>
-              <codeSamples><![CDATA[
-                  //Initialize
-			          $(".selector").igGrid({
-				          features: [
-					          {
-						          name: "Summaries",
-						          columnSettings: [
-							          { columnKey: "ProductID", allowSummaries: false, summaryOperands:
-								          [{ "rowDisplayLabel": "Count", "type": "count", "active": count, "order": 0, decimalDisplay: 3 }]
-								          }
-						          ]
-					          }
-				          ]
-			          });
-			          //Get
-				          var arrayOfColumnSettings = $(".selector").igGridSummaries("option", "columnSettings");
-				          var firstColumn = arrayOfColumnSettings[0].summaryOperands;
-				          var decimalDisplay = firstColumn[0].active;
-			          //Set
-				          var arrayOfColumnSettings = $(".selector").igGridSummaries("option", "columnSettings");
-				          //Set new value
-				          arrayOfColumnSettings[0].summaryOperands[0].active = true;
-				          $(".selector").igGridSummaries("option", "columnSettings", arrayOfColumnSettings);  ]]></codeSamples>
+              <codeSamples><![CDATA[ 
+								//Initialize
+								$(".selector").igGrid({
+									features: [
+										{
+											name: "Summaries",
+											columnSettings: [
+												{ columnKey: "ProductID", allowSummaries: false, summaryOperands:
+													[{ "rowDisplayLabel": "Count", "type": "count", "active": count, "order": 0, decimalDisplay: 3 }]
+													}
+											]
+										}
+									]
+								});
+
+								//Get
+								var arrayOfColumnSettings = $(".selector").igGridSummaries("option", "columnSettings");
+								var firstColumn = arrayOfColumnSettings[0].summaryOperands;
+								var decimalDisplay = firstColumn[0].active;
+								//Set
+
+								var arrayOfColumnSettings = $(".selector").igGridSummaries("option", "columnSettings");
+								//Set new value
+								arrayOfColumnSettings[0].summaryOperands[0].active = true;
+								$(".selector").igGridSummaries("option", "columnSettings", arrayOfColumnSettings);
+							 ]]></codeSamples>
             </option>
             <option name="decimalDisplay" type="number" defValue="2">
               <description>Specifies the number of digits after the decimal point for result of the current summary operand. This property will be ignored when isGridFormatter is true.</description>
-              <codeSamples><![CDATA[
-		             //Initialize
-			          $(".selector").igGrid({
-				          features: [
-					          {
-						          name: "Summaries",
-						          columnSettings: [
-							          { columnKey: "ProductID", allowSummaries: false, summaryOperands:
-								          [{ "rowDisplayLabel": "Count", "type": "count", "active": count, "order": 0, decimalDisplay: 3 }]
-								          }
-						          ]
-					          }
-				          ]
-			          });
-			          //Get
-				          var arrayOfColumnSettings = $(".selector").igGridSummaries("option", "columnSettings");
-				          var firstColumn = arrayOfColumnSettings[0].summaryOperands;
-				          var decimalDisplay = firstColumn[0].decimalDisplay;
-			          //Set
-				          var arrayOfColumnSettings = $(".selector").igGridSummaries("option", "columnSettings");
-				          //Set new value
-				          arrayOfColumnSettings[0].summaryOperands[0].decimalDisplay = 4;
-				          $(".selector").igGridSummaries("option", "columnSettings", arrayOfColumnSettings);
-			      ]]></codeSamples>
+              <codeSamples><![CDATA[ 
+								//Initialize
+								$(".selector").igGrid({
+									features: [
+										{
+											name: "Summaries",
+											columnSettings: [
+												{ columnKey: "ProductID", allowSummaries: false, summaryOperands:
+													[{ "rowDisplayLabel": "Count", "type": "count", "active": count, "order": 0, decimalDisplay: 3 }]
+													}
+											]
+										}
+									]
+								});
+
+								//Get
+								var arrayOfColumnSettings = $(".selector").igGridSummaries("option", "columnSettings");
+								var firstColumn = arrayOfColumnSettings[0].summaryOperands;
+								var decimalDisplay = firstColumn[0].decimalDisplay;
+								//Set
+
+								var arrayOfColumnSettings = $(".selector").igGridSummaries("option", "columnSettings");
+								//Set new value
+								arrayOfColumnSettings[0].summaryOperands[0].decimalDisplay = 4;
+								$(".selector").igGridSummaries("option", "columnSettings", arrayOfColumnSettings);
+							 ]]></codeSamples>
             </option>
             <option name="isGridFormatter" type="bool" defValue="">
               <description>Specifies whether to be used grid formatter for result for the current summary operand.</description>
-              <codeSamples><![CDATA[
-			          //Initialize
-			          $(".selector").igGrid({
-				          features: [
-					          {
-						          name: "Summaries",
-						          columnSettings: [
-							          { columnKey: "ProductID", allowSummaries: false, summaryOperands:
-								          [{ "rowDisplayLabel": "Count", "type": "count", "active": count, "order": 0, decimalDisplay: 2, 
-								          isGridFormatter: true }]
-								          }
-						          ]
-					          }
-				          ]
-			          });
-			          //Get
-				          var arrayOfColumnSettings = $(".selector").igGridSummaries("option", "columnSettings");
-				          var firstColumn = arrayOfColumnSettings[0].summaryOperands;
-				          var isGridFormatter = firstColumn[0].isGridFormatter;
-			          //Set
-				          var arrayOfColumnSettings = $(".selector").igGridSummaries("option", "columnSettings");
-				          //Set new value
-				          arrayOfColumnSettings[0].summaryOperands[0].isGridFormatter = true;
-				          $(".selector").igGridSummaries("option", "columnSettings", arrayOfColumnSettings);
-			            ]]></codeSamples>
+              <codeSamples><![CDATA[ 
+								//Initialize
+								$(".selector").igGrid({
+									features: [
+										{
+											name: "Summaries",
+											columnSettings: [
+												{ columnKey: "ProductID", allowSummaries: false, summaryOperands:
+													[{ "rowDisplayLabel": "Count", "type": "count", "active": count, "order": 0, decimalDisplay: 2,
+													isGridFormatter: true }]
+													}
+											]
+										}
+									]
+								});
+
+								//Get
+								var arrayOfColumnSettings = $(".selector").igGridSummaries("option", "columnSettings");
+								var firstColumn = arrayOfColumnSettings[0].summaryOperands;
+								var isGridFormatter = firstColumn[0].isGridFormatter;
+
+								//Set
+								var arrayOfColumnSettings = $(".selector").igGridSummaries("option", "columnSettings");
+								//Set new value
+								arrayOfColumnSettings[0].summaryOperands[0].isGridFormatter = true;
+								$(".selector").igGridSummaries("option", "columnSettings", arrayOfColumnSettings);
+							 ]]></codeSamples>
             </option>
             <option name="order" type="number" defValue="5">
               <description>Specifies the order of elements in dropdown. It is recommended to set order of custom operands and to be greater or equal to 5.</description>
-              <codeSamples><![CDATA[
-				      //Initialize
-					      $(".selector").igGrid({
-						      features: [
-							      {
-								      name: "Summaries",
-								      columnSettings: [
-									      { columnKey: "ProductID", allowSummaries: false, summaryOperands:
-										      [{ "rowDisplayLabel": "Count", "type": "count", "active": count, "order": 0, decimalDisplay: 2, 
-										      order: 6 }]
-										      }
-								      ]
-							      }
-						      ]
-					      });
-				      //Get
-					      var arrayOfColumnSettings = $(".selector").igGridSummaries("option", "columnSettings");
-					      var firstColumn = arrayOfColumnSettings[0].summaryOperands;
-					      var order = firstColumn[0].order;
-				      //Set
-					      var arrayOfColumnSettings = $(".selector").igGridSummaries("option", "columnSettings");
-					      //Set new value
-					      arrayOfColumnSettings[0].summaryOperands[0].order = 6;
-					      $(".selector").igGridSummaries("option", "columnSettings", arrayOfColumnSettings);
-			        ]]></codeSamples>
+              <codeSamples><![CDATA[ 
+								//Initialize
+								$(".selector").igGrid({
+									features: [
+										{
+											name: "Summaries",
+											columnSettings: [
+												{ columnKey: "ProductID", allowSummaries: false, summaryOperands:
+													[{ "rowDisplayLabel": "Count", "type": "count", "active": count, "order": 0, decimalDisplay: 2,
+													order: 6 }]
+													}
+											]
+										}
+									]
+								});
+
+								//Get
+								var arrayOfColumnSettings = $(".selector").igGridSummaries("option", "columnSettings");
+								var firstColumn = arrayOfColumnSettings[0].summaryOperands;
+								var order = firstColumn[0].order;
+
+								//Set
+								var arrayOfColumnSettings = $(".selector").igGridSummaries("option", "columnSettings");
+								//Set new value
+								arrayOfColumnSettings[0].summaryOperands[0].order = 6;
+								$(".selector").igGridSummaries("option", "columnSettings", arrayOfColumnSettings);
+							 ]]></codeSamples>
             </option>
             <option name="rowDisplayLabel" type="string" defValue="">
               <description>Text of the summary method which is shown in summary cell.</description>
-              <codeSamples><![CDATA[
-				          //Initialize
-					          $(".selector").igGrid({
-						          features: [
-							          {
-								          name: "Summaries",
-								          columnSettings: [
-									          { columnKey: "ProductID", allowSummaries: false, summaryOperands:
-										          [{ "rowDisplayLabel": "Count", "type": "count", "active": count, "order": 0, decimalDisplay: 2
-										          }]
-										          }
-								          ]
-							          }
-						          ]
-					          });
-				          //Get
-					          var arrayOfColumnSettings = $(".selector").igGridSummaries("option", "columnSettings");
-					          var firstColumn = arrayOfColumnSettings[0].summaryOperands;
-					          var rowDisplayLabel = firstColumn[0].rowDisplayLabel;
-				          //Set
-					          var arrayOfColumnSettings = $(".selector").igGridSummaries("option", "columnSettings");
-					          //Set new value
-					          arrayOfColumnSettings[0].summaryOperands[0].rowDisplayLabel = "New Label";
-					          $(".selector").igGridSummaries("option", "columnSettings", arrayOfColumnSettings);
-          .			  ]]></codeSamples>
+              <codeSamples><![CDATA[ 
+								//Initialize
+								$(".selector").igGrid({
+									features: [
+										{
+											name: "Summaries",
+											columnSettings: [
+												{ columnKey: "ProductID", allowSummaries: false, summaryOperands:
+													[{ "rowDisplayLabel": "Count", "type": "count", "active": count, "order": 0, decimalDisplay: 2
+													}]
+													}
+											]
+										}
+									]
+								});
+
+								//Get
+								var arrayOfColumnSettings = $(".selector").igGridSummaries("option", "columnSettings");
+								var firstColumn = arrayOfColumnSettings[0].summaryOperands;
+								var rowDisplayLabel = firstColumn[0].rowDisplayLabel;
+
+								//Set
+								var arrayOfColumnSettings = $(".selector").igGridSummaries("option", "columnSettings");
+								//Set new value
+								arrayOfColumnSettings[0].summaryOperands[0].rowDisplayLabel = "New Label";
+								$(".selector").igGridSummaries("option", "columnSettings", arrayOfColumnSettings);
+							 ]]></codeSamples>
             </option>
             <option name="summaryCalculator" type="string" defValue="null">
               <description>Name of the custom summary function which should be executed when type is custom.</description>
               <codeSamples><![CDATA[ 
-$("#grid1").igGrid({
-    autoGenerateColumns: false,
-    columns: [
-		{ headerText: "Product ID", key: "ProductID", dataType: "number", width: 230 },
-		{ headerText: "Product Name", key: "Name", dataType: "string", width: 120 },
-		{ headerText: "Reorder Point", key: "ReorderPoint", dataType: "number", width: 230 },
-		{ headerText: "Product Number", key: "ProductNumber", dataType: "string", width: 120 }
-	],
-    dataSource: ds,
-    responseDataKey: "responseKey",
-    features: [
-	{
-		name: "Summaries",
-		showHeaderButton: false,
-		showDropDownButton: true,
-        compactRenderingMode: false,
-		columnSettings: [
-			{ columnKey: "ProductID", allowSummaries: true , 
-                            summaryOperands: 
-                            [
-                                { "rowDisplayLabel": "Avg", "type": "AVG", "active": true},
-                                { "rowDisplayLabel": "Count", "type": "COUNT", "active": true},
-                                { "rowDisplayLabel": "Min", "type": "MIN", "active": true},
-                                { "rowDisplayLabel": "Sum of even numbers", "type": "custom1", "active": true, summaryCalculator: $.proxy(CalculateEvenSum, this), "order": 5},
-                                { "rowDisplayLabel": "Sum of odd numbers", "type": "custom2", "active": true, summaryCalculator: $.proxy(CalculateOddSum, this), "order": 6}
-                            ]
-            },
-            { columnKey: "ReorderPoint", allowSummaries: true , 
-                            summaryOperands: 
-                            [
-                                { "rowDisplayLabel": "Avg", "type": "AVG", "active": true },
-                                { "rowDisplayLabel": "Count", "type": "COUNT", "active": true },
-                                { "rowDisplayLabel": "Min", "type": "MIN", "active": true },
-                                { "rowDisplayLabel": "Sum of even numbers", "type": "custom1", "active": true, summaryCalculator: $.proxy(CalculateEvenSum, this), "order": 5},
-                                { "rowDisplayLabel": "Sum of odd numbers", "type": "custom2", "active": true, summaryCalculator: $.proxy(CalculateOddSum, this), "order": 6}
-                            ]
-                            },
-			{ columnKey: "ProductNumber", allowSummaries: true }
-		]
-	}
-    ]
-});
+								$("#grid1").igGrid({
+									autoGenerateColumns: false,
+									columns: [
+										{ headerText: "Product ID", key: "ProductID", dataType: "number", width: 230 },
+										{ headerText: "Product Name", key: "Name", dataType: "string", width: 120 },
+										{ headerText: "Reorder Point", key: "ReorderPoint", dataType: "number", width: 230 },
+										{ headerText: "Product Number", key: "ProductNumber", dataType: "string", width: 120 }
+									],
+									dataSource: ds,
+									responseDataKey: "responseKey",
+									features: [
+									{
+										name: "Summaries",
+										showHeaderButton: false,
+										showDropDownButton: true,
+										compactRenderingMode: false,
+										columnSettings: [
+											{ columnKey: "ProductID", allowSummaries: true ,
+															summaryOperands:
+															[
+																{ "rowDisplayLabel": "Avg", "type": "AVG", "active": true},
+																{ "rowDisplayLabel": "Count", "type": "COUNT", "active": true},
+																{ "rowDisplayLabel": "Min", "type": "MIN", "active": true},
+																{ "rowDisplayLabel": "Sum of even numbers", "type": "custom1", "active": true, summaryCalculator: $.proxy(CalculateEvenSum, this), "order": 5},
+																{ "rowDisplayLabel": "Sum of odd numbers", "type": "custom2", "active": true, summaryCalculator: $.proxy(CalculateOddSum, this), "order": 6}
+															]
+											},
+											{ columnKey: "ReorderPoint", allowSummaries: true ,
+															summaryOperands:
+															[
+																{ "rowDisplayLabel": "Avg", "type": "AVG", "active": true },
+																{ "rowDisplayLabel": "Count", "type": "COUNT", "active": true },
+																{ "rowDisplayLabel": "Min", "type": "MIN", "active": true },
+																{ "rowDisplayLabel": "Sum of even numbers", "type": "custom1", "active": true, summaryCalculator: $.proxy(CalculateEvenSum, this), "order": 5},
+																{ "rowDisplayLabel": "Sum of odd numbers", "type": "custom2", "active": true, summaryCalculator: $.proxy(CalculateOddSum, this), "order": 6}
+															]
+															},
+											{ columnKey: "ProductNumber", allowSummaries: true }
+										]
+									}
+									]
+								});
 
-function CalculateEvenSum (data) {
-    var i, l = data.length, sum = 0;
+								function CalculateEvenSum (data) {
+									var i, l = data.length, sum = 0;
 
-    for (i = 0; i < l; i++) {
-        elem = data[i];
-        if (elem % 2 === 0) {
-            sum += elem;
-        }
-    }
-    return sum;
-}
+									for (i = 0; i < l; i++) {
+										elem = data[i];
+										if (elem % 2 === 0) {
+											sum += elem;
+										}
+									}
+									return sum;
+								}
 
-function CalculateOddSum (data) {
-    var i, l = data.length, sum = 0;
-                
-    for (i = 0; i < l; i++) {
-        elem = data[i];
-        if (elem % 2 !== 0) {
-            sum += elem;
-        }
-    }
-    return sum;
-}
-]]></codeSamples>
+								function CalculateOddSum (data) {
+									var i, l = data.length, sum = 0;
+
+									for (i = 0; i < l; i++) {
+										elem = data[i];
+										if (elem % 2 !== 0) {
+											sum += elem;
+										}
+									}
+									return sum;
+								}
+							 ]]></codeSamples>
             </option>
             <option name="type" type="enumeration" defValue="custom">
               <choices>
@@ -464,72 +478,69 @@ function CalculateOddSum (data) {
               </choices>
               <description>Set type of summary operand.</description>
               <codeSamples><![CDATA[ 
-$("#grid1").igGrid({
-    autoGenerateColumns: false,
-    columns: [
-		{ headerText: "Product ID", key: "ProductID", dataType: "number", width: 230 },
-		{ headerText: "Product Name", key: "Name", dataType: "string", width: 120 },
-		{ headerText: "Reorder Point", key: "ReorderPoint", dataType: "number", width: 230 },
-		{ headerText: "Product Number", key: "ProductNumber", dataType: "string", width: 120 }
-	],
-    dataSource: ds,
-    responseDataKey: "responseKey",
-    features: [
-	{
-		name: "Summaries",
-		showHeaderButton: false,
-		showDropDownButton: true,
-        compactRenderingMode: false,
-		columnSettings: [
-			{ columnKey: "ProductID", allowSummaries: true , 
-                            summaryOperands: 
-                            [
-                                { "rowDisplayLabel": "Avg", "type": "AVG", "active": true},
-                                { "rowDisplayLabel": "Count", "type": "COUNT", "active": true},
-                                { "rowDisplayLabel": "Min", "type": "MIN", "active": true},
-                                { "rowDisplayLabel": "Sum of even numbers", "type": "custom1", "active": true, summaryCalculator: $.proxy(CalculateEvenSum, this), "order": 5},
-                                { "rowDisplayLabel": "Sum of odd numbers", "type": "custom2", "active": true, summaryCalculator: $.proxy(CalculateOddSum, this), "order": 6}
-                            ]
-            },
-            { columnKey: "ReorderPoint", allowSummaries: true , 
-                            summaryOperands: 
-                            [
-                                { "rowDisplayLabel": "Avg", "type": "AVG", "active": true },
-                                { "rowDisplayLabel": "Count", "type": "COUNT", "active": true },
-                                { "rowDisplayLabel": "Min", "type": "MIN", "active": true },
-                                { "rowDisplayLabel": "Sum of even numbers", "type": "custom1", "active": true, summaryCalculator: $.proxy(CalculateEvenSum, this), "order": 5},
-                                { "rowDisplayLabel": "Sum of odd numbers", "type": "custom2", "active": true, summaryCalculator: $.proxy(CalculateOddSum, this), "order": 6}
-                            ]
-                            },
-			{ columnKey: "ProductNumber", allowSummaries: true }
-		]
-	}
-    ]
-});
-
-function CalculateEvenSum (data) {
-    var i, l = data.length, sum = 0;
-
-    for (i = 0; i < l; i++) {
-        elem = data[i];
-        if (elem % 2 === 0) {
-            sum += elem;
-        }
-    }
-    return sum;
-}
-
-function CalculateOddSum (data) {
-    var i, l = data.length, sum = 0;
-                
-    for (i = 0; i < l; i++) {
-        elem = data[i];
-        if (elem % 2 !== 0) {
-            sum += elem;
-        }
-    }
-    return sum;
-} ]]></codeSamples>
+								$("#grid1").igGrid({
+									autoGenerateColumns: false,
+									columns: [
+										{ headerText: "Product ID", key: "ProductID", dataType: "number", width: 230 },
+										{ headerText: "Product Name", key: "Name", dataType: "string", width: 120 },
+										{ headerText: "Reorder Point", key: "ReorderPoint", dataType: "number", width: 230 },
+										{ headerText: "Product Number", key: "ProductNumber", dataType: "string", width: 120 }
+									],
+									dataSource: ds,
+									responseDataKey: "responseKey",
+									features: [
+									{
+										name: "Summaries",
+										showHeaderButton: false,
+										showDropDownButton: true,
+										compactRenderingMode: false,
+										columnSettings: [
+											{ columnKey: "ProductID", allowSummaries: true ,
+															summaryOperands:
+															[
+																{ "rowDisplayLabel": "Avg", "type": "AVG", "active": true},
+																{ "rowDisplayLabel": "Count", "type": "COUNT", "active": true},
+																{ "rowDisplayLabel": "Min", "type": "MIN", "active": true},
+																{ "rowDisplayLabel": "Sum of even numbers", "type": "custom1", "active": true, summaryCalculator: $.proxy(CalculateEvenSum, this), "order": 5},
+																{ "rowDisplayLabel": "Sum of odd numbers", "type": "custom2", "active": true, summaryCalculator: $.proxy(CalculateOddSum, this), "order": 6}
+															]
+											},
+											{ columnKey: "ReorderPoint", allowSummaries: true ,
+															summaryOperands:
+															[
+																{ "rowDisplayLabel": "Avg", "type": "AVG", "active": true },
+																{ "rowDisplayLabel": "Count", "type": "COUNT", "active": true },
+																{ "rowDisplayLabel": "Min", "type": "MIN", "active": true },
+																{ "rowDisplayLabel": "Sum of even numbers", "type": "custom1", "active": true, summaryCalculator: $.proxy(CalculateEvenSum, this), "order": 5},
+																{ "rowDisplayLabel": "Sum of odd numbers", "type": "custom2", "active": true, summaryCalculator: $.proxy(CalculateOddSum, this), "order": 6}
+															]
+															},
+											{ columnKey: "ProductNumber", allowSummaries: true }
+										]
+									}
+									]
+								});
+								function CalculateEvenSum (data) {
+									var i, l = data.length, sum = 0;
+									for (i = 0; i < l; i++) {
+										elem = data[i];
+										if (elem % 2 === 0) {
+											sum += elem;
+										}
+									}
+									return sum;
+								}
+								function CalculateOddSum (data) {
+									var i, l = data.length, sum = 0;
+									for (i = 0; i < l; i++) {
+										elem = data[i];
+										if (elem % 2 !== 0) {
+											sum += elem;
+										}
+									}
+									return sum;
+								}
+							 ]]></codeSamples>
             </option>
           </children>
         </option>
@@ -538,185 +549,202 @@ function CalculateOddSum (data) {
     <option name="compactRenderingMode" type="enumeration" defValue="true">
       <choices>
       </choices>
-      <description>Specifies how compact the summaries are rendered.			When true indicates that the summaries may be rendered compactly, even mixing different summaries on the same line.			False ensures that each summary type is occupying a separate line.</description>
-      <codeSamples><![CDATA[
-		 //Initialize
-			$(".selector").igGrid({
-				features: [
-					{
-						name: "Summaries",
-						compactRenderingMode: false
-					}
-				]
-			});
-		//Get
-        var compactRenderingMode = $(".selector").igGridSummaries("option", "compactRenderingMode");
-		//Set
-		$(".selector").igGridSummaries("option", "compactRenderingMode", "auto");
-	  ]]></codeSamples>
+      <description>Specifies how compact the summaries are rendered.
+			When true indicates that the summaries may be rendered compactly, even mixing different summaries on the same line.
+			False ensures that each summary type is occupying a separate line.
+			Auto will use True if the maximum number of visible summaries is one or less and False otherwise.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "Summaries",
+							compactRenderingMode: false
+						}
+					]
+				});
+				//Get
+				var compactRenderingMode = $(".selector").igGridSummaries("option", "compactRenderingMode");
+				//Set
+				$(".selector").igGridSummaries("option", "compactRenderingMode", "auto");
+			 ]]></codeSamples>
     </option>
     <option name="defaultDecimalDisplay" type="number" defValue="2">
       <description>The number of digits after the decimal point. If gridFormatter is True then this option is ignored.</description>
-      <codeSamples><![CDATA[
-	   //Initialize
-		$(".selector").igGrid({
-			features: [
-				{
-					name: "Summaries",
-					defaultDecimalDisplay: 3
-				}
-			]
-		});
-		//Get
-        var defaultDecimalDisplay = $(".selector").igGridSummaries("option", "defaultDecimalDisplay");
-		//Set
-		$(".selector").igGridSummaries("option", "defaultDecimalDisplay", 3);
-	  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "Summaries",
+							defaultDecimalDisplay: 3
+						}
+					]
+				});
+
+				//Get
+				var defaultDecimalDisplay = $(".selector").igGridSummaries("option", "defaultDecimalDisplay");
+
+				//Set
+				$(".selector").igGridSummaries("option", "defaultDecimalDisplay", 3);
+			 ]]></codeSamples>
     </option>
     <option name="dialogButtonCancelText" type="string" defValue="">
       <description>Text of the button Cancel in the summaries dropdown.</description>
-      <codeSamples><![CDATA[
-	   //Initialize
-		$(".selector").igGrid({
-			features: [
-				{
-					name: "Summaries",
-					dialogButtonCancelText: "New Value"
-				}
-			]
-		});
-		//Get
-        var dialogButtonCancelText = $(".selector").igGridSummaries("option", "dialogButtonCancelText");
-		//Set
-		$(".selector").igGridSummaries("option", "dialogButtonCancelText", "New Value");
-	  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "Summaries",
+							dialogButtonCancelText: "New Value"
+						}
+					]
+				});
+				//Get
+				var dialogButtonCancelText = $(".selector").igGridSummaries("option", "dialogButtonCancelText");
+				//Set
+				$(".selector").igGridSummaries("option", "dialogButtonCancelText", "New Value");
+			 ]]></codeSamples>
     </option>
     <option name="dialogButtonOKText" type="string" defValue="">
       <description>Text of the button OK in the summaries dropdown.</description>
-      <codeSamples><![CDATA[
-	   //Initialize
-		$(".selector").igGrid({
-			features: [
-				{
-					name: "Summaries",
-					dialogButtonOKText: "New Value"
-				}
-			]
-		});
-		//Get
-        var dialogButtonOKText = $(".selector").igGridSummaries("option", "dialogButtonOKText");
-		//Set
-		$(".selector").igGridSummaries("option", "dialogButtonOKText", "New Value");	  
-		]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "Summaries",
+							dialogButtonOKText: "New Value"
+						}
+					]
+				});
+
+				//Get
+				var dialogButtonOKText = $(".selector").igGridSummaries("option", "dialogButtonOKText");
+
+				//Set
+				$(".selector").igGridSummaries("option", "dialogButtonOKText", "New Value");
+			 ]]></codeSamples>
     </option>
     <option name="dropDownDialogAnimationDuration" type="number" defValue="400">
       <description>Dropdown animation duration.</description>
-      <codeSamples><![CDATA[
-	   //Initialize
-		$(".selector").igGrid({
-			features: [
-				{
-					name: "Summaries",
-					dropDownDialogAnimationDuration: 1000
-				}
-			]
-		});
-		//Get
-        var dropDownDialogAnimationDuration = $(".selector").igGridSummaries("option", "dropDownDialogAnimationDuration");
-		//Set
-		$(".selector").igGridSummaries("option", "dropDownDialogAnimationDuration", 1500);	
-	  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "Summaries",
+							dropDownDialogAnimationDuration: 1000
+						}
+					]
+				});
+
+				//Get
+				var dropDownDialogAnimationDuration = $(".selector").igGridSummaries("option", "dropDownDialogAnimationDuration");
+
+				//Set
+				$(".selector").igGridSummaries("option", "dropDownDialogAnimationDuration", 1500);
+			 ]]></codeSamples>
     </option>
     <option name="dropDownHeight" type="number" defValue="">
       <description>Height of the dropdown in pixels.</description>
-      <codeSamples><![CDATA[
-	   //Initialize
-		$(".selector").igGrid({
-			features: [
-				{
-					name: "Summaries",
-					dropDownHeight: 250
-				}
-			]
-		});
-		//Get
-        var dropDownHeight = $(".selector").igGridSummaries("option", "dropDownHeight");
-		//Set
-		$(".selector").igGridSummaries("option", "dropDownHeight", 350);
-	  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "Summaries",
+							dropDownHeight: 250
+						}
+					]
+				});
+
+				//Get
+				var dropDownHeight = $(".selector").igGridSummaries("option", "dropDownHeight");
+
+				//Set
+				$(".selector").igGridSummaries("option", "dropDownHeight", 350);
+			 ]]></codeSamples>
     </option>
     <option name="dropDownWidth" type="number" defValue="">
       <description>Width of the dropdown in pixels.</description>
-      <codeSamples><![CDATA[
-	   //Initialize
-		$(".selector").igGrid({
-			features: [
-				{
-					name: "Summaries",
-					dropDownWidth: 250
-				}
-			]
-		});
-		//Get
-        var dropDownWidth = $(".selector").igGridSummaries("option", "dropDownWidth");
-		//Set
-		$(".selector").igGridSummaries("option", "dropDownWidth", 350);
-	  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "Summaries",
+							dropDownWidth: 250
+						}
+					]
+				});
+
+				//Get
+				var dropDownWidth = $(".selector").igGridSummaries("option", "dropDownWidth");
+
+				//Set
+				$(".selector").igGridSummaries("option", "dropDownWidth", 350);
+			 ]]></codeSamples>
     </option>
     <option name="emptyCellText" type="string" defValue="">
       <description>Empty text template to be shown for empty cells.</description>
-      <codeSamples><![CDATA[
-	   //Initialize
-		$(".selector").igGrid({
-			features: [
-				{
-					name: "Summaries",
-					emptyCellText: "empty cell"
-				}
-			]
-		});
-		//Get
-        var emptyCellText = $(".selector").igGridSummaries("option", "emptyCellText");
-		//Set
-		$(".selector").igGridSummaries("option", "emptyCellText", "empty cell");
-	  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "Summaries",
+							emptyCellText: "empty cell"
+						}
+					]
+				});
+
+				//Get
+				var emptyCellText = $(".selector").igGridSummaries("option", "emptyCellText");
+
+				//Set
+				$(".selector").igGridSummaries("option", "emptyCellText", "empty cell");
+			 ]]></codeSamples>
     </option>
     <option name="featureChooserText" type="string" defValue="">
       <description>Get or set text that is shown in the feature chooser dropdown when summaries are hidden.</description>
-      <codeSamples><![CDATA[
-	   //Initialize
-		$(".selector").igGrid({
-			features: [
-				{
-					name: "Summaries",
-					featureChooserText: "New Value"
-				}
-			]
-		});
-		//Get
-        var featureChooserText = $(".selector").igGridSummaries("option", "featureChooserText");
-		//Set
-		$(".selector").igGridSummaries("option", "featureChooserText", "New Value");
-	  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "Summaries",
+							featureChooserText: "New Value"
+						}
+					]
+				});
+
+				//Get
+				var featureChooserText = $(".selector").igGridSummaries("option", "featureChooserText");
+
+				//Set
+				$(".selector").igGridSummaries("option", "featureChooserText", "New Value");
+			 ]]></codeSamples>
     </option>
     <option name="featureChooserTextHide" type="string" defValue="">
       <description>Get or set text that is shown in the feauture chooser dropdown when summaries are shown.</description>
       <codeSamples><![CDATA[ 
-      	//Initialize
-		$(".selector").igGrid({
-			features: [
-				{
-					name: "Summaries",
-					featureChooserTextHide: "Summaries"
-				}
-			]
-		});
-		//Get
-        var text = $(".selector").igGridSummaries("option", "featureChooserTextHide");
-        
-		//Set
-		$(".selector").igGridSummaries("option", "featureChooserTextHide", "Summaries");
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "Summaries",
+							featureChooserTextHide: "Summaries"
+						}
+					]
+				});
+				//Get
+				var text = $(".selector").igGridSummaries("option", "featureChooserTextHide");
+
+				//Set
+				$(".selector").igGridSummaries("option", "featureChooserTextHide", "Summaries");
+			 ]]></codeSamples>
     </option>
     <option name="inherit" type="bool" defValue="false">
       <description>Enables/disables feature inheritance for the child layouts. NOTE: It only applies for igHierarchicalGrid.</description>
@@ -724,142 +752,153 @@ function CalculateOddSum (data) {
     </option>
     <option name="isGridFormatter" type="bool" defValue="true">
       <description>If this property is enabled and in summaryOperand isGridFormatter  is undefined then use grid formatting for cells.</description>
-      <codeSamples><![CDATA[
-	   //Initialize
-		$(".selector").igGrid({
-			features: [
-				{
-					name: "Summaries",
-					isGridFormatter: false
-				}
-			]
-		});
-		//Get
-        var isGridFormatter = $(".selector").igGridSummaries("option", "isGridFormatter");
-		//Set
-		$(".selector").igGridSummaries("option", "isGridFormatter", false);
-	  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "Summaries",
+							isGridFormatter: false
+						}
+					]
+				});
+
+				//Get
+				var isGridFormatter = $(".selector").igGridSummaries("option", "isGridFormatter");
+
+				//Set
+				$(".selector").igGridSummaries("option", "isGridFormatter", false);
+			 ]]></codeSamples>
     </option>
     <option name="renderSummaryCellFunc" type="enumeration" defValue="null">
       <choices>
       </choices>
       <description>a reference or name of a javascript function - renders summary cell in grid footer.(if not set it is used default render function) It takes 3 parameters - methodName(summary method), columnKey, data(summary data which should be rendered).</description>
-      <codeSamples><![CDATA[
-        <script type="text/javascript">
-            function renderSummaryCell(methodName, columnKey, data) {
-                var res = data.rowDisplayLabel + " - " + data.result,
-                    sContainerId = "#" + this.grid.element[0].id + "_summaries_footer_row_text_container_";
-                this.grid.container()
-                    .find(sContainerId + methodName + "_" + columnKey)
-                    .html(res);
-            }
-        </script>
-
-        //Initialize
-        $(".selector").igGrid({
-            features: [
-                {
-                    name: "Summaries",
-                    renderSummaryCellFunc: renderSummaryCell
-                    }
-                }
-            ]
-        });
-        //Get
-        var showDropDownButton = $(".selector").igGridSummaries("option", "renderSummaryCellFunc");
-        //Set
-        $(".selector").igGridSummaries("option", "renderSummaryCellFunc", renderSummaryCell);
-      ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				<script type="text/javascript">
+					function renderSummaryCell(methodName, columnKey, data) {
+						var res = data.rowDisplayLabel + " - " + data.result,
+							sContainerId = "#" + this.grid.element[0].id + "_summaries_footer_row_text_container_";
+						this.grid.container()
+							.find(sContainerId + methodName + "_" + columnKey)
+							.html(res);
+					}
+				</script>
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "Summaries",
+							renderSummaryCellFunc: renderSummaryCell
+							}
+						}
+					]
+				});
+				//Get
+				var showDropDownButton = $(".selector").igGridSummaries("option", "renderSummaryCellFunc");
+				//Set
+				$(".selector").igGridSummaries("option", "renderSummaryCellFunc", renderSummaryCell);
+			 ]]></codeSamples>
     </option>
     <option name="resultTemplate" type="string" defValue="{0} = {1}">
       <description>Result template for summary result(shown in table cell).</description>
-      <codeSamples><![CDATA[
-	   //Initialize
-		$(".selector").igGrid({
-			features: [
-				{
-					name: "Summaries",
-					resultTemplate: "{0} is {1}"
-				}
-			]
-		});
-		//Get
-        var resultTemplate = $(".selector").igGridSummaries("option", "resultTemplate");
-		//Set
-		$(".selector").igGridSummaries("option", "resultTemplate", "{0} is {1}");
-	  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "Summaries",
+							resultTemplate: "{0} is {1}"
+						}
+					]
+				});
+
+				//Get
+				var resultTemplate = $(".selector").igGridSummaries("option", "resultTemplate");
+
+				//Set
+				$(".selector").igGridSummaries("option", "resultTemplate", "{0} is {1}");
+			 ]]></codeSamples>
     </option>
     <option name="showDropDownButton" type="bool" defValue="true">
       <description>Show/hide footer button(on click show/hide dropdown).</description>
-      <codeSamples><![CDATA[
-	   //Initialize
-		$(".selector").igGrid({
-			features: [
-				{
-					name: "Summaries",
-					showDropDownButton: false
-				}
-			]
-		});
-		//Get
-        var showDropDownButton = $(".selector").igGridSummaries("option", "showDropDownButton");
-		//Set
-		$(".selector").igGridSummaries("option", "showDropDownButton", false);
-	  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "Summaries",
+							showDropDownButton: false
+						}
+					]
+				});
+
+				//Get
+				var showDropDownButton = $(".selector").igGridSummaries("option", "showDropDownButton");
+
+				//Set
+				$(".selector").igGridSummaries("option", "showDropDownButton", false);
+			 ]]></codeSamples>
     </option>
     <option name="showSummariesButton" type="bool" defValue="true">
       <description>Show header button icon in the header cell. On click - shows/hides summaries. If false then summary icon should not be shown in the feature chooser(if shown).</description>
-      <codeSamples><![CDATA[
-	   //Initialize
-		$(".selector").igGrid({
-			features: [
-				{
-					name: "Summaries",
-					showSummariesButton: false
-				}
-			]
-		});
-		//Get
-        var showSummariesButton = $(".selector").igGridSummaries("option", "showSummariesButton");
-		//Set
-		$(".selector").igGridSummaries("option", "showSummariesButton", false);
-	  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "Summaries",
+							showSummariesButton: false
+						}
+					]
+				});
+
+				//Get
+				var showSummariesButton = $(".selector").igGridSummaries("option", "showSummariesButton");
+
+				//Set
+				$(".selector").igGridSummaries("option", "showSummariesButton", false);
+			 ]]></codeSamples>
     </option>
     <option name="summariesHeaderButtonTooltip" type="string" defValue="">
       <description>Tooltip text for header cell button.</description>
-      <codeSamples><![CDATA[
-	   //Initialize
-		$(".selector").igGrid({
-			features: [
-				{
-					name: "Summaries",
-					summariesHeaderButtonTooltip: "New ToolTip Text"
-				}
-			]
-		});
-		//Get
-        var summariesHeaderButtonTooltip = $(".selector").igGridSummaries("option", "summariesHeaderButtonTooltip");
-		//Set
-		$(".selector").igGridSummaries("option", "summariesHeaderButtonTooltip", "New ToolTip Text");
-	  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "Summaries",
+							summariesHeaderButtonTooltip: "New ToolTip Text"
+						}
+					]
+				});
+
+				//Get
+				var summariesHeaderButtonTooltip = $(".selector").igGridSummaries("option", "summariesHeaderButtonTooltip");
+
+				//Set
+				$(".selector").igGridSummaries("option", "summariesHeaderButtonTooltip", "New ToolTip Text");
+			 ]]></codeSamples>
     </option>
     <option name="summariesResponseKey" type="string" defValue="summaries">
       <description>Result key by which we get data from the result returned by remote data source.</description>
-      <codeSamples><![CDATA[
-	   //Initialize
-		$(".selector").igGrid({
-			features: [
-				{
-					name: "Summaries",
-					summariesResponseKey: "summaries"
-				}
-			]
-		});
-		//Get
-        var summariesResponseKey = $(".selector").igGridSummaries("option", "summariesResponseKey");
-		//Set
-		$(".selector").igGridSummaries("option", "summariesResponseKey", "summaries");
-	  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "Summaries",
+							summariesResponseKey: "summaries"
+						}
+					]
+				});
+
+				//Get
+				var summariesResponseKey = $(".selector").igGridSummaries("option", "summariesResponseKey");
+
+				//Set
+				$(".selector").igGridSummaries("option", "summariesResponseKey", "summaries");
+			 ]]></codeSamples>
     </option>
     <option name="summaryExecution" type="enumeration" defValue="afterfilteringbeforepaging">
       <choices>
@@ -874,39 +913,41 @@ function CalculateOddSum (data) {
         </choice>
       </choices>
       <description>Determines when the summary values are calculated when type is local.</description>
-      <codeSamples><![CDATA[
-	   //Initialize
-		$(".selector").igGrid({
-			features: [
-				{
-					name: "Summaries",
-					summaryExecution: "priortofilteringandpaging"
-				}
-			]
-		});
-		//Get
-        var summaryExecution = $(".selector").igGridSummaries("option", "summaryExecution");
-		//Set
-		$(".selector").igGridSummaries("option", "summaryExecution", "priortofilteringandpaging");
-	  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "Summaries",
+							summaryExecution: "priortofilteringandpaging"
+						}
+					]
+				});
+				//Get
+				var summaryExecution = $(".selector").igGridSummaries("option", "summaryExecution");
+				//Set
+				$(".selector").igGridSummaries("option", "summaryExecution", "priortofilteringandpaging");
+			 ]]></codeSamples>
     </option>
     <option name="summaryExprUrlKey" type="string" defValue="summaries">
       <description>Set key in GET Request for summaries - used only when type is remote.</description>
-      <codeSamples><![CDATA[
-	   //Initialize
-		$(".selector").igGrid({
-			features: [
-				{
-					name: "Summaries",
-					summaryExprUrlKey: "summaries"
-				}
-			]
-		});
-		//Get
-        var summaryExprUrlKey = $(".selector").igGridSummaries("option", "summaryExprUrlKey");
-		//Set
-		$(".selector").igGridSummaries("option", "summaryExprUrlKey", "summaries");
-	  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "Summaries",
+							summaryExprUrlKey: "summaries"
+						}
+					]
+				});
+
+				//Get
+				var summaryExprUrlKey = $(".selector").igGridSummaries("option", "summaryExprUrlKey");
+
+				//Set
+				$(".selector").igGridSummaries("option", "summaryExprUrlKey", "summaries");
+			 ]]></codeSamples>
     </option>
     <option name="type" type="enumeration" defValue="null">
       <choices>
@@ -918,326 +959,326 @@ function CalculateOddSum (data) {
         </choice>
       </choices>
       <description>type of summaries calculating.</description>
-      <codeSamples><![CDATA[
-	   //Initialize
-		$(".selector").igGrid({
-			features: [
-				{
-					name: "Summaries",
-					type: "remote"
-				}
-			]
-		});
-		//Get
-        var type = $(".selector").igGridSummaries("option", "type");
-		//Set
-		$(".selector").igGridSummaries("option", "type", "remote");
-	  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "Summaries",
+							type: "remote"
+						}
+					]
+				});
+				//Get
+				var type = $(".selector").igGridSummaries("option", "type");
+				//Set
+				$(".selector").igGridSummaries("option", "type", "remote");
+			 ]]></codeSamples>
     </option>
   </options>
   <events>
     <event name="dropDownCancelClicked" cancel="false">
       <description>Event is fired when Cancel button is clicked in drop down.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.columnKey to get column key for which Cancel button is clicked.<![CDATA[<br/>]]>			Use ui.owner in order to access the igGridSummaries widget object.</description>
-      <codeSamples><![CDATA[
-        //Bind after initialization		
-		$(document).delegate(".selector", "iggridsummariesdropdowncancelclicked", function (evt, ui) { 
-            //return the triggered event
-            evt;
-            
-            // get the column key, for which Cancel button is clicked
-            ui.columnKey;
-                     
-            // access the igGridSummaries widget object
-            ui.owner;
-        
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Summaries",
-					dropDownCancelClicked: function(evt, ui){ ... }
-                }
-            ]
-        });
-      ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridsummariesdropdowncancelclicked", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// get the column key, for which Cancel button is clicked
+					ui.columnKey;
+
+					// access the igGridSummaries widget object
+					ui.owner;
+
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Summaries",
+							dropDownCancelClicked: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="dropDownClosed" cancel="false">
       <description>Event fired after the dropdown for a summary column is closed<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.columnKey to get column key of the column where drop down is closing.<![CDATA[<br/>]]>			Use ui.owner in order to access the igGridSummaries widget object.</description>
-      <codeSamples><![CDATA[
-        //Bind after initialization		
-		$(document).delegate(".selector", "iggridsummariesdropdownclosed", function (evt, ui) { 
-            //return the triggered event
-            evt;
-            
-            // get the column key, for which Cancel button is clicked
-            ui.columnKey;
-                     
-            // access the igGridSummaries widget object
-            ui.owner;
-        
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Summaries",
-					dropDownClosed: function(evt, ui){ ... }
-                }
-            ]
-        });
-		 ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridsummariesdropdownclosed", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// get the column key, for which Cancel button is clicked
+					ui.columnKey;
+
+					// access the igGridSummaries widget object
+					ui.owner;
+
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Summaries",
+							dropDownClosed: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="dropDownClosing" cancel="true">
       <description>Event fired before the dropdown for a summary column starts closing<![CDATA[<br/>]]>			Return false in order to cancel closing the drop down.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.columnKey to get column key of the column where drop down is closing.<![CDATA[<br/>]]>			Use ui.owner in order to access the igGridSummaries widget object.</description>
-      <codeSamples><![CDATA[
-        //Bind after initialization		
-		$(document).delegate(".selector", "iggridsummariesdropdownclosing", function (evt, ui) { 
-            //return the triggered event
-            evt;
-            
-            // get the column key, for which Cancel button is clicked
-            ui.columnKey;
-                     
-            // access the igGridSummaries widget object
-            ui.owner;
-        
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Summaries",
-					dropDownClosing: function(evt, ui){ ... }
-                }
-            ]
-        });
-	  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridsummariesdropdownclosing", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// get the column key, for which Cancel button is clicked
+					ui.columnKey;
+
+					// access the igGridSummaries widget object
+					ui.owner;
+
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Summaries",
+							dropDownClosing: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="dropDownOKClicked" cancel="false">
       <description>Event is fired when OK button is clicked in drop down<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.columnKey to get column key for which OK button is clicked.<![CDATA[<br/>]]>			Use ui.eventData to get data about which summary methods are(not) selected. Format of event data is {type: "min", active: false};<![CDATA[<br/>]]>			Use ui.owner in order to access the igGridSummaries widget object.</description>
-      <codeSamples><![CDATA[
-        //Bind after initialization		
-		$(document).delegate(".selector", "iggridsummariesdropdownokclicked", function (evt, ui) { 
-            //return the triggered event
-            evt;
-            
-            // get the column key, for which Cancel button is clicked
-            ui.columnKey;
-            
-            // get data about which summary methods are(not) selected. Format of event data is {type: "min", active: false};
-            ui.eventData;
-                     
-            // access the igGridSummaries widget object
-            ui.owner;
-        
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Summaries",
-					dropDownOKClicked: function(evt, ui){ ... }
-                }
-            ]
-        });
-	  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridsummariesdropdownokclicked", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// get the column key, for which Cancel button is clicked
+					ui.columnKey;
+
+					// get data about which summary methods are(not) selected. Format of event data is {type: "min", active: false};
+					ui.eventData;
+
+					// access the igGridSummaries widget object
+					ui.owner;
+
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Summaries",
+							dropDownOKClicked: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="dropDownOpened" cancel="false">
       <description>Event fired after the summaries dropdown is opened for a specific column<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.columnKey to get column key of the column where drop down is shown.<![CDATA[<br/>]]>			Use ui.owner in order to access the igGridSummaries widget object.</description>
-      <codeSamples><![CDATA[
-        //Bind after initialization		
-		$(document).delegate(".selector", "iggridsummariesdropdownopened", function (evt, ui) { 
-            //return the triggered event
-            evt;
-            
-            // get the column key, for which Cancel button is clicked
-            ui.columnKey;
-                     
-            // access the igGridSummaries widget object
-            ui.owner;
-        
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Summaries",
-					dropDownOpened: function(evt, ui){ ... }
-                }
-            ]
-        });
-	  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridsummariesdropdownopened", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// get the column key, for which Cancel button is clicked
+					ui.columnKey;
+
+					// access the igGridSummaries widget object
+					ui.owner;
+
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Summaries",
+							dropDownOpened: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="dropDownOpening" cancel="true">
       <description>Event fired before drop down is opened for a specific column summary<![CDATA[<br/>]]>			Return false in order to cancel opening the drop down.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.columnKey to get column key of the column where drop down is opening.<![CDATA[<br/>]]>			Use ui.owner in order to access the igGridSummaries widget object.</description>
-      <codeSamples><![CDATA[
-        //Bind after initialization		
-		$(document).delegate(".selector", "iggridsummariesdropdownopening", function (evt, ui) { 
-            //return the triggered event
-            evt;
-            
-            // get the column key, for which Cancel button is clicked
-            ui.columnKey;
-                     
-            // access the igGridSummaries widget object
-            ui.owner;
-        
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Summaries",
-					dropDownOpening: function(evt, ui){ ... }
-                }
-            ]
-        });
-	  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridsummariesdropdownopening", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// get the column key, for which Cancel button is clicked
+					ui.columnKey;
+
+					// access the igGridSummaries widget object
+					ui.owner;
+
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Summaries",
+							dropDownOpening: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="summariesCalculated" cancel="false">
       <description>Event fired after summaries calculation are completely made<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.data to get data for calculated summaries<![CDATA[<br/>]]>			Use ui.owner in order to access the igGridSummaries widget object.</description>
-      <codeSamples><![CDATA[
-        //Bind after initialization		
-		$(document).delegate(".selector", "iggridsummariessummariescalculated", function (evt, ui) { 
-            //return the triggered event
-            evt;
-            
-            // get data for calculated summaries
-            ui.data;
-                     
-            // access the igGridSummaries widget object
-            ui.owner;
-        
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Summaries",
-					summariesCalculated: function(evt, ui){ ... }
-                }
-            ]
-        });
-	  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridsummariessummariescalculated", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// get data for calculated summaries
+					ui.data;
+
+					// access the igGridSummaries widget object
+					ui.owner;
+
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Summaries",
+							summariesCalculated: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="summariesCalculating" cancel="true">
       <description>Event fired before summaries calculations are made<![CDATA[<br/>]]>			Return false in order to cancel calculation of summaries.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner in order to access the igGridSummaries widget object.</description>
-      <codeSamples><![CDATA[
-        //Bind after initialization		
-		$(document).delegate(".selector", "iggridsummariessummariescalculating", function (evt, ui) { 
-            //return the triggered event
-            evt;
-                     
-            // access the igGridSummaries widget object
-            ui.owner;
-        
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Summaries",
-					summariesCalculating: function(evt, ui){ ... }
-                }
-            ]
-        });
-	  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridsummariessummariescalculating", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// access the igGridSummaries widget object
+					ui.owner;
+
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Summaries",
+							summariesCalculating: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="summariesMethodSelectionChanged" cancel="false">
       <description>Event fired when user selects/deselects summary method from checkbox<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.columnKey to get column key of the column where it is changed selection of summary method<![CDATA[<br/>]]>			Use ui.isSelected to get whether method is selected or not<![CDATA[<br/>]]>			Use ui.methodName to get summary method name<![CDATA[<br/>]]>			Use ui.owner in order to access the igGridSummaries widget object.</description>
-      <codeSamples><![CDATA[
-        //Bind after initialization		
-		$(document).delegate(".selector", "iggridsummariessummariesmethodselectionchanged", function (evt, ui) { 
-            //return the triggered event
-            evt;
-            
-            // get the column key, for which Cancel button is clicked
-            ui.columnKey;
-                     
-            // get whether method is selected or not
-            ui.isSelected;
-             
-            // get summary method name
-            ui.methodName;
-             
-            // access the igGridSummaries widget object
-            ui.owner;
-        
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Summaries",
-					summariesMethodSelectionChanged: function(evt, ui){ ... }
-                }
-            ]
-        });
-	  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridsummariessummariesmethodselectionchanged", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// get the column key, for which Cancel button is clicked
+					ui.columnKey;
+
+					// get whether method is selected or not
+					ui.isSelected;
+
+					// get summary method name
+					ui.methodName;
+
+					// access the igGridSummaries widget object
+					ui.owner;
+
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Summaries",
+							summariesMethodSelectionChanged: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="summariesToggled" cancel="false">
       <description>Event is fired after summary rows are toggled<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.isToShow to get whether summaries are shown or not.<![CDATA[<br/>]]>			Use ui.owner in order to access the igGridSummaries widget object.</description>
-      <codeSamples><![CDATA[
-        //Bind after initialization		
-		$(document).delegate(".selector", "iggridsummariessummariestoggled", function (evt, ui) { 
-            //return the triggered event
-            evt;
-            
-            // get whether summaries are shown or not
-            ui.isToShow;
-                     
-            // access the igGridSummaries widget object
-            ui.owner;
-        
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Summaries",
-					summariesToggled: function(evt, ui){ ... }
-                }
-            ]
-        });
-	  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridsummariessummariestoggled", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// get whether summaries are shown or not
+					ui.isToShow;
+
+					// access the igGridSummaries widget object
+					ui.owner;
+
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Summaries",
+							summariesToggled: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="summariesToggling" cancel="true">
       <description>Event is fired bofore summary rows start toggling<![CDATA[<br/>]]>			Return false in order to cancel showing/hiding of summaries.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.isToShow to get whether summaries are shown or not.<![CDATA[<br/>]]>			Use ui.owner in order to access the igGridSummaries widget object.</description>
-      <codeSamples><![CDATA[
-        //Bind after initialization		
-		$(document).delegate(".selector", "iggridsummariessummariestoggling", function (evt, ui) { 
-            //return the triggered event
-            evt;
-            
-            // get whether summaries are shown or not
-            ui.isToShow;
-                     
-            // access the igGridSummaries widget object
-            ui.owner;
-        
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Summaries",
-					summariesToggling: function(evt, ui){ ... }
-                }
-            ]
-        });
-	  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridsummariessummariestoggling", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// get whether summaries are shown or not
+					ui.isToShow;
+
+					// access the igGridSummaries widget object
+					ui.owner;
+
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "Summaries",
+							summariesToggling: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
   </events>
   <classes>
@@ -1268,15 +1309,14 @@ function CalculateOddSum (data) {
     <method name="calculateSummaries">
       <description>Calculate summaries.</description>
       <codeSamples><![CDATA[ 
-		$("#grid1").igGridSummaries("calculateSummaries");
-	  ]]></codeSamples>
+				$("#grid1").igGridSummaries("calculateSummaries");
+			 ]]></codeSamples>
     </method>
     <method name="calculateSummaryColumn">
       <description>Summary calculate the whole data for the specified column key, columnMethods and dataType (used when datasource is remote and dataType is date).</description>
-      <codeSamples><![CDATA[
-		
-		$("#grid1").igGridSummaries("calculateSummaryColumn", "ProductID", [{type: "min", active: true, rowDisplayLabel: "Min", decimalDisplay: 2, isGridFormatter: true}], [{"ProductID": 1}, {"ProductID": 2}], "number");
-	  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				$("#grid1").igGridSummaries("calculateSummaryColumn", "ProductID", [{type: "min", active: true, rowDisplayLabel: "Min", decimalDisplay: 2, isGridFormatter: true}], [{"ProductID": 1}, {"ProductID": 2}], "number");
+			 ]]></codeSamples>
       <param name="ck" type="string" optional="false">			ColumnKey.</param>
       <param name="columnMethods" type="array" optional="false">			Array of column methods objects.</param>
       <param name="data" type="object" optional="false">			Object which represents result<![CDATA[<br/>]]>			represents dataType for the current column.</param>
@@ -1285,9 +1325,9 @@ function CalculateOddSum (data) {
     </method>
     <method name="clearAllFooterIcons">
       <description>Remove all summaries dropdown buttons.</description>
-      <codeSamples><![CDATA[
-		$("#grid1").igGridSummaries("clearAllFooterIcons");
-	  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				$("#grid1").igGridSummaries("clearAllFooterIcons");
+			 ]]></codeSamples>
     </method>
     <method name="destroy">
       <description>
@@ -1298,59 +1338,59 @@ function CalculateOddSum (data) {
     </method>
     <method name="isSummariesRowsHidden">
       <description>Returns whether summaries rows are hidden.</description>
-      <codeSamples><![CDATA[
-		$("#grid1").igGridSummaries("isSummariesRowsHidden");
-	  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				$("#grid1").igGridSummaries("isSummariesRowsHidden");
+			 ]]></codeSamples>
     </method>
     <method name="selectCheckBox">
       <description>Select/Unselect specified checkbox.</description>
-      <codeSamples><![CDATA[
-		$("#grid1").igGridSummaries("selectCheckBox", $("#checkboxSelector"), true);
-	  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				$("#grid1").igGridSummaries("selectCheckBox", $("#checkboxSelector"), true);
+			 ]]></codeSamples>
       <param name="$checkbox" type="object" optional="false">				Specifies the jQuery object for checkbox.</param>
       <param name="isToSelect" type="bool" optional="false">				Specify whether to select or not checkbox.</param>
     </method>
     <method name="showHideDialog">
       <description>Show/Hide dialog.</description>
-      <codeSamples><![CDATA[
-		$("#grid1").igGridSummaries("showHideDialog", $("#dialogSelector"));	
-	  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				$("#grid1").igGridSummaries("showHideDialog", $("#dialogSelector"));
+			 ]]></codeSamples>
       <param name="$dialog" type="object" optional="false">				jQuery object representation of dropdown div element.</param>
     </method>
     <method name="summariesFor">
       <description>Return a JQUERY object which holds all summaries for column with the specified column key.</description>
-      <codeSamples><![CDATA[
-		var summariesResiltByKey = $("#grid1").igGridSummaries("summariesFor", "ProductID");
-	  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				var summariesResiltByKey = $("#grid1").igGridSummaries("summariesFor", "ProductID");
+			 ]]></codeSamples>
       <param name="columnKey" type="object" optional="false">
       </param>
     </method>
     <method name="summaryCollection">
       <description>Return a JQUERY object which holds all summaries for all columns.</description>
-      <codeSamples><![CDATA[
-		var collection = $("#grid1").igGridSummaries("summaryCollection");
-	  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				var collection = $("#grid1").igGridSummaries("summaryCollection");
+			 ]]></codeSamples>
     </method>
     <method name="toggleCheckstate">
       <description>Toggles the checkstate of a checkbox if checkboxMode is not set to off, otherwise does nothing.</description>
-      <codeSamples><![CDATA[
-		$("#grid1").igGridSummaries("toggleCheckstate", $("#checkboxSelector"));
-	  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				$("#grid1").igGridSummaries("toggleCheckstate", $("#checkboxSelector"));
+			 ]]></codeSamples>
       <param name="$checkbox" type="object" optional="false">				Specifies the jQuery object of the checkbox.</param>
     </method>
     <method name="toggleDropDown">
       <description>Toggle drop down.</description>
-      <codeSamples><![CDATA[
-		$("#grid1").igGridSummaries("toggleDropDown", null);
-	  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				$("#grid1").igGridSummaries("toggleDropDown", null);
+			 ]]></codeSamples>
       <param name="columnKey" type="string" optional="false">			toggle drop down for the column with the specified key.</param>
       <param name="event" type="object" optional="false">			event object. Its data should contain current columnKey, isAnimating, buttonId.</param>
     </method>
     <method name="toggleSummariesRows">
       <description>Toggle summaries rows.</description>
-      <codeSamples><![CDATA[
-		$("#grid1").igGridSummaries("toggleSummariesRows", true, null);
-	  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				$("#grid1").igGridSummaries("toggleSummariesRows", true, null);
+			 ]]></codeSamples>
       <param name="isToShow" type="bool" optional="false">			Specifies whether to show or not summaries.</param>
       <param name="isInternalCall" type="bool" optional="false">			Optional parameter.Specifies whether this function is called internally by the widget.</param>
     </method>

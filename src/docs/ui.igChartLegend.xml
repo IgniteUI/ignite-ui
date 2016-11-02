@@ -125,7 +125,6 @@
     <dependency>infragistics.dv_geometry.js</dependency>
     <dependency>infragistics.datachart_core.js</dependency>
     <dependency>infragistics.dvcommonwidget.js</dependency>
-    <dependency>infragistics.ui.chartlegend.js</dependency>
   </dependencies>
   <options>
     <option name="height" type="enumeration" defValue="null">
@@ -345,7 +344,7 @@ var visualData = $(".selector").igChartLegend("exportVisualData");
       <codeSamples><![CDATA[
 var parentDivId = $(".selector").igChartLegend("id");
 ]]></codeSamples>
-      <returns returnType="string">				.</returns>
+      <returns returnType="string">.</returns>
     </method>
     <method name="widget">
       <description>Returns the element holding the legend.</description>

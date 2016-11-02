@@ -89,7 +89,7 @@
     </relatedTopics>
   </overview>
   <dependencies>
-    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>jquery-1.9.1.js</dependency>
     <dependency>jquery.ui.core.js</dependency>
     <dependency>jquery.ui.widget.js</dependency>
     <dependency>filesaver.js</dependency>
@@ -276,8 +276,7 @@
         </option>
         <option name="summaryExported" type="object" defValue="null">
           <description>Callback fired when cell exporting has end.<![CDATA[<br/>]]>			Function takes arguments sender and args.<![CDATA[<br/>]]>			Use args.headerText to get the igGrid column header text.<![CDATA[<br/>]]>			Use args.columnKey to get the igGrid column key.<![CDATA[<br/>]]>			Use args.columnIndex to get the igGrid column index.<![CDATA[<br/>]]>			Use args.summary to get a reference to the summary object.<![CDATA[<br/>]]>			Use args.xlRowIndex to get the worksheet row index.</description>
-          <codeSamples>
-                  <![CDATA[ 
+          <codeSamples><![CDATA[ 
             //Initialize
             $.ig.GridExcelExporter.exportGrid($(".selector"), {}, {
               summaryExported: function(sender, args) {

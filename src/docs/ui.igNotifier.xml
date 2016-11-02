@@ -60,7 +60,7 @@
     </relatedTopics>
   </overview>
   <dependencies>
-    <dependency>jquery-1.4.2.js</dependency>
+    <dependency>jquery-1.9.1.js</dependency>
     <dependency>jquery.ui.core.js</dependency>
     <dependency>jquery.ui.widget.js</dependency>
     <dependency>infragistics.util.js</dependency>
@@ -70,22 +70,46 @@
     <option name="allowCSSOnTarget" type="bool" defValue="true">
       <description>Allows setting the respective state CSS on the target element (used to apply border color by default).</description>
       <codeSamples><![CDATA[ 
-                //Moved to GitHub.
-      ]]></codeSamples>
+				//Initialize
+				$('.selector').igNotifier({
+					allowCSSOnTarget: true
+				});
+
+                //Get
+                var allowCSSOnTarget = $(".selector").igNotifier("option", "allowCSSOnTarget");
+
+                //Set
+                $(".selector").igNotifier("option", "allowCSSOnTarget", false);
+				 ]]></codeSamples>
     </option>
     <option name="animationDuration" type="number" defValue="250">
-      <description>Gets or sets the time in milliseconds the notification fades in and out when showing/hiding.</description>
-      <codeSamples>
-				<![CDATA[ 
-                //Moved to GitHub.
-      ]]></codeSamples>
+      <description>Gets/Sets the time in milliseconds the notification fades in and out when showing/hiding.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+                $('.selector').igNotifier({
+                  animationDuration: 300
+                });
+
+                //Get
+                var animationDuration = $(".selector").igNotifier("option", "animationDuration");
+
+                //Set
+                $(".selector").igNotifier("option", "animationDuration", 300);
+				 ]]></codeSamples>
     </option>
     <option name="animationSlideDistance" type="number" defValue="5">
-      <description>Gets or sets the distance in pixels a notification popover slides outwards as it's shown.</description>
-      <codeSamples>
-				<![CDATA[ 
-            //Moved to GitHub.
-      ]]></codeSamples>
+      <description>Gets/Sets the distance in pixels a notification popover slides outwards as it's shown.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$('.selector').igNotifier({
+					animationSlideDistance: 5
+
+				//Get
+				var animationSlideDistance = $(".selector").igNotifier("option", "animationSlideDistance");
+
+				//Set
+				$(".selector").igNotifier("option", "animationSlideDistance", 5);
+				 ]]></codeSamples>
     </option>
     <option name="appendTo" type="enumeration" defValue="body">
       <choices>
@@ -97,17 +121,29 @@
         </choice>
       </choices>
       <description>Controls where the popover DOM should be attached to (only applies to popovers).</description>
-      <codeSamples>
-				<![CDATA[ 
-                //Moved to GitHub.
-      ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Initialize
+                $('.selector').igNotifier({
+                  appendTo: "body"
+                });
+                //Get
+                var appendTo = $(".selector").igNotifier("option", "appendTo");
+				 ]]></codeSamples>
     </option>
     <option name="closeOnBlur" type="bool" defValue="false">
-      <description>Controls whether the popover will close on blur or not. This option has effect only when the corresponding showOn is set (manual by default).</description>
-      <codeSamples>
-				<![CDATA[
-                //Moved to GitHub.
-      ]]></codeSamples>
+      <description>Controls whether the popover will close on blur or not. This option has effect only when the corresponding <![CDATA[<a href="ui.ignotifier#options:showOn" target="_blank">showOn</a>]]> is set (manual by default).</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+                $('.selector').igNotifier({
+                  closeOnBlur: true
+                });
+
+                //Get
+                var closeOnBlur = $(".selector").igNotifier("option", "closeOnBlur");
+
+                //Set
+                $(".selector").igNotifier("option", "closeOnBlur", true);
+				 ]]></codeSamples>
     </option>
     <option name="containment" type="object" defValue="null" inherited="true">
       <description>Sets the containment for the popover. Accepts a jQuery object.</description>
@@ -133,11 +169,19 @@
           <description>Function which is a callback that should return the content. Use the 'this' value to access the target DOM element and passed argument for state value. Result can also include the same template parametes.</description>
         </choice>
       </choices>
-      <description>Sets the content for the popover container. Templated with parameters by default: {0} - icon container class, {1} - the icon class and {2} - message text.</description>
-      <codeSamples>
-				<![CDATA[ 
-                    //Moved to GitHub.
-      ]]></codeSamples>
+      <description>Gets/Sets the content for the popover container. Templated with parameters by default: {0} - icon container class, {1} - the icon class and {2} - message text.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+                    // string content for the popover container
+                    $(".selector").igNotifier({
+                        contentTemplate:"<img src='http://www.infragistics.com/assets/images/logo.png' title='IG logo' /> {1}"
+                    });
+                    //Get
+                    var contentFunction = $(".selector").igNotifier("option", "contentTemplate");
+                    // Set
+                    // Accepts setting the value only if string type is passed
+                    $(".selector").igNotifier("option", "contentTemplate", "<img src='http://www.infragistics.com/assets/images/logo.png' title='IG logo' /> {1}");
+				 ]]></codeSamples>
     </option>
     <option name="direction" type="enumeration" defValue="auto" inherited="true">
       <choices>
@@ -173,24 +217,47 @@
     </option>
     <option name="headerTemplate" type="object" defValue="{}">
       <description>Sets the content for the popover header.</description>
-      <codeSamples>
-				<![CDATA[ 
-            //Moved to GitHub.
-      ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igNotifier({
+					headerTemplate {
+						closeButton: false
+					}
+				});
+
+				//Get
+				var headerTemplate = $(".selector").igNotifier("option", "headerTemplate");
+				 ]]></codeSamples>
       <children>
         <option name="closeButton" type="bool" defValue="true">
           <description>Controls whether the popover renders a functional close button.</description>
-          <codeSamples>
-						<![CDATA[ 
-          //Moved to GitHub.
-          ]]></codeSamples>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igNotifier({
+					headerTemplate {
+						closeButton : false,
+						title : null
+					}
+				});
+
+				//Get
+				var title = $(".selector").igNotifier("option", "headerTemplate");
+				 ]]></codeSamples>
         </option>
         <option name="title" type="string" defValue="null">
           <description>Sets the content for the popover header.</description>
-          <codeSamples>
-						<![CDATA[ 
-            //Moved to GitHub.
-          ]]></codeSamples>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igNotifier({
+					headerTemplate {
+						closeButton : false,
+						title : null
+					}
+				});
+
+				//Get
+				var title = $(".selector").igNotifier("option", "headerTemplate");
+				 ]]></codeSamples>
         </option>
       </children>
     </option>
@@ -257,34 +324,87 @@
     </option>
     <option name="messages" type="object" defValue="{}">
       <description>A set of default messages for each state.</description>
-      <codeSamples>
-				<![CDATA[ 
-      //Moved to GitHub.
-      ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igNotifier({
+					messages: {
+						success:"Well done!",
+						info: "Info about the input status.",
+						warning: "Warning",
+						error: "Error"
+					}
+				});
+
+				//Get
+				var messages = $(".selector").igNotifier("option", "messages");
+
+				//Set
+				$(".selector").igNotifier("option", "messages", {success: "Well done!"});
+				 ]]></codeSamples>
       <children>
         <option name="error" type="string" defValue="Error">
-          <codeSamples>
-						<![CDATA[ 
-          //Moved to GitHub.
-          ]]></codeSamples>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igNotifier({
+					messages: {
+						error: "Error"
+					}
+				});
+
+				//Get
+				var messages = $(".selector").igNotifier("option", "messages");
+
+				//Set
+				$(".selector").igNotifier("option", "messages", {error: "Something went wrong!"});
+				 ]]></codeSamples>
         </option>
         <option name="info" type="string" defValue="">
-          <codeSamples>
-						<![CDATA[ 
-          //Moved to GitHub.
-          ]]></codeSamples>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igNotifier({
+					messages: {
+						info: "Info"
+					}
+				});
+
+				//Get
+				var messages = $(".selector").igNotifier("option", "messages");
+
+				//Set
+				$(".selector").igNotifier("option", "messages", {info: "Info"});
+				 ]]></codeSamples>
         </option>
         <option name="success" type="string" defValue="Success">
-          <codeSamples>
-						<![CDATA[ 
-          //Moved to GitHub.
-          ]]></codeSamples>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igNotifier({
+					messages: {
+						success:"Well done!"
+					}
+				});
+
+				//Get
+				var messages = $(".selector").igNotifier("option", "messages");
+
+				//Set
+				$(".selector").igNotifier("option", "messages", {success: "Well done!"});
+				 ]]></codeSamples>
         </option>
         <option name="warning" type="string" defValue="Warning">
-          <codeSamples>
-						<![CDATA[ 
-          //Moved to GitHub.
-          ]]></codeSamples>
+          <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igNotifier({
+					messages: {
+						warning: "Warning"
+					}
+				});
+
+				//Get
+				var messages = $(".selector").igNotifier("option", "messages");
+
+				//Set
+				$(".selector").igNotifier("option", "messages", {warning: "Warning"});
+				 ]]></codeSamples>
         </option>
       </children>
     </option>
@@ -323,10 +443,16 @@
         </choice>
       </choices>
       <description>Controls the positioning mode of messages. Setting a mode will override the default behavior which is auto.				Note: Inline element uses a block container as is always placed after the target.</description>
-      <codeSamples>
-				<![CDATA[ 
-        //Moved to GitHub.
-      ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igNotifier({
+					mode: "inline"
+				});
+				//Get
+				var mode = $(".selector").igNotifier("option", "mode");
+				//Set
+				$(".selector").igNotifier("option", "mode", "popover");
+				 ]]></codeSamples>
     </option>
     <option name="notifyLevel" type="enumeration" defValue="success">
       <choices>
@@ -343,11 +469,17 @@
           <description>Show only error messages.</description>
         </choice>
       </choices>
-      <description>Controls the level of notifications shown by automatic and manual messages using the notify() method. Use show() to ignore the level.</description>
-      <codeSamples>
-				<![CDATA[ 
-      //Moved to GitHub.
-      ]]></codeSamples>
+      <description>Controls the level of notifications shown by automatic and manual messages using the <![CDATA[<a href="ui.ignotifier#methods:notify" target="_blank">notify</a>]]> method. Use <![CDATA[<a href="ui.ignotifier#methods:show" target="_blank">show</a>]]> to ignore the level.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igNotifier({
+					notifyLevel: "error"
+				});
+				//Get
+				var notifyLevel = $(".selector").igNotifier("option", "notifyLevel");
+				//Set
+				$(".selector").igNotifier("option", "notifyLevel", "info");
+				 ]]></codeSamples>
     </option>
     <option name="position" type="enumeration" defValue="auto" inherited="true">
       <choices>
@@ -380,10 +512,17 @@
     </option>
     <option name="showIcon" type="bool" defValue="false">
       <description>Allows rendering a span with the respective state CSS to display jQuery UI framework icons.</description>
-      <codeSamples>
-				<![CDATA[ 
-            //Moved to GitHub. 
-      ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$('.selector').igNotifier({
+					showIcon: true
+
+				//Get
+				var showIcon = $(".selector").igNotifier("option", "showIcon");
+
+				//Set
+				$(".selector").igNotifier("option", "showIcon", true);
+				 ]]></codeSamples>
     </option>
     <option name="showOn" type="enumeration" defValue="manual">
       <choices>
@@ -401,10 +540,14 @@
         </choice>
       </choices>
       <description>Sets the event on which the notification will be shown. Predefined values are "mouseenter", "click" and "focus".</description>
-      <codeSamples>
-				<![CDATA[ 
-      //Moved to GitHub.
-      ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igNotifier({
+						showOn: "focus"
+				});
+				//Get
+				var showOn = $(".selector").igNotifier("option", "showOn");
+				 ]]></codeSamples>
     </option>
     <option name="state" type="enumeration" defValue="info">
       <choices>
@@ -421,11 +564,17 @@
           <description>Messages and target CSS have error styles applied.</description>
         </choice>
       </choices>
-      <description>Gets or sets the current state of the igNotifier messages. State controls what CSS classes are applied to the messages and target and has interactions with other options as well.</description>
-      <codeSamples>
-				<![CDATA[ 
-        //Moved to GitHub.
-      ]]></codeSamples>
+      <description>Gets/Sets the current state of the igNotifier messages. State controls what CSS classes are applied to the messages and target and has interactions with other options as well.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igNotifier({
+					state: "success"
+				});
+				//Get
+				var state = $(".selector").igNotifier("option", "state");
+				//Set
+				$(".selector").igNotifier("option", "state", "success");
+				 ]]></codeSamples>
     </option>
     <option name="width" type="enumeration" defValue="null" inherited="true">
       <choices>
@@ -587,12 +736,16 @@
   <methods>
     <method name="container" inherited="true">
       <description>Returns the container for the popover contents.</description>
-      <codeSamples><![CDATA[ //Moved to Github ]]></codeSamples>
-      <returns returnType="object">				.</returns>
+      <codeSamples><![CDATA[ 
+				$( ".selector" ).igNotifier( "destroy" );
+				 ]]></codeSamples>
+      <returns returnType="object">.</returns>
     </method>
     <method name="destroy">
       <description>Destroys the widget.</description>
-      <codeSamples><![CDATA[ //Moved to GitHub. ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				$( ".selector" ).igNotifier( "destroy" );
+				 ]]></codeSamples>
     </method>
     <method name="getContent" inherited="true">
       <description>Gets the currently set content for the popover container.</description>
@@ -611,15 +764,19 @@
     <method name="id" inherited="true">
       <description>Returns the ID of the element the popover is attached to.</description>
       <codeSamples><![CDATA[ var notifierID = $( ".selector" ).igNotifier( "id" ); ]]></codeSamples>
-      <returns returnType="string">				.</returns>
+      <returns returnType="string">.</returns>
     </method>
     <method name="isVisible">
       <description>Returns true if the notification is currently visible.</description>
-      <codeSamples><![CDATA[ //Moved to GitHub. ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				var isVisible = $( ".selector" ).igNotifier( "isVisible" );
+				 ]]></codeSamples>
     </method>
     <method name="notify">
-      <description>Triggers a notification with a certain state and optional message. The notifyLevel option determines if the notification will be displayed.</description>
-      <codeSamples><![CDATA[ //Moved to GitHub.  ]]></codeSamples>
+      <description>Triggers a notification with a certain state and optional message. The <![CDATA[<a href="ui.ignotifier#options:notifyLevel" target="_blank">notifyLevel</a>]]> option determines if the notification will be displayed.</description>
+      <codeSamples><![CDATA[ 
+				$( ".selector" ).igNotifier( "notify", "success", "Well Done");
+				 ]]></codeSamples>
       <param name="state" type="object" optional="false">			The state to show notification for.</param>
       <param name="message" type="string" optional="true">			Optional message to show, overrides defaults.</param>
     </method>
@@ -629,7 +786,7 @@
       <param name="newCnt" type="string" optional="false">				The popover content to set.</param>
     </method>
     <method name="setCoordinates" inherited="true">
-      <description>Set the currently coordinates of the popover.</description>
+      <description>Sets the popover to specific coordinates.</description>
       <codeSamples><![CDATA[ 
        var position = {top: 300, left: 450};
        $( ".selector" ).igNotifier( "setCoordinates" , position);

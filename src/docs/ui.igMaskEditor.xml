@@ -53,30 +53,36 @@
     <dependency>jquery-1.9.1.js</dependency>
     <dependency>jquery.ui-1.9.0.js</dependency>
     <dependency>infragistics.util.js</dependency>
-    <dependency>infragistics.ui.popover.js</dependency>
-    <dependency>infragistics.ui.notifier.js</dependency>
+    <dependency>infragistics.ui.scroll.js</dependency>
+    <dependency>infragistics.ui.validator.js</dependency>
   </dependencies>
   <options>
     <option name="allowNullValue" type="bool" defValue="false" inherited="true">
-      <description>Gets/Sets ability to prevent null value.<![CDATA[<br/>]]>				If that option is false, and editor has no value, then value is set to an empty string.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-        ]]></codeSamples>
-    </option>
-    <option name="buttonType" type="enumeration" defValue="none">
-      <choices>
-        <choice name="clear" type="string">
-          <description>button to clear value is located on the right side of input-field (or left side if base html element has direction:rtl);.</description>
-        </choice>
-        <choice name="spin" type="string">
-          <description>spin buttons are located on the right side of input-field (or left side if base html element has direction:rtl).</description>
-        </choice>
-      </choices>
-      <description>Gets visibility of spin and clear buttons. That option can be set only on initialization. Combinations like 'spin,clear' are supported too.</description>
+      <description>Gets/Sets whether the editor value can become null.<![CDATA[<br/>]]>				If that option is false, and editor has no value, then value is set to an empty string.</description>
       <codeSamples><![CDATA[ 
-        //Moved to Github
-        ]]></codeSamples>
+				//Initialize
+				$(".selector").igMaskEditor({
+					allowNullValue : false
+				});
+
+				//Get
+				var allowNullValue = $(".selector").igMaskEditor("option", "allowNullValue");
+
+				//Set
+				$(".selector").igMaskEditor("option", "allowNullValue", false);
+				 ]]></codeSamples>
+    </option>
+    <option name="buttonType" type="string" defValue="none">
+      <description>Gets visibility of the clear button. That option can be set only on initialization.<![CDATA[<br/>]]><![CDATA[<br/>]]>				clear  A button to clear the value is located on the right side of the editor.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igMaskEditor({
+					buttonType : "clear"
+				});
+
+				//Get
+				var button = $(".selector").igMaskEditor("option", "buttonType");
+				 ]]></codeSamples>
     </option>
     <option name="dataMode" type="enumeration" defValue="allText">
       <choices>
@@ -99,30 +105,59 @@
           <description>entered text, all prompts (positions) and literals. Note: that is used as default.</description>
         </choice>
       </choices>
-      <description>Gets type of value returned by the get of value() method. That also affects functionality of the set value(val) method and the copy/paste operations of browser.</description>
+      <description>Gets/Sets type of value returned by the get of <![CDATA[<a href="ui.igmaskeditor#methods:value" target="_blank">value</a>]]> method. That also affects functionality of the set value(val) method and the copy/paste operations of browser.</description>
       <codeSamples><![CDATA[ 
-        //Moved to Github
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igMaskEditor({
+					dataMode : "rawTextWithLiterals"
+				});
+				//Get
+				var dataMode = $(".selector").igMaskEditor("option", "dataMode");
+				//Set
+				$(".selector").igMaskEditor("option", "dataMode", "rawTextWithLiterals");
+				 ]]></codeSamples>
     </option>
     <option name="disabled" type="bool" defValue="false" inherited="true">
-      <description>Gets/Sets the disabled attribute.Does not allow editing. Disables all the buttons and iteracitons applied. On submit the current value is not sent into the request.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-        ]]></codeSamples>
+      <description>Gets/Sets the disabled attribute for the input. If set to true the input is disabled, and all buttons and interactions are disabled. On submitting the form the editor belongs to, the value is not submitted.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igMaskEditor({
+					disabled : false
+				});
+
+				//Get
+				var disabled = $(".selector").igMaskEditor("option", "disabled");
+
+				//Set
+				$(".selector").igMaskEditor("option", "disabled", true);
+			 ]]></codeSamples>
     </option>
     <option name="emptyChar" type="string" defValue=" ">
-      <description>Gets character which is used as replacement of not-filled required position in mask when application calls get for the "value" or for the "text" methods.</description>
-      <codeSamples><![CDATA[
-        //Moved to Github
-        ]]></codeSamples>
+      <description>Gets/Sets character which is used as replacement of not-filled required position in mask when application calls get for the <![CDATA[<a href="ui.igmaskeditor#methods:value" target="_blank">value</a>]]> methods.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igMaskEditor({
+					emptyChar: "*"
+				});
+
+				//Get
+				var emptyChar= $(".selector").igMaskEditor("option", "emptyChar");
+
+				//Set
+				$(".selector").igMaskEditor("option", "emptyChar", "*");
+				 ]]></codeSamples>
     </option>
     <option name="excludeKeys" type="string" defValue="null">
       <description>Gets ability to prevent entering specific characters from keyboard or on paste.<![CDATA[<br/>]]>				Notes:<![CDATA[<br/>]]>				If a character is specified in "includeKeys" option also, then "excludeKeys" has priority.<![CDATA[<br/>]]>				Note! This option can not be se runtime.</description>
-      <codeSamples>
-				<![CDATA[
-        //Moved to Github
-        ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igMaskEditor({
+					excludeKeys: "ABC"
+				});
+
+				//Get
+				var excludedKeys= $(".selector").igMaskEditor("option", "excludeKeys");
+				 ]]></codeSamples>
     </option>
     <option name="height" type="enumeration" defValue="null" inherited="true">
       <choices>
@@ -136,86 +171,175 @@
           <description>will fit the editor inside its parent container, if no other heights are defined.</description>
         </choice>
       </choices>
-      <description>Gets/Sets how the height of the control can be set.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-        ]]></codeSamples>
+      <description>Gets/Sets the height of the control.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igMaskEditor({
+					height : 25
+				});
+				//Get
+				var height = $(".selector").igMaskEditor("option", "height");
+				//Set
+				$(".selector").igMaskEditor("option", "height", 25);
+				 ]]></codeSamples>
     </option>
     <option name="includeKeys" type="string" defValue="null">
       <description>Gets ability to enter only specific characters in input-field from keyboard and on paste.<![CDATA[<br/>]]>				Notes:<![CDATA[<br/>]]>				If "excludeKeys" option contains same characters as this option, then "excludeKeys" has priority.<![CDATA[<br/>]]>				Note! This option can not be se runtime.</description>
-      <codeSamples><![CDATA[
-        //Moved to Github
-       ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igMaskEditor({
+					includeKeys: "ABC"
+				});
+
+				//Get
+				var includedKeys= $(".selector").igMaskEditor("option", "includeKeys");
+				 ]]></codeSamples>
     </option>
     <option name="inputMask" type="string" defValue="CCCCCCCCCC">
-      <description>Gets input mask. Mask may include filter-flags and literal characters.<![CDATA[<br/>]]>				Literal characters are part of mask which cannot be modified by end user. In order to use a filter-flag as a literal character, the escape "\\" character should be used.<![CDATA[<br/>]]>				Default is "CCCCCCCCCC"<![CDATA[<br/>]]>				Note: optional flags/entries affect the value returned by get of the "value" and "text" methods.<![CDATA[<br/>]]>				List of filter-flags:<![CDATA[<br/>]]>				C: any keyboard character. Entry is optional.<![CDATA[<br/>]]>				&amp;: any keyboard character. Entry is required.<![CDATA[<br/>]]>				a: letter or digit character. Entry is optional.<![CDATA[<br/>]]>				A: letter or digit character. Entry is required.<![CDATA[<br/>]]>				?: letter character. Entry is optional.<![CDATA[<br/>]]>				L: letter character. Entry is required.<![CDATA[<br/>]]>				9: digit character. Entry is optional.<![CDATA[<br/>]]>				0: digit character. Entry is required.<![CDATA[<br/>]]>				#: digit character or "+" or "_". Entry is optional with replacement by "emptyPositionChar" or by "padChar".<![CDATA[<br/>]]>				&amp;gt;: all letters to the right are converted to the upper case. In order to disable conversion, the "&amp;gt;" flag should be used again.<![CDATA[<br/>]]>				&amp;lt;: all letters to the right are converted to the lower case. In order to disable conversion, the "&amp;lt;" flag should be used again.<![CDATA[<br/>]]>				Note! This option can not be set runtime.</description>
+      <description>Gets input mask. Mask may include filter-flags and literal characters.<![CDATA[<br/>]]>				Literal characters are part of mask which cannot be modified by end user. In order to use a filter-flag as a literal character, the escape "\\" character should be used.<![CDATA[<br/>]]>				Default is "CCCCCCCCCC"<![CDATA[<br/>]]>				Note: optional flags/entries affect the value returned by get of the <![CDATA[<a href="ui.igmaskeditor#methods:value" target="_blank">value</a>]]> methods.<![CDATA[<br/>]]>				List of filter-flags:<![CDATA[<br/>]]>				C: any keyboard character. Entry is optional.<![CDATA[<br/>]]>				&amp;: any keyboard character. Entry is required.<![CDATA[<br/>]]>				a: letter or digit character. Entry is optional.<![CDATA[<br/>]]>				A: letter or digit character. Entry is required.<![CDATA[<br/>]]>				?: letter character. Entry is optional.<![CDATA[<br/>]]>				L: letter character. Entry is required.<![CDATA[<br/>]]>				9: digit character. Entry is optional.<![CDATA[<br/>]]>				0: digit character. Entry is required.<![CDATA[<br/>]]>				#: digit character or "+" or "_". Entry is optional with replacement by <![CDATA[<a href="ui.igmaskeditor#options:emptyChar" target="_blank">emptyChar</a>]]> or by <![CDATA[<a href="ui.igmaskeditor#options:padChar" target="_blank">padChar</a>]]>.<![CDATA[<br/>]]>				&amp;gt;: all letters to the right are converted to the upper case. In order to disable conversion, the "&amp;gt;" flag should be used again.<![CDATA[<br/>]]>				&amp;lt;: all letters to the right are converted to the lower case. In order to disable conversion, the "&amp;lt;" flag should be used again.<![CDATA[<br/>]]>				Note! This option can not be set runtime.</description>
       <codeSamples><![CDATA[ 
-        //Moved to GitHub
-        ]]></codeSamples>
+				//Initialize
+				$(".selector").igMaskEditor({
+					inputMask : "cccccccccc"
+				});
+
+				//Get
+				var inputMask = $(".selector").igMaskEditor("option", "inputMask");
+				 ]]></codeSamples>
     </option>
     <option name="inputName" type="string" defValue="null" inherited="true">
-      <description>Sets the name attribute of the value input. This input is used to sent the value to the server. In case the target element is input and it has name attribute, but the developer has set the inputName option, so this option overwrites the value input and removes the attribute from the element.</description>
-      <codeSamples>
-				<![CDATA[
-						//Moved to Github  
-      ]]></codeSamples>
+      <description>Gets/Sets the name attribute of the value input. This input is used to sent the value to the server. In case the target element is input and it has name attribute, but the developer has set the inputName option, so this option overwrites the value input and removes the attribute from the element.</description>
+      <codeSamples><![CDATA[ 
+			//Initialize
+				$(".selector").igMaskEditor({
+				  inputName : "textField"
+				});
+
+				//Get
+				var inputName = $(".selector").igMaskEditor("option", "inputName");
+
+			//Set
+			$(".selector").igMaskEditor("option", "inputName", "textField");
+			 ]]></codeSamples>
     </option>
     <option name="locale" type="object" defValue="null" inherited="true">
-      <description>Gets/Sets strings used for title of buttons. Value of object should contain pairs or key:value members. Note: any sub-option of locale can appear within the main option of igEditor. In this case those values within main options will have highest priority and override corresponding value in locale.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-        ]]></codeSamples>
+      <description>Gets/Sets the strings used for the localization of the component. This includes button titles, error messages etc. Value of the object should contain pairs or key:value members. Note: any sub-option of locale can appear within the main option of igEditor. In this case those values within main options will have highest priority and override corresponding value in locale.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igMaskEditor({
+					locale: {
+							spinUpperTitle: 'SpinUp'
+					}
+				});
+
+				//Get
+				var locale = $(".selector").igMaskEditor("option", "locale");
+
+				//Set
+				$(".selector").igMaskEditor("option", "locale", {spinUpperTitle: 'SpinUp'});
+			 ]]></codeSamples>
     </option>
     <option name="nullValue" type="enumeration" defValue="null" inherited="true">
       <choices>
       </choices>
       <description>Gets/Sets the representation of null value. In case of default the value for the input is set to null, which makes the input to hold an empty string.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-        ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igMaskEditor({
+					nullValue : null
+				});
+				//Get
+				var nullValue = $(".selector").igMaskEditor("option", "nullValue");
+				//Set
+				$(".selector").igMaskEditor("option", "nullValue", null);
+				 ]]></codeSamples>
     </option>
     <option name="padChar" type="string" defValue=" ">
-      <description>Gets character which is used as replacement of not-filled required position in mask when editor is in display mode (not focused).</description>
-      <codeSamples><![CDATA[
-        //Moved to Github
-        ]]></codeSamples>
+      <description>Gets/Sets character which is used as replacement of not-filled required position in mask when editor is in display mode (not focused). Note that this option is visible, only when the <![CDATA[<a href="ui.igmaskeditor#options:revertIfNotValid" target="_blank">revertIfNotValid</a>]]> option is set to false.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igMaskEditor({
+					padChar: "*"
+				});
+
+				//Get
+				var padChar= $(".selector").igMaskEditor"option", "padChar");
+
+				//Set
+				$(".selector").igMaskEditor("option", "padChar", "*");
+				 ]]></codeSamples>
     </option>
     <option name="placeHolder" type="string" defValue="null" inherited="true">
-      <description>Gets/Sets text which appears in editor when editor has no focus and "value" in editor is null or empty string.</description>
-      <codeSamples>
-				<![CDATA[ 
-			//Moved to GitHub 
-        ]]></codeSamples>
+      <description>Gets/Sets the text which appears in the editor when it has no focus and the "value" is null or empty string.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igMaskEditor({
+					placeHolder : "Enter Value"
+				});
+
+				//Get
+				var placeHolder = $(".selector").igMaskEditor("option", "placeHolder");
+
+				//Set
+				$(".selector").igMaskEditor("option", "placeHolder", "Enter Value");
+			 ]]></codeSamples>
     </option>
     <option name="preventSubmitOnEnter" type="bool" defValue="false" inherited="true">
-      <description>Sets the ability of the editor to prevent form submition on enter key pressed.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github
-        ]]></codeSamples>
+      <description>Gets/Sets if the editor should prevent form submition when enter key is pressed.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igMaskEditor({
+						preventSubmitOnEnter: true
+				});
+
+				//Get
+				var preventSubmitOnEnter = $(".selector").igMaskEditor("option", "preventSubmitOnEnter");
+
+				//Set
+				$(".selector").igMaskEditor("option", "preventSubmitOnEnter", true);
+			 ]]></codeSamples>
     </option>
     <option name="readOnly" type="bool" defValue="false" inherited="true">
-      <description>Gets/Sets the readonly attribute. Does not allow editing. Disables all the buttons and iteracitons applied. On submit the current value is sent into the request.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github 
-        ]]></codeSamples>
+      <description>Gets/Sets the readonly attribute for the input. If set to true the input is readonly, and all buttons and interactions are disabled. On submitting the form the editor belongs to, the value is submitted.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igMaskEditor({
+					readOnly : true
+				});
+
+				//Get
+				var readOnly = $(".selector").igMaskEditor("option", "readOnly");
+
+				//Set
+				$(".selector").igMaskEditor("option", "readOnly", true);
+			 ]]></codeSamples>
     </option>
     <option name="regional" type="object" defValue="null">
-      <description>Sets gets custom regional settings for editor. If it is string, then $.ig.regional[stringValue] is assumed.</description>
+      <description>Gets custom regional settings for editor. If it is string, then $.ig.regional[stringValue] is assumed.</description>
       <codeSamples><![CDATA[ 
-        //Moved to Github
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igMaskEditor({
+					regional: "en-US"
+				});
+
+				//Get
+				var region = $(".selector").igMaskEditor("option", "regional");
+				 ]]></codeSamples>
     </option>
     <option name="revertIfNotValid" type="bool" defValue="true" inherited="true">
-      <description>Sets the editor to revert value to previous value in case of not valid value on blur, or enter key. If set to false clear is called.</description>
-      <codeSamples>
-				<![CDATA[ 
- 						//Moved to Github 
-        ]]></codeSamples>
+      <description>Gets/Sets if the editor should revert it's value to the previously valid value in case the value on blur, or enter key is not valid. If the opiton is set to false, editor calls clear functionality.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igMaskEditor({
+					preventSubmitOnEnter : false
+				});
+
+				//Get
+				var preventSubmitOnEnter = $(".selector").igMaskEditor("option", "preventSubmitOnEnter");
+
+				//Set
+				$(".selector").igMaskEditor("option", "preventSubmitOnEnter", false);
+			 ]]></codeSamples>
     </option>
     <option name="selectionOnFocus" type="enumeration" defValue="selectAll" inherited="true">
       <choices>
@@ -229,116 +353,152 @@
           <description>Setting this option will move the cursor at the end the text into the editor when the edit mode gets enetered.</description>
         </choice>
         <choice name="browserDefault" type="string">
-          <description>Setting this option won't do any extra logic, but proceed with browser default behavior.</description>
+          <description>Setting this option won't do any extra logic, but proceed with the browser default behavior.</description>
         </choice>
       </choices>
-      <description>Set the action when the editor gets focused. The default value is selectAll.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-      ]]></codeSamples>
-    </option>
-    <option name="spinWrapAround" type="bool" defValue="false" inherited="true">
-      <description>Gets/Sets ability to automatically change the hoverd item into the opened dropdown list to its oposide side. When last item is reached and the spin down is clicked the first item gets hovered and vice versa.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-        ]]></codeSamples>
+      <description>Gets/Sets the action when the editor gets focused. The default value is selectAll.</description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igMaskEditor({
+						selectionOnFocus: "atStart"
+					});
+					//Get
+					var selectionOnFocus= $(".selector").igMaskEditor("option", "selectionOnFocus");
+					//Set
+					$(".selector").igMaskEditor("option", "selectionOnFocus", "selectAll");
+					 ]]></codeSamples>
     </option>
     <option name="suppressNotifications" type="bool" defValue="false" inherited="true">
-      <description>Disables default notifications for basic validation scenarios built in the editors such as required list selection, value wrapping around or spin limits.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-        ]]></codeSamples>
+      <description>Disables/Enables default notifications for basic validation scenarios built in the editors such as required list selection, value wrapping around or spin limits.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igMaskEditor({
+					suppressNotifications : true
+				});
+
+				//Get
+				var suppressNotifications = $(".selector").igMaskEditor("option", "suppressNotifications");
+
+				//Set
+				$(".selector").igMaskEditor("option", "suppressNotifications", true);
+			 ]]></codeSamples>
     </option>
     <option name="tabIndex" type="number" defValue="null" inherited="true">
-      <description>Gets/Sets value in tabIndex for editor.</description>
+      <description>Gets/Sets tabIndex attribute for the editor input.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igMaskEditor({
-            tabIndex : 3
-        });
+			  //Initialize
+			  $('.selector').igMaskEditor({
+				  tabIndex: 1
+			  });
 
-        //Get
-        var tabIndex = $(".selector").igMaskEditor("option", "tabIndex");
+			  //Get
+			  var tabIndex = $(".selector").igMaskEditor("option", "tabIndex");
 
-        //Set
-        $(".selector").igMaskEditor("option", "tabIndex", 3);
-        ]]></codeSamples>
+			  //Set
+			  $(".selector").igMaskEditor("option", "tabIndex", 1);
+			   ]]></codeSamples>
     </option>
     <option name="textAlign" type="enumeration" defValue="left" inherited="true">
       <choices>
         <choice name="left" type="string">
-          <description>
-          </description>
+          <description>The text into the input gets aligned to the left.</description>
         </choice>
         <choice name="right" type="string">
-          <description>
-          </description>
+          <description>The text into the input gets aligned to the right.</description>
         </choice>
         <choice name="center" type="string">
-          <description>
-          </description>
+          <description>The text into the input gets aligned to the center.</description>
         </choice>
       </choices>
-      <description>Gets/Sets horizontal alignment of text in editor. If that option is not set, then 'right' is used for 'numeric', 'currency' and 'percent' editors and the 'left' is used for all other types of editor.</description>
-      <codeSamples>
-				<![CDATA[ 
-			//Moved to GitHub 
-        ]]></codeSamples>
-    </option>
-    <option name="textMode" type="enumeration" defValue="text">
-      <choices>
-        <choice name="text" type="string">
-          <description>Single line text editor based on INPUT element is created.</description>
-        </choice>
-        <choice name="password" type="string">
-          <description>Editor based on INPUT element with type password is created.</description>
-        </choice>
-        <choice name="multiline" type="string">
-          <description>multiline editor based on TEXTAREA element is created.</description>
-        </choice>
-      </choices>
-      <description>Sets gets text mode of editor such as: single-line text editor, password editor or multiline editor. That option has effect only on initialization. If based element (selector) is TEXTAREA, then it is used as input-field.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github    
-        ]]></codeSamples>
+      <description>Gets/Sets the horizontal alignment of the text in the editor.</description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igMaskEditor({
+						textAlign : "center"
+					});
+					//Get
+					var align = $(".selector").igMaskEditor("option", "textAlign");
+					//Set
+					$(".selector").igMaskEditor("option", "textAlign", "center");
+					 ]]></codeSamples>
     </option>
     <option name="toLower" type="bool" defValue="false" inherited="true">
-      <description>Gets/Sets ability to convert input characters to lower case (true) or keeps characters as they are (false). That option has effect only while keyboard entries and paste.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github 
-        ]]></codeSamples>
+      <description>Gets/Sets the ability to convert the input characters to lower case (true) or keeps the characters as they are (false). The option has effect only while keyboard entries and paste.<![CDATA[<br/>]]>				Note! When the option is set at runtime the editor is not changing the current value.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igMaskEditor({
+					toLower : true
+				});
+
+				//Get
+				var toLower = $(".selector").igMaskEditor("option", "toLower");
+
+				//Set
+				$(".selector").igMaskEditor("option", "toLower", true);
+				 ]]></codeSamples>
     </option>
     <option name="toUpper" type="bool" defValue="false" inherited="true">
-      <description>Gets/Sets ability to convert input characters to upper case (true) or keeps characters as they are (false). That option has effect only while keyboard entries and paste.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github 
-        ]]></codeSamples>
+      <description>Gets/Sets the ability to convert the input characters to upper case (true) or keeps the characters as they are (false). The option has effect only while keyboard entries and paste.<![CDATA[<br/>]]>				Note! When the option is set at runtime the editor is not changing the current value.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igMaskEditor({
+					toUpper : true
+				});
+
+				//Get
+				var toUpper = $(".selector").igMaskEditor("option", "toUpper");
+
+				//Set
+				$(".selector").igMaskEditor("option", "toUpper", true);
+				 ]]></codeSamples>
     </option>
     <option name="unfilledCharsPrompt" type="string" defValue="_">
       <description>Gets character which is used as prompt in edit mode for available entry position.</description>
       <codeSamples><![CDATA[ 
-        //Moved to Github
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igMaskEditor({
+					unfilledCharsPrompt : "*"
+				});
+
+				//Get
+				var prompt = $(".selector").igMaskEditor("option", "unfilledCharsPrompt");
+				 ]]></codeSamples>
     </option>
     <option name="validatorOptions" type="object" defValue="null" inherited="true">
-      <description>Gets/Sets options supported by the igValidator widget.<![CDATA[<br/>]]>				Note: Validation rules of igValidator, such as min and max value/length are applied separately triggering errors,<![CDATA[<br/>]]>				while similar options of the editor work to prevent wrong values from being entered.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github 
-        ]]></codeSamples>
+      <description>Gets/Sets options supported by the <![CDATA[<a href="ui.igvalidator#options" target="_blank">igValidator</a>]]> widget.<![CDATA[<br/>]]>				Note: Validation rules of <![CDATA[<a href="ui.igvalidator#options" target="_blank">igValidator</a>]]>, such as min and max value/length are applied separately triggering errors,<![CDATA[<br/>]]>				while the corresponding options of the editor prevent values violating the defined rules from being entered.</description>
+      <codeSamples><![CDATA[ 
+					//Initialize
+					$(".selector").igMaskEditor({
+						validatorOptions : {
+						   successMessage: "Success",
+									 required: true,
+									 onchange: true,
+						   notificationOptions: { mode: "popover" }
+						}
+					});
+
+					//Get
+					var validateOptions = $(".selector").igMaskEditor("option", "validatorOptions");
+
+					//Set
+					$(".selector").igMaskEditor("option", "validatorOptions", {onblur: true, onchange: true});
+				 ]]></codeSamples>
     </option>
-    <option name="value" type="object" defValue="null" inherited="true">
+    <option name="value" type="object" defValue="null">
       <description>Gets/Sets value in editor. The effect of setting/getting that option depends on type of editor and on dataMode options for every type of editor.</description>
-      <codeSamples>
-				<![CDATA[ 
-					//Moved to GitHub     
-        ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+			//Initialize
+			$(".selector").igMaskEditor({
+				value : "0415565685"
+			});
+
+			//Get
+			var value = $(".selector").igMaskEditor("option", "value");
+
+			//Set
+			$(".selector").igMaskEditor("option", "value", "0415565685");
+
+			 ]]></codeSamples>
     </option>
     <option name="width" type="enumeration" defValue="null" inherited="true">
       <choices>
@@ -352,323 +512,244 @@
           <description>will stretch to fit data, if no other widths are defined.</description>
         </choice>
       </choices>
-      <description>Gets/Sets how the width of the control can be set.</description>
-      <codeSamples>
-				<![CDATA[ 
-					//Moved to Github  
-        ]]></codeSamples>
+      <description>Gets/Sets the width of the control.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igMaskEditor({
+					width : 200
+				});
+				//Get
+				var width = $(".selector").igMaskEditor("option", "width");
+				//Set
+				$(".selector").igMaskEditor("option", "width", 200);
+				 ]]></codeSamples>
     </option>
   </options>
   <events>
     <event name="blur" cancel="false" inherited="true">
-      <description>Event which is raised when input field of editor loses focus.<![CDATA[<br/>]]>				Function takes argument evt.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.</description>
-      <codeSamples><![CDATA[
-          $(document).delegate(".selector", "igmaskeditorblur", function (evt) {
+      <description>Event which is raised when input field of editor loses focus.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igmaskeditorblur", function (evt, ui) {
+					...
+				});
 
-              //return browser event
-              evt.originalEvent;
-          });
-
-          //Initialize
-          $(".selector").igMaskEditor({
-              blur: function (evt) {
-              ...
-              }
-          });
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igMaskEditor({
+					blur: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="focus" cancel="false" inherited="true">
-      <description>Event which is raised when input field of editor gets focus.<![CDATA[<br/>]]>				Function takes argument evt.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.</description>
-      <codeSamples><![CDATA[
-             $(document).delegate(".selector", "igmaskeditorfocus", function (evt) {
-                  
-                //return browser event
-                evt.originalEvent;
-            });
-            
-            //Initialize
-            $(".selector").igMaskEditor({
-                focus: function (evt) {
-                ...
-                }
-            });
-          ]]></codeSamples>
+      <description>Event which is raised when input field of editor gets focus.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igmaskeditorfocus", function (evt, ui) {
+					...
+				});
+
+				//Initialize
+				$(".selector").igMaskEditor({
+					focus: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="keydown" cancel="true" inherited="true">
       <description>Event which is raised on keydown event.<![CDATA[<br/>]]>				Return false in order to cancel key action.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.key to obtain value of keyCode.</description>
-      <codeSamples><![CDATA[
-      $(document).delegate(".selector", "igmaskeditorkeydown", function (evt, ui) {
-          //return browser event
-          evt.originalEvent;
-          //use to obtain reference to igEditor 
-          ui.owner; 
-          //use to obtain value of keyCode
-          ui.key;
-      });
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igmaskeditorkeydown", function (evt, ui) {
+					...
+				});
 
-      //Initialize
-      $(".selector").igMaskEditor({
-          keydown: function (evt, ui) {
-          ...
-          }
-      });
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igMaskEditor({
+					keydown: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="keypress" cancel="true" inherited="true">
-      <description>Event which is raised on keypress event.<![CDATA[<br/>]]>				Return false in order to cancel key action.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.key to obtain value of keyCode.<![CDATA[<br/>]]>				Set ui.key to another character which will replace original entry.</description>
-      <codeSamples><![CDATA[
-        $(document).delegate(".selector", "igmaskeditorkeypress", function (evt, ui) {
-            //return browser event
-            evt.originalEvent;
-            //use to obtain reference to igEditor 
-            ui.owner;
-            //use to obtain value of keyCode
-            ui.key;
-            //set the ui.key to "A" -a cahracter which will replace the original entry
-            ui.key = 65;
-        });
+      <description>Event which is raised on keypress event.<![CDATA[<br/>]]>				Return false in order to cancel key action.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.key to obtain value of keyCode.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igmaskeditorkeypress", function (evt, ui) {
+					...
+				});
 
-        //Initialize
-        $(".selector").igMaskEditor({
-            keypress: function (evt, ui) {
-            ...
-            }
-        });       
-        ]]></codeSamples>
+				//Initialize
+				$(".selector").igMaskEditor({
+					keypress: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="keyup" cancel="false" inherited="true">
       <description>Event which is raised on keyup event.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.key to obtain value of keyCode.</description>
-      <codeSamples><![CDATA[
-        $(document).delegate(".selector", "igmaskeditorkeyup", function (evt, ui) {
-            //return browser event
-            evt.originalEvent;
-            
-            //use to obtain reference to igEditor 
-            ui.owner;
-            //use to obtain value of keyCode
-            ui.key;
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igmaskeditorkeyup", function (evt, ui) {
+					...
+				});
 
-        });
-
-        //Initialize
-        $(".selector").igMaskEditor({
-            keyup: function (evt, ui) {
-            ...
-            }
-        });
-        ]]></codeSamples>
+				//Initialize
+				$(".selector").igMaskEditor({
+					keyup: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="mousedown" cancel="false" inherited="true">
-      <description>Event which is raised on mousedown at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.elementType to obtain type of html element under mouse, such as field, button, spinUpper, spinLower or item#.<![CDATA[<br/>]]>				Use ui.id and ui.elementType to obtain flag which represents html element under mouse.</description>
-      <codeSamples><![CDATA[
-        $(document).delegate(".selector", "igmaskeditormousedown", function (evt, ui) {
-            //return browser event
-            evt.originalEvent;
+      <description>Event which is raised on mousedown event.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igmaskeditormousedown", function (evt, ui) {
+					...
+				});
 
-            //obtains type of html element under mouse, such as field, button, spinUpper, spinLower or item#.
-            ui.elementType;
-
-            //obtains id of html element under mouse, such as field, button, spinUpper, spinLower or item#.
-            ui.id;
-
-        });
-
-        //Initialize
-        $(".selector").igMaskEditor({
-            mousedown: function (evt, ui) {
-            ...
-            }
-        });
-        ]]></codeSamples>
+				//Initialize
+				$(".selector").igMaskEditor({
+					mousedown: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="mousemove" cancel="false" inherited="true">
-      <description>Event which is raised on mousemove at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.elementType to obtain type of html element under mouse, such as field, button, spinUpper, spinLower or item#.<![CDATA[<br/>]]>				Use ui.id and ui.elementType to obtain flag which represents html element under mouse.</description>
-      <codeSamples><![CDATA[
-        $(document).delegate(".selector", "igmaskeditormousemove", function (evt, ui) {
-            //return browser event
-            evt.originalEvent;
+      <description>Event which is raised on mousemove at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igmaskeditormousemove", function (evt, ui) {
+					...
+				});
 
-            //obtains type of html element under mouse, such as field, button, spinUpper, spinLower or item#.
-            ui.elementType;
-
-            //obtains id of html element under mouse, such as field, button, spinUpper, spinLower or item#.
-            ui.id;
-
-        });
-
-        //Initialize
-        $(".selector").igMaskEditor({
-            mousemove: function (evt, ui) {
-            ...
-            }
-        });
-        ]]></codeSamples>
+				//Initialize
+				$(".selector").igMaskEditor({
+					mousemove: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="mouseout" cancel="false" inherited="true">
-      <description>Event which is raised on mouseleave at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.elementType to obtain type of html element under mouse, such as field, button, spinUpper, spinLower or item#.<![CDATA[<br/>]]>				Use ui.id and ui.elementType to obtain flag which represents html element under mouse.</description>
-      <codeSamples><![CDATA[
-        $(document).delegate(".selector", "igmaskeditormouseout", function (evt, ui) {
-            //return browser event
-            evt.originalEvent;
+      <description>Event which is raised on mouseleave at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igmaskeditormouseout", function (evt, ui) {
+					...
+				});
 
-            //obtains type of html element under mouse, such as field, button, spinUpper, spinLower or item#.
-            ui.elementType;
-
-            //obtains id of html element under mouse, such as field, button, spinUpper, spinLower or item#.
-            ui.id;
-        });
-
-        //Initialize
-        $(".selector").igMaskEditor({
-            mouseout: function (evt, ui) {
-            ...
-            }
-        });
-        ]]></codeSamples>
+				//Initialize
+				$(".selector").igMaskEditor({
+					mouseout: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="mouseover" cancel="false" inherited="true">
-      <description>Event which is raised on mouseover at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.elementType to obtain type of html element under mouse, such as field, button, spinUpper, spinLower or item#.<![CDATA[<br/>]]>				Use ui.id and ui.elementType to obtain flag which represents html element under mouse.</description>
-      <codeSamples><![CDATA[
-      $(document).delegate(".selector", "igmaskeditormouseover", function (evt, ui) {
-          //return browser event
-          evt.originalEvent;
-          
-          //obtains type of html element under mouse, such as field, button, spinUpper, spinLower or item#.
-          ui.elementType;
+      <description>Event which is raised on mouseover at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igmaskeditormouseover", function (evt, ui) {
+					...
+				});
 
-          //obtains id of html element under mouse, such as field, button, spinUpper, spinLower or item#.
-          ui.id;
-      });
-
-      //Initialize
-      $(".selector").igMaskEditor({
-          mouseover: function (evt, ui) {
-          ...
-          }
-      });
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igMaskEditor({
+					mouseover: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="mouseup" cancel="false" inherited="true">
-      <description>Event which is raised on mouseup at any part of editor including drop-down list.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.elementType to obtain type of html element under mouse, such as field, button, spinUpper, spinLower or item#.<![CDATA[<br/>]]>				Use ui.id and ui.elementType to obtain flag which represents html element under mouse.</description>
-      <codeSamples><![CDATA[
-      $(document).delegate(".selector", "igmaskeditormouseup", function (evt, ui) {
-          //return browser event
-          evt.originalEvent;
+      <description>Event which is raised on mouseup event.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.element to obtain a reference to the event target.<![CDATA[<br/>]]>				Use ui.editorInput to get a reference to the editor field.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igmaskeditormouseup", function (evt, ui) {
+					...
+				});
 
-
-          //obtains type of html element under mouse, such as field, button, spinUpper, spinLower or item#.
-          ui.elementType;
-
-          //obtains id of html element under mouse, such as field, button, spinUpper, spinLower or item#.
-          ui.id;
-
-      });
-
-      //Initialize
-      $(".selector").igMaskEditor({
-          mouseup: function (evt, ui) {
-          ...
-          }
-      });
-        ]]></codeSamples>
+				//Initialize
+				$(".selector").igMaskEditor({
+					mouseup: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="rendered" cancel="false" inherited="true">
       <description>Event which is raised after rendering of the editor completes.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the editor performing rendering.<![CDATA[<br/>]]>				Use ui.element to get a reference to the editor element.</description>
-      <codeSamples><![CDATA[
-        $(document).delegate(".selector", "igmaskeditorrendered", function (evt, ui) {
-          
-        });
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igmaskeditorrendered", function (evt, ui) {
+					...
+				});
 
-        //Initialize
-        $(".selector").igMaskEditor({
-            rendered: function () {
-            ...
-            }
-        });
-        ]]></codeSamples>
+				//Initialize
+				$(".selector").igMaskEditor({
+					rendered: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="rendering" cancel="false" inherited="true">
       <description>Event which is raised before rendering of the editor completes.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the editor performing rendering.<![CDATA[<br/>]]>				Use ui.element to get a reference to the editor element.</description>
-      <codeSamples><![CDATA[
-        $(document).delegate(".selector", "igmaskeditorrendering", function (evt, ui) {
-          
-        });
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igmaskeditorrendering", function (evt, ui) {
+					...
+				});
 
-        //Initialize
-        $(".selector").igMaskEditor({
-            rendering: function () {
-            ...
-            }
-        });
-        ]]></codeSamples>
+				//Initialize
+				$(".selector").igMaskEditor({
+					rendering: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="textChanged" cancel="false" inherited="true">
-      <description>Event which is raised after text in editor was changed. It can be raised when keyUp event occurs,<![CDATA[<br/>]]>				or when the clear button is clicked or when an item from a list is selected.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.text to obtain new text<![CDATA[<br/>]]>				Use ui.oldText to obtain the old text.</description>
-      <codeSamples><![CDATA[
-        $(document).delegate(".selector", "igmaskeditortextChanged", function (evt, ui) {
-          
-          //Use to obtain reference to igEditor
-          ui.owner;
-				  //Use to obtain new text
-          ui.text;
-				  //Use to obtain the old text
-          ui.oldTеxt;
-        });
+      <description>Event which is raised after text in the editor was changed. It can be raised when keyUp event occurs,<![CDATA[<br/>]]>				when the clear button is clicked or when an item from a list is selected.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.text to obtain new text<![CDATA[<br/>]]>				Use ui.oldText to obtain the old text.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igmaskeditortextchanged", function (evt, ui) {
+					...
+				});
 
-        //Initialize
-        $(".selector").igMaskEditor({
-            textChanged: function (evt, ui) {
-            ...
-            }
-        });
-        ]]></codeSamples>
+				//Initialize
+				$(".selector").igMaskEditor({
+					textChanged: function (evt, ui) {
+					...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="valueChanged" cancel="false" inherited="true">
-      <description>Event which is raised after value in editor was changed. It can be raised on lost focus or on spin events.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.newValue to obtain the new value.<![CDATA[<br/>]]>				Use ui.originalValue to obtain the original value.<![CDATA[<br/>]]>				Use ui.editorInput to obtain reference to the editor input.</description>
-      <codeSamples><![CDATA[
-        $(document).delegate(".selector", "igmaskeditorvaluechanged", function (evt, ui) {
-          
-          //Use to obtain reference to igEditor
-          ui.owner;
-						//Use to obtain new value
-						ui.newValue;
-						//Use to obtain the value coming from the native event arguments
-						ui.originalValue;
-						//Use to obtain reference to editor input
-						ui.editorInput
-        });
+      <description>Event which is raised after the editor value is changed. It can be raised after loosing focus or on spin events.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.newValue to obtain the new value.<![CDATA[<br/>]]>				Use ui.originalValue to obtain the original value.<![CDATA[<br/>]]>				Use ui.editorInput to obtain reference to the editor input.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igmaskeditorvaluechanged", function (evt, ui) {
+					...
+				});
 
-        //Initialize
-        $(".selector").igMaskEditor({
-            valueChanged: function (evt, ui) {
-            ...
-            }
-        });
-        ]]></codeSamples>
+				//Initialize
+				$(".selector").igMaskEditor({
+					valueChanged: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
     </event>
     <event name="valueChanging" cancel="true" inherited="true">
-      <description>Event which is raised before value in editor was changed.<![CDATA[<br/>]]>				Return false in order to cancel change.<![CDATA[<br/>]]>				It can be raised on lost focus or on spin events.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.newValue to obtain the new value.<![CDATA[<br/>]]>				Use ui.oldValue to obtain the old value.<![CDATA[<br/>]]>				Use ui.editorInput to obtain reference to the editor input.</description>
-      <codeSamples><![CDATA[
-        $(document).delegate(".selector", "igmaskeditorvaluechanging", function (evt, ui) {
-          
-          //Use to obtain reference to igEditor
-          ui.owner;
-						//Use to obtain new value
-						ui.newValue;
-						//Use to obtain old value
-						ui.oldValue;
-						//Use to obtain reference to editor input
-						ui.editorInput
- 
-        });
+      <description>Event which is raised before the editor value is changed.<![CDATA[<br/>]]>				Return false in order to cancel change.<![CDATA[<br/>]]>				It can be raised after loosing focus or on spin events.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igEditor.<![CDATA[<br/>]]>				Use ui.newValue to obtain the new value.<![CDATA[<br/>]]>				Use ui.oldValue to obtain the old value.<![CDATA[<br/>]]>				Use ui.editorInput to obtain reference to the editor input.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").on("igmaskeditorvaluechanging", function (evt, ui) {
+					...
+				});
 
-        //Initialize
-        $(".selector").igMaskEditor({
-            valueChanging: function (evt, ui) {
-            ...
-            }
-        });
-        ]]></codeSamples>
+				//Initialize
+				$(".selector").igMaskEditor({
+					valueChanging: function (evt, ui) {
+						...
+					}
+				});
+				 ]]></codeSamples>
     </event>
   </events>
   <classes>
@@ -698,148 +779,139 @@
   </classes>
   <methods>
     <method name="clearButton" inherited="true">
-      <description>Returns a reference to the clear button UI element of the editor.<![CDATA[<br/>]]>returnType="$" Returns reference to jquery object.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-      ]]></codeSamples>
+      <description>Returns a reference to the clear button UI element of the editor.</description>
+      <codeSamples><![CDATA[ 
+			var button =  $(".selector").igMaskEditor("clearButton");
+			 ]]></codeSamples>
+      <returns returnType="jquery">				Returns a reference to the jquery object.</returns>
     </method>
     <method name="destroy" inherited="true">
-      <description>Destructor of the widget.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-      ]]></codeSamples>
+      <description>Destroys the widget.</description>
+      <codeSamples><![CDATA[ 
+					$(".selector").igMaskEditor("destroy");
+				 ]]></codeSamples>
     </method>
     <method name="displayValue" inherited="true">
-      <description>Gets visible text in the editor.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-      ]]></codeSamples>
+      <description>Gets the visible text in the editor.</description>
+      <codeSamples><![CDATA[  $(".selector").igMaskEditor("displayValue");  ]]></codeSamples>
       <returns returnType="string">				Visible text of the editor.</returns>
     </method>
     <method name="editorContainer" inherited="true">
-      <description>Gets reference to jquery object which is used as top/outer element of igEditor.<![CDATA[<br/>]]>returnType="$" The container editor element.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-      ]]></codeSamples>
+      <description>Gets a reference to the jQuery element that wraps the editor.</description>
+      <codeSamples><![CDATA[ 
+			$(".selector").igMaskEditor("editorContainer");
+			 ]]></codeSamples>
+      <returns returnType="jquery">			The container editor element.</returns>
     </method>
     <method name="field" inherited="true">
-      <description>Gets the visual editor element.<![CDATA[<br/>]]>returnType="$" The visual editor element.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-      ]]></codeSamples>
+      <description>Gets the input element of the editor.</description>
+      <codeSamples><![CDATA[ 
+			$(".selector").igMaskEditor("field");
+			 ]]></codeSamples>
+      <returns returnType="jquery">			The visual editor element.</returns>
     </method>
     <method name="getSelectedText" inherited="true">
-      <description>Gets selected text in editor.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-      ]]></codeSamples>
+      <description>Gets the selected text in the editor.</description>
+      <codeSamples><![CDATA[ 
+			var text =  (".selector").igMaskEditor("getSelectedText");
+			 ]]></codeSamples>
       <returns returnType="string">				Selected text in editor.</returns>
     </method>
     <method name="getSelectionEnd" inherited="true">
-      <description>Gets end index of the selected text in editor.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github
-      ]]></codeSamples>
-      <returns returnType="number">				End index of the selected text in editor.</returns>
+      <description>Gets the end index of the selected text in the editor.</description>
+      <codeSamples><![CDATA[ 
+			var intex = $(".selector").igMaskEditor("getSelectionEnd");
+			 ]]></codeSamples>
+      <returns returnType="number">				End index of the selected text in the editor.</returns>
     </method>
     <method name="getSelectionStart" inherited="true">
-      <description>Gets start index of the selected text in editor.</description>
+      <description>Gets the start index of the selected text in the editor.</description>
       <codeSamples><![CDATA[ 
-        $(".selector").igMaskEditor("getSelectionStart");
-      ]]></codeSamples>
-      <returns returnType="number">				Start index of the selected text in editor.</returns>
+			var intex = $(".selector").igMaskEditor("getSelectionStart");
+			 ]]></codeSamples>
+      <returns returnType="number">				Start index of the selected text in the editor.</returns>
     </method>
     <method name="hasFocus" inherited="true">
-      <description>Checks if editor has focus.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-      ]]></codeSamples>
+      <description>Gets whether the editor has focus.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igMaskEditor("hasFocus");
+			 ]]></codeSamples>
       <returns returnType="bool">				Returns if the editor is focused or not.</returns>
     </method>
     <method name="hide" inherited="true">
-      <description>Hides editor.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github
-      ]]></codeSamples>
+      <description>Hides the editor.</description>
+      <codeSamples><![CDATA[ 
+			$(".selector").igMaskEditor("hide");
+			 ]]></codeSamples>
     </method>
     <method name="inputName" inherited="true">
       <description>Gets/Sets name attribute applied to the editor element.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-      ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				$(".selector").igMaskEditor("inputName", "checkbox");
+				 ]]></codeSamples>
       <param name="newValue" type="string" optional="true">				The new input name.</param>
       <returns returnType="string">				Current input name.</returns>
     </method>
     <method name="insert" inherited="true">
-      <description>Paste text at location of caret. Note: method raises the "valueChanged" event.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github
-      ]]></codeSamples>
+      <description>Inserts the text at the location of the caret or over the current selection. If the editor is focused the method will insert the text over the current selection. If the editor is not focused the method will set the text as value of the editor.<![CDATA[<br/>]]>				Note: The method raises <![CDATA[<a href="ui.igtexteditor#events:textChanged" target="_blank">textChanged</a>]]> event.</description>
+      <codeSamples><![CDATA[ 
+				$('.selector').igMaskEditor({
+					blur: function (evt, ui) {
+						// insert 0 as the user leaves the field
+						ui.owner.insert("0");
+					}
+				});
+				$(".selector").igMaskEditor("insert", "20");
+				 ]]></codeSamples>
       <param name="string" type="string" optional="false">				The string to be inserted.</param>
     </method>
     <method name="isValid">
-      <description>Checks if value in editor is valid. Note: This function will not trigger automatic notifications.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github
-      ]]></codeSamples>
+      <description>Checks if the value in the editor is valid. Note: This function will not trigger automatic notifications.</description>
+      <codeSamples><![CDATA[ 
+				var isValid = $(".selector").igMaskEditor("isValid");
+			 ]]></codeSamples>
       <returns returnType="bool">			Whether editor value is valid or not.</returns>
     </method>
     <method name="select" inherited="true">
-      <description>Selects text in editor. If parameters are equal, then than method sets location of caret. That method has effect only when editor has focus.</description>
+      <description>Selects the text between start and end indices in the editor. If the parameters are equal, then the method sets location of caret. The method has effect only when the editor has focus.</description>
       <codeSamples><![CDATA[ 
-        $(".selector").igMaskEditor("select", 2, 4);
-      ]]></codeSamples>
+				$(".selector").igMaskEditor("select", 2, 4);
+			 ]]></codeSamples>
       <param name="start" type="number" optional="false">				Start of the selection.</param>
       <param name="end" type="number" optional="false">				End of the selection.</param>
     </method>
     <method name="setFocus" inherited="true">
-      <description>Set focus to editor with delay.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-      ]]></codeSamples>
+      <description>Sets focus to the editor after the specified delay.</description>
+      <codeSamples><![CDATA[ 
+				$(".selector").igMaskEditor("setFocus", 200);
+				 ]]></codeSamples>
       <param name="delay" type="number" optional="true">				The delay before focusing the editor.</param>
     </method>
     <method name="show" inherited="true">
-      <description>Shows editor.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github  
-      ]]></codeSamples>
+      <description>Shows the editor.</description>
+      <codeSamples><![CDATA[ 
+			$(".selector").igMaskEditor(("show");
+			 ]]></codeSamples>
     </method>
     <method name="validate" inherited="true">
-      <description>Triggers validation of editor and show potential warning message. If validatorOptions are set will also call validate on the igValidator.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github
-      ]]></codeSamples>
+      <description>Triggers validation for the editor. If validatorOptions are set will also call validate on the <![CDATA[<a href="ui.igvalidator" target="_blank">igValidator</a>]]>.</description>
+      <codeSamples><![CDATA[ 
+				var valid = $(".selector").igMaskEditor("validate");
+				 ]]></codeSamples>
       <returns returnType="bool">				Whether editor value is valid or not.</returns>
     </method>
     <method name="validator" inherited="true">
-      <description>Gets reference to igValidator used by the editor.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Moved to Github
-      ]]></codeSamples>
-      <returns returnType="object">				Returns reference to igValidator or null.</returns>
+      <description>Gets a reference to <![CDATA[<a href="ui.igvalidator" target="_blank">igValidator</a>]]> used by the editor.</description>
+      <codeSamples><![CDATA[ 
+					var validator = $(".selector").igMaskEditor("validator");
+				 ]]></codeSamples>
+      <returns returnType="object">				Returns reference to <![CDATA[<a href="ui.igvalidator" target="_blank">igValidator</a>]]> or null.</returns>
     </method>
     <method name="value">
       <description>Gets/Sets mask editor value.</description>
       <codeSamples><![CDATA[ 
-        //Moved to Github
-      ]]></codeSamples>
+				$(".selector").igMaskEditor("value", "New Text");
+				 ]]></codeSamples>
       <param name="newValue" type="string" optional="true">				New mask editor value.</param>
       <returns returnType="string">				Current mask editor value.</returns>
     </method>

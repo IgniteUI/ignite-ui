@@ -104,7 +104,7 @@
     </relatedTopics>
   </overview>
   <dependencies>
-    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>jquery-1.9.1.js</dependency>
     <dependency>infragistics.util.js</dependency>
   </dependencies>
   <options>
@@ -269,7 +269,7 @@
       <param name="filterItem" type="object" optional="false">An object of type $.ig.Hierarchy which is the hierarchy to add.</param>
     </method>
     <method name="addFilterMember">
-      <description>Adds a member to list of filter members that will be present in result.<![CDATA[<br/>]]>If a member of given hierarchy is added to this filter list then only those members which are present in this filter list will be present for that hierarchy in the result.</description>
+      <description>Adds a member to list of filter members that will be present in result. <![CDATA[<br/>]]>            If a member of given hierarchy is added to this filter list then only those members which are present in this filter list will be present for that hierarchy in the result.</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <param name="hierarchyUniqueName" type="string" optional="false">The unique name of the hierarchy this member belongs to.</param>
       <param name="memberUniqueName" type="string" optional="false">The unique name of the member to be added.</param>
@@ -289,7 +289,7 @@
       <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
     <method name="collapseTupleMember">
-      <description>Sets a tuple member to be collapsed next time the update() method is called.<![CDATA[<br/>]]>Calling this method on an already collapsed member does nothing.</description>
+      <description>Sets a tuple member to be collapsed next time the update() method is called.<![CDATA[<br/>]]>            Calling this method on an already collapsed member does nothing.</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <param name="axisName" type="string" optional="false">The name of the axis for the tuple.</param>
       <param name="tupleIndex" type="number" optional="false">The index of the tuple in the axis.</param>
@@ -311,7 +311,7 @@
       <returns returnType="array">A array of $.ig.Cube objects.</returns>
     </method>
     <method name="expandTupleMember">
-      <description>Sets a tuple member to be expanded next time the update() method is called.<![CDATA[<br/>]]>Calling this method on an already expanded member does nothing.</description>
+      <description>Sets a tuple member to be expanded next time the update() method is called.<![CDATA[<br/>]]>            Calling this method on an already expanded member does nothing.</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <param name="axisName" type="string" optional="false">The name of the axis for the tuple.</param>
       <param name="tupleIndex" type="number" optional="false">The index of the tuple in the axis.</param>
@@ -387,7 +387,7 @@
       <param name="memberUniqueName" type="string" optional="false">The unique name of the member whose active filter members are returned.</param>
     </method>
     <method name="initialize">
-      <description>Initializes the data source and returns a promise that will be resolved once the data source is initialized.<![CDATA[<br/>]]>The promise's result will be the metadata tree for the catalog/cube/measureGroup specified in the settings or null if the settings do not provide a valid cube initialization data.<![CDATA[<br/>]]>The data source is not functional until it has been initialized and all other methods other than initialize() will throw an error if isInitialized() returns false.</description>
+      <description>Initializes the data source and returns a promise that will be resolved once the data source is initialized. <![CDATA[<br/>]]>            The promise's result will be the metadata tree for the catalog/cube/measureGroup specified in the settings or null if the settings do not provide a valid cube initialization data. <![CDATA[<br/>]]>            The data source is not functional until it has been initialized and all other methods other than initialize() will throw an error if isInitialized() returns false.</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
     <method name="isInitialized">

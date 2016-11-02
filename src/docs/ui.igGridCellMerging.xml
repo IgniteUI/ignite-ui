@@ -100,7 +100,7 @@
     </relatedTopics>
   </overview>
   <dependencies>
-    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>jquery-1.9.1.js</dependency>
     <dependency>jquery.ui.core.js</dependency>
     <dependency>jquery.ui.widget.js</dependency>
     <dependency>infragistics.ui.grid.framework.js</dependency>
@@ -124,105 +124,104 @@
       </choices>
       <description>controls the initial state.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "CellMerging",
-                    initialState: "merged"
-                }
-            ]
-        });
-        
-        //Get
-        var state = $(".selector").igGridCellMerging("option", "initialState");
-      ]]></codeSamples>
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "CellMerging",
+							initialState: "merged"
+						}
+					]
+				});
+				//Get
+				var state = $(".selector").igGridCellMerging("option", "initialState");
+			 ]]></codeSamples>
     </option>
   </options>
   <events>
     <event name="cellsMerged" cancel="false">
       <description>Use ui.row to get reference to the row the merged group starts in.<![CDATA[<br/>]]>			Use ui.rowIndex to get the index of the row the merged group starts in.<![CDATA[<br/>]]>			Use ui.rowKey to get the key of the row the merged group starts in.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridCellMerging.<![CDATA[<br/>]]>			Use ui.grid to get reference to the igGrid the igGridCellMerging are initialized for.<![CDATA[<br/>]]>			Use ui.value to get the cells value which is repeated and caused the merged group to be created.<![CDATA[<br/>]]>			Use ui.count to get the total count of cells that were merged.</description>
       <codeSamples><![CDATA[ 
-        //Bind after initialization
-        $(document).delegate(".selector", "iggridcellmergingcellsmerged", function (evt, ui) { 
-            //return the triggered event
-            evt;
-            
-            // Get reference to the row the merged group starts in.
-            ui.row;
-            
-            // Get the index of the row the merged group starts in.
-            ui.rowIndex;
-            
-            // Get the key of the row the merged group starts in.
-            ui.rowKey;
-            
-            // Get reference to igGridCellMerging widget.
-            ui.owner;
-            
-            // Get reference to the igGrid the igGridCellMerging are initialized for.
-            ui.grid;
-            
-            // Get the cells value which is repeated and caused the merged group to be created.
-            ui.value;
-            
-            // Get the total count of cells that were merged.
-            ui.count;
-        
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "CellMerging",
-                    cellsMerged: function(evt, ui){ ... }
-                }
-            ]
-        });
-      ]]></codeSamples>
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridcellmergingcellsmerged", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// Get reference to the row the merged group starts in.
+					ui.row;
+
+					// Get the index of the row the merged group starts in.
+					ui.rowIndex;
+
+					// Get the key of the row the merged group starts in.
+					ui.rowKey;
+
+					// Get reference to igGridCellMerging widget.
+					ui.owner;
+
+					// Get reference to the igGrid the igGridCellMerging are initialized for.
+					ui.grid;
+
+					// Get the cells value which is repeated and caused the merged group to be created.
+					ui.value;
+
+					// Get the total count of cells that were merged.
+					ui.count;
+
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "CellMerging",
+							cellsMerged: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
     <event name="cellsMerging" cancel="true">
       <description>Event fired before a new merged cells group is created.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.row to get reference to the row the merged group starts in.<![CDATA[<br/>]]>			Use ui.rowIndex to get the index of the row the merged group starts in.<![CDATA[<br/>]]>			Use ui.rowKey to get the key of the row the merged group starts in.<![CDATA[<br/>]]>			Use ui.owner to get reference to igGridCellMerging.<![CDATA[<br/>]]>			Use ui.grid to get reference to the igGrid the igGridCellMerging are initialized for.<![CDATA[<br/>]]>			Use ui.value to get the cells value which is repeated and caused the merged group to be created.</description>
       <codeSamples><![CDATA[ 
-        //Bind after initialization
-        $(document).delegate(".selector", "iggridcellmergingcellsmerging", function (evt, ui) { 
-            //return the triggered event
-            evt;
-            
-            // Get reference to the row the merged group starts in.
-            ui.row;
-            
-            // Get the index of the row the merged group starts in.
-            ui.rowIndex;
-            
-            // Get the key of the row the merged group starts in.
-            ui.rowKey;
-            
-            // Get reference to igGridCellMerging widget.
-            ui.owner;
-            
-            // Get reference to the igGrid the igGridCellMerging are initialized for.
-            ui.grid;
-            
-            // Get the cells value which is repeated and caused the merged group to be created.
-            ui.value;
-            
-            // Get the total count of cells that were merged.
-            ui.count;
-        
-        });
-        
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "CellMerging",
-                    cellsMerging: function(evt, ui){ ... }
-                }
-            ]
-        });
-      ]]></codeSamples>
+				//Bind after initialization
+				$(document).delegate(".selector", "iggridcellmergingcellsmerging", function (evt, ui) {
+					//return the triggered event
+					evt;
+
+					// Get reference to the row the merged group starts in.
+					ui.row;
+
+					// Get the index of the row the merged group starts in.
+					ui.rowIndex;
+
+					// Get the key of the row the merged group starts in.
+					ui.rowKey;
+
+					// Get reference to igGridCellMerging widget.
+					ui.owner;
+
+					// Get reference to the igGrid the igGridCellMerging are initialized for.
+					ui.grid;
+
+					// Get the cells value which is repeated and caused the merged group to be created.
+					ui.value;
+
+					// Get the total count of cells that were merged.
+					ui.count;
+
+				});
+
+				//Initialize
+				$(".selector").igGrid({
+					features : [
+						{
+							name : "CellMerging",
+							cellsMerging: function(evt, ui){ ... }
+						}
+					]
+				});
+			 ]]></codeSamples>
     </event>
   </events>
   <classes>
@@ -234,7 +233,9 @@
     <method name="destroy">
       <description>
       </description>
-      <codeSamples><![CDATA[ $(".selector").igGridCellMerging("destroy"); ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				$(".selector").igGridCellMerging("destroy");
+			 ]]></codeSamples>
     </method>
   </methods>
 </widget>

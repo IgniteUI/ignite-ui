@@ -17,16 +17,13 @@
     <dependency>jquery.ui.core.js</dependency>
     <dependency>jquery.ui.widget.js</dependency>
     <dependency>infragistics.util.js</dependency>
-    <dependency>infragistics.ui.shared.js</dependency>
     <dependency>infragistics.ui.toolbarbutton.js</dependency>
     <dependency>infragistics.ui.toolbar.js</dependency>
     <dependency>infragistics.ui.popover.js</dependency>
     <dependency>infragistics.ui.splitbutton.js</dependency>
     <dependency>infragistics.ui.colorpicker.js</dependency>
     <dependency>infragistics.ui.colorpickersplitbutton.js</dependency>
-    <dependency>infragistics.datasource.js</dependency>
     <dependency>infragistics.ui.combo.js</dependency>
-    <dependency>infragistics.ui.dialog.js</dependency>
     <dependency>infragistics.ui.htmleditor-en.js</dependency>
     <dependency>infragistics.ui.toolbar-en.js</dependency>
   </dependencies>

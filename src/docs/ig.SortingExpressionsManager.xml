@@ -13,7 +13,7 @@
     </relatedTopics>
   </overview>
   <dependencies>
-    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>jquery-1.9.1.js</dependency>
     <dependency>jquery.ui.core.js</dependency>
     <dependency>jquery.ui.widget.js</dependency>
     <dependency>infragistics.ui.shared.js</dependency>
@@ -28,7 +28,7 @@
       </param>
     </method>
     <method name="addSortingExpression">
-      <description>Insert expr at the first position of the se (sorting expressions) if there are not any other expressions with flag group by<![CDATA[<br/>]]>otherwise if there are such expressions inserts after the last.</description>
+      <description>Insert expr at the first position of the se (sorting expressions) if there are not any other expressions with flag group by<![CDATA[<br/>]]>			 otherwise if there are such expressions inserts after the last.</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <param name="se" type="object" optional="false">
       </param>

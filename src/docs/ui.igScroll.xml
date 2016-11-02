@@ -1,8 +1,7 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <widget name="ui.igScroll" version="16.2.20162.1035">
   <overview>
-    <description>
-			<![CDATA[ 
+    <description><![CDATA[ 
 			<p> The igScroll is a jQueryUI widget that features support for custom fluid scrolling functionality via custom or native scrollbars on all devices. It allows detailed customization of the look of the scrollbars and the scrolling behavior via the related options and css classes. ></p>
 			<p>You can find further information regarding the classes, options, events, methods and themes of this widget under the associated tabs above. </p>
 			
@@ -11,11 +10,9 @@
 			 <a href="http://www.igniteui.com/help/igscroll-overview" target="_blank">Click here for more information
 				on how to get started using this API</a>. For details on how to reference the required scripts and themes for the controls read, 
 				<a href="http://www.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Using JavaScript Resources in Ignite UI</a> and <a href="http://www.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Styling and Theming Ignite UI</a>.<p></p>
-			]]>
-    </description>
-		<screenshot src="images/igScroll.png" />
-    <codeSamples>
-			<![CDATA[ 
+			]]></description>
+    <screenshot src="images/igScroll.png" />
+    <codeSamples><![CDATA[ 
 <!doctype html>
 <html>
 <head>
@@ -71,131 +68,154 @@
 		]]></codeSamples>
     <relatedSamples>
       <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->
-				<link title="Basic Usage" src="http://www.igniteui.com/scroll/basic-usage" />
+      <link title="Basic Usage" src="http://www.igniteui.com/scroll/basic-usage" />
     </relatedSamples>
     <relatedTopics>
       <!-- TODO: Add links to topics here in the following format: <link title="" src=""/> -->
-			<link title="igScroll Overview" src="http://www.igniteui.com/help/igscroll-overview" />
-			<link title="Configuring igScroll" src="http://www.igniteui.com/help/igscroll-configuring" />
+      <link title="igScroll Overview" src="http://www.igniteui.com/help/igscroll-overview" />
+      <link title="Configuring igScroll" src="http://www.igniteui.com/help/igscroll-configuring" />
     </relatedTopics>
   </overview>
   <dependencies>
     <dependency>jquery-1.9.1.js</dependency>
     <dependency>jquery.ui-1.9.0.js</dependency>
     <dependency>infragistics.util.js</dependency>
+    <dependency>modernizr.js</dependency>
   </dependencies>
   <options>
     <option name="alwaysVisible" type="bool" defValue="false">
       <description>Sets or gets if the scrollbars should be always visible (on all environments). Otherwise it will be the default behavior. Note: this option is only for the custom scrollbars set through the scrollbarType option.</description>
-      <codeSamples>
-				<![CDATA[
-			//Initialize
-			$(".selector").igScroll({
-				alwaysVisible: true
-			});
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igScroll({
+					alwaysVisible: true
+				});
 
-			//Get
-				var alwaysVisible = $(".selector").igScroll("option", "alwaysVisible");
+				//Get
+					var alwaysVisible = $(".selector").igScroll("option", "alwaysVisible");
 
-			//Set
-			$(".selector").igScroll("option", "alwaysVisible", true);
-			]]></codeSamples>
+				//Set
+				$(".selector").igScroll("option", "alwaysVisible", true);
+			 ]]></codeSamples>
     </option>
     <option name="bigIncrementStep" type="number" defValue="null">
       <description>Sets gets the step of the default scrolling behavior when using any of the custom scrollbar track areas.</description>
-      <codeSamples>
-				<![CDATA[ 
-			//Initialize
-			$(".selector").igScroll({
-				bigIncrementStep: 200
-			});
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igScroll({
+					bigIncrementStep: 200
+				});
 
-			//Get
+				//Get
 				var bigIncrementStep = $(".selector").igScroll("option", "bigIncrementStep");
 
-			//Set
-			$(".selector").igScroll("option", "bigIncrementStep", 200);
-			]]></codeSamples>
+				//Set
+				$(".selector").igScroll("option", "bigIncrementStep", 200);
+			 ]]></codeSamples>
+    </option>
+    <option name="inertiaDeltaX" type="number" defValue="1.25">
+      <description>Sets gets at least how many times the horizontal speed should be bigger so the inertia proceeds only horizontally without scrolling vertically. This is to improve interactions due to not perfectly swiping left/right with some deviation down/up.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igScroll({
+					inertiaDeltaX: 1.5
+				});
+
+				//Get
+				var inertiaDeltaX = $(".selector").igScroll("option", "inertiaDeltaX");
+
+				//Set
+				$(".selector").igScroll("option", "inertiaDeltaX", 1.5);
+			 ]]></codeSamples>
+    </option>
+    <option name="inertiaDeltaY" type="number" defValue="2">
+      <description>Sets gets at least how many times the vertical speed should be bigger so the inertia proceeds only vertically without scrolling horizontally. This is to improve interactions due to not perfectly swiping down/up with some deviation left/right.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igScroll({
+					inertiaDeltaY: 3
+				});
+
+				//Get
+				var inertiaDeltaY = $(".selector").igScroll("option", "inertiaDeltaY");
+
+				//Set
+				$(".selector").igScroll("option", "inertiaDeltaY", 3);
+			 ]]></codeSamples>
     </option>
     <option name="inertiaDuration" type="number" defValue="1">
       <description>Sets gets the modifier for how long the inertia last on mobile devices.</description>
-      <codeSamples>
-				<![CDATA[ 
-			//Initialize
-			$(".selector").igScroll({
-				inertiaDuration: 2
-			});
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igScroll({
+					inertiaDuration: 2
+				});
 
-			//Get
+				//Get
 				var inertiaDuration = $(".selector").igScroll("option", "inertiaDuration");
 
-			//Set
-			$(".selector").igScroll("option", "inertiaDuration", 2);
-			]]></codeSamples>
+				//Set
+				$(".selector").igScroll("option", "inertiaDuration", 2);
+			 ]]></codeSamples>
     </option>
     <option name="inertiaStep" type="number" defValue="1">
       <description>Sets gets the modifier for how much the inertia scrolls on mobile devices.</description>
-      <codeSamples>
-				<![CDATA[ 
-			//Initialize
-			$(".selector").igScroll({
-				inertiaStep: 2
-			});
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igScroll({
+					inertiaStep: 2
+				});
 
-			//Get
+				//Get
 				var inertiaDuration = $(".selector").igScroll("option", "inertiaStep");
 
-			//Set
-			$(".selector").igScroll("option", "inertiaStep", 2);
-			]]></codeSamples>
+				//Set
+				$(".selector").igScroll("option", "inertiaStep", 2);
+			 ]]></codeSamples>
     </option>
     <option name="modifyDOM" type="bool" defValue="true">
       <description>Sets or gets if igScroll can modify the DOM when it is initialized on certain element so that the content can be scrollable.</description>
-      <codeSamples>
-				<![CDATA[ 
-			//Initialize
-			$(".selector").igScroll({
-				modifyDOM: false
-			});
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igScroll({
+					modifyDOM: false
+				});
 
-			//Get
+				//Get
 				var modifyDOM = $(".selector").igScroll("option", "modifyDOM");
-
-			]]></codeSamples>
+			 ]]></codeSamples>
     </option>
     <option name="scrollbarH" type="string" defValue="null">
       <description>Sets gets html or jQuery element which is used for horizontal scrolling.</description>
-      <codeSamples>
-				<![CDATA[ 
+      <codeSamples><![CDATA[ 
 				<div id='customHScroll' style='width:200px; overflow-x:auto;'>
 					<div style='width:500px; height:1px;'></div>
-			</div>
-			
-			//Initialize
-			$(".selector").igScroll({
-				scrollbarType: "none",
-				scrollbarH: $("#customHScroll")
-			});
+				</div>
 
-			//Get
+				//Initialize
+				$(".selector").igScroll({
+					scrollbarType: "none",
+					scrollbarH: $("#customHScroll")
+				});
+
+				//Get
 				var scrollbarH = $(".selector").igScroll("option", "scrollbarH");
-			]]></codeSamples>
+			 ]]></codeSamples>
     </option>
     <option name="scrollbarHParent" type="string" defValue="null">
       <description>Sets gets html or jQuery element to which the horizontal scrollbar will be appended to.</description>
-      <codeSamples>
-				<![CDATA[ 
-			<div id='parentH'>
-			</div>
-			
-			//Initialize
-			$(".selector").igScroll({
-				scrollbarHParent: $("#parentH")
-			});
+      <codeSamples><![CDATA[ 
+				<div id='parentH'>
+				</div>
 
-			//Get
+				//Initialize
+				$(".selector").igScroll({
+					scrollbarHParent: $("#parentH")
+				});
+
+				//Get
 				var scrollbarHParent = $(".selector").igScroll("option", "scrollbarHParent");
-			]]></codeSamples>
+			 ]]></codeSamples>
     </option>
     <option name="scrollbarType" type="enumeration" defValue="custom">
       <choices>
@@ -210,405 +230,390 @@
         </choice>
       </choices>
       <description>Sets or gets what type of scrollbars should be using the igScroll (on all environments).</description>
-      <codeSamples>
-				<![CDATA[ 
-			//Initialize
-			$(".selector").igScroll({
-				scrollbarType: "native"
-			});
-
-			//Get
-				var scrollbarType = $(".selector").igScroll("option", "scrollbarType");
-
-			//Set
-			$(".selector").igScroll("option", "scrollbarType", "native");
-			]]></codeSamples>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igScroll({
+					scrollbarType: "native"
+				});
+				//Get
+					var scrollbarType = $(".selector").igScroll("option", "scrollbarType");
+				//Set
+				$(".selector").igScroll("option", "scrollbarType", "native");
+			 ]]></codeSamples>
     </option>
     <option name="scrollbarV" type="string" defValue="null">
       <description>Sets gets html or jQuery element which is used for vertical scrolling.</description>
-      <codeSamples>
-				<![CDATA[ 
-			<div id='customVScroll' style='height:200px; overflow-y:auto; float:left; position:relative;'>
-				<div style='width:20px; height:500px;'></div>
-			</div>
-			
-			//Initialize
-			$(".selector").igScroll({
-				scrollbarType: "none",
-				scrollbarV:  $("#customVScroll")
-			});
+      <codeSamples><![CDATA[ 
+				<div id='customVScroll' style='height:200px; overflow-y:auto; float:left; position:relative;'>
+					<div style='width:20px; height:500px;'></div>
+				</div>
 
-			//Get
+				//Initialize
+				$(".selector").igScroll({
+					scrollbarType: "none",
+					scrollbarV:  $("#customVScroll")
+				});
+
+				//Get
 				var scrollbarV = $(".selector").igScroll("option", "scrollbarV");
-			]]></codeSamples>
+			 ]]></codeSamples>
     </option>
     <option name="scrollbarVParent" type="string" defValue="null">
       <description>Sets gets html or jQuery element to which the vertical scrollbar will be appended to.</description>
-      <codeSamples>
-				<![CDATA[ 
+      <codeSamples><![CDATA[ 
 				<div id='parentV'>
 				</div>
-			
-			//Initialize
-			$(".selector").igScroll({
-				scrollbarVParent: $("#parentV")
-			});
 
-			//Get
+				//Initialize
+				$(".selector").igScroll({
+					scrollbarVParent: $("#parentV")
+				});
+
+				//Get
 				var scrollbarVParent = $(".selector").igScroll("option", "scrollbarVParent");
-			
-			]]></codeSamples>
+			 ]]></codeSamples>
     </option>
     <option name="scrollHeight" type="number" defValue="null">
       <description>Sets custom value for how high is actually the content. Useful when wanting to scroll and update the shown content manually.</description>
-      <codeSamples>
-				<![CDATA[ 
+      <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igScroll({
 					scrollHeight: 1000
 				});
 
-			//Get
+				//Get
 				var scrollHeight = $(".selector").igScroll("option", "scrollHeight");
 
-			//Set
-			$(".selector").igScroll("option", "scrollHeight", 1000);
-			]]></codeSamples>
+				//Set
+				$(".selector").igScroll("option", "scrollHeight", 1000);
+			 ]]></codeSamples>
     </option>
     <option name="scrollLeft" type="number" defValue="0">
       <description>Sets gets current horizontal position of the content.</description>
-      <codeSamples>
-				<![CDATA[ 
+      <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igScroll({
 					scrollLeft: 200
 				});
 
-			//Get
+				//Get
 				var scrollLeft = $(".selector").igScroll("option", "scrollLeft");
 
-			//Set
-			$(".selector").igScroll("option", "scrollLeft", 200);
-			]]></codeSamples>
+				//Set
+				$(".selector").igScroll("option", "scrollLeft", 200);
+			 ]]></codeSamples>
     </option>
     <option name="scrollOnlyHBar" type="bool" defValue="false">
       <description>Sets gets if only the linked horizontal scrollbar should be used for horizontal scrolling. Note: The behavior when the linked scrollbar is scrolled in this case should be handled manually.</description>
-      <codeSamples>
-				<![CDATA[ 
-			//Initialize
+      <codeSamples><![CDATA[ 
+				//Initialize
 				$(".selector").igScroll({
 					scrollOnlyHBar: true
 				});
 
-			//Get
+				//Get
 				var scrollOnlyHBar = $(".selector").igScroll("option", "scrollOnlyHBar");
 
-			//Set
-			$(".selector").igScroll("option", "scrollOnlyHBar", true);
-			
-			]]></codeSamples>
+				//Set
+				$(".selector").igScroll("option", "scrollOnlyHBar", true);
+			 ]]></codeSamples>
     </option>
     <option name="scrollOnlyVBar" type="bool" defValue="false">
       <description>Sets gets if only the linked vertical scrollbar should be used for vertical scrolling. Note: The behavior when the linked scrollbar is scrolled in this case should be handled manually.</description>
-      <codeSamples>
-				<![CDATA[ 
-						//Initialize
+      <codeSamples><![CDATA[ 
+				//Initialize
 				$(".selector").igScroll({
 					scrollOnlyVBar: true
 				});
 
-			//Get
+				//Get
 				var scrollOnlyVBar = $(".selector").igScroll("option", "scrollOnlyVBar");
 
-			//Set
-			$(".selector").igScroll("option", "scrollOnlyVBar", true);
-			
-			]]></codeSamples>
+				//Set
+				$(".selector").igScroll("option", "scrollOnlyVBar", true);
+			 ]]></codeSamples>
     </option>
     <option name="scrollTop" type="number" defValue="0">
       <description>Sets gets current vertical position of the content.</description>
-      <codeSamples>
-				<![CDATA[ 
+      <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igScroll({
 					scrollTop: 200
 				});
 
-			//Get
+				//Get
 				var scrollTop = $(".selector").igScroll("option", "scrollTop");
 
-			//Set
-			$(".selector").igScroll("option", "scrollTop", 200);
-			]]></codeSamples>
+				//Set
+				$(".selector").igScroll("option", "scrollTop", 200);
+			 ]]></codeSamples>
     </option>
     <option name="scrollWidth" type="number" defValue="null">
       <description>Sets custom value for what width is actually the content. Useful when wanting to scroll and update the shown content manually.</description>
-      <codeSamples>
-				<![CDATA[ 
+      <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igScroll({
 					scrollWidth: 1200
 				});
 
-			//Get
+				//Get
 				var scrollWidth = $(".selector").igScroll("option", "scrollWidth");
 
-			//Set
-			$(".selector").igScroll("option", "scrollWidth", 1200);
-			]]></codeSamples>
+				//Set
+				$(".selector").igScroll("option", "scrollWidth", 1200);
+			 ]]></codeSamples>
     </option>
     <option name="smallIncrementStep" type="number" defValue="40">
       <description>Sets gets the step of the default scrolling behavior when using any of the custom scrollbar arrows.</description>
-      <codeSamples>
-				<![CDATA[ 
-			//Initialize
-			$(".selector").igScroll({
-				smallIncrementStep: 25
-			});
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igScroll({
+					smallIncrementStep: 25
+				});
 
-			//Get
-			var smallIncrementStep = $(".selector").igScroll("option", "smallIncrementStep");
+				//Get
+				var smallIncrementStep = $(".selector").igScroll("option", "smallIncrementStep");
 
-			//Set
-			$(".selector").igScroll("option", "smallIncrementStep", 25);
-			]]></codeSamples>
+				//Set
+				$(".selector").igScroll("option", "smallIncrementStep", 25);
+			 ]]></codeSamples>
     </option>
     <option name="smoothing" type="bool" defValue="false">
       <description>Sets gets if smoother scrolling with small intertia should be used when using mouse wheel.</description>
-      <codeSamples>
-				<![CDATA[ 
-			//Initialize
-			$(".selector").igScroll({
-				smoothing: true
-			});
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igScroll({
+					smoothing: true
+				});
 
-			//Get
-			var smoothing = $(".selector").igScroll("option", "smoothing");
+				//Get
+				var smoothing = $(".selector").igScroll("option", "smoothing");
 
-			//Set
-			$(".selector").igScroll("option", "smoothing", true);
-			]]></codeSamples>
+				//Set
+				$(".selector").igScroll("option", "smoothing", true);
+			 ]]></codeSamples>
     </option>
     <option name="smoothingDuration" type="number" defValue="1">
       <description>Sets or gets the modifier for how long the scroll ‘animation’ lasts when using the mouse wheel once. This is used only for the smooth scrolling behavior.</description>
-      <codeSamples>
-				<![CDATA[ 
-			//Initialize
-			$(".selector").igScroll({
-				smoothingDuration: 2
-			});
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igScroll({
+					smoothingDuration: 2
+				});
 
-			//Get
+				//Get
 				var smoothingDuration = $(".selector").igScroll("option", "smoothingDuration");
 
-			//Set
-			$(".selector").igScroll("option", "smoothingDuration", 2);
-			]]></codeSamples>
+				//Set
+				$(".selector").igScroll("option", "smoothingDuration", 2);
+			 ]]></codeSamples>
     </option>
     <option name="smoothingStep" type="number" defValue="1">
       <description>Sets or gets the modifier for how many pixels will be scrolled when using the mouse wheel once. This is used only for the smooth scrolling behavior.</description>
-      <codeSamples>
-				<![CDATA[ 
-			//Initialize
-			$(".selector").igScroll({
-				smoothingStep: 2
-			});
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igScroll({
+					smoothingStep: 2
+				});
 
-			//Get
-			var smoothingStep = $(".selector").igScroll("option", "smoothingStep");
+				//Get
+				var smoothingStep = $(".selector").igScroll("option", "smoothingStep");
 
-			//Set
-			$(".selector").igScroll("option", "smoothingStep", 2);
-			]]></codeSamples>
+				//Set
+				$(".selector").igScroll("option", "smoothingStep", 2);
+			 ]]></codeSamples>
+    </option>
+    <option name="swipeToleranceX" type="number" defValue="30">
+      <description>Sets gets how much pixels of toleration there will be when initially swiping horizontally. This is to improve swiping up/down without scrolling left/right when not intended due to small deviation left/right.</description>
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igScroll({
+					swipeToleranceX: 20
+				});
+
+				//Get
+				var swipeToleranceX = $(".selector").igScroll("option", "swipeToleranceX");
+
+				//Set
+				$(".selector").igScroll("option", "swipeToleranceX", 20);
+			 ]]></codeSamples>
     </option>
     <option name="syncedElemsH" type="array" elementType="object" defValue="[]">
       <description>Sets gets elements that are linked to the main content horizontally. When the content is scrolled on X axis the linked elements scroll accordingly.</description>
-      <codeSamples>
-				<![CDATA[ 
-				
-				<div id='scrContainerLeft' style="width:200px; height:200px; overflow: hidden;">	
+      <codeSamples><![CDATA[ 
+				<div id='scrContainerLeft' style="width:200px; height:200px; overflow: hidden;">
 					<div style="width:900px; height: 400px;">
 					</div>
 				<div>
-				
-			//Initialize
-			$(".selector").igScroll({
-				syncedElemsH: [$("#scrContainerLeft")]
-			});
 
-			//Get
-			var syncedElemsH = $(".selector").igScroll("option", "syncedElemsH");
+				//Initialize
+				$(".selector").igScroll({
+					syncedElemsH: [$("#scrContainerLeft")]
+				});
 
-			//Set
-			$(".selector").igScroll("option", "syncedElemsH", $("#scrContainerLeft"));
-			
-			]]></codeSamples>
+				//Get
+				var syncedElemsH = $(".selector").igScroll("option", "syncedElemsH");
+
+				//Set
+				$(".selector").igScroll("option", "syncedElemsH", $("#scrContainerLeft"));
+			 ]]></codeSamples>
     </option>
     <option name="syncedElemsV" type="array" elementType="object" defValue="[]">
       <description>Sets gets elements that are linked to the main content vertically. When the content is scrolled on Y axis the linked elements scroll accordingly.</description>
-      <codeSamples>
-				<![CDATA[ 
-			
-			<div id='scrContainerLeft' style="width:200px; height:200px; overflow: hidden;">	
-				<div style="width:900px; height: 400px;">
-				</div>
-			<div>
-				
-			//Initialize
-			$(".selector").igScroll({
-				syncedElemsV: [$("#scrContainerLeft")]
-			});
+      <codeSamples><![CDATA[ 
+				<div id='scrContainerLeft' style="width:200px; height:200px; overflow: hidden;">
+					<div style="width:900px; height: 400px;">
+					</div>
+				<div>
 
-			//Get
-			var syncedElemsV = $(".selector").igScroll("option", "syncedElemsV");
+				//Initialize
+				$(".selector").igScroll({
+					syncedElemsV: [$("#scrContainerLeft")]
+				});
 
-			//Set
-			$(".selector").igScroll("option", "syncedElemsV", $("#scrContainerLeft"));
-			
-			]]></codeSamples>
+				//Get
+				var syncedElemsV = $(".selector").igScroll("option", "syncedElemsV");
+
+				//Set
+				$(".selector").igScroll("option", "syncedElemsV", $("#scrContainerLeft"));
+			 ]]></codeSamples>
     </option>
     <option name="wheelStep" type="number" defValue="50">
       <description>Sets gets the step of the default scrolling behavior when using mouse wheel.</description>
-      <codeSamples>
-				<![CDATA[ 
-			//Initialize
-			$(".selector").igScroll({
-				wheelStep: 200
-			});
+      <codeSamples><![CDATA[ 
+				//Initialize
+				$(".selector").igScroll({
+					wheelStep: 200
+				});
 
-			//Get
-			var wheelStep = $(".selector").igScroll("option", "wheelStep");
+				//Get
+				var wheelStep = $(".selector").igScroll("option", "wheelStep");
 
-			//Set
-			$(".selector").igScroll("option", "wheelStep", 200);
-			]]></codeSamples>
+				//Set
+				$(".selector").igScroll("option", "wheelStep", 200);
+			 ]]></codeSamples>
     </option>
   </options>
   <events>
     <event name="rendered" cancel="false">
       <description>Event which is raised after the scroller has been rendered fully<![CDATA[<br/>]]>				Function takes arguments evt and args.<![CDATA[<br/>]]>				Use evt.originalEvent (with validation for not null of evt) to obtain reference to event of browser.<![CDATA[<br/>]]>				Use args.owner to obtain reference to igScroll.</description>
-      <codeSamples>
-				<![CDATA[ 
+      <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igscrollrendered", function (evt, args) {
-						//return reference to igScroll
-						args.owner;
+					//return reference to igScroll
+					args.owner;
 				});
-				
+
 				//Initialize
 				$(".selector").igScroll({
 					rendered: function(evt, args) {...}
 				});
-			]]></codeSamples>
+			 ]]></codeSamples>
     </event>
     <event name="scrolled" cancel="false">
       <description>Event which is raised after scrolling has stopped.<![CDATA[<br/>]]>				Function takes arguments evt and args.<![CDATA[<br/>]]>				Use evt.originalEvent (with validation for not null of evt) to obtain reference to event of browser.<![CDATA[<br/>]]>				Use args.owner to obtain reference to igScroll.<![CDATA[<br/>]]>				Use args.smallIncrement to obtain if the content is scrolled by the arrows. 0 - none used, -1 - Arrow Up/Left, 1 - Arrow Down/Right.<![CDATA[<br/>]]>				Use args.bigIncrement to obtain if the content is scrolled by the scrollbar track areas. 0 - none used, -1 - Scrolled Up/Left, 1 - Scrolled Down/Right.<![CDATA[<br/>]]>				Use args.horizontal to obtain which axis is being used to scroll - horizontal(true) or vertical(false).</description>
-      <codeSamples>
-				<![CDATA[ 
+      <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igscrollscrolled", function (evt, args) {
-						//return reference to igScroll
-						args.owner;
-						//returns if the content is scrolled by the arrow : 0 - none used, -1 - Arrow Up/Left, 1 - Arrow Down/Right.
-						args.smallIncrement
-						//returns if the content is scrolled by the scrollbar track areas: 0 - none used, -1 - Scrolled Up/Left, 1 - Scrolled Down/Right.
-						args.bigIncrement
-						//returns which axis is being used to scroll - horizontal(true) or vertical(false).
-						args.horizontal
+					//return reference to igScroll
+					args.owner;
+					//returns if the content is scrolled by the arrow : 0 - none used, -1 - Arrow Up/Left, 1 - Arrow Down/Right.
+					args.smallIncrement
+					//returns if the content is scrolled by the scrollbar track areas: 0 - none used, -1 - Scrolled Up/Left, 1 - Scrolled Down/Right.
+					args.bigIncrement
+					//returns which axis is being used to scroll - horizontal(true) or vertical(false).
+					args.horizontal
 				});
-				
+
 				//Initialize
 				$(".selector").igScroll({
 					scrolled: function(evt, args) {...}
 				});
-			]]></codeSamples>
+			 ]]></codeSamples>
     </event>
     <event name="scrolling" cancel="true">
       <description>Event which is raised before scrolling or before each step when having inertia.<![CDATA[<br/>]]>				Return false in order to cancel action.<![CDATA[<br/>]]>				Function takes arguments evt and args.<![CDATA[<br/>]]>				Use evt.originalEvent (with validation for not null of evt) to obtain reference to event of browser.<![CDATA[<br/>]]>				Use args.owner to obtain reference to igScroll.<![CDATA[<br/>]]>				Use args.smallIncrement to obtain if the content is scrolled by the arrows. 0 - none used, -1 - Arrow Up/Left, 1 - Arrow Down/Right.<![CDATA[<br/>]]>				Use args.bigIncrement to obtain if the content is scrolled by the scrollbar track areas. 0 - none used, -1 - Scrolled Up/Left, 1 - Scrolled Down/Right.<![CDATA[<br/>]]>				Use args.horizontal to obtain which axis is being used to scroll - horizontal(true) or vertical(false).<![CDATA[<br/>]]>				Use args.stepX to obtain how much the content will be scrolled horizontally<![CDATA[<br/>]]>				Use args.stepY to obtain how much the content will be scrolled vertically.</description>
-      <codeSamples>
-				<![CDATA[ 
-							//Delegate
+      <codeSamples><![CDATA[ 
+				//Delegate
 				$(document).delegate(".selector", "igscrollscrolling", function (evt, args) {
-						//return reference to igScroll
-						args.owner;
-						//returns if the content is scrolled by the arrow : 0 - none used, -1 - Arrow Up/Left, 1 - Arrow Down/Right.
-						args.smallIncrement
-						//returns if the content is scrolled by the scrollbar track areas: 0 - none used, -1 - Scrolled Up/Left, 1 - Scrolled Down/Right.
-						args.bigIncrement
-						//returns which axis is being used to scroll - horizontal(true) or vertical(false).
-						args.horizontal
-						//returns how much the content will be scrolled horizontally
-						args.stepX 
-						//returns how much the content will be scrolled vertically
-						args.stepY
+					//return reference to igScroll
+					args.owner;
+					//returns if the content is scrolled by the arrow : 0 - none used, -1 - Arrow Up/Left, 1 - Arrow Down/Right.
+					args.smallIncrement
+					//returns if the content is scrolled by the scrollbar track areas: 0 - none used, -1 - Scrolled Up/Left, 1 - Scrolled Down/Right.
+					args.bigIncrement
+					//returns which axis is being used to scroll - horizontal(true) or vertical(false).
+					args.horizontal
+					//returns how much the content will be scrolled horizontally
+					args.stepX
+					//returns how much the content will be scrolled vertically
+					args.stepY
 				});
-				
+
 				//Initialize
 				$(".selector").igScroll({
 					scrolling: function(evt, args) {...}
 				});
-			]]></codeSamples>
+			 ]]></codeSamples>
     </event>
     <event name="thumbDragEnd" cancel="false">
       <description>Event which is raised on mouse up from the scrollbar's thumb drag.<![CDATA[<br/>]]>				Function takes arguments evt and args.<![CDATA[<br/>]]>				Use evt.originalEvent (with validation for not null of evt) to obtain reference to event of browser.<![CDATA[<br/>]]>				Use args.owner to obtain reference to igScroll.<![CDATA[<br/>]]>				Use args.horizontal to obtain which scrollbar thumb is being used - horizontal(true) or vertical(false).</description>
-      <codeSamples>
-				<![CDATA[ 
+      <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igscrollthumbdragend", function (evt, args) {
-						//return reference to igScroll
-						args.owner;
-						//returns which axis is being used to scroll - horizontal(true) or vertical(false).
-						args.horizontal
+					//return reference to igScroll
+					args.owner;
+					//returns which axis is being used to scroll - horizontal(true) or vertical(false).
+					args.horizontal
 				});
-				
+
 				//Initialize
 				$(".selector").igScroll({
 					thumbDragEnd: function(evt, args) {...}
 				});
-			]]></codeSamples>
+			 ]]></codeSamples>
     </event>
     <event name="thumbDragMove" cancel="true">
       <description>Event which is raised when the thumb drag is being moved.<![CDATA[<br/>]]>				Return false in order to cancel action.<![CDATA[<br/>]]>				Function takes arguments evt and args.<![CDATA[<br/>]]>				Use evt.originalEvent (with validation for not null of evt) to obtain reference to event of browser.<![CDATA[<br/>]]>				Use args.owner to obtain reference to igScroll.<![CDATA[<br/>]]>				Use args.horizontal to obtain which scrollbar thumb is being used - horizontal(true) or vertical(false).<![CDATA[<br/>]]>				Use args.stepX to obtain how much the content will be scrolled horizontally<![CDATA[<br/>]]>				Use args.stepY to obtain how much the content will be scrolled vertically.</description>
-      <codeSamples>
-				<![CDATA[ 
+      <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igscrollthumbdragmove", function (evt, args) {
-						//return reference to igScroll
-						args.owner;
-						//returns which axis is being used to scroll - horizontal(true) or vertical(false).
-						args.horizontal
-						//returns how much the content will be scrolled horizontally
-						args.stepX 
-						//returns how much the content will be scrolled vertically
-						args.stepY
+					//return reference to igScroll
+					args.owner;
+					//returns which axis is being used to scroll - horizontal(true) or vertical(false).
+					args.horizontal
+					//returns how much the content will be scrolled horizontally
+					args.stepX
+					//returns how much the content will be scrolled vertically
+					args.stepY
 				});
-				
+
 				//Initialize
 				$(".selector").igScroll({
 					thumbDragMove: function(evt, args) {...}
 				});
-			]]></codeSamples>
+			 ]]></codeSamples>
     </event>
     <event name="thumbDragStart" cancel="false">
       <description>Event which is raised when there is mouse click on the scrollbar's thumb drag.<![CDATA[<br/>]]>				Function takes arguments evt and args.<![CDATA[<br/>]]>				Use evt.originalEvent (with validation for not null of evt) to obtain reference to event of browser.<![CDATA[<br/>]]>				Use args.owner to obtain reference to igScroll.<![CDATA[<br/>]]>				Use args.horizontal to obtain which scrollbar thumb is being used - horizontal(true) or vertical(false).</description>
-      <codeSamples>
-				<![CDATA[ 
+      <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igscrollthumbdragstart", function (evt, args) {
-						//return reference to igScroll
-						args.owner;
-						//returns which axis is being used to scroll - horizontal(true) or vertical(false).
-						args.horizontal
+					//return reference to igScroll
+					args.owner;
+					//returns which axis is being used to scroll - horizontal(true) or vertical(false).
+					args.horizontal
 				});
-				
+
 				//Initialize
 				$(".selector").igScroll({
 					thumbDragStart: function(evt, args) {...}
-				});			
-			]]></codeSamples>
+				});
+			 ]]></codeSamples>
     </event>
   </events>
   <classes>
+    <class name="disabledSelection" value="igscroll-select-disabled">Classes applied to an element that prevents selection when dragging.</class>
     <class name="horizontalScrollArrow" value="igscroll-harrow">Classes applied to the arrows of the custom horizontal scrollbar.</class>
     <class name="horizontalScrollArrowLeft" value="igscroll-leftarrow">Classes applied to the Arrow Left of the custom horizontal scrollbar.</class>
     <class name="horizontalScrollArrowLeftActive" value="igscroll-leftarrow-active">Classes applied to the Arrow Left of the custom horizontal scrollbar when it is active.</class>
@@ -624,6 +629,7 @@
     <class name="scrollableElem" value="igscroll-scrollable">Classes applied to the element the igScroll is instantiated on.</class>
     <class name="scrollContainer" value="igscroll-container">Classes applied to the scroll container.</class>
     <class name="scrollContent" value="igscroll-content">Classes applied to the scroll content wrapper.</class>
+    <class name="touchScrollableElem" value="igscroll-touchscrollable">Classes applied to the element the igScroll is instantiated on, related to touch scrolling.</class>
     <class name="verticalScrollArrow" value="igscroll-varrow">Classes applied to the arrows of the custom vertical scrollbar.</class>
     <class name="verticalScrollArrowDown" value="igscroll-downarrow">Classes applied to the Arrow Down of the custom vertical scrollbar.</class>
     <class name="verticalScrollArrowDownActive" value="igscroll-downarrow-active">Classes applied to the Arrow Down of the custom vertical scrollbar when it is active.</class>
@@ -637,10 +643,9 @@
     <method name="destroy">
       <description>
       </description>
-      <codeSamples>
-				<![CDATA[ 
+      <codeSamples><![CDATA[ 
 				$(".selector").igScroll("destroy");
-			]]></codeSamples>
+			 ]]></codeSamples>
     </method>
     <method name="option">
       <description>
@@ -654,10 +659,9 @@
     <method name="refresh">
       <description>
       </description>
-      <codeSamples>
-				<![CDATA[ 
+      <codeSamples><![CDATA[ 
 				$(".selector").igScroll("refresh");
-			]]></codeSamples>
+			 ]]></codeSamples>
     </method>
   </methods>
 </widget>

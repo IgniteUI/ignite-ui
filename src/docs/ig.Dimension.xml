@@ -45,7 +45,7 @@
     </relatedTopics>
   </overview>
   <dependencies>
-    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>jquery-1.9.1.js</dependency>
     <dependency>infragistics.util.js</dependency>
   </dependencies>
   <methods>
@@ -64,7 +64,7 @@
       <returns returnType="string">The description of the dimension.</returns>
     </method>
     <method name="dimensionType">
-      <description>Returns the type of the dimension which is a value from the $.ig.DimensionType enumeration.<![CDATA[<br/>]]><![CDATA[<br/>]]>$.ig.DimensionType.prototype.unknown = 0;<![CDATA[<br/>]]>$.ig.DimensionType.prototype.time = 1;<![CDATA[<br/>]]>$.ig.DimensionType.prototype.measure = 2;<![CDATA[<br/>]]>$.ig.DimensionType.prototype.other = 3;<![CDATA[<br/>]]>$.ig.DimensionType.prototype.quantitative = 5;<![CDATA[<br/>]]>$.ig.DimensionType.prototype.accounts = 6;<![CDATA[<br/>]]>$.ig.DimensionType.prototype.customers = 7;<![CDATA[<br/>]]>$.ig.DimensionType.prototype.products = 8;<![CDATA[<br/>]]>$.ig.DimensionType.prototype.scenario = 9;<![CDATA[<br/>]]>$.ig.DimensionType.prototype.utility = 10;<![CDATA[<br/>]]>$.ig.DimensionType.prototype.currency = 11;<![CDATA[<br/>]]>$.ig.DimensionType.prototype.rates = 12;<![CDATA[<br/>]]>$.ig.DimensionType.prototype.channel = 13;<![CDATA[<br/>]]>$.ig.DimensionType.prototype.promotion = 14;<![CDATA[<br/>]]>$.ig.DimensionType.prototype.organization = 15;<![CDATA[<br/>]]>$.ig.DimensionType.prototype.billOfMaterials = 16;<![CDATA[<br/>]]>$.ig.DimensionType.prototype.geography = 17;.</description>
+      <description>Returns the type of the dimension which is a value from the $.ig.DimensionType enumeration.<![CDATA[<br/>]]><![CDATA[<br/>]]>            $.ig.DimensionType.prototype.unknown = 0;<![CDATA[<br/>]]>            $.ig.DimensionType.prototype.time = 1;<![CDATA[<br/>]]>            $.ig.DimensionType.prototype.measure = 2;<![CDATA[<br/>]]>            $.ig.DimensionType.prototype.other = 3;<![CDATA[<br/>]]>            $.ig.DimensionType.prototype.quantitative = 5;<![CDATA[<br/>]]>            $.ig.DimensionType.prototype.accounts = 6;<![CDATA[<br/>]]>            $.ig.DimensionType.prototype.customers = 7;<![CDATA[<br/>]]>            $.ig.DimensionType.prototype.products = 8;<![CDATA[<br/>]]>            $.ig.DimensionType.prototype.scenario = 9;<![CDATA[<br/>]]>            $.ig.DimensionType.prototype.utility = 10;<![CDATA[<br/>]]>            $.ig.DimensionType.prototype.currency = 11;<![CDATA[<br/>]]>            $.ig.DimensionType.prototype.rates = 12;<![CDATA[<br/>]]>            $.ig.DimensionType.prototype.channel = 13;<![CDATA[<br/>]]>            $.ig.DimensionType.prototype.promotion = 14;<![CDATA[<br/>]]>            $.ig.DimensionType.prototype.organization = 15;<![CDATA[<br/>]]>            $.ig.DimensionType.prototype.billOfMaterials = 16;<![CDATA[<br/>]]>            $.ig.DimensionType.prototype.geography = 17;.</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <param name="value" type="object" optional="false">
       </param>

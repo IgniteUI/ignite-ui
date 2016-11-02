@@ -50,7 +50,7 @@
     </relatedTopics>
   </overview>
   <dependencies>
-    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>jquery-1.9.1.js</dependency>
     <dependency>infragistics.util.js</dependency>
   </dependencies>
   <methods>
@@ -62,7 +62,7 @@
       <returns returnType="string">The caption of the cube.</returns>
     </method>
     <method name="cubeType">
-      <description>Returns the type of the cube which is a value from the $.ig.CubeType enumeration.<![CDATA[<br/>]]><![CDATA[<br/>]]>$.ig.CubeType.prototype.cube = 0;<![CDATA[<br/>]]>$.ig.CubeType.prototype.dimension = 1;<![CDATA[<br/>]]>$.ig.CubeType.prototype.unknown = 2;.</description>
+      <description>Returns the type of the cube which is a value from the $.ig.CubeType enumeration.<![CDATA[<br/>]]><![CDATA[<br/>]]>            $.ig.CubeType.prototype.cube = 0;<![CDATA[<br/>]]>            $.ig.CubeType.prototype.dimension = 1;<![CDATA[<br/>]]>            $.ig.CubeType.prototype.unknown = 2;.</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <param name="value" type="object" optional="false">
       </param>

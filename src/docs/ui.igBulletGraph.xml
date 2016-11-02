@@ -83,7 +83,6 @@
     <dependency>infragistics.dv_core.js</dependency>
     <dependency>infragistics.dv_geometry.js</dependency>
     <dependency>infragistics.bulletgraph.js</dependency>
-    <dependency>infragistics.ui.bulletgraph.js</dependency>
   </dependencies>
   <options>
     <option name="backingBrush" type="string" defValue="null">
@@ -714,6 +713,7 @@ $(".selector").igBulletGraph("option", "ranges", [{name: "range1", startValue: 2
           ]]></codeSamples>
         </option>
         <option name="strokeThickness" type="number" defValue="1">
+          <description>Gets or sets the stroke thickness to use when rendering this range's outline.</description>
           <codeSamples><![CDATA[ 
 //Initialize
 $(".selector").igBulletGraph({

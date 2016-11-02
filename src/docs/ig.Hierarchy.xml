@@ -45,7 +45,7 @@
     </relatedTopics>
   </overview>
   <dependencies>
-    <dependency>jquery-1.4.4.js</dependency>
+    <dependency>jquery-1.9.1.js</dependency>
     <dependency>infragistics.util.js</dependency>
   </dependencies>
   <methods>
@@ -85,14 +85,14 @@
       <returns returnType="string">The unique name of the dimension that contains the hierarchy.</returns>
     </method>
     <method name="hierarchyDisplayFolder">
-      <description>Returns the hierarchy display folder path to be used when displaying the hierarchy in the user interface.<![CDATA[<br/>]]>Folder names will be separated by a semicolon (;). Nested folders are indicated by a backslash (\).</description>
+      <description>Returns the hierarchy display folder path to be used when displaying the hierarchy in the user interface. <![CDATA[<br/>]]>            Folder names will be separated by a semicolon (;). Nested folders are indicated by a backslash (\).</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <param name="value" type="object" optional="false">
       </param>
       <returns returnType="string">The hierarchy display folder path.</returns>
     </method>
     <method name="hierarchyOrigin">
-      <description>Returns the source of the hierarchy which is a value from the $.ig.HierarchyOrigin enumeration.<![CDATA[<br/>]]><![CDATA[<br/>]]>$.ig.HierarchyOrigin.prototype.userDefined = 1;<![CDATA[<br/>]]>Identifies user defined hierarchies.<![CDATA[<br/>]]><![CDATA[<br/>]]>$.ig.HierarchyOrigin.prototype.systemEnabled = 2;<![CDATA[<br/>]]>Identifies attribute hierarchies.<![CDATA[<br/>]]><![CDATA[<br/>]]>$.ig.HierarchyOrigin.prototype.systemInternal = 4;<![CDATA[<br/>]]>Identifies attributes with no attribute .</description>
+      <description>Returns the source of the hierarchy which is a value from the $.ig.HierarchyOrigin enumeration.<![CDATA[<br/>]]><![CDATA[<br/>]]>            $.ig.HierarchyOrigin.prototype.userDefined = 1;<![CDATA[<br/>]]>            Identifies user defined hierarchies.<![CDATA[<br/>]]><![CDATA[<br/>]]>            $.ig.HierarchyOrigin.prototype.systemEnabled = 2;<![CDATA[<br/>]]>            Identifies attribute hierarchies.<![CDATA[<br/>]]><![CDATA[<br/>]]>            $.ig.HierarchyOrigin.prototype.systemInternal = 4;<![CDATA[<br/>]]>            Identifies attributes with no attribute .</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
       <param name="value" type="object" optional="false">
       </param>
