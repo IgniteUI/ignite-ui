@@ -517,7 +517,7 @@ var url = $(".selector").igTree("option", "dataSourceUrl");       ]]></codeSampl
         </option>
         <option name="containment" type="enumeration" defValue="false">
           <choices>
-            <choice name="bool" type="bool">
+            <choice name="boolean" type="bool">
               <description>If set to false, then the draggable elements will be contained in their window.</description>
             </choice>
             <choice name="selector" type="object">

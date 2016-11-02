@@ -68,7 +68,7 @@
   <options>
     <option name="creditCard" type="enumeration" defValue="false">
       <choices>
-        <choice name="bool" type="bool">
+        <choice name="boolean" type="bool">
           <description>フィールドが有効なクレジット カード番号かどうかを指定するブール値。</description>
         </choice>
         <choice name="object" type="object">
@@ -132,7 +132,7 @@
     </option>
     <option name="date" type="enumeration" defValue="false">
       <choices>
-        <choice name="bool" type="bool">
+        <choice name="boolean" type="bool">
           <description>フィールドが有効な JavaScript Date であるか、解析可能である必要かどうかを示すブール値。</description>
         </choice>
         <choice name="object" type="object">
@@ -155,7 +155,7 @@
     </option>
     <option name="email" type="enumeration" defValue="false">
       <choices>
-        <choice name="bool" type="bool">
+        <choice name="boolean" type="bool">
           <description>フィールドがメール アドレスかどうかを指定するブール値。</description>
         </choice>
         <choice name="object" type="object">
@@ -335,7 +335,7 @@
     </option>
     <option name="number" type="enumeration" defValue="false">
       <choices>
-        <choice name="bool" type="bool">
+        <choice name="boolean" type="bool">
           <description>フィールドが数値かどうかを指定するブール値。デフォルトのセパレーター文字が使用されます。</description>
         </choice>
         <choice name="object" type="object">
@@ -441,7 +441,7 @@
     </option>
     <option name="required" type="enumeration" defValue="false">
       <choices>
-        <choice name="bool" type="bool">
+        <choice name="boolean" type="bool">
           <description>フィールドが必須であるかどうかを示すブール値。</description>
         </choice>
         <choice name="object" type="object">
