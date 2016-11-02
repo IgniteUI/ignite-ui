@@ -583,10 +583,11 @@ var jsonDs = new $.ig.RemoteDataSource({
         </option>
         <option name="groupby" type="object" defValue="{}">
           <description>
+            Settings related to built-in group by functionality.
           </description>
           <codeSamples>
             <![CDATA[ 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.RemoteDataSource({
 					dataSource: products,
 					groupby: {
 						defaultCollapseState: true
@@ -601,7 +602,7 @@ var jsonDs = new $.ig.RemoteDataSource({
               <description>デフォルトの縮小状態。</description>
               <codeSamples>
                 <![CDATA[ 
-					ds = new $.ig.DataSource({
+					ds = new $.ig.RemoteDataSource({
 						dataSource: products,
 						groupby: {
 							defaultCollapseState: true
@@ -1964,7 +1965,7 @@ ds.filter([{fieldName : "Color", expr: "Red", cond: "Equals"}], "AND", true); ]]
       <description>ローカル フィルタリングが適用される場合、フィルター済みのデータを返します。フィルタリングが適用されないか、フィルター型が remote の場合、undefined を返します。</description>
       <codeSamples>
         <![CDATA[ 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.RemoteDataSource({
 					dataSource: products,
 					primaryKey: "ProductID",
 					filtering: {
@@ -2062,7 +2063,7 @@ ds.filter([{fieldName : "Color", expr: "Red", cond: "Equals"}], "AND", true); ]]
       <description>指定した fieldName でレコードからセル値を取得します。フィールドに定義されたマッパーがある場合、マッパー値による解決済みが返されます。</description>
       <codeSamples>
         <![CDATA[ 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.RemoteDataSource({
 					dataSource: products,
 					primaryKey: "ProductID"
 				});
@@ -2107,7 +2108,7 @@ ds.filter([{fieldName : "Color", expr: "Red", cond: "Equals"}], "AND", true); ]]
       <description>データおよびデータ以外のグループ化されたレコードのコレクションを返します。 階層データのフラット表現。</description>
       <codeSamples>
         <![CDATA[ 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.RemoteDataSource({
 					dataSource: products,
 					primaryKey: "ProductID",
 					groupby: {
@@ -2124,7 +2125,21 @@ ds.filter([{fieldName : "Color", expr: "Red", cond: "Equals"}], "AND", true); ]]
     </method>
     <method name="groupByDataView" inherited="true">
       <description>現在の正規化または変換され、ページング、フィルタリング、または並べ替えされたグループ化データを返します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+				ds = new $.ig.RemoteDataSource({
+					dataSource: products,
+					primaryKey: "ProductID",
+					groupby: {
+						defaultCollapseState: true
+					}
+				});
+
+				ds.dataBind();
+
+				var groupByDataView = ds.groupByDataView();
+			 ]]>
+      </codeSamples>
       <returns returnType="array">			データおよびデータ以外のグループ化されたレコードの配列。</returns>
     </method>
     <method name="hasTotalRecordsCount" inherited="true">
@@ -2213,7 +2228,7 @@ ds.filter([{fieldName : "Color", expr: "Red", cond: "Equals"}], "AND", true); ]]
       <description>グループ化が指定した並べ替え式で適用されるかどうかを確認します。</description>
       <codeSamples>
         <![CDATA[ 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.RemoteDataSource({
 					dataSource: products,
 					primaryKey: "ProductID",
 					groupby: {
@@ -2241,7 +2256,7 @@ ds.filter([{fieldName : "Color", expr: "Red", cond: "Equals"}], "AND", true); ]]
       <description>指定したグループ化レコードが縮小されたかどうかを確認します。</description>
       <codeSamples>
         <![CDATA[ 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.RemoteDataSource({
 					dataSource: products,
 					primaryKey: "ProductID",
 					groupby: {
@@ -2903,6 +2918,7 @@ ds.filter([{fieldName : "Color", expr: "Red", cond: "Equals"}], "AND", true); ]]
             // Get
             var myType = ds.type(); ]]></codeSamples>
       <param name="t" type="object" optional="true">			.</param>
+      <returns returnType="enumeration">Can return 'json|xml|unknown|array|function|htmlTableString|htmlTableId|htmlTableDom|invalid|remoteUrl|empty'.</returns>
     </method>
     <method name="updateRow" inherited="true">
       <description>データ ソース内のレコードを更新します。コミットまたはロール バックできるトランザクションを作成します。</description>
@@ -2942,7 +2958,7 @@ ds.filter([{fieldName : "Color", expr: "Red", cond: "Equals"}], "AND", true); ]]
       <description>データおよびデータ以外のグループ化されたレコードのコレクションを返します。 表示されているレコードのみを返します (縮小されているグループ化されたレコードの子がコレクションに含まれていません)。</description>
       <codeSamples>
         <![CDATA[ 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.RemoteDataSource({
 					dataSource: products,
 					callback: render,
 					groupby: {

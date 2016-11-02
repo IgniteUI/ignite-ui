@@ -221,6 +221,7 @@
           <description>クライアント側でデータを読み込みます。</description>
         </choice>
       </choices>
+      <description></description>
       <codeSamples><![CDATA[ 
         //Initialize
         $(".selector").igGrid({

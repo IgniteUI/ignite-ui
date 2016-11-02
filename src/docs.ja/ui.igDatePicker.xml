@@ -126,7 +126,7 @@
           <description>String オブジェクトが使用され、「text」は編集モード (focus) 形式 (pattern) です。</description>
         </choice>
       </choices>
-      <description>value() メソッドの get によって返された値のタイプを取得または設定します。また、value(val) メソッドの set の機能や、ブラウザーのコピー/貼り付け操作にも影響します。</description>
+      <description>value() メソッドの get によって返された値のタイプを取得または設定します。また、value(val) メソッドの set の機能や、ブラウザーのコピー/貼り付け操作にも影響します。Note: That is used as default.</description>
       <codeSamples><![CDATA[ 
         //Initialize
         $(".selector").igDatePicker({
@@ -172,7 +172,8 @@
     </option>
     <option name="datepickerOptions" type="object" defValue="null">
       <description>jquery.ui.datepicker でサポートされるオプションを取得または設定します。ドロップダウン カレンダーに関連するオプションのみをサポートします。</description>
-      <codeSamples><![CDATA[ 
+      <codeSamples>
+          <![CDATA[ 
         //Initialize
         $(".selector").igDatePicker({
             datepickerOptions: {minDate : new Date(2015, 9, 17), maxDate : new Date(2015, 9, 30) }
@@ -180,6 +181,9 @@
         
         //Get
         var datepickerOptions = $(".selector").igDatePicker("option", "datepickerOptions");
+        
+        //Set
+			$(".selector").igDatePicker("option", "datepickerOptions", {minDate : new Date(2017, 9, 11), maxDate : new Date(2017, 9, 22)});
       ]]></codeSamples>
     </option>
     <option name="disabled" type="bool" defValue="false" inherited="true">
@@ -482,14 +486,17 @@
       <choices>
         <choice name="left" type="string">
           <description>
+            The text into the input gets aligned to the left.
           </description>
         </choice>
         <choice name="right" type="string">
           <description>
+            The text into the input gets aligned to the right.
           </description>
         </choice>
         <choice name="center" type="string">
           <description>
+            The text into the input gets aligned to the center.
           </description>
         </choice>
       </choices>

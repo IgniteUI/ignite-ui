@@ -240,7 +240,22 @@
     </option>
     <option name="inherit" type="bool" defValue="false">
       <description>子レイアウトで機能継承を有効または無効にします。注: igHierarchicalGrid のみに適用します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+				// Initialize
+				$(".selector").igHierarchicalGrid({
+					features: [
+						{
+							name: "Paging",
+							inherit: true
+						}
+					]
+				});
+
+				// Get
+				var inherit = $(".selector").igGridPaging("option", "inherit");
+			 ]]>
+      </codeSamples>
     </option>
     <option name="lastPageLabelText" type="string" defValue="">
       <description>最後のページ ラベルのローカライズ済みテキスト。</description>
@@ -510,8 +525,8 @@
         $(".selector").igGridPaging("option", "pageSizeDropDownTrailingLabel", "Rows");
         ]]></codeSamples>
     </option>
-    <option name="pageSizeList" type="array" elementType="object" defValue="[]">
-      <description>デフォルト: [5, 10, 20, 25, 50, 75, 100]。事前に設定されたどのページ サイズをエンドユーザーが使用可能かを示す、ページ サイズ ドロップダウンのコンテンツ。</description>
+    <option name="pageSizeList" type="enumeration" elementType="number" defValue="[]">
+      <description>Predefined page sizes that are available to the end user to switch their grid paging to, through a drop down in the grid header.</description>
       <codeSamples><![CDATA[ 
         //Initialize
         $(".selector").igGrid({
@@ -735,29 +750,30 @@
     <option name="type" type="enumeration" defValue="null">
       <choices>
         <choice name="remote" type="string">
-          <description>要求。</description>
+          <description>Paging is performed by a remote end-point.</description>
         </choice>
         <choice name="local" type="string">
-          <description>クライアント側でページング。</description>
+          <description>Paging is performed locally by the <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]>.</description>
         </choice>
       </choices>
-      <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igGrid({
-            features : [
-                {
-                    name : "Paging",
-                    type : "local"
-                }
-            ]
-        });
-
-        //Get
-        var type = $(".selector").igGridPaging("option", "type");
-
-        //Set
-        $(".selector").igGridPaging("option", "type", "local");      
-        ]]></codeSamples>
+      <description>Type of paging. Delegates all paging functionality to the <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]>.</description>
+      <codeSamples>
+        <![CDATA[ 
+				// Initialize
+				$(".selector").igGrid({
+					features: [
+						{
+							name: "Paging",
+							type: "local"
+						}
+					]
+				});
+				//Get
+				var type = $(".selector").igGridPaging("option", "type");
+				//Set
+				$(".selector").igGridPaging("option", "type", "local");
+			 ]]>
+      </codeSamples>
     </option>
     <option name="visiblePageCount" type="number" defValue="5">
       <description>常に表示されているページ数。非表示のページの場合、前ボタンおよび次ボタンを使用します。</description>

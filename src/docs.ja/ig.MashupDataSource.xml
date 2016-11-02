@@ -177,7 +177,7 @@
 
 			$(window).load(function () {
 			var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-			ds = new $.ig.DataSource({
+			ds = new $.ig.MashupDataSource({
 			callback: render,
 			dataSource: url,
 			schema: {
@@ -217,7 +217,7 @@
           <description>true に設定した場合、次の動作を実行します:<![CDATA[<br/>]]>			新しい行が追加された後に削除された場合、トランザクションはログに追加されません。 <![CDATA[<br/>]]>			行またはセルが編集された場合、値は元の値に戻され、トランザクションも削除されます。<![CDATA[<br/>]]>			注: このオプションは、autoCommit が false に設定される場合のみに適用されます。</description>
           <codeSamples>
             <![CDATA[ 
-				var ds = new $.ig.DataSource({
+				var ds = new $.ig.MashupDataSource({
 					aggregateTransactions: true,
 					dataSource: arrayOfObjects
 				});
@@ -247,7 +247,7 @@
 
 				$(window).load(function () {
 					var url = "http://odata.netflix.com/Catalog/Titles?$format=json&$callback=?";
-					ds = new $.ig.DataSource({
+					ds = new $.ig.MashupDataSource({
 						type: "remoteUrl",
 						callback: render,
 						dataSource: url,
@@ -286,7 +286,7 @@
 				var ds;
 
 				$(document).ready(function () {
-					ds = new $.ig.DataSource({
+					ds = new $.ig.MashupDataSource({
 						dataSource: products,
 						callee: Bob,
 						callback: Bob.greet
@@ -301,7 +301,7 @@
           <description>これは、データ ソースからフェッチされた後の正規化された (変換された) 結果データです。</description>
           <codeSamples>
             <![CDATA[ 
-				var ds = new $.ig.DataSource({
+				var ds = new $.ig.MashupDataSource({
 					data: normalizedArrayOfObjects
 				});
 			 ]]>
@@ -330,7 +330,7 @@
 				var ds;
 
 				$(window).ready(function () {
-					ds = new $.ig.DataSource({
+					ds = new $.ig.MashupDataSource({
 						dataBinding: myDataBinding,
 						dataSource: products
 					});
@@ -361,7 +361,7 @@
 				var ds;
 
 				$(window).ready(function () {
-					ds = new $.ig.DataSource({
+					ds = new $.ig.MashupDataSource({
 						dataBound: myDataBound
 					});
 
@@ -383,7 +383,7 @@
 					{name: "StandardCost", type: "string"}],
 					searchField:"Records" });
 
-				ds = new $.ig.DataSource({type: "json", dataSource: jsonData, schema: jsonSchema});
+				ds = new $.ig.MashupDataSource({type: "json", dataSource: jsonData, schema: jsonSchema});
 				ds.dataBind();
 			 ]]>
           </codeSamples>
@@ -407,7 +407,7 @@
 				var ds;
 				$(window).ready(function () {
 
-					ds = new $.ig.DataSource({
+					ds = new $.ig.MashupDataSource({
 						dataSource: products,
 						fields: [{
 							name: "ProductID",
@@ -430,7 +430,7 @@
           <description>組み込みのフィルタリング機能に関連する設定。</description>
           <codeSamples>
             <![CDATA[ 
-				jsonDs = new $.ig.DataSource( {
+				jsonDs = new $.ig.MashupDataSource( {
 					filtering: {
 						type: "local",
 						caseSensitive: true,
@@ -445,7 +445,7 @@
               <description>ページング、並べ替え、またはフィルタリングのタイプがローカルの場合、applyToAllData が True であると、ローカルに存在するデータ ソース全体に対してフィルタリングが実行されます。そうでない場合は、現在の dataView に対してのみ実行されます。タイプがリモートの場合、この設定は効果がありません。</description>
               <codeSamples>
                 <![CDATA[ 
-					jsonDs = new $.ig.DataSource( {
+					jsonDs = new $.ig.MashupDataSource( {
 						filtering: {
 							type: "local",
 							caseSensitive: true,
@@ -460,7 +460,7 @@
               <description>データの大文字と小文字を区別するフィルタリングを有効または無効にします。ローカルのフィルタリングでのみ機能します。</description>
               <codeSamples>
                 <![CDATA[ 
-					jsonDs = new $.ig.DataSource( {
+					jsonDs = new $.ig.MashupDataSource( {
 						filtering: {
 							type: "local",
 							caseSensitive: true,
@@ -509,7 +509,7 @@
 
 					$(window).load(function () {
 						var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-						ds = new $.ig.DataSource({
+						ds = new $.ig.MashupDataSource({
 							callback: render,
 							dataSource: url,
 							schema: {
@@ -541,7 +541,7 @@
                 <![CDATA[ 
 					$(window).load(function () {
 						var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-						ds = new $.ig.DataSource({
+						ds = new $.ig.MashupDataSource({
 							callback: render,
 							dataSource: url,
 							schema: {
@@ -575,7 +575,7 @@
               <codeSamples>
                 <![CDATA[ 
 					var url = "/demos/server/proxy.php?url=http://services.odata.org/OData/OData.svc/Products?$format=json";
-					ds = new $.ig.DataSource({
+					ds = new $.ig.MashupDataSource({
 						callback:render,
 						dataSource: url,
 						localSchemaTransform: false,
@@ -621,7 +621,7 @@
 
 					$(window).load(function () {
 						var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-						ds = new $.ig.DataSource({
+						ds = new $.ig.MashupDataSource({
 							callback: render,
 							dataSource: url,
 							schema: {
@@ -664,7 +664,7 @@
 
 					$(window).load(function () {
 						var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-						ds = new $.ig.DataSource({
+						ds = new $.ig.MashupDataSource({
 							callback: render,
 							dataSource: url,
 							schema: {
@@ -712,7 +712,7 @@
 
 					$(window).load(function () {
 						var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-						ds = new $.ig.DataSource({
+						ds = new $.ig.MashupDataSource({
 							callback: render,
 							dataSource: url,
 							schema: {
@@ -759,10 +759,11 @@
         </option>
         <option name="groupby" type="object" defValue="{}">
           <description>
+            Settings related to built-in group by functionality.
           </description>
           <codeSamples>
             <![CDATA[ 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.MashupDataSource({
 					dataSource: products,
 					groupby: {
 						defaultCollapseState: true
@@ -777,7 +778,7 @@
               <description>デフォルトの縮小状態。</description>
               <codeSamples>
                 <![CDATA[ 
-					ds = new $.ig.DataSource({
+					ds = new $.ig.MashupDataSource({
 						dataSource: products,
 						groupby: {
 							defaultCollapseState: true
@@ -792,7 +793,7 @@
           <description>これを設定する必要があるのは、データ ソースが文字列形式でテーブルに設定される場合だけです。非表示のダミー データ コンテナーを本文中に作成し、テーブル データをそれに追加する必要があります。</description>
           <codeSamples>
             <![CDATA[ 
-				var ds = $.ig.DataSource({
+				var ds = $.ig.MashupDataSource({
 					id: "myId"
 				});
 			 ]]>
@@ -803,7 +804,7 @@
           <codeSamples>
             <![CDATA[ 
 				var url = "/demos/server/proxy.php?url=http://services.odata.org/OData/OData.svc/Products?$format=json";
-				ds = new $.ig.DataSource({
+				ds = new $.ig.MashupDataSource({
 					callback:render,
 					dataSource: url,
 					localSchemaTransform: false,
@@ -835,7 +836,7 @@
 				var ds;
 				$(window).load(function () {
 					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-					ds = new $.ig.DataSource({
+					ds = new $.ig.MashupDataSource({
 						callback: render,
 						dataSource: url,
 						schema: {
@@ -862,7 +863,7 @@
           <codeSamples>
             <![CDATA[ 
 				$(window).load(function () {
-					ds = new $.ig.DataSource({
+					ds = new $.ig.MashupDataSource({
 						type: "json",
 						dataSource: adventureWorks,
 						responseDataKey: "Records",
@@ -882,7 +883,7 @@
               <description>データの新しいページが要求される場合、新しいデータを依存のデータに追加するかどうかを決定します。</description>
               <codeSamples>
                 <![CDATA[ 
-					var ds = new $.ig.DataSource({
+					var ds = new $.ig.MashupDataSource({
 						dataSource: products,
 						paging: {
 							enabled: true,
@@ -896,7 +897,7 @@
               <description>ページングはデフォルトで有効ではありません。</description>
               <codeSamples>
                 <![CDATA[ 
-					ds = new $.ig.DataSource({
+					ds = new $.ig.MashupDataSource({
 						type: "json",
 						dataSource: adventureWorks,
 						responseDataKey: "Records",
@@ -913,7 +914,7 @@
               <description>現在のページのインデックスです。</description>
               <codeSamples>
                 <![CDATA[ 
-					ds = new $.ig.DataSource({
+					ds = new $.ig.MashupDataSource({
 						type: "json",
 						dataSource: adventureWorks,
 						responseDataKey: "Records",
@@ -934,7 +935,7 @@
               <description>現在要求されているページ インデックスを説明するエンコードされた URL パラメーターの名前を示します。</description>
               <codeSamples>
                 <![CDATA[ 
-					var ds = new $.ig.DataSource({
+					var ds = new $.ig.MashupDataSource({
 						type: "json",
 						dataSource: adventureWorks,
 						responseDataKey: "Records",
@@ -953,7 +954,7 @@
               <description>各ページのレコード数。</description>
               <codeSamples>
                 <![CDATA[ 
-					ds = new $.ig.DataSource({
+					ds = new $.ig.MashupDataSource({
 						type: "json",
 						dataSource: adventureWorks,
 						responseDataKey: "Records",
@@ -970,7 +971,7 @@
               <description>現在要求されているページ サイズを説明するエンコードされた URL パラメーターの名前を示します。</description>
               <codeSamples>
                 <![CDATA[ 
-					var ds = new $.ig.DataSource({
+					var ds = new $.ig.MashupDataSource({
 						type: "json",
 						dataSource: adventureWorks,
 						responseDataKey: "Records",
@@ -996,7 +997,7 @@
               <description>ページング操作のタイプ。</description>
               <codeSamples>
                 <![CDATA[ 
-					jsonDs = new $.ig.DataSource( {
+					jsonDs = new $.ig.MashupDataSource( {
 						filtering: {
 							type: "local",
 							caseSensitive: true,
@@ -1014,7 +1015,7 @@
           <codeSamples>
             <![CDATA[ 
 				$(window).load(function () {
-					ds = new $.ig.DataSource({
+					ds = new $.ig.MashupDataSource({
 						primaryKey: "CustomerID",
 						type: "json",
 						dataSource: adventureWorks,
@@ -1031,7 +1032,7 @@
           <codeSamples>
             <![CDATA[ 
 				$(window).load(function () {
-					ds = new $.ig.DataSource({
+					ds = new $.ig.MashupDataSource({
 						primaryKey: "CustomerID",
 						requestType: "get",
 						dataSource: "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?",
@@ -1047,7 +1048,7 @@
           <description>応答のコンテンツ タイプ。&lt;a href=&quot;http://api.jquery.com/jQuery.ajax/&quot; target=&quot;_blank&quot;&gt;http://api.jquery.com/jQuery.ajax/&lt;/a&gt; =&gt; contentType を参照してください。</description>
           <codeSamples>
             <![CDATA[ 
-				var ds = new $.ig.DataSource({
+				var ds = new $.ig.MashupDataSource({
 					type: "json",
 					dataSource: adventureWorks,
 					responseDataKey: "Records",
@@ -1061,7 +1062,7 @@
           <codeSamples>
             <![CDATA[ 
 				var url = "http://odata.netflix.com/Catalog/Titles?$format=json&$callback=?";
-				var jsonp = new $.ig.DataSource({
+				var jsonp = new $.ig.MashupDataSource({
 					type: "json",
 					dataSource: url,
 					responseDataKey: "d.results"
@@ -1108,7 +1109,7 @@
 				}
 				$(window).load(function () {
 					var url = "http://odata.netflix.com/Catalog/Titles?$format=json&$callback=?";
-					ds = new $.ig.DataSource({
+					ds = new $.ig.MashupDataSource({
 						type: "remoteUrl",
 						callback: render,
 						dataSource: url,
@@ -1125,7 +1126,7 @@
           <description>バックエンド内のレコードの総数を指定する応答内のプロパティ (ページングに必要です)。</description>
           <codeSamples>
             <![CDATA[ 
-				var ds = new $.ig.DataSource({
+				var ds = new $.ig.MashupDataSource({
 					type: "json",
 					dataSource: adventureWorks,
 					responseDataKey: "Records",
@@ -1138,7 +1139,7 @@
           <description>行が追加されたときに呼び出される関数。<![CDATA[<br/>]]>			関数は最初の引数に項目を、2 番目の引数に dataSource を取ります。<![CDATA[<br/>]]>			item.row を使用して、追加された行への参照を取得します。<![CDATA[<br/>]]>			item.rowId を使用して、行 ID を取得します。<![CDATA[<br/>]]>			dataSource を使用して、$.ig.DataSource への参照を取得します。</description>
           <codeSamples>
             <![CDATA[ 
-				$.ig.DataSource({
+				$.ig.MashupDataSource({
 					rowAdded: function (item, dataSource) {…}
 				});
 			 ]]>
@@ -1148,7 +1149,7 @@
           <description>行が削除されたときに呼び出される関数。<![CDATA[<br/>]]>			item.row を使用して、削除された行への参照を取得します。<![CDATA[<br/>]]>			item.rowId を使用して、行 ID を取得します。<![CDATA[<br/>]]>			item.rowIndex を使用して、行インデックスを取得します。<![CDATA[<br/>]]>			dataSource を使用して、$.ig.DataSource への参照を取得します。</description>
           <codeSamples>
             <![CDATA[ 
-				$.ig.DataSource({
+				$.ig.MashupDataSource({
 					rowDeleted: function (item, dataSource) {…}
 				});
 			 ]]>
@@ -1158,7 +1159,7 @@
           <description>行が挿入されたときに呼び出される関数。<![CDATA[<br/>]]>			関数は最初の引数に項目を、2 番目の引数に dataSource を取ります。<![CDATA[<br/>]]>			item.row を使用して、挿入された行への参照を取得します。<![CDATA[<br/>]]>			item.rowId を使用して、行 ID を取得します。<![CDATA[<br/>]]>			item.rowIndex を使用して、行インデックスを取得します。<![CDATA[<br/>]]>			dataSource を使用して、$.ig.DataSource への参照を取得します。</description>
           <codeSamples>
             <![CDATA[ 
-				$.ig.DataSource({
+				$.ig.MashupDataSource({
 					rowInserted: function (item, dataSource) {…}
 				});
 			 ]]>
@@ -1168,7 +1169,7 @@
           <description>行が更新 (編集) されたときに呼び出される関数。 <![CDATA[<br/>]]>			関数は最初の引数に項目を、2 番目の引数に dataSource を取ります。<![CDATA[<br/>]]>			item.rowIndex を使用して、行インデックスを取得します。<![CDATA[<br/>]]>			item.newRow を使用して、更新された行への参照を取得します。<![CDATA[<br/>]]>			item.oldRow を使用して、更新された行への参照を取得します。<![CDATA[<br/>]]>			dataSource を使用して、$.ig.DataSource への参照を取得します。</description>
           <codeSamples>
             <![CDATA[ 
-				$.ig.DataSource({
+				$.ig.MashupDataSource({
 					rowUpdated: function (item, dataSource) {…}
 				});
 			 ]]>
@@ -1186,7 +1187,7 @@
 					{name: "StandardCost", type: "string"}],
 					searchField:"Records" });
 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.MashupDataSource({
 					type: "json",
 					dataSource: jsonData,
 					schema: jsonSchema
@@ -1199,7 +1200,7 @@
           <description>True の場合、リモート要求によってコミットが実行されると、更新された値のトランザクション ログ (もしあれば) を必ずシリアル化します。</description>
           <codeSamples>
             <![CDATA[ 
-				$.ig.DataSource({
+				$.ig.MashupDataSource({
 					serializeTransactionLog: false
 				});
 			 ]]>
@@ -1210,7 +1211,7 @@
           <codeSamples>
             <![CDATA[ 
 				$(window).load(function () {
-					ds = new $.ig.DataSource({
+					ds = new $.ig.MashupDataSource({
 						type: "json",
 						dataSource: adventureWorks,
 						sorting: {
@@ -1228,7 +1229,7 @@
               <description>並べ替えタイプがローカルの場合、applyToAllData が True であると、並べ替えは、ローカルに存在するデータ ソース全体に対して実行されます。そうでない場合は、現在の dataView に対して実行されます。並べ替えのタイプがリモートの場合、この設定は効果がありません。</description>
               <codeSamples>
                 <![CDATA[ 
-					jsonDs = new $.ig.DataSource({
+					jsonDs = new $.ig.MashupDataSource({
 						sorting: {
 							type: "local",
 							applyToAllData: true
@@ -1243,7 +1244,7 @@
               <codeSamples>
                 <![CDATA[ 
 					$(window).load(function () {
-						ds = new $.ig.DataSource({
+						ds = new $.ig.MashupDataSource({
 							type: "json",
 							dataSource: adventureWorks,
 							sorting: {
@@ -1288,7 +1289,7 @@
 					var ds;
 					$(window).load(function () {
 						var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-						ds = new $.ig.DataSource({
+						ds = new $.ig.MashupDataSource({
 							callback: render,
 							dataSource: url,
 							schema: {
@@ -1354,7 +1355,7 @@
 					var ds;
 					$(window).load(function () {
 						var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-						ds = new $.ig.DataSource({
+						ds = new $.ig.MashupDataSource({
 							callback: render,
 							dataSource: url,
 							schema: {
@@ -1412,7 +1413,7 @@
 					var ds;
 					$(window).load(function () {
 						var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-						ds = new $.ig.DataSource({
+						ds = new $.ig.MashupDataSource({
 							callback: render,
 							dataSource: url,
 							schema: {
@@ -1459,7 +1460,7 @@
               <description>並べ替えの方向。</description>
               <codeSamples>
                 <![CDATA[ 
-					jsonDs = new $.ig.DataSource({
+					jsonDs = new $.ig.MashupDataSource({
 						sorting: {
 							type: "local",
 							defaultDirection: "asc"
@@ -1474,7 +1475,7 @@
               <codeSamples>
                 <![CDATA[ 
 					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-					var ds = new $.ig.DataSource({
+					var ds = new $.ig.MashupDataSource({
 						callback: render,
 						dataSource: url,
 						schema: {
@@ -1503,7 +1504,7 @@
               <description>並べ替えの式のリスト。次のキー (およびそれぞれの値) で構成されます: fieldName、direction、および compareFunc (オプション)。</description>
               <codeSamples>
                 <![CDATA[ 
-					ds = new $.ig.DataSource({
+					ds = new $.ig.MashupDataSource({
 						callback: render,
 						dataSource: url,
 						localSchemaTransform: false,
@@ -1542,7 +1543,7 @@
               <codeSamples>
                 <![CDATA[ 
 					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-					var ds = new $.ig.DataSource({
+					var ds = new $.ig.MashupDataSource({
 						callback: render,
 						dataSource: url,
 						schema: {
@@ -1570,7 +1571,7 @@
               <codeSamples>
                 <![CDATA[ 
 					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-					var ds = new $.ig.DataSource({
+					var ds = new $.ig.MashupDataSource({
 						callback: render,
 						dataSource: url,
 						schema: {
@@ -1596,7 +1597,7 @@
               <codeSamples>
                 <![CDATA[ 
 					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-					var ds = new $.ig.DataSource({
+					var ds = new $.ig.MashupDataSource({
 						callback: render,
 						dataSource: url,
 						schema: {
@@ -1632,7 +1633,7 @@
               <codeSamples>
                 <![CDATA[ 
 					$(window).load(function () {
-						ds = new $.ig.DataSource({
+						ds = new $.ig.MashupDataSource({
 							type: "json",
 							dataSource: adventureWorks,
 							sorting: {
@@ -1652,7 +1653,7 @@
           <codeSamples>
             <![CDATA[ 
 				var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-				var ds = new $.ig.DataSource({
+				var ds = new $.ig.MashupDataSource({
 					callback: render,
 					dataSource: url,
 					schema: {
@@ -1689,7 +1690,7 @@
               <codeSamples>
                 <![CDATA[ 
 					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-					var ds = new $.ig.DataSource({
+					var ds = new $.ig.MashupDataSource({
 						callback: render,
 						dataSource: url,
 						schema: {
@@ -1725,7 +1726,7 @@
               <codeSamples>
                 <![CDATA[ 
 					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-					var ds = new $.ig.DataSource({
+					var ds = new $.ig.MashupDataSource({
 						callback: render,
 						dataSource: url,
 						schema: {
@@ -1766,7 +1767,7 @@
               <codeSamples>
                 <![CDATA[ 
 					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-					var ds = new $.ig.DataSource({
+					var ds = new $.ig.MashupDataSource({
 						callback: render,
 						dataSource: url,
 						schema: {
@@ -1805,7 +1806,7 @@
               <codeSamples>
                 <![CDATA[ 
 					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-					var ds = new $.ig.DataSource({
+					var ds = new $.ig.MashupDataSource({
 						callback: render,
 						dataSource: url,
 						schema: {
@@ -1876,7 +1877,7 @@
           <codeSamples>
             <![CDATA[ 
 					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-					var ds = new $.ig.DataSource({
+					var ds = new $.ig.MashupDataSource({
 						callback: render,
 						dataSource: url,
 						schema: {
@@ -1903,7 +1904,7 @@
           <codeSamples>
             <![CDATA[ 
 				var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-				var ds = new $.ig.DataSource({
+				var ds = new $.ig.MashupDataSource({
 					callback: render,
 					dataSource: url,
 					schema: {
@@ -1945,7 +1946,7 @@
 				var ds;
 				$(window).load(function () {
 					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-					ds = new $.ig.DataSource({
+					ds = new $.ig.MashupDataSource({
 						callback: render,
 						dataSource: url,
 						schema: {
@@ -1988,7 +1989,7 @@
 				var ds;
 				$(window).load(function () {
 					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-					ds = new $.ig.DataSource({
+					ds = new $.ig.MashupDataSource({
 						callback: render,
 						dataSource: url,
 						schema: {
@@ -2028,7 +2029,30 @@
     </method>
     <method name="addRow">
       <description>データ ソースに新しい行を追加します。コミットまたはロール バックできるトランザクションを作成します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+				var dsMashup;
+
+				var render = function (success, error) {
+					if (success) {
+					dsMashup.addRow(123, {Name : "CD Player", Description: "", Rating : 4, Price : 40}, true);
+						var template = "<tr><td>${ID}</td><td>${Name}</td><td>${Description}</td><td>${Rating}</td><td>${Price}</td></tr>",
+					    resultHtml = $.ig.tmpl(template, dsMashup.dataView());
+						$("#mashupDataSource").html(resultHtml);
+					} else {
+						alert(error);
+					}
+				}
+
+				$(window).load(function () {
+					dsMashup = new $.ig.MashupDataSource({
+						callback: render,
+						dataSource: mashupSources
+					});
+					dsMashup.dataBind();
+				});
+			 ]]>
+      </codeSamples>
       <param name="rowId" type="object" optional="false">			レコード キー - primaryKey (文字列) またはインデックス (数) です。</param>
       <param name="rowObject" type="object" optional="false">			新しいレコード データ。</param>
       <param name="autoCommit" type="bool" optional="false">			autoCommit が True の場合、データ ソースは自動的に更新され、トランザクションは蓄積されたトランザクション ログにそのまま格納されます。</param>
@@ -2058,7 +2082,7 @@
 
 				$(window).load(function () {
 					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-					ds = new $.ig.DataSource({
+					ds = new $.ig.MashupDataSource({
 						callback: render,
 						dataSource: url,
 						schema: {
@@ -2100,7 +2124,7 @@
 
 				$(window).load(function () {
 				var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-				ds = new $.ig.DataSource({
+				ds = new $.ig.MashupDataSource({
 					callback: render,
 					dataSource: url,
 					schema: {
@@ -2164,7 +2188,7 @@
 
 				$(window).load(function () {
 					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-					ds = new $.ig.DataSource({
+					ds = new $.ig.MashupDataSource({
 						callback: render,
 						dataSource: url,
 						schema: {
@@ -2193,7 +2217,7 @@
         <![CDATA[ 
 				var ds;
 				var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-				ds = new $.ig.DataSource({
+				ds = new $.ig.MashupDataSource({
 					callback: render,
 					dataSource: url,
 					schema: {
@@ -2226,7 +2250,7 @@
         <![CDATA[ 
 				var ds;
 				var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-				ds = new $.ig.DataSource({
+				ds = new $.ig.MashupDataSource({
 					callback: render,
 					schema: {
 						fields: [{
@@ -2258,7 +2282,7 @@
         <![CDATA[ 
 				var ds;
 				var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-				ds = new $.ig.DataSource({
+				ds = new $.ig.MashupDataSource({
 					callback: render,
 					dataSource: url,
 					schema: {
@@ -2313,7 +2337,7 @@
 
 				$(window).load(function () {
 				var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-				ds = new $.ig.DataSource({
+				ds = new $.ig.MashupDataSource({
 					callback: render,
 					dataSource: url,
 					schema: {
@@ -2356,7 +2380,7 @@
 
 				$(window).load(function () {
 					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-					ds = new $.ig.DataSource({
+					ds = new $.ig.MashupDataSource({
 						callback: render,
 						dataSource: url,
 						schema: {
@@ -2394,7 +2418,7 @@
       <description>データ ソースをローカルでフィルタリングします。リモートのフィルタリングは、dataBind() を呼び出し、settings.filtering.expressions を設定するだけで実行できます。結果 (フィルタリングされたデータ) を取得するには、dataView() を呼び出します。<![CDATA[<br/>]]>例: [{fieldName : &quot;firstName&quot;, expr: &quot;abc&quot;, cond: &quot;StartsWith&quot;}, {fieldName : &quot;lastName&quot;}]。<![CDATA[<br/>]]>例 2: [{fieldIndex : 1} , {fieldIndex : 2, expr: &quot;a&quot;, cond : &quot;contains&quot;}]。<![CDATA[<br/>]]>expr は、&quot;abc&quot; などのフィルター用の式テキストまたは *test* などの正規表現です。<![CDATA[<br/>]]>cond は、startsWith、endsWith、contains、equals、doesNotEqual、doesNotContain などのフィルタリング条件です。<![CDATA[<br/>]]>expr が正規表現であることを検出すると、&quot;cond&quot; の部分は無視されます。</description>
       <codeSamples>
         <![CDATA[ 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.MashupDataSource({
 					type: "json",
 					dataSource: adventureWorks,
 					schema: jsonSchema
@@ -2414,7 +2438,7 @@
       <description>ローカル フィルタリングが適用される場合、フィルター済みのデータを返します。フィルタリングが適用されないか、フィルター型が remote の場合、undefined を返します。</description>
       <codeSamples>
         <![CDATA[ 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.MashupDataSource({
 					dataSource: products,
 					primaryKey: "ProductID",
 					filtering: {
@@ -2436,7 +2460,7 @@
       <codeSamples>
         <![CDATA[ 
 				var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-				var ds = new $.ig.DataSource({
+				var ds = new $.ig.MashupDataSource({
 					callback: render,
 					dataSource: url,
 					schema: {
@@ -2491,7 +2515,7 @@
 
 				$(window).load(function () {
 					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-					ds = new $.ig.DataSource({
+					ds = new $.ig.MashupDataSource({
 						callback: render,
 						dataSource: url,
 						schema: {
@@ -2521,7 +2545,7 @@
       <description>指定した fieldName でレコードからセル値を取得します。フィールドに定義されたマッパーがある場合、マッパー値による解決済みが返されます。</description>
       <codeSamples>
         <![CDATA[ 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.MashupDataSource({
 					dataSource: products,
 					primaryKey: "ProductID"
 				});
@@ -2542,7 +2566,7 @@
 				var ds;
 
 				$(window).load(function () {
-					ds = new $.ig.DataSource({
+					ds = new $.ig.MashupDataSource({
 						schema: {
 						fields: [{
 							name: "Name"
@@ -2570,7 +2594,7 @@
       <description>データおよびデータ以外のグループ化されたレコードのコレクションを返します。 階層データのフラット表現。</description>
       <codeSamples>
         <![CDATA[ 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.MashupDataSource({
 					dataSource: products,
 					primaryKey: "ProductID",
 					groupby: {
@@ -2587,7 +2611,21 @@
     </method>
     <method name="groupByDataView" inherited="true">
       <description>現在の正規化または変換され、ページング、フィルタリング、または並べ替えされたグループ化データを返します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+				ds = new $.ig.MashupDataSource({
+					dataSource: products,
+					primaryKey: "ProductID",
+					groupby: {
+						defaultCollapseState: true
+					}
+				});
+
+				ds.dataBind();
+
+				var groupByDataView = ds.groupByDataView();
+			 ]]>
+      </codeSamples>
       <returns returnType="array">			データおよびデータ以外のグループ化されたレコードの配列。</returns>
     </method>
     <method name="hasTotalRecordsCount" inherited="true">
@@ -2597,7 +2635,7 @@
 				var ds;
 				$(window).load(function () {
 					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-					ds = new $.ig.DataSource({
+					ds = new $.ig.MashupDataSource({
 						callback: render,
 						dataSource: url,
 						schema: {
@@ -2627,7 +2665,35 @@
     </method>
     <method name="insertRow">
       <description>データ ソースに新しい行を追加します。コミットまたはロール バックできるトランザクションを作成します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+				var dsMashup;
+
+				var render = function (success, error) {
+					if (success) {
+						dsMashup.insertRow(123, {
+							Name: "CD Player",
+							Price: "40",
+							Rating: "4"
+						}, 1, true);
+						var template = "<tr><td>${Name}</td><td>${Price}</td><td>${Rating}</td></tr>",
+						resultHtml = $.ig.tmpl(template, dsMashup.dataView());
+						$("#table").html(resultHtml);
+					} else {
+						alert(error);
+					}
+				}
+
+				$(window).load(function () {
+					dsMashup = new $.ig.MashupDataSource({
+						callback: render,
+						dataSource: mashupSources
+					});
+				dsMashup.dataBind();
+
+				});
+			 ]]>
+      </codeSamples>
       <param name="rowId" type="object" optional="false">			レコード キー - primaryKey (文字列) またはインデックス (数) です。</param>
       <param name="rowObject" type="object" optional="false">			新しいレコード データ。</param>
       <param name="rowIndex" type="number" optional="false">			新しい行を挿入する行インデックス。</param>
@@ -2639,7 +2705,7 @@
       <description>グループ化が指定した並べ替え式で適用されるかどうかを確認します。</description>
       <codeSamples>
         <![CDATA[ 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.MashupDataSource({
 					dataSource: products,
 					primaryKey: "ProductID",
 					groupby: {
@@ -2667,7 +2733,7 @@
       <description>指定したグループ化レコードが縮小されたかどうかを確認します。</description>
       <codeSamples>
         <![CDATA[ 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.MashupDataSource({
 					dataSource: products,
 					primaryKey: "ProductID",
 					groupby: {
@@ -2701,7 +2767,7 @@
 
 				$(window).load(function () {
 					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-					ds = new $.ig.DataSource({
+					ds = new $.ig.MashupDataSource({
 						callback: render,
 						dataSource: url,
 						schema: {
@@ -2732,7 +2798,7 @@
       <description>ページ インデックスを次のページ インデックスに等しくなるように設定し、データ ソースを再バインドします。</description>
       <codeSamples>
         <![CDATA[ 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.MashupDataSource({
 					type: "json",
 					dataSource: adventureWorks,
 					paging: {
@@ -2750,7 +2816,7 @@
       <description>合計ページ数を返します。</description>
       <codeSamples>
         <![CDATA[ 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.MashupDataSource({
 					type: "json",
 					dataSource: adventureWorks,
 					paging: {
@@ -2769,7 +2835,7 @@
       <description>現在のページ インデックスを取得または設定します。インデックスがパラメーターとして渡される場合、データ ソースを再バインドします。</description>
       <codeSamples>
         <![CDATA[ 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.MashupDataSource({
 					type: "json",
 					dataSource: adventureWorks,
 					paging: {
@@ -2793,7 +2859,7 @@
       <description>ページ サイズを取得または設定します。パラメーターが指定した場合にデータ ソースを再バインドします。渡されたパラメーターがない場合、現在のページ サイズを返します。</description>
       <codeSamples>
         <![CDATA[ 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.MashupDataSource({
 					type: "json",
 					dataSource: adventureWorks,
 					paging: {
@@ -2816,7 +2882,7 @@
       <description>内部使用。</description>
       <codeSamples>
         <![CDATA[ 
-				var ds = new $.ig.DataSource({
+				var ds = new $.ig.MashupDataSource({
 					type: "json",
 					dataSource: adventureWorks,
 					paging: {
@@ -2834,7 +2900,7 @@
       <description>ページング設定のリストを取得または設定します。</description>
       <codeSamples>
         <![CDATA[ 
-				var ds = new $.ig.DataSource({
+				var ds = new $.ig.MashupDataSource({
 					type: "json",
 					dataSource: adventureWorks,
 					paging: {
@@ -2865,7 +2931,7 @@
       <description>データ ソースへのコミットまたはロール バックが保留されているすべてのトランザクション オブジェクトのリストを返します。</description>
       <codeSamples>
         <![CDATA[ 
-				var ds = new $.ig.DataSource({
+				var ds = new $.ig.MashupDataSource({
 					schema: {
 					fields: [{
 							name: "Name"
@@ -2900,7 +2966,7 @@
       <description>ページ インデックスを前のページ インデックスに等しくなるように設定し、データ ソースを再バインドします。</description>
       <codeSamples>
         <![CDATA[ 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.MashupDataSource({
 					type: "json",
 					dataSource: adventureWorks,
 					paging: {
@@ -2918,7 +2984,7 @@
       <description>指定したページのレコードのリストを返します。ページングが有効です。</description>
       <codeSamples>
         <![CDATA[ 
-				var ds = new $.ig.DataSource({
+				var ds = new $.ig.MashupDataSource({
 					type: "json",
 					dataSource: adventureWorks,
 					paging: {
@@ -2942,7 +3008,7 @@
       <description>特定のインデックスのデータ ソースからレコードを削除します。</description>
       <codeSamples>
         <![CDATA[ 
-				var ds = new $.ig.DataSource({
+				var ds = new $.ig.MashupDataSource({
 					schema: {
 						fields: [{
 							name: "Name"
@@ -2983,7 +3049,7 @@
       <description>渡されたキー パラメーターの primaryKey で指定された特定のレコードをデータ ソースから削除します。</description>
       <codeSamples>
         <![CDATA[ 
-				var ds = new $.ig.DataSource({
+				var ds = new $.ig.MashupDataSource({
 					schema: {
 						fields: [{
 							name: "Name"
@@ -3025,7 +3091,7 @@
       <description>データ ソースをまったく更新せずに、トランザクション ログをクリアします。</description>
       <codeSamples>
         <![CDATA[ 
-				var ds = new $.ig.DataSource({
+				var ds = new $.ig.MashupDataSource({
 					schema: {
 						fields: [{
 							name: "Name"
@@ -3066,7 +3132,7 @@
       <description>変更を URL としてシリアル化することで、$.ajax を使用して settings.updateUrl にポストします。</description>
       <codeSamples>
         <![CDATA[ 
-				var ds = new $.ig.DataSource({
+				var ds = new $.ig.MashupDataSource({
 					schema: {
 						fields: [{
 							name: "Name"
@@ -3134,7 +3200,7 @@
 					searchField: "Records"
 				});
 
-				ds = new $.ig.DataSource();
+				ds = new $.ig.MashupDataSource();
 
 				// Set
 				ds.schema(jsonSchema);
@@ -3148,7 +3214,11 @@
     </method>
     <method name="setCellValue">
       <description>rowId と colId で指定されたセルのセル値を設定します。更新操作のトランザクションを作成して返します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+				dsMashup.setCellValue(1, "Name", "CD Player", true);
+			 ]]>
+      </codeSamples>
       <param name="rowId" type="object" optional="false">			rowId - 行キー (文字列) またはインデックス (数) です。</param>
       <param name="colId" type="object" optional="false">			column id - 列キー (文字列) またはインデックス (数) です。</param>
       <param name="val" type="object" optional="false">			新しい値。</param>
@@ -3159,7 +3229,7 @@
       <description>データ ソースをローカルで並べ替えます。結果 (フィルタリングされたデータ) を取得するには、dataView() を呼び出します。リモートのフィルタリングは、dataBind() を呼び出し、settings.filtering.expressions を設定するだけで実行できます。<![CDATA[<br/>]]>複数列の並べ替えを有効にするには、keepSortState を True に設定します。<![CDATA[<br/>]]>fields =&amp;gt; フィールド オブジェクト定義の配列:<![CDATA[<br/>]]>例: [{fieldName : &quot;firstName&quot;}, {fieldName : &quot;lastName&quot;}]。<![CDATA[<br/>]]>例 2: [{fieldIndex : 1} , {fieldIndex : 2}]。</description>
       <codeSamples>
         <![CDATA[ 
-				var ds = new $.ig.DataSource({
+				var ds = new $.ig.MashupDataSource({
 					schema: {
 						fields:[
 							{ name : "col1" },
@@ -3183,7 +3253,7 @@
       <description>ページング設定のリストを取得または設定します。</description>
       <codeSamples>
         <![CDATA[ 
-				var ds = new $.ig.DataSource({
+				var ds = new $.ig.MashupDataSource({
 					schema: {
 						fields: [{
 							name: "col1"
@@ -3215,7 +3285,7 @@
       <description>文字列を解析し、評価した JSON オブジェクトを返します。</description>
       <codeSamples>
         <![CDATA[ 
-				ds = new $.ig.DataSource();
+				ds = new $.ig.MashupDataSource();
 				var jsonObj = ds.stringToJSONObject('[{"Name":"CD Player","Price":10.90,"Rating":3}]');
 			 ]]>
       </codeSamples>
@@ -3225,7 +3295,7 @@
       <description>文字列を解析し、XML 文書を返します。</description>
       <codeSamples>
         <![CDATA[ 
-				ds = new $.ig.DataSource();
+				ds = new $.ig.MashupDataSource();
 				var xmlObj = ds.stringToXmlObject("<Element><Name>CD Player</Name><Price>10.90</Price><Rating>3</Rating></Element>");
 			 ]]>
       </codeSamples>
@@ -3236,7 +3306,7 @@
       <codeSamples>
         <![CDATA[ 
 				var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-				var ds = new $.ig.DataSource({
+				var ds = new $.ig.MashupDataSource({
 					callback: render,
 					dataSource: url,
 					schema: {
@@ -3287,7 +3357,7 @@
       <description>HTML TABLE DOM 要素を、レコード データを含むオブジェクトの JavaScript 配列に変換します。</description>
       <codeSamples>
         <![CDATA[ 
-				ds = new $.ig.DataSource();
+				ds = new $.ig.MashupDataSource();
 				var tableObj = ds.tableToObject("<table><tr><td>CD Player</td><td>10.90</td><td>3</td></tr><tr><td>CD Player 1</td><td>10.90</td><td>3</td></tr><tr><td>CD Player 2</td><td>10.90</td><td>3</td></tr></table>");
 			 ]]>
       </codeSamples>
@@ -3298,7 +3368,7 @@
       <description>指定した ID のグループ化されたレコードを切り替え、コレクションの表示されているグループ化データおよびデータ ビューを更新します。</description>
       <codeSamples>
         <![CDATA[ 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.MashupDataSource({
 					dataSource: products,
 					primaryKey: "ProductID",
 					groupby: {
@@ -3318,7 +3388,7 @@
       <description>ローカル データ ソース内のレコードの総数を返します。</description>
       <codeSamples>
         <![CDATA[ 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.MashupDataSource({
 					callback:render,
 					dataSource: "/demos/server/server.php",
 					responseDataKey: "records",
@@ -3333,7 +3403,7 @@
       <description>データ ソースがリモート データにバインドされる場合のみ利用できます。データソース内のレコードの総数を取得または設定します。データ バインドがリモートで、ページングまたはフィルタリングが有効な場合、実際のレコードの総数は<![CDATA[<br/>]]>クライアントに存在するレコード数に一致しない場合があります。</description>
       <codeSamples>
         <![CDATA[ 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.MashupDataSource({
 					callback:render,
 					dataSource: "/demos/server/server.php",
 					responseDataKey: "records",
@@ -3355,7 +3425,7 @@
       <description>蓄積されたトランザクション ログを文字列として返します。URL に渡す場合など有効に利用するのが目的です。</description>
       <codeSamples>
         <![CDATA[ 
-			var ds = new $.ig.DataSource({
+			var ds = new $.ig.MashupDataSource({
 				schema: {
 					fields: [{
 						name: "Name"
@@ -3384,7 +3454,7 @@
       <codeSamples>
         <![CDATA[ 
 				var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-				var ds = new $.ig.DataSource({
+				var ds = new $.ig.MashupDataSource({
 					callback: render,
 					dataSource: url,
 					schema: {
@@ -3412,7 +3482,7 @@
       <description>dataSource のタイプを取得または設定します。指定したパラメーターがない場合、settings.type を返します。<![CDATA[<br/>]]>returnType=&quot;json|xml|unknown|array|function|htmlTableString|htmlTableId|htmlTableDom|invalid|remoteUrl|empty&quot;.</description>
       <codeSamples>
         <![CDATA[ 
-				ds = new $.ig.DataSource();
+				ds = new $.ig.MashupDataSource();
 
 				// Set
 				ds.type("json");
@@ -3422,10 +3492,19 @@
 			 ]]>
       </codeSamples>
       <param name="t" type="object" optional="true">			.</param>
+      <returns returnType="enumeration">Can return 'json|xml|unknown|array|function|htmlTableString|htmlTableId|htmlTableDom|invalid|remoteUrl|empty'.</returns>
     </method>
     <method name="updateRow">
       <description>データ ソース内のレコードを更新します。コミットまたはロール バックできるトランザクションを作成します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+			dsMashup.updateRow(1, {
+					Name: "DVD Player1",
+					Price: "10",
+					Rating: "5"
+				}, true);
+			 ]]>
+      </codeSamples>
       <param name="rowId" type="object" optional="false">			レコード キー - primaryKey (文字列) またはインデックス (数) です。</param>
       <param name="rowObject" type="object" optional="false">			更新するキー/値のペアを含むレコード オブジェクト。スキーマ内または (スキーマが定義されていない場合は) データ ソース内で定義されたすべてのフィールドのキー/値のペアを含む必要はありません。</param>
       <param name="autoCommit" type="bool" optional="false">			autoCommit が True の場合、データ ソースは自動的に更新され、トランザクションは蓄積されたトランザクション ログにそのまま格納されます。</param>
@@ -3435,7 +3514,7 @@
       <description>データおよびデータ以外のグループ化されたレコードのコレクションを返します。 表示されているレコードのみを返します (縮小されているグループ化されたレコードの子がコレクションに含まれていません)。</description>
       <codeSamples>
         <![CDATA[ 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.MashupDataSource({
 					dataSource: products,
 					callback: render,
 					groupby: {

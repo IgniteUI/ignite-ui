@@ -616,10 +616,11 @@
         </option>
         <option name="groupby" type="object" defValue="{}" inherited="true">
           <description>
+            Settings related to built-in group by functionality.
           </description>
           <codeSamples>
             <![CDATA[ 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.TreeHierarchicalDataSource({
 					dataSource: products,
 					groupby: {
 						defaultCollapseState: true
@@ -634,7 +635,7 @@
               <description>デフォルトの縮小状態。</description>
               <codeSamples>
                 <![CDATA[ 
-					ds = new $.ig.DataSource({
+					ds = new $.ig.TreeHierarchicalDataSource({
 						dataSource: products,
 						groupby: {
 							defaultCollapseState: true
@@ -1782,7 +1783,16 @@
             </option>
             <option name="initialFlatDataView" type="bool" defValue="false">
               <description>TRUE に設定される場合、データ ソースが正規化し、変換される (dataLevel および展開状態が設定される) ことが予想されます。データ ソースは flatDataView として使用されます。ページングがリモートで、ページング モードが allLevels、または機能がリモート (返された結果の処理がサーバーで実行される) の場合に使用されます。</description>
-              <codeSamples><![CDATA[  ]]></codeSamples>
+              <codeSamples>
+                <![CDATA[ 
+				var ds = new $.ig.TreeHierarchicalDataSource({
+								dataSource: products,
+								treeDS: {
+									initialFlatDataView: true
+								}
+							});
+				 ]]>
+              </codeSamples>
             </option>
             <option name="paging" type="object" defValue="{}">
               <description>データ ソースのページング設定を構成します。</description>
@@ -1815,7 +1825,24 @@
                     </choice>
                   </choices>
                   <description>データが次のページにオーバーフローする場合、リーフ レベル行のコンテキストを説明するモードが複数あります。mode オプションが rootLevelOnly の場合、コンテキスト行は常に contextRowRootText オプションの値を表示します。</description>
-                  <codeSamples><![CDATA[  ]]></codeSamples>
+                  <codeSamples>
+                    <![CDATA[ 
+					var ds = new $.ig.TreeHierarchicalDataSource({
+								dataSource: products,
+								paging: {
+									enabled : true,
+									pageSize:10,
+									type: "local",
+									contextRowMode: "breadcrumb"
+								},
+								treeDS: {
+									paging: {
+									  mode: "allLevels"
+									}
+								}
+							});
+					 ]]>
+                  </codeSamples>
                 </option>
                 <option name="mode" type="enumeration" defValue="rootLevelOnly">
                   <choices>
@@ -1844,7 +1871,16 @@
             </option>
             <option name="persistExpansionStates" type="bool" defValue="false">
               <description>True の場合、内部リストで展開状態を保存し、サーバーに送信します。REST アーキテクチャの主な制約である状態なしの操作を対象とし、クライアント固有のデータ (展開状態など) はサーバーに保存されるべきではありません。</description>
-              <codeSamples><![CDATA[  ]]></codeSamples>
+              <codeSamples>
+                <![CDATA[ 
+				var ds = new $.ig.TreeHierarchicalDataSource({
+								dataSource: products,
+								treeDS: {
+									persistExpansionStates: true
+								}
+							});
+				 ]]>
+              </codeSamples>
             </option>
             <option name="propertyDataLevel" type="string" defValue="__ig_options.dataLevel">
               <description>階層のレベルを指定するプロパティの名前。デフォルト値は __ig_options.dataLevel です。</description>
@@ -2388,7 +2424,7 @@
       <description>ローカル フィルタリングが適用される場合、フィルター済みのデータを返します。フィルタリングが適用されないか、フィルター型が remote の場合、undefined を返します。</description>
       <codeSamples>
         <![CDATA[ 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.TreeHierarchicalDataSource({
 					dataSource: products,
 					primaryKey: "ProductID",
 					filtering: {
@@ -2495,7 +2531,7 @@
       <description>指定した fieldName でレコードからセル値を取得します。フィールドに定義されたマッパーがある場合、マッパー値による解決済みが返されます。</description>
       <codeSamples>
         <![CDATA[ 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.TreeHierarchicalDataSource({
 					dataSource: products,
 					primaryKey: "ProductID"
 				});
@@ -2597,22 +2633,73 @@
     </method>
     <method name="getFilteredRecordsCountFromDataView">
       <description>dataView 内のフィルターされたレコードのカウントを取得します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+					var ds = new $.ig.TreeHierarchicalDataSource({
+						dataSource: products,
+						primaryKey: "ID",
+						treeDS: {
+							childDataKey: "Products"
+						}
+					});
+					ds.dataBind();
+					ds.filter([{fieldName : "Name", expr: "M", cond: "startsWith"}], "AND", true);
+					var filteredRecordsCount = ds.getFilteredRecordsCountFromDataView();
+			 ]]>
+      </codeSamples>
       <returns returnType="number">			dataView 内のフィルターされたレコードのカウント。</returns>
     </method>
     <method name="getFilteringMatchRecordsCount">
       <description>データソース内のフィルターと一致するレコードの総数を返します。dataSource が remote でフィルターを適用した場合、メタデータの 'filtering.countRecords' プロパティを設定した際にその値が使用されます。設定しない場合、totalRecordsCount を返します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+					var ds = new $.ig.TreeHierarchicalDataSource({
+						dataSource: products,
+						primaryKey: "ID",
+						treeDS: {
+							childDataKey: "Products"
+						}
+					});
+					ds.dataBind();
+					ds.filter([{fieldName : "Name", expr: "M", cond: "startsWith"}], "AND", true);
+					var matchRecordsCount = ds.getFilteringMatchRecordsCount();
+			 ]]>
+      </codeSamples>
       <returns returnType="number">			フィルターと一致するレコードの数。フィルターが適用されていない場合、totalRecordsCount を返します。</returns>
     </method>
     <method name="getFlatData">
       <description>表示状態/展開状態に関係ないフラット データを返します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+					var ds = new $.ig.TreeHierarchicalDataSource({
+						dataSource: products,
+						primaryKey: "ID",
+						treeDS: {
+							childDataKey: "Products"
+						}
+						});
+
+					ds.dataBind();
+					var flatData = ds.getFlatData();
+			 ]]>
+      </codeSamples>
       <returns returnType="object">			現在のフラット データ。</returns>
     </method>
     <method name="getFlatDataCount">
       <description>表示状態/展開状態に関係ないレコードの合計数を返します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+					var ds = new $.ig.TreeHierarchicalDataSource({
+						dataSource: products,
+						primaryKey: "ID",
+						treeDS: {
+							childDataKey: "Products"
+						}
+					});
+					ds.dataBind();
+					var flatDataCount = ds.getFlatDataCount();
+			 ]]>
+      </codeSamples>
       <returns returnType="number">			フラット表現でのすべてのデータ レコードのカウント。</returns>
     </method>
     <method name="getFlatDataForRecord">
@@ -2673,14 +2760,27 @@
     </method>
     <method name="getVisibleFlatData">
       <description>表示可能なフラット データを返します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+					var ds = new $.ig.TreeHierarchicalDataSource({
+						dataSource: products,
+						primaryKey: "ID",
+						treeDS: {
+							childDataKey: "Products"
+						}
+					});
+
+					ds.dataBind();
+					var visibleFlatData = ds.getVisibleFlatData();
+			 ]]>
+      </codeSamples>
       <returns returnType="object">			現在の表示可能なフラット データ。</returns>
     </method>
     <method name="groupByData" inherited="true">
       <description>データおよびデータ以外のグループ化されたレコードのコレクションを返します。 階層データのフラット表現。</description>
       <codeSamples>
         <![CDATA[ 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.TreeHierarchicalDataSource({
 					dataSource: products,
 					primaryKey: "ProductID",
 					groupby: {
@@ -2697,7 +2797,21 @@
     </method>
     <method name="groupByDataView" inherited="true">
       <description>現在の正規化または変換され、ページング、フィルタリング、または並べ替えされたグループ化データを返します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+				ds = new $.ig.TreeHierarchicalDataSource({
+					dataSource: products,
+					primaryKey: "ProductID",
+					groupby: {
+						defaultCollapseState: true
+					}
+				});
+
+				ds.dataBind();
+
+				var groupByDataView = ds.groupByDataView();
+			 ]]>
+      </codeSamples>
       <returns returnType="array">			データおよびデータ以外のグループ化されたレコードの配列。</returns>
     </method>
     <method name="hasTotalRecordsCount" inherited="true">
@@ -2718,17 +2832,39 @@
     </method>
     <method name="insertRow">
       <description>データ ソースに新しい行を追加します。コミットまたはロール バックできるトランザクションを作成します。</description>
-      <codeSamples><![CDATA[ 
-        var ds = new $.ig.TreeHierarchicalDataSource({
-            dataSource: products,
-            primaryKey: "ID",
-            treeDS: {
-                childDataKey: "Products"
-            }
-        });
+      <codeSamples>
+        <![CDATA[ 
+        var ds;
 
-        ds.dataBind();
-        ds.insertRow(22,{Name: "CD Player", Price: "40"}, 2, true, 1);
+				var render = function (success, error) {
+					if (success) {
+						ds.insertRow(123, {
+							Name: "CD Player",
+							Price: "40",
+							Rating: "4"
+						}, 1, true);
+						var template = "<tr><td><span data-level='${dataLevel}'>${ID}</span></td><td>${Name}</td><td>${Price}</td><td>${Rating}</td></tr>",
+						resultHtml = $.ig.tmpl(template, ds.flatDataView());
+						$("#table").html(resultHtml);
+
+					} else {
+						alert(error);
+					}
+				}
+
+				$(window).load(function () {
+					ds = new $.ig.TreeHierarchicalDataSource({
+						callback: render,
+						dataSource: products,
+						treeDS: {
+							childDataKey: "Products",
+							initialExpandDepth: 10,
+							propertyDataLevel: "dataLevel"
+						}
+					});
+					ds.dataBind();
+
+				});
       ]]></codeSamples>
       <param name="rowId" type="object" optional="false">			レコード キー - primaryKey (文字列) またはインデックス (数) です。</param>
       <param name="rowObject" type="object" optional="false">			新しいレコード データ。</param>
@@ -2741,7 +2877,7 @@
       <description>グループ化が指定した並べ替え式で適用されるかどうかを確認します。</description>
       <codeSamples>
         <![CDATA[ 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.TreeHierarchicalDataSource({
 					dataSource: products,
 					primaryKey: "ProductID",
 					groupby: {
@@ -2769,7 +2905,7 @@
       <description>指定したグループ化レコードが縮小されたかどうかを確認します。</description>
       <codeSamples>
         <![CDATA[ 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.TreeHierarchicalDataSource({
 					dataSource: products,
 					primaryKey: "ProductID",
 					groupby: {
@@ -2989,9 +3125,19 @@
     </method>
     <method name="processDataPerLevel">
       <description>指定したレベルの渡されたデータを処理し、スキーマ変換を適用します。</description>
-      <codeSamples><![CDATA[ 
-      
-      ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+					var ds = new $.ig.TreeHierarchicalDataSource({
+						dataSource: products,
+						primaryKey: "ID",
+						treeDS: {
+							childDataKey: "Products"
+						}
+					});
+					ds.dataBind();
+					ds.processDataPerLevel(ds.getFlatData()[1], 1, false);
+			 ]]>
+      </codeSamples>
       <param name="data" type="object" optional="false">			処理して変換するデータ。</param>
       <param name="level" type="number" optional="true">			データが属するレベル。設定されていない場合、0 に設定されます。</param>
       <param name="suppressTransformation" type="bool" optional="true">			データのスキーマを変換するかどうかを決定します。true の場合、スキーマ変換は適用されません。</param>
@@ -3307,7 +3453,7 @@
       <codeSamples>
         <![CDATA[ 
 				var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-				var ds = new $.ig.DataSource({
+				var ds = new $.ig.TreeHierarchicalDataSource({
 					callback: render,
 					dataSource: url,
 					schema: {
@@ -3369,7 +3515,7 @@
       <description>指定した ID のグループ化されたレコードを切り替え、コレクションの表示されているグループ化データおよびデータ ビューを更新します。</description>
       <codeSamples>
         <![CDATA[ 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.TreeHierarchicalDataSource({
 					dataSource: products,
 					primaryKey: "ProductID",
 					groupby: {
@@ -3503,6 +3649,7 @@
         // Get
         var myType = ds.type();       ]]></codeSamples>
       <param name="t" type="object" optional="true">			.</param>
+      <returns returnType="enumeration">Can return 'json|xml|unknown|array|function|htmlTableString|htmlTableId|htmlTableDom|invalid|remoteUrl|empty'.</returns>
     </method>
     <method name="updateRow" inherited="true">
       <description>データ ソース内のレコードを更新します。コミットまたはロール バックできるトランザクションを作成します。</description>
@@ -3533,7 +3680,7 @@
       <description>データおよびデータ以外のグループ化されたレコードのコレクションを返します。 表示されているレコードのみを返します (縮小されているグループ化されたレコードの子がコレクションに含まれていません)。</description>
       <codeSamples>
         <![CDATA[ 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.TreeHierarchicalDataSource({
 					dataSource: products,
 					callback: render,
 					groupby: {

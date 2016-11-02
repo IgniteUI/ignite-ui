@@ -317,12 +317,12 @@
     </option>
     <option name="minimalVisibleAreaWidth" type="enumeration" defValue="30">
       <choices>
-        <type name="string">
+        <choice name="string" type="string">
           <description>幅をピクセル (px) またはパーセンテージ (%) に設定できます。</description>
-        </type>
-        <type name="number">
+        </choice>
+        <choice name="number" type="number">
           <description>幅を数字で設定できます。</description>
-        </type>
+        </choice>
       </choices>
       <description>固定されていない列の最小表示領域。たとえば、列を固定し、固定されていない列の表示領域の幅がこのオプションの値より小さい場合、固定操作をキャンセルします。</description>
       <codeSamples><![CDATA[ 
@@ -340,7 +340,7 @@
         var minimalVisibleAreaWidth = $(".selector").igGridColumnFixing("option", "minimalVisibleAreaWidth");
             ]]></codeSamples>
     </option>
-    <option name="populateDataRowsAttributes" type="bool" defValue="true">
+    <option name="populateDataRowsAttributes" type="bool" defValue="true" deprecated="true">
       <description>True の場合、テーブル行を作成するときに、列固定で固定されていない行のすべての行属性は固定行にも設定されます。パフォーマンスを向上するには、このオプションを false に設定できます。</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
@@ -576,7 +576,7 @@
     <method name="checkFixingAllowed">
       <description>渡された列引数で固定が許可されるかどうかを確認します。固定解除の領域で単一の表示列があり、非表示される固定解除の列がある場合、許可しません。</description>
       <codeSamples><![CDATA[ 
-                $(".selector").igGridColumnFixing("checkFixingAllowed", [0]);
+                $(".selector").igGridColumnFixing("checkFixingAllowed", columns[0]);
                 ]]></codeSamples>
       <param name="columns" type="array" optional="false">			列の配列 - 列のインデックス、列のキー、列オブジェクトを使用できます。</param>
       <returns returnType="bool">			指定した列に固定が許可されるかどうかを返します。</returns>
@@ -584,7 +584,7 @@
     <method name="checkUnfixingAllowed">
       <description>渡された列引数で固定解除が許可されるかどうかを確認します。固定の領域で単一の表示列があり、非表示される固定の列がある場合、許可しません。</description>
       <codeSamples><![CDATA[ 
-                $(".selector").igGridColumnFixing("checkUnfixingAllowed", [0]);
+                $(".selector").igGridColumnFixing("checkUnfixingAllowed", columns[0]);
                 ]]></codeSamples>
       <param name="columns" type="array" optional="false">			列の配列 - 列のインデックス、列のキー、列オブジェクトを使用できます。</param>
       <returns returnType="bool">			指定した列に固定解除が許可されるかどうかを返します。</returns>
@@ -605,8 +605,8 @@
       <param name="after" type="bool" optional="true">			固定列が対象の列の前または後に移動するかどうかを指定します。指定したターゲット列がない場合、このパラメーターは使用されません。</param>
       <returns returnType="object">			オブジェクトの説明: { result: 固定が成功したかどうかを示します。error: 固定の失敗の理由を説明するエラー メッセージ。col: 列オブジェクトへの参照 (列の識別子が無効な場合、値は null 値です。) }。</returns>
     </method>
-    <method name="fixDataSkippedColumns">
-      <description>*** 重要な注意: メソッドは非推奨です ***<![CDATA[<br/>]]>			この関数は非推奨です。関数 fixNonDataColumns を使用してください。</description>
+    <method name="fixDataSkippedColumns" deprecated="true">
+      <description>この関数は非推奨です。関数 fixNonDataColumns を使用してください。</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
     <method name="fixNonDataColumns">
@@ -629,12 +629,13 @@
     </method>
     <method name="isGroupHeader">
       <description>
+        Returns whether the column with the specified key is a column group header, when the <![CDATA[<a href="http://www.igniteui.com/help/iggrid-multicolumnheaders-landingpage" target="_blank">multi-column headers</a>]]> feature is used.
       </description>
       <codeSamples><![CDATA[ 
       $(".selector").igGridColumnFixing("isGroupHeader", "Name");
       ]]></codeSamples>
-      <param name="colKey" type="object" optional="false">
-      </param>
+      <param name="colKey" type="string" optional="false">			The key of the column to perform the check for.</param>
+      <returns returnType="bool">			Returns whether the column is a group header.</returns>
     </method>
     <method name="syncRowsHeights">
       <description>行の高さを $rows および $anotherRows の間に同期します。</description>
@@ -662,8 +663,8 @@
       <param name="after" type="bool" optional="true">			固定されていない列が対象の列の前または後に移動するかどうかを指定します。指定したターゲット列がない場合、このパラメーターは使用されません。</param>
       <returns returnType="object">			オブジェクトの説明: { result: 固定解除が成功したかどうかを示します。error: 固定解除の失敗の理由を説明するエラー メッセージ。col: 列オブジェクトへの参照 (列の識別子が無効な場合、値は null 値です。) }。</returns>
     </method>
-    <method name="unfixDataSkippedColumns">
-      <description>*** 重要な注意: メソッドは非推奨です ***<![CDATA[<br/>]]>			この関数は非推奨です。関数 unfixNonDataColumns を使用してください。</description>
+    <method name="unfixDataSkippedColumns" deprecated="true">
+      <description>この関数は非推奨です。関数 unfixNonDataColumns を使用してください。</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
     </method>
     <method name="unfixNonDataColumns">

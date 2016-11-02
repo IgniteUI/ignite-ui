@@ -131,8 +131,9 @@
       <param name="color" type="string" optional="false">				選択する色の #RGB 値。</param>
     </method>
     <method name="selectedColor">
-      <description>カラー ピッカーの選択されている色を返します。色が選択されていない場合は null を返します。<![CDATA[<br/>]]>paramType="string" optional="false" 選択する色の #RGB 値。<![CDATA[<br/>]]>returnType="string|null" 利用可能な場合、選択した色を返します。色が選択されていない場合は null。</description>
+      <description>カラー ピッカーの選択されている色を返します。色が選択されていない場合は null を返します。<![CDATA[<br/>]]>paramType="string" optional="false" 選択する色の #RGB 値。</description>
       <codeSamples><![CDATA[  ]]></codeSamples>
+      <returns returnType="enumeration">'string|null' を返します。利用可能な場合、選択した色を返します。色が選択されていない場合は null。</returns>
     </method>
     <method name="standardColorsTable">
       <description>標準のカラー テーブルを持つ div 要素を取得します。</description>

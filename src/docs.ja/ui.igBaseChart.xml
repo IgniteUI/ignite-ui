@@ -76,7 +76,7 @@ var height = $(".selector").igBaseChart("option", "height");
 //Set
 $(".selector").igBaseChart("option", "height", 500);       ]]></codeSamples>
     </option>
-    <option name="maxRecCount" type="number" defValue="null">
+    <option name="maxRecCount" type="number" defValue="0">
       <description>チャートに表示されるレコードの最大数を取得または設定します。</description>
       <codeSamples><![CDATA[ 
 //Initialize

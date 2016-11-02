@@ -218,7 +218,17 @@
               <description>カスタム比較で使用される関数。</description>
             </choice>
           </choices>
-          <description>カスタム比較に使用される関数 (文字列または関数) への参照。</description>
+          <description>
+            カスタム比較に使用される関数 (文字列または関数) への参照。
+            The function accepts the following arguments:
+            val1 - the first value to compare
+            val2 - the second value to compare
+            recordsData (optional) - an object having three properties: fieldName - the name of the sorted field; record1 - first record to compare; record2 - second record to compare
+            The function returns the following numeric value:
+            0 - indicating that values are equal
+            1 - indicating that val1 &amp;gt; val2
+            -1 - indicating that val1 &amp;lt; val2.
+          </description>
           <codeSamples>	<![CDATA[ 
           function myCompareFunc(a, b, recordsData) { 
            var countryX = recordsData.recordX["Country"];
@@ -608,12 +618,12 @@
     </option>
     <option name="modalDialogHeight" type="enumeration" defValue="">
       <choices>
-        <type name="string">
+        <choice name="string" type="string">
           <description>ウィジェットの高さはピクセル (px) およびパーセント (%) で設定できます (%)。</description>
-        </type>
-        <type name="number">
+        </choice>
+        <choice name="number" type="string">
           <description>幅の高さは数値 (25) として設定できます。</description>
-        </type>
+        </choice>
       </choices>
       <description>複数の並べ替えダイアログの高さを指定します。</description>
       <codeSamples><![CDATA[ 

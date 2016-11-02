@@ -91,7 +91,8 @@
   <options>
     <option name="settings" type="object" defValue="{}" inherited="true">
       <description>Infragistics データ ソースのクライアント側コンポーネントはクラスとして実装され、ページング、並べ替え、フィルタリングをサポートします。<![CDATA[<br/>]]>		JSON、XML、HTML テーブル、WCF/REST サービス、JSONP、JSONP および結合した OData など、各種のデータ ソースに対するバインドをサポートしています。</description>
-      <codeSamples><![CDATA[ 
+      <codeSamples>
+  <![CDATA[ 
             var render = function (success, error) {
 		            if (success) {
 				          var resultHtml = $.ig.tmpl("<tr><td>${Name}</td><td>${Price}</td><td>${Rating}</td></tr>", ds.dataView());
@@ -101,58 +102,43 @@
 		            }
 	            }
 
-            var products = [];
-            products[0] = {
-	            "Name": "Bearing Ball",
-	            "Price": 45.44,
-	            "Rating": 4
-            };
-            products[1] = {
-	            "Name": "Bearing Ball 1",
-	            "Price": 17.27,
-	            "Rating": 3
-            };
-            products[2] = {
-	            "Name": "Bearing Ball 2",
-	            "Price": 13.44,
-	            "Rating": 7
-            };
-            products[3] = {
-	            "Name": "Bearing Ball 3",
-	            "Price": 18.25,
-	            "Rating": 4
-            };
-            products[4] = {
-	            "Name": "Bearing Ball 4",
-	            "Price": 12.17,
-	            "Rating": 3
-            };
-
-
             var ds;
 
-            $(window).load(function () {
-	            ds = new $.ig.ArrayDataSource({
-		            callback: render,
-		            dataSource: products,
-		            schema: {
-			            fields: [{
-				            name: "Name"
-			            }, {
-				            name: "Price"
-			            }, {
-				            name: "Rating"
-			            }]
-		            },
-		            paging: {
-			            enabled: true,
-			            pageSize: 3,
-			            type: "local"
-		            }
-	            });
-	            
-                ds.dataBind();
-            });          
+			$(window).load(function () {
+			var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+			ds = new $.ig.ArrayDataSource({
+			callback: render,
+			dataSource: url,
+			schema: {
+				fields: [{
+					name: "Name"
+				}, {
+					name: "Price"
+				}, {
+					name: "Rating"
+				}],
+					searchField: "d"
+			},
+			responseDataKey: "d",
+			responseDataType: "jsonp",
+			filtering: {
+				type: "remote",
+				filterExprUrlKey: "filter",
+				expressions: [{
+					fieldName: "Name",
+					cond: "Contains",
+					expr: "Cr"
+				}]
+			},
+			paging: {
+				enabled: true,
+				pageSize: 3,
+				type: "local"
+			}
+			});
+
+			ds.dataBind();
+			});
       ]]></codeSamples>
       <children>
         <option name="aggregateTransactions" type="bool" defValue="false">
@@ -174,7 +160,8 @@
         </option>
         <option name="callback" type="function" defValue="null">
           <description>データ バインドの完了時に呼び出すコールバック関数。</description>
-          <codeSamples><![CDATA[ 
+          <codeSamples>
+              <![CDATA[ 
 				var render = function (success, error) {
 					if (success) {
 						alert("success");
@@ -183,39 +170,17 @@
 					}
 				}
 		        
-                var products = [];
-                products[0] = {
-	                "Name": "Bearing Ball",
-	                "Price": 45.44,
-	                "Rating": 4
-                };
-                products[1] = {
-	                "Name": "Bearing Ball 1",
-	                "Price": 17.27,
-	                "Rating": 3
-                };
-                products[2] = {
-	                "Name": "Bearing Ball 2",
-	                "Price": 13.44,
-	                "Rating": 7
-                };
-                products[3] = {
-	                "Name": "Bearing Ball 3",
-	                "Price": 18.25,
-	                "Rating": 4
-                };
-                products[4] = {
-	                "Name": "Bearing Ball 4",
-	                "Price": 12.17,
-	                "Rating": 3
-                };
-            
-				$(window).load(function () {			
+        $(window).load(function () {
+					var url = "http://odata.netflix.com/Catalog/Titles?$format=json&$callback=?";
 					ds = new $.ig.ArrayDataSource({
-						callback: render, 
-						dataSource: products
+						type: "remoteUrl",
+						callback: render,
+						dataSource: url,
+						schema: oDataSchema,
+						responseDataKey : "d.results",
+						responseDataType: "jsonp",
 					});
-					ds.dataBind();			
+					ds.dataBind();
 				});
 		]]></codeSamples>
         </option>
@@ -325,30 +290,20 @@
         </option>
         <option name="dataSource" type="object" defValue="null">
           <description>これはデータのソースです。正規化されていません。配列、JSON オブジェクトへの参照、HTML テーブルの DOM 要素、または関数が可能です。</description>
-          <codeSamples><![CDATA[ 
-                var products = [];
-                products[0] = {
-	                "ProductID": 1,
-	                "Name": "Adjustable Race",
-	                "ProductNumber": "AR-5381"
-                };
-                products[1] = {
-	                "ProductID": 2,
-	                "Name": "Bearing Ball",
-	                "ProductNumber": "BA-8327"
-                };
+          <codeSamples>
+            <![CDATA[ 
+				var jsonSchema = new $.ig.DataSchema("json", {fields:[
+					{name: "ProductID", type: "number"},
+					{name: "Name", type: "string"},
+					{name: "ProductNumber", type: "string"},
+					{name: "Color", type: "string"},
+					{name: "StandardCost", type: "string"}],
+					searchField:"Records" });
 
-                var ds;
-
-                $(window).ready(function () {
-	                ds = new $.ig.ArrayDataSource({
-		                dataSource: products
-	                });
-
-	                ds.dataBind();
-
-                });
-        ]]></codeSamples>
+				ds = new $.ig.ArrayDataSource({type: "json", dataSource: jsonData, schema: jsonSchema});
+				ds.dataBind();
+			 ]]>
+          </codeSamples>
         </option>
         <option name="fields" type="array" elementType="object" defValue="[]">
           <description>*** 重要な注意: オプションは非推奨です ***<![CDATA[<br/>]]>			データ ソースのスキーマを指定するフィールド定義のリスト。 <![CDATA[<br/>]]>			フィールド オブジェクトの説明: {name, [type], [xpath]}。</description>
@@ -388,28 +343,18 @@
         </option>
         <option name="filtering" type="object" defValue="{}">
           <description>組み込みのフィルタリング機能に関連する設定。</description>
-          <codeSamples><![CDATA[
-            var products = [];
-                products[0] = {
-	                "ProductID": 1,
-	                "Name": "Adjustable Race",
-	                "ProductNumber": "AR-5381"
-                };
-                products[1] = {
-	                "ProductID": 2,
-	                "Name": "Bearing Ball",
-	                "ProductNumber": "BA-8327"
-                };  
-              
-            var ds = new $.ig.ArrayDataSource( {
-                filtering: { 
-                    type: "local",
-                    caseSensitive: true,
-                    applyToAllData: true
-                }, 
-                dataSource: products,				
-			}).dataBind();          
-          ]]></codeSamples>
+          <codeSamples>
+            <![CDATA[ 
+				jsonDs = new $.ig.ArrayDataSource( {
+					filtering: {
+						type: "local",
+						caseSensitive: true,
+						applyToAllData: true
+					},
+					dataSource: jsonData
+				}).dataBind();
+			 ]]>
+          </codeSamples>
           <children>
             <option name="applyToAllData" type="bool" defValue="true">
               <description>ページング、並べ替え、またはフィルタリングのタイプがローカルの場合、applyToAllData が True であると、ローカルに存在するデータ ソース全体に対してフィルタリングが実行されます。そうでない場合は、現在の dataView に対してのみ実行されます。タイプがリモートの場合、この設定は効果がありません。</description>
@@ -522,216 +467,119 @@
             </option>
             <option name="defaultFields" type="array" elementType="object" defValue="[]">
               <description>データは dataBind() のすぐ後で予めフィルターされます。</description>
-              <codeSamples><![CDATA[ 
-                    var render = function (success, error) {
-		                    if (success) {
-			                    $("#table1 tbody").empty();
-			                    $("#tableTemplate").tmpl(ds.dataView()).appendTo("#table1 tbody");
-
-		                    } else {
-			                    alert(error);
-		                    }
-	                    }
-
-                    var products = [];
-                    products[0] = {
-	                    "Name": "Test Ball",
-	                    "Price": 45.44,
-	                    "Rating": 4
-                    };
-                    products[1] = {
-	                    "Name": "Bearing Ball",
-	                    "Price": 17.27,
-	                    "Rating": 3
-                    };
-                    products[2] = {
-	                    "Name": "Bearing Ball 2",
-	                    "Price": 13.44,
-	                    "Rating": 7
-                    };
-                    products[3] = {
-	                    "Name": "Bearing Ball 3",
-	                    "Price": 18.25,
-	                    "Rating": 4
-                    };
-                    products[4] = {
-	                    "Name": "Bearing Ball 4",
-	                    "Price": 12.17,
-	                    "Rating": 3
-                    };
-
-                    var ds;
-
-                    $(window).load(function () {
-	                    ds = new $.ig.ArrayDataSource({
-		                    callback: render,
-		                    dataSource: products,
-		                    schema: {
-			                    fields: [{
-				                    name: "Name"
-			                    }, {
-				                    name: "Price"
-			                    }, {
-				                    name: "Rating"
-			                    }]
-		                    },
-		                    filtering: {
-			                    type: "local",
-			                    defaultFields: [
-									{
-										fieldName: "Price", 
-										cond:"GreaterThan", 
-										expr: 20
-									}
-                                ]
-		                    }
-	                    });
-
-	                    ds.dataBind();
-                    });
-              ]]></codeSamples>
+              <codeSamples>
+                <![CDATA[ 
+					$(window).load(function () {
+						var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+						ds = new $.ig.ArrayDataSource({
+							callback: render,
+							dataSource: url,
+							schema: {
+								fields: [{
+									name: "Name"
+								}, {
+									name: "Price"
+								}, {
+									name: "Rating"
+								}],
+								searchField: "d"
+							},
+							responseDataKey: "d",
+							responseDataType: "jsonp",
+							filtering: {
+								type: "remote",
+								defaultFields: [{
+									fieldName: "Price",
+									cond:"GreaterThan",
+									expr: 20
+								}]
+							}
+						});
+						ds.dataBind();
+					});
+				 ]]>
+              </codeSamples>
             </option>
             <option name="expressions" type="array" elementType="object" defValue="[]">
               <description>式オブジェクトのリスト。以下のキーと値のペアが含まれます: fieldName、式 (検索文字列)、条件、ロジック (AND/OR)。</description>
-              <codeSamples><![CDATA[ 
-                    var render = function (success, error) {
-		                    if (success) {
-                          var template = "<tr><td>${Name}</td><td>${Price}</td><td>${Rating}</td></tr>",
-                          resultHtml = $.ig.tmpl(template, ds.dataView());
-                          $("#table").html(resultHtml);
-		                    } else {
-			                    alert(error);
-		                    }
-	                    }
+              <codeSamples>
+                <![CDATA[ 
+					var url = "/demos/server/proxy.php?url=http://services.odata.org/OData/OData.svc/Products?$format=json";
+					ds = new $.ig.ArrayDataSource({
+						callback:render,
+						dataSource: url,
+						localSchemaTransform: false,
+						responseDataKey: "d",
+						filtering: {
+							expressions:[
+								{
+									fieldName: "Price",
+									cond:"GreaterThan",
+									expr: 20
+								}
+							]
+						},
+						schema: {
+							fields: [
+								{name : "Price"},
+								{name : "Name"},
+								{name: "Rating"}
+							],
+							searchField: "d"
+						}
+					});
 
-                    var products = [];
-                    products[0] = {
-	                    "Name": "Test Ball",
-	                    "Price": 45.44,
-	                    "Rating": 4
-                    };
-                    products[1] = {
-	                    "Name": "Bearing Ball 1",
-	                    "Price": 17.27,
-	                    "Rating": 3
-                    };
-                    products[2] = {
-	                    "Name": "Bearing Ball 2",
-	                    "Price": 13.44,
-	                    "Rating": 7
-                    };
-                    products[3] = {
-	                    "Name": "Bearing Ball 3",
-	                    "Price": 18.25,
-	                    "Rating": 4
-                    };
-                    products[4] = {
-	                    "Name": "Bearing Ball 4",
-	                    "Price": 12.17,
-	                    "Rating": 3
-                    };
-
-                    var ds;
-
-                    $(window).load(function () {
-	                    ds = new $.ig.ArrayDataSource({
-		                    callback: render,
-		                    dataSource: products,
-		                    schema: {
-			                    fields: [{
-				                    name: "Name"
-			                    }, {
-				                    name: "Price"
-			                    }, {
-				                    name: "Rating"
-			                    }]
-		                    },
-					        filtering: {
-						        type: "local",
-						        expressions:[
-							        {
-								        fieldName: "Name", 
-								        cond:"StartsWith", 
-								        expr: "Te"
-							        }
-						        ]
-					        }
-	                    });
-	            
-                        ds.dataBind();
-                    });              
-              ]]></codeSamples>
+					ds.dataBind();
+				 ]]>
+              </codeSamples>
             </option>
             <option name="exprString" type="string" defValue="">
               <description>SQL のようなエンコードされた式文字列。「expressions」より優先があります。例: col2 &gt; 100; col2 LIKE %test%。</description>
-              <codeSamples><![CDATA[ 
-                    var render = function (success, error) {
-		                    if (success) {
-                          var template = "<tr><td>${Name}</td><td>${Price}</td><td>${Rating}</td></tr>",
-                          resultHtml = $.ig.tmpl(template, ds.dataView());
-                          $("#table").html(resultHtml);
+              <codeSamples>
+                <![CDATA[ 
+					var render = function (success, error) {
+						if (success) {
+							var template = "<tr><td>${Name}</td><td>${Price}</td><td>${Rating}</td></tr>",
+							resultHtml = $.ig.tmpl(template, ds.dataView());
+							$("#table").html(resultHtml);
+						} else {
+							alert(error);
+						}
+					}
 
-		                    } else {
-			                    alert(error);
-		                    }
-	                    }
+					var ds;
 
-                    var products = [];
-                    products[0] = {
-	                    "Name": "Test Ball",
-	                    "Price": 45.44,
-	                    "Rating": 4
-                    };
-                    products[1] = {
-	                    "Name": "Bearing Ball 1",
-	                    "Price": 17.27,
-	                    "Rating": 3
-                    };
-                    products[2] = {
-	                    "Name": "Bearing Ball 2",
-	                    "Price": 13.44,
-	                    "Rating": 7
-                    };
-                    products[3] = {
-	                    "Name": "Bearing Ball 3",
-	                    "Price": 18.25,
-	                    "Rating": 4
-                    };
-                    products[4] = {
-	                    "Name": "Bearing Ball 4",
-	                    "Price": 12.17,
-	                    "Rating": 3
-                    };
-
-                    var ds;
-
-                    $(window).load(function () {
-	                    ds = new $.ig.ArrayDataSource({
-		                    callback: render,
-		                    dataSource: products,
-		                    schema: {
-			                    fields: [{
-				                    name: "Name"
-			                    }, {
-				                    name: "Price"
-			                    }, {
-				                    name: "Rating"
-			                    }]
-		                    },
-					        filtering: {
-						        type: "local",
-						        exprString: "Name LIKE Test%"
-						        ]
-					        }
-	                    });
-	            
-                        ds.dataBind();
-                    });              
-              ]]></codeSamples>
+					$(window).load(function () {
+						var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+						ds = new $.ig.ArrayDataSource({
+							callback: render,
+							dataSource: url,
+							schema: {
+								fields: [{
+									name: "Name"
+								}, {
+									name: "Price"
+								}, {
+									name: "Rating"
+								}],
+								searchField: "d"
+							},
+							responseDataKey: "d",
+							responseDataType: "jsonp",
+							filtering: {
+								type: "remote",
+								exprString: "Name LIKE Cr%"
+							}
+						});
+						ds.dataBind();
+					});
+				 ]]>
+              </codeSamples>
             </option>
             <option name="filterExprUrlKey" type="string" defValue="null">
               <description>リモート フィルタリングが実行される場合に、要求の中でエンコードされる URL キー。デフォルト null は OData スタイルの URL エンコードを意味します。詳細は &lt;a href=&quot;http://www.odata.org/developers/protocols/uri-conventions&quot; target=&quot;_blank&quot;&gt;http://www.odata.org/developers/protocols/uri-conventions&lt;/a&gt; を参照してください。</description>
-              <codeSamples><![CDATA[ 
+              <codeSamples>
+  <![CDATA[ 
                     var render = function (success, error) {
 		                    if (success) {
                           var template = "<tr><td>${Name}</td><td>${Price}</td><td>${Rating}</td></tr>",
@@ -742,62 +590,43 @@
 		                    }
 	                    }
 
-                    var products = [];
-                    products[0] = {
-	                    "Name": "Test Ball",
-	                    "Price": 45.44,
-	                    "Rating": 4
-                    };
-                    products[1] = {
-	                    "Name": "Bearing Ball 1",
-	                    "Price": 17.27,
-	                    "Rating": 3
-                    };
-                    products[2] = {
-	                    "Name": "Bearing Ball 2",
-	                    "Price": 13.44,
-	                    "Rating": 7
-                    };
-                    products[3] = {
-	                    "Name": "Bearing Ball 3",
-	                    "Price": 18.25,
-	                    "Rating": 4
-                    };
-                    products[4] = {
-	                    "Name": "Bearing Ball 4",
-	                    "Price": 12.17,
-	                    "Rating": 3
-                    };
-
                     var ds;
 
-                    $(window).load(function () {
-	                    ds = new $.ig.ArrayDataSource({
-		                    callback: render,
-		                    dataSource: products,
-		                    schema: {
-			                    fields: [{
-				                    name: "Name"
-			                    }, {
-				                    name: "Price"
-			                    }, {
-				                    name: "Rating"
-			                    }]
-		                    },
-					        filtering: {
-						        type: "local",
-						        filterExprUrlKey: "filter"
-						        ]
-					        }
-	                    });
-	            
-                        ds.dataBind();
-                    });              
+					$(window).load(function () {
+						var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+						ds = new $.ig.ArrayDataSource({
+							callback: render,
+							dataSource: url,
+							schema: {
+								fields: [{
+									name: "Name"
+								}, {
+									name: "Price"
+								}, {
+									name: "Rating"
+								}],
+								searchField: "d"
+							},
+							responseDataKey: "d",
+							responseDataType: "jsonp",
+							filtering: {
+								type: "remote",
+								filterExprUrlKey: "filter",
+								expressions: [{
+									fieldName: "Name",
+									cond: "Contains",
+									expr: "Cr"
+								}]
+							}
+						});
+						ds.dataBind();
+					});
               ]]></codeSamples>
             </option>
             <option name="filterLogicUrlKey" type="string" defValue="filterLogic">
               <description>フィルタリング ロジックが AND か OR かどうかを示す、要求の中でエンコードされる URL キー。</description>
-              <codeSamples><![CDATA[ 
+              <codeSamples>
+  <![CDATA[ 
                     var render = function (success, error) {
 		                    if (success) {
                           var template = "<tr><td>${Name}</td><td>${Price}</td><td>${Rating}</td></tr>",
@@ -808,57 +637,38 @@
 		                    }
 	                    }
 
-                    var products = [];
-                    products[0] = {
-	                    "Name": "Test Ball",
-	                    "Price": 45.44,
-	                    "Rating": 4
-                    };
-                    products[1] = {
-	                    "Name": "Bearing Ball 1",
-	                    "Price": 17.27,
-	                    "Rating": 3
-                    };
-                    products[2] = {
-	                    "Name": "Bearing Ball 2",
-	                    "Price": 13.44,
-	                    "Rating": 7
-                    };
-                    products[3] = {
-	                    "Name": "Bearing Ball 3",
-	                    "Price": 18.25,
-	                    "Rating": 4
-                    };
-                    products[4] = {
-	                    "Name": "Bearing Ball 4",
-	                    "Price": 12.17,
-	                    "Rating": 3
-                    };
-
                     var ds;
 
-                    $(window).load(function () {
-	                    ds = new $.ig.ArrayDataSource({
-		                    callback: render,
-		                    dataSource: products,
-		                    schema: {
-			                    fields: [{
-				                    name: "Name"
-			                    }, {
-				                    name: "Price"
-			                    }, {
-				                    name: "Rating"
-			                    }]
-		                    },
-					        filtering: {
-						        type: "local",
-						        filterLogicUrlKey: "testFilterLogicUrlKey"
-						        ]
-					        }
-	                    });
-	            
-                        ds.dataBind();
-                    });              
+					$(window).load(function () {
+						var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+						ds = new $.ig.ArrayDataSource({
+							callback: render,
+							dataSource: url,
+							schema: {
+								fields: [{
+									name: "Name"
+								}, {
+									name: "Price"
+								}, {
+									name: "Rating"
+								}],
+								searchField: "d"
+							},
+							responseDataKey: "d",
+							responseDataType: "jsonp",
+							filtering: {
+								type: "remote",
+								filterLogicUrlKey: "testFilterLogicUrlKey",
+								expressions: [{
+									fieldName: "Name",
+									cond: "Contains",
+									expr: "Cr",
+									logic: "OR"
+								}]
+							}
+						});
+						ds.dataBind();
+					});
               ]]></codeSamples>
             </option>
             <option name="type" type="enumeration" defValue="remote">
@@ -938,10 +748,11 @@
         </option>
         <option name="groupby" type="object" defValue="{}">
           <description>
+            Settings related to built-in group by functionality.
           </description>
           <codeSamples>
             <![CDATA[ 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.ArrayDataSource({
 					dataSource: products,
 					groupby: {
 						defaultCollapseState: true
@@ -956,7 +767,7 @@
               <description>デフォルトの縮小状態。</description>
               <codeSamples>
                 <![CDATA[ 
-					ds = new $.ig.DataSource({
+					ds = new $.ig.ArrayDataSource({
 						dataSource: products,
 						groupby: {
 							defaultCollapseState: true
@@ -977,132 +788,62 @@
         </option>
         <option name="localSchemaTransform" type="bool" defValue="true">
           <description>False に設定すると、JavaScript コード内でローカルに定義されている場合でもスキーマの変換が無効になります。</description>
-          <codeSamples><![CDATA[ 
-                var render = function (success, error) {
-		                    if (success) {
-                          var template = "<tr><td>${Name}</td><td>${Price}</td><td>${Rating}</td></tr>",
-                          resultHtml = $.ig.tmpl(template, ds.dataView());
-                          $("#table").html(resultHtml);
-		                    } else {
-			                    alert(error);
-		                    }
-	                    }
+          <codeSamples>
+            <![CDATA[ 
+				var url = "/demos/server/proxy.php?url=http://services.odata.org/OData/OData.svc/Products?$format=json";
+				ds = new $.ig.ArrayDataSource({
+					callback:render,
+					dataSource: url,
+					localSchemaTransform: false,
+					responseDataKey: "d",
+					schema: {fields: [
+						{name : "Price"},
+						{name : "Name"},
+						{name: "Rating"}
+					]}
+				});
 
-                    var products = [];
-                    products[0] = {
-	                    "Name": "Test Ball",
-	                    "Price": 45.44,
-	                    "Rating": 4
-                    };
-                    products[1] = {
-	                    "Name": "Bearing Ball 1",
-	                    "Price": 17.27,
-	                    "Rating": 3
-                    };
-                    products[2] = {
-	                    "Name": "Bearing Ball 2",
-	                    "Price": 13.44,
-	                    "Rating": 7
-                    };
-                    products[3] = {
-	                    "Name": "Bearing Ball 3",
-	                    "Price": 18.25,
-	                    "Rating": 4
-                    };
-                    products[4] = {
-	                    "Name": "Bearing Ball 4",
-	                    "Price": 12.17,
-	                    "Rating": 3
-                    };
-
-                    var ds;
-
-                    $(window).load(function () {
-	                    ds = new $.ig.ArrayDataSource({
-		                    callback: render,
-		                    dataSource: products,
-                            localSchemaTransform: false,
-		                    schema: {
-			                    fields: [{
-				                    name: "Name"
-			                    }, {
-				                    name: "Price"
-			                    }, {
-				                    name: "Rating"
-			                    }]
-		                    },
-					        filtering: {
-						        type: "local"
-						        ]
-					        }
-	                    });
-	            
-                        ds.dataBind();
-                    });          
-          ]]></codeSamples>
+				ds.dataBind();
+			 ]]>
+          </codeSamples>
         </option>
         <option name="outputResultsName" type="string" defValue="null">
           <description>これは、実際の結果レコードが配置される dataView 内のプロパティです。(つまり、これが定義される場合、dataView は配列ではなくオブジェクトです)、潜在的なデータ ソース変換の後。</description>
-          <codeSamples><![CDATA[ 
-                var render = function (success, error) {
-		                    if (success) {
-                          var template = "<tr><td>${Name}</td><td>${Price}</td><td>${Rating}</td></tr>",
-                          resultHtml = $.ig.tmpl(template, ds.dataView());
-                          $("#table").html(resultHtml);
-		                    } else {
-			                    alert(error);
-		                    }
-	                    }
-
-                    var products = [];
-                    products[0] = {
-	                    "Name": "Test Ball",
-	                    "Price": 45.44,
-	                    "Rating": 4
-                    };
-                    products[1] = {
-	                    "Name": "Bearing Ball 1",
-	                    "Price": 17.27,
-	                    "Rating": 3
-                    };
-                    products[2] = {
-	                    "Name": "Bearing Ball 2",
-	                    "Price": 13.44,
-	                    "Rating": 7
-                    };
-                    products[3] = {
-	                    "Name": "Bearing Ball 3",
-	                    "Price": 18.25,
-	                    "Rating": 4
-                    };
-                    products[4] = {
-	                    "Name": "Bearing Ball 4",
-	                    "Price": 12.17,
-	                    "Rating": 3
-                    };
-
-                    var ds;
-
-                    $(window).load(function () {
-	                    ds = new $.ig.ArrayDataSource({
-		                    callback: render,
-		                    dataSource: products,
-                            localSchemaTransform: false,
-		                    schema: {
-			                    fields: [{
-				                    name: "Name"
-			                    }, {
-				                    name: "Price"
-			                    }, {
-				                    name: "Rating"
-			                    }]
-		                    },
-					        outputResultsName: "myOutputResultsName"
-	                    });
-	            
-                        ds.dataBind();
-                    });          
-          ]]></codeSamples>
+          <codeSamples>
+            <![CDATA[ 
+				var render = function (success, error) {
+					if (success) {
+						var template = "<tr><td>${Name}</td><td>${Price}</td><td>${Rating}</td></tr>",
+						resultHtml = $.ig.tmpl(template, ds.dataView());
+						$("#table").html(resultHtml);
+					} else {
+						alert(error);
+					}
+				}
+				var ds;
+				$(window).load(function () {
+					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
+					ds = new $.ig.ArrayDataSource({
+						callback: render,
+						dataSource: url,
+						schema: {
+							fields: [{
+								name: "Name"
+							}, {
+								name: "Price"
+							}, {
+								name: "Rating"
+							}],
+							searchField: "d"
+						},
+						responseDataKey: "d",
+						responseDataType: "jsonp",
+						outputResultsName: "myOutputResultsName"
+					});
+					ds.dataBind();
+				});
+			 ]]>
+          </codeSamples>
         </option>
         <option name="paging" type="object" defValue="{}">
           <description>組み込みのページング機能に関連する設定。</description>
@@ -1240,7 +981,7 @@
           <codeSamples>
             <![CDATA[ 
 				$(window).load(function () {
-					ds = new $.ig.DataSource({
+					ds = new $.ig.ArrayDataSource({
 						primaryKey: "CustomerID",
 						requestType: "get",
 						dataSource: "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?",
@@ -1300,99 +1041,42 @@
             </choice>
           </choices>
           <description>URL がデータ ソースとして設定された場合の応答タイプ。&lt;a href=&quot;http://api.jquery.com/jQuery.ajax/&quot; target=&quot;_blank&quot;&gt;http://api.jquery.com/jQuery.ajax/&lt;/a&gt; =&gt; dataType を参照してください。</description>
-          <codeSamples><![CDATA[ 
-                var render = function (success, error) {
-					                if (success) {
-						                alert("success");
-					                } else {
-						                alert(error);
-					                }
-				                }
-	
-	                var products = [];
-                                    products[0] = {
-	                                    "Name": "Test Ball",
-	                                    "Price": 45.44,
-	                                    "Rating": 4
-                                    };
-                                    products[1] = {
-	                                    "Name": "Bearing Ball 1",
-	                                    "Price": 17.27,
-	                                    "Rating": 3
-                                    };
-                                    products[2] = {
-	                                    "Name": "Bearing Ball 2",
-	                                    "Price": 13.44,
-	                                    "Rating": 7
-                                    };
-                                    products[3] = {
-	                                    "Name": "Bearing Ball 3",
-	                                    "Price": 18.25,
-	                                    "Rating": 4
-                                    };
-                                    products[4] = {
-	                                    "Name": "Bearing Ball 4",
-	                                    "Price": 12.17,
-	                                    "Rating": 3
-                                    };
-					
-	                $(window).load(function () {			
-		                ds = new $.ig.ArrayDataSource({ 
-			                callback: render, 
-			                dataSource: products, 
-			                responseDataType: "jsonp" 
-		                });
-		                ds.dataBind();			
-	                });                    
-          ]]></codeSamples>
-        </option>
-        <option name="responseTotalRecCountKey" type="string" defValue="null">
-          <description>バックエンド内のレコードの総数を指定する応答内のプロパティ (ページングに必要です)。</description>
-          <codeSamples><![CDATA[ 
-var render = function (success, error) {
+          <codeSamples>
+            <![CDATA[ 
+				var render = function (success, error) {
 					if (success) {
 						alert("success");
 					} else {
 						alert(error);
 					}
 				}
-	
-	var products = [];
-    products[0] = {
-	    "Name": "Test Ball",
-	    "Price": 45.44,
-	    "Rating": 4
-    };
-    products[1] = {
-	    "Name": "Bearing Ball 1",
-	    "Price": 17.27,
-	    "Rating": 3
-    };
-    products[2] = {
-	    "Name": "Bearing Ball 2",
-	    "Price": 13.44,
-	    "Rating": 7
-    };
-    products[3] = {
-	    "Name": "Bearing Ball 3",
-	    "Price": 18.25,
-	    "Rating": 4
-    };
-    products[4] = {
-	    "Name": "Bearing Ball 4",
-	    "Price": 12.17,
-	    "Rating": 3
-    };
-					
-	$(window).load(function () {			
-		ds = new $.ig.ArrayDataSource({ 
-			callback: render, 
-			dataSource: products, 
-			responseTotalRecCountKey: "5" 
-		});
-		ds.dataBind();			
-	});
-          ]]></codeSamples>
+				$(window).load(function () {
+					var url = "http://odata.netflix.com/Catalog/Titles?$format=json&$callback=?";
+					ds = new $.ig.ArrayDataSource({
+						type: "remoteUrl",
+						callback: render,
+						dataSource: url,
+						schema: oDataSchema,
+						responseDataKey: "d.results",
+						responseDataType: "jsonp",
+					});
+					ds.dataBind();
+				});
+			 ]]>
+          </codeSamples>
+        </option>
+        <option name="responseTotalRecCountKey" type="string" defValue="null">
+          <description>バックエンド内のレコードの総数を指定する応答内のプロパティ (ページングに必要です)。</description>
+          <codeSamples>
+            <![CDATA[ 
+				var ds = new $.ig.ArrayDataSource({
+					type: "json",
+					dataSource: adventureWorks,
+					responseDataKey: "Records",
+					responseTotalRecCountKey: "1024"
+				});
+			 ]]>
+          </codeSamples>
         </option>
         <option name="rowAdded" type="function" defValue="null">
           <description>行が追加されたときに呼び出される関数。<![CDATA[<br/>]]>			関数は最初の引数に項目を、2 番目の引数に dataSource を取ります。<![CDATA[<br/>]]>			item.row を使用して、追加された行への参照を取得します。<![CDATA[<br/>]]>			item.rowId を使用して、行 ID を取得します。<![CDATA[<br/>]]>			dataSource を使用して、$.ig.DataSource への参照を取得します。</description>
@@ -2525,7 +2209,23 @@ var render = function (success, error) {
     </method>
     <method name="filteredData" inherited="true">
       <description>ローカル フィルタリングが適用される場合、フィルター済みのデータを返します。フィルタリングが適用されないか、フィルター型が remote の場合、undefined を返します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+				ds = new $.ig.ArrayDataSource({
+					dataSource: products,
+					primaryKey: "ProductID",
+					filtering: {
+						type: "local",
+						caseSensitive: true,
+						applyToAllData: true
+					}
+				});
+
+				ds.dataBind();
+				//Get
+				var filteredData = ds.filteredData();
+			 ]]>
+      </codeSamples>
       <returns returnType="array">			フィルター済みのデータ レコードの配列。</returns>
     </method>
     <method name="filterSettings" inherited="true">
@@ -2593,7 +2293,7 @@ var render = function (success, error) {
       <description>指定した fieldName でレコードからセル値を取得します。フィールドに定義されたマッパーがある場合、マッパー値による解決済みが返されます。</description>
       <codeSamples>
         <![CDATA[ 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.ArrayDataSource({
 					dataSource: products,
 					primaryKey: "ProductID"
 				});
@@ -2639,7 +2339,7 @@ var render = function (success, error) {
       <description>データおよびデータ以外のグループ化されたレコードのコレクションを返します。 階層データのフラット表現。</description>
       <codeSamples>
         <![CDATA[ 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.ArrayDataSource({
 					dataSource: products,
 					primaryKey: "ProductID",
 					groupby: {
@@ -2656,7 +2356,21 @@ var render = function (success, error) {
     </method>
     <method name="groupByDataView" inherited="true">
       <description>現在の正規化または変換され、ページング、フィルタリング、または並べ替えされたグループ化データを返します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+				ds = new $.ig.ArrayDataSource({
+					dataSource: products,
+					primaryKey: "ProductID",
+					groupby: {
+						defaultCollapseState: true
+					}
+				});
+
+				ds.dataBind();
+
+				var groupByDataView = ds.groupByDataView();
+			 ]]>
+      </codeSamples>
       <returns returnType="array">			データおよびデータ以外のグループ化されたレコードの配列。</returns>
     </method>
     <method name="hasTotalRecordsCount" inherited="true">
@@ -2718,7 +2432,7 @@ var render = function (success, error) {
       <description>グループ化が指定した並べ替え式で適用されるかどうかを確認します。</description>
       <codeSamples>
         <![CDATA[ 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.ArrayDataSource({
 					dataSource: products,
 					primaryKey: "ProductID",
 					groupby: {
@@ -2744,7 +2458,21 @@ var render = function (success, error) {
     </method>
     <method name="isGroupByRecordCollapsed" inherited="true">
       <description>指定したグループ化レコードが縮小されたかどうかを確認します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+				ds = new $.ig.ArrayDataSource({
+					dataSource: products,
+					primaryKey: "ProductID",
+					groupby: {
+						defaultCollapseState: true
+					}
+				});
+
+				ds.dataBind();
+
+				var isCollapsed = ds.isGroupByRecordCollapsed({id:"ProductID:49"});
+			 ]]>
+      </codeSamples>
       <param name="gbRec" type="object" optional="false">			グループ化されたレコードの ID、またはグループ化されたレコード。</param>
       <returns returnType="bool">			True の場合、グループ化されたレコードが縮小されます。</returns>
     </method>
@@ -3266,7 +2994,7 @@ var render = function (success, error) {
       <description>指定した ID のグループ化されたレコードを切り替え、コレクションの表示されているグループ化データおよびデータ ビューを更新します。</description>
       <codeSamples>
         <![CDATA[ 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.ArrayDataSource({
 					dataSource: products,
 					primaryKey: "ProductID",
 					groupby: {
@@ -3373,6 +3101,7 @@ var render = function (success, error) {
             var type = ds.type(); 
       ]]></codeSamples>
       <param name="t" type="object" optional="true">			.</param>
+      <returns returnType="enumeration">Can return 'json|xml|unknown|array|function|htmlTableString|htmlTableId|htmlTableDom|invalid|remoteUrl|empty'.</returns>
     </method>
     <method name="updateRow" inherited="true">
       <description>データ ソース内のレコードを更新します。コミットまたはロール バックできるトランザクションを作成します。</description>
@@ -3421,7 +3150,7 @@ var render = function (success, error) {
       <description>データおよびデータ以外のグループ化されたレコードのコレクションを返します。 表示されているレコードのみを返します (縮小されているグループ化されたレコードの子がコレクションに含まれていません)。</description>
       <codeSamples>
         <![CDATA[ 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.ArrayDataSource({
 					dataSource: products,
 					callback: render,
 					groupby: {

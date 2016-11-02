@@ -117,7 +117,7 @@
           <description>true に設定した場合、次の動作を実行します:<![CDATA[<br/>]]>			新しい行が追加された後に削除された場合、トランザクションはログに追加されません。 <![CDATA[<br/>]]>			行またはセルが編集された場合、値は元の値に戻され、トランザクションも削除されます。<![CDATA[<br/>]]>			注: このオプションは、autoCommit が false に設定される場合のみに適用されます。</description>
           <codeSamples>
             <![CDATA[ 
-				var ds = new $.ig.DataSource({
+				var ds = new $.ig.JSONPDataSource({
 					aggregateTransactions: true,
 					dataSource: arrayOfObjects
 				});
@@ -128,7 +128,7 @@
           <description>自動コミットが True の場合、saveChanges() によって値または値の組が更新されると、データは自動的にデータ ソースにコミットされます。</description>
           <codeSamples>
             <![CDATA[ 
-				var ds = new $.ig.DataSource({
+				var ds = new $.ig.JSONPDataSource({
 					autoCommit: true
 				});
 			 ]]>
@@ -148,7 +148,7 @@
 
 				$(window).load(function () {
 					var url = "http://odata.netflix.com/Catalog/Titles?$format=json&$callback=?";
-					ds = new $.ig.DataSource({
+					ds = new $.ig.JSONPDataSource({
 						type: "remoteUrl",
 						callback: render,
 						dataSource: url,
@@ -187,7 +187,7 @@
 				var ds;
 
 				$(document).ready(function () {
-					ds = new $.ig.DataSource({
+					ds = new $.ig.JSONPDataSource({
 						dataSource: products,
 						callee: Bob,
 						callback: Bob.greet
@@ -202,7 +202,7 @@
           <description>これは、データ ソースからフェッチされた後の正規化された (変換された) 結果データです。</description>
           <codeSamples>
             <![CDATA[ 
-				var ds = new $.ig.DataSource({
+				var ds = new $.ig.JSONPDataSource({
 					data: normalizedArrayOfObjects
 				});
 			 ]]>
@@ -231,7 +231,7 @@
 				var ds;
 
 				$(window).ready(function () {
-					ds = new $.ig.DataSource({
+					ds = new $.ig.JSONPDataSource({
 						dataBinding: myDataBinding,
 						dataSource: products
 					});
@@ -262,7 +262,7 @@
 				var ds;
 
 				$(window).ready(function () {
-					ds = new $.ig.DataSource({
+					ds = new $.ig.JSONPDataSource({
 						dataBound: myDataBound
 					});
 
@@ -284,7 +284,7 @@
 					{name: "StandardCost", type: "string"}],
 					searchField:"Records" });
 
-				ds = new $.ig.DataSource({type: "json", dataSource: jsonData, schema: jsonSchema});
+				ds = new $.ig.JSONPDataSource({type: "json", dataSource: jsonData, schema: jsonSchema});
 				ds.dataBind();
 			 ]]>
           </codeSamples>
@@ -308,7 +308,7 @@
 				var ds;
 				$(window).ready(function () {
 
-					ds = new $.ig.DataSource({
+					ds = new $.ig.JSONPDataSource({
 						dataSource: products,
 						fields: [{
 							name: "ProductID",
@@ -331,7 +331,7 @@
           <description>組み込みのフィルタリング機能に関連する設定。</description>
           <codeSamples>
             <![CDATA[ 
-				jsonDs = new $.ig.DataSource( {
+				jsonDs = new $.ig.JSONPDataSource( {
 					filtering: {
 						type: "local",
 						caseSensitive: true,
@@ -346,7 +346,7 @@
               <description>ページング、並べ替え、またはフィルタリングのタイプがローカルの場合、applyToAllData が True であると、ローカルに存在するデータ ソース全体に対してフィルタリングが実行されます。そうでない場合は、現在の dataView に対してのみ実行されます。タイプがリモートの場合、この設定は効果がありません。</description>
               <codeSamples>
                 <![CDATA[ 
-					jsonDs = new $.ig.DataSource( {
+					jsonDs = new $.ig.JSONPDataSource( {
 						filtering: {
 							type: "local",
 							caseSensitive: true,
@@ -361,7 +361,7 @@
               <description>データの大文字と小文字を区別するフィルタリングを有効または無効にします。ローカルのフィルタリングでのみ機能します。</description>
               <codeSamples>
                 <![CDATA[ 
-					jsonDs = new $.ig.DataSource( {
+					jsonDs = new $.ig.JSONPDataSource( {
 						filtering: {
 							type: "local",
 							caseSensitive: true,
@@ -410,7 +410,7 @@
 
 					$(window).load(function () {
 						var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-						ds = new $.ig.DataSource({
+						ds = new $.ig.JSONPDataSource({
 							callback: render,
 							dataSource: url,
 							schema: {
@@ -442,7 +442,7 @@
                 <![CDATA[ 
 					$(window).load(function () {
 						var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-						ds = new $.ig.DataSource({
+						ds = new $.ig.JSONPDataSource({
 							callback: render,
 							dataSource: url,
 							schema: {
@@ -476,7 +476,7 @@
               <codeSamples>
                 <![CDATA[ 
 					var url = "/demos/server/proxy.php?url=http://services.odata.org/OData/OData.svc/Products?$format=json";
-					ds = new $.ig.DataSource({
+					ds = new $.ig.JSONPDataSource({
 						callback:render,
 						dataSource: url,
 						localSchemaTransform: false,
@@ -522,7 +522,7 @@
 
 					$(window).load(function () {
 						var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-						ds = new $.ig.DataSource({
+						ds = new $.ig.JSONPDataSource({
 							callback: render,
 							dataSource: url,
 							schema: {
@@ -565,7 +565,7 @@
 
 					$(window).load(function () {
 						var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-						ds = new $.ig.DataSource({
+						ds = new $.ig.JSONPDataSource({
 							callback: render,
 							dataSource: url,
 							schema: {
@@ -613,7 +613,7 @@
 
 					$(window).load(function () {
 						var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-						ds = new $.ig.DataSource({
+						ds = new $.ig.JSONPDataSource({
 							callback: render,
 							dataSource: url,
 							schema: {
@@ -660,10 +660,11 @@
         </option>
         <option name="groupby" type="object" defValue="{}" inherited="true">
           <description>
+            Settings related to built-in group by functionality.
           </description>
           <codeSamples>
             <![CDATA[ 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.JSONPDataSource({
 					dataSource: products,
 					groupby: {
 						defaultCollapseState: true
@@ -678,7 +679,7 @@
               <description>デフォルトの縮小状態。</description>
               <codeSamples>
                 <![CDATA[ 
-					ds = new $.ig.DataSource({
+					ds = new $.ig.JSONPDataSource({
 						dataSource: products,
 						groupby: {
 							defaultCollapseState: true
@@ -693,7 +694,7 @@
           <description>これを設定する必要があるのは、データ ソースが文字列形式でテーブルに設定される場合だけです。非表示のダミー データ コンテナーを本文中に作成し、テーブル データをそれに追加する必要があります。</description>
           <codeSamples>
             <![CDATA[ 
-				var ds = $.ig.DataSource({
+				var ds = $.ig.JSONPDataSource({
 					id: "myId"
 				});
 			 ]]>
@@ -748,7 +749,7 @@
           <codeSamples>
             <![CDATA[ 
 				var url = "/demos/server/proxy.php?url=http://services.odata.org/OData/OData.svc/Products?$format=json";
-				ds = new $.ig.DataSource({
+				ds = new $.ig.JSONPDataSource({
 					callback:render,
 					dataSource: url,
 					localSchemaTransform: false,
@@ -780,7 +781,7 @@
 				var ds;
 				$(window).load(function () {
 					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-					ds = new $.ig.DataSource({
+					ds = new $.ig.JSONPDataSource({
 						callback: render,
 						dataSource: url,
 						schema: {
@@ -807,7 +808,7 @@
           <codeSamples>
             <![CDATA[ 
 				$(window).load(function () {
-					ds = new $.ig.DataSource({
+					ds = new $.ig.JSONPDataSource({
 						type: "json",
 						dataSource: adventureWorks,
 						responseDataKey: "Records",
@@ -827,7 +828,7 @@
               <description>データの新しいページが要求される場合、新しいデータを依存のデータに追加するかどうかを決定します。</description>
               <codeSamples>
                 <![CDATA[ 
-					var ds = new $.ig.DataSource({
+					var ds = new $.ig.JSONPDataSource({
 						dataSource: products,
 						paging: {
 							enabled: true,
@@ -841,7 +842,7 @@
               <description>ページングはデフォルトで有効ではありません。</description>
               <codeSamples>
                 <![CDATA[ 
-					ds = new $.ig.DataSource({
+					ds = new $.ig.JSONPDataSource({
 						type: "json",
 						dataSource: adventureWorks,
 						responseDataKey: "Records",
@@ -858,7 +859,7 @@
               <description>現在のページのインデックスです。</description>
               <codeSamples>
                 <![CDATA[ 
-					ds = new $.ig.DataSource({
+					ds = new $.ig.JSONPDataSource({
 						type: "json",
 						dataSource: adventureWorks,
 						responseDataKey: "Records",
@@ -879,7 +880,7 @@
               <description>現在要求されているページ インデックスを説明するエンコードされた URL パラメーターの名前を示します。</description>
               <codeSamples>
                 <![CDATA[ 
-					var ds = new $.ig.DataSource({
+					var ds = new $.ig.JSONPDataSource({
 						type: "json",
 						dataSource: adventureWorks,
 						responseDataKey: "Records",
@@ -898,7 +899,7 @@
               <description>各ページのレコード数。</description>
               <codeSamples>
                 <![CDATA[ 
-					ds = new $.ig.DataSource({
+					ds = new $.ig.JSONPDataSource({
 						type: "json",
 						dataSource: adventureWorks,
 						responseDataKey: "Records",
@@ -915,7 +916,7 @@
               <description>現在要求されているページ サイズを説明するエンコードされた URL パラメーターの名前を示します。</description>
               <codeSamples>
                 <![CDATA[ 
-					var ds = new $.ig.DataSource({
+					var ds = new $.ig.JSONPDataSource({
 						type: "json",
 						dataSource: adventureWorks,
 						responseDataKey: "Records",
@@ -941,7 +942,7 @@
               <description>ページング操作のタイプ。</description>
               <codeSamples>
                 <![CDATA[ 
-					jsonDs = new $.ig.DataSource( {
+					jsonDs = new $.ig.JSONPDataSource( {
 						filtering: {
 							type: "local",
 							caseSensitive: true,
@@ -959,7 +960,7 @@
           <codeSamples>
             <![CDATA[ 
 				$(window).load(function () {
-					ds = new $.ig.DataSource({
+					ds = new $.ig.JSONPDataSource({
 						primaryKey: "CustomerID",
 						type: "json",
 						dataSource: adventureWorks,
@@ -976,7 +977,7 @@
           <codeSamples>
             <![CDATA[ 
 				$(window).load(function () {
-					ds = new $.ig.DataSource({
+					ds = new $.ig.JSONPDataSource({
 						primaryKey: "CustomerID",
 						requestType: "get",
 						dataSource: "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?",
@@ -992,7 +993,7 @@
           <description>応答のコンテンツ タイプ。&lt;a href=&quot;http://api.jquery.com/jQuery.ajax/&quot; target=&quot;_blank&quot;&gt;http://api.jquery.com/jQuery.ajax/&lt;/a&gt; =&gt; contentType を参照してください。</description>
           <codeSamples>
             <![CDATA[ 
-				var ds = new $.ig.DataSource({
+				var ds = new $.ig.JSONPDataSource({
 					type: "json",
 					dataSource: adventureWorks,
 					responseDataKey: "Records",
@@ -1006,7 +1007,7 @@
           <codeSamples>
             <![CDATA[ 
 				var url = "http://odata.netflix.com/Catalog/Titles?$format=json&$callback=?";
-				var jsonp = new $.ig.DataSource({
+				var jsonp = new $.ig.JSONPDataSource({
 					type: "json",
 					dataSource: url,
 					responseDataKey: "d.results"
@@ -1053,7 +1054,7 @@
 				}
 				$(window).load(function () {
 					var url = "http://odata.netflix.com/Catalog/Titles?$format=json&$callback=?";
-					ds = new $.ig.DataSource({
+					ds = new $.ig.JSONPDataSource({
 						type: "remoteUrl",
 						callback: render,
 						dataSource: url,
@@ -1070,7 +1071,7 @@
           <description>バックエンド内のレコードの総数を指定する応答内のプロパティ (ページングに必要です)。</description>
           <codeSamples>
             <![CDATA[ 
-				var ds = new $.ig.DataSource({
+				var ds = new $.ig.JSONPDataSource({
 					type: "json",
 					dataSource: adventureWorks,
 					responseDataKey: "Records",
@@ -1083,7 +1084,7 @@
           <description>行が追加されたときに呼び出される関数。<![CDATA[<br/>]]>			関数は最初の引数に項目を、2 番目の引数に dataSource を取ります。<![CDATA[<br/>]]>			item.row を使用して、追加された行への参照を取得します。<![CDATA[<br/>]]>			item.rowId を使用して、行 ID を取得します。<![CDATA[<br/>]]>			dataSource を使用して、$.ig.DataSource への参照を取得します。</description>
           <codeSamples>
             <![CDATA[ 
-				$.ig.DataSource({
+				$.ig.JSONPDataSource({
 					rowAdded: function (item, dataSource) {…}
 				});
 			 ]]>
@@ -1093,7 +1094,7 @@
           <description>行が削除されたときに呼び出される関数。<![CDATA[<br/>]]>			item.row を使用して、削除された行への参照を取得します。<![CDATA[<br/>]]>			item.rowId を使用して、行 ID を取得します。<![CDATA[<br/>]]>			item.rowIndex を使用して、行インデックスを取得します。<![CDATA[<br/>]]>			dataSource を使用して、$.ig.DataSource への参照を取得します。</description>
           <codeSamples>
             <![CDATA[ 
-				$.ig.DataSource({
+				$.ig.JSONPDataSource({
 					rowDeleted: function (item, dataSource) {…}
 				});
 			 ]]>
@@ -1103,7 +1104,7 @@
           <description>行が挿入されたときに呼び出される関数。<![CDATA[<br/>]]>			関数は最初の引数に項目を、2 番目の引数に dataSource を取ります。<![CDATA[<br/>]]>			item.row を使用して、挿入された行への参照を取得します。<![CDATA[<br/>]]>			item.rowId を使用して、行 ID を取得します。<![CDATA[<br/>]]>			item.rowIndex を使用して、行インデックスを取得します。<![CDATA[<br/>]]>			dataSource を使用して、$.ig.DataSource への参照を取得します。</description>
           <codeSamples>
             <![CDATA[ 
-				$.ig.DataSource({
+				$.ig.JSONPDataSource({
 					rowInserted: function (item, dataSource) {…}
 				});
 			 ]]>
@@ -1113,7 +1114,7 @@
           <description>行が更新 (編集) されたときに呼び出される関数。 <![CDATA[<br/>]]>			関数は最初の引数に項目を、2 番目の引数に dataSource を取ります。<![CDATA[<br/>]]>			item.rowIndex を使用して、行インデックスを取得します。<![CDATA[<br/>]]>			item.newRow を使用して、更新された行への参照を取得します。<![CDATA[<br/>]]>			item.oldRow を使用して、更新された行への参照を取得します。<![CDATA[<br/>]]>			dataSource を使用して、$.ig.DataSource への参照を取得します。</description>
           <codeSamples>
             <![CDATA[ 
-				$.ig.DataSource({
+				$.ig.JSONPDataSource({
 					rowUpdated: function (item, dataSource) {…}
 				});
 			 ]]>
@@ -1131,7 +1132,7 @@
 					{name: "StandardCost", type: "string"}],
 					searchField:"Records" });
 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.JSONPDataSource({
 					type: "json",
 					dataSource: jsonData,
 					schema: jsonSchema
@@ -1144,7 +1145,7 @@
           <description>True の場合、リモート要求によってコミットが実行されると、更新された値のトランザクション ログ (もしあれば) を必ずシリアル化します。</description>
           <codeSamples>
             <![CDATA[ 
-				$.ig.DataSource({
+				$.ig.JSONPDataSource({
 					serializeTransactionLog: false
 				});
 			 ]]>
@@ -1155,7 +1156,7 @@
           <codeSamples>
             <![CDATA[ 
 				$(window).load(function () {
-					ds = new $.ig.DataSource({
+					ds = new $.ig.JSONPDataSource({
 						type: "json",
 						dataSource: adventureWorks,
 						sorting: {
@@ -1173,7 +1174,7 @@
               <description>並べ替えタイプがローカルの場合、applyToAllData が True であると、並べ替えは、ローカルに存在するデータ ソース全体に対して実行されます。そうでない場合は、現在の dataView に対して実行されます。並べ替えのタイプがリモートの場合、この設定は効果がありません。</description>
               <codeSamples>
                 <![CDATA[ 
-					jsonDs = new $.ig.DataSource({
+					jsonDs = new $.ig.JSONPDataSource({
 						sorting: {
 							type: "local",
 							applyToAllData: true
@@ -1188,7 +1189,7 @@
               <codeSamples>
                 <![CDATA[ 
 					$(window).load(function () {
-						ds = new $.ig.DataSource({
+						ds = new $.ig.JSONPDataSource({
 							type: "json",
 							dataSource: adventureWorks,
 							sorting: {
@@ -1233,7 +1234,7 @@
 					var ds;
 					$(window).load(function () {
 						var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-						ds = new $.ig.DataSource({
+						ds = new $.ig.JSONPDataSource({
 							callback: render,
 							dataSource: url,
 							schema: {
@@ -1299,7 +1300,7 @@
 					var ds;
 					$(window).load(function () {
 						var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-						ds = new $.ig.DataSource({
+						ds = new $.ig.JSONPDataSource({
 							callback: render,
 							dataSource: url,
 							schema: {
@@ -1357,7 +1358,7 @@
 					var ds;
 					$(window).load(function () {
 						var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-						ds = new $.ig.DataSource({
+						ds = new $.ig.JSONPDataSource({
 							callback: render,
 							dataSource: url,
 							schema: {
@@ -1404,7 +1405,7 @@
               <description>並べ替えの方向。</description>
               <codeSamples>
                 <![CDATA[ 
-					jsonDs = new $.ig.DataSource({
+					jsonDs = new $.ig.JSONPDataSource({
 						sorting: {
 							type: "local",
 							defaultDirection: "asc"
@@ -1419,7 +1420,7 @@
               <codeSamples>
                 <![CDATA[ 
 					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-					var ds = new $.ig.DataSource({
+					var ds = new $.ig.JSONPDataSource({
 						callback: render,
 						dataSource: url,
 						schema: {
@@ -1448,7 +1449,7 @@
               <description>並べ替えの式のリスト。次のキー (およびそれぞれの値) で構成されます: fieldName、direction、および compareFunc (オプション)。</description>
               <codeSamples>
                 <![CDATA[ 
-					ds = new $.ig.DataSource({
+					ds = new $.ig.JSONPDataSource({
 						callback: render,
 						dataSource: url,
 						localSchemaTransform: false,
@@ -1487,7 +1488,7 @@
               <codeSamples>
                 <![CDATA[ 
 					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-					var ds = new $.ig.DataSource({
+					var ds = new $.ig.JSONPDataSource({
 						callback: render,
 						dataSource: url,
 						schema: {
@@ -1515,7 +1516,7 @@
               <codeSamples>
                 <![CDATA[ 
 					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-					var ds = new $.ig.DataSource({
+					var ds = new $.ig.JSONPDataSource({
 						callback: render,
 						dataSource: url,
 						schema: {
@@ -1541,7 +1542,7 @@
               <codeSamples>
                 <![CDATA[ 
 					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-					var ds = new $.ig.DataSource({
+					var ds = new $.ig.JSONPDataSource({
 						callback: render,
 						dataSource: url,
 						schema: {
@@ -1577,7 +1578,7 @@
               <codeSamples>
                 <![CDATA[ 
 					$(window).load(function () {
-						ds = new $.ig.DataSource({
+						ds = new $.ig.JSONPDataSource({
 							type: "json",
 							dataSource: adventureWorks,
 							sorting: {
@@ -1597,7 +1598,7 @@
           <codeSamples>
             <![CDATA[ 
 				var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-				var ds = new $.ig.DataSource({
+				var ds = new $.ig.JSONPDataSource({
 					callback: render,
 					dataSource: url,
 					schema: {
@@ -1634,7 +1635,7 @@
               <codeSamples>
                 <![CDATA[ 
 					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-					var ds = new $.ig.DataSource({
+					var ds = new $.ig.JSONPDataSource({
 						callback: render,
 						dataSource: url,
 						schema: {
@@ -1670,7 +1671,7 @@
               <codeSamples>
                 <![CDATA[ 
 					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-					var ds = new $.ig.DataSource({
+					var ds = new $.ig.JSONPDataSource({
 						callback: render,
 						dataSource: url,
 						schema: {
@@ -1711,7 +1712,7 @@
               <codeSamples>
                 <![CDATA[ 
 					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-					var ds = new $.ig.DataSource({
+					var ds = new $.ig.JSONPDataSource({
 						callback: render,
 						dataSource: url,
 						schema: {
@@ -1738,7 +1739,7 @@
               <codeSamples>
                 <![CDATA[ 
 					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-					var ds = new $.ig.DataSource({
+					var ds = new $.ig.JSONPDataSource({
 						callback: render,
 						dataSource: url,
 						schema: {
@@ -1773,7 +1774,7 @@
               <codeSamples>
                 <![CDATA[ 
 					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-					var ds = new $.ig.DataSource({
+					var ds = new $.ig.JSONPDataSource({
 						callback: render,
 						dataSource: url,
 						schema: {
@@ -1845,7 +1846,7 @@
             <![CDATA[ 
 				$(window).load(function () {
 					var url = "http://odata.netflix.com/Catalog/Titles?$format=json&$callback=?";
-					ds = new $.ig.DataSource({
+					ds = new $.ig.JSONPDataSource({
 						type: "remoteUrl",
 						callback: render,
 						dataSource: url,
@@ -1863,7 +1864,7 @@
           <codeSamples>
             <![CDATA[ 
 				var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-				var ds = new $.ig.DataSource({
+				var ds = new $.ig.JSONPDataSource({
 					callback: render,
 					dataSource: url,
 					schema: {
@@ -1905,7 +1906,7 @@
 				var ds;
 				$(window).load(function () {
 					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-					ds = new $.ig.DataSource({
+					ds = new $.ig.JSONPDataSource({
 						callback: render,
 						dataSource: url,
 						schema: {
@@ -1948,7 +1949,7 @@
 				var ds;
 				$(window).load(function () {
 					var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-					ds = new $.ig.DataSource({
+					ds = new $.ig.JSONPDataSource({
 						callback: render,
 						dataSource: url,
 						schema: {
@@ -2488,7 +2489,7 @@
       <description>指定した fieldName でレコードからセル値を取得します。フィールドに定義されたマッパーがある場合、マッパー値による解決済みが返されます。</description>
       <codeSamples>
         <![CDATA[ 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.JSONPDataSource({
 					dataSource: products,
 					primaryKey: "ProductID"
 				});
@@ -2535,7 +2536,7 @@
       <description>データおよびデータ以外のグループ化されたレコードのコレクションを返します。 階層データのフラット表現。</description>
       <codeSamples>
         <![CDATA[ 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.JSONPDataSource({
 					dataSource: products,
 					primaryKey: "ProductID",
 					groupby: {
@@ -2552,7 +2553,21 @@
     </method>
     <method name="groupByDataView" inherited="true">
       <description>現在の正規化または変換され、ページング、フィルタリング、または並べ替えされたグループ化データを返します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+				ds = new $.ig.JSONPDataSource({
+					dataSource: products,
+					primaryKey: "ProductID",
+					groupby: {
+						defaultCollapseState: true
+					}
+				});
+
+				ds.dataBind();
+
+				var groupByDataView = ds.groupByDataView();
+			 ]]>
+      </codeSamples>
       <returns returnType="array">			データおよびデータ以外のグループ化されたレコードの配列。</returns>
     </method>
     <method name="hasTotalRecordsCount" inherited="true">
@@ -2639,7 +2654,7 @@
       <description>グループ化が指定した並べ替え式で適用されるかどうかを確認します。</description>
       <codeSamples>
         <![CDATA[ 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.JSONPDataSource({
 					dataSource: products,
 					primaryKey: "ProductID",
 					groupby: {
@@ -2667,7 +2682,7 @@
       <description>指定したグループ化レコードが縮小されたかどうかを確認します。</description>
       <codeSamples>
         <![CDATA[ 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.JSONPDataSource({
 					dataSource: products,
 					primaryKey: "ProductID",
 					groupby: {
@@ -3206,7 +3221,7 @@
       <codeSamples>
         <![CDATA[ 
 				var url = "http://services.odata.org/OData/OData.svc/Products?$format=json&$callback=?";
-				var ds = new $.ig.DataSource({
+				var ds = new $.ig.JSONPDataSource({
 					callback: render,
 					dataSource: url,
 					schema: {
@@ -3303,7 +3318,7 @@
       <description>指定した ID のグループ化されたレコードを切り替え、コレクションの表示されているグループ化データおよびデータ ビューを更新します。</description>
       <codeSamples>
         <![CDATA[ 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.JSONPDataSource({
 					dataSource: products,
 					primaryKey: "ProductID",
 					groupby: {
@@ -3415,6 +3430,7 @@
             var myType = ds.type();
       ]]></codeSamples>
       <param name="t" type="object" optional="true">			.</param>
+      <returns returnType="enumeration">Can return 'json|xml|unknown|array|function|htmlTableString|htmlTableId|htmlTableDom|invalid|remoteUrl|empty'.</returns>
     </method>
     <method name="updateRow" inherited="true">
       <description>データ ソース内のレコードを更新します。コミットまたはロール バックできるトランザクションを作成します。</description>
@@ -3464,7 +3480,7 @@
       <description>データおよびデータ以外のグループ化されたレコードのコレクションを返します。 表示されているレコードのみを返します (縮小されているグループ化されたレコードの子がコレクションに含まれていません)。</description>
       <codeSamples>
         <![CDATA[ 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.JSONPDataSource({
 					dataSource: products,
 					callback: render,
 					groupby: {

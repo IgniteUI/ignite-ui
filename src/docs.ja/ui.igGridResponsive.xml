@@ -372,12 +372,12 @@ RWD モードは、グリッドを異なる画面サイズに対応させる色�
     </option>
     <option name="propertiesColumnWidth" type="enumeration" defValue="50%">
       <choices>
-        <type name="string">
+        <choice name="string" type="string">
           <description>(%) 文字列としての幅。</description>
-        </type>
-        <type name="number">
+        </choice>
+        <choice name="number" type="number">
           <description>パーセンテージで数としての幅。</description>
-        </type>
+        </choice>
       </choices>
       <description>垂直レンダリングが有効な場合のプロパティ列の幅。</description>
       <codeSamples><![CDATA[ 
@@ -499,12 +499,12 @@ RWD モードは、グリッドを異なる画面サイズに対応させる色�
     </option>
     <option name="valuesColumnWidth" type="enumeration" defValue="50%">
       <choices>
-        <type name="string">
+        <choice name="string" type="string">
           <description>(%) 文字列としての幅。</description>
-        </type>
-        <type name="number">
+        </choice>
+        <choice name="number" type="number">
           <description>パーセンテージで数としての幅。</description>
-        </type>
+        </choice>
       </choices>
       <description>垂直レンダリングが有効な場合の値列の幅。</description>
       <codeSamples><![CDATA[ 
@@ -524,12 +524,12 @@ RWD モードは、グリッドを異なる画面サイズに対応させる色�
     </option>
     <option name="windowWidthToRenderVertically" type="enumeration" defValue="null">
       <choices>
-        <type name="string">
+        <choice name="string" type="string">
           <description>(px) 文字列としての幅。</description>
-        </type>
-        <type name="number">
+        </choice>
+        <choice name="number" type="number">
           <description>数としての幅。</description>
-        </type>
+        </choice>
         <choice name="null" type="object">
           <description>グリッドは、このモードを自動的に描画するかどうかを決定します。</description>
         </choice>

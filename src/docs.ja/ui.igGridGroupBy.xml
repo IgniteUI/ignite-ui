@@ -144,13 +144,6 @@
            	//Get
 			      var groupBySettings = $(".selector").igGridGroupBy("option", "columnSettings");
 			      var allowGroupingFirstColumn = groupBySettings[0].allowGrouping;
-				
-			      //Set
-			      //get the array of column settings
-			      var groupBySettings = $(".selector").igGridGroupBy("option", "columnSettings");	
-			      //set new value for the first column
-			      groupBySettings[0].allowGrouping = false;
-			      $(".selector").igGridGroupBy("option", "columnSettings", groupBySettings);
           ]]></codeSamples>
         </option>
         <option name="compareFunc" type="enumeration" defValue="null">
@@ -162,7 +155,17 @@
               <description>カスタム比較で使用される関数。</description>
             </choice>
           </choices>
-          <description>カスタム比較に使用される関数 (文字列または関数) への参照。</description>
+          <description>
+            カスタム比較に使用される関数 (文字列または関数) への参照。
+            The function accepts the following arguments:
+            val1 - the first value to compare
+            val2 - the second value to compare
+            recordsData - an object having three properties: fieldName - the name of the sorted field; record1 - first record to compare; record2 - second record to compare
+            The function returns the following numeric value:
+            0 - indicating that values are equal
+            1 - indicating that val1 &amp;gt; val2
+            -1 - indicating that val1 &amp;lt; val2.
+          </description>
           <codeSamples>
 						<![CDATA[ 
 					//Initialize
@@ -222,7 +225,15 @@
 			    });          
         ]]></codeSamples>
         </option>
-        <option name="groupLabelFormatter" type="function" defValue="null">
+        <option name="groupLabelFormatter" type="enumeration" defValue="null">
+          <choices>
+            <choice name="string" type="string">
+              <description>the name of the function as a string located in the global window object.</description>
+            </choice>
+            <choice name="function" type="function">
+              <description>which will be used for formatting the cell values.</description>
+            </choice>
+          </choices>
           <description>セル値を書式設定するために使用される関数への参照。この関数は、グループ化された列値を許可し、行ラベルの新しい書式設定値を返します。</description>
           <codeSamples><![CDATA[ 
           //Initialize
@@ -296,8 +307,22 @@
 			      });	
           ]]></codeSamples>
           <children>
-            <option name="customSummary" type="object" defValue="null">
-              <description>各グループで呼び出されるカスタム集計関数を指定します。カスタム集計結果を返します。プロパティのある引数オブジェクトとして取得します。dataRecords - グループ化されたデータ レコードの配列、array - 指定した列のセル値の配列、key - グループ列のキー、allGroupData - グループ用のデータ レコードの配列 (データ ビューだけでなくデータソース全体用)。</description>
+            <option name="customSummary" type="enumeration" defValue="null">
+              <choices>
+                <choice name="string" type="string">
+                  <description>the name of the function as a string located in the global window object.</description>
+                </choice>
+                <choice name="function" type="function">
+                  <description>which will be used for calculating the summary value.</description>
+                </choice>
+              </choices>
+              <description>
+                Specifies a custom summary function, which is called for each group, it should return the custom summary result.							It takes as argument object with the following signature: {dataRecords: [], array: [], key: "", allGroupData: []} where,
+                dataRecords - array of grouped (for the <![CDATA[<a href="ig.datasource#methods:dataView" target="_blank">data view</a>]]>) data records,
+                array - array of cell values for the specified column,
+                key - key of the grouped column,
+                allGroupData - array of data records for the group(for the whole data source - not only for the data view).
+              </description>
               <codeSamples><![CDATA[
 				//Initialize
 				$(".selector").igGrid({
@@ -345,22 +370,22 @@
             <option name="summaryFunction" type="enumeration" defValue="avg">
               <choices>
                 <choice name="avg" type="string">
-                  <description>平均</description>
+                  <description>平均集計関数。</description>
                 </choice>
                 <choice name="min" type="string">
-                  <description>最小</description>
+                  <description>最小集計関数。</description>
                 </choice>
                 <choice name="max" type="string">
-                  <description>最大</description>
+                  <description>最大集計関数。</description>
                 </choice>
                 <choice name="sum" type="string">
-                  <description>合計</description>
+                  <description>合計集計関数。</description>
                 </choice>
                 <choice name="count" type="string">
-                  <description>カウント</description>
+                  <description>カウント集計関数。</description>
                 </choice>
                 <choice name="custom" type="string">
-                  <description>カスタム集計</description>
+                  <description>カスタム集計関数。</description>
                 </choice>
               </choices>
               <description>集計関数</description>
@@ -379,7 +404,7 @@
                 });
             ]]></codeSamples>
             </option>
-            <option name="text" type="object" defValue="null">
+            <option name="text" type="string" defValue="null">
               <description>値の前に表示される Summary テキストを指定します。</description>
               <codeSamples><![CDATA[             
               //Initialize
@@ -403,6 +428,12 @@
     </option>
     <option name="defaultSortingDirection" type="enumeration" defValue="asc">
       <choices>
+        <choice name="asc" type="string">
+          <description>The group is sorted in ascending order.</description>
+        </choice>
+        <choice name="desc" type="string">
+          <description>The group is sorted in descending order.</description>
+        </choice>
       </choices>
       <description>デフォルトの並べ替え順序 - 昇順または降順。</description>
       <codeSamples><![CDATA[
@@ -457,9 +488,6 @@
 
         //	Get
         var opValue = $(".selector").igGridGroupBy("option", "emptyGroupByAreaContent");
-
-        //	Set
-        $(".selector").igGridGroupBy("option", "emptyGroupByAreaContent", "Put here columns to group by");
          ]]></codeSamples>
     </option>
     <option name="emptyGroupByAreaContentSelectColumns" type="string" defValue="">
@@ -561,7 +589,15 @@
         $(".selector").igGridGroupBy("option", "groupByAreaVisibility", "hidden");
         ]]></codeSamples>
     </option>
-    <option name="groupByDialogContainment" type="string" defValue="owner">
+    <option name="groupByDialogContainment" type="enumeration" defValue="owner">
+      <choices>
+        <choice name="owner" type="string">
+          <description>The GroupBy Dialog will be draggable only in the grid area.</description>
+        </choice>
+        <choice name="window" type="string">
+          <description>The GroupBy Dialog will be draggable in the whole window area.</description>
+        </choice>
+      </choices>
       <description>グループ化ダイアログのコンテインメント動作を管理します。 <![CDATA[<br/>]]>                owner - グループ化ダイアログはグリッド領域でのみドラッグ可能です。<![CDATA[<br/>]]>                window - グループ化ダイアログはウィンドウ領域全体でドラッグ可能です。</description>
       <codeSamples>
         <![CDATA[ 
@@ -600,13 +636,16 @@
     </option>
     <option name="groupByUrlKey" type="string" defValue="null">
       <description>groupBy 式が URL 中でどのようにエンコードされるかを指定する URL パラメーター名。グリッドが OData サービスにバインドされる場合、並べ替えパラメーターの OData ルールが使用されます。たとえば、?groupby(col1)=asc。</description>
-      <codeSamples><![CDATA[ 
+      <codeSamples>
+                    <![CDATA[ 
       //Initialize
       $(".selector").igGrid({
           features : [
               {
                   name : "GroupBy",
-                  groupByUrlKey: "myCustomGroupBy"
+                  groupByUrlKey: "myCustomGroupBy",
+							    groupByUrlKeyAscValue : "myAsc",
+							    groupByUrlKeyDescValue : "myDesc"
               }
           ]
       });
@@ -620,14 +659,16 @@
     </option>
     <option name="groupByUrlKeyAscValue" type="string" defValue="null">
       <description>昇順のグループ化用の URL パラメーター値です。グリッドが OData サービスにバインドされる場合、並べ替えパラメーターの OData ルールが使用されます。たとえば、?groupBy(col1)=asc。</description>
-      <codeSamples><![CDATA[ 
+      <codeSamples>
+                    <![CDATA[ 
       //Initialize
       $(".selector").igGrid({
           features : [
               {
                   name : "GroupBy",
                   groupByUrlKey: "myCustomGroupBy",
-                  groupByUrlKeyAscValue : "myAsc"
+                  groupByUrlKeyAscValue : "myAsc",
+							    groupByUrlKeyDescValue : "myDesc"
               }
           ]
       });
@@ -641,13 +682,15 @@
     </option>
     <option name="groupByUrlKeyDescValue" type="string" defValue="null">
       <description>降順のグループ化用の URL パラメーター値です。グリッドが OData サービスにバインドされる場合、並べ替えパラメーターの OData ルールが使用されます。例: ?groupBy(col1)=desc。</description>
-      <codeSamples><![CDATA[ 
+      <codeSamples>
+                    <![CDATA[ 
        //Initialize
       $(".selector").igGrid({
           features : [
               {
                   name : "GroupBy",
                   groupByUrlKey: "myCustomGroupBy",
+                  groupByUrlKeyAscValue : "myAsc",
                   groupByUrlKeyDescValue : "myDesc"
               }
           ]
@@ -660,38 +703,40 @@
       $(".selector").igGridGroupBy("option", "groupByUrlKeyDescValue", "myDesc");
       ]]></codeSamples>
     </option>
-    <option name="groupedColumns" type="object" elementType="object" defValue="[]">
+    <option name="groupedColumns" type="array" elementType="object" defValue="[]">
       <description>現在のグループ化される列のリストを返します。このオプションは読み取り専用で、初期化またはランタイムに設定できません。</description>
-      <codeSamples><![CDATA[
+      <codeSamples>
+            <![CDATA[
 		    //	Get
 		    var groupedColumns = $(".selector").igGridGroupBy("option", "groupedColumns");
 		
 		    //	Enumerates all grouped columns
 		    for(i = 0; i < groupedColumns.length; i++) {
 			    //	Get column object
-			    groupedColumns.col
+			    var col = groupedColumns[i].col;
 			
 			    //	Get the sort order for this column
-			    groupedColumns.dir
+			    var dir = groupedColumns[i].dir;
 			
 			    //	Get the key of the grouped column
-			    groupedColumns.key
+			    var key = groupedColumns[i].key;
 			
 			    //	Get the key of the columnLayour if this is hierarchical view
-			    groupedColumns.layout
+			    var layout = groupedColumns[i].layout;
 		    }
 		  ]]></codeSamples>
       <children>
         <option name="col" type="object" defValue="null">
           <description>グループ化された列の Column オブジェクト。</description>
-          <codeSamples><![CDATA[
+          <codeSamples>
+                <![CDATA[
 			      //	Get
 			      var groupedColumns = $(".selector").igGridGroupBy("option", "groupedColumns");
 			
 			      //	Enumerates all grouped columns
 			      for(i = 0; i < groupedColumns.length; i++) {
 				      //	Get column object
-				      groupedColumns.col				
+				      var col = groupedColumns[i].col;			
 			      }
           ]]></codeSamples>
         </option>
@@ -699,14 +744,15 @@
           <choices>
           </choices>
           <description>並べ替え順 - 昇順または降順。</description>
-          <codeSamples><![CDATA[       
+          <codeSamples>
+                <![CDATA[       
 			      //	Get
 			      var groupedColumns = $(".selector").igGridGroupBy("option", "groupedColumns");
 			
 			      //	Enumerates all grouped columns
 			      for(i = 0; i < groupedColumns.length; i++) {
 				      //	Get the sort order for this column
-				      groupedColumns.dir
+				      var dir = groupedColumns[i].dir;
 			      }
           ]]></codeSamples>
         </option>
@@ -725,14 +771,15 @@
         </option>
         <option name="layout" type="string" defValue="null">
           <description>グリッドが階層型の場合の columnLayout のキー。</description>
-          <codeSamples><![CDATA[
+          <codeSamples>
+                <![CDATA[
 			      //	Get
 			      var groupedColumns = $(".selector").igGridGroupBy("option", "groupedColumns");
 			
 			      //	Enumerates all grouped columns
 			      for(i = 0; i < groupedColumns.length; i++) {
 				      //	Get the key of the columnLayour if this is hierarchical view
-				      groupedColumns.layout
+				      var layout = groupedColumns[i].layout;
 			      }
           ]]></codeSamples>
         </option>
@@ -1102,7 +1149,15 @@
 		    $(".selector").igGridGroupBy("option", "modalDialogGroupByOnClick", true); 
             ]]></codeSamples>
     </option>
-    <option name="modalDialogHeight" type="number" defValue="">
+    <option name="modalDialogHeight" type="enumeration" defValue="">
+      <choices>
+        <choice name="string" type="string">
+          <description>The dialog height can be set in pixels (px) or percentage (%). Example values: "800px", "800" (defaults to pixels), "100%".</description>
+        </choice>
+        <choice name="number" type="number">
+          <description>The dialog height can be set in pixels as a number. Example values: 800, 700.</description>
+        </choice>
+      </choices>
       <description>グループ化ダイアログの高さを指定します。</description>
       <codeSamples><![CDATA[ 
             //Initialize
@@ -1141,7 +1196,15 @@
 		    //	Set
 		    $(".selector").igGridGroupBy("option", "modalDialogRootLevelHierarchicalGrid", "Root Layout"); ]]></codeSamples>
     </option>
-    <option name="modalDialogWidth" type="number" defValue="400">
+    <option name="modalDialogWidth" type="enumeration" defValue="400">
+      <choices>
+        <choice name="string" type="string">
+          <description>The dialog width can be set in pixels (px) or percentage (%). Example values: "800px", "800" (defaults to pixels), "100%".</description>
+        </choice>
+        <choice name="number" type="number">
+          <description>The dialog width can be set in pixels as a number. Example values: 800, 700.</description>
+        </choice>
+      </choices>
       <description>グループ化ダイアログの幅を指定します。</description>
       <codeSamples><![CDATA[ 
             //Initialize

@@ -214,18 +214,18 @@
     </option>
     <option name="avgColumnWidth" type="enumeration" defValue="null">
       <choices>
-        <type name="string">
+        <choice name="string" type="string">
           <description>平均列幅はピクセル (25px) で設定できます。</description>
-        </type>
-        <type name="number">
+        </choice>
+        <choice name="number" type="number">
           <description>平均列幅は数値 (25) として設定できます。</description>
-        </type>
+        </choice>
       </choices>
       <description>仮想化に使用します。これは列幅の平均値 (ピクセル単位) です。</description>
       <codeSamples><![CDATA[ 
         //Initialize
         $(".selector").igGrid({
-            avgColumnWidth : 100
+            avgColumnWidth : "100px"
         });
 
         //Get
@@ -234,18 +234,18 @@
     </option>
     <option name="avgRowHeight" type="enumeration" defValue="25">
       <choices>
-        <type name="string">
+        <choice name="string" type="string">
           <description>平均行幅はピクセル (25px) で設定できます。</description>
-        </type>
-        <type name="number">
+        </choice>
+        <choice name="number" type="number">
           <description>平均行幅は数値 (25) として設定できます。</description>
-        </type>
+        </choice>
       </choices>
       <description>これは列幅の平均値 (デフォルトでピクセル単位) であり、行数を計算し、エンドユーザーがスクロールするときにどれを描画するかを求めるために使用します。また、すべての行の高さは自動的にこの値に等しくなります。</description>
       <codeSamples><![CDATA[ 
         //Initialize
         $(".selector").igGrid({
-            avgRowHeight : 25
+            avgRowHeight : "35px"
         });
 
         //Get
@@ -825,8 +825,8 @@
         var rowIndex = $(".selector").igGrid("option", "columns")[0].rowIndex;
           ]]></codeSamples>
         </option>
-        <option name="rowspan" type="number" defValue="0">
-          <description>*** 重要な注意: オプションは非推奨です***<![CDATA[<br/>]]>					このオプションは 2016 年 6 月のサービス リリースより非推奨となります。<![CDATA[<br/>]]>					複数列ヘッダー セルのスパンを変更します。代わりに rowSpan オプションを使用します。</description>
+        <option name="rowspan" type="number" defValue="0" deprecated="true">
+          <description>このオプションは 2016 年 6 月のサービス リリースより非推奨となります。<![CDATA[<br/>]]>					複数列ヘッダー セルのスパンを変更します。代わりに rowSpan オプションを使用します。</description>
           <codeSamples><![CDATA[  ]]></codeSamples>
         </option>
         <option name="rowSpan" type="number" defValue="1">
@@ -894,12 +894,12 @@ var template = cols[0].template;
         </option>
         <option name="width" type="enumeration" defValue="null">
           <choices>
-            <type name="string">
+            <choice name="string" type="string">
               <description>列幅は、セルおよびヘッダー コンテンツに基づいて自動調整するために pixels (px)、percentage (%)、または '*' で設定できます。 </description>
-            </type>
-            <type name="number">
+            </choice>
+            <choice name="number" type="number">
               <description>列幅は数値として設定できます。</description>
-            </type>
+            </choice>
           </choices>
           <description>列幅 (ピクセルまたはパーセント)。最後の 'px' はオプションです。列セルのコンテンツ (ヘッダー テキストを含む) に基づいた幅自動調整の場合、'*' として設定もできます。幅が定義されずに defaultColumnWidth が設定される場合、すべての列に適用されます。</description>
           <codeSamples><![CDATA[  
@@ -919,7 +919,7 @@ var template = cols[0].template;
       </children>
     </option>
     <option name="columnVirtualization" type="bool" defValue="false">
-      <description>列のみ (水平方向) の仮想化を有効にするオプション。</description>
+      <description>列のみ (水平方向) の仮想化を有効にするオプション。Column virtualization can work only in combination with fixed row virtalization. Setting columnVirtualization to true will automatically set <![CDATA[<a href="ui.iggrid#options:virtualization" target="_blank">virtualization</a>]]> to true and <![CDATA[<a href="ui.iggrid#options:virtualizationMode" target="_blank">virtualizationMode</a>]]> to "fixed".</description>
       <codeSamples><![CDATA[ 
         //Initialize
         $(".selector").igGrid({
@@ -977,12 +977,12 @@ var template = cols[0].template;
     </option>
     <option name="defaultColumnWidth" type="enumeration" defValue="null">
       <choices>
-        <type name="string">
+        <choice name="string" type="string">
           <description>デフォルトの列幅はピクセル (px) で設定できます。</description>
-        </type>
-        <type name="number">
+        </choice>
+        <choice name="number" type="number">
           <description>デフォルトの列幅は数字で設定できます。</description>
-        </type>
+        </choice>
       </choices>
       <description>すべての列で設定されるデフォルトの列幅。</description>
       <codeSamples><![CDATA[ 
@@ -1127,14 +1127,14 @@ var template = cols[0].template;
     </option>
     <option name="height" type="enumeration" defValue="null">
       <choices>
-        <type name="string">
+        <choice name="string" type="string">
           <description>ウィジェットの高さはピクセル (px) およびパーセント (%) で設定できます (%)。</description>
-        </type>
-        <type name="number">
+        </choice>
+        <choice name="number" type="number">
           <description>幅の高さは数値 (25) として設定できます。</description>
-        </type>
+        </choice>
         <choice name="null" type="object">
-          <description>他の高さが定義されない場合、データに合わせるために拡大します。</description>
+          <description>データに合わせるために拡大します。</description>
         </choice>
       </choices>
       <description>これは、データ行のあるスクロール コンテナー、ヘッダー、フッター、フィルター行など (もしあれば)、すべての UI 要素を含むグリッドの合計の高さです。</description>
@@ -1891,16 +1891,17 @@ var template = cols[0].template;
     </option>
     <option name="width" type="enumeration" defValue="null">
       <choices>
-        <type name="string">
+        <choice name="string" type="string">
           <description>ウィジェットの幅はピクセル (px) およびパーセント (%) で設定できます (%)。</description>
-        </type>
-        <type name="number">
+        </choice>
+        <choice name="number" type="number">
           <description>ウィジェット幅は数値として設定できます。</description>
-        </type>
+        </choice>
         <choice name="null" type="object">
-          <description>他の幅が定義されていない場合、データがフィットするよう伸縮します。</description>
+          <description>データがフィットするよう伸縮します。</description>
         </choice>
       </choices>
+      <description>Defines the grid width in pixels or percents. <![CDATA[<a href="http://www.igniteui.com/help/iggrid-columns-and-layout#width-height" target="_blank">Here you can find more info about setting igGrid width</a>]]>.</description>
       <codeSamples><![CDATA[ 
         //Initialize
         $(".selector").igGrid({
@@ -2469,10 +2470,11 @@ var template = cols[0].template;
       <returns returnType="object">				固定テーブルの jQuery 要素。</returns>
       </method>
     <method name="fixingDirection">
-      <description>現在の固定方向を返します。注: ColumnFixing 機能が有効な場合にも使用してください。<![CDATA[<br/>]]>returnType="left|right".</description>
+      <description>現在の固定方向を返します。注: ColumnFixing 機能が有効な場合にも使用してください。</description>
       <codeSamples><![CDATA[ 
        var fixingDirection = $(".selector").igGrid("fixingDirection");
       ]]></codeSamples>
+      <returns returnType="enumeration">'left|right' を返します。</returns>
     </method>
     <method name="footersTable">
       <description>フッター セルを含むテーブルを返します。</description>

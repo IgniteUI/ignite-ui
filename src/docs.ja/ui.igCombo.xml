@@ -1492,13 +1492,14 @@ var template = $(".selector").igCombo("option", "format");
   </classes>
   <methods>
     <method name="activeIndex">
-      <description>リスト内のアクティブな項目のインデックスを取得または設定します。<![CDATA[<br/>]]>returnType="number|object" リスト内のアクティブな項目のインデックスを返し、パラメーターが未定義の場合は -1 を返します。それ以外の場合は、この igCombo への参照を返します。</description>
+      <description>リスト内のアクティブな項目のインデックスを取得または設定します。</description>
       <codeSamples><![CDATA[ 
         //Return index of active item
         var index = $(".selector").igCombo("activeIndex");  
 
         $(".selector").igCombo("activeIndex", 5); ]]></codeSamples>
       <param name="index" type="number" optional="true">				リストの新しいアクティブなインデックス。アクティブな項目をクリアするには、-1 を使用します。</param>
+      <returns returnType="enumeration">'number|object' を返します。リスト内のアクティブな項目のインデックスを返し、パラメーターが未定義の場合は -1 を返します。それ以外の場合は、この igCombo への参照を返します。</returns>
     </method>
     <method name="clearFiltering">
       <description>フィルターをクリアします。</description>
@@ -1818,7 +1819,7 @@ var template = $(".selector").igCombo("option", "format");
       <returns returnType="object">				コンボ ドロップダウン リストですべての描画されるリスト項目を表す jQuery オブジェクトへの参照を返します。</returns>
     </method>
     <method name="listScrollTop">
-      <description>項目のドロップダウン リストをスクロールする HTML 要素の scrollTop 属性を取得します。<![CDATA[<br/>]]>returnType="number|object" パラメーターが未定義の場合、scrollTop を返します。それ以外の場合は、この igCombo への参照を返します。</description>
+      <description>項目のドロップダウン リストをスクロールする HTML 要素の scrollTop 属性を取得します。</description>
       <codeSamples><![CDATA[
         //Get
         var scrollTop = $(".selector").igCombo("listScrollTop");  
@@ -1827,6 +1828,7 @@ var template = $(".selector").igCombo("option", "format");
         $(".selector").igCombo("listScrollTop", 50); 
       ]]></codeSamples>
       <param name="value" type="number" optional="true">				リストの scrollTop の新しい値。注: リストが閉じて新しい値が提供された場合、openDropDown() は自動的に呼び出されます。</param>
+      <returns returnType="enumeration">'number|object' を返します。パラメーターが未定義の場合、scrollTop を返します。それ以外の場合は、この igCombo への参照を返します。</returns>
     </method>
     <method name="openDropDown">
       <description>ドロップダウンを開きます。</description>
@@ -1915,7 +1917,7 @@ var template = $(".selector").igCombo("option", "format");
       <returns returnType="array">				次のメンバーを含むオブジェクトのある null または配列。データ - 関連データ、要素 - li の jquery 要素。</returns>
     </method>
     <method name="text">
-      <description>テキスト入力フィールドのテキストを取得または設定します。<![CDATA[<br/>]]>returnType="string|object"。パラメーターが未定義の場合、フィールドの現在のテキストが戻されます。それ以外の場合は、この igCombo への参照を返します。</description>
+      <description>テキスト入力フィールドのテキストを取得または設定します。</description>
       <codeSamples><![CDATA[ 
         //Get
         var text = $(".selector").igCombo("text");  
@@ -1924,6 +1926,7 @@ var template = $(".selector").igCombo("option", "format");
         $(".selector").igCombo("text", "Orange");   
         ]]></codeSamples>
       <param name="text" type="string" optional="true">				コンボの入力フィールドの新しいテキスト値。</param>
+      <returns returnType="enumeration">'string|object' を返します。パラメーターが未定義の場合、フィールドの現在のテキストが戻されます。それ以外の場合は、この igCombo への参照を返します。</returns>
     </method>
     <method name="textInput">
       <description>コンボ ウィジェットと関連づけられたテキスト入力の jQuery オブジェクトを取得します。</description>

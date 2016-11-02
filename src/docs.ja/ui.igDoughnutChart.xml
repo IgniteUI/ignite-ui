@@ -231,7 +231,7 @@ $(".selector").igDoughnutChart("option", "dataSourceUrl", "http://myhost/data");
         $("#chart").igDoughnutChart("option", "isSurfaceInteractionDisabled", true);
       ]]></codeSamples>
     </option>
-    <option name="maxRecCount" type="number" defValue="null" inherited="true">
+    <option name="maxRecCount" type="number" defValue="0" inherited="true">
       <description>チャートに表示されるレコードの最大数を取得または設定します。</description>
       <codeSamples>
         <![CDATA[ 

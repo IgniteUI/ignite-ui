@@ -120,7 +120,7 @@
           <description>String オブジェクトが使用され、「text」は編集モード (focus) 形式 (pattern) です。</description>
         </choice>
       </choices>
-      <description>value() メソッドの get によって返された値のタイプを取得または設定します。また、value(val) メソッドの set の機能や、ブラウザーのコピー/貼り付け操作にも影響します。</description>
+      <description>value() メソッドの get によって返された値のタイプを取得または設定します。また、value(val) メソッドの set の機能や、ブラウザーのコピー/貼り付け操作にも影響します。Note: That is used as default.</description>
       <codeSamples><![CDATA[ 
         //Initialize
         $(".selector").igDateEditor({
@@ -249,7 +249,8 @@
     </option>
     <option name="inputName" type="string" defValue="null" inherited="true">
       <description>値入力の名前属性を取得または設定します。入力はサーバーへ値を送信するために使用されます。ターゲット要素が入力で名前要素があり、開発者が inputName オプションに設定した場合、このオプションは値入力を上書きし要素の属性を削除します。</description>
-      <codeSamples><![CDATA[ 
+      <codeSamples>
+          <![CDATA[ 
         //Initialize 
         $(".selector").igDateEditor({     
             inputName : "textField"
@@ -257,6 +258,9 @@
  
         //Get 
         var inputName = $(".selector").igDateEditor("option", "inputName");  
+        
+        //Set
+			$(".selector").igDateEditor("option", "inputName", "textField");
       ]]></codeSamples>
     </option>
     <option name="limitSpinToCurrentField" type="bool" defValue="false">
@@ -499,14 +503,17 @@
       <choices>
         <choice name="left" type="string">
           <description>
+            The text into the input gets aligned to the left.
           </description>
         </choice>
         <choice name="right" type="string">
           <description>
+            The text into the input gets aligned to the right.
           </description>
         </choice>
         <choice name="center" type="string">
           <description>
+            The text into the input gets aligned to the center.
           </description>
         </choice>
       </choices>

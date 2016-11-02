@@ -416,10 +416,11 @@
         </option>
         <option name="groupby" type="object" defValue="{}">
           <description>
+            Settings related to built-in group by functionality.
           </description>
           <codeSamples>
             <![CDATA[ 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.HtmlTableDataSource({
 					dataSource: products,
 					groupby: {
 						defaultCollapseState: true
@@ -434,7 +435,7 @@
               <description>デフォルトの縮小状態。</description>
               <codeSamples>
                 <![CDATA[ 
-					ds = new $.ig.DataSource({
+					ds = new $.ig.HtmlTableDataSource({
 						dataSource: products,
 						groupby: {
 							defaultCollapseState: true
@@ -1190,7 +1191,7 @@
             <![CDATA[ 
 				$(window).load(function () {
 					var url = "http://odata.netflix.com/Catalog/Titles?$format=json&$callback=?";
-					ds = new $.ig.DataSource({
+					ds = new $.ig.HtmlTableDataSource({
 						type: "remoteUrl",
 						callback: render,
 						dataSource: url,
@@ -1577,7 +1578,7 @@
       <description>ローカル フィルタリングが適用される場合、フィルター済みのデータを返します。フィルタリングが適用されないか、フィルター型が remote の場合、undefined を返します。</description>
       <codeSamples>
         <![CDATA[ 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.HtmlTableDataSource({
 					dataSource: products,
 					primaryKey: "ProductID",
 					filtering: {
@@ -1664,7 +1665,7 @@
       <description>指定した fieldName でレコードからセル値を取得します。フィールドに定義されたマッパーがある場合、マッパー値による解決済みが返されます。</description>
       <codeSamples>
         <![CDATA[ 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.HtmlTableDataSource({
 					dataSource: products,
 					primaryKey: "ProductID"
 				});
@@ -1698,7 +1699,7 @@ var detachedObject = ds.getDetachedRecord(transactionObject);
       <description>データおよびデータ以外のグループ化されたレコードのコレクションを返します。 階層データのフラット表現。</description>
       <codeSamples>
         <![CDATA[ 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.HtmlTableDataSource({
 					dataSource: products,
 					primaryKey: "ProductID",
 					groupby: {
@@ -1715,7 +1716,21 @@ var detachedObject = ds.getDetachedRecord(transactionObject);
     </method>
     <method name="groupByDataView" inherited="true">
       <description>現在の正規化または変換され、ページング、フィルタリング、または並べ替えされたグループ化データを返します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+				ds = new $.ig.HtmlTableDataSource({
+					dataSource: products,
+					primaryKey: "ProductID",
+					groupby: {
+						defaultCollapseState: true
+					}
+				});
+
+				ds.dataBind();
+
+				var groupByDataView = ds.groupByDataView();
+			 ]]>
+      </codeSamples>
       <returns returnType="array">			データおよびデータ以外のグループ化されたレコードの配列。</returns>
     </method>
     <method name="hasTotalRecordsCount" inherited="true">
@@ -1778,7 +1793,7 @@ var detachedObject = ds.getDetachedRecord(transactionObject);
       <description>グループ化が指定した並べ替え式で適用されるかどうかを確認します。</description>
       <codeSamples>
         <![CDATA[ 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.HtmlTableDataSource({
 					dataSource: products,
 					primaryKey: "ProductID",
 					groupby: {
@@ -1806,7 +1821,7 @@ var detachedObject = ds.getDetachedRecord(transactionObject);
       <description>指定したグループ化レコードが縮小されたかどうかを確認します。</description>
       <codeSamples>
         <![CDATA[ 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.HtmlTableDataSource({
 					dataSource: products,
 					primaryKey: "ProductID",
 					groupby: {
@@ -2261,7 +2276,7 @@ var detachedObject = ds.getDetachedRecord(transactionObject);
     <method name="summariesResponse" inherited="true">
       <description>データ ソースがリモート データにバインドされる場合のみ利用できます。<![CDATA[<br/>]]>集計データを取得または設定します。<![CDATA[<br/>]]>key または dsObj が設定されていない場合、集計データを返します。<![CDATA[<br/>]]>key 引数を使用して dsObj 渡された引数から集計データを取得します。</description>
       <codeSamples><![CDATA[ 
-            var ds = new $.ig.DataSource();
+            var ds = new $.ig.HtmlTableDataSource();
             ds.summariesResponse("summaries", data);
             ]]></codeSamples>
       <param name="key" type="string" optional="true">			集計データを取得する応答キー (例: Metadata.Summaries)。</param>
@@ -2317,7 +2332,7 @@ var detachedObject = ds.getDetachedRecord(transactionObject);
       <description>指定した ID のグループ化されたレコードを切り替え、コレクションの表示されているグループ化データおよびデータ ビューを更新します。</description>
       <codeSamples>
         <![CDATA[ 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.HtmlTableDataSource({
 					dataSource: products,
 					primaryKey: "ProductID",
 					groupby: {
@@ -2388,6 +2403,7 @@ var detachedObject = ds.getDetachedRecord(transactionObject);
             // Get
             var myType = ds.type();]]></codeSamples>
       <param name="t" type="object" optional="true">			.</param>
+      <returns returnType="enumeration">Can return 'json|xml|unknown|array|function|htmlTableString|htmlTableId|htmlTableDom|invalid|remoteUrl|empty'.</returns>
     </method>
     <method name="updateRow" inherited="true">
       <description>データ ソース内のレコードを更新します。コミットまたはロール バックできるトランザクションを作成します。</description>
@@ -2423,7 +2439,7 @@ var detachedObject = ds.getDetachedRecord(transactionObject);
       <description>データおよびデータ以外のグループ化されたレコードのコレクションを返します。 表示されているレコードのみを返します (縮小されているグループ化されたレコードの子がコレクションに含まれていません)。</description>
       <codeSamples>
         <![CDATA[ 
-				ds = new $.ig.DataSource({
+				ds = new $.ig.HtmlTableDataSource({
 					dataSource: products,
 					callback: render,
 					groupby: {

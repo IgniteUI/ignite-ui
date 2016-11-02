@@ -85,15 +85,15 @@
       <codeSamples>
         <![CDATA[ 
 			//Initialize
-				$(".selector").igPercentEditor({
+				$(".selector").igBaseEditor({
 				  inputName : "textField"
 				});
 
 				//Get
-				var inputName = $(".selector").igPercentEditor("option", "inputName");
+				var inputName = $(".selector").igBaseEditor("option", "inputName");
 
 			//Set
-			$(".selector").igPercentEditor("option", "inputName", "textField");
+			$(".selector").igBaseEditor("option", "inputName", "textField");
 			 ]]>
       </codeSamples>
     </option>
