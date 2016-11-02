@@ -4323,7 +4323,7 @@
 				```
 					var record = $(".selector").%%WidgetName%%("findRecordByKey", "AR-5381");
 				```
-				paramType="string" Primary key of the record
+				paramType="object" Primary key of the record
 				returnType="object" a JavaScript object specifying the found record, or null if no record is found
 			*/
 			return this.dataSource.findRecordByKey(key);
