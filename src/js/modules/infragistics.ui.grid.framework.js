@@ -7817,6 +7817,7 @@
 				}
 				if (!o.rowVirtualization && !o.virtualization &&
 						this._hasVerticalScrollbar &&
+						gridW !== contW &&
 						gridW - this._scrollbarWidth() < contW) {
 					scrollerContainer.css("display", "");
 				} else {
