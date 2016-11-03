@@ -181,382 +181,155 @@
     <option name="allowCollapsing" type="bool" defValue="true">
       <description>Set or get allowCollapsing property.</description>
       <codeSamples><![CDATA[
-            //Initialize
-            $(".selector").igToolbar({
-                allowCollapsing: true
-            });
-            
-            // Get
-            var allowCollapsing = $(".selector").igToolbar("option", "allowCollapsing");
-            
-            // Set
-            $(".selector").igToolbar("option", "allowCollapsing", false);
+           Moved to GitHub
 	  ]]></codeSamples>
     </option>
     <option name="collapseButtonIcon" type="string" defValue="ui-igbutton-collapsed">
       <description>The css class that will be applied to collapseButtonIcon.</description>
-      <codeSamples><![CDATA[
-            //Initialize
-            $(".selector").igToolbar({
-                collapseButtonIcon: "ui-igbutton-collapsed"
-            });
-            
-            // Get
-            var collapseButtonIcon = $(".selector").igToolbar("option", "collapseButtonIcon");
-            
-            // Set
-            $(".selector").igToolbar("option", "collapseButtonIcon", "ui-igbutton-collapsed");
+      <codeSamples>
+        <![CDATA[
+            Moved to GitHub
 	  ]]></codeSamples>
     </option>
     <option name="displayName" type="string" defValue="">
       <description>Display Name of the widget.</description>
-      <codeSamples><![CDATA[
-            //Initialize
-            $(".selector").igToolbar({
-                displayName: "toolbar"
-            });
-            
-            // Get
-            var displayName = $(".selector").igToolbar("option", "displayName");
-            
-            // Set
-            $(".selector").igToolbar("option", "displayName", "toolbar");
+      <codeSamples>
+        <![CDATA[
+            Moved to GitHub
 	  ]]></codeSamples>
     </option>
     <option name="expandButtonIcon" type="string" defValue="ui-igbutton-expanded">
       <description>The css class that will be applied to expandButtonIcon.</description>
-      <codeSamples><![CDATA[
-            //Initialize
-            $(".selector").igToolbar({
-                expandButtonIcon: "ui-igbutton-expanded"
-            });
-            
-            // Get
-            var expandButtonIcon = $(".selector").igToolbar("option", "expandButtonIcon");
-            
-            // Set
-            $(".selector").igToolbar("option", "expandButtonIcon", "ui-igbutton-expanded");		
+      <codeSamples>
+        <![CDATA[
+            Moved to GitHub
 	  ]]></codeSamples>
     </option>
     <option name="height" type="object" defValue="null">
       <description>Set or get the widget height.</description>
-      <codeSamples><![CDATA[
-            //Initialize
-            $(".selector").igToolbar({
-                height: 200
-            });
-            
-            // Get
-            var height = $(".selector").igToolbar("option", "height");
-            
-            // Set
-            $(".selector").igToolbar("option", "height", 150);		
+      <codeSamples>
+        <![CDATA[
+           Moved to GitHub
 	  ]]></codeSamples>
     </option>
     <option name="isExpanded" type="bool" defValue="true">
       <description>Get or set widget's isExpanded property.</description>
-      <codeSamples><![CDATA[
-            //Initialize
-            $(".selector").igToolbar({
-                isExpanded: true
-            });
-            
-            // Get
-            var isExpanded = $(".selector").igToolbar("option", "isExpanded");
-            
-            // Set
-            $(".selector").igToolbar("option", "isExpanded", false);		
+      <codeSamples>
+        <![CDATA[
+            Moved to GitHub
 	  ]]></codeSamples>
     </option>
     <option name="items" type="array" elementType="object" defValue="[]">
       <description>Get or set Toolbar's items.</description>
       <codeSamples><![CDATA[
-            //Initialize
-            $(".selector").igToolbar({
-                items: [{
-					"name": "Italic",
-					"type": "button",
-					"props": {
-						"isItalic": {
-							"value": false,
-							"action": "_isSelectedAction"
-						},
-						"italicButtonTooltip": {
-							"value": "Italic",
-							"action": "_tooltipAction"
-						},
-						"italicButtonIcon": {
-							"value": "ui-igbutton-italic",
-							"action": "_buttonIconAction"
-						}
-					}
-				}]
-            });
-            
-            // Get
-            var items = $(".selector").igToolbar("option", "items");
-            
-            // Set
-			var items = [{
-							"name": "Italic",
-							"type": "button",
-							"props": {
-								"isItalic": {
-									"value": false,
-									"action": "_isSelectedAction"
-								},
-								"italicButtonTooltip": {
-									"value": "Italic",
-									"action": "_tooltipAction"
-								},
-								"italicButtonIcon": {
-									"value": "ui-igbutton-italic",
-									"action": "_buttonIconAction"
-								}
-							}
-						}];
-            $(".selector").igToolbar("option", "items", items);
+            Moved to GitHub
 	  ]]></codeSamples>
     </option>
     <option name="name" type="string" defValue="">
       <description>Formal name of the widget.</description>
       <codeSamples><![CDATA[
-            //Initialize
-            $(".selector").igToolbar({
-                name: "textToolbar"
-            });
-            
-            // Get
-            var name = $(".selector").igToolbar("option", "name");
-            
-            // Set
-            $(".selector").igToolbar("option", "name", "textToolbar");	
+            Moved to GitHub
 	  ]]></codeSamples>
     </option>
     <option name="width" type="object" defValue="null">
       <description>Set or get the widget width.</description>
-      <codeSamples><![CDATA[
-            //Initialize
-            $(".selector").igToolbar({
-                width: 100
-            });
-            
-            // Get
-            var width = $(".selector").igToolbar("option", "width");
-            
-            // Set
-            $(".selector").igToolbar("option", "width", 100);
+      <codeSamples>
+        <![CDATA[
+            Moved to GitHub
 	  ]]></codeSamples>
     </option>
   </options>
   <events>
     <event name="collapsed" cancel="false">
       <description>Cancel="false Event fired after item is collapsed".</description>
-      <codeSamples><![CDATA[
-            //Initialize
-            $(".selector").igToolbar({
-                collapsed: function (evt, ui) {...}
-            });
-            
-            //Delegate
-            $(document).delegate(".selector", "igtoolbarcollapsed", function (evt, ui) {
-                //return reference to igToolbar object
-                ui.owner
-				//return type of the event
-				evt.type
-            });
+      <codeSamples>
+        <![CDATA[
+            Moved to GitHub
 	  ]]></codeSamples>
     </event>
     <event name="collapsing" cancel="true">
       <description>Event fired before item finish collapsing.</description>
-      <codeSamples><![CDATA[
-            //Initialize
-            $(".selector").igToolbar({
-                collapsing: function (evt, ui) {...}
-            });
-            
-            //Delegate
-            $(document).delegate(".selector", "igtoolbarcollapsing", function (evt, ui) {
-                //return reference to igToolbar object
-                ui.owner
-				//return type of the event
-				evt.type
-            });
+      <codeSamples>
+        <![CDATA[
+            Moved to GitHub
 	  ]]></codeSamples>
     </event>
     <event name="expanded" cancel="false">
       <description>Event fired after item is expanded.</description>
-      <codeSamples><![CDATA[
-            //Initialize
-            $(".selector").igToolbar({
-                expanded: function (evt, ui) {...}
-            });
-            
-            //Delegate
-            $(document).delegate(".selector", "igtoolbarexpanded", function (evt, ui) {
-                //return reference to igToolbar object
-                ui.owner
-				//return type of the event
-				evt.type
-            });
+      <codeSamples>
+        <![CDATA[
+            Moved to GitHub
 	  ]]></codeSamples>
     </event>
     <event name="expanding" cancel="true">
       <description>Event fired before item is expanded.</description>
-      <codeSamples><![CDATA[
-            //Initialize
-            $(".selector").igToolbar({
-                expanding: function (evt, ui) {...}
-            });
-            
-            //Delegate
-            $(document).delegate(".selector", "igtoolbarexpanding", function (evt, ui) {
-                //return reference to igToolbar object
-                ui.owner
-				//return type of the event
-				evt.type
-            });
+      <codeSamples>
+        <![CDATA[
+            Moved to GitHub
 	  ]]></codeSamples>
     </event>
     <event name="itemAdded" cancel="false">
       <description>Event fired after item is added.</description>
-      <codeSamples><![CDATA[
-            //Initialize
-            $(".selector").igToolbar({
-                itemAdded: function (evt, ui) {...}
-            });
-            
-            //Delegate
-            $(document).delegate(".selector", "igtoolbaritemadded", function (evt, ui) {
-                //return reference to igToolbar object
-                ui.owner
-				//return type of the event
-				evt.type
-            });
+      <codeSamples>
+        <![CDATA[
+           Moved to GitHub
 	  ]]></codeSamples>
     </event>
     <event name="itemDisable" cancel="false">
       <description>Fired after item is dissabled.</description>
-      <codeSamples><![CDATA[
-            //Initialize
-            $(".selector").igToolbar({
-                itemDisable: function (evt, ui) {...}
-            });
-            
-            //Delegate
-            $(document).delegate(".selector", "igtoolbaritemdisable", function (evt, ui) {
-                //return reference to igToolbar object
-                ui.owner
-				//return type of the event
-				evt.type
-            });
+      <codeSamples>
+        <![CDATA[
+            Moved to GitHub
 	  ]]></codeSamples>
     </event>
     <event name="itemEnabled" cancel="false">
       <description>Fired after item is enabled.</description>
-      <codeSamples><![CDATA[
-            //Initialize
-            $(".selector").igToolbar({
-                itemEnabled: function (evt, ui) {...}
-            });
-            
-            //Delegate
-            $(document).delegate(".selector", "igtoolbaritemenabled", function (evt, ui) {
-                //return reference to igToolbar object
-                ui.owner
-				//return type of the event
-				evt.type
-            });
+      <codeSamples>
+        <![CDATA[
+           Moved to GitHub
 	  ]]></codeSamples>
     </event>
     <event name="itemRemoved" cancel="false">
       <description>Event fired after item is removed.</description>
-      <codeSamples><![CDATA[
-            //Initialize
-            $(".selector").igToolbar({
-                itemRemoved: function (evt, ui) {...}
-            });
-            
-            //Delegate
-            $(document).delegate(".selector", "igtoolbaritemremoved", function (evt, ui) {
-                //return reference to igToolbar object
-                ui.owner
-				//return type of the event
-				evt.type
-            });
+      <codeSamples>
+        <![CDATA[
+            Moved to GitHub
 	  ]]></codeSamples>
     </event>
     <event name="toolbarButtonClick" cancel="false">
       <description>Cance="false" Event fired after a click on any toolbar button.</description>
-      <codeSamples><![CDATA[
-            //Initialize
-            $(".selector").igToolbar({
-                toolbarButtonClick: function (evt, ui) {...}
-            });
-            
-            //Delegate
-            $(document).delegate(".selector", "igtoolbartoolbarbuttonclick", function (evt, ui) {
-                //return reference to igToolbar object
-                ui.owner
-				//return type of the event
-				evt.type
-            });
+      <codeSamples>
+        <![CDATA[
+             Moved to GitHub
 	  ]]></codeSamples>
     </event>
     <event name="toolbarComboOpening" cancel="true">
       <description>Event fired before fully opened toolbar combo.</description>
-      <codeSamples><![CDATA[
-            //Initialize
-            $(".selector").igToolbar({
-                toolbarComboOpening: function (evt, ui) {...}
-            });
-            
-            //Delegate
-            $(document).delegate(".selector", "igtoolbartoolbarcomboopening", function (evt, ui) {
-                //return reference to igToolbar object
-                ui.owner
-				//return type of the event
-				evt.type
-            });
+      <codeSamples>
+        <![CDATA[
+            Moved to GitHub
 	  ]]></codeSamples>
     </event>
     <event name="toolbarComboSelected" cancel="false">
       <description>Event fired after toolbar combo is selected.</description>
-      <codeSamples><![CDATA[
-            //Initialize
-            $(".selector").igToolbar({
-                toolbarComboSelected: function (evt, ui) {...}
-            });
-            
-            //Delegate
-            $(document).delegate(".selector", "igtoolbartoolbarcomboselected", function (evt, ui) {
-                //return reference to igToolbar object
-                ui.owner
-				//return type of the event
-				evt.type
-            });
+      <codeSamples>
+        <![CDATA[
+      Moved to GitHub
 	  ]]></codeSamples>
     </event>
     <event name="toolbarCustomItemClick" cancel="false">
       <description>Event fired after a click on custom item.</description>
-      <codeSamples><![CDATA[
-            //Initialize
-            $(".selector").igToolbar({
-                toolbarCustomItemClick: function (evt, ui) {...}
-            });
-            
-            //Delegate
-            $(document).delegate(".selector", "igtoolbartoolbarcustomitemclick", function (evt, ui) {
-                //return reference to igToolbar object
-                ui.owner
-				//return type of the event
-				evt.type
-            });
+      <codeSamples>
+        <![CDATA[
+            Moved to GitHub
 	  ]]></codeSamples>
     </event>
     <event name="windowResized" cancel="false">
       <description>Cance="false" Fired after the window is resized.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+        Moved to GitHub
+      ]]></codeSamples>
     </event>
   </events>
   <classes>
@@ -569,33 +342,40 @@
   <methods>
     <method name="activateItem">
       <description>Activate item matching provided index.</description>
-      <codeSamples><![CDATA[
-		$(".selector").igToolbar("activateItem", 0);
+      <codeSamples>
+        <![CDATA[
+		Moved to GitHub
 	  ]]></codeSamples>
       <param name="index" type="object" optional="false">. The index of the item.</param>
       <param name="activated" type="object" optional="false">. The activate property value.</param>
     </method>
     <method name="addItem">
       <description>Add item to widget item array.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+        Moved to GitHub
+      ]]></codeSamples>
       <param name="item" type="object" optional="false">. The item to be added.</param>
     </method>
     <method name="deactivateAll">
       <description>Deactivate all buttons.</description>
-      <codeSamples><![CDATA[
-		$(".selector").igToolbar("deactivateAll");
+      <codeSamples>
+        <![CDATA[
+		Moved to GitHub
 	  ]]></codeSamples>
     </method>
     <method name="destroy">
       <description>Destroy the widget.</description>
-      <codeSamples><![CDATA[
-			$(".selector").igToolbar("destroy");
+      <codeSamples>
+        <![CDATA[
+			Moved to GitHub
 	  ]]></codeSamples>
     </method>
     <method name="disableItem">
       <description>Disable item matching provided index.</description>
-      <codeSamples><![CDATA[
-		$(".selector").igToolbar("disableItem", 0);
+      <codeSamples>
+        <![CDATA[
+		Moved to GitHub
 	  ]]></codeSamples>
       <param name="index" type="object" optional="false">. The index of the item.</param>
       <param name="disabled" type="object" optional="false">. The disabled property value.</param>
@@ -603,23 +383,25 @@
     <method name="getItem">
       <description>Gets the item with provided index.</description>
       <codeSamples><![CDATA[
-			$(".selector").igToolbar("getItem", 0);
+			Moved to GitHub
 	  ]]></codeSamples>
       <param name="index" type="object" optional="false">. The index of the item.</param>
       <returns returnType="object">Item with the provided index.</returns>
     </method>
     <method name="removeItem">
       <description>Remove the item matching provided index.</description>
-      <codeSamples><![CDATA[
-		$(".selector").igToolbar("removeItem", 0);
+      <codeSamples>
+        <![CDATA[
+		Moved to GitHub
 	  ]]></codeSamples>
       <param name="index" type="object" optional="false">. The index of the item.</param>
       <returns returnType="object">Item with the provided index.</returns>
     </method>
     <method name="widget">
       <description>Returns the element on which the widget was instantiated.</description>
-      <codeSamples><![CDATA[
-			$(".selector").igToolbar("widget");
+      <codeSamples>
+        <![CDATA[
+			Moved to GitHub
 	  ]]></codeSamples>
     </method>
   </methods>
