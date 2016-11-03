@@ -1230,6 +1230,44 @@
 				grid.igGrid("destroy").remove();
 			});
 
+			//bug 228101
+			test("Test if rowAdding event arg for ending/ed events is false instead of undefined.", 2, function () {
+				var grid = $("<table></table>").attr("id", "grid10").appendTo(document.body),
+					data = [], i;
+				for (var i = 0; i < 10; i++) {
+					data.push({ "id": i, "col1": i, "col2": new Date().setDate(new Date().getDate() + i), "col3": "test" + i });
+				}
+				grid.igGrid({
+					autoGenerateColumns: false,
+					autoCommit: true,
+					primaryKey: "id",
+					columns: [
+						{ key: "id", headerText: "id", dataType: "number", width: "100px" },
+						{ key: "col1", headerText: "col1", dataType: "number", width: "100px" },
+						{ key: "col2", headerText: "col2", dataType: "date", width: "200px" },
+						{ key: "col3", headerText: "col3", dataType: "string", width: "200px" }
+					],
+					dataSource: data,
+					features: [
+						{
+							name: "Updating",
+							enableAddRow: false,
+							enableDeleteRow: false,
+							showDoneCancelButtons: false,
+							editRowEnding: function (evt, ui) {
+								strictEqual(ui.rowAdding, false, "rowAdding has correct value of false");
+							},
+							editRowEnded: function (evt, ui) {
+								strictEqual(ui.rowAdding, false, "rowAdding has correct value of false");
+							}
+						}
+					]
+				});
+				grid.igGridUpdating("startEdit", 2, "col3");
+				grid.igGridUpdating("editorForKey", "col3").igTextEditor("value", "xx");
+				emulateTab(false, false, grid.igGridUpdating("editorForKey", "col3").find("input"));
+			});
+
 			function emulateTab(ctrl, shift, element) {
 				var keyDown = jQuery.Event("keydown"), keyUp = jQuery.Event("keyup");
 				element = $(element);

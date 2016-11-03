@@ -3517,7 +3517,7 @@
 			at = row.data("parent-id");
 			rowId = this._getRowId(row);
 			row = this._resolveRowElement(cell, rowId);
-			add = row.data("new-row");
+			add = !!row.data("new-row");
 			colElements = this._getEditedColumnElementsForRow(row);
 			/* check for invalid messages and create update object if update is requested */
 			if (shouldUpdate) {
