@@ -49,11 +49,15 @@
 	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.combo.js"></script>
 	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.featurechooser.js"></script>
 	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.updating.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.selection.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.rowselectors.js"></script>
 	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.treegrid.js"></script>
 	<!--<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.treegrid.updating.js"></script>-->
 	<!--The control source is instrumented and used by the Istnabul to generated code coverage.
 	To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instrument'. -->
-	 <script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.treegrid.updating.js"></script> 
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.treegrid.updating.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.treegrid.selection.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.treegrid.rowselectors.js"></script>
 
 	<script type="text/javascript" src="../../common.js"></script>
 	<script>
@@ -1215,7 +1219,7 @@
 		});
 
 		//bug 220126
-		test("Test if Child data persists is removed after deleting the corresponding parent record in treegrid", function () {
+		test("Test if Child data persists is removed after deleting the corresponding parent record in treegrid", function () { 
 			stop();
 			createTreeGrid({
 				autoCommit: true,
@@ -1276,22 +1280,49 @@
 			strictEqual(trans[0].row.files, undefined, "The child prop was omitted from the transaction.");
 			grid.igTreeGrid("destroy").remove();
 		});
-
-		function clickElement(element, ctrl, shift) {
-			var mouseDown = jQuery.Event("mousedown"), mouseUp = jQuery.Event("mouseup");
-			if (!(element instanceof jQuery)) {
-				element = $(element);
-			}
-			mouseDown.which = mouseUp.which = 1;
-			mouseDown.originalEvent = {};
-			mouseUp.originalEvent = {};
-			mouseDown.originalEvent.originalTarget = mouseUp.originalEvent.originalTarget = element;
-			mouseUp.ctrlKey = mouseDown.ctrlKey = ctrl === true;
-			mouseUp.shiftKey = mouseDown.shiftKey = shift === true;
-			element.trigger(mouseDown);
-			element.trigger(mouseUp);
-		}
-	</script>
+		// Fix for bug 227600: igTreeGrid with Updating and RowSelectors bug
+		test("Test row selectors + updating + addNewChild", function () {
+			var updating, eidtRow, $tr;
+			createTreeGrid({
+				features: [
+					{
+						name: "Updating",
+						editMode: "row"
+					},
+					{
+						name: "Selection"
+					},
+					{
+						name: "RowSelectors"
+					}
+				],
+				width: "800px"
+			}, true);
+			updating = $('#treegrid').data('igTreeGridUpdating');
+			// start child adding on expanded row from root level
+			updating._startAddChildFor(0, true);
+			editRow = updating.element.find('tr[data-child-row]')
+			ok(editRow.prev().data('id') === 0, "The edit row is not rendered in the correct place!");
+			updating.endEdit(true);
+			$tr = $("#treegrid").find(">tbody>tr:last");
+			ok($tr.attr("aria-level") === "1" &&
+				$tr.find("td").length === 6 && $tr.find("th").length === 1, "Test rendered element, after adding child row");
+		});
+        function clickElement(element, ctrl, shift) {
+            var mouseDown = jQuery.Event("mousedown"), mouseUp = jQuery.Event("mouseup");
+            if (!(element instanceof jQuery)) {
+                element = $(element);
+            }
+            mouseDown.which = mouseUp.which = 1;
+            mouseDown.originalEvent = {};
+            mouseUp.originalEvent = {};
+            mouseDown.originalEvent.originalTarget = mouseUp.originalEvent.originalTarget = element;
+            mouseUp.ctrlKey = mouseDown.ctrlKey = ctrl === true;
+            mouseUp.shiftKey = mouseDown.shiftKey = shift === true;
+            element.trigger(mouseDown);
+            element.trigger(mouseUp);
+        }
+    </script>
 </head>
 <body>
 	<div style="float: right; width: 400px; overflow: auto; vertical-align: top;">

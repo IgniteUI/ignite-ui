@@ -954,8 +954,8 @@
 			}
 			return html;
 		},
-		_renderRecord: function (data, rowIndex, isFixed) {
-			return this._renderRecordInternal(data, rowIndex, isFixed);
+		_renderRecord: function (data, rowIndex, isFixed, rowData) {
+			return this._renderRecordInternal(data, rowIndex, isFixed, rowData);
 		},
 		_renderRecordInternal: function (data, rowIndex, isFixed, rowData) {
 			/* rowData is an object with properties dataBoundDepth, dataParent, hasExpandCell, expand */
@@ -1677,9 +1677,9 @@
 						dataBoundDepth: dl
 					};
 					dataId = prevRow.attr("data-id");
-					unfixedRow = this._renderRecordInternal(rec, prevRow.index() + 1, false, rowData);
+					unfixedRow = this._renderRecord(rec, prevRow.index() + 1, false, rowData);
 					if (fixing) {
-						fixedRow = this._renderRecordInternal(rec, prevRow.index() + 1, true, rowData);
+						fixedRow = this._renderRecord(rec, prevRow.index() + 1, true, rowData);
 					}
 					if (prevRow.length > 0) {
 						$(prevRow).after(unfixedRow);

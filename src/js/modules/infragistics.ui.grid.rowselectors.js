@@ -661,7 +661,7 @@
 			}
 		},
 		_rsRenderRecord: function (data, rowIndex, isFixed) {
-			var markup = this._gridRenderRecord(data, rowIndex, isFixed), pre, app, idx,
+			var markup = this._gridRenderRecord.apply(this, arguments), pre, app, idx,
 				fCols = this.grid.hasFixedColumns(), fdLeft = this.grid.fixingDirection() === "left", rs;
 			if (fCols && (!((isFixed && fdLeft) || (!isFixed && !fdLeft)))) {
 				return markup;
