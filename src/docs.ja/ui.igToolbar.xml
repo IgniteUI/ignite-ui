@@ -179,7 +179,7 @@
   </dependencies>
   <options>
     <option name="allowCollapsing" type="bool" defValue="true">
-      <description>allowCollapsing プロパティを設定または取得します。</description>
+      <description>Set whether the toolbar can be collapsing. Get value of allowCollapsing property.</description>
       <codeSamples><![CDATA[
             //Initialize
             $(".selector").igToolbar({
@@ -239,7 +239,7 @@
 	  ]]></codeSamples>
     </option>
     <option name="height" type="object" defValue="null">
-      <description>ウィジェットの高さを設定または取得します。</description>
+      <description>Set/Get the widget height.</description>
       <codeSamples><![CDATA[
             //Initialize
             $(".selector").igToolbar({
@@ -254,7 +254,7 @@
 	  ]]></codeSamples>
     </option>
     <option name="isExpanded" type="bool" defValue="true">
-      <description>ウィジェットの isExpanded プロパティを取得または設定します。</description>
+      <description>Get/Set widget's isExpanded property.</description>
       <codeSamples><![CDATA[
             //Initialize
             $(".selector").igToolbar({
@@ -269,7 +269,7 @@
 	  ]]></codeSamples>
     </option>
     <option name="items" type="array" elementType="object" defValue="[]">
-      <description>ツールバーの項目を取得または設定します。</description>
+      <description>Get/Set Toolbar's items</description>
       <codeSamples><![CDATA[
             //Initialize
             $(".selector").igToolbar({
@@ -334,7 +334,7 @@
 	  ]]></codeSamples>
     </option>
     <option name="width" type="object" defValue="null">
-      <description>ウィジェットの幅を設定または取得します。</description>
+      <description>Set/Get the widget width.</description>
       <codeSamples><![CDATA[
             //Initialize
             $(".selector").igToolbar({
@@ -351,7 +351,7 @@
   </options>
   <events>
     <event name="collapsed" cancel="false">
-      <description>Cancel=&quot;false&quot; 項目が縮小された後に発生するイベント。</description>
+      <description>項目が縮小された後に発生するイベント。</description>
       <codeSamples><![CDATA[
             //Initialize
             $(".selector").igToolbar({
@@ -487,7 +487,7 @@
 	  ]]></codeSamples>
     </event>
     <event name="toolbarButtonClick" cancel="false">
-      <description>Cancel=&quot;false&quot; ツールバー ボタンのクリックの後に発生するイベント。</description>
+      <description>ツールバー ボタンのクリックの後に発生するイベント。</description>
       <codeSamples><![CDATA[
             //Initialize
             $(".selector").igToolbar({
@@ -555,8 +555,20 @@
 	  ]]></codeSamples>
     </event>
     <event name="windowResized" cancel="false">
-      <description>Cance="false" ウィンドウがサイズ変更された後に発生します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <description>ウィンドウがサイズ変更された後に発生します。</description>
+      <codeSamples>
+        <![CDATA[ 
+            //Initialize
+            $(".selector").igToolbar({
+                windowResized: function (evt, ui) {...}
+            });
+
+            //Delegate
+            $(document).delegate(".selector", "igtoolbarwindowresized", function (evt, ui) {
+                //return type of the event
+                evt.type
+            });
+      ]]></codeSamples>
     </event>
   </events>
   <classes>
@@ -569,15 +581,40 @@
   <methods>
     <method name="activateItem">
       <description>提供したインデックスと一致する項目をアクティブ化します。</description>
-      <codeSamples><![CDATA[
-		$(".selector").igToolbar("activateItem", 0);
+      <codeSamples>
+        <![CDATA[
+		  // Set item to be active
+      $(".selector").igToolbar("activateItem", 0, true);
+
+      // Set item to be inactive
+      $(".selector").igToolbar("activateItem", 0, false);
 	  ]]></codeSamples>
-      <param name="index" type="object" optional="false">.項目のインデックス。</param>
-      <param name="activated" type="object" optional="false">.有効にされたプロパティ値。</param>
+      <param name="index" type="number|string" optional="false">.項目のインデックス。</param>
+      <param name="activated" type="bool|string" optional="false">.有効にされたプロパティ値。</param>
     </method>
     <method name="addItem">
       <description>ウィジェット項目の配列に項目を追加します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+      $(".selector").igToolbar("addItem", {
+					"name": "Italic",
+					"type": "button",
+					"props": {
+						"isItalic": {
+							"value": false,
+							"action": "_isSelectedAction"
+						},
+						"italicButtonTooltip": {
+							"value": "Italic",
+							"action": "_tooltipAction"
+						},
+						"italicButtonIcon": {
+							"value": "ui-igbutton-italic",
+							"action": "_buttonIconAction"
+						}
+					}
+				});
+      ]]></codeSamples>
       <param name="item" type="object" optional="false">.追加される項目。</param>
     </method>
     <method name="deactivateAll">
@@ -594,18 +631,23 @@
     </method>
     <method name="disableItem">
       <description>提供したインデックスと一致する項目を無効にします。</description>
-      <codeSamples><![CDATA[
-		$(".selector").igToolbar("disableItem", 0);
+      <codeSamples>
+        <![CDATA[
+		  // Set item to be disabled
+      $('.selector').igToolbar('disableItem', 0, true);
+
+      // Set item to be not disabled
+      $('.selector').igToolbar('disableItem', 0, false);
 	  ]]></codeSamples>
-      <param name="index" type="object" optional="false">.項目のインデックス。</param>
-      <param name="disabled" type="object" optional="false">.無効にされたプロパティ値。</param>
+      <param name="index" type="number|string" optional="false">.項目のインデックス。</param>
+      <param name="disabled" type="bool|string" optional="false">.無効にされたプロパティ値。</param>
     </method>
     <method name="getItem">
       <description>指定したインデックスを持つ項目を取得します。</description>
       <codeSamples><![CDATA[
 			$(".selector").igToolbar("getItem", 0);
 	  ]]></codeSamples>
-      <param name="index" type="object" optional="false">.項目のインデックス。</param>
+      <param name="index" type="number|string" optional="false">.項目のインデックス。</param>
       <returns returnType="object">指定したインデックスを持つ項目。</returns>
     </method>
     <method name="removeItem">
@@ -613,7 +655,7 @@
       <codeSamples><![CDATA[
 		$(".selector").igToolbar("removeItem", 0);
 	  ]]></codeSamples>
-      <param name="index" type="object" optional="false">.項目のインデックス。</param>
+      <param name="index" type="number|string" optional="false">.項目のインデックス。</param>
       <returns returnType="object">指定したインデックスを持つ項目。</returns>
     </method>
     <method name="widget">
