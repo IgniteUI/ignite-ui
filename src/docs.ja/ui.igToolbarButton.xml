@@ -121,19 +121,72 @@
   <events>
     <event name="activated" cancel="false">
       <description>ツールバー ボタンのアクティブ化後に発生するイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>                ui.owner を使用して、アクティブ化を実行しているツールバーへの参照を取得します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+      $(document).delegate(".selector", "igtoolbarbuttonactivated", function(evt, ui) {
+          //use to obtain reference to the event browser
+          evt.originalEvent;
+          //return reference to igToolbarButton
+          ui.owner;
+      });
+
+      $(".selector").igToolbarButton({
+          activated: function(evt, ui) {
+          ...
+          }
+      });
+      ]]></codeSamples>
     </event>
     <event name="activating" cancel="true">
       <description>ツールバー ボタンのアクティブ化前に発生するイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>                ui.owner を使用して、アクティブ化を実行しているツールバーへの参照を取得します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+      $(document).delegate(".selector", "igtoolbarbuttonactivating", function(evt, ui) {
+          //use to obtain reference to the event browser
+          evt.originalEvent;
+          //return reference to igToolbarButton
+          ui.owner;
+      });
+
+      $(".selector").igToolbarButton({
+          activating: function(evt, ui) {
+          ...
+          }
+      });]]></codeSamples>
     </event>
     <event name="deactivated" cancel="false">
       <description>ツールバー ボタンの非アクティブ化後に発生するイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>                ui.owner を使用して、非アクティブ化を実行しているツールバーへの参照を取得します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+      $(".selector").igToolbarButton({
+          deactivated: function(evt, ui) {
+              //use to obtain reference to the event browser
+              evt.originalEvent;
+              //return reference to igToolbarButton
+              ui.owner;
+          }
+      });
+
+      $(document).delegate(".selector", "igtoolbarbuttondeactivated", function(evt, ui) {
+          //return reference to igToolbarButton
+          ui.owner;
+      });
+      ]]></codeSamples>
     </event>
     <event name="deactivating" cancel="true">
       <description>ツールバー ボタンの非アクティブ化前に発生するイベント。<![CDATA[<br/>]]>                関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>                ui.owner を使用して、非アクティブ化を実行しているツールバーへの参照を取得します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+       $(".selector").igToolbarButton({
+          deactivating: function(evt, ui) {
+              //use to obtain reference to the event browser
+              evt.originalEvent;
+              //return reference to igToolbarButton
+              ui.owner;
+          }
+      });
+
+      $(document).delegate(".selector", "igtoolbarbuttondeactivating", function(evt, ui) {
+          //return reference to igToolbarButton
+          ui.owner;
+      });
+      ]]></codeSamples>
     </event>
   </events>
   <classes>
@@ -171,7 +224,10 @@
     </method>
     <method name="widget">
       <description>このウィジェットを表す要素を返します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+      $('.selector').igToolbarButton("widget");
+      ]]></codeSamples>
       <returns returnType="object">このウィジェットを表す要素を返します。</returns>
     </method>
   </methods>
