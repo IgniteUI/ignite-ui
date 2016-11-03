@@ -89,43 +89,32 @@
   <options>
     <option name="allowToggling" type="bool" defValue="true">
       <description>Enable/Disable the "Toggling" of a button.</description>
-      <codeSamples><![CDATA[
-            //Initialize
-            $(".selector").igToolbarButton({
-                allowToggling: true
-            });
-            
-            // Get
-            var allowedToggling = $(".selector").igToolbarButton("option", "allowToggling");
-            
-            // Set
-            $(".selector").igToolbarButton("option", "allowToggling", false);
+      <codeSamples>
+        <![CDATA[
+            Moved to GitHub
 	  ]]></codeSamples>
     </option>
     <option name="isSelected" type="bool" defValue="false">
       <description>Enable/Disable the "Selecting" of a button.</description>
-      <codeSamples><![CDATA[
-            //Initialize
-            $(".selector").igToolbarButton({
-                isSelected: false
-            });
-            
-            // Get
-            var isSelected = $(".selector").igToolbarButton("option", "isSelected");
-            
-            // Set
-            $(".selector").igToolbarButton("option", "isSelected", true);
+      <codeSamples>
+        <![CDATA[
+            Moved to GitHub
 	  ]]></codeSamples>
     </option>
   </options>
   <events>
     <event name="activated" cancel="false">
       <description>Event fired after the toolbar button is activated.<![CDATA[<br/>]]>                Function takes arguments evt and ui.<![CDATA[<br/>]]>                Use ui.owner to get reference to the toolbar button performing the activation.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+          Moved to GitHub
+      ]]></codeSamples>
     </event>
     <event name="activating" cancel="true">
       <description>Event fired before the toolbar button is activated.<![CDATA[<br/>]]>                Function takes arguments evt and ui.<![CDATA[<br/>]]>                Use ui.owner to get a reference to the toolbar button performing the activation.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+        Moved to GitHub
+      ]]></codeSamples>
     </event>
     <event name="deactivated" cancel="false">
       <description>Event fired after the toolbar button is deactivated.<![CDATA[<br/>]]>                Function takes arguments evt and ui.<![CDATA[<br/>]]>                Use ui.owner to get reference to the toolbar button performing the deactivation.</description>
@@ -143,35 +132,41 @@
   <methods>
     <method name="activate">
       <description>Activate toolbar button.</description>
-      <codeSamples><![CDATA[
-			$(".selector").igToolbarButton("activate");	  
+      <codeSamples>
+        <![CDATA[
+			Moved to GitHub	  
 	  ]]></codeSamples>
       <param name="event" type="object" optional="false">
       </param>
     </method>
     <method name="deactivate">
       <description>Deactivate toolbar button.</description>
-      <codeSamples><![CDATA[
-			$(".selector").igToolbarButton("deactivate");	  
+      <codeSamples>
+        <![CDATA[
+			Moved to GitHub	  
 	  ]]></codeSamples>
       <param name="event" type="object" optional="false">
       </param>
     </method>
     <method name="destroy">
       <description>Destroy the widget.</description>
-      <codeSamples><![CDATA[
-			$(".selector").igToolbarButton("destroy");
+      <codeSamples>
+        <![CDATA[
+			Moved to GitHub
 	  ]]></codeSamples>
     </method>
     <method name="toggle">
       <description>Toggle toolbar button.</description>
-      <codeSamples><![CDATA[
-			$(".selector").igToolbarButton("toggle");
+      <codeSamples>
+        <![CDATA[
+			Moved to GitHub
 	  ]]></codeSamples>
     </method>
     <method name="widget">
       <description>Returns the element that represents this widget.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+      Moved to GitHub
+      ]]></codeSamples>
       <returns returnType="object">Returns the element that represents this widget.</returns>
     </method>
   </methods>
