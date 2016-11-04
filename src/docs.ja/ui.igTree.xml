@@ -411,10 +411,10 @@ var dataSource = $(".selector").igTree("option", "dataSource");
     <option name="dataSourceType" type="enumeration" defValue="null">
       <choices>
         <choice name="string" type="string">
-          <description>Specifies the data source type implicitly.</description>
+          <description>データ ソースのタイプを暗示的に指定します。</description>
         </choice>
         <choice name="null" type="object">
-          <description>Type is inferred.</description>
+          <description>型が推定されます。</description>
         </choice>
       </choices>
       <description>データ ソースのタイプを取得します。値を $.ig.DataSource.settings.type にデリゲートします。データ ソースのタイプ ("json" など) を明示的に設定します。$.ig.DataSource.settings.type のヘルプを参照してください。</description>
@@ -430,10 +430,10 @@ var type = $(".selector").igTree("option", "dataSourceType");        ]]></codeSa
     <option name="dataSourceUrl" type="enumeration" defValue="null">
       <choices>
         <choice name="string" type="string">
-          <description>Specifies the remote url.</description>
+          <description>リモート URL を指定します。</description>
         </choice>
         <choice name="null" type="object">
-          <description>Option is ignored.</description>
+          <description>このオプションは無視されます。</description>
         </choice>
       </choices>
       <description>$.ig.DataSource からデータを要求するには、$.ig.DataSource により承諾されたリモート URL を取得または設定します。</description>
@@ -518,7 +518,7 @@ var url = $(".selector").igTree("option", "dataSourceUrl");       ]]></codeSampl
         <option name="containment" type="enumeration" defValue="false">
           <choices>
             <choice name="boolean" type="bool">
-              <description>If set to false, then the draggable elements will be contained in their window.</description>
+              <description>false に設定すると、ドラッグ可能な要素がウィンドウに含まれます。</description>
             </choice>
             <choice name="selector" type="object">
               <description>
@@ -632,10 +632,10 @@ var url = $(".selector").igTree("option", "dataSourceUrl");       ]]></codeSampl
         <option name="customDropValidation" type="enumeration" defValue="null">
           <choices>
             <choice name="function" type="function">
-              <description>A function that will be used for validating drop points.</description>
+              <description>ドロップ ポイントを検証するために使用される関数。</description>
             </choice>
             <choice name="null" type="object">
-              <description>Only built-in validation is applied.</description>
+              <description>定義済みの検証のみが適用されます。</description>
             </choice>
           </choices>
           <description>カスタム ドロップ ポイント検証のメソッドを取得します。この関数から True を返すと、ドロップ ポイントを有効にします。False を返すと、無効にします。</description>
@@ -986,7 +986,7 @@ var expandDepth = $(".selector").igTree("option", "initialExpandDepth");
         </choice>
         <choice name="null" type="object">
           <description>
-            Option is ignored.
+            このオプションは無視されます。
           </description>
         </choice>
       </choices>
@@ -1012,7 +1012,7 @@ $(".selector").igTree("option", "leafNodeImageClass", "altleafnodeimage");]]></c
         </choice>
         <choice name="null" type="object">
           <description>
-            Option is ignored.
+            このオプションは無視されます。
           </description>
         </choice>
       </choices>
@@ -1038,7 +1038,7 @@ $(".selector").igTree("option", "leafNodeImageTooltip", "Magazine");]]></codeSam
         </choice>
         <choice name="null" type="object">
           <description>
-            Option is ignored.
+            このオプションは無視されます。
           </description>
         </choice>
       </choices>
@@ -1071,7 +1071,7 @@ var loadOnDemand = $(".selector").igTree("option", "loadOnDemand");
         </choice>
         <choice name="null" type="object">
           <description>
-            Option is ignored.
+            このオプションは無視されます。
           </description>
         </choice>
       </choices>
@@ -1097,7 +1097,7 @@ $(".selector").igTree("option", "parentNodeImageClass", "altfolderimage");]]></c
         </choice>
         <choice name="null" type="object">
           <description>
-            Option is ignored.
+            このオプションは無視されます。
           </description>
         </choice>
       </choices>
@@ -1182,7 +1182,7 @@ var url = $(".selector").igTree("option", "responseContentType"); ]]></codeSampl
         </choice>
         <choice name="null" type="object">
           <description>
-            Option is ignored.
+            このオプションは無視されます。
           </description>
         </choice>
       </choices>
@@ -1204,7 +1204,7 @@ var responseDataKey = $(".selector").igTree("option", "responseDataKey");
         </choice>
         <choice name="null" type="object">
           <description>
-            Type is inferred.
+            型が推定されます。
           </description>
         </choice>
       </choices>

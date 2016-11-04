@@ -730,7 +730,7 @@
       ]]></codeSamples>
     </option>
     <option name="pageSizeList" type="enumeration" elementType="number" defValue="[]" inherited="true">
-      <description>Predefined page sizes that are available to the end user to switch their grid paging to, through a drop down in the grid header.</description>
+      <description>グリッド ヘッダーのドロップダウンに配置されるグリッドのページ サイズに変更可能な定義済みのページ サイズ。</description>
       <codeSamples>
         <![CDATA[
        //Initialize
@@ -994,13 +994,13 @@
     <option name="type" type="enumeration" defValue="null" inherited="true">
       <choices>
         <choice name="remote" type="string">
-          <description>Paging is performed by a remote end-point.</description>
+          <description>ページングがリモート エンドポイントにより実行されます。</description>
         </choice>
         <choice name="local" type="string">
-          <description>Paging is performed locally by the <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]>.</description>
+          <description>ページングは <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> によってローカルで実行されます。</description>
         </choice>
       </choices>
-      <description>Type of paging. Delegates all paging functionality to the <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]>.</description>
+      <description>ページングのタイプ。すべてのページング機能を <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> にデリゲートします。</description>
       <codeSamples>
         <![CDATA[ 
        //Initialize

@@ -537,7 +537,7 @@ function CalculateOddSum (data) {
     <option name="compactRenderingMode" type="enumeration" defValue="true">
       <choices>
       </choices>
-      <description>集計を描画する際のサイズを指定します。true の場合、集計のコンパクトな表示が可能になり、異なる集計を同じ行に混在表示させることもできます。 			false の場合、集計はタイプごとに行を変えて表示されます。Auto will use True if the maximum number of visible summaries is one or less and False otherwise.</description>
+      <description>集計を描画する際のサイズを指定します。true の場合、集計のコンパクトな表示が可能になり、異なる集計を同じ行に混在表示させることもできます。 			false の場合、集計はタイプごとに行を変えて表示されます。Auto に設定すると、表示可能な集計の最大数が 1 以下の場合 True を使用します。そうでない場合、False を使用します。</description>
       <codeSamples><![CDATA[
 		 //Initialize
 			$(".selector").igGrid({

@@ -919,7 +919,7 @@ var template = cols[0].template;
       </children>
     </option>
     <option name="columnVirtualization" type="bool" defValue="false">
-      <description>列のみ (水平方向) の仮想化を有効にするオプション。Column virtualization can work only in combination with fixed row virtalization. Setting columnVirtualization to true will automatically set <![CDATA[<a href="ui.iggrid#options:virtualization" target="_blank">virtualization</a>]]> to true and <![CDATA[<a href="ui.iggrid#options:virtualizationMode" target="_blank">virtualizationMode</a>]]> to "fixed".</description>
+      <description>列のみ (水平方向) の仮想化を有効にするオプション。列仮想化が固定行仮想化のみで有効です。columnVirtualization を true に設定すると、自動的に <![CDATA[<a href="ui.iggrid#options:virtualization" target="_blank">virtualization</a>]]> を true で <![CDATA[<a href="ui.iggrid#options:virtualizationMode" target="_blank">virtualizationMode</a>]]> を "fixed" に設定されます。</description>
       <codeSamples><![CDATA[ 
         //Initialize
         $(".selector").igGrid({
@@ -1901,7 +1901,7 @@ var template = cols[0].template;
           <description>データがフィットするよう伸縮します。</description>
         </choice>
       </choices>
-      <description>Defines the grid width in pixels or percents. <![CDATA[<a href="http://www.igniteui.com/help/iggrid-columns-and-layout#width-height" target="_blank">Here you can find more info about setting igGrid width</a>]]>.</description>
+      <description>グリッドの幅をピクセル単位またはパーセントで定義します。<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-columns-and-layout#width-height" target="_blank">igGrid の width の設定の詳細についてはここを参照してください。</a>]]></description>
       <codeSamples><![CDATA[ 
         //Initialize
         $(".selector").igGrid({

@@ -138,7 +138,7 @@
       </choices>
       <description>
         ターゲット ウィジェットのクローンが Zoombar 内に描画される方法を指定します。
-        object A valid set of properties to initialize the clone with.
+        object - クローンを初期化するプロパティの有効なセット。
       </description>
       <codeSamples><![CDATA[ 
         //Initialize
@@ -321,7 +321,7 @@ $(".selector").igZoombar({
       </choices>
       <description>
         ズームバーにアタッチするウィジェットが初期化された要素を指定します。
-        object A valid jQuery object, the first element of which is that element.
+        object - 最初の要素がその要素である有効な jQuery オブジェクト。
       </description>
       <codeSamples><![CDATA[ 
         //Initialize

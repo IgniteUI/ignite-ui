@@ -264,14 +264,14 @@
           </choices>
           <description>
             カスタム比較に使用される関数 (文字列または関数) への参照。
-            The function accepts the following arguments:
-            val1 - the first value to compare
-            val2 - the second value to compare
-            recordsData (optional) - an object having three properties: fieldName - the name of the sorted field; record1 - first record to compare; record2 - second record to compare
-            The function returns the following numeric value:
-            0 - indicating that values are equal
-            1 - indicating that val1 &amp;gt; val2
-            -1 - indicating that val1 &amp;lt; val2.
+            関数は以下の引数を受け取ります:
+            val1: 比較する最初の値
+            val2: 比較する 2 番目の値
+            recordsData (オプション) - 3 つのプロパティを持つオブジェクト: fieldName - 並べ替えたフィールドの名前; record1 - 比較する最初のレコード; record2 - 比較する 2 番目のレコード
+            関数は以下の数値を返します:
+            0 - 値が等しい場合
+            1 - val1 &amp;gt; val2 の場合
+            -1 - val1 &amp;lt; val2 の場合
           </description>
           <codeSamples>  <![CDATA[ 
           function myCompareFunc(a, b, recordsData) { 

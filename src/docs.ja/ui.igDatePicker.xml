@@ -126,7 +126,7 @@
           <description>String オブジェクトが使用され、「text」は編集モード (focus) 形式 (pattern) です。</description>
         </choice>
       </choices>
-      <description>value() メソッドの get によって返された値のタイプを取得または設定します。また、value(val) メソッドの set の機能や、ブラウザーのコピー/貼り付け操作にも影響します。Note: That is used as default.</description>
+      <description>value() メソッドの get によって返された値のタイプを取得または設定します。また、value(val) メソッドの set の機能や、ブラウザーのコピー/貼り付け操作にも影響します。注: それはデフォルトとして使用されます。</description>
       <codeSamples><![CDATA[ 
         //Initialize
         $(".selector").igDatePicker({
@@ -486,17 +486,17 @@
       <choices>
         <choice name="left" type="string">
           <description>
-            The text into the input gets aligned to the left.
+            入力したテキストは左揃えになります。
           </description>
         </choice>
         <choice name="right" type="string">
           <description>
-            The text into the input gets aligned to the right.
+            入力したテキストは右揃えになります。
           </description>
         </choice>
         <choice name="center" type="string">
           <description>
-            The text into the input gets aligned to the center.
+            入力したテキストは中央揃えになります。
           </description>
         </choice>
       </choices>

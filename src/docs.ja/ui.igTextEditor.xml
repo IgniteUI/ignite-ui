@@ -156,13 +156,13 @@
     <option name="dropDownOrientation" type="enumeration" defValue="auto">
       <choices>
         <choice name="auto" type="string">
-          <description>If the option is set to auto the editor has priority to open the drop-down list bottom. If the space is not enough it tries to open the list top. If the space is not enough in both directions then the list gets opened at the bottom of the editor.</description>
+          <description>オプションが auto に設定される場合、エディターがドロップダウン リストをエディターの下に開きます。 スペースがない場合、リストをエディターの上に開きます。 両方の方向でスペースがない場合、リストはエディターの下に開かれます。</description>
         </choice>
         <choice name="bottom" type="string">
-          <description>The drop-down list is opened at the bottom of the editor.</description>
+          <description>ドロップダウン リストがエディターの下に開きます。</description>
         </choice>
         <choice name="top" type="string">
-          <description>The drop-down list is opened at the top of the editor.</description>
+          <description>ドロップダウン リストがエディターの上に開きます。</description>
         </choice>
       </choices>
       <description>リストが開いたときにドロップダウン リストの開く方法を取得または設定します。オプションが auto に設定される場合、エディターがドロップダウン リストをエディターの下に開きます。スペースがない場合、リストをエディターの上に開きます。両方の方向でスペースがない場合、リストはエディターの下に開かれます。自動オプションを設定した場合、コンポーネントは下に十分なスペースがあるか計算します。もしない場合、コンポーネントの上のスペースを確認し、上下とも十分なスペースがない場合、ドロップダウンを開きます。</description>
@@ -501,17 +501,17 @@
       <choices>
         <choice name="left" type="string">
           <description>
-            The text into the input gets aligned to the left.
+            入力したテキストは左揃えになります。
           </description>
         </choice>
         <choice name="right" type="string">
           <description>
-            The text into the input gets aligned to the right.
+            入力したテキストは右揃えになります。
           </description>
         </choice>
         <choice name="center" type="string">
           <description>
-            The text into the input gets aligned to the center.
+            入力したテキストは中央揃えになります。
           </description>
         </choice>
       </choices>

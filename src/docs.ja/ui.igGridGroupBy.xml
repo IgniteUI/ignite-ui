@@ -157,14 +157,14 @@
           </choices>
           <description>
             カスタム比較に使用される関数 (文字列または関数) への参照。
-            The function accepts the following arguments:
-            val1 - the first value to compare
-            val2 - the second value to compare
-            recordsData - an object having three properties: fieldName - the name of the sorted field; record1 - first record to compare; record2 - second record to compare
-            The function returns the following numeric value:
-            0 - indicating that values are equal
-            1 - indicating that val1 &amp;gt; val2
-            -1 - indicating that val1 &amp;lt; val2.
+            関数は以下の引数を受け取ります:
+            val1: 比較する最初の値
+            val2: 比較する 2 番目の値
+            recordsData - 3 つのプロパティを持つオブジェクト: fieldName - 並べ替えたフィールドの名前; record1 - 比較する最初のレコード; record2 - 比較する 2 番目のレコード
+            関数は以下の数値を返します:
+            0 - 値が等しい場合
+            1 - val1 &amp;gt; val2 の場合
+            -1 - val1 &amp;lt; val2 の場合
           </description>
           <codeSamples>
 						<![CDATA[ 
@@ -228,10 +228,10 @@
         <option name="groupLabelFormatter" type="enumeration" defValue="null">
           <choices>
             <choice name="string" type="string">
-              <description>the name of the function as a string located in the global window object.</description>
+              <description>グローバル ウィンドウ オブジェクトにある文字列としての関数名。</description>
             </choice>
             <choice name="function" type="function">
-              <description>which will be used for formatting the cell values.</description>
+              <description>セル値を書式設定するために使用される関数。</description>
             </choice>
           </choices>
           <description>セル値を書式設定するために使用される関数への参照。この関数は、グループ化された列値を許可し、行ラベルの新しい書式設定値を返します。</description>
@@ -310,18 +310,18 @@
             <option name="customSummary" type="enumeration" defValue="null">
               <choices>
                 <choice name="string" type="string">
-                  <description>the name of the function as a string located in the global window object.</description>
+                  <description>グローバル ウィンドウ オブジェクトにある文字列としての関数名。</description>
                 </choice>
                 <choice name="function" type="function">
-                  <description>which will be used for calculating the summary value.</description>
+                  <description>集計値を計算するために使用される関数。</description>
                 </choice>
               </choices>
               <description>
-                Specifies a custom summary function, which is called for each group, it should return the custom summary result.							It takes as argument object with the following signature: {dataRecords: [], array: [], key: "", allGroupData: []} where,
-                dataRecords - array of grouped (for the <![CDATA[<a href="ig.datasource#methods:dataView" target="_blank">data view</a>]]>) data records,
-                array - array of cell values for the specified column,
-                key - key of the grouped column,
-                allGroupData - array of data records for the group(for the whole data source - not only for the data view).
+                各グループで呼び出されるカスタム集計関数を指定します。カスタム集計結果を返します。次の定義があるオブジェクトを引数として受けます: {dataRecords: [], array: [], key: "", allGroupData: []}
+                dataRecords - <![CDATA[<a href="ig.datasource#methods:dataView" target="_blank">データ ビュー</a>]]>でグループ化されるデータ レコードの配列
+                array - 指定した列のセル値の配列
+                key - グループ化された列のキー
+                allGroupData - グループのデータ レコードの配列 (データ ビューだけでなく、データ ソース全体)。
               </description>
               <codeSamples><![CDATA[
 				//Initialize
@@ -429,10 +429,10 @@
     <option name="defaultSortingDirection" type="enumeration" defValue="asc">
       <choices>
         <choice name="asc" type="string">
-          <description>The group is sorted in ascending order.</description>
+          <description>グループは昇順で並べ替えています。</description>
         </choice>
         <choice name="desc" type="string">
-          <description>The group is sorted in descending order.</description>
+          <description>グループは降順で並べ替えています。</description>
         </choice>
       </choices>
       <description>デフォルトの並べ替え順序 - 昇順または降順。</description>
@@ -592,10 +592,10 @@
     <option name="groupByDialogContainment" type="enumeration" defValue="owner">
       <choices>
         <choice name="owner" type="string">
-          <description>The GroupBy Dialog will be draggable only in the grid area.</description>
+          <description>グループ化ダイアログはグリッド領域でのみドラッグ可能です。</description>
         </choice>
         <choice name="window" type="string">
-          <description>The GroupBy Dialog will be draggable in the whole window area.</description>
+          <description>グループ化ダイアログはウィンドウ領域全体でドラッグ可能です。</description>
         </choice>
       </choices>
       <description>グループ化ダイアログのコンテインメント動作を管理します。 <![CDATA[<br/>]]>                owner - グループ化ダイアログはグリッド領域でのみドラッグ可能です。<![CDATA[<br/>]]>                window - グループ化ダイアログはウィンドウ領域全体でドラッグ可能です。</description>
@@ -1152,10 +1152,10 @@
     <option name="modalDialogHeight" type="enumeration" defValue="">
       <choices>
         <choice name="string" type="string">
-          <description>The dialog height can be set in pixels (px) or percentage (%). Example values: "800px", "800" (defaults to pixels), "100%".</description>
+          <description>ダイアログ高さをピクセル (px) またはパーセンテージ (%) に設定できます。値の例: "800px"、"800" (デフォルト単位はピクセル)、"100%"。</description>
         </choice>
         <choice name="number" type="number">
-          <description>The dialog height can be set in pixels as a number. Example values: 800, 700.</description>
+          <description>ダイアログの高さはピクセルの数値で設定できます。値の例: 800、700。</description>
         </choice>
       </choices>
       <description>グループ化ダイアログの高さを指定します。</description>
@@ -1199,10 +1199,10 @@
     <option name="modalDialogWidth" type="enumeration" defValue="400">
       <choices>
         <choice name="string" type="string">
-          <description>The dialog width can be set in pixels (px) or percentage (%). Example values: "800px", "800" (defaults to pixels), "100%".</description>
+          <description>ダイアログ幅をピクセル (px) またはパーセンテージ (%) に設定できます。値の例: "800px"、"800" (デフォルト単位はピクセル)、"100%"。</description>
         </choice>
         <choice name="number" type="number">
-          <description>The dialog width can be set in pixels as a number. Example values: 800, 700.</description>
+          <description>ダイアログ幅はピクセルの数値で設定できます。値の例: 800、700。</description>
         </choice>
       </choices>
       <description>グループ化ダイアログの幅を指定します。</description>

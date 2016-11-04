@@ -422,17 +422,17 @@
       <choices>
         <choice name="left" type="string">
           <description>
-            The text into the input gets aligned to the left.
+            入力したテキストは左揃えになります。
           </description>
         </choice>
         <choice name="right" type="string">
           <description>
-            The text into the input gets aligned to the right.
+            入力したテキストは右揃えになります。
           </description>
         </choice>
         <choice name="center" type="string">
           <description>
-            The text into the input gets aligned to the center.
+            入力したテキストは中央揃えになります。
           </description>
         </choice>
       </choices>

@@ -1037,7 +1037,7 @@ var selected = $(".selector").igFunnelChart("selectedSliceIndexes");
 $(".selector").igFunnelChart("selectedSliceIndexes", [0, 1, 4]); 
 ]]></codeSamples>
       <param name="selection" type="array" optional="true">				配列または選択したスライスのインデックス。</param>
-      <returns returnType="enumeration">Can return 'array|object'. 				If parameter is undefined, then array of selected indexes is returned. Otherwise, it returns reference to igFunnelChart.</returns>
+      <returns returnType="enumeration">'array|object' を返します。パラメーターが定義されていない場合、選択されたインデックスの配列が返されます。そうでない場合、igFunnelChart への参照を返します。</returns>
     </method>
     <method name="selectedSliceItems">
       <description>選択したスライス項目の配列を取得します。<![CDATA[<br/>]]>returnType=&quot;array|object&quot; パラメーターが定義されていない場合、選択された項目の配列が返されます。そうでない場合、igFunnelChart への参照を返します。</description>
@@ -1048,7 +1048,7 @@ var selected = $(".selector").igFunnelChart("selectedSliceItems");
 // Set
 $(".selector").igFunnelChart("selectedSliceItems", [slice1, slice2, slice3]);      ]]></codeSamples>
       <param name="selection" type="array" optional="true">				配列または選択したスライス項目。</param>
-      <returns returnType="enumeration">Can return 'array|object'. 				If parameter is undefined, then array of selected items is returned. Otherwise, it returns reference to igFunnelChart.</returns>
+      <returns returnType="enumeration">'array|object' を返します。パラメーターが定義されていない場合、選択された項目の配列が返されます。そうでない場合、igFunnelChart への参照を返します。</returns>
     </method>
     <method name="setItem" inherited="true">
       <description>データ ソース内の項目を更新し、チャートに通知します。</description>

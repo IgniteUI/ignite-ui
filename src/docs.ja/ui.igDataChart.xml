@@ -1165,10 +1165,10 @@ $(".selector").igDataChart("option", "axes", blue
         <option name="maximumValue" type="enumeration" defValue="0">
           <choices>
             <choice name="number" type="number">
-              <description>The maximum value can be set to be a number when the axis is of numeric type.</description>
+              <description>軸が数値型の場合、最大値を数値に設定できます。</description>
             </choice>
             <choice name="date" type="date">
-              <description>The maximum value can be set to be a date object when <![CDATA[<a href="ui.igDataChart#options:axes.type" target="_blank">type</a>]]> option is set to "categoryDateTimeX".</description>
+              <description><![CDATA[<a href="ui.igDataChart#options:axes.type" target="_blank">type</a>]]> オプションが "categoryDateTimeX" に設定される場合、最大値を日付オブジェクトに設定できます。</description>
             </choice>
           </choices>
           <description>軸 MaximumValue を取得または設定します。</description>
@@ -1199,10 +1199,10 @@ $(".selector").igDataChart("option", "axes", blue
         <option name="minimumValue" type="enumeration" defValue="0">
           <choices>
             <choice name="number" type="number">
-              <description>The minimum value can be set to be a number when the axis is of numeric type.</description>
+              <description>軸が数値型の場合、最小値を数値に設定できます。</description>
             </choice>
             <choice name="date" type="date">
-              <description>The minimum value can be set to be a date object when <![CDATA[<a href="ui.igDataChart#options:axes.type" target="_blank">type</a>]]> option is set to "categoryDateTimeX".</description>
+              <description><![CDATA[<a href="ui.igDataChart#options:axes.type" target="_blank">type</a>]]> オプションが "categoryDateTimeX" に設定される場合、最小値を日付オブジェクトに設定できます。</description>
             </choice>
           </choices>
           <description>軸 MinimumValue を取得または設定します。</description>
@@ -2611,7 +2611,7 @@ legend.element;
               </description>
             </choice>
           </choices>
-          <description>凡例の高さ。null will stretch vertically to fit data, no other height are defined.</description>
+          <description>凡例の高さ。null の場合、他の高さが定義されていないときにデータにフィットするように垂直方向に伸びます。</description>
           <codeSamples><![CDATA[  
 // Initialize
 $(".selector").igDataChart({
@@ -4605,7 +4605,7 @@ $(".selector").igDataChart("option", "series",
                   </description>
                 </choice>
               </choices>
-              <description>凡例の高さ。null will stretch vertically to fit data, no other height are defined.</description>
+              <description>凡例の高さ。null の場合、他の高さが定義されていないときにデータにフィットするように垂直方向に伸びます。</description>
               <codeSamples><![CDATA[
 //Initialization
 $(".selector").igDataChart({

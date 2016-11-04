@@ -2232,7 +2232,7 @@
           <description>他の幅が定義されていない場合、データがフィットするよう伸縮します。</description>
         </choice>
       </choices>
-      <description>Defines the grid width in pixels or percents. <![CDATA[<a href="http://www.igniteui.com/help/iggrid-columns-and-layout#width-height" target="_blank">Here you can find more info about setting igGrid width</a>]]>.</description>
+      <description>グリッドの幅をピクセル単位またはパーセントで定義します。<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-columns-and-layout#width-height" target="_blank">igGrid の width の設定の詳細についてはここを参照してください。</a>]]></description>
       <codeSamples>
         <![CDATA[ 
        //Initialize

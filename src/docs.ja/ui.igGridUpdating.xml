@@ -976,7 +976,7 @@ $("#grid").igGridUpdating("option", "rowEditDialogOptions").dialogTemplateSelect
             </choice>
             <choice name="null" type="object">
               <description>
-                The width of the column will be left empty for the browser to size automatically.
+                ブラウザーが自動的にサイズを設定するために、列の幅が空です。
               </description>
             </choice>
           </choices>
@@ -1151,7 +1151,7 @@ $("#grid").igGridUpdating("option", "rowEditDialogOptions").height = "350px";
             </choice>
             <choice name="null" type="object">
               <description>
-                The width of the column will be left empty for the browser to size automatically.
+                ブラウザーが自動的にサイズを設定するために、列の幅が空です。
               </description>
             </choice>
           </choices>

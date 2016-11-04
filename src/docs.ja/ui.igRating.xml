@@ -420,7 +420,7 @@
         $(".selector").igRating("value", 4);
         ]]></codeSamples>
       <param name="val" type="number" optional="false">				選択状態の CSS で描画される新しい値。</param>
-      <returns returnType="enumeration">Can return 'number|object'. 				If parameter is not 'number', then exact value rendered with selected css is returned. Otherwise, reference to igRating is returned.</returns>
+      <returns returnType="enumeration">'number|object' を返します。パラメーターが "number" でない場合、選択状態の CSS で描画される値が返されます。それ以外の場合は、igRating への参照が返されます。</returns>
     </method>
     <method name="valueHover">
       <description>ホバー値を取得または設定します。<![CDATA[<br/>]]>returnType=&quot;number|object&quot;。パラメーターが &quot;number&quot; でない場合、ホバー状態の CSS で描画される最近の値が返されます。それ以外の場合は、igRating への参照が返されます。</description>
@@ -432,7 +432,7 @@
         $(".selector").igRating("valueHover", 5);
         ]]></codeSamples>
       <param name="val" type="number" optional="true">				マウスがレーティングの上にホバーするときにホバー css で描画される新しい値。</param>
-      <returns returnType="enumeration">Can return 'number|object'. 				If parameter is not "number", then last value which was rendered with hover css is returned. Otherwise, reference to igRating is returned.</returns>
+      <returns returnType="enumeration">'number|object' を返します。パラメーターが "number" でない場合、ホバー状態の CSS で描画される最近の値が返されます。それ以外の場合は、igRating への参照が返されます。</returns>
     </method>
   </methods>
 </widget>

@@ -629,13 +629,13 @@
     </method>
     <method name="isGroupHeader">
       <description>
-        Returns whether the column with the specified key is a column group header, when the <![CDATA[<a href="http://www.igniteui.com/help/iggrid-multicolumnheaders-landingpage" target="_blank">multi-column headers</a>]]> feature is used.
+        <![CDATA[<a href="http://jp.igniteui.com/help/iggrid-multicolumnheaders-landingpage" target="_blank">複数列ヘッダー</a>]]>機能が使用される場合、指定したキーがある列が列グループ ヘッダーかどうかを返します。
       </description>
       <codeSamples><![CDATA[ 
       $(".selector").igGridColumnFixing("isGroupHeader", "Name");
       ]]></codeSamples>
-      <param name="colKey" type="string" optional="false">			The key of the column to perform the check for.</param>
-      <returns returnType="bool">			Returns whether the column is a group header.</returns>
+      <param name="colKey" type="string" optional="false">			確認する列のキー。</param>
+      <returns returnType="bool">			列がグループ ヘッダーかどうかを返します。</returns>
     </method>
     <method name="syncRowsHeights">
       <description>行の高さを $rows および $anotherRows の間に同期します。</description>

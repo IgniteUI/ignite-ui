@@ -616,7 +616,7 @@
         </option>
         <option name="groupby" type="object" defValue="{}" inherited="true">
           <description>
-            Settings related to built-in group by functionality.
+            組み込みのグループ化機能に関連する設定。
           </description>
           <codeSamples>
             <![CDATA[ 
@@ -3649,7 +3649,7 @@
         // Get
         var myType = ds.type();       ]]></codeSamples>
       <param name="t" type="object" optional="true">			.</param>
-      <returns returnType="enumeration">Can return 'json|xml|unknown|array|function|htmlTableString|htmlTableId|htmlTableDom|invalid|remoteUrl|empty'.</returns>
+      <returns returnType="enumeration">'json|xml|unknown|array|function|htmlTableString|htmlTableId|htmlTableDom|invalid|remoteUrl|empty' を返します。</returns>
     </method>
     <method name="updateRow" inherited="true">
       <description>データ ソース内のレコードを更新します。コミットまたはロール バックできるトランザクションを作成します。</description>
