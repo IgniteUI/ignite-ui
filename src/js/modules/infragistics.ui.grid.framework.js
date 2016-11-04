@@ -7892,7 +7892,9 @@
 				.css("width", widthInPerc ? "100%" : widthUnfixedContainer);
 			/* M.H. 18 Aug 2014 Fix for bug #178284: When grid width is changed using the API
 			container isn"t resized until subsequent grid resize when virtualization is enabled */
-			this._vhorizontalcontainer().css("width", widthInPerc ? "100%" : widthUnfixedContainer);
+			this._vhorizontalcontainer().css("width", widthInPerc ? "100%" :
+									($.ig.util.isFF) ? parseFloat(widthUnfixedContainer) - scrlbWidth :
+										widthUnfixedContainer);
 			if (this.options.autofitLastColumn &&
 				!(hasFixedCols && this.fixingDirection() === "right")) {
 				this._rerenderColgroups();
