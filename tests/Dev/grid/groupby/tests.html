@@ -2757,12 +2757,18 @@
 			$("#grid_scrollContainer").scrollTop(10000);
 			stop();
 			setTimeout(function () {
-				start();
 				var tr = $("#grid").find("tbody > tr:last");
+				var id = $("#grid").find("tbody > tr:last").attr("data-id");
 				var btn = tr.find("span.ui-iggrid-expandbutton");
 				btn.mousedown();
-				var groupedRow = tr.next("tr");
-				equal(groupedRow.length, 1, "There should be a single grouped row.");
+				$("#grid_scrollContainer").scrollTop($("#grid_scrollContainer").scrollTop() + 125);
+
+				setTimeout(function () {
+
+					start();
+					var groupedRow = $("#grid").find("tr[data-id='" + id + "']").next("tr");
+					equal(groupedRow.length, 1, "There should be a single grouped row.");
+				},200);
 			}, 500);
 		});
 

@@ -1364,7 +1364,7 @@
 			var self = this;
 			this._headers = [  ];
 			this._clickHandler = function (event) {
-				var th, id, scrLeft, $scrContainer;
+				var th, id, scrLeft, $scrContainer, colKey;
 				/* A.T. 12 Sept. Fix for bug #87042*/
 				id = $(event.target).closest(".ui-iggrid").attr("id").replace("_container", "");
 				if (self.grid.element.attr("id") !== id) {
@@ -1374,7 +1374,8 @@
 				if (th.attr("data-skip") !== "true" &&
 					(self.grid._isMultiColumnGrid !== true || th.attr("data-isheadercell") === "true")) {
 					// M.H. 19 Nov 2014 Fix for bug #185373: Clicked header is highlighted even when the column is not allowed to sort by setting allowSorting to false
-					if (!self._checkSortingAllowed(th)) {
+					colKey = th.attr("id").replace(self.grid.id() + "_", "");
+					if (!self._checkSortingAllowed(colKey)) {
 						return;
 					}
 					/*th.find("a").focus();*/
@@ -1542,7 +1543,7 @@
 			}
 			if (event.keyCode === $.ui.keyCode.ENTER || event.keyCode === $.ui.keyCode.SPACE) {
 				// M.H. 19 Nov 2014 Fix for bug #185373: Clicked header is highlighted even when the column is not allowed to sort by setting allowSorting to false
-				if (this._checkSortingAllowed($el)) {
+				if (this._checkSortingAllowed(key)) {
 					/* M.H. 22 March 2012 Fix for bug #105214*/
 					if (event.shiftKey) {
 						this.unsortColumn(key, $el);
@@ -1565,13 +1566,14 @@
 				return;
 			}
 			var $target = $(event.target),
-				id = $target.closest(".ui-iggrid").attr("id").replace("_container", "");
+				id = $target.closest(".ui-iggrid").attr("id").replace("_container", ""),
+				colKey = $target.closest("th").attr("id").replace(this.grid.id() + "_", "");
 			/* M.H. 11 Jun 2013 Fix for bug #144395: When you fix a column, fixedHeaders is false and click "Add new row" clicking in the editor of the fixed column cancels the adding.
 			M.H. 19 Nov 2014 Fix for bug #185373: Clicked header is highlighted even when the column is not allowed to sort by setting allowSorting to false
 			D.K. 21 Mar 2016 Fix for bug #216360: Summaries icon gets white background when clicked */
 			if (this.grid.element.attr("id") !== id ||
 					$target.attr("data-fixing-indicator") !== undefined ||
-					!this._checkSortingAllowed($target) ||
+					!this._checkSortingAllowed(colKey) ||
 					!$target.is("th")) {
 				return;
 			}
@@ -1609,10 +1611,8 @@
 			event.stopPropagation();
 			event.preventDefault();
 		},
-		_checkSortingAllowed: function ($th) {
-			$th = $th.is("th") ? $th : $th.closest("th");
-			var id =  $th.attr("id") || "", colKey = id.replace(this.grid.id() + "_", ""),
-				expr, s = this._findColumnSetting(colKey);
+		_checkSortingAllowed: function (colKey) {
+			var expr, s = this._findColumnSetting(colKey);
 			if (!s || s.allowSorting === false) {
 				return false;
 			}
@@ -1703,7 +1703,7 @@
 				}
 				apiCall = true;
 			}
-			if (s && s.allowSorting === false) {
+			if (s && this._checkSortingAllowed(colKey) === false) {
 				return;
 			}
 			/* M.H. 14 Apr 2015 Fix for bug 192560: When sorting is disabled hiding and showing a column applies the sorting style*/
@@ -1867,7 +1867,7 @@
 						if (i === exprLen) {
 							/* remove sorting for the column*/
 							cs.currentSortDirection = undefined;
-							if (cs.allowSorting !== false) {
+							if (self._checkSortingAllowed(colKey) !== false) {
 								/*clear sort states*/
 								self._clearSortState(header, cs.columnIndex, colKey);
 							}
@@ -1936,7 +1936,7 @@
 			if (s === null || s === undefined) {
 				return;
 			}
-			if (s && s.allowSorting === false) {
+			if (s && this._checkSortingAllowed(colKey) === false) {
 				return;
 			}
 			s.currentSortDirection = undefined;
@@ -2159,7 +2159,7 @@
 			}
 			index = realIndex;
 			for (i = 0; i < this.options.columnSettings.length; i++) {
-				if (cs[ i ].allowSorting !== false) {
+				if (this._checkSortingAllowed(cs[ i ].columnKey) !== false) {
 					if (index !== undefined && cs[ i ].columnIndex !== index) {
 						/* cs[ i ].currentSortDirection = null;
 						if (cs[ i ].currentSortDirection) {
@@ -2243,7 +2243,7 @@
 			this._clearSotrStateForCells($th, $cells, csInd);
 			if (clearColumnSetting) {
 				s = this._findColumnSetting(key);
-				if (!s || s.allowSorting === false) {
+				if (!s) {
 					return;
 				}
 				s.currentSortDirection = undefined;
@@ -2270,7 +2270,7 @@
 			this._clearHeaderCellSortState($th);
 			if (csIndex !== undefined &&
 				this.options.columnSettings.length > csIndex &&
-				this.options.columnSettings[ csIndex ].allowSorting) {
+				this._checkSortingAllowed(this.options.columnSettings[ csIndex ].columnKey)) {
 				$th.attr("title", this.options.unsortedColumnTooltip);
 				} else {
 				$th.attr("title", "");
@@ -2469,7 +2469,7 @@
 			}
 			if (ui.columnKey && cs) {
 				this._headers.push({ header: ui.th, index: cs.columnIndex });
-				if (cs.allowSorting !== false) {
+				if (this._checkSortingAllowed(ui.columnKey) !== false) {
 					ui.th.addClass(this.css.sortableColumnHeader);
 					/* apply title attributes */
 					if (cs.currentSortDirection === undefined || cs.currentSortDirection === null) {
@@ -2511,7 +2511,7 @@
 					for (i = 0; i < this.grid.options.columns.length; i++) {
 						col = this.grid.options.columns[ i ];
 						cs = this._getColumnSettingsByIndex(i);
-						if (cs.allowSorting) {
+						if (this._checkSortingAllowed(col.key)) {
 							/* M.H. 16 March 2012 Fix for bug #105037 */
 							if (featureChooserInstance &&
 								featureChooserInstance._shouldRenderInFeatureChooser(col.key) === true) {
@@ -2567,7 +2567,7 @@
 				if (this.options.mode !== "single") {
 					for (i = 0; i < this.grid.options.columns.length; i++) {
 						col = this.grid.options.columns[ i ];
-						if (this._getColumnSettingsByIndex(i).allowSorting) {
+						if (this._checkSortingAllowed(col.key)) {
 							/* M.H. 16 March 2012 Fix for bug #105037 */
 							if (featureChooserInstance._shouldRenderInFeatureChooser(col.key) === true) {
 								featureChooserInstance._renderInFeatureChooser(
@@ -2832,7 +2832,7 @@
 					.removeClass(this.css.sortableColumnHeaderHover)
 					.addClass(this.grid.css.headerClass);
 				/* A.T. 3 May - fix for #102444*/
-				if (this.options.columnSettings[ i ].allowSorting) {
+				if (this._checkSortingAllowed(this.options.columnSettings[ i ].columnKey)) {
 					header.addClass(this.css.sortableColumnHeader);
 				}
 			}
@@ -3171,7 +3171,7 @@
 				$.each(columns, function (columnIndex, column) {
 					var cs, columnIdentifier, direction;
 					cs = self._getColumnSettingsByIndex(columnIndex);
-					if (cs === null || cs === undefined || cs.allowSorting === false) {
+					if (cs === null || cs === undefined || self._checkSortingAllowed(cs.columnKey) === false) {
 						return true;
 					}
 					columnIdentifier = cs.columnKey || cs.columnIndex || column.key;
@@ -3497,7 +3497,7 @@
 			this._isResetClick = false;
 			for (i = 0; i < this.options.columnSettings.length; i++) {
 				cs = this.options.columnSettings[ i ];
-				if (cs.allowSorting === false) {
+				if (this._checkSortingAllowed(cs.columnKey) === false) {
 					continue;
 				}
 				columnKey = cs.columnKey;
@@ -3561,7 +3561,7 @@
 							self._tempExpr = [  ];
 							for (i = 0; i < cs.length; i++) {
 								/* M.H. 10 Apr 2014 Fix for bug #169650: Missing headers in Sorting dialog after clicking reset button in multiple sorting dialog */
-								if (cs[ i ].allowSorting !== false &&
+								if (self._checkSortingAllowed(cs[ i ].columnKey) !== false &&
 									/*jscs:disable*/
 										cs[ i ].userSet_currentSortDirection !== "undefined" &&
 										cs[ i ].userSet_currentSortDirection !== undefined) {

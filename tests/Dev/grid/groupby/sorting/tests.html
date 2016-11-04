@@ -75,13 +75,20 @@
 				var $ic = getIndicatorContainer(colKey, gridId),
 					css;
 				if (!sortDir) {
-					ok($ic.attr("class") === "ui-iggrid-colindicator",
+					ok($ic.attr("class") === "ui-iggrid-colindicator" || $ic.length === 0 ,
 						"Sorting should not be applied for header for column " + colKey);
 				} else {
 					css = sortDir === "asc" ? "ui-icon-arrowthick-1-n" : "ui-icon-arrowthick-1-s"
 					ok($ic.hasClass(css), "Test header for column " + colKey);
 				}
 			}
+			function testColumnSortingDisabled(colKey, gridId) {
+				gridId = gridId || "grid";
+				var $ic = getIndicatorContainer(colKey, gridId),
+				$th = $("#" + gridId + "_" + colKey);
+				ok(!$th.hasClass("ui-iggrid-sortableheader") && $ic.length === 0 , "Column should not allow sorting.")
+			}
+
 			module("GroupBy + Sorting", {
 				setup: function () {
 					var opts = {
@@ -125,11 +132,12 @@
 			});
 			test("Try to sort grouped/non-grouped column",
 				function () {
+					//if column is grouped then it should not allow sorting
 					testColumnSorted("ProductID", "grid", null);
-					sortColumn("ProductID", "grid");
-					testColumnSorted("ProductID", "grid", null);
+					testColumnSortingDisabled("ProductID", "grid");
 					sortColumn("UnitsInStock", "grid");
 					testColumnSorted("UnitsInStock", "grid", "asc");
+					//stop();
 				});
 			test("Group sorted column",
 				function () {
@@ -145,7 +153,7 @@
 				function () {
 					var $trs,
 						gb = $("#grid").data("igGridGroupBy"),
-						s = $("#grid").data("igGridSorting");
+						s = $("#grid").data("igGridSorting"), colInd;
 					gb.ungroupAll();
 					// sort column ProductID
 					s.sortColumn("ProductID", "desc");
@@ -162,7 +170,8 @@
 						"Test content of rendered rows");
 					// Bug 226012
 					gb.ungroupAll();
-					ok(!$("#grid_ProductID").find(".ui-iggrid-colindicator").hasClass("ui-iggrid-colindicator-desc"),
+					colInd = $("#grid_ProductID").find(".ui-iggrid-colindicator");
+					ok(colInd.length === 0 || !colInd.hasClass("ui-iggrid-colindicator-desc") ,
 						"Check sorting is NOT applied for column ProductID after ungrouping all columns");
 			});
 		});
