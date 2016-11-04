@@ -65,11 +65,16 @@
   </dependencies>
   <options>
     <option name="dragDelta" type="number" defValue="3">
-      <description>スプリッター バーのドラッグ デルタを指定します。ドラッグを開始するには、マウスが元の位置から特定の距離を移動する必要があります。</description>
-      <codeSamples><![CDATA[  
-            $("#splitter").igSplitter({
-                dragDelta: 0
+      <description>Specifies drag delta of the split bar. In order to start dragging "move", the mouse has to be moved specific distance from its original position.</description>
+      <codeSamples>
+        <![CDATA[  
+            // Initialize
+            $('.selector').igSplitter({
+                dragDelta: 6
             });
+
+            // Get
+            var delta = $('.selector').igSplitter("option", "dragDelta");
       ]]></codeSamples>
     </option>
     <option name="height" type="enumeration" defValue="null">
@@ -84,23 +89,26 @@
           <description>その他の幅が定義されない場合、その親コンテナー内のツリーに合わせられます。</description>
         </choice>
       </choices>
-      <description>コントロールの高さを取得または設定します。</description>
-      <codeSamples><![CDATA[  
-            $("#splitter").igSplitter({
-                height: "75%"
+      <description>Gets/Sets the height of the container.</description>
+      <codeSamples>
+        <![CDATA[  
+            // Initialize
+            $('.selector').igSplitter({
+                height: "400px"
             });
 
-            //Get
-            var height = $("#splitter").igSplitter('option', 'height');
-            
-            //Set
-            $("#splitter").igSplitter('option', 'height', 200);
+            // Get
+            var height = $('.selector').igSplitter("option", "height");
+
+            // Set
+            $('.selector').igSplitter("option", "height", "400px");
       ]]></codeSamples>
     </option>
     <option name="orientation" type="enumeration" defValue="vertical">
       <choices>
         <choice name="vertical" type="string">
-          <description></description>
+          <description>
+          </description>
         </choice>
         <choice name="horizontal" type="string">
           <description>
@@ -108,10 +116,18 @@
         </choice>
       </choices>
       <description>スプリッターの方向を指定します。</description>
-      <codeSamples><![CDATA[  
-            $("#splitter").igSplitter({
+      <codeSamples>
+        <![CDATA[  
+            // Initialize
+            $('.selector').igSplitter({
                 orientation: "horizontal"
             });
+
+            // Get
+            var height = $('.selector').igSplitter("option", "orientation");
+
+            // Set
+            $('.selector').igSplitter("option", "orientation", "horizontal");
       ]]></codeSamples>
     </option>
     <option name="panels" type="array" elementType="object" defValue="[]">
@@ -126,40 +142,114 @@
       ]]></codeSamples>
       <children>
         <option name="collapsed" type="bool" defValue="false">
-          <description>パネルが最初に縮小状態にあるかどうかを取得または設定します。</description>
-          <codeSamples><![CDATA[  ]]></codeSamples>
+          <description>Gets/Sets whether the panel is initially collapsed</description>
+          <codeSamples>
+            <![CDATA[ 
+            // Initialize
+            $('.selector').igSplitter({
+                panels: [{
+                    collapsed: true
+                }]
+            });
+
+            // Get
+            var panels = $(".selector").igSplitter("option", "panels");
+            panels[0].collapsed; ]]></codeSamples>
         </option>
         <option name="collapsible" type="bool" defValue="false">
-          <description>パネルを縮小できるかどうかを取得または設定します。</description>
-          <codeSamples><![CDATA[  ]]></codeSamples>
+          <description>Gets/Sets whether the panel can be collapsed</description>
+          <codeSamples>
+            <![CDATA[ 
+            // Initialize
+            $('.selector').igSplitter({
+                panels: [{
+                    collapsible: true
+                }]
+            });
+
+            // Get
+            var panels = $(".selector").igSplitter("option", "panels");
+            panels[0].collapsible; ]]></codeSamples>
         </option>
         <option name="max" type="enumeration" defValue="null">
           <choices>
           </choices>
-          <description>パネルの最大サイズを取得または設定します。</description>
-          <codeSamples><![CDATA[  ]]></codeSamples>
+          <description>Gets/Sets the maximum size that the panel can have</description>
+          <codeSamples>
+            <![CDATA[
+            // Initialize
+            $('.selector').igSplitter({
+                panels: [{
+                    max: "600px"
+                }]
+            });
+
+            // Get
+            var panels = $(".selector").igSplitter("option", "panels");
+            panels[0].max; ]]></codeSamples>
         </option>
         <option name="min" type="enumeration" defValue="null">
           <choices>
           </choices>
-          <description>パネルの最小サイズを取得または設定します。</description>
-          <codeSamples><![CDATA[  ]]></codeSamples>
+          <description>Gets/Sets the minimum size that the panel can have</description>
+          <codeSamples>
+            <![CDATA[ 
+            // Initialize
+            $('.selector').igSplitter({
+                panels: [{
+                    min: "200px"
+                }]
+            });
+
+            // Get
+            var panels = $(".selector").igSplitter("option", "panels");
+            panels[0].min; ]]></codeSamples>
         </option>
         <option name="resizable" type="bool" defValue="false">
-          <description>パネルをサイズ変更できるかどうかを取得または設定します。</description>
-          <codeSamples><![CDATA[  ]]></codeSamples>
+          <description>Gets/Sets whether the panel can be resized</description>
+          <codeSamples>
+            <![CDATA[ 
+            // Initialize
+            $('.selector').igSplitter({
+                panels: [{
+                    resizable: true
+                }]
+            });
+
+            // Get
+            var panels = $(".selector").igSplitter("option", "panels");
+            panels[0].resizable; ]]></codeSamples>
         </option>
         <option name="size" type="enumeration" defValue="null">
           <choices>
           </choices>
-          <description>パネル サイズを取得または設定します。</description>
-          <codeSamples><![CDATA[  ]]></codeSamples>
+          <description>Gets/Sets the size of the panel</description>
+          <codeSamples>
+            <![CDATA[ 
+            // Initialize
+            $('.selector').igSplitter({
+                panels: [{
+                    size: "300px"
+                }]
+            });
+
+            // Get
+            var panels = $(".selector").igSplitter("option", "panels");
+            panels[0].size;]]></codeSamples>
         </option>
       </children>
     </option>
     <option name="resizeOtherSplitters" type="bool" defValue="true">
       <description>このスプリッターがサイズ変更するとき、ページのその他のスプリッターはサイズ変更されるかどうかを指定します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ 
+        // Initialize
+        $('.selector').igSplitter({
+            resizeOtherSplitters: false
+        });
+
+        // Get
+        var resizeSplitters = $('.selector').igSplitter("option", "resizeOtherSplitters"); ]]></codeSamples>
     </option>
     <option name="width" type="enumeration" defValue="null">
       <choices>
@@ -173,17 +263,19 @@
           <description>他の幅が定義されていない場合、データがフィットするよう伸縮します。</description>
         </choice>
       </choices>
-      <description>コントロールの幅を取得または設定します。</description>
-      <codeSamples><![CDATA[  
-            $("#splitter").igSplitter({
-                width: "25%"
+      <description>Gets/Sets the width of the container.</description>
+      <codeSamples>
+        <![CDATA[  
+            // Initialize
+            $('.selector').igSplitter({
+                width: "500px"
             });
-            
-            //Get
-            var width = $("#splitter").igSplitter('option', 'width');
-            
-            //Set
-            $("#splitter").igSplitter('option', 'width', 800);
+
+            // Get
+            var width = $('.selector').igSplitter("option", "width");
+
+            // Set
+            $('.selector').igSplitter("option", "width", "500px");
       ]]></codeSamples>
     </option>
   </options>
@@ -341,13 +433,13 @@
       <param name="index" type="object" optional="false">				縮小するパネルのインデックスを指定します。</param>
     </method>
     <method name="destroy">
-      <description>デストラクター。</description>
+      <description>Destroys the igSplitter widget.</description>
       <codeSamples><![CDATA[  
         $(".selector").igSplitter("destroy");
       ]]></codeSamples>
     </method>
     <method name="expandAt">
-      <description>指定したパネルを展開します。</description>
+      <description>Expand the specified panel by index.</description>
       <codeSamples><![CDATA[  
       $(".selector").igSplitter("expandAt", 1);
       ]]></codeSamples>
@@ -360,7 +452,7 @@
       <returns returnType="object">				最初のパネル要素の jQuery オブジェクトを返します。</returns>
     </method>
     <method name="refreshLayout">
-      <description>正しく描画するには、スプリッターが描画された後にレイアウトを更新できます。</description>
+      <description>Refresh splitter layout, use this method to re-render the splitter if some changes to the layout are applied.</description>
       <codeSamples><![CDATA[ $(".selector").igSplitter("refreshLayout");  ]]></codeSamples>
     </method>
     <method name="secondPanel">
