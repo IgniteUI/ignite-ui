@@ -9623,14 +9623,14 @@
 						this.container().height(this.options.height);
 						if ($.type(this.options.height) === "string" &&
 							this.options.height.indexOf("%") !== -1) {
-							ch = parseInt(this.container().height(), 10);
+							ch = parseInt(this.container().height() || 0, 10);
 						}
 					}
-					height += this.container().find("#" + this.id() + "_headers_v").outerHeight();
-					height += this.container().find("#" + this.id() + "_footers_v").outerHeight();
+					height += this.container().find("#" + this.id() + "_headers_v").outerHeight() || 0;
+					height += this.container().find("#" + this.id() + "_footers_v").outerHeight() || 0;
 					/* M.H. 24 Jun 2013 Fix for bug #145329: When virtualization is enabled gridVirtual
 					container is bigger than grid container, because it includes scrollbars in its height */
-					height += this._fixedfooters().outerHeight();
+					height += this._fixedfooters().outerHeight() || 0;
 					/* M.H. 20 Apr 2016 Fix for bug 218362: Height of the grid is incorrect after resizing a column */
 					vhcntnr = this._vhorizontalcontainer();
 					height += vhcntnr.is(":visible") ? vhcntnr.outerHeight() : 0;
