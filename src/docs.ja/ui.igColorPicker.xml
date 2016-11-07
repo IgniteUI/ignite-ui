@@ -47,54 +47,61 @@
   </dependencies>
   <options>
     <option name="colors" type="array" elementType="array" defValue="[]">
-      <description>デフォルト色。</description>
-      <codeSamples><![CDATA[
-			//Initialize
-            $(".selector").igColorPicker({
-				colors: [["#ffffff"], ["#000000"], ["#EEECE1"], ["#1F497D"]]
-			});
-            
-            // Get
-            var colors = $(".selector").igColorPicker("option", "colors");
-            
-            // Set
-			var colors = [["#ffffff"], ["#000000"], ["#EEECE1"], ["#1F497D"]];
-            $(".selector").igColorPicker("option", "colors", colors);
+      <description>
+        Gets/Sets the default colors. Default colors are the ones displayed in the upper table of the color picker. The array should contain arrays that contain the color values for every next row.
+      </description>
+      <codeSamples>
+        <![CDATA[
+          // Initialize
+          // Every array with color strings will be rendered on a new row.
+          $(".selector").igColorPicker({
+              colors: [["#ffffff", "#000000", "#EEECE1", "#1F497D"], ["#92D050", "#00B050", "#00B0F0", "#0070C0"]]
+          });
+                
+          // Get
+          var colors = $(".selector").igColorPicker("option", "colors");
+                
+          // Set
+          var colors = [["#ffffff", "#000000", "#EEECE1", "#1F497D"], ["#92D050", "#00B050", "#00B0F0", "#0070C0"]]
+          $(".selector").igColorPicker("option", "colors", colors);
 	  ]]></codeSamples>
     </option>
     <option name="standardColors" type="array" elementType="string" defValue="[]">
-      <description>標準の色。</description>
-      <codeSamples><![CDATA[
-			//Initialize
-            $(".selector").igColorPicker({
-				standardColors: ["#C00000", "#FF0000", "#FFC000", "#FFFF00", "#1F497D"]
-			});
-            
-            // Get
-            var standardColors = $(".selector").igColorPicker("option", "standardColors");
-            
-            // Set
-			var standardColors = ["#C00000", "#FF0000", "#FFC000", "#FFFF00", "#1F497D"];
-            $(".selector").igColorPicker("option", "standardColors", standardColors);
+      <description>
+        Gets/Sets the standard colors. Standard colors are the ones displayed in the color picker bottom, visually separated from the default colors. The array should contain the color values.
+      </description>
+      <codeSamples>
+        <![CDATA[
+          // Initialize
+          // Every array with color strings will be rendered on a new row.
+          $(".selector").igColorPicker({
+              standardColors: ["red", "blue"]]
+          });
+                
+          // Get
+          var standardColors = $(".selector").igColorPicker("option", "standardColors");
+                
+          // Set
+          var standardColors = ["rgb(238,130,238)", "rgb(240,255,255)", "rgb(152,251,152)"]
+          $(".selector").igColorPicker("option", "standardColors", standardColors);
 	  ]]></codeSamples>
     </option>
   </options>
   <events>
     <event name="colorSelected" cancel="false">
-      <description>色の選択後に発生するイベント。</description>
-      <codeSamples><![CDATA[
-		//Initialize
-		$(".selector").igColorPicker({
-			colorSelected: function (evt, ui) {...}
-		});
-		
-		//Delegate
-		$(document).delegate(".selector", "igcolorpickercolorselected", function (evt, ui) {
-			//return reference to igColorPicker object
-			ui.owner
-			//return type of the event
-			evt.type
-		});	  
+      <description>The event is fired when a color is selected.</description>
+      <codeSamples>
+        <![CDATA[
+          // Initialize
+          $(".selector").igCombo({
+              colorSelected: function(evt, ui) {...}
+          });
+
+          // Delegate
+          $(document).delegate(".selector", "igcolorpickercolorselected", function (evt, ui) {
+              // use to get a reference to the color object.
+              ui.color;
+          }); 
 	  ]]></codeSamples>
     </event>
   </events>
@@ -110,34 +117,34 @@
   </classes>
   <methods>
     <method name="colorFromElement">
-      <description>カラー ピッカーから要素の色を RGB 形式で取得します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
-      <param name="$element" type="object" optional="false">				色が取得されるカラー ピッカーの要素。</param>
-      <returns returnType="string">				提供されている色要素の色を RGB 形式で返します。</returns>
+      <description>Gets the color for an element from the color picker in RGB format</description>
+      <codeSamples><![CDATA[var elementColor = $(".selector").igColoricker("colorFromElement", $element); ]]></codeSamples>
+      <param name="$element" type="object" optional="false">A jQuery element in the color picker from which the color will be retrieved.</param>
+      <returns returnType="string">Returns the color for the provided color element in RGB format.</returns>
     </method>
     <method name="colorTable">
-      <description>カラー テーブルを持つ div 要素を取得します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
-      <returns returnType="object">				カラーを持つ div 要素を返します。</returns>
+      <description>Gets a reference to the div element of the color table</description>
+      <codeSamples><![CDATA[var colorTable = $(".selector").igColoricker("colorTable"); ]]></codeSamples>
+      <returns returnType="object">Returns the div element with the colors table.</returns>
     </method>
     <method name="customColorTable">
-      <description>カスタム カラー テーブルを持つ div 要素を取得します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
-      <returns returnType="object">				カスタム カラーを持つ div 要素を返します。</returns>
+      <description>Gets a reference to the div element with the default or custom colors table.</description>
+      <codeSamples><![CDATA[var customColorTable = $(".selector").igColoricker("customColorTable"); ]]></codeSamples>
+      <returns returnType="object">Returns the div element with the default or custom colors table.</returns>
     </method>
     <method name="selectColor">
       <description>ウィジェットで色を選択します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
-      <param name="color" type="string" optional="false">				選択する色の #RGB 値。</param>
+      <codeSamples><![CDATA[ $(".selector").igColoricker("selectColor", "#fac08f"); ]]></codeSamples>
+      <param name="color" type="string" optional="false">The #RGB value of the color to be selected.</param>
     </method>
     <method name="selectedColor">
-      <description>カラー ピッカーの選択されている色を返します。色が選択されていない場合は null を返します。<![CDATA[<br/>]]>paramType="string" optional="false" 選択する色の #RGB 値。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
-      <returns returnType="enumeration">'string|null' を返します。利用可能な場合、選択した色を返します。色が選択されていない場合は null。</returns>
+      <description>カReturns the hexademical string of the currently selected color in the color picker. Returns null if no color is selected.<![CDATA[<br/>]]>paramType="string" optional="false" 選択する色の #RGB 値。</description>
+      <codeSamples><![CDATA[var selectedColor = $(".selector").igColoricker("selectedColor"); ]]></codeSamples>
+      <returns returnType="enumeration">'string|null' Returns the selected color if available. Null if no color is selected.</returns>
     </method>
     <method name="standardColorsTable">
-      <description>標準のカラー テーブルを持つ div 要素を取得します。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <description>Returns the div element with the standard color table.</description>
+      <codeSamples><![CDATA[var standardColorsTable = $(".selector").igColoricker("standardColorsTable"); ]]></codeSamples>
       <returns returnType="object">標準のカラーを持つ div 要素を返します。</returns>
     </method>
   </methods>
