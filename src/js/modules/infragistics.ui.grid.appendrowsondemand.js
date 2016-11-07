@@ -459,7 +459,9 @@
 			this.grid.element.unbind("iggriduisoftdirty iggriduidirty", this._syncCurrentChunkIndexHandler);
 			this.grid.scrollContainer().unbind("scroll", this._verticalScrollHandler);
 			this.grid.scrollContainer().unbind("igscrollscrolling", this._verticalScrollHandler);
-			this.grid.scrollContainer().unbind("igscrollrendered", this._onIgScrollRenderedHandler);
+			if (this._onIgScrollRenderedHandler) {
+				this.grid.scrollContainer().unbind("igscrollrendered", this._onIgScrollRenderedHandler);
+			}
 			$.Widget.prototype.destroy.call(this);
 			return this;
 		},
