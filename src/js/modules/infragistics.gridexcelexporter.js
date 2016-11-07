@@ -53,87 +53,80 @@
 	$.ig.GridExcelExporter = $.ig.GridExcelExporter || Class.extend({
 		/* The Infragistics Grid Excel exporter client-side component is implemented as a class, and exports the igGrid control with the columnfixing, filtering, hiding, paging, sorting, and summaries features
 		*/
-		settings: {
+	    settings: {
+	        /* type="array" List of strings containing the keys for the columns that will not be exported.
+                ```
+                //Set
+                $.ig.GridExcelExporter.exportGrid($(".selector"), {
+                  // The keys of the columns that will not be exported
+                  columnsToSkip: ["column1", "column2", "column3"]
+                });
+                ```
+            */
+	        columnsToSkip: [],
+	        /* type="allRows|expandedRows" Indicates whether all sublevel data will be exported, or only data under expanded rows.
+				allRows type="string" All sublevel data will be exported.
+				expandedRows type="string" Only data under expanded rows will be exported.
+			*/
+	        dataExportMode: "allRows",
 			/* type="string" Specifies the name of the excel file that will be generated. */
 			fileName: "document",
 			/* List of export settings which can be used with Grid Excel exporter */
 			gridFeatureOptions: {
+			    /* type="none|applied" Indicates whether fixed columns will be applied in the exported table. This is set to none by default, but will change to applied if column fixing feature is defined in the igGrid.
+					none type="string" No column fixing will be applied in the excel document.
+					applied type="string" Column fixing will be applied in the excel document.
+				*/
+			    columnfixing: "none",
+			    /* type="none|applied|filteredRowsOnly" Indicates whether filtering will be applied in the exported table. this is set to none by default, but will change to applied if filtering feature is defined in the igGrid.
+					none type="string" No filtering will be applied in the excel document.
+					applied type="string" Filtering will be applied in the excel document.
+					filteredRowsOnly type="string" Filtering will be exported in the excel document.
+				*/
+			    filtering: "none",
+			    /* type="none|applied|visibleColumnsOnly" Indicates whether hidden columns will be removed from the exported table. This is set to none by default, but will change to applied if hiding feature is defined in the igGrid.
+					none type="string" All hidden columns will be exported to the excel document.
+					applied type="string" Hidden columns will be exported as hidden in the excel document.
+					visibleColumnsOnly type="string" Only visible columns will be exported.
+				*/
+			    hiding: "none",
+			    /* type="currentPage|allRows" Indicates whether the rows on the current page or entire data will exported.
+					currentPage type="string" Only current page will be exported to the excel document.
+					allRows type="string" All pages will be exported to the excel document.
+				*/
+			    paging: "allRows",
 				/* type="none|applied" Indicates whether sorting will be applied in the exported table. This is set_ to none by default, but will change to applied if sorting feature is defined in the igGrid.
 					none type="string" No sorting will be applied in the excel document.
 					applied type="string" Sorting will be applied in the excel document.
 				*/
 				sorting: "none",
-				/* type="currentPage|allRows" Indicates whether the rows on the current page or entire data will exported.
-					currentPage type="string" Only current page will be exported to the excel document.
-					allRows type="string" All pages will be exported to the excel document.
-				*/
-				paging: "allRows",
-				/* type="none|applied|visibleColumnsOnly" Indicates whether hidden columns will be removed from the exported table. This is set to none by default, but will change to applied if hiding feature is defined in the igGrid.
-					none type="string" All hidden columns will be exported to the excel document.
-					applied type="string" Hidden columns will be exported as hidden in the excel document.
-					visibleColumnsOnly type="string" Only visible columns will be exported.
-				*/
-				hiding: "none",
-				/* type="none|applied|filteredRowsOnly" Indicates whether filtering will be applied in the exported table. this is set to none by default, but will change to applied if filtering feature is defined in the igGrid.
-					none type="string" No filtering will be applied in the excel document.
-					applied type="string" Filtering will be applied in the excel document.
-					filteredRowsOnly type="string" Filtering will be exported in the excel document.
-				*/
-				filtering: "none",
-				/* type="none|applied" Indicates whether fixed columns will be applied in the exported table. This is set to none by default, but will change to applied if column fixing feature is defined in the igGrid.
-					none type="string" No column fixing will be applied in the excel document.
-					applied type="string" Column fixing will be applied in the excel document.
-				*/
-				columnfixing: "none",
 				/* type="none|applied" Indicates whether summaries will be added in the exported table. This is set to none by default, but will change to applied if summaries feature is defined in the igGrid.
 					none type="string" No summaries will be exported to the excel document.
 					applied type="string" Summaries will be exported to the excel document.
 				*/
 				summaries: "none"
 			},
-			/* type="string" Specifies the name of workbook where the igGrid will be exported. */
-			worksheetName: "Sheet1",
-			/* type="array" List of strings containing the keys for the worksheet columns which will not be applied any filtering*/
+	        /* type="none|applied" Indicates whether excel table styles will be the same as grid styles. This is set to applied by default. Custom grid themes are not supported.
+				none type="string" The styles from the grid are not applied to the table region.
+				applied type="string" The styles from the grid are applied to the table region.
+			*/
+			gridStyling: "applied",
+	        /* type="array" List of strings containing the keys for the worksheet columns which will not be applied any filtering*/
 			skipFilteringOn: [],
-			/* type="array" List of strings containing the keys for the columns that will not be exported*/
-			columnsToSkip: [],
-			/* type="string" Specifies the excel table style region.
+	        /* type="string" Specifies the excel table style region.
 				 You can set the following table style
 				 TableStyleMedium[1-28]
 				 TableStyleLight[1-21]
 				 TableStyleDark[1-11]
 			 */
 			tableStyle: "TableStyleMedium1",
-			/* type="none|applied" Indicates whether excel table styles will be the same as grid styles. This is set to applied by default. Custom grid themes are not supported.
-				none type="string" The styles from the grid are not applied to the table region.
-				applied type="string" The styles from the grid are applied to the table region.
-			*/
-			gridStyling: "applied",
-			/* type="allRows|expandedRows" Indicates whether all sublevel data will be exported, or only data under expanded rows.
-				allRows type="string" All sublevel data will be exported.
-				expandedRows type="string" Only data under expanded rows will be exported.
-			*/
-			dataExportMode: "allRows"
+			/* type="string" Specifies the name of workbook where the igGrid will be exported. */
+			worksheetName: "Sheet1"			
 		},
 
 		/* Callback for the exporter events */
-		callbacks: {
-			/* cancel="true" Callback fired when the exporting has started.
-			Function takes arguments sender and args.
-			Use args.grid to get reference to igGrid widget.
-			*/
-			exportStarting: null,
-			/* cancel="true" Callback fired when cell exporting has begin.
-			Function takes arguments sender and args.
-			Use args.columnKey to get the igGrid column key of the cell.
-			Use args.columnIndex to get the igGrid column index of the cell.
-			Use args.cellValue to get or set the igGrid cell value.
-			Use args.rowId to get key or index of row.
-			Use args.xlRow to get reference to the worksheet row.
-			Use args.grid to get reference to the igGrid widget.
-			*/
-			cellExporting: null,
-			/* Callback fired when cell exporting has end.
+	    callbacks: {
+	        /* Callback fired when cell exporting has end.
 			Function takes arguments sender and args.
 			Use args.columnKey to get the igGrid column key of the cell.
 			Use args.columnIndex to get the igGrid column index of the cell.
@@ -142,7 +135,40 @@
 			Use args.xlRow to get reference to the worksheet row.
 			Use args.grid to get reference to the igGrid widget.
 			*/
-			cellExported: null,
+	        cellExported: null,
+	        /* cancel="true" Callback fired when cell exporting has begin.
+			Function takes arguments sender and args.
+			Use args.columnKey to get the igGrid column key of the cell.
+			Use args.columnIndex to get the igGrid column index of the cell.
+			Use args.cellValue to get or set the igGrid cell value.
+			Use args.rowId to get key or index of row.
+			Use args.xlRow to get reference to the worksheet row.
+			Use args.grid to get reference to the igGrid widget.
+			*/
+	        cellExporting: null,
+	        /* Callback fired when exporting is failed.
+			Use error to get the reference of error object.
+			*/
+	        error: null,
+	        /* cancel="true" Callback fired when export is ending, but the document is not saved.
+			Function takes arguments sender and args.
+			Use args.grid to get reference to the igGrid widget.
+			Use args.workbook to get reference to the excel workbook.
+			Use args.worksheet to get reference to the excel worksheet.
+			*/
+	        exportEnding: null,
+			/* cancel="true" Callback fired when the exporting has started.
+			Function takes arguments sender and args.
+			Use args.grid to get reference to igGrid widget.
+			*/
+			exportStarting: null,
+	        /* Callback fired when header cell exporting has end.
+			Function takes arguments sender and args.
+			Use args.headerText to get the igGrid column key of the header cell.
+			Use args.columnKey to get the igGrid column key of the header cell.
+			Use args.columnIndex to get the igGrid column index of the header cell.
+			*/
+			headerCellExported: null,			
 			/* cancel="true" Callback fired when header cell exporting has begin.
 			Function takes arguments sender and args.
 			Use args.headerText to get or set the igGrid column key of the header cell.
@@ -150,13 +176,15 @@
 			Use args.columnIndex to get the igGrid column index of the header cell.
 			*/
 			headerCellExporting: null,
-			/* Callback fired when header cell exporting has end.
+	        /* cancel="true" Callback fired when row exporting has ended.
 			Function takes arguments sender and args.
-			Use args.headerText to get the igGrid column key of the header cell.
-			Use args.columnKey to get the igGrid column key of the header cell.
-			Use args.columnIndex to get the igGrid column index of the header cell.
+			Use args.rowId to get key or index of row.
+			Use args.element to get row TR element.
+			Use args.xlRow to get reference to the worksheet row.
+			Use args.grid to get reference to the igGrid widget.
+			Note: When exporting an igHierarchicalGrid this callback is available only for the root grid rows.
 			*/
-			headerCellExported: null,
+			rowExported: null,
 			/* cancel="true" Callback fired when row exporting has begin.
 			Function takes arguments sender and args.
 			Use args.rowId to get key or index of row.
@@ -166,25 +194,11 @@
 			Note: When exporting an igHierarchicalGrid this callback is available only for the root grid rows.
 			*/
 			rowExporting: null,
-			/* cancel="true" Callback fired when row exporting has ended.
-			Function takes arguments sender and args.
-			Use args.rowId to get key or index of row.
-			Use args.element to get row TR element.
-			Use args.xlRow to get reference to the worksheet row.
-			Use args.grid to get reference to the igGrid widget.
-			Note: When exporting an igHierarchicalGrid this callback is available only for the root grid rows.
+	        /* Callback fired when exporting is successful.
+			Use data to get the reference of saved object.
 			*/
-			rowExported: null,
-			/* cancel="true" Callback fired when summary exporting has begun.
-			Function takes arguments sender and args.
-			Use args.headerText to get the igGrid column header text.
-			Use args.columnKey to get the igGrid column key.
-			Use args.columnIndex to get the igGrid column index.
-			Use args.summary to get a reference to the summary object.
-			Use args.xlRowIndex to get reference to worksheet row index.
-			*/
-			summaryExporting: null,
-			/* Callback fired when cell exporting has end.
+			success: null,
+	        /* Callback fired when cell exporting has end.
 			Function takes arguments sender and args.
 			Use args.headerText to get the igGrid column header text.
 			Use args.columnKey to get the igGrid column key.
@@ -193,21 +207,15 @@
 			Use args.xlRowIndex to get the worksheet row index.
 			*/
 			summaryExported: null,
-			/* cancel="true" Callback fired when export is ending, but the document is not saved.
+			/* cancel="true" Callback fired when summary exporting has begun.
 			Function takes arguments sender and args.
-			Use args.grid to get reference to the igGrid widget.
-			Use args.workbook to get reference to the excel workbook.
-			Use args.worksheet to get reference to the excel worksheet.
+			Use args.headerText to get the igGrid column header text.
+			Use args.columnKey to get the igGrid column key.
+			Use args.columnIndex to get the igGrid column index.
+			Use args.summary to get a reference to the summary object.
+			Use args.xlRowIndex to get reference to worksheet row index.
 			*/
-			exportEnding: null,
-			/* Callback fired when exporting is successful.
-			Use data to get the reference of saved object.
-			*/
-			success: null,
-			/* Callback fired when exporting is failed.
-			Use error to get the reference of error object.
-			*/
-			error: null
+			summaryExporting: null
 		},
 		init: function () {
 			this.settings = $.extend({}, this.settings);
