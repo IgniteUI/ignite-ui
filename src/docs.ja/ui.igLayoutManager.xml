@@ -155,23 +155,27 @@
   </dependencies>
   <options>
     <option name="borderLayout" type="object" defValue="{}">
-      <description>境界線レイアウトのオプション。</description>
-      <codeSamples><![CDATA[
+      <description>Option specifying the width of the left region, either in px or percentages</description>
+      <codeSamples>
+        <![CDATA[
       //Initialize
       $('.selector').igLayoutManager({
-	        layoutMode: "border",
-	        borderLayout: {
-		        leftWidth: "10%",
-		        rightWidth:"20%",
-		        showFooter: true,
-		        showHeader: true,
-		        showLeft: true,
-		        showRight: true
-	        }
+            layoutMode: "border",
+            borderLayout: {
+                leftWidth: "10%",
+                rightWidth:"20%",
+                showFooter: true,
+                showHeader: true,
+                showLeft: true,
+                showRight: true
+            }
       });
-      
-      //Get
+
+      // Get
       var borderLayout = $('.selector').igLayoutManager("option", "borderLayout");
+
+      // Set
+      $('.selector').igLayoutManager("option", "borderLayout", { leftWidth: "20%", rightWidth:"30%", showFooter: false });
       ]]></codeSamples>
       <children>
         <option name="leftWidth" type="string" defValue="20%">
@@ -274,48 +278,52 @@
     </option>
     <option name="gridLayout" type="object" defValue="{}">
       <description>グリッド レイアウト モードのオプション。</description>
-      <codeSamples><![CDATA[
-	  //Initialize
-	  $('.selector').igLayoutManager({
-		layoutMode: "grid",
-		width: "500px",
-		height: "500px",
-		gridLayout: {
-			cols: 3,
-			rows: 3,
-			columnWidth: 200,
-			columnHeight: 200,
-			animationDuration : 500,
-			marginLeft: 10,
-			marginTop : 10,
-			rearrangeItems: true
-		},
-		items: [
-		  {
-			rowSpan: 2,
-			colSpan: 2,
-			colIndex: 0,
-			rowIndex: 0
-		  },
-		  {
-			rowSpan: 1,
-			colSpan: 1,
-			rowIndex: 0,
-			colIndex: 1
-		  },
-		  {
-			rowSpan: 1,
-			colSpan: 1,
-			rowIndex: 0,
-			colIndex: 2
-		  }
-		]
-	  });
+      <codeSamples>
+        <![CDATA[
+	      //Initialize
+	      $('.selector').igLayoutManager({
+		    layoutMode: "grid",
+		    width: "500px",
+		    height: "500px",
+		    gridLayout: {
+			    cols: 3,
+			    rows: 3,
+			    columnWidth: 200,
+			    columnHeight: 200,
+			    animationDuration : 500,
+			    marginLeft: 10,
+			    marginTop : 10,
+			    rearrangeItems: true
+		    },
+		    items: [
+		      {
+			    rowSpan: 2,
+			    colSpan: 2,
+			    colIndex: 0,
+			    rowIndex: 0
+		      },
+		      {
+			    rowSpan: 1,
+			    colSpan: 1,
+			    rowIndex: 0,
+			    colIndex: 1
+		      },
+		      {
+			    rowSpan: 1,
+			    colSpan: 1,
+			    rowIndex: 0,
+			    colIndex: 2
+		      }
+		    ]
+	      });
            
-	  //Get
-	  var gridLayout = $('.selector').igLayoutManager("option", "gridLayout"); 
-           
-       ]]></codeSamples>
+	      //Get
+	      var gridLayout = $('.selector').igLayoutManager("option", "gridLayout"); 
+
+        // Set
+        $('.selector').igLayoutManager('option', 'gridLayout', { columnWidth: 400, columnHeight: 500 });
+       ]]>
+      </codeSamples>
       <children>
         <option name="animationDuration" type="number" defValue="500">
           <description>レイアウト マネージャーのグリッド レイアウトでアニメーションの期間を指定します。</description>
@@ -356,34 +364,42 @@
         </option>
         <option name="columnHeight" type="object" defValue="null">
           <description>高さが px またはパーセンテージの数値または文字列を許可します。</description>
-          <codeSamples><![CDATA[
-      //Initialize
-      $('.selector').igLayoutManager({
-		layoutMode: "grid",
-		gridLayout: {
-		  columnHeight: 200
-		}
-      });
+          <codeSamples>
+            <![CDATA[
+              //Initialize
+              $('.selector').igLayoutManager({
+		            layoutMode: "grid",
+		            gridLayout: {
+		              columnHeight: 200
+		            }
+              });
              
-      //Get
-      var gridLayout = $('.selector').igLayoutManager('option', 'gridLayout');
-      var columnHeight = gridLayout.columnHeight;
+              //Get
+              var gridLayout = $('.selector').igLayoutManager('option', 'gridLayout');
+              var columnHeight = gridLayout.columnHeight;
+      
+              // Set
+              $('.selector').igLayoutManager('option', 'gridLayout', { columnWidth: 400, columnHeight: 500});
           ]]></codeSamples>
         </option>
         <option name="columnWidth" type="object" defValue="null">
           <description>幅が px またはパーセンテージの数値または文字列を許可します。</description>
-          <codeSamples><![CDATA[
-      //Initialize
-      $('.selector').igLayoutManager({
-          layoutMode: "grid",
-          gridLayout: {
-            columnWidth: 200
-          }
-      });
+          <codeSamples>
+        <![CDATA[
+            //Initialize
+            $('.selector').igLayoutManager({
+                layoutMode: "grid",
+                gridLayout: {
+                  columnWidth: 200
+                }
+            });
              
-      //Get
-      var gridLayout = $('.selector').igLayoutManager('option', 'gridLayout');
-      var columnWidth = gridLayout.columnWidth;
+            //Get
+            var gridLayout = $('.selector').igLayoutManager('option', 'gridLayout');
+            var columnWidth = gridLayout.columnWidth;
+      
+            // Set
+            $('.selector').igLayoutManager('option', 'gridLayout', { columnWidth: 400, columnHeight: 500});
           ]]></codeSamples>
         </option>
         <option name="marginLeft" type="number" defValue="0">
@@ -406,18 +422,21 @@
         </option>
         <option name="marginTop" type="number" defValue="0">
           <description>項目の上余白 css プロパティを指定します。</description>
-          <codeSamples><![CDATA[
-      //Initialize
-      $('.selector').igLayoutManager({
-          layoutMode: "grid",
-          gridLayout: {
-            marginTop : 10
-          }
-      });
+          <codeSamples>
+        <![CDATA[
+            //Initialize
+            $('.selector').igLayoutManager({
+                layoutMode: "grid",
+                gridLayout: {
+                  marginTop : 10
+                }
+            });
                 
-      //Get
-      var gridLayout = $('.selector').igLayoutManager('option', 'gridLayout');
-      var marginTop = gridLayout.marginTop;  
+            //Get
+            var gridLayout = $('.selector').igLayoutManager('option', 'gridLayout');
+            var marginTop = gridLayout.marginTop;  
+            // Set
+            $('#.selector').igLayoutManager('option', 'gridLayout', { marginTop: 15 });
           ]]></codeSamples>
         </option>
         <option name="overrideConfigOnSetOption" type="bool" defValue="true">
@@ -475,21 +494,26 @@
       </children>
     </option>
     <option name="height" type="string" defValue="null">
-      <description>レイアウト コンテナーの高さ。</description>
-      <codeSamples><![CDATA[
-      //Initialize
-      $('.selector').igLayoutManager({
-          layoutMode: "border",
-          height : "400px"
-      });
+      <description>Gets/Sets height of the layout container</description>
+      <codeSamples>
+        <![CDATA[
+        //Initialize
+        $('.selector').igLayoutManager({
+            layoutMode: "border",
+            height : "400px"
+        });
       
-      //Get
-      var height = $('.selector').igLayoutManager("option", "height");
+        //Get
+        var height = $('.selector').igLayoutManager("option", "height");
+      
+        // Set
+        $('.selector').igLayoutManager("option", "height", "800px");
       ]]></codeSamples>
     </option>
     <option name="itemCount" type="number" defValue="null">
       <description>描画する項目の数。これは垂直レイアウトおよびフロー レイアウトのみに適用します。</description>
-      <codeSamples><![CDATA[
+      <codeSamples>
+        <![CDATA[
       //Initialize
       $('.selector').igLayoutManager({
           height : "300px",
@@ -499,6 +523,8 @@
       
       //Get
       var itemCount = $('.selector').igLayoutManager('option', 'itemCount');
+      // Set
+      $('.selector').igLayoutManager('option', 'itemCount', 2);
        ]]></codeSamples>
     </option>
     <option name="items" type="array" elementType="object" defValue="[]">
@@ -672,7 +698,10 @@
           ]]></codeSamples>
         </option>
         <option name="width" type="string" defValue="null">
-          <description>特定の項目の幅 (px またはパーセンテージ)。</description>
+          <description>
+            Gets/Sets individual item width, either in px or percentage
+            string The default width can be set in pixels (px), %, em and other units.
+          </description>
           <codeSamples><![CDATA[
       //Initialize
       $('.selector').igLayoutManager({
@@ -730,8 +759,9 @@
       ]]></codeSamples>
     </option>
     <option name="width" type="string" defValue="null">
-      <description>レイアウト コンテナーの幅。</description>
-      <codeSamples><![CDATA[ 
+      <description>Gets/Sets width of the layout container</description>
+      <codeSamples>
+        <![CDATA[ 
       //Initialize
       $('.selector').igLayoutManager({
           layoutMode: "border",
@@ -740,6 +770,8 @@
       
       //Get
       var width = $('.selector').igLayoutManager("option", "width");
+      // Set
+      $('.selector').igLayoutManager("option", "width", "200px");
       ]]></codeSamples>
     </option>
   </options>
