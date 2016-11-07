@@ -76,7 +76,7 @@
 				for (i = 0; i < ds.length; i++) {
 					cellData = ko.isObservable(ds[ i ][ pk ]) ? ds[ i ][ pk ]() : ds[ i ][ pk ];
 					if (String(cellData) === String(rowId)) {
-						if (ko.isObservable(ds[ i ][ colId ])) {
+						if (ko.isWriteableObservable(ds[ i ][ colId ])) {
 							ds[ i ][ colId ](val);
 						} else {
 							ds[ i ][ colId ] = val;
@@ -85,7 +85,11 @@
 					}
 				}
 			} else {
-				ds[ rowId ][ colId ](val);
+				if (ko.isWriteableObservable(ds[ rowId ][ colId ])) {
+					ds[ rowId ][ colId ](val);
+				} else{
+					ds[ rowId ][ colId ] = val;
+				}
 			}
 		},
 		deleteRow: function (rowId, autoCommit) {
@@ -181,7 +185,7 @@
 					if (String(cellData) === String(rowId)) {
 						for (prop in rowObject) {
 							if (rowObject.hasOwnProperty(prop)) {
-								if (ko.isObservable(ds[ i ][ prop ])) {
+								if (ko.isWriteableObservable(ds[ i ][ prop ])) {
 									ds[ i ][ prop ](rowObject[ prop ]);
 								} else {
 									ds[ i ][ prop ] = rowObject[ prop ];
@@ -194,7 +198,7 @@
 			} else {
 				for (prop in rowObject) {
 					if (rowObject.hasOwnProperty(prop)) {
-						if (ko.isObservable(ds[ rowId ][ prop ])) {
+						if (ko.isWriteableObservable(ds[ rowId ][ prop ])) {
 							ds[ rowId ][ prop ](rowObject[ prop ]);
 						} else {
 							ds[ rowId ][ prop ] = rowObject[ prop ];

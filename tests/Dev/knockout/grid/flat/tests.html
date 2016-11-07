@@ -115,6 +115,18 @@
 				}
 			}
 
+			function Item4(id, name, age, title, birthDate) {
+				return {
+					id: ko.observable(id),
+					name: ko.observable(name),
+					age: ko.computed(function () {
+						return Math.floor(Math.random() * 100) + 1;
+					}),
+					title: ko.observable(title),
+					birthDate: ko.observable(birthDate)
+				};
+			};
+
 			function ViewModel() {
 				// default view model
 				this.data = ko.observableArray([
@@ -129,6 +141,13 @@
 					new Item3(1, "One Name", new Date(1983, 6, 24)),
 					new Item3(2, "Two Name", new Date(1982, 4, 14)),
 					new Item3(3, "Three Name", new Date(1987, 10, 2))
+				]);
+
+				this.dataWithComputedObservabe = ko.observableArray([
+				new Item4(1, "One description", 5, "Title 1", new Date(1983, 6, 24)),
+				new Item4(2, "Two description", 6, "Title 2", new Date(1986, 2, 25)),
+				new Item4(3, "Three description", 7, "Title 3", new Date(1987, 1, 2)),
+				new Item4(4, "Three description", 3, "Title 4", new Date(1987, 3, 2))
 				]);
 
 				var first = this.data()[0];
@@ -889,6 +908,36 @@
 					strictEqual(cell.text(), jQuery.ig.formatter(m()[i].Age(), "date"), "The third column's rendered value is correct.");
 				}
 			});
+
+			//Bug #224245
+			test("Test KO integration with read-only computed observabe support", function () {
+				var m = model.dataWithComputedObservabe, errorCount = 0, cell, cell2;
+				resetGrid({
+					primaryKey: "id",
+					dataSource: "model.dataWithComputedObservabe",
+					columns: [
+						{ headerText: "id", key: "id", dataType: "number" },
+						{ headerText: "name", key: "name", dataType: "string" },
+						{ headerText: "age", key: "age", dataType: "number" },
+						{ headerText: "title", key: "title", dataType: "string" },
+						{ headerText: "birthDate", key: "birthDate", dataType: "date" }
+					],
+					features: [{ name: "Updating"}]
+				});
+
+				//update a row
+				try {
+					grid.igGridUpdating("updateRow", 1, { id: 100, name: "CustomName", age: 222, title: "Title" });
+				} catch (e) {
+					errorCount++;
+				}
+
+				equal(errorCount, 0, "There should be no errors on the page.");
+				cell = grid.igGrid("cellById", 100, "age");
+				cell2 = grid.igGrid("cellById", 100, "name");
+				equal(cell2.text(), "CustomName", "Value should be updated.");
+				equal(cell.text(), "222", "Value should be updated.");
+			})
 		});
 
 		function clickElement(element, ctrl, shift) {
