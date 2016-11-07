@@ -311,7 +311,7 @@
 		selectRowById: function (id) {
 			/* selects a row by row id
 			```
-				$(".selector").igGridSelection("selectRow", "AG6756GT");
+				$(".selector").igTreeGridSelection("selectRow", "AG6756GT");
 			```
 				paramType="number|string" Row Id
 			*/
