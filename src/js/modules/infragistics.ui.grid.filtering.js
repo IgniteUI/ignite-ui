@@ -1488,7 +1488,7 @@
 			/* Event fired after the filtering has been executed and results are rendered.
 			Function takes arguments evt and ui.
 			Use ui.owner to get reference to GridFiltering.
-			Use ui.owner.grid to get reference to igGrid.
+			Use ui.owner.grid to get reference to the grid.
 			Use ui.columnIndex to get column index. Applicable only when filtering mode is "simple".
 			Use ui.columnKey to get column key.Applicable only when filtering mode is "simple".
 			Use ui.expressions to get filtered expressions.
