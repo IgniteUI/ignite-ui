@@ -334,9 +334,10 @@
 						width: "100%"
 					});
 					if (this.grid.scrollContainer().data("igScroll") !== undefined) {
-						this._igScrollRenderedHandler();
+						this._onIgScrollRendered();
 					} else {
-						this.grid.scrollContainer().on("igscrollrendered", $.proxy(this._igScrollRenderedHandler, this));
+						this._onIgScrollRenderedHandler = $.proxy(this._onIgScrollRendered, this);
+						this.grid.scrollContainer().on("igscrollrendered", this._onIgScrollRenderedHandler);
 					}
 				}
 			}
@@ -345,7 +346,7 @@
 				this._hideLoading();
 			}
 		},
-		_igScrollRenderedHandler: function () {
+		_onIgScrollRendered: function () {
 			var loadMoreButton = $(".ui-iggrid-loadmorebutton", this.grid.scrollContainer());
 
 			/* Link the button so in cases when the igScroll uses the transformation it will be position correctly when scrolled */
@@ -457,6 +458,8 @@
 			this.grid.element.unbind("iggridsortinginternalcolumnsorting", this._columnSortingHandler);
 			this.grid.element.unbind("iggriduisoftdirty iggriduidirty", this._syncCurrentChunkIndexHandler);
 			this.grid.scrollContainer().unbind("scroll", this._verticalScrollHandler);
+			this.grid.scrollContainer().unbind("igscrollscrolling", this._verticalScrollHandler);
+			this.grid.scrollContainer().unbind("igscrollrendered", this._onIgScrollRenderedHandler);
 			$.Widget.prototype.destroy.call(this);
 			return this;
 		},
