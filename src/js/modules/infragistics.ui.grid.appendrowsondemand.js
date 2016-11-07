@@ -313,6 +313,7 @@
 			if (this.options.loadTrigger === "auto") {
 				this.grid.scrollContainer().unbind("scroll", this._verticalScrollHandler);
 				this.grid.scrollContainer().bind("scroll", this._verticalScrollHandler);
+				this.grid.scrollContainer().bind("igscrollscrolling", this._verticalScrollHandler);
 				if (this._initialProbeForChunkIndex || (this.options.type === "local")) {
 					this._probeForNextChunk();
 				}
@@ -332,12 +333,31 @@
 						click: $.proxy(this._nextChunk, this),
 						width: "100%"
 					});
+					if (this.grid.scrollContainer().data("igScroll") !== undefined) {
+						this._igScrollRenderedHandler();
+					} else {
+						this.grid.scrollContainer().on("igscrollrendered", $.proxy(this._igScrollRenderedHandler, this));
+					}
 				}
 			}
 
 			if (this._loadingIndicator) {
 				this._hideLoading();
 			}
+		},
+		_igScrollRenderedHandler: function () {
+			var loadMoreButton = $(".ui-iggrid-loadmorebutton", this.grid.scrollContainer());
+
+			/* Link the button so in cases when the igScroll uses the transformation it will be position correctly when scrolled */
+			this.grid.scrollContainer().igScroll("option", "syncedElemsV", [ loadMoreButton ]);
+			this._igScrollUpdateHeightWithButton();
+		},
+		_igScrollUpdateHeightWithButton: function () {
+			var loadMoreButton = $(".ui-iggrid-loadmorebutton", this.grid.scrollContainer()),
+				scrollHeight = this.grid.element.outerHeight() + loadMoreButton.outerHeight();
+
+			this.grid.scrollContainer().igScroll("option", "scrollHeight", scrollHeight);
+			this.grid.scrollContainer().igScroll("refresh");
 		},
 		_checkNotSupportedScenarios: function () {
 			/* Throw an exception for unsupported integration scenarios */
@@ -504,6 +524,15 @@
 				}
 			}
 
+			/* Update igScroll just the scrollbars or the scroll height with the button if loadTrigger is "button"*/
+			if (this.grid.scrollContainer().data("igScroll") !== undefined) {
+				if (this.options.loadTrigger === "auto") {
+					this.grid.scrollContainer().igScroll("refresh");
+				} else {
+					this._igScrollUpdateHeightWithButton();
+				}
+			}
+
 			this._hideLoading();
 			if (success === false) {
 				/* check if there is an event requestError defined */
@@ -534,8 +563,14 @@
 			if (this.options.loadTrigger !== "auto") {
 				return;
 			}
-			var delta = (this.grid.scrollContainer().scrollTop() +
-				this.grid.scrollContainer().height()) / $(this.grid.element).height();
+			var delta, scrollTop;
+			/* Get the scroll position through the igScroll if present since on mobile it uses transformations and scrollTop is 0 always */
+			if (this.grid.scrollContainer().data("igScroll") !== undefined) {
+				scrollTop = this.grid.scrollContainer().igScroll("option", "scrollTop");
+			} else {
+				scrollTop = this.grid.scrollContainer().scrollTop();
+			}
+			delta = (scrollTop + this.grid.scrollContainer().height()) / $(this.grid.element).height();
 			if ((delta >= 1) && !this._requestPending) {
 				this._nextChunk();
 			} else {
