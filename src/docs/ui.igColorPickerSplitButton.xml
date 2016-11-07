@@ -75,73 +75,28 @@
   </dependencies>
   <options>
     <option name="defaultColor" type="string" defValue="#000">
-      <description>Default color.</description>
+      <description>Gets/sets the button default color value.</description>
       <codeSamples><![CDATA[
-	  //Initialize
-		$(".selector").igColorPickerSplitButton({
-			defaultColor: #000
-		});
-		
-      //Get 
-      var defaultColor = $(".selector").igColorPickerSplitButton("option", "defaultColor");  
- 
-      //Set 
-      $(".selector").igColorPickerSplitButton("option", "defaultColor", "#000");
+    Moved to GitHUb
 	  ]]></codeSamples>
     </option>
     <option name="defaultItemName" type="string" defValue="button1" inherited="true">
       <description>Default button item.</description>
-      <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igColorPickerSplitButton({
-            defaultItemName: "SplitButton"
-        });
- 
-        // Get
-        var defaultItemName = $(".selector").igColorPickerSplitButton("option", "defaultItemName");
- 
-        // Set
-        $(".selector").igColorPickerSplitButton("option", "defaultItemName", "SplitButton");
+      <codeSamples>
+        <![CDATA[ 
+  Moved to GitHUb
    ]]></codeSamples>
     </option>
     <option name="hasDefaultIcon" type="bool" defValue="true">
-      <description>With or withour icon.</description>
+      <description>If this option is set to true, the igColorPickerSplitButton will be rendered with an icon.</description>
       <codeSamples><![CDATA[ 
-       //Initialize
-        $(".selector").igColorPickerSplitButton({
-            hasDefaultIcon: false
-        });
- 
-        // Get
-        var hasDefaultIcon = $(".selector").igColorPickerSplitButton("option", "hasDefaultIcon");
- 
-        // Set
-        $(".selector").igColorPickerSplitButton("option", "hasDefaultIcon", false);
+      Moved to GitHub
       ]]></codeSamples>
     </option>
     <option name="items" type="array" elementType="object" defValue="[]">
       <description>Button items.</description>
       <codeSamples><![CDATA[
-      //Initialize
-      $(".selector").igColorPickerSplitButton({
-          items: [{
-              name: "textColor",
-	            label: "Font Color",
-	            iconClass: "ui-igbutton-forecolor"
-          }]
-      });
-		
-      //Get 
-      var items = $(".selector").igColorPickerSplitButton("option", "items");  
- 
-      //Set 
-	    var items = [{
-          name: "textColor",
-          label: "Font Color",
-          iconClass: "ui-igbutton-forecolor"
-      }];
-      
-      $(".selector").igColorPickerSplitButton("option", "items", items);
+      Moved to GitHub
 	  ]]></codeSamples>
       <children>
         <option name="iconClass" type="string" defValue="ui-icon-gear" inherited="true">
@@ -281,7 +236,7 @@
     <method name="collapse">
       <description>Collapse the widget.</description>
       <codeSamples><![CDATA[ 
-      $(".selector").igColorPickerSplitButton("collapse");
+      Moved to GitHub
       ]]></codeSamples>
       <param name="e" type="object" optional="false">
       </param>
@@ -289,13 +244,13 @@
     <method name="destroy">
       <description>Destroys the widget.</description>
       <codeSamples><![CDATA[
-		  $(".selector").igColorPickerSplitButton("destroy");
+		  Moved to GitHub
 	  ]]></codeSamples>
     </method>
     <method name="expand">
       <description>Expands the widget.</description>
       <codeSamples><![CDATA[ 
-      $(".selector").igColorPickerSplitButton("expand");
+      Moved to GitHub
       ]]></codeSamples>
       <param name="e" type="object" optional="false">
       </param>
@@ -303,9 +258,9 @@
     <method name="setColor">
       <description>Sets the color of the split button.</description>
       <codeSamples><![CDATA[
-		  $(".selector").igColorPickerSplitButton("setColor", "red");
+		  Moved to GitHub
 	  ]]></codeSamples>
-      <param name="color" type="object" optional="false">The HEX value of the color to be setted.</param>
+      <param name="color" type="object" optional="false">The color value to be set.</param>
     </method>
     <method name="switchToButton" inherited="true">
       <description>Switch to given button.</description>

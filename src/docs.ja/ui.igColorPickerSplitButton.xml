@@ -75,18 +75,15 @@
   </dependencies>
   <options>
     <option name="defaultColor" type="string" defValue="#000">
-      <description>デフォルト色。</description>
-      <codeSamples><![CDATA[
-	  //Initialize
-		$(".selector").igColorPickerSplitButton({
-			defaultColor: #000
-		});
-		
-      //Get 
-      var defaultColor = $(".selector").igColorPickerSplitButton("option", "defaultColor");  
- 
-      //Set 
-      $(".selector").igColorPickerSplitButton("option", "defaultColor", "#000");
+      <description>Gets/sets the button default color value.</description>
+      <codeSamples>
+        <![CDATA[
+            // Initialize
+            $(".selector").igColorPickerSplitButton({
+                hasDefaultIcon: false;
+            });
+            // Get
+            var defaultIcon = $(".selector").igColorPickerSplitButton("option", "hasDefaultIcon");
 	  ]]></codeSamples>
     </option>
     <option name="defaultItemName" type="string" defValue="button1" inherited="true">
@@ -106,19 +103,15 @@
     ]]></codeSamples>
     </option>
     <option name="hasDefaultIcon" type="bool" defValue="true">
-      <description>アイコンがあるかどうか。</description>
+      <description>If this option is set to true, the igColorPickerSplitButton will be rendered with an icon.</description>
       <codeSamples>
         <![CDATA[ 
-       //Initialize
-        $(".selector").igColorPickerSplitButton({
-            hasDefaultIcon: false
-        });
- 
-        // Get
-        var hasDefaultIcon = $(".selector").igColorPickerSplitButton("option", "hasDefaultIcon");
- 
-        // Set
-        $(".selector").igColorPickerSplitButton("option", "hasDefaultIcon", false);
+            // Initialize
+            $(".selector").igColorPickerSplitButton({
+                hasDefaultIcon: false;
+            });
+            // Get
+            var defaultIcon = $(".selector").igColorPickerSplitButton("option", "hasDefaultIcon");
       ]]></codeSamples>
     </option>
     <option name="items" type="array" elementType="object" defValue="[]">
@@ -135,15 +128,6 @@
 		
       //Get 
       var items = $(".selector").igColorPickerSplitButton("option", "items");  
- 
-      //Set 
-	    var items = [{
-				name: "textColor",
-				label: "Font Color",
-				iconClass: "ui-igbutton-forecolor"
-			}];
-      
-      $(".selector").igColorPickerSplitButton("option", "items", items);
 	  ]]></codeSamples>
       <children>
         <option name="iconClass" type="string" defValue="ui-icon-gear" inherited="true">
@@ -305,11 +289,12 @@
       </param>
     </method>
     <method name="setColor">
-      <description>分割ボタンの色を設定します。</description>
-      <codeSamples><![CDATA[
-		$(".selector").igColorPickerSplitButton("setColor", "red");
+      <description>Sets the color of the split button</description>
+      <codeSamples>
+        <![CDATA[
+		$(".selector").igColorPickerSplitButton("setColor", "#f12cf0);
 	  ]]></codeSamples>
-      <param name="color" type="object" optional="false">設定する色の HEX 値。</param>
+      <param name="color" type="string" optional="false">The color value to be set.</param>
     </method>
     <method name="switchToButton" inherited="true">
       <description>指定したボタンに切り替えます。</description>
