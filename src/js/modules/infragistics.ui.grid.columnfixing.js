@@ -1193,8 +1193,7 @@
 			if (grid._fixedColumns.length === 0 &&
 				(!this._getDataSkippedColumnsLength(true) || fDir === "right")) {
 				this._removeFixedContainer();
-			}
-			if (this.options.syncRowHeights) {
+			} else if (this.options.syncRowHeights) {
 				/* M.H. 13 Dec 2013 Fix for bug #159796: Fixing the first column causes misalignment between rows in fixed/unfixed area(in the new theme) */
 				this.checkAndSyncHeights();
 			}
