@@ -3510,6 +3510,92 @@
 				}, 200)
 
 			});
+
+			//bug 228175
+			test("Test if grid API methods work when cells have additional values in the aria-describedBy attribute.", function () {
+				//cellAt, cellById, getCellText
+				stop();
+				grid = $("<table></table>").attr("id", "grid-bug-228175").appendTo($("#testbed"));
+
+				$("#grid-bug-228175").igGrid({
+					height: 200,
+					width: "100%",
+					dataSource: namedDataMch,
+					primaryKey: "ProductID",
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "25%" },
+						{ headerText: "Units In Stock", key: "UnitsInStock", dataType: "number", width: "25%" },
+						{ headerText: "Product Description", key: "ProductDescription", dataType: "string", width: "25%" },
+						{ headerText: "Unit Price", key: "UnitPrice", dataType: "string", width: "25%" }
+					],
+					rendered: function (e, ui) {
+						var row = $("#grid-bug-228175").find("tbody > tr:first");
+						var td = row.find("td:last");
+						//modify aria-describeBy
+						var desc = td.attr("aria-describedBy");
+						td.attr("aria-describedBy", desc + " customDesc");
+					}
+				});
+
+				setTimeout(function () {
+					start();
+					var grid = $("#grid-bug-228175").data("igGrid");
+					var cell = grid.cellById(1, "UnitPrice");
+					equal(cell.length, 1, "A single cell should be returned.");
+					equal(cell.attr("aria-describedBy"), "grid-bug-228175_UnitPrice customDesc", "Check if aria-describedBy is correct");
+
+					cell = $(grid.cellAt(3, 0));
+					equal(cell.length, 1, "A single cell should be returned.");
+					equal(cell.attr("aria-describedBy"), "grid-bug-228175_UnitPrice customDesc", "Check if aria-describedBy is correct");
+
+					var celltext = grid.getCellText(1, "UnitPrice");
+					equal(celltext, cell.text());
+				}, 300);
+			});
+
+			test("Test if cellClick event returns correct args if the clicked cell has additional values in the aria-describedBy attribute.", function () {
+				stop();
+				grid = $("<table></table>").attr("id", "grid-bug-228175-2").appendTo($("#testbed"));
+
+				$("#grid-bug-228175-2").igGrid({
+					height: 200,
+					width: "100%",
+					dataSource: namedDataMch,
+					primaryKey: "ProductID",
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "25%" },
+						{ headerText: "Units In Stock", key: "UnitsInStock", dataType: "number", width: "25%" },
+						{ headerText: "Product Description", key: "ProductDescription", dataType: "string", width: "25%" },
+						{ headerText: "Unit Price", key: "UnitPrice", dataType: "string", width: "25%" }
+					],
+					rendered: function (e, ui) {
+						var row = $("#grid-bug-228175-2").find("tbody > tr:first");
+						var td = row.find("td:last");
+						//modify aria-describeBy
+						var desc = td.attr("aria-describedBy");
+						td.attr("aria-describedBy", desc + " customDesc");
+					}
+				});
+
+				setTimeout(function () {
+					var evtTriggered = false, colKey;
+					$(document).delegate("#grid-bug-228175-2", "iggridcellclick", function (evt, ui) {
+						evtTriggered = true;
+						colKey = ui.colKey;
+					});
+					var row = $("#grid-bug-228175-2").find("tbody > tr:first");
+					var td = row.find("td:last");
+					td.trigger("click");
+
+					setTimeout(function () {
+						start();
+						ok(evtTriggered, "Event should trigger.");
+						equal(colKey, "UnitPrice", "ColKey should be correct.");
+					}, 200);
+				}, 300);
+			});
 		});
 	</script>
 	<script type="text/javascript" src="../../testswarm/inject.js"></script>

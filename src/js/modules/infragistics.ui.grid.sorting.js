@@ -2079,8 +2079,7 @@
 				}
 			if ($tbody) {
 				col = isMrl ?
-					$tbody.find(">tr:not([data-grouprow])>td[aria-describedby='" +
-					this.grid.id() + "_" + columnKey + "']") :
+					this.grid._getCellsByColKey($tbody.find(">tr:not([data-grouprow])"), columnKey) :
 					$tbody.find(">tr:not([data-grouprow])>td:nth-child(" + indexResolved + ")");
 			}
 			/* M.H. 2 April 2012 Fix for bug #106392
@@ -2238,7 +2237,7 @@
 				$tbl = this.grid.isFixedColumn(key) ?
 							$("#" + this.grid.id() + "_fixed") :
 							this.grid.element;
-				$cells = $tbl.find(">tbody>tr>td[aria-describedby='" + hk + "']");
+				$cells = this.grid._getCellsByColKey($tbl, key);
 			}
 			this._clearSotrStateForCells($th, $cells, csInd);
 			if (clearColumnSetting) {

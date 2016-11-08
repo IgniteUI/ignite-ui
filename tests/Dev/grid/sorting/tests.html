@@ -1307,6 +1307,53 @@
 
 				}, 200);
 			});
+		test("Check if unsorting removes styles from related cells is cells have additional values in the aria-described by attr.", function () {
+			stop();
+			var table = $(document.body).append("<table id='grid_unsort_AriaDescBy'></table>");
+			$("#grid_unsort_AriaDescBy").igGrid({
+				autoGenerateColumns: false,
+				width: "100%",
+				columns: [
+					{ headerText: "Employee ID", key: "EmployeeID", dataType: "number", width: "15%" },
+					{ headerText: "First Name", key: "FirstName", dataType: "string", width: "20%" },
+					{ headerText: "Last Name", key: "LastName", dataType: "string", width: "20%" },
+					{ headerText: "Birth Date", key: "BirthDate", dataType: "date", width: "15%" },
+					{ headerText: "City", key: "City", dataType: "string", width: "15%" },
+					{ headerText: "Postal Code", key: "PostalCode", dataType: "string", width: "15%" }
+				],
+				dataSource: northwind,
+				responseDataKey: "results",
+				features: [
+					{
+						name: "Sorting",
+						type: "local"
+					}
+				],
+				rendered: function () {
+					var row = $("#grid_unsort_AriaDescBy").find("tbody > tr");
+					var tds = row.find("td:last");
+					tds.each(function () {
+						var td = $(this);
+						//modify aria-describeBy
+						var desc = td.attr("aria-describedBy");
+						td.attr("aria-describedBy", desc + " customDesc");
+					});
+				}
+			});
+			setTimeout(function () {
+				start();
+				//sort
+				$("#grid_unsort_AriaDescBy_PostalCode").click();
+				//unsort
+				$("#grid_unsort_AriaDescBy").igGridSorting("unsortColumn", "PostalCode");
+
+				var row = $("#grid_unsort_AriaDescBy").find("tbody > tr");
+				var tds = row.find("td:last");
+				tds.each(function () {
+					ok(!$(this).hasClass("ui-iggrid-colasc"), "Cells should not have sorting style applied.");
+				});
+			}, 300);
+		});
 
 			//bug #227092 - Custom dialog calls should be usable for closing the dialog
 			asyncTest("Test if a custom sorting dialog can be closed with the X button", 1, function () {

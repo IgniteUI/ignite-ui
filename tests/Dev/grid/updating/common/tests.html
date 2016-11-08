@@ -1059,7 +1059,7 @@
 					autoGenerateColumns: false,
 					width: "600px",
 					height: "500px",
-					columns: [
+					columns: [ 
 						{ headerText: "Employee ID", key: "EmployeeID", dataType: "string", hidden: true },
 						{ headerText: "First Name", key: "FirstName", dataType: "string" },
 						{ headerText: "Last Name", key: "LastName", dataType: "string" },
@@ -1102,8 +1102,8 @@
 										nullable: false,
 										maxValue: new Date("December 31, 2035 00:00:00"),
 										datepickerOptions: {
-											minDate : new Date("June 24, 1999 00:00:00"),
-											maxDate : new Date("December 31, 2035 00:00:00")
+											minDate : new Date("June 24, 1999 00:00:00"), 
+											maxDate : new Date("December 31, 2035 00:00:00") 
 										}
 									}
 								}
@@ -1266,6 +1266,55 @@
 				grid.igGridUpdating("startEdit", 2, "col3");
 				grid.igGridUpdating("editorForKey", "col3").igTextEditor("value", "xx");
 				emulateTab(false, false, grid.igGridUpdating("editorForKey", "col3").find("input"));
+			});
+
+			//bug 228175
+			test("Test if updating a row where the cells have additional aria-describedBy attribute values is reflected in the DOM.", function () {
+				var grid = $("<table></table>").attr("id", "grid_228175").appendTo(document.body),
+					data = [], i;
+				for (var i = 0; i < 10; i++) {
+					data.push({ "id": i, "col1": i, "col2": new Date().setDate(new Date().getDate() + i), "col3": "test" + i });
+				}
+				var cols = [
+						{ key: "id", headerText: "id", dataType: "number", width: "100px" },
+						{ key: "col1", headerText: "col1", dataType: "number", width: "100px" },
+						{ key: "col3", headerText: "col3", dataType: "string", width: "200px" }
+				];
+				grid.igGrid({
+					autoGenerateColumns: false,
+					autoCommit: true,
+					primaryKey: "id",
+					columns: cols,
+					dataSource: data,
+					rendered: function (e, ui) {
+						var row = $("#grid_228175").find("tbody > tr");
+						var tds = row.find("td");
+						tds.each(function () {
+							var td = $(this);
+							var desc = td.attr("aria-describedBy");
+							//modify aria-describeBy
+							td.attr("aria-describedBy", desc + " customDesc");
+						});
+					},
+					features: [
+						{
+							name: "Updating"
+						}
+					]
+				});
+
+				stop();
+
+				setTimeout(function () {
+					start();
+					var newDataRow = { "id": 100, "col1": 100, "col3": "test" + 100 };
+					grid.igGridUpdating("updateRow", 1, newDataRow);
+
+					//check if cell text is updated 
+					for (var i = 0; i < cols.length; i++) {
+						equal(grid.igGrid("getCellText", 100, cols[i].key), newDataRow[cols[i].key], "Cell text should reflect the updated record value.");
+					}
+				}, 300);
 			});
 
 			function emulateTab(ctrl, shift, element) {

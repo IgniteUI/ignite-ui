@@ -2278,7 +2278,7 @@
 				/* M.H. 14 May 2014 Fix for bug #171207: igHierarchicalGrid when grouped by column,
 				ui.colKey retutns the next columKey insted of the correct one */
 				/* dataColIndex = colIndex - row.children("td.ui-iggrid-expandcolumn,th,td[data-skip]").length, */
-				grid = this;
+				grid = this, i ;
 			/* M.H. 14 May 2014 Fix for bug #171207: igHierarchicalGrid when grouped by column, ui.colKey retutns the next columKey insted of the correct one
 			we should not stop propagation for the click event because of the rowEdit template in updating (which is bound to this click event)
 			So in hierarchical grid we check whether the closest(to the clicked cell) grid has id equal to the grid.id()
@@ -2299,10 +2299,19 @@
 				$td = $(event.target).closest("td");
 			}
 			describedBy = $td.attr("aria-describedBy");
-			if (describedBy) {
-				colKey = describedBy.slice(describedBy.indexOf(this.id() + "_") + this.id().length + 1);
-			} else {
-				//if td does not have aria-describedBy, then return.
+			if (describedBy === null || describedBy === undefined) {
+			//if td does not have aria-describedBy, then return.
+				return;
+			}
+			describedBy = describedBy.split(" ");
+			for (i = 0; i < describedBy.length; i++) {
+				if (describedBy[ i ].startsWith(this.id() + "_")) {
+					colKey = describedBy[ i ].slice(describedBy[ i ].indexOf(this.id() + "_") +
+					this.id().length + 1);
+				}
+			}
+			if (colKey === null || colKey === undefined) {
+				//if colKey was not found return
 				return;
 			}
 			if (this._isMultiRowGrid()) {
@@ -3693,8 +3702,7 @@
 			if (this._isMultiRowGrid()) {
 				colKey = this._rlm[ y % this._recordVerticalSize() ][ x ];
 				recDataIndex = parseInt(y / this._recordVerticalSize(), 10);
-				return this._getRowsByRecordIndex(recDataIndex)
-					.find("td[aria-describedby ='" + this.id() + "_" + colKey + "']")[ 0 ];
+				return this._getCellsByColKey(this._getRowsByRecordIndex(recDataIndex), colKey)[ 0 ];
 			}
 
 			/* A.T. 21 Jan 2011 - We must account for all THEAD and TFOOT
@@ -3737,7 +3745,24 @@
 					.children("[data-id='" + rowId + "']");
 			}
 
-			return rows.children("td[aria-describedby = '" + this.id() + "_" + columnKey + "']");
+			return this._getCellsByColKey(rows, columnKey);
+		},
+		_getCellsByColKey: function (container, colKey) {
+			var cells = container.find("td"), cell, self = this;
+			cell = cells.filter(function () {
+				var describedBy = $(this).attr("aria-describedby"), i;
+				if (describedBy === null || describedBy === undefined) {
+					return false;
+				}
+				describedBy = describedBy.split(" ");
+				for (i = 0; i < describedBy.length; i++) {
+					if (describedBy[ i ] === self.id() + "_" + colKey) {
+						return true;
+					}
+				}
+				return false;
+			});
+			return cell;
 		},
 		/* Returns fixed table */
 		fixedTable: function () {
@@ -4161,11 +4186,9 @@
 
 				if (this.options.primaryKey !== null) {
 					// find the TR using a selector
-					return this.element.find("tr[data-id='" + rowId +
-						"']>td[aria-describedBy='" + this.id() + "_" + colKey + "']").text();
+					return this._getCellsByColKey(this.element.find("tr[data-id='" + rowId + "']"), colKey).text();
 			} else {
-					return this._getRowsByRecordIndex(rowId)
-						.find("td[aria-describedBy='" + this.id() + "_" + colKey + "']").text();
+					return this._getCellsByColKey(this._getRowsByRecordIndex(rowId), colKey).text();
 				}
 
 			} else {
@@ -4414,17 +4437,16 @@
 		},
 		/* if rowId is not null, then it is a request to fix css (update/add/delete row) */
 		_renderRow: function (rec, tr) {
-			var i, tds, td, cols, col, cs, cl, content,
+			var i, td, cols, col, cs, cl, content,
 				cv = this._isColumnVirtualizationEnabled();
 			tr = $(tr);
 			/* data cells */
-			tds = tr.children("td:not([data-skip='true'],[data-parent])");
 			cols = this._visibleColumns();
 			cs = this._startColIndex || 0;
 			cl = cv ? this._virtualColumnCount + cs : cols.length;
 			for (i = cs; i < cl; i++) {
 				col = cols[ i ];
-				td = tds.filter("[aria-describedby='" + this.id() + "_" + col.key + "']");
+				td = this._getCellsByColKey(tr, col.key);
 				/* K.D. Bug #102873 Rendering branch is done here */
 				if (col.template && col.template.length) {
 					content = this._renderTemplatedCell(rec, col);
@@ -7723,14 +7745,16 @@
 			var paddingValue,
 				lastCells = table.find(" > " + tableGroup + " > tr > " + rowElement + ":last-child"),
 				currIncrement = parseInt(lastCells.first().attr("data-vscr-padding-icrement"), 10),
-				selector = "", i = 0;
+				i = 0, cell;
 			if (this._isMultiRowGrid()) {
+				lastCells = [];
 				for ( i = 0; i < this._rlm.length; i++) {
-					selector += "td[aria-describedBy ='" + this.id() + "_" +
-						this._rlm[ i ][ this._maxCols - 1 ] + "'] , ";
+					cell = this._getCellsByColKey(table, this._rlm[ i ][ this._maxCols - 1 ]);
+					if (cell.length > 0) {
+						lastCells = lastCells.concat(cell.toArray());
+					}
 				}
-				selector = selector.slice(0, selector.lastIndexOf(", "));
-				lastCells = table.find(selector);
+				lastCells = $(lastCells);
 				currIncrement = parseInt(lastCells.first().attr("data-vscr-padding-icrement"), 10);
 			}
 
