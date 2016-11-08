@@ -79,41 +79,35 @@
   <options>
     <option name="defaultItemName" type="string" defValue="button1">
       <description>デフォルトのボタン項目。</description>
-      <codeSamples><![CDATA[
-			  //Initialize
-        $(".selector").igSplitButton({
-            defaultItemName: "SplitButton"
-        });
-            
-        // Get
-        var defaultItemName = $(".selector").igSplitButton("option", "defaultItemName");
-            
-        // Set
-        $(".selector").igSplitButton("option", "defaultItemName", "SplitButton");
+      <codeSamples>
+        <![CDATA[
+            // Initialize
+            $(".selector").igColorPickerSplitButton({
+                defaultItemName: "SplitButton",
+            });
+            // Get
+            var defaultItemName = $(".selector").igSplitButton("option", "defaultItemName");
+                
+            // Set
+            $(".selector").igSplitButton("option", "defaultItemName", "SplitButton");
+            ```
+            */
 	  ]]></codeSamples>
     </option>
     <option name="items" type="array" elementType="object" defValue="[]">
       <description>ボタン項目。</description>
-      <codeSamples><![CDATA[
-			  //Initialize
-        $(".selector").igSplitButton({
-            items: [{
-                name: "circle",
-                label: "circle",
-                iconClass: "button-circle"
-            }]
-        });
-            
-        // Get
-        var items = $(".selector").igSplitButton("option", "items");
-            
-        // Set
-			  var items = [{
-					name: "circle",
-					label: "circle",
-					iconClass: "button-circle"
-				}];
-        $(".selector").igSplitButton("option", "items", items);
+      <codeSamples>
+        <![CDATA[
+            // Initialize
+            $(".selector").igSplitButton({
+                items: [{
+                    name: "textColor",
+                    label: "Font Color",
+                    iconClass: "ui-igbutton-forecolor"
+                }]
+            });
+            // Get
+            var items = $(".selector").igSplitButton("option", "items");
 	  ]]></codeSamples>
       <children>
         <option name="iconClass" type="string" defValue="ui-icon-gear">
@@ -170,106 +164,104 @@
   </options>
   <events>
     <event name="click" cancel="false">
-      <description>
-      </description>
-      <codeSamples><![CDATA[
-			    //Initialize
-          $(".selector").igSplitButton({
-              click: function (evt, ui) {...}
-          });
+      <description>Event fired when the button is clicked.</description>
+      <codeSamples>
+        <![CDATA[
+            //Initialize
+            $(".selector").igSplitButton({
+                click: function (evt, ui) {...}
+            });
             
-          //Delegate
-          $(document).delegate(".selector", "igsplitbuttonclick", function (evt, ui) {
-              //return reference to igSplitButton object
-              ui.owner
-				      //return type of the event
-				      evt.type
-          });
+            //Delegate
+            $(document).delegate(".selector", "igsplitbuttonclick", function (evt, ui) {
+                // return reference to the igSplitButton element
+                ui.item
+                // return type of the event
+                evt.type
+            });
 	  ]]></codeSamples>
     </event>
     <event name="collapsed" cancel="false">
       <description>ボタンの縮小後に発生するイベント。</description>
-      <codeSamples><![CDATA[
-			//Initialize
+      <codeSamples>
+        <![CDATA[
+            //Initialize
             $(".selector").igSplitButton({
                 collapsed: function (evt, ui) {...}
             });
             
             //Delegate
-            $(document).delegate(".selector", "igsplitbuttoncollapsed", function (evt, ui) {
-                //return reference to igSplitButton object
+            $(document).delegate(".selector", "igsplitcollapsed", function (evt, ui) {
+                // return reference to the igSplitButton
                 ui.owner
-				//return type of the event
-				evt.type
-            });	  
+                // return type of the event
+                evt.type
+            });
 		]]></codeSamples>
     </event>
     <event name="collapsing" cancel="true">
       <description>ボタン項目が縮小される前に発生するイベント。</description>
-      <codeSamples><![CDATA[
-			    //Initialize
-          $(".selector").igSplitButton({
-              collapsing: function (evt, ui) {...}
-          });
+      <codeSamples>
+        <![CDATA[
+            //Initialize
+            $(".selector").igSplitButton({
+                collapsing: function (evt, ui) {...}
+            });
             
-          //Delegate
-          $(document).delegate(".selector", "igsplitbuttoncollapsing", function (evt, ui) {
-              //return reference to igSplitButton object
-              ui.owner
-			        //return type of the event
-			        evt.type
-          });
+            //Delegate
+            $(document).delegate(".selector", "igsplitcollapsing", function (evt, ui) {
+                // return reference to the igSplitButton
+                ui.owner
+                // return type of the event
+                evt.type
+            });
 	  ]]></codeSamples>
     </event>
     <event name="expanded" cancel="false">
       <description>ボタンの展開後に発生するイベント。</description>
-      <codeSamples><![CDATA[
-			    //Initialize
-          $(".selector").igSplitButton({
-              expanded: function (evt, ui) {...}
-          });
+      <codeSamples>
+        <![CDATA[
+            //Initialize
+            $(".selector").igSplitButton({
+                expanded: function (evt, ui) {...}
+            });
             
-          //Delegate
-          $(document).delegate(".selector", "igsplitbuttonexpanded", function (evt, ui) {
-              //return reference to igSplitButton object
-              ui.owner
-				      //return type of the event
-				      evt.type
-          });
+            //Delegate
+            $(document).delegate(".selector", "igsplitexpanded", function (evt, ui) {
+                // return reference to the igSplitButton
+                ui.owner
+                // return type of the event
+                evt.type
+            });
 	  ]]></codeSamples>
     </event>
     <event name="expanding" cancel="true">
       <description>ボタン項目が展開される前に発生するイベント。</description>
-      <codeSamples><![CDATA[
-			    //Initialize
-          $(".selector").igSplitButton({
-              expanding: function (evt, ui) {...}
-          });
+      <codeSamples>
+        <![CDATA[
+            //Initialize
+            $(".selector").igSplitButton({
+                expanding: function (evt, ui) {...}
+            });
             
-          //Delegate
-          $(document).delegate(".selector", "igsplitbuttonexpanding", function (evt, ui) {
-              //return reference to igSplitButton object
-              ui.owner
-				      //return type of the event
-				      evt.type
-          });
+            //Delegate
+            $(document).delegate(".selector", "igsplitexpanding", function (evt, ui) {
+                // return reference to the igSplitButton
+                ui.owner
+                // return type of the event
+                evt.type
+            });
 	  ]]></codeSamples>
     </event>
   </events>
   <classes>
-    <class name="active" value="ui-state-active">
-    </class>
-    <class name="arrow" value="ui-splitbutton-arrow">
-    </class>
-    <class name="conrnersLeft" value="ui-corner-left">
-    </class>
-    <class name="conrnersRight" value="ui-corner-right">
-    </class>
-    <class name="container" value="ui-splitbutton ui-widget ui-state-default">ウィジェット基本クラス css。</class>
-    <class name="focus" value="ui-state-focus">
-    </class>
-    <class name="hover" value="ui-splitbutton-hover">
-    </class>
+    <class name="active" value="ui-state-active">The widget base element active css.</class>
+    <class name="arrow" value="ui-splitbutton-arrow">The widget arrow css.</class>
+    <class name="cornerLeft" value="ui-corner-left">The widget left div element css.</class>
+    <class name="cornerRight" value="ui-corner-right">The widget right div element css.</class>
+    <class name="container" value="ui-splitbutton ui-widget ui-state-default">The widget base class css.</class>
+    <class name="focus" value="ui-state-focus">he widget base element focus css.</class>
+    <class name="hover" value="ui-splitbutton-hover">The widget base element hover css.</class>
   </classes>
   <methods>
     <method name="collapse">
@@ -295,15 +287,19 @@
       </param>
     </method>
     <method name="switchToButton">
-      <description>指定したボタンに切り替えます。</description>
-      <codeSamples><![CDATA[ 
-		$(".selector").igSplitButton("switchToButton", jQueryObjButton);
+      <description>Switch to given igToolbar button.</description>
+      <codeSamples>
+        <![CDATA[ 
+		$(".selector").igSplitButton("switchToButton", $element);
 	  ]]></codeSamples>
       <param name="button" type="object" optional="false">.切り替え先のボタン。</param>
     </method>
     <method name="toggle">
       <description>ウィジェット状態を縮小と展開の間で切り替えます。</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ $(".selector").igSplitButton( "toggle", e:object ); ]]>
+       
+      </codeSamples>
       <param name="e" type="object" optional="false">
       </param>
     </method>

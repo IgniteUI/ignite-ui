@@ -78,43 +78,16 @@
   </dependencies>
   <options>
     <option name="defaultItemName" type="string" defValue="button1">
-      <description>Default button item.</description>
-      <codeSamples><![CDATA[
-			  //Initialize
-        $(".selector").igSplitButton({
-            defaultItemName: "SplitButton"
-        });
-            
-        // Get
-        var defaultItemName = $(".selector").igSplitButton("option", "defaultItemName");
-            
-        // Set
-        $(".selector").igSplitButton("option", "defaultItemName", "SplitButton");
-	  ]]></codeSamples>
+      <description>Default button item name.</description>
+      <codeSamples>
+        <![CDATA[ Moved to GitHub ]]>
+      </codeSamples>
     </option>
     <option name="items" type="array" elementType="object" defValue="[]">
       <description>Button items.</description>
-      <codeSamples><![CDATA[
-			  //Initialize
-        $(".selector").igSplitButton({
-	        items: [{
-		        name: "circle",
-		        label: "circle",
-		        iconClass: "button-circle"
-	        }]
-        });
-
-        // Get
-        var items = $(".selector").igSplitButton("option", "items");
-
-        // Set
-        var items = [{
-	        name: "circle",
-	        label: "circle",
-	        iconClass: "button-circle"
-        }];
-        $(".selector").igSplitButton("option", "items", items);	  
-	  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ Moved to GitHub ]]>
+      </codeSamples>
       <children>
         <option name="iconClass" type="string" defValue="ui-icon-gear">
           <description>Css class to represent the iconClass of the item.</description>
@@ -122,197 +95,110 @@
         </option>
         <option name="label" type="string" defValue="Button 1">
           <description>Item display label.</description>
-          <codeSamples><![CDATA[
-			      //Initialize
-            $(".selector").igSplitButton({
-                label: "split"
-            });
-            
-            // Get
-            var label = $(".selector").igSplitButton("option", "label");
-            
-            // Set
-            $(".selector").igSplitButton("option", "label", "split");
-		  ]]></codeSamples>
+          <codeSamples>
+            <![CDATA[ Moved to GitHub ]]>
+          </codeSamples>
         </option>
         <option name="name" type="string" defValue="button1">
           <description>Item name.</description>
-          <codeSamples><![CDATA[
-			      //Initialize
-            $(".selector").igSplitButton({
-                name: "split"
-            });
-            
-            // Get
-            var name = $(".selector").igSplitButton("option", "name");
-            
-            // Set
-            $(".selector").igSplitButton("option", "name", "split");
-		  ]]></codeSamples>
+          <codeSamples>
+            <![CDATA[ Moved to GitHub ]]>
+          </codeSamples>
         </option>
       </children>
     </option>
     <option name="swapDefaultEnabled" type="bool" defValue="false">
       <description>Specifies whether the default button will be switched when another button is selected.</description>
-      <codeSamples><![CDATA[
-          //Initialize
-          $(".selector").igSplitButton({
-              swapDefaultEnabled: true
-          });
-            
-          // Get
-          var swapDefaultEnabled = $(".selector").igSplitButton("option", "swapDefaultEnabled");
-            
-          // Set
-          $(".selector").igSplitButton("option", "swapDefaultEnabled", true);
-      ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ Moved to GitHub ]]>
+      </codeSamples>
     </option>
   </options>
   <events>
     <event name="click" cancel="false">
-      <description>
-      </description>
-      <codeSamples><![CDATA[
-			      //Initialize
-            $(".selector").igSplitButton({
-                click: function (evt, ui) {...}
-            });
-            
-            //Delegate
-            $(document).delegate(".selector", "igsplitbuttonclick", function (evt, ui) {
-                //return reference to igSplitButton object
-                ui.owner
-				        //return type of the event
-				        evt.type
-            });
-	  ]]></codeSamples>
+      <description>Event fired when the button is clicked.</description>
+      <codeSamples>
+        <![CDATA[ Moved to GitHub ]]>
+      </codeSamples>
     </event>
     <event name="collapsed" cancel="false">
       <description>Event fired after the button is collapsed.</description>
-      <codeSamples><![CDATA[
-			      //Initialize
-            $(".selector").igSplitButton({
-                collapsed: function (evt, ui) {...}
-            });
-            
-            //Delegate
-            $(document).delegate(".selector", "igsplitbuttoncollapsed", function (evt, ui) {
-                //return reference to igSplitButton object
-                ui.owner
-				        //return type of the event
-				        evt.type
-            });	  
-		]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ Moved to GitHub ]]>
+      </codeSamples>
     </event>
     <event name="collapsing" cancel="true">
       <description>Event fired before a button item is collapsed.</description>
-      <codeSamples><![CDATA[
-			      //Initialize
-            $(".selector").igSplitButton({
-                collapsing: function (evt, ui) {...}
-            });
-            
-            //Delegate
-            $(document).delegate(".selector", "igsplitbuttoncollapsing", function (evt, ui) {
-                //return reference to igSplitButton object
-                ui.owner
-				        //return type of the event
-				        evt.type
-            });
-	  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ Moved to GitHub ]]>
+      </codeSamples>
     </event>
     <event name="expanded" cancel="false">
       <description>Event fired after the button is expanded.</description>
-      <codeSamples><![CDATA[
-			  //Initialize
-        $(".selector").igSplitButton({
-            expanded: function (evt, ui) {...}
-        });
-            
-        //Delegate
-        $(document).delegate(".selector", "igsplitbuttonexpanded", function (evt, ui) {
-            //return reference to igSplitButton object
-            ui.owner
-				    //return type of the event
-				    evt.type
-        });
-	  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ Moved to GitHub ]]>
+      </codeSamples>
     </event>
     <event name="expanding" cancel="true">
       <description>Event fired before a button item is expanded.</description>
-      <codeSamples><![CDATA[
-			  //Initialize
-        $(".selector").igSplitButton({
-            expanding: function (evt, ui) {...}
-        });
-            
-        //Delegate
-        $(document).delegate(".selector", "igsplitbuttonexpanding", function (evt, ui) {
-            //return reference to igSplitButton object
-            ui.owner
-				    //return type of the event
-				    evt.type
-        });
-	  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ Moved to GitHub ]]>
+      </codeSamples>
     </event>
   </events>
   <classes>
-    <class name="active" value="ui-state-active">
-    </class>
-    <class name="arrow" value="ui-splitbutton-arrow">
-    </class>
-    <class name="conrnersLeft" value="ui-corner-left">
-    </class>
-    <class name="conrnersRight" value="ui-corner-right">
-    </class>
+    <class name="active" value="ui-state-active">The widget base element active css.</class>
+    <class name="arrow" value="ui-splitbutton-arrow">The widget arrow css.</class>
+    <class name="cornerLeft" value="ui-corner-left">The widget left div element css.</class>
+    <class name="cornerRight" value="ui-corner-right">The widget right div element css.</class>
     <class name="container" value="ui-splitbutton ui-widget ui-state-default">The widget base class css.</class>
-    <class name="focus" value="ui-state-focus">
-    </class>
-    <class name="hover" value="ui-splitbutton-hover">
-    </class>
+    <class name="focus" value="ui-state-focus">The widget base element focus css.</class>
+    <class name="hover" value="ui-splitbutton-hover">The widget base element hover css.</class>
   </classes>
   <methods>
     <method name="collapse">
       <description>Collapse the widget.</description>
-      <codeSamples><![CDATA[
-			$(".selector").igSplitButton("collapse");
-	  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ Moved to GitHub ]]>
+      </codeSamples>
       <param name="e" type="object" optional="false">
       </param>
     </method>
     <method name="destroy">
       <description>Destroy the widget.</description>
-      <codeSamples><![CDATA[
-			$(".selector").igSplitButton("destroy");
-	  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ Moved to GitHub ]]>
+      </codeSamples>
     </method>
     <method name="expand">
       <description>Expands the widget.</description>
-      <codeSamples><![CDATA[
-			$(".selector").igSplitButton("expand");
-	  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ Moved to GitHub ]]>
+      </codeSamples>
       <param name="e" type="object" optional="false">
       </param>
     </method>
     <method name="switchToButton">
-      <description>Switch to given button.</description>
-      <codeSamples><![CDATA[ 
-		$(".selector").igSplitButton("switchToButton", jQueryObjButton);
-	  ]]></codeSamples>
+      <description>Switch to given igToolbar button..</description>
+      <codeSamples>
+        <![CDATA[ Moved to GitHub ]]>
+      </codeSamples>
       <param name="button" type="object" optional="false">. The button to which we are going to switch.</param>
     </method>
     <method name="toggle">
       <description>Toggle widget state between collapsed and expanded.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ Moved to GitHub ]]>
+      </codeSamples>
       <param name="e" type="object" optional="false">
       </param>
     </method>
     <method name="widget">
       <description>
       </description>
-      <codeSamples><![CDATA[
-			$(".selector").igSplitButton("widget");
-	  ]]></codeSamples>
+      <codeSamples>
+        <![CDATA[ Moved to GitHub ]]>
+      </codeSamples>
     </method>
   </methods>
 </widget>
