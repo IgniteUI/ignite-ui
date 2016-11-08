@@ -1134,15 +1134,15 @@
 			/* col - column object */
 			/* $th - optional - jQuery represantation of <TH /> */
 			var w, grid = this.grid, $tbl, $col;
-			$th = $th || this._getTH(col.key);
-			w = ($th.length === 1) ? $th.outerWidth() : 0;
+			$tbl = col.fixed ? grid.fixedBodyContainer().children("table") :
+									this.element;
+			$col = $tbl.find(">colgroup>col")
+						.eq(grid.getVisibleIndexByKey(col.key, true));
+			w = $col.length ? parseInt($col.width(), 10) : 0;
+			w = w || parseInt(col.width, 10);
 			if (!w) {
-				$tbl = col.fixed ? grid.fixedBodyContainer().children("table") :
-										this.element;
-				$col = $tbl.find(">colgroup>col")
-							.eq(grid.getVisibleIndexByKey(col.key));
-				w = $col.length ? parseInt($col.width(), 10) : 0;
-				w = w || parseInt(col.width, 10);
+				$th = $th || this._getTH(col.key);
+				w = ($th.length === 1) ? $th.outerWidth() : 0;
 			}
 			return w;
 		},
