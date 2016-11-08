@@ -3031,7 +3031,7 @@
 			} else {
 				this._disableDoneButton();
 			}
-			$.extend(this._originalValues, values, this._originalValues);
+			this._originalValues = $.extend({}, values, this._originalValues);
 			rArgs = { owner: this, rowAdding: isAdding, rowID: rowId };
 			if (at !== null && at !== undefined) {
 				rArgs = $.extend({ parentID: at }, rArgs);
@@ -3368,7 +3368,7 @@
 					this._trigger(this.events.editRowStarted, evt, args);
 				}
 				this._editingForRowId = isAdding ? null : rowId;
-				$.extend(this._originalValues, allValues, this._originalValues);
+				this._originalValues = $.extend({}, allValues, this._originalValues);
 				this._selectionToggle(rowElement);
 				/* null is a magic value for row adding since we don't have rowid there */
 			} else {

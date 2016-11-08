@@ -1317,6 +1317,25 @@
 				}, 300);
 			});
 
+			//bug 221018
+			test("Test if the prev vals is correct allowing for rollback to work.", 1, function () {
+				var grid = $("<table></table>").attr("id", "escRollback");
+				grid.igGrid({
+					dataSource: [{ "ProductID": 1, "UnitPrice": 358.74353459046387 }],
+					primaryKey: "ProductID",
+					width: "200px",
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "ID", key: "ProductID", dataType: "number" },
+						{ headerText: "Unit Price", key: "UnitPrice", dataType: "number" }
+					],
+					features: [{ name: "Updating" }]
+				});
+				grid.igGridUpdating("startEdit", 1, "UnitPrice");
+				strictEqual(grid.data("igGridUpdating")._originalValues["UnitPrice"], 358.74, "Original values was init correctly.");
+				grid.igGrid("destroy").remove();
+			});
+
 			function emulateTab(ctrl, shift, element) {
 				var keyDown = jQuery.Event("keydown"), keyUp = jQuery.Event("keyup");
 				element = $(element);
