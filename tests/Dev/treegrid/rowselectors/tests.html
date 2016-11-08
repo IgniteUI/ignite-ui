@@ -53,17 +53,17 @@
 
 	<!--The control source is instrumented and used by the Istnabul to generated code coverage. 
 	To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instrument'. -->
-	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.treegrid.js"></script>
+	<!--<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.treegrid.js"></script>
 	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.treegrid.selection.js"></script>
 	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.treegrid.rowselectors.js"></script>
 	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.treegrid.paging.js"></script>
-	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.treegrid.columnfixing.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.treegrid.columnfixing.js"></script>-->
 
-	<!--<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.selection.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.rowselectors.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.paging.js"></script>
-	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.columnfixing.js"></script>-->
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.columnfixing.js"></script>
 
 	<script type="text/javascript" src="../common.js"></script>
 
@@ -1908,9 +1908,26 @@
 					ok(!$(this).hasClass("ui-iggrid-selectedcell") && !$(this).hasClass("ui-state-active"), "Cell should not have selected/active style");
 				});
 			});
-
+			// test bug 228399: enabling localSchemaTransform option causes header checkbox to start out checked
+			test("When localSchemaTransform is set to false header checkbox is selected when grid is rendered", function() {
+				stop();
+				createTreeGrid({
+					localSchemaTransform: false,
+					initialExpandDepth: 0,
+					features: [
+						{ name: "Selection" },
+						{ 
+							name: "RowSelectors",
+							enableCheckBoxes: true,
+							checkBoxMode: "triState"
+						}
+					]
+				});
+				ok($("#treegrid").find(">thead th[data-role]")
+						.find("span[name='hchk']").attr("data-chk") === "off",
+					"Header checkbox should not be checked when grid is rendered");
+			});
 		});
-
 		function verifyTriangleIcon(rs, isZeroOpacity) {
 			var expectedOpacity = isZeroOpacity ? "0" : "1",
 				triangleIcon = rs.find("span.ui-icon-triangle-1-e");

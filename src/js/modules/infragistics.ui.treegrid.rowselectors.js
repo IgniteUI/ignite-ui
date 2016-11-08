@@ -210,7 +210,7 @@
 					}
 				}
 			} else {
-				dvl = this.grid.dataSource._totalRecordsCount;
+				dvl = this.grid.dataSource.getFlatData().length;
 				sl = this.grid._selection ? this.grid._selection.selectionLength() : 0;
 				if (this.options.checkBoxMode === "triState") {
 					check = this._areAllRecordsChecked(sl, dvl);
