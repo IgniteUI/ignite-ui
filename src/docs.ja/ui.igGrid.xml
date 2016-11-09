@@ -268,7 +268,8 @@
     </option>
     <option name="columns" type="array" elementType="object" defValue="[]">
       <description>列オブジェクトの配列。</description>
-      <codeSamples><![CDATA[ 
+      <codeSamples>
+          <![CDATA[ 
         //Initialize
         $(".selector").igGrid({
 			autoGenerateColumns: false,
@@ -283,6 +284,11 @@
         
         //Get
         var cols = $(".selector").igGrid("option", "columns");
+        
+				// Set
+				var newColumn = { headerText: "New Column", key: "NewCol" };
+				cols.push(newColumn);
+				$(".selector").igGrid("option", "columns", cols);
       ]]></codeSamples>
       <children>
         <option name="colSpan" type="number" defValue="1">
