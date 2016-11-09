@@ -110,212 +110,84 @@
         <option name="cellExported" type="object" defValue="null">
           <description>Callback fired when cell exporting has end.<![CDATA[<br/>]]>			Function takes arguments sender and args.<![CDATA[<br/>]]>			Use args.columnKey to get the igGrid column key of the cell.<![CDATA[<br/>]]>			Use args.columnIndex to get the igGrid column index of the cell.<![CDATA[<br/>]]>			Use args.cellValue to get the igGrid cell value.<![CDATA[<br/>]]>			Use args.rowId to get key or index of row.<![CDATA[<br/>]]>			Use args.xlRow to get reference to the worksheet row.<![CDATA[<br/>]]>			Use args.grid to get reference to the igGrid widget.</description>
           <codeSamples><![CDATA[  
-            //Initialize
-            $.ig.GridExcelExporter.exportGrid($(".selector"), {}, {
-              cellExported: function(sender, args) {
-                //returns the column key of the grid cell
-                args.columnKey
-                //returns the column index of the grid cell
-                args.columnIndex
-                //returns the value of the grid cell
-                args.cellValue
-                //returns the row's key or index
-                args.rowId
-                //returns reference to the current xlRow
-                args.xlRow 
-              }
-            });
+            Moved to source code.
           ]]></codeSamples>
         </option>
         <option name="cellExporting" type="object" defValue="null">
           <description>Cancel="true" Callback fired when cell exporting has begin.<![CDATA[<br/>]]>			Function takes arguments sender and args.<![CDATA[<br/>]]>			Use args.columnKey to get the igGrid column key of the cell.<![CDATA[<br/>]]>			Use args.columnIndex to get the igGrid column index of the cell.<![CDATA[<br/>]]>			Use args.cellValue to get or set the igGrid cell value.<![CDATA[<br/>]]>			Use args.rowId to get key or index of row.<![CDATA[<br/>]]>			Use args.xlRow to get reference to the worksheet row.<![CDATA[<br/>]]>			Use args.grid to get reference to the igGrid widget.</description>
-          <codeSamples><![CDATA[
-            //Initialize
-              $.ig.GridExcelExporter.exportGrid($(".selector"), {}, {
-                cellExporting: function(sender, args) {
-                  //returns the column key of the grid cell
-                  args.columnKey
-                  //returns the column index of the grid cell
-                  args.columnIndex
-                  //returns the value of the grid cell
-                  args.cellValue
-                  //returns the row's key or index
-                  args.rowId
-                  //returns reference to the current xlRow
-                  args.xlRow 
-                }
-              });
+          <codeSamples>
+            <![CDATA[
+            Moved to source code.
           ]]></codeSamples>
         </option>
         <option name="error" type="object" defValue="null">
           <description>Callback fired when exporting is failed.<![CDATA[<br/>]]>			Use error to get the reference of error object.</description>
-          <codeSamples><![CDATA[ 
-            //Initialize
-            $.ig.GridExcelExporter.exportGrid($(".selector"), {}, {
-              error: function(error) {
-                //returns reference to the error object
-                error;
-              }
-            });
+          <codeSamples>
+            <![CDATA[ 
+            Moved to source code.
           ]]></codeSamples>
         </option>
         <option name="exportEnding" type="object" defValue="null">
           <description>Cancel="true" Callback fired when export is ending, but the document is not saved.<![CDATA[<br/>]]>			Function takes arguments sender and args.<![CDATA[<br/>]]>			Use args.grid to get reference to the igGrid widget.<![CDATA[<br/>]]>			Use args.workbook to get reference to the excel workbook.<![CDATA[<br/>]]>			Use args.worksheet to get reference to the excel worksheet.</description>
-          <codeSamples><![CDATA[ 
-            //Initialize
-            $.ig.GridExcelExporter.exportGrid($(".selector"), {}, {
-              exportEnding: function(sender, args) {
-                //returns reference to the grid widget
-                args.grid
-                //returns reference to the excel workbook.
-                args.workbook
-                //returns reference to the excel worksheet.
-                args.worksheet
-                //returns the igGridExcelExporter settings object
-                sender.settings
-              }
-            });
+          <codeSamples>
+            <![CDATA[ 
+            Moved to source code.
           ]]></codeSamples>
         </option>
         <option name="exportStarting" type="object" defValue="null">
           <description>Cancel="true" Callback fired when the exporting has started.<![CDATA[<br/>]]>			Function takes arguments sender and args.<![CDATA[<br/>]]>			Use args.grid to get reference to igGrid widget.</description>
-          <codeSamples><![CDATA[
-            //Initialize
-            $.ig.GridExcelExporter.exportGrid($(".selector"), {}, {
-              exportStarting: function(sender, args) {
-                //returns reference to the grid widget
-                args.grid
-                //returns the igGridExcelExporter settings object
-                sender.settings
-              }
-            });
+          <codeSamples>
+            <![CDATA[
+            Moved to source code.
           ]]></codeSamples>
         </option>
         <option name="headerCellExported" type="object" defValue="null">
           <description>Callback fired when header cell exporting has end.<![CDATA[<br/>]]>			Function takes arguments sender and args.<![CDATA[<br/>]]>			Use args.headerText to get the igGrid column key of the header cell.<![CDATA[<br/>]]>			Use args.columnKey to get the igGrid column key of the header cell.<![CDATA[<br/>]]>			Use args.columnIndex to get the igGrid column index of the header cell.</description>
-          <codeSamples><![CDATA[
-            //Initialize
-            $.ig.GridExcelExporter.exportGrid($(".selector"), {}, {
-              headerCellExported: function(sender, args) {
-                //returns the header text of the igGrid column
-                args.headerText
-                //returns the column key of the grid cell
-                args.columnKey
-                //returns the column index of the igGrid cell
-                args.columnIndex
-              }
-            });
+          <codeSamples>
+            <![CDATA[
+            Moved to source code.
           ]]></codeSamples>
         </option>
         <option name="headerCellExporting" type="object" defValue="null">
           <description>Cancel="true" Callback fired when header cell exporting has begin.<![CDATA[<br/>]]>			Function takes arguments sender and args.<![CDATA[<br/>]]>			Use args.headerText to get or set the igGrid column key of the header cell.<![CDATA[<br/>]]>			Use args.columnKey to get the igGrid column key of the header cell.<![CDATA[<br/>]]>			Use args.columnIndex to get the igGrid column index of the header cell.</description>
-          <codeSamples><![CDATA[
-            //Initialize
-            $.ig.GridExcelExporter.exportGrid($(".selector"), {}, {
-              headerCellExporting: function(sender, args) {
-                //returns the header text of the igGrid column
-                args.headerText
-                //returns the column key of the grid cell
-                args.columnKey
-                //returns the column index of the igGrid cell
-                args.columnIndex
-              }
-            });
+          <codeSamples>
+            <![CDATA[
+            Moved to source code.
           ]]></codeSamples>
         </option>
         <option name="rowExported" type="object" defValue="null">
           <description>Cancel="true" Callback fired when row exporting has ended.<![CDATA[<br/>]]>			Function takes arguments sender and args.<![CDATA[<br/>]]>			Use args.rowId to get key or index of row.<![CDATA[<br/>]]>			Use args.element to get row TR element.<![CDATA[<br/>]]>			Use args.xlRow to get reference to the worksheet row.<![CDATA[<br/>]]>			Use args.grid to get reference to the igGrid widget.<![CDATA[<br/>]]>			Note: When exporting an igHierarchicalGrid this callback is available only for the root grid rows.</description>
-          <codeSamples><![CDATA[
-            //Initialize
-           $.ig.GridExcelExporter.exportGrid($(".selector"), {}, {
-              rowExported: function(sender, args) {
-                //returns igGrid row key or id.
-                args.rowId;
-                //returns the row <tr> element.
-                args.element; 
-                //returns reference to the worksheet row.
-                args.xlRow;
-                //retruns reference to the 
-                Use args.grid to get reference to the grid widget.
-                args.grid
-              }
-            });
+          <codeSamples>
+            <![CDATA[
+            Moved to source code.
           ]]></codeSamples>
         </option>
         <option name="rowExporting" type="object" defValue="null">
           <description>Cancel="true" Callback fired when row exporting has begin.<![CDATA[<br/>]]>			Function takes arguments sender and args.<![CDATA[<br/>]]>			Use args.rowId to get key or index of row.<![CDATA[<br/>]]>			Use args.element to get row TR element.<![CDATA[<br/>]]>			Use args.xlRow to get reference to the worksheet row.<![CDATA[<br/>]]>			Use args.grid to get reference to the igGrid widget.<![CDATA[<br/>]]>			Note: When exporting an igHierarchicalGrid this callback is available only for the root grid rows.</description>
-          <codeSamples><![CDATA[
-            //Initialize
-            $.ig.GridExcelExporter.exportGrid($(".selector"), {}, {
-              rowExporting: function(sender, args) {
-                //returns igGrid row key or id.
-                args.rowId;
-                //returns the row <tr> element.
-                args.element; 
-                //returns reference to the worksheet row.
-                args.xlRow;
-                // returns reference to the grid widget.
-                args.grid
-              }
-            });
+          <codeSamples>
+            <![CDATA[
+            Moved to source code.
           ]]></codeSamples>
         </option>
         <option name="success" type="object" defValue="null">
           <description>Callback fired when exporting is successful.<![CDATA[<br/>]]>			Use data to get the reference of saved object.</description>
-          <codeSamples><![CDATA[
-            //Initialize
-            $.ig.GridExcelExporter.exportGrid($(".selector"), {}, {
-              success: function(sender, data) {
-                //returns a reference to the igGridExporter class
-                sender
-                //returns exported data
-                data
-              }
-            });
+          <codeSamples>
+            <![CDATA[
+            Moved to source code.
           ]]></codeSamples>
         </option>
         <option name="summaryExported" type="object" defValue="null">
           <description>Callback fired when cell exporting has end.<![CDATA[<br/>]]>			Function takes arguments sender and args.<![CDATA[<br/>]]>			Use args.headerText to get the igGrid column header text.<![CDATA[<br/>]]>			Use args.columnKey to get the igGrid column key.<![CDATA[<br/>]]>			Use args.columnIndex to get the igGrid column index.<![CDATA[<br/>]]>			Use args.summary to get a reference to the summary object.<![CDATA[<br/>]]>			Use args.xlRowIndex to get the worksheet row index.</description>
-          <codeSamples><![CDATA[ 
-            //Initialize
-            $.ig.GridExcelExporter.exportGrid($(".selector"), {}, {
-              summaryExported: function(sender, args) {
-                //returns reference to the igGrid column header text.
-                args.headerText;
-                //returns reference to the igGrid column key.
-                args.columnKey;
-                //returns the the igGrid column index.
-                args.columnIndex;
-                //returns a reference to the summary object.
-                args.summary;
-                //returns a reference to the summary row index.
-                args.summaryRowIndex;
-                //returns the excel row index.
-                args.xlRowIndex
-              }
-            });
+          <codeSamples>
+            <![CDATA[ 
+            Moved to source code.
           ]]></codeSamples>
         </option>
         <option name="summaryExporting" type="object" defValue="null">
           <description>Cancel="true" Callback fired when summary exporting has begun.<![CDATA[<br/>]]>			Function takes arguments sender and args.<![CDATA[<br/>]]>			Use args.headerText to get the igGrid column header text.<![CDATA[<br/>]]>			Use args.columnKey to get the igGrid column key.<![CDATA[<br/>]]>			Use args.columnIndex to get the igGrid column index.<![CDATA[<br/>]]>			Use args.summary to get a reference to the summary object.<![CDATA[<br/>]]>			Use args.xlRowIndex to get reference to worksheet row index.</description>
-          <codeSamples><![CDATA[ 
-            //Initialize
-            $.ig.GridExcelExporter.exportGrid($(".selector"), {}, {
-              summaryExporting: function(sender, args) {
-                //returns reference to the igGrid column header text.
-                args.headerText;
-                //returns reference to the igGrid column key.
-                args.columnKey;
-                //returns the the igGrid column index.
-                args.columnIndex;
-                //returns a reference to the summary object.
-                args.summary;
-                //returns a reference to the summary row index.
-                args.summaryRowIndex;
-                //returns the excel row index.
-                args.xlRowIndex
-              }
-            });
+          <codeSamples>
+            <![CDATA[ 
+            Moved to source code.
           ]]></codeSamples>
         </option>
       </children>
@@ -326,12 +198,9 @@
       <children>
         <option name="columnsToSkip" type="array" elementType="object" defValue="[]">
           <description>List of strings containing the keys for the columns that will not be exported.</description>
-          <codeSamples><![CDATA[
-            //Set
-            $.ig.GridExcelExporter.exportGrid($(".selector"), {
-              // The keys of the columns that will not be exported
-              columnsToSkip: ["column1", "column2", "column3"]
-            });
+          <codeSamples>
+            <![CDATA[
+            Moved to source code.
           ]]></codeSamples>
         </option>
         <option name="dataExportMode" type="enumeration" defValue="allRows">
@@ -344,22 +213,16 @@
             </choice>
           </choices>
           <description>Indicates whether all sublevel data will be exported, or only data under expanded rows.</description>
-          <codeSamples><![CDATA[
-            //Set
-            $.ig.GridExcelExporter.exportGrid($(".selector"), {
-              //Setting the dataExportMode option
-              dataExportMode: "expandedRows",
-            });
+          <codeSamples>
+            <![CDATA[
+            Moved to source code.
           ]]></codeSamples>
         </option>
         <option name="fileName" type="string" defValue="document">
           <description>Specifies the name of the excel file that will be generated.</description>
-          <codeSamples><![CDATA[
-            //Set
-            $.ig.GridExcelExporter.exportGrid($(".selector"), {
-              //Setting the file name
-              fileName: "Document",
-            });
+          <codeSamples>
+            <![CDATA[
+            Moved to source code.
           ]]></codeSamples>
         </option>
         <option name="gridFeatureOptions" type="object" defValue="{}">
@@ -376,14 +239,9 @@
                 </choice>
               </choices>
               <description>Indicates whether fixed columns will be applied in the exported table. This is set to none by default, but will change to applied if column fixing feature is defined in the igGrid.</description>
-              <codeSamples><![CDATA[ 
-				        //Set
-				        $.ig.GridExcelExporter.exportGrid($(".selector"), {
-					        gridFeatureOptions: {
-						        // Exports without columnFixing enabled in the excel document
-						        columnFixing: "none"
-					        }
-				        });
+              <codeSamples>
+                <![CDATA[ 
+				        Moved to source code.
 			      ]]></codeSamples>
             </option>
             <option name="filtering" type="enumeration" defValue="none">
@@ -399,14 +257,9 @@
                 </choice>
               </choices>
               <description>Indicates whether filtering will be applied in the exported table. this is set to none by default, but will change to applied if filtering feature is defined in the igGrid.</description>
-              <codeSamples><![CDATA[
-				        //Set
-				        $.ig.GridExcelExporter.exportGrid($(".selector"), {
-					        gridFeatureOptions: {
-						        // Exports without filtering enabled in the excel document
-						        filtering: "none"
-					        }
-				        });
+              <codeSamples>
+                <![CDATA[
+				        Moved to source code.
 			          ]]></codeSamples>
             </option>
             <option name="hiding" type="enumeration" defValue="none">
@@ -422,14 +275,9 @@
                 </choice>
               </choices>
               <description>Indicates whether hidden columns will be removed from the exported table. This is set to none by default, but will change to applied if hiding feature is defined in the igGrid.</description>
-              <codeSamples><![CDATA[ 
-				        //Set
-				        $.ig.GridExcelExporter.exportGrid($(".selector"), {
-					        gridFeatureOptions: {
-						        // No columns will be hidden in the excel document
-						        hiding: "none"
-					        }
-				        });
+              <codeSamples>
+                <![CDATA[ 
+				        Moved to source code.
 			          ]]></codeSamples>
             </option>
             <option name="paging" type="enumeration" defValue="allRows">
@@ -442,14 +290,9 @@
                 </choice>
               </choices>
               <description>Indicates whether the rows on the current page or entire data will exported.</description>
-              <codeSamples><![CDATA[ 
-				        //Set
-				        $.ig.GridExcelExporter.exportGrid($(".selector"), {
-					        gridFeatureOptions: {
-						        // Exports the currentPage in the excel document
-						        paging: "currentPage"
-					        }
-				        });
+              <codeSamples>
+                <![CDATA[ 
+				        Moved to source code.
 			          ]]></codeSamples>
             </option>
             <option name="sorting" type="enumeration" defValue="none">
@@ -462,14 +305,9 @@
                 </choice>
               </choices>
               <description>Indicates whether sorting will be applied in the exported table. This is set_ to none by default, but will change to applied if sorting feature is defined in the igGrid.</description>
-              <codeSamples><![CDATA[ 
-				        //Set
-				        $.ig.GridExcelExporter.exportGrid($(".selector"), {
-					        gridFeatureOptions: {
-						        // No sorting will be applied to the excel document
-						        sorting: "none"
-					        }
-				        });
+              <codeSamples>
+                <![CDATA[ 
+				        Moved to source code.
 			          ]]></codeSamples>
             </option>
             <option name="summaries" type="enumeration" defValue="none">
@@ -482,14 +320,9 @@
                 </choice>
               </choices>
               <description>Indicates whether summaries will be added in the exported table. This is set to none by default, but will change to applied if summaries feature is defined in the igGrid.</description>
-              <codeSamples><![CDATA[
-				        //Set
-				        $.ig.GridExcelExporter.exportGrid($(".selector"), {
-					        gridFeatureOptions: {
-						        // No summaries will be applied to the excel document
-						        summaries: "none"
-					        }
-				        });
+              <codeSamples>
+                <![CDATA[
+				        Moved to source code.
 			          ]]></codeSamples>
             </option>
           </children>
@@ -504,43 +337,30 @@
             </choice>
           </choices>
           <description>Indicates whether excel table styles will be the same as grid styles. This is set to applied by default. Custom grid themes are not supported.</description>
-          <codeSamples><![CDATA[ 
-				      //Set
-				      $.ig.GridExcelExporter.exportGrid($(".selector"), {
-						      // Grid style will be exported to the excel table
-						      gridStyling: "applied"
-				      });
+          <codeSamples>
+            <![CDATA[ 
+				      Moved to source code.
 		        ]]></codeSamples>
         </option>
         <option name="skipFilteringOn" type="array" elementType="object" defValue="[]">
           <description>List of strings containing the keys for the worksheet columns which will not be applied any filtering.</description>
-          <codeSamples><![CDATA[
-            //Set
-            $.ig.GridExcelExporter.exportGrid($(".selector"), {
-                // The keys of columns that filtering will skip
-                skipFilteringOn: ["column1", "column2", "column3"],
-             });
+          <codeSamples>
+            <![CDATA[
+            Moved to source code.
           ]]></codeSamples>
         </option>
         <option name="tableStyle" type="string" defValue="TableStyleMedium1">
           <description>Specifies the excel table style region.<![CDATA[<br/>]]>				 You can set the following table style<![CDATA[<br/>]]>				 TableStyleMedium[1-28]<![CDATA[<br/>]]>				 TableStyleLight[1-21]<![CDATA[<br/>]]>				 TableStyleDark[1-11].</description>
-          <codeSamples><![CDATA[
-            //Set
-            $.ig.GridExcelExporter.exportGrid($(".selector"), {
-                gridStyling: "none",
-                //Setting the table style to TableStyleDark
-                tableStyle: "TableStyleDark2" 
-             });
+          <codeSamples>
+            <![CDATA[
+            Moved to source code.
           ]]></codeSamples>
         </option>
         <option name="worksheetName" type="string" defValue="Sheet1">
           <description>Specifies the name of workbook where the igGrid will be exported.</description>
-          <codeSamples><![CDATA[
-            //Set
-            $.ig.GridExcelExporter.exportGrid($(".selector"), {
-              //Setting the name of the worksheet
-              worksheetName: "Worksheet1",
-            });
+          <codeSamples>
+            <![CDATA[
+            Moved to source code.
           ]]></codeSamples>
         </option>
       </children>
@@ -554,13 +374,9 @@
     </method>
     <method name="exportGrid">
       <description>Exports the provided igGrid to Excel document.</description>
-      <codeSamples><![CDATA[ 
-        //Set
-        var exp = new $.ig.GridExcelExporter();
-        exp.exportGrid($(".selector"), {
-          fileName: "igGrid",
-          gridFeatureOptions: {"sorting": "applied", "filtering": "applied", "paging": "currentPage"}
-        });
+      <codeSamples>
+        <![CDATA[ 
+        Moved to source code.
       ]]></codeSamples>
       <param name="grid" type="object" optional="false">				Grid to be exported.</param>
       <param name="userSettings" type="object" optional="false">				Settings for exporting the grid.</param>
