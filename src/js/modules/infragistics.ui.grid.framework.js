@@ -7611,16 +7611,16 @@
 			return paddingIncrement;
 		},
 		_updateVScrollbarCellPaddingHelper: function (paddingIncrement, skipHeaderFooters) {
-			var hasFixedHeaders = this.options.showHeader &&
-				this.options.fixedHeaders === true &&
-				this.options.height !== null,
-				hasFixedFooters = this.options.showFooter &&
-				this.options.fixedFooters === true &&
-				this.options.height !== null;
-			if (hasFixedHeaders && !skipHeaderFooters) {
-				this._increaseLastHeaderCellVScrollbarPadding(this.headersTable(), paddingIncrement);
-			}
+			var hasFixedFooters = this.options.showFooter &&
+				this.options.fixedFooters === true && this.options.height !== null;
 			if (!skipHeaderFooters) {
+				if (this.options.showHeader && this.options.height !== null) {
+					if (!this.options.fixedHeaders) {
+						this._increaseLastCellVScrollbarPadding(this.element, "thead", "th", paddingIncrement);
+					} else {
+						this._increaseLastHeaderCellVScrollbarPadding(this.headersTable(), paddingIncrement);
+					}
+				}
 				if (hasFixedFooters) {
 					this._increaseLastCellVScrollbarPadding(this.footersTable(), "tfoot", "td", paddingIncrement);
 				} else {
@@ -7839,14 +7839,7 @@
 					this._vhorizontalcontainer().empty().attr("style", "");
 					shouldInitHeights = true;
 				}
-				if (!o.rowVirtualization && !o.virtualization &&
-						this._hasVerticalScrollbar &&
-						gridW !== contW &&
-						gridW - this._scrollbarWidth() < contW) {
-					scrollerContainer.css("display", "");
-				} else {
-					scrollerContainer.css("display", "none");
-				}
+				scrollerContainer.css("display", "none");
 			}
 			if (hasColVirt) {
 				scrollerContainer.css("display", "");

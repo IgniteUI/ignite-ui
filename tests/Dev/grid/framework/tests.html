@@ -212,9 +212,14 @@
 						{ headerText: "ProductID", key: "ProductID", width: "150px" },
 						{ headerText: "ProductDescription", key: "ProductDescription", width: "150px" },
 						{ headerText: "UnitPrice", key: "UnitPrice", width: "150px" }
+					],
+					features: 
+					[
+						{name: "Summaries"}
 					]
 				});
-				ok($("#grid_hscroller").is(":visible") === true, "Horizontal scrollbar should be visible")
+				var pr = $("#grid").find(">thead>tr>th").last().css("padding-right");
+				ok(parseFloat(pr) >= 17, "Test padding-right of the last cell");
 			});
 			test("Width in pixels - enlarge/shrink grid width", function () {
 				var width = 1000;
