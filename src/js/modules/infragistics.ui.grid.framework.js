@@ -7672,7 +7672,7 @@
 			var lastCells, currIncrement, paddingValue, selector = "", i = 0;
 			/* M.H. 8 Apr 2015 Fix for bug 186558: When the grid has width, the indicators
 			of a last column of a group receive indentation incorrectly */
-			if (this._isMultiColumnHeader) {
+			if (this._isMultiColumnGrid) {
 				lastCells = this._getLastCellsInMCH(table);
 			} else if (this._isMultiRowGrid()) {
 				for (i = 0; i < this._rlm.length; i++) {
@@ -9623,9 +9623,9 @@
 					/* M.H. 7 Mar 2014 Fix for bug #147490: The "Search Result" span is
 					relocated when column is fixed and you filter the grid in Chrome. */
 					this._trigger("_heightChanging", null, { ch: ch, h: height });
-					this.scrollContainer().height(ch - height);
 					heightChanged = true;
 				}
+				this.scrollContainer().height(ch - height);
 				/* if there is virtualization, also adjust its containers accordingly */
 				if (this.options.virtualization || this.options.rowVirtualization) {
 					/* M.H. 19 Feb 2015 Fix for bug #187756: When row selectors and fixed

@@ -3012,9 +3012,6 @@
 			}
 			var grid = this.grid;
 			if (grid.hasFixedColumns()) {
-				if (!grid._initialized) {
-					grid._updateVerticalScrollbarCellPadding();
-				}
 				if (this.options.syncRowHeights) {
 					this.checkAndSyncHeights();
 					if (this._isVirtualGrid() &&
@@ -3473,34 +3470,28 @@
 				if (!this.grid.hasFixedColumns()) {
 					this._gridUpdatePaddingHandler(paddingIncrement, skipHeaderFooters);
 					return;
-			}
-			var grid = this.grid, gridOpts = grid.options, fTable, hTable, container,
-				hasFixedHeaders = gridOpts.showHeader &&
-									gridOpts.fixedHeaders === true &&
-									gridOpts.height !== null,
-				hasFixedFooters = gridOpts.showFooter &&
-									gridOpts.fixedFooters === true &&
-									gridOpts.height !== null;
-				if (hasFixedHeaders && !skipHeaderFooters) {
-					hTable = grid.headersTable();
-										/* remove cell padding for fixed thead cells(not only for the last) */
-					grid._removeHeaderCellPadding(grid.fixedHeadersTable(), true);
-			}
-			if (hasFixedFooters && !skipHeaderFooters) {
-					fTable = grid.footersTable();
-				/* remove cell padding for fixed tfoot cells(not only for the last) */
-					grid._removeCellPadding(grid.fixedFootersTable(), "tfoot", "td", true);
-			}
-				/* remove cell padding for fixed tbody cells(not only for the last) */
-				grid._removeCellPadding(grid.fixedBodyContainer(), "tbody", "td", true);
-				container = this.element;
-			if (hasFixedHeaders && !skipHeaderFooters) {
-				grid._increaseLastHeaderCellVScrollbarPadding(hTable, paddingIncrement);
-			}
-			if (hasFixedFooters && !skipHeaderFooters) {
-				grid._increaseLastCellVScrollbarPadding(fTable, "tfoot", "td", paddingIncrement);
-			}
-			grid._increaseLastCellVScrollbarPadding(container, "tbody", "td", paddingIncrement);
+				}
+				var grid = this.grid, gridOpts = grid.options, fTable, hTable, container,
+					fDirRight = (this.options.fixingDirection === "right");
+				if (!skipHeaderFooters && gridOpts.height) {
+					// remove for the fixed containers
+					if (!fDirRight && grid._initialized) {
+						grid._removeHeaderCellPadding(grid.fixedHeadersTable(), true);
+						grid._removeCellPadding(grid.fixedBodyContainer(), "tbody", "td", true);
+						grid._removeCellPadding(grid.fixedFootersTable(), "tfoot", "td", true);
+					}
+					paddingIncrement = grid._scrollbarWidth();
+					if (gridOpts.showHeader) {
+						hTable = !fDirRight ? grid.headersTable() : grid.fixedHeadersTable();
+						grid._increaseLastHeaderCellVScrollbarPadding(hTable, paddingIncrement);
+					}
+					if (gridOpts.showFooter) {
+						fTable = !fDirRight ? grid.footersTable() : grid.fixedFootersTable();
+						grid._increaseLastCellVScrollbarPadding(fTable, "tfoot", "td", paddingIncrement);
+					}
+					container = !fDirRight ? grid.element : grid.fixedTable();
+					grid._increaseLastCellVScrollbarPadding(container, "tbody", "td", paddingIncrement);
+				}
 			},
 			/* // Override functions */
 			_syncHeightsForTables: function ($fixedTable, $unfixedTable, resetHeights) {
