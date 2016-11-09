@@ -53,8 +53,15 @@
 	$.ig.GridExcelExporter = $.ig.GridExcelExporter || Class.extend({		
 	    /* Callback for the exporter events */
 	    callbacks: {
-	        /* Callback fired when cell exporting has end.
-            ```
+	        /* type="function" Set a callback that is fired after the cell is exported.           
+			Function takes arguments sender and args.
+			Use args.columnKey to get the igGrid column key of the cell.
+			Use args.columnIndex to get the igGrid column index of the cell.
+			Use args.cellValue to get the igGrid cell value.
+			Use args.rowId to get key or index of row.
+			Use args.xlRow to get reference to the worksheet row.
+			Use args.grid to get reference to the igGrid widget.        
+             ```
             //Initialize
             $.ig.GridExcelExporter.exportGrid($(".selector"), {}, {
               cellExported: function(sender, args) {
@@ -71,16 +78,16 @@
               }
             });
             ```
+			*/
+	        cellExported: null,
+	        /* type="function" cancel="true" Set a callback that is fired before the cell exporting.            
 			Function takes arguments sender and args.
 			Use args.columnKey to get the igGrid column key of the cell.
 			Use args.columnIndex to get the igGrid column index of the cell.
-			Use args.cellValue to get the igGrid cell value.
+			Use args.cellValue to get or set the igGrid cell value.
 			Use args.rowId to get key or index of row.
 			Use args.xlRow to get reference to the worksheet row.
-			Use args.grid to get reference to the igGrid widget.            
-			*/
-	        cellExported: null,
-	        /* cancel="true" Callback fired when cell exporting has begin.
+			Use args.grid to get reference to the igGrid widget.
             ```
             //Initialize
             $.ig.GridExcelExporter.exportGrid($(".selector"), {}, {
@@ -98,16 +105,9 @@
             }
             });
             ```
-			Function takes arguments sender and args.
-			Use args.columnKey to get the igGrid column key of the cell.
-			Use args.columnIndex to get the igGrid column index of the cell.
-			Use args.cellValue to get or set the igGrid cell value.
-			Use args.rowId to get key or index of row.
-			Use args.xlRow to get reference to the worksheet row.
-			Use args.grid to get reference to the igGrid widget.
 			*/
 	        cellExporting: null,
-	        /* Callback fired when exporting is failed.
+	        /* type="function" Set a callback that is fired when exporting fails.
 			Use error to get the reference of error object.
             ```
             //Initialize
@@ -120,7 +120,11 @@
             ```
 			*/
 	        error: null,
-	        /* cancel="true" Callback fired when export is ending, but the document is not saved.
+	        /* type="function" cancel="true" Set a callback that is fired when export is ending, but the document is not saved.            
+			Function takes arguments sender and args.
+			Use args.grid to get reference to the igGrid widget.
+			Use args.workbook to get reference to the excel workbook.
+			Use args.worksheet to get reference to the excel worksheet.
             ```
             //Initialize
             $.ig.GridExcelExporter.exportGrid($(".selector"), {}, {
@@ -136,13 +140,11 @@
               }
             });
             ```
-			Function takes arguments sender and args.
-			Use args.grid to get reference to the igGrid widget.
-			Use args.workbook to get reference to the excel workbook.
-			Use args.worksheet to get reference to the excel worksheet.
 			*/
 	        exportEnding: null,
-	        /* cancel="true" Callback fired when the exporting has started.
+	        /* type="function" cancel="true" Set a callback that is fired when the exporting has started.            
+			Function takes arguments sender and args.
+			Use args.grid to get reference to igGrid widget.
             ```
             //Initialize
             $.ig.GridExcelExporter.exportGrid($(".selector"), {}, {
@@ -154,11 +156,13 @@
               }
             });
             ```
-			Function takes arguments sender and args.
-			Use args.grid to get reference to igGrid widget.
 			*/
 	        exportStarting: null,
-	        /* Callback fired when header cell exporting has end.
+	        /* type="function" Set a callback that is fired after the header cell is exported.            
+			Function takes arguments sender and args.
+			Use args.headerText to get the igGrid column key of the header cell.
+			Use args.columnKey to get the igGrid column key of the header cell.
+			Use args.columnIndex to get the igGrid column index of the header cell.
             ```
             //Initialize
             $.ig.GridExcelExporter.exportGrid($(".selector"), {}, {
@@ -172,13 +176,13 @@
               }
             });
             ```
-			Function takes arguments sender and args.
-			Use args.headerText to get the igGrid column key of the header cell.
-			Use args.columnKey to get the igGrid column key of the header cell.
-			Use args.columnIndex to get the igGrid column index of the header cell.
 			*/
 	        headerCellExported: null,
-	        /* cancel="true" Callback fired when header cell exporting has begin.
+	        /* type="function" cancel="true" Set a callback that is fired before the header cell exporting.            
+			Function takes arguments sender and args.
+			Use args.headerText to get or set the igGrid column key of the header cell.
+			Use args.columnKey to get the igGrid column key of the header cell.
+			Use args.columnIndex to get the igGrid column index of the header cell.
             ```
             //Initialize
             $.ig.GridExcelExporter.exportGrid($(".selector"), {}, {
@@ -192,13 +196,15 @@
                 }
             });
             ```
-			Function takes arguments sender and args.
-			Use args.headerText to get or set the igGrid column key of the header cell.
-			Use args.columnKey to get the igGrid column key of the header cell.
-			Use args.columnIndex to get the igGrid column index of the header cell.
 			*/
 	        headerCellExporting: null,
-	        /* cancel="true" Callback fired when row exporting has ended.
+	        /* type="function" cancel="true" Set a callback that is fired after the row is exported.            
+			Function takes arguments sender and args.
+			Use args.rowId to get key or index of row.
+			Use args.element to get row TR element.
+			Use args.xlRow to get reference to the worksheet row.
+			Use args.grid to get reference to the igGrid widget.
+			Note: When exporting an igHierarchicalGrid this callback is available only for the root grid rows.
             ```
             //Initialize
             $.ig.GridExcelExporter.exportGrid($(".selector"), {}, {
@@ -215,15 +221,15 @@
                 }
             });
             ```
+			*/
+	        rowExported: null,
+	        /* type="function" cancel="true" Set a callback that is fired before the row exporting.            
 			Function takes arguments sender and args.
 			Use args.rowId to get key or index of row.
 			Use args.element to get row TR element.
 			Use args.xlRow to get reference to the worksheet row.
 			Use args.grid to get reference to the igGrid widget.
 			Note: When exporting an igHierarchicalGrid this callback is available only for the root grid rows.
-			*/
-	        rowExported: null,
-	        /* cancel="true" Callback fired when row exporting has begin.
             ```
             //Initialize
             $.ig.GridExcelExporter.exportGrid($(".selector"), {}, {
@@ -239,15 +245,9 @@
               }
             });
             ```
-			Function takes arguments sender and args.
-			Use args.rowId to get key or index of row.
-			Use args.element to get row TR element.
-			Use args.xlRow to get reference to the worksheet row.
-			Use args.grid to get reference to the igGrid widget.
-			Note: When exporting an igHierarchicalGrid this callback is available only for the root grid rows.
 			*/
 	        rowExporting: null,
-	        /* Callback fired when exporting is successful.
+	        /* type="function" Set a callback that is fired when exporting is successful.
 			Use data to get the reference of saved object.
             ```
             //Initialize
@@ -262,7 +262,13 @@
             ```
 			*/
 	        success: null,
-	        /* Callback fired when cell exporting has end.
+	        /* type="function" Set a callback that is fired after the summary is exported.            
+			Function takes arguments sender and args.
+			Use args.headerText to get the igGrid column header text.
+			Use args.columnKey to get the igGrid column key.
+			Use args.columnIndex to get the igGrid column index.
+			Use args.summary to get a reference to the summary object.
+			Use args.xlRowIndex to get the worksheet row index.
             ```
             //Initialize
             $.ig.GridExcelExporter.exportGrid($(".selector"), {}, {
@@ -282,15 +288,15 @@
                 }
             });
             ```
+			*/
+	        summaryExported: null,
+	        /* type="function" cancel="true" Set a callback that is fired before the summary exporting.            
 			Function takes arguments sender and args.
 			Use args.headerText to get the igGrid column header text.
 			Use args.columnKey to get the igGrid column key.
 			Use args.columnIndex to get the igGrid column index.
 			Use args.summary to get a reference to the summary object.
-			Use args.xlRowIndex to get the worksheet row index.
-			*/
-	        summaryExported: null,
-	        /* cancel="true" Callback fired when summary exporting has begun.
+			Use args.xlRowIndex to get reference to worksheet row index.
             ```
             //Initialize
             $.ig.GridExcelExporter.exportGrid($(".selector"), {}, {
@@ -310,12 +316,6 @@
               }
             });
             ```
-			Function takes arguments sender and args.
-			Use args.headerText to get the igGrid column header text.
-			Use args.columnKey to get the igGrid column key.
-			Use args.columnIndex to get the igGrid column index.
-			Use args.summary to get a reference to the summary object.
-			Use args.xlRowIndex to get reference to worksheet row index.
 			*/
 	        summaryExporting: null
 	    },
@@ -465,7 +465,11 @@
                 ```
             */
 			skipFilteringOn: [],
-	        /* type="string" Specifies the excel table style region.
+	        /* type="string" Specifies the excel table style region.                
+				You can set the following table style
+				TableStyleMedium[1-28]
+				TableStyleLight[1-21]
+				TableStyleDark[1-11]
                 ```
                 //Set
                 $.ig.GridExcelExporter.exportGrid($(".selector"), {
@@ -474,10 +478,6 @@
                     tableStyle: "TableStyleDark2"
                  });
                 ```
-				You can set the following table style
-				TableStyleMedium[1-28]
-				TableStyleLight[1-21]
-				TableStyleDark[1-11]
 			 */
 			tableStyle: "TableStyleMedium1",
 	        /* type="string" Specifies the name of workbook where the igGrid will be exported. 
@@ -495,7 +495,11 @@
 			this.settings = $.extend({}, this.settings);
 			this.callbacks = $.extend({}, this.callbacks);
 		},
-
+	    /* Accepts parameters: */
+	    /*  grid - the grid which data will be exported
+            userSettings - define custom settings
+            userCallbacks - define callbacks
+        */
 		exportGrid: function (grid, userSettings, userCallbacks) {
 		    /* Exports the provided igGrid to Excel document.
                 ```
