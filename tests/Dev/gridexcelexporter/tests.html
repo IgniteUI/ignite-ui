@@ -4,32 +4,34 @@
     <meta charset="UTF-8" />
     <title>igGridExcelExporter QUnit tests  </title>
 
-    <link type="text/css" href="../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
-
-    <link type="text/css" href="../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
-    <link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
-    <link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" />
-    <link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
-    <link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
-    <link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
-    <link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.treegrid.css" rel="stylesheet" />
-
     <!--Required 3rd party libraies-->
-	<script type="text/javascript" src="../../../Builds/JavaScript/bower_components/jquery/dist/jquery.js"></script>
-	<script type="text/javascript" src="../../../Builds/JavaScript/bower_components/jquery-tmpl/jquery.tmpl.js"></script>
-	<script type="text/javascript" src="../../../Builds/JavaScript/bower_components/jquery-ui/jquery-ui.js"></script>
-	<script type="text/javascript" src="../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.js"></script>
+    <script type="text/javascript" src="../../../Builds/JavaScript/bower_components/jquery/dist/jquery.js"></script>
+    <script type="text/javascript" src="../../../Builds/JavaScript/bower_components/jquery-tmpl/jquery.tmpl.js"></script>
+    <script type="text/javascript" src="../../../Builds/JavaScript/bower_components/jquery-ui/jquery-ui.js"></script>
+    <script type="text/javascript" src="../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.js"></script>
+
+    <!-- CSS Styles -->
+    <link type="text/css" href="../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
+    <link type="text/css" href="../../../../../../../../ignite-ui/src/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link type="text/css" href="../../../../../../../../ignite-ui/src/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
+    <link type="text/css" href="../../../../../../../../ignite-ui/src/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" />
+    <link type="text/css" href="../../../../../../../../ignite-ui/src/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+    <link type="text/css" href="../../../../../../../../ignite-ui/src/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
+    <link type="text/css" href="../../../../../../../../ignite-ui/src/css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
+    <link type="text/css" href="../../../../../../../../ignite-ui/src/css/structure/modules/infragistics.ui.treegrid.css" rel="stylesheet" />
+
+    <script type="text/javascript" src="../../../../../../../../ignite-ui/src/js/modules/infragistics.util.js"></script>
+    <script type="text/javascript" src="../../../../../../../../ignite-ui/src/js/modules/infragistics.util.jquery.js"></script>
 
     <!--Debug scripts-->
-    <script type="text/javascript" src="../../../Source/ClientUI/js/modules/i18n/infragistics.dataSource-en.js"></script>
-	<script type="text/javascript" src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
-    <script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
-    <script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.templating.js"></script>
-    <script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.shared.js"></script>
-    <script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.popover.js"></script>
-    <script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.notifier.js"></script>
-    <script type="text/javascript" src="../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.dataSource.js"></script>
-    <script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.editors.js"></script>
+    <script type="text/javascript" src="../../../../../../../../ignite-ui/src/js/modules/i18n/infragistics.dataSource-en.js"></script>
+    <script type="text/javascript" src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
+    <script type="text/javascript" src="../../../../../../../../ignite-ui/src/js/modules/infragistics.templating.js"></script>
+    <script type="text/javascript" src="../../../../../../../../ignite-ui/src/js/modules/infragistics.ui.shared.js"></script>
+    <script type="text/javascript" src="../../../../../../../../ignite-ui/src/js/modules/infragistics.ui.popover.js"></script>
+    <script type="text/javascript" src="../../../../../../../../ignite-ui/src/js/modules/infragistics.ui.notifier.js"></script>
+    <script type="text/javascript" src="../../../../../../../../ignite-ui/src/js/modules/infragistics.datasource.js"></script>
+    <script type="text/javascript" src="../../../../../../../../ignite-ui/src/js/modules/infragistics.ui.editors.js"></script>
 
     <!--The control source is instrumented and used by the Istnabul to generated code coverage.
     To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instrument'. -->
@@ -39,7 +41,7 @@
     <script type="text/javascript" src="../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.rowselectors.js"></script>
     <script type="text/javascript" src="../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.selection.js"></script>
     <script type="text/javascript" src="../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.framework.js"></script>
-    <script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.grid.shared.js"></script>
+    <script type="text/javascript" src="../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.shared.js"></script>
     <script type="text/javascript" src="../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.hierarchical.js"></script>
     <script type="text/javascript" src="../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.featurechooser.js"></script>
     <script type="text/javascript" src="../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.filtering.js"></script>
@@ -56,11 +58,11 @@
     <script type="text/javascript" src="../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.columnmoving.js"></script>
     <script type="text/javascript" src="../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.sorting.js"></script>
     <script type="text/javascript" src="../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.treegrid.js"></script>
-    
+
     <!--Grid Excel Exporter required libraries-->
-    <script type="text/javascript" src="infragistics.documents.core.js"></script>
-    <script type="text/javascript" src="infragistics.excel.js"></script>
-    <script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.gridexcelexporter.js"></script>
+    <script type="text/javascript" src="../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.documents.core.js"></script>
+    <script type="text/javascript" src="../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.excel.js"></script>
+    <script type="text/javascript" src="../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.gridexcelexporter.js"></script>
 
     <script type="text/javascript" src="../../../Builds/JavaScript/bower_components/jquery-mockjax/src/jquery.mockjax.js"></script>
     <script type="text/javascript" src="../common/data/AdventureWorks.js"></script>
@@ -2045,7 +2047,7 @@
                 },
                 exportEnding: function (sender, args) {
                     StartTests(sender, args, testId_35);
-                    // return false;
+                    return false;
                 }
             });
         };
@@ -2149,7 +2151,7 @@
                     break;
                 case testId_3:
                     test(testId_3, function () {
-                        
+
                         var summaryRowsColSettings = sender._gridWidget.igGridSummaries("option", "columnSettings");
                         var currentRowCount = 0;
                         for (var i = 0; i < summaryRowsColSettings.length; i++) {
@@ -2252,7 +2254,7 @@
                         for (i = 1; i < xlRows.count() - currentRowCount ; i++) {
                             equal(xlRows.item(i).getCellValue(2), sender._dataToExport[i - 1]["ProductDescription"], "Filtered value is: " + sender._dataToExport[i - 1]["ProductID"]);
                         }
-                        
+
                         for (i = 1; i < xlRows.count() - currentRowCount ; i++) {
                             equal(xlRows.item(i).getCellValue(6), sender._dataToExport[i - 1]["Warranty"], "Filtered value is: " + sender._dataToExport[i - 1]["Warranty"]);
                         }
