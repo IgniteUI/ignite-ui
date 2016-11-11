@@ -5501,10 +5501,19 @@
 				/**	S.K. 10 Aug 2016 Fix for bug 223233 Scrolling with mouse wheel is not working with Updating */
 				div.data("igScroll")._content = this.element;
 				div.igScroll("refresh");
-
 				div.igScroll("option", "scrollOnlyVBar", false);
+
+				if ($(".ui-widget-footer table", this.container()).length > 0) {
+					div.igScroll("option", "syncedElemsH", [ $(".ui-widget-footer table", this.container()) ]);
+				}
 				if (this.options.showHeader && this.options.fixedHeaders && this.headersTable().length) {
-					div.igScroll("option", "syncedElemsH", [ this.headersTable() ]);
+					if ($(".ui-widget-footer table", this.container()).length > 0) {
+						div.igScroll("option",
+									"syncedElemsH",
+									[ $(".ui-widget-footer table", this.container()), this.headersTable() ]);
+					} else {
+						div.igScroll("option", "syncedElemsH", [ this.headersTable() ]);
+					}
 				}
 
 				self._enableTouchScrollbars();
@@ -5530,73 +5539,96 @@
 				groupbyAreaHeight = $(".ui-iggrid-groupbyarea", this.container()).outerHeight(),
 				pagingAreaHeight = $(".ui-iggrid-pagesizedropdowncontainerabove",
 										this.container()).outerHeight(),
-				aboveAreaHeight = pagingAreaHeight + groupbyAreaHeight;
+				aboveAreaHeight = pagingAreaHeight + groupbyAreaHeight,
+				scrollbarsWrapper = $("#" + this.element[ 0 ].id + "_igscrolls_container", this.container());
+
+			/* Wrapper that is used to store the igScroll's scrollbars */
+			if (!scrollbarsWrapper.length) {
+				scrollbarsWrapper = $("<div id=\"" + this.element[ 0 ].id + "_igscrolls_container" + "\"/>")
+					.css("position", "relative")
+					.css("height", "0px")
+					.insertAfter(div);
+				/* If pager is present set the overflow to hidden so when fixing a column on Safari the pager does not stretch */
+				$(".ui-iggrid-pager", this.container()).css("overflow", "hidden");
+			}
 
 			/* Refresh and remove scrollbars if they are already rendered */
 			div.igScroll("option", "scrollbarType", "none");
 			div.igScroll("refresh");
+			div.igScroll("option", "scrollbarHParent", scrollbarsWrapper);
+			div.igScroll("option", "scrollbarVParent", scrollbarsWrapper);
 
-			/* Render custom scrollbars when on safari */
-			if ($.ig.util.isTouch && $.ig.util.isSafari && this._hscrollbar().length) {
-				div.igScroll("option", "scrollbarHParent", this._hscrollbar());
-				div.igScroll("option", "scrollbarVParent", this._hscrollbar().parent());
+			/* Render custom scrollbars when on Safari */
+			if ($.ig.util.isTouch && $.ig.util.isSafari) {
 				div.igScroll("option", "scrollbarType", "custom");
 
-				if (this.options.fixedHeaders) {
-					setTimeout(function () {
-						//Position the vertical scrollbar so it doesn't overlap with the fixed headers
-						$(".igscroll-vcontainer", self.container())
-							.css("top", aboveAreaHeight + self.headersTable().height() + "px");
-					}, 0);
-				} else {
-					$(".igscroll-vcontainer", self.container()).css("top", aboveAreaHeight + "px");
+				if ($(".igscroll-vcontainer", this.container()).length > 0) {
+					$(".igscroll-vcontainer", this.container()).css("top", -div.height() + "px");
 				}
 			}
 
-			if (this._hscrollbarcontent()[ 0 ] && !$.ig.util.isSafari) {
-				div.igScroll("option", "scrollbarH", this._hscrollbarcontent());
-			}
-			if ($.ig.util.isTouch && this._hscrollbar().attr("touch-bar") === "true" &&
-				this._hscrollbar().is(":visible")) {
-				this._fixedfooters().css("top", "-17px");
-				if (this.container().find(".ui-iggrid-pager").length) {
-					this.container().find(".ui-iggrid-pager")
-						.css("position", "relative")
-						.css("top", "-17px");
-				}
-			}
-			/* Render custom scrollbar when on touch and we have overflow auto */
-			if ($.ig.util.isTouch && !$.ig.util.isSafari &&	$.ig.util.getScrollWidth() === 0) {
-				div.data("igScroll")._renderHorizontalScrollbar = this._hscrollbar().length ? false : true;
+			/* Render native scrollbars when not on Safari */
+			if ($.ig.util.isTouch && !$.ig.util.isSafari && $.ig.util.getScrollWidth() === 0) {
 				div.igScroll("option", "scrollbarType", "native");
-				if (div.data("igScroll")._vBarContainer && div.data("igScroll")._vBarContainer.length) {
+
+				if (div.data("igScroll")._vBarContainer) {
+					/* Position the vertical scrollbar if present */
 					div.data("igScroll")._vBarContainer
-						.insertAfter(div)
 						.css("position", "absolute")
-						.css("top", this.headersTable().height() + aboveAreaHeight + "px")
+						.css("top", (-div.height()) + "px")
 						.css("height", div.height() + "px")
 						.css("z-index", 2)
 						.attr("touch-bar", "true");
 				}
-				if (!this._hscrollbar().length && div.data("igScroll")._hBarContainer &&
-						div.data("igScroll")._hBarContainer.length) {
+
+				if (!div.data("igScroll")._vBarContainer && div.data("igScroll")._hBarContainer) {
+					/* We don't have vertical scrollbar, so we need to reposition the horizontal */
 					aboveAreaHeight += this.headersTable().height();
 					div.data("igScroll")._hBarContainer
-						.insertAfter(div)
 						.css("position", "absolute")
-						.css("top", (aboveAreaHeight - div.data("igScroll")._hBarContainer.height()) + "px")
+						.css("bottom", "2px")
 						.css("width", div.width() + "px")
 						.css("z-index", 2)
 						.attr("touch-bar", "true");
-				}
-			} else if (!this._hscrollbar().length && $.ig.util.isTouch && $.ig.util.isSafari) {
-				div.igScroll("option", "scrollbarType", "custom");
-				if (div.data("igScroll")._vBarContainer && div.data("igScroll")._vBarContainer.length) {
-					div.data("igScroll")._vBarContainer
-						.insertAfter(div)
-						.css("top", this.headersTable().height() + aboveAreaHeight + "px")
+				} else if (div.data("igScroll")._hBarContainer) {
+					/* We have vertical scrollbar, so we don't need to reposition */
+					div.data("igScroll")._hBarContainer
+						.css("position", "absolute")
+						.css("bottom", "2px")
+						.css("z-index", 2)
+						.css("width", div.width() + "px")
 						.attr("touch-bar", "true");
 				}
+			}
+
+			/* In case we have fixed container align the horizontal scrollbar */
+			if (this.fixedBodyContainer().length) {
+				if ($(".igscroll-hcontainer", this.container()).length > 0) {
+					$(".igscroll-hcontainer", this.container()).css("left", this.fixedBodyContainer().width());
+				}
+				if ($(".igscroll-hnative-outer", this.container()).length > 0) {
+					$(".igscroll-hnative-outer", this.container()).css("left", this.fixedBodyContainer().width());
+				}
+			}
+		},
+		_refreshIgScrollBars: function () {
+			var $scrollContainer = this.scrollContainer();
+
+			if (!$scrollContainer.length) {
+				$scrollContainer = this._vdisplaycontainer();
+			}
+			if ($scrollContainer.data("igScroll") === undefined) {
+				return;
+			}
+
+			$scrollContainer.igScroll("refresh");
+			if ($(".igscroll-vcontainer", this.container())) {
+				$(".igscroll-vcontainer", this.container()).css("top", -$scrollContainer.height() + "px");
+			}
+			if ($(".igscroll-vnative-outer", this.container())) {
+				$(".igscroll-vnative-outer", this.container())
+					.css("top", -$scrollContainer.height() + "px")
+					.css("z-index", 2);
 			}
 		},
 		_enableVirtualTouchScrollbars: function () {
@@ -5638,15 +5670,7 @@
 					$.ig.util.getScrollWidth() === 0 &&
 					this.element.igScroll !== undefined) {
 					// M.H. 1 Sep 2014 Fix for bug #177790: Column misalignment on touch devices when there is a igGrid.height set
-					this._scrollbarWidthResolved = $.ig.util.getScrollWidth();
-					if (this._hscrollbar()[ 0 ] && this._hscrollbarcontent()[ 0 ]) {
-						this._hscrollbar()
-							.css("height", "17px")
-							.css("bottom", "17px")
-							.css("z-index", "2")
-							.attr("touch-bar", "true");
-						this._hscrollbarcontent().css("height", "17px");
-					}
+					this._scrollbarWidthResolved = 0;
 					/* S.K. 9 Aug 2016 Don't need to hide the scrolblars */
 					/*div.css("overflow-y", "hidden");*/
 				}

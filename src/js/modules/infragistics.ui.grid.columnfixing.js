@@ -692,15 +692,21 @@
 					}
 				}
 			}
-			if (this.grid._hscrollbar().attr("touch-bar") === "true") {
+			if ($(".igscroll-hnative-outer", this.grid.container()).length) {
 				if (this.grid.fixedBodyContainer().length) {
-					this.grid._hscrollbar()
+					$(".igscroll-hnative-outer", this.grid.container())
 						.css("left", this.grid.fixedBodyContainer().width());
 				} else {
-					this.grid._hscrollbar()
-						.css("left", 0)
-						.css("width", "");
+					$(".igscroll-hnative-outer", this.grid.container()).css("left", "");
 				}
+			} else if ($(".igscroll-hcontainer", this.grid.container()).length &&
+				!this.grid._vdisplaycontainer().length) {
+					if (this.grid.fixedBodyContainer().length) {
+						$(".igscroll-hcontainer", this.grid.container())
+							.css("left", this.grid.fixedBodyContainer().width());
+					} else {
+						$(".igscroll-hcontainer", this.grid.container()).css("left", "");
+					}
 			}
 			return res;
 		},
@@ -1569,8 +1575,13 @@
 			if (grid.element.igScroll !== undefined) {
 				this._updateIgScroll();
 			}
-			if (this.grid._hscrollbar().attr("touch-bar") === "true") {
-				this.grid._hscrollbar().css("left", this.grid.fixedBodyContainer().width());
+			if ($(".igscroll-hnative-outer", this.grid.container()).length) {
+				$(".igscroll-hnative-outer", this.grid.container())
+					.css("left", this.grid.fixedBodyContainer().width());
+			} else if ($(".igscroll-hcontainer", this.grid.container()).length &&
+				!this.grid._vdisplaycontainer().length) {
+					$(".igscroll-hcontainer", this.grid.container())
+						.css("left", this.grid.fixedBodyContainer().width());
 			}
 			return res;
 		},
@@ -1587,7 +1598,9 @@
 			/* If we have igScroll on the scrollContainer link the proper elements and reinitialize */
 			if (scrollContainer.data("igScroll")) {
 				scrollContainer.igScroll("refresh");
-				scrollContainer.igScroll("option", "syncedElemsV", [ this._containers.body.fixedTable ]);
+				if (this._containers.body.fixedTable.length > 0) {
+					scrollContainer.igScroll("option", "syncedElemsV", [ this._containers.body.fixedTable ]);
+				}
 
 				if (grid.options.virtualization === true || grid.options.rowVirtualization === true) {
 					/* Update the scrollWidth because when virtualization is on we linked the scrollbar as content because it is constantly changing and the width is not the actual of the content. */
@@ -3199,8 +3212,11 @@
 						(!wperc && v && this._isContinuousVirtualization()))) { // it is not valid for fixed virtualization
 					//S.K. 12 Aug 2016 Fix for bug 223232 When scrolling horizontally on touch devices the horizontal scrollbar does not show.
 					scrollContainerHeight += $.ig.util.getScrollWidth();
-					if (hScrlbar.attr("touch-bar") === "true") {
-						hScrlbar.css("left", fixedBodyContainer.width());
+					if ($(".igscroll-hnative-outer", this.grid.container()).length) {
+						$(".igscroll-hnative-outer", this.grid.container()).css("left", fixedBodyContainer.width());
+					} else if ($(".igscroll-hcontainer", this.grid.container()).length &&
+						!this.grid._vdisplaycontainer().length) {
+							$(".igscroll-hcontainer", this.grid.container()).css("left", fixedBodyContainer.width());
 					}
 				}
 			}

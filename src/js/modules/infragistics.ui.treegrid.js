@@ -1271,9 +1271,11 @@
 			if (callAsync) {
 				setTimeout(function () {
 					$this._callDataToggledEventsAndCallbacks(customCallback, expand, eArgs, triggerEvents);
+					$this._refreshIgScrollBars();
 				}, 55);
 			} else {
 				this._callDataToggledEventsAndCallbacks(customCallback, expand, eArgs, triggerEvents);
+				this._refreshIgScrollBars();
 			}
 		},
 		/* M.H. 8 Apr 2016 Fix for bug 217501: If the height of the rows of the next chunk is bigger than the previous, you scroll the grid with virtualScrollTo method and collapse a row scrolling the grid throws an error. */
