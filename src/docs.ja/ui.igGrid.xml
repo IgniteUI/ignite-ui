@@ -282,9 +282,9 @@
 			]            
 		});
         
-        //Get
-        var cols = $(".selector").igGrid("option", "columns");
-        
+				// Get
+				var cols = $(".selector").igGrid("option", "columns");
+
 				// Set
 				var newColumn = { headerText: "New Column", key: "NewCol" };
 				cols.push(newColumn);
