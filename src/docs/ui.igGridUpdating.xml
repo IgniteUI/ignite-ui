@@ -1433,7 +1433,7 @@
     <option name="startEditTriggers" type="enumeration" defValue="click,F2,enter">
       <choices>
       </choices>
-      <description>Specifies how end-users are able to start edit mode. Possible values: "click", "dblclick", "F2", "enter" and their combinations separated by coma or in array. The keyboard triggers have effect only if the grid cells can receive focus (the grid's <![CDATA[<a href="ui.iggrid#options:tabIndex" target="_blank">tabIndex</a>]]> property should not have a negative value) or Selection is enabled. If "dblclick" is included, then "click" has no effect.</description>
+      <description>Specifies how end-users are able to start edit mode. Possible values: "click", "dblclick", "F2", "enter" and their combinations separated by comma or in array. The keyboard triggers have effect only if the grid cells can receive focus (the grid's <![CDATA[<a href="ui.iggrid#options:tabIndex" target="_blank">tabIndex</a>]]> property should not have a negative value) or Selection is enabled. If "dblclick" is included, then "click" has no effect.</description>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$("#grid").igGrid({
