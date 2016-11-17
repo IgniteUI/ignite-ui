@@ -6348,8 +6348,7 @@
 			/* update horizontalScrollbar by updating horizontalScrollContainer inner div width */
 			horizontalScrollContainerInner =
 				this.container().find("#" + this.id() + "_horizontalScrollContainer div");
-			horizontalScrollContainerInner.css("width",
-										this.element.width() || this._calculateContainerWidth(false));
+			horizontalScrollContainerInner.css("width", this._calculateContainerWidth(false));
 			/* hide the horizontalScrollContainer if no scrollbar should be visible */
 			horizontalScrollContainer = this._vhorizontalcontainer();
 			/* M.H. 19 Feb 2015 Fix for bug #187756: When row selectors and fixed
