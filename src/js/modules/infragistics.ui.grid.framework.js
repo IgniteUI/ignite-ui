@@ -5542,6 +5542,9 @@
 				aboveAreaHeight = pagingAreaHeight + groupbyAreaHeight,
 				scrollbarsWrapper = $("#" + this.element[ 0 ].id + "_igscrolls_container", this.container());
 
+			if (div.data("igScroll") === undefined) {
+				return;
+			}
 			/* Wrapper that is used to store the igScroll's scrollbars */
 			if (!scrollbarsWrapper.length) {
 				scrollbarsWrapper = $("<div id=\"" + this.element[ 0 ].id + "_igscrolls_container" + "\"/>")
