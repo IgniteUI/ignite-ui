@@ -21,6 +21,7 @@
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.notifier-en.js"></script>
 
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.util.jquery.js"></script>
 	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.dataSource.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.templating.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.shared.js"></script>
@@ -61,7 +62,7 @@
 	</script>
 
 	<script type="text/javascript">
-		// bug 227164
+		// Bug 227164
 		test("igScroll Bug Test #227164: test if vertical scrollbar is updated when summaries are hidden", function () {
 			$.ig.util.isTouch = true;
 			var table = $("<table></table>").attr("id", "grid_summ").appendTo($("#gridsContainer")), row, vScrollbarHeight, $grid;
@@ -92,6 +93,33 @@
 			
 			table.remove();
 			$.ig.util.isTouch = false;
+		});
+		
+		// Bug 229037
+		test("igScroll Bug Test #229037: test if exception is thrown when trying to change igGrid's column collection", function () {
+			var table = $("<table></table>").attr("id", "grid_summ").appendTo($("#gridsContainer")), row, vScrollbarHeight, $grid;
+			$grid = table.igGrid({
+				autoGenerateColumns: false,
+				localSchemaTransform: true,
+                columns: [
+                    { headerText: "Product Name", key: "Name", dataType: "string", width: "200px" },
+                    { headerText: "Product Number", key: "ProductNumber", dataType: "string", width: "200px" },
+                    { headerText: "List Price", key: "ListPrice", dataType: "number", width: "200px" },
+                    { headerText: "Standard Cost", key: "StandardCost", dataType: "number", width: "200px" }
+                ],
+                dataSource: adventureWorks,
+				scrollbars: true,
+				primaryKey: "ProductID",
+				autoCommit: true,
+				height: '500px'
+			});
+
+			var newCols = $grid.igGrid("option", "columns");
+			newCols.push({ headerText: "Standard Cost", key: "StandardCost", dataType: "number", width: "200px" })
+			$grid.igGrid("option", "columns", newCols);
+			
+			ok(true, "There are no errors");
+			table.remove();
 		});
 	
 	</script>
