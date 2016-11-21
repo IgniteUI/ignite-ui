@@ -4950,6 +4950,9 @@
 						break;
 					}
 					if (!row || !row.length) {
+						if (autoCommit) {
+							this._notifyRowDeleted(t.rowId, row);
+						}
 						break;
 					}
 					if (autoCommit) { // non-virtualization
