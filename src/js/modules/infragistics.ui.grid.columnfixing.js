@@ -1575,14 +1575,6 @@
 			if (grid.element.igScroll !== undefined) {
 				this._updateIgScroll();
 			}
-			if ($(".igscroll-hnative-outer", this.grid.container()).length) {
-				$(".igscroll-hnative-outer", this.grid.container())
-					.css("left", this.grid.fixedBodyContainer().width());
-			} else if ($(".igscroll-hcontainer", this.grid.container()).length &&
-				!this.grid._vdisplaycontainer().length) {
-					$(".igscroll-hcontainer", this.grid.container())
-						.css("left", this.grid.fixedBodyContainer().width());
-			}
 			return res;
 		},
 		_updateIgScroll: function () {
@@ -1620,6 +1612,13 @@
 					});
 				} else {
 					scrollContainer.igScroll("option", scrollSettings);
+
+					/* Updating igScroll's scrollbar in non virtualization scenarios */
+					if ($(".igscroll-hnative-outer", grid.container()).length) {
+						$(".igscroll-hnative-outer", grid.container()).css("left", fixedContainer.width());
+					} else if ($(".igscroll-hcontainer", grid.container()).length) {
+						$(".igscroll-hcontainer", grid.container()).css("left", fixedContainer.width());
+					}
 				}
 			} else {
 				/* Wait until the scroll igScroll is instanciated and update then all again */
@@ -2250,8 +2249,7 @@
 				scrollContainerHeight = scrollContainer.height();
 				/* M.H. 7 Mar 2013 Fix for bug #135253: When width and height are set to the grid, widths to the columns are not set and there is initially fixed column the fixed area has bigger height than the unfixed. */
 				if (this.grid._hscrollbar().is(":visible")) {
-					//S.K. 12 Aug 2016 Fix for bug 223232 When scrolling horizontally on touch devices the horizontal scrollbar does not show.
-					scrollContainerHeight += $.ig.util.getScrollWidth();
+					scrollContainerHeight += this.grid._hscrollbar().outerHeight();
 				}
 			}
 			fixedBodyContainer.height(scrollContainerHeight);
@@ -3210,14 +3208,7 @@
 				if (hScrlbar.is(":visible") &&
 					(!v ||
 						(!wperc && v && this._isContinuousVirtualization()))) { // it is not valid for fixed virtualization
-					//S.K. 12 Aug 2016 Fix for bug 223232 When scrolling horizontally on touch devices the horizontal scrollbar does not show.
-					scrollContainerHeight += $.ig.util.getScrollWidth();
-					if ($(".igscroll-hnative-outer", this.grid.container()).length) {
-						$(".igscroll-hnative-outer", this.grid.container()).css("left", fixedBodyContainer.width());
-					} else if ($(".igscroll-hcontainer", this.grid.container()).length &&
-						!this.grid._vdisplaycontainer().length) {
-							$(".igscroll-hcontainer", this.grid.container()).css("left", fixedBodyContainer.width());
-					}
+					scrollContainerHeight += this.grid._hscrollbar().outerHeight();
 				}
 			}
 			fixedBodyContainer.height(scrollContainerHeight);
@@ -3283,8 +3274,7 @@
 			}
 			scrollContainerHeight = arg.ch - arg.h;//this._containers.body.unfixedContainer.outerHeight();
 			if (this.grid._hscrollbar().is(":visible")) {
-				//S.K. 12 Aug 2016 Fix for bug 223232 When scrolling horizontally on touch devices the horizontal scrollbar does not show.
-				scrollContainerHeight += $.ig.util.getScrollWidth();
+				scrollContainerHeight += this.grid._hscrollbar().outerHeight();
 			}
 				/*if ($fixedBodyContainer.outerHeight() !== parseInt(scrollContainerHeight)) { */
 				/* M.H. 21 May 2013 Fix for bug #141227: Scrollbar is in wrong place when Grid's height set to 100%. */
