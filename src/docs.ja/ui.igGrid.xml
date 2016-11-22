@@ -1069,7 +1069,7 @@ var template = cols[0].template;
       </codeSamples>
     </option>
     <option name="features" type="array" elementType="object" defValue="[]">
-      <description>並べ替え、ページングなどのグリッド機能の定義のリスト。各機能はそれぞれ別のオプションを使用します。オプションについては機能ごとに文書化されています。</description>
+      <description>並べ替え、ページングなどのグリッド機能の定義のリスト。各機能はそれぞれ別のオプションを使用します。オプションについては機能ごとに文書化されています。<![CDATA[<a href="http://jp.igniteui.com/help/iggrid-features-landing-page" target="_blank">Here you can find detailed documentation for all igGrid features</a>]]>.</description>
       <codeSamples><![CDATA[ 
         //Initialize
         $(".selector").igGrid({
