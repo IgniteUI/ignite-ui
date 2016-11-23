@@ -51,7 +51,7 @@
 				//pause testing until grid is rendered
 				stop(); stop();
 				$('<table id="grid1"></table>').appendTo("#gridContainer").igGrid({
-					dataSource: adventureWorks,
+					dataSource: $.extend([], adventureWorks),
 					width: 600,
 					height: 500,
 					autoGenerateColumns: false,
@@ -80,7 +80,7 @@
 					}
 				});
 				$('<table id="grid2"></table>').appendTo("#gridContainer").igGrid({
-					dataSource: adventureWorks,
+					dataSource: $.extend([], adventureWorks),
 					width: 600,
 					height: 500,
 					autoGenerateColumns: false,
@@ -171,6 +171,52 @@
 
 			equal($("#grid1 tr td:eq(1)").attr('aria-readonly'), "true", "Attribute read-only is correclt reapplied after changing col settings");
 		});
+
+		//bug 228762
+		test("Check if pager is refreshed when a row is deleted/added via the API.", function () {
+			//check pager label
+
+			var labelText = $("#grid1_pager_label").text();
+			var pageSize = $("#grid1").igGridPaging("pageSize");
+			var pageIndex = $("#grid1").igGridPaging("pageIndex");
+			var totalRecCount = $("#grid1").data("igGrid").dataSource.data().length;
+
+			equal(labelText, "1 - " + pageSize + " of " + totalRecCount + " records", "Check pager label.");
+
+			//delete a row
+			$("#grid1").igGridUpdating("deleteRow", 322);
+			//check if pager label is updated
+			labelText = $("#grid1_pager_label").text();
+			equal(labelText, "1 - " + pageSize + " of " + (totalRecCount - 1) + " records", "Check pager label.");
+
+			//delete more rows to change the page count
+			$("#grid1").igGridUpdating("deleteRow", 323);
+			$("#grid1").igGridUpdating("deleteRow", 324);
+			$("#grid1").igGridUpdating("deleteRow", 325);
+
+			//check if drop-down and total page count are updated
+			totalRecCount = $("#grid1").data("igGrid").dataSource.data().length;
+			var ddEditorListItems = $("#grid1_container").find("div.ui-iggrid-pagedropdowncontainer").find(".ui-iggrid-pagedropdowncontainer").igNumericEditor("option", "listItems");
+			equal( parseInt(ddEditorListItems[ddEditorListItems.length - 1]), parseInt(totalRecCount/pageSize), "Pager drop-down should be updated based on the new page count.");
+			//check if the pager drop-down label is displaying the correct page 
+			var pagerDDLabel = $("#grid1_container").find("div.ui-iggrid-pagedropdowncontainer").find("span.ui-iggrid-pagedropdownlabels").last();
+			equal(pagerDDLabel.text(), "of " + parseInt(totalRecCount / pageSize), "The page drop-down label should display the correct page count.");
+
+			//add row
+			$("#grid1").igGridUpdating("addRow", {
+				"ProductID": 1000,
+				"Name": "Adjustable Race"
+			});
+
+			//check if drop-down and total page count are updated
+			totalRecCount = $("#grid1").data("igGrid").dataSource.data().length;
+			var ddEditorListItems = $("#grid1_container").find("div.ui-iggrid-pagedropdowncontainer").find(".ui-iggrid-pagedropdowncontainer").igNumericEditor("option", "listItems");
+			equal(parseInt(ddEditorListItems[ddEditorListItems.length - 1]), Math.ceil(totalRecCount / pageSize), "Pager drop-down should be updated based on the new page count.");
+			//check if the pager drop-down label is displaying the correct page 
+			var pagerDDLabel = $("#grid1_container").find("div.ui-iggrid-pagedropdowncontainer").find("span.ui-iggrid-pagedropdownlabels").last();
+			equal(pagerDDLabel.text(), "of " + Math.ceil(totalRecCount / pageSize), "The page drop-down label should display the correct page count.");
+		});
+
 		module("Updating and fixed virtualization Integration Tests", {
 			setup: function () {
 				//pause testing until grid is rendered
