@@ -1817,6 +1817,8 @@
 							$li
 								.bind("click.hiding", function (event) {
 									var isHidden, key, c;
+									event.preventDefault();
+									event.stopPropagation();
 									if ($a.attr("ishidden") === "1") {
 										isHidden = false;
 									} else {
@@ -1850,8 +1852,6 @@
 									} else {
 										self.removeColumnChooserResetButton();
 									}
-									event.preventDefault();
-									event.stopPropagation();
 									return false;
 								});
 						}

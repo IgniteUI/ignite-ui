@@ -549,6 +549,44 @@
 		{ headerText: "Standard Cost", key: "StandardCost", dataType: "number", width: "50px" }
 	];
 
+	//bug 229027
+	test("Test is URL changes when clicking anchor text in hiding column chooser dialog.", function () {
+		stop();
+		$('<table id="grid_url"></table>').appendTo(document.body).igGrid({
+			columns: [
+				{ headerText: "Product ID", key: "ProductID", dataType: "number", width: "50px" },
+				{ headerText: "Product Name", key: "Name", dataType: "string", width: "50px" },
+				{ headerText: "Product Number", key: "ProductNumber", dataType: "string", width: "50px" }
+			],
+			fixedHeaders: true,
+			autoGenerateColumns: false,
+			dataSource: adventureWorks,
+			width: "400px",
+			height: '400px',
+			responseDataKey: 'Records',
+			features: [
+				{
+					name: 'Hiding',
+					dropDownAnimationDuration: 0,
+					columnChooserAnimationDuration: 0,
+					columnSettings: [
+						{ columnKey: "ProductID", hidden: true },
+						{ columnKey: "Name", hidden: true }
+					]
+				}
+			]
+		});
+
+		setTimeout(function () {
+			start();
+			//open column chooser dialog
+			$("#grid_url").igGridHiding("showColumnChooser");
+			$("#grid_url_ProductNumber_columnchooser_li").trigger("click");
+			var additionalParam = window.location.href.slice(window.location.href.indexOf(window.location.pathname) + window.location.pathname.length);
+			equal(additionalParam, "", "There should be no additional parameters added in the href of the window.");
+		}, 200);
+	});
+
 	module("no feature chooser with multi column headers", {
 		setup: function () {
 			//pause testing until grid is rendered
