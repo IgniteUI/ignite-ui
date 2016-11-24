@@ -5275,15 +5275,17 @@
 			var gOpts = this.grid.options,
 				v = gOpts.virtualization || gOpts.rowVirtualization || gOpts.columnVirtualization,
 				scrollContainer = v ? this.grid._vdisplaycontainer() : this.grid.scrollContainer(),
-				cellPosition, ct, cl, paddingRight;
+				cellPosition, ct, cl, paddingRight, borderLeft;
 			if (scrollContainer.length && scrollContainer.has(cell).length) {
 				/* we might need to adjust the scroll to make the whole cell visible */
 				cellPosition = cell.position();
+				borderLeft = cell.css("border-left-width");
+				borderLeft = borderLeft ? parseInt(borderLeft, 10) : 0;
 				paddingRight = this.grid.element
 					.find("tbody > tr:first > :last-child").attr("data-vscr-padding-icrement");
 				paddingRight = paddingRight ? parseInt(paddingRight, 10) : 0;
 				ct = cellPosition.top + scrollContainer.scrollTop();
-				cl = cellPosition.left + scrollContainer.scrollLeft();
+				cl = cellPosition.left - borderLeft + scrollContainer.scrollLeft();
 				if (cellPosition.left < 0) {
 					/* cell is left of the view */
 					scrollContainer.scrollLeft(cl);
