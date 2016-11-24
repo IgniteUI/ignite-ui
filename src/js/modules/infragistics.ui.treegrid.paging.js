@@ -562,7 +562,8 @@
 		},
 		_rowAdded: function (row) {
 			// P.Zh. 9 May 2016 Fix for bug 219040: When autoCommit is false and paging is enabled adding a child throws an error.
-			if (this.options.type === "remote" ||
+			if (!row ||
+				this.options.type === "remote" ||
 					this.options.mode !== "allLevels" ||
 					!this.grid.options.autoCommit) {
 				return;
@@ -571,6 +572,10 @@
 				index = this.grid._recordIndexInFlatView(id),
 				pageSize = this.options.pageSize,
 				targetPage;
+			/* M.H. 15 Nov 2016 Fix for bug 228636: When adding child rows when the grid is filtered in igTreeGrid, paging does not work correctly */
+			if (index === undefined || index < 0) {
+				return;
+			}
 			targetPage = Math.floor(index / pageSize);
 			this.pageIndex(targetPage);
 		},

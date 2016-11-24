@@ -963,7 +963,7 @@
 				o = this.options,
 				key = this.options.primaryKey,
 				dataBoundDepth, cssClass,
-				id = $(this.element).attr("id"), owns = "";
+				id = this.id(), owns = "";
 			if (!rowData) {
 				children = data[ o.childDataKey ];
 				hasChildren = (children &&
@@ -1699,8 +1699,7 @@
 		},
 		_recordIndexInFlatView: function (rowId) {
 			var dv = this.dataSource.flatDataView(),
-				pk = this.options.primaryKey,
-				index;
+				pk = this.options.primaryKey, index = -1;
 			for (var i = 0; i < dv.length; i++) {
 				if (dv[ i ][ pk ] === rowId) {
 					index = i;
