@@ -3463,7 +3463,7 @@
 				}
 			}
 			update = {
-				update: shouldUpdate && (isChanged || add !== undefined)
+				update: shouldUpdate && (isChanged || add)
 			};
 			/* throw -ing events */
 			if (!suppress) {
@@ -3535,7 +3535,7 @@
 			}
 			update = {
 				/* should be able to add a row with default values */
-				update: shouldUpdate && (isChanged || add !== undefined)
+				update: shouldUpdate && (isChanged || add)
 			};
 			/* throw -ing events */
 			if (!suppress) {
