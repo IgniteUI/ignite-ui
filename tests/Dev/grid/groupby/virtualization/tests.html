@@ -35,6 +35,7 @@
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
 	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.dataSource.js"></script>
 	<!--<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.dataSource.js"></script>-->
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.templating.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.shared.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.popover.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.notifier.js"></script>
@@ -65,6 +66,15 @@
 	<script type="text/javascript" src="../common.js"></script>
 	<script type="text/javascript" src="../nw-invoices.js"></script>
 	
+	<script id="colTmpl" type="text/template">
+		{{if parseInt(${ProductID}) > 9998 }}
+		<span style="color: blue">${UnitsInStock}</span>
+		{{else}}
+		<span style="color: red">${UnitsInStock}</span>
+		{{/if}}
+	</script>
+
+
 	<script type="text/javascript">
 		$(function () {
 			module("GroupBy + Virtualization basic tests", {
@@ -194,6 +204,51 @@
 					testGroupedRow($tr, true);
 					start();
 				}, 50);
+			});
+
+			//bug 229079
+			test("Test if GroupBy works when using virtualization and column template", function(){
+				stop();
+				var opts = {
+					width: 500,
+					columns: [
+					{ headerText: "ID", key: "ProductID", dataType: "number" },
+					{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "string" },
+					{ headerText: "Product Description", key: "ProductDescription", dataType: "string" },
+					{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", template: $("#colTmpl").html()},
+					{ headerText: "Date Added", key: "DateAdded", dataType: "date" },
+					{ headerText: "In Stock", key: "InStock", dataType: "bool" }
+					],
+					rowVirtualization: true,
+					virtualizationMode: "continuous",
+					features: [
+						{
+							name: "GroupBy"
+						}
+					]
+					};
+					//pause testing until grids are initialized
+					createGrid(opts);
+
+					setTimeout(function () {
+						var gb, $grid = $("#grid"), errCount = 0, errMessage;
+
+						gb = $grid.data("igGridGroupBy");
+						try {
+							gb.groupByColumn("UnitPrice", null, "desc");
+						} catch (e) {
+							errMessage = e.message;
+							errCount++;
+						}
+						equal(errCount, 0, "There shoudl be no errors. Error message: " + errMessage);
+						setTimeout(function () {
+							start();
+							ok($("#grid").find("tbody > tr").length > 0, "Check if rows are rendered.");
+							//verify template is applied.
+							var td = $("#grid").find("tbody > tr[data-id=9999] > td[aria-describedby='grid_UnitPrice']");
+							ok(td.find("span").css("color"), "blue", "Check if template is correct.");
+						}, 400);
+					}, 500);
 			});
 
 			module("GroupBy + Virtualization + initialExpand: false", {
