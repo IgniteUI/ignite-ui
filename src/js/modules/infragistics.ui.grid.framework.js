@@ -6706,6 +6706,9 @@
 			}
 			/* create the rmil array */
 			rmil = [ movedColumn, targetColumn ];
+			if (!movedColumn || !targetColumn) {
+				return rmil;
+			}
 			if (this.options.showHeader === false) {
 				// if the header is not shown we just need to return this result so the table
 				// columns can be moved
@@ -6966,6 +6969,13 @@
 				movedColumn = rmil[ 0 ],
 				targetColumn = rmil[ 1 ],
 				body, footer, indexMod = 0;
+			if (!movedColumn || !targetColumn) {
+				// we should still notify about the move since it happened
+				// on a model (column level) and is likely cancelled because
+				// there are no corresponding DOM elements (hidden columns)
+				this._trigger("_columnsmoved", null, { owner: this });
+				return;
+			}
 			/* rearrange header cells positionined in special header rows */
 			this._moveSpecialThs(movedColumn, targetColumn, after, fixed);
 			/* rearrange the cols for the header if fixedHeaders is enabled */

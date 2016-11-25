@@ -2881,7 +2881,7 @@
 		},
 		_columnsMoved: function (e, ui) {
 			var start = ui.start, len = ui.len, idx = ui.index;
-			if (!ui.isFixed) {
+			if (!ui.isFixed || (!start && !len && !idx) || ui.owner.id() !== this.grid.id()) {
 				return;
 			}
 			this.grid._rearrangeArray(this.grid._fixedColumns, start, len, idx);

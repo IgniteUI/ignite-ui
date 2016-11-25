@@ -397,6 +397,9 @@
 				ind,
 				after = (endIndex - startIndex) > 0,
 				$th;
+			if (args.owner.id() !== this.grid.id() || (!startIndex && !len && !endIndex)) {
+				return;
+			}
 			this._populateMultiColumnHeadersLevel0();
 			/* M.H. 28 Aug 2014 Fix for bug #177217: Resizing column issue after first show the column and after that move it somewhere
 			we want to resize only those two th which have changed its places. When MCH we re-set places of last cells(in case of MCH) of moved (MCH)columns */

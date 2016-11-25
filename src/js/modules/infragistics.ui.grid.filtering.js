@@ -2808,6 +2808,9 @@
 		},
 		_columnsAltered: function (event, args) {
 			var i, cs, start = args.start, len = args.len, idx = args.index;
+			if (args.owner.id() !== this.grid.id() || (!start && !len && !idx)) {
+				return;
+			}
 			for (i = 0; i < this.options.columnSettings.length; i++) {
 				cs = this.options.columnSettings[ i ];
 				if (this.grid._isColumnHidden(cs.columnKey) === true) {
