@@ -14,7 +14,7 @@
 *	infragistics.templating.js
 *	infragistics.util.js
 */
-/*global define, jQuery, MSApp */
+/*global MSApp */
 /*jshint -W106 */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {

@@ -17,7 +17,6 @@
  *	infragistics.ui.grid.featurechooser.js
  */
 
-/*global define, jQuery */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
 

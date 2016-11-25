@@ -14,7 +14,7 @@
 // works locally only.
 // the Knockout data source should be able to
 // what about mapping from columns to schema ?
-/*global define, ko, jQuery*/
+/*global ko*/
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
 		define( [

@@ -23,7 +23,6 @@
 *	infragistics.ui.tree.js
 *	infragistics.ui.pivot.shared.js
 */
-/*global define, jQuery*/
 
 (function (factory) {
 	if (typeof define === "function" && define.amd) {

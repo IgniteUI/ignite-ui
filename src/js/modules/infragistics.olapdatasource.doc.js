@@ -12,7 +12,7 @@
 *	infragistics.util.js
 *
 */
-/*global define, jQuery, Class, window, ActiveXObject, DOMParser, XPathResult, define */ /*jshint unused:false*/
+/*global Class, ActiveXObject, DOMParser, XPathResult*/ /*jshint unused:false*/
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
 

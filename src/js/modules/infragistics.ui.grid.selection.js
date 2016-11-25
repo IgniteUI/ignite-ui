@@ -14,7 +14,7 @@
  *	infragistics.dataSource.js
  *	infragistics.util.js
  */
-/*global define, jQuery, Class*/
+/*global Class*/
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
 

@@ -17,7 +17,7 @@
  */
 
 /*jscs:disable*/
-/*global define, jQuery, toStaticHTML */
+/*global toStaticHTML */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
 

@@ -18,7 +18,7 @@
 */
 
 /*jscs:disable*/
-/*global define, jQuery, MSApp*/
+/*global MSApp*/
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
 

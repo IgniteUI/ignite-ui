@@ -15,7 +15,7 @@
  *	infragistics.ui.shared.js
  */
 
-/*global define, jQuery, MSApp */
+/*global MSApp */
 /*jshint -W018 */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {

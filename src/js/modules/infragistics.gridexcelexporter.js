@@ -22,7 +22,7 @@
  *  infragistics.excel.js
  */
 
-/*global define, jQuery, Class, saveAs */
+/*global Class */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
 

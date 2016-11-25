@@ -7,7 +7,7 @@
  * https://github.com/IgniteUI/igniteui-angular/blob/master/license.txt
  */
 
-/*global jQuery, angular */
+/*global angular*/
 (function (angular, $) {
 	"use strict";
 	$.ig = $.ig || {};

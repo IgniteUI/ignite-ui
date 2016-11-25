@@ -17,7 +17,6 @@
  *	infragistics.ui.grid.columnfixing.js
  */
 
-/*global define, jQuery */
 /*jshint -W098 */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {

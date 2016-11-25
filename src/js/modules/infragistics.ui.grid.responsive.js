@@ -16,7 +16,7 @@
  *	infragistics.util.js
  */
 
-/*global define, jQuery, Class, window */
+/*global Class */
 /*jshint -W106 */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {

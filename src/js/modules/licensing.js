@@ -5,7 +5,6 @@
  * File version: <build_number>
  */
 
-/*global jQuery*/
 (function ($) {
 	$(document).ready(function () {
 		var wm = $("#__ig_wm__").length > 0 ? $("#__ig_wm__") :

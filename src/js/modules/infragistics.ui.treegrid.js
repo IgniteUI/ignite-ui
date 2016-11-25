@@ -15,7 +15,6 @@
  *	infragistics.ui.grid.framework.js
  */
 
-/*global define, jQuery */
 /*jshint -W106 */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {

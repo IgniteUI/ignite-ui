@@ -13,7 +13,6 @@
  *	infragistics.ui.grid.framework.js
  */
 
-/*global define, jQuery */
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
 

@@ -12,7 +12,7 @@
 *	ig.ui.grid.framework.js
 */
 
-/*global define, jQuery, ko*/
+/*global ko*/
 (function (factory) {
 	if (typeof define === "function" && define.amd) {
 		define([
