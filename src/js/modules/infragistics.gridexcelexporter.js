@@ -563,16 +563,16 @@
 				this._grid = grid.data()[ this._gridType ];
 
 				// D.G. 13 October 2015 fix 207480
-			    // H.A. 03 December 2015 fix 210482
-			    // Z.K. May 4th, 2016 Fixing Bug #214917 - When responseDataKey for both parent and child definitions is set to empty string "" _dataToExport is undefined
+                // H.A. 03 December 2015 fix 210482
+                // Z.K. May 4th, 2016 Fixing Bug #214917 - When responseDataKey for both parent and child definitions is set to empty string "" _dataToExport is undefined
 				if (this._grid.options.responseDataKey !== null && this._grid.options.responseDataKey !== undefined && this._grid.options.responseDataKey !== "") {
 					this._gridData = this._grid.options.dataSource[ this._grid.options.responseDataKey ];
 				} else {
 					this._gridData = this._grid.options.dataSource;
 				}
 
-			    // H.A. 03 December 2015 fix 210482
-			    // Z.K. May 4th, 2016 Fixing Bug #214917 - When responseDataKey for both parent and child definitions is set to empty string "" _dataToExport is undefined
+                // H.A. 03 December 2015 fix 210482
+                // Z.K. May 4th, 2016 Fixing Bug #214917 - When responseDataKey for both parent and child definitions is set to empty string "" _dataToExport is undefined
 				if (this._grid.options.columnLayouts[0].responseDataKey !== null && this._grid.options.columnLayouts[0].responseDataKey !== undefined && this._grid.options.columnLayouts[0].responseDataKey !== "") {
 					this._gridData = this._grid.options.dataSource[ this._grid.options.columnLayouts[ 0 ].responseDataKey ];
 				}
@@ -623,16 +623,16 @@
 			this.settings = $.extend(this.settings, userSettings);
 		},
 
-	    // A.K. August 8th, 2016 Fixing Bug #223981 - igGridExcelExporter exports child grids' hidden columns always, even if hiding: "visibleColumnsOnly"
+        // A.K. August 8th, 2016 Fixing Bug #223981 - igGridExcelExporter exports child grids' hidden columns always, even if hiding: "visibleColumnsOnly"
 		_setColumnsToExport: function (columnsObj, indent) {
-		    if (columnsObj !== undefined) {
+            if (columnsObj !== undefined) {
 
-		        if (indent !== undefined && indent > 0) {
-		            this._childColumnsToExport = this._getVisibleColumns(columnsObj.columns);
-		        } else {
-		            this._columnsToExport = this._getVisibleColumns(columnsObj.columns);
-		        }
-		    }
+            if (indent !== undefined && indent > 0) {
+                    this._childColumnsToExport = this._getVisibleColumns(columnsObj.columns);
+                } else {
+                    this._columnsToExport = this._getVisibleColumns(columnsObj.columns);
+                }
+            }
 		},
 
 		_getVisibleColumns: function (columns) {
@@ -640,23 +640,23 @@
                 visibleColumns = [],
 				columnsToSkip = this.settings.columnsToSkip;
 
-		    if (columns.length === 0 && this._gridType === "igHierarchicalGrid") {
-		        columns = this._grid.rootWidget().options.columns;
+            if (columns.length === 0 && this._gridType === "igHierarchicalGrid") {
+                columns = this._grid.rootWidget().options.columns;
 			}
 
-		    for (i = 0; i < columns.length; i++) {
-		        var gridColumn = columns[i];
+            for (i = 0; i < columns.length; i++) {
+                var gridColumn = columns[i];
 
 				if (gridColumn.hidden && this.settings.gridFeatureOptions.hiding === "visibleColumnsOnly") {
 					continue;
 				}
 
 				if (columnsToSkip.indexOf(gridColumn.key) < 0) {
-		            visibleColumns.push(gridColumn);
+                    visibleColumns.push(gridColumn);
 				}
 			}
 
-		    return visibleColumns;
+            return visibleColumns;
 		},
 
 		_setCallbacks: function (userCallbacks) {
@@ -867,13 +867,13 @@
 			} else {
 
 				for (y = 0; y < this._allColumnLayouts.length; y++) {
-				    if (this._isEqualColumnLayoutsAndDataRowProp(dataRowProp, this._allColumnLayouts[y])) {
+                    if (this._isEqualColumnLayoutsAndDataRowProp(dataRowProp, this._allColumnLayouts[y])) {
 						columnLayout = this._allColumnLayouts[ y ];
 						if (columnLayout.columns !== undefined) {
-						    this._setColumnsToExport(columnLayout, indent);
-						    layoutColumns = this._childColumnsToExport;
+                            this._setColumnsToExport(columnLayout, indent);
+                            layoutColumns = this._childColumnsToExport;
 						} else {
-						    layoutColumns = undefined;
+                            layoutColumns = undefined;
 						}
 					}
 				}
@@ -917,20 +917,20 @@
 						xlRow.getCellFormat(columnIndex).font().colorInfo(new $.ig.excel.WorkbookColorInfo(this._rowForeColor));
 					}
 
-					// when column is unbound and there is formula defined, then we already have the value of the cell in dataCell
-					if (gridColumn.unbound && gridColumn.formula === undefined && dataCell === undefined) {
-						// H.A. 09 May 2016 Fix #219038 - trying to export igHierarchicalGrid with unbound column results in an error
-						dataCell = this._gridWidget.data("igGrid").getCellText(this._getGridRowId(dataRow, rowIndex), gridColumn.key);
-					}
-
+				    // H.A. 23.11.2016 Fix #229183 - igGridExcelExporter throws 'gridColumn.formatter' is not a function error when formatter in igGrid is explicitly set to null
 					// exporting complex objects will call the formatter or mapper function if available
-					// if there is no formatter or mapper in grid, then the cell will display "[object object]" and dataCell will also return "[object object]"
-					if (gridColumn.formatter !== undefined) {
+					if (typeof gridColumn.formatter === "function") {
 						dataCell = gridColumn.formatter(dataCell);
 					}
 					// H.A. 03 June 2016 Fix #220186 - trying to export igHierarchicalGrid with unbound column results in an error
-					if (gridColumn.mapper !== undefined) {
+					if (typeof gridColumn.mapper === "function") {
 						dataCell = gridColumn.mapper(dataRow);
+					}
+
+				    // H.A. 23.11.2016 Fix #229183 - igGridExcelExporter throws 'gridColumn.formatter' is not a function error when formatter in igGrid is explicitly set to null
+					if (gridColumn.unbound && dataCell === undefined || typeof dataCell === "object" && !(dataCell instanceof Date)) {
+					    // H.A. 09 May 2016 Fix #219038 - trying to export igHierarchicalGrid with unbound column results in an error
+					    dataCell = this._gridWidget.data("igGrid").getCellText(this._getGridRowId(dataRow, rowIndex), gridColumn.key);
 					}
 
 					this._exportCell(xlRow, gridColumn, columnIndex, dataCell, rowIndex, indent);
@@ -965,7 +965,7 @@
 					if (dataRow[ prop ] !== null && dataRow.hasOwnProperty(prop) && typeof dataRow[ prop ] === "object" && prop !== "__metadata" && prop !== "ig_pk") {
 
 						for (y = 0; y < this._allColumnLayouts.length; y++) {
-						    if (this._isEqualColumnLayoutsAndDataRowProp(prop, this._allColumnLayouts[y])) {
+                            if (this._isEqualColumnLayoutsAndDataRowProp(prop, this._allColumnLayouts[y])) {
 								responseDataKey = this._allColumnLayouts[ y ].responseDataKey;
 							}
 						}
@@ -1020,15 +1020,15 @@
 			this._columnLayoutKeys = [];
 
 			for (i = 0; i < this._allColumnLayouts.length; i++) {
-			    if (this._isEqualColumnLayoutsAndDataRowProp(parentDataRowProp, this._allColumnLayouts[i])) {
+                if (this._isEqualColumnLayoutsAndDataRowProp(parentDataRowProp, this._allColumnLayouts[i])) {
 					columnLayout = this._allColumnLayouts[ i ];
 				}
 			}
 
-		    // Z.K. May 4th, 2016 Fixing Bug #214917 - When responseDataKey for both parent and child definitions is set to empty string "" _dataToExport is undefined
+            // Z.K. May 4th, 2016 Fixing Bug #214917 - When responseDataKey for both parent and child definitions is set to empty string "" _dataToExport is undefined
 			if (columnLayout !== undefined && columnLayout.columns !== undefined) {
-			    this._setColumnsToExport(columnLayout, indent);
-			    layoutColumns = this._childColumnsToExport;
+                this._setColumnsToExport(columnLayout, indent);
+                layoutColumns = this._childColumnsToExport;
 
 				for (columnIndex = 0; columnIndex < layoutColumns.length; columnIndex++) {
 					gridColumn = layoutColumns[ columnIndex ];
@@ -1066,7 +1066,7 @@
 				for (prop in dataRow) {
 
 					for (y = 0; y < this._allColumnLayouts.length; y++) {
-					    if (this._isEqualColumnLayoutsAndDataRowProp(prop, this._allColumnLayouts[y])) {
+                        if (this._isEqualColumnLayoutsAndDataRowProp(prop, this._allColumnLayouts[y])) {
 							keysCounter++;
 						}
 					}
@@ -1107,7 +1107,7 @@
 				}
 		},
 
-	    // A.K. August 8th, 2016 Fixing Bug #223981 - igGridExcelExporter exports child grids' hidden columns always, even if hiding: "visibleColumnsOnly"
+        // A.K. August 8th, 2016 Fixing Bug #223981 - igGridExcelExporter exports child grids' hidden columns always, even if hiding: "visibleColumnsOnly"
         _isEqualColumnLayoutsAndDataRowProp: function (dataRowProp, obj) {
 			if(dataRowProp === obj.childrenDataProperty) {
 				return true;
@@ -1229,7 +1229,7 @@
 			var columnToSort, sortDirection, i, j,
 				orderedSortConditions = this._createSortingConditions(),
 
-				 // H.A. 25 November 2015 Fix #210105
+                // H.A. 25 November 2015 Fix #210105
 				sortExpressions = this._gridWidget.data("igGrid").dataSource.settings.sorting.expressions;
 
 			for (i = 0; i < sortExpressions.length; i++) {
@@ -1444,13 +1444,13 @@
 							break;
 					}
 
-				    // A.K. October 18th, 2016 Fixing Bug #227426 - summaryExporting/ed function args parameter contains wrong data
+                    // A.K. October 18th, 2016 Fixing Bug #227426 - summaryExporting/ed function args parameter contains wrong data
 					args = {
-					    headerText: this._columnsToExport[columnIndex].headerText,
-					    columnKey: this._columnsToExport[columnIndex].key,
+                        headerText: this._columnsToExport[columnIndex].headerText,
+                        columnKey: this._columnsToExport[columnIndex].key,
 						columnIndex: columnIndex,
 						summary: summariesForColumn[ summaryIndex ],
-					    // D.G. 10 October 2016 BugFix 226866 Exposing summaryRowIndex
+                        // D.G. 10 October 2016 BugFix 226866 Exposing summaryRowIndex
                         summaryRowIndex: summaryIndex,
 						xlRowIndex: this._xlRowIndex
 					};

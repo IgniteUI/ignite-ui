@@ -12,26 +12,26 @@
 
     <!-- CSS Styles -->
     <link type="text/css" href="../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.css" rel="stylesheet" media="screen" />
-    <link type="text/css" href="../../../../../../../../ignite-ui/src/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
-    <link type="text/css" href="../../../../../../../../ignite-ui/src/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
-    <link type="text/css" href="../../../../../../../../ignite-ui/src/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" />
-    <link type="text/css" href="../../../../../../../../ignite-ui/src/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
-    <link type="text/css" href="../../../../../../../../ignite-ui/src/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
-    <link type="text/css" href="../../../../../../../../ignite-ui/src/css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
-    <link type="text/css" href="../../../../../../../../ignite-ui/src/css/structure/modules/infragistics.ui.treegrid.css" rel="stylesheet" />
+    <link type="text/css" href="../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
+    <link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.shared.css" rel="stylesheet" />
+    <link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.grid.css" rel="stylesheet" />
+    <link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.editors.css" rel="stylesheet" />
+    <link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.popover.css" rel="stylesheet" />
+    <link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.notifier.css" rel="stylesheet" />
+    <link type="text/css" href="../../../Source/ClientUI/css/structure/modules/infragistics.ui.treegrid.css" rel="stylesheet" />
 
-    <script type="text/javascript" src="../../../../../../../../ignite-ui/src/js/modules/infragistics.util.js"></script>
-    <script type="text/javascript" src="../../../../../../../../ignite-ui/src/js/modules/infragistics.util.jquery.js"></script>
+    <script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
+    <script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.util.jquery.js"></script>
 
     <!--Debug scripts-->
     <script type="text/javascript" src="../../../../../../../../ignite-ui/src/js/modules/i18n/infragistics.dataSource-en.js"></script>
     <script type="text/javascript" src="../../../Source/ClientUI/js/modules/i18n/infragistics.ui.grid-en.js"></script>
-    <script type="text/javascript" src="../../../../../../../../ignite-ui/src/js/modules/infragistics.templating.js"></script>
-    <script type="text/javascript" src="../../../../../../../../ignite-ui/src/js/modules/infragistics.ui.shared.js"></script>
-    <script type="text/javascript" src="../../../../../../../../ignite-ui/src/js/modules/infragistics.ui.popover.js"></script>
-    <script type="text/javascript" src="../../../../../../../../ignite-ui/src/js/modules/infragistics.ui.notifier.js"></script>
-    <script type="text/javascript" src="../../../../../../../../ignite-ui/src/js/modules/infragistics.datasource.js"></script>
-    <script type="text/javascript" src="../../../../../../../../ignite-ui/src/js/modules/infragistics.ui.editors.js"></script>
+    <script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.templating.js"></script>
+    <script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.shared.js"></script>
+    <script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.popover.js"></script>
+    <script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.notifier.js"></script>
+    <script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.datasource.js"></script>
+    <script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.ui.editors.js"></script>
 
     <!--The control source is instrumented and used by the Istnabul to generated code coverage.
     To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instrument'. -->
@@ -62,7 +62,7 @@
     <!--Grid Excel Exporter required libraries-->
     <script type="text/javascript" src="../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.documents.core.js"></script>
     <script type="text/javascript" src="../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.excel.js"></script>
-    <script type="text/javascript" src="../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.gridexcelexporter.js"></script>
+    <script type="text/javascript" src="../../../Source/ClientUI/js/modules/infragistics.gridexcelexporter.js"></script>
 
     <script type="text/javascript" src="../../../Builds/JavaScript/bower_components/jquery-mockjax/src/jquery.mockjax.js"></script>
     <script type="text/javascript" src="../common/data/AdventureWorks.js"></script>
@@ -79,12 +79,20 @@
 
     <script type="text/javascript">
 
-        function CalculateValue(data, grid) {
+        function calculateValue(data, grid) {
             return data["UnitsInStock"] * data["UnitPrice"];
         }
 
         function formatFunc(obj) {
             return obj.Name;
+        }
+
+        function formatFunc2(obj) {
+            return obj.objectMapper.prop2;
+        }
+
+        function extractSupplier(obj) {
+            return obj.Address;
         }
 
         function VerifyRowsColumnsNumber(xlRows, xlColumns, gridRows, gridColumns, currentRowCount) {
@@ -170,16 +178,16 @@
         var namedData = new Array(), expr, filter;
         var namedDataBig = new Array();
 
-        namedData[0] = { "ProductID": 1, "UnitsInStock": 11, "ProductDescription": "Laptop", "UnitPrice": 1000, "DateAdded": new Date(), "ObjectCol": { "id": 0, "Name": "Hristo" }, "Warranty": true };
-        namedData[1] = { "ProductID": 2, "UnitsInStock": 15, "ProductDescription": "Hamburger", "UnitPrice": 10, "DateAdded": new Date(), "ObjectCol": { "id": 1, "Name": "Jose" }, "Warranty": false };
-        namedData[2] = { "ProductID": 3, "UnitsInStock": 10, "ProductDescription": "Beer", "UnitPrice": 14, "DateAdded": new Date(), "ObjectCol": { "id": 2, "Name": "John" }, "Warranty": true };
-        namedData[3] = { "ProductID": 4, "UnitsInStock": 32, "ProductDescription": "mobile phone", "UnitPrice": 234, "DateAdded": new Date(), "ObjectCol": { "id": 3, "Name": "Denis" }, "Warranty": true };
-        namedData[4] = { "ProductID": 5, "UnitsInStock": 65, "ProductDescription": "trainers", "UnitPrice": 105, "DateAdded": new Date(), "ObjectCol": { "id": 4, "Name": "Diana" }, "Warranty": false };
-        namedData[5] = { "ProductID": 6, "UnitsInStock": 25, "ProductDescription": "coffee cup", "UnitPrice": 76, "DateAdded": new Date(), "ObjectCol": { "id": 5, "Name": "Peter" }, "Warranty": true };
-        namedData[6] = { "ProductID": 7, "UnitsInStock": 98, "ProductDescription": "BMW 323 CI", "UnitPrice": 54, "DateAdded": new Date(), "ObjectCol": { "id": 6, "Name": "Michael" }, "Warranty": true };
-        namedData[7] = { "ProductID": 8, "UnitsInStock": 18, "ProductDescription": "mouse", "UnitPrice": 32, "DateAdded": new Date(), "ObjectCol": { "id": 7, "Name": "Elena" }, "Warranty": false };
-        namedData[8] = { "ProductID": 9, "UnitsInStock": 43, "ProductDescription": "keyboard", "UnitPrice": 99, "DateAdded": new Date(), "ObjectCol": { "id": 8, "Name": "Ivan" }, "Warranty": false };
-        namedData[9] = { "ProductID": 10, "UnitsInStock": 14, "ProductDescription": "fish", "UnitPrice": 11, "DateAdded": new Date(), "ObjectCol": { "id": 9, "Name": "Christina" }, "Warranty": true };
+        namedData[0] = { "ProductID": 1, "UnitsInStock": 11, "ProductDescription": "Laptop", "UnitPrice": 1000, "DateAdded": new Date(), "ObjectCol": { "id": 0, "Name": "Hristo" }, "objectMapper": { "prop1": 0, "prop2": "Hristo" }, "Warranty": true };
+        namedData[1] = { "ProductID": 2, "UnitsInStock": 15, "ProductDescription": "Hamburger", "UnitPrice": 10, "DateAdded": new Date(), "ObjectCol": { "id": 1, "Name": "Jose" }, "objectMapper": { "prop1": 1, "prop2": "Ivan" }, "Warranty": false };
+        namedData[2] = { "ProductID": 3, "UnitsInStock": 10, "ProductDescription": "Beer", "UnitPrice": 14, "DateAdded": new Date(), "ObjectCol": { "id": 2, "Name": "John" }, "objectMapper": { "prop1": 2, "prop2": "Pencho" }, "Warranty": true };
+        namedData[3] = { "ProductID": 4, "UnitsInStock": 32, "ProductDescription": "mobile phone", "UnitPrice": 234, "DateAdded": new Date(), "ObjectCol": { "id": 3, "Name": "Denis" }, "objectMapper": { "prop1": 3, "prop2": "Dragan" }, "Warranty": true };
+        namedData[4] = { "ProductID": 5, "UnitsInStock": 65, "ProductDescription": "trainers", "UnitPrice": 105, "DateAdded": new Date(), "ObjectCol": { "id": 4, "Name": "Diana" }, "objectMapper": { "prop1": 4, "prop2": "Petkan" }, "Warranty": false };
+        namedData[5] = { "ProductID": 6, "UnitsInStock": 25, "ProductDescription": "coffee cup", "UnitPrice": 76, "DateAdded": new Date(), "ObjectCol": { "id": 5, "Name": "Peter" }, "objectMapper": { "prop1": 5, "prop2": "Marin" }, "Warranty": true };
+        namedData[6] = { "ProductID": 7, "UnitsInStock": 98, "ProductDescription": "BMW 323 CI", "UnitPrice": 54, "DateAdded": new Date(), "ObjectCol": { "id": 6, "Name": "Michael" }, "objectMapper": { "prop1": 6, "prop2": "Denis" }, "Warranty": true };
+        namedData[7] = { "ProductID": 8, "UnitsInStock": 18, "ProductDescription": "mouse", "UnitPrice": 32, "DateAdded": new Date(), "ObjectCol": { "id": 7, "Name": "Elena" }, "objectMapper": { "prop1": 7, "prop2": "Ivaylo" }, "Warranty": false };
+        namedData[8] = { "ProductID": 9, "UnitsInStock": 43, "ProductDescription": "keyboard", "UnitPrice": 99, "DateAdded": new Date(), "ObjectCol": { "id": 8, "Name": "Ivan" }, "objectMapper": { "prop1": 8, "prop2": "Zdravko" }, "Warranty": false };
+        namedData[9] = { "ProductID": 10, "UnitsInStock": 14, "ProductDescription": "fish", "UnitPrice": 11, "DateAdded": new Date(), "ObjectCol": { "id": 9, "Name": "Christina" }, "objectMapper": { "prop1": 9, "prop2": "Petar" }, "Warranty": true };
 
         for (var i = 0; i < 100; i++) {
             namedDataBig.push({
@@ -298,9 +306,13 @@
                     { headerText: "Unit Price", key: "UnitPrice", width: "110px", dataType: "number", format: "currency" },
                     { headerText: "Date Added", key: "DateAdded", width: "110px", dataType: "date" },
                     { headerText: "UnboundCol templated", key: "uc1", width: "110px", dataType: "string", template: "<a href='' >Link</a>", unbound: true },
-                    { headerText: "Total Value", key: "uc2", width: "110px", unbound: true, formula: "CalculateValue", format: "currency" },
+                    { headerText: "Total Value", key: "uc2", width: "110px", unbound: true, formula: "calculateValue", format: "currency" },
                     { headerText: "Object Column", key: "ObjectCol", dataType: "object", width: "110px", formatter: formatFunc },
-                    { headerText: "Warranty", key: "Warranty", dataType: "boolean", width: "110px" }
+					{ headerText: "Date Unb", unbound: true, key: "UnboundDate", dataType: "date", width: "110px", formula: function (data) {
+					        return data.DateAdded;
+					    }
+					},
+					{ headerText: "Object Mapper", key: "objectMapper", dataType: "object", width: "110px", mapper: formatFunc2 },
                 ],
                 dataSource: namedData
             });
@@ -1228,6 +1240,35 @@
                 ]
             });
 
+            $("#grid23").igGrid({
+                width: "100%",
+                autoGenerateColumns: false,
+                dataSource: northwind,
+                responseDataKey: "results",
+                dataSourceType: "json",
+                columns: [
+                   { key: "EmployeeID", headerText: "Employee ID", dataType: "number", width: "20%" },
+                   { key: "FirstName", headerText: "First Name", dataType: "string", width: "20%" },
+                   { key: "LastName", headerText: "Last Name", dataType: "string", width: "20%" }
+                ],
+                autoGenerateLayouts: false,
+                columnLayouts: [
+                    {
+                        key: "Orders",
+                        responseDataKey: "results",
+                        width: "100%",
+                        autoGenerateColumns: false,
+                        primaryKey: "OrderID",
+                        columns: [
+                            { key: "OrderID", headerText: "Order ID", dataType: "number", width: "20%" },
+                            { key: "CustomerID", headerText: "Customer ID", dataType: "string", width: "20%" },
+                            { key: "ShipName", headerText: "Ship Name", dataType: "string", width: "20%" },
+                            { key: "ShipCountry", headerText: "Ship Country", dataType: "string", width: "20%" }
+                        ]
+                    }
+                ]
+            });
+
             $("#gridHideColumns").igHierarchicalGrid({
                 width: "100%",
                 height: "600px",
@@ -1282,6 +1323,27 @@
 						}],
                 }]
             });
+
+            $("#grid229183").igHierarchicalGrid({
+                width: "400px",
+                primaryKey: "Name",
+                dataSource: [
+            { Name: "Food", Supplier: { "Address": "Frankfurt", "Code": 00012}, Products: [
+                { Name: "Bread", Quantity: 3 },
+                { Name: "Pizza", Quantity: 4 }]
+            },
+            { Name: "Beverages", Supplier: { "Address": "London", "Code": 00013}, Products: [
+                { Name: "Milk", Quantity: 1 },
+                { Name: "Fruit punch", Quantity: 4 }]
+            }], //Array of objects defined above
+                autoGenerateColumns: false,
+                columns: [
+				{ key: "Name", headerText: "Name", dataType: "string" },
+				{ key: "Supplier", headerText: "Supplier", formatter: extractSupplier },
+				{ key: "CategoryName", headerText: "Category Name", unbound: true, formula: function() { return 10} },
+                ],
+                autoGenerateLayouts: true
+            });
         });
 
         $(window).load(function () {
@@ -1304,7 +1366,7 @@
                 });
 
             // *********
-            // testId_2 = Export grid with Date column, object column, unbound column and formatted column
+            // testId_2 = Export grid with Date column, object column, unbound column and formatted column and mapper column
             // *********
             $.ig.GridExcelExporter.exportGrid($("#grid2"),
             {
@@ -2050,6 +2112,18 @@
                     return false;
                 }
             });
+            // *********
+            // testId_36 = "Export igHierarchicalGrid with formatter, formula, mapper"
+            // *********
+            $.ig.GridExcelExporter.exportGrid($("#grid229183"),
+            {
+            },
+            {
+                exportEnding: function (sender, args) {
+                    StartTests(sender, args, testId_36);
+                    return false;
+                }
+            });        
         };
 
         //event counter
@@ -2103,6 +2177,7 @@
         var testId_33 = "Bug-219038-trying to export igHierarchicalGrid with unbound column results in an error //testId = 33";
         var testId_34 = "Bug-222576-Column key instead of headerText is exported for child band headers // testId = 34";
         var testId_35 = "Bug-223981-igGridExcelExporter exports child grids' hidden columns always, even if hiding: \"visibleColumnsOnly\" // testId = 35";
+        var testId_36 = " Bug-229183-igGridExcelExporter throws 'gridColumn.formatter' is not a function error when formatter in igGrid is explicitly set to null // testId = 36";
 
         function StartTests(sender, args, testId) {
             var xlColumns = sender._worksheet.columns(),
@@ -2146,6 +2221,13 @@
                         }
                         for (i = 1; i < xlRows.count() ; i++) {
                             equal(xlRows.item(i).getCellValue(6), sender._grid.columnByKey("ObjectCol").formatter(sender._dataToExport[i - 1]["ObjectCol"]), "ObjectCol cellValue must be " + sender._grid.columnByKey("ObjectCol").formatter(sender._dataToExport[i - 1]["ObjectCol"]));
+                        }
+
+                        for (i = 1; i < xlRows.count() ; i++) {
+                            equal(xlRows.item(i).getCellValue(7), sender._dataToExport[i - 1]["UnboundDate"], "TotalValue cellValue must be " + sender._dataToExport[i - 1]["UnboundDate"]);
+                        }
+                        for (i = 1; i < xlRows.count() ; i++) {
+                            equal(xlRows.item(i).getCellValue(8), sender._grid.columnByKey("objectMapper").mapper(sender._dataToExport[i - 1]), "ObjectCol cellValue must be " + sender._grid.columnByKey("ObjectCol").formatter(sender._dataToExport[i - 1]));
                         }
                     });
                     break;
@@ -2451,6 +2533,14 @@
                         notEqual(getNameOfFirstLayoutColumn, getNameOfFirstLayoutExportColumn, 'the name of first exported layout columns must be' + getNameOfFirstLayoutExportColumn);
                     });
                     break;
+                case testId_36:
+                    test(testId_36, function () {
+                        equal(sender._worksheetTable.name(), "Table1", 'the default name of the worksheetTable must be "Table1"');
+                            equal(xlRows.item(1).getCellValue(0), sender._dataToExport[0]["Name"], "Name cellValue must be " + sender._dataToExport[0]["Name"]);
+                            equal(xlRows.item(1).getCellValue(1), sender._gridWidget.data().igGrid.columnByKey("Supplier").formatter(sender._dataToExport[0].Supplier), "ObjectCol cellValue must be " + sender._gridWidget.data().igGrid.columnByKey("Supplier").formatter(sender._dataToExport[0].Supplier));
+                            equal(xlRows.item(1).getCellValue(2), sender._gridWidget.igGrid('getCellText', "Food", "CategoryName"), "CategoryName cellValue must be " + sender._gridWidget.igGrid('getCellText', "Food", "CategoryName"));
+                    });
+                    break;
             }
         }
     </script>
@@ -2515,5 +2605,7 @@
     <table id="grid22"></table><br /><br />
     Bug-223981-igGridExcelExporter exports child grids' hidden columns always, even if hiding: "visibleColumnsOnly".
     <table id="gridHideColumns"></table><br /><br />
+    Bug-229183-igGridExcelExporter throws 'gridColumn.formatter' is not a function error when formatter in igGrid is explicitly set to null
+    <table id="grid229183"></table><br /><br />
 </body>
 </html>
