@@ -2784,7 +2784,7 @@
 				skip = false;
 				for (j = 0; j < cs.length; j++) {
 					/*jscs:disable*/
-					if (cs[ j ].columnKey === exprs[ i ].fieldName && cs[ j ].userSet_currentSortDirection) {
+					if (exprs[ i ].isGroupBy === true || (cs[ j ].columnKey === exprs[ i ].fieldName && cs[ j ].userSet_currentSortDirection)) {
 						/*jscs:enable*/
 						skip = true;
 						break;
