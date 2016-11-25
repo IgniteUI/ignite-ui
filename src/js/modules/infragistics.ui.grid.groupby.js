@@ -3349,9 +3349,6 @@
 			if (args.owner.id() !== this.grid.id()) {
 				return;
 			}
-			if (args.vrtWnd && args.vrtWnd.calledFromGroupBy) {
-				return true;
-			}
 			if (this.options.groupedColumns.length > 0) {
 				/* we are going to render the rows ourselves */
 				this._renderRecordsInternal(args);
@@ -3361,9 +3358,6 @@
 			return false;
 		},
 		_recordsRendered: function (ui, args) {
-			if (args.calledFromGroupBy) {
-				return;
-			}
 			var currentScrollTop = $(window).scrollTop();
 			if (!args.tbody.is(":visible")) {
 				args.tbody.css("display", "");
@@ -3372,57 +3366,12 @@
 				$(window).scrollTop(this._scrolltop); /* restore the scrolltop */
 			}
 		},
-		_generateGroupByRowsMarkup: function (ds, args) {
-			var i, html = "", dsRow, rowHtml, idx, pre, app, vrtWnd = args.vrtWnd, start, end,
-				grid = this.grid;
-			if (this.grid.options.virtualization) {
-				start = vrtWnd.start;
-				end = vrtWnd.end;
-				if (start === undefined) { //no params => render all
-					start = 0;
-					end = ds.length - 1;
-				}
-				if (start !== undefined && end === undefined) {
-					end = start;
-					if (end > ds.length - 1) {
-						end = ds.length - 1;
-					}
-					start = 0;
-				}
-				if (start < 0 || start > ds.length - 1) {
-					start = 0;
-					grid._startRowIndex = 0;
-				}
-				if (!start) {
-					grid._virtualRowCount = grid._determineVirtualRowCount();
-					if (grid._virtualRowCount > ds.length) {
-						grid._virtualRowCount = ds.length;
-					}
-					end = grid._virtualRowCount;
-				} else if (start >= end) {
-					/* M.H. 13 Jun 2016 Fix for bug 222905: Expand and collapse grouped rows when virtualization is enabled causes data to disappear */
-					grid._virtualRowCount = grid._determineVirtualRowCount();
-					end = start + grid._virtualRowCount;
-				}
-				if (end > ds.length - 1) {
-					end = ds.length - 1;
-				}
-				if (!start && !end && ds.length) {
-					grid._virtualRowCount = grid._determineVirtualRowCount();
-					grid._totalRowCount = grid._getTotalRowCount();
-					if (grid._virtualRowCount > grid._totalRowCount) {
-						grid._virtualRowCount = grid._totalRowCount;
-					}
-					end = grid._virtualRowCount - 1;
-				}
-			} else {
-				start = 0;
-				end = ds.length - 1;
-			}
+		_generateGroupByRowsMarkup: function (ds, start, end) {
+			var i, html = "", dsRow, rowHtml, idx, pre, app, grid = this.grid;
 			for (i = start; i <= end; i++) {
 				dsRow = ds[ i ];
 				if (!dsRow.__gbRecord) {
-					rowHtml = this.grid._renderRecord(dsRow, i);
+					rowHtml = grid._renderRecord(dsRow, i);
 					idx = rowHtml.indexOf(">") + 1;
 					pre = rowHtml.substring(0, idx);
 					app = rowHtml.substring(idx);
@@ -3437,6 +3386,7 @@
 		_renderRecordsInternal: function (args) {
 			/* iterate all records in the data source instead of rendered table rows */
 			var grid = this.grid, ds, noCancel = true, dataSkipWidth = 0, scrollContainer,
+				start, end, vrtWnd,
 				tbody = grid.element.children("tbody"), fh = false, html, $thDataSkip;
 			/* M.H. 8 Oct 2014 Fix for bug #182146: When Grouping in the hierarchical grid, rowsRendered is fired before rowsRendering */
 			noCancel = grid._trigger(grid.events.rowsRendering, null, args);
@@ -3475,7 +3425,54 @@
 					}
 				}
 				tbody.show();
-				html = this._generateGroupByRowsMarkup(ds, args);
+				/*Verify bounds - start*/
+				if (this.grid.options.virtualization) {
+					vrtWnd = args.vrtWnd;
+					start = vrtWnd.start;
+					end = vrtWnd.end;
+					if (start === undefined) { //no params => render all
+						start = 0;
+						end = ds.length - 1;
+					}
+					if (start !== undefined && end === undefined) {
+						end = start;
+						if (end > ds.length - 1) {
+							end = ds.length - 1;
+						}
+						start = 0;
+					}
+					if (start < 0 || start > ds.length - 1) {
+						start = 0;
+						grid._startRowIndex = 0;
+					}
+					if (!start) {
+						grid._virtualRowCount = grid._determineVirtualRowCount();
+						if (grid._virtualRowCount > ds.length) {
+							grid._virtualRowCount = ds.length;
+						}
+						end = grid._virtualRowCount;
+					} else if (start >= end) {
+						/* M.H. 13 Jun 2016 Fix for bug 222905: Expand and collapse grouped rows when virtualization is enabled causes data to disappear */
+						grid._virtualRowCount = grid._determineVirtualRowCount();
+						end = start + grid._virtualRowCount;
+					}
+					if (end > ds.length - 1) {
+						end = ds.length - 1;
+					}
+					if (!start && !end && ds.length) {
+						grid._virtualRowCount = grid._determineVirtualRowCount();
+						grid._totalRowCount = grid._getTotalRowCount();
+						if (grid._virtualRowCount > grid._totalRowCount) {
+							grid._virtualRowCount = grid._totalRowCount;
+						}
+						end = grid._virtualRowCount - 1;
+					}
+				} else {
+					start = 0;
+					end = ds.length - 1;
+				}
+				/*Verify bounds - end*/
+				html = this._generateGroupByRowsMarkup(ds, start, end);
 				this._expandedRowCount = 0;
 						if (window.MSApp === undefined) {
 						tbody.html(html);
@@ -5204,12 +5201,24 @@
 			if (this._getDataViewHandler) {
 				this.grid._getDataView = this._getDataViewHandler;
 			}
+			if (this._renderRecordsForVirtRowCountHandler) {
+				this.grid._renderRecordsForVirtRowCount = this._renderRecordsForVirtRowCountHandler;
+			}
 		},
 		_overrideFunctions: function () {
 			if (!this._getDataViewHandler) {
 				this._getDataViewHandler = $.proxy(this.grid._getDataView, this.grid);
 				this.grid._getDataView = $.proxy(this._getDataView, this);
 			}
+			if (!this._renderRecordsForVirtRowCountHandler) {
+				this._renderRecordsForVirtRowCountHandler =
+					$.proxy(this.grid._renderRecordsForVirtRowCount, this.grid);
+				this.grid._renderRecordsForVirtRowCount = $.proxy(this._renderRecordsForVirtRowCount, this);
+			}
+		},
+		_renderRecordsForVirtRowCount: function (ds, rowNumber) {
+			var data = ds.slice(0, rowNumber);
+			return this._generateGroupByRowsMarkup(data, 0, data.length - 1);
 		},
 		_getDataView: function () {
 			if (this.options.groupedColumns.length > 0) {

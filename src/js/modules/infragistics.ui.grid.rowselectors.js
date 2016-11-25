@@ -1637,6 +1637,12 @@
 			// handle index reset events
 			this._resetIndexing();
 		},
+		_virtRowCountDetermining: function () {
+			this._cachedCIdx = this._cIdx;
+		},
+		_virtRowCountDetermined: function () {
+			this._cIdx = this._cachedCIdx;
+		},
 		_cleanInterface: function (isRebind) {
 			var header, footer, cols, rsCells, w;
 			/* the function cleans all or some of the row selectors interface depending on context */

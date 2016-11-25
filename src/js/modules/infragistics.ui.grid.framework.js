@@ -12441,11 +12441,20 @@
 				}).last();
 			return lastVisibleTR;
 		},
+		/* used when rendering recrods to determine the current virtual row count. */
+		_renderRecordsForVirtRowCount: function (ds, rowNumber, rrFunc) {
+			var i, rows = "";
+			for (i = 0; i < rowNumber; i++) {
+				rows += rrFunc.apply(this, [ ds[ i ], i ]);
+			}
+			return rows;
+		},
 		/* continuous virtualization: determines total number
 		of rows which are used by the virtualization */
 		_determineVirtualRowCount: function () {
 			var div, rowNumber = 10, ds, rows = "", html, i, height, rrFunc,
 				avgRowHeight, displayContainerHeight, rowsPerPage, result, $colgroup;
+			this._fireInternalEvent("_virtRowCountDetermining");
 			ds = this._getDataView();
 			if (rowNumber > ds.length) {
 				rowNumber = ds.length;
@@ -12464,12 +12473,11 @@
 			} else {
 				rrFunc = this._renderRecord;
 			}
-			for (i = 0; i < rowNumber; i++) {
-				rows += rrFunc.apply(this, [ ds[ i ], i ]);
-			}
+			rows = this._renderRecordsForVirtRowCount(ds, rowNumber, rrFunc);
 			/* M.H. 28 Nov 2014 Fix for bug #185811: User can't scroll down with
 			mouse wheel if continuous virtualization is enabled and binding specific data. */
-			html = "<table cellpadding=\"0\" cellspacing=\"0\" border=\"0\" class=\"" +
+			html = "<table cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"width:" +
+				this.element.width() + "px; table-layout: fixed;\" class=\"" +
 				(this._isMultiRowGrid() ? this.css.mrlGridTableClass : this.css.gridTableClass) + "\">";
 			/* M.H. 25 Mar 2015 Fix for bug 190908: User can't scroll down with
 			mouse wheel if continuous virtualization is enabled and binding specific data. */
