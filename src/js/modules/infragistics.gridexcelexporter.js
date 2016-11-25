@@ -1528,7 +1528,9 @@
 					colElemId = (gridTable.attr("id") + "_" + column.key);
 
 					// H.A. 04 January 2016 Fix #211639
-					colWidth = gridTable.find('[aria-describedby="' + colElemId + '"]').length > 0 ? gridTable.find('[aria-describedby="' + colElemId + '"]').width() : this._gridWidget.igGrid("headersTable").find('[id="' + colElemId + '"]').width();
+					colWidth = gridTable.find('[aria-describedby="' + colElemId + '"]').length > 0 ?
+                        gridTable.find('[aria-describedby="' + colElemId + '"]').width() :
+                        this._gridWidget.data("igGrid").headersTable().find('[id="' + colElemId + '"]').width();
 					col.setWidth(colWidth, $.ig.excel.WorksheetColumnWidthUnit.pixel);
 				}
 			}

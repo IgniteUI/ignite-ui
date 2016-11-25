@@ -1344,6 +1344,21 @@
                 ],
                 autoGenerateLayouts: true
             });
+
+            $("#treeGrid3").igTreeGrid({
+                dataSource: hierarchicalDS,
+                width: "100%",
+                height: "450px",
+                primaryKey: "id",
+                columns: [
+                     { headerText: "ID", key: "id", width: "100px", dataType: "number" },
+                     { headerText: "Tasks", key: "tasks", width: "250px", dataType: "string", hidden: true },
+                     { headerText: "Start", key: "start", width: "100px", dataType: "date" },
+                     { headerText: "Finish", key: "finish", width: "100px", dataType: "date" },
+                     { headerText: "Duration", key: "duration", width: "100px", dataType: "date" },
+                     { headerText: "Progress", key: "progress", width: "100px", dataType: "percent" }
+                ],
+            });
         });
 
         $(window).load(function () {
@@ -2123,7 +2138,19 @@
                     StartTests(sender, args, testId_36);
                     return false;
                 }
-            });        
+            });
+            // *********
+            // testId_37 = "Bug-227968-GridExcelExporter is giving console error when exporting a hidden column"
+            // *********
+            $.ig.GridExcelExporter.exportGrid($("#treeGrid3"),
+            {
+            },
+            {
+                exportEnding: function (sender, args) {
+                    StartTests(sender, args, testId_37);
+                    return false;
+                }
+            });
         };
 
         //event counter
@@ -2177,7 +2204,8 @@
         var testId_33 = "Bug-219038-trying to export igHierarchicalGrid with unbound column results in an error //testId = 33";
         var testId_34 = "Bug-222576-Column key instead of headerText is exported for child band headers // testId = 34";
         var testId_35 = "Bug-223981-igGridExcelExporter exports child grids' hidden columns always, even if hiding: \"visibleColumnsOnly\" // testId = 35";
-        var testId_36 = " Bug-229183-igGridExcelExporter throws 'gridColumn.formatter' is not a function error when formatter in igGrid is explicitly set to null // testId = 36";
+        var testId_36 = "Bug-229183-igGridExcelExporter throws 'gridColumn.formatter' is not a function error when formatter in igGrid is explicitly set to null // testId = 36";
+        var testId_37 = "Bug-227968-GridExcelExporter is giving console error when exporting a hidden column";
 
         function StartTests(sender, args, testId) {
             var xlColumns = sender._worksheet.columns(),
@@ -2541,6 +2569,11 @@
                             equal(xlRows.item(1).getCellValue(2), sender._gridWidget.igGrid('getCellText', "Food", "CategoryName"), "CategoryName cellValue must be " + sender._gridWidget.igGrid('getCellText', "Food", "CategoryName"));
                     });
                     break;
+                case testId_37:
+                    test(testId_37, function () {
+                        VerifyRowsColumnsNumber(xlRows, xlColumns, gridRows, gridColumns);
+                    });
+                    break;
             }
         }
     </script>
@@ -2607,5 +2640,7 @@
     <table id="gridHideColumns"></table><br /><br />
     Bug-229183-igGridExcelExporter throws 'gridColumn.formatter' is not a function error when formatter in igGrid is explicitly set to null
     <table id="grid229183"></table><br /><br />
+    Bug-227968-GridExcelExporter is giving console error when exporting a hidden column
+    <table id="treeGrid3"></table><br /><br />
 </body>
 </html>
