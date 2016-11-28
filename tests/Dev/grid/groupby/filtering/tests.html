@@ -8,6 +8,7 @@
 	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery-tmpl/jquery.tmpl.js"></script>
 	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery-ui/jquery-ui.js"></script>
 	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/qunit/qunit/qunit.js"></script>
+	<script type="text/javascript" src="../../../../../Builds/JavaScript/bower_components/jquery-mockjax/src/jquery.mockjax.js"></script>
 
 
 	<link type="text/css" href="../../../../../Source/ClientUI/css/themes/infragistics/infragistics.theme.css" rel="stylesheet" />
@@ -128,6 +129,54 @@
 					"Test content of the last grouped row");
 				ok(getFilterLabel().text() === "4 matching records",
 					"Test content of filter label");
+			});
+			//bug 229075
+			test("Test if data is updated if remote filtering is applied while there are locally grouped columns.", function() {
+				stop();
+				var opts = {
+					dataSourceUrl: "remoteData",
+					rowVirtualization: false,
+					features: [
+						{
+							name: "GroupBy",
+							type: "remote"
+						},
+						{
+							name: "Sorting",
+							type: "remote"
+						},
+						{
+							name: "Filtering",
+							mode: "simple",
+							type: "remote"
+						}
+					]
+				};
+				createGrid(opts, "grid", 40);
+
+				$.mockjax({
+					url: 'remoteData',
+					dataType: 'json',
+					responseText: '[{"ProductID": 1000, "UnitsInStock": "Units In Stock 1000", "ProductDescription": "Description 1000", "UnitPrice": 100000, "IsEven": true}]'
+				});
+				setTimeout(function () {
+					//groupBy
+					$("#grid").igGridGroupBy("groupByColumn", "ProductDescription");
+					setTimeout(function () {
+						//filter
+						$("#grid").igGridFiltering("filter", ([{fieldName: "ProductID", expr: "1000", cond: "equals", logic: "AND"}]));
+						setTimeout(function () {
+							start();
+							//there should be 1 group row
+							var grRows = $("#grid").find("tbody > tr.ui-iggrid-groupedrow");
+							equal(grRows.length, 1, "There should be one group row.");
+							equal(grRows.text(), "Product Description: Description 1000 (1)", "Group text should be correct.");
+							var dataRows =  $("#grid").find("tbody > tr:not('.ui-iggrid-groupedrow')");
+							equal(dataRows.length, 1, "There should be one data row.");
+							equal(dataRows.find("td[aria-describedby='grid_ProductDescription']").text(), "Description 1000", "Data record should comply with the filtering condition.");		
+						}, 500);
+					}, 400);
+				}, 500);
 			});
 			module("GroupBy + Advanced Filtering", {
 				setup: function () {
