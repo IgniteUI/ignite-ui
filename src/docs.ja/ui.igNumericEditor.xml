@@ -1228,7 +1228,7 @@
         ]]></codeSamples>
     </event>
     <event name="textChanged" cancel="false" inherited="true">
-      <description>エディター内のテキストが変更された後に発生するイベント。keyUp イベントが発生するときに発生できます。 <![CDATA[<br/>]]>				または、クリアボタンがクリックされたときまたはリストの項目がせんたくされたときに発生できます。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.text を使用して、新しいテキストを取得します。<![CDATA[<br/>]]>				古いテキストの取得に ui.oldTExt を使用します。</description>
+      <description>エディター内のテキストが変更された後に発生するイベント。keyUp イベントが発生するときに発生できます。 <![CDATA[<br/>]]>				または、クリアボタンがクリックされたときまたはリストの項目がせんたくされたときに発生できます。<![CDATA[<br/>]]>				関数は引数 evt および ui を取得します。<![CDATA[<br/>]]>				ui.owner を使用して igEditor への参照を取得します。<![CDATA[<br/>]]>				ui.text を使用して、新しいテキストを取得します。<![CDATA[<br/>]]>				古いテキストの取得に ui.oldText を使用します。</description>
       <codeSamples><![CDATA[
         $(document).delegate(".selector", "ignumericeditortextChanged", function (evt, ui) {
           
