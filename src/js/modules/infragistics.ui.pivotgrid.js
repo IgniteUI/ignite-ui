@@ -723,7 +723,7 @@
             this._setDataSource();
         },
         _setOption: function (key, value) {
-            var grid, w;
+            var grid, w, lastCol;
 
             switch (key) {
                 case "dataSource":
@@ -758,7 +758,9 @@
 					if (grid) {
 						w = grid.element.outerWidth();
 						grid.option(key, value);
-						grid._setGridContentWidth(w);
+						/* M.H. 28 Nov 2016 Fix for bug 212672: Headers and rows don't extend full length of grid after collapsing seperator. */
+						lastCol = grid.element.find(">colgroup>col:last")[0];
+						grid._setGridContentWidth((lastCol && lastCol.style.width === "auto") ? value : w);
 						grid._hscrollbarcontent().css("overflow-y", "hidden");
 					}
 					break;
