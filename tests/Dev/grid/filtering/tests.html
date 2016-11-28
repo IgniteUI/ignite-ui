@@ -2263,6 +2263,51 @@
 					$tr.find(">td").eq(0).text() === "1",
 					"Test rendered rows");
 			});
+
+			//227087
+			test("Test if advanced filter dialog opens when filterDialogContainment is 'window'.",function() {
+				var gridId = 'gridTest', $grid, $tr;
+				$('#' + gridId).remove();
+				$grid = $('<table id="' + gridId + '"></table>').appendTo($('#testbed'));
+				$grid.igGrid({
+					dataSource: namedData, //{ "ProductID": "1", "UnitsInStock": "100", "ProductDescription": "Laptop", "UnitPrice": "$ 1000", "DateAdded": new Date() };
+					primaryKey: "ProductID",
+					width: "800px",
+					height: "300px",
+					autoGenerateColumns: false,
+					columns: [
+						{ headerText: "ID", key: "ProductID", dataType: "number" },
+						{ headerText: "Units in Stock", key: "UnitsInStock", dataType: "number" },
+						{ headerText: "Product Description", key: "ProductDescription", dataType: "string" },
+						{ headerText: "Unit Price", key: "UnitPrice", dataType: "number", format: "#.##" },
+						{ headerText: "Date Added", key: "DateAdded", dataType: "date" },
+						{ headerText: "In Stock", key: "InStock", dataType: "bool" }
+					],
+					features: [
+						{
+							name: "Filtering",
+							type: "local",
+							mode: "advanced",
+							filterDialogContainment: "window"
+						}
+					]
+				});
+
+				stop();
+				setTimeout(function () {
+					start();
+					$("#gridTest")[0].scrollIntoView();
+					var errors = 0;
+					try {
+						//open filter dilog 
+						$("#gridTest_dd_UnitsInStock_button").click();
+					} catch (e) {
+						errors++;
+					}
+
+					equal(errors, 0, "No errors should be thrown when the dialog opens.");
+				}, 300);
+			});
 		});
 	</script>
 	<script type="text/javascript" src="../../testswarm/inject.js"></script>
