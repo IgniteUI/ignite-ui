@@ -7032,7 +7032,8 @@
 		_performColumnMove: function (column, target, after, nColArray, fixed) {
 			var rmil = this._moveColumnInHeader(column, target, after, nColArray, fixed),
 				movedColumn = rmil[ 0 ],
-				targetColumn = rmil[ 1 ];
+				targetColumn = rmil[ 1 ],
+				indexMod, footer, body;
 			/* rearrange the cols for the header if needed */
 			if (this.options.fixedHeaders === true) {
 				this._moveCols({
@@ -7041,9 +7042,44 @@
 						this.headersTable().children("colgroup")
 				}, movedColumn, targetColumn, after);
 			}
+			/* rearrange header cells positionined in special header rows */
+			this._moveSpecialThs(movedColumn, targetColumn, after, fixed);
 			this._renderData();
-			this._renderFooter();
+			if (fixed) {
+				body = this.fixedBodyContainer().children("table");
+			} else {
+				body = this.element;
+			}
+			if (this.options.fixedFooters === true) {
+				//footer = $("#" + this.id() + "_footers");
+				footer = fixed ? this.fixedFootersTable() : this.footersTable();
+				this._moveColumnInBodyFooter({
+					from: footer.children("tfoot")
+				}, movedColumn, targetColumn, after);
+				this._moveCols({
+					from: footer.children("colgroup")
+				}, movedColumn, targetColumn, after);
+			} else {
+				this._moveColumnInBodyFooter({
+					from: body.children("tfoot")
+				}, movedColumn, targetColumn, after);
+			}
 			this._rerenderColgroups();
+			/* when the dom has changed we need to throw an event
+			to notify other features to update dom related parameters */
+			if ((!fixed && this.fixingDirection() === "left") ||
+				(fixed && this.fixingDirection() === "right")) {
+				indexMod = this._fixedColumns ? this._fixedColumns.length : 0;
+			}
+			this._trigger("_columnsmoved", null, {
+				owner: this,
+				start: movedColumn.start + indexMod,
+				len: movedColumn.length,
+				index: after === true ?
+					targetColumn.start + targetColumn.length + indexMod :
+					targetColumn.start + indexMod,
+				isFixed: fixed
+			});
 		},
 		showColumn: function (column, callback) {
 			/* Shows a hidden column. If the column is not hidden the method does nothing.

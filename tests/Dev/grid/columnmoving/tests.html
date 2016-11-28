@@ -47,6 +47,7 @@
 	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.updating.js"></script>
 	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.resizing.js"></script>
 	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.groupby.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.summaries.js"></script>
 	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.hiding.js"></script>
 	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.featurechooser.js"></script>
 
@@ -818,6 +819,40 @@
 					start();
 					grid.igGrid("destroy").remove();
 				}, 400);
+			});
+
+			// bug 228562
+			asyncTest("Test if footer and header cells move when moveColumn is called with render: true", 4, function () {
+				var grid = $("<table></table>").attr("id", "grid_dom_move").appendTo(document.body), header, footer;
+				grid.igGrid({
+					width: "1000px",
+					height: "500px",
+					dataSource: adventureWorks,
+					columns: [
+						{ headerText: "ProductID", key: "ProductID", dataType: "number", width: "200px" },
+						{ headerText: "Name", key: "Name", dataType: "string", width: "400px" },
+						{ headerText: "ProductNumber", key: "ProductNumber", dataType: "string", width: "200px" },
+					],
+					primaryKey: "ProductID",
+					features: [
+						{ name: "Filtering" },
+						{ name: "Summaries" },
+						{ name: "ColumnMoving", mode: "deferred", moveType: "render" }
+					]
+				});
+				grid.igGridColumnMoving("moveColumn", "ProductID", "Name", true, false);
+				setTimeout(function () {
+					start();
+					// check header filter editors
+					header = grid.igGrid("headersTable");
+					equal(header.find("tr:eq(1)>td:eq(0)").attr("aria-describedby"), "grid_dom_move_Name", "The header special cell was moved correctly.");
+					equal(header.find("tr:eq(1)>td:eq(1)").attr("aria-describedby"), "grid_dom_move_ProductID", "The header special cell was moved correctly.");
+					// check footer cells
+					footer = grid.igGrid("footersTable");
+					equal(footer.find("td[aria-describedby='grid_dom_move_ProductID']:first").index(), 1, "The footer cells were moved correctly.");
+					equal(footer.find("td[aria-describedby='grid_dom_move_Name']:first").index(), 0, "The footer cells were moved correctly.");
+					grid.igGrid("destroy").remove();
+				}, 200);
 			});
 
 			function getColIndex(grid, key) {
