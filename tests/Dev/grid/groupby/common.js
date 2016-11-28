@@ -383,7 +383,7 @@ function getGroupRow(gridId, rowId) {
 		.find("tr[data-id='" + rowId + "']");
 }
 function toggleGroupRow($tr) {
-	$tr.find("[gbexpandcell]").mousedown();
+	$tr.find("[gbexpandcell]").mouseup();
 }
 function toggleGroupRowById(gridId, rowId) {
 	var $tr = getGroupRow(gridId, rowId);
