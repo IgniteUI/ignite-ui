@@ -5530,7 +5530,7 @@
 			}
 
 			div.on("iggriddatarendered", function () {
-				div.data("igScroll")._refreshScrollbarsDrag();
+				div.data("igScroll")._refreshScrollbars();
 			});
 		},
 		_enableTouchScrollbars: function () {
