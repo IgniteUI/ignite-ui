@@ -565,18 +565,23 @@
 				// D.G. 13 October 2015 fix 207480
                 // H.A. 03 December 2015 fix 210482
                 // Z.K. May 4th, 2016 Fixing Bug #214917 - When responseDataKey for both parent and child definitions is set to empty string "" _dataToExport is undefined
-				if (this._grid.options.responseDataKey !== null && this._grid.options.responseDataKey !== undefined && this._grid.options.responseDataKey !== "") {
-					this._gridData = this._grid.options.dataSource[ this._grid.options.responseDataKey ];
+				if (this._grid.options.responseDataKey !== null &&
+                    this._grid.options.responseDataKey !== undefined &&
+                    this._grid.options.responseDataKey !== "") {
+				    this._gridData = this._grid.options.dataSource[ this._grid.options.responseDataKey ];
 				} else {
-					this._gridData = this._grid.options.dataSource;
+				    this._gridData = this._grid.options.dataSource;
 				}
 
                 // H.A. 03 December 2015 fix 210482
                 // Z.K. May 4th, 2016 Fixing Bug #214917 - When responseDataKey for both parent and child definitions is set to empty string "" _dataToExport is undefined
-				if (this._grid.options.columnLayouts[0].responseDataKey !== null && this._grid.options.columnLayouts[0].responseDataKey !== undefined && this._grid.options.columnLayouts[0].responseDataKey !== "") {
-					this._gridData = this._grid.options.dataSource[ this._grid.options.columnLayouts[ 0 ].responseDataKey ];
+				if (this._grid.options.columnLayouts[ 0 ].responseDataKey !== null &&
+                    this._grid.options.columnLayouts[ 0 ].responseDataKey !== undefined &&
+                    this._grid.options.columnLayouts[ 0 ].responseDataKey !== "") {
+				    this._gridData =
+                    this._grid.options.
+                        dataSource[ this._grid.options.columnLayouts[ 0 ].responseDataKey ];
 				}
-				this._dataRows = grid.data("igGrid").rows().siblings("[role='row']");
 			} else {
 
 				if (grid.data().igTreeGrid !== undefined) {
@@ -587,9 +592,8 @@
 
 				this._grid = grid.data()[ this._gridType ];
 				this._gridData = this._grid.dataSource.data();
-				this._dataRows = this._grid.rows().siblings("[role='row']");
 			}
-
+			this._dataRows = grid.children("tbody").children("tr[role='row']");
 			this._gridWidget = grid;
 			this._allColumnLayouts = [];
 		},
@@ -600,7 +604,7 @@
 			this._setColumnsToExport(this._grid.options);
 			if (this._grid.options.columnLayouts !== undefined) {
 				this._getAllColumnLayouts(this._grid.options.columnLayouts[ 0 ]);
-			}
+            }
 
 		},
 
@@ -645,9 +649,10 @@
 			}
 
             for (i = 0; i < columns.length; i++) {
-                var gridColumn = columns[i];
+		        var gridColumn = columns[ i ];
 
-				if (gridColumn.hidden && this.settings.gridFeatureOptions.hiding === "visibleColumnsOnly") {
+		        if (gridColumn.hidden &&
+                    this.settings.gridFeatureOptions.hiding === "visibleColumnsOnly") {
 					continue;
 				}
 
@@ -709,9 +714,16 @@
 					this._headersForeColor = headersTable.find(".ui-iggrid-headertext").css("color");
 
 					if ($stylesTR.css("background-color").indexOf("rgba") > -1) {
-						var backTopColor = $stylesTR.css("background-color").replace("rgba(", "").replace(")", "").split(", ");
-						var backBotColor = gridTable.css("background-color").replace("rgb(", "").replace(")", "").split(", ");
-						this._altRowColor = this._RGBAtoRGB(backTopColor[ 0 ], backTopColor[ 1 ], backTopColor[ 2 ], backTopColor[ 3 ], backBotColor[ 0 ], backBotColor[ 1 ], backBotColor[ 2 ]);
+						var backTopColor =
+                            $stylesTR.css("background-color").
+                                replace("rgba(", "").replace(")", "").split(", ");
+						var backBotColor =
+                            gridTable.css("background-color").
+                                replace("rgb(", "").replace(")", "").split(", ");
+						this._altRowColor =
+                            this._RGBAtoRGB(backTopColor[ 0 ], backTopColor[ 1 ],
+                                backTopColor[ 2 ], backTopColor[ 3 ], backBotColor[ 0 ],
+                                backBotColor[ 1 ], backBotColor[ 2 ]);
 					} else {
 						this._altRowColor = $stylesTR.css("background-color");
 					}
@@ -735,24 +747,24 @@
 			return "rgb(" + r3 + "," + g3 + "," + b3 + ")";
 		},
 
-		// Bug when data has a response key
+	    // Bug when data has a response key
 		_setDataToExport: function () {
-			var paging = this.settings.gridFeatureOptions.paging,
+		    var paging = this.settings.gridFeatureOptions.paging,
 				filtering = this.settings.gridFeatureOptions.filtering;
-			this._dataToExport = [];
+		    this._dataToExport = [];
 
-			if (paging === "currentPage" && this._getFeature("Paging")) {
+		    if (paging === "currentPage" && this._getFeature("Paging")) {
 
-				// H.A. 24 November 2015 fix 210114
-				this._dataToExport = this._gridWidget.data("igGrid").dataSource.dataView();
-			} else if (filtering !== "filteredRowsOnly") {
-				this._dataToExport = this._gridData;
-			} else {
-				this._dataToExport = this._gridWidget.data("igGrid").dataSource._filteredData;
-				if (this._dataToExport === undefined) {
-					this._dataToExport = this._gridData;
-				}
-			}
+		        // H.A. 24 November 2015 fix 210114
+		        this._dataToExport = this._gridWidget.data("igGrid").dataSource.dataView();
+		    } else if (filtering !== "filteredRowsOnly") {
+		        this._dataToExport = this._gridData;
+		    } else {
+		        this._dataToExport = this._gridWidget.data("igGrid").dataSource._filteredData;
+		        if (this._dataToExport === undefined) {
+		            this._dataToExport = this._gridData;
+		        }
+		    }
 		},
 
 		_createExcelTableRegion: function () {
@@ -768,7 +780,9 @@
 				}
 			}
 
-			this._worksheetRegion = new $.ig.excel.WorksheetRegion(this._worksheet, 0, 0, regionRowsLength, this._columnsToExport.length - 1);
+			this._worksheetRegion =
+                new $.ig.excel.WorksheetRegion(this._worksheet, 0, 0,
+                    regionRowsLength, this._columnsToExport.length - 1);
 			this._worksheetTable = this._worksheetRegion.formatAsTable(true);
 			this._worksheetTable.style(this._workbook.standardTableStyles(this.settings.tableStyle));
 			this._woorksheetTableColumns = this._worksheetTable.columns();
@@ -798,7 +812,8 @@
 
 				if (this.settings.gridStyling === "applied") {
 					xlRow.getCellFormat(columnIndex).fill(this._headerFill);
-					xlRow.getCellFormat(columnIndex).font().colorInfo(new $.ig.excel.WorkbookColorInfo(this._headersForeColor));
+					xlRow.getCellFormat(columnIndex).font().
+                        colorInfo(new $.ig.excel.WorkbookColorInfo(this._headersForeColor));
 				}
 
 				this._exportCell(xlRow, gridColumn, columnIndex, args.headerText);
@@ -811,13 +826,12 @@
 		},
 
 		_exportDataSegment: function () {
-			var xlRow, dataRow, rowIndex, noCancel,
+		    var xlRow, dataRow, rowIndex, noCancel,
+                wasRowExportingCancelled = false,
 				args = {};
 			this._exportedProps = [];
 			this._subGridHeaderRowsIndices = [];
 			this._colsIndices = [];
-
-			var wasRowExportingCancelled = false;
 
 			for (rowIndex = 0; rowIndex < this._dataToExport.length; rowIndex++) {
 				xlRow = this._worksheet.rows(this._xlRowIndex);
@@ -867,7 +881,7 @@
 			} else {
 
 				for (y = 0; y < this._allColumnLayouts.length; y++) {
-                    if (this._isEqualColumnLayoutsAndDataRowProp(dataRowProp, this._allColumnLayouts[y])) {
+				    if (this._isEqualColumnLayoutsAndDataRowProp(dataRowProp, this._allColumnLayouts[ y ])) {
 						columnLayout = this._allColumnLayouts[ y ];
 						if (columnLayout.columns !== undefined) {
                             this._setColumnsToExport(columnLayout, indent);
@@ -900,7 +914,9 @@
 								continue;
 							}
 							subgridColumnsNumber++;
-							if (this._colsIndices.indexOf(subgridColumnsNumber - 1) === -1) { this._colsIndices.push(subgridColumnsNumber - 1); }
+							if (this._colsIndices.indexOf(subgridColumnsNumber - 1) === -1) {
+                                this._colsIndices.push(subgridColumnsNumber - 1);
+                            }
 							dataCell = dataRow[ prop ];
 							this._exportCell(xlRow, gridColumn, subgridColumnsNumber - 1, dataCell, rowIndex, indent);
 						}
@@ -914,7 +930,8 @@
 
 					if (this.settings.gridStyling === "applied") {
 						xlRow.getCellFormat(columnIndex).fill(this._cellFill[ xlRow.index() % 2 ]);
-						xlRow.getCellFormat(columnIndex).font().colorInfo(new $.ig.excel.WorkbookColorInfo(this._rowForeColor));
+						xlRow.getCellFormat(columnIndex).font().
+                            colorInfo(new $.ig.excel.WorkbookColorInfo(this._rowForeColor));
 					}
 
 				    // H.A. 23.11.2016 Fix #229183 - igGridExcelExporter throws 'gridColumn.formatter' is not a function error when formatter in igGrid is explicitly set to null
@@ -922,15 +939,20 @@
 					if (typeof gridColumn.formatter === "function") {
 						dataCell = gridColumn.formatter(dataCell);
 					}
+
 					// H.A. 03 June 2016 Fix #220186 - trying to export igHierarchicalGrid with unbound column results in an error
 					if (typeof gridColumn.mapper === "function") {
 						dataCell = gridColumn.mapper(dataRow);
 					}
 
 				    // H.A. 23.11.2016 Fix #229183 - igGridExcelExporter throws 'gridColumn.formatter' is not a function error when formatter in igGrid is explicitly set to null
-					if (gridColumn.unbound && dataCell === undefined || typeof dataCell === "object" && !(dataCell instanceof Date)) {
-					    // H.A. 09 May 2016 Fix #219038 - trying to export igHierarchicalGrid with unbound column results in an error
-					    dataCell = this._gridWidget.data("igGrid").getCellText(this._getGridRowId(dataRow, rowIndex), gridColumn.key);
+					if (gridColumn.unbound && dataCell === undefined ||
+                        typeof dataCell === "object" &&
+                        !(dataCell instanceof Date)) {
+                        // H.A. 09 May 2016 Fix #219038 - trying to export igHierarchicalGrid with unbound column results in an error
+					    dataCell = this._gridWidget.data("igGrid").getCellText(
+                            this._getGridRowId(dataRow, rowIndex),
+                            gridColumn.key);
 					}
 
 					this._exportCell(xlRow, gridColumn, columnIndex, dataCell, rowIndex, indent);
@@ -939,7 +961,8 @@
 
 		},
 
-		_goThroughChildren: function (dataRow, xlRow, rowIndex, indent, args, parentDataRowProp, childRowIndex) {
+		_goThroughChildren: function (dataRow, xlRow, rowIndex, indent,
+            args, parentDataRowProp, childRowIndex) {
 			var responseDataKey, dataRowObj, shouldContinue, prop, i, y;
 
 			//export child grid headers
@@ -953,8 +976,12 @@
 			if (args.element === undefined && this.settings.dataExportMode === "expandedRows") {
 				shouldContinue = false;
 			} else {
-				if (this._gridType === "igHierarchicalGrid" && childRowIndex !== undefined && this.settings.dataExportMode !== "allRows") {
-					if (!this._grid.expanded($(args.element).siblings("[data-container='true']").find("tr").siblings("[role='row']")[ childRowIndex ]) && this.settings.dataExportMode === "expandedRows") {
+				if (this._gridType === "igHierarchicalGrid" &&
+                    childRowIndex !== undefined &&
+                    this.settings.dataExportMode !== "allRows") {
+					if (!this._grid.expanded($(args.element).siblings("[data-container='true']").find("tr").
+                        siblings("[role='row']")[ childRowIndex ]) &&
+                        this.settings.dataExportMode === "expandedRows") {
 						shouldContinue = false;
 					}
 				}
@@ -962,10 +989,12 @@
 
 			if (shouldContinue) {
 				for (prop in dataRow) {
-					if (dataRow[ prop ] !== null && dataRow.hasOwnProperty(prop) && typeof dataRow[ prop ] === "object" && prop !== "__metadata" && prop !== "ig_pk") {
+					if (dataRow[ prop ] !== null && dataRow.hasOwnProperty(prop) &&
+                        typeof dataRow[ prop ] === "object" &&
+                        prop !== "__metadata" && prop !== "ig_pk") {
 
 						for (y = 0; y < this._allColumnLayouts.length; y++) {
-                            if (this._isEqualColumnLayoutsAndDataRowProp(prop, this._allColumnLayouts[y])) {
+						    if (this._isEqualColumnLayoutsAndDataRowProp(prop, this._allColumnLayouts[ y ])) {
 								responseDataKey = this._allColumnLayouts[ y ].responseDataKey;
 							}
 						}
@@ -1020,7 +1049,8 @@
 			this._columnLayoutKeys = [];
 
 			for (i = 0; i < this._allColumnLayouts.length; i++) {
-                if (this._isEqualColumnLayoutsAndDataRowProp(parentDataRowProp, this._allColumnLayouts[i])) {
+			    if (this._isEqualColumnLayoutsAndDataRowProp(parentDataRowProp,
+                    this._allColumnLayouts[ i ])) {
 					columnLayout = this._allColumnLayouts[ i ];
 				}
 			}
@@ -1066,7 +1096,7 @@
 				for (prop in dataRow) {
 
 					for (y = 0; y < this._allColumnLayouts.length; y++) {
-                        if (this._isEqualColumnLayoutsAndDataRowProp(prop, this._allColumnLayouts[y])) {
+					    if (this._isEqualColumnLayoutsAndDataRowProp(prop, this._allColumnLayouts[ y ])) {
 							keysCounter++;
 						}
 					}
@@ -1086,7 +1116,9 @@
 						subGridColumnIndex++;
 
 						xlRow.cells(0).cellFormat().indent((indent - 1) * 2);
-						xlRow.cells(subGridColumnIndex - 1).cellFormat().alignment($.ig.excel.HorizontalCellAlignment.left);
+						xlRow.cells(subGridColumnIndex - 1).
+                            cellFormat().
+                            alignment($.ig.excel.HorizontalCellAlignment.left);
 						xlRow.cells(subGridColumnIndex - 1).cellFormat().font().bold(1);
 
 						xlRow.setCellValue(subGridColumnIndex - 1, prop);
@@ -1109,7 +1141,7 @@
 
         // A.K. August 8th, 2016 Fixing Bug #223981 - igGridExcelExporter exports child grids' hidden columns always, even if hiding: "visibleColumnsOnly"
         _isEqualColumnLayoutsAndDataRowProp: function (dataRowProp, obj) {
-			if(dataRowProp === obj.childrenDataProperty) {
+			if (dataRowProp === obj.childrenDataProperty) {
 				return true;
 			} else if (dataRowProp === obj.key) {
 				return true;
@@ -1175,18 +1207,35 @@
 		_recalculateTableEnd: function (cols) {
 			var xlRowIndex = this._xlRowIndex - 1;
 			cols = cols ? cols : this._worksheetTable.columns().count();
-			this._tableRegionEndCellReference = $.ig.excel.WorksheetCell.getCellAddressString(this._worksheet.rows().item(xlRowIndex), cols - 1, $.ig.excel.CellReferenceMode.a1, false).toString();
+			this._tableRegionEndCellReference =
+                $.ig.excel.WorksheetCell.getCellAddressString(
+                    this._worksheet.rows().item(xlRowIndex),
+                    cols - 1, $.ig.excel.CellReferenceMode.a1, false).toString();
 		},
 
 		_resizeTableRegion: function () {
-			var tableRegionStartCellReference = $.ig.excel.WorksheetCell.getCellAddressString(this._worksheet.rows().item(0), 0, $.ig.excel.CellReferenceMode.a1, false).toString();
+			var tableRegionStartCellReference =
+                $.ig.excel.WorksheetCell.getCellAddressString(
+                    this._worksheet.rows().item(0), 0,
+                    $.ig.excel.CellReferenceMode.a1, false).toString();
 
-			if (tableRegionStartCellReference.substring(tableRegionStartCellReference.lastIndexOf("$") + 1) === this._tableRegionEndCellReference.substring(this._tableRegionEndCellReference.lastIndexOf("$") + 1)) {
-				var nextRowIndex = parseInt(this._tableRegionEndCellReference.substring(this._tableRegionEndCellReference.lastIndexOf("$") + 1)) + 1;
-				this._tableRegionEndCellReference = this._tableRegionEndCellReference.substring(0, this._tableRegionEndCellReference.lastIndexOf("$") + 1) + nextRowIndex.toString();
+			if (tableRegionStartCellReference.
+                    substring(tableRegionStartCellReference.lastIndexOf("$") + 1) ===
+                this._tableRegionEndCellReference.
+                    substring(this._tableRegionEndCellReference.lastIndexOf("$") + 1)) {
+				var nextRowIndex =
+                    parseInt(this._tableRegionEndCellReference.
+                        substring(this._tableRegionEndCellReference.lastIndexOf("$") + 1)) + 1;
+				this._tableRegionEndCellReference =
+                    this._tableRegionEndCellReference.
+                        substring(0, this._tableRegionEndCellReference.lastIndexOf("$") + 1) +
+                        nextRowIndex.toString();
 			}
 
-			this._worksheetTable.resize(tableRegionStartCellReference + ":" + this._tableRegionEndCellReference);
+			this._worksheetTable.resize(
+                tableRegionStartCellReference +
+                ":" +
+                this._tableRegionEndCellReference);
 		},
 
 		_exportFeatures: function () {
@@ -1241,7 +1290,8 @@
 						sortDirection = sortExpressions[ i ].dir;
 
 						if (columnToSort !== undefined && sortDirection !== undefined) {
-							this._worksheetTable.sortSettings().sortConditions().add(columnToSort, orderedSortConditions[ sortDirection ]);
+							this._worksheetTable.sortSettings().sortConditions().
+                                add(columnToSort, orderedSortConditions[ sortDirection ]);
 						}
 					}
 				}
@@ -1267,13 +1317,15 @@
 
 				// H.A. 25 November 2015 Fix #210105 - Export igHierarchicalGrid with Sorting or Paging results in error
 				filtExpressions = this._gridWidget.data("igGrid").dataSource.settings.filtering.expressions;
-			
+
 			if (filtExpressions.length > 0) {
 				for (i = 0; i < filtExpressions.length; i++) {
 
 					for (j = 0; j < this._columnsToExport.length; j++) {
 						// H.A. 14 June 2016 Fix #220461 - Error "infragistics.excel.js:25 Uncaught Invalid Enum Argument" is thrown when custom filtering is applied
-						if (this._columnsToExport[ j ].key === filtExpressions[ i ].fieldName && this.settings.skipFilteringOn.indexOf(filtExpressions[ i ].fieldName) < 0) {
+						if (this._columnsToExport[ j ].key === filtExpressions[ i ].fieldName &&
+                            this.settings.skipFilteringOn.
+                                indexOf(filtExpressions[ i ].fieldName) < 0) {
 							gridColumn = this._columnsToExport[ j ];
 							columnToFilter = this._worksheetTable.columns().item(j);
 
@@ -1286,71 +1338,121 @@
 
 							switch (filtCond) {
 								case "on":
-									columnToFilter.applyFixedValuesFilter(true, $.ig.excel.CalendarType.gregorian, [ new $.ig.excel.FixedDateGroup($.ig.excel.FixedDateGroupType.day, filtExpr) ]);
+									columnToFilter.applyFixedValuesFilter(
+                                        true,
+                                        $.ig.excel.CalendarType.gregorian,
+                                        [ new $.ig.excel.FixedDateGroup(
+                                            $.ig.excel.FixedDateGroupType.day, filtExpr) ]);
 									break;
 								case "notOn":
 									dayStart = new Date(filtExpr.setHours(0));
 									dayEnd = new Date(filtExpr.setHours(24));
-									columnToFilter.applyCustomFilter(new $.ig.excel.CustomFilterCondition(filteringConditions.before, dayStart), new $.ig.excel.CustomFilterCondition(filteringConditions.after, dayEnd), $.ig.excel.ConditionalOperator.or);
+									columnToFilter.applyCustomFilter(
+                                        new $.ig.excel.CustomFilterCondition(
+                                            filteringConditions.before, dayStart),
+                                            new $.ig.excel.CustomFilterCondition(
+                                                filteringConditions.after, dayEnd),
+                                                $.ig.excel.ConditionalOperator.or);
 									break;
 								case "after":
-									columnToFilter.applyCustomFilter(new $.ig.excel.CustomFilterCondition(filteringConditions[ filtCond ], filtExpr));
+									columnToFilter.applyCustomFilter(
+                                        new $.ig.excel.CustomFilterCondition(
+                                            filteringConditions[ filtCond ], filtExpr));
 									break;
 								case "before":
-									columnToFilter.applyCustomFilter(new $.ig.excel.CustomFilterCondition(filteringConditions[ filtCond ], filtExpr));
+									columnToFilter.applyCustomFilter(
+                                        new $.ig.excel.CustomFilterCondition(
+                                            filteringConditions[ filtCond ], filtExpr));
 									break;
 								case "today":
-									columnToFilter.applyRelativeDateRangeFilter($.ig.excel.RelativeDateRangeOffset.current, $.ig.excel.RelativeDateRangeDuration.day);
+									columnToFilter.applyRelativeDateRangeFilter(
+                                        $.ig.excel.RelativeDateRangeOffset.current,
+                                        $.ig.excel.RelativeDateRangeDuration.day);
 									break;
 								case "yesterday":
-									columnToFilter.applyRelativeDateRangeFilter($.ig.excel.RelativeDateRangeOffset.previous, $.ig.excel.RelativeDateRangeDuration.day);
+									columnToFilter.applyRelativeDateRangeFilter(
+                                        $.ig.excel.RelativeDateRangeOffset.previous,
+                                        $.ig.excel.RelativeDateRangeDuration.day);
 									break;
 								case "thisMonth":
-									columnToFilter.applyRelativeDateRangeFilter($.ig.excel.RelativeDateRangeOffset.current, $.ig.excel.RelativeDateRangeDuration.month);
+									columnToFilter.applyRelativeDateRangeFilter(
+                                        $.ig.excel.RelativeDateRangeOffset.current,
+                                        $.ig.excel.RelativeDateRangeDuration.month);
 									break;
 								case "lastMonth":
-									columnToFilter.applyRelativeDateRangeFilter($.ig.excel.RelativeDateRangeOffset.previous, $.ig.excel.RelativeDateRangeDuration.month);
+									columnToFilter.applyRelativeDateRangeFilter(
+                                        $.ig.excel.RelativeDateRangeOffset.previous,
+                                        $.ig.excel.RelativeDateRangeDuration.month);
 									break;
 								case "nextMonth":
-									columnToFilter.applyRelativeDateRangeFilter($.ig.excel.RelativeDateRangeOffset.next, $.ig.excel.RelativeDateRangeDuration.month);
+									columnToFilter.applyRelativeDateRangeFilter(
+                                        $.ig.excel.RelativeDateRangeOffset.next,
+                                        $.ig.excel.RelativeDateRangeDuration.month);
 									break;
 								case "thisYear":
-									columnToFilter.applyRelativeDateRangeFilter($.ig.excel.RelativeDateRangeOffset.current, $.ig.excel.RelativeDateRangeDuration.year);
+									columnToFilter.applyRelativeDateRangeFilter(
+                                        $.ig.excel.RelativeDateRangeOffset.current,
+                                        $.ig.excel.RelativeDateRangeDuration.year);
 									break;
 								case "lastYear":
-									columnToFilter.applyRelativeDateRangeFilter($.ig.excel.RelativeDateRangeOffset.previous, $.ig.excel.RelativeDateRangeDuration.year);
+									columnToFilter.applyRelativeDateRangeFilter(
+                                        $.ig.excel.RelativeDateRangeOffset.previous,
+                                        $.ig.excel.RelativeDateRangeDuration.year);
 									break;
 								case "nextYear":
-									columnToFilter.applyRelativeDateRangeFilter($.ig.excel.RelativeDateRangeOffset.next, $.ig.excel.RelativeDateRangeDuration.year);
+									columnToFilter.applyRelativeDateRangeFilter(
+                                        $.ig.excel.RelativeDateRangeOffset.next,
+                                        $.ig.excel.RelativeDateRangeDuration.year);
 									break;
 								case "null":
-									if (gridColumn.dataType === "number" || gridColumn.dataType === "date" || gridColumn.dataType === undefined) {
-										columnToFilter.applyCustomFilter(new $.ig.excel.CustomFilterCondition($.ig.excel.ExcelComparisonOperator.equals, ""));
+									if (gridColumn.dataType === "number" ||
+                                        gridColumn.dataType === "date" ||
+                                        gridColumn.dataType === undefined) {
+										columnToFilter.applyCustomFilter(
+                                            new $.ig.excel.CustomFilterCondition(
+                                                $.ig.excel.ExcelComparisonOperator.equals, ""));
 									} else {
-										columnToFilter.applyCustomFilter(new $.ig.excel.CustomFilterCondition($.ig.excel.ExcelComparisonOperator.notEqual, "*"));
+										columnToFilter.applyCustomFilter(
+                                            new $.ig.excel.CustomFilterCondition(
+                                                $.ig.excel.ExcelComparisonOperator.notEqual, "*"));
 									}
 									break;
 								case "notNull":
-									if (gridColumn.dataType === "number" || gridColumn.dataType === "date" || gridColumn.dataType === undefined) {
-										columnToFilter.applyCustomFilter(new $.ig.excel.CustomFilterCondition($.ig.excel.ExcelComparisonOperator.notEqual, ""));
+									if (gridColumn.dataType === "number" ||
+                                        gridColumn.dataType === "date" ||
+                                        gridColumn.dataType === undefined) {
+										columnToFilter.applyCustomFilter(
+                                            new $.ig.excel.CustomFilterCondition(
+                                                $.ig.excel.ExcelComparisonOperator.notEqual, ""));
 									} else {
-										columnToFilter.applyCustomFilter(new $.ig.excel.CustomFilterCondition($.ig.excel.ExcelComparisonOperator.equals, "*"));
+										columnToFilter.applyCustomFilter(
+                                            new $.ig.excel.CustomFilterCondition(
+                                                $.ig.excel.ExcelComparisonOperator.equals, "*"));
 									}
 									break;
 								case "empty":
-									columnToFilter.applyCustomFilter(new $.ig.excel.CustomFilterCondition($.ig.excel.ExcelComparisonOperator.equals, ""));
+									columnToFilter.applyCustomFilter(
+                                        new $.ig.excel.CustomFilterCondition(
+                                            $.ig.excel.ExcelComparisonOperator.equals, ""));
 									break;
 								case "notEmpty":
-									columnToFilter.applyCustomFilter(new $.ig.excel.CustomFilterCondition($.ig.excel.ExcelComparisonOperator.notEqual, ""));
+									columnToFilter.applyCustomFilter(
+                                        new $.ig.excel.CustomFilterCondition(
+                                            $.ig.excel.ExcelComparisonOperator.notEqual, ""));
 									break;
 								default:
+
 									// H.A. 14 June 2016 Fix #220461 - Error "infragistics.excel.js:25 Uncaught Invalid Enum Argument" is thrown when custom filtering is applied
 									// this behavior is a limitation, the fix throws a custom exception with enough information
 									// to prompt the user to use the column
-									if (filteringConditions[filtCond] !== undefined) {
-										columnToFilter.applyCustomFilter(new $.ig.excel.CustomFilterCondition(filteringConditions[filtCond], filtExpr));
+									if (filteringConditions[ filtCond ] !== undefined) {
+										columnToFilter.applyCustomFilter(
+                                            new $.ig.excel.CustomFilterCondition(
+                                                filteringConditions[ filtCond ], filtExpr));
 									} else {
-										throw "Custom filtering conditions cannot be applied to the exported worksheet. Please use the skipFilteringOn property to define columns that filtering will skip";
+										throw "Custom filtering conditions cannot be applied to the exported worksheet. " +
+                                            "Please use the skipFilteringOn property to " +
+                                                "define columns that filtering will skip";
 									}
 							}
 
@@ -1387,9 +1489,14 @@
 		},
 
 		_exportSummaries: function () {
-			var i, columnIndex, column, summaryIndex, summary, summaryType, summariesForColumn, dataStartRowIndex, formatString, xlRow, columnReference, noCancel,
+			var i, columnIndex, column, summaryIndex, summary, summaryType,
+                summariesForColumn, dataStartRowIndex,
+                formatString, xlRow, columnReference, noCancel,
 				args = {},
-				argumentSeparator = this._getSummariesArgumentSeparator($.ig.CultureInfo.prototype.currentCulture().numberFormat().numberDecimalSeparator()),
+				argumentSeparator =
+                    this._getSummariesArgumentSeparator(
+                        $.ig.CultureInfo.prototype.
+                        currentCulture().numberFormat().numberDecimalSeparator()),
 				dataEndRowIndex = this._xlRowIndex - 1,
 				summaries = this._gridWidget.igGridSummaries("summaryCollection"),
 				worksheet = this._worksheet;
@@ -1415,7 +1522,8 @@
 				// and then get its string representation in the A1 reference mode, without the sheet name, and
 				// with relative row and column identifiers. This is the range to which each summary in the
 				// current column will apply.
-				columnReference = new $.ig.excel.WorksheetRegion(this._worksheet, dataStartRowIndex, columnIndex, dataEndRowIndex, columnIndex)
+				columnReference = new $.ig.excel.WorksheetRegion(this._worksheet, dataStartRowIndex,
+                    columnIndex, dataEndRowIndex, columnIndex)
 					.toString($.ig.excel.CellReferenceMode.a1, false, true, true);
 
 				// Export each summary cell applied to the current column
@@ -1436,7 +1544,9 @@
 							break;
 						case "count":
 							summaryType = 103;
-							formatString = '"' + $.ig.GridSummaries.locale.defaultSummaryRowDisplayLabelCount + ' = "0.00';
+							formatString = '"' +
+                                $.ig.GridSummaries.locale.defaultSummaryRowDisplayLabelCount +
+                                ' = "0.00';
 							break;
 						case "sum":
 							summaryType = 109;
@@ -1446,10 +1556,11 @@
 
                     // A.K. October 18th, 2016 Fixing Bug #227426 - summaryExporting/ed function args parameter contains wrong data
 					args = {
-                        headerText: this._columnsToExport[columnIndex].headerText,
-                        columnKey: this._columnsToExport[columnIndex].key,
+                        headerText: this._columnsToExport[ columnIndex ].headerText,
+                        columnKey: this._columnsToExport[ columnIndex ].key,
 						columnIndex: columnIndex,
 						summary: summariesForColumn[ summaryIndex ],
+
                         // D.G. 10 October 2016 BugFix 226866 Exposing summaryRowIndex
                         summaryRowIndex: summaryIndex,
 						xlRowIndex: this._xlRowIndex
@@ -1462,7 +1573,8 @@
 
 					if (summaryType) {
 						xlRow = worksheet.rows(this._xlRowIndex + summaryIndex);
-						xlRow.applyCellFormula(columnIndex, "=SUBTOTAL(" + summaryType + argumentSeparator + columnReference + ")");
+						xlRow.applyCellFormula(columnIndex,
+                            "=SUBTOTAL(" + summaryType + argumentSeparator + columnReference + ")");
 						xlRow.getCellFormat(columnIndex).formatString(formatString);
 
 						this._handleEventCallback(this.callbacks.summaryExported, args);
@@ -1519,7 +1631,8 @@
 							if (colWidth.contains("px")) {
 								col.setWidth(widthSize, $.ig.excel.WorksheetColumnWidthUnit.pixel);
 							} else {
-								col.setWidth((widthSize / 100) * this._gridWidget.width(), $.ig.excel.WorksheetColumnWidthUnit.pixel);
+								col.setWidth((widthSize / 100) * this._gridWidget.width(),
+                                    $.ig.excel.WorksheetColumnWidthUnit.pixel);
 							}
 						}
 					}
@@ -1548,10 +1661,14 @@
 		_styleChildGridHeaders: function () {
 			var i, y, tableEndColumn, lastRow;
 
-			if (this._gridType === "igHierarchicalGrid" && this._colsIndices && this._colsIndices.length > 0) {
+			if (this._gridType === "igHierarchicalGrid" &&
+                this._colsIndices &&
+                this._colsIndices.length > 0) {
 
 				// H.A. 07 December 2015 fix 210768
-				tableEndColumn = this._colsIndices.length > this._columnsToExport.length ? this._colsIndices.length : this._columnsToExport.length;
+				tableEndColumn = this._colsIndices.length > this._columnsToExport.length ?
+                    this._colsIndices.length :
+                    this._columnsToExport.length;
 				lastRow = this._worksheetRegion.lastRow() + 1;
 				this._recalculateTableEnd(tableEndColumn);
 				this._resizeTableRegion();
@@ -1560,8 +1677,17 @@
 					for (i = 1; i < lastRow; i++) {
 						for (y = 0; y < tableEndColumn; y++) {
 							if (this._subGridHeaderRowsIndices.indexOf(i) !== -1) {
-								this._worksheet.rows(this._subGridHeaderRowsIndices[ this._subGridHeaderRowsIndices.indexOf(i) ]).getCellFormat(y).fill(this._headerFill);
-								this._worksheet.rows(this._subGridHeaderRowsIndices[ this._subGridHeaderRowsIndices.indexOf(i) ]).getCellFormat(y).font().colorInfo(new $.ig.excel.WorkbookColorInfo(this._headersForeColor));
+								this._worksheet.rows(
+                                    this._subGridHeaderRowsIndices[
+                                        this._subGridHeaderRowsIndices.indexOf(i) ]).
+                                        getCellFormat(y).fill(this._headerFill);
+								this._worksheet.rows(
+                                    this._subGridHeaderRowsIndices[
+                                        this._subGridHeaderRowsIndices.indexOf(i) ]).
+                                            getCellFormat(y).
+                                            font().
+                                            colorInfo(new $.ig.excel.WorkbookColorInfo(
+                                                this._headersForeColor));
 							} else {
 								this._worksheet.rows(i).getCellFormat(y).fill(this._cellFill[ i % 2 ]);
 								this._worksheet.rows(i).getCellFormat(y).font().colorInfo(
