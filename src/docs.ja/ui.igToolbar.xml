@@ -179,7 +179,7 @@
   </dependencies>
   <options>
     <option name="allowCollapsing" type="bool" defValue="true">
-      <description>Set whether the toolbar can be collapsing. Get value of allowCollapsing property.</description>
+      <description>ツールバーを最小化できるかどうかを設定します。allowCollapsing プロパティの値を取得します。</description>
       <codeSamples><![CDATA[
             //Initialize
             $(".selector").igToolbar({
@@ -239,7 +239,7 @@
 	  ]]></codeSamples>
     </option>
     <option name="height" type="object" defValue="null">
-      <description>Set/Get the widget height.</description>
+      <description>ウィジェットの高さを取得または設定します。</description>
       <codeSamples><![CDATA[
             //Initialize
             $(".selector").igToolbar({
@@ -254,7 +254,7 @@
 	  ]]></codeSamples>
     </option>
     <option name="isExpanded" type="bool" defValue="true">
-      <description>Get/Set widget's isExpanded property.</description>
+      <description>ウィジェットの isExpanded プロパティを取得または設定します。</description>
       <codeSamples><![CDATA[
             //Initialize
             $(".selector").igToolbar({
@@ -269,7 +269,7 @@
 	  ]]></codeSamples>
     </option>
     <option name="items" type="array" elementType="object" defValue="[]">
-      <description>Get/Set Toolbar's items</description>
+      <description>ツールバーの項目を取得または設定します。</description>
       <codeSamples><![CDATA[
             //Initialize
             $(".selector").igToolbar({
@@ -334,7 +334,7 @@
 	  ]]></codeSamples>
     </option>
     <option name="width" type="object" defValue="null">
-      <description>Set/Get the widget width.</description>
+      <description>ウィジェットの幅を取得または設定します。</description>
       <codeSamples><![CDATA[
             //Initialize
             $(".selector").igToolbar({

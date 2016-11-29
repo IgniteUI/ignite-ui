@@ -78,7 +78,7 @@
   </dependencies>
   <options>
     <option name="defaultItemName" type="string" defValue="button1">
-      <description>デフォルトのボタン項目。</description>
+      <description>デフォルトのボタン項目名。</description>
       <codeSamples>
         <![CDATA[
             // Initialize
@@ -164,7 +164,7 @@
   </options>
   <events>
     <event name="click" cancel="false">
-      <description>Event fired when the button is clicked.</description>
+      <description>ボタンがクリックされたときに発生されるイベント。</description>
       <codeSamples>
         <![CDATA[
             //Initialize
@@ -255,13 +255,13 @@
     </event>
   </events>
   <classes>
-    <class name="active" value="ui-state-active">The widget base element active css.</class>
-    <class name="arrow" value="ui-splitbutton-arrow">The widget arrow css.</class>
-    <class name="cornerLeft" value="ui-corner-left">The widget left div element css.</class>
-    <class name="cornerRight" value="ui-corner-right">The widget right div element css.</class>
-    <class name="container" value="ui-splitbutton ui-widget ui-state-default">The widget base class css.</class>
-    <class name="focus" value="ui-state-focus">he widget base element focus css.</class>
-    <class name="hover" value="ui-splitbutton-hover">The widget base element hover css.</class>
+    <class name="active" value="ui-state-active">ウィジェット基本要素のアクティブ状態の css。</class>
+    <class name="arrow" value="ui-splitbutton-arrow">ウィジェットの矢印 css。</class>
+    <class name="cornerLeft" value="ui-corner-left">ウィジェットの左 div 要素 css。</class>
+    <class name="cornerRight" value="ui-corner-right">ウィジェットの右 div 要素 css。</class>
+    <class name="container" value="ui-splitbutton ui-widget ui-state-default">ウィジェット基本クラス css。</class>
+    <class name="focus" value="ui-state-focus">ウィジェット基本要素のフォーカス状態の css。</class>
+    <class name="hover" value="ui-splitbutton-hover">ウィジェット基本要素のホバー状態の css。</class>
   </classes>
   <methods>
     <method name="collapse">
@@ -287,7 +287,7 @@
       </param>
     </method>
     <method name="switchToButton">
-      <description>Switch to given igToolbar button.</description>
+      <description>指定した igToolbar ボタンに切り替えます。</description>
       <codeSamples>
         <![CDATA[ 
 		$(".selector").igSplitButton("switchToButton", $element);

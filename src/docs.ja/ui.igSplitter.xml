@@ -65,7 +65,7 @@
   </dependencies>
   <options>
     <option name="dragDelta" type="number" defValue="3">
-      <description>Specifies drag delta of the split bar. In order to start dragging "move", the mouse has to be moved specific distance from its original position.</description>
+      <description>スプリッター バーのドラッグ デルタを指定します。ドラッグで "move" モードを開始するには、マウスが元の位置から特定の距離を移動する必要があります。</description>
       <codeSamples>
         <![CDATA[  
             // Initialize
@@ -89,7 +89,7 @@
           <description>その他の幅が定義されない場合、その親コンテナー内のツリーに合わせられます。</description>
         </choice>
       </choices>
-      <description>Gets/Sets the height of the container.</description>
+      <description>コンテナーの高さを取得または設定します。</description>
       <codeSamples>
         <![CDATA[  
             // Initialize
@@ -142,7 +142,7 @@
       ]]></codeSamples>
       <children>
         <option name="collapsed" type="bool" defValue="false">
-          <description>Gets/Sets whether the panel is initially collapsed</description>
+          <description>パネルが最初に縮小状態にあるかどうかを取得または設定します。</description>
           <codeSamples>
             <![CDATA[ 
             // Initialize
@@ -157,7 +157,7 @@
             panels[0].collapsed; ]]></codeSamples>
         </option>
         <option name="collapsible" type="bool" defValue="false">
-          <description>Gets/Sets whether the panel can be collapsed</description>
+          <description>パネルを縮小できるかどうかを取得または設定します。</description>
           <codeSamples>
             <![CDATA[ 
             // Initialize
@@ -174,7 +174,7 @@
         <option name="max" type="enumeration" defValue="null">
           <choices>
           </choices>
-          <description>Gets/Sets the maximum size that the panel can have</description>
+          <description>パネルの最大サイズを取得または設定します。</description>
           <codeSamples>
             <![CDATA[
             // Initialize
@@ -191,7 +191,7 @@
         <option name="min" type="enumeration" defValue="null">
           <choices>
           </choices>
-          <description>Gets/Sets the minimum size that the panel can have</description>
+          <description>パネルの最小サイズを取得または設定します。</description>
           <codeSamples>
             <![CDATA[ 
             // Initialize
@@ -206,7 +206,7 @@
             panels[0].min; ]]></codeSamples>
         </option>
         <option name="resizable" type="bool" defValue="false">
-          <description>Gets/Sets whether the panel can be resized</description>
+          <description>パネルをサイズ変更できるかどうかを取得または設定します。</description>
           <codeSamples>
             <![CDATA[ 
             // Initialize
@@ -223,7 +223,7 @@
         <option name="size" type="enumeration" defValue="null">
           <choices>
           </choices>
-          <description>Gets/Sets the size of the panel</description>
+          <description>パネル サイズを取得または設定します。</description>
           <codeSamples>
             <![CDATA[ 
             // Initialize
@@ -263,7 +263,7 @@
           <description>他の幅が定義されていない場合、データがフィットするよう伸縮します。</description>
         </choice>
       </choices>
-      <description>Gets/Sets the width of the container.</description>
+      <description>コンテナーの幅を取得または設定します。</description>
       <codeSamples>
         <![CDATA[  
             // Initialize
@@ -433,13 +433,13 @@
       <param name="index" type="object" optional="false">				縮小するパネルのインデックスを指定します。</param>
     </method>
     <method name="destroy">
-      <description>Destroys the igSplitter widget.</description>
+      <description>igSplitter ウィジェットを破棄します。</description>
       <codeSamples><![CDATA[  
         $(".selector").igSplitter("destroy");
       ]]></codeSamples>
     </method>
     <method name="expandAt">
-      <description>Expand the specified panel by index.</description>
+      <description>指定したパネルをインデックスにより展開します。</description>
       <codeSamples><![CDATA[  
       $(".selector").igSplitter("expandAt", 1);
       ]]></codeSamples>
@@ -452,7 +452,7 @@
       <returns returnType="object">				最初のパネル要素の jQuery オブジェクトを返します。</returns>
     </method>
     <method name="refreshLayout">
-      <description>Refresh splitter layout, use this method to re-render the splitter if some changes to the layout are applied.</description>
+      <description>スプリッター レイアウトを更新します。レイアウトに変更が適用される場合、このメソッドを使用してスプリッターを再描画します。</description>
       <codeSamples><![CDATA[ $(".selector").igSplitter("refreshLayout");  ]]></codeSamples>
     </method>
     <method name="secondPanel">

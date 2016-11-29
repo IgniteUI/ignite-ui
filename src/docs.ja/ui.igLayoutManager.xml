@@ -155,7 +155,7 @@
   </dependencies>
   <options>
     <option name="borderLayout" type="object" defValue="{}">
-      <description>Option specifying the width of the left region, either in px or percentages</description>
+      <description>左領域の幅を px またはパーセンテージで指定するオプション。</description>
       <codeSamples>
         <![CDATA[
       //Initialize
@@ -494,7 +494,7 @@
       </children>
     </option>
     <option name="height" type="string" defValue="null">
-      <description>Gets/Sets height of the layout container</description>
+      <description>レイアウト コンテナーの高さを取得または設定します。</description>
       <codeSamples>
         <![CDATA[
         //Initialize
@@ -699,8 +699,8 @@
         </option>
         <option name="width" type="string" defValue="null">
           <description>
-            Gets/Sets individual item width, either in px or percentage
-            string The default width can be set in pixels (px), %, em and other units.
+            特定の項目の幅を px またはパーセンテージで取得または設定します。
+            string デフォルトの幅は、ピクセル (px)、パーセント (%)、em、および他の単位で設定できます。
           </description>
           <codeSamples><![CDATA[
       //Initialize
@@ -759,7 +759,7 @@
       ]]></codeSamples>
     </option>
     <option name="width" type="string" defValue="null">
-      <description>Gets/Sets width of the layout container</description>
+      <description>レイアウト コンテナーの幅を取得または設定します。</description>
       <codeSamples>
         <![CDATA[ 
       //Initialize
