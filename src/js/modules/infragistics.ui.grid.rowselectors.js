@@ -1158,7 +1158,7 @@
 				}
 			}
 		},
-		_getRowSelectorCellMarkup: function (template, selected) {
+		_getRowSelectorCellMarkup: function (template, selected, dataRow) {
 			var markup = "";
 			markup += "<th role=\"rowheader\" tabindex=\"" +
 				this.grid.options.tabIndex + "\" class=\"" +
@@ -1171,7 +1171,7 @@
 			}
 			markup += "\"><span class=\"ui-icon ui-icon-triangle-1-e\" style=\"margin-left: -5px\"></span>";
 			if (this.options.enableRowNumbering) {
-				markup += template === true ? this._nTmpl : this._getCurrentNumber();
+				markup += template === true ? this._nTmpl : this._getCurrentNumber(null, dataRow);
 			}
 			if (this.options.enableCheckBoxes) {
 				markup += this._getCheckBox(false, selected);
@@ -1192,16 +1192,19 @@
 			markup += "</span></span>";
 			return markup;
 		},
-		_getCurrentNumber: function (id) {
-			var seed;
-			if (id !== undefined && id !== null) {
-				seed = id;
+		_getCurrentNumber: function (id, dataRow) {
+			var seed, ind;
+			if (dataRow && this.grid.dataSource.isGroupByApplied() && this._dataIndexes) {
+				ind = this._dataIndexes[ dataRow[ this.grid.options.primaryKey || "ig_pk" ] ];
 			} else {
-				seed = ++this._cIdx;
+				if (id !== undefined && id !== null) {
+					seed = id;
+				} else {
+					seed = ++this._cIdx;
+				}
+				ind = seed + this.options.rowNumberingSeed + this._getStartingIndexForPage();
 			}
-			return "<span class=\"ui-iggrid-rowselector-row-number\">" +
-				(seed + this.options.rowNumberingSeed + this._getStartingIndexForPage()) +
-				"</span>";
+			return "<span class=\"ui-iggrid-rowselector-row-number\">" + ind + "</span>";
 		},
 		_getStartingIndexForPage: function () {
 			return (this.grid.dataSource.pageIndex() * this.grid.dataSource.pageSize());
@@ -1628,6 +1631,20 @@
 				this._registerCheckBoxEvents();
 			}
 		},
+		_groupByDataGenerated: function () {
+			var i, d = this.grid.dataSource.groupByData(), dLen = d.length, rowId, ind = 0;
+			this._dataIndexes = {};
+			for (i = 0; i < dLen; i++) {
+				if (!d[ i ].__gbRecord) {
+					rowId = d[ i ][ this.grid.options.primaryKey || "ig_pk" ];
+					if (rowId === undefined) {
+						this._dataIndexes = null;
+						break;
+					}
+					this._dataIndexes[ rowId ] = ++ind;
+				}
+			}
+		},
 		_resetIndexing: function () {
 			this._cIdx = 0;
 		},
@@ -1872,6 +1889,8 @@
 					);
 				}
 			};
+			this.grid.dataSource.settings.groupby.dataGeneratedCallback =
+				$.proxy(this._groupByDataGenerated, this);
 			this._checkForSelection();
 			if (this._checkForColumnVirtualization()) {
 				throw new Error($.ig.GridRowSelectors.locale.columnVirtualizationEnabled);
