@@ -56,7 +56,7 @@
 	<!--The control source is instrumented and used by the Istnabul to generated code coverage. 
 	To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instrument'. -->
 	<!--<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.groupby.js"></script>-->
-	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.groupby.js"></script>	
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.groupby.js"></script>
 	
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.tree.js"></script>
 	
@@ -511,7 +511,7 @@
 				// group by the color column 
 				$("#grid1").igGridGroupBy("groupByColumn", "Color");
 				// click on the plus
-				$("#grid1").find("[data-grouprow=true]").first().find(".ui-iggrid-expandbutton").mousedown();
+				$("#grid1").find("[data-grouprow=true]").first().find(".ui-iggrid-expandbutton").mouseup();
 				var title = $("#grid1").find("[data-grouprow=true]").first().find(".ui-iggrid-expandbutton").attr("title");
 				equal(title, "Expand Grouped Row", "The titles must match");
 
@@ -722,7 +722,7 @@
 			});
 			test("testcollapsetooltip", function() {
 				$("#grid1").igGridGroupBy("groupByColumn", "Color");
-				$("#grid1").find("[data-grouprow=true]").first().find(".ui-iggrid-expandbutton").mousedown();
+				$("#grid1").find("[data-grouprow=true]").first().find(".ui-iggrid-expandbutton").mouseup();
 				var title = $("#grid1").find("[data-grouprow=true]").first().find(".ui-iggrid-expandbutton").attr("title");
 				equal(title, "collapse me", "The titles must match");
 			});
@@ -2760,7 +2760,7 @@
 				var tr = $("#grid").find("tbody > tr:last");
 				var id = $("#grid").find("tbody > tr:last").attr("data-id");
 				var btn = tr.find("span.ui-iggrid-expandbutton");
-				btn.mousedown();
+				btn.mouseup();
 				$("#grid_scrollContainer").scrollTop($("#grid_scrollContainer").scrollTop() + 525);
 
 				setTimeout(function () {
@@ -2874,6 +2874,36 @@
 		
 		});
 
+		//221164
+		test("Test if data-skip cells have tabIndex", function () {
+			var data = [
+			  { "ID": 1, "Name": "John Smith", "Age": 45, "active": true },
+			  { "ID": 2, "Name": "Mary Johnson", "Age": 32, "active": true },
+			  { "ID": 3, "Name": "Bob Ferguson", "Age": 27, "active": false }
+			];
+			stop();
+			createGrid({
+				tabIndex: 2, 
+				autoGenerateColumns: true,
+				columns: null,
+				dataSource: data,
+				height: "300px",
+				width: '100%',
+				autofitLastColumn: false,
+				autoAdjustHeight: false,
+				features: [
+					{ name: "GroupBy", columnSettings: [  { columnKey: "Name", isGroupBy: true }] }
+				]
+			});
+
+			setTimeout(function () {
+				start();
+				var emptyCells = $("#grid").find("tbody > tr").find("td.ui-iggrid-nongrouprowemptycell");
+				$(emptyCells).each(function () {
+					equal($(this).attr("tabindex"), 2, "tabIndex should be 2.")
+				});
+			}, 500);
+		});
 		function createGridWithoutWidth(opts) {
 		    var gridId = 'grid', $grid, defOpts, namedData = [], i;
 		    // generate DataSource

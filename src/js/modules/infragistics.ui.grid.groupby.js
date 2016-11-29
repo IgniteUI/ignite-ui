@@ -3376,7 +3376,7 @@
 					pre = rowHtml.substring(0, idx);
 					app = rowHtml.substring(idx);
 					html += pre + "<td class=\"" + this.css.nonGroupRowEmptyCell +
-									"\" data-skip=\"true\"></td>" + app;
+									"\" data-skip=\"true\" tabindex=\"" + this.grid.options.tabIndex + "\"></td>" + app;
 				} else {
 					html += this._renderGroupRow(dsRow, i);
 				}
@@ -3746,6 +3746,7 @@
 				$("<td></td>")
 					.addClass(this.css.nonGroupRowEmptyCell)
 					.addClass(this.css.groupByLastEmptyCell)
+					.attr("tabindex", this.grid.options.tabIndex)
 					.attr("data-skip", true)
 					.prependTo(row);
 			}
