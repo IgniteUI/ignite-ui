@@ -12613,6 +12613,7 @@
 			changed (such as when some are deleted) the proper amount of rows is rendered */
 			/* firstRowDataIndex = parseInt(firstRow.attr('data-row-idx'), 0); */
 			lastRowDataIndex = parseInt(lastRow.attr("data-row-idx"), 0);
+			this._focusDataRowIndex = null;
 			this._startRowIndex = this._startRowIndex || 0;
 			this._renderRecords(this._startRowIndex, lastRowDataIndex);
 			this._trigger("virtualrecordsrender", null, {
