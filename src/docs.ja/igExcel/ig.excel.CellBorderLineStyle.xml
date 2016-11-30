@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <class name="ig.excel.CellBorderLineStyle" version="" isEnum="true">
   <overview>
-    <description>異なるセル境界線のスタイルを表します。</description>
+    <description>セル境界線のスタイルを表します。</description>
     <codeSamples><![CDATA[ ]]></codeSamples>
     <relatedSamples>
       <!-- TODO: Add links to samples here in the following format: <link title="" src=""/> -->

@@ -1,9 +1,9 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <class name="ig.excel.CellReferenceMode" version="" isEnum="true">
   <overview>
-    <description>数式で参照可能なさまざまな方法のセルを表します。</description>
+    <description>数式でセルを参照できる方法を表します。</description>
     <remarks><![CDATA[<p class="body">
-    <a href="ig.excel.Workbook.html#methods:cellReferenceMode.0">Workbook.cellReferenceMode</a> にこれを設定すると、行および列ラベルにも影響があります。
+    <a href="ig.excel.Workbook.html#methods:cellReferenceMode.0">Workbook.cellReferenceMode</a> でこれを設定すると、行および列ラベルにも影響します。
     </p>]]></remarks>
     <codeSamples><![CDATA[ ]]></codeSamples>
     <relatedSamples>
