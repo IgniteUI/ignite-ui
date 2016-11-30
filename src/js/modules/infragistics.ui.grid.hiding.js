@@ -1017,7 +1017,7 @@
 			```
 			*/
 			var fc, self = this,
-				modalDialog = this.grid.container().find("#" + this.grid.id() + "_hiding_modalDialog");
+				modalDialog = this.grid._rootContainer().find("#" + this.grid.id() + "_hiding_modalDialog");
 			this.grid.element.unbind(".hiding");
 			this.grid.headersTable()
 				.find("> thead > tr > th")
@@ -1650,7 +1650,7 @@
 		_columnChooserButtonOKClick: function () {
 			var self = this, changedColumns = self._columnsToHide,
 				columnsToHide = [], columnsToShow = [], noCancel,
-				modalDialog = self.grid.container().find("#" + this.grid.id() + "_hiding_modalDialog");
+				modalDialog = self.grid._rootContainer().find("#" + this.grid.id() + "_hiding_modalDialog");
 			$.each(this.grid.options.columns, function (columnIndex, column) {
 				var cs, columnIdentifier, col;
 				cs = self._getColumnSettingsByIndex(columnIndex);
@@ -1698,7 +1698,7 @@
 			}
 			if (noCancel) {
 				self._setHiddenMultipleColumns(columnsToShow, columnsToHide, true);
-				self.grid.container()
+				self.grid._rootContainer()
 					.find("#" + this.grid.id() + "_hiding_modalDialog")
 					[ this.options.dialogWidget ]("closeModalDialog", true);
 			}
@@ -1757,7 +1757,7 @@
 				o = this.options,
 				css = this.css,
 				countColumnsAllowHiding = 0,
-				modalDialog = this.grid.container()
+				modalDialog = this.grid._rootContainer()
 				.find("#" + this.grid.id() + "_hiding_modalDialog");
 
 			noCancel = this._trigger(this.events.columnChooserOpening, null, {
@@ -1916,7 +1916,7 @@
 			var o = this.options,
 				self = this,
 				resetButtonId = this.grid.id() + "_hiding_modalDialog_reset_button",
-				modalDialog = this.grid.container().find("#" + this.grid.id() + "_hiding_modalDialog"),
+				modalDialog = this.grid._rootContainer().find("#" + this.grid.id() + "_hiding_modalDialog"),
 				$captionButtonContainer,
 				$resetButton;
 			if (this.grid.container().find("#" + resetButtonId).length === 0) {
@@ -1958,7 +1958,7 @@
 		},
 		_renderColumnChooser: function () {
 			/* M.H. 20 Feb 2013 Fix for bug #132371: Hierarchical grid - can not hide a column on a child layout */
-			this.grid.container().find("#" + this.grid.id() + "_hiding_modalDialog").remove();
+			this.grid._rootContainer().find("#" + this.grid.id() + "_hiding_modalDialog").remove();
 			var $buttonOK,
 				self = this,
 				o = this.options,
@@ -2009,7 +2009,7 @@
 				}
 			});
 			if (!o.columnChooserHideOnClick) {
-				$buttonOK = this.grid.container()
+				$buttonOK = this.grid._rootContainer()
 					.find("#" + this.grid.id() + "_hiding_modalDialog_footer_buttonok");
 				$buttonOK
 					.bind("igbuttonclick", function (e) {
@@ -2420,11 +2420,11 @@
 			});
 		},
 		_openColumnChooser: function () {
-			var modalDialog = this.grid.container().find("#" + this.grid.id() + "_hiding_modalDialog");
+			var modalDialog = this.grid._rootContainer().find("#" + this.grid.id() + "_hiding_modalDialog");
 			modalDialog[ this.options.dialogWidget ]("openModalDialog");
 		},
 		_closeColumnChooser: function () {
-			var modalDialog = this.grid.container().find("#" + this.grid.id() + "_hiding_modalDialog");
+			var modalDialog = this.grid._rootContainer().find("#" + this.grid.id() + "_hiding_modalDialog");
 			modalDialog[ this.options.dialogWidget ]("closeModalDialog");
 		},
 		_columnChooserMove: function (e, ui) {
