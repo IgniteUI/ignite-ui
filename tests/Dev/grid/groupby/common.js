@@ -425,16 +425,16 @@ function openGroupByDialog(gridId) {
 		gridId = gridId || "grid";
 		var f = $("#" +gridId).data("igGridFiltering");
 		f.filter([]);
-		}
-		function filter(colKey, cond, expr, gridId) {
-			gridId = gridId || "grid";
-			var f = $("#" +gridId).data("igGridFiltering");
-			f.filter([{
-					fieldName: colKey,
-				cond: cond,
-				expr: expr
-}]);
-}
+	}
+	function filter(colKey, cond, expr, gridId) {
+		gridId = gridId || "grid";
+		var f = $("#" +gridId).data("igGridFiltering");
+		f.filter([{
+				fieldName: colKey,
+			cond: cond,
+			expr: expr
+		}]);
+	}
 	/* //filtering */
 	/* sorting */
 	function sortColumn(colKey, gridId) {
@@ -517,3 +517,10 @@ function openGroupByDialog(gridId) {
 		element.trigger(mouseUp);
 	}
 	/* //selection */
+	/* row selectors */
+	function getRowSelectorIndex($tr) {
+		return parseInt($tr.find(">th.ui-iggrid-rowselector-class")
+						.find(">.ui-iggrid-rowselector-row-number")
+						.text(), 10);
+	}
+	/* //row selectors */

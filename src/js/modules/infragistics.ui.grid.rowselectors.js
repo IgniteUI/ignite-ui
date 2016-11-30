@@ -1194,8 +1194,8 @@
 		},
 		_getCurrentNumber: function (id, dataRow) {
 			var seed, ind;
-			if (dataRow && this.grid.dataSource.isGroupByApplied() && this._dataIndexes) {
-				ind = this._dataIndexes[ dataRow[ this.grid.options.primaryKey || "ig_pk" ] ];
+			if (this._gbRowIndexes && dataRow && this.grid.dataSource.isGroupByApplied()) {
+				ind = this._gbRowIndexes[ dataRow[ this.grid.options.primaryKey || "ig_pk" ] ];
 			} else {
 				if (id !== undefined && id !== null) {
 					seed = id;
@@ -1631,17 +1631,18 @@
 				this._registerCheckBoxEvents();
 			}
 		},
+		/* M.H. 28 Nov 2016 Fix for bug 229215: When virtualization, groupBy and row selectors are enabled the row selectors numbering is incorrect */
 		_groupByDataGenerated: function () {
 			var i, d = this.grid.dataSource.groupByData(), dLen = d.length, rowId, ind = 0;
-			this._dataIndexes = {};
+			this._gbRowIndexes = {};
 			for (i = 0; i < dLen; i++) {
 				if (!d[ i ].__gbRecord) {
 					rowId = d[ i ][ this.grid.options.primaryKey || "ig_pk" ];
 					if (rowId === undefined) {
-						this._dataIndexes = null;
+						this._gbRowIndexes = null;
 						break;
 					}
-					this._dataIndexes[ rowId ] = ++ind;
+					this._gbRowIndexes[ rowId ] = ++ind;
 				}
 			}
 		},
@@ -1649,6 +1650,7 @@
 			this._cIdx = 0;
 		},
 		_groupedColumnsChanging: function () {
+			this._gbRowIndexes = null;
 			// internal event of GroupBy
 			// handle index reset events
 			this._resetIndexing();
@@ -1889,6 +1891,7 @@
 					);
 				}
 			};
+			/* M.H. 28 Nov 2016 Fix for bug 229215: When virtualization, groupBy and row selectors are enabled the row selectors numbering is incorrect */
 			this.grid.dataSource.settings.groupby.dataGeneratedCallback =
 				$.proxy(this._groupByDataGenerated, this);
 			this._checkForSelection();
