@@ -3,19 +3,21 @@
   <overview>
     <description>
           <![CDATA[
-        <p>igHierarchicalGrid コントロールは階層 jQuery グリッド コントロールです。フィルタリング、グループ化、列の非表示、ページング、列のサイズ変更、行セレクター、セルの選択、並べ替え、列集計、ツールチップ、および更新機能を提供します。機能の詳細について、API ドキュメントを参照してください。 
-* <a href="ui.iggridfiltering.html">igGridFiltering</a> 
-* <a href="ui.iggridgroupby.html">igGridGroupBy</a>
-* <a href="ui.iggridhiding.html">igGridHiding</a>
-* <a href="ui.iggridresizing.html">igGridResizing</a>
-* <a href="ui.iggridpaging.html">igGridPaging</a>
-* <a href="ui.iggridrowselectors.html">igGridRowSelectors</a>
-* <a href="ui.iggridselection.html">igGridSelection</a>
-* <a href="ui.iggridsorting.html">igGridSorting</a>
-* <a href="ui.iggridsummaries.html">igGridSummaries</a>
-* <a href="ui.iggridtooltips.html">igGridTooltips</a>
-* <a href="ui.iggridupdating.html">igGridUpating</a>
-        igHierarchicalGrid コントロールはスタンドアロン フラットデータ igGrid コントロール上にビルドされています。igGrid コントロールの API は igHierarchicalGrid コントロールとその columnLayouts 設定の構成のベースとしての役割を果たします。igGrid の コントロールの API セクションを参照してください。</p>
+        <p>igHierarchicalGrid コントロールは階層 jQuery グリッド コントロールです。フィルタリング、グループ化、列の非表示、ページング、列のサイズ変更、行セレクター、セルの選択、並べ替え、列集計、ツールチップ、および更新機能を提供します。機能の詳細について、API ドキュメントを参照してください。 </p>
+<ul>
+<li><a href="ui.iggridfiltering.html">igGridFiltering</a></li>
+<li><a href="ui.iggridgroupby.html">igGridGroupBy</a></li>
+<li><a href="ui.iggridhiding.html">igGridHiding</a></li>
+<li><a href="ui.iggridresizing.html">igGridResizing</a></li>
+<li><a href="ui.iggridpaging.html">igGridPaging</a></li>
+<li><a href="ui.iggridrowselectors.html">igGridRowSelectors</a></li>
+<li><a href="ui.iggridselection.html">igGridSelection</a></li>
+<li><a href="ui.iggridsorting.html">igGridSorting</a></li>
+<li><a href="ui.iggridsummaries.html">igGridSummaries</a></li>
+<li><a href="ui.iggridtooltips.html">igGridTooltips</a></li>
+<li><a href="ui.iggridupdating.html">igGridUpating</a></li>
+</ul>
+<p>igHierarchicalGrid コントロールはスタンドアロン フラットデータ igGrid コントロール上にビルドされています。igGrid コントロールの API は igHierarchicalGrid コントロールとその columnLayouts 設定の構成のベースとしての役割を果たします。igGrid の コントロールの API セクションを参照してください。</p>
 <p>以下のコードは、igHierarchicalGrid コントロールの初期化方法を示します。</p>
 <a href="http://jp.igniteui.com/help/ighierarchicalgrid-initializing" target="_blank">この API を使用した作業方法の詳細については、ここをクリックしてください</a>。igHierarchicalGrid コントロールの必要なスクリプトおよびテーマを参照する方法については、
       <a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources">「Ignite UI で JavaScript リソースを使用する」</a>および <a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming">Ignite UI のスタイル設定とテーマ</a>を参照してください。<p></p>
