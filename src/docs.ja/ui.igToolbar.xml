@@ -179,7 +179,7 @@
   </dependencies>
   <options>
     <option name="allowCollapsing" type="bool" defValue="true">
-      <description>ツールバーを最小化できるかどうかを設定します。allowCollapsing プロパティの値を取得します。</description>
+      <description>Get/Set whether the toolbar can be collapsed.</description>
       <codeSamples><![CDATA[
             //Initialize
             $(".selector").igToolbar({
@@ -224,7 +224,7 @@
 	  ]]></codeSamples>
     </option>
     <option name="expandButtonIcon" type="string" defValue="ui-igbutton-expanded">
-      <description>expandButtonIcon に適用される CSS クラス。</description>
+      <description>The css class that will be applied to the expand/collapse button icon.</description>
       <codeSamples><![CDATA[
             //Initialize
             $(".selector").igToolbar({
@@ -254,7 +254,7 @@
 	  ]]></codeSamples>
     </option>
     <option name="isExpanded" type="bool" defValue="true">
-      <description>ウィジェットの isExpanded プロパティを取得または設定します。</description>
+      <description>Get/Set whether the widget is expanded initially.</description>
       <codeSamples><![CDATA[
             //Initialize
             $(".selector").igToolbar({
@@ -368,7 +368,7 @@
 	  ]]></codeSamples>
     </event>
     <event name="collapsing" cancel="true">
-      <description>項目の縮小を完了する前に発生するイベント。</description>
+      <description>Event is fired before item is collapsed.</description>
       <codeSamples><![CDATA[
             //Initialize
             $(".selector").igToolbar({
@@ -504,7 +504,7 @@
 	  ]]></codeSamples>
     </event>
     <event name="toolbarComboOpening" cancel="true">
-      <description>ツールバー コンボが完全に開かれる前に発生するイベント。</description>
+      <description>Event is fired before the toolbar is opened.</description>
       <codeSamples><![CDATA[
             //Initialize
             $(".selector").igToolbar({
@@ -643,7 +643,7 @@
       <param name="disabled" type="bool|string" optional="false">.無効にされたプロパティ値。</param>
     </method>
     <method name="getItem">
-      <description>指定したインデックスを持つ項目を取得します。</description>
+      <description>Gets the item by matching the provided index.</description>
       <codeSamples><![CDATA[
 			$(".selector").igToolbar("getItem", 0);
 	  ]]></codeSamples>
