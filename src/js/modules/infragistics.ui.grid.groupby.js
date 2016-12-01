@@ -3736,22 +3736,16 @@
 		_renderNewRow: function (rec) {
 			var tbody = this.grid.element.children("tbody"),
 				dataRows = tbody.children("tr:not([ data-container='true' ],[ data-grouprow='true' ])"),
-				index = dataRows.length,
-				row,
-				ind,
-				i;
+				index = dataRows.length, row;
 			row = $(this.grid._renderRecord(rec, index));
-			ind = dataRows.last().find("td." + this.css.nonGroupRowEmptyCell)
-				.removeClass(this.css.groupByLastEmptyCell)
-				.length;
-			for (i = 0; i < ind; i++) {
-				$("<td></td>")
-					.addClass(this.css.nonGroupRowEmptyCell)
-					.addClass(this.css.groupByLastEmptyCell)
-					.attr("tabindex", this.grid.options.tabIndex)
-					.attr("data-skip", true)
-					.prependTo(row);
-			}
+			dataRows.last().find("td." + this.css.nonGroupRowEmptyCell)
+				.removeClass(this.css.groupByLastEmptyCell);
+			$("<td></td>")
+				.addClass(this.css.nonGroupRowEmptyCell)
+				.addClass(this.css.groupByLastEmptyCell)
+				.attr("tabindex", this.grid.options.tabIndex)
+				.attr("data-skip", true)
+				.prependTo(row);
 			/* M.H. 1 Dec 2016 Fix for bug 229411: When GroupBy and Virtualization is enabled and rows are added/deleted the scrollbar does not update */
 			if (this.grid.options.virtualization) {
 				this.grid._buildVirtualDomForContinuousVirtualization();
