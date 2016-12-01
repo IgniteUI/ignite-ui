@@ -51,6 +51,9 @@
 	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.framework.js"></script>
 	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.resizing.js"></script>
 	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.hiding.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.sorting.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.filtering.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.selection.js"></script>
 	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.multicolumnheaders.js"></script>
 	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.rowselectors.js"></script>
 	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.featurechooser.js"></script>
@@ -541,7 +544,7 @@
 				$.ig.testingCF.resetColumnsCollections();
 				$.ig.testingCF.changeFixedColumnsCollection(col.key, true);
 				$.ig.testingCF.testFixedColumns(gridId, 'Basic test');
-				equal(parseFloat($('#' + gridId+ '_container').css('min-width')),
+				equal(parseFloat($('#' + gridId + '_container').css('min-width')),
 					parseFloat(col.width) + $.ui.igGridColumnFixing.prototype.options.minimalVisibleAreaWidth,
 					'Test min-width of the outer grid container');
 				$hScroller = $('#' + gridId + '_hscroller_container');
@@ -821,7 +824,7 @@
 
 			//bug 187416
 			test("Test fixed virtualization and unfixColumn method for unfixed column.", function () {
-				   var result= $("#grid_virtGrid").igGridColumnFixing("unfixColumn", "ProductID", false);                 
+				var result = $("#grid_virtGrid").igGridColumnFixing("unfixColumn", "ProductID", false);
 					equal(result.error, "This column is already unfixed.", "The correct error message should be returned.");
 					equal(result.result, false, "Result should be false");
 			});
@@ -1134,23 +1137,80 @@
 						columns: [
 							{ headerText: "Employee ID", key: "ID", dataType: "number", width: "200px" },
 							{ headerText: "Name", key: "Name", dataType: "string", width: "200px" },
-							{ headerText: "Title", key: "Title", dataType: "string", width: "150px"},
+							{ headerText: "Title", key: "Title", dataType: "string", width: "150px" },
 							{ headerText: "Phone", key: "Phone", dataType: "string", width: "200px" }
 						],
 						features: [
-							{name: "ColumnFixing"}
+							{ name: "ColumnFixing" }
 						]
 					};
 				northwindEmployees = northwindEmployees || [];
-				for(var i = 10; i< 1000; i++) {
-					northwindEmployees.push( { "ID": i, "Name": "Davolio, Nancy", "Title": "Sales Representative", "ImageUrl": "../../images/samples/nw/employees/1.png", "Phone": "(206) 555-9857", "PhoneUrl": "tel:(206) 555-9857", "BirthDate": "\/Date(480808800000)\/", "HireDate": "\/Date(1224795600000)\/", "Country": "USA", "Languages": [{ name: "English" }, { name: "Russian" }] });
-				}
-				opts.dataSource = northwindEmployees;
+				for (var i = 10; i < 1000; i++) {
+					northwindEmployees.push({ "ID": i, "Name": "Davolio, Nancy", "Title": "Sales Representative", "ImageUrl": "../../images/samples/nw/employees/1.png", "Phone": "(206) 555-9857", "PhoneUrl": "tel:(206) 555-9857", "BirthDate": "\/Date(480808800000)\/", "HireDate": "\/Date(1224795600000)\/", "Country": "USA", "Languages": [{ name: "English" }, { name: "Russian" }] });
+				}				opts.dataSource = northwindEmployees;
 				$grid = $('<table id="' + id + '"></table>').appendTo($(".mainContainer"));
 				$.ig.testingCF.createGrid($grid, opts);
 				$grid.igGridColumnFixing('fixColumn', "Phone");
 				$.ig.testingCF.testRowsHeightsAndOffsets(id);
 			});
+			//Bug #228431 - "Uncaught TypeError: Cannot read property 'style' of undefined" occurs when destroying grid with ColumnFixing and other certain features.
+			test("Test destroy when multiple features are enabled", 1, function () {
+				var grid = $("<table></table>").attr("id", "gridDestroy").appendTo(document.body);
+				grid.igGrid({
+					primaryKey: "ProductID",
+					dataSource: [],
+					autoGenerateColumns: false,
+					width: '1200px',
+					columns: [
+				{ headerText: 'ProductID', key: 'ProductID', dataType: 'number', width: '200px' },
+				{ headerText: 'Name', key: 'Name', dataType: 'string', width: '400px' },
+				{
+					headerText: 'Group', group: [
+					  { headerText: 'ProductNumber', key: 'ProductNumber', dataType: 'string', width: '200px' },
+					  { headerText: 'ListPrice', key: 'ListPrice', dataType: 'number', width: '200px' }
+					]
+				}
+					],
+					features: [
+				{
+					name: 'Sorting',
+				},
+				{
+					name: 'Filtering',
+					mode: 'advanced',
+				},
+				{
+					name: 'Selection',
+				},
+				{
+					name: 'RowSelectors',
+				},
+				{
+					name: 'ColumnFixing',
+					columnSettings: [
+						{
+							columnKey: 'ProductID',
+							isFixed: true
+						},
+						{
+							columnKey: 'Name',
+							isFixed: true
+						},
+					]
+				},
+				{
+					name: 'MultiColumnHeaders'
+				}
+					]
+				});
+				try {
+					grid.igGrid("destroy");
+					ok(true, "No exception was thrown on destroy.")
+				} catch (ex) {
+					ok(false, ex);
+				}
+			});
+
 		});
 	</script>
 </head>
