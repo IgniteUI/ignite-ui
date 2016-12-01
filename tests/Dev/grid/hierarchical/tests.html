@@ -21,7 +21,7 @@
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.templating.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.shared.js"></script>	
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.datasource-en.js"></script>
-	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.datasource.js"></script>	
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.datasource.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.popover-en.js"></script>
     <script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.popover.js"></script>	
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/i18n/infragistics.ui.notifier-en.js"></script>
@@ -40,6 +40,7 @@
 	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.updating.js"></script>
 	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.featurechooser.js"></script>
 	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.summaries.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.hiding.js"></script>
 	<!--The control source is instrumented and used by the Istnabul to generated code coverage. 
 	To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instrument'. -->
 	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.hierarchical.js"></script>	
@@ -1638,6 +1639,60 @@
 					}, 800);
 				
 				}, 800);
+			});
+
+			//bug 229410
+			test ("Test if filtering modal dialog via Feature chooser works as expected in hierarchical grid.", function () {
+				$("<table id='hGrid_229410'></table>").appendTo(document.body).igHierarchicalGrid({
+					autoGenerateLayouts: true,
+					autoGenerateColumns: true,
+					dataSource: adventureWorksCustomerSales,
+					responseDataKey: "Records",
+					expandCollapseAnimations: false,
+					expandColWidth: 50,
+					dataSourceType: "json",
+					expandTooltip: "expand me",
+					collapseTooltip: "collapse me",
+					initialExpandDepth: 0,
+					pathSeparator: "//",
+					primaryKey: "CustomerID",
+					width: 800,
+					height: 500,
+					features: [{ name: "Filtering", mode: "advanced" , inherit: true}, { name: "Hiding" , inherit: true}, { name: "Sorting", mode: "multi", inherit: true }]
+				});
+
+				stop();
+
+				setTimeout(function () {
+					start();
+					//open feature chooser for parent
+					$("#hGrid_229410_featureChooser_headerButton_AccountNumber").mousedown();
+					//open advanced filtering dialog
+					$("#hGrid_229410_featurechooser_dd_li_AccountNumber_AdvancedFiltering").mousedown();
+
+					//verify the dialog opens
+					var rootDialog = $("#hGrid_229410_container_dialog:visible");
+					equal(rootDialog.length, 1, "Dialog should be open.");
+					conditions = rootDialog.find("table.ui-iggrid-filtertable > tbody > tr");
+					//there should be one prefilled condition
+					equal(conditions.length, 1, "There should be one condition.");
+					equal(conditions.find("input[data-af-col]").val(), "AccountNumber", "Condition should be for the clicked column.");
+
+					//close dialog
+					$("#hGrid_229410_container_dialog_footer_buttoncancel").click();
+
+					//open feature chooser for child
+					$("#hGrid_229410_7_SalesPersons_child_featureChooser_headerButton_SalesLastYear").mousedown();
+					//open advanced filtering dialog
+					$("#hGrid_229410_7_SalesPersons_child_featurechooser_dd_li_SalesLastYear_AdvancedFiltering").mousedown();
+
+					var childDialog =$("#hGrid_229410_7_SalesPersons_child_container_dialog:visible");
+					equal(childDialog.length, 1, "Dialog should be open.");
+					conditions = childDialog.find("table.ui-iggrid-filtertable > tbody > tr");
+					//there should be one prefilled condition
+					equal(conditions.length, 1, "There should be one condition.");
+					equal(conditions.find("input[data-af-col]").val(), "SalesLastYear", "Condition should be for the clicked column.");
+				}, 200);
 			});
 
 			//bug 223526 - When expanding rows with API in igHierarchicalGrid it is not possible to scroll to bottom

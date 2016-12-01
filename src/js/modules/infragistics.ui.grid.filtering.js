@@ -37,7 +37,7 @@
 
 		// Browser globals
 		factory(jQuery);
-	}
+}
 }
 (function ($) {
 
@@ -73,8 +73,8 @@
 			*/
 			caseSensitive: false,
 			/* type="bool" Enable/disable footer visibility with summary info about the filter.
-				When false, the filter summary row (in the footer) will only be visible when paging is enabled (or some other feature that renders a footer).
-				When true, the filter summary row will only be visible when a filter is applied i.e. it's not visible by default.
+			When false, the filter summary row (in the footer) will only be visible when paging is enabled (or some other feature that renders a footer).
+			When true, the filter summary row will only be visible when a filter is applied i.e. it's not visible by default.
 			```
 			// Initialize
 			$(".selector").%%ParentWidgetName%%({
@@ -609,8 +609,8 @@
 				// Set
 				$(".selector").%%WidgetName%%("option", "advancedModeHeaderButtonLocation", "right");
 				```
-				left type="string"
-				right type="string"
+			left type="string"
+			right type="string"
 			*/
 			advancedModeHeaderButtonLocation: "left",
 			/* type="string|number" Default filter dialog width (used for Advanced filtering [mode](ui.iggridfiltering#options:mode)).
@@ -772,7 +772,7 @@
 				features: [
 					{
 						name : "Filtering",
-						nullTexts: {
+			nullTexts: {
 							contains: "Contains...",
 							doesNotContain: "Does not contain...",
 							doesNotEqual: "Does not equal...",
@@ -855,7 +855,7 @@
 				features: [
 					{
 						name : "Filtering",
-						labels: {
+			labels: {
 							advancedButtonLabel: "Advanced",
 							after: "After",
 							before: "Before",
@@ -1954,12 +1954,12 @@
 				/* handle filterDialogWidth */
 			} else if (key === "filterDialogWidth") {
 				this.grid._rootContainer()
-					.find("#" + this.grid._rootContainer().attr("id") + "_dialog")
+					.find("#" + this.grid.container().attr("id") + "_dialog")
 					.css("width", value);
 				/* handle filterDialogHeight */
 			} else if (key === "filterDialogHeight") {
 				this.grid._rootContainer()
-					.find("#" + this.grid._rootContainer().attr("id") + "_dialog")
+					.find("#" + this.grid.container().attr("id") + "_dialog")
 					.css("height", value);
 				/* handle columnSettings */
 			} else if (key === "columnSettings") {
@@ -2425,9 +2425,9 @@
 								cell.hide();
 								this._hiddenCells.push(cell);
 								break;
-							}
 						}
 					}
+				}
 					/* A.T. V2 27 Jan 2011 */
 					cell.attr("aria-describedBy", this.grid.id() + "_" + cols[ i ].key);
 				} else {
@@ -2437,16 +2437,16 @@
 					} else {
 						cell = isMRL ?	this.grid.container().find("#" + this.grid.id() + "_" + cols[ i ].key) :// in case of MultiRowLayout
 										$(filterrow[ 0 ].cells[ ci ]);
-					}
+				}
 					/* Sorting and other features which modify the header */
 					if (cell.children().first().is("a")) {
 						cell.children().first().css("display", "inline");
 						cell.css("cursor", "pointer");
-					}
+				}
 					/*cell.data("colName", cols[ i ].headerText); */
 					cell.data("colName", cols[ i ].key);
 					cell.attr("aria-describedBy", this.grid.id() + "_" + cols[ i ].key);
-				}
+			}
 
 				if (this.grid._isMultiColumnGrid !== true || isSimpleMode === true) {
 					if (i === cols.length - 1 &&
@@ -2456,22 +2456,22 @@
 						cell.css("width", parseInt(cols[ i ].width, 10) + this.grid._scrollbarWidth());
 					} else {
 						cell.css("width", cols[ i ].width);
-					}
 				}
+			}
 				/* continue if filtering is disabled for that particular column */
 				for (j = 0; j < cs.length; j++) {
 					if (cs[ j ].columnKey === cols[ i ].key && cs[ j ].allowFiltering === false) {
 						if (this.options.advancedModeEditorsVisible === true || this.options.mode !== "advanced") {
 							this._editors.push({});
-						}
+					}
 						skipColumn = true;
 						break;
-					}
 				}
+			}
 				if (skipColumn) {
 					skipColumn = false;
 					continue;
-				}
+			}
 				thCell = thead.children().first().find("th:nth-child(" + (ci + 1) + ")");
 				/* M.H. 14 Mar 2013 Fix for bug #135924: Column headers are misalign in Safari when using filtering */
 				/* M.H. 3 Apr 2013 Fix for bug #138576: DataSourceUrl with Filtering and RowSelectors throws error in Google Chrome */
@@ -2488,7 +2488,7 @@
 					w = thCell.innerWidth();
 				} else {
 					w = thCell.width();
-				}
+			}
 				/* M.H. 12 Sep 2013 Fix for bug #151972: Setting renderFilterButton to false does not hide the filter button. */
 				showAdvancedInHeader = (this.options.advancedModeEditorsVisible === false &&
 						this.options.mode === "advanced" &&
@@ -2499,7 +2499,7 @@
 					/* render the dropdown associated with that button */
 					if (this.options.advancedModeEditorsVisible === true || this.options.mode !== "advanced") {
 						this._renderDropDown(cols[ i ].dataType, id, cols[ i ].key);
-					}
+				}
 					buttonCss = this.options.mode === "advanced" ?
 									this.css.filterButtonAdvanced :
 									this.css.filterButton;
@@ -2508,13 +2508,13 @@
 						button = $("<span></span>").appendTo(cell).addClass(buttonCss).data("colIndex", i);
 					} else {
 						button = $("<span></span>").prependTo(cell).addClass(buttonCss).data("colIndex", i);
-					}
+				}
 					/* M.H. 1 Nov 2013 Fix for bug #156411: Advanced filtering icon spans the header of the grid on two rows */
 					if (this.options.mode === "advanced") {
 						if (!cell.hasClass(this.grid.css.headerCellFeatureEnabledClass)) {
 							cell.addClass(this.grid.css.headerCellFeatureEnabledClass);
-						}
 					}
+				}
 					if (this.options.mode === "simple" ||
 							(this.options.mode === "advanced" && this.options.advancedModeEditorsVisible === true)) {
 						button.wrap("<a id=\"" + id + "_button\" data-col-key=\"" +
@@ -2526,12 +2526,12 @@
 							cols[ i ].key  + "\" href=\"#\" title=\"" +
 							this.options.tooltipTemplate.replace("${condition}", this.options.labels.noFilter) +
 							"\" style=\"display:inline;\"></a>");
-					}
+				}
 					indicatorContainer = cell.find(".ui-iggrid-indicatorcontainer");
 
 					if (indicatorContainer.length === 0) {
 						indicatorContainer = $("<div></div>").appendTo(cell).addClass("ui-iggrid-indicatorcontainer");
-					}
+				}
 
 					indicatorContainer.append(button.parent());
 					w = parseInt(w, 10);
@@ -2539,10 +2539,10 @@
 						buttonWidth = button.outerWidth(true);
 					} else {
 						buttonWidth = button.outerWidth(false);
-					}
+				}
 					w -= buttonWidth;
 					cell.data("buttonWidth", buttonWidth);
-				}
+			}
 				if (this.options.renderFilterButton === true) {
 					if (this.options.advancedModeEditorsVisible === true || this.options.mode !== "advanced") {
 						button.parent().bind({
@@ -2562,7 +2562,7 @@
 							button.parent().bind({
 									focusout: $.proxy(this._closeDropDown, this)
 							});
-						}
+					}
 					} else if (this._renderFCFor(cols[ i ].key) === false) {
 						button.parent().bind({
 								click: $.proxy(this._openFilterDialog, this),
@@ -2570,18 +2570,18 @@
 								focus: $.proxy(this._activateButton, this),
 								blur: $.proxy(this._deactivateButton, this)
 						});
-					}
 				}
+			}
 				if (this.options.advancedModeEditorsVisible === true || this.options.mode !== "advanced") {
 					this._createEditor(cell, w, i, cols[ i ]);
-				}
+			}
 			}
 				/* if advanced filtering is enabled we will also render the advanced filtering dialog */
 				/* NOTE that it is only a single dialog for the whole grid, not per column ! */
 			if (this.grid._rootContainer()
-				.find("#" + this.grid._rootContainer().attr("id") + "_dialog").length > 0) {
+				.find("#" + this.grid.container().attr("id") + "_dialog").length > 0) {
 				this.grid._rootContainer()
-					.find("#" + this.grid._rootContainer().attr("id") + "_dialog").remove();
+					.find("#" + this.grid.container().attr("id") + "_dialog").remove();
 			}
 			this._renderFilterDialog();
 		},
@@ -2733,7 +2733,7 @@
 						cond = colKey + "_" + this.cond;
 					} else {
 						cond = this.cond;
-					}
+			}
 					isReadOnly = !self.requiresFilteringExpression(cond);
 				});
 			}
@@ -2779,10 +2779,10 @@
 						valueChanged: $.proxy(this._filter, this),
 						revertIfNotValid: false
 					});
-				/* M.H. 28 May 2014 Fix for bug #172388: Date filter editor doesn't take into account grid's column format */
+			/* M.H. 28 May 2014 Fix for bug #172388: Date filter editor doesn't take into account grid's column format */
 				if (col.format) {
-					options.dateInputFormat = col.format;
-				}
+				options.dateInputFormat = col.format;
+			}
 			} else {
 				options.textChanged = $.proxy(this._filter, this);
 			}
@@ -3757,7 +3757,7 @@
 			/* if modal dialog is opened and the user starts tabbing through grid elements(inside grid container) - like grid data cells/ grid header cells/etc. focus first element inside modal dialog(fix for bug 186625) */
 			/* M.H. 29 June 2015 Fix for bug 186625: When a Feature Chooser is used and one of the dialogs is displayed you can move focus back to the grid (using TAB) */
 			var $dialog = this.grid._rootContainer()
-				.find("#" + this.grid._rootContainer().attr("id") + "_dialog"),
+				.find("#" + this.grid.container().attr("id") + "_dialog"),
 				$container = this.grid._rootContainer();
 			$container.unbind("keydown.focusChecker");
 			$container.bind("keydown.focusChecker", function (e) {
@@ -3780,7 +3780,7 @@
 		_filterDialogOkClicked: function (event, ui) {
 			var noCancel = this._trigger(this.events.filterDialogFiltering, null, {
 				dialog: this.grid._rootContainer()
-					.find("#" + this.grid._rootContainer().attr("id") + "_dialog"),
+					.find("#" + this.grid.container().attr("id") + "_dialog"),
 				owner: this
 			});
 			if (noCancel) {
@@ -3790,7 +3790,7 @@
 		_openFilterDialog: function (event, columnKey) {
 			var $target = $(event.target),
 				dialog = this.grid._rootContainer()
-				.find("#" + this.grid._rootContainer().attr("id") + "_dialog");
+				.find("#" + this.grid.container().attr("id") + "_dialog");
 			/* fire filterDialogOpening event */
 			this._dialogCurrentColumn = $target.closest("ul").data("colName");
 			if (this._dialogCurrentColumn === undefined ||
@@ -3817,14 +3817,14 @@
 			/* show the dialog that has been created before */
 			var maxZ, left, top, pos, h, w, bh, dh, dw, bw, addDefault = true,
 				noCancel = true, block = this.grid._rootContainer()
-				.find("#" + this.grid._rootContainer().attr("id") + "_block"),
+				.find("#" + this.grid.container().attr("id") + "_block"),
 				dialog = this.grid._rootContainer()
-				.find("#" + this.grid._rootContainer().attr("id") + "_dialog"),
+				.find("#" + this.grid.container().attr("id") + "_dialog"),
 				rOffset, i, expressions = this.grid.dataSource.settings.filtering.expressions;
 			/* M.H. 29 June 2015 Fix for bug 186625: When a Feature Chooser is used and one of the dialogs is displayed you can move focus back to the grid (using TAB) */
 			this._checkModalDialogFocus();
 			/* M.H. 10 July 2012 Fix for bug #106407 */
-			maxZ = $.ig.getMaxZIndex(this.grid._rootContainer().attr("id") + "_dialog");
+			maxZ = $.ig.getMaxZIndex(this.grid.container().attr("id") + "_dialog");
 			block.css("zIndex", maxZ + 1);
 			dialog.css("zIndex", maxZ + 2);
 			/* recalc containment */
@@ -3870,7 +3870,7 @@
 				}
 				/* hide any error messages that are shown */
 				this.grid._rootContainer()
-					.find("#" + this.grid._rootContainer().attr("id") + "_dialog_error").hide();
+					.find("#" + this.grid.container().attr("id") + "_dialog_error").hide();
 				rOffset = $.ig.util.getRelativeOffset(block);
 				block.css({ left: left - rOffset.left, top: top - rOffset.top }).fadeToggle();
 				/* show the actual dialog */
@@ -3922,12 +3922,12 @@
 		},
 		_filterDialogOpened: function () {
 			var dialog = this.grid._rootContainer()
-				.find("#" + this.grid._rootContainer().attr("id") + "_dialog");
+				.find("#" + this.grid.container().attr("id") + "_dialog");
 			this._trigger(this.events.filterDialogOpened, null, { dialog: dialog, owner: this });
 		},
 		_closeFilterDialog: function (event) {
 			var dialog = this.grid._rootContainer()
-				.find("#" + this.grid._rootContainer().attr("id") + "_dialog");
+				.find("#" + this.grid.container().attr("id") + "_dialog");
 			dialog[ this.options.dialogWidget ]("closeModalDialog", false);
 			event.preventDefault();
 		},
@@ -3953,18 +3953,18 @@
 
 				/* construct filter expressions from table */
 			rows = this.grid._rootContainer()
-				.find("#" + this.grid._rootContainer().attr("id") + "_dialog").find("[data-af-row]");
+				.find("#" + this.grid.container().attr("id") + "_dialog").find("[data-af-row]");
 			if (!rows.length) {
 				rows = this.grid._rootContainer()
-					.find("#" + this.grid._rootContainer().attr("id") + "_dialog table tbody").children();
+					.find("#" + this.grid.container().attr("id") + "_dialog table tbody").children();
 			}
 				boolLogic = "and";
 				selectLogic = this.grid._rootContainer()
-					.find("#" + this.grid._rootContainer().attr("id") + "_dialog select:first");
+					.find("#" + this.grid.container().attr("id") + "_dialog select:first");
 				if (selectLogic.length > 0) {
 					boolLogic =
 						this.grid._rootContainer()
-						.find("#" + this.grid._rootContainer().attr("id") +
+						.find("#" + this.grid.container().attr("id") +
 						"_dialog select:first")[ 0 ].value === "all" ?
 							"AND" : "OR";
 				}
@@ -4087,7 +4087,7 @@
 			}
 			dialog = $("<div></div>")
 				.appendTo(container)
-				.attr("id", this.grid._rootContainer().attr("id") + "_dialog");
+				.attr("id", this.grid.container().attr("id") + "_dialog");
 			dialog[ this.options.dialogWidget ]({
 				containment: containment,
 				modalDialogCaptionText: titleLabel,
@@ -4252,7 +4252,7 @@
 		},
 		_setResizableEnv: function () {
 			var initH, e = this.grid._rootContainer()
-				.find("#" + this.grid._rootContainer().attr("id") + "_dialog"),
+				.find("#" + this.grid.container().attr("id") + "_dialog"),
 				rCont = e.find(">.ui-dialog-content"),
 				hCont = e.find(">.ui-dialog-titlebar"),
 				bCont = e.find(">.ui-dialog-buttonpane");
@@ -4271,7 +4271,7 @@
 		},
 		_resizeHandler: function (event, ui) {
 			var u = ui.originalElement, heightDifference,
-				e = this.grid._rootContainer().find("#" + this.grid._rootContainer().attr("id") + "_dialog"),
+				e = this.grid._rootContainer().find("#" + this.grid.container().attr("id") + "_dialog"),
 				rCont = e.find(">.ui-dialog-content"),
 				hCont = e.find(">.ui-dialog-titlebar"),
 				bCont = e.find(">.ui-dialog-buttonpane"),
@@ -4348,7 +4348,7 @@
 		/* //Advanced filter dialog element selectors by row */
 		_addFilterFromDialog: function (e, expression) {
 			var tableBody = this.grid._rootContainer()
-				.find("#" + this.grid._rootContainer().attr("id") + "_dialog table tbody"),
+				.find("#" + this.grid.container().attr("id") + "_dialog table tbody"),
 				cs = this.options.columnSettings, rows,
 				filterObj = {}, filterRow, colKeys, i, noCancel = true, field, type, cnd,
 				 defaultValue, condition, col, conds, shouldDisable = false, input,
@@ -4359,14 +4359,14 @@
 										owner: this
 									});
 			if (noCancel) {
-				rows = this.grid._rootContainer().find("#" + this.grid._rootContainer().attr("id") + "_dialog")
+				rows = this.grid._rootContainer().find("#" + this.grid.container().attr("id") + "_dialog")
 							.find("[data-af-row]");
 				if (!rows.length) {
 					rows = tableBody.children();
 				}
 				if (rows.length >= this.options.filterDialogMaxFilterCount) {
 					/* use the validation framework to validate the button? */
-					this.grid._rootContainer().find("#" + this.grid._rootContainer()
+					this.grid._rootContainer().find("#" + this.grid.container()
 							.attr("id") + "_dialog_error")
 							.show();
 					return;
@@ -4449,7 +4449,7 @@
 					validatorOptions: {
 						notificationOptions:
 							{
-								appendTo: "#" + this.grid._rootContainer().attr("id") + "_dialog",
+								appendTo: "#" + this.grid.container().attr("id") + "_dialog",
 								maxWidth: editorWidth
 							}
 					}
@@ -4492,12 +4492,12 @@
 		_filterDialogClearAll: function (e) {
 			/* events? */
 			var tableBody = this.grid._rootContainer()
-				.find("#" + this.grid._rootContainer().attr("id") + "_dialog table tbody");
+				.find("#" + this.grid.container().attr("id") + "_dialog table tbody");
 			tableBody.empty();
 			/*A.T. 12 Feb 2011 - Fix for bug #64538 */
 			/* clear validation error message if any */
 			this.grid._rootContainer()
-				.find("#" + this.grid._rootContainer().attr("id") + "_dialog_error").hide();
+				.find("#" + this.grid.container().attr("id") + "_dialog_error").hide();
 			if (e) {
 				e.preventDefault();
 			}
@@ -4777,17 +4777,17 @@
 			if (!$tr.length) {
 				$target.closest("tr").remove();
 				filterR = this.grid._rootContainer()
-					.find("#" + this.grid._rootContainer().attr("id") + "_dialog").find("tr");
+					.find("#" + this.grid.container().attr("id") + "_dialog").find("tr");
 			} else {
 				$tr.remove();
 				filterR = this.grid._rootContainer()
-					.find("#" + this.grid._rootContainer().attr("id") + "_dialog")
+					.find("#" + this.grid.container().attr("id") + "_dialog")
 					.find("[data-af-row]");
 			}
 			/* hide the error message if it is shown */
 			if (filterR.length < this.options.filterDialogMaxFilterCount) {
 				this.grid._rootContainer()
-					.find("#" + this.grid._rootContainer().attr("id") + "_dialog_error").hide();
+					.find("#" + this.grid.container().attr("id") + "_dialog_error").hide();
 			}
 		},
 		_renderDropDownToList: function (obj, list, ul) {
@@ -4869,9 +4869,9 @@
 		_toggleDropDown: function (event, close, dontFocus) {
 			var $target = $(event.currentTarget), id = $target.attr("id"), maxZ,
 				dd, left, top, noCancel = true, button = $target.find("span"), rOffset,
-				block = this.grid._rootContainer().find("#" + this.grid._rootContainer().attr("id") + "_block"),
+				block = this.grid._rootContainer().find("#" + this.grid.container().attr("id") + "_block"),
 				dialog = this.grid._rootContainer()
-				.find("#" + this.grid._rootContainer().attr("id") + "_dialog");
+				.find("#" + this.grid.container().attr("id") + "_dialog");
 			/* M.H. 19 Sep 2016 Fix for bug 225655: When renderFilterButton is false clicking on the input element of a boolen column throws an error */
 			if (this._animating && id === this._animatingId || !id) {
 				return;
@@ -4879,7 +4879,7 @@
 			/* L.A. 18 October 2012 - Fixing bug #123537 */
 			/* IE 7: When jQuery dialog with igGrid in it is opened for the second time filter containers are shown behind dialog */
 			/* Using // M.H. 10 July 2012 Fix for bug #106407 */
-			maxZ = $.ig.getMaxZIndex(this.grid._rootContainer().attr("id") + "_dialog");
+			maxZ = $.ig.getMaxZIndex(this.grid.container().attr("id") + "_dialog");
 			block.css("zIndex", maxZ + 1);
 			dialog.css("zIndex", maxZ + 2);
 			/* find the dropdown */
