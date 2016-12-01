@@ -7592,8 +7592,11 @@
 				scrLeft,
 				hasFixedHeader = this.options.height !== null &&
 				this.options.fixedHeaders === true &&
-				this.options.showHeader && this._headerParent;
-			$.each(this._visibleColumns(), function (index, col) {
+				this.options.showHeader && this._headerParent,
+				colBreadth = this._isMultiRowGrid() && this._rlp.length ?
+				this._rlp[ 0 ] : this._visibleColumns();
+			$.each(colBreadth, function (index, e) {
+				var col = e.col || e;
 				if (col.fixed === true) {
 					return true;
 				}

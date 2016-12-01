@@ -494,7 +494,7 @@
 			test(testId_241, 6, function () {
 				var counter = 0;
 				resetGrid({ features: [{ name: "ColumnMoving" }, { name: "Updating" }] });
-				grid.bind("iggrid_columnsmoved", function () {
+				grid.bind("iggrid_columnsmoved.test", function () {
 					switch (counter) {
 						case 0:
 							start();
@@ -521,6 +521,7 @@
 				// move through re-render
 				stop();
 				setTimeout(function () {
+					grid.unbind(".test");
 					grid.igGridColumnMoving("moveColumn", "Age", "Title", false, false);
 					model.data()[4].Age(10);
 					start();

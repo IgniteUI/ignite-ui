@@ -4441,7 +4441,7 @@
 		},
 		_isEditableRow: function (row) {
 			var targetGrid = row.closest(this.grid._isMultiRowGrid() ?
-				".ui-iggrid-table-mrl" : ".ui-iggrid-table,.ui-iggrid-headertable"),
+				".ui-iggrid-table-mrl,.ui-iggrid-headertable-mrl" : ".ui-iggrid-table,.ui-iggrid-headertable"),
 				re = new RegExp("^" + this.grid.id() + "(_headers)?(_fixed)?$");
 			return row &&
 				row.is("tr") &&
@@ -4906,7 +4906,12 @@
 					break;
 				case "cell":
 					pk = autoCommit && t.col === go.primaryKey ? t.value : t.rowId;
-					row = element ? element.parent() : this.grid.rowById(t.rowId);
+					if (element) {
+						row = element.parent();
+						row = row.siblings("[data-id='" + row.attr("data-id") + "']").add(row);
+					} else {
+						row = this.grid.rowById(t.rowId);
+					}
 					vals = this._getLatestValues(pk);
 					vals[ t.col ] = t.value;
 					/* M.H. 22 July 2015 Fix for bug 202165: Unbound column value does not
