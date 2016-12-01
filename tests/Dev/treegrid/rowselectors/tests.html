@@ -51,6 +51,7 @@
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.rowselectors.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.hiding.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.paging.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.grid.updating.js"></script>
 
 	<!--The control source is instrumented and used by the Istnabul to generated code coverage. 
 	To update the instrumented files with latest, go to Build/JavaScript and run 'grunt instrument'. -->
@@ -58,13 +59,15 @@
 	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.treegrid.selection.js"></script>
 	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.treegrid.rowselectors.js"></script>
 	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.treegrid.paging.js"></script>
-	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.treegrid.columnfixing.js"></script>-->
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.treegrid.columnfixing.js"></script>
+	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.treegrid.updating.js"></script>-->
 
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.selection.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.rowselectors.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.paging.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.columnfixing.js"></script>
+	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.treegrid.updating.js"></script>
 
 	<script type="text/javascript" src="../common.js"></script>
 
@@ -1927,6 +1930,169 @@
 				ok($("#treegrid").find(">thead th[data-role]")
 						.find("span[name='hchk']").attr("data-chk") === "off",
 					"Header checkbox should not be checked when grid is rendered");
+			});
+
+			//bug 229168
+			testName = "test row selectors(hierarchical numbering mode) with paging and adding child";
+			test(testName, function() {
+				stop();
+				createTreeGrid({
+					autoCommit: true,
+					features: [
+						{ name: "Selection" },
+						{ 
+							name: "RowSelectors",
+							enableCheckBoxes: true,
+							rowSelectorNumberingMode: "hierarchical",
+							checkBoxMode: "triState",
+							rowSelectorColumnWidth:"100"
+						},
+						{
+							name: "Paging",
+							mode: "allLevels",
+							pageSize: 2,
+							currentPageIndex: 1
+						},
+						{
+							name: "Updating"
+						}
+					]
+				});
+				$("#treegrid").igTreeGridUpdating("addChild", {
+					"employeeID": 22,
+					"firstName": "Jack",
+					"lastName": "Freeman",
+					"reportsTo": "8"
+				}, 8);
+				equal(rsNumberByRowId("treegrid", 22),
+					"1.1.1.1",
+					"Added children should have correct row number");
+			});
+
+			testName = "test row selectors(sequiential numbering mode) with paging and adding child";
+			test(testName, function() {
+				stop();
+				createTreeGrid({
+					autoCommit: true,
+					features: [
+						{ name: "Selection" },
+						{ 
+							name: "RowSelectors",
+							enableCheckBoxes: true,
+							checkBoxMode: "triState",
+							rowSelectorColumnWidth:"100"
+						},
+						{
+							name: "Paging",
+							mode: "allLevels",
+							pageSize: 3,
+							currentPageIndex: 1
+						},
+						{
+							name: "Updating"
+						}
+					]
+				});
+				$("#treegrid").igTreeGridUpdating("addChild", {
+					"employeeID": 22,
+					"firstName": "Jack",
+					"lastName": "Freeman",
+					"reportsTo": "9"
+				}, 9);
+				equal(rsNumberByRowId("treegrid", 22),
+					"5",
+					"Added children should have correct row number");
+				equal(rsNumberByRowId("treegrid", 10),
+					"6",
+					"Added children should have correct row number");
+
+			});
+
+			testName = "test row selectors(hierarchical numbering mode) with paging and adding child and autoCommit: false";
+			test(testName, function() {
+				stop();
+				createTreeGrid({
+					autoCommit: false,
+					features: [
+						{ name: "Selection" },
+						{ 
+							name: "RowSelectors",
+							enableCheckBoxes: true,
+							rowSelectorNumberingMode: "hierarchical",
+							checkBoxMode: "triState",
+							rowSelectorColumnWidth:"100"
+						},
+						{
+							name: "Paging",
+							mode: "allLevels",
+							pageSize: 2,
+							currentPageIndex: 1
+						},
+						{
+							name: "Updating"
+						}
+					]
+				});
+				$("#treegrid").igTreeGridUpdating("addChild", {
+					"employeeID": 22,
+					"firstName": "Jack",
+					"lastName": "Freeman",
+					"reportsTo": "8"
+				}, 8);
+				equal(rsNumberByRowId("treegrid", 22),
+					"1.1.1.1",
+					"Added children should have correct row number");
+				$("#treegrid").igTreeGrid("commit");
+				equal(rsNumberByRowId("treegrid", 22),
+					"1.1.1.1",
+					"Added children should have correct row number");
+			});
+
+			testName = "test row selectors(sequiential numbering mode) with paging and adding child and autoCommit: false";
+			test(testName, function() {
+				stop();
+				createTreeGrid({
+					autoCommit: false,
+					features: [
+						{ name: "Selection" },
+						{ 
+							name: "RowSelectors",
+							enableCheckBoxes: true,
+							checkBoxMode: "triState",
+							rowSelectorColumnWidth:"100"
+						},
+						{
+							name: "Paging",
+							mode: "allLevels",
+							pageSize: 3,
+							currentPageIndex: 1
+						},
+						{
+							name: "Updating"
+						}
+					]
+				});
+				$("#treegrid").igTreeGridUpdating("addChild", {
+					"employeeID": 22,
+					"firstName": "Jack",
+					"lastName": "Freeman",
+					"reportsTo": "9"
+				}, 9);
+				// in sequiential mode the numbering is re-applied after the commit
+				equal(rsNumberByRowId("treegrid", 22),
+					"",
+					"Added children should have correct row number");
+				equal(rsNumberByRowId("treegrid", 10),
+					"5",
+					"Added children should have correct row number");
+
+				$("#treegrid").igTreeGrid("commit");
+				equal(rsNumberByRowId("treegrid", 22),
+					"5",
+					"Added children should have correct row number");
+				equal(rsNumberByRowId("treegrid", 10),
+					"6",
+					"Added children should have correct row number");
 			});
 		});
 		function verifyTriangleIcon(rs, isZeroOpacity) {

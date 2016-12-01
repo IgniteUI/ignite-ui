@@ -156,6 +156,46 @@
 			}
 			$.ui.igTreeGrid.prototype._expandCollapseRow.apply(this.grid, arguments);
 		},
+		_applyNumberToNewChild: function (directParent, row) {
+			var directParentId, childrenLength, rsNumber;
+
+			directParentId = directParent[ this.grid.options.primaryKey ];
+			childrenLength = directParent[ this.grid.options.childDataKey ] ?
+				directParent[ this.grid.options.childDataKey ].length : 1;
+
+			if (!$.isEmptyObject(this._includedParentRecordNumbers)) {
+				rsNumber = this._includedParentRecordNumbers[ directParentId ] + "." + childrenLength;
+				this._includedParentRecordNumbers[ row.data("id") ] = rsNumber;
+			} else if (this.element.find("[data-id='" + directParentId + "']").length !== 0) {
+				rsNumber = this.element.find("[data-id='" + directParentId + "']")
+					.find("span.ui-iggrid-rowselector-row-number").html();
+				rsNumber += "." + childrenLength;
+			}
+			row.find("span.ui-iggrid-rowselector-row-number").html(rsNumber);
+		},
+		_rowAdded: function (row) {
+			var parents, directParent, t, lt;
+			$.ui.igGridRowSelectors.prototype._rowAdded.apply(this, arguments);
+			if (this.options.rowSelectorNumberingMode  === "sequential") {
+				this._reapplyNumbering({ row: row });
+			} else if (row) {
+				parents = this.grid.dataSource.getParentRowsForRow(row.data("id"));
+				if (parents.length > 1) {
+					// make sure that a child is being added
+					directParent = parents[ parents.length - 2 ].row;
+					this._applyNumberToNewChild(directParent, row);
+				} else if (this.grid.options.autoCommit === false) {
+					t = this.grid.allTransactions();
+					lt = t[ t.length - 1 ];
+					if (lt.type === "insertnode") {
+						//only for inserting children
+						parents = this.grid.dataSource.getParentRowsForRow(lt.parentRowId);
+						directParent = parents[ parents.length - 1 ].row;
+						this._applyNumberToNewChild(directParent, row);
+					}
+				}
+			}
+		},
 		_redirectFunctions: function () {
 			if (this._functionsRedirected === false) {
 				this._expandCollapseRowHandler = $.proxy(this._rsExpandCollapseRow, this);
