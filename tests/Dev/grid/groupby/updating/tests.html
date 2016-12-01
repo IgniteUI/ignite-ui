@@ -71,7 +71,11 @@
 				var u = $("#" + gridId).data("igGridUpdating");
 				u.setCellValue(rowId, colKey, value);
 			}
-			module("GroupBy + Sorting", {
+			function getHScrollerHeight(gridId) {
+				gridId = gridId || "grid";
+				return parseFloat($("#" + gridId + "_scrollContainer").children().first().height());
+			}
+			module("GroupBy + Updating", {
 				setup: function () {
 					var opts = {
 						autoCommit: true,
@@ -163,6 +167,49 @@
 				$("#grid1").igGrid("commit");
 				ok($("#grid1").find("tr[data-id=1]").length == 0, "Row with Product ID = 1 should be deleted");
 				ok($("#grid1").find("tr[data-id='ProductID:49']").length == 0, "Group Row with Product ID = 49 should be deleted");
+			});
+			module("Virtual Grid + GroupBy + Updating", {
+				setup: function () {
+					var opts = {
+						virtualization: true,
+						virtualizationMode: "continuous",
+						autoCommit: true,
+						features: [
+							{
+								name: "GroupBy",
+								columnSettings: [{
+									columnKey: "UnitsInStock",
+									isGroupBy: true
+								}]
+							},
+							{
+								name: "Filtering",
+								mode: "simple"
+							},
+							{
+								name: "Updating"
+							},
+							{
+								name: "Sorting"
+							}
+						]
+					};
+					//pause testing until grids are initialized
+					createGrid(opts, "grid2", 20);
+				},
+				teardown: function () {
+				}
+			});
+			// test bug 229411: When GroupBy and Virtualization is enabled and rows are added/deleted the scrollbar does not update
+			test("Test add/ delete row", function () {
+				var h = getHScrollerHeight("grid2"), h2;
+				$("#grid2").igGridUpdating("deleteRow", 1);
+				h2 = getHScrollerHeight("grid2");
+				ok(h > h2, "Height of the grid should be less than initial height after deleting a row");
+				$("#grid2").igGridUpdating("addRow", {
+					"UnitsInStock": "10000"
+				});
+				ok(getHScrollerHeight("grid2") > h2, "Height of the grid should be greater after adding a row");
 			});
 		});
 	</script>

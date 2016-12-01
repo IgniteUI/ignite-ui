@@ -3511,6 +3511,8 @@
 					.find(">td[gbexpandcell]")
 					.focus();
 				this._focusCellId = null;
+				/* M.H. 1 Dec 2016 Fix for bug 229411: When GroupBy and Virtualization is enabled and rows are added/deleted the scrollbar does not update */
+				grid._buildVirtualDomForContinuousVirtualization();
 				/* S.S. Bug #107178 After rendering all rows GroupBy should throw rowsRendered event
 				 for the grid so other features can do rendering-specific actions*/
 				this.grid._trigger(this.grid.events.rowsRendered, null, { owner: this.grid, tbody: tbody });
@@ -3749,6 +3751,10 @@
 					.attr("tabindex", this.grid.options.tabIndex)
 					.attr("data-skip", true)
 					.prependTo(row);
+			}
+			/* M.H. 1 Dec 2016 Fix for bug 229411: When GroupBy and Virtualization is enabled and rows are added/deleted the scrollbar does not update */
+			if (this.grid.options.virtualization) {
+				this.grid._buildVirtualDomForContinuousVirtualization();
 			}
 			/* K.D. October 8th, 2013 Bug #154311 Exception when adding new row into grouped table in WinJS*/
 			MSApp.execUnsafeLocalFunction(function () {
