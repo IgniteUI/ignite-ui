@@ -332,7 +332,7 @@
                     { colSpan: 2, rowSpan: 1, colIndex: 1, rowIndex: 0 },
                     { colSpan: 3, rowSpan: 2, colIndex: 0, rowIndex: 1 },
                     { colSpan: 3, rowSpan: 1, colIndex: 0, rowIndex: 3 }];
-      igTileManager("option", "items", items);             
+      ('.selector').igTileManager("option", "items", items);             
       ]]>
       </codeSamples>
     </option>
@@ -422,7 +422,7 @@
       $('.selector').igTileManager({
             items: [{ colSpan: 1, rowSpan: 1, colIndex: 0, rowIndex: 0 },
                  { colSpan: 2, rowSpan: 1, colIndex: 1, rowIndex: 0 },
-                 { colSpan: 3, rowSpan: 2, colIndex: 0, rowIndex: 1 }, /* items index : 2 */
+                 { colSpan: 3, rowSpan: 2, colIndex: 0, rowIndex: 1 },
                  { colSpan: 3, rowSpan: 1, colIndex: 0, rowIndex: 3 }],
             maximizedTileIndex: 2
       });
