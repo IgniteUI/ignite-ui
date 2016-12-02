@@ -1651,8 +1651,8 @@
 		},
 		_groupedColumnsChanging: function () {
 			this._gbRowIndexes = null;
-			// internal event of GroupBy
-			// handle index reset events
+			/* internal event of GroupBy
+			handle index reset events*/
 			this._resetIndexing();
 		},
 		_virtRowCountDetermining: function () {
