@@ -5420,7 +5420,7 @@
 			this._notifyCellUpdated(rowId, cell);
 		},
 		_addRow: function (evt, addObj, defVals, suppress) {
-			var arg, key, t, row;
+			var arg, key, t, row, fk = this.grid.options.foreignKey, ds = this.grid.dataSource;
 			addObj = $.extend({}, defVals, addObj);
 			arg = {
 				owner: this,
@@ -5436,6 +5436,16 @@
 			if (key === undefined || key === null) {
 				key = this._pkVal;
 				addObj[ this.grid.options.primaryKey ] = key;
+			} else {
+				if (fk && !addObj.hasOwnProperty(fk)) {
+					if (ds._origDs && ds._origDs.length && ds._origDs[ 0 ].hasOwnProperty(fk)) {
+						addObj[ fk ] = ds._origDs[ 0 ][ fk ];
+					} else if (this.grid.options.foreignKeyValue !== null && this.grid.options.foreignKey !== undefined) {
+						addObj[ fk ] = this.grid.options.foreignKeyValue;
+					} else {
+						addObj[ fk ] = null;
+					}
+				}
 			}
 			t = this.grid.dataSource.addRow(key, addObj, this.grid.options.autoCommit);
 			row = this._updateUIForTransaction(t);
