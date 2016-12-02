@@ -211,6 +211,22 @@
 				});
 				ok(getHScrollerHeight("grid2") > h2, "Height of the grid should be greater after adding a row");
 			});
+			// test bug 229464: Adding a new row when all grouped rows are collapsed causes new row to be rendered without data-skip(groupby) cell
+			test("Test add/ delete row", function () {
+				var $tds;
+				$("#grid2")
+					.igGridGroupBy("ungroupByColumn", "UnitsInStock")
+					.igGridGroupBy("groupByColumn", "InStock");
+				toggleGroupRowById("grid2", "InStock:");
+				$("#grid2").igGridUpdating("addRow", {
+					"UnitsInStock": "10000"
+				});
+				$tds = $("#grid2").find(">tbody>tr:last>td");
+				ok($tds.length === 7 &&
+					$tds.eq(1).text() === "21" &&
+					$tds.first().attr("data-skip") === "true",
+					"Test rendered new row");
+			});
 		});
 	</script>
 </head>
