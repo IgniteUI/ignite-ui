@@ -31,6 +31,7 @@
 	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.dataSource.js"></script>
 	<script type="text/javascript" src="../../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.framework.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.shared.js"></script>
+	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.hierarchical.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.validator.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.paging.js"></script>
 	<script type="text/javascript" src="../../../../../Source/ClientUI/js/modules/infragistics.ui.grid.hiding.js"></script>
@@ -73,7 +74,50 @@
 			{ "col1": "ABC", "_rowId": rowCnt++, col2: new Date(), col3: false },
 			{ "col1": "ABC", "_rowId": rowCnt++, col2: new Date(), col3: true }
 		];
-
+		var sourceData = {
+			"Products": [
+				{
+					"ProductID": 0, "UnitsInStock": 762, "ProductDescription": "mvoaivcjcww", "UnitPrice": 292.20739439698281, "DateAdded": "1998-12-29T16:08:19.897",
+					"Suppliers": [{ "SupplierID": 1, "ProductID": 0, "Capacity": 942 }]
+				},
+				{
+					"ProductID": 2, "UnitsInStock": 844, "ProductDescription": "usbylhl", "UnitPrice": 65.586992104345455, "DateAdded": "2003-02-18T22:01:51.506",
+					"Suppliers": [{ "SupplierID": 1, "ProductID": 2, "Capacity": 464 }]
+				},
+				{
+					"ProductID": 3, "UnitsInStock": 950, "ProductDescription": "nrb ", "UnitPrice": 833.54804889929858, "DateAdded": "2009-10-28T07:24:56.14",
+					"Suppliers": [{ "SupplierID": 1, "ProductID": 3, "Capacity": 464 }]
+				},
+				{
+					"ProductID": 4, "UnitsInStock": 339, "ProductDescription": "i", "UnitPrice": 647.16279164290177, "DateAdded": "1995-04-17T18:00:07.448",
+					"Suppliers": [{ "SupplierID": 1, "ProductID": 4, "Capacity": 464 }, { "SupplierID": 2, "ProductID": 4, "Capacity": 480 }, { "SupplierID": 3, "ProductID": 4, "Capacity": 794 }, { "SupplierID": 4, "ProductID": 4, "Capacity": 794 }, { "SupplierID": 5, "ProductID": 4, "Capacity": 650 }]
+				},
+				{
+					"ProductID": 5, "UnitsInStock": 533, "ProductDescription": "amesbiqv", "UnitPrice": 371.31186731686438, "DateAdded": "1996-11-06T00:58:20.005",
+					"Suppliers": [{ "SupplierID": 1, "ProductID": 5, "Capacity": 464 }, { "SupplierID": 2, "ProductID": 5, "Capacity": 480 }, { "SupplierID": 3, "ProductID": 5, "Capacity": 794 }, { "SupplierID": 4, "ProductID": 5, "Capacity": 794 }]
+				},
+				{
+					"ProductID": 6, "UnitsInStock": 373, "ProductDescription": "jmm", "UnitPrice": 321.25126492290349, "DateAdded": "2008-12-30T23:40:50.399",
+					"Suppliers": [{ "SupplierID": 1, "ProductID": 6, "Capacity": 987 }, { "SupplierID": 2, "ProductID": 6, "Capacity": 773 }, { "SupplierID": 3, "ProductID": 6, "Capacity": 493 }, { "SupplierID": 4, "ProductID": 6, "Capacity": 8 }, { "SupplierID": 5, "ProductID": 6, "Capacity": 102 }]
+				},
+				{ "ProductID": 7, "UnitsInStock": 849, "ProductDescription": "twkgam", "UnitPrice": 502.011953621177, "DateAdded": "2001-09-30T13:50:37.15", "Suppliers": [{ "SupplierID": 1, "ProductID": 7, "Capacity": 987 }] },
+				{ "ProductID": 8, "UnitsInStock": 73, "ProductDescription": "x", "UnitPrice": 684.96231487251919, "DateAdded": "2001-03-09T05:39:55.995", "Suppliers": [{ "SupplierID": 1, "ProductID": 8, "Capacity": 987 }, { "SupplierID": 2, "ProductID": 8, "Capacity": 773 }, { "SupplierID": 3, "ProductID": 8, "Capacity": 493 }] },
+				{ "ProductID": 9, "UnitsInStock": 329, "ProductDescription": "uwwu", "UnitPrice": 713.15723923647647, "DateAdded": "2008-03-09T12:09:37.856", "Suppliers": [{ "SupplierID": 1, "ProductID": 9, "Capacity": 987 }] },
+				{ "ProductID": 10, "UnitsInStock": 617, "ProductDescription": "xnuhbbqegos", "UnitPrice": 480.09919397537561, "DateAdded": "1995-08-30T10:56:55.179", "Suppliers": [{ "SupplierID": 1, "ProductID": 10, "Capacity": 987 }, { "SupplierID": 2, "ProductID": 10, "Capacity": 773 }, { "SupplierID": 3, "ProductID": 10, "Capacity": 493 }, { "SupplierID": 4, "ProductID": 10, "Capacity": 8 }, { "SupplierID": 5, "ProductID": 10, "Capacity": 102 }] },
+				{ "ProductID": 11, "UnitsInStock": 159, "ProductDescription": "farkmy", "UnitPrice": 976.27397159872294, "DateAdded": "1997-12-14T05:22:39.952", "Suppliers": [{ "SupplierID": 1, "ProductID": 11, "Capacity": 509 }] },
+				{ "ProductID": 12, "UnitsInStock": 88, "ProductDescription": "xob jqdnxpty", "UnitPrice": 951.40531284334384, "DateAdded": "1998-09-28T04:38:43.607", "Suppliers": [{ "SupplierID": 1, "ProductID": 12, "Capacity": 509 }, { "SupplierID": 2, "ProductID": 12, "Capacity": 66 }, { "SupplierID": 3, "ProductID": 12, "Capacity": 192 }] },
+				{ "ProductID": 13, "UnitsInStock": 143, "ProductDescription": "nutasjkuhdjy", "UnitPrice": 575.71028851704216, "DateAdded": "2004-07-21T07:10:32.423", "Suppliers": [{ "SupplierID": 1, "ProductID": 13, "Capacity": 509 }, { "SupplierID": 2, "ProductID": 13, "Capacity": 66 }] },
+				{ "ProductID": 14, "UnitsInStock": 998, "ProductDescription": "so", "UnitPrice": 181.20630047340239, "DateAdded": "2003-07-24T12:47:12.774", "Suppliers": [{ "SupplierID": 1, "ProductID": 14, "Capacity": 32 }, { "SupplierID": 2, "ProductID": 14, "Capacity": 360 }] },
+				{ "ProductID": 15, "UnitsInStock": 819, "ProductDescription": "geulatd u p", "UnitPrice": 219.62795975600741, "DateAdded": "1999-04-16T23:31:01.652", "Suppliers": [{ "SupplierID": 1, "ProductID": 15, "Capacity": 32 }, { "SupplierID": 2, "ProductID": 15, "Capacity": 360 }, { "SupplierID": 3, "ProductID": 15, "Capacity": 891 }, { "SupplierID": 4, "ProductID": 15, "Capacity": 435 }, { "SupplierID": 5, "ProductID": 15, "Capacity": 5 }] },
+				{ "ProductID": 16, "UnitsInStock": 212, "ProductDescription": "pea", "UnitPrice": 483.99335680715433, "DateAdded": "2006-08-17T13:41:02.731", "Suppliers": [{ "SupplierID": 1, "ProductID": 16, "Capacity": 32 }, { "SupplierID": 2, "ProductID": 16, "Capacity": 360 }, { "SupplierID": 3, "ProductID": 16, "Capacity": 891 }] },
+				{ "ProductID": 17, "UnitsInStock": 375, "ProductDescription": "lytmvxieyxtm", "UnitPrice": 582.07670067533707, "DateAdded": "2009-10-31T11:52:33.329", "Suppliers": [{ "SupplierID": 1, "ProductID": 17, "Capacity": 32 }, { "SupplierID": 2, "ProductID": 17, "Capacity": 360 }, { "SupplierID": 3, "ProductID": 17, "Capacity": 891 }, { "SupplierID": 4, "ProductID": 17, "Capacity": 435 }] },
+				{ "ProductID": 18, "UnitsInStock": 558, "ProductDescription": "icm argmjnig", "UnitPrice": 334.8817822220185, "DateAdded": "1996-07-06T10:12:13.35", "Suppliers": [{ "SupplierID": 1, "ProductID": 18, "Capacity": 32 }, { "SupplierID": 2, "ProductID": 18, "Capacity": 360 }, { "SupplierID": 3, "ProductID": 18, "Capacity": 891 }, { "SupplierID": 4, "ProductID": 18, "Capacity": 435 }] },
+				{ "ProductID": 19, "UnitsInStock": 834, "ProductDescription": "yayqcvqjei", "UnitPrice": 86.9697649436862, "DateAdded": "2005-03-18T21:34:53.321", "Suppliers": [{ "SupplierID": 1, "ProductID": 19, "Capacity": 554 }, { "SupplierID": 2, "ProductID": 19, "Capacity": 653 }, { "SupplierID": 3, "ProductID": 19, "Capacity": 590 }, { "SupplierID": 4, "ProductID": 19, "Capacity": 648 }] },
+				{ "ProductID": 20, "UnitsInStock": 643, "ProductDescription": "mljkuy", "UnitPrice": 417.63167521806042, "DateAdded": "1999-02-27T14:59:41.97", "Suppliers": [{ "SupplierID": 1, "ProductID": 20, "Capacity": 554 }, { "SupplierID": 2, "ProductID": 20, "Capacity": 653 }, { "SupplierID": 3, "ProductID": 20, "Capacity": 590 }] }
+			],
+			"TotalRecordsCount": 20,
+			"Metadata": {}
+		};
 		$(document).ready(function () {
 			var initialized = false;
 
@@ -209,6 +253,46 @@
 										mode: "dropdown"
 									}
 								}
+							]
+						}
+					]
+				});
+
+				$("#hGrid").igHierarchicalGrid({
+					width: "800px",
+					height: "600px",
+					primaryKey: "ProductID",
+					dataSource: sourceData,
+					responseDataKey: "Products",
+					updateUrl: "http://someurl",
+					autoCommit: true,
+					autoGenerateColumns: false,
+					autoGenerateLayouts: false,
+					columns: [
+						{ headerText: "ID", key: "ProductID", dataType: "number" },
+						{ headerText: "Units In Stock", key: "UnitsInStock", dataType: "number" },
+						{ headerText: "Description", key: "ProductDescription", dataType: "string" },
+						{ headerText: "Price", key: "UnitPrice", dataType: "number" },
+						{ headerText: "Date Added", key: "DateAdded", dataType: "date", format: "dd/MM/yyyy" }
+					],
+					features: [
+						{
+							name: "Updating",
+							inherit: true
+						}
+					],
+					columnLayouts: [
+						{
+							key: "Suppliers",
+							primaryKey: "SupplierID",
+							foreignKey: "ProductID",
+							autoCommit: true,
+							autoGenerateColumns: false,
+							autoGenerateLayouts: false,
+							columns: [
+								{ headerText: "SupplierID", key: "SupplierID", dataType: "number", width: "30%" },
+								{ key: "ProductID", hidden: true, dataType: "number" },
+								{ headerText: "Capacity", key: "Capacity", dataType: "number" }
 							]
 						}
 					]
@@ -571,6 +655,25 @@
 				equal(grid.igGridUpdating("isEditing"), true, "Editing started correctly");
 				grid.igGrid("destroy").remove();
 			});
+			//bug #228032 - FK is not available for added rows in child layouts
+			test("Test FK for added rows in child layouts", function () {
+				var parentGrid = $("#hGrid").igHierarchicalGrid("rootWidget"),
+								rowDomElement = parentGrid.rowAt(0);
+				$("#hGrid").igHierarchicalGrid("expand", rowDomElement, function () {
+					children.eq(0).igGridUpdating("addRow", { SupplierID: 5, Capacity: 123 });
+				});
+				var children = $("#hGrid").igHierarchicalGrid("allChildren")
+				stop();
+				setTimeout(function () {
+					equal(children.igGrid("allTransactions")[0].type, "newrow");
+					equal(children.igGrid("allTransactions")[0].rowId, 5);
+					equal(children.igGrid("allTransactions")[0].row.SupplierID, 5);
+					equal(children.igGrid("allTransactions")[0].row.Capacity, 123);
+					equal((children.igGrid("allTransactions")[0].row.ProductID != null && children.eq(0).igGrid("allTransactions")[0].row.ProductID != undefined), true);
+					equal(children.igGrid("allTransactions")[0].row.ProductID, 0);
+					start();
+				}, 800);
+			});
 		});
 	</script>
 	<script type="text/javascript" src="../../../testswarm/inject.js"></script>
@@ -581,6 +684,7 @@
 		<table id="grid2"></table>
 		<table id="grid3"></table>
 		<table id="mappedGrid"></table>
+		<table id="hGrid"></table>
 	</div>
 	<div style="float: right; width: 400px; overflow: auto;">
 		<h1 id="qunit-header">Test results</h1>
