@@ -1695,6 +1695,70 @@
 				}, 200);
 			});
 
+			//bug 229335
+			test("Test if hiding modal dialog via Feature chooser works as expected in hierarchical grid.", function(){
+				$("<table id='hGrid_229335'></table>").appendTo(document.body).igHierarchicalGrid({
+					autoGenerateLayouts: true,
+					autoGenerateColumns: true,
+					dataSource: adventureWorksCustomerSales,
+					responseDataKey: "Records",
+					expandCollapseAnimations: false,
+					expandColWidth: 50,
+					dataSourceType: "json",
+					expandTooltip: "expand me",
+					collapseTooltip: "collapse me",
+					initialExpandDepth: 0,
+					pathSeparator: "//",
+					primaryKey: "CustomerID",
+					width: 800,
+					height: 500,
+					features: [{ name: "Filtering", mode: "advanced" , inherit: true}, { name: "Hiding" , inherit: true}, { name: "Sorting", mode: "multi", inherit: true }]
+				});
+
+				stop();
+
+				setTimeout(function () {
+					start();
+					//open feature chooser for parent
+					$("#hGrid_229335_featureChooser_headerButton_AccountNumber").mousedown();
+					//open advanced column chooser dialog
+					$("#hGrid_229335_featurechooser_dd_li_AccountNumber_ColumnChooser").mousedown();
+
+					var dialog = $("#hGrid_229335_hiding_modalDialog:visible");
+					equal(dialog.length, 1, "Dialog should be visible.");
+
+					var items = dialog.find("ul.ui-iggrid-columnchooser-listitems").children();
+					var cols = $("#hGrid_229335").igGrid("option", "columns");
+					equal(items.length, cols.length, "There should be an item rendered for each column.");
+
+					items.each(function (ind) {
+						equal($(this).find(".ui-iggrid-dialog-text").text(), cols[ind].headerText, "Rendered elements should correspond to the columns.");
+					});
+					stop();
+					setTimeout(function () {
+						start();
+						//close dialog
+						$("#hGrid_229335_hiding_modalDialog_footer_buttoncancel").click();
+
+						//open FC for child
+						$("#hGrid_229335_1_CustomerAddresses_child_featureChooser_headerButton_AddressTypeID").mousedown();
+						//open advanced column chooser dialog
+						$("#hGrid_229335_1_CustomerAddresses_child_featurechooser_dd_li_AddressTypeID_ColumnChooser").mousedown();
+
+						dialog = $("#hGrid_229335_1_CustomerAddresses_child_hiding_modalDialog:visible");
+						equal(dialog.length, 1, "Dialog should be visible.");
+
+						var items = dialog.find("ul.ui-iggrid-columnchooser-listitems").children();
+						var cols = $("#hGrid_229335_1_CustomerAddresses_child").igGrid("option", "columns");
+						equal(items.length, cols.length, "There should be an item rendered for each column.");
+
+						items.each(function (ind) {
+							equal($(this).find(".ui-iggrid-dialog-text").text(), cols[ind].headerText, "Rendered elements should correspond to the columns.");
+						});
+					}, 200);
+				}, 400);
+			});
+
 			//bug 223526 - When expanding rows with API in igHierarchicalGrid it is not possible to scroll to bottom
 			test("test scrolling with mouse wheel after expanding rows", function() {
 				stop();
