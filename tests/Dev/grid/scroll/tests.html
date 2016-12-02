@@ -257,6 +257,61 @@
 			$.ig.util.isTouch = false;
 			$.ig.util.getScrollWidth = getScrollWidthFunc;
 		});
+
+		// Bug 227013
+		test("igScroll Bug Test #227013: test if unfixing a column on touch only devices reset the scroll position on both axes", function () {
+		    var $grid, scrollContainer,
+				table = $("<table></table>").attr("id", "grid_summ").appendTo($("#gridsContainer"));
+
+		    $.ig.util.isTouch = true;
+		    $grid = table.igGrid({
+		        dataSource: adventureWorks.slice(0, 50),
+		        height: "500px",
+		        width: "600px",
+		        scrollbars: true,
+		        primaryKey: "ProductID",
+		        autoCommit: true,
+		        autoGenerateColumns: false,
+		        localSchemaTransform: true,
+		        columns: [
+                    { headerText: "ProductID", key: "ProductID", dataType: "number", width: "200px" },
+                    { headerText: "Product Name", key: "Name", dataType: "string", width: "200px" },
+                    { headerText: "Product Number", key: "ProductNumber", dataType: "string", width: "200px" },
+                    { headerText: "List Price", key: "ListPrice", dataType: "number", width: "200px" },
+                    { headerText: "Standard Cost", key: "StandardCost", dataType: "number", width: "200px" }
+		        ],
+		        features: [
+					{
+					    name: "ColumnFixing",
+					    columnSettings: [
+							{
+							    columnKey: "ProductID",
+							    isFixed: true
+							}
+					    ]
+					}
+		        ]
+		    });
+
+		    scrollContainer = $("#grid_summ_scroll");
+			
+			//Pass to the igScroll that it is touch only device 
+			scrollContainer.data("igScroll")._bMixedEnvironment = false;
+			
+		    scrollContainer.igScroll("option", "scrollTop", 200);
+		    scrollContainer.igScroll("option", "scrollLeft", 100);
+
+		    equal(scrollContainer.igScroll("option", "scrollTop"), 200, "vertical scroll position is correct before unfixing");
+		    equal(scrollContainer.igScroll("option", "scrollLeft"), 100, "horizontal scroll position is correct before unfixing");
+
+		    $grid.igGridColumnFixing("unfixColumn", "ProductID", false);
+
+		    equal(scrollContainer.igScroll("option", "scrollTop"), 0, "vertical scroll position has been reset after unfixing");
+		    equal(scrollContainer.igScroll("option", "scrollLeft"), 0, "horizontal scroll position has been reset after unfixing");
+
+		    table.remove();
+		    $.ig.util.isTouch = false;
+		});
 		
 	</script>
 </head>

@@ -691,6 +691,9 @@
 							.css("left", scrollContainer.width() - verticalSrollContainer.width() + "px");
 					}
 				}
+				/* Reset position on touch when unfixing a column */
+				scrollContainer.igScroll("option", "scrollTop", 0);
+				scrollContainer.igScroll("option", "scrollLeft", 0);
 			}
 			if ($(".igscroll-hnative-outer", this.grid.container()).length) {
 				if (this.grid.fixedBodyContainer().length) {
