@@ -7744,7 +7744,7 @@
 			return lastCells;
 		},
 		_increaseLastHeaderCellVScrollbarPadding: function (table, paddingIncrement) {
-			var lastCells, currIncrement, paddingValue, selector = "", i = 0;
+			var lastCells, currIncrement, paddingValue, selector = "", i = 0, updateNonPaddedInd = true;
 			/* M.H. 8 Apr 2015 Fix for bug 186558: When the grid has width, the indicators
 			of a last column of a group receive indentation incorrectly */
 			if (this._isMultiColumnGrid) {
@@ -7756,6 +7756,7 @@
 				selector = selector.slice(0, selector.lastIndexOf(", "));
 				lastCells = table.find(selector);
 			} else {
+				updateNonPaddedInd = false;
 				lastCells = table
 					.children("thead")
 					.children("tr")
@@ -7780,10 +7781,12 @@
 			/* update the margin to be exactly the oposite of the padding cell
 			for the indicators that should always stay on the right regardless of the padding
 			this is the case with the resizing and hiding indicators */
-			lastCells
-				.find("[data-nonpaddedindicator=right]")
-				.css(this._rtl ? "margin-left" :
-				"margin-right", -parseInt(lastCells.css(this._padding), 10) + "px");
+			if (updateNonPaddedInd) {
+				lastCells
+					.find("[data-nonpaddedindicator=right]")
+					.css(this._rtl ? "margin-left" :
+					"margin-right", -parseInt(lastCells.css(this._padding), 10) + "px");
+			}
 			/* L.A. 30 July 2012 - Fixing bug #117293 The drop-down menu is
 			closing when you try to use keyboard navigation in IE */
 			/* table.css('display', ''); */

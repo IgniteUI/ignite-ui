@@ -752,7 +752,7 @@
 				start();
 				var handle, dim, vCenter, w, 
 					iWidth = $("#grid_dblClick > colgroup").children().eq(2).width();
-				ok(iWidth <= 160 && iWidth >= 155, "Test width for column Product Number");
+				ok(iWidth <= 175 && iWidth >= 170, "Test width for column Product Number");
 				// resize column product number
 				$("#grid_dblClick").igGridResizing("resize", "ProductNumber", 300);
 				handle = getGridHeaders("grid_dblClick", false)
