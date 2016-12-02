@@ -22,7 +22,6 @@
 
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.util.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.util.jquery.js"></script>
-	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.util.jquery.js"></script>
 	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.dataSource.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.templating.js"></script>
 	<script type="text/javascript" src="../../../../Source/ClientUI/js/modules/infragistics.ui.shared.js"></script>
@@ -66,7 +65,7 @@
 		// Bug 227164
 		test("igScroll Bug Test #227164: test if vertical scrollbar is updated when summaries are hidden", function () {
 			$.ig.util.isTouch = true;
-			var table = $("<table></table>").attr("id", "grid_summ").appendTo($("#gridsContainer")), row, vScrollbarHeight, $grid;
+			var table = $("<table></table>").attr("id", "grid_summ").appendTo($("#gridsContainer")), vScrollbarHeight, $grid;
 			$grid = table.igGrid({
                 autoGenerateColumns: false,
                 width: "900px",
@@ -103,6 +102,7 @@
 				autoGenerateColumns: false,
 				localSchemaTransform: true,
                 columns: [
+					{ headerText: "ProductID", key: "ProductID", dataType: "number", width: "200px" },
                     { headerText: "Product Name", key: "Name", dataType: "string", width: "200px" },
                     { headerText: "Product Number", key: "ProductNumber", dataType: "string", width: "200px" },
                     { headerText: "List Price", key: "ListPrice", dataType: "number", width: "200px" },
@@ -122,7 +122,142 @@
 			ok(true, "There are no errors");
 			table.remove();
 		});
-	
+		
+		// Bug 227171 without virtualization
+		test("igScroll Bug Test #227171: test if scrollbar is updated when adding rows through the API on touch", function () {
+			var $grid, oldHeight, newHeight, oldScrollWidthFunc,
+				table = $("<table></table>").attr("id", "grid_summ").appendTo($("#gridsContainer")),
+				rowObj = {
+					"Name": "RandomChair",
+					"ProductNumber": "156161SADASD311",
+					"ListPrice": 999,
+					"StandardCost": 1010
+				};
+				
+			
+			//Emulate touch only environment and replace the scrollWidth function to return 0 as when on touch only
+			$.ig.util.isTouch = true;
+			$.ig.util.isSafari = false;
+			getScrollWidthFunc = $.ig.util.getScrollWidth;
+			$.ig.util.getScrollWidth = function () { return 0; };
+			
+			$grid = table.igGrid({
+				autoGenerateColumns: false,
+				localSchemaTransform: true,
+                columns: [
+                    { headerText: "ProductID", key: "ProductID", dataType: "number", width: "200px" },
+                    { headerText: "Product Name", key: "Name", dataType: "string", width: "200px" },
+                    { headerText: "Product Number", key: "ProductNumber", dataType: "string", width: "200px" },
+                    { headerText: "List Price", key: "ListPrice", dataType: "number", width: "200px" },
+                    { headerText: "Standard Cost", key: "StandardCost", dataType: "number", width: "200px" }
+                ],
+                dataSource: adventureWorks,
+				scrollbars: true,
+				primaryKey: "ProductID",
+				autoCommit: true,
+				height: "500px",
+				features: [
+					{
+						name: "Updating"
+					}
+				]
+			});
+
+			oldHeight = $("#grid_summ_scroll_vBar_inner").height();
+			
+			//Add row
+			$grid.igGridUpdating("addRow", rowObj);
+			
+			newHeight = $("#grid_summ_scroll_vBar_inner").height();
+			ok(newHeight > oldHeight, "scrollbar thumb size is not updated");
+			oldHeight = newHeight;
+			
+			// Add row
+			$grid.igGridUpdating("addRow", rowObj);
+			
+			newHeight = $("#grid_summ_scroll_vBar_inner").height();
+			ok(newHeight > oldHeight, "scrollbar thumb size is not updated");
+			oldHeight = newHeight;
+			
+			//Delete row
+			$grid.igGridUpdating("deleteRow", 1);
+			
+			newHeight = $("#grid_summ_scroll_vBar_inner").height();
+			ok(newHeight < oldHeight, "scrollbar thumb size is not updated");
+			
+			table.remove();
+			$.ig.util.isTouch = false;
+			$.ig.util.getScrollWidth = getScrollWidthFunc;
+		});
+		
+		// Bug 227171 with virtualization
+		test("igScroll Bug Test #227171: test if scrollbar is updated when adding rows when having virtualization through the API on touch", function () {
+			var $grid, oldHeight, newHeight, oldScrollWidthFunc,
+				table = $("<table></table>").attr("id", "grid_summ").appendTo($("#gridsContainer")),
+				rowObj = {
+					"Name": "RandomChair",
+					"ProductNumber": "156161SADASD311",
+					"ListPrice": 999,
+					"StandardCost": 1010
+				};
+				
+			//Emulate touch only environment and replace the scrollWidth function to return 0 as when on touch only
+			$.ig.util.isTouch = true;
+			$.ig.util.isSafari = false;
+			getScrollWidthFunc = $.ig.util.getScrollWidth;
+			$.ig.util.getScrollWidth = function () { return 0; };
+			
+			$grid = table.igGrid({
+				dataSource: adventureWorks.slice(0, 20),
+				height: "500px",
+				scrollbars: true,
+				primaryKey: "ProductID",
+				autoCommit: true,
+				autoGenerateColumns: false,
+				localSchemaTransform: true,
+                columns: [
+                    { headerText: "ProductID", key: "ProductID", dataType: "number", width: "200px" },
+                    { headerText: "Product Name", key: "Name", dataType: "string", width: "200px" },
+                    { headerText: "Product Number", key: "ProductNumber", dataType: "string", width: "200px" },
+                    { headerText: "List Price", key: "ListPrice", dataType: "number", width: "200px" },
+                    { headerText: "Standard Cost", key: "StandardCost", dataType: "number", width: "200px" }
+                ],
+				rowVirtualization: true,
+				virtualizationMode: "continuous",
+				features: [
+					{
+						name: "Updating"
+					}
+				]
+			});
+
+			oldHeight = $("#grid_summ_displayContainer_vBar_drag").height();
+
+			//Add row
+			$grid.igGridUpdating("addRow", rowObj);
+			
+			newHeight = $("#grid_summ_displayContainer_vBar_drag").height();
+			ok(newHeight < oldHeight, "scrollbar thumb size is not updated");
+			oldHeight = newHeight;
+
+			//Add row
+			$grid.igGridUpdating("addRow", rowObj);
+			
+			newHeight = $("#grid_summ_displayContainer_vBar_drag").height();
+			ok(newHeight < oldHeight, "scrollbar thumb size is not updated");
+			oldHeight = newHeight;
+			
+			//Delete row
+			$grid.igGridUpdating("deleteRow", 2);
+			
+			newHeight = $("#grid_summ_displayContainer_vBar_drag").height();
+			ok(newHeight > oldHeight, "scrollbar thumb size is not updated");
+			
+			table.remove();
+			$.ig.util.isTouch = false;
+			$.ig.util.getScrollWidth = getScrollWidthFunc;
+		});
+		
 	</script>
 </head>
 <body>

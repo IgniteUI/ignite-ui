@@ -5451,9 +5451,18 @@
 		/* internal notifications */
 		_notifyRowAdded: function (row) {
 			// refactor internalrowadded
-			var rs = this.grid.element.data("igGridRowSelectors"),
+			var container,
+				isVirtualGrid = false,
+				go = this.grid.options,
+				rs = this.grid.element.data("igGridRowSelectors"),
 				pa = this.grid.element.data("igGridPaging"),
 				su = this.grid.element.data("igGridSummaries");
+			if (go.virtualization || go.rowVirtualization || go.columnVirtualization) {
+				container = this.grid._vdisplaycontainer();
+				isVirtualGrid = true;
+			} else {
+				container = this.grid.scrollContainer();
+			}
 			if (rs && typeof rs._rowAdded === "function") {
 				rs._rowAdded(row);
 			}
@@ -5465,12 +5474,29 @@
 			if (su && typeof su._rowAdded === "function") {
 				su._rowAdded(row);
 			}
+			/* S.K. 30 Nov 2016 Fix for bug 227171 */
+			if (container.data("igScroll")) {
+				if (isVirtualGrid) {
+					this.grid._enableVirtualTouchScrollbars();
+				} else {
+					this.grid._enableTouchScrollbars();
+				}
+			}
 			this.grid._fireInternalEvent("_internalRowAdded", { row: row });
 		},
 		_notifyRowDeleted: function (rowId, element) {
-			var se = this.grid.element.data("igGridSelection"),
+			var container,
+				isVirtualGrid = false,
+				go = this.grid.options,
+				se = this.grid.element.data("igGridSelection"),
 				pa = this.grid.element.data("igGridPaging"),
 				su = this.grid.element.data("igGridSummaries");
+			if (go.virtualization || go.rowVirtualization || go.columnVirtualization) {
+				container = this.grid._vdisplaycontainer();
+				isVirtualGrid = true;
+			} else {
+				container = this.grid.scrollContainer();
+			}
 			if (se && typeof se._rowDeleted === "function") {
 				se._rowDeleted(rowId, element);
 			}
@@ -5479,6 +5505,14 @@
 			}
 			if (pa && typeof pa._rowDeleted === "function") {
 				pa._rowDeleted(rowId, element);
+			}
+			/* S.K. 30 Nov 2016 Fix for bug 227171 */
+			if (container.data("igScroll")) {
+				if (isVirtualGrid) {
+					this.grid._enableVirtualTouchScrollbars();
+				} else {
+					this.grid._enableTouchScrollbars();
+				}
 			}
 			this.grid._fireInternalEvent("_internalRowDeleted", { rowID: rowId, row: element });
 		},
