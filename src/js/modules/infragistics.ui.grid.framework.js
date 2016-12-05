@@ -7040,7 +7040,7 @@
 			var rmil = this._moveColumnInHeader(column, target, after, nColArray, fixed),
 				movedColumn = rmil[ 0 ],
 				targetColumn = rmil[ 1 ],
-				indexMod, footer, body;
+				indexMod = 0, footer, body;
 			/* rearrange the cols for the header if needed */
 			if (this.options.fixedHeaders === true) {
 				this._moveCols({
