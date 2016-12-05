@@ -149,7 +149,7 @@
           <description>The column count will be automatically calculated.</description>
         </choice>
       </choices>
-      <description>コンテナーの列数を取得または設定します。</description>
+      <description>Gets/Sets the columns count in the container.</description>
       <codeSamples>
         <![CDATA[ 
       //Initialize
@@ -177,7 +177,7 @@
           <description>The column height will be calculated based on the container height and the other options.</description>
         </choice>
       </choices>
-      <description>コンテナーの各列の高さ。</description>
+      <description>Gets/Sets the height of each column in the container.</description>
       <codeSamples>
         <![CDATA[
       //Initialize
@@ -205,7 +205,7 @@
           <description>The column width will be calculated based on the container width and the other options.</description>
         </choice>
       </choices>
-      <description>コンテナーの各列の幅を取得または設定します。</description>
+      <description>Gets/Sets the width of each column in the container.</description>
       <codeSamples>
         <![CDATA[
       //Initialize
@@ -287,7 +287,7 @@
           <description>The height width can be set as a number in pixels.</description>
         </choice>
       </choices>
-      <description>コンテナーの高さを取得または設定します。</description>
+      <description>Gets/Sets the height of the container.</description>
       <codeSamples>
         <![CDATA[
       //Initialize 
@@ -389,7 +389,7 @@
           <description>The whole content of the tile will be visible in maximized state.</description>
         </choice>
       </choices>
-      <description>最大状態にタイルのコンテンツを取得または設定します。null The whole content of the tile will be visible in maximized state.</description>
+      <description>Gets/Sets the content of the tiles in maximized state.</description>
       <codeSamples>
         <![CDATA[
       //Initialize
@@ -415,7 +415,7 @@
           <description>Option is ignored.</description>
         </choice>
       </choices>
-      <description>最大タイルの配置とサイズ変更のために使用する項目構成のインデックスを取得または設定します。null Option is ignored.</description>
+      <description>Gets/Sets the index of which items configuration will be used for positioning and sizing of the maximized tile.</description>
       <codeSamples>
         <![CDATA[
       //Initialize
@@ -445,7 +445,7 @@
           <description>The whole content of the tile will be visible in minimized state.</description>
         </choice>
       </choices>
-      <description>最小状態にタイルのコンテンツを取得または設定します。null The whole content of the tile will be visible in minimized state.</description>
+      <description>Gets/Sets the content of the tiles in maximized state.</description>
       <codeSamples>
         <![CDATA[
       //Initialize
@@ -543,7 +543,7 @@
           <description>Option is ignored.</description>
         </choice>
       </choices>
-      <description>$.ig.DataSource を参照してください。null Option is ignored.</description>
+      <description>Property in the response which specifies where the data records array will be held (if the response is wrapped). See <![CDATA[<a href="ig.datasource#options:settings.responseDataKey" target="_blank">$.ig.DataSource responseDataKey</a>]]>.</description>
       <codeSamples>
         <![CDATA[  
       //Initialize 
@@ -587,7 +587,7 @@
           <description>Default of 1 column will be used.</description>
         </choice>
       </choices>
-      <description>タイルが最小化された場合、右パネルに表示される列の数を取得または設定します。null Default of 1 column will be used.</description>
+      <description>Gets/Sets how many columns to be displayed in the right panel when the tiles are minimized.</description>
       <codeSamples>
         <![CDATA[ 
       //Initialize
@@ -613,7 +613,7 @@
           <description>Default value equal to the column height will be used.</description>
         </choice>
       </choices>
-      <description>右パネルの最小化されたタイルの高さを取得または設定します。null Default value equal to the column height will be used.</description>
+      <description>Gets/Sets the height of the minimized tiles in the right panel.</description>
       <codeSamples>
         <![CDATA[
       //Initialize
@@ -639,7 +639,7 @@
           <description>Default value equal to the column height will be used.</description>
         </choice>
       </choices>
-      <description>右パネルの最小化されたタイルの幅を取得または設定します。null Default value equal to the column width will be used.</description>
+      <description>Gets/Sets the width of the minimized tiles in the right panel.</description>
       <codeSamples>
         <![CDATA[
       //Initialize
@@ -665,7 +665,7 @@
           <description>The row count will be automatically calculated.</description>
         </choice>
       </choices>
-      <description>コンテナーの行数を取得または設定します。null The row count will be automatically calculated.</description>
+      <description>Gets/Sets the rows count in the container.</description>
       <codeSamples>
         <![CDATA[
       //Initialize
@@ -723,7 +723,7 @@
       </codeSamples>
       <children>
         <option name="collapsed" type="bool" defValue="false">
-          <description>Gets whether the splitter can be collapsible.</description>
+          <description>Gets whether the splitter should be initially collapsed.</description>
           <codeSamples>
             <![CDATA[
           //Initialize
@@ -740,7 +740,7 @@
           </codeSamples>
         </option>
         <option name="collapsible" type="bool" defValue="false">
-          <description>Gets whether the splitter should be initially collapsed.</description>
+          <description>Gets whether the splitter can be collapsible.</description>
           <codeSamples>
             <![CDATA[
           //Initialize
@@ -900,7 +900,7 @@
           <description>The default container width will be used.</description>
         </type>
       </choices>
-      <description>null The default container width will be used.</description>
+      <description>Gets/Sets the width of the container.</description>
       <codeSamples>
         <![CDATA[
       //Initialize
@@ -1175,7 +1175,7 @@
       $(".selector").igTileManager( "maximizedTile");
       ]]>
       </codeSamples>
-      <returns returnType="enumeration">'object|null' を返します。最大化されたタイルを返します。最大化されたタイルがない場合、null。</returns>
+      <returns returnType="object|null">Returns the maximized tile or null if such is not present.</returns>
     </method>
     <method name="minimize">
       <description>最大化されたタイルを最小化します。最大化されたタイルがない場合、結果はありません。</description>
@@ -1194,7 +1194,7 @@
       $(".selector").igTileManager( "minimizedTiles");
       ]]>
       </codeSamples>
-      <returns returnType="enumeration">'object|null' を返します。最小化されたタイルを含む配列を返します。最小化されたタイルがない場合、null。</returns>
+      <returns returnType="object|null">Returns an array with the tiles in minimized state or null if such are not present.</returns>
     </method>
     <method name="reflow">
       <description>タイル マネージャーを再フローします。コンテナーに合わせてタイルを再配置します。</description>
@@ -1208,13 +1208,13 @@
       <param name="event" type="object" optional="true">このアクションを発生させたブラウザを示します (API 以外)。</param>
     </method>
     <method name="splitter">
-      <description>このタイル マネージャーに関連付けられたスプリッターを返します。<![CDATA[<br/>]]>タイル マネージャーが maximizedTileIndex とインスタンス化された場合は null。</description>
+      <description>Returns the splitter associated with this tile manager or <![CDATA[<br/>]]>null if the tile manager was instantiated with maximizedTileIndex.</description>
       <codeSamples>
         <![CDATA[
       $('.selector').igTileManager( "splitter");
       ]]>
       </codeSamples>
-      <returns returnType="enumeration">'object|null' を返します。このタイル マネージャーに関連付けられたスプリッターを返します。タイル マネージャーが maximizedTileIndex とインスタンス化された場合は null。</returns>
+      <returns returnType="object|null">Returns the splitter associated with this tile manager or <![CDATA[<br/>]]>null if the tile manager was instantiated with maximizedTileIndex.</returns>
     </method>
     <method name="widget">
       <description>このウィジェットを表す要素を返します。</description>
