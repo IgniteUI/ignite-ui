@@ -15,8 +15,12 @@
 
 	// igCombo specific code for two way data binding
 	$.ig.angular.igCombo = $.ig.angular.igCombo || {};
-	$.ig.angular.igCombo.element = $.ig.angular.igCombo.element || "<input></input>";
-	$.ig.angular.igCombo.events = [ "igcombotextchanged", "igcomboselectionchanged" ];
+	$.ig.angular.igCombo.element = $.ig.angular.igCombo.element || "<div></div>";
+	$.ig.angular.igCombo.events =  [
+		"igcombofiltered",
+		"igcomboselectionchanged",
+		"igcombotextchanged"
+	];
 
 	// Mark watchers for discoverability
 	function markWatcher(scope, controlName, attrs) {
@@ -188,6 +192,10 @@
 		element.on($.ig.angular.igCombo.events.join(" "), function (event, args) {
 			scope.$apply(function () {
 				model.$setViewValue(comboValue(args.owner));
+			});
+		}).on("click", "div.ui-igcombo-clear", function () {
+			scope.$apply(function () {
+				model.$setViewValue([]);
 			});
 		}).one("$destroy", function () {
 			unbinder();
