@@ -5446,7 +5446,7 @@
 			}
 			*/
 		},
-		_igScrollCreated: function () {
+		_igScrollCreated: function (evt) {
 			var div, id = this.id(),
 				self = this,
 				scrollSettings = this.options.scrollSettings;
@@ -5484,12 +5484,15 @@
 					div.igScroll("option", "scrollOnlyHBar", true);
 				}
 
-				self._enableVirtualTouchScrollbars();
+				this._enableVirtualTouchScrollbars();
 				div.igScroll("option", scrollSettings);
 
-				div.on("iggridrendered", function () {
-					self._enableVirtualTouchScrollbars();
-					div.igScroll("option", scrollSettings);
+				/* Used in remote scenarios where the data is not yet rendered */
+				div.on("iggridrendered", function (evt, ui) {
+					if (self.id() === ui.owner.id()) {
+						self._enableVirtualTouchScrollbars();
+						div.igScroll("option", scrollSettings);
+					}
 				});
 			} else {
 				div = this.scrollContainer();
@@ -5516,13 +5519,15 @@
 					}
 				}
 
-				self._enableTouchScrollbars();
+				this._enableTouchScrollbars();
 				div.igScroll("option", scrollSettings);
 
 				/* Used in remote scenarios where the data is not yet rendered */
-				div.on("iggridrendered", function () {
-					self._enableTouchScrollbars();
-					div.igScroll("option", scrollSettings);
+				div.on("iggridrendered", function (evt, ui) {
+					if (self.id() === ui.owner.id()) {
+						self._enableTouchScrollbars();
+						div.igScroll("option", scrollSettings);
+					}
 				});
 
 				this.element.on("iggrid_heightchanged", $.proxy(this._enableTouchScrollbars, this));
@@ -5532,6 +5537,8 @@
 			div.on("iggriddatarendered", function () {
 				div.data("igScroll")._refreshScrollbars();
 			});
+
+			evt.stopPropagation();
 		},
 		_enableTouchScrollbars: function () {
 			var div = this.scrollContainer(),

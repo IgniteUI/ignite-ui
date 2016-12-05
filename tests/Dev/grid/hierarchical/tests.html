@@ -48,6 +48,7 @@
 	<script type="text/javascript" src="../../../../Builds/JavaScript/tests/instrumentedFiles/infragistics.ui.grid.tooltips.js"></script>
 
 	<script type="text/javascript" src="../../common/data/adventureWorksCustomerSales.js"></script>
+    <script type="text/javascript" src="../../common/data/hierarchicalProducts.js"></script>
 	
 	<script type="text/javascript">
 		$.ajaxPrefilter(function (options, originalOptions, jqXHR) {
@@ -1802,6 +1803,73 @@
 						"The scroller is to the bottom");
 					start();
 				});
+			});
+
+		    //bug 229441 - igHierarchical grid throws exception when virtualization is enabled, grid is scrolled down and a row is expanded
+			test("test expanding a row after the grid is scroll down with virtualization", function() {
+			    $("<table id='hGrid_229441'></table>").appendTo(document.body).igHierarchicalGrid({
+			        width: 800,
+			        height: 500,
+			        dataSource: testData,
+			        primaryKey: "txnId",
+			        virtualization: true,
+			        virtualizationMode: 'continuous',
+			        odata: false,
+			        autoGenerateColumns: false,
+			        autoGenerateLayouts: false,
+			        columns: [
+					   { headerText: 'ID', key: 'txnId', dataType: 'string', width: '100px'/*, hidden: true*/ },
+					   { headerText: "x", key: "search", dataType: "string", unbound: true, width: '30px', template: "<input type='button' onclick='NotesModule.showAddNoteDialog(\"${txnId}\");' value='?' class='lookup-button'/>" },
+					   { headerText: 'Brand', key: 'brand', dataType: 'string', width: '90px' },
+					   { headerText: 'Mortgage Acc No', key: 'mortgageAccountNumber', dataType: 'string', width: '90px' },
+					   { headerText: 'Description', key: 'statementNarrative', dataType: 'string', width: '400px' },
+					   { headerText: 'Amount', key: 'amount', dataType: 'number', format: "currency", width: '100px', columnCssClass: "numericAlignment" },
+					   { headerText: 'Curr', key: 'currency', dataType: 'string', width: '90px' },
+					   { headerText: 'Transaction Date', key: 'transactionDate', dataType: 'date', width: '150px' },
+					   { headerText: 'Pool Code', key: 'poolCode', dataType: 'string', width: '90px' },
+					   { headerText: 'Pool Acc No', key: 'poolCodeAccountNumber', dataType: 'string', width: '90px' },
+					   { headerText: 'Pool Sort Code', key: 'poolCodeSortcode', dataType: 'string', width: '90px' },
+					   { headerText: 'TLA', key: 'tlaCode', dataType: 'string', width: '90px' },
+					   { headerText: 'Legacy Pool Code', key: 'legacyPoolCode', dataType: 'string', width: '90px' },
+					   { headerText: 'Summit Process ID', key: 'summitProcessStatusId', dataType: 'string', width: '90px' },
+					   { headerText: 'Cat ID', key: 'categoryId', dataType: 'string', width: '90px' },
+					   { headerText: 'Category', key: 'categoryAlias', dataType: 'string', width: '90px' }
+			        ],
+			        childrenDataProperty: "notes",
+			        columnLayouts: [
+						{
+						    key: "notes",
+						    autoCommit: true,
+						    autoGenerateColumns: false,
+						    autofitLastColumn: false,
+						    primaryKey: "noteid",
+						    width: "100%",
+						    height: "500px",
+						    columns: [
+							{ key: "noteid", headerText: "ID", dataType: "number", width: "100px" },
+							{ key: "txnId", headerText: "blah", dataType: "number", width: "100px" }, 
+							{ key: "timestamp", headerText: "When", dataType: "string", width: "20%" },
+							{ key: "user", headerText: "By", dataType: "string", width: "20%" },
+							{ key: "text", headerText: "Message", dataType: "string" }
+						    ]
+						}
+			        ],
+			        virtualization: true,
+			        virtualizationMode: 'continuous',
+			    });
+				
+			    $("#hGrid_229441_scrollContainer").scrollTop(3291);
+				
+			    stop();
+			    setTimeout(function () {
+			        $("#hGrid_229441").igHierarchicalGrid("expand", $("tr [data-id='84737831']").eq(0));
+				
+			        setTimeout(function () {			
+			            equal($("#hGrid_229441_scrollContainer").scrollTop(), 3291, "the igHierarchicalGrid did not scroll after expanding a row");
+			            $("#hGrid_229441").remove();
+			            start();
+			        }, 2000);
+			    }, 200);
 			});
 		}
 
