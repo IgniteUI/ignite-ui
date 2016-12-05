@@ -859,11 +859,7 @@
 							opts[ i ].dataSourceUrl = ds;
 						}
 						if (opts[ i ].dataSourceUrl && $.type(opts[ i ].dataSourceUrl) === "string") {
-							if (opts[ i ].dataSourceUrl.indexOf("?") !== -1) {
-								opts[ i ].dataSourceUrl += "&" + this._hds._encodeUrlPath(rowid, opts[ i ].key); //rowid + "/[" + opts[ i ].key + "]";
-							} else {
-								opts[ i ].dataSourceUrl += "?" + this._hds._encodeUrlPath(rowid, opts[ i ].key);
-							}
+							opts[ i ].dataSourceUrl = $.ig.util.appendToQueryString(opts[ i ].dataSourceUrl, this._hds._encodeUrlPath(rowid, opts[ i ].key));
 						}
 						/* we need to copy the ig_pk col, if present (that's given there are no primary keys defined).
 						in that case the grid is generating the primary keys itself, so that auto generation of layouts
@@ -969,13 +965,7 @@
 								}
 
 								//if there is a query string the pid should be appended to the main url not to the end of the url
-								if (dsString.indexOf("?") !== -1) {
-									mainUrl = dsString.substring(0, dsString.indexOf("?"));
-									queryStr = dsString.substring(dsString.indexOf("?"), dsString.length);
-									opts[ i ].dataSource = mainUrl + "(" + pid + ")" + queryStr;
-								} else {
-									opts[ i ].dataSource = dsString + "(" + pid + ")";
-								}
+								opts[ i ].dataSource = $.ig.util.prependToQueryString(dsString, "(" + pid + ")");
 							} else {
 								// the OData spec specifies that all deferred content which hasn't been initially retrieved using $expand
 								// should be contained in a __deferred object.
@@ -986,14 +976,14 @@
 									for child data sources. The OData spec doesn't say anything about $expand and __deferred syntax having callback
 									i.e. it's not inherited from parent URLs.*/
 									if (dsobj.indexOf("$callback=?") !== -1) {
-										opts[ i ].dataSource += "?$callback=?";
+										opts[ i ].dataSource = $.ig.util.appendToQueryString(dsobj, "$callback=?");
 									}
 									/* copy $format */
-									if (dsobj.indexOf("$format=") !== -1) {
+									if (dsobj.indexOf("$format=") !== -1 && opts[ i ].dataSource.indexOf("$format=json") === -1) {
 										if (dsobj.indexOf("$format=json") !== -1) {
-											opts[ i ].dataSource += "&$format=json";
+											opts[ i ].dataSource = $.ig.util.appendToQueryString(opts[ i ].dataSource, "$format=json");
 										} else {
-											opts[ i ].dataSource += "&$format=atom";
+											opts[ i ].dataSource = $.ig.util.appendToQueryString(opts[ i ].dataSource, "$format=atom");
 										}
 									}
 								}
@@ -1023,22 +1013,18 @@
 							The problem is caused because dataSourceUrl is not used anymore. dataSource is used instead.
 							*/
 							if (opts[ i ].dataSource) {
-								if (opts[ i ].dataSource.indexOf("?") !== -1) {
-									opts[ i ].dataSource += "&" + this._hds._encodeUrlPath(rowid, opts[ i ].key);
-								} else {
-									opts[ i ].dataSource += "?" + this._hds._encodeUrlPath(rowid, opts[ i ].key);
-								}
+								opts[ i ].dataSource = $.ig.util.appendToQueryString(opts[ i ].dataSource, this._hds._encodeUrlPath(rowid, opts[ i ].key));
 								opts[ i ].dataSourceType = "remoteUrl";
 							} else {
 								// 10 Oct. 2011 - Fix for bug #91254
 								if ($.type(ds) !== "string") {
 									// it is possible ds to be array - check bug 210760
 									if ($.type(opts[ i ].dataSource) === "string") {
-										opts[ i ].dataSource += "?" + this._hds._encodeUrlPath(rowid, opts[ i ].key);
+										opts[ i ].dataSource =  $.ig.util.appendToQueryString(opts[ i ].dataSource, this._hds._encodeUrlPath(rowid, opts[ i ].key));
 										opts[ i ].dataSourceType = "remoteUrl";
 									}
 								} else {
-									opts[ i ].dataSource = ds + "?" + this._hds._encodeUrlPath(rowid, opts[ i ].key);
+									opts[ i ].dataSource = $.ig.util.appendToQueryString(ds ,this._hds._encodeUrlPath(rowid, opts[ i ].key));
 									/* this._hds.populate(rowid, $.proxy(this._populateComplete, this), params); */
 								}
 							}
