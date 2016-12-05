@@ -3,17 +3,17 @@
   <overview>
     <description><![CDATA[
         <p>igGrid コントロールは、以下のようなユーザーインタラクションを含む jQuery グリッドです。 
-        <a href="ui.iggridfiltering.html">filtering</a>、
-        <a href="ui.iggridgroupby.html">grouping</a>、
-        <a href="ui.iggridhiding.html">column hiding</a> および 
-        <a href="ui.iggridresizing.html">resizing</a>、
-        <a href="ui.iggridpaging.html">paging</a>、
-        <a href="ui.iggridrowselectors.html">row</a> および 
-        <a href="ui.iggridselection.html">cell selection</a>、
-        <a href="ui.iggridsorting.html">sorting</a>、
-        <a href="ui.iggridsummaries.html">summaries</a>、 
-        <a href="ui.iggridtooltips.html">tooltips</a>、および
-        <a href="ui.iggridupdating.html">data editing</a> 機能。</p>
+        <a href="ui.iggridfiltering.html">フィルタリング</a>、
+        <a href="ui.iggridgroupby.html">グループ化</a>、
+        <a href="ui.iggridhiding.html">列の非表示</a> および 
+        <a href="ui.iggridresizing.html">サイズ変更</a>、
+        <a href="ui.iggridpaging.html">ページング</a>、
+        <a href="ui.iggridrowselectors.html">行</a> および 
+        <a href="ui.iggridselection.html">セル選択</a>、
+        <a href="ui.iggridsorting.html">並べ替え</a>、
+        <a href="ui.iggridsummaries.html">集計</a>、 
+        <a href="ui.iggridtooltips.html">ツールチップ</a>、および
+        <a href="ui.iggridupdating.html">データ編集</a>機能。</p>
         <p><strong>注:</strong> igGrid はスタンドアロン コントロールで、igHierarchicalGrid コントロールのベースです。igGrid に適用する API は igHierarchicalGrid コントロールにも適用します。</p>
         <p>以下のコード スニペットは、igGrid コントロールを初期化する方法を示します。</p>
         <a href="http://jp.igniteui.com/help/iggrid-overview" target="_blank">この API を使用して作業を開始するための情報はここをクリックしてください</a>。igGrid コントロールに必要なスクリプトとテーマを参照する方法については、<a href="http://jp.igniteui.com/help/deployment-guide-javascript-resources" target="_blank">Ignite UI の JavaScript リソースの使用</a> および <a href="http://jp.igniteui.com/help/deployment-guide-styling-and-theming" target="_blank">Ignite UI のスタイリングとテーマ</a>。<p></p>
@@ -216,7 +216,7 @@
           <description>平均列幅は数値 (25) として設定できます。</description>
         </choice>
       </choices>
-      <description>Used for <![CDATA[<a href="ui.iggrid#options:columnVirtualization" target="_blank">column virtualization</a>]]> - <![CDATA[<a href="ui.iggrid#options:virtualizationMode" target="_blank">fixed mode</a>]]>.これは列幅の平均値 (ピクセル単位) です。</description>
+      <description><![CDATA[<a href="ui.iggrid#options:virtualizationMode" target="_blank">固定モード</a>]]>で<![CDATA[<a href="ui.iggrid#options:columnVirtualization" target="_blank">列の仮想化</a>]]>に使用されます。これは列幅の平均値 (ピクセル単位) です。</description>
       <codeSamples><![CDATA[ 
 				// Initialize
 				$(".selector").igGrid({
