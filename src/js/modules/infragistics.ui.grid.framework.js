@@ -9456,7 +9456,7 @@
 			when invoked on elements with many children */
 			var hasVScrollbar;
 			hasVScrollbar = (this.options.autoAdjustHeight &&
-				this.element.height() <= this.scrollContainer().height()) ||
+				this.element.outerHeight() <= this.scrollContainer().height()) ||
 				(!this.options.autoAdjustHeight &&
 				this.options.avgRowHeight * this.element[ 0 ].rows.length < parseInt(this.options.height, 10));
 			return !hasVScrollbar;
