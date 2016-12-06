@@ -2105,9 +2105,15 @@
       <returns returnType="object">.</returns>
     </method>
     <method name="dataBind">
-      <description>
-      </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <description>Data binds to the current data source.</description>
+      <codeSamples><![CDATA[ 
+				var mashupSources = [
+					{ dataSource: jsArray, primaryKey: "ID" },
+					{ dataSource: xmlDoc, type: "xml", primaryKey: "ID" ,schema: xmlSchema }
+				];
+				var dsMashup = new $.ig.MashupDataSource({ dataSource: mashupSources });
+				dsMashup.dataBind();
+			 ]]></codeSamples>
     </method>
     <method name="dataSource" inherited="true">
       <description>Gets/sets the dataSource setting. If no parameter is specified, returns settings.dataSource.</description>

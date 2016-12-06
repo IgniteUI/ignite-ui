@@ -441,7 +441,10 @@
       ]]></codeSamples>
     </event>
     <event name="childGridRendered" cancel="false">
-      <description>Event fired when child grid is rendered<![CDATA[<br/>]]>				use args.owner to access the hierarchical grid object<![CDATA[<br/>]]>				use args.parentrow to access the row element for the row that's about to be populated<![CDATA[<br/>]]>				use args.childgrid to get reference to the child grid.</description>
+      <description>Event fired when child grid is rendered
+				use args.owner to access the hierarchical grid object
+				use args.parentrow to access the row element for the row that's about to be populated
+				use args.childgrid to get reference to the child grid.</description>
       <codeSamples><![CDATA[ 
       $(document).delegate(".selector", "igchildgridrendered", function (evt, ui) {
             //return the triggered event
@@ -459,7 +462,10 @@
       ]]></codeSamples>
     </event>
     <event name="childrenPopulated" cancel="false">
-      <description>Event which is fired when children have been populated (Load on demand)<![CDATA[<br/>]]>				use args.owner to access the hierarchical grid object<![CDATA[<br/>]]>				use args.parentrow to access the row element for the row that was populated<![CDATA[<br/>]]>				use args.id to get the data ID of the row.</description>
+      <description>Event which is fired when children have been populated (Load on demand)
+				use args.owner to access the hierarchical grid object
+				use args.parentrow to access the row element for the row that was populated
+				use args.id to get the data ID of the row.</description>
       <codeSamples><![CDATA[   
         //Bind after initialization
 	$(document).delegate(".selector","ighierarchicalgridchildrenpopulated", function (evt, ui) {
@@ -495,7 +501,10 @@
          ]]></codeSamples>
     </event>
     <event name="childrenPopulating" cancel="true">
-      <description>Event which is fired when children are about to be populated (Load on demand)<![CDATA[<br/>]]>				use args.owner to access the hierarchical grid object<![CDATA[<br/>]]>				use args.parentrow to access the row element for the row that's about to be populated<![CDATA[<br/>]]>				use args.id to get the data ID of the row.</description>
+      <description>Event which is fired when children are about to be populated (Load on demand)
+				use args.owner to access the hierarchical grid object
+				use args.parentrow to access the row element for the row that's about to be populated
+				use args.id to get the data ID of the row.</description>
       <codeSamples><![CDATA[
         //Bind after initialization
 		$(document).delegate(".selector", "ighierarchicalgridchildrenpopulating", function (evt, ui) {
@@ -531,7 +540,9 @@
         ]]></codeSamples>
     </event>
     <event name="rowCollapsed" cancel="false">
-      <description>Event which is fired when a hierarchical row has been collapsed<![CDATA[<br/>]]>				use args.owner to access the hierarchical grid object<![CDATA[<br/>]]>				use args.parentrow to access the row element for the row that was collapsd.</description>
+      <description>Event which is fired when a hierarchical row has been collapsed
+				use args.owner to access the hierarchical grid object
+				use args.parentrow to access the row element for the row that was collapsd.</description>
       <codeSamples><![CDATA[                 
         //Bind after initialization
 		$(document).delegate(".selector", "ighierarchicalgridrowcollapsed", function (evt, ui) {
@@ -564,7 +575,9 @@
         ]]></codeSamples>
     </event>
     <event name="rowCollapsing" cancel="true">
-      <description>Event which is fired when a hierarchical row is about to be collapsed<![CDATA[<br/>]]>				use args.owner to access the hierarchical grid object<![CDATA[<br/>]]>				use args.parentrow to access the row element for the row that's about to be collapsed.</description>
+      <description>Event which is fired when a hierarchical row is about to be collapsed
+				use args.owner to access the hierarchical grid object
+				use args.parentrow to access the row element for the row that's about to be collapsed.</description>
       <codeSamples><![CDATA[         
         //Bind after initialization
 		$(document).delegate(".selector", "ighierarchicalgridrowcollapsing", function (evt, ui) {
@@ -597,7 +610,9 @@
         ]]></codeSamples>
     </event>
     <event name="rowExpanded" cancel="false">
-      <description>Event which is fired after a hierarchical row has been expanded<![CDATA[<br/>]]>				use args.owner to access the hierarchical grid object<![CDATA[<br/>]]>				use args.parentrow to access the row element for the row that was expanded.</description>
+      <description>Event which is fired after a hierarchical row has been expanded
+				use args.owner to access the hierarchical grid object
+				use args.parentrow to access the row element for the row that was expanded.</description>
       <codeSamples><![CDATA[ 
         //Bind after initialization
 		$(document).delegate(".selector", "ighierarchicalgridrowexpanded", function (evt, ui) {
@@ -630,7 +645,9 @@
         ]]></codeSamples>
     </event>
     <event name="rowExpanding" cancel="true">
-      <description>Event which is fired when a hierarchical row is about to be expanded<![CDATA[<br/>]]>				use args.owner to access the hierarchical grid object<![CDATA[<br/>]]>				use args.parentrow to access the row element for the row that's about to be expanded.</description>
+      <description>Event which is fired when a hierarchical row is about to be expanded
+				use args.owner to access the hierarchical grid object
+				use args.parentrow to access the row element for the row that's about to be expanded.</description>
       <codeSamples><![CDATA[        
         //Bind after initialization
 		$(document).delegate(".selector", "ighierarchicalgridrowexpanding", function (evt, ui) {

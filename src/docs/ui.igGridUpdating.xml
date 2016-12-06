@@ -1433,7 +1433,7 @@
     <option name="startEditTriggers" type="enumeration" defValue="click,F2,enter">
       <choices>
       </choices>
-      <description>Specifies how end-users are able to start edit mode. Possible values: "click", "dblclick", "F2", "enter" and their combinations separated by comma or in array. The keyboard triggers have effect only if the grid cells can receive focus (the grid's <![CDATA[<a href="ui.iggrid#options:tabIndex" target="_blank">tabIndex</a>]]> property should not have a negative value) or Selection is enabled. If "dblclick" is included, then "click" has no effect.</description>
+      <description>Specifies how end-users are able to start edit mode. Possible values: "click", "dblclick", "F2", "enter" and their combinations separated by coma or in array. The keyboard triggers have effect only if the grid cells can receive focus (the grid's <![CDATA[<a href="ui.iggrid#options:tabIndex" target="_blank">tabIndex</a>]]> property should not have a negative value) or Selection is enabled. If "dblclick" is included, then "click" has no effect.</description>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$("#grid").igGrid({
@@ -1513,7 +1513,11 @@
   </options>
   <events>
     <event name="dataDirty" cancel="true">
-      <description>Event fired before the dataDirtyException is thrown. This can be controlled by the <![CDATA[<a href="ui.iggridupdating#options:enableDataDirtyException" target="_blank">enableDataDirtyException</a>]]> property. Any pending changes may be committed in the handler of this event in order to prevent dataDirtyException from being thrown.<![CDATA[<br/>]]>			Return false in order to prevent the exception.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get a reference to GridUpdating.<![CDATA[<br/>]]>			Use ui.owner.grid to get a reference to the grid.</description>
+      <description>Event fired before the dataDirtyException is thrown. This can be controlled by the <![CDATA[<a href="ui.iggridupdating#options:enableDataDirtyException" target="_blank">enableDataDirtyException</a>]]> property. Any pending changes may be committed in the handler of this event in order to prevent dataDirtyException from being thrown.
+			Return false in order to prevent the exception.
+			Function takes arguments evt and ui.
+			Use ui.owner to get a reference to GridUpdating.
+			Use ui.owner.grid to get a reference to the grid.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridupdatingdatadirty", function (evt, ui) {
@@ -1537,7 +1541,18 @@
 			 ]]></codeSamples>
     </event>
     <event name="editCellEnded" cancel="false">
-      <description>Event fired after cell editing ends (including when row editing closes editing for a cell).<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get a reference to GridUpdating.<![CDATA[<br/>]]>			Use ui.owner.grid to get a reference to the grid.<![CDATA[<br/>]]>			Use ui.rowID to get the row's PK value.<![CDATA[<br/>]]>			Use ui.columnIndex to get the index of the column.<![CDATA[<br/>]]>			Use ui.columnKey to get the key of the column.<![CDATA[<br/>]]>			Use ui.editor to get a reference to the editor used for editing the column.<![CDATA[<br/>]]>			Use ui.value to get the new value.<![CDATA[<br/>]]>			Use ui.oldValue to get the old value.<![CDATA[<br/>]]>			Use ui.update to check if the value is changed which will cause update in the data source.<![CDATA[<br/>]]>			Use ui.rowAdding to check if the edit mode is for adding a new row.</description>
+      <description>Event fired after cell editing ends (including when row editing closes editing for a cell).
+			Function takes arguments evt and ui.
+			Use ui.owner to get a reference to GridUpdating.
+			Use ui.owner.grid to get a reference to the grid.
+			Use ui.rowID to get the row's PK value.
+			Use ui.columnIndex to get the index of the column.
+			Use ui.columnKey to get the key of the column.
+			Use ui.editor to get a reference to the editor used for editing the column.
+			Use ui.value to get the new value.
+			Use ui.oldValue to get the old value.
+			Use ui.update to check if the value is changed which will cause update in the data source.
+			Use ui.rowAdding to check if the edit mode is for adding a new row.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridupdatingeditcellended", function (evt, ui) {
@@ -1581,7 +1596,19 @@
 			 ]]></codeSamples>
     </event>
     <event name="editCellEnding" cancel="true">
-      <description>Event fired before cell editing ends (including when row editing closes editing for a cell).<![CDATA[<br/>]]>			Return false in order to prevent the grid from exiting edit mode (only functions if <![CDATA[<a href="ui.iggridupdating#options:editMode" target="_blank">editMode</a>]]> is 'cell').<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get a reference to GridUpdating.<![CDATA[<br/>]]>			Use ui.owner.grid to get a reference to the grid.<![CDATA[<br/>]]>			Use ui.rowID to get the row's PK value.<![CDATA[<br/>]]>			Use ui.columnIndex to get the index of the column.<![CDATA[<br/>]]>			Use ui.columnKey to get the key of the column.<![CDATA[<br/>]]>			Use ui.editor to get a reference to the editor used for editing the column.<![CDATA[<br/>]]>			Use ui.value to get or set the value to be used when updating the data source.<![CDATA[<br/>]]>			Use ui.oldValue to get the old value.<![CDATA[<br/>]]>			Use ui.update to check if the value is changed which will cause update in the data source. Can be manually set to false to prevent this update.<![CDATA[<br/>]]>			Use ui.rowAdding to check if the edit mode is for adding a new row.</description>
+      <description>Event fired before cell editing ends (including when row editing closes editing for a cell).
+			Return false in order to prevent the grid from exiting edit mode (only functions if <![CDATA[<a href="ui.iggridupdating#options:editMode" target="_blank">editMode</a>]]> is 'cell').
+			Function takes arguments evt and ui.
+			Use ui.owner to get a reference to GridUpdating.
+			Use ui.owner.grid to get a reference to the grid.
+			Use ui.rowID to get the row's PK value.
+			Use ui.columnIndex to get the index of the column.
+			Use ui.columnKey to get the key of the column.
+			Use ui.editor to get a reference to the editor used for editing the column.
+			Use ui.value to get or set the value to be used when updating the data source.
+			Use ui.oldValue to get the old value.
+			Use ui.update to check if the value is changed which will cause update in the data source. Can be manually set to false to prevent this update.
+			Use ui.rowAdding to check if the edit mode is for adding a new row.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridupdatingeditcellending", function (evt, ui) {
@@ -1628,7 +1655,16 @@
 			 ]]></codeSamples>
     </event>
     <event name="editCellStarted" cancel="false">
-      <description>Event fired after cell editing begins (including when row editing opens editing for a cell).<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get a reference to GridUpdating.<![CDATA[<br/>]]>			Use ui.owner.grid to get a reference to the grid.<![CDATA[<br/>]]>			Use ui.rowID to get the row's PK value.<![CDATA[<br/>]]>			Use ui.columnIndex to get the index of the column.<![CDATA[<br/>]]>			Use ui.columnKey to get the key of the column.<![CDATA[<br/>]]>			Use ui.editor to get a reference to the editor used for editing the column.<![CDATA[<br/>]]>			Use ui.value to get the value of the editor.<![CDATA[<br/>]]>			Use ui.rowAdding to check if the edit mode is for adding a new row.</description>
+      <description>Event fired after cell editing begins (including when row editing opens editing for a cell).
+			Function takes arguments evt and ui.
+			Use ui.owner to get a reference to GridUpdating.
+			Use ui.owner.grid to get a reference to the grid.
+			Use ui.rowID to get the row's PK value.
+			Use ui.columnIndex to get the index of the column.
+			Use ui.columnKey to get the key of the column.
+			Use ui.editor to get a reference to the editor used for editing the column.
+			Use ui.value to get the value of the editor.
+			Use ui.rowAdding to check if the edit mode is for adding a new row.</description>
       <codeSamples><![CDATA[ 
 				$(document).delegate(".selector", "iggridupdatingeditcellstarted", function (evt, ui) {
 					//return the triggered event
@@ -1668,7 +1704,17 @@
 			 ]]></codeSamples>
     </event>
     <event name="editCellStarting" cancel="true">
-      <description>Event fired before cell editing begins (including when row editing opens editing for a cell).<![CDATA[<br/>]]>			Return false in order to cancel editing.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get a reference to GridUpdating.<![CDATA[<br/>]]>			Use ui.owner.grid to get a reference to the grid.<![CDATA[<br/>]]>			Use ui.rowID to get the row's PK value.<![CDATA[<br/>]]>			Use ui.columnIndex to get the index of the column.<![CDATA[<br/>]]>			Use ui.columnKey to get the key of the column.<![CDATA[<br/>]]>			Use ui.editor to get a reference to the editor used for editing the column.<![CDATA[<br/>]]>			Use ui.value to get or set the value of the editor.<![CDATA[<br/>]]>			Use ui.rowAdding to check if the edit mode is for adding a new row.</description>
+      <description>Event fired before cell editing begins (including when row editing opens editing for a cell).
+			Return false in order to cancel editing.
+			Function takes arguments evt and ui.
+			Use ui.owner to get a reference to GridUpdating.
+			Use ui.owner.grid to get a reference to the grid.
+			Use ui.rowID to get the row's PK value.
+			Use ui.columnIndex to get the index of the column.
+			Use ui.columnKey to get the key of the column.
+			Use ui.editor to get a reference to the editor used for editing the column.
+			Use ui.value to get or set the value of the editor.
+			Use ui.rowAdding to check if the edit mode is for adding a new row.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridupdatingeditcellstarting", function (evt, ui) {
@@ -1709,7 +1755,15 @@
 			 ]]></codeSamples>
     </event>
     <event name="editRowEnded" cancel="false">
-      <description>Event fired after row editing ends.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get a reference to GridUpdating.<![CDATA[<br/>]]>			Use ui.owner.grid to get a reference to the grid.<![CDATA[<br/>]]>			Use ui.rowID to get the row's PK value.<![CDATA[<br/>]]>			Use ui.update to check if any of the values is changed which will cause update in the data source.<![CDATA[<br/>]]>			Use ui.rowAdding to check if the edit mode is for adding a new row.<![CDATA[<br/>]]>			Use ui.values[key] to get the new value for the column with the specified key.<![CDATA[<br/>]]>			Use ui.oldValues[key] to get the old value for the column with the specified key.</description>
+      <description>Event fired after row editing ends.
+			Function takes arguments evt and ui.
+			Use ui.owner to get a reference to GridUpdating.
+			Use ui.owner.grid to get a reference to the grid.
+			Use ui.rowID to get the row's PK value.
+			Use ui.update to check if any of the values is changed which will cause update in the data source.
+			Use ui.rowAdding to check if the edit mode is for adding a new row.
+			Use ui.values[key] to get the new value for the column with the specified key.
+			Use ui.oldValues[key] to get the old value for the column with the specified key.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridupdatingeditrowended", function (evt, ui) {
@@ -1747,7 +1801,16 @@
 			 ]]></codeSamples>
     </event>
     <event name="editRowEnding" cancel="true">
-      <description>Event fired before row editing ends.<![CDATA[<br/>]]>			Return false in order to prevent the grid from exiting edit mode.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get a reference to GridUpdating.<![CDATA[<br/>]]>			Use ui.owner.grid to get a reference to the grid.<![CDATA[<br/>]]>			Use ui.rowID to get the row's PK value.<![CDATA[<br/>]]>			Use ui.update to check if any of the values is changed which will cause update in the data source. Can be manually set to false to prevent this update.<![CDATA[<br/>]]>			Use ui.rowAdding to check if the edit mode is for adding a new row.<![CDATA[<br/>]]>			Use ui.values[key] to get or set the new value for the column with the specified key.<![CDATA[<br/>]]>			Use ui.oldValues[key] to get the old value for the column with the specified key.</description>
+      <description>Event fired before row editing ends.
+			Return false in order to prevent the grid from exiting edit mode.
+			Function takes arguments evt and ui.
+			Use ui.owner to get a reference to GridUpdating.
+			Use ui.owner.grid to get a reference to the grid.
+			Use ui.rowID to get the row's PK value.
+			Use ui.update to check if any of the values is changed which will cause update in the data source. Can be manually set to false to prevent this update.
+			Use ui.rowAdding to check if the edit mode is for adding a new row.
+			Use ui.values[key] to get or set the new value for the column with the specified key.
+			Use ui.oldValues[key] to get the old value for the column with the specified key.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridupdatingeditrowending", function (evt, ui) {
@@ -1785,7 +1848,12 @@
 			 ]]></codeSamples>
     </event>
     <event name="editRowStarted" cancel="false">
-      <description>Event fired after row editing begins.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get a reference to GridUpdating.<![CDATA[<br/>]]>			Use ui.owner.grid to get a reference to the grid.<![CDATA[<br/>]]>			Use ui.rowID to get the row's PK value.<![CDATA[<br/>]]>			Use ui.rowAdding to check if the edit mode is for adding a new row.</description>
+      <description>Event fired after row editing begins.
+			Function takes arguments evt and ui.
+			Use ui.owner to get a reference to GridUpdating.
+			Use ui.owner.grid to get a reference to the grid.
+			Use ui.rowID to get the row's PK value.
+			Use ui.rowAdding to check if the edit mode is for adding a new row.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridupdatingeditrowstarted", function (evt, ui) {
@@ -1814,7 +1882,13 @@
 			 ]]></codeSamples>
     </event>
     <event name="editRowStarting" cancel="true">
-      <description>Event fired before row editing begins.<![CDATA[<br/>]]>			Return false in order to cancel editing.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get a reference to GridUpdating.<![CDATA[<br/>]]>			Use ui.owner.grid to get a reference to the grid.<![CDATA[<br/>]]>			Use ui.rowID to get the row's PK value.<![CDATA[<br/>]]>			Use ui.rowAdding to check if the edit mode is for adding a new row.</description>
+      <description>Event fired before row editing begins.
+			Return false in order to cancel editing.
+			Function takes arguments evt and ui.
+			Use ui.owner to get a reference to GridUpdating.
+			Use ui.owner.grid to get a reference to the grid.
+			Use ui.rowID to get the row's PK value.
+			Use ui.rowAdding to check if the edit mode is for adding a new row.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridupdatingeditrowstarting", function (evt, ui) {
@@ -1843,7 +1917,11 @@
 			 ]]></codeSamples>
     </event>
     <event name="generatePrimaryKeyValue" cancel="false">
-      <description>Event fired before editing starts for adding a new row, when Updating generates an automatic primary key for it.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get a reference to GridUpdating.<![CDATA[<br/>]]>			Use ui.owner.grid to get a reference to the grid.<![CDATA[<br/>]]>			Use ui.value to get the auto-generated primary key (the number of records in the data source + 1) or set a custom unique primary key for the new row.</description>
+      <description>Event fired before editing starts for adding a new row, when Updating generates an automatic primary key for it.
+			Function takes arguments evt and ui.
+			Use ui.owner to get a reference to GridUpdating.
+			Use ui.owner.grid to get a reference to the grid.
+			Use ui.value to get the auto-generated primary key (the number of records in the data source + 1) or set a custom unique primary key for the new row.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridupdatinggenerateprimarykeyvalue", function (evt, ui) {
@@ -1869,7 +1947,12 @@
 			 ]]></codeSamples>
     </event>
     <event name="rowAdded" cancel="false">
-      <description>Event fired after adding a new row.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get a reference to GridUpdating.<![CDATA[<br/>]]>			Use ui.owner.grid to get a reference to the grid.<![CDATA[<br/>]]>			Use ui.values[key] to get the value for the column with the specified key.<![CDATA[<br/>]]>			Use ui.oldValues[key] to get the default value (before editing) for the column with the specified key.</description>
+      <description>Event fired after adding a new row.
+			Function takes arguments evt and ui.
+			Use ui.owner to get a reference to GridUpdating.
+			Use ui.owner.grid to get a reference to the grid.
+			Use ui.values[key] to get the value for the column with the specified key.
+			Use ui.oldValues[key] to get the default value (before editing) for the column with the specified key.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridupdatingrowadded", function (evt, ui) {
@@ -1898,7 +1981,13 @@
 			 ]]></codeSamples>
     </event>
     <event name="rowAdding" cancel="true">
-      <description>Event fired before adding a new row.<![CDATA[<br/>]]>			Return false in order to cancel the adding of the new row to the data source.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get a reference to GridUpdating.<![CDATA[<br/>]]>			Use ui.owner.grid to get a reference to the grid.<![CDATA[<br/>]]>			Use ui.values[key] to get the value for the column with the specified key.<![CDATA[<br/>]]>			Use ui.oldValues[key] to get the default value (before editing) for the column with the specified key.</description>
+      <description>Event fired before adding a new row.
+			Return false in order to cancel the adding of the new row to the data source.
+			Function takes arguments evt and ui.
+			Use ui.owner to get a reference to GridUpdating.
+			Use ui.owner.grid to get a reference to the grid.
+			Use ui.values[key] to get the value for the column with the specified key.
+			Use ui.oldValues[key] to get the default value (before editing) for the column with the specified key.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridupdatingrowadding", function (evt, ui) {
@@ -1927,7 +2016,12 @@
 			 ]]></codeSamples>
     </event>
     <event name="rowDeleted" cancel="false">
-      <description>Event fired after a row is deleted.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get a reference to GridUpdating.<![CDATA[<br/>]]>			Use ui.owner.grid to get a reference to the grid.<![CDATA[<br/>]]>			Use ui.element to get a jQuery object containing the TR element of the deleted row.<![CDATA[<br/>]]>			Use ui.rowID to get the row's PK value.</description>
+      <description>Event fired after a row is deleted.
+			Function takes arguments evt and ui.
+			Use ui.owner to get a reference to GridUpdating.
+			Use ui.owner.grid to get a reference to the grid.
+			Use ui.element to get a jQuery object containing the TR element of the deleted row.
+			Use ui.rowID to get the row's PK value.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridupdatingrowdeleted", function (evt, ui) {
@@ -1956,7 +2050,13 @@
 			 ]]></codeSamples>
     </event>
     <event name="rowDeleting" cancel="true">
-      <description>Event fired before deleting a row.<![CDATA[<br/>]]>			Return false in order to cancel the row's deletion.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get a reference to GridUpdating.<![CDATA[<br/>]]>			Use ui.owner.grid to get a reference to the grid.<![CDATA[<br/>]]>			Use ui.element to get a jQuery object containing the TR element of the row to delete.<![CDATA[<br/>]]>			Use ui.rowID to get the row's PK value.</description>
+      <description>Event fired before deleting a row.
+			Return false in order to cancel the row's deletion.
+			Function takes arguments evt and ui.
+			Use ui.owner to get a reference to GridUpdating.
+			Use ui.owner.grid to get a reference to the grid.
+			Use ui.element to get a jQuery object containing the TR element of the row to delete.
+			Use ui.rowID to get the row's PK value.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridupdatingrowdeleting", function (evt, ui) {
@@ -1985,7 +2085,11 @@
 			 ]]></codeSamples>
     </event>
     <event name="rowEditDialogAfterClose" cancel="false">
-      <description>Event fired after the row edit dialog is closed.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get a reference to GridUpdating.<![CDATA[<br/>]]>			Use ui.owner.grid to get a reference to the grid.<![CDATA[<br/>]]>			Use ui.dialogElement to get reference to row edit dialog DOM element.</description>
+      <description>Event fired after the row edit dialog is closed.
+			Function takes arguments evt and ui.
+			Use ui.owner to get a reference to GridUpdating.
+			Use ui.owner.grid to get a reference to the grid.
+			Use ui.dialogElement to get reference to row edit dialog DOM element.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 					$(document).delegate(".selector", "iggridupdatingroweditdialogafterclose", function (evt, ui) {
@@ -2009,7 +2113,11 @@
 			 ]]></codeSamples>
     </event>
     <event name="rowEditDialogAfterOpen" cancel="false">
-      <description>Event fired after the row edit dialog is opened.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get a reference to GridUpdating.<![CDATA[<br/>]]>			Use ui.owner.grid to get a reference to the grid.<![CDATA[<br/>]]>			Use ui.dialogElement to get reference to row edit dialog DOM element.</description>
+      <description>Event fired after the row edit dialog is opened.
+			Function takes arguments evt and ui.
+			Use ui.owner to get a reference to GridUpdating.
+			Use ui.owner.grid to get a reference to the grid.
+			Use ui.dialogElement to get reference to row edit dialog DOM element.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridupdatingroweditdialogafteropen", function (evt, ui) {
@@ -2033,7 +2141,11 @@
 			 ]]></codeSamples>
     </event>
     <event name="rowEditDialogBeforeClose" cancel="false">
-      <description>Event fired before the row edit dialog is closed.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get a reference to GridUpdating.<![CDATA[<br/>]]>			Use ui.owner.grid to get a reference to the grid.<![CDATA[<br/>]]>			Use ui.dialogElement to get reference to row edit dialog DOM element.</description>
+      <description>Event fired before the row edit dialog is closed.
+			Function takes arguments evt and ui.
+			Use ui.owner to get a reference to GridUpdating.
+			Use ui.owner.grid to get a reference to the grid.
+			Use ui.dialogElement to get reference to row edit dialog DOM element.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridupdatingroweditdialogbeforeclose", function (evt, ui) {
@@ -2057,7 +2169,11 @@
 			 ]]></codeSamples>
     </event>
     <event name="rowEditDialogBeforeOpen" cancel="false">
-      <description>Event fired before the row edit dialog is opened.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get a reference to GridUpdating.<![CDATA[<br/>]]>			Use ui.owner.grid to get a reference to the grid.<![CDATA[<br/>]]>			Use ui.dialogElement to get reference to row edit dialog DOM element.</description>
+      <description>Event fired before the row edit dialog is opened.
+			Function takes arguments evt and ui.
+			Use ui.owner to get a reference to GridUpdating.
+			Use ui.owner.grid to get a reference to the grid.
+			Use ui.dialogElement to get reference to row edit dialog DOM element.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridupdatingroweditdialogbeforeopen", function (evt, ui) {
@@ -2081,7 +2197,11 @@
 			 ]]></codeSamples>
     </event>
     <event name="rowEditDialogContentsRendered" cancel="false">
-      <description>Event fired after the row edit dialog is rendered.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get a reference to GridUpdating.<![CDATA[<br/>]]>			Use ui.owner.grid to get a reference to the grid.<![CDATA[<br/>]]>			Use ui.dialogElement to get reference to row edit dialog DOM element.</description>
+      <description>Event fired after the row edit dialog is rendered.
+			Function takes arguments evt and ui.
+			Use ui.owner to get a reference to GridUpdating.
+			Use ui.owner.grid to get a reference to the grid.
+			Use ui.dialogElement to get reference to row edit dialog DOM element.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridupdatingroweditdialogcontentsrendered", function (evt, ui) {

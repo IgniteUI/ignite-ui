@@ -3176,7 +3176,7 @@
 				ds.nextPage();
 			 ]]></codeSamples>
     </method>
-    <method name="pageCount" inherited="true">
+    <method name="pageCount">
       <description>Returns the total number of pages.</description>
       <codeSamples><![CDATA[ 
 				ds = new $.ig.TreeHierarchicalDataSource({

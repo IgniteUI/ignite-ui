@@ -81,150 +81,388 @@
   </dependencies>
   <options>
     <option name="allowCustomValue" type="bool" defValue="false">
-      <description>Gets sets the ability to enter and keep custom value in the input field.<![CDATA[<br/>]]>				Notes for enabled:<![CDATA[<br/>]]>				1. Allows custom value input only with single selection.<![CDATA[<br/>]]>				2. Custom values will be auto completed to the closest value if autoComplete is enabled.</description>
-      <codeSamples><![CDATA[
-        Moved to GitHub
-      ]]></codeSamples>
+      <description>If set to true:<![CDATA[<br/>]]>				1. Allows custom value input only with single selection.<![CDATA[<br/>]]>				2. Custom values will be auto completed to the closest value if <![CDATA[<a href="ui.igcombo#options:autoComplete" target="_blank">autoComplete</a>]]> is enabled.</description>
+      <codeSamples><![CDATA[ 
+                //Initialize
+                $(".selector").igCombo({
+                    allowCustomValue: true
+                });
+
+                //Get
+                var allowCustomValue = $(".selector").igCombo("option", "allowCustomValue");
+
+                //Set
+                $(".selector").igCombo("option", "allowCustomValue", false);
+             ]]></codeSamples>
     </option>
     <option name="animationHideDuration" type="number" defValue="100">
-      <description>Gets sets hide drop-down list animation duration in milliseconds.</description>
-      <codeSamples><![CDATA[
-        Moved to GitHub
-      ]]></codeSamples>
+      <description>Gets/Sets hide drop-down list animation duration in milliseconds.</description>
+      <codeSamples><![CDATA[ 
+                //Initialize
+                $(".selector").igCombo({
+                    animationHideDuration : 25
+                });
+
+                //Get
+                var animationDuration = $(".selector").igCombo("option", "animationHideDuration");
+
+                //Set
+                $(".selector").igCombo("option", "animationHideDuration", 25);
+             ]]></codeSamples>
     </option>
     <option name="animationShowDuration" type="number" defValue="100">
-      <description>Gets sets show drop-down list animation duration in milliseconds.</description>
+      <description>Gets/Sets show drop-down list animation duration in milliseconds.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+                //Initialize
+                $(".selector").igCombo({
+                    animationShowDuration : 25
+                });
+
+                //Get
+                var animationDuration = $(".selector").igCombo("option", "animationShowDuration");
+
+                //Set
+                $(".selector").igCombo("option", "animationShowDuration", 25);
+             ]]></codeSamples>
     </option>
     <option name="autoComplete" type="bool" defValue="false">
-      <description>Gets sets ability to autocomplete field from first matching item in list.<![CDATA[<br/>]]>				Note: When "autoComplete" option is enabled, then the "startsWith" is used for "filteringCondition" option.</description>
+      <description>Gets/Sets ability to autocomplete field from first matching item in list.<![CDATA[<br/>]]>				Note: When autoComplete option is enabled, then "startsWith" is used for <![CDATA[<a href="ui.igcombo#options:filteringCondition" target="_blank">filteringCondition</a>]]>.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+                //Initialize
+                $(".selector").igCombo({
+                    autoComplete : true
+                });
+
+                //Get
+                var autoComplete = $(".selector").igCombo("option", "autoComplete");
+
+                //Set
+                $(".selector").igCombo("option", "autoComplete", false);
+             ]]></codeSamples>
     </option>
     <option name="autoSelectFirstMatch" type="bool" defValue="true">
-      <description>Gets sets whether the first matching item should be auto selected when typing in input. When multi selection is enabled this option will instead put the active item on the matching element.</description>
+      <description>Gets/Sets whether the first matching item should be auto selected when typing in input. When <![CDATA[<a href="ui.igcombo#options:multiSelection" target="_blank">multiSelection</a>]]> is enabled this option will instead put the active item on the matching element.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+                //Initializes
+                $(".selector").igCombo({
+                    autoSelectFirstMatch : false
+                });
+
+                //Get
+                var autoSelectFirstMatch = $(".selector").igCombo("option", "autoSelectFirstMatch");
+
+                //Set
+                $(".selector").igCombo("option", "autoSelectFirstMatch", true);
+             ]]></codeSamples>
     </option>
     <option name="caseSensitive" type="bool" defValue="false">
-      <description>Gets sets whether filtering and auto selection should be case sensitive.</description>
+      <description>If set to true, filtering and auto selection will be case-sensitive.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+                //Initialize
+                $(".selector").igCombo({
+                    caseSensitive : true
+                });
+
+                //Get
+                var caseSensitive = $(".selector").igCombo("option", "caseSensitive");
+
+                //Set
+                $(".selector").igCombo("option", "caseSensitive", true);
+             ]]></codeSamples>
     </option>
     <option name="clearButtonTitle" type="string" defValue="null">
-      <description>Gets sets title for html element which represent clear button. That is an override for the $.ig.Combo.locale.clearButtonTitle.</description>
+      <description>Gets/Sets title for html element which represent clear button (this is an override for the $.ig.Combo.locale.clearButtonTitle).</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+                //Initialize
+                $(".selector").igCombo({
+                    clearButtonTitle : "Clear value"
+                });
+
+                //Get
+                var title = $(".selector").igCombo("option", "clearButtonTitle");
+
+                //Set
+                $(".selector").igCombo("option", "clearButtonTitle", "Clear value");
+             ]]></codeSamples>
     </option>
     <option name="closeDropDownOnBlur" type="bool" defValue="true">
-      <description>Gets sets ability to close drop-down list when control loses focus.</description>
-      <codeSamples><![CDATA[
-        Moved to GitHub
-      ]]></codeSamples>
+      <description>Gets/Sets ability to close drop-down list when control loses focus.</description>
+      <codeSamples><![CDATA[ 
+                //Initialize
+                $(".selector").igCombo({
+                    closeDropDownOnBlur: false
+                });
+
+                //Get
+                var closeDropDownOnBlur = $(".selector").igCombo("option", "closeDropDownOnBlur");
+
+                //Set
+                $(".selector").igCombo("option", "closeDropDownOnBlur", false);
+             ]]></codeSamples>
     </option>
     <option name="closeDropDownOnSelect" type="bool" defValue="true">
-      <description>Gets sets ability to close drop down list when single item in the list is selected with mouse click or enter press. The default value when multi selection is enabled will be false. This option will not close the drop down when multiple selection is enabled and additive selection is performed.</description>
-      <codeSamples><![CDATA[
-        Moved to GitHub
-      ]]></codeSamples>
+      <description>Gets sets ability to close drop-down list when single item in the list is selected with mouse click or enter press. The default value when <![CDATA[<a href="ui.igcombo#options:multiSelection" target="_blank">multiSelection</a>]]> is enabled will be false. This option will not close the drop down when <![CDATA[<a href="ui.igcombo#options:multiSelection" target="_blank">multiSelection</a>]]> is enabled and additive selection is performed.</description>
+      <codeSamples><![CDATA[ 
+                //Initialize
+                $(".selector").igCombo({
+                    closeDropDownOnSelect: false
+                });
+
+                //Get
+                var closeDropDownOnSelect = $(".selector").igCombo("option", "closeDropDownOnSelect");
+
+                //Set
+                $(".selector").igCombo("option", "closeDropDownOnSelect", false);
+             ]]></codeSamples>
     </option>
     <option name="dataSource" type="object" defValue="null">
-      <description>Gets sets a valid data source accepted by $.ig.DataSource, or an instance of an $.ig.DataSource itself.<![CDATA[<br/>]]>				Note: if it is set to string and "dataSourceType" option is not set, then $.ig.JSONDataSource is used.</description>
+      <description>Gets/Sets a valid data source accepted by <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]>, or an instance of an <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> itself.<![CDATA[<br/>]]>				Note: if it is set to string and <![CDATA[<a href="ui.igcombo#options:dataSourceType" target="_blank">dataSourceType</a>]]> option is not set, then <![CDATA[<a href="ig.jsondatasource" target="_blank">$.ig.JSONDataSource</a>]]> is used.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+                //Initialize
+                $(".selector").igCombo({
+                    dataSource : data
+                });
+
+                //Get
+                var data = $(".selector").igCombo("option", "dataSource");
+
+                //Set
+                $(".selector").igCombo("option", "dataSource", ds);
+             ]]></codeSamples>
     </option>
     <option name="dataSourceType" type="string" defValue="null">
-      <description>Gets sets data source type (such as "json", "xml", etc). Please refer to the documentation of $.ig.DataSource and its type property.</description>
+      <description>Sets data source type (such as "json", "xml", etc). Please refer to the documentation of <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> and its <![CDATA[<a href="ig.datasource#options:settings.type" target="_blank">type</a>]]> property.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+                //Initialize
+                $(".selector").igCombo({
+                    dataSourceType : "xml"
+                });
+
+                //Get
+                var dataType = $(".selector").igCombo("option", "dataSourceType");
+             ]]></codeSamples>
     </option>
     <option name="dataSourceUrl" type="string" defValue="null">
-      <description>Gets sets url which is used for sending JSON on request for remote filtering (MVC for example). That option is required when load on demand is enabled and its type is remote.</description>
+      <description>Sets URL which is used for sending JSON on request for remote filtering (MVC for example). That option is required when <![CDATA[<a href="ui.igcombo#options:loadOnDemandSettings" target="_blank">load on demand</a>]]> is<![CDATA[<br/>]]><![CDATA[<a href="ui.igcombo#options:loadOnDemandSettings.enabled" target="_blank">enabled</a>]]> and its <![CDATA[<a href="ui.igcombo#options:filteringType" target="_blank">type</a>]]> is remote.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+                //Initialize
+                $(".selector").igCombo({
+                    dataSourceUrl : "data.svc"
+                });
+
+                //Get
+                var dataUrl = $(".selector").igCombo("option", "dataSourceUrl");
+             ]]></codeSamples>
     </option>
     <option name="delayInputChangeProcessing" type="number" defValue="250">
       <description>Specifies the delay duration before processing the changes in the input. Useful to boost performance by lowering the count of selection, filtering, auto complete and highlighting operations executed on each input change.</description>
-      <codeSamples><![CDATA[
-        Move to GitHub
-      ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+                //Initialize
+                $(".selector").igCombo({
+                    delayInputChangeProcessing : 500
+                });
+
+                //Get
+                var delayInputChangeProcessing = $(".selector").igCombo("option", "delayInputChangeProcessing");
+
+                //Set
+                $(".selector").igCombo("option", "delayInputChangeProcessing", 1000);
+             ]]></codeSamples>
     </option>
     <option name="dropDownAttachedToBody" type="bool" defValue="true">
-      <description>Gets sets ability to append container of drop-down list to the body or to the parent of combo.</description>
+      <description>If set to true, the container of the drop-down list is appended to the body.<![CDATA[<br/>]]>                If set to false, it is appended to the parent element of the combo.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+                //Initialize
+                $(".selector").igCombo({
+                    dropDownAttachedToBody : false
+                });
+
+                //Get
+                var dropDownAttachedToBody = $(".selector").igCombo("option", "dropDownAttachedToBody");
+             ]]></codeSamples>
     </option>
     <option name="dropDownButtonTitle" type="string" defValue="null">
-      <description>Gets sets title for html element which represend drop-down button. That is an override for the $.ig.Combo.locale.dropDownButtonTitle.</description>
+      <description>Gets/Sets title for html element which represent the drop-down button. This is an override for the $.ig.Combo.locale.dropDownButtonTitle.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+                //Initialize
+                $(".selector").igCombo({
+                    dropDownButtonTitle : "Open Dropdown"
+                });
+
+                //Get
+                var title = $(".selector").igCombo("option", "dropDownButtonTitle");
+
+                //Set
+                $(".selector").igCombo("option", "dropDownButtonTitle", "Open Dropdown");
+             ]]></codeSamples>
     </option>
     <option name="dropDownOnFocus" type="bool" defValue="false">
-      <description>Gets sets ability to show drop down list when combo gets focus. This option has effect only if mode is 'editable'.</description>
+      <description>Gets/Sets ability to show the drop-down list when the combo is in focus. This option has effect only if the combo is in editable <![CDATA[<a href="ui.igcombo#options:mode" target="_blank">mode</a>]]>.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+                //Initialize
+                $(".selector").igCombo({
+                    dropDownOnFocus : true
+                });
+
+                //Get
+                var dropDownOnFocus = $(".selector").igCombo("option", "dropDownOnFocus");
+
+                //Set
+                $(".selector").igCombo("option", "dropDownOnFocus", true);
+             ]]></codeSamples>
     </option>
     <option name="dropDownOrientation" type="enumeration" defValue="auto">
       <choices>
+        <choice name="auto" type="string">
+          <description>if there is enough space, it positions the drop-down list below the combo input, otherwise - above the combo input.</description>
+        </choice>
+        <choice name="bottom" type="string">
+          <description>below the combo input.</description>
+        </choice>
+        <choice name="top" type="string">
+          <description>above the combo input.</description>
+        </choice>
       </choices>
-      <description>Gets sets drop down opening orientation for the drop down list when open button is clicked.</description>
+      <description>Gets/Sets drop-down list orientation when open button is clicked.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+                //Initialize
+                $(".selector").igCombo({
+                    dropDownOrientation : "top"
+                });
+                //Get
+                var dropDownOrientation = $(".selector").igCombo("option", "dropDownOrientation");
+                //Set
+                $(".selector").igCombo("option", "dropDownOrientation", "top");
+             ]]></codeSamples>
     </option>
     <option name="dropDownWidth" type="enumeration" defValue="null">
       <choices>
-        <type name="string">
-          <description>The default drop down width can be set in pixels (px).</description>
-        </type>
-        <type name="number">
-          <description>The default drop down width can be set as a number.</description>
-        </type>
+        <choice name="string" type="string">
+          <description>The default drop-down list width can be set in pixels (px).</description>
+        </choice>
+        <choice name="number" type="number">
+          <description>The default drop-down list width can be set as a number.</description>
+        </choice>
       </choices>
-      <description>Gets sets width of drop down list in pixels.</description>
+      <description>Gets/Sets the width of drop-down list in pixels.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+                //Initialize
+                $(".selector").igCombo({
+                    dropDownWidth : 200
+                });
+                //Get
+                var width = $(".selector").igCombo("option", "dropDownWidth");
+                //Set
+                $(".selector").igCombo("option", "dropDownWidth", 200);
+             ]]></codeSamples>
     </option>
     <option name="enableClearButton" type="bool" defValue="true">
-      <description>Specifies whether the clear button should be rendered. When mode is drop down with single selection, readonly or readonlylist this option will default to false. It can still be enabled when it is specifically set to true.</description>
+      <description>Specifies whether the clear button should be rendered.<![CDATA[<br/>]]>            When the <![CDATA[<a href="ui.igcombo#options:mode" target="_blank">mode</a>]]> is single selection, readonly or readonlylist this option will default to false. It can still be enabled when it is specifically set to true.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+                //Initialize
+                $(".selector").igCombo({
+                    enableClearButton : false
+                });
+
+                //Get
+                var enableClearButton = $(".selector").igCombo("option", "enableClearButton");
+
+                //Set
+                $(".selector").igCombo("option", "enableClearButton", false);
+             ]]></codeSamples>
     </option>
     <option name="filterExprUrlKey" type="string" defValue="null">
-      <description>Gets sets url key name that specifies how the remote filtering expressions will be encoded for remote requests, e.g. &amp;filter('col') = startsWith. Default is OData.</description>
+      <description>Gets/Sets URL key name that specifies how the remote filtering expressions will be encoded for remote requests, e.g. &amp;filter('col') = startsWith. Default is OData.</description>
       <codeSamples><![CDATA[ 
-        Move to GitHub
-      ]]></codeSamples>
+                //Initialize
+                $(".selector").igCombo({
+                    filterExprUrlKey : "filter"
+                });
+
+                //Get
+                var filterKey = $(".selector").igCombo("option", "filterExprUrlKey");
+
+                //Set
+                $(".selector").igCombo("option", "filterExprUrlKey", "filter");
+             ]]></codeSamples>
     </option>
     <option name="filteringCondition" type="enumeration" defValue="contains">
       <choices>
+        <choice name="contains" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="doesNotContain" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="startsWith" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="endsWith" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="greaterThan" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="lessThan" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="greaterThanOrEqualTo" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="lessThanOrEqualTo" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="equals" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="doesNotEqual" type="string">
+          <description>
+          </description>
+        </choice>
       </choices>
-      <description>Gets sets condition used for filtering.				Note: When auto complete is enabled, the filtering condition is always "startsWith".</description>
+      <description>Gets/Sets condition used for filtering.				Note: When <![CDATA[<a href="ui.igcombo#options:autoComplete" target="_blank">autoComplete</a>]]> is enabled, the filtering condition is always "startsWith".</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+                //Initialize
+                $(".selector").igCombo({
+                    filteringCondition : "startsWith"
+                });
+                //Get
+                var condition = $(".selector").igCombo("option", "filteringCondition");
+                //Set
+                $(".selector").igCombo("option", "filteringCondition", "startsWith");
+             ]]></codeSamples>
     </option>
     <option name="filteringLogic" type="enumeration" defValue="OR">
       <choices>
+        <choice name="OR" type="string">
+          <description>
+          </description>
+        </choice>
+        <choice name="AND" type="string">
+          <description>
+          </description>
+        </choice>
       </choices>
-      <description>Gets sets filtering logic.</description>
+      <description>Gets/Sets filtering logic.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+                //Initialize
+                $(".selector").igCombo({
+                    filteringLogic : "and"
+                });
+                //Get
+                var filteringLogic = $(".selector").igCombo("option", "filteringLogic");
+                //Set
+                $(".selector").igCombo("option", "filteringLogic", "or");
+             ]]></codeSamples>
     </option>
     <option name="filteringType" type="enumeration" defValue="local">
       <choices>
@@ -238,57 +476,124 @@
           <description>filtering is disabled.</description>
         </choice>
       </choices>
-      <description>Gets sets type of filtering.				Note:
-				If this option is set to "remote", then the "css.waitFiltering" is applied to combo and its drop-down list.</description>
+      <description>Gets/Sets type of filtering.				Note: option is set to "remote", then the "css.waitFiltering" is applied to combo and its drop-down list.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+                //Initialize
+                $(".selector").igCombo({
+                    filteringType : "remote"
+                });
+                //Get
+                var filterType = $(".selector").igCombo("option", "filteringType");
+                //Set
+                $(".selector").igCombo("option", "filteringType", "remote");
+             ]]></codeSamples>
     </option>
     <option name="footerTemplate" type="string" defValue="null">
-      <description>Gets sets template used to render footer in drop-down list.<![CDATA[<br/>]]>				Notes:<![CDATA[<br/>]]>					1. The template is rendered inside of DIV html element.<![CDATA[<br/>]]>					2. The following variables can be used:<![CDATA[<br/>]]>						- {0}: Number of records in igCombo (view of dataSource)<![CDATA[<br/>]]>						- {1}: Number of records in dataSource<![CDATA[<br/>]]>						- {2}: Number of (filtered) records on server<![CDATA[<br/>]]>						- {3}: Number of all records on server.</description>
+      <description>Gets/Sets template used to render a footer in the drop-down list.<![CDATA[<br/>]]>				Notes:<![CDATA[<br/>]]>					1. The template is rendered inside of DIV html element.<![CDATA[<br/>]]>					2. The following variables can be used:<![CDATA[<br/>]]>						- {0}: Number of records in igCombo (view of dataSource)<![CDATA[<br/>]]>						- {1}: Number of records in dataSource<![CDATA[<br/>]]>						- {2}: Number of (filtered) records on server<![CDATA[<br/>]]>						- {3}: Number of all records on server.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+                //Initialize
+                $(".selector").igCombo({
+                    footerTemplate : "<div class='dropDownHeaderFooter'>Available Products</div>"
+                });
+
+                //Get
+                var footerTemplate = $(".selector").igCombo("option", "footerTemplate");
+
+                //Set
+                $(".selector").igCombo("option", "footerTemplate", "<div class='dropDownFooterClass'>Product Count: {0} / {3} {1}/ {2}</div>");
+             ]]></codeSamples>
     </option>
     <option name="format" type="string" defValue="auto">
-      <description>Gets or sets the format string that is used to format the text display values in the combo.<![CDATA[<br/>]]>				Valid options are:<![CDATA[<br/>]]>				"auto" (default) - uses automatic formatting for Date and number objects.<![CDATA[<br/>]]>				"none", "", or null - will disable formatting<![CDATA[<br/>]]><![CDATA[<br/>]]>				Custom values can be something like "currency", "percent", "dateLong", "time", "MMM-dd-yyyy H:mm tt", etc.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Custom format strings should match the data type in "textKey" column.</description>
+      <description>Gets/Sets the format string that is used to format the text display values in the combo.<![CDATA[<br/>]]>				Valid options are:<![CDATA[<br/>]]>				"auto" (default) - uses automatic formatting for Date and number objects.<![CDATA[<br/>]]>				"none", "", or null - will disable formatting<![CDATA[<br/>]]><![CDATA[<br/>]]>				Custom values can be something like "currency", "percent", "dateLong", "time", "MMM-dd-yyyy H:mm tt", etc.<![CDATA[<br/>]]><![CDATA[<br/>]]>				Custom format strings should match the data type in "textKey" column.</description>
       <codeSamples><![CDATA[ 
-//Initialize 
-$(".selector").igCombo({     
-    format : "auto"
-});  
+                //Initialize
+                $(".selector").igCombo({
+                    format : "auto"
+                });
 
-//Get 
-var template = $(".selector").igCombo("option", "format");  
-     ]]></codeSamples>
+                //Get
+                var format = $(".selector").igCombo("option", "format");
+             ]]></codeSamples>
     </option>
     <option name="grouping" type="object" defValue="{}">
-      <description>Gets sets object specifying grouping feature options. The option has key and dir properties.</description>
+      <description>Gets/Sets object specifying grouping feature options. The option has key and dir properties.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+                //Initialize
+                $(".selector").igCombo({
+                    grouping: {
+                        key: "Country",
+                        dir: "desc"
+                    },
+                });
+
+                //Get
+                var grouping = $(".selector").igCombo("option", "grouping");
+
+                //Set
+                $(".selector").igCombo("option", "grouping", { key: "Age", dir: "asc" });
+             ]]></codeSamples>
       <children>
         <option name="dir" type="enumeration" defValue="asc">
           <choices>
+            <choice name="asc" type="string">
+              <description>
+              </description>
+            </choice>
+            <choice name="desc" type="string">
+              <description>
+              </description>
+            </choice>
           </choices>
           <description>Specifies the sort order - ascending or descending.</description>
-          <codeSamples><![CDATA[
-            Moved to GitHub
-          ]]></codeSamples>
+          <codeSamples><![CDATA[ 
+                    //Initialize
+                    $(".selector").igCombo({
+                        grouping: {
+                            key: "Country",
+                            dir: "desc"
+                        },
+                    });
+                    //Get
+                    var grouping = $(".selector").igCombo("option", "grouping");
+                    var dir = grouping.dir;
+                    //Set
+                    $(".selector").igCombo("option", "grouping", { dir: "asc" });
+                 ]]></codeSamples>
         </option>
         <option name="key" type="string" defValue="null">
-          <description>Gets sets name of column by which the records to be grouped. Setting this option enables the grouping.</description>
-          <codeSamples><![CDATA[
-            Moved to GitHub
-          ]]></codeSamples>
+          <description>Gets/Sets name of column by which the records will be grouped. Setting this option enables the grouping.</description>
+          <codeSamples><![CDATA[ 
+                    //Initialize
+                    $(".selector").igCombo({
+                        grouping: {
+                            key: "Country"
+                        },
+                    });
+
+                    //Get
+                    var grouping = $(".selector").igCombo("option", "grouping");
+                    var key = grouping.key;
+
+                    //Set
+                    $(".selector").igCombo("option", "grouping", { key: "Age" });
+                 ]]></codeSamples>
         </option>
       </children>
     </option>
     <option name="headerTemplate" type="string" defValue="null">
-      <description>Gets/Sets template used to render a footer in the drop-down list.</description>
+      <description>Gets/Sets template used to render a header in the drop-down list. The template is rendered inside of a DIV html element.</description>
       <codeSamples><![CDATA[ 
-        Moved to Github
-      ]]></codeSamples>
+                //Initialize
+                $(".selector").igCombo({
+                    headerTemplate : "<div class='dropDownHeaderFooter'>Available Products</div>"
+                });
+
+                //Get
+                var headerTemplate = $(".selector").igCombo("option", "headerTemplate");
+
+                //Set
+                $(".selector").igCombo("option", "headerTemplate", "<div class='dropDownHeaderClass'>Available Products</div>");
+             ]]></codeSamples>
     </option>
     <option name="height" type="enumeration" defValue="null">
       <choices>
@@ -299,10 +604,17 @@ var template = $(".selector").igCombo("option", "format");
           <description>The default height can be set as a number.</description>
         </type>
       </choices>
-      <description>Gets sets height of combo. The numeric and string values (valid html units for size) are supported. It includes %, px, em and other units.</description>
+      <description>Gets/Sets height of combo. The numeric and string values (valid html units for size) are supported. It includes %, px, em and other units.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+                //Initialize
+                $(".selector").igCombo({
+                    height : "25px"
+                });
+                //Get
+                var height = $(".selector").igCombo("option", "height");
+                //Set
+                $(".selector").igCombo("option", "height", "25px");
+             ]]></codeSamples>
     </option>
     <option name="highlightMatchesMode" type="enumeration" defValue="multi">
       <choices>
@@ -322,60 +634,168 @@ var template = $(".selector").igCombo("option", "format");
           <description>matches are not rendered.</description>
         </choice>
       </choices>
-      <description>Gets sets condition used for highlighting of matching parts in items of drop-down list.</description>
+      <description>Gets/Sets condition used for highlighting of matching parts in items of drop-down list.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+                //Initialize
+                $(".selector").igCombo({
+                    highlightMatchesMode : "startsWith"
+                });
+                //Get
+                var highlightMatchesMode = $(".selector").igCombo("option", "highlightMatchesMode");
+                //Set
+                $(".selector").igCombo("option", "highlightMatchesMode", "full");
+             ]]></codeSamples>
     </option>
     <option name="initialSelectedItems" type="array" elementType="object" defValue="[]">
-      <description>Gets sets list of items to be selected when combo is initialized. It should contain array of objects with index or value property, then on initialization matching items will be selected. When mode is drop down with single selection, readonly, readonlylist or combo is initialized on select element the first item will be selected if this option is not set.<![CDATA[<br/>]]>				Note: Only items loaded on initialization can be selected. When load-on-demand attempt to select not loaded item will fail.</description>
+      <description>Gets/Sets list of items to be selected when the combo is initialized. It should contain array of objects with index or value property, then on initialization the matching items will be selected. If initialSelectedItems are not set, the combo is with single selection and it is in a dropdown, readonly or readonlylist <![CDATA[<a href="ui.igcombo#options:mode" target="_blank">mode</a>]]>, the first item will be automatically selected.<![CDATA[<br/>]]>            Note: Only items loaded on initialization can be selected. When using <![CDATA[<a href="ui.igCombo#options:loadOnDemandSettings" target="_blank">load on demand</a>]]>, selecting an item which is not loaded yet will fail.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+                //Initialize with index
+                $(".selector").igCombo({
+                    multiSelection: {
+                        enabled: true
+                    },
+                    initialSelectedItems : [
+                        { index: 0 },
+                        { index: 1 },
+                        { index: 2 }
+                    ]
+                });
+
+                //Initialize with value
+                $(".selector").igCombo({
+                    initialSelectedItems : [
+                        { value: 5 }
+                    ]
+                });
+
+                //Get
+                var initialSelectedItems = $(".selector").igCombo("option", "initialSelectedItems");
+             ]]></codeSamples>
       <children>
         <option name="index" type="number" defValue="-1">
-          <description>Optional="true" Index of item in list. Value should be larger than -1 and less than number of items in list (rows in  dataSource).</description>
+          <description>Optional="true" Index of item in the list. The index should be greater than -1 and less than the count of the <![CDATA[<a href="ui.igcombo#methods:items" target="_blank">items</a>]]> in the list (rows in dataSource).</description>
           <codeSamples><![CDATA[ 
-            Moved to GitHub
-          ]]></codeSamples>
+                    //Initialize
+                    $(".selector").igCombo({
+                        multiSelection: {
+                            enabled: true
+                        },
+                        initialSelectedItems : [
+                            { index: 1 },
+                            { index: 3 },
+                            { index: 5 }
+                        ]
+                    });
+
+                    //Get
+                    var initialSelectedItems = $(".selector").igCombo("option", "initialSelectedItems");
+                 ]]></codeSamples>
         </option>
         <option name="value" type="object" defValue="null">
-          <description>Optional="true" Value matching the valueKey property of the item.</description>
+          <description>Optional="true" Value matching the <![CDATA[<a href="ui.igcombo#options:valueKey" target="_blank">valueKey</a>]]> property of the item.</description>
           <codeSamples><![CDATA[ 
-            Moved to GitHub
-          ]]></codeSamples>
+                    //Initialize
+                    $(".selector").igCombo({
+                        multiSelection: {
+                            enabled: true
+                        },
+                        initialSelectedItems : [
+                            { value: 2 },
+                            { value: 5 },
+                        ]
+                    });
+
+                    //Get
+                    var initialSelectedItems = $(".selector").igCombo("option", "initialSelectedItems");
+                 ]]></codeSamples>
         </option>
       </children>
     </option>
     <option name="inputName" type="string" defValue="null">
-      <description>Gets sets name of the hidden INPUT element, which is used when submiting data. Its value will be set to values of selected items valueKeys separated by ', ' character on any change in igCombo. If the combo element has 'name' attribute and this option is not set, the 'name' attribute will be used for the input name.</description>
-      <codeSamples><![CDATA[
-        Moved to GitHub
-      ]]></codeSamples>
+      <description>Gets/Sets the name of a hidden INPUT element, which is used when submitting data. Its value will be set to the values of the selected items valueKeys separated by ',' character on any change in igCombo. If the combo element has 'name' attribute and this option is not set, the 'name' attribute will be used for the input name.</description>
+      <codeSamples><![CDATA[ 
+                //Initialize
+                $(".selector").igCombo({
+                    inputName : "textField"
+                });
+
+                //Get
+                var inputName = $(".selector").igCombo("option", "inputName");
+
+                //Set
+                $(".selector").igCombo("option", "inputName", "textField");
+             ]]></codeSamples>
     </option>
     <option name="itemTemplate" type="string" defValue="null">
-      <description>Gets sets template used to render an item in list. The igCombo utilizes igTemplating for generating node content templates.<![CDATA[<br/>]]>			    More info on the templating engine can be found here: <![CDATA[<a href="http://www.igniteui.com/help/infragistics-templating-engine" target="_blank">http://www.igniteui.com/help/infragistics-templating-engine</a>]]>.</description>
+      <description>Gets/Sets a template used to render an item in list. The igCombo utilizes igTemplating for generating node content templates.<![CDATA[<br/>]]>			    More info on the templating engine can be found here: <![CDATA[<a href="http://www.igniteui.com/help/infragistics-templating-engine" target="_blank">http://www.igniteui.com/help/infragistics-templating-engine</a>]]>.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-  ]]></codeSamples>
+                //Initialize
+                $(".selector").igCombo({
+                    itemTemplate: "<span class="movieTitle">${Name}</span><img src="${Url}" />"
+                });
+
+                //Get
+                var template = $(".selector").igCombo("option", "itemTemplate");
+             ]]></codeSamples>
     </option>
     <option name="loadOnDemandSettings" type="object" defValue="{}">
-      <description>Gets sets container of variables which define load on demand functionality.<![CDATA[<br/>]]>				Notes:<![CDATA[<br/>]]>				That option has effect only when data is loaded remotely using dataSourceUrl.<![CDATA[<br/>]]>				Selection is supported only for already loaded items.</description>
-      <codeSamples><![CDATA[
-        Moved to GitHub
-      ]]></codeSamples>
+      <description>Gets/Sets container of variables which define load on demand functionality.<![CDATA[<br/>]]>				Notes:<![CDATA[<br/>]]>				That option has effect only when data is loaded remotely using <![CDATA[<a href="ui.igcombo#options:dataSourceUrl" target="_blank">dataSourceUrl</a>]]>.<![CDATA[<br/>]]>				Selection is supported only for already loaded items.</description>
+      <codeSamples><![CDATA[ 
+                //Initialize
+                $(".selector").igCombo({
+                    loadOnDemandSettings: {
+                        enabled: true,
+                        pageSize: 55
+                    }
+                });
+
+                //Get
+                var loadOnDemandSettings = $(".selector").igCombo("option", "loadOnDemandSettings");
+                //Get the enabled state
+                loadOnDemandSettings.enabled;
+                //Get the drop down list page size
+                loadOnDemandSettings.pageSize;
+
+                //Set
+                $(".selector").igCombo("option", "loadOnDemandSettings", { enabled: true, pageSize: 55 });
+             ]]></codeSamples>
       <children>
         <option name="enabled" type="bool" defValue="false">
-          <description>Gets sets option to enable load on demand.</description>
-          <codeSamples><![CDATA[
-            Moved to GitHub
-          ]]></codeSamples>
+          <description>Gets/Sets option to enable load on demand.</description>
+          <codeSamples><![CDATA[ 
+                    //Initialize
+                    $(".selector").igCombo({
+                        loadOnDemandSettings: { enabled: true }
+                    });
+
+                    //Get
+                    var loadOnDemandSettings = $(".selector").igCombo("option", "loadOnDemandSettings");
+                    //Get the enabled state
+                    loadOnDemandSettings.enabled;
+
+                    //Set
+                    $(".selector").igCombo("option", "loadOnDemandSettings", { enabled: true });
+                 ]]></codeSamples>
         </option>
         <option name="pageSize" type="number" defValue="16">
-          <description>Gets sets number of records loaded on each request.</description>
-          <codeSamples><![CDATA[
-            Moved to GitHub
-          ]]></codeSamples>
+          <description>Gets/Sets number of records loaded on each request.</description>
+          <codeSamples><![CDATA[ 
+                    //Initialize
+                    $(".selector").igCombo({
+                        loadOnDemandSettings: {
+                            enabled: true,
+                            pageSize: 55
+                        }
+                    });
+
+                    //Get
+                    var loadOnDemandSettings = $(".selector").igCombo("option", "loadOnDemandSettings");
+                    //Get the drop down list page size
+                    loadOnDemandSettings.pageSize;
+
+                    //Set
+                    $(".selector").igCombo("option", "loadOnDemandSettings", { enabled: true, pageSize: 55 });
+                 ]]></codeSamples>
         </option>
       </children>
     </option>
@@ -388,84 +808,195 @@ var template = $(".selector").igCombo("option", "format");
           <description>Allows to modify value by drop-down list only.</description>
         </choice>
         <choice name="readonlylist" type="string">
-          <description>Allows to open list, but does not allow any changes in field or selection in drop-down list. If selection is not set, then first item in dataSource is automatically selected.</description>
+          <description>Allows to open list, but does not allow any changes in field or selection in drop-down list. If selection is not set, then first item in <![CDATA[<a href="ui.igcombo#options:dataSource" target="_blank">dataSource</a>]]> is automatically selected.</description>
         </choice>
         <choice name="readonly" type="string">
-          <description>Does not allow to open list or change value in field. If selection is not set, then first item in dataSource is automatically selected.</description>
+          <description>Does not allow to open list or change value in field. If selection is not set, then first item in <![CDATA[<a href="ui.igcombo#options:dataSource" target="_blank">dataSource</a>]]> is automatically selected.</description>
         </choice>
       </choices>
       <description>Sets gets functionality mode.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+                //Initialize
+                $(".selector").igCombo({
+                    mode : "readonlylist"
+                });
+                //Get
+                var mode = $(".selector").igCombo("option", "mode");
+             ]]></codeSamples>
     </option>
     <option name="multiSelection" type="object" defValue="{}">
-      <description>Gets sets object specifying multi selection feature options. The object has following properties enabled, addWithKeyModifier, showCheckboxes and itemSeparator. Note showCheckboxes and itemSeparator has effect only if multi selection is enabled.</description>
+      <description>Gets/Sets object specifying multi selection feature options. Note showCheckboxes and itemSeparator has effect only if multi selection is enabled.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+                //Initialize
+                $(".selector").igCombo({
+                    multiSelection: {
+                        enabled: true,
+                        addWithKeyModifier: false,
+                        showCheckboxes: false,
+                        itemSeparator: ', '
+                    }
+                });
+
+                //Get
+                var multiSelection = $(".selector").igCombo("option", "multiSelection");
+             ]]></codeSamples>
       <children>
         <option name="addWithKeyModifier" type="bool" defValue="false">
           <description>Set addWithKeyModifier to true to disable the additive selection, then additive selection can be done by ctrl + mouse click / enter.</description>
-          <codeSamples><![CDATA[
-            Moved to GitHub
-          ]]></codeSamples>
+          <codeSamples><![CDATA[ 
+                    //Initialize
+                    $(".selector").igCombo({
+                        multiSelection: {
+                            addWithKeyModifier: true
+                        }
+                    });
+
+                    //Get
+                    var multiSelection = $(".selector").igCombo("option", "multiSelection");
+                    var addWithKeyModifier = multiSelection.addWithKeyModifier;
+
+
+                    //Set
+                    $(".selector").igCombo("option", "multiSelection", { addWithKeyModifier: true });
+                 ]]></codeSamples>
         </option>
         <option name="enabled" type="bool" defValue="false">
           <description>Set enabled to true to turn multi selection on. Set to true by default when target element for the combo is a select with the multiple attribute set.</description>
           <codeSamples><![CDATA[ 
-            Moved to GitHub
-          ]]></codeSamples>
+                    //Initialize
+                    $(".selector").igCombo({
+                        multiSelection: {
+                            enabled: true
+                        }
+                    });
+
+                    //Get
+                    var multiSelection = $(".selector").igCombo("option", "multiSelection");
+                    var enabled = multiSelection.enabled;
+
+                    //Set
+                    $(".selector").igCombo("option", "multiSelection", { enabled: true });
+                 ]]></codeSamples>
         </option>
         <option name="itemSeparator" type="string" defValue=", ">
           <description>Use itemSeparator to set what string to be rendered between items in field.</description>
           <codeSamples><![CDATA[ 
-            Moved to GitHub
-          ]]></codeSamples>
+                //Initialize
+                    $(".selector").igCombo({
+                        multiSelection: {
+                            itemSeparator: ", "
+                        }
+                    });
+
+                    //Get
+                    var multiSelection = $(".selector").igCombo("option", "multiSelection");
+                    var itemSeparator = multiSelection.itemSeparator;
+
+
+                    //Set
+                    $(".selector").igCombo("option", "multiSelection", { itemSeparator: ". " });
+                 ]]></codeSamples>
         </option>
         <option name="showCheckboxes" type="bool" defValue="false">
           <description>Set showCheckboxes to true to render check boxes in front of each drop down item.</description>
           <codeSamples><![CDATA[ 
-            Moved to GitHub
-          ]]></codeSamples>
+                    //Initialize
+                    $(".selector").igCombo({
+                        multiSelection: {
+                            showCheckboxes: true
+                        }
+                    });
+
+                    //Get
+                    var multiSelection = $(".selector").igCombo("option", "multiSelection");
+                    var showCheckboxes = multiSelection.showCheckboxes;
+
+                    //Set
+                    $(".selector").igCombo("option", "multiSelection", { showCheckboxes: false });
+                 ]]></codeSamples>
         </option>
       </children>
     </option>
     <option name="noMatchFoundText" type="string" defValue="null">
-      <description>Gets sets text of list item for condition when "filteringType" option is enabled and no match was found. That is an override for the $.ig.Combo.locale.noMatchFoundText.</description>
+      <description>Gets/Sets text of list item for condition when <![CDATA[<a href="ui.igcombo#options:filteringType" target="_blank">filteringType</a>]]> option is enabled and no match was found. That is an override for the $.ig.Combo.locale.noMatchFoundText.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-    ]]></codeSamples>
+                //Initialize
+                $(".selector").igCombo({
+                    noMatchFoundText : "Please try again"
+                });
+
+                //Get
+                var text = $(".selector").igCombo("option", "noMatchFoundText");
+
+                //Set
+                $(".selector").igCombo("option", "noMatchFoundText", "Please try again");
+             ]]></codeSamples>
     </option>
     <option name="placeHolder" type="string" defValue="null">
-      <description>Gets sets value that is displayed when input field is empty. That is an override for the $.ig.Combo.locale.placeHolder.</description>
-      <codeSamples><![CDATA[
-        Moved to GitHub
-      ]]></codeSamples>
+      <description>Gets/Sets value that is displayed when input field is empty. That is an override for the $.ig.Combo.locale.placeHolder.</description>
+      <codeSamples><![CDATA[ 
+                //Initialize
+                $(".selector").igCombo({
+                    placeHolder : "Empty input field"
+                });
+
+                //Get
+                var pHolder = $(".selector").igCombo("option", "placeHolder");
+
+                //Set
+                $(".selector").igCombo("option", "placeHolder", "Please type in some text");
+             ]]></codeSamples>
     </option>
     <option name="preventSubmitOnEnter" type="bool" defValue="true">
-      <description>Gets sets ability to prevent form submitting on enter key press.</description>
+      <description>Gets/Sets ability to prevent submitting form on enter key press.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+                //Initialize
+                $(".selector").igCombo({
+                    preventSubmitOnEnter : true
+                });
+
+                //Get
+                var preventSubmitOnEnter = $(".selector").igCombo("option", "preventSubmitOnEnter");
+
+                //Set
+                $(".selector").igCombo("option", "preventSubmitOnEnter", false);
+             ]]></codeSamples>
     </option>
     <option name="requestType" type="string" defValue="GET">
       <description>Specifies the HTTP verb to be used to issue the request.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+                //Initialize
+                $(".selector").igCombo({
+                    requestType : "get"
+                });
+
+                //Get
+                var requestType = $(".selector").igCombo("option", "requestType");
+             ]]></codeSamples>
     </option>
     <option name="responseContentType" type="string" defValue="null">
       <description>Content type of the response. See <![CDATA[<a href="http://api.jquery.com/jQuery.ajax/" target="_blank">http://api.jquery.com/jQuery.ajax/</a>]]> =&amp;gt; contentType.</description>
-      <codeSamples><![CDATA[
-        Moved to GitHub
-      ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+                //Initialize
+                $(".selector").igCombo({
+                    responseContentType : "application/json; charset=utf-8"
+                });
+
+                //Get
+                var responseContentType = $(".selector").igCombo("option", "responseContentType");
+             ]]></codeSamples>
     </option>
     <option name="responseDataKey" type="string" defValue="null">
-      <description>See $.ig.DataSource. This is basically the property in the responses where data records are held, if the response is wrapped.</description>
-      <codeSamples><![CDATA[
-        Moved to GitHub
-      ]]></codeSamples>
+      <description>See <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> This is basically the property in the response where data records are held, if the response is wrapped.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igCombo({
+                responseDataKey : "d.results"
+            });
+
+            //Get
+            var dataKey = $(".selector").igCombo("option", "responseDataKey");
+             ]]></codeSamples>
     </option>
     <option name="responseDataType" type="enumeration" defValue="null">
       <choices>
@@ -496,20 +1027,40 @@ var template = $(".selector").igCombo("option", "format");
       </choices>
       <description>Response type when a URL is set as the data source. See <![CDATA[<a href="http://api.jquery.com/jQuery.ajax/" target="_blank">http://api.jquery.com/jQuery.ajax/</a>]]> =&amp;gt; dataType.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+                //Initialize
+                $(".selector").igCombo({
+                    responseDataType : "text"
+                });
+                //Get
+                var responseDataType = $(".selector").igCombo("option", "responseDataType");
+             ]]></codeSamples>
     </option>
     <option name="responseTotalRecCountKey" type="string" defValue="null">
-      <description>See $.ig.DataSource. property in the response specifying the total number of records on the server.</description>
+      <description>See <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> property in the response specifying the total number of records on the server.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+                //Initialize
+                $(".selector").igCombo({
+                    responseTotalRecCountKey : "count"
+                });
+
+                //Get
+                var countKey = $(".selector").igCombo("option", "responseTotalRecCountKey");
+             ]]></codeSamples>
     </option>
     <option name="selectItemBySpaceKey" type="bool" defValue="false">
-      <description>Gets sets ability to select items by space button press.</description>
-      <codeSamples><![CDATA[
-        Moved to GitHub
-        ]]></codeSamples>
+      <description>Gets/Sets ability to select items by space button press.</description>
+      <codeSamples><![CDATA[ 
+                //Initialize
+                $(".selector").igCombo({
+                    selectItemBySpaceKey : true
+                });
+
+                //Get
+                var selectSpace = $(".selector").igCombo("option", "selectItemBySpaceKey");
+
+                //Set
+                $(".selector").igCombo("option", "selectItemBySpaceKey", true);
+                 ]]></codeSamples>
     </option>
     <option name="suppressKeyboard" type="bool" defValue="false">
       <description>Gets/Sets whether the onscreen keyboard should be shown when the dropdown button is clicked (touch devices only).<![CDATA[<br/>]]>
@@ -533,40 +1084,89 @@ var template = $(".selector").igCombo("option", "format");
       <codeSamples><![CDATA[  ]]></codeSamples>
     </option>
     <option name="tabIndex" type="number" defValue="null">
-      <description>Gets sets tabIndex for field of combo.</description>
+      <description>Gets/Sets tabIndex for the field of the combo.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+                //Initialize
+                $(".selector").igCombo({
+                    tabIndex : 3
+                });
+
+                //Get
+                var tabIndex = $(".selector").igCombo("option", "tabIndex");
+
+                //Set
+                $(".selector").igCombo("option", "tabIndex", 3);
+             ]]></codeSamples>
     </option>
     <option name="textKey" type="string" defValue="null">
-      <description>Gets sets name of column which contains the displayed text. If it is missing, then "valueKey" option will be used.</description>
+      <description>Gets/Sets name of column which contains the displayed text. If it is missing, then <![CDATA[<a href="ui.igcombo#options:valueKey" target="_blank">valueKey</a>]]> option will be used.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+                //Initialize
+                $(".selector").igCombo({
+                    textKey : "ProductName"
+                });
+
+                //Get
+                var key = $(".selector").igCombo("option", "textKey");
+             ]]></codeSamples>
     </option>
     <option name="validatorOptions" type="object" defValue="null">
-      <description>Gets or sets object which contains options supported by igValidator.<![CDATA[<br/>]]>				Notes: in order for validator to work, application should ensure that igValidator is loaded (ig.ui.validator.js/css files).</description>
-      <codeSamples><![CDATA[
-        Moved to GitHub
-      ]]></codeSamples>
+      <description>Gets/Sets object which contains options supported by <![CDATA[<a href="ui.igvalidator" target="_blank">igValidator</a>]]>.<![CDATA[<br/>]]>				Notes: in order for validator to work, application should ensure that <![CDATA[<a href="ui.igvalidator" target="_blank">igValidator</a>]]> is loaded (ig.ui.validator.js/css files).</description>
+      <codeSamples><![CDATA[ 
+                //Initialize
+                $(".selector").igCombo({
+                    validatorOptions: {
+                        required: true
+                    }
+                });
+
+                //Get
+                var validatorOptions = $(".selector").igCombo("option", "validatorOptions");
+
+                //Set
+                $(".selector").igCombo("option", "validatorOptions", {
+                    required: true
+                });
+             ]]></codeSamples>
     </option>
     <option name="valueKey" type="string" defValue="null">
-      <description>Gets sets name of column which contains the "value". If it is missing, then name of first column will be used.</description>
-      <codeSamples><![CDATA[
-        Moved to GitHub
-      ]]></codeSamples>
+      <description>Gets/Sets name of column which contains the "value". If it is missing, then the name of first column will be used.</description>
+      <codeSamples><![CDATA[ 
+                //Initialize
+                $(".selector").igCombo({
+                    valueKey : "ProductID"
+                });
+
+                //Get
+                var key = $(".selector").igCombo("option", "valueKey");
+             ]]></codeSamples>
     </option>
     <option name="virtualization" type="bool" defValue="false">
-      <description>Gets sets ability to use virtual rendering for drop-down list. Enable to boost performance when combo has lots of records.<![CDATA[<br/>]]>				If that option is enabled, then only visible items are created and top edge of first visible item in list is aligned to the top edge of list.</description>
+      <description>Gets/Sets ability to use virtual rendering for drop-down list. Enable to boost performance when combo has lots of records.<![CDATA[<br/>]]>				If that option is enabled, then only visible items are created and the top edge of the first visible item in list is aligned to the top edge of list.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+                //Initialize
+                $(".selector").igCombo({
+                    virtualization : true
+                });
+
+                //Get
+                var isVirtualizationEnabled = $(".selector").igCombo("option", "virtualization");
+             ]]></codeSamples>
     </option>
     <option name="visibleItemsCount" type="number" defValue="15">
-      <description>Gets sets how many items should be shown at once.<![CDATA[<br/>]]>			   Notes:<![CDATA[<br/>]]>			   That options is used for virtualization in order to render initial list items.</description>
-      <codeSamples><![CDATA[
-        Moved to GitHub
-      ]]></codeSamples>
+      <description>Gets/Sets how many items should be shown at once.<![CDATA[<br/>]]>			   Notes:<![CDATA[<br/>]]>			   This option is used for <![CDATA[<a href="ui.igcombo#options:virtualization" target="_blank">virtualization</a>]]> in order to render initial list items.</description>
+      <codeSamples><![CDATA[ 
+                //Initialize
+                $(".selector").igCombo({
+                    visibleItemsCount: 22
+                });
+
+                //Get
+                var count = $(".selector").igCombo("option", "visibleItemsCount");
+
+                //Set
+                $(".selector").igCombo("option", "visibleItemsCount", 33 });
+             ]]></codeSamples>
     </option>
     <option name="width" type="enumeration" defValue="null">
       <choices>
@@ -577,90 +1177,329 @@ var template = $(".selector").igCombo("option", "format");
           <description>The default width can be set as a number.</description>
         </type>
       </choices>
-      <description>Gets sets width of combo. The numeric and string values (valid html units for size) are supported. It includes %, px, em and other units.</description>
-      <codeSamples><![CDATA[
-        Moved to GitHub
-      ]]></codeSamples>
+      <description>Gets/Sets the width of combo. The numeric and string values (valid html units for size) are supported. It includes %, px, em and other units.</description>
+      <codeSamples><![CDATA[ 
+                //Initialize
+                $(".selector").igCombo({
+                    width : "300px"
+                });
+                //Get
+                var width = $(".selector").igCombo("option", "width");
+                //Set
+                $(".selector").igCombo("option", "width", "300px");
+             ]]></codeSamples>
     </option>
   </options>
   <events>
     <event name="dataBinding" cancel="true">
-      <description>Event which is raised before data binding is performed.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to igCombo performing the databinding.<![CDATA[<br/>]]>				Use ui.dataSource to get a reference to the $.ig.DataSource combo is to be databound to.</description>
-      <codeSamples><![CDATA[
-        Moved to GitHub
-        ]]></codeSamples>
+      <description>Event which is raised before data binding is performed.
+            
+				Function takes arguments evt and ui.
+				Use ui.owner to get a reference to igCombo performing the databinding.
+				Use ui.dataSource to get a reference to the <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> combo is to be databound to.</description>
+      <codeSamples><![CDATA[ 
+                $(document).delegate(".selector", "igcombodatabinding", function (null, ui) {
+                    //use to obtain reference to igCombo
+                    ui.owner;
+                    //use to obtain reference to instance of $.ig.DataSource used by combo
+                    ui.dataSource;
+                });
+
+                //Initialize
+                $(".selector").igCombo({
+                    dataBinding: function (null, ui) {
+                        ...
+                    }
+                });
+             ]]></codeSamples>
     </event>
     <event name="dataBound" cancel="false">
-      <description>Event which is raised after data binding is complete.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igCombo performing the data binding.<![CDATA[<br/>]]>				Use ui.dataSource to get a reference to the $.ig.DataSource combo is databound to.<![CDATA[<br/>]]>				Use ui.success to see if the databinding was performed correctly.<![CDATA[<br/>]]>				Use ui.errorMessage to get the error message if the databinding failed.</description>
-      <codeSamples><![CDATA[
-        Moved to GitHub
-      ]]></codeSamples>
+      <description>Event which is raised after data binding is complete.
+            
+				Function takes arguments evt and ui.
+				Use ui.owner to obtain reference to igCombo performing the data binding.
+				Use ui.dataSource to get a reference to the <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> combo is databound to.
+				Use ui.success to see if the databinding was performed correctly.
+				Use ui.errorMessage to get the error message if the databinding failed.</description>
+      <codeSamples><![CDATA[ 
+                $(document).delegate(".selector", "igcombodatabound", function (null, ui) {
+                    //use to obtain reference to igCombo
+                    ui.owner;
+                    //use to obtain reference to instance of $.ig.DataSource used by combo
+                    ui.dataSource;
+                });
+
+                //Initialize
+                $(".selector").igCombo({
+                    dataBound: function (null, ui) {
+                    ...
+                    }
+                });
+             ]]></codeSamples>
     </event>
     <event name="dropDownClosed" cancel="false">
-      <description>Event which is raised after drop-down list was closed.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igCombo.<![CDATA[<br/>]]>				Use ui.list to obtain reference to jquery DOM element which represents drop down list container.</description>
-      <codeSamples><![CDATA[
-        Moved to GitHub
-      ]]></codeSamples>
+      <description>Event which is raised after drop-down list was closed.
+            
+				Function takes arguments evt and ui.
+				Use evt.originalEvent to obtain reference to event of browser.
+				Use ui.owner to obtain reference to igCombo.
+				Use ui.list to obtain reference to jquery DOM element which represents drop down list container.</description>
+      <codeSamples><![CDATA[ 
+                $(document).delegate(".selector", "igcombodropdownclosed", function (evt, ui) {
+                    //use to obtain reference to the event browser
+                    evt.originalEvent;
+                    //use to obtain reference to igCombo
+                    ui.owner;
+                    //use to obtain reference to jQuery DOM element which represents a container of list
+                    ui.element;
+                });
+
+                //Initialize
+                $(".selector").igCombo({
+                    dropDownClosed: function (evt, ui) {
+                        ...
+                    }
+                });
+             ]]></codeSamples>
     </event>
     <event name="dropDownClosing" cancel="true">
-      <description>Event which is raised before drop-down list is closed.<![CDATA[<br/>]]>				Return false in order to cancel hide action.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igCombo.<![CDATA[<br/>]]>				Use ui.list to obtain reference to jquery DOM element which represents drop down list container.</description>
-      <codeSamples><![CDATA[
-        Moved to GitHub
-      ]]></codeSamples>
+      <description>Event which is raised before drop-down list is closed.
+            
+				Return false in order to cancel hide action.
+				Function takes arguments evt and ui.
+				Use ui.owner to obtain reference to igCombo.
+				Use ui.list to obtain reference to jquery DOM element which represents drop down list container.</description>
+      <codeSamples><![CDATA[ 
+                $(document).delegate(".selector", "igcombodropdownclosing", function (evt, ui) {
+                    //use to obtain reference to the event browser
+                    evt.originalEvent;
+                    //use to obtain reference to igCombo
+                    ui.owner;
+                    //use to obtain reference to jQuery DOM element which represents a container of list
+                    ui.element;
+                });
+
+                //Initialize
+                $(".selector").igCombo({
+                    dropDownClosing: function (evt, ui) {
+                        ...
+                    }
+                });
+             ]]></codeSamples>
     </event>
     <event name="dropDownOpened" cancel="false">
-      <description>Event which is raised after drop-down list was opened.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igCombo.<![CDATA[<br/>]]>				Use ui.list to obtain reference to jquery DOM element which represents drop down list container.</description>
-      <codeSamples><![CDATA[
-        Moved to GitHub
-      ]]></codeSamples>
+      <description>Event which is raised after drop-down list was opened.
+            
+				Function takes arguments evt and ui.
+				Use ui.owner to obtain reference to igCombo.
+				Use ui.list to obtain reference to jquery DOM element which represents drop down list container.</description>
+      <codeSamples><![CDATA[ 
+                $(document).delegate(".selector", "igcombodropdownopened", function (evt, ui) {
+                    //use to obtain reference to the event browser
+                    evt.originalEvent;
+                    //use to obtain reference to igCombo
+                    ui.owner;
+                    //use to obtain reference to jQuery DOM element which represents a container of list
+                    ui.element;
+                });
+
+                //Initialize
+                $(".selector").igCombo({
+                    dropDownOpened: function (evt, ui) {
+                        ...
+                    }
+                });
+             ]]></codeSamples>
     </event>
     <event name="dropDownOpening" cancel="true">
-      <description>Event which is raised before drop-down list is opened.<![CDATA[<br/>]]>				Return false in order to cancel drop-down action.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igCombo.<![CDATA[<br/>]]>				Use ui.list to obtain reference to jquery DOM element which represents drop down list container.</description>
-      <codeSamples><![CDATA[
-        Moved to GitHub
-       ]]></codeSamples>
+      <description>Event which is raised before drop-down list is opened.
+            
+				Return false in order to cancel drop-down action.
+				Function takes arguments evt and ui.
+				Use ui.owner to obtain reference to igCombo.
+				Use ui.list to obtain reference to jquery DOM element which represents drop down list container.</description>
+      <codeSamples><![CDATA[ 
+                $(document).delegate(".selector", "igcombodropdownopening", function (evt, ui) {
+                    //use to obtain reference to the event browser
+                    evt.originalEvent;
+                    //use to obtain reference to igCombo
+                    ui.owner;
+                    //use to obtain reference to jQuery DOM element which represents a container of list
+                    ui.element;
+                });
+
+                //Initialize
+                $(".selector").igCombo({
+                    dropDownOpening: function (evt, ui) {
+                        ...
+                    }
+                });
+             ]]></codeSamples>
     </event>
     <event name="filtered" cancel="false">
-      <description>Event which is raised after filtering.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use evt.originalEvent to obtain reference to event of browser. That can be null.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igCombo.<![CDATA[<br/>]]>				Use ui.elements to obtain a jquery reference to the rendered filtered elements.</description>
-      <codeSamples><![CDATA[
-        Moved to GitHub
-       ]]></codeSamples>
+      <description>Event which is raised after filtering.
+            
+				Function takes arguments evt and ui.
+				Use evt.originalEvent to obtain reference to event of browser. That can be null.
+				Use ui.owner to obtain reference to igCombo.
+				Use ui.elements to obtain a jquery reference to the rendered filtered elements.</description>
+      <codeSamples><![CDATA[ 
+                $(document).delegate(".selector", "igcombofiltered", function (evt, ui) {
+                    //use to obtain reference to the event browser
+                    evt.originalEvent;
+                    //use to obtain reference to igCombo
+                    ui.owner;
+                    //use to obtain reference to array which contains expressions supported by $.ig.DataSource
+                    ui.expression;
+                });
+
+                //Initialize
+                $(".selector").igCombo({
+                    filtered: function (evt, ui) {
+                        ...
+                    }
+                });
+             ]]></codeSamples>
     </event>
     <event name="filtering" cancel="true">
-      <description>Event which is raised before data filtering.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igCombo.<![CDATA[<br/>]]>				Use ui.expression to obtain reference to array which contains expressions supported by $.ig.DataSource.<![CDATA[<br/>]]>				Each expression-item contains following members: fieldName (textKey), cond (filteringCondition), expr (value/string to filter).</description>
-      <codeSamples><![CDATA[
-        Moved to GitHub
-       ]]></codeSamples>
+      <description>Event which is raised before data filtering.
+            
+				Function takes arguments evt and ui.
+				Use ui.owner to obtain reference to igCombo.
+				Use ui.expression to obtain reference to array which contains expressions supported by <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]>.
+				Each expression-item contains following members: fieldName (<![CDATA[<a href="ui.igcombo#options:textKey" target="_blank">textKey</a>]]>), cond (<![CDATA[<a href="ui.igcombo#options:filteringCondition" target="_blank">filteringCondition</a>]]>), expr (value/string to filter).</description>
+      <codeSamples><![CDATA[ 
+                $(document).delegate(".selector", "igcombofiltering", function (evt, ui) {
+                    //use to obtain reference to the event browser
+                    evt.originalEvent;
+                    //use to obtain reference to igCombo
+                    ui.owner;
+                    //use to obtain reference to array which contains expressions supported by $.ig.DataSource
+                    ui.expression;
+                });
+
+                //Initialize
+                $(".selector").igCombo({
+                    filtering: function (evt, ui) {
+                        ...
+                    }
+                });
+             ]]></codeSamples>
     </event>
     <event name="itemsRendered" cancel="false">
-      <description>Event which is raised after rendering of the combo items completes.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the combo performing rendering.<![CDATA[<br/>]]>				Use ui.dataSource to get a reference to the $.ig.DataSource combo is databound to.</description>
+      <description>Event which is raised after rendering of the combo items completes.
+            
+				Function takes arguments evt and ui.
+				Use ui.owner to get a reference to the combo performing rendering.
+				Use ui.dataSource to get a reference to the <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> combo is databound to.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+                $(document).delegate(".selector", "igcomboitemsrendered", function (evt, ui) {
+                    //use to obtain reference to igCombo
+                    ui.owner;
+                    //use to get a reference to the $.ig.DataSource combo is databound to.
+                    ui.dataSource;
+                });
+
+                //Initialize
+                $(".selector").igCombo({
+                    itemsRendered: function(evt, ui) {...}
+                });
+             ]]></codeSamples>
     </event>
     <event name="itemsRendering" cancel="true">
-      <description>Event which is raised before rendering of the combo items is performed.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the combo performing rendering.<![CDATA[<br/>]]>				Use ui.dataSource to get a reference to the $.ig.DataSource combo is databound to.</description>
-      <codeSamples><![CDATA[
-        Moved to GitHub
-      ]]></codeSamples>
+      <description>Event which is raised before rendering of the combo items is performed.
+            
+				Function takes arguments evt and ui.
+				Use ui.owner to get a reference to the combo performing rendering.
+				Use ui.dataSource to get a reference to the <![CDATA[<a href="ig.datasource" target="_blank">$.ig.DataSource</a>]]> combo is databound to.</description>
+      <codeSamples><![CDATA[ 
+                $(document).delegate(".selector", "igcomboitemsrendering", function (evt, ui) {
+                    //use to get a reference to the combo performing rendering.
+                    ui.owner;
+                    //use to get a reference to the $.ig.DataSource combo is databound to.
+                    ui.dataSource;
+                });
+
+                //Initialize
+                $(".selector").igCombo({
+                    itemsRendering: function(evt, ui) {...}
+                });
+             ]]></codeSamples>
     </event>
     <event name="rendered" cancel="false">
-      <description>Event which is raised after rendering of the combo completes.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the combo performing rendering.<![CDATA[<br/>]]>				Use ui.element to get a reference to the main/top combo element.</description>
+      <description>Event which is raised after rendering of the combo completes.
+            
+				Function takes arguments evt and ui.
+				Use ui.owner to get a reference to the combo performing rendering.
+				Use ui.element to get a reference to the main/top combo element.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+                $(document).delegate(".selector", "igcomborendered", function (evt, ui) {
+                    //use to get a reference to the combo performing rendering.
+                    ui.owner;
+                    //use to get a reference to the main/top combo element.
+                    ui.element;
+                });
+
+                //Initialize
+                $(".selector").igCombo({
+                    rendered: function(evt, ui) {...}
+                });
+             ]]></codeSamples>
     </event>
     <event name="selectionChanged" cancel="false">
-      <description>Event which is raised after selection change.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igCombo.<![CDATA[<br/>]]>				Use ui.items to obtain reference to array of new selected items. That can be null.<![CDATA[<br/>]]>				Use ui.oldItems to obtain reference to array of old selected items. That can be null.</description>
-      <codeSamples><![CDATA[
-        Moved to GitHub
-       ]]></codeSamples>
+      <description>Event which is raised after selection change.
+            
+				Function takes arguments evt and ui.
+				Use ui.owner to obtain reference to igCombo.
+				Use ui.items to obtain reference to array of new selected items. That can be null.
+				Use ui.oldItems to obtain reference to array of old selected items. That can be null.</description>
+      <codeSamples><![CDATA[ 
+                $(document).delegate(".selector", "igcomboselectionchanged", function (evt, ui) {
+                    //use to obtain reference to the event browser
+                    evt.originalEvent;
+                    //use to obtain reference to igCombo
+                    ui.owner;
+                    //use to obtain reference to array of new selected items. That can be null.
+                    ui.items;
+                        //use to obtain reference to array of old selected items. That can be null.
+                    ui.oldItems;
+                });
+
+                //Initialize
+                $(".selector").igCombo({
+                    selectionChanged: function (evt, ui) {
+                    ...
+                    }
+                });
+             ]]></codeSamples>
     </event>
     <event name="selectionChanging" cancel="true">
-      <description>Event which is raised before selection change.<![CDATA[<br/>]]>				Return false in order to cancel change.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to obtain reference to igCombo.<![CDATA[<br/>]]>				Use ui.currentItems to obtain reference to array of the selected items before the new selection has happened. That can be null.<![CDATA[<br/>]]>				Use ui.items to obtain reference to array of all items that will be selected after the selection finish. That can be null.</description>
-      <codeSamples><![CDATA[
-        Moved to GitHub
-      ]]></codeSamples>
+      <description>Event which is raised before selection change.
+            
+				Return false in order to cancel change.
+				Function takes arguments evt and ui.
+				Use ui.owner to obtain reference to igCombo.
+				Use ui.currentItems to obtain reference to array of the selected items before the new selection has happened. That can be null.
+				Use ui.items to obtain reference to array of all items that will be selected after the selection finish. That can be null.</description>
+      <codeSamples><![CDATA[ 
+                $(document).delegate(".selector", "igcomboselectionchanging", function (evt, ui) {
+                    //use to obtain reference to the event browser
+                    evt.originalEvent;
+                    //use to obtain reference to igCombo
+                    ui.owner;
+                    //use to obtain reference to array of new selected items. That can be null.
+                    ui.items;
+                    //use to obrain reference to array of currently selected items.
+                    ui.currentItems
+                });
+
+                //Initialize
+                $(".selector").igCombo({
+                    selectionChanging: function (evt, ui) {
+                        ...
+                    }
+                });
+             ]]></codeSamples>
     </event>
   </events>
   <classes>
@@ -718,330 +1557,497 @@ var template = $(".selector").igCombo("option", "format");
   </classes>
   <methods>
     <method name="activeIndex">
-      <description>Gets sets index of active item in list.<![CDATA[<br/>]]>returnType="number|object" Returns index of active item in list or -1, if parameter is undefined. Otherwise, it returns reference to this igCombo.</description>
-      <codeSamples><![CDATA[
-        Moved to GitHub
-      ]]></codeSamples>
+      <description>Gets/Sets index of active item in list.</description>
+      <codeSamples><![CDATA[ 
+                //Return index of active item
+                var index = $(".selector").igCombo("activeIndex");
+
+                $(".selector").igCombo("activeIndex", 5);
+             ]]></codeSamples>
       <param name="index" type="number" optional="true">New active index for list. In order to clear active item, use -1.</param>
       <returns returnType="enumeration">Can return 'number|object'. Returns index of active item in list or -1, if parameter is undefined. Otherwise, it returns reference to this igCombo.</returns>
     </method>
     <method name="clearFiltering">
-      <description>Clear filtering.</description>
-      <codeSamples><![CDATA[
-        Moved to GitHub
-      ]]></codeSamples>
-      <param name="event" type="object" optional="false">
-      </param>
+      <description>Clears filtering.</description>
+      <codeSamples><![CDATA[ 
+                $(".selector").igCombo("clearFiltering");
+
+                // triggering filtering and filtering
+                $(".selector").igCombo("clearFiltering", true);
+             ]]></codeSamples>
+      <param name="event" type="object" optional="true">Indicates the browser event which triggered this action (not API). Calling the method with this param set to "true" will trigger <![CDATA[<a href="ui.igcombo#events:filtering" target="_blank">filtering</a>]]> and <![CDATA[<a href="ui.igcombo#events:filtered" target="_blank">filtered</a>]]> events.</param>
       <returns returnType="object">Returns reference to this igCombo.</returns>
     </method>
     <method name="clearInput">
       <description>Clears the input text, resets highlighting, filtering and selection.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
-      <param name="options" type="object" optional="true">				Object with set of options controling the behavior of this api method.<![CDATA[<br/>]]>					focusCombo (boolean): Set to true to focus combo after clearing the input.</param>
-      <param name="event" type="object" optional="false">
-      </param>
+                $(".selector").igCombo("clearInput");
+
+                // clearing input, focusing the input and triggering events
+                $(".selector").igCombo("clearInput", { focusCombo : true }, true);
+             ]]></codeSamples>
+      <param name="options" type="object" optional="true">				Object with set of options controlling the behavior of this api method.<![CDATA[<br/>]]>					focusCombo (boolean): Set to true to focus combo after clearing the input.</param>
+      <param name="event" type="object" optional="true">Indicates the browser event which triggered this action (not API). Calling the method with this param set to "true" will trigger <![CDATA[<a href="ui.igcombo#events:selectionChanging" target="_blank">selectionChanging</a>]]> and <![CDATA[<a href="ui.igcombo#events:selectionChanged" target="_blank">selectionChanged</a>]]> events.</param>
       <returns returnType="object">Returns reference to this igCombo.</returns>
     </method>
     <method name="closeDropDown">
       <description>Closes the drop down.</description>
-      <codeSamples><![CDATA[
-        Moved to GitHub
-      ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+                $(".selector").igCombo("closeDropDown");
+
+                // using callback and triggering events
+                var callback = function () {
+                    ...
+                }
+
+                $(".selector").igCombo("closeDropDown", callback, true);
+             ]]></codeSamples>
       <param name="callback" type="function" optional="true">Specifies callback function to be executed when close animation is completed.</param>
-      <param name="event" type="object" optional="true">Indicates the browser event which triggered this action (not API). Calling the method with this param set to "true" will trigger drop down closed event.</param>
+      <param name="event" type="object" optional="true">Indicates the browser event which triggered this action (not API). Calling the method with this param set to "true" will trigger <![CDATA[<a href="ui.igcombo#events:dropDownClosing" target="_blank">dropDownClosing</a>]]> and <![CDATA[<a href="ui.igcombo#events:dropDownClosed" target="_blank">dropDownClosed</a>]]> events.</param>
       <returns returnType="object">Returns reference to this igCombo.</returns>
     </method>
     <method name="comboWrapper">
       <description>Gets jQuery object of the outer element of the combo.</description>
-      <codeSamples><![CDATA[
-        Moved to GitHub
-      ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+                var comboWrapper = $(".selector").igCombo("comboWrapper");
+             ]]></codeSamples>
       <returns returnType="object">Returns reference to the jQuery outer element object.</returns>
     </method>
     <method name="dataBind">
-      <description>Performs databinding on the combo box. The databinding event is always rised.</description>
+      <description>Performs databinding on the combo box. The <![CDATA[<a href="ui.igcombo#events:dataBinding" target="_blank">databinding</a>]]> and <![CDATA[<a href="ui.igcombo#events:dataBound" target="_blank">dataBound</a>]]> events are always raised.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-        ]]></codeSamples>
+                $(".selector").igCombo("dataBind");
+             ]]></codeSamples>
       <returns returnType="object">Returns reference to this igCombo.</returns>
     </method>
     <method name="dataForElement">
       <description>Gets the associated data of li element in the combo.</description>
-      <codeSamples><![CDATA[
-        Moved to GitHub
-      ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+                var data = $(".selector").igCombo("dataForElement", $element);
+             ]]></codeSamples>
       <param name="$element" type="object" optional="false">JQuery element of item in the drop down list.</param>
       <returns returnType="object">The null or object - the associated data of the element.</returns>
     </method>
     <method name="dataForValue">
-      <description>Gets the associated data of an item by value matching it's valueKey property.</description>
+      <description>Gets the associated data of an item by value matching it's <![CDATA[<a href="ui.igcombo#options:valueKey" target="_blank">valueKey</a>]]> property.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+                var data = $(".selector").igCombo("dataForValue", value);
+             ]]></codeSamples>
       <param name="value" type="object" optional="false">Value matching the valueKey property of item to be tested if it is selected.</param>
       <returns returnType="object">The null or object - the associated data of the element.</returns>
     </method>
     <method name="deselect">
       <description>Deselects a list item from the drop down list.</description>
-      <codeSamples><![CDATA[
-        Moved to GitHub
-      ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+                //deselect item
+                $(".selector").igCombo("deselect", $itemLi);
+
+                //deselect items
+                $(".selector").igCombo("deselect", $itemsLi);
+
+                //deselect item, focus combo, keep input text and trigger events
+                $(".selector").igCombo("deselect", $itemLi, { focusCombo: true, keepInputText: true }, true);
+             ]]></codeSamples>
       <param name="$items" type="object" optional="false">JQuery object with item or items to be deselected.</param>
-      <param name="options" type="object" optional="true">Object with set of options controling the behavior of this api method.<![CDATA[<br/>]]>                    focusCombo (boolean): Set to true to focus combo after the deselection.<![CDATA[<br/>]]>                    keepInputText (boolean): Set to true to keep input text unchanged after the deselection. By default input text is updated.</param>
-      <param name="event" type="object" optional="true">Indicates the browser event which triggered this action (not API). Calling the method with this param set to "true" will trigger selection changed event.</param>
+      <param name="options" type="object" optional="true">Object with set of options controlling the behavior of this api method.<![CDATA[<br/>]]>                    focusCombo (boolean): Set to true to focus combo after the deselection.<![CDATA[<br/>]]>                    keepInputText (boolean): Set to true to keep input text unchanged after the deselection. By default input text is updated.</param>
+      <param name="event" type="object" optional="true">Indicates the browser event which triggered this action (not API). Calling the method with this param set to "true" will trigger <![CDATA[<a href="ui.igcombo#events:selectionChanging" target="_blank">selectionChanging</a>]]> and <![CDATA[<a href="ui.igcombo#events:selectionChanged" target="_blank">selectionChanged</a>]]> events.</param>
       <returns returnType="object">Returns reference to this igCombo.</returns>
     </method>
     <method name="deselectAll">
       <description>Deselects all selected items from the drop down list.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
-      <param name="options" type="object" optional="true">Object with set of options controling the behavior of this api method.<![CDATA[<br/>]]>                    focusCombo (boolean): Set to true to focus combo after the deselection.<![CDATA[<br/>]]>                    keepInputText (boolean): Set to true to keep input text unchanged after the deselection. By default input text is updated.</param>
-      <param name="event" type="object" optional="true">Indicates the browser event which triggered this action (not API). Calling the method with this param set to "true" will trigger selection changed event.</param>
+                $(".selector").igCombo("deselectAll");
+
+                //deselect all, focus combo, keep input text and trigger events
+                $(".selector").igCombo("deselectAll", { focusCombo: ture, keepInputText: true }, true);
+             ]]></codeSamples>
+      <param name="options" type="object" optional="true">Object with set of options controlling the behavior of this api method.<![CDATA[<br/>]]>                    focusCombo (boolean): Set to true to focus combo after the deselection.<![CDATA[<br/>]]>                    keepInputText (boolean): Set to true to keep input text unchanged after the deselection. By default input text is updated.</param>
+      <param name="event" type="object" optional="true">Indicates the browser event which triggered this action (not API). Calling the method with this param set to "true" will trigger <![CDATA[<a href="ui.igcombo#events:selectionChanging" target="_blank">selectionChanging</a>]]> and <![CDATA[<a href="ui.igcombo#events:selectionChanged" target="_blank">selectionChanged</a>]]> events.</param>
       <returns returnType="object">Returns reference to this igCombo.</returns>
     </method>
     <method name="deselectByIndex">
       <description>Deselects a list item from the drop down list by index.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+                //deselect by index
+                $(".selector").igCombo("deselectByIndex", 3);
+
+                //deselect by array of indexes
+                $(".selector").igCombo("deselectByIndex", [0,2]);
+
+                //deselect by index, focus combo, keep input text and trigger events
+                $(".selector").igCombo("deselectByIndex", 1, { focusCombo: true, keepInputText: true }, true);
+             ]]></codeSamples>
       <param name="index" type="object" optional="false">Index or array of indexes of items to be selected.</param>
-      <param name="options" type="object" optional="true">Object with set of options controling the behavior of this api method.<![CDATA[<br/>]]>                    focusCombo (boolean): Set to true to focus combo after the deselection.<![CDATA[<br/>]]>                    keepInputText (boolean): Set to true to keep input text unchanged after the deselection. By default input text is updated.</param>
-      <param name="event" type="object" optional="true">Indicates the browser event which triggered this action (not API). Calling the method with this param set to "true" will trigger selection changed event.</param>
+      <param name="options" type="object" optional="true">Object with set of options controlling the behavior of this api method.<![CDATA[<br/>]]>                    focusCombo (boolean): Set to true to focus combo after the deselection.<![CDATA[<br/>]]>                    keepInputText (boolean): Set to true to keep input text unchanged after the deselection. By default input text is updated.</param>
+      <param name="event" type="object" optional="true">Indicates the browser event which triggered this action (not API). Calling the method with this param set to "true" will trigger <![CDATA[<a href="ui.igcombo#events:selectionChanging" target="_blank">selectionChanging</a>]]> and <![CDATA[<a href="ui.igcombo#events:selectionChanged" target="_blank">selectionChanged</a>]]> events.</param>
       <returns returnType="object">Returns reference to this igCombo.</returns>
     </method>
     <method name="deselectByValue">
       <description>Deselects a list item from the drop down list by value.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
-      <param name="value" type="object" optional="false">Value or array of values matching the valueKey property of item/items to be deselected.</param>
-      <param name="options" type="object" optional="true">Object with set of options controling the behavior of this api method.<![CDATA[<br/>]]>                    focusCombo (boolean): Set to true to focus combo after the deselection.<![CDATA[<br/>]]>                    keepInputText (boolean): Set to true to keep input text unchanged after the deselection. By default input text is updated.</param>
-      <param name="event" type="object" optional="true">Indicates the browser event which triggered this action (not API). Calling the method with this param set to "true" will trigger selection changed event.</param>
+                //deselect by value
+                $(".selector").igCombo("deselectByValue", 3);
+
+                //deselect by value as string
+                $(".selector").igCombo("deselectByValue", "3");
+
+                //deselect by array of values
+                $(".selector").igCombo("deselectByValue", [1,2,3]);
+
+                //deselect by value, focus combo, keep input text and trigger events
+                $(".selector").igCombo("deselectByValue", 1, { focusCombo: true, keepInputText: true }, true);
+             ]]></codeSamples>
+      <param name="value" type="object" optional="false">Value or array of values matching the <![CDATA[<a href="ui.igcombo#options:valueKey" target="_blank">valueKey</a>]]> property of item/items to be deselected.</param>
+      <param name="options" type="object" optional="true">Object with set of options controlling the behavior of this api method.<![CDATA[<br/>]]>                    focusCombo (boolean): Set to true to focus combo after the deselection.<![CDATA[<br/>]]>                    keepInputText (boolean): Set to true to keep input text unchanged after the deselection. By default input text is updated.</param>
+      <param name="event" type="object" optional="true">Indicates the browser event which triggered this action (not API). Calling the method with this param set to "true" will trigger <![CDATA[<a href="ui.igcombo#events:selectionChanging" target="_blank">selectionChanging</a>]]> and <![CDATA[<a href="ui.igcombo#events:selectionChanged" target="_blank">selectionChanged</a>]]> events.</param>
       <returns returnType="object">Returns reference to this igCombo.</returns>
     </method>
     <method name="destroy">
       <description>Destroys the igCombo widget.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-        ]]></codeSamples>
+                $(".selector").igCombo("destroy");
+             ]]></codeSamples>
       <returns returnType="object">
       </returns>
     </method>
     <method name="dropDown">
       <description>Gets jQuery object of the drop down associated with this combo widget.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+                var $dropDownContainer = $(".selector").igCombo("dropDown");
+             ]]></codeSamples>
       <returns returnType="object">Returns reference to the jQuery drop down object.</returns>
     </method>
     <method name="dropDownOpened">
       <description>Returns boolean representing whether the combo drop down list is opened.</description>
-      <codeSamples><![CDATA[
-        Moved to GitHub
-      ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+                var isDropDownOpened = $(".selector").igCombo("dropDownOpened");
+             ]]></codeSamples>
       <returns returnType="bool">Returns boolean representing whether the combo drop down list is opened.</returns>
     </method>
     <method name="filter">
-      <description>Trigger filtering.</description>
+      <description>Triggers filtering.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+                //filter by string
+                $(".selector").igCombo("filter", "Bob");
+
+                //filter by array of strings
+                $(".selector").igCombo("filter", ["Smith", "Mary"], true);
+
+                //filter by string and trigger events
+                $(".selector").igCombo("filter", "Bob", true);
+             ]]></codeSamples>
       <param name="texts" type="object" optional="true">Filter by string, or array of strings.</param>
-      <param name="event" type="object" optional="true">Reference to browser event.</param>
+      <param name="event" type="object" optional="true">Indicates the browser event which triggered this action (not API). Calling the method with this param set to "true" will trigger <![CDATA[<a href="ui.igcombo#events:filtering" target="_blank">filtering</a>]]> and <![CDATA[<a href="ui.igcombo#events:filtered" target="_blank">filtered</a>]]> events.</param>
       <returns returnType="object">Returns reference to this igCombo.</returns>
     </method>
     <method name="filteredItems">
       <description>Gets array with objects representing the filtered li elements in combo box.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-        ]]></codeSamples>
+                var filteredItems = $(".selector").igCombo("filteredItems");
+                var filteredItemData = filteredItems[0].data;
+                var $filteredItemLi = filteredItems[0].element;
+             ]]></codeSamples>
       <returns returnType="array">The null or array with objects containing following members: data - the associated data, element - the jquery element of the li.</returns>
     </method>
     <method name="index">
-      <description>Selects a list item from the drop down list by specified index.</description>
+      <description>Gets/Sets selected item/s from the drop-down list by specified index.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-        ]]></codeSamples>
+                //get selected item index
+                var selectedItemIndex = $(".selector").igCombo("index");
+
+                //get selected items indexes
+                var selectedItemsIndexesArray = $(".selector").igCombo("index");
+
+                //select item by index
+                $(".selector").igCombo("index", 3);
+
+                //select items by indexes
+                $(".selector").igCombo("index", [0, 1, 2]);
+
+                //selects item by index, set options after selecting the item and trigger events
+                $(".selector").igCombo("index", 3, {
+                    // Closes the drop down list after the selection.
+                    closeDropDown: true,
+                    // Focus combo after the selection.
+                    focusCombo: true,
+                    // Selects the item without losing other selection. Works only when multi selection is enabled.
+                    additive: true,
+                    // Keeps input text unchanged after the selection. By default input text is updated.
+                    keepInputText: true,
+                    // Keeps highlighting unchanged after the selection. By default highlighting is removed.
+                    keepHighlighting: true,
+                    // Keeps current navigation item unchanged after the selection. By default the navigation item is changed to the new selected item.
+                    keepNavItem: true,
+                    // Keeps current scroll position. By default the scroll position will change so that the last selected item is visible.
+                    keepScrollPosition: true,
+                    // Calling the method with this param set to "true" will trigger selection changed event.
+                }, true);
+             ]]></codeSamples>
       <param name="index" type="object" optional="true">Index or array of indexes of items to be selected.</param>
-      <param name="options" type="object" optional="true">Object with set of options controling the behavior of this api method.<![CDATA[<br/>]]>                    closeDropDown (boolean): Set to true to close the drop down list after the selection.<![CDATA[<br/>]]>                    focusCombo (boolean): Set to true to focus combo after the selection.<![CDATA[<br/>]]>                    additive (boolean): Set to true to select the item without losing other selection. Works only when multi selection is enabled.<![CDATA[<br/>]]>                    keepFiltering (boolean): Set to true to keep filtering after the selection. By default the filtering is cleared.<![CDATA[<br/>]]>                    keepInputText (boolean): Set to true to keep input text unchanged after the selection. By default input text is updated.<![CDATA[<br/>]]>                    keepHighlighting (boolean): Set to true to keep highlighting unchanged after the selection. By default highlighting is removed.<![CDATA[<br/>]]>                    keepNavItem (boolean): Set to true to keep current navigation item unchanged after the selection. By default the navigation item is changed to the new selected item.<![CDATA[<br/>]]>                    keepScrollPosition (boolean): Set to true to keep current scroll position. By default the scroll position will change so that the last selected item is visible.</param>
-      <param name="event" type="object" optional="true">Indicates the browser event which triggered this action (not API). Calling the method with this param set to "true" will trigger selection changed event.</param>
+      <param name="options" type="object" optional="true">Object with set of options controlling the behavior of this api method.<![CDATA[<br/>]]>                    closeDropDown (boolean): Set to true to close the drop down list after the selection.<![CDATA[<br/>]]>                    focusCombo (boolean): Set to true to focus combo after the selection.<![CDATA[<br/>]]>                    additive (boolean): Set to true to select the item without losing other selection. Works only when multi selection is enabled.<![CDATA[<br/>]]>                    keepFiltering (boolean): Set to true to keep filtering after the selection. By default the filtering is cleared.<![CDATA[<br/>]]>                    keepInputText (boolean): Set to true to keep input text unchanged after the selection. By default input text is updated.<![CDATA[<br/>]]>                    keepHighlighting (boolean): Set to true to keep highlighting unchanged after the selection. By default highlighting is removed.<![CDATA[<br/>]]>                    keepNavItem (boolean): Set to true to keep current navigation item unchanged after the selection. By default the navigation item is changed to the new selected item.<![CDATA[<br/>]]>                    keepScrollPosition (boolean): Set to true to keep current scroll position. By default the scroll position will change so that the last selected item is visible.</param>
+      <param name="event" type="object" optional="true">Indicates the browser event which triggered this action (not API). Calling the method with this param set to "true" will trigger <![CDATA[<a href="ui.igcombo#events:selectionChanging" target="_blank">selectionChanging</a>]]> and <![CDATA[<a href="ui.igcombo#events:selectionChanged" target="_blank">selectionChanged</a>]]> events.</param>
       <returns returnType="object">Returns reference to this igCombo, or array of indices if the index parameter is provided.</returns>
     </method>
     <method name="isIndexSelected">
       <description>Verifies whether the li representing the data source's record at the specified index is selected.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-        ]]></codeSamples>
+                var isIndexSelected = $(".selector").igCombo("isIndexSelected", 2);
+             ]]></codeSamples>
       <param name="index" type="object" optional="false">Index of data source record.</param>
       <returns returnType="bool">Returns boolean representing whether the item is selected.</returns>
     </method>
     <method name="isSelected">
       <description>Verifies whether the specified li is selected.</description>
-      <codeSamples><![CDATA[
-        Moved to GitHub
-        ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+                var isSelected = $(".selector").igCombo("isSelected", $item);
+             ]]></codeSamples>
       <param name="$item" type="object" optional="false">JQuery object with item to verify whether it is selected.</param>
       <returns returnType="bool">Returns boolean representing whether the item is selected.</returns>
     </method>
     <method name="isValueSelected">
-      <description>Verifies whether the li with specified value is selected.</description>
+      <description>Verifies whether a specified value is selected.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
-      <param name="value" type="object" optional="false">Value matching the valueKey property of item to be tested if it is selected.</param>
+                //value as number
+                var isValueSelected = $(".selector").igCombo("isValueSelected", 2);
+
+                //value as string
+                var isValueSelected = $(".selector").igCombo("isValueSelected", "2");
+             ]]></codeSamples>
+      <param name="value" type="object" optional="false">Value matching the <![CDATA[<a href="ui.igcombo#options:valueKey" target="_blank">valueKey</a>]]> property of item to be tested if it is selected.</param>
       <returns returnType="bool">Returns boolean representing whether the item is selected.</returns>
     </method>
     <method name="items">
-      <description>Gets array with objects representing li elements in combo box.</description>
+      <description>Gets array with data and objects representing li elements in combo box.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+                var items = $(".selector").igCombo("items");
+                var firstItemData = items[0].data;
+                var $firstItemLi = items[0].element;
+             ]]></codeSamples>
       <returns returnType="array">The null or array with objects containing following members: data - the associated data, element - the jquery element of the li.</returns>
     </method>
     <method name="itemsFromElement">
-      <description>Gets object represening li element in the combo by element.</description>
+      <description>Gets object/s containing data and list item in the combo by element/s.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+                //from a list item
+                var item = $(".selector").igCombo("itemsFromElement", $liElement);
+
+                //from array of list items
+                var items = $(".selector").igCombo("itemsFromElement", $liElements);
+                var firstItemData = items[0].data;
+                var $firstItemLi = items[0].element;
+             ]]></codeSamples>
       <param name="$element" type="object" optional="false">JQuery object with drop down list item element or elements.</param>
       <returns returnType="object">The null when no such item is found. Object when single element is provided or array with objects when multiple elements are provided containing following members: data - the associated data, element - the jquery element of the li.</returns>
     </method>
     <method name="itemsFromIndex">
-      <description>Gets object represening li element in the combo by index.</description>
+      <description>Gets object/s containing data and list item in the combo by index/es.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+                //get item by index
+                var item = $(".selector").igCombo("itemsFromIndex", 0);
+
+                //get items by indexes
+                var items = $(".selector").igCombo("itemsFromIndex", [0, 1, 2]);
+                var firstItemData = items[0].data;
+                var $firstItemLi = items[0].element;
+             ]]></codeSamples>
       <param name="index" type="number" optional="false">Index or array of indexes of items in the drop down list.</param>
       <returns returnType="object">The null when no such item is found. Object when single element is provided or array with objects when multiple elements are provided containing following members: data - the associated data, element - the jquery element of the li.</returns>
     </method>
     <method name="itemsFromValue">
-      <description>Gets object represening li element in the combo by value.</description>
+      <description>Gets object/s containing data and list item in the combo by value/s.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+                //get item by value
+                var item = $(".selector").igCombo("itemsFromValue", 2);
+
+                //get items by values
+                var items = $(".selector").igCombo("itemsFromValue", 2);
+                var firstItemData = items[0].data;
+                var $firstItemLi = items[0].element;
+             ]]></codeSamples>
       <param name="value" type="object" optional="false">Value of item in the drop down list or array with values.</param>
       <returns returnType="object">The null when no such item is found. Object when single element is provided or array with objects when multiple elements are provided containing following members: data - the associated data, element - the jquery element of the li.</returns>
     </method>
     <method name="list">
       <description>Gets jQuery object of the container that holds the list with items.</description>
-      <codeSamples><![CDATA[
-        Moved to GitHub
-      ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+                var list = $(".selector").igCombo("list");
+             ]]></codeSamples>
       <returns returnType="object">Returns reference to the jQuery list container object.</returns>
     </method>
     <method name="listItems">
       <description>Gets jQuery objects representing all rendered list items in the combo drop down list.</description>
-      <codeSamples><![CDATA[
-        Moved to GitHub
-      ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+                var listItems = $(".selector").igCombo("listItems");
+             ]]></codeSamples>
       <returns returnType="object">Returns reference to jQuery objects representing all rendered list items in the combo drop down list.</returns>
     </method>
     <method name="listScrollTop">
-      <description>Gets sets scrollTop attribute of html element, which scrolls drop-down list of items.</description>
-      <codeSamples><![CDATA[
-        Moved to GitHub
-      ]]></codeSamples>
+      <description>Gets/Sets scrollTop attribute of html element, which scrolls drop-down list of items.</description>
+      <codeSamples><![CDATA[ 
+                //Get
+                var scrollTop = $(".selector").igCombo("listScrollTop");
+
+                //Set
+                $(".selector").igCombo("listScrollTop", 50);
+             ]]></codeSamples>
       <param name="value" type="number" optional="true">New value for scroll top in list. Note: if list is closed and new value is provided, then openDropDown() is called automatically.</param>
       <returns returnType="enumeration">Can return 'number|object'. If parameter is undefined, then scrollTop is returned. Otherwise, it returns reference to this igCombo.</returns>
     </method>
     <method name="openDropDown">
-      <description>Opens the drop down.</description>
+      <description>Opens the drop-down.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+                  $(".selector").igCombo("openDropDown");
+
+                  //opens combo, executes the callback, focuses combo and triggers events
+                  var callback = function() {
+                      ...
+                  }
+
+                  $(".selector").igCombo("openDropDown", callback, true, true);
+             ]]></codeSamples>
       <param name="callback" type="function" optional="true">Specifies callback function to be executed when open animation is completed.</param>
-      <param name="focusCombo" type="object" optional="true">Indicates the browser event which triggered this action (not API). Calling the method with this param set to "true" will trigger drop down opened event.</param>
-      <param name="event" type="bool" optional="true">Set to false to not focus combo"s text input after the drop down is opened. By default the combo's input is focused.</param>
+      <param name="focusCombo" type="bool" optional="true">Set to false to not focus combo"s text input after the drop down is opened. By default the combo's input is focused.</param>
+      <param name="event" type="object" optional="true">Indicates the browser event which triggered this action (not API). Calling the method with this param set to "true" will trigger <![CDATA[<a href="ui.igcombo#events:dropDownOpening" target="_blank">dropDownOpening</a>]]> and <![CDATA[<a href="ui.igcombo#events:dropDownOpened" target="_blank">dropDownOpened</a>]]> events.</param>
       <returns returnType="object">Returns reference to this igCombo.</returns>
     </method>
     <method name="positionDropDown">
-      <description>Repositions drop down under combo input. Has effect only when the drop down is attach to body.</description>
+      <description>Repositions drop down under combo input. Has effect only when the drop down is attached to body.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+                $(".selector").igCombo("positionDropDown");
+             ]]></codeSamples>
       <returns returnType="object">Returns reference to this combo.</returns>
     </method>
     <method name="refreshValue">
-      <description>Forces an update of the igCombo value according to the current text in the igCombo input.<![CDATA[<br/>]]>The refresh is primarily intended to be used with allowCustomValue=true.<![CDATA[<br/>]]>The refresh will take the current text and, if no selection is applied, will set it as igCombo value provided that allowCustomValue=true.</description>
-      <codeSamples><![CDATA[
-        Moved to GitHub
-      ]]></codeSamples>
+      <description>Forces an update of the igCombo value according to the current text in the igCombo input.<![CDATA[<br/>]]><![CDATA[<br/>]]>				The refresh is primarily intended to be used with <![CDATA[<a href="ui.igcombo#options:allowCustomValue" target="_blank">allowCustomValue</a>]]> set to true.<![CDATA[<br/>]]>				The refresh will take the current text and, if no selection is applied, will set it as igCombo value provided that <![CDATA[<a href="ui.igcombo#options:allowCustomValue" target="_blank">allowCustomValue</a>]]> true.</description>
+      <codeSamples><![CDATA[ 
+                $(".selector").igCombo("refreshValue");
+             ]]></codeSamples>
       <returns returnType="object">Returns reference to this combo.</returns>
     </method>
     <method name="select">
-      <description>Selects a list item from the drop down list.</description>
+      <description>Selects a list item from the drop-down list.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+                //select item
+                $(".selector").igCombo("select", $item);
+
+                //select items
+                $(".selector").igCombo("select", $items);
+
+                //select items, set options controlling the behavior and trigger events
+                $(".selector").igCombo("select", $item, {
+                    closeDropDown: true,
+                    focusCombo: true,
+                    keepFiltering: true,
+                    keepInputText: true,
+                    keepHighlighting: true,
+                    keepNavItem: true
+                }, true);
+             ]]></codeSamples>
       <param name="$items" type="object" optional="false">JQuery object with item or items to be selected.</param>
-      <param name="options" type="object" optional="true">Object with set of options controling the behavior of this api method.<![CDATA[<br/>]]>                    closeDropDown (boolean): Set to true to close the drop down list after the selection.<![CDATA[<br/>]]>                    focusCombo (boolean): Set to true to focus combo after the selection.<![CDATA[<br/>]]>                    additive (boolean): Set to true to select the item without losing other selection. Works only when multi selection is enabled.<![CDATA[<br/>]]>                    keepFiltering (boolean): Set to true to keep filtering after the selection. By default the filtering is cleared.<![CDATA[<br/>]]>                    keepInputText (boolean): Set to true to keep input text unchanged after the selection. By default input text is updated.<![CDATA[<br/>]]>                    keepHighlighting (boolean): Set to true to keep highlighting unchanged after the selection. By default highlighting is removed.<![CDATA[<br/>]]>                    keepNavItem (boolean): Set to true to keep current navigation item unchanged after the selection. By default the navigation item is changed to the new selected item.<![CDATA[<br/>]]>                    keepScrollPosition (boolean): Set to true to keep current scroll position. By default the scroll position will change so that the last selected item is visible.</param>
-      <param name="event" type="object" optional="true">Indicates the browser event which triggered this action (not API). Calling the method with this param set to "true" will trigger selection changed event.</param>
+      <param name="options" type="object" optional="true">Object with set of options controlling the behavior of this api method.<![CDATA[<br/>]]>                    closeDropDown (boolean): Set to true to close the drop down list after the selection.<![CDATA[<br/>]]>                    focusCombo (boolean): Set to true to focus combo after the selection.<![CDATA[<br/>]]>                    additive (boolean): Set to true to select the item without losing other selection. Works only when multi selection is enabled.<![CDATA[<br/>]]>                    keepFiltering (boolean): Set to true to keep filtering after the selection. By default the filtering is cleared.<![CDATA[<br/>]]>                    keepInputText (boolean): Set to true to keep input text unchanged after the selection. By default input text is updated.<![CDATA[<br/>]]>                    keepHighlighting (boolean): Set to true to keep highlighting unchanged after the selection. By default highlighting is removed.<![CDATA[<br/>]]>                    keepNavItem (boolean): Set to true to keep current navigation item unchanged after the selection. By default the navigation item is changed to the new selected item.<![CDATA[<br/>]]>                    keepScrollPosition (boolean): Set to true to keep current scroll position. By default the scroll position will change so that the last selected item is visible.</param>
+      <param name="event" type="object" optional="true">Indicates the browser event which triggered this action (not API). Calling the method with this param set to "true" will trigger <![CDATA[<a href="ui.igcombo#events:selectionChanging" target="_blank">selectionChanging</a>]]> and <![CDATA[<a href="ui.igcombo#events:selectionChanged" target="_blank">selectionChanged</a>]]> events.</param>
       <returns returnType="object">Returns reference to this igCombo.</returns>
     </method>
     <method name="selectAll">
-      <description>Selects all items from the drop down list.</description>
+      <description>Selects all items from the drop-down list.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
-      <param name="options" type="object" optional="true">Object with set of options controling the behavior of this api method.<![CDATA[<br/>]]>                    closeDropDown (boolean): Set to true to close the drop down list after the selection.<![CDATA[<br/>]]>                    focusCombo (boolean): Set to true to focus combo after the selection.<![CDATA[<br/>]]>                    keepFiltering (boolean): Set to true to keep filtering after the selection. By default the filtering is cleared.<![CDATA[<br/>]]>                    keepInputText (boolean): Set to true to keep input text unchanged after the selection. By default input text is updated.<![CDATA[<br/>]]>                    keepHighlighting (boolean): Set to true to keep highlighting unchanged after the selection. By default highlighting is removed.<![CDATA[<br/>]]>                    keepNavItem (boolean): Set to true to keep current navigation item unchanged after the selection. By default the navigation item is changed to the new selected item.<![CDATA[<br/>]]>                    keepScrollPosition (boolean): Set to true to keep current scroll position. By default the scroll position will change so that the last selected item is visible.</param>
-      <param name="event" type="object" optional="true">Indicates the browser event which triggered this action (not API). Calling the method with this param set to "true" will trigger selection changed event.</param>
+                $(".selector").igCombo("selectAll");
+
+                //select all, set options controlling behavior
+                $(".selector").igCombo("selectAll", {
+                        closeDropDown: true,
+                        focusCombo: true,
+                        keepFiltering: true,
+                        keepInputText: true,
+                        keepHighlighting: true,
+                        keepNavItem: true,
+                        keepScrollPosition: true
+                    }, true);
+             ]]></codeSamples>
+      <param name="options" type="object" optional="true">Object with set of options controlling the behavior of this api method.<![CDATA[<br/>]]>                    closeDropDown (boolean): Set to true to close the drop down list after the selection.<![CDATA[<br/>]]>                    focusCombo (boolean): Set to true to focus combo after the selection.<![CDATA[<br/>]]>                    keepFiltering (boolean): Set to true to keep filtering after the selection. By default the filtering is cleared.<![CDATA[<br/>]]>                    keepInputText (boolean): Set to true to keep input text unchanged after the selection. By default input text is updated.<![CDATA[<br/>]]>                    keepHighlighting (boolean): Set to true to keep highlighting unchanged after the selection. By default highlighting is removed.<![CDATA[<br/>]]>                    keepNavItem (boolean): Set to true to keep current navigation item unchanged after the selection. By default the navigation item is changed to the new selected item.<![CDATA[<br/>]]>                    keepScrollPosition (boolean): Set to true to keep current scroll position. By default the scroll position will change so that the last selected item is visible.</param>
+      <param name="event" type="object" optional="true">Indicates the browser event which triggered this action (not API). Calling the method with this param set to "true" will trigger <![CDATA[<a href="ui.igcombo#events:selectionChanging" target="_blank">selectionChanging</a>]]> and <![CDATA[<a href="ui.igcombo#events:selectionChanged" target="_blank">selectionChanged</a>]]> events.</param>
       <returns returnType="object">Returns reference to this igCombo.</returns>
     </method>
     <method name="selectedItems">
       <description>Gets array with objects representing selected li elements in combo box.</description>
-      <codeSamples><![CDATA[
-        Moved to GitHub
-      ]]></codeSamples>
-      <returns returnType="array">The null or array with objects containing following members: data - the associated data, element - the jquery element of the li.</returns>
+      <codeSamples><![CDATA[ 
+                var items = $(".selector").igCombo("selectedItems");
+                var firstItemData = items[0].data;
+                var $firstItemLi = items[0].element;
+             ]]></codeSamples>
+      <returns returnType="array">The null or array with objects containing following members: data - the associated data, element - the jQuery element of the li.</returns>
     </method>
     <method name="text">
-      <description>Gets sets text in text input field.<![CDATA[<br/>]]>returnType="string|object" If parameter is undefined, then current text in field is returned. Otherwise, it returns reference to this igCombo.</description>
-      <codeSamples><![CDATA[
-        Moved to GitHub
-      ]]></codeSamples>
+      <description>Gets/Sets text in text input field.</description>
+      <codeSamples><![CDATA[ 
+                //Get
+                var text = $(".selector").igCombo("text");
+
+                //Set
+                $(".selector").igCombo("text", "Orange");
+             ]]></codeSamples>
       <param name="text" type="string" optional="true">New text value for combo's input field.</param>
       <returns returnType="enumeration">Can return 'string|object'. If parameter is undefined, then current text in field is returned. Otherwise, it returns reference to this igCombo.</returns>
     </method>
     <method name="textInput">
       <description>Gets jQuery object of the text input associated with this combo widget.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+                var $textInput = $(".selector").igCombo("textInput");
+             ]]></codeSamples>
       <returns returnType="object">Returns reference to the jQuery input object.</returns>
     </method>
     <method name="validate">
       <description>Trigger validation.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+                var isValid = $(".selector").igCombo("validate");
+             ]]></codeSamples>
       <returns returnType="bool">True if all checks have passed. Can be null in case validation is not enabled.</returns>
     </method>
     <method name="validator">
-      <description>Gets reference to igValidator used by igCombo.</description>
+      <description>Gets reference to <![CDATA[<a href="ui.igvalidator" target="_blank">igValidator</a>]]> used by igCombo.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+                var validator = $(".selector").igCombo("validator");
+
+                //destroy the validator
+                 $(".selector").igCombo("validator", true);
+             ]]></codeSamples>
       <param name="destroy" type="bool" optional="true">Request to destroy validator.</param>
       <returns returnType="object">Returns reference to igValidator or null.</returns>
     </method>
     <method name="value">
-      <description>Selects list item/items from the drop down list by specified value or array of values. When called witout params will return the value of the selected item or if multiple selection is enabled array of selected values.</description>
+      <description>Selects list item/items from the drop-down list by specified value or array of values. When called witout params will return the value of the selected item or if <![CDATA[<a href="ui.igcombo#options:multiSelection" target="_blank">multiSelection</a>]]> is enabled array of selected values.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+                //Get value/s
+                var value = $(".selector").igCombo("value");
+
+                //Set value
+                $(".selector").igCombo("value", 2);
+
+                //Set values
+                $(".selector").igCombo("value", [1, 2]);
+
+                //Set value, set options controlling behavior and trigger events
+                $(".selector").igCombo("value", 3, {
+                    closeDropDown: true,
+                    focusCombo: true,
+                    additive: true,
+                    keepFiltering: true,
+                    keepInputText: true,
+                    keepHighlighting: true,
+                    keepNavItem: true,
+                    keepScrollPosition: true
+                }, true);
+             ]]></codeSamples>
       <param name="value" type="object" optional="true">Value or array of values matching the valueKey property of item/items to be selected.</param>
-      <param name="options" type="object" optional="true">Object with set of options controling the behavior of this api method.<![CDATA[<br/>]]>                    closeDropDown (boolean): Set to true to close the drop down list after the selection.<![CDATA[<br/>]]>                    focusCombo (boolean): Set to true to focus combo after the selection.<![CDATA[<br/>]]>                    additive (boolean): Set to true to select the item without losing other selection. Works only when multi selection is enabled.<![CDATA[<br/>]]>                    keepFiltering (boolean): Set to true to keep filtering after the selection. By default the filtering is cleared.<![CDATA[<br/>]]>                    keepInputText (boolean): Set to true to keep input text unchanged after the selection. By default input text is updated.<![CDATA[<br/>]]>                    keepHighlighting (boolean): Set to true to keep highlighting unchanged after the selection. By default highlighting is removed.<![CDATA[<br/>]]>                    keepNavItem (boolean): Set to true to keep current navigation item unchanged after the selection. By default the navigation item is changed to the new selected item.<![CDATA[<br/>]]>                    keepScrollPosition (boolean): Set to true to keep current scroll position. By default the scroll position will change so that the last selected item is visible.</param>
-      <param name="event" type="object" optional="true">Indicates the browser event which triggered this action (not API). Calling the method with this param set to "true" will trigger selection changed event.</param>
+      <param name="options" type="object" optional="true">Object with set of options controlling the behavior of this api method.<![CDATA[<br/>]]>                    closeDropDown (boolean): Set to true to close the drop down list after the selection.<![CDATA[<br/>]]>                    focusCombo (boolean): Set to true to focus combo after the selection.<![CDATA[<br/>]]>                    additive (boolean): Set to true to select the item without losing other selection. Works only when multi selection is enabled.<![CDATA[<br/>]]>                    keepFiltering (boolean): Set to true to keep filtering after the selection. By default the filtering is cleared.<![CDATA[<br/>]]>                    keepInputText (boolean): Set to true to keep input text unchanged after the selection. By default input text is updated.<![CDATA[<br/>]]>                    keepHighlighting (boolean): Set to true to keep highlighting unchanged after the selection. By default highlighting is removed.<![CDATA[<br/>]]>                    keepNavItem (boolean): Set to true to keep current navigation item unchanged after the selection. By default the navigation item is changed to the new selected item.<![CDATA[<br/>]]>                    keepScrollPosition (boolean): Set to true to keep current scroll position. By default the scroll position will change so that the last selected item is visible.</param>
+      <param name="event" type="object" optional="true">Indicates the browser event which triggered this action (not API). Calling the method with this param set to "true" will trigger <![CDATA[<a href="ui.igcombo#events:selectionChanging" target="_blank">selectionChanging</a>]]> and <![CDATA[<a href="ui.igcombo#events:selectionChanged" target="_blank">selectionChanged</a>]]> events.</param>
       <returns returnType="object">Returns reference to this igCombo, or array of values if the value parameter is provided.</returns>
     </method>
     <method name="valueInput">
       <description>Gets jQuery object of the value input associated with this combo widget.</description>
       <codeSamples><![CDATA[ 
-        Moved to GitHub
-      ]]></codeSamples>
+                var $input = $(".selector").igCombo("valueInput");
+             ]]></codeSamples>
       <returns returnType="object">Returns reference to the jQuery input object.</returns>
     </method>
   </methods>

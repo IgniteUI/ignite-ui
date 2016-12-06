@@ -202,7 +202,14 @@ $(".selector").igChartLegend("option", "width", "250px");
   </options>
   <events>
     <event name="legendItemMouseEnter" cancel="false">
-      <description>Occurs when the left mouse pointer enters an element of this legend.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.legend to get reference to current legend object.<![CDATA[<br/>]]>			Use ui.chart to get reference to chart owner object.<![CDATA[<br/>]]>			Use ui.series to get reference to current series owner object.<![CDATA[<br/>]]>			Use ui.actualItemBrush to get legend item brush.<![CDATA[<br/>]]>			Use ui.actualSeriesBrush to get series owner brush.<![CDATA[<br/>]]>			Use ui.item to get reference to chart item related to event.</description>
+      <description>Occurs when the left mouse pointer enters an element of this legend.
+			Function takes arguments evt and ui.
+			Use ui.legend to get reference to current legend object.
+			Use ui.chart to get reference to chart owner object.
+			Use ui.series to get reference to current series owner object.
+			Use ui.actualItemBrush to get legend item brush.
+			Use ui.actualSeriesBrush to get series owner brush.
+			Use ui.item to get reference to chart item related to event.</description>
       <codeSamples><![CDATA[
 // Delegate
 $(document).delegate(".selector", "igchartlegendlegenditemmouseenter", function (evt, ui) {
@@ -231,7 +238,14 @@ $(".selector").igChartLegend({
       ]]></codeSamples>
     </event>
     <event name="legendItemMouseLeave" cancel="false">
-      <description>Occurs when the left mouse pointer leaves an element of this legend.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.legend to get reference to current legend object.<![CDATA[<br/>]]>			Use ui.chart to get reference to chart owner object.<![CDATA[<br/>]]>			Use ui.series to get reference to current series owner object.<![CDATA[<br/>]]>			Use ui.actualItemBrush to get legend item brush.<![CDATA[<br/>]]>			Use ui.actualSeriesBrush to get series owner brush.<![CDATA[<br/>]]>			Use ui.item to get reference to chart item related to event.</description>
+      <description>Occurs when the left mouse pointer leaves an element of this legend.
+			Function takes arguments evt and ui.
+			Use ui.legend to get reference to current legend object.
+			Use ui.chart to get reference to chart owner object.
+			Use ui.series to get reference to current series owner object.
+			Use ui.actualItemBrush to get legend item brush.
+			Use ui.actualSeriesBrush to get series owner brush.
+			Use ui.item to get reference to chart item related to event.</description>
       <codeSamples><![CDATA[
 // Delegate
 $(document).delegate(".selector", "igchartlegendlegenditemmouseleave", function (evt, ui) {
@@ -260,7 +274,14 @@ $(".selector").igChartLegend({
       ]]></codeSamples>
     </event>
     <event name="legendItemMouseLeftButtonDown" cancel="false">
-      <description>Occurs when the left mouse button is pressed while the mouse pointer is over an element of this legend.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.legend to get reference to current legend object.<![CDATA[<br/>]]>			Use ui.chart to get reference to chart owner object.<![CDATA[<br/>]]>			Use ui.series to get reference to current series owner object.<![CDATA[<br/>]]>			Use ui.actualItemBrush to get legend item brush.<![CDATA[<br/>]]>			Use ui.actualSeriesBrush to get series owner brush.<![CDATA[<br/>]]>			Use ui.item to get reference to chart item related to event.</description>
+      <description>Occurs when the left mouse button is pressed while the mouse pointer is over an element of this legend.
+			Function takes arguments evt and ui.
+			Use ui.legend to get reference to current legend object.
+			Use ui.chart to get reference to chart owner object.
+			Use ui.series to get reference to current series owner object.
+			Use ui.actualItemBrush to get legend item brush.
+			Use ui.actualSeriesBrush to get series owner brush.
+			Use ui.item to get reference to chart item related to event.</description>
       <codeSamples><![CDATA[
 // Delegate
 $(document).delegate(".selector", "igchartlegendlegenditemmouseleftbuttondown", function (evt, ui) {
@@ -289,7 +310,14 @@ $(".selector").igChartLegend({
       ]]></codeSamples>
     </event>
     <event name="legendItemMouseLeftButtonUp" cancel="false">
-      <description>Occurs when the left mouse button is released while the mouse pointer is over an element of this legend.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.legend to get reference to current legend object.<![CDATA[<br/>]]>			Use ui.chart to get reference to chart owner object.<![CDATA[<br/>]]>			Use ui.series to get reference to current series owner object.<![CDATA[<br/>]]>			Use ui.actualItemBrush to get legend item brush.<![CDATA[<br/>]]>			Use ui.actualSeriesBrush to get series owner brush.<![CDATA[<br/>]]>			Use ui.item to get reference to chart item related to event.</description>
+      <description>Occurs when the left mouse button is released while the mouse pointer is over an element of this legend.
+			Function takes arguments evt and ui.
+			Use ui.legend to get reference to current legend object.
+			Use ui.chart to get reference to chart owner object.
+			Use ui.series to get reference to current series owner object.
+			Use ui.actualItemBrush to get legend item brush.
+			Use ui.actualSeriesBrush to get series owner brush.
+			Use ui.item to get reference to chart item related to event.</description>
       <codeSamples><![CDATA[
 // Delegate
 $(document).delegate(".selector", "igchartlegendlegenditemmouseleftbuttonup", function (evt, ui) {

@@ -1475,7 +1475,9 @@ $(".selector").igRadialMenu("option", "wedgePaddingInDegrees", 15);
   </options>
   <events>
     <event name="closed" cancel="false">
-      <description>Invoked when the IsOpen property is changed to false.<![CDATA[<br/>]]>	Function takes a first argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain reference to menu widget.</description>
+      <description>Invoked when the IsOpen property is changed to false.
+	Function takes a first argument ui.
+	Use ui.owner to obtain reference to menu widget.</description>
       <codeSamples><![CDATA[
 //Initialize
 $(".selector").igRadialMenu({
@@ -1493,7 +1495,9 @@ $(".selector").igRadialMenu({
  ]]></codeSamples>
     </event>
     <event name="opened" cancel="false">
-      <description>Invoked when the IsOpen property is changed to true.<![CDATA[<br/>]]>	Function takes a first argument ui.<![CDATA[<br/>]]>	Use ui.owner to obtain reference to menu widget.</description>
+      <description>Invoked when the IsOpen property is changed to true.
+	Function takes a first argument ui.
+	Use ui.owner to obtain reference to menu widget.</description>
       <codeSamples><![CDATA[
 //Initialize
 $(".selector").igRadialMenu({

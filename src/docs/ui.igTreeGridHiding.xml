@@ -526,7 +526,13 @@
   </options>
   <events>
     <event name="columnChooserButtonApplyClick" cancel="false" inherited="true">
-      <description>Event fired when button Apply in column chooser is clicked<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.columnsToShow to get array of columns identifiers which should be shown<![CDATA[<br/>]]>			Use ui.columnsToHide to get array of columns identifiers which should be hidden.</description>
+      <description>Event fired when button Apply in column chooser is clicked
+			The handler function takes arguments evt and ui.
+			Use ui.owner to get the reference to the GridHiding widget.
+			Use ui.owner.grid to get the reference to the grid widget.
+			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.
+			Use ui.columnsToShow to get array of columns identifiers which should be shown
+			Use ui.columnsToHide to get array of columns identifiers which should be hidden.</description>
       <codeSamples><![CDATA[
       //Bind after initialization		
 		$(document).delegate(".selector", "igtreegridhidingcolumnchooserbuttonapplyclick", function (evt, ui) { 
@@ -561,7 +567,11 @@
       ]]></codeSamples>
     </event>
     <event name="columnChooserButtonResetClick" cancel="false" inherited="true">
-      <description>Event fired when button Reset in column chooser is clicked<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.</description>
+      <description>Event fired when button Reset in column chooser is clicked
+			The handler function takes arguments evt and ui.
+			Use ui.owner to get the reference to the GridHiding widget.
+			Use ui.owner.grid to get the reference to the grid widget.
+			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridhidingcolumnchooserbuttonresetclick", function (evt, ui) {
@@ -590,7 +600,11 @@
 			 ]]></codeSamples>
     </event>
     <event name="columnChooserClosed" cancel="false" inherited="true">
-      <description>Event fired after the column chooser has been closed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.</description>
+      <description>Event fired after the column chooser has been closed.
+			The handler function takes arguments evt and ui.
+			Use ui.owner to get the reference to the GridHiding widget.
+			Use ui.owner.grid to get the reference to the grid widget.
+			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridhidingcolumnchooserclosed", function (evt, ui) {
@@ -616,7 +630,11 @@
 			 ]]></codeSamples>
     </event>
     <event name="columnChooserClosing" cancel="true" inherited="true">
-      <description>Event fired before the column chooser is closed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.</description>
+      <description>Event fired before the column chooser is closed.
+			The handler function takes arguments evt and ui.
+			Use ui.owner to get the reference to the GridHiding widget.
+			Use ui.owner.grid to get the reference to the grid widget.
+			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridhidingcolumnchooserclosing", function (evt, ui) {
@@ -642,7 +660,11 @@
 			 ]]></codeSamples>
     </event>
     <event name="columnChooserContentsRendered" cancel="false" inherited="true">
-      <description>Event fired after the contents of the column chooser are rendered.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.</description>
+      <description>Event fired after the contents of the column chooser are rendered.
+			The handler function takes arguments evt and ui.
+			Use ui.owner to get the reference to the GridHiding widget.
+			Use ui.owner.grid to get the reference to the grid widget.
+			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridhidingcolumnchoosercontentsrendered", function (evt, ui) {
@@ -669,7 +691,11 @@
 			 ]]></codeSamples>
     </event>
     <event name="columnChooserContentsRendering" cancel="true" inherited="true">
-      <description>Event fired before the contents of the column chooser are rendered.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.</description>
+      <description>Event fired before the contents of the column chooser are rendered.
+			The handler function takes arguments evt and ui.
+			Use ui.owner to get the reference to the GridHiding widget.
+			Use ui.owner.grid to get the reference to the grid widget.
+			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridhidingcolumnchoosercontentsrendering", function (evt, ui) {
@@ -696,7 +722,13 @@
 			 ]]></codeSamples>
     </event>
     <event name="columnChooserMoving" cancel="true" inherited="true">
-      <description>Event fired every time the column chooser changes its position.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.originalPosition to get the original position of the column chooser div as { top, left } object, relative to the page.<![CDATA[<br/>]]>			Use ui.position to get the current position of the column chooser div as { top, left } object, relative to the page.</description>
+      <description>Event fired every time the column chooser changes its position.
+			The handler function takes arguments evt and ui.
+			Use ui.owner to get the reference to the GridHiding widget.
+			Use ui.owner.grid to get the reference to the grid widget.
+			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.
+			Use ui.originalPosition to get the original position of the column chooser div as { top, left } object, relative to the page.
+			Use ui.position to get the current position of the column chooser div as { top, left } object, relative to the page.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridhidingcolumnchoosermoving", function (evt, ui) {
@@ -729,7 +761,11 @@
 			 ]]></codeSamples>
     </event>
     <event name="columnChooserOpened" cancel="false" inherited="true">
-      <description>Event fired after the column chooser is already opened.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.</description>
+      <description>Event fired after the column chooser is already opened.
+			The handler function takes arguments evt and ui.
+			Use ui.owner to get the reference to the GridHiding widget.
+			Use ui.owner.grid to get the reference to the grid widget.
+			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridhidingcolumnchooseropened", function (evt, ui) {
@@ -755,7 +791,11 @@
 			 ]]></codeSamples>
     </event>
     <event name="columnChooserOpening" cancel="true" inherited="true">
-      <description>Event fired before the column chooser is opened.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.</description>
+      <description>Event fired before the column chooser is opened.
+			The handler function takes arguments evt and ui.
+			Use ui.owner to get the reference to the GridHiding widget.
+			Use ui.owner.grid to get the reference to the grid widget.
+			Use ui.columnChooserElement to get a reference to the Column Chooser element. This is a jQuery object.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridhidingcolumnchooseropening", function (evt, ui) {
@@ -782,7 +822,12 @@
 			 ]]></codeSamples>
     </event>
     <event name="columnHidden" cancel="false" inherited="true">
-      <description>Event fired after the hiding has been executed and results are rendered.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnIndex to get the hidden column index. Has a value only if the column's key is a number.<![CDATA[<br/>]]>			Use ui.columnKey to get the hidden column key. Has a value only if the column's key is a string.</description>
+      <description>Event fired after the hiding has been executed and results are rendered.
+			The handler function takes arguments evt and ui.
+			Use ui.owner to get the reference to the GridHiding widget.
+			Use ui.owner.grid to get the reference to the grid widget.
+			Use ui.columnIndex to get the hidden column index. Has a value only if the column's key is a number.
+			Use ui.columnKey to get the hidden column key. Has a value only if the column's key is a string.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridhidingcolumnhidden", function (evt, ui) {
@@ -812,7 +857,12 @@
 			 ]]></codeSamples>
     </event>
     <event name="columnHiding" cancel="true" inherited="true">
-      <description>Event fired before a hiding operation is executed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnIndex to get the hidden column index. Has a value only if the column's key is a number.<![CDATA[<br/>]]>			Use ui.columnKey to get the hidden column key. Has a value only if the column's key is a string.</description>
+      <description>Event fired before a hiding operation is executed.
+			The handler function takes arguments evt and ui.
+			Use ui.owner to get the reference to the GridHiding widget.
+			Use ui.owner.grid to get the reference to the grid widget.
+			Use ui.columnIndex to get the hidden column index. Has a value only if the column's key is a number.
+			Use ui.columnKey to get the hidden column key. Has a value only if the column's key is a string.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridhidingcolumnhiding", function (evt, ui) {
@@ -842,7 +892,11 @@
 			 ]]></codeSamples>
     </event>
     <event name="columnHidingRefused" cancel="false" inherited="true">
-      <description>Event fired when trying to hide all columns in fixed or unfixed area.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnKeys array of column keys. Has a value only if the column's key is a string.</description>
+      <description>Event fired when trying to hide all columns in fixed or unfixed area.
+			The handler function takes arguments evt and ui.
+			Use ui.owner to get the reference to the GridHiding widget.
+			Use ui.owner.grid to get the reference to the grid widget.
+			Use ui.columnKeys array of column keys. Has a value only if the column's key is a string.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridhidingcolumnhidingrefused", function (evt, ui) {
@@ -872,7 +926,12 @@
 			 ]]></codeSamples>
     </event>
     <event name="columnShowing" cancel="true" inherited="true">
-      <description>Event fired before a showing operation is executed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnIndex to get the shown column index.<![CDATA[<br/>]]>			Use ui.columnKey to get the shown column key.</description>
+      <description>Event fired before a showing operation is executed.
+			The handler function takes arguments evt and ui.
+			Use ui.owner to get the reference to the GridHiding widget.
+			Use ui.owner.grid to get the reference to the grid widget.
+			Use ui.columnIndex to get the shown column index.
+			Use ui.columnKey to get the shown column key.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridhidingcolumnshowing", function (evt, ui) {
@@ -902,7 +961,11 @@
 			 ]]></codeSamples>
     </event>
     <event name="columnShowingRefused" cancel="false" inherited="true">
-      <description>Event fired when trying to show column(s) in fixed area and total width of fixed are will be larger than whole grid width.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnKeys array of column keys. Has a value only if the column's key is a string.</description>
+      <description>Event fired when trying to show column(s) in fixed area and total width of fixed are will be larger than whole grid width.
+			The handler function takes arguments evt and ui.
+			Use ui.owner to get the reference to the GridHiding widget.
+			Use ui.owner.grid to get the reference to the grid widget.
+			Use ui.columnKeys array of column keys. Has a value only if the column's key is a string.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridhidingcolumnshowingrefused", function (evt, ui) {
@@ -932,7 +995,12 @@
 			 ]]></codeSamples>
     </event>
     <event name="columnShown" cancel="false" inherited="true">
-      <description>Event fired after the showing has been executed and results are rendered.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnIndex to get the shown column index.<![CDATA[<br/>]]>			Use ui.columnKey to get the shown column key.</description>
+      <description>Event fired after the showing has been executed and results are rendered.
+			The handler function takes arguments evt and ui.
+			Use ui.owner to get the reference to the GridHiding widget.
+			Use ui.owner.grid to get the reference to the grid widget.
+			Use ui.columnIndex to get the shown column index.
+			Use ui.columnKey to get the shown column key.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridhidingcolumnshown", function (evt, ui) {
@@ -962,7 +1030,11 @@
 			 ]]></codeSamples>
     </event>
     <event name="multiColumnHiding" cancel="true" inherited="true">
-      <description>Event fired before a hiding operation is executed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridHiding widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnKeys to get array of the hidden column keys. In case when click on Reset button in column chooser then this is an array of column keys.</description>
+      <description>Event fired before a hiding operation is executed.
+			The handler function takes arguments evt and ui.
+			Use ui.owner to get the reference to the GridHiding widget.
+			Use ui.owner.grid to get the reference to the grid widget.
+			Use ui.columnKeys to get array of the hidden column keys. In case when click on Reset button in column chooser then this is an array of column keys.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridhidingmulticolumnhiding", function (evt, ui) {

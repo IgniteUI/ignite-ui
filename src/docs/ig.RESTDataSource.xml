@@ -3188,9 +3188,36 @@
       <param name="id" type="object" optional="true">			Record Id to find transactions for. If no id is specified, will rollback all transactions to the data source.</param>
     </method>
     <method name="saveChanges">
-      <description>
-      </description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
+      <description>Posts to the restSettings urls using $.ajax, by serializing the changes as url params.</description>
+      <codeSamples><![CDATA[ 
+					var ds = new $.ig.RESTDataSource({
+					dataSource: products,
+					primaryKey: "ProductID",
+						restSettings: {
+							create: {
+								url: "/api/customers/",
+								batch: true
+							},
+							update: {
+								url: "/api/customers/",
+								batch: true
+							},
+							remove: {
+								url: "/api/customers/",
+								batch: true
+							}
+						}
+					});
+
+					ds.dataBind();
+					// POST
+					ds.addRow(3, {"ProductID": 3, "Name": "BB Ball Bearing", "ProductNumber": "BE-2349"}, true);
+					// DELETE
+					ds.deleteRow(1, true);
+					// PUT
+					ds.updateRow(2, {"Name": "Ball Bearing", "ProductNumber": "BE-8329"}, true);
+					ds.saveChanges();
+				 ]]></codeSamples>
       <param name="success" type="object" optional="false">
       </param>
       <param name="error" type="object" optional="false">

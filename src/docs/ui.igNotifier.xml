@@ -599,7 +599,12 @@
   </options>
   <events>
     <event name="hidden" cancel="false" inherited="true">
-      <description>Event fired after popover is hidden.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.element to get the element the popover is hidden for.<![CDATA[<br/>]]>			Use ui.content to get the content displayed in the popover as a string.<![CDATA[<br/>]]>			Use ui.popover to get the popover element hidden.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igPopover widget.</description>
+      <description>Event fired after popover is hidden.
+			Function takes arguments evt and ui.
+			Use ui.element to get the element the popover is hidden for.
+			Use ui.content to get the content displayed in the popover as a string.
+			Use ui.popover to get the popover element hidden.
+			Use ui.owner to get reference to the igPopover widget.</description>
       <codeSamples><![CDATA[ 
       ///EVENTS
       //Bind after initialization    
@@ -629,7 +634,12 @@
             ]]></codeSamples>
     </event>
     <event name="hiding" cancel="true" inherited="true">
-      <description>Event fired before popover is hidden.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.element to get the element the popover will hide for.<![CDATA[<br/>]]>			Use ui.content to get the current content displayed in the popover as a string.<![CDATA[<br/>]]>			Use ui.popover to get the popover element hiding.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igPopover widget.</description>
+      <description>Event fired before popover is hidden.
+			Function takes arguments evt and ui.
+			Use ui.element to get the element the popover will hide for.
+			Use ui.content to get the current content displayed in the popover as a string.
+			Use ui.popover to get the popover element hiding.
+			Use ui.owner to get reference to the igPopover widget.</description>
       <codeSamples><![CDATA[ 
       //Bind after initialization    
       $(document).delegate(".selector", "ignotifierhiding", function (evt, ui) {
@@ -658,7 +668,12 @@
       ]]></codeSamples>
     </event>
     <event name="showing" cancel="true" inherited="true">
-      <description>Event fired before popover is shown.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.element to get the element the popover will show for.<![CDATA[<br/>]]>			Use ui.content to get or set the content to be shown as a string.<![CDATA[<br/>]]>			Use ui.popover to get the popover element showing.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igPopover widget.</description>
+      <description>Event fired before popover is shown.
+			Function takes arguments evt and ui.
+			Use ui.element to get the element the popover will show for.
+			Use ui.content to get or set the content to be shown as a string.
+			Use ui.popover to get the popover element showing.
+			Use ui.owner to get reference to the igPopover widget.</description>
       <codeSamples><![CDATA[ 
         //Bind after initialization    
         $(document).delegate(".selector", "ignotifiershowing", function (evt, ui) {
@@ -687,7 +702,12 @@
       ]]></codeSamples>
     </event>
     <event name="shown" cancel="false" inherited="true">
-      <description>Event fired after popover is shown.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.element to get the element the popover showed for.<![CDATA[<br/>]]>			Use ui.content to get the content that was shown as a string.<![CDATA[<br/>]]>			Use ui.popover to get the popover element shown.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igPopover widget.</description>
+      <description>Event fired after popover is shown.
+			Function takes arguments evt and ui.
+			Use ui.element to get the element the popover showed for.
+			Use ui.content to get the content that was shown as a string.
+			Use ui.popover to get the popover element shown.
+			Use ui.owner to get reference to the igPopover widget.</description>
       <codeSamples><![CDATA[ 
         //Bind after initialization    
         $(document).delegate(".selector", "ignotifiershown", function (evt, ui) {

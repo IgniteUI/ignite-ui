@@ -921,7 +921,13 @@
   </options>
   <events>
     <event name="columnSorted" cancel="false">
-      <description>Event fired after the column has already been sorted and data - re-rendered.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridSorting.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to grid.<![CDATA[<br/>]]>			Use ui.columnKey to get column key.<![CDATA[<br/>]]>			Use ui.direction to get sorting direction.<![CDATA[<br/>]]>			Use ui.expressions to get sorted expressions.</description>
+      <description>Event fired after the column has already been sorted and data - re-rendered.
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to GridSorting.
+			Use ui.owner.grid to get reference to grid.
+			Use ui.columnKey to get column key.
+			Use ui.direction to get sorting direction.
+			Use ui.expressions to get sorted expressions.</description>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "iggridsortingcolumnsorted", function (evt, ui) {
@@ -948,7 +954,14 @@
 			 ]]></codeSamples>
     </event>
     <event name="columnSorting" cancel="true">
-      <description>Event fired before sorting is invoked for a certain column.<![CDATA[<br/>]]>			Return false in order to cancel column sorting.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridSorting.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to grid.<![CDATA[<br/>]]>			Use ui.columnKey to get column key.<![CDATA[<br/>]]>			Use ui.direction to get sorting direction.<![CDATA[<br/>]]>			Use ui.newExpressions to get sorting expressions.</description>
+      <description>Event fired before sorting is invoked for a certain column.
+			Return false in order to cancel column sorting.
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to GridSorting.
+			Use ui.owner.grid to get reference to grid.
+			Use ui.columnKey to get column key.
+			Use ui.direction to get sorting direction.
+			Use ui.newExpressions to get sorting expressions.</description>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "iggridsortingcolumnsorting", function (evt, ui) {
@@ -975,7 +988,12 @@
 			 ]]></codeSamples>
     </event>
     <event name="modalDialogButtonApplyClick" cancel="true">
-      <description>Event fired when button Apply in modal dialog is clicked<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.columnsToSort to get array of columns which should be sorted - array of objects of sort order - Asc/Desc and columnIdentifier.</description>
+      <description>Event fired when button Apply in modal dialog is clicked
+			The handler function takes arguments evt and ui.
+			Use ui.owner to get the reference to the GridSorting widget.
+			Use ui.owner.grid to get the reference to the grid widget.
+			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.
+			Use ui.columnsToSort to get array of columns which should be sorted - array of objects of sort order - Asc/Desc and columnIdentifier.</description>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "iggridsortingmodaldialogbuttonapplyclick", function (evt, ui) {
@@ -1003,7 +1021,11 @@
 			 ]]></codeSamples>
     </event>
     <event name="modalDialogButtonResetClick" cancel="true">
-      <description>Event fired when the button to reset sorting is clicked.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.</description>
+      <description>Event fired when the button to reset sorting is clicked.
+			The handler function takes arguments evt and ui.
+			Use ui.owner to get the reference to the GridSorting widget.
+			Use ui.owner.grid to get the reference to the grid widget.
+			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.</description>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "iggridsortingmodaldialogbuttonresetclick", function (evt, ui) {
@@ -1029,7 +1051,12 @@
 			 ]]></codeSamples>
     </event>
     <event name="modalDialogButtonUnsortClick" cancel="true">
-      <description>Event fired when button to unsort column is clicked in modal dialog<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.columnKey to get the column key.</description>
+      <description>Event fired when button to unsort column is clicked in modal dialog
+			The handler function takes arguments evt and ui.
+			Use ui.owner to get the reference to the GridSorting widget.
+			Use ui.owner.grid to get the reference to the grid widget.
+			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.
+			Use ui.columnKey to get the column key.</description>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "iggridsortingmodaldialogbuttonunsortclick", function (evt, ui) {
@@ -1058,7 +1085,11 @@
 			 ]]></codeSamples>
     </event>
     <event name="modalDialogClosed" cancel="false">
-      <description>Event fired after the modal dialog has been closed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.</description>
+      <description>Event fired after the modal dialog has been closed.
+			The handler function takes arguments evt and ui.
+			Use ui.owner to get the reference to the GridSorting widget.
+			Use ui.owner.grid to get the reference to the grid widget.
+			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.</description>
       <codeSamples><![CDATA[ 
 				// Delegate
 				$(document).delegate(".selector", "iggridsortingmodaldialogclosed", function (evt, ui) {
@@ -1084,7 +1115,11 @@
 			 ]]></codeSamples>
     </event>
     <event name="modalDialogClosing" cancel="true">
-      <description>Event fired before the modal dialog is closed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.</description>
+      <description>Event fired before the modal dialog is closed.
+			The handler function takes arguments evt and ui.
+			Use ui.owner to get the reference to the GridSorting widget.
+			Use ui.owner.grid to get the reference to the grid widget.
+			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.</description>
       <codeSamples><![CDATA[ 
 				// Delegate
 				$(document).delegate(".selector", "iggridsortingmodaldialogclosing", function (evt, ui) {
@@ -1110,7 +1145,11 @@
 			 ]]></codeSamples>
     </event>
     <event name="modalDialogContentsRendered" cancel="false">
-      <description>Event fired after the contents of the modal dialog are rendered.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.</description>
+      <description>Event fired after the contents of the modal dialog are rendered.
+			The handler function takes arguments evt and ui.
+			Use ui.owner to get the reference to the GridSorting widget.
+			Use ui.owner.grid to get the reference to the grid widget.
+			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.</description>
       <codeSamples><![CDATA[ 
 				// Delegate
 				$(document).delegate(".selector", "iggridsortingmodaldialogcontentsrendered", function (evt, ui) {
@@ -1136,7 +1175,11 @@
 			 ]]></codeSamples>
     </event>
     <event name="modalDialogContentsRendering" cancel="true">
-      <description>Event fired before the contents of the modal dialog are rendered.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.</description>
+      <description>Event fired before the contents of the modal dialog are rendered.
+			The handler function takes arguments evt and ui.
+			Use ui.owner to get the reference to the GridSorting widget.
+			Use ui.owner.grid to get the reference to the grid widget.
+			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.</description>
       <codeSamples><![CDATA[ 
 				// Delegate
 				$(document).delegate(".selector", "iggridsortingmodaldialogcontentsrendering", function (evt, ui) {
@@ -1162,7 +1205,13 @@
 			 ]]></codeSamples>
     </event>
     <event name="modalDialogMoving" cancel="true">
-      <description>Event fired every time the modal dialog changes its position.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.originalPosition to get the original position of the modal dialog div as { top, left } object, relative to the page.<![CDATA[<br/>]]>			Use ui.position to get the current position of the modal dialog div as { top, left } object, relative to the page.</description>
+      <description>Event fired every time the modal dialog changes its position.
+			The handler function takes arguments evt and ui.
+			Use ui.owner to get the reference to the GridSorting widget.
+			Use ui.owner.grid to get the reference to the grid widget.
+			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.
+			Use ui.originalPosition to get the original position of the modal dialog div as { top, left } object, relative to the page.
+			Use ui.position to get the current position of the modal dialog div as { top, left } object, relative to the page.</description>
       <codeSamples><![CDATA[ 
 				// Delegate
 				$(document).delegate(".selector", "iggridsortingmodaldialogmoving", function (evt, ui) {
@@ -1194,7 +1243,11 @@
 			 ]]></codeSamples>
     </event>
     <event name="modalDialogOpened" cancel="false">
-      <description>Event fired after the modal dialog is already opened.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.</description>
+      <description>Event fired after the modal dialog is already opened.
+			The handler function takes arguments evt and ui.
+			Use ui.owner to get the reference to the GridSorting widget.
+			Use ui.owner.grid to get the reference to the grid widget.
+			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.</description>
       <codeSamples><![CDATA[ 
 				// Delegate
 				$(document).delegate(".selector", "iggridsortingmodaldialogopened", function (evt, ui) {
@@ -1220,7 +1273,11 @@
 			 ]]></codeSamples>
     </event>
     <event name="modalDialogOpening" cancel="true">
-      <description>Event fired before the modal dialog is opened.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnChooserElement to get a reference to the modal dialog element. This is a jQuery object.</description>
+      <description>Event fired before the modal dialog is opened.
+			The handler function takes arguments evt and ui.
+			Use ui.owner to get the reference to the GridSorting widget.
+			Use ui.owner.grid to get the reference to the grid widget.
+			Use ui.columnChooserElement to get a reference to the modal dialog element. This is a jQuery object.</description>
       <codeSamples><![CDATA[ 
 				// Delegate
 				$(document).delegate(".selector", "iggridsortingmodaldialogopening", function (evt, ui) {
@@ -1246,7 +1303,12 @@
 			 ]]></codeSamples>
     </event>
     <event name="modalDialogSortClick" cancel="true">
-      <description>Event fired when column(which is not sorted) is clicked to be sorted in modal dialog<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.columnKey to get the column key.</description>
+      <description>Event fired when column(which is not sorted) is clicked to be sorted in modal dialog
+			The handler function takes arguments evt and ui.
+			Use ui.owner to get the reference to the GridSorting widget.
+			Use ui.owner.grid to get the reference to the grid widget.
+			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.
+			Use ui.columnKey to get the column key.</description>
       <codeSamples><![CDATA[ 
 				// Delegate
 				$(document).delegate(".selector", "iggridsortingmodaldialogsortclick", function (evt, ui) {
@@ -1275,7 +1337,13 @@
 			 ]]></codeSamples>
     </event>
     <event name="modalDialogSortingChanged" cancel="true">
-      <description>Event fired when sorting of column is changed in modal dialog. Column should be sorted<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridSorting widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.columnKey to get the column key<![CDATA[<br/>]]>			Use ui.isAsc to get whether column should be ascending or not. If true it should be ascending.</description>
+      <description>Event fired when sorting of column is changed in modal dialog. Column should be sorted
+			The handler function takes arguments evt and ui.
+			Use ui.owner to get the reference to the GridSorting widget.
+			Use ui.owner.grid to get the reference to the grid widget.
+			Use ui.modalDialogElement to get a reference to the modal dialog element. This is a jQuery object.
+			Use ui.columnKey to get the column key
+			Use ui.isAsc to get whether column should be ascending or not. If true it should be ascending.</description>
       <codeSamples><![CDATA[ 
 				// Delegate
 				$(document).delegate(".selector", "iggridsortingmodaldialogsortingchanged", function (evt, ui) {

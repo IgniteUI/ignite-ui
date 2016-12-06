@@ -2904,7 +2904,18 @@ $(".selector").igMap({
       ]]></codeSamples>
     </event>
     <event name="gridAreaRectChanged" cancel="false">
-      <description>Occurs just after the current Map's grid area rectangle is changed.<![CDATA[<br/>]]>			The grid area may change as the result of the Map being resized.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.map to get reference to map object.<![CDATA[<br/>]]>			Use ui.newHeight to get new height value.<![CDATA[<br/>]]>			Use ui.newLeft to get new left value.<![CDATA[<br/>]]>			Use ui.newTop to get new top value.<![CDATA[<br/>]]>			Use ui.newWidth to get new top value.<![CDATA[<br/>]]>			Use ui.oldHeight to get old height value.<![CDATA[<br/>]]>			Use ui.oldLeft to get old left value.<![CDATA[<br/>]]>			Use ui.oldTop to get old top value.<![CDATA[<br/>]]>			Use ui.oldWidth to get old top value.</description>
+      <description>Occurs just after the current Map's grid area rectangle is changed.
+			The grid area may change as the result of the Map being resized.
+			Function takes arguments evt and ui.
+			Use ui.map to get reference to map object.
+			Use ui.newHeight to get new height value.
+			Use ui.newLeft to get new left value.
+			Use ui.newTop to get new top value.
+			Use ui.newWidth to get new top value.
+			Use ui.oldHeight to get old height value.
+			Use ui.oldLeft to get old left value.
+			Use ui.oldTop to get old top value.
+			Use ui.oldWidth to get old top value.</description>
       <codeSamples><![CDATA[
 // Delegate
 $(document).delegate(".selector", "igmapgridarearectchanged", function (evt, ui) {
@@ -2945,7 +2956,9 @@ $(".selector").igMap({
       ]]></codeSamples>
     </event>
     <event name="refreshCompleted" cancel="false">
-      <description>Raised when the map's processing for an update has completed.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.map to get reference to map object.</description>
+      <description>Raised when the map's processing for an update has completed.
+			Function takes arguments evt and ui.
+			Use ui.map to get reference to map object.</description>
       <codeSamples><![CDATA[
 // Delegate
 $(document).delegate(".selector", "igmaprefreshcompleted", function (evt, ui) {
@@ -2962,7 +2975,15 @@ $(".selector").igMap({
       ]]></codeSamples>
     </event>
     <event name="seriesCursorMouseMove" cancel="false">
-      <description>Occurs when the cursors are moved over a series in this map.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.item to get reference to current series item object.<![CDATA[<br/>]]>			Use ui.map to get reference to map object.<![CDATA[<br/>]]>			Use ui.series to get reference to current series object.<![CDATA[<br/>]]>			Use ui.actualItemBrush to get item brush.<![CDATA[<br/>]]>			Use ui.actualSeriesBrush to get series brush.<![CDATA[<br/>]]>			Use ui.positionX to get mouse X position.<![CDATA[<br/>]]>			Use ui.positionY to get mouse Y position.</description>
+      <description>Occurs when the cursors are moved over a series in this map.
+			Function takes arguments evt and ui.
+			Use ui.item to get reference to current series item object.
+			Use ui.map to get reference to map object.
+			Use ui.series to get reference to current series object.
+			Use ui.actualItemBrush to get item brush.
+			Use ui.actualSeriesBrush to get series brush.
+			Use ui.positionX to get mouse X position.
+			Use ui.positionY to get mouse Y position.</description>
       <codeSamples><![CDATA[
 // Delegate
 $(document).delegate(".selector", "igmapseriescursormousemove", function (evt, ui) {
@@ -2997,7 +3018,15 @@ $(".selector").igMap({
       ]]></codeSamples>
     </event>
     <event name="seriesMouseEnter" cancel="false">
-      <description>Occurs when the left mouse pointer enters an element of this map.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.item to get reference to current series item object.<![CDATA[<br/>]]>			Use ui.map to get reference to map object.<![CDATA[<br/>]]>			Use ui.series to get reference to current series object.<![CDATA[<br/>]]>			Use ui.actualItemBrush to get item brush.<![CDATA[<br/>]]>			Use ui.actualSeriesBrush to get series brush.<![CDATA[<br/>]]>			Use ui.positionX to get mouse X position.<![CDATA[<br/>]]>			Use ui.positionY to get mouse Y position.</description>
+      <description>Occurs when the left mouse pointer enters an element of this map.
+			Function takes arguments evt and ui.
+			Use ui.item to get reference to current series item object.
+			Use ui.map to get reference to map object.
+			Use ui.series to get reference to current series object.
+			Use ui.actualItemBrush to get item brush.
+			Use ui.actualSeriesBrush to get series brush.
+			Use ui.positionX to get mouse X position.
+			Use ui.positionY to get mouse Y position.</description>
       <codeSamples><![CDATA[
 // Delegate
 $(document).delegate(".selector", "igmapseriesmouseenter", function (evt, ui) {
@@ -3032,7 +3061,15 @@ $(".selector").igMap({
       ]]></codeSamples>
     </event>
     <event name="seriesMouseLeave" cancel="false">
-      <description>Occurs when the left mouse pointer leaves an element of this map.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.item to get reference to current series item object.<![CDATA[<br/>]]>			Use ui.map to get reference to map object.<![CDATA[<br/>]]>			Use ui.series to get reference to current series object.<![CDATA[<br/>]]>			Use ui.actualItemBrush to get item brush.<![CDATA[<br/>]]>			Use ui.actualSeriesBrush to get series brush.<![CDATA[<br/>]]>			Use ui.positionX to get mouse X position.<![CDATA[<br/>]]>			Use ui.positionY to get mouse Y position.</description>
+      <description>Occurs when the left mouse pointer leaves an element of this map.
+			Function takes arguments evt and ui.
+			Use ui.item to get reference to current series item object.
+			Use ui.map to get reference to map object.
+			Use ui.series to get reference to current series object.
+			Use ui.actualItemBrush to get item brush.
+			Use ui.actualSeriesBrush to get series brush.
+			Use ui.positionX to get mouse X position.
+			Use ui.positionY to get mouse Y position.</description>
       <codeSamples><![CDATA[
 // Delegate
 $(document).delegate(".selector", "igmapseriesmouseleave", function (evt, ui) {
@@ -3067,7 +3104,15 @@ $(".selector").igMap({
       ]]></codeSamples>
     </event>
     <event name="seriesMouseLeftButtonDown" cancel="false">
-      <description>Occurs when the left mouse button is pressed while the mouse pointer is over an element of this map.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.item to get reference to current series item object.<![CDATA[<br/>]]>			Use ui.map to get reference to map object.<![CDATA[<br/>]]>			Use ui.series to get reference to current series object.<![CDATA[<br/>]]>			Use ui.actualItemBrush to get item brush.<![CDATA[<br/>]]>			Use ui.actualSeriesBrush to get series brush.<![CDATA[<br/>]]>			Use ui.positionX to get mouse X position.<![CDATA[<br/>]]>			Use ui.positionY to get mouse Y position.</description>
+      <description>Occurs when the left mouse button is pressed while the mouse pointer is over an element of this map.
+			Function takes arguments evt and ui.
+			Use ui.item to get reference to current series item object.
+			Use ui.map to get reference to map object.
+			Use ui.series to get reference to current series object.
+			Use ui.actualItemBrush to get item brush.
+			Use ui.actualSeriesBrush to get series brush.
+			Use ui.positionX to get mouse X position.
+			Use ui.positionY to get mouse Y position.</description>
       <codeSamples><![CDATA[
 // Delegate
 $(document).delegate(".selector", "igmapseriesmouseleftbuttondown", function (evt, ui) {
@@ -3102,7 +3147,15 @@ $(".selector").igMap({
       ]]></codeSamples>
     </event>
     <event name="seriesMouseLeftButtonUp" cancel="false">
-      <description>Occurs when the left mouse button is released while the mouse pointer is over an element of this map.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.item to get reference to current series item object.<![CDATA[<br/>]]>			Use ui.map to get reference to map object.<![CDATA[<br/>]]>			Use ui.series to get reference to current series object.<![CDATA[<br/>]]>			Use ui.actualItemBrush to get item brush.<![CDATA[<br/>]]>			Use ui.actualSeriesBrush to get series brush.<![CDATA[<br/>]]>			Use ui.positionX to get mouse X position.<![CDATA[<br/>]]>			Use ui.positionY to get mouse Y position.</description>
+      <description>Occurs when the left mouse button is released while the mouse pointer is over an element of this map.
+			Function takes arguments evt and ui.
+			Use ui.item to get reference to current series item object.
+			Use ui.map to get reference to map object.
+			Use ui.series to get reference to current series object.
+			Use ui.actualItemBrush to get item brush.
+			Use ui.actualSeriesBrush to get series brush.
+			Use ui.positionX to get mouse X position.
+			Use ui.positionY to get mouse Y position.</description>
       <codeSamples><![CDATA[
 // Delegate
 $(document).delegate(".selector", "igmapseriesmouseleftbuttonup", function (evt, ui) {
@@ -3137,7 +3190,15 @@ $(".selector").igMap({
       ]]></codeSamples>
     </event>
     <event name="seriesMouseMove" cancel="false">
-      <description>Occurs when the left mouse pointer moves while over an element of this map.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.item to get reference to current series item object.<![CDATA[<br/>]]>			Use ui.map to get reference to map object.<![CDATA[<br/>]]>			Use ui.series to get reference to current series object.<![CDATA[<br/>]]>			Use ui.actualItemBrush to get item brush.<![CDATA[<br/>]]>			Use ui.actualSeriesBrush to get series brush.<![CDATA[<br/>]]>			Use ui.positionX to get mouse X position.<![CDATA[<br/>]]>			Use ui.positionY to get mouse Y position.</description>
+      <description>Occurs when the left mouse pointer moves while over an element of this map.
+			Function takes arguments evt and ui.
+			Use ui.item to get reference to current series item object.
+			Use ui.map to get reference to map object.
+			Use ui.series to get reference to current series object.
+			Use ui.actualItemBrush to get item brush.
+			Use ui.actualSeriesBrush to get series brush.
+			Use ui.positionX to get mouse X position.
+			Use ui.positionY to get mouse Y position.</description>
       <codeSamples><![CDATA[
 // Delegate
 $(document).delegate(".selector", "igmapseriesmousemove", function (evt, ui) {
@@ -3172,7 +3233,14 @@ $(".selector").igMap({
       ]]></codeSamples>
     </event>
     <event name="tooltipHidden" cancel="false">
-      <description>Event fired after a tooltip is hidden<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.element to get reference to tooltip DOM element.<![CDATA[<br/>]]>			Use ui.item to get reference to current series item object.<![CDATA[<br/>]]>			Use ui.map to get reference to map object.<![CDATA[<br/>]]>			Use ui.series to get reference to current series object.<![CDATA[<br/>]]>			Use ui.actualItemBrush to get item brush.<![CDATA[<br/>]]>			Use ui.actualSeriesBrush to get series brush.</description>
+      <description>Event fired after a tooltip is hidden
+			Function takes arguments evt and ui.
+			Use ui.element to get reference to tooltip DOM element.
+			Use ui.item to get reference to current series item object.
+			Use ui.map to get reference to map object.
+			Use ui.series to get reference to current series object.
+			Use ui.actualItemBrush to get item brush.
+			Use ui.actualSeriesBrush to get series brush.</description>
       <codeSamples><![CDATA[
 // Delegate
 $(document).delegate(".selector", "igmaptooltiphidden", function (evt, ui) {
@@ -3204,7 +3272,14 @@ $(".selector").igMap({
       ]]></codeSamples>
     </event>
     <event name="tooltipHiding" cancel="true">
-      <description>Event fired when the mouse has left a series and the tooltip is about to hide<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.element to get reference to tooltip DOM element.<![CDATA[<br/>]]>			Use ui.item to get reference to current series item object.<![CDATA[<br/>]]>			Use ui.map to get reference to map object.<![CDATA[<br/>]]>			Use ui.series to get reference to current series object.<![CDATA[<br/>]]>			Use ui.actualItemBrush to get item brush.<![CDATA[<br/>]]>			Use ui.actualSeriesBrush to get series brush.</description>
+      <description>Event fired when the mouse has left a series and the tooltip is about to hide
+			Function takes arguments evt and ui.
+			Use ui.element to get reference to tooltip DOM element.
+			Use ui.item to get reference to current series item object.
+			Use ui.map to get reference to map object.
+			Use ui.series to get reference to current series object.
+			Use ui.actualItemBrush to get item brush.
+			Use ui.actualSeriesBrush to get series brush.</description>
       <codeSamples><![CDATA[
 // Delegate
 $(document).delegate(".selector", "igmaptooltiphiding", function (evt, ui) {
@@ -3236,7 +3311,14 @@ $(".selector").igMap({
       ]]></codeSamples>
     </event>
     <event name="tooltipShowing" cancel="true">
-      <description>Event fired when the mouse has hovered on a series and the tooltip is about to show<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.element to get reference to tooltip DOM element.<![CDATA[<br/>]]>			Use ui.item to get reference to current series item object.<![CDATA[<br/>]]>			Use ui.map to get reference to map object.<![CDATA[<br/>]]>			Use ui.series to get reference to current series object.<![CDATA[<br/>]]>			Use ui.actualItemBrush to get item brush.<![CDATA[<br/>]]>			Use ui.actualSeriesBrush to get series brush.</description>
+      <description>Event fired when the mouse has hovered on a series and the tooltip is about to show
+			Function takes arguments evt and ui.
+			Use ui.element to get reference to tooltip DOM element.
+			Use ui.item to get reference to current series item object.
+			Use ui.map to get reference to map object.
+			Use ui.series to get reference to current series object.
+			Use ui.actualItemBrush to get item brush.
+			Use ui.actualSeriesBrush to get series brush.</description>
       <codeSamples><![CDATA[
 // Delegate
 $(document).delegate(".selector", "igmaptooltipshowing", function (evt, ui) {
@@ -3268,7 +3350,14 @@ $(".selector").igMap({
       ]]></codeSamples>
     </event>
     <event name="tooltipShown" cancel="false">
-      <description>Event fired after a tooltip is shown<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.element to get reference to tooltip DOM element.<![CDATA[<br/>]]>			Use ui.item to get reference to current series item object.<![CDATA[<br/>]]>			Use ui.map to get reference to map object.<![CDATA[<br/>]]>			Use ui.series to get reference to current series object.<![CDATA[<br/>]]>			Use ui.actualItemBrush to get item brush.<![CDATA[<br/>]]>			Use ui.actualSeriesBrush to get series brush.</description>
+      <description>Event fired after a tooltip is shown
+			Function takes arguments evt and ui.
+			Use ui.element to get reference to tooltip DOM element.
+			Use ui.item to get reference to current series item object.
+			Use ui.map to get reference to map object.
+			Use ui.series to get reference to current series object.
+			Use ui.actualItemBrush to get item brush.
+			Use ui.actualSeriesBrush to get series brush.</description>
       <codeSamples><![CDATA[
 // Delegate
 $(document).delegate(".selector", "igmaptooltipshown", function (evt, ui) {
@@ -3300,7 +3389,11 @@ $(".selector").igMap({
       ]]></codeSamples>
     </event>
     <event name="triangulationStatusChanged" cancel="false">
-      <description>Event fired when the status of an ongoing Triangulation has changed.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.map to get reference to map object.<![CDATA[<br/>]]>			Use ui.series to get reference to current series object.<![CDATA[<br/>]]>			Use ui.currentStatus to get current status.</description>
+      <description>Event fired when the status of an ongoing Triangulation has changed.
+			Function takes arguments evt and ui.
+			Use ui.map to get reference to map object.
+			Use ui.series to get reference to current series object.
+			Use ui.currentStatus to get current status.</description>
       <codeSamples><![CDATA[
 // Delegate
 $(document).delegate(".selector", "igmaptriangulationstatuschanged", function (evt, ui) {
@@ -3323,7 +3416,17 @@ $(".selector").igMap({
       ]]></codeSamples>
     </event>
     <event name="windowRectChanged" cancel="false">
-      <description>Occurs just after the current Map's window rectangle is changed.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.map to get reference to map object.<![CDATA[<br/>]]>			Use ui.newHeight to get new height value.<![CDATA[<br/>]]>			Use ui.newLeft to get new left value.<![CDATA[<br/>]]>			Use ui.newTop to get new top value.<![CDATA[<br/>]]>			Use ui.newWidth to get new top value.<![CDATA[<br/>]]>			Use ui.oldHeight to get old height value.<![CDATA[<br/>]]>			Use ui.oldLeft to get old left value.<![CDATA[<br/>]]>			Use ui.oldTop to get old top value.<![CDATA[<br/>]]>			Use ui.oldWidth to get old top value.</description>
+      <description>Occurs just after the current Map's window rectangle is changed.
+			Function takes arguments evt and ui.
+			Use ui.map to get reference to map object.
+			Use ui.newHeight to get new height value.
+			Use ui.newLeft to get new left value.
+			Use ui.newTop to get new top value.
+			Use ui.newWidth to get new top value.
+			Use ui.oldHeight to get old height value.
+			Use ui.oldLeft to get old left value.
+			Use ui.oldTop to get old top value.
+			Use ui.oldWidth to get old top value.</description>
       <codeSamples><![CDATA[
 // Delegate
 $(document).delegate(".selector", "igmapwindowrectchanged", function (evt, ui) {

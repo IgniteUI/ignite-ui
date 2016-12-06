@@ -575,7 +575,15 @@
   </options>
   <events>
     <event name="error" cancel="false">
-      <description>Event raised for invalid field after value was validated but before any action takes effect.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.value to get current value in target.<![CDATA[<br/>]]>			Use ui.valid to determine the outcome of the validation.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			ui.rule is populated with the name of the rule that failed validation.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
+      <description>Event raised for invalid field after value was validated but before any action takes effect.
+			Function takes arguments evt and ui.
+			
+			Use ui.owner to get reference to the igValidator widget.
+			Use ui.value to get current value in target.
+			Use ui.valid to determine the outcome of the validation.
+			Use ui.message to get text of message.
+			ui.rule is populated with the name of the rule that failed validation.
+			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
       <codeSamples><![CDATA[ 
 				$(document).delegate(".selector", "igvalidatorerror", function (evt, ui) {
 					//get reference to the igValidator widget
@@ -601,7 +609,13 @@
 			 ]]></codeSamples>
     </event>
     <event name="errorHidden" cancel="false">
-      <description>Event which is raised after error message was hidden.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			Use ui.target to get reference to the target of the message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
+      <description>Event which is raised after error message was hidden.
+		
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to the igValidator widget.
+			Use ui.message to get text of message.
+			Use ui.target to get reference to the target of the message.
+			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
       <codeSamples><![CDATA[ 
 			$(document).delegate(".selector", "igvalidatorerrorhidden", function (evt, ui) {
 				//get reference to the igValidator widget
@@ -623,7 +637,14 @@
 		 ]]></codeSamples>
     </event>
     <event name="errorHiding" cancel="true">
-      <description>Event which is raised before error message is hidden.<![CDATA[<br/>]]>			Return false in order to keep the error message displayed.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			Use ui.target to get reference to the target of the message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
+      <description>Event which is raised before error message is hidden.
+			Return false in order to keep the error message displayed.
+			
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to the igValidator widget.
+			Use ui.message to get text of message.
+			Use ui.target to get reference to the target of the message.
+			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
       <codeSamples><![CDATA[ 
 				$(document).delegate(".selector", "igvalidatorerrorhiding", function (evt, ui) {
 					//get reference to the igValidator widget
@@ -646,7 +667,14 @@
 			 ]]></codeSamples>
     </event>
     <event name="errorShowing" cancel="true">
-      <description>Event which is raised before error message is displayed.<![CDATA[<br/>]]>			Return false in order to prevent error message display.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			Use ui.target to get reference to the target of the message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
+      <description>Event which is raised before error message is displayed.
+			Return false in order to prevent error message display.
+			
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to the igValidator widget.
+			Use ui.message to get text of message.
+			Use ui.target to get reference to the target of the message.
+			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
       <codeSamples><![CDATA[ 
 				$(document).delegate(".selector", "igvalidatorerrorshowing", function (evt, ui) {
 					//get reference to the igValidator widget
@@ -668,7 +696,13 @@
 			 ]]></codeSamples>
     </event>
     <event name="errorShown" cancel="false">
-      <description>Event which is raised after error message was displayed.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			Use ui.target to get reference to the target of the message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
+      <description>Event which is raised after error message was displayed.
+		
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to the igValidator widget.
+			Use ui.message to get text of message.
+			Use ui.target to get reference to the target of the message.
+			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
       <codeSamples><![CDATA[ 
 			$(document).delegate(".selector", "igvalidatorerrorshown", function (evt, ui) {
 				//get reference to the igValidator widget
@@ -690,7 +724,11 @@
 		 ]]></codeSamples>
     </event>
     <event name="formError" cancel="false">
-      <description>Event triggered on Validator instance level after failed validation on form submit event.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.target to get reference of the event target form.</description>
+      <description>Event triggered on Validator instance level after failed validation on form submit event.
+		
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to the igValidator widget.
+			Use ui.target to get reference of the event target form.</description>
       <codeSamples><![CDATA[ 
 			$(document).delegate(".selector", "igvalidatorformerror", function (evt, ui) {
 					//get reference to the igValidator widget
@@ -708,7 +746,11 @@
 		 ]]></codeSamples>
     </event>
     <event name="formSuccess" cancel="false">
-      <description>Event triggered on Validator instance level after successful validation on form submit event.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.target to get reference of the event target form.</description>
+      <description>Event triggered on Validator instance level after successful validation on form submit event.
+		
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to the igValidator widget.
+			Use ui.target to get reference of the event target form.</description>
       <codeSamples><![CDATA[ 
 			$(document).delegate(".selector", "igvalidatorformsuccess", function (evt, ui) {
 					//get reference to the igValidator widget
@@ -726,7 +768,12 @@
 		 ]]></codeSamples>
     </event>
     <event name="formValidated" cancel="false">
-      <description>Event triggered on Validator instance level after validation on form submit event..<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.target to get reference of the event target form.<![CDATA[<br/>]]>			Use ui.valid to determine the outcome of the validation.</description>
+      <description>Event triggered on Validator instance level after validation on form submit event..
+		
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to the igValidator widget.
+			Use ui.target to get reference of the event target form.
+			Use ui.valid to determine the outcome of the validation.</description>
       <codeSamples><![CDATA[ 
 			$(document).delegate(".selector", "igvalidatorformvalidated", function (evt, ui) {
 					//get reference to the igValidator widget
@@ -746,7 +793,12 @@
 		 ]]></codeSamples>
     </event>
     <event name="formValidating" cancel="true">
-      <description>Event triggered on Validator instance level before handling a form submit event.<![CDATA[<br/>]]>			Return false to cancel to skip validating and potentially allow the submit if no other other validators return erros.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.target to get reference of the event target form.</description>
+      <description>Event triggered on Validator instance level before handling a form submit event.
+			Return false to cancel to skip validating and potentially allow the submit if no other other validators return erros.
+			
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to the igValidator widget.
+			Use ui.target to get reference of the event target form.</description>
       <codeSamples><![CDATA[ 
 				$(document).delegate(".selector", "igvalidatorformvalidating", function (evt, ui) {
 					//get reference to the igValidator widget
@@ -764,7 +816,14 @@
 			 ]]></codeSamples>
     </event>
     <event name="success" cancel="false">
-      <description>Event raised for valid field after value was validated but before any action takes effect.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.value to get current value in target.<![CDATA[<br/>]]>			Use ui.valid to determine the outcome of the validation.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
+      <description>Event raised for valid field after value was validated but before any action takes effect.
+			Function takes arguments evt and ui.
+			
+			Use ui.owner to get reference to the igValidator widget.
+			Use ui.value to get current value in target.
+			Use ui.valid to determine the outcome of the validation.
+			Use ui.message to get text of message.
+			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
       <codeSamples><![CDATA[ 
 				$(document).delegate(".selector", "igvalidatorsuccess", function (evt, ui) {
 					//get reference to the igValidator widget
@@ -786,7 +845,13 @@
 			 ]]></codeSamples>
     </event>
     <event name="successHidden" cancel="false">
-      <description>Event which is raised after success message was hidden.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			Use ui.target to get reference to the target of the message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
+      <description>Event which is raised after success message was hidden.
+		
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to the igValidator widget.
+			Use ui.message to get text of message.
+			Use ui.target to get reference to the target of the message.
+			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
       <codeSamples><![CDATA[ 
 			$(document).delegate(".selector", "igvalidatorsuccesshidden", function (evt, ui) {
 				//get reference to the igValidator widget
@@ -808,7 +873,14 @@
 		 ]]></codeSamples>
     </event>
     <event name="successHiding" cancel="true">
-      <description>Event which is raised before success message is hidden.<![CDATA[<br/>]]>			Return false in order to keep success message displayed.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			Use ui.target to get reference to the target of the message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
+      <description>Event which is raised before success message is hidden.
+			Return false in order to keep success message displayed.
+			
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to the igValidator widget.
+			Use ui.message to get text of message.
+			Use ui.target to get reference to the target of the message.
+			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
       <codeSamples><![CDATA[ 
 			$(document).delegate(".selector", "igvalidatorsuccesshiding", function (evt, ui) {
 				//get reference to the igValidator widget
@@ -830,7 +902,14 @@
 			 ]]></codeSamples>
     </event>
     <event name="successShowing" cancel="true">
-      <description>Event which is raised before success message is displayed.<![CDATA[<br/>]]>			Return false in order to prevent success message display.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			Use ui.target to get reference to the target of the message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
+      <description>Event which is raised before success message is displayed.
+			Return false in order to prevent success message display.
+			
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to the igValidator widget.
+			Use ui.message to get text of message.
+			Use ui.target to get reference to the target of the message.
+			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
       <codeSamples><![CDATA[ 
 				$(document).delegate(".selector", "igvalidatorsuccessshowing", function (evt, ui) {
 					//get reference to the igValidator widget
@@ -852,7 +931,13 @@
 			 ]]></codeSamples>
     </event>
     <event name="successShown" cancel="false">
-      <description>Event which is raised after success message was displayed.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			Use ui.target to get reference to the target of the message.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
+      <description>Event which is raised after success message was displayed.
+			
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to the igValidator widget.
+			Use ui.message to get text of message.
+			Use ui.target to get reference to the target of the message.
+			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
       <codeSamples><![CDATA[ 
 				$(document).delegate(".selector", "igvalidatorsuccessshown", function (evt, ui) {
 						//get reference to the igValidator widget
@@ -874,7 +959,15 @@
 			 ]]></codeSamples>
     </event>
     <event name="validated" cancel="false">
-      <description>Event which is raised after value was validated but before any action takes effect.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.value to get current value in target.<![CDATA[<br/>]]>			Use ui.valid to determine the outcome of the validation.<![CDATA[<br/>]]>			Use ui.message to get text of message.<![CDATA[<br/>]]>			ui.rule is populated with the name of the rule that failed validation, if any.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
+      <description>Event which is raised after value was validated but before any action takes effect.
+		
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to the igValidator widget.
+			Use ui.value to get current value in target.
+			Use ui.valid to determine the outcome of the validation.
+			Use ui.message to get text of message.
+			ui.rule is populated with the name of the rule that failed validation, if any.
+			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
       <codeSamples><![CDATA[ 
 			$(document).delegate(".selector", "igvalidatorvalidated", function (evt, ui) {
 				//get reference to the igValidator widget
@@ -900,7 +993,13 @@
 		 ]]></codeSamples>
     </event>
     <event name="validating" cancel="true">
-      <description>Event which is raised on validation before default validation logic is applied.<![CDATA[<br/>]]>			Return false in order to cancel the event and consider the field valid.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the igValidator widget.<![CDATA[<br/>]]>			Use ui.value to get current value in target.<![CDATA[<br/>]]>			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
+      <description>Event which is raised on validation before default validation logic is applied.
+			Return false in order to cancel the event and consider the field valid.
+			
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to the igValidator widget.
+			Use ui.value to get current value in target.
+			ui.fieldOptions is populated with options for the specific field in the collection or null.</description>
       <codeSamples><![CDATA[ 
 				$(document).delegate(".selector", "igvalidatorvalidating", function (evt, ui) {
 					//get reference to the igValidator widget

@@ -96,7 +96,7 @@
 					features : [
 						{
 							name : "ColumnFixing",
-			columnSettings: [
+							columnSettings: [
 				{
 									columnKey: "Name",
 									allowFixing: false,
@@ -409,7 +409,11 @@
   </options>
   <events>
     <event name="columnFixed" cancel="false">
-      <description>Event which is fired when column fixing operation is finished<![CDATA[<br/>]]>			Function takes arguments evt and args.<![CDATA[<br/>]]>			use args.columnIdentifier to get columnKey or columnIndex<![CDATA[<br/>]]>			use args.isGroupHeader to get whether header cell has children(use this argument ONLY when multi-column-headers are enabled)<![CDATA[<br/>]]>			use args.owner to get a reference to the widget.</description>
+      <description>Event which is fired when column fixing operation is finished
+			Function takes arguments evt and args.
+			use args.columnIdentifier to get columnKey or columnIndex
+			use args.isGroupHeader to get whether header cell has children(use this argument ONLY when multi-column-headers are enabled)
+			use args.owner to get a reference to the widget.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridcolumnfixingcolumnfixed", function (evt, args) {
@@ -433,7 +437,11 @@
 			 ]]></codeSamples>
     </event>
     <event name="columnFixing" cancel="true">
-      <description>Event which is fired when column fixing operation is initiated<![CDATA[<br/>]]>			Function takes arguments evt and args.<![CDATA[<br/>]]>			use args.columnIdentifier to get columnKey or columnIndex<![CDATA[<br/>]]>			use args.isGroupHeader to get whether header cell has children(use this argument ONLY when multi-column-headers are enabled)<![CDATA[<br/>]]>			use args.owner to get a reference to the widget.</description>
+      <description>Event which is fired when column fixing operation is initiated
+			Function takes arguments evt and args.
+			use args.columnIdentifier to get columnKey or columnIndex
+			use args.isGroupHeader to get whether header cell has children(use this argument ONLY when multi-column-headers are enabled)
+			use args.owner to get a reference to the widget.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridcolumnfixingcolumnfixing", function (evt, args) {
@@ -457,7 +465,12 @@
 			 ]]></codeSamples>
     </event>
     <event name="columnFixingRefused" cancel="false">
-      <description>Event which is fired when column fixing operation has failed - e.g. sum of the width of the fixed columns container and width of the column to be fixed exceeds the grid width<![CDATA[<br/>]]>			Function takes arguments evt and args.<![CDATA[<br/>]]>			use args.columnIdentifier to get columnKey or columnIndex<![CDATA[<br/>]]>			use args.isGroupHeader to get whether header cell has children(use this argument ONLY when multi-column-headers are enabled)<![CDATA[<br/>]]>			use args.errorMessage to get error message describing the reason fixing has failed<![CDATA[<br/>]]>			use args.owner to get a reference to the grid widget.</description>
+      <description>Event which is fired when column fixing operation has failed - e.g. sum of the width of the fixed columns container and width of the column to be fixed exceeds the grid width
+			Function takes arguments evt and args.
+			use args.columnIdentifier to get columnKey or columnIndex
+			use args.isGroupHeader to get whether header cell has children(use this argument ONLY when multi-column-headers are enabled)
+			use args.errorMessage to get error message describing the reason fixing has failed
+			use args.owner to get a reference to the grid widget.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridcolumnfixingcolumnfixingrefused", function (evt, args) {
@@ -483,7 +496,11 @@
 			 ]]></codeSamples>
     </event>
     <event name="columnUnfixed" cancel="false">
-      <description>Event which is fired when column unfixing operation is done<![CDATA[<br/>]]>			Function takes arguments evt and args.<![CDATA[<br/>]]>			use args.columnIdentifier to get columnKey or columnIndex<![CDATA[<br/>]]>			use args.isGroupHeader to get whether header cell has children(use this argument ONLY when multi-column-headers are enabled)<![CDATA[<br/>]]>			use args.owner to get a reference to the widget.</description>
+      <description>Event which is fired when column unfixing operation is done
+			Function takes arguments evt and args.
+			use args.columnIdentifier to get columnKey or columnIndex
+			use args.isGroupHeader to get whether header cell has children(use this argument ONLY when multi-column-headers are enabled)
+			use args.owner to get a reference to the widget.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridcolumnfixingcolumnunfixed", function (evt, args) {
@@ -507,7 +524,11 @@
 			 ]]></codeSamples>
     </event>
     <event name="columnUnfixing" cancel="true">
-      <description>Event which is fired when column unfixing operation is initiated<![CDATA[<br/>]]>			Function takes arguments evt and args.<![CDATA[<br/>]]>			use args.columnIdentifier to get columnKey or columnIndex<![CDATA[<br/>]]>			use args.isGroupHeader to get whether header cell has children(use this argument ONLY when multi-column-headers are enabled)<![CDATA[<br/>]]>			use args.owner to get a reference to the widget.</description>
+      <description>Event which is fired when column unfixing operation is initiated
+			Function takes arguments evt and args.
+			use args.columnIdentifier to get columnKey or columnIndex
+			use args.isGroupHeader to get whether header cell has children(use this argument ONLY when multi-column-headers are enabled)
+			use args.owner to get a reference to the widget.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridcolumnfixingcolumnunfixing", function (evt, args) {
@@ -531,7 +552,12 @@
 			 ]]></codeSamples>
     </event>
     <event name="columnUnfixingRefused" cancel="false">
-      <description>Event which is fired when column unfixing operation has failed - e.g.: there is only one fixed visible column(and tries to unfix it) and at least one fixed hidden column<![CDATA[<br/>]]>			Function takes arguments evt and args.<![CDATA[<br/>]]>			use args.columnIdentifier to get columnKey or columnIndex<![CDATA[<br/>]]>			use args.isGroupHeader to get whether header cell has children(use this argument ONLY when multi-column-headers are enabled)<![CDATA[<br/>]]>			use args.errorMessage to get error message describing the reason unfixing has failed<![CDATA[<br/>]]>			use args.owner to get a reference to the grid widget.</description>
+      <description>Event which is fired when column unfixing operation has failed - e.g.: there is only one fixed visible column(and tries to unfix it) and at least one fixed hidden column
+			Function takes arguments evt and args.
+			use args.columnIdentifier to get columnKey or columnIndex
+			use args.isGroupHeader to get whether header cell has children(use this argument ONLY when multi-column-headers are enabled)
+			use args.errorMessage to get error message describing the reason unfixing has failed
+			use args.owner to get a reference to the grid widget.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridcolumnfixingcolumnunfixingrefused", function (evt, args) {

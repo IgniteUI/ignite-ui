@@ -1097,7 +1097,7 @@
 			 ]]></codeSamples>
     </option>
     <option name="filterSummaryAlwaysVisible" type="bool" defValue="true" inherited="true">
-      <description>Enable/disable footer visibility with summary info about the filter.<![CDATA[<br/>]]>				When false, the filter summary row (in the footer) will only be visible when paging is enabled (or some other feature that renders a footer).<![CDATA[<br/>]]>				When true, the filter summary row will only be visible when a filter is applied i.e. it's not visible by default.</description>
+      <description>Enable/disable footer visibility with summary info about the filter.<![CDATA[<br/>]]>			When false, the filter summary row (in the footer) will only be visible when paging is enabled (or some other feature that renders a footer).<![CDATA[<br/>]]>			When true, the filter summary row will only be visible when a filter is applied i.e. it's not visible by default.</description>
       <codeSamples><![CDATA[ 
 			// Initialize
 			$(".selector").igTreeGrid({
@@ -1194,7 +1194,7 @@
 				features: [
 					{
 						name : "Filtering",
-						labels: {
+			labels: {
 							advancedButtonLabel: "Advanced",
 							after: "After",
 							before: "Before",
@@ -1835,7 +1835,7 @@
 				features: [
 					{
 						name : "Filtering",
-						nullTexts: {
+			nullTexts: {
 							contains: "Contains...",
 							doesNotContain: "Does not contain...",
 							doesNotEqual: "Does not equal...",
@@ -2115,7 +2115,13 @@
   </options>
   <events>
     <event name="dataFiltered" cancel="false" inherited="true">
-      <description>Event fired after the filtering has been executed and results are rendered.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to igGrid.<![CDATA[<br/>]]>			Use ui.columnIndex to get column index. Applicable only when filtering mode is "simple".<![CDATA[<br/>]]>			Use ui.columnKey to get column key.Applicable only when filtering mode is "simple".<![CDATA[<br/>]]>			Use ui.expressions to get filtered expressions.</description>
+      <description>Event fired after the filtering has been executed and results are rendered.
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to GridFiltering.
+			Use ui.owner.grid to get reference to the grid.
+			Use ui.columnIndex to get column index. Applicable only when filtering mode is "simple".
+			Use ui.columnKey to get column key.Applicable only when filtering mode is "simple".
+			Use ui.expressions to get filtered expressions.</description>
       <codeSamples><![CDATA[ 
                 //Delegate
                  $(document).delegate(".selector", "igtreegridfilteringdatafiltered", function (evt, ui) {
@@ -2143,7 +2149,14 @@
              ]]></codeSamples>
     </event>
     <event name="dataFiltering" cancel="true" inherited="true">
-      <description>Event fired before a filtering operation is executed (remote request or local).<![CDATA[<br/>]]>			Return false in order to cancel filtering operation.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.columnIndex to get column index. Applicable only when filtering mode is "simple".<![CDATA[<br/>]]>			Use ui.columnKey to get column key. Applicable only when filtering mode is "simple".<![CDATA[<br/>]]>			Use ui.newExpressions to get filtering expressions. Filtering expressions could be changed in this event handler and after that data binding is applied. In this way the user could control filtering more easily before applying data-binding.</description>
+      <description>Event fired before a filtering operation is executed (remote request or local).
+			Return false in order to cancel filtering operation.
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to GridFiltering.
+			Use ui.owner.grid to get reference to the grid.
+			Use ui.columnIndex to get column index. Applicable only when filtering mode is "simple".
+			Use ui.columnKey to get column key. Applicable only when filtering mode is "simple".
+			Use ui.newExpressions to get filtering expressions. Filtering expressions could be changed in this event handler and after that data binding is applied. In this way the user could control filtering more easily before applying data-binding.</description>
       <codeSamples><![CDATA[ 
                 //Delegate
                 $(document).delegate(".selector", "igtreegridfilteringdatafiltering", function (evt, ui) {
@@ -2171,7 +2184,11 @@
              ]]></codeSamples>
     </event>
     <event name="dropDownClosed" cancel="false" inherited="true">
-      <description>Event fired after a filter column dropdown is completely closed.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.dropDown to get reference to dropdown DOM element.</description>
+      <description>Event fired after a filter column dropdown is completely closed.
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to GridFiltering.
+			Use ui.owner.grid to get reference to the grid.
+			Use ui.dropDown to get reference to dropdown DOM element.</description>
       <codeSamples><![CDATA[ 
                 //Delegate
                 $(document).delegate(".selector", "igtreegridfilteringdropdownclosed", function (evt, ui) {
@@ -2195,7 +2212,12 @@
              ]]></codeSamples>
     </event>
     <event name="dropDownClosing" cancel="true" inherited="true">
-      <description>Event fired before the filter dropdown starts closing.<![CDATA[<br/>]]>			Return false in order to cancel dropdown closing.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.dropDown to get reference to dropdown DOM element.</description>
+      <description>Event fired before the filter dropdown starts closing.
+			Return false in order to cancel dropdown closing.
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to GridFiltering.
+			Use ui.owner.grid to get reference to the grid.
+			Use ui.dropDown to get reference to dropdown DOM element.</description>
       <codeSamples><![CDATA[ 
                 //Delegate
                 $(document).delegate(".selector", "igtreegridfilteringdropdownclosing", function (evt, ui) {
@@ -2219,7 +2241,11 @@
              ]]></codeSamples>
     </event>
     <event name="dropDownOpened" cancel="false" inherited="true">
-      <description>Event fired after the filter dropdown is opened for a specific column.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.dropDown to get reference to dropdown DOM element.</description>
+      <description>Event fired after the filter dropdown is opened for a specific column.
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to GridFiltering.
+			Use ui.owner.grid to get reference to the grid.
+			Use ui.dropDown to get reference to dropdown DOM element.</description>
       <codeSamples><![CDATA[ 
                 //Delegate
                 $(document).delegate(".selector", "igtreegridfilteringdropdownopened", function (evt, ui) {
@@ -2243,7 +2269,12 @@
              ]]></codeSamples>
     </event>
     <event name="dropDownOpening" cancel="true" inherited="true">
-      <description>Event fired before the filter dropdown is opened for a specific column.<![CDATA[<br/>]]>			Return false in order to cancel dropdown opening.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.dropDown to get reference to dropdown DOM element.</description>
+      <description>Event fired before the filter dropdown is opened for a specific column.
+			Return false in order to cancel dropdown opening.
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to GridFiltering.
+			Use ui.owner.grid to get reference to the grid.
+			Use ui.dropDown to get reference to dropdown DOM element.</description>
       <codeSamples><![CDATA[ 
                 //Delegate
                 $(document).delegate(".selector", "igtreegridfilteringdropdownopening", function (evt, ui) {
@@ -2267,7 +2298,10 @@
              ]]></codeSamples>
     </event>
     <event name="filterDialogClosed" cancel="false" inherited="true">
-      <description>Event fired after the advanced filter dialog has been closed.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.</description>
+      <description>Event fired after the advanced filter dialog has been closed.
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to GridFiltering.
+			Use ui.owner.grid to get reference to the grid.</description>
       <codeSamples><![CDATA[ 
                 //Delegate
                 $(document).delegate(".selector", "igtreegridfilteringfilterdialogclosed", function (evt, ui) {
@@ -2289,7 +2323,11 @@
              ]]></codeSamples>
     </event>
     <event name="filterDialogClosing" cancel="true" inherited="true">
-      <description>Event fired before the advanced filter dialog is closed.<![CDATA[<br/>]]>			Return false in order to cancel filtering dialog closing.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.</description>
+      <description>Event fired before the advanced filter dialog is closed.
+			Return false in order to cancel filtering dialog closing.
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to GridFiltering.
+			Use ui.owner.grid to get reference to the grid.</description>
       <codeSamples><![CDATA[ 
                 //Delegate
                 $(document).delegate(".selector", "igtreegridfilteringfilterdialogclosing", function (evt, ui) {
@@ -2311,7 +2349,11 @@
              ]]></codeSamples>
     </event>
     <event name="filterDialogContentsRendered" cancel="false" inherited="true">
-      <description>Event fired after the contents of the advanced filter dialog are rendered.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.dialogElement to get reference to filtering dialog DOM element.</description>
+      <description>Event fired after the contents of the advanced filter dialog are rendered.
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to GridFiltering.
+			Use ui.owner.grid to get reference to the grid.
+			Use ui.dialogElement to get reference to filtering dialog DOM element.</description>
       <codeSamples><![CDATA[ 
                 //Delegate
                 $(document).delegate(".selector", "igtreegridfilteringfilterdialogcontentsrendered", function (evt, ui) {
@@ -2335,7 +2377,12 @@
              ]]></codeSamples>
     </event>
     <event name="filterDialogContentsRendering" cancel="true" inherited="true">
-      <description>Event fired before the contents of the advanced filter dialog are rendered.<![CDATA[<br/>]]>			Return false in order to cancel filtering dialog rendering.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.dialogElement to get reference to filtering dialog DOM element.</description>
+      <description>Event fired before the contents of the advanced filter dialog are rendered.
+			Return false in order to cancel filtering dialog rendering.
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to GridFiltering.
+			Use ui.owner.grid to get reference to the grid.
+			Use ui.dialogElement to get reference to filtering dialog DOM element.</description>
       <codeSamples><![CDATA[ 
                 //Delegate
                 $(document).delegate(".selector", "igtreegridfilteringfilterdialogcontentsrendering", function (evt, ui) {
@@ -2359,7 +2406,11 @@
              ]]></codeSamples>
     </event>
     <event name="filterDialogFilterAdded" cancel="false" inherited="true">
-      <description>Event fired after a filter row is added to the advanced filter dialog.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.filter to get reference to filters table row DOM element.</description>
+      <description>Event fired after a filter row is added to the advanced filter dialog.
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to GridFiltering.
+			Use ui.owner.grid to get reference to the grid.
+			Use ui.filter to get reference to filters table row DOM element.</description>
       <codeSamples><![CDATA[ 
                 //Delegate
                 $(document).delegate(".selector", "igtreegridfilteringfilterdialogfilteradded", function (evt, ui) {
@@ -2383,7 +2434,12 @@
              ]]></codeSamples>
     </event>
     <event name="filterDialogFilterAdding" cancel="true" inherited="true">
-      <description>Event fired before a filter row is added to the advanced filter dialog.<![CDATA[<br/>]]>			Return false in order to cancel filter adding to the advanced filtering dialog.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.filtersTableBody to get reference to filters table body DOM element.</description>
+      <description>Event fired before a filter row is added to the advanced filter dialog.
+			Return false in order to cancel filter adding to the advanced filtering dialog.
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to GridFiltering.
+			Use ui.owner.grid to get reference to the grid.
+			Use ui.filtersTableBody to get reference to filters table body DOM element.</description>
       <codeSamples><![CDATA[ 
                 //Delegate
                 $(document).delegate(".selector", "igtreegridfilteringfilterdialogfilteradding", function (evt, ui) {
@@ -2407,7 +2463,11 @@
              ]]></codeSamples>
     </event>
     <event name="filterDialogFiltering" cancel="true" inherited="true">
-      <description>Event fired when the OK button in the advanced filter dialog is pressed.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.dialog to get reference to filtering dialog DOM element.</description>
+      <description>Event fired when the OK button in the advanced filter dialog is pressed.
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to GridFiltering.
+			Use ui.owner.grid to get reference to the grid.
+			Use ui.dialog to get reference to filtering dialog DOM element.</description>
       <codeSamples><![CDATA[ 
                 //Delegate
                 $(document).delegate(".selector", "igtreegridfilteringfilterdialogfiltering", function (evt, ui) {
@@ -2431,7 +2491,13 @@
              ]]></codeSamples>
     </event>
     <event name="filterDialogMoving" cancel="true" inherited="true">
-      <description>Event fired every time the advanced filter dialog changes its position.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.dialog to get reference to filtering dialog DOM element.<![CDATA[<br/>]]>			Use ui.originalPosition to get the original position of the groupby dialog div as { top, left } object, relative to the page.<![CDATA[<br/>]]>			Use ui.position to get the current position of the groupby dialog div as { top, left } object, relative to the page.</description>
+      <description>Event fired every time the advanced filter dialog changes its position.
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to GridFiltering.
+			Use ui.owner.grid to get reference to the grid.
+			Use ui.dialog to get reference to filtering dialog DOM element.
+			Use ui.originalPosition to get the original position of the groupby dialog div as { top, left } object, relative to the page.
+			Use ui.position to get the current position of the groupby dialog div as { top, left } object, relative to the page.</description>
       <codeSamples><![CDATA[ 
                 //Delegate
                 $(document).delegate(".selector", "igtreegridfilteringfilterdialogmoving", function (evt, ui) {
@@ -2455,7 +2521,11 @@
              ]]></codeSamples>
     </event>
     <event name="filterDialogOpened" cancel="false" inherited="true">
-      <description>Event fired after the advanced filter dialog is already opened.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.dialog to get reference to filtering dialog DOM element.</description>
+      <description>Event fired after the advanced filter dialog is already opened.
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to GridFiltering.
+			Use ui.owner.grid to get reference to the grid.
+			Use ui.dialog to get reference to filtering dialog DOM element.</description>
       <codeSamples><![CDATA[ 
                 //Delegate
                 $(document).delegate(".selector", "igtreegridfilteringfilterdialogopened", function (evt, ui) {
@@ -2479,7 +2549,12 @@
              ]]></codeSamples>
     </event>
     <event name="filterDialogOpening" cancel="true" inherited="true">
-      <description>Event fired before the advanced filtering dialog is opened.<![CDATA[<br/>]]>			Return false in order to cancel filter dialog opening.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridFiltering.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.dialog to get reference to filtering dialog DOM element.</description>
+      <description>Event fired before the advanced filtering dialog is opened.
+			Return false in order to cancel filter dialog opening.
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to GridFiltering.
+			Use ui.owner.grid to get reference to the grid.
+			Use ui.dialog to get reference to filtering dialog DOM element.</description>
       <codeSamples><![CDATA[ 
                 //Delegate
                 $(document).delegate(".selector", "igtreegridfilteringfilterdialogopening", function (evt, ui) {

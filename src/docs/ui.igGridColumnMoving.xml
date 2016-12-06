@@ -640,7 +640,12 @@
   </options>
   <events>
     <event name="columnDragCanceled" cancel="false">
-      <description>Event which is fired when a drag operation is canceled<![CDATA[<br/>]]>			use args.columnKey to get the column key of the column that was being dragged<![CDATA[<br/>]]>			use args.columnIndex to get the column index of the column that was being dragged<![CDATA[<br/>]]>			use args.owner to get a reference to the widget<![CDATA[<br/>]]>			use args.header to get a reference to the orginal th that was being dragged<![CDATA[<br/>]]>			use args.helper to get a reference to cloned DOM element that was actually being dragged.</description>
+      <description>Event which is fired when a drag operation is canceled
+			use args.columnKey to get the column key of the column that was being dragged
+			use args.columnIndex to get the column index of the column that was being dragged
+			use args.owner to get a reference to the widget
+			use args.header to get a reference to the orginal th that was being dragged
+			use args.helper to get a reference to cloned DOM element that was actually being dragged.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridcolumnmovingcolumndragcanceled", function (evt, args) {
@@ -678,7 +683,12 @@
 			 ]]></codeSamples>
     </event>
     <event name="columnDragEnd" cancel="false">
-      <description>Event which is fired when a drag operation ends on a column header<![CDATA[<br/>]]>			use args.columnKey to get the column key of the column that was being dragged<![CDATA[<br/>]]>			use args.columnIndex to get the column index of the column that was being dragged<![CDATA[<br/>]]>			use args.owner to get a reference to the widget<![CDATA[<br/>]]>			use args.header to get a reference to the orginal th that was being dragged<![CDATA[<br/>]]>			use args.helper to get a reference to cloned DOM element that was actually being dragged.</description>
+      <description>Event which is fired when a drag operation ends on a column header
+			use args.columnKey to get the column key of the column that was being dragged
+			use args.columnIndex to get the column index of the column that was being dragged
+			use args.owner to get a reference to the widget
+			use args.header to get a reference to the orginal th that was being dragged
+			use args.helper to get a reference to cloned DOM element that was actually being dragged.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridcolumnmovingcolumndragend", function (evt, args) {
@@ -716,7 +726,12 @@
 			 ]]></codeSamples>
     </event>
     <event name="columnDragStart" cancel="true">
-      <description>Event which is fired when a drag operation begins on a column header<![CDATA[<br/>]]>			use args.columnKey to get the column key of the column being dragged<![CDATA[<br/>]]>			use args.columnIndex to get the column index of the column being dragged<![CDATA[<br/>]]>			use args.owner to get a reference to the widget<![CDATA[<br/>]]>			use args.header to get a reference to the orginal th being dragged<![CDATA[<br/>]]>			use args.helper to get a reference to cloned DOM element that's actually being dragged.</description>
+      <description>Event which is fired when a drag operation begins on a column header
+			use args.columnKey to get the column key of the column being dragged
+			use args.columnIndex to get the column index of the column being dragged
+			use args.owner to get a reference to the widget
+			use args.header to get a reference to the orginal th being dragged
+			use args.helper to get a reference to cloned DOM element that's actually being dragged.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridcolumnmovingcolumndragstart", function (evt, args) {
@@ -754,7 +769,11 @@
 			 ]]></codeSamples>
     </event>
     <event name="columnMoved" cancel="false">
-      <description>Event which is fired when a column moving operation completes<![CDATA[<br/>]]>			use args.columnKey to get the column key of the column that was moved<![CDATA[<br/>]]>			use args.oldIndex to get the previous column index of the column that was moved<![CDATA[<br/>]]>			use args.newIndex to get the new column index of the column that was being moved<![CDATA[<br/>]]>			use args.owner to get a reference to the widget.</description>
+      <description>Event which is fired when a column moving operation completes
+			use args.columnKey to get the column key of the column that was moved
+			use args.oldIndex to get the previous column index of the column that was moved
+			use args.newIndex to get the new column index of the column that was being moved
+			use args.owner to get a reference to the widget.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridcolumnmovingcolumnmoved", function (evt, args) {
@@ -789,7 +808,11 @@
 			 ]]></codeSamples>
     </event>
     <event name="columnMoving" cancel="true">
-      <description>Event which is fired when a column moving operation is initiated<![CDATA[<br/>]]>			use args.columnKey to get the column key of the column that was being moved<![CDATA[<br/>]]>			use args.columnIndex to get the column index of the column that was being moved<![CDATA[<br/>]]>			use args.targetIndex to get the new column index of the column that was being moved<![CDATA[<br/>]]>			use args.owner to get a reference to the widget.</description>
+      <description>Event which is fired when a column moving operation is initiated
+			use args.columnKey to get the column key of the column that was being moved
+			use args.columnIndex to get the column index of the column that was being moved
+			use args.targetIndex to get the new column index of the column that was being moved
+			use args.owner to get a reference to the widget.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridcolumnmovingcolumnmoving", function (evt, args) {
@@ -824,7 +847,11 @@
 			 ]]></codeSamples>
     </event>
     <event name="movingDialogClosed" cancel="false">
-      <description>Event fired after the moving dialog has been closed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the ColumnMoving widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.movingDialogElement to get a reference to the moving dialog element. This is a jQuery object.</description>
+      <description>Event fired after the moving dialog has been closed.
+			The handler function takes arguments evt and ui.
+			Use ui.owner to get the reference to the ColumnMoving widget.
+			Use ui.owner.grid to get the reference to the grid widget.
+			Use ui.movingDialogElement to get a reference to the moving dialog element. This is a jQuery object.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridcolumnmovingmovingdialogclosed", function (evt, ui) {
@@ -853,7 +880,11 @@
 			 ]]></codeSamples>
     </event>
     <event name="movingDialogClosing" cancel="true">
-      <description>Event fired before the moving dialog is closed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the ColumnMoving widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.movingDialogElement to get a reference to the moving dialog element. This is a jQuery object.</description>
+      <description>Event fired before the moving dialog is closed.
+			The handler function takes arguments evt and ui.
+			Use ui.owner to get the reference to the ColumnMoving widget.
+			Use ui.owner.grid to get the reference to the grid widget.
+			Use ui.movingDialogElement to get a reference to the moving dialog element. This is a jQuery object.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridcolumnmovingmovingdialogclosed", function (evt, ui) {
@@ -882,7 +913,11 @@
 			 ]]></codeSamples>
     </event>
     <event name="movingDialogContentsRendered" cancel="false">
-      <description>Event fired after the contents of the model dialog are rendered.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the ColumnMoving widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.movingDialog to get a reference to the Moving Dialog element. This is a jQuery object.</description>
+      <description>Event fired after the contents of the model dialog are rendered.
+			The handler function takes arguments evt and ui.
+			Use ui.owner to get the reference to the ColumnMoving widget.
+			Use ui.owner.grid to get the reference to the grid widget.
+			Use ui.movingDialog to get a reference to the Moving Dialog element. This is a jQuery object.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridcolumnmovingmovingdialogcontentsrendered", function (evt, ui) {
@@ -911,7 +946,11 @@
 			 ]]></codeSamples>
     </event>
     <event name="movingDialogContentsRendering" cancel="true">
-      <description>Event fired before the contents of the model dialog are rendered.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the ColumnMoving widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.movingDialog to get a reference to the Moving Dialog element. This is a jQuery object.</description>
+      <description>Event fired before the contents of the model dialog are rendered.
+			The handler function takes arguments evt and ui.
+			Use ui.owner to get the reference to the ColumnMoving widget.
+			Use ui.owner.grid to get the reference to the grid widget.
+			Use ui.movingDialog to get a reference to the Moving Dialog element. This is a jQuery object.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridcolumnmovingmovingdialogcontentsrendering", function (evt, ui) {
@@ -940,7 +979,14 @@
 			 ]]></codeSamples>
     </event>
     <event name="movingDialogDragColumnMoved" cancel="false">
-      <description>Event fired when column moving is completed through dragging it in the moving dialog<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the ColumnMoving widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.movingDialog to get a reference to the Moving Dialog element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.columnKey to get the column key of the column that was being moved<![CDATA[<br/>]]>			Use ui.columnIndex to get the column index of the column that was being moved<![CDATA[<br/>]]>			Use ui.targetIndex to get the new column index of the column that was being moved.</description>
+      <description>Event fired when column moving is completed through dragging it in the moving dialog
+			The handler function takes arguments evt and ui.
+			Use ui.owner to get the reference to the ColumnMoving widget.
+			Use ui.owner.grid to get the reference to the grid widget.
+			Use ui.movingDialog to get a reference to the Moving Dialog element. This is a jQuery object.
+			Use ui.columnKey to get the column key of the column that was being moved
+			Use ui.columnIndex to get the column index of the column that was being moved
+			Use ui.targetIndex to get the new column index of the column that was being moved.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridcolumnmovingmovingdialogdragcolumnmoved", function (evt, ui) {
@@ -978,7 +1024,14 @@
 			 ]]></codeSamples>
     </event>
     <event name="movingDialogDragColumnMoving" cancel="true">
-      <description>Event fired when column moving is initiated through dragging it in the moving dialog<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the ColumnMoving widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.movingDialog to get a reference to the Moving Dialog element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.columnKey to get the column key of the column that was being moved<![CDATA[<br/>]]>			Use ui.columnIndex to get the column index of the column that was being moved<![CDATA[<br/>]]>			Use ui.targetIndex to get the new column index of the column that was being moved.</description>
+      <description>Event fired when column moving is initiated through dragging it in the moving dialog
+			The handler function takes arguments evt and ui.
+			Use ui.owner to get the reference to the ColumnMoving widget.
+			Use ui.owner.grid to get the reference to the grid widget.
+			Use ui.movingDialog to get a reference to the Moving Dialog element. This is a jQuery object.
+			Use ui.columnKey to get the column key of the column that was being moved
+			Use ui.columnIndex to get the column index of the column that was being moved
+			Use ui.targetIndex to get the new column index of the column that was being moved.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridcolumnmovingmovingdialogdragcolumnmoving", function (evt, ui) {
@@ -1016,7 +1069,13 @@
 			 ]]></codeSamples>
     </event>
     <event name="movingDialogDragged" cancel="false">
-      <description>Event fired every time the moving dialog changes its position.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the ColumnMoving widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.movingDialogElement to get a reference to the moving dialog element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.originalPosition to get the original position of the moving dialog div as { top, left } object, relative to the page.<![CDATA[<br/>]]>			Use ui.position to get the current position of the moving dialog div as { top, left } object, relative to the page.</description>
+      <description>Event fired every time the moving dialog changes its position.
+			The handler function takes arguments evt and ui.
+			Use ui.owner to get the reference to the ColumnMoving widget.
+			Use ui.owner.grid to get the reference to the grid widget.
+			Use ui.movingDialogElement to get a reference to the moving dialog element. This is a jQuery object.
+			Use ui.originalPosition to get the original position of the moving dialog div as { top, left } object, relative to the page.
+			Use ui.position to get the current position of the moving dialog div as { top, left } object, relative to the page.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridcolumnmovingmovingmovingdialogdragged", function (evt, ui) {
@@ -1051,7 +1110,14 @@
 			 ]]></codeSamples>
     </event>
     <event name="movingDialogMoveDownButtonPressed" cancel="false">
-      <description>Event fired when move down button is pressed in the moving dialog<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the ColumnMoving widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.movingDialog to get a reference to the Moving Dialog element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.columnKey to get the column key of the column that was being moved<![CDATA[<br/>]]>			Use ui.columnIndex to get the column index of the column that was being moved<![CDATA[<br/>]]>			Use ui.targetIndex to get the new column index of the column that was being moved.</description>
+      <description>Event fired when move down button is pressed in the moving dialog
+			The handler function takes arguments evt and ui.
+			Use ui.owner to get the reference to the ColumnMoving widget.
+			Use ui.owner.grid to get the reference to the grid widget.
+			Use ui.movingDialog to get a reference to the Moving Dialog element. This is a jQuery object.
+			Use ui.columnKey to get the column key of the column that was being moved
+			Use ui.columnIndex to get the column index of the column that was being moved
+			Use ui.targetIndex to get the new column index of the column that was being moved.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridcolumnmovingmovingdialogmovedownbuttonpressed", function (evt, ui) {
@@ -1089,7 +1155,14 @@
 			 ]]></codeSamples>
     </event>
     <event name="movingDialogMoveUpButtonPressed" cancel="false">
-      <description>Event fired when move up button is pressed in the moving dialog<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the ColumnMoving widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.movingDialog to get a reference to the Moving Dialog element. This is a jQuery object.<![CDATA[<br/>]]>			Use ui.columnKey to get the column key of the column that was being moved<![CDATA[<br/>]]>			Use ui.columnIndex to get the column index of the column that was being moved<![CDATA[<br/>]]>			Use ui.targetIndex to get the new column index of the column that was being moved.</description>
+      <description>Event fired when move up button is pressed in the moving dialog
+			The handler function takes arguments evt and ui.
+			Use ui.owner to get the reference to the ColumnMoving widget.
+			Use ui.owner.grid to get the reference to the grid widget.
+			Use ui.movingDialog to get a reference to the Moving Dialog element. This is a jQuery object.
+			Use ui.columnKey to get the column key of the column that was being moved
+			Use ui.columnIndex to get the column index of the column that was being moved
+			Use ui.targetIndex to get the new column index of the column that was being moved.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridcolumnmovingmovingdialogmoveupbuttonpressed", function (evt, ui) {
@@ -1127,7 +1200,11 @@
 			 ]]></codeSamples>
     </event>
     <event name="movingDialogOpened" cancel="false">
-      <description>Event fired after the column chooser is already opened.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the ColumnMoving widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.movingDialogElement to get a reference to the moving dialog element. This is a jQuery object.</description>
+      <description>Event fired after the column chooser is already opened.
+			The handler function takes arguments evt and ui.
+			Use ui.owner to get the reference to the ColumnMoving widget.
+			Use ui.owner.grid to get the reference to the grid widget.
+			Use ui.movingDialogElement to get a reference to the moving dialog element. This is a jQuery object.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridcolumnmovingmovingdialogopened", function (evt, ui) {
@@ -1156,7 +1233,11 @@
 			 ]]></codeSamples>
     </event>
     <event name="movingDialogOpening" cancel="true">
-      <description>Event fired before the moving dialog is opened.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.movingDialogElement to get a reference to the moving dialog element. This is a jQuery object.</description>
+      <description>Event fired before the moving dialog is opened.
+			The handler function takes arguments evt and ui.
+			Use ui.owner to get the reference to the widget.
+			Use ui.owner.grid to get the reference to the grid widget.
+			Use ui.movingDialogElement to get a reference to the moving dialog element. This is a jQuery object.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "iggridcolumnmovingmovingdialogopening", function (evt, ui) {

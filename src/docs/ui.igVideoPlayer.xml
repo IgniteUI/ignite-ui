@@ -1650,7 +1650,10 @@
   </options>
   <events>
     <event name="bannerClick" cancel="false">
-      <description>Occurs when the banner is clicked.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.bannerElement to get the banner html element in the DOM.</description>
+      <description>Occurs when the banner is clicked.
+			
+			Function takes arguments evt and ui.
+			Use ui.bannerElement to get the banner html element in the DOM.</description>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igvideoplayerbannerclick", function (evt, ui) {
@@ -1665,7 +1668,12 @@
 			 ]]></codeSamples>
     </event>
     <event name="bannerHidden" cancel="false">
-      <description>Occurs when the banner is hidden.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.index to get the banner index in the banners array.<![CDATA[<br/>]]>			Use ui.banner to get the banner object from the banners array.<![CDATA[<br/>]]>			Use ui.bannerElement to get the banner html element in the DOM.</description>
+      <description>Occurs when the banner is hidden.
+			
+			Function takes arguments evt and ui.
+			Use ui.index to get the banner index in the banners array.
+			Use ui.banner to get the banner object from the banners array.
+			Use ui.bannerElement to get the banner html element in the DOM.</description>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igvideoplayerbannerhidden", function (evt, ui) {
@@ -1684,7 +1692,12 @@
 			 ]]></codeSamples>
     </event>
     <event name="bannerVisible" cancel="false">
-      <description>Defines the name of the player banner visible event. Fired when the banner has been displayed.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.index to get the banner index in the banners array.<![CDATA[<br/>]]>			Use ui.banner to get the banner object from the banners array.<![CDATA[<br/>]]>			Use ui.bannerElement to get the banner html element in the DOM.</description>
+      <description>Defines the name of the player banner visible event. Fired when the banner has been displayed.
+			
+			Function takes arguments evt and ui.
+			Use ui.index to get the banner index in the banners array.
+			Use ui.banner to get the banner object from the banners array.
+			Use ui.bannerElement to get the banner html element in the DOM.</description>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igvideoplayerbannervisible", function (evt, ui) {
@@ -1703,7 +1716,11 @@
 			 ]]></codeSamples>
     </event>
     <event name="bookmarkClick" cancel="false">
-      <description>Occurs when the bookmark is clicked.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.bookmark to get the bookmark object from the bookmarks array.<![CDATA[<br/>]]>			Use ui.bookmarkElement to get the html element in the DOM.</description>
+      <description>Occurs when the bookmark is clicked.
+			
+			Function takes arguments evt and ui.
+			Use ui.bookmark to get the bookmark object from the bookmarks array.
+			Use ui.bookmarkElement to get the html element in the DOM.</description>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igvideoplayerbookmarkclick", function (evt, ui) {
@@ -1720,7 +1737,12 @@
 			 ]]></codeSamples>
     </event>
     <event name="bookmarkHit" cancel="false">
-      <description>Occurs when the bookmark is hit.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.source to get the url of the playing video.<![CDATA[<br/>]]>			Use ui.bookmark to get the bookmark object from the bookmarks array.<![CDATA[<br/>]]>			Use ui.bookmarkElement to get the html element in the DOM.</description>
+      <description>Occurs when the bookmark is hit.
+			
+			Function takes arguments evt and ui.
+			Use ui.source to get the url of the playing video.
+			Use ui.bookmark to get the bookmark object from the bookmarks array.
+			Use ui.bookmarkElement to get the html element in the DOM.</description>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igvideoplayerbookmarkhit", function (evt, ui) {
@@ -1748,7 +1770,11 @@
 			 ]]></codeSamples>
     </event>
     <event name="buffering" cancel="false">
-      <description>Occurs when a chunk of data is buffered.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.source to get the url of the playing video.<![CDATA[<br/>]]>			Use ui.buffered to get buffered percentage.</description>
+      <description>Occurs when a chunk of data is buffered.
+			
+			Function takes arguments evt and ui.
+			Use ui.source to get the url of the playing video.
+			Use ui.buffered to get buffered percentage.</description>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igvideoplayerbuffering", function (evt, ui) {
@@ -1765,7 +1791,11 @@
 			 ]]></codeSamples>
     </event>
     <event name="ended" cancel="false">
-      <description>Occurs when video has ended.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.source to get the url of the playing video.<![CDATA[<br/>]]>			Use ui.duration to get the video duration in seconds.</description>
+      <description>Occurs when video has ended.
+			
+			Function takes arguments evt and ui.
+			Use ui.source to get the url of the playing video.
+			Use ui.duration to get the video duration in seconds.</description>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igvideoplayerended", function (evt, ui) {
@@ -1782,7 +1812,10 @@
 			 ]]></codeSamples>
     </event>
     <event name="enterFullScreen" cancel="true">
-      <description>Occurs when igVideoPlayer enters full screen mode.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.source to get the url of the playing video.</description>
+      <description>Occurs when igVideoPlayer enters full screen mode.
+			
+			Function takes arguments evt and ui.
+			Use ui.source to get the url of the playing video.</description>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igvideoplayerenterfullscreen", function (evt, ui) {
@@ -1797,7 +1830,10 @@
 			 ]]></codeSamples>
     </event>
     <event name="exitFullScreen" cancel="true">
-      <description>Occurs when igVideoPlayer exits full screen mode.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.source to get the url of the playing video.</description>
+      <description>Occurs when igVideoPlayer exits full screen mode.
+			
+			Function takes arguments evt and ui.
+			Use ui.source to get the url of the playing video.</description>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igvideoplayerexitfullscreen", function (evt, ui) {
@@ -1812,7 +1848,11 @@
 			 ]]></codeSamples>
     </event>
     <event name="paused" cancel="false">
-      <description>Occurs when video is paused.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.source to get the url of the playing video.<![CDATA[<br/>]]>			Use ui.duration to get the video duration in seconds.</description>
+      <description>Occurs when video is paused.
+			
+			Function takes arguments evt and ui.
+			Use ui.source to get the url of the playing video.
+			Use ui.duration to get the video duration in seconds.</description>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igvideoplayerpaused", function (evt, ui) {
@@ -1829,7 +1869,11 @@
 			 ]]></codeSamples>
     </event>
     <event name="playing" cancel="false">
-      <description>Occurs when video gets playing.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.source to get the url of the playing video.<![CDATA[<br/>]]>			Use ui.duration to get the video duration in seconds.</description>
+      <description>Occurs when video gets playing.
+			
+			Function takes arguments evt and ui.
+			Use ui.source to get the url of the playing video.
+			Use ui.duration to get the video duration in seconds.</description>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igvideoplayerplaying", function (evt, ui) {
@@ -1846,7 +1890,12 @@
 			 ]]></codeSamples>
     </event>
     <event name="progress" cancel="false">
-      <description>Occurs when video has advanced the playback position.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.source to get the url of the playing video.<![CDATA[<br/>]]>			Use ui.currentTime to get current position in the video at which the event was fired.<![CDATA[<br/>]]>			Use ui.duration to get the video duration in seconds.</description>
+      <description>Occurs when video has advanced the playback position.
+			
+			Function takes arguments evt and ui.
+			Use ui.source to get the url of the playing video.
+			Use ui.currentTime to get current position in the video at which the event was fired.
+			Use ui.duration to get the video duration in seconds.</description>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igvideoplayerprogress", function (evt, ui) {
@@ -1865,7 +1914,11 @@
 			 ]]></codeSamples>
     </event>
     <event name="relatedVideoClick" cancel="true">
-      <description>Occurs when related video is clicked.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.relatedVideo to get the relatedVideo object from the relatedVideos array.<![CDATA[<br/>]]>			Use ui.relatedVideoElement to get the relatedVideo html element in the DOM.</description>
+      <description>Occurs when related video is clicked.
+			
+			Function takes arguments evt and ui.
+			Use ui.relatedVideo to get the relatedVideo object from the relatedVideos array.
+			Use ui.relatedVideoElement to get the relatedVideo html element in the DOM.</description>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igvideoplayerrelatedvideoclick", function (evt, ui) {
@@ -1882,7 +1935,12 @@
 			 ]]></codeSamples>
     </event>
     <event name="waiting" cancel="false">
-      <description>Occurs when igVideoPlayer is waiting for data from the server.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.source to get the url of the playing video.<![CDATA[<br/>]]>			Use ui.currentTime to get current position in the video at which the event was fired.<![CDATA[<br/>]]>			Use ui.duration to get the video duration in seconds.</description>
+      <description>Occurs when igVideoPlayer is waiting for data from the server.
+			
+			Function takes arguments evt and ui.
+			Use ui.source to get the url of the playing video.
+			Use ui.currentTime to get current position in the video at which the event was fired.
+			Use ui.duration to get the video duration in seconds.</description>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igvideoplayerwaiting", function (evt, ui) {

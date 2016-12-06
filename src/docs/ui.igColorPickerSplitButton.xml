@@ -76,28 +76,56 @@
   <options>
     <option name="defaultColor" type="string" defValue="#000">
       <description>Gets/sets the button default color value.</description>
-      <codeSamples><![CDATA[
-    Moved to GitHUb
-	  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+            // Initialize
+            $(".selector").igColorPickerSplitButton({
+                defaultColor: "rgb(255, 255, 255)";
+            });
+            // Get
+            var defaultColor = $(".selector").igColorPickerSplitButton("option", "defaultColor");
+            // Set
+            $(".selector").igColorPickerSplitButton("option", "defaultColor", "#000");
+
+             ]]></codeSamples>
     </option>
     <option name="defaultItemName" type="string" defValue="button1" inherited="true">
-      <description>Default button item.</description>
-      <codeSamples>
-        <![CDATA[ 
-  Moved to GitHUb
-   ]]></codeSamples>
+      <description>Default button item name.</description>
+      <codeSamples><![CDATA[ 
+            // Initialize
+            $(".selector").igColorPickerSplitButton({
+                defaultItemName: "SplitButton",
+            });
+            // Get
+            var defaultItemName = $(".selector").igSplitButton("option", "defaultItemName");
+            // Set
+            $(".selector").igSplitButton("option", "defaultItemName", "SplitButton");
+             ]]></codeSamples>
     </option>
     <option name="hasDefaultIcon" type="bool" defValue="true">
       <description>If this option is set to true, the igColorPickerSplitButton will be rendered with an icon.</description>
       <codeSamples><![CDATA[ 
-      Moved to GitHub
-      ]]></codeSamples>
+            // Initialize
+            $(".selector").igColorPickerSplitButton({
+                hasDefaultIcon: false;
+            });
+            // Get
+            var defaultIcon = $(".selector").igColorPickerSplitButton("option", "hasDefaultIcon");
+             ]]></codeSamples>
     </option>
     <option name="items" type="array" elementType="object" defValue="[]">
       <description>Button items.</description>
-      <codeSamples><![CDATA[
-      Moved to GitHub
-	  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+            // Initialize
+            $(".selector").igColorPickerSplitButton({
+                items: [{
+                    name: "textColor",
+                    label: "Font Color",
+                    iconClass: "ui-igbutton-forecolor"
+                }]
+            });
+            // Get
+            var items = $(".selector").igColorPickerSplitButton("option", "items");
+             ]]></codeSamples>
       <children>
         <option name="iconClass" type="string" defValue="ui-icon-gear" inherited="true">
           <description>Css class to represent the iconClass of the item.</description>
@@ -116,164 +144,171 @@
     <option name="swapDefaultEnabled" type="bool" defValue="false" inherited="true">
       <description>Specifies whether the default button will be switched when another button is selected.</description>
       <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igColorPickerSplitButton({
-            swapDefaultEnabled: true
-        });
-		
-        //Get 
-        var swapDefaultEnabled = $(".selector").igColorPickerSplitButton("option", "swapDefaultEnabled");  
- 
-        //Set 
-        $(".selector").igColorPickerSplitButton("option", "swapDefaultEnabled", true);
-      ]]></codeSamples>
+            //Initialize
+            $(".selector").igSplitButton({
+                swapDefaultEnabled: true
+            });
+            // Get
+            var swapDefaultEnabled = $(".selector").igSplitButton("option", "swapDefaultEnabled");
+            // Set
+            $(".selector").igSplitButton("option", "swapDefaultEnabled", true);
+             ]]></codeSamples>
     </option>
   </options>
   <events>
     <event name="click" cancel="false" inherited="true">
-      <description>
-      </description>
-      <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igColorPickerSplitButton({
-            click: function (evt, ui) {...}
-        });
+      <description>Event fired when the button is clicked.
             
-        //Delegate
-        $(document).delegate(".selector", "igcolorpickersplitbuttonclick", function (evt, ui) {
-            //return reference to color object
-            ui.owner
-				    //return type of the event
-				    evt.type
-        });
-      ]]></codeSamples>
+            Function takes arguments evt and ui.
+			Use ui.item to get a reference the igSplitButton element.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igSplitButton({
+                click: function (evt, ui) {...}
+            });
+            //Delegate
+            $(document).delegate(".selector", "igsplitbuttonclick", function (evt, ui) {
+                // return reference to the igSplitButton element
+                ui.item
+                // return type of the event
+                evt.type
+            });
+             ]]></codeSamples>
     </event>
     <event name="collapsed" cancel="false" inherited="true">
-      <description>Event fired after the button is collapsed.</description>
-      <codeSamples><![CDATA[ 
-          //Initialize
-          $(".selector").igColorPickerSplitButton({
-              collapsed: function (evt, ui) {...}
-          });
+      <description>Event fired after the button is collapsed.
             
-          //Delegate
-          $(document).delegate(".selector", "igcolorpickersplitbuttonclick", function (evt, ui) {
-              //return reference to igColorPickerSplitButton object
-              ui.owner
-				      //return type of the event
-				      evt.type
-          });	  
-      ]]></codeSamples>
+            Function takes arguments evt and ui.
+			Use ui.owner to get a reference the igSplitButton.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igSplitButton({
+                collapsed: function (evt, ui) {...}
+            });
+            //Delegate
+            $(document).delegate(".selector", "igsplitcollapsed", function (evt, ui) {
+                // return reference to the igSplitButton
+                ui.owner
+                // return type of the event
+                evt.type
+            });
+             ]]></codeSamples>
     </event>
     <event name="collapsing" cancel="true" inherited="true">
-      <description>Event fired before a button item is collapsed.</description>
-      <codeSamples><![CDATA[ 
-        //Initialize
-        $(".selector").igColorPickerSplitButton({
-            collapsing: function (evt, ui) {...}
-        });
+      <description>Event fired before a button item is collapsed.
             
-        //Delegate
-        $(document).delegate(".selector", "igcolorpickersplitbuttonclick", function (evt, ui) {
-            //return reference to igSplitButton object
-            ui.owner
-				    //return type of the event
-				    evt.type
-        });
-      ]]></codeSamples>
+            Function takes arguments evt and ui.
+			Use ui.owner to get a reference the igSplitButton.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igSplitButton({
+                collapsing: function (evt, ui) {...}
+            });
+            //Delegate
+            $(document).delegate(".selector", "igsplitcollapsing", function (evt, ui) {
+                // return reference to the igSplitButton
+                ui.owner
+                // return type of the event
+                evt.type
+            });
+             ]]></codeSamples>
     </event>
     <event name="expanded" cancel="false" inherited="true">
-      <description>Event fired after the button is expanded.</description>
-      <codeSamples><![CDATA[ 
-          //Initialize
-          $(".selector").igColorPickerSplitButton({
-              expanded: function (evt, ui) {...}
-          });
+      <description>Event fired after the button is expanded.
             
-          //Delegate
-          $(document).delegate(".selector", "igcolorpickersplitbuttonclick", function (evt, ui) {
-              //return reference to igColorPickerSplitButton object
-              ui.owner
-				      //return type of the event
-				      evt.type
-          });
-      ]]></codeSamples>
+            Function takes arguments evt and ui.
+			Use ui.owner to get a reference the igSplitButton.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igSplitButton({
+                expanded: function (evt, ui) {...}
+            });
+            //Delegate
+            $(document).delegate(".selector", "igsplitexpanded", function (evt, ui) {
+                // return reference to the igSplitButton
+                ui.owner
+                // return type of the event
+                evt.type
+            });
+             ]]></codeSamples>
     </event>
     <event name="expanding" cancel="true" inherited="true">
-      <description>Event fired before a button item is expanded.</description>
-      <codeSamples><![CDATA[ 
-          //Initialize
-          $(".selector").igColorPickerSplitButton({
-              expanding: function (evt, ui) {...}
-          });
+      <description>Event fired before a button item is expanded.
             
-          //Delegate
-          $(document).delegate(".selector", "igcolorpickersplitbuttonclick", function (evt, ui) {
-              //return reference to igColorPickerSplitButton object
-              ui.owner
-	            //return type of the event
-	            evt.type
-          });
-      ]]></codeSamples>
+            Function takes arguments evt and ui.
+			Use ui.owner to get a reference the igSplitButton.</description>
+      <codeSamples><![CDATA[ 
+            //Initialize
+            $(".selector").igSplitButton({
+                expanding: function (evt, ui) {...}
+            });
+            //Delegate
+            $(document).delegate(".selector", "igsplitexpanding", function (evt, ui) {
+                // return reference to the igSplitButton
+                ui.owner
+                // return type of the event
+                evt.type
+            });
+             ]]></codeSamples>
     </event>
   </events>
   <classes>
-    <class name="active" value="ui-state-active">
-    </class>
-    <class name="arrow" value="ui-splitbutton-arrow">
-    </class>
-    <class name="conrnersLeft" value="ui-corner-left">
-    </class>
-    <class name="conrnersRight" value="ui-corner-right">
-    </class>
+    <class name="active" value="ui-state-active">The widget base element active css.</class>
+    <class name="arrow" value="ui-splitbutton-arrow">The widget arrow css.</class>
+    <class name="conrnersLeft" value="ui-corner-left">The widget left div element css.</class>
+    <class name="conrnersRight" value="ui-corner-right">The widget right div element css.</class>
     <class name="container" value="ui-splitbutton ui-widget ui-state-default">The widget base class css.</class>
-    <class name="focus" value="ui-state-focus">
-    </class>
-    <class name="hover" value="ui-splitbutton-hover">
-    </class>
+    <class name="focus" value="ui-state-focus">The widget base element focus css.</class>
+    <class name="hover" value="ui-splitbutton-hover">The widget base element hover css.</class>
   </classes>
   <methods>
     <method name="collapse">
       <description>Collapse the widget.</description>
       <codeSamples><![CDATA[ 
-      Moved to GitHub
-      ]]></codeSamples>
+            $(".selector").igColorPickerSplitButton("collapse");
+             ]]></codeSamples>
       <param name="e" type="object" optional="false">
       </param>
+      <returns returnType="object">Returns reference to the igColorPickerSplitButton.</returns>
     </method>
     <method name="destroy">
       <description>Destroys the widget.</description>
-      <codeSamples><![CDATA[
-		  Moved to GitHub
-	  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+            $(".selector").igColorPickerSplitButton("destroy");
+             ]]></codeSamples>
+      <returns returnType="object">Returns reference to the element the widget was initialized on.</returns>
     </method>
     <method name="expand">
       <description>Expands the widget.</description>
       <codeSamples><![CDATA[ 
-      Moved to GitHub
-      ]]></codeSamples>
+            $(".selector").igColorPickerSplitButton("expand");
+             ]]></codeSamples>
       <param name="e" type="object" optional="false">
       </param>
+      <returns returnType="object">Returns reference to the igColorPickerSplitButton.</returns>
     </method>
     <method name="setColor">
       <description>Sets the color of the split button.</description>
-      <codeSamples><![CDATA[
-		  Moved to GitHub
-	  ]]></codeSamples>
-      <param name="color" type="object" optional="false">The color value to be set.</param>
+      <codeSamples><![CDATA[ 
+            $(".selector").igColorPickerSplitButton("setColor", "#f12cf0);
+             ]]></codeSamples>
+      <param name="color" type="string" optional="false">The color value to be set.</param>
+      <returns returnType="object">Returns reference to the igColorPickerSplitButton.</returns>
     </method>
     <method name="switchToButton" inherited="true">
-      <description>Switch to given button.</description>
+      <description>Switch to given igToolbar button.</description>
       <codeSamples><![CDATA[ 
-      	$(".selector").igColorPickerSplitButton("switchToButton", jQueryObjButton);
-      ]]></codeSamples>
-      <param name="button" type="object" optional="false">. The button to which we are going to switch.</param>
+                $(".selector").igSplitButton("switchToButton", $element);
+                 ]]></codeSamples>
+      <param name="button" type="object" optional="false">. The button jQuery element.</param>
     </method>
     <method name="toggle" inherited="true">
       <description>Toggle widget state between collapsed and expanded.</description>
-      <codeSamples><![CDATA[  ]]></codeSamples>
-      <param name="e" type="object" optional="false">
-      </param>
+      <codeSamples><![CDATA[ 
+            $(".selector").igSplitButton( "toggle", e:object );
+             ]]></codeSamples>
+      <param name="e" type="object" optional="false">The igSplitButton to be expanded/collapsed.</param>
+      <returns returnType="object">Returns reference to the curent igSplitButton.</returns>
     </method>
     <method name="widget" inherited="true">
       <description>

@@ -1895,7 +1895,15 @@
   </options>
   <events>
     <event name="cellClick" cancel="false">
-      <description>Event fired when a cell is clicked.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.cellElement to get reference to cell DOM element.<![CDATA[<br/>]]>			Use ui.rowIndex to get row index.<![CDATA[<br/>]]>			Use ui.rowKey to get the row key.<![CDATA[<br/>]]>			Use ui.colIndex to get column index of the DOM element.<![CDATA[<br/>]]>			Use ui.colKey to get the column key.<![CDATA[<br/>]]>			Use ui.owner to get reference to the grid.</description>
+      <description>Event fired when a cell is clicked.
+			
+			Function takes arguments evt and ui.
+			Use ui.cellElement to get reference to cell DOM element.
+			Use ui.rowIndex to get row index.
+			Use ui.rowKey to get the row key.
+			Use ui.colIndex to get column index of the DOM element.
+			Use ui.colKey to get the column key.
+			Use ui.owner to get reference to the grid.</description>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "iggridcellclick", function (evt, ui) {
@@ -1920,7 +1928,16 @@
 			 ]]></codeSamples>
     </event>
     <event name="cellRightClick" cancel="false">
-      <description>Event fired when a cell is right clicked.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.cellElement to get reference to cell DOM element.<![CDATA[<br/>]]>			Use ui.rowIndex to get row index.<![CDATA[<br/>]]>			Use ui.rowKey to get the row key.<![CDATA[<br/>]]>			Use ui.colIndex to get column index of the DOM element.<![CDATA[<br/>]]>			Use ui.colKey to get the column key.<![CDATA[<br/>]]>			Use ui.row to get reference to row DOM element.<![CDATA[<br/>]]>			Use ui.owner to get reference to the grid.</description>
+      <description>Event fired when a cell is right clicked.
+			
+			Function takes arguments evt and ui.
+			Use ui.cellElement to get reference to cell DOM element.
+			Use ui.rowIndex to get row index.
+			Use ui.rowKey to get the row key.
+			Use ui.colIndex to get column index of the DOM element.
+			Use ui.colKey to get the column key.
+			Use ui.row to get reference to row DOM element.
+			Use ui.owner to get reference to the grid.</description>
       <codeSamples><![CDATA[ 
 				$(document).delegate(".selector", "iggridcellrightclick", function (evt, ui) {
 				//return cell html element in the DOM
@@ -1944,7 +1961,10 @@
 			 ]]></codeSamples>
     </event>
     <event name="columnsCollectionModified" cancel="false">
-      <description>Event fired after the columns colection has been modified(e.g. a column is hidden)<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the grid.</description>
+      <description>Event fired after the columns colection has been modified(e.g. a column is hidden)
+			
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to the grid.</description>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "iggridcolumnscollectionmodified", function (evt, ui) {
@@ -1959,7 +1979,9 @@
 			 ]]></codeSamples>
     </event>
     <event name="created" cancel="false">
-      <description>Fired when the grid is created and the initial structure is rendered (this doesn't necessarily imply the data will be there if the data source is remote)<![CDATA[<br/>]]><![CDATA[<br/>]]>				use ui.owner to get a reference to the grid.</description>
+      <description>Fired when the grid is created and the initial structure is rendered (this doesn't necessarily imply the data will be there if the data source is remote)
+			
+				use ui.owner to get a reference to the grid.</description>
       <codeSamples><![CDATA[ 
 				//Delegate before the igGrid initialization code
 				$(document).delegate(".selector", "igcontrolcreated", function (evt, ui) {
@@ -1969,7 +1991,12 @@
 			 ]]></codeSamples>
     </event>
     <event name="dataBinding" cancel="true">
-      <description>Event fired before data binding takes place.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Return false in order to cancel data binding.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the grid.<![CDATA[<br/>]]>			Use ui.dataSource to get reference to the igDataSource object.</description>
+      <description>Event fired before data binding takes place.
+			
+			Return false in order to cancel data binding.
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to the grid.
+			Use ui.dataSource to get reference to the igDataSource object.</description>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "iggriddatabinding", function (evt, ui) {
@@ -1984,7 +2011,11 @@
 			 ]]></codeSamples>
     </event>
     <event name="dataBound" cancel="false">
-      <description>Event fired after data binding is complete.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the grid.<![CDATA[<br/>]]>			Use ui.dataSource to get reference to the igDataSource object.</description>
+      <description>Event fired after data binding is complete.
+			
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to the grid.
+			Use ui.dataSource to get reference to the igDataSource object.</description>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "iggriddatabound", function (evt, ui) {
@@ -1999,7 +2030,10 @@
 			 ]]></codeSamples>
     </event>
     <event name="dataRendered" cancel="false">
-      <description>Event fired after all of the data records in the grid table body have been rendered.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the grid.</description>
+      <description>Event fired after all of the data records in the grid table body have been rendered.
+			
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to the grid.</description>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "iggriddatarendered", function (evt, ui) {
@@ -2014,7 +2048,11 @@
 			 ]]></codeSamples>
     </event>
     <event name="dataRendering" cancel="true">
-      <description>Event fired before the TBODY holding the data records starts its rendering.<![CDATA[<br/>]]>			Return false in order to cancel data records rendering.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the grid.</description>
+      <description>Event fired before the TBODY holding the data records starts its rendering.
+			Return false in order to cancel data records rendering.
+			
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to the grid.</description>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "iggriddatarendering", function (evt, ui) {
@@ -2031,7 +2069,9 @@
 			 ]]></codeSamples>
     </event>
     <event name="destroyed" cancel="false">
-      <description>Fired when the grid is destroyed<![CDATA[<br/>]]><![CDATA[<br/>]]>				use ui.owner to get a reference to the grid.</description>
+      <description>Fired when the grid is destroyed
+			
+				use ui.owner to get a reference to the grid.</description>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igcontroldestroyed", function (evt, ui) {
@@ -2041,7 +2081,11 @@
 			 ]]></codeSamples>
     </event>
     <event name="footerRendered" cancel="false">
-      <description>Event fired after the footer has been rendered.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the grid.<![CDATA[<br/>]]>			Use ui.table to get reference to footers table DOM element.</description>
+      <description>Event fired after the footer has been rendered.
+			
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to the grid.
+			Use ui.table to get reference to footers table DOM element.</description>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igGrid({
@@ -2055,7 +2099,11 @@
 			 ]]></codeSamples>
     </event>
     <event name="footerRendering" cancel="true">
-      <description>Event fired before the footer starts its rendering.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Return false in order to cancel footer rendering.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the grid.</description>
+      <description>Event fired before the footer starts its rendering.
+			
+			Return false in order to cancel footer rendering.
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to the grid.</description>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igGrid({
@@ -2067,7 +2115,12 @@
 			 ]]></codeSamples>
     </event>
     <event name="headerCellRendered" cancel="false">
-      <description>Event fired after every TH in the grid header has been rendered.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the grid.<![CDATA[<br/>]]>			Use ui.columnKey to get column key.<![CDATA[<br/>]]>			Use ui.th to get reference to header cell DOM element.</description>
+      <description>Event fired after every TH in the grid header has been rendered.
+			
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to the grid.
+			Use ui.columnKey to get column key.
+			Use ui.th to get reference to header cell DOM element.</description>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igGrid({
@@ -2083,7 +2136,11 @@
 			 ]]></codeSamples>
     </event>
     <event name="headerRendered" cancel="false">
-      <description>Event fired after the header has been rendered.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the grid.<![CDATA[<br/>]]>			Use ui.table to get reference to headers table DOM element.</description>
+      <description>Event fired after the header has been rendered.
+			
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to the grid.
+			Use ui.table to get reference to headers table DOM element.</description>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igGrid({
@@ -2097,7 +2154,11 @@
 			 ]]></codeSamples>
     </event>
     <event name="headerRendering" cancel="true">
-      <description>Event fired before the header starts its rendering.<![CDATA[<br/>]]>			Return false in order to cancel header rendering.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the grid.</description>
+      <description>Event fired before the header starts its rendering.
+			Return false in order to cancel header rendering.
+			
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to the grid.</description>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igGrid({
@@ -2109,7 +2170,14 @@
 			 ]]></codeSamples>
     </event>
     <event name="rendered" cancel="false">
-      <description>Event fired after the whole grid widget has been rendered (including headers, footers, etc.).<![CDATA[<br/>]]>			This event is fired only when the grid is being initialized.<![CDATA[<br/>]]>			It will not be fired if the grid is rebound to its data<![CDATA[<br/>]]>			(for example, when calling the dataBind() API method<![CDATA[<br/>]]>			or when changing the page size (when paging is enabled)).<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the grid.</description>
+      <description>Event fired after the whole grid widget has been rendered (including headers, footers, etc.).
+			This event is fired only when the grid is being initialized.
+			It will not be fired if the grid is rebound to its data
+			(for example, when calling the dataBind() API method
+			or when changing the page size (when paging is enabled)).
+			
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to the grid.</description>
       <codeSamples><![CDATA[ 
 				//Initialize
 				$(".selector").igGrid({
@@ -2121,7 +2189,15 @@
 			 ]]></codeSamples>
     </event>
     <event name="rendering" cancel="true">
-      <description>Event fired before the grid starts rendering (all contents).<![CDATA[<br/>]]>			This event is fired only when the grid is being initialized.<![CDATA[<br/>]]>			It will not be fired if the grid is rebound to its data<![CDATA[<br/>]]>			(for example, when calling the dataBind() API method<![CDATA[<br/>]]>			or when changing the page size (when paging is enabled)).<![CDATA[<br/>]]><![CDATA[<br/>]]>			Return false in order to cancel grid rendering.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the grid.</description>
+      <description>Event fired before the grid starts rendering (all contents).
+			This event is fired only when the grid is being initialized.
+			It will not be fired if the grid is rebound to its data
+			(for example, when calling the dataBind() API method
+			or when changing the page size (when paging is enabled)).
+			Return false in order to cancel grid rendering.
+			
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to the grid.</description>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "iggridrendering", function (evt, ui) {
@@ -2136,7 +2212,12 @@
 			 ]]></codeSamples>
     </event>
     <event name="requestError" cancel="false">
-      <description>Event fired if there is an error in the request, when the grid is doing a remote operation,<![CDATA[<br/>]]>				such as data binding, paging, sorting, etc.<![CDATA[<br/>]]><![CDATA[<br/>]]>				use ui.owner to get a reference to the grid<![CDATA[<br/>]]>				use ui.message to get the processed error message sent by the server<![CDATA[<br/>]]>				use ui.response to get reference to the whole response object.</description>
+      <description>Event fired if there is an error in the request, when the grid is doing a remote operation,
+				such as data binding, paging, sorting, etc.
+				
+				use ui.owner to get a reference to the grid
+				use ui.message to get the processed error message sent by the server
+				use ui.response to get reference to the whole response object.</description>
       <codeSamples><![CDATA[ 
 					//Delegate
 					$(document).delegate(".selector", 'iggridrequesterror', function (evt, ui) {
@@ -2153,7 +2234,11 @@
 				 ]]></codeSamples>
     </event>
     <event name="rowsRendered" cancel="false">
-      <description>Event fired after data rows are rendered.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the grid.<![CDATA[<br/>]]>			Use ui.tbody to get reference to grid's table body.</description>
+      <description>Event fired after data rows are rendered.
+			
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to the grid.
+			Use ui.tbody to get reference to grid's table body.</description>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "iggridrowsrendered", function (evt, ui) {
@@ -2170,7 +2255,12 @@
 			 ]]></codeSamples>
     </event>
     <event name="rowsRendering" cancel="true">
-      <description>Event fired before actual data rows (TRs) are rendered.<![CDATA[<br/>]]>			Return false in order to cancel rows rendering.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the grid.<![CDATA[<br/>]]>			Use ui.tbody to get reference to grid's table body.</description>
+      <description>Event fired before actual data rows (TRs) are rendered.
+			Return false in order to cancel rows rendering.
+			
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to the grid.
+			Use ui.tbody to get reference to grid's table body.</description>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "iggridrowsrendering", function (evt, ui) {
@@ -2187,7 +2277,12 @@
 			 ]]></codeSamples>
     </event>
     <event name="schemaGenerated" cancel="false">
-      <description>Event fired after $.ig.DataSource schema has been generated, in case it needs to be modified.<![CDATA[<br/>]]><![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to the grid.<![CDATA[<br/>]]>			Use ui.schema to get reference to data source schema.<![CDATA[<br/>]]>			Use ui.dataSource to get reference to data source.</description>
+      <description>Event fired after $.ig.DataSource schema has been generated, in case it needs to be modified.
+			
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to the grid.
+			Use ui.schema to get reference to data source schema.
+			Use ui.dataSource to get reference to data source.</description>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "iggridschemagenerated", function (evt, ui) {
@@ -2374,7 +2469,7 @@
       <codeSamples><![CDATA[ 
 					var record = $(".selector").igGrid("findRecordByKey", "AR-5381");
 				 ]]></codeSamples>
-      <param name="key" type="string" optional="false">				Primary key of the record.</param>
+      <param name="key" type="object" optional="false">				Primary key of the record.</param>
       <returns returnType="object">				a JavaScript object specifying the found record, or null if no record is found.</returns>
     </method>
     <method name="fixedBodyContainer">

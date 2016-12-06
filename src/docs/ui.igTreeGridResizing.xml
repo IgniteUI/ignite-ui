@@ -272,7 +272,14 @@
   </options>
   <events>
     <event name="columnResized" cancel="false" inherited="true">
-      <description>Event fired after the resizing has been executed and results are rendered<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridResizing widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnIndex to get the resized column index.<![CDATA[<br/>]]>			Use ui.columnKey to get the resized column key.<![CDATA[<br/>]]>			Use ui.originalWidth to get the original column width.<![CDATA[<br/>]]>			Use ui.newWidth to get the final column width after resizing.</description>
+      <description>Event fired after the resizing has been executed and results are rendered
+			The handler function takes arguments evt and ui.
+			Use ui.owner to get the reference to the GridResizing widget.
+			Use ui.owner.grid to get the reference to the grid widget.
+			Use ui.columnIndex to get the resized column index.
+			Use ui.columnKey to get the resized column key.
+			Use ui.originalWidth to get the original column width.
+			Use ui.newWidth to get the final column width after resizing.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridresizingcolumnresized", function (evt, ui) {
@@ -308,7 +315,13 @@
 			 ]]></codeSamples>
     </event>
     <event name="columnResizing" cancel="true" inherited="true">
-      <description>Event fired before a resizing operation is executed.<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridResizing widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnIndex to get the resized column index.<![CDATA[<br/>]]>			Use ui.columnKey to get the resized column key.<![CDATA[<br/>]]>			Use ui.desiredWidth to get the desired width(before min/max coercion) for the resized column.</description>
+      <description>Event fired before a resizing operation is executed.
+			The handler function takes arguments evt and ui.
+			Use ui.owner to get the reference to the GridResizing widget.
+			Use ui.owner.grid to get the reference to the grid widget.
+			Use ui.columnIndex to get the resized column index.
+			Use ui.columnKey to get the resized column key.
+			Use ui.desiredWidth to get the desired width(before min/max coercion) for the resized column.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridresizingcolumnresizing", function (evt, ui) {
@@ -341,7 +354,13 @@
 			 ]]></codeSamples>
     </event>
     <event name="columnResizingRefused" cancel="false" inherited="true">
-      <description>Event fired(only when columnFixing is enabled) when trying to resize column in fixed area so total width of unfixed area to be less than minimalVisibleAreaWidth(option defined in columnFixing)<![CDATA[<br/>]]>			The handler function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get the reference to the GridResizing widget.<![CDATA[<br/>]]>			Use ui.owner.grid to get the reference to the grid widget.<![CDATA[<br/>]]>			Use ui.columnIndex to get the resized column index.<![CDATA[<br/>]]>			Use ui.columnKey to get the resized column key.<![CDATA[<br/>]]>			Use ui.desiredWidth to get the desired width(before min/max coercion) for the resized column.</description>
+      <description>Event fired(only when columnFixing is enabled) when trying to resize column in fixed area so total width of unfixed area to be less than minimalVisibleAreaWidth(option defined in columnFixing)
+			The handler function takes arguments evt and ui.
+			Use ui.owner to get the reference to the GridResizing widget.
+			Use ui.owner.grid to get the reference to the grid widget.
+			Use ui.columnIndex to get the resized column index.
+			Use ui.columnKey to get the resized column key.
+			Use ui.desiredWidth to get the desired width(before min/max coercion) for the resized column.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridresizingcolumnresizingrefused", function (evt, ui) {

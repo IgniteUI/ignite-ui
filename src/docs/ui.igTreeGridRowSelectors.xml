@@ -403,7 +403,16 @@
   </options>
   <events>
     <event name="checkBoxStateChanged" cancel="false" inherited="true">
-      <description>Event fired after a row selector checkbox had changed state.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.row to get reference to the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.rowIndex to get the index of the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.rowKey to get the key of the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.rowSelector to get reference to the row selector cell.<![CDATA[<br/>]]>			Use ui.owner to get reference to igRowSelectors.<![CDATA[<br/>]]>			Use ui.grid to get reference to the grid the RowSelectors are initialized for.<![CDATA[<br/>]]>			Use ui.state to get the state of the checkbox ("on","off").<![CDATA[<br/>]]>			Use ui.isHeader to check if the header check box is the one being clicked. In this case no row related args are passed.</description>
+      <description>Event fired after a row selector checkbox had changed state.
+			Function takes arguments evt and ui.
+			Use ui.row to get reference to the row the clicked row selector resides in.
+			Use ui.rowIndex to get the index of the row the clicked row selector resides in.
+			Use ui.rowKey to get the key of the row the clicked row selector resides in.
+			Use ui.rowSelector to get reference to the row selector cell.
+			Use ui.owner to get reference to igRowSelectors.
+			Use ui.grid to get reference to the grid the RowSelectors are initialized for.
+			Use ui.state to get the state of the checkbox ("on","off").
+			Use ui.isHeader to check if the header check box is the one being clicked. In this case no row related args are passed.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridrowselectorscheckboxstatechanged", function (evt, ui) {
@@ -445,7 +454,17 @@
 			 ]]></codeSamples>
     </event>
     <event name="checkBoxStateChanging" cancel="true" inherited="true">
-      <description>Event fired when a row selector checkbox is changing.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.row to get reference to the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.rowIndex to get the index of the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.rowKey to get the key of the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.rowSelector to get reference to the row selector cell.<![CDATA[<br/>]]>			Use ui.owner to get reference to igRowSelectors.<![CDATA[<br/>]]>			Use ui.grid to get reference to the grid the RowSelectors are initialized for.<![CDATA[<br/>]]>			Use ui.currentState to get the current state of the checkbox ("on","off").<![CDATA[<br/>]]>			Use ui.newState to get the new state of the checkbox ("on","off").<![CDATA[<br/>]]>			Use ui.isHeader to check if the header check box is the one being clicked. In this case no row related args are passed.</description>
+      <description>Event fired when a row selector checkbox is changing.
+			Function takes arguments evt and ui.
+			Use ui.row to get reference to the row the clicked row selector resides in.
+			Use ui.rowIndex to get the index of the row the clicked row selector resides in.
+			Use ui.rowKey to get the key of the row the clicked row selector resides in.
+			Use ui.rowSelector to get reference to the row selector cell.
+			Use ui.owner to get reference to igRowSelectors.
+			Use ui.grid to get reference to the grid the RowSelectors are initialized for.
+			Use ui.currentState to get the current state of the checkbox ("on","off").
+			Use ui.newState to get the new state of the checkbox ("on","off").
+			Use ui.isHeader to check if the header check box is the one being clicked. In this case no row related args are passed.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridrowselectorscheckboxstatechanging", function (evt, ui) {
@@ -490,7 +509,15 @@
 			 ]]></codeSamples>
     </event>
     <event name="rowSelectorClicked" cancel="false" inherited="true">
-      <description>Event fired after a row selector is clicked.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.row to get reference to the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.fixedRow to get reference to the fixed row the clicked row selector resides in(if there are fixed columns).<![CDATA[<br/>]]>			Use ui.rowIndex to get the index of the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.rowKey to get the key of the row the clicked row selector resides in.<![CDATA[<br/>]]>			Use ui.rowSelector to get reference to the row selector cell.<![CDATA[<br/>]]>			Use ui.owner to get reference to RowSelectors.<![CDATA[<br/>]]>			Use ui.grid to get reference to the grid the RowSelectors are initialized for.</description>
+      <description>Event fired after a row selector is clicked.
+			Function takes arguments evt and ui.
+			Use ui.row to get reference to the row the clicked row selector resides in.
+			Use ui.fixedRow to get reference to the fixed row the clicked row selector resides in(if there are fixed columns).
+			Use ui.rowIndex to get the index of the row the clicked row selector resides in.
+			Use ui.rowKey to get the key of the row the clicked row selector resides in.
+			Use ui.rowSelector to get reference to the row selector cell.
+			Use ui.owner to get reference to RowSelectors.
+			Use ui.grid to get reference to the grid the RowSelectors are initialized for.</description>
       <codeSamples><![CDATA[ 
 				//Bind after initialization
 				$(document).delegate(".selector", "igtreegridrowselectorsrowselectorclicked", function (evt, ui) {

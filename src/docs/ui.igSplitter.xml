@@ -65,12 +65,16 @@
   </dependencies>
   <options>
     <option name="dragDelta" type="number" defValue="3">
-      <description>Specifies drag delta of the split bar. In order to start dragging move, the mouse has to be moved specific distance from original position.</description>
-      <codeSamples><![CDATA[  
-            $("#splitter").igSplitter({
-                dragDelta: 0
-            });
-      ]]></codeSamples>
+      <description>Specifies drag delta of the split bar. In order to start dragging "move", the mouse has to be moved specific distance from its original position.</description>
+      <codeSamples><![CDATA[ 
+                    // Initialize
+                    $('.selector').igSplitter({
+                        dragDelta: 6
+                    });
+
+                    // Get
+                    var delta = $('.selector').igSplitter("option", "dragDelta");
+                 ]]></codeSamples>
     </option>
     <option name="height" type="enumeration" defValue="null">
       <choices>
@@ -85,10 +89,16 @@
         </choice>
       </choices>
       <description>Gets/Sets the height of the container.</description>
-      <codeSamples>
-        <![CDATA[  
-            Moved to GitHub
-      ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+                    // Initialize
+                    $('.selector').igSplitter({
+                        height: "400px"
+                    });
+                    // Get
+                    var height = $('.selector').igSplitter("option", "height");
+                    // Set
+                    $('.selector').igSplitter("option", "height", "400px");
+                 ]]></codeSamples>
     </option>
     <option name="orientation" type="enumeration" defValue="vertical">
       <choices>
@@ -102,53 +112,129 @@
         </choice>
       </choices>
       <description>Specifies the orientation of the splitter.</description>
-      <codeSamples>
-        <![CDATA[  
-            Moved to GitHub
-      ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+                    // Initialize
+                    $('.selector').igSplitter({
+                        orientation: "horizontal"
+                    });
+                    // Get
+                    var height = $('.selector').igSplitter("option", "orientation");
+                    // Set
+                    $('.selector').igSplitter("option", "orientation", "horizontal");
+                 ]]></codeSamples>
     </option>
     <option name="panels" type="array" elementType="object" defValue="[]">
       <description>Array of objects options that specify the panels settings. The panels are no more than two. Settings are specified via enumeration.</description>
-      <codeSamples>
-        <![CDATA[  
+      <codeSamples><![CDATA[  
             Moved to GitHub
       ]]></codeSamples>
       <children>
         <option name="collapsed" type="bool" defValue="false">
-          <description>Gets sets whether the panel is initially collapsed.</description>
-          <codeSamples><![CDATA[ Moved to GitHub ]]></codeSamples>
+          <description>Gets/Sets whether the panel is initially collapsed.</description>
+          <codeSamples><![CDATA[ 
+                            // Initialize
+                            $('.selector').igSplitter({
+                                panels: [{
+                                    collapsed: true
+                                }]
+                            });
+
+                            // Get
+                            var panels = $(".selector").igSplitter("option", "panels");
+                            panels[0].collapsed;
+                         ]]></codeSamples>
         </option>
         <option name="collapsible" type="bool" defValue="false">
-          <description>Gets sets whether the panel can be collapsed.</description>
-          <codeSamples><![CDATA[ Moved to GitHub ]]></codeSamples>
+          <description>Gets/Sets whether the panel can be collapsed.</description>
+          <codeSamples><![CDATA[ 
+                            // Initialize
+                            $('.selector').igSplitter({
+                                panels: [{
+                                    collapsible: true
+                                }]
+                            });
+
+                            // Get
+                            var panels = $(".selector").igSplitter("option", "panels");
+                            panels[0].collapsible;
+                         ]]></codeSamples>
         </option>
         <option name="max" type="enumeration" defValue="null">
           <choices>
           </choices>
-          <description>Gets sets the maximum size that the panel can have.</description>
-          <codeSamples><![CDATA[ Moved to GitHub ]]></codeSamples>
+          <description>Gets/Sets the maximum size that the panel can have.</description>
+          <codeSamples><![CDATA[ 
+                            // Initialize
+                            $('.selector').igSplitter({
+                                panels: [{
+                                    max: "600px"
+                                }]
+                            });
+                            // Get
+                            var panels = $(".selector").igSplitter("option", "panels");
+                            panels[0].max;
+                         ]]></codeSamples>
         </option>
         <option name="min" type="enumeration" defValue="null">
           <choices>
           </choices>
-          <description>Gets sets the minimum size that the panel can have.</description>
-          <codeSamples><![CDATA[ Moved to GitHub ]]></codeSamples>
+          <description>Gets/Sets the minimum size that the panel can have.</description>
+          <codeSamples><![CDATA[ 
+                            // Initialize
+                            $('.selector').igSplitter({
+                                panels: [{
+                                    min: "200px"
+                                }]
+                            });
+                            // Get
+                            var panels = $(".selector").igSplitter("option", "panels");
+                            panels[0].min;
+                         ]]></codeSamples>
         </option>
         <option name="resizable" type="bool" defValue="false">
-          <description>Gets sets whether the panel can be resized.</description>
-          <codeSamples><![CDATA[ Moved to GitHub ]]></codeSamples>
+          <description>Gets/Sets whether the panel can be resized.</description>
+          <codeSamples><![CDATA[ 
+                            // Initialize
+                            $('.selector').igSplitter({
+                                panels: [{
+                                    resizable: true
+                                }]
+                            });
+
+                            // Get
+                            var panels = $(".selector").igSplitter("option", "panels");
+                            panels[0].resizable;
+                         ]]></codeSamples>
         </option>
         <option name="size" type="enumeration" defValue="null">
           <choices>
           </choices>
-          <description>Gets sets the size of the panel.</description>
-          <codeSamples><![CDATA[ Moved to GitHub ]]></codeSamples>
+          <description>Gets/Sets the size of the panel.</description>
+          <codeSamples><![CDATA[ 
+                            // Initialize
+                            $('.selector').igSplitter({
+                                panels: [{
+                                    size: "300px"
+                                }]
+                            });
+                            // Get
+                            var panels = $(".selector").igSplitter("option", "panels");
+                            panels[0].size;
+                         ]]></codeSamples>
         </option>
       </children>
     </option>
     <option name="resizeOtherSplitters" type="bool" defValue="true">
       <description>Specifies whether the other splitters on the page will be resized as this splitter resizes.</description>
-      <codeSamples><![CDATA[ Moved to GitHub ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+                    // Initialize
+                    $('.selector').igSplitter({
+                        resizeOtherSplitters: false
+                    });
+
+                    // Get
+                    var resizeSplitters = $('.selector').igSplitter("option", "resizeOtherSplitters");
+                 ]]></codeSamples>
     </option>
     <option name="width" type="enumeration" defValue="null">
       <choices>
@@ -163,61 +249,150 @@
         </choice>
       </choices>
       <description>Gets/Sets the width of the container.</description>
-      <codeSamples>
-        <![CDATA[  
-            Moved to GitHub
-      ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+                    // Initialize
+                    $('.selector').igSplitter({
+                        width: "500px"
+                    });
+                    // Get
+                    var width = $('.selector').igSplitter("option", "width");
+                    // Set
+                    $('.selector').igSplitter("option", "width", "500px");
+                 ]]></codeSamples>
     </option>
   </options>
   <events>
     <event name="collapsed" cancel="false">
-      <description>Fired after collapsing is performed<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the splitter instance.<![CDATA[<br/>]]>				Use ui.index to get an index of collased panel.</description>
-      <codeSamples>
-        <![CDATA[  
-        Moved to GitHub
-      ]]></codeSamples>
+      <description>Fired after collapsing is performed
+                
+                Function takes arguments evt and ui.
+                Use ui.owner to get a reference to the splitter instance.
+                Use ui.index to get an index of collapsed panel.</description>
+      <codeSamples><![CDATA[ 
+                    // Bind
+                    $(document).delegate(".selector", "igsplittercollapsed", function (evt, ui) {
+                        // reference to igSplitter
+                        ui.owner;
+                        // index of the collapsed panel
+                        ui.index;
+                    });
+
+                    // Initialize
+                    $(".selector").igSplitter({
+                        collapsed: function(evt, ui) {...}
+                    });
+                 ]]></codeSamples>
     </event>
     <event name="expanded" cancel="false">
-      <description>Fired after expanding is performed<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the splitter instance.<![CDATA[<br/>]]>				Use ui.index to get an index of expanded panel.</description>
-      <codeSamples>
-        <![CDATA[  
-        Moved to GitHub
-      ]]></codeSamples>
+      <description>Fired after expanding is performed
+                
+                Function takes arguments evt and ui.
+                Use ui.owner to get a reference to the splitter instance.
+                Use ui.index to get an index of expanded panel.</description>
+      <codeSamples><![CDATA[ 
+                    // Bind
+                    $(document).delegate(".selector", "igsplitterexpanded", function (evt, ui) {
+                        // reference to igSplitter
+                        ui.owner;
+                        // index of the expanded panel
+                        ui.index;
+                    });
+
+                    // Initialize
+                    $(".selector").igSplitter({
+                        expanded: function(evt, ui) {...}
+                    });
+                 ]]></codeSamples>
     </event>
     <event name="layoutRefreshed" cancel="false">
-      <description>Fired after the panels are refreshed because of browser"s resizing.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the splitter instance.</description>
-      <codeSamples>
-        <![CDATA[
-        Moved to GitHub
-      ]]></codeSamples>
+      <description>Fired after the panels are refreshed because of browser"s resizing.
+                
+                Function takes arguments evt and ui.
+                Use ui.owner to get a reference to the splitter instance.</description>
+      <codeSamples><![CDATA[ 
+                    // Bind
+                    $(document).delegate(".selector", "igsplitterlayoutrefreshed", function (evt, ui) {
+                        // reference to igSplitter
+                        ui.owner;
+                    });
+
+                    // Initialize
+                    $(".selector").igSplitter({
+                        layoutRefreshed: function(evt, ui) {...}
+                    });
+                 ]]></codeSamples>
     </event>
     <event name="layoutRefreshing" cancel="true">
-      <description>Fired before the panels are going to go refreshed because of browser"s resizing.<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the splitter instance.</description>
-      <codeSamples>
-        <![CDATA[
-        Moved to GitHub
-      ]]></codeSamples>
+      <description>Fired before the panels are going to go refreshed because of browser"s resizing.
+                
+                Function takes arguments evt and ui.
+                Use ui.owner to get a reference to the splitter instance.</description>
+      <codeSamples><![CDATA[ 
+                    // Bind
+                    $(document).delegate(".selector", "igsplitterlayoutrefreshing", function (evt, ui) {
+                        // reference to igSplitter
+                        ui.owner;
+                    });
+
+                    // Initialize
+                    $(".selector").igSplitter({
+                        layoutRefreshing: function(evt, ui) {...}
+                    });
+                 ]]></codeSamples>
     </event>
     <event name="resizeEnded" cancel="false">
-      <description>Fired after split bar move is performed<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the splitter instance.</description>
-      <codeSamples>
-        <![CDATA[  
-        Moved to GitHub
-      ]]></codeSamples>
+      <description>Fired after split bar move is performed
+                
+                Function takes arguments evt and ui.
+                Use ui.owner to get a reference to the splitter instance.</description>
+      <codeSamples><![CDATA[ 
+                    // Bind
+                    $(document).delegate(".selector", "igsplitterresizeended", function (evt, ui) {
+                        // reference to igSplitter
+                        ui.owner;
+                    });
+
+                    // Initialize
+                    $(".selector").igSplitter({
+                        resizeEnded: function(evt, ui) {...}
+                    });
+                 ]]></codeSamples>
     </event>
     <event name="resizeStarted" cancel="false">
-      <description>Fired before split bar move is performed<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the splitter instance.</description>
-      <codeSamples>
-        <![CDATA[  
-        Moved to GitHub
-      ]]></codeSamples>
+      <description>Fired before split bar move is performed
+                
+                Function takes arguments evt and ui.
+                Use ui.owner to get a reference to the splitter instance.</description>
+      <codeSamples><![CDATA[ 
+                    // Bind
+                    $(document).delegate(".selector", "igsplitterresizestarted", function (evt, ui) {
+                        // reference to igSplitter
+                        ui.owner;
+                    });
+
+                    // Initialize
+                    $(".selector").igSplitter({
+                        resizeStarted: function(evt, ui) {...}
+                    });
+                 ]]></codeSamples>
     </event>
     <event name="resizing" cancel="true">
-      <description>Fired while split bar move is performed<![CDATA[<br/>]]>				Function takes arguments evt and ui.<![CDATA[<br/>]]>				Use ui.owner to get a reference to the splitter instance.</description>
-      <codeSamples>
-        <![CDATA[  
-        Moved to GitHub
-      ]]></codeSamples>
+      <description>Fired while split bar move is performed
+                
+                Function takes arguments evt and ui.
+                Use ui.owner to get a reference to the splitter instance.</description>
+      <codeSamples><![CDATA[ 
+                    // Bind
+                    $(document).delegate(".selector", "igsplitterresizing", function (evt, ui) {
+                        // reference to igSplitter
+                        ui.owner;
+                    });
+
+                    // Initialize
+                    $(".selector").igSplitter({
+                        resizing: function(evt, ui) {...}
+                    });
+                 ]]></codeSamples>
     </event>
   </events>
   <classes>
@@ -257,69 +432,64 @@
   <methods>
     <method name="collapseAt">
       <description>Collapse the specified panel.</description>
-      <codeSamples>
-        <![CDATA[  
-        Moved to GitHub
-      ]]></codeSamples>
-      <param name="index" type="object" optional="false">				Specifies the index of the panel to collapse.</param>
+      <codeSamples><![CDATA[ 
+                    $(".selector").igSplitter("collapseAt", 0);
+                     ]]></codeSamples>
+      <param name="index" type="object" optional="false">Specifies the index of the panel to collapse.</param>
     </method>
     <method name="destroy">
       <description>Destroys the igSplitter widget.</description>
-      <codeSamples>
-        <![CDATA[  
-        Moved to GitHub
-      ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+                $(".selector").igSplitter("destroy");
+                 ]]></codeSamples>
     </method>
     <method name="expandAt">
       <description>Expand the specified panel by index.</description>
-      <codeSamples>
-        <![CDATA[  
-      Moved to GitHub
-      ]]></codeSamples>
-      <param name="index" type="object" optional="false">				Specifies the index of the panel to expand.</param>
+      <codeSamples><![CDATA[ 
+                    $(".selector").igSplitter("expandAt", 1);
+                     ]]></codeSamples>
+      <param name="index" type="object" optional="false">Specifies the index of the panel to expand.</param>
     </method>
     <method name="firstPanel">
       <description>Retrieves the jQuery element of the first panel.</description>
-      <codeSamples>
-        <![CDATA[  
-      Moved to GitHub]]></codeSamples>
-      <returns returnType="object">				Returns the jQuery object of the first panel element.</returns>
+      <codeSamples><![CDATA[ 
+                var panel = $(".selector").igSplitter("firstPanel");
+                 ]]></codeSamples>
+      <returns returnType="object">Returns the jQuery object of the first panel element.</returns>
     </method>
     <method name="refreshLayout">
       <description>Refresh splitter layout, use this method to re-render the splitter if some changes to the layout are applied.</description>
-      <codeSamples><![CDATA[ Moved to GitHub  ]]></codeSamples>
+      <codeSamples><![CDATA[ 
+                $(".selector").igSplitter("refreshLayout");
+                 ]]></codeSamples>
     </method>
     <method name="secondPanel">
       <description>Retrieves the jQuery element of the second panel.</description>
-      <codeSamples>
-        <![CDATA[  
-        Moved to GitHub
-      ]]></codeSamples>
-      <returns returnType="object">				Returns the jQuery object of the second panel element.</returns>
+      <codeSamples><![CDATA[ 
+                var panel = $(".selector").igSplitter("secondPanel");
+                 ]]></codeSamples>
+      <returns returnType="object">Returns the jQuery object of the second panel element.</returns>
     </method>
     <method name="setFirstPanelSize">
       <description>You can set new size of the first panel after the splitter is rendered.</description>
-      <codeSamples>
-        <![CDATA[ 
-            Moved to GitHub
-          ]]></codeSamples>
-      <param name="size" type="object" optional="false">			Specifies the new size of the first panel.</param>
+      <codeSamples><![CDATA[ 
+                $(".selector").igSplitter("setFirstPanelSize", 100);
+                 ]]></codeSamples>
+      <param name="size" type="object" optional="false">Specifies the new size of the first panel.</param>
     </method>
     <method name="setSecondPanelSize">
       <description>You can set new size of the second panel after the splitter is rendered.</description>
-      <codeSamples>
-        <![CDATA[ 
-            Moved to GitHub
-          ]]></codeSamples>
-      <param name="size" type="object" optional="false">			Specifies the new size of the second panel.</param>
+      <codeSamples><![CDATA[ 
+                $(".selector").igSplitter("setSecondPanelSize", 100);
+                 ]]></codeSamples>
+      <param name="size" type="object" optional="false">Specifies the new size of the second panel.</param>
     </method>
     <method name="widget">
       <description>Returns the element that represents this widget.</description>
-      <codeSamples>
-        <![CDATA[  
-      Moved to GitHub
-      ]]></codeSamples>
-      <returns returnType="object">				Returns the element that represents this widget.</returns>
+      <codeSamples><![CDATA[ 
+                var widget = $(".selector").igSplitter("widget");
+                 ]]></codeSamples>
+      <returns returnType="object">Returns the element that represents this widget.</returns>
     </method>
   </methods>
 </widget>

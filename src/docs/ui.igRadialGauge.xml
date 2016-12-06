@@ -298,7 +298,8 @@
         //Set
         $(".selector").igRadialGauge("option", "duplicateLabelOmissionStrategy", "omitLast"); ]]></codeSamples>
     </option>
-    <option name="font" type="object" defValue="null">
+    <option name="font" type="string" defValue="null">
+      <description>Gets or sets the font.</description>
       <codeSamples><![CDATA[ //Initialize
         $(".selector").igRadialGauge({
             font: "rgba(236, 237, 239, 1)"
@@ -790,6 +791,7 @@
         $(".selector").igRadialGauge("option", "needleStrokeThickness", "2"); ]]></codeSamples>
     </option>
     <option name="pixelScalingRatio" type="number" defValue="0">
+      <description>Gets or sets the scaling value used by the main canvas rendering context to apply a scale transform to it.</description>
       <codeSamples><![CDATA[ 
 // Initialize
 $(".selector").igRadialGauge({

@@ -496,7 +496,10 @@
   </options>
   <events>
     <event name="rendered" cancel="false">
-      <description>Event which is raised after the scroller has been rendered fully<![CDATA[<br/>]]>				Function takes arguments evt and args.<![CDATA[<br/>]]>				Use evt.originalEvent (with validation for not null of evt) to obtain reference to event of browser.<![CDATA[<br/>]]>				Use args.owner to obtain reference to igScroll.</description>
+      <description>Event which is raised after the scroller has been rendered fully
+				Function takes arguments evt and args.
+				Use evt.originalEvent (with validation for not null of evt) to obtain reference to event of browser.
+				Use args.owner to obtain reference to igScroll.</description>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igscrollrendered", function (evt, args) {
@@ -511,7 +514,13 @@
 			 ]]></codeSamples>
     </event>
     <event name="scrolled" cancel="false">
-      <description>Event which is raised after scrolling has stopped.<![CDATA[<br/>]]>				Function takes arguments evt and args.<![CDATA[<br/>]]>				Use evt.originalEvent (with validation for not null of evt) to obtain reference to event of browser.<![CDATA[<br/>]]>				Use args.owner to obtain reference to igScroll.<![CDATA[<br/>]]>				Use args.smallIncrement to obtain if the content is scrolled by the arrows. 0 - none used, -1 - Arrow Up/Left, 1 - Arrow Down/Right.<![CDATA[<br/>]]>				Use args.bigIncrement to obtain if the content is scrolled by the scrollbar track areas. 0 - none used, -1 - Scrolled Up/Left, 1 - Scrolled Down/Right.<![CDATA[<br/>]]>				Use args.horizontal to obtain which axis is being used to scroll - horizontal(true) or vertical(false).</description>
+      <description>Event which is raised after scrolling has stopped.
+				Function takes arguments evt and args.
+				Use evt.originalEvent (with validation for not null of evt) to obtain reference to event of browser.
+				Use args.owner to obtain reference to igScroll.
+				Use args.smallIncrement to obtain if the content is scrolled by the arrows. 0 - none used, -1 - Arrow Up/Left, 1 - Arrow Down/Right.
+				Use args.bigIncrement to obtain if the content is scrolled by the scrollbar track areas. 0 - none used, -1 - Scrolled Up/Left, 1 - Scrolled Down/Right.
+				Use args.horizontal to obtain which axis is being used to scroll - horizontal(true) or vertical(false).</description>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igscrollscrolled", function (evt, args) {
@@ -532,7 +541,16 @@
 			 ]]></codeSamples>
     </event>
     <event name="scrolling" cancel="true">
-      <description>Event which is raised before scrolling or before each step when having inertia.<![CDATA[<br/>]]>				Return false in order to cancel action.<![CDATA[<br/>]]>				Function takes arguments evt and args.<![CDATA[<br/>]]>				Use evt.originalEvent (with validation for not null of evt) to obtain reference to event of browser.<![CDATA[<br/>]]>				Use args.owner to obtain reference to igScroll.<![CDATA[<br/>]]>				Use args.smallIncrement to obtain if the content is scrolled by the arrows. 0 - none used, -1 - Arrow Up/Left, 1 - Arrow Down/Right.<![CDATA[<br/>]]>				Use args.bigIncrement to obtain if the content is scrolled by the scrollbar track areas. 0 - none used, -1 - Scrolled Up/Left, 1 - Scrolled Down/Right.<![CDATA[<br/>]]>				Use args.horizontal to obtain which axis is being used to scroll - horizontal(true) or vertical(false).<![CDATA[<br/>]]>				Use args.stepX to obtain how much the content will be scrolled horizontally<![CDATA[<br/>]]>				Use args.stepY to obtain how much the content will be scrolled vertically.</description>
+      <description>Event which is raised before scrolling or before each step when having inertia.
+				Return false in order to cancel action.
+				Function takes arguments evt and args.
+				Use evt.originalEvent (with validation for not null of evt) to obtain reference to event of browser.
+				Use args.owner to obtain reference to igScroll.
+				Use args.smallIncrement to obtain if the content is scrolled by the arrows. 0 - none used, -1 - Arrow Up/Left, 1 - Arrow Down/Right.
+				Use args.bigIncrement to obtain if the content is scrolled by the scrollbar track areas. 0 - none used, -1 - Scrolled Up/Left, 1 - Scrolled Down/Right.
+				Use args.horizontal to obtain which axis is being used to scroll - horizontal(true) or vertical(false).
+				Use args.stepX to obtain how much the content will be scrolled horizontally
+				Use args.stepY to obtain how much the content will be scrolled vertically.</description>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igscrollscrolling", function (evt, args) {
@@ -557,7 +575,11 @@
 			 ]]></codeSamples>
     </event>
     <event name="thumbDragEnd" cancel="false">
-      <description>Event which is raised on mouse up from the scrollbar's thumb drag.<![CDATA[<br/>]]>				Function takes arguments evt and args.<![CDATA[<br/>]]>				Use evt.originalEvent (with validation for not null of evt) to obtain reference to event of browser.<![CDATA[<br/>]]>				Use args.owner to obtain reference to igScroll.<![CDATA[<br/>]]>				Use args.horizontal to obtain which scrollbar thumb is being used - horizontal(true) or vertical(false).</description>
+      <description>Event which is raised on mouse up from the scrollbar's thumb drag.
+				Function takes arguments evt and args.
+				Use evt.originalEvent (with validation for not null of evt) to obtain reference to event of browser.
+				Use args.owner to obtain reference to igScroll.
+				Use args.horizontal to obtain which scrollbar thumb is being used - horizontal(true) or vertical(false).</description>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igscrollthumbdragend", function (evt, args) {
@@ -574,7 +596,14 @@
 			 ]]></codeSamples>
     </event>
     <event name="thumbDragMove" cancel="true">
-      <description>Event which is raised when the thumb drag is being moved.<![CDATA[<br/>]]>				Return false in order to cancel action.<![CDATA[<br/>]]>				Function takes arguments evt and args.<![CDATA[<br/>]]>				Use evt.originalEvent (with validation for not null of evt) to obtain reference to event of browser.<![CDATA[<br/>]]>				Use args.owner to obtain reference to igScroll.<![CDATA[<br/>]]>				Use args.horizontal to obtain which scrollbar thumb is being used - horizontal(true) or vertical(false).<![CDATA[<br/>]]>				Use args.stepX to obtain how much the content will be scrolled horizontally<![CDATA[<br/>]]>				Use args.stepY to obtain how much the content will be scrolled vertically.</description>
+      <description>Event which is raised when the thumb drag is being moved.
+				Return false in order to cancel action.
+				Function takes arguments evt and args.
+				Use evt.originalEvent (with validation for not null of evt) to obtain reference to event of browser.
+				Use args.owner to obtain reference to igScroll.
+				Use args.horizontal to obtain which scrollbar thumb is being used - horizontal(true) or vertical(false).
+				Use args.stepX to obtain how much the content will be scrolled horizontally
+				Use args.stepY to obtain how much the content will be scrolled vertically.</description>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igscrollthumbdragmove", function (evt, args) {
@@ -595,7 +624,11 @@
 			 ]]></codeSamples>
     </event>
     <event name="thumbDragStart" cancel="false">
-      <description>Event which is raised when there is mouse click on the scrollbar's thumb drag.<![CDATA[<br/>]]>				Function takes arguments evt and args.<![CDATA[<br/>]]>				Use evt.originalEvent (with validation for not null of evt) to obtain reference to event of browser.<![CDATA[<br/>]]>				Use args.owner to obtain reference to igScroll.<![CDATA[<br/>]]>				Use args.horizontal to obtain which scrollbar thumb is being used - horizontal(true) or vertical(false).</description>
+      <description>Event which is raised when there is mouse click on the scrollbar's thumb drag.
+				Function takes arguments evt and args.
+				Use evt.originalEvent (with validation for not null of evt) to obtain reference to event of browser.
+				Use args.owner to obtain reference to igScroll.
+				Use args.horizontal to obtain which scrollbar thumb is being used - horizontal(true) or vertical(false).</description>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igscrollthumbdragstart", function (evt, args) {

@@ -326,7 +326,17 @@
   </options>
   <events>
     <event name="activeCellChanged" cancel="false" inherited="true">
-      <description>Event fired after a cell becomes active (focus style applied).<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridSelection.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.cell to get reference to cell object.<![CDATA[<br/>]]>			Use ui.cell.element to get reference to cell DOM element.<![CDATA[<br/>]]>			Use ui.cell.columnKey to get column key.<![CDATA[<br/>]]>			Use ui.cell.rowId to get the row id if primary key is defined or persistence is enabled.<![CDATA[<br/>]]>			Use ui.cell.index to get column index.<![CDATA[<br/>]]>			Use ui.cell.row to get reference to row DOM element.<![CDATA[<br/>]]>			Use ui.cell.rowIndex to get row index.</description>
+      <description>Event fired after a cell becomes active (focus style applied).
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to GridSelection.
+			Use ui.owner.grid to get reference to the grid.
+			Use ui.cell to get reference to cell object.
+			Use ui.cell.element to get reference to cell DOM element.
+			Use ui.cell.columnKey to get column key.
+			Use ui.cell.rowId to get the row id if primary key is defined or persistence is enabled.
+			Use ui.cell.index to get column index.
+			Use ui.cell.row to get reference to row DOM element.
+			Use ui.cell.rowIndex to get row index.</description>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igtreegridselectionactivecellchanged", function (evt, ui) {
@@ -349,7 +359,18 @@
 			 ]]></codeSamples>
     </event>
     <event name="activeCellChanging" cancel="true" inherited="true">
-      <description>Event fired before a cell becomes active (focus style applied) (cancellable).<![CDATA[<br/>]]>			Return false in order to cancel active cell changing.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridSelection.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.cell to get reference to cell object.<![CDATA[<br/>]]>			Use ui.cell.element to get reference to cell DOM element.<![CDATA[<br/>]]>			Use ui.cell.columnKey to get column key.<![CDATA[<br/>]]>			Use ui.cell.rowId to get the row id if primary key is defined or persistence is enabled.<![CDATA[<br/>]]>			Use ui.cell.index to get column index.<![CDATA[<br/>]]>			Use ui.cell.row to get reference to row DOM element.<![CDATA[<br/>]]>			Use ui.cell.rowIndex to get row index.</description>
+      <description>Event fired before a cell becomes active (focus style applied) (cancellable).
+			Return false in order to cancel active cell changing.
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to GridSelection.
+			Use ui.owner.grid to get reference to the grid.
+			Use ui.cell to get reference to cell object.
+			Use ui.cell.element to get reference to cell DOM element.
+			Use ui.cell.columnKey to get column key.
+			Use ui.cell.rowId to get the row id if primary key is defined or persistence is enabled.
+			Use ui.cell.index to get column index.
+			Use ui.cell.row to get reference to row DOM element.
+			Use ui.cell.rowIndex to get row index.</description>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igtreegridselectionactivecellchanging", function (evt, ui) {
@@ -372,7 +393,14 @@
 			 ]]></codeSamples>
     </event>
     <event name="activeRowChanged" cancel="false" inherited="true">
-      <description>Event fired after a row becomes active (focus style applied).<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridSelection.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.row to get reference to row object.<![CDATA[<br/>]]>			Use ui.row.element to get reference to active row DOM element.<![CDATA[<br/>]]>			Use ui.row.index to get active row index.<![CDATA[<br/>]]>			Use ui.row.id to get the active row id if primary key is defined or persistence is enabled.</description>
+      <description>Event fired after a row becomes active (focus style applied).
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to GridSelection.
+			Use ui.owner.grid to get reference to the grid.
+			Use ui.row to get reference to row object.
+			Use ui.row.element to get reference to active row DOM element.
+			Use ui.row.index to get active row index.
+			Use ui.row.id to get the active row id if primary key is defined or persistence is enabled.</description>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igtreegridselectionactiverowchanged", function (evt, ui) {
@@ -395,7 +423,15 @@
 			 ]]></codeSamples>
     </event>
     <event name="activeRowChanging" cancel="true" inherited="true">
-      <description>Event fired before a row becomes active (focus style applied) (cancellable).<![CDATA[<br/>]]>			Return false in order to cancel active row changing.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridSelection.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.row to get reference to row object.<![CDATA[<br/>]]>			Use ui.row.element to get reference to active row DOM element.<![CDATA[<br/>]]>			Use ui.row.index to get active row index.<![CDATA[<br/>]]>			Use ui.row.id to get the active row id if primary key is defined or persistence is enabled.</description>
+      <description>Event fired before a row becomes active (focus style applied) (cancellable).
+			Return false in order to cancel active row changing.
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to GridSelection.
+			Use ui.owner.grid to get reference to the grid.
+			Use ui.row to get reference to row object.
+			Use ui.row.element to get reference to active row DOM element.
+			Use ui.row.index to get active row index.
+			Use ui.row.id to get the active row id if primary key is defined or persistence is enabled.</description>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igtreegridselectionactiverowchanging", function (evt, ui) {
@@ -418,7 +454,18 @@
 			 ]]></codeSamples>
     </event>
     <event name="cellSelectionChanged" cancel="true" inherited="true">
-      <description>Event fired after cell(s) are selected.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridSelection.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.cell to get reference to cell object.<![CDATA[<br/>]]>			Use ui.cell.element to get reference to cell DOM element.<![CDATA[<br/>]]>			Use ui.cell.columnKey to get reference to column key.<![CDATA[<br/>]]>			Use ui.cell.rowId to get the row id if primary key is defined or persistence is enabled.<![CDATA[<br/>]]>			Use ui.cell.index to get column index.<![CDATA[<br/>]]>			Use ui.cell.row to get reference to row DOM element.<![CDATA[<br/>]]>			Use ui.cell.rowIndex to get row index.<![CDATA[<br/>]]>			Use ui.selectedCells to get reference to selected cells object array.</description>
+      <description>Event fired after cell(s) are selected.
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to GridSelection.
+			Use ui.owner.grid to get reference to the grid.
+			Use ui.cell to get reference to cell object.
+			Use ui.cell.element to get reference to cell DOM element.
+			Use ui.cell.columnKey to get reference to column key.
+			Use ui.cell.rowId to get the row id if primary key is defined or persistence is enabled.
+			Use ui.cell.index to get column index.
+			Use ui.cell.row to get reference to row DOM element.
+			Use ui.cell.rowIndex to get row index.
+			Use ui.selectedCells to get reference to selected cells object array.</description>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igtreegridselectioncellselectionchanged", function (evt, ui) {
@@ -443,7 +490,23 @@
 			 ]]></codeSamples>
     </event>
     <event name="cellSelectionChanging" cancel="true" inherited="true">
-      <description>Event fired before cell(s) are about to be selected (cancellable).<![CDATA[<br/>]]>			Return false in order to cancel cell selection changing.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridSelection.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.cell to get reference to cell object.<![CDATA[<br/>]]>			Use ui.cell.element to get reference to cell DOM element.<![CDATA[<br/>]]>			Use ui.cell.columnKey to get reference to column key.<![CDATA[<br/>]]>			Use ui.cell.rowId to get the row id if primary key is defined or persistence is enabled.<![CDATA[<br/>]]>			Use ui.cell.index to get column index.<![CDATA[<br/>]]>			Use ui.cell.row to get reference to row DOM element.<![CDATA[<br/>]]>			Use ui.cell.rowIndex to get row index.<![CDATA[<br/>]]>			Use ui.selectedCells to get reference to selected cells object array.<![CDATA[<br/>]]>			Use ui.firstColumnIndex to get the column index for the first cell in a range selection.<![CDATA[<br/>]]>			Use ui.firstRowIndex to get the row index for the first cell in a range selection.<![CDATA[<br/>]]>			Use ui.lastColumnIndex to get the column index for the last cell in a range selection.<![CDATA[<br/>]]>			Use ui.lastRowIndex to get the row index for the last cell in a range selection.</description>
+      <description>Event fired before cell(s) are about to be selected (cancellable).
+			Return false in order to cancel cell selection changing.
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to GridSelection.
+			Use ui.owner.grid to get reference to the grid.
+			Use ui.cell to get reference to cell object.
+			Use ui.cell.element to get reference to cell DOM element.
+			Use ui.cell.columnKey to get reference to column key.
+			Use ui.cell.rowId to get the row id if primary key is defined or persistence is enabled.
+			Use ui.cell.index to get column index.
+			Use ui.cell.row to get reference to row DOM element.
+			Use ui.cell.rowIndex to get row index.
+			Use ui.selectedCells to get reference to selected cells object array.
+			Use ui.firstColumnIndex to get the column index for the first cell in a range selection.
+			Use ui.firstRowIndex to get the row index for the first cell in a range selection.
+			Use ui.lastColumnIndex to get the column index for the last cell in a range selection.
+			Use ui.lastRowIndex to get the row index for the last cell in a range selection.</description>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igtreegridselectioncellselectionchanging", function (evt, ui) {
@@ -468,7 +531,15 @@
 			 ]]></codeSamples>
     </event>
     <event name="rowSelectionChanged" cancel="false" inherited="true">
-      <description>Event fired after row(s) are selected.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridSelection.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.row to get reference to row object.<![CDATA[<br/>]]>			Use ui.row.element to get reference to row DOM element.<![CDATA[<br/>]]>			Use ui.row.index to get row index.<![CDATA[<br/>]]>			Use ui.row.id to get the row id if primary key is defined or persistence is enabled.<![CDATA[<br/>]]>			Use ui.selectedRows to get reference to rows object array.</description>
+      <description>Event fired after row(s) are selected.
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to GridSelection.
+			Use ui.owner.grid to get reference to the grid.
+			Use ui.row to get reference to row object.
+			Use ui.row.element to get reference to row DOM element.
+			Use ui.row.index to get row index.
+			Use ui.row.id to get the row id if primary key is defined or persistence is enabled.
+			Use ui.selectedRows to get reference to rows object array.</description>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igtreegridselectionrowselectionchanged", function (evt, ui) {
@@ -499,7 +570,18 @@
 			 ]]></codeSamples>
     </event>
     <event name="rowSelectionChanging" cancel="true" inherited="true">
-      <description>Event fired before row(s) are about to be selected (cancellable).<![CDATA[<br/>]]>			Return false in order to cancel selection changing.<![CDATA[<br/>]]>			Function takes arguments evt and ui.<![CDATA[<br/>]]>			Use ui.owner to get reference to GridSelection.<![CDATA[<br/>]]>			Use ui.owner.grid to get reference to the grid.<![CDATA[<br/>]]>			Use ui.row to get reference to row object.<![CDATA[<br/>]]>			Use ui.row.element to get reference to row DOM element.<![CDATA[<br/>]]>			Use ui.row.index to get row index.<![CDATA[<br/>]]>			Use ui.row.id to get the row id if primary key is defined or persistence is enabled.<![CDATA[<br/>]]>			Use ui.selectedRows to get reference to rows object array.<![CDATA[<br/>]]>			Use ui.startIndex to get the start index for a range row selection.<![CDATA[<br/>]]>			Use ui.endIndex to get the end index for a range row selection.</description>
+      <description>Event fired before row(s) are about to be selected (cancellable).
+			Return false in order to cancel selection changing.
+			Function takes arguments evt and ui.
+			Use ui.owner to get reference to GridSelection.
+			Use ui.owner.grid to get reference to the grid.
+			Use ui.row to get reference to row object.
+			Use ui.row.element to get reference to row DOM element.
+			Use ui.row.index to get row index.
+			Use ui.row.id to get the row id if primary key is defined or persistence is enabled.
+			Use ui.selectedRows to get reference to rows object array.
+			Use ui.startIndex to get the start index for a range row selection.
+			Use ui.endIndex to get the end index for a range row selection.</description>
       <codeSamples><![CDATA[ 
 				//Delegate
 				$(document).delegate(".selector", "igtreegridselectionrowselectionchanging", function (evt, ui) {
@@ -650,7 +732,7 @@
     <method name="selectRowById">
       <description>Selects a row by row id.</description>
       <codeSamples><![CDATA[ 
-				$(".selector").igGridSelection("selectRow", "AG6756GT");
+				$(".selector").igTreeGridSelection("selectRow", "AG6756GT");
 			 ]]></codeSamples>
       <param name="id" type="object" optional="false">				Row Id.</param>
     </method>
