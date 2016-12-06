@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igRating" version="16.2.20162.1035">
+<widget name="ui.igRating" version="16.2.20162.2026">
   <overview>
     <description><![CDATA[
         <p>The igRating control is an HTML 5 capable jQuery widget. The control supports various display and style options along with continuous selection and precision options. Further information regarding the classes, options, events, methods and themes of this API are available under the associated tabs above.</p>

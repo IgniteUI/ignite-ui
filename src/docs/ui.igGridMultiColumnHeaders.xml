@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igGridMultiColumnHeaders" version="16.2.20162.1035">
+<widget name="ui.igGridMultiColumnHeaders" version="16.2.20162.2026">
   <overview>
     <description><![CDATA[ 
         <p>Both the igGrid and igHierarchicalGrid controls feature multi-column headers. The multi-column headers feature provides header grouping and is well integrated with the Hiding, Resizing and ColumnMoving features. Further information regarding the classes, options, events, methods and themes of this API are available under the associated tabs above.</p>

@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igScroll" version="16.2.20162.1035">
+<widget name="ui.igScroll" version="16.2.20162.2026">
   <overview>
     <description><![CDATA[ 
 			<p> The igScroll is a jQueryUI widget that features support for custom fluid scrolling functionality via custom or native scrollbars on all devices. It allows detailed customization of the look of the scrollbars and the scrolling behavior via the related options and css classes. ></p>

@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igBaseChart" version="16.2.20162.1035">
+<widget name="ui.igBaseChart" version="16.2.20162.2026">
   <overview>
     <description>
       This is the base widget for igSparkline, igFunnelChart, and igDoughnutChart. It contains options, methods, events, and CSS classes implemented by the derived widgets. It must be inherited and when using igBaseChart example code, you should replace igBaseChart with the actual chart widget used.

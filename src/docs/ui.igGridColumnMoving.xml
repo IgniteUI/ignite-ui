@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igGridColumnMoving" version="16.2.20162.1035">
+<widget name="ui.igGridColumnMoving" version="16.2.20162.2026">
   <overview>
     <description><![CDATA[ 
         <p>Both the igGrid and igHierarchicalGrid controls feature column moving in the grid. Column moving allows you to change the order of the columns as they appear in the grid. The column moving features has two modes:</p>

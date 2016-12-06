@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igHierarchicalGrid" version="16.2.20162.1035">
+<widget name="ui.igHierarchicalGrid" version="16.2.20162.2026">
   <overview>
     <description><![CDATA[
         <p>The igHierarchicalGrid control is a hierarchical jQuery Grid control that features filtering, group by, column hiding, paging, column resizing, row selectors, cell selection, sorting, column summaries, tooltips, and updating functionality. For more information on each of these features, see their corresponding API document: 

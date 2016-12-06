@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igMap" version="16.2.20162.1035">
+<widget name="ui.igMap" version="16.2.20162.2026">
   <overview>
     <description><![CDATA[
         <p>The igMap control is a HTML5 jQuery map control based on the Infragistics Silverlight  xamMap™ control. The control plots generic map data from map providers (e.g. OpenStreetMap®, Bing® Maps, and CloudMade® Maps) and exposes the ability to render additional map layers. For example, you can mark specific map locations and display information on the map point, you can use shape files to draw shapes around geographical regions and use differing colors depending on data parameters attached to map regions. Further information regarding the classes, options, events, methods and themes of this API are available under the associated tabs above.</p>

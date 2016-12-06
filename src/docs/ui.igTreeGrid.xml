@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igTreeGrid" version="16.2.20162.1035">
+<widget name="ui.igTreeGrid" version="16.2.20162.2026">
   <overview>
     <description><![CDATA[
         <p>The igTreeGrid™ presents hierarchical data by combining the principles of a tree and tabular data into a single control. Inside the igTreeGrid hierarchical data is rendered using the same columns for each row while providing a way for users to expand and collapse child data.</p>

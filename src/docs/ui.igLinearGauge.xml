@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igLinearGauge" version="16.2.20162.1035">
+<widget name="ui.igLinearGauge" version="16.2.20162.2026">
   <overview>
     <description><![CDATA[
       The igLinearGauge control is an Ignite UI control which allows for visualizing data in the form of a linear gauge. It provides a simple and concise view of a primary value compared against a scale and one or more comparative ranges.

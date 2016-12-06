@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igGridResponsive" version="16.2.20162.1035">
+<widget name="ui.igGridResponsive" version="16.2.20162.2026">
   <overview>
     <description><![CDATA[ 
 <p>The Responsive Web Design (RWD) Mode feature of the igGrid control adopts the concepts of Responsive Web Design in order to improve user experience on different devices. Responsive Web Design mode allows you to support multiple screen sizes and form factors with single code base and design. 

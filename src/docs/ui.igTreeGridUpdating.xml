@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<widget name="ui.igTreeGridUpdating" version="16.2.20162.1035">
+<widget name="ui.igTreeGridUpdating" version="16.2.20162.2026">
   <overview>
     <description><![CDATA[
 						<p>With	the	igTreeGrid's	updating	feature,	you	can	change	bound	data	directly	from	the	grid.	The	updating	features	of	the	grid	provide	a	wide	array	of	adding	and	editing	values	of	the	underling	set	of	data	bound	to	the	grid.	Further	information	regarding	the	classes,	options,	events,	methods	and	themes	of	this	API	are	available	under	the	associated	tabs	above.</p>
